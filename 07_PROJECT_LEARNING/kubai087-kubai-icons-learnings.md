@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md`  
 > **Source**: github ([https://github.com/kubai087/kubai-icons](https://github.com/kubai087/kubai-icons))  
-> **Source Version**: `0a004c4b`  
+> **Source Version**: `abbadf7b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T19:58:16.118Z  
+> **Timestamp**: 2026-12-21T05:54:35.489Z  
 > **Learning ID**: `learn-github-kubai087-kubai-icons`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubai087/kubai-icons](https://github.com/kubai087/kubai-icons))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T19:58:16.113Z  
+> **Harvest Timestamp**: 2026-12-21T05:54:35.340Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2156 stars
+- **Stars / Engagement**: 2250 stars
 
 ---
 
@@ -976,11 +976,11 @@ export const EFFECTS = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #259** (2026-12-17): **ci: run the two go packages side by side and check only edited line icons**
-  *Symptoms*: - **Go:** MyGo and NSGo were generated and tested one after the other in a single macOS job, the slowest in CI (6.5–8.5 min). Each package now has its own job (`generate.mjs --target`), so the two run side by side. `check` reads the combined matrix result, so the gate is unchanged. - **Line self-check:** `styles/line/icons.mjs` holds icon definitions like `set/`, but counted as engine code, so any edit to it re-checked all line icons across six shards. It now checks only the icons whose `icons-line/*.json` changed; `npm test` still fails when `icons-line/` is out of step with the sources.  This pull request changes the workflow, so it runs everything once.
+- **Issue #284** (2026-12-21): **feat(site): thin scroll bars of our own, and a language menu that fits the window**
+  *Symptoms*: ## What changes  **Scroll bars.** Native bars stay hidden, so none takes room from the layout. A thin bar is now drawn over the page and every scrolling box, following [vibedesign.tips 032](https://vibedesign.tips/032-scrollbars/):  - One controller, `site/src/lib/scrollbars.ts`, mounted once in the root layout (`<Scrollbars />`). `<ScrollArea>` or `data-scrollbar` opts a box in; `data-scrollbar="menu"` keeps the bar in a 10px lane beside the rows. - Follows the system's setting as the browser reports it: shown always with classic bars, shown only while scrolling (fading out 800ms after) with overlay bars and on touch screens. - 4px thumb at rest, 8px with its track while pointed at, darker while dragged; thumb capped at 40% of its track, at least 32px; dragging scrolls, pressing the track pages by 90% of the view. - Right to left, the down bar runs along the left edge. Windows high contrast gets the native bars back; reduced motion drops the transitions. - Applied to: the page, the docs sidebar, the icon browser's category list, all dropdown menus and selects, the phone header menu, the bottom nav sheet, the collection list, the icon dialog and drawer, the agent guide dialog, and the wide tables in the Solid docs.  **Language menu.** It is as tall as its rows, and stops 8px from the window's edge (where it scrolls) instead of being cut at 26rem.  ## Checked  In the browser at 1280×640 (menu fully open), 1280×400 (menu scrolls, thumb 6px from the row highlight and from the ed
 
-- **Issue #258** (2026-12-17): **fix(line): enlarge the search lens to match search-code**
-  *Symptoms*: The line `search`, `search-check`, `search-x`, `search-slash`, `zoom-in` and `zoom-out` drew their lens at radius 7 around (10, 10), smaller than `search-code` at radius 8 around (11, 11). They now share the larger lens, so the magnifier icons match.  - `search-check`: the check is a little smaller so it stays 1.5 clear of the lens at the light weight. - `search-x`: planned weights follow the larger cross (22 / 78).  Includes the 0.28.1 version commit, so merging publishes.
+- **Issue #283** (2026-12-20): **chore(release): version packages**
+  *Symptoms*: This PR was opened by the [Changesets release](https://github.com/changesets/action) GitHub action. When you're ready to do a release, you can merge this and the packages will be published to npm automatically. If you're not ready to do a release yet, that's fine, whenever you add more changesets to master, this PR will be updated.   # Releases ## kubai-icons@0.30.0  ### Minor Changes  - Size open line icons by the shape they imply: `text-size` and `maximize` sit in the square again instead of reaching the live area, and `x` is 18 across. Add `x-small`, a 14-wide x for tags and fields, in the line style. The big T in `text-size` now has hooks and a foot like `type`, and the 2 in `superscript`, `subscript` and `heading-2` turns into its diagonal without a corner. ([#282](https://github.com/kubai087/kubai-icons/pull/282)) ## kubai-icons-react@0.30.0  ### Minor Changes  - Size open line icons by the shape they imply: `text-size` and `maximize` sit in the square again instead of reaching the live area, and `x` is 18 across. Add `x-small`, a 14-wide x for tags and fields, in the line style. The big T in `text-size` now has hooks and a foot like `type`, and the 2 in `superscript`, `subscript` and `heading-2` turns into its diagonal without a corner. ([#282](https://github.com/kubai087/kubai-icons/pull/282))  ### Patch Changes  - Updated dependencies:   - kubai-icons@0.30.0 ## kubai-icons-solid@0.30.0  ### Minor Changes  - Size open line icons by the shape they imply: `text-size` an
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -997,420 +997,381 @@ export const EFFECTS = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ccdd284` (2026-12-17)
-**Commit Message**: fix(site): stop the install tabs scrolling up and down or past their end on touch (#254)
+### Incident Patch 1: `f64ad5ea` (2026-12-20)
+**Commit Message**: fix(site): show search result badges only on hover
 
-The tab row overflowed its height by a pixel, so touch let it scroll vertically. Draw the rule under the tabs as an inset shadow, lock the vertical axis, turn off horizontal overscroll, and clamp the arrows' scroll to the row's range.
+Search results labelled each tile with the keyword that matched and
+swapped to the icon name on hover, so the text changed under the
+pointer. Search tiles now behave like the rest of the grid: the name
+badge appears on hover, focus, press, select and open. Drop
+matchedKeyword, which only fed that label.
 
-**File**: `site/src/components/install-tabs.tsx` (modified, +8/-4)
+**File**: `site/src/components/browser/icon-browser.tsx` (modified, +2/-3)
 ```diff
-@@ -62,7 +62,10 @@ export function InstallTabs() {
-     : undefined;
-   const scroll = (towardsEnd: boolean) => {
-     const el = row.current!;
--    el.scrollBy({ left: (towardsEnd !== rtl ? 1 : -1) * el.clientWidth * 0.6, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-+    // Aim within the row's own range: some browsers overshoot a smooth scroll past its end and leave it blank.
-+    const past = Math.abs(el.scrollLeft);
-+    const to = Math.min(Math.max(past + (towardsEnd ? 1 : -1) * el.clientWidth * 0.6, 0), el.scrollWidth - el.clientWidth);
-+    el.scrollTo({ left: rtl ? -to : to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-   };
-   const arrow = (towardsEnd: boolean) => (
-     // Padded like the tabs, so the arrow centres on their labels.
-@@ -84,7 +87,8 @@ export function InstallTabs() {
-       <div className="relative">
-         {before && arrow(false)}
-         {after && arrow(true)}
--        <div ref={row} style={{ maskImage: mask }} className="relative isolate flex gap-0.5 overflow-x-auto border-b px-1.5 pt-2 [scrollbar-width:none]">
-+        {/* The rule under the tabs is an inset shadow, not a border, so the underline can cover it without overflowing the row, which would let it scroll up and down. */}
-+        <div ref={row} style={{ maskImage: mask }} className="relative isolate flex gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-none px-1.5 pt-2 shadow-[inset_0_-1px_0_var(--color-border)] [scrollbar-width:none]">
-           {PKGS.map((p) => (
-             <button
-               key={p.id}
-@@ -95,13 +99,13 @@ export function InstallTabs() {
-                 // Centre the chosen tab, so it is never left under a faded edge and its arrow.
-                 if (before || after) e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-               }}
--              className={cn("group -mb-px shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
-+              className={cn("group shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
-             >
-               {/* The underline spans the label, not the button's padding. */}
-               <span className="block border-b-2 border-transparent pb-1.5 pointer-coarse:pb-3 group-aria-pressed:border-foreground group-aria-pressed:in-[[data-glide]]:border-transparent">{p.label}</span>
-             </button>
-           ))}
--          <Glide line selector="[aria-pressed=true] > span" className="-bottom-px h-0.5 bg-foreground" />
-+          <Glide line selector="[aria-pressed=true] > span" className="bottom-0 h-0.5 bg-foreground" />
+@@ -23,7 +23,7 @@ import { SetsEntry } from "@/learn/sets-entry";
+ import { setPath, type BrowserSet } from "@/learn/set-paths";
+ import { setLineSettings, useLineSettings } from "@/lib/line-settings";
+ import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
+-import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, matchedKeyword, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
++import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
+ import { track } from "@/lib/analytics";
+ import { markIconSeen, markNewSetSeen, useNewSetSeen } from "@/lib/seen-new";
+ import { agentPrompt, asset, requestUrl } from "@/lib/site";
+@@ -188,7 +188,6 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
+   useEffect(() => { if (hasNew && cat === NEW_CAT) markNewSetSeen(newSet); }, [hasNew, cat, newSet]);
+   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
+   const results = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
+-  const hits = useMemo(() => (query.trim() ? new Map(results.map((r) => [r.name, matchedKeyword(r, query)])) : undefined), [results, query]);
+ 
+   // A new category or query starts from the top of the grid, not somewhere in the middle
+   // of a list that has just changed under the page. The page stops exactly where the
+@@ -455,7 +454,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
+             </div>
+           ) : (
+             <div ref={gridBox}>
+-              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} hits={hits} activeName={open?.name} onOpen={openIcon} />
++              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />
+             </div>
+           )}
          </div>
-       </div>
-       {/* Left out of the card's width, so a long command is cut short rather than widening the card. */}
 ```
 
----
-
-### Incident Patch 2: `5c961773` (2026-12-16)
-**Commit Message**: fix(icons): redraw combination lock and two-tone key round, join key shafts
-
-The combination lock's dial read as a power button at small sizes; it now
-shows three code dots that are keyed in one after another on hover before
-the shackle swings open. The two-tone key round is shorter and stouter.
-
-The layered key and key round shafts reached into the head, so their own
-outline showed across it. They now end on the outer edge of the head's
-outline, which their outline joins.
-
-**File**: `.changeset/combination-lock-dots.md` (added, +10/-0)
+**File**: `site/src/components/browser/icon-grid.tsx` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,10 @@
-+---
-+"kubai-icons": patch
-+"kubai-icons-react": patch
-+"kubai-icons-vue": patch
-+"kubai-icons-svelte": patch
-+"kubai-icons-solid": patch
-+"kubai-icons-static": patch
-+---
-+
-+Redraw `combination-lock` in all three styles with three code dots in place of the dial, which read as a power button at small sizes. On hover the dots are keyed in one after another, then the shackle swings open. The two-tone `key-round` is shorter and stouter, and the layered `key` and `key-round` shafts end at the head's outline instead of drawing their own outline across the head.
+@@ -23,8 +23,8 @@ const snap = (px: number) => {
+ };
+ 
+ /** A windowed grid: only the rows near the viewport are in the DOM. */
+-export function IconGrid({ icons, tile, size, color, variant, selecting, hits, activeName, onOpen }: {
+-  icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; hits?: Map<string, string | null>; activeName?: string;
++export function IconGrid({ icons, tile, size, color, variant, selecting, activeName, onOpen }: {
++  icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; activeName?: string;
+   onOpen: (m: IconMeta, color: string) => void;
+ }) {
+   const rtl = languageOf(useLocale()).dir === "rtl";
+@@ -96,7 +96,7 @@ export function IconGrid({ icons, tile, size, color, variant, selecting, hits, a
+                 transform: `translate(${snap((rtl ? cols - 1 - i : i) * step)}px, ${snap(row.index * step)}px)`,
+               }}
+             >
+-              <IconTile meta={m} size={size} raster={raster} color={mixed ? mixed[row.index * cols + i] : color} variant={variant} selecting={selecting} searching={Boolean(hits)} opened={activeName === m.name} hit={hits?.get(m.name)} onOpen={onOpen} />
++              <IconTile meta={m} size={size} raster={raster} color={mixed ? mixed[row.index * cols + i] : color} variant={variant} selecting={selecting} opened={activeName === m.name} onOpen={onOpen} />
+             </div>
+           )),
+         )}
 ```
 
-**File**: `icons-duotone/combination-lock.json` (modified, +42/-9)
+**File**: `site/src/components/browser/icon-tile.tsx` (modified, +6/-20)
 ```diff
-@@ -18,29 +18,62 @@
-   },
-   {
-    "n": 2,
--   "d": "M5.5 10.75A2.5 2.5 0 1 1 10.5 10.75A2.5 2.5 0 1 1 5.5 10.75Z",
--   "part": "#2",
--   "cut": [
--    {
--     "d": "M7.125 10.75A0.875 0.875 0 1 1 8.875 10.75A0.875 0.875 0 1 1 7.125 10.75ZM7.5 8.25L8.5 8.25L8.5 9.75L7.5 9.75Z"
--    }
--   ]
-+   "d": "M4.375 10.75A0.875 0.875 0 1 1 6.125 10.75A0.875 0.875 0 1 1 4.375 10.75Z",
-+   "part": "#2"
-+  },
-+  {
-+   "n": 3,
-+   "d": "M7.125 10.75A0.875 0.875 0 1 1 8.875 10.75A0.875 0.875 0 1 1 7.125 10.75Z",
-+   "part": "#3"
-+  },
-+  {
-+   "n": 4,
-+   "d": "M9.875 10.75A0.875 0.875 0 1 1 11.625 10.75A0.875 0.875 0 1 1 9.875 10.75Z",
-+   "part": "#4"
-   }
-  ],
-  "moves": {
-   "0": {
-    "y": [
--    -0.5,
-+    0,
-+    0,
-+    0,
-     -0.5
-    ],
-    "r": [
--    10,
-+    0,
-+    0,
-+    0,
-     10
-    ],
-    "o": [
-     11.25,
-     6.5
-    ]
-+  },
-+  "2": {
-+   "a": [
-+    0.2,
-+    1,
-+    1,
-+    1
-+   ]
-+  },
-+  "3": {
-+   "a": [
-+    0.2,
-+    0.2,
-+    1,
-+    1
-+   ]
-+  },
-+  "4": {
-+   "a": [
-+    0.2,
-+    0.2,
-+    0.2,
-+    1
-+   ]
-   }
-  }
+@@ -35,9 +35,9 @@ export function useLocalName(meta: IconMeta | undefined) {
+   return keywords && meta ? localName(meta, keywords, locale) : undefined;
  }
-```
-
-**File**: `icons-duotone/key-round.json` (modified, +3/-3)
-```diff
-@@ -5,19 +5,19 @@
-  "layers": [
-   {
-    "n": 0,
--   "d": "M7.923 5.248L3.043 10.128C2.517 10.654 2.184 10.987 2.184 11.401C2.184 11.815 2.517 12.148 3.043 12.674L4.846 14.477C4.985 14.616 5.152 14.783 5.359 14.783C5.566 14.783 5.733 14.616 5.872 14.477L5.872 14.477C6.01 14.339 6.177 14.172 6.177 13.965C6.177 13.758 6.01 13.591 5.872 13.452L4.505 12.085L5.188 11.401L6.555 12.768C6.694 12.907 6.861 13.074 7.068 13.074C7.275 13.074 7.442 12.907 7.581 12.768L7.581 12.768C7.72 12.629 7.887 12.462 7.887 12.255C7.887 12.048 7.72 11.881 7.581 11.742L6.214 10.376L9.632 6.957Z",
-+   "d": "M5.769 7.113L2.658 10.224C2.132 10.75 1.799 11.083 1.799 11.497C1.799 11.911 2.132 12.244 2.658 12.77L4.549 14.661C4.723 14.835 4.89 15.002 5.097 15.002C5.304 15.002 5.471 14.835 5.645 14.661L5.645 14.661C5.819 14.487 5.986 14.32 5.986 14.113C5.986 13.906 5.819 13.739 5.645 13.565L4.814 12.734L5.557 11.992L6.388 12.823C6.562 12.997 6.729 13.164 6.936 13.164C7.143 13.164 7.31 12.997 7.484 12.823L7.484 12.823C7.658 12.649 7.825 12.482 7.825 12.275C7.825 12.068 7.658 11.901 7.484 11.727L6.653 10.896L8.102 9.446Z",
-    "part": "#0"
-   },
-   {
-    "n": 1,
--   "d": "M7.102 4.394A3.384 3.384 0 1 1 13.87 4.394A3.384 3.384 0 1 1 7.102 4.394Z",
-+   "d": "M6.515 4.85A3.85 3.85 0 1 1 14.215 4.85A3.85 3.85 0 1 1 6.515 4.85Z",
-    "tone": "b",
-    "gap": 1,
-    "part": "#1"
-   },
-   {
-    "n": 2,
--   "d": "M9.236 4.394A1.25 1.25 0 1 1 11.736 4.394A1.25 1.25 0 1 1 9.236 4.394Z",
-+   "d": "M8.865 4.85A1.5 1.5 0 1 1 11.865 4.85A1.5 1.5 0 1 1 8.865 4.85Z",
-    "part": "#2"
-   }
-  ],
-```
-
-**File**: `icons-line/combination-lock.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"name":"combination-lock","zh":"密码锁","key":"portrait","category":"security","tags":["combination padlock","dial lock","padlock","code","pin","locker","转盘锁","挂锁"],"fx":{"t":"keys","on":["shackle"],"o":[16,9],"r":[14,14],"ms":500},"w":{"2":{"o":[{"d":"M8 9V7A4 4 0 0 1 16 7V9","k":"line","key":"shackle","part":"#0"},{"d":"M5 14.4C5 12.171 5 10.757 5.879 9.879C6.757 9 8.171 9 10.4 9L13.6 9C15.829 9 17.243 9 18.121 9.879C19 10.757 19 12.171 19 14.4L19 15.6C19 17.829 19 19.243 18.121 20.121C17.243 21 15.829 21 13.6 21L10.4 21C8.171 21 6.757 21 5.879 20.121C5 19.243 5 17.829 5 15.6Z","k":"shell","key":"body","part":"#1","tint":true},{"d":"M9.5 15A2.5 2.5 0 1 1 14.5 15A2.5 2.5 0 1 1 9.5 15Z","k":"shell","key":"dial","part":"#2","on":"body","lit":true},{"d":"M12 15L12 12.5","k":"line","key":"tick","part":"#3","on":"body","lit":true}],"f":[{"d":"M8 9V7A4 4 0 0 1 16 7V9","k":"line","key":"shackle","part":"#0"},{"d":"M5 14.4C5 12.171 5 10.757 5.879 9.879C6.757 9 8.171 9 10.4 9L13.6 9C15.829 9 17.243 9 18.121 9.879C19 10.757 19 12.171 19 14.4L19 15.6C19 17.829 19 19.243 18.121 20.121C17.243 21 15.829 21 13.6 21L10.4 21C8.171 21 6.757 21 5.879 20.121C5 19.243 5 17.829 5 15.6Z","k":"shell","key":"body","part":"#1"},{"d":"M9.5 15A2.5 2.5 0 1 1 14.5 15A2.5 2.5 0 1 1 9.5 15Z","k":"shell","key":"dial","part":"#2","on":"body"},{"d":"M12 15L12 12.5","k":"line","key":"tick","part":"#3","on":"body"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M7.75 8.75V7A4.25 4.25 0 0 1 16.25 7V8.75","k":"line","key":"shackle","part":"#0"},{"d":"M4.75 14.6C4.75 12.185 4.75 10.654 5.702 9.702C6.654 8.75 8.185 8.75 10.6 8.75L13.4 8.75C15.815 8.75 17.346 8.75 18.298 9.702C19.25 10.654 19.25 12.185 19.25 14.6L19.25 15.4C19.25 17.815 19.25 19.346 18.298 20.298C17.346 21.25 15.815 21.25 13.4 21.25L10.6 21.25C8.185 21.25 6.654 21.25 5.702 20.298C4.75 19.346 4.75 17.815 4.75 15.4Z","k":"shell","key":"body","part":"#1","tint":true},{"d":"M9.25 15A2.75 2.75 0 1 1 14.75 15A2.75 2.75 0 1 1 9.25 15Z","k":"shell","key":"dial","part":"#2","on":"body","lit":true},{"d":"M12 15L12 12.25","k":"line","key":"tick","part":"#3","on":"body","lit":true}],"f":[{"d":"M7.75 8.75V7A4.25 4.25 0 0 1 16.25 7V8.75","k":"line","key":"shackle","part":"#0"},{"d":"M4.75 14.6C4.75 12.185 4.75 10.654 5.702 9.702C6.654 8.75 8.185 8.75 10.6 8.75L13.4 8.75C15.815 8.75 17.346 8.75 18.298 9.702C19.25 10.654 19.25 12.185 19.25 14.6L19.25 15.4C19.25 17.815 19.25 19.346 18.298 20.298C17.346 21.25 15.815 21.25 13.4 21.25L10.6 21.25C8.185 21.25 6.654 21.25 5.702 20.298C4.75 19.346 4.75 17.815 4.75 15.4Z","k":"shell","key":"body","part":"#1"},{"d":"M9.25 15A2.75 2.75 0 1 1 14.75 15A2.75 2.75 0 1 1 9.25 15Z","k":"shell","key":"dial","part":"#2","on":"body"},{"d":"M12 15L12 12.25","k":"line","key":"tick","part":"#3","on":"body"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M8.25 9.25V7A3.75 3.75 0 0 1 15.75 7V9.25","k":"line","key":"shackle","part":"#0"},{"d":"M5.25 14.2C5.25 12.157 5.25 10.861 6.055 10.055C6.861 9.25 8.157 9.25 10.2 9.25L13.8 9.25C15.843 9.25 17.139 9.25 17.945 10.055C18.75 10.861 18.75 12.157 18.75 14.2L18.75 15.8C18.75 17.843 18.75 19.139 17.945 19.945C17.139 20.75 15.843 20.75 13.8 20.75L10.2 20.75C8.157 20.75 6.861 20.75 6.055 19.945C5.25 19.139 5.25 17.843 5.25 15.8Z","k":"shell","key":"body","part":"#1","tint":true},{"d":"M10 15A2 2 0 1 1 14 15A2 2 0 1 1 10 15Z","k":"shell","key":"dial","part":"#2","on":"body","lit":true},{"d":"M12 15L12 13","k":"line","key":"tick","part":"#3","on":"body","lit":true}],"f":[{"d":"M8.25 9.25V7A3.75 3.75 0 0 1 15.75 7V9.25","k":"line","key":"shackle","part":"#0"},{"d":"M5.25 14.2C5.25 12.157 5.25 10.861 6.055 10.055C6.861 9.25 8.157 9.25 10.2 9.25L13.8 9.25C15.843 9.25 17.139 9.25 17.945 10.055C18.75 10.861 18.75 12.157 18.75 14.2L18.75 15.8C18.75 17.843 18.75 19.139 17.945 19.945C17.139 20.75 15.843 20.75 13.8 20.75L10.2 20.75C8.157 20.75 6.861 20.75 6.055 19.945C5.25 19.139 5.25 17.843 5.25 15.8Z","k":"shell","key":"body","part":"#1"},{"d":"M10 15A2 2 0 1 1 14 15A2 2 0 1 1 10 15Z","k":"shell","key":"dial","part":"#2","on":"body"},{"d":"M12 15L12 13","k":"line","key":"tick","part":"#3","on":"body"}],"x":[],"a":[]}}}
-+{"name":"combination-lock","zh":"密码锁","key":"portrait","category":"security","tags":["combination padlock","code lock","padlock","code","pin","locker","密码挂锁","挂锁"],"fx":[{"t":"keys","on":["c0"],"a":[0.2,1,1,1,1],"ms":1000},{"t":"keys","on":["c1"],"a":[1,0.2,1,1,1],"ms":1000},{"t":"keys","on":["c2"],"a":[1,1,0.2,1,1],"ms":1000},{"t":"keys","on":["shackle"],"o":[16,9],"r":[0,0,0,14,14],"ms":1000}],"w":{"2":{"o":[{"d":"M8 9V7A4 4 0 0 1 16 7V9","k":"line","key":"shackle","part":"#0"},{"d":"M5 14.4C5 12.171 5 10.757 5.879 9.879C6.757 9 8.171 9 10.4 9L13.6 9C15.829 9 17.243 9 18.121 9.879C19 10.757 19 12.171 19 14.4L19 15.6C19 17.829 19 19.243 18.121 20.121C17.243 21 15.829 21 13.6 21L10.4 21C8.171 21 6.757 21 5.879 20.121C5 19.243 5 17.829 5 15.6Z","k":"shell","key":"body","part":"#1","tint":true},{"d":"M7.5 15A1 1 0 1 1 9.5 15A1 1 0 1 1 7.
-```
-
-**File**: `icons/combination-lock.js` (modified, +21/-19)
-```diff
-@@ -1,30 +1,32 @@
--import { defineIcon, f, OL, DEEP, DEEPS, circ, at, clamp01 } from '../packages/core/src/kit.js';
-+import { defineIcon, KR, CR, f, OL, DEEP, rr, at, wave } from '../packages/core/src/kit.js';
-+import { stage } from './_security-time-health.js';
  
--const C = [15.5, 16];
--const SHACKLE = 'M11.1 12V6.8A4.4 4.4 0 0 1 19.9 6.8V12';
-+const SHACKLE = 'M10.5 12V7.6A5 5 0 0 1 20.5 7.6V12';
-+const BODY = rr(5.6, 11, 19.8, 12.6, KR);
-+const DOTS = [11.9, 15.5, 19.1];
+-type TileProps = { meta: IconMeta; size: number; raster?: number; color: string; variant: "color" | "soft"; selecting: boolean; searching?: boolean; opened?: boolean; hit?: string | null; onOpen: (m: IconMeta, color: string) => void };
++type TileProps = { meta: IconMeta; size: number; raster?: number; color: string; variant: "color" | "soft"; selecting: boolean; opened?: boolean; onOpen: (m: IconMeta, color: string) => void };
  
- export default defineIcon({
-   name: 'combination-lock',
-   zh: '密码锁',
-   category: 'security',
--  tags: ['combination padlock', 'dial lock', 'padlock', 'code', 'pin', 'locker', '转盘锁', '挂锁'],
-+  tags: ['combination padlock', 'code lock', 'padlock', 'code', 'pin', 'locker', '密码挂锁', '挂锁'],
-   variants: ['check', 'x'],
--  // A round padlock with a combination dial; on hover the shackle lifts free and swings open,
--  // as lock's. The dial stays still.
--  svg: (u) => {
--    const body = circ(...C, 7.8), dial = circ(...C, 4.8);
--    return `<g data-n="sk" filter="${u.sh}">
--        <path d="${SHACKLE}" fill="none" stroke-width="3.2" stroke-linecap="round" data-t="stroke:#81B0FF"/>
--        <path d="${SHACKLE}" fill="none" stroke-width="1" stroke-linecap="round" stroke="#fff" stroke-opacity=".45"/></g>
--      <g filter="${u.sh}"><g filter="${u.hi}"><path d="${body}" fill="${u.loS}"/></g></g><path d="${body}" ${OL}/>
--      <g filter="${u.hi}"><path d="${dial}" fill="${u.upS}"/></g><path d="${dial}" ${OL}/>
--      <clipPath id="${u.id('d')}"><path d="${dial}"/></clipPath>
--      <g><path d="M${C[0]} ${C[1]}V${C[1] - 6}" clip-path="url(#${u.id('d')})" fill="none" stroke-width="1.6" ${DEEPS}/>
--        <path d="${circ(...C, 1.6)}" ${DEEP}/></g>`;
--  },
-+  // lock's padlock with a code window of three masked digits in place of the keyhole; on hover
-+  // the digits are keyed in one after another, then the shackle lifts free and swings open.
-+  svg: (u) => `
-+    <g data-n="sk" filter="${u.sh}">
-+      <path d="${SHACKLE}" fill="none" stroke-width="3.2" stroke-linecap="round" data-t="stroke:#81B0FF"/>
-+      <path d="${SHACKLE}" fill="none" stroke-width="1" stroke-linecap="round" stroke="#fff" stroke-opacity=".45"/>
-+    </g>
-+    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${BODY}" fill="${u.upS}"/></g></g>
-+    <path d="${BODY}" ${OL}/>
-+    <path d="${rr(8.9, 14.9, 13.2, 4.8, CR)}" fill="#fff"/>
-+    <g ${DEEP}>${DOTS.map((x, i) => `<circle data-n="d${i}" cx="${x}" cy="17.3" r="1.3"/>`).join('')}</g>`,
-   target: (h) => ({ o: h ? 1 : 0 }),
-   draw(p, E) {
--    const k = clamp01(p.o);
--    at(E.sk, { transform: `translate(0 ${f(-2.4 * k)}) rotate(${f(20 * k)} 19.9 12)` });
-+    // Each digit swells and settles in turn; once the last is in, the shackle swings open.
-+    DOTS.forEach((_, i) => at(E[`d${i}`], { r: f(1.3 + 0.5 * wave(p.o, (t) => Math.sin(Math.PI * stage(t, i * 0.16, i * 0.16 + 0.24)))) }));
-+    const k = wave(p.o, (t) => stage(t, 0.5, 0.85));
-+    at(E.sk, { transform: `translate(0 ${f(-2.4 * k)}) rotate(${f(20 * k)} 20.5 12)` });
-   }
+-export const IconTile = memo(function IconTile({ meta, size, raster, color, variant, selecting, searching, opened, hit, onOpen }: TileProps) {
++export const IconTile = memo(function IconTile({ meta, size, raster, color, variant, selecting, opened, onOpen }: TileProps) {
+   const line = meta.style === "line";
+   const icon = useIcon(line ? null : meta);
+   const saved = useSaved(meta.name);
+@@ -47,13 +47,12 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
+   const toggle = () => toggleSaved({ name: meta.name, color, variant });
+   const name = local ?? meta.name;
+   const activeState = Boolean((selecting && saved) || opened);
+-  const restLabel = searching ? (hit ?? name) : null;
+-  const swapOnInteract = Boolean(restLabel && restLabel !== name);
+   const badgeClass = cn(
+     // 8px (0.5rem) inset + rounded-pill (10px radius) stays concentric inside the 18px-equivalent tile curve.
+     "pointer-events-none absolute bottom-2 end-2 max-w-[calc(100%-1rem)] truncate rounded-pill bg-background/85 px-2 py-0.5 text-caption font-medium text-muted-foreground ring-1 ring-foreground/[0.06] group-hover:bg-background group-hover:text-foreground/85 group-focus-visible:bg-background group-focus-visible:text-foreground/85 group-active:bg-background group-active:text-foreground/85",
+     activeState && "bg-background text-foreground/85",
+-    swapOnInteract ? "transition-[color,background-color] duration-150" : "transition-[opacity,color,background-color] duration-150",
++    "transition-[opacity,color,background-color] duration-150",
++    activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100",
+   );
+   return (
+     <div className="group/tile relative">
+@@ -75,21 +74,8 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
+           <span className="block rounded-control bg-muted-foreground/10" style={{ width: size * 0.8, height: size * 0.8 }} />
+         )}
+         {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>}
+-        {/* Search results always show a corner badge; hover, focus, press, select, and open states all share the same corner badge. */}
+-        {swapOnInteract ? (
+-          <>
+-            <span className={cn(badgeClass, activeState ? "opacity-0" : "opacity-100 group-hover:opacity-0 group-focus-visible:opacity-0 group-active:opacity-0")}>
+-              {restLabel}
+-            </span>
+-            <span className={cn(badgeClass, activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100")}>
+-              {name}
+-            </span>
+-          </>
+-        ) : (
+-          <span className={cn(badgeClass, searching || activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100")}>
+-            {name}
+-          </span>
+-        )}
++        {/* The name badge appears on hover, focus, press, select, and open. */}
++        <span className={badgeClass}>{name}</span>
+       </button>
+       {meta.style ? null : selecting ? (
+         <span aria-hidden className="pointer-events-none absolute top-2 end-2">
+```
+
+**File**: `site/src/lib/icons.ts` (modified, +0/-15)
+```diff
+@@ -307,21 +307,6 @@ export function search(list: Searchable[], query: string): Searchable[] {
+   return scored.sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(([ic]) => ic);
+ }
+ 
+-const localNameScore = (ic: Searchable, term: string) =>
+-  ic.fields[1]?.phrases.reduce((best, p) => Math.max(best, closeness(p, term, 2)), 0) ?? 0;
+-
+-/** The keyword that brought an icon into the results, or null when its English or local name explains it. */
+-export function matchedKeyword(ic: Searchable, query: string) {
+-  for (const term of termsOf(query)) {
+-    if (forms(term).some((t) => nameScore(ic, t) > 0 || localNameScore(ic, t) > 0)) continue;
+-    for (const t of forms(term)) {
+-      const { text } = bestPhrase(ic, t);
+-      if (text) return text;
+-    }
+-  }
+-  return null;
+-}
+-
+ export const pascal = (s: string) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
+ 
+ /** Words the Go packages write in capitals. Kept in step with packages/go/generate.mjs. */
+```
+
+**File**: `tests/search.test.js` (modified, +1/-9)
+```diff
+@@ -1,5 +1,5 @@
+ import { describe, expect, it } from 'vitest';
+-import { matchedKeyword, prepare, searchObjects } from '../site/src/lib/icons.ts';
++import { prepare, searchObjects } from '../site/src/lib/icons.ts';
+ 
+ const icons = [
+   { name: 'cart', category: 'commerce', tags: ['shop'] },
+@@ -43,12 +43,4 @@ describe('icon search', () => {
+     expect(names('directory lock')).toEqual(['folder']);
+     expect(names('storage cart')).toEqual([]);
+   });
+-  it('reports the keyword behind a match, not the name', () => {
+-    const folder = list.find((i) => i.name === 'folder');
+-    const cart = list.find((i) => i.name === 'cart');
+-    expect(matchedKeyword(folder, 'storage')).toBe('storage');
+-    expect(matchedKeyword(folder, 'folder')).toBeNull();
+-    expect(matchedKeyword(folder, '文件')).toBeNull();
+-    expect(matchedKeyword(cart, '收纳')).toBe('收纳盒');
+-  });
  });
 ```
 
-**File**: `icons/key-round.js` (modified, +4/-3)
+---
+
+### Incident Patch 2: `66b1ac11` (2026-12-20)
+**Commit Message**: fix(line): size open icons by their implied shape and add x-small (#282)
+
+Text-size and maximize reached the live area in 4.0.0 and read larger
+than square icons beside them; they sit in the square again, and x is 18
+across. Add x-small, a 14-wide x for tags and fields.
+
+The big T in text-size takes the hooks and foot of type, and the digit 2
+runs from its bowl into the diagonal along the tangent. Release the skill
+as Kubai Icons 3.5.0 (kubai-line 4.1.0).
+
+**File**: `.changeset/line-size-rule.md` (added, +10/-0)
 ```diff
-@@ -1,8 +1,9 @@
--import { defineIcon, f, OL, rp, rr, circ, at, clamp01 } from '../packages/core/src/kit.js';
-+import { defineIcon, f, OL, rp, circ, at, clamp01 } from '../packages/core/src/kit.js';
- import { stage } from './_security-time-health.js';
+@@ -0,0 +1,10 @@
++---
++"kubai-icons": minor
++"kubai-icons-react": minor
++"kubai-icons-vue": minor
++"kubai-icons-svelte": minor
++"kubai-icons-solid": minor
++"kubai-icons-static": minor
++---
++
++Size open line icons by the shape they imply: `text-size` and `maximize` sit in the square again instead of reaching the live area, and `x` is 18 across. Add `x-small`, a 14-wide x for tags and fields, in the line style. The big T in `text-size` now has hooks and a foot like `type`, and the 2 in `superscript`, `subscript` and `heading-2` turns into its diagonal without a corner.
+```
+
+**File**: `README.md` (modified, +4/-4)
+```diff
+@@ -56,7 +56,7 @@ Clone the repository into your skills folder. In Codex, use `~/.agents/skills` i
+ git clone https://github.com/kubai087/kubai-icons.git ~/.claude/skills/kubai-icons
+ ```
  
--// Drawn level about the origin, then turned so the head sits top right.
--const SHAFT = rr(-12.4, -1.8, 15, 3.6, 0.6);
-+// Drawn level about the origin, then turned so the head sits top right. The shaft ends on the
-+// outer edge of the head's outline, so its own outline never crosses the head.
-+const SHAFT = rp([[-0.765, 1.8], [-12.4, 1.8], [-12.4, -1.8], [-0.765, -1.8]], [0, 0.6, 0.6, 0]).replace(/Z$/, 'A7 7 0 0 0 -0.765 1.8Z');
- const BIT = rp([[-12.4, -4.8], [-9.4, -4.8], [-9.4, -1], [-12.4, -1]], [0.5, 0.5, 0, 0]) + rp([[-7.8, -4], [-5.4, -4], [-5.4, -1], [-7.8, -1]], [0.5, 0.5, 0, 0]);
- const HEAD = circ(6, 0, 6) + circ(8.4, 0, 1.6);
- const PLACE = 'translate(15.5 12.5) rotate(-45)';
+-Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.4.0) and unzip it there:
++Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.5.0) and unzip it there:
+ 
+ ```bash
+ unzip kubai-icons-v*.zip -d ~/.claude/skills/
+@@ -235,7 +235,7 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
+ 
+ Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 822 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
+ 
+-It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.4.0) and unzip it into your skills folder:
++It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.5.0) and unzip it into your skills folder:
+ 
+ ```bash
+ unzip kubai-duotone-v*.zip -d ~/.claude/skills/
+@@ -258,9 +258,9 @@ The self-check measures what the rules can measure: whether each icon fills its
+ 
+ <br />
+ 
+-Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, 1,457 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
++Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, 1,458 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
+ 
+-It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.4.0) and unzip it into your skills folder:
++It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.5.0) and unzip it into your skills folder:
+ 
+ ```bash
+ unzip kubai-line-v*.zip -d ~/.claude/skills/
 ```
 
-**File**: `icons/key.js` (modified, +3/-1)
+**File**: `SKILL.md` (modified, +1/-1)
 ```diff
-@@ -8,7 +8,9 @@ export default defineIcon({
-   variants: ['plus', 'check', 'x', 'lock', 'sync', 'search'],
-   // A key that turns over on hover, its teeth flipping to the other side.
-   svg: (u) => {
--    const shaft = rp([[13.6, 10.9], [28.2, 10.9], [28.2, 17.6], [25.4, 17.6], [25.4, 14.1], [23.6, 14.1], [23.6, 18.6], [20.8, 18.6], [20.8, 14.1], [13.6, 14.1]], [0.4, 0.9, 0.7, 0.7, 0.3, 0.3, 0.7, 0.7, 0.3, 0.4]);
-+    // The shaft ends on the outer edge of the head's outline, so its own outline never crosses the head.
-+    const shaft = rp([[17.238, 10.9], [28.2, 10.9], [28.2, 17.6], [25.4, 17.6], [25.4, 14.1], [23.6, 14.1], [23.6, 18.6], [20.8, 18.6], [20.8, 14.1], [17.238, 14.1]], [0, 0.9, 0.7, 0.7, 0.3, 0.3, 0.7, 0.7, 0.3, 0])
-+      .replace(/Z$/, 'A8 8 0 0 0 17.238 10.9Z');
-     const head = circ(9.4, 12.5, 7) + circ(9.4, 12.5, 2.6);
-     return `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="k"><path d="${shaft}" fill="${u.loS}"/><path d="${head}" fill-rule="evenodd" fill="${u.upS}"/></g></g></g>
-       <g data-n="ko"><path d="${shaft}" ${OL}/><path d="${head}" fill-rule="evenodd" ${OL}/></g>`;
+@@ -3,7 +3,7 @@ name: kubai-icons
+ description: 生成一套风格统一的功能图标，有三种风格可选。分层动态（默认）：沿用 Lumno 书签文件夹图标的构造，后片、内容、前片分层，外描边，所有颜色从一个主色推导，悬停时形变，也可以导出静态 SVG。双色面性：16 网格的实心双色图标，浅色主体加主色点缀，悬停时有表现含义的动效，也可以导出静态 SVG，适合界面里的小尺寸图标。线性：24 网格的圆角线条，线宽随文字字重调整（0.5–3），一份绘制得到线性、线性双色、面性、面性填充四种变体，悬停时有表现含义的动效，也可以导出静态 SVG。用户要做图标、功能图标、动态图标、静态 SVG 图标、面性或双色图标、duotone 图标、线性或描边图标、outline 图标、icon set、带 hover 动效的图标，或要往这套图标里加新图标时使用。
+ license: Kubai Icons License (source-available). Complete terms in LICENSE.
+ metadata:
+-  version: "3.4.0"
++  version: "3.5.0"
+   display_name: "Kubai 动态图标"
+   display_name_en: "Kubai Icons"
+   description_zh: "按同一种风格稳定地画出功能图标。三种风格可选：文件夹式的前后分层、外描边、悬停时做物体本身会做的动作的动态图标；16 网格、浅色主体加主色点缀的双色面性图标；或者 24 网格、线宽可调、带四种变体的线性图标。"
 ```
 
-**File**: `icons/keywords.json` (modified, +1/-1)
+**File**: `icons-line/heading-2.json` (modified, +1/-1)
 ```diff
-@@ -993,5 +993,5 @@
-   "key-card": {"shape": ["rectangle","tall","waves"], "object": ["access card","keycard","hotel key card","nfc card"], "meaning": ["access","entry","contactless","building access"], "action": ["tap to enter","unlock door","check in"], "zh": ["门禁卡","房卡","感应卡","刷卡","NFC"]},
-   "shield-user": {"shape": ["shield","person","symmetrical"], "object": ["user shield","protected account","guarded profile"], "meaning": ["account security","identity protection","privacy","trust"], "action": ["secure account","protect identity","review security"], "zh": ["账户安全","账号保护","身份保护","盾牌","用户"]},
-   "security-key": {"shape": ["rectangle","wide","circle"], "object": ["hardware key","usb security key","fido key","token"], "meaning": ["two-factor","authentication","hardware security"], "action": ["touch to verify","sign in","add security key"], "zh": ["安全密钥","硬件密钥","双重验证","两步验证","U盾"]},
--  "combination-lock": {"shape": ["circle","arc","dial"], "object": ["combination padlock","dial lock","padlock"], "meaning": ["code","pin","locked","security"], "action": ["enter code","unlock","lock up"], "zh": ["密码锁","转盘锁","挂锁","密码","数字锁"]}
-+  "combination-lock": {"shape": ["rectangle","arc","dots"], "object": ["combination padlock","code lock","padlock"], "meaning": ["code","pin","locked","security"], "action": ["enter code","unlock","lock up"], "zh": ["密码锁","密码挂锁","挂锁","密码","数字锁"]}
- }
+@@ -1 +1 @@
+-{"name":"heading-2","zh":"二级标题","key":"square","category":"text","tags":[],"fx":{"t":"draw","on":["num"]},"w":{"2":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
++{"name":"heading-2","zh":"二级标题","key":"square","category":"text","tags":[],"fx":{"t":"draw","on":["num"]},"w":{"2":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
+```
+
+**File**: `icons-line/maximize.json` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"name":"maximize","zh":"全屏","key":"square","category":"interface","tags":["expand","fullscreen","enlarge","full screen","最大化"],"fx":[{"t":"keys","on":["tl"],"x":[-0.9,0.2],"y":[-0.9,0.2]},{"t":"keys","on":["br"],"x":[0.9,-0.2],"y":[0.9,-0.2]}],"w":{"2":{"o":[{"d":"M10 2L2 2L2 10M2 2L10 10","k":"line","key":"tl","part":"#0"},{"d":"M14 22L22 22L22 14M22 22L14 14","k":"line","key":"br","part":"#1"}],"f":[{"d":"M10 2L2 2L2 10M2 2L10 10","k":"line","key":"tl","part":"#0"},{"d":"M14 22L22 22L22 14M22 22L14 14","k":"line","key":"br","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M9.75 1.75L1.75 1.75L1.75 9.75M1.75 1.75L10 10","k":"line","key":"tl","part":"#0"},{"d":"M14.25 22.25L22.25 22.25L22.25 14.25M22.25 22.25L14 14","k":"line","key":"br","part":"#1"}],"f":[{"d":"M9.75 1.75L1.75 1.75L1.75 9.75M1.75 1.75L10 10","k":"line","key":"tl","part":"#0"},{"d":"M14.25 22.25L22.25 22.25L22.25 14.25M22.25 22.25L14 14","k":"line","key":"br","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M10.25 2.25L2.25 2.25L2.25 10.25M2.25 2.25L10 10","k":"line","key":"tl","part":"#0"},{"d":"M13.75 21.75L21.75 21.75L21.75 13.75M21.75 21.75L14 14","k":"line","key":"br","part":"#1"}],"f":[{"d":"M10.25 2.25L2.25 2.25L2.25 10.25M2.25 2.25L10 10","k":"line","key":"tl","part":"#0"},{"d":"M13.75 21.75L21.75 21.75L21.75 13.75M21.75 21.75L14 14","k":"line","key":"br","part":"#1"}],"x":[],"a":[]}}}
++{"name":"maximize","zh":"全屏","key":"square","category":"interface","tags":["expand","fullscreen","enlarge","full screen","最大化"],"fx":[{"t":"keys","on":["tl"],"x":[-0.9,0.2],"y":[-0.9,0.2]},{"t":"keys","on":["br"],"x":[0.9,-0.2],"y":[0.9,-0.2]}],"w":{"2":{"o":[{"d":"M10 3L3 3L3 10M3 3L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M14 21L21 21L21 14M21 21L13.75 13.75","k":"line","key":"br","part":"#1"}],"f":[{"d":"M10 3L3 3L3 10M3 3L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M14 21L21 21L21 14M21 21L13.75 13.75","k":"line","key":"br","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M9.75 2.75L2.75 2.75L2.75 9.75M2.75 2.75L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M14.25 21.25L21.25 21.25L21.25 14.25M21.25 21.25L13.75 13.75","k":"line","key":"br","part":"#1"}],"f":[{"d":"M9.75 2.75L2.75 2.75L2.75 9.75M2.75 2.75L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M14.25 21.25L21.25 21.25L21.25 14.25M21.25 21.25L13.75 13.75","k":"line","key":"br","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M10.25 3.25L3.25 3.25L3.25 10.25M3.25 3.25L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M13.75 20.75L20.75 20.75L20.75 13.75M20.75 20.75L13.75 13.75","k":"line","key":"br","part":"#1"}],"f":[{"d":"M10.25 3.25L3.25 3.25L3.25 10.25M3.25 3.25L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M13.75 20.75L20.75 20.75L20.75 13.75M20.75 20.75L13.75 13.75","k":"line","key":"br","part":"#1"}],"x":[],"a":[]}}}
+```
+
+**File**: `icons-line/subscript.json` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"name":"subscript","zh":"下标","key":"square","category":"text","tags":["subscript","sub","index","formula","format","text","下角标"],"fx":{"t":"from","on":["num"],"y":-5,"a":0},"w":{"2":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
++{"name":"subscript","zh":"下标","key":"square","category":"text","tags":["subscript","sub","index","formula","format","text","下角标"],"fx":{"t":"from","on":["num"],"y":-5,"a":0},"w":{"2":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
+```
+
+**File**: `icons-line/superscript.json` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"name":"superscript","zh":"上标","key":"square","category":"text","tags":["superscript","sup","exponent","power","format","text","上角标"],"fx":{"t":"from","on":["num"],"y":5,"a":0},"w":{"2":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
++{"name":"superscript","zh":"上标","key":"square","category":"text","tags":["superscript","sup","exponent","power","format","text","上角标"],"fx":{"t":"from","on":["num"],"y":5,"a":0},"w":{"2":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
+```
+
+**File**: `icons-line/text-size.json` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"name":"text-size","zh":"字号","key":"square","category":"text","tags":["font size","text size","type size","scale","format","text","字体大小"],"fx":{"t":"keys","on":["small"],"o":[1,23],"s":[1.3],"ms":300},"w":{"2":{"o":[{"d":"M2 10L8 10M5 10L5 22","k":"line","key":"small","part":"#0","lit":true},{"d":"M10 2L22 2M16 2L16 22","k":"line","key":"big","part":"#1"}],"f":[{"d":"M2 10L8 10M5 10L5 22","k":"line","key":"small","part":"#0"},{"d":"M10 2L22 2M16 2L16 22","k":"line","key":"big","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M1.75 10L8.25 10M5 10L5 22.25","k":"line","key":"small","part":"#0","lit":true},{"d":"M9.75 1.75L22.25 1.75M16 1.75L16 22.25","k":"line","key":"big","part":"#1"}],"f":[{"d":"M1.75 10L8.25 10M5 10L5 22.25","k":"line","key":"small","part":"#0"},{"d":"M9.75 1.75L22.25 1.75M16 1.75L16 22.25","k":"line","key":"big","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M2.25 10L7.75 10M5 10L5 21.75","k":"line","key":"small","part":"#0","lit":true},{"d":"M10.25 2.25L21.75 2.25M16 2.25L16 21.75","k":"line","key":"big","part":"#1"}],"f":[{"d":"M2.25 10L7.75 10M5 10L5 21.75","k":"line","key":"small","part":"#0"},{"d":"M10.25 2.25L21.75 2.25M16 2.25L16 21.75","k":"line","key":"big","part":"#1"}],"x":[],"a":[]}}}
++{"name":"text-size","zh":"字号","key":"square","category":"text","tags":["font size","text size","type size","scale","format","text","字体大小"],"fx":{"t":"keys","on":["small"],"o":[2,22],"s":[1.3],"ms":300},"w":{"2":{"o":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0","lit":true},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"f":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0"},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0","lit":true},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"f":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0"},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0","lit":true},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"f":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0"},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"x":[],"a":[]}}}
 ```
 
 ---
 
-### Incident Patch 3: `c75a9bc7` (2026-12-16)
-**Commit Message**: fix(site): translate the MyGo credit and link it to packages/mygo
+### Incident Patch 3: `5c6e19a0` (2026-12-19)
+**Commit Message**: fix(site): unify mobile action button sizes, move showcase submit below wall, widen home spacing (#268)
 
-The contributors credit added two lines to the contributing page without
-their translations, which failed the i18n test. Add them in every
-language, and point the links at the package in this repository.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `site/src/app/(content)/docs/contributing/page.tsx` (modified, +2/-2)
+**File**: `site/src/components/agent-submit.tsx` (modified, +6/-4)
 ```diff
-@@ -35,10 +35,10 @@ npm test`} />
-       <div className="my-5 space-y-5">
-           <p><code>tools/check.mjs</code> generates contact sheets, which are preview images that show your icon next to the existing icons listed with <code>--with</code>. Attach them to your pull request. CI renders the changed icons again and runs the tests, and a maintainer reviews how well the icon fits the set.</p>
-           <h2>Contributors</h2>
--          <p>Special thanks to <a href="https://github.com/houko">@houko</a> (小莫) for <a href="https://github.com/yldm-tech/mygo-kubai-icons">Kubai Icons for MyGo</a>, the first port of the icons to Go. Its generator renders every icon with this library&apos;s own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.</p>
-+          <p>Special thanks to <a href="https://github.com/houko">@houko</a> (小莫) for <a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">Kubai Icons for MyGo</a>, the first port of the icons to Go. Its generator renders every icon with this library&apos;s own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.</p>
-           <p>Thanks to everyone who has contributed code:</p>
-           <ul>
--            <li><a href="https://github.com/houko">@houko</a>: Kubai Icons for MyGo, the Go port for MyGo native UI (<a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a>)</li>
-+            <li><a href="https://github.com/houko">@houko</a>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">packages/mygo</a>)</li>
-             <li><a href="https://github.com/smile-alive">@smile-alive</a>: the Svelte package (<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>)</li>
-             <li><a href="https://github.com/douxc">@douxc</a>: the rotation center of two line icons (<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>)</li>
-             <li><a href="https://github.com/GptsApp">@GptsApp</a>: finding Chrome on Windows in the skill scripts (<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>)</li>
+@@ -7,20 +7,22 @@ import { track } from "@/lib/analytics";
+ import { submitPrompt } from "@/lib/site";
+ import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
+ 
++const MOBILE_XL_BUTTON = "w-full max-sm:h-11 max-sm:gap-2 max-sm:px-5 max-sm:[&_svg:not([class*='size-'])]:size-[18px] sm:w-auto";
++
+ /** For people working with a coding agent: install the skill, or have the agent post the icon. */
+ export function AgentSubmit() {
+   const locale = useLocale();
+   const tr = useTr();
+   const loc = useLocalize();
+   return (
+-    <aside className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-card border px-5 py-4">
++    <aside className="flex flex-col gap-x-5 gap-y-3 rounded-card border px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+       <p className="text-body">
+         {tr("Hand it to an AI agent", "交给 AI / Agent")}
+         <Link href={`${loc("/docs/contributing/")}#submit-an-icon`} target="_blank" rel="noreferrer" className="tap relative ms-3 text-control text-muted-foreground underline underline-offset-4 hover:text-foreground">{tr("Guide", "说明")}</Link>
+       </p>
+-      <div className="flex flex-wrap gap-2">
+-        <Link href={loc("/skill/")} className={buttonVariants({ variant: "outline" })}>{tr("Install the skill", "安装 Skill")}</Link>
+-        <Button variant="outline" onClick={() => { copyText(submitPrompt(locale)); track("icon_submit", { via: "agent_prompt" }); }}>
++      <div className="flex flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
++        <Link href={loc("/skill/")} className={buttonVariants({ variant: "outline", className: MOBILE_XL_BUTTON })}>{tr("Install the skill", "安装 Skill")}</Link>
++        <Button variant="outline" className={MOBILE_XL_BUTTON} onClick={() => { copyText(submitPrompt(locale)); track("icon_submit", { via: "agent_prompt" }); }}>
+           <CopyIcon data-icon="inline-start" />
+           {tr("Copy submit prompt", "复制提交提示词")}
+         </Button>
 ```
 
-**File**: `site/src/app/zh/(content)/docs/contributing/page.tsx` (modified, +2/-2)
+**File**: `site/src/components/home-page.tsx` (modified, +2/-2)
 ```diff
-@@ -34,10 +34,10 @@ npm test`} />
-       <div className="my-5 space-y-5">
-           <p><code>tools/check.mjs</code> 会生成对比图，也就是把你的图标和 <code>--with</code> 列出的现有图标并排展示的预览图。请将对比图附在 PR 中。CI 会重新渲染改动过的图标并运行测试，维护者则审核图标与整套图标是否协调。</p>
-           <h2>贡献者</h2>
--          <p>特别感谢 <a href="https://github.com/houko">@houko</a>（小莫）开发的 <a href="https://github.com/yldm-tech/mygo-kubai-icons">Kubai Icons for MyGo</a>，这是图标的第一个 Go 移植。它的生成器用本库自己的代码，沿动效逐个关键帧渲染每个图标，让 Go 应用能原生绘制图标和悬停动效。</p>
-+          <p>特别感谢 <a href="https://github.com/houko">@houko</a>（小莫）开发的 <a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">Kubai Icons for MyGo</a>，这是图标的第一个 Go 移植。它的生成器用本库自己的代码，沿动效逐个关键帧渲染每个图标，让 Go 应用能原生绘制图标和悬停动效。</p>
-           <p>感谢所有贡献过代码的人：</p>
-           <ul>
--            <li><a href="https://github.com/houko">@houko</a>：Kubai Icons for MyGo，面向 MyGo 原生界面的 Go 移植（<a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a>）</li>
-+            <li><a href="https://github.com/houko">@houko</a>：Kubai Icons for MyGo，面向 MyGo 原生界面的 Go 移植，NSGo 包也由它的生成器生成（<a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">packages/mygo</a>）</li>
-             <li><a href="https://github.com/smile-alive">@smile-alive</a>：Svelte 软件包（<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>）</li>
-             <li><a href="https://github.com/douxc">@douxc</a>：两个线性图标的旋转中心（<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>）</li>
-             <li><a href="https://github.com/GptsApp">@GptsApp</a>：Skill 脚本在 Windows 上查找 Chrome（<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>）</li>
+@@ -79,9 +79,9 @@ export function HomePage({ locale }: { locale: Locale }) {
+           <HeroWall />
+         </section>
+ 
+-        <FeaturedShowcase className="pb-6 lg:pb-8" />
++        <FeaturedShowcase className="pb-8" />
+       </div>
+-      <StyleBand className="reveal mt-6 lg:mt-8" />
++      <StyleBand className="reveal mt-10 lg:mt-16" />
+       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
+       <SkillPrompt className="reveal mt-6 rounded-panel px-panel py-5" />
+     </Container>
 ```
 
-**File**: `site/src/i18n/ar/docs.json` (modified, +3/-1)
+**File**: `site/src/components/showcase-page.tsx` (modified, +13/-5)
 ```diff
-@@ -1013,5 +1013,7 @@
-  "With <0>trigger=\"auto\"</0>, you don't need to mark anything. The icon plays when the closest button, link, tab, menu item or switch around it is hovered or receives keyboard focus. Elements with <1>data-kubai-trigger</1> count too. Wrappers between the icon and the control, such as a <2><span></2> that sizes the icon, don't matter.": "مع <0>trigger=\"auto\"</0>، لا تحتاج إلى تمييز أي عنصر. تتحرك الأيقونة عند تمرير المؤشر فوق أقرب زر أو رابط أو علامة تبويب أو عنصر قائمة أو مفتاح تبديل يحيط بها، أو عند حصوله على تركيز لوحة المفاتيح. وتُحتسب أيضًا العناصر التي تحمل <1>data-kubai-trigger</1>. ولا تؤثر العناصر المغلِّفة الواقعة بين الأيقونة وعنصر التحكم، مثل عنصر <2><span></2> يحدد حجم الأيقونة.",
-  "With <0>trigger=\"parent\"</0> or <1>\"auto\"</1>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.": "مع <0>trigger=\"parent\"</0> أو <1>\"auto\"</1>، يشغّل تركيز لوحة المفاتيح الحركة كما يفعل التمرير. أما التركيز المتبقي بعد نقرة الفأرة فلا يشغّلها.",
-  "You can also set <0>trigger=\"auto\"</0> on the icon and leave out <1>data-kubai-trigger</1>. The icon then plays from the closest button, link or menu item around it, including the elements that <2>asChild</2> and <3>render</3> produce and the <4>SidebarMenuButton</4> and <5>DropdownMenuItem</5> below. See <6>Play from a button</6> for the icons it leaves still.": "يمكنك أيضًا ضبط <0>trigger=\"auto\"</0> على الأيقونة والاستغناء عن <1>data-kubai-trigger</1>. عندئذٍ تتحرك الأيقونة من أقرب زر أو رابط أو عنصر قائمة يحيط بها، بما في ذلك العناصر التي ينتجها <2>asChild</2> و<3>render</3>، و<4>SidebarMenuButton</4> و<5>DropdownMenuItem</5> أدناه. راجع <6>التشغيل من زر</6> لمعرفة الأيقونات التي تبقى ثابتة.",
-- "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` لا يحتاج إلى تمييز، ويُبقي ثابتةً الأيقوناتِ الموجودة خارج عناصر التحكم وأيقوناتِ الحالة والأيقوناتِ داخل `data-kubai-still`. أما `parent` فيشغّل كل أيقونة من العنصر الذي تميّزه، أو من العنصر الأب المباشر إذا لم يُميَّز أي عنصر."
-+ "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` لا يحتاج إلى تمييز، ويُبقي ثابتةً الأيقوناتِ الموجودة خارج عناصر التحكم وأيقوناتِ الحالة والأيقوناتِ داخل `data-kubai-still`. أما `parent` فيشغّل كل أيقونة من العنصر الذي تميّزه، أو من العنصر الأب المباشر إذا لم يُميَّز أي عنصر.",
-+ "<0>@houko</0>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<1>packages/mygo</1>)": "<0>@houko</0>: ‏Kubai Icons for MyGo، نسخة Go للواجهة الأصلية في MyGo، ويُنشئ مولّدها حزمة NSGo أيضًا (<1>packages/mygo</1>)",
-+ "Special thanks to <0>@houko</0> (小莫) for <1>Kubai Icons for MyGo</1>, the first port of the icons to Go. Its generator renders every icon with this library's own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.": "شكر خاص لـ <0>@houko</0> (小莫) على <1>Kubai Icons for MyGo</1>، أول نقل للأيقونات إلى Go. يرسم مولّده كل أيقونة بشيفرة هذه المكتبة نفسها عند إطارات رئيسية على امتداد حركتها، لكي يرسم تطبيق Go الأيقونات وحركتها عند التمرير بشكل أصلي."
- }
-```
-
-**File**: `site/src/i18n/de/docs.json` (modified, +3/-1)
-```diff
-@@ -1013,5 +1013,7 @@
-  "With <0>trigger=\"auto\"</0>, you don't need to mark anything. The icon plays when the closest button, link, tab, menu item or switch around it is hovered or receives keyboard focus. Elements with <1>data-kubai-trigger</1> count too. Wrappers between the icon and the control, such as a <2><span></2> that sizes the icon, don't matter.": "Mit <0>trigger=\"auto\"</0> müssen Sie nichts markieren. Das Icon wird abgespielt, wenn die nächstgelegene umgebende Schaltfläche bzw. der nächstgelegene Link, Tab, Menüpunkt oder Schalter überfahren wird oder den Tastaturfokus erhält. Elemente mit <1>data-kubai-trigger</1> zählen ebenfalls. Wrapper zwischen Icon und Steuerelement, etwa ein <2><span></2>, das die Größe des Icons festlegt, spielen keine Rolle.",
-  "With <0>trigger=\"parent\"</0> or <1>\"auto\"</1>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.": "Mit <0>trigger=\"parent\"</0> oder <1>\"auto\"</1> spielt der Tastaturfokus die Bewegung ab wie das Überfahren. Ein Fokus, der nach einem Mausklick zurückbleibt, tut das nicht.",
-  "You can also set <0>trigger=\"auto\"</0> on the icon and leave out <1>data-kubai-trigger</1>. The icon then plays from the closest button, link or menu item around it, including the elements that <2>asChild</2> and <3>render</3> produce and the <4>SidebarMenuButton</4> and <5>DropdownMenuItem</5> below. See <6>Play from a button</6> for the icons it leaves still.": "Sie können auch <0>trigger=\"auto\"</0> am Icon setzen und <1>data-kubai-trigger</1> weglassen. Das Icon wird dann über die nächstgelegene umgebende Schaltfläche bzw. den nächstgelegenen Link oder Menüpunkt abgespielt, einschließlich der Elemente, die <2>asChild</2> und <3>render</3> erzeugen, sowie <4>SidebarMenuButton</4> und <5>DropdownMenuItem</5> weiter unten. Welche Icons dabei ruhig bleiben, lesen Sie unter <6>Über eine Schaltfläche abspielen</6>.",
-- "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` braucht keine Markierung und lässt Icons außerhalb von Steuerelementen, Zustands-Icons und Icons innerhalb von `data-kubai-still` ruhig. `parent` spielt jedes Icon über das markierte Element ab oder über das direkte Elternelement, wenn nichts markiert ist."
-+ "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` braucht keine Markierung und lässt Icons außerhalb von Steuerelementen, Zustands-Icons und Icons innerhalb von `data-kubai-still` ruhig. `parent` spielt jedes Icon über das markierte Element ab oder über das direkte Elternelement, wenn nichts markiert ist.",
-+ "<0>@houko</0>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<1>packages/mygo</1>)": "<0>@houko</0>: Kubai Icons for MyGo, die Go-Portierung für die native Oberfläche von MyGo, deren Generator auch das NSGo-Paket erzeugt (<1>packages/mygo</1>)",
-+ "Special thanks to <0>@houko</0> (小莫) for <1>Kubai Icons for MyGo</1>, the first port of the icons to Go. Its generator renders every icon with this library's own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.": "Besonderer Dank an <0>@houko</0> (小莫) für <1>Kubai Icons for MyGo</1>, die erste Portierung der Icons nach Go. Der Generator rendert jedes Icon mit dem Code dieser Bibliothek an Keyframes entlang seiner Animation, sodass eine Go-App die Icons und ihre Hover-Animation nativ zeichnet."
- }
-```
-
-**File**: `site/src/i18n/es/docs.json` (modified, +3/-1)
-```diff
-@@ -1013,5 +1013,7 @@
-  "With <0>trigger=\"auto\"</0>, you don't need to mark anything. The icon plays when the closest button, link, tab, menu item or switch around it is hovered or receives keyboard focus. Elements with <1>data-kubai-trigger</1> count too. Wrappers between the icon and the control, such as a <2><span></2> that sizes the icon, don't matter.": "Con <0>trigger=\"auto\"</0>, no necesitas marcar nada. El icono se reproduce cuando se pasa el cursor sobre el botón, enlace, pestaña, elemento de menú o interruptor más cercano que lo rodee, o cuando este recibe el foco del teclado. Los elementos con <1>data-kubai-trigger</1> también cuentan. Los contenedores entre el icono y el control, como un <2><span></2> que da tamaño al icono, no influyen.",
-  "With <0>trigger=\"parent\"</0> or <1>\"auto\"</1>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.": "Con <0>trigger=\"parent\"</0> o <1>\"auto\"</1>, el foco del teclado reproduce el movimiento igual que al pasar el cursor. El foco que queda tras un clic del ratón no lo hace.",
-  "You can also set <0>trigger=\"auto\"</0> on the icon and leave out <1>data-kubai-trigger</1>. The icon then plays from the closest button, link or menu item around it, including the elements that <2>asChild</2> and <3>render</3> produce and the <4>SidebarMenuButton</4> and <5>DropdownMenuItem</5> below. See <6>Play from a button</6> for the icons it leaves still.": "También puedes poner <0>trigger=\"auto\"</0> en el icono y omitir <1>data-kubai-trigger</1>. El icono se reproduce entonces desde el botón, enlace o elemento de menú más cercano que lo rodee, incluidos los elementos que generan <2>asChild</2> y <3>render</3>, y los <4>SidebarMenuButton</4> y <5>DropdownMenuItem</5> que aparecen más abajo. Consulta <6>Reproducir desde un botón</6> para ver qué iconos permanecen quietos.",
-- "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` no necesita marca y mantiene quietos los iconos fuera de controles, los iconos de estado y los iconos dentro de `data-kubai-still`. `parent` reproduce todos los iconos desde el elemento que marques, o desde el elemento padre directo si no hay nada marcado."
-+ "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` no necesita marca y mantiene quietos los iconos fuera de controles, los iconos de estado y los iconos dentro de `data-kubai-still`. `parent` reproduce todos los iconos desde el elemento que marques, o desde el elemento padre directo si no hay nada marcado.",
-+ "<0>@houko</0>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<1>packages/mygo</1>)": "<0>@houko</0>: Kubai Icons for MyGo, la adaptación a Go para la interfaz nativa de MyGo, cuyo generador también crea el paquete de NSGo (<1>packages/mygo</1>)",
-+ "Special thanks to <0>@houko</0> (小莫) for <1>Kubai Icons for MyGo</1>, the first port of the icons to Go. Its generator renders every icon with this library's own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.": "Un agradecimiento especial a <0>@houko</0> (小莫) por <1>Kubai Icons for MyGo</1>, la primera adaptación de los iconos a Go. Su generador renderiza cada icono con el propio código de esta biblioteca en fotogramas clave a lo largo de su animación, para que una aplicación en Go dibuje los iconos y su animación al pasar el cursor de forma nativa."
- }
-```
-
-**File**: `site/src/i18n/fr/docs.json` (modified, +3/-1)
-```diff
-@@ -1013,5 +1013,7 @@
-  "With <0>trigger=\"auto\"</0>, you don't need to mark anything. The icon plays when the closest button, link, tab, menu item or switch around it is hovered or receives keyboard focus. Elements with <1>data-kubai-trigger</1> count too. Wrappers between the icon and the control, such as a <2><span></2> that sizes the icon, don't matter.": "Avec <0>trigger=\"auto\"</0>, vous n’avez rien à marquer. L’icône s’anime quand le bouton, lien, onglet, élément de menu ou interrupteur le plus proche qui l’entoure est survolé ou reçoit le focus clavier. Les éléments portant <1>data-kubai-trigger</1> comptent aussi. Les éléments intermédiaires entre l’icône et le contrôle, comme un <2><span></2> qui dimensionne l’icône, n’ont pas d’importance.",
-  "With <0>trigger=\"parent\"</0> or <1>\"auto\"</1>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.": "Avec <0>trigger=\"parent\"</0> ou <1>\"auto\"</1>, le focus clavier lance l’animation comme le survol. Le focus laissé par un clic de souris ne le fait pas.",
-  "You can also set <0>trigger=\"auto\"</0> on the icon and leave out <1>data-kubai-trigger</1>. The icon then plays from the closest button, link or menu item around it, including the elements that <2>asChild</2> and <3>render</3> produce and the <4>SidebarMenuButton</4> and <5>DropdownMenuItem</5> below. See <6>Play from a button</6> for the icons it leaves still.": "Vous pouvez aussi définir <0>trigger=\"auto\"</0> sur l’icône et omettre <1>data-kubai-trigger</1>. L’icône s’anime alors depuis le bouton, lien ou élément de menu le plus proche qui l’entoure, y compris les éléments produits par <2>asChild</2> et <3>render</3>, ainsi que <4>SidebarMenuButton</4> et <5>DropdownMenuItem</5> ci-dessous. Consultez <6>Animer depuis un bouton</6> pour connaître les icônes qui restent alors immobiles.",
-- "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` ne demande aucun marquage et laisse immobiles les icônes hors des contrôles, les icônes d’état et les icônes à l’intérieur de `data-kubai-still`. `parent` anime toutes les icônes depuis l’élément que vous marquez, ou depuis le parent direct si rien n’est marqué."
-+ "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` ne demande aucun marquage et laisse immobiles les icônes hors des contrôles, les icônes d’état et les icônes à l’intérieur de `data-kubai-still`. `parent` anime toutes les icônes depuis l’élément que vous marquez, ou depuis le parent direct si rien n’est marqué.",
-+ "<0>@houko</0>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<1>packages/mygo</1>)": "<0>@houko</0> : Kubai Icons for MyGo, le portage en Go pour l’interface native de MyGo, dont le générateur produit aussi le paquet NSGo (<1>packages/mygo</1>)",
-+ "Special thanks to <0>@houko</0> (小莫) for <1>Kubai Icons for MyGo</1>, the first port of the icons to Go. Its generator renders every icon with this library's own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.": "Un grand merci à <0>@houko</0> (小莫) pour <1>Kubai Icons for MyGo</1>, le premier portage des icônes en Go. Son générateur dessine chaque icône avec le code de cette bibliothèque à des images clés le long de son animation, pour qu’une application Go affiche nativement les icônes et leur animation au survol."
- }
-```
-
-**File**: `site/src/i18n/hi/docs.json` (modified, +3/-1)
-```diff
-@@ -1013,5 +1013,7 @@
-  "With <0>trigger=\"auto\"</0>, you don't need to mark anything. The icon plays when the closest button, link, tab, menu item or switch around it is hovered or receives keyboard focus. Elements with <1>data-kubai-trigger</1> count too. Wrappers between the icon and the control, such as a <2><span></2> that sizes the icon, don't matter.": "<0>trigger=\"auto\"</0> के साथ आपको कुछ भी चिह्नित करने की ज़रूरत नहीं है। आइकन तब चलता है जब उसके आसपास के सबसे नज़दीकी बटन, लिंक, टैब, मेन्यू आइटम या स्विच पर होवर हो या उसे कीबोर्ड फ़ोकस मिले। <1>data-kubai-trigger</1> वाले एलिमेंट भी गिने जाते हैं। आइकन और कंट्रोल के बीच के रैपर, जैसे आइकन का आकार तय करने वाला <2><span></2>, कोई फ़र्क नहीं डालते।",
-  "With <0>trigger=\"parent\"</0> or <1>\"auto\"</1>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.": "<0>trigger=\"parent\"</0> या <1>\"auto\"</1> के साथ कीबोर्ड फ़ोकस मोशन को उसी तरह चलाता है जैसे होवर। माउस क्लिक के बाद बचा फ़ोकस ऐसा नहीं करता।",
-  "You can also set <0>trigger=\"auto\"</0> on the icon and leave out <1>data-kubai-trigger</1>. The icon then plays from the closest button, link or menu item around it, including the elements that <2>asChild</2> and <3>render</3> produce and the <4>SidebarMenuButton</4> and <5>DropdownMenuItem</5> below. See <6>Play from a button</6> for the icons it leaves still.": "आप आइकन पर <0>trigger=\"auto\"</0> भी सेट कर सकते हैं और <1>data-kubai-trigger</1> छोड़ सकते हैं। तब आइकन अपने आसपास के सबसे नज़दीकी बटन, लिंक या मेन्यू आइटम से चलता है, जिनमें <2>asChild</2> और <3>render</3> से बनने वाले एलिमेंट और नीचे दिए गए <4>SidebarMenuButton</4> और <5>DropdownMenuItem</5> भी शामिल हैं। यह किन आइकन को स्थिर छोड़ता है, यह जानने के लिए <6>बटन से चलाएँ</6> देखें।",
-- "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` को किसी चिह्न की ज़रूरत नहीं होती, और यह कंट्रोल के बाहर के आइकन, स्थिति दिखाने वाले आइकन और `data-kubai-still` के अंदर के आइकन स्थिर रखता है। `parent` हर आइकन को आपके चिह्नित किए गए एलिमेंट से चलाता है, या कुछ भी चिह्नित न होने पर सीधे पैरेंट से।"
-+ "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` को किसी चिह्न की ज़रूरत नहीं होती, और यह कंट्रोल के बाहर के आइकन, स्थिति दिखाने वाले आइकन और `data-kubai-still` के अंदर के आइकन स्थिर रखता है। `parent` हर आइकन को आपके चिह्नित किए गए एलिमेंट से चलाता है, या कुछ भी चिह्नित न होने पर सीधे पैरेंट से।",
-+ "<0>@houko</0>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<1>packages/mygo</1>)": "<0>@houko</0>: Kubai Icons for MyGo, MyGo के नेटिव UI के लिए Go पोर्ट, जिसका जनरेटर NSGo पैकेज भी बनाता है (<1>packages/mygo</1>)",
-+ "Special thanks to <0>@houko</0> (小莫) for <1>Kubai Icons for MyGo</1>, the first port of the icons to Go. Its generator renders every icon with this library's own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.": "<1>Kubai Icons for MyGo</1> के लिए <0>@houko</0> (小莫) का विशेष धन्यवाद, जो आइकनों का पहला Go पोर्ट है। इसका जनरेटर हर आइकन को इसी लाइब्रेरी के कोड से उसकी मोशन के कीफ़्रेम पर रेंडर करता है, ताकि Go ऐप आइकन और उनकी होवर मोशन नेटिव रूप से बना सके।"
- }
-```
-
-**File**: `site/src/i18n/id/docs.json` (modified, +3/-1)
-```diff
-@@ -1013,5 +1013,7 @@
-  "With <0>trigger=\"auto\"</0>, you don't need to mark anything. The icon plays when the closest button, link, tab, menu item or switch around it is hovered or receives keyboard focus. Elements with <1>data-kubai-trigger</1> count too. Wrappers between the icon and the control, such as a <2><span></2> that sizes the icon, don't matter.": "Dengan <0>trigger=\"auto\"</0>, Anda tidak perlu menandai apa pun. Ikon diputar saat tombol, tautan, tab, item menu, atau switch terdekat di sekitarnya di-hover atau menerima fokus keyboard. Elemen dengan <1>data-kubai-trigger</1> juga dihitung. Elemen pembungkus di antara ikon dan kontrol, seperti <2><span></2> yang mengatur ukuran ikon, tidak berpengaruh.",
-  "With <0>trigger=\"parent\"</0> or <1>\"auto\"</1>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.": "Dengan <0>trigger=\"parent\"</0> atau <1>\"auto\"</1>, fokus keyboard memutar gerakan seperti hover. Fokus yang tertinggal setelah klik mouse tidak memutarnya.",
-  "You can also set <0>trigger=\"auto\"</0> on the icon and leave out <1>data-kubai-trigger</1>. The icon then plays from the closest button, link or menu item around it, including the elements that <2>asChild</2> and <3>render</3> produce and the <4>SidebarMenuButton</4> and <5>DropdownMenuItem</5> below. See <6>Play from a button</6> for the icons it leaves still.": "Anda juga dapat menyetel <0>trigger=\"auto\"</0> pada ikon dan tidak menambahkan <1>data-kubai-trigger</1>. Ikon kemudian diputar dari tombol, tautan, atau item menu terdekat di sekitarnya, termasuk elemen yang dihasilkan oleh <2>asChild</2> dan <3>render</3> serta <4>SidebarMenuButton</4> dan <5>DropdownMenuItem</5> di bawah. Lihat <6>Putar dari tombol</6> untuk ikon yang tetap dibiarkan diam.",
-- "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` tidak memerlukan penanda, dan membiarkan ikon di luar kontrol, ikon status, serta ikon di dalam `data-kubai-still` tetap diam. `parent` memutar setiap ikon dari elemen yang Anda tandai, atau dari induk langsung jika tidak ada yang ditandai."
-+ "`auto` needs no marker, and keeps icons outside controls, state icons and icons inside `data-kubai-still` still. `parent` plays every icon from the element you mark, or from the direct parent when nothing is marked.": "`auto` tidak memerlukan penanda, dan membiarkan ikon di luar kontrol, ikon status, serta ikon di dalam `data-kubai-still` tetap diam. `parent` memutar setiap ikon dari elemen yang Anda tandai, atau dari induk langsung jika tidak ada yang ditandai.",
-+ "<0>@houko</0>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<1>packages/mygo</1>)": "<0>@houko</0>: Kubai Icons for MyGo, port Go untuk UI native MyGo, yang generatornya juga membuat paket NSGo (<1>packages/mygo</1>)",
-+ "Special thanks to <0>@houko</0> (小莫) for <1>Kubai Icons for MyGo</1>, the first port of the icons to Go. Its generator renders every icon with this library's own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.": "Terima kasih khusus kepada <0>@houko</0> (小莫) atas <1>Kubai Icons for MyGo</1>, port ikon pertama ke Go. Generatornya merender setiap ikon dengan kode library ini sendiri pada keyframe di sepanjang animasinya, sehingga aplikasi Go menggambar ikon dan animasi hover-nya secara native."
+@@ -8,19 +8,27 @@ import { pick, type Locale } from "@/lib/i18n";
+ 
+ /** Every project using Kubai Icons, set into a wall of the icons they use. */
+ export function ShowcasePage({ locale }: { locale: Locale }) {
++  const submitLink = (className: string, size: "default" | "xl" = "default") => (
++    <a href={showcaseSubmitUrl()} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size, className })}>
++      <PlusIcon data-icon="inline-start" />
++      {pick(locale, "Submit a project", "提交项目")}
++    </a>
++  );
++
+   return (
+     <Container className="min-h-[calc(100dvh-var(--header))] pt-10 pb-section">
+-      <div className="flex flex-wrap items-end justify-between gap-4">
++      <div className="flex items-end justify-between gap-4">
+         <h1 className="font-heading text-title font-semibold">{pick(locale, "Trusted by projects", "深受这些项目信赖")}</h1>
+-        <a href={showcaseSubmitUrl()} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline" })}>
+-          <PlusIcon data-icon="inline-start" />
+-          {pick(locale, "Submit a project", "提交项目")}
+-        </a>
++        {submitLink("max-sm:hidden")}
+       </div>
+ 
+       <div className="mt-8">
+         <ShowcaseMosaic projects={SHOWCASE_USERS} icons={showcaseIcons()} />
+       </div>
++
++      <div className="mt-6 sm:hidden">
++        {submitLink("w-full", "xl")}
++      </div>
+     </Container>
+   );
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #259** (2026-12-17): ci: run the two go packages side by side and check only edited line icons (@kubai087)
-- **PR #258** (2026-12-17): fix(line): enlarge the search lens to match search-code (@kubai087)
-- **PR #256** (closed): fix(site): update MyGo examples and copied snippets for the v1 API (@Pylogmon)
-- **PR #254** (2026-12-17): fix(site): stop the install tabs scrolling up and down or past their end on touch (@kubai087)
-- **PR #253** (2026-12-16): chore(release): version packages (@github-actions[bot])
-- **PR #252** (2026-12-16): feat(go): line icons in every variant and stroke width, with badge colors (@kubai087)
+- **PR #284** (2026-12-21): feat(site): thin scroll bars of our own, and a language menu that fits the window (@kubai087)
+- **PR #283** (2026-12-20): chore(release): version packages (@github-actions[bot])
+- **PR #282** (2026-12-20): fix(line): size open icons by their implied shape and add x-small (@kubai087)
+- **PR #281** (2026-12-20): feat(site): add InferYard to the showcase (@kubai087)
+- **PR #280** (2026-12-20): chore(release): version packages (@github-actions[bot])
+- **PR #279** (2026-12-20): feat(icons): add the cloud-sync family and adult-content in all styles (@kubai087)
 
 ---
 
@@ -1430,38 +1391,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. site): stop the install tabs scrolling up and down or past their end on touch
+## X. site): show search result badges only on hover
 
 **RULE**:
-When implementing operations in `site/src/components/install-tabs.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubai087/kubai-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `site/src/components/browser/icon-browser.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubai087/kubai-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ccdd284`: site): stop the install tabs scrolling up and down or past their end on touch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f64ad5ea`: site): show search result badges only on hover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/src/components/install-tabs.tsx`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/src/components/browser/icon-browser.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    // Aim within the row's own range: some browsers overshoot a smooth scroll past its end and leave it blank.
-    const past = Math.abs(el.scrollLeft);
-    const to = Math.min(Math.max(past + (towardsEnd ? 1 : -1) * el.clientWidth * 0.6, 0), el.scrollWidth - el.clientWidth);
-    el.scrollTo({ left: rtl ? -to : to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-        {/* The rule under the tabs is an inset shadow, not a border, so the underline can cover it without overflowing the row, which would let it scroll up and down. */}
-        <div ref={row} style={{ maskImage: mask }} className="relative isolate flex gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-none px-1.5 pt-2 shadow-[inset_0_-1px_0_var(--color-border)] [scrollbar-width:none]">
-              className={cn("group shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
-          <Glide line selector="[aria-pressed=true] > span" className="bottom-0 h-0.5 bg-foreground" />
+import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
+              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    el.scrollBy({ left: (towardsEnd !== rtl ? 1 : -1) * el.clientWidth * 0.6, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-        <div ref={row} style={{ maskImage: mask }} className="relative isolate flex gap-0.5 overflow-x-auto border-b px-1.5 pt-2 [scrollbar-width:none]">
-              className={cn("group -mb-px shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
-          <Glide line selector="[aria-pressed=true] > span" className="-bottom-px h-0.5 bg-foreground" />
+import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, matchedKeyword, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
+  const hits = useMemo(() => (query.trim() ? new Map(results.map((r) => [r.name, matchedKeyword(r, query)])) : undefined), [results, query]);
+              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} hits={hits} activeName={open?.name} onOpen={openIcon} />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ccdd284` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f64ad5ea` are properly handled with clean fallback behavior.

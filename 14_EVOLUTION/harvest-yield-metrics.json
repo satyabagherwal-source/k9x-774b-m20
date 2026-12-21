@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T05:43:21.804Z",
-  "total_cycles_completed": 19443,
-  "total_learnings_persisted": 19443,
-  "total_rules_promoted": 16468,
+  "last_updated": "2026-12-21T05:54:41.511Z",
+  "total_cycles_completed": 19445,
+  "total_learnings_persisted": 19445,
+  "total_rules_promoted": 16470,
   "history": [
-    {
-      "timestamp": "2026-12-20T00:00:12.017Z",
-      "repository": "NervJS/taro",
-      "learningId": "learn-github-nervjs-taro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T00:13:16.332Z",
-      "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
-      "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T00:26:33.196Z",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T05:43:21.804Z",
       "repository": "pointfreeco/swift-composable-architecture",
       "learningId": "learn-github-pointfreeco-swift-composable-architecture",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T05:54:37.128Z",
+      "repository": "kubai087/kubai-icons",
+      "learningId": "learn-github-kubai087-kubai-icons",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T05:54:41.511Z",
+      "repository": "gardener/gardener",
+      "learningId": "learn-github-gardener-gardener",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T05:43:26.470Z",
-    "lastVerified": "2026-12-21T05:43:26.470Z",
+    "lastChecked": "2026-12-21T05:54:45.309Z",
+    "lastVerified": "2026-12-21T05:54:45.309Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T04:58:54.334Z",
+    "lastChecked": "2026-12-21T05:54:40.439Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T04:58:54.334Z"
+    "lastVerified": "2026-12-21T05:54:40.439Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -878,14 +878,14 @@
     "officialUrl": "https://github.com/gardener/gardener",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T01:51:09.866Z",
-    "lastVerified": "2026-12-20T01:51:09.866Z",
+    "lastChecked": "2026-12-21T05:54:39.888Z",
+    "lastVerified": "2026-12-21T05:54:39.888Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gardener-gardener",
-    "contentHash": "9360ee5038f71ed46bd0091c6d9d897f5a1d37692b597f5d68c6efc0652ab807",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "b1e30cf854542960e2a42d1233f6d456eb66f75779a564dc9f5bc12e3ac2cbdd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2002,8 +2002,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T22:22:00.071Z",
-    "lastVerified": "2026-12-20T22:22:00.071Z",
+    "lastChecked": "2026-12-21T05:54:35.365Z",
+    "lastVerified": "2026-12-21T05:54:35.365Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -3895,9 +3895,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-19T23:12:28.572Z",
+    "lastChecked": "2026-12-21T05:54:37.907Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-19T23:12:28.572Z"
+    "lastVerified": "2026-12-21T05:54:37.907Z"
   },
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
@@ -9448,9 +9448,9 @@
   "1password-typeshare": {
     "name": "typeshare",
     "officialUrl": "https://github.com/1Password/typeshare",
-    "lastChecked": "2026-12-19T13:17:09.551Z",
+    "lastChecked": "2026-12-21T05:54:25.246Z",
     "revisionIdentifier": "7d3189c9",
-    "lastVerified": "2026-12-19T13:17:09.551Z"
+    "lastVerified": "2026-12-21T05:54:25.246Z"
   },
   "addy0-com-free-open-technical-seo-crawler": {
     "name": "free-open-technical-SEO-crawler",
@@ -10924,9 +10924,9 @@
   "html5lib-html5lib-python": {
     "name": "html5lib-python",
     "officialUrl": "https://github.com/html5lib/html5lib-python",
-    "lastChecked": "2026-12-15T11:59:44.287Z",
+    "lastChecked": "2026-12-21T05:54:27.744Z",
     "revisionIdentifier": "fd4f032b",
-    "lastVerified": "2026-12-15T11:59:44.287Z"
+    "lastVerified": "2026-12-21T05:54:27.744Z"
   },
   "revenuecat-purchases-ios": {
     "name": "RevenueCat/purchases-ios",
@@ -15565,14 +15565,14 @@
     "officialUrl": "https://github.com/kubai087/kubai-icons",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-17T19:58:16.113Z",
-    "lastVerified": "2026-12-17T19:58:16.113Z",
+    "lastChecked": "2026-12-21T05:54:35.340Z",
+    "lastVerified": "2026-12-21T05:54:35.340Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubai087-kubai-icons",
-    "contentHash": "2ec14ad554d1a5b01d6746d02e73ce19463ff1c045be9c9eec8de4ce4d59f3e8",
+    "contentHash": "776c84ede9e91ea5299388277c57cb417807a4a4e4d85ee00c0d777885155a9a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T05:43:33.240Z",
+  "last_updated": "2026-12-21T05:54:52.852Z",
   "total_verified_learnings": 9377,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39052,
+  "total_items": 39059,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223758,8 +223758,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "069d2412",
-      "content_hash": "9360ee5038f71ed46bd0091c6d9d897f5a1d37692b597f5d68c6efc0652ab807",
+      "source_version": "62c52bcb",
+      "content_hash": "b1e30cf854542960e2a42d1233f6d456eb66f75779a564dc9f5bc12e3ac2cbdd",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -223922,6 +223922,11 @@
           "number": 14852,
           "title": "Upgrade `etcd-druid` to `v0.40.1`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15233,
+          "title": "Update dependency gardener/dashboard to v1.86.5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223929,7 +223934,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T01:51:10.495Z",
+      "verified_at": "2026-12-21T05:54:41.122Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223971,10 +223976,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "069d2412",
-      "content_hash": "b7d504c219727f2125d039fa24ff16a14dcac67c7a108730f23063860d59106f",
+      "source_version": "62c52bcb",
+      "content_hash": "921c3beb20572e4419916621a0fa3254f403fa9415c308556d98e3b11d2f3e48",
       "domain_letter": "L",
-      "persisted_at": "2026-12-20T01:51:11.507Z"
+      "persisted_at": "2026-12-21T05:54:42.203Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -223983,10 +223988,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "1514ec7f",
-      "content_hash": "c6842aace518583656b503d8c48128e0e6a4012287e339081ed40d5fae1d904f",
+      "source_version": "62c52bcb",
+      "content_hash": "d780cbb0d4c714f9bf12bfac84c5da3612cffb1dd8d7ca44b2c993ce92cbe00c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:31:32.237Z"
+      "persisted_at": "2026-12-21T05:54:42.500Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -224175,9 +224180,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "179a52c01bbea10e688f5df3f76d1aa9e21e5a9776e7509051308d884f47ea08",
+      "content_hash": "47afe8a2717be51ea69dccfc1215a9af0721fcc5906b307f2aeb69e837237759",
       "domain_letter": "L",
-      "persisted_at": "2026-12-20T01:51:59.679Z"
+      "persisted_at": "2026-12-21T05:54:49.808Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -224187,9 +224192,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "d831c218af1bd87f6708dc71df90d9347e46a28b9246db957c1c398e8228f906",
+      "content_hash": "11f9dd004316cfff6cd89e1009239536b86458cf682e0ace6288c652f6eaeb57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:31:43.223Z"
+      "persisted_at": "2026-12-21T05:54:50.186Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -250415,9 +250420,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f4b0013ed3f15b5b4219f88d151ae9841e13b5f5ba26519929d864604307b94",
+      "content_hash": "6cdeb7307f58ea71822948fb0db1ba3a650630725dd64f6cbadfaa387f082651",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T04:34:35.646Z"
+      "persisted_at": "2026-12-21T05:54:52.852Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -527100,14 +527105,19 @@
       "slug": "kubai087-kubai-icons",
       "platform": "github",
       "source_url": "https://github.com/kubai087/kubai-icons",
-      "source_version": "0a004c4b",
-      "content_hash": "2ec14ad554d1a5b01d6746d02e73ce19463ff1c045be9c9eec8de4ce4d59f3e8",
+      "source_version": "abbadf7b",
+      "content_hash": "776c84ede9e91ea5299388277c57cb417807a4a4e4d85ee00c0d777885155a9a",
       "dossier_path": "07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
       "promoted_rules": [
         {
           "number": 14654,
           "title": "stop the install tabs scrolling up and down or past their end on touch",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15232,
+          "title": "show search result badges only on hover",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -527116,7 +527126,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T19:58:17.456Z",
+      "verified_at": "2026-12-21T05:54:36.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -527170,10 +527180,10 @@
       "relative_path": "08_VERIFICATION/kubai087-kubai-icons-verification-protocol-empirical-defect-shield-for-kubai087-.md",
       "title": "Verification Protocol: Empirical Defect Shield for kubai087/kubai-icons",
       "repository": "kubai087/kubai-icons",
-      "source_version": "0a004c4b",
-      "content_hash": "9d1259c5c7c94425e0a5baccd813d43e4359ad5bb8c5f83afd6499fff12f29d2",
+      "source_version": "abbadf7b",
+      "content_hash": "d35422a53dcd7d0fd69f76141edc74e9500ede264b68115066cd1b8d9ea863ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:58:18.875Z"
+      "persisted_at": "2026-12-21T05:54:38.212Z"
     },
     "rule-14655": {
       "learning_id": "rule-14655",
@@ -527297,9 +527307,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubai087-kubai-icons-learnings",
       "repository": "kubai087-kubai-icons-learnings",
       "source_version": "HEAD",
-      "content_hash": "850f504636761de5992662070d9ecb64a3e4814794be02abd78c0b8b81fe165c",
+      "content_hash": "702bbb817036b3cd535e8f01713d181ea92130bd6dfb08311951ed628d976bf7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:58:38.143Z"
+      "persisted_at": "2026-12-21T05:54:47.808Z"
     },
     "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -548548,6 +548558,94 @@
       "content_hash": "8d675079b3d76b7d7959cd7ee672882bf0c22c7b6461f99e01dec2c5c2969794",
       "domain_letter": "D",
       "persisted_at": "2026-12-21T05:43:30.945Z"
+    },
+    "rule-15232": {
+      "learning_id": "rule-15232",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15232,
+      "title": "show search result badges only on hover",
+      "source_url": "https://github.com/kubai087/kubai-icons",
+      "source_version": "abbadf7b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T05:54:36.682Z"
+    },
+    "candidate_directive-show-search-result-badges-only-on-hover": {
+      "item_id": "candidate_directive-show-search-result-badges-only-on-hover",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1DTZ-show-search-result-badges-only-on-hover.md",
+      "title": "show search result badges only on hover",
+      "repository": "kubai087/kubai-icons",
+      "source_version": "abbadf7b",
+      "content_hash": "1b65c167ae93f9326dc1c2497b16f60aa748cfc83da1a8b714cff998c4f6a9bd",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-21T05:54:37.512Z"
+    },
+    "domain_intelligence-design-intelligence-kubai087-kubai-icons-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-kubai087-kubai-icons-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kubai087-kubai-icons-design-intelligence-kubai087-kubai-icons-core-invariants.md",
+      "title": "Design Intelligence: kubai087/kubai-icons Core Invariants",
+      "repository": "kubai087/kubai-icons",
+      "source_version": "abbadf7b",
+      "content_hash": "8a646b2838b80456db27892cf2affd49f5c63a77687eba67ef6ee3644fede1be",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-21T05:54:37.825Z"
+    },
+    "rule-15233": {
+      "learning_id": "rule-15233",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15233,
+      "title": "Update dependency gardener/dashboard to v1.86.5",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "62c52bcb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T05:54:41.122Z"
+    },
+    "candidate_directive-update-dependency-gardener-dashboard-to-v1-86-5": {
+      "item_id": "candidate_directive-update-dependency-gardener-dashboard-to-v1-86-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1N1I-update-dependency-gardener-dashboard-to-v1-86-5.md",
+      "title": "Update dependency gardener/dashboard to v1.86.5",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ca0f813ca0d84aa2d8294248b7f6c37e322731b68e72f6b0ff4aea8b259172f5",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-21T05:54:49.446Z"
+    },
+    "candidate_directive-site-show-search-result-badges-only-on-hover": {
+      "item_id": "candidate_directive-site-show-search-result-badges-only-on-hover",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1LAU-site-show-search-result-badges-only-on-hover.md",
+      "title": "site): show search result badges only on hover",
+      "repository": "kubai087-kubai-icons-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df5081011e125126d44ab9e92629865ab88a206f3b8f3391764b75a3e866c13f",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-21T05:54:47.191Z"
+    },
+    "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kubai087-kubai-icons-learnings-design-intelligence-kubai087-kubai-icons-learning.md",
+      "title": "Design Intelligence: kubai087-kubai-icons-learnings Core Invariants",
+      "repository": "kubai087-kubai-icons-learnings",
+      "source_version": "HEAD",
+      "content_hash": "390cdf5e1a6d2c0ce05428bda06ad03e0fc393618c3964ec8f1b477306327640",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-21T05:54:47.489Z"
     }
   },
   "ai-builder-brain": {

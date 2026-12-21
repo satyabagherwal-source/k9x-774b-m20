@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T05:43:21.807Z",
+  "last_updated": "2026-12-21T05:54:41.515Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "9360ee5038f71ed46bd0091c6d9d897f5a1d37692b597f5d68c6efc0652ab807",
-      "verified_at": "2026-12-20T01:51:11.004Z",
+      "content_hash": "b1e30cf854542960e2a42d1233f6d456eb66f75779a564dc9f5bc12e3ac2cbdd",
+      "verified_at": "2026-12-21T05:54:41.514Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T01:51:11.004Z"
+      "last_updated": "2026-12-21T05:54:41.514Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -22746,14 +22746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubai087-kubai-icons",
-      "content_hash": "2ec14ad554d1a5b01d6746d02e73ce19463ff1c045be9c9eec8de4ce4d59f3e8",
-      "verified_at": "2026-12-17T19:58:17.833Z",
+      "content_hash": "776c84ede9e91ea5299388277c57cb417807a4a4e4d85ee00c0d777885155a9a",
+      "verified_at": "2026-12-21T05:54:37.130Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T19:58:17.833Z"
+      "last_updated": "2026-12-21T05:54:37.130Z"
     },
     "mistralai/NemoChonk-Flash-422B-A24B-Preview": {
       "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",

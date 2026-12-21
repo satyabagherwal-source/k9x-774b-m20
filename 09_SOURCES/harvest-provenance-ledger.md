@@ -20736,3 +20736,5 @@ Every entry in this ledger must capture:
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `052db14c` | Multi-dimensional audit evidence | 2026-12-21T05:43:16.936Z |
 | `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `e02cba67` | Multi-dimensional audit evidence | 2026-12-21T05:43:19.290Z |
 | `learn-github-pointfreeco-swift-composable-architecture` | `https://github.com/pointfreeco/swift-composable-architecture` | `499fef4d` | Multi-dimensional audit evidence | 2026-12-21T05:43:21.798Z |
+| `learn-github-kubai087-kubai-icons` | `https://github.com/kubai087/kubai-icons` | `abbadf7b` | Multi-dimensional audit evidence | 2026-12-21T05:54:37.122Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `62c52bcb` | Multi-dimensional audit evidence | 2026-12-21T05:54:41.504Z |

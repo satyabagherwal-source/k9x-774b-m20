@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T05:43:32.972Z",
-  "total_records": 4552,
+  "last_updated": "2026-12-21T05:54:52.852Z",
+  "total_records": 4554,
   "domains": {
     "A": {
       "total": 55,
@@ -1620,7 +1620,7 @@
       ]
     },
     "F": {
-      "total": 213,
+      "total": 215,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1834,7 +1834,9 @@
         "domain_intelligence-design-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-invariants",
         "domain_intelligence-design-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-invariants",
         "DOM-F-60F32277",
-        "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva"
+        "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva",
+        "domain_intelligence-design-intelligence-kubai087-kubai-icons-core-invariants",
+        "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants"
       ]
     },
     "G": {
@@ -14141,8 +14143,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "b7d504c219727f2125d039fa24ff16a14dcac67c7a108730f23063860d59106f",
-      "created_at": "2026-12-20T01:51:11.507Z"
+      "content_hash": "921c3beb20572e4419916621a0fa3254f403fa9415c308556d98e3b11d2f3e48",
+      "created_at": "2026-12-21T05:54:42.203Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -14236,8 +14238,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "179a52c01bbea10e688f5df3f76d1aa9e21e5a9776e7509051308d884f47ea08",
-      "created_at": "2026-12-20T01:51:59.679Z"
+      "content_hash": "47afe8a2717be51ea69dccfc1215a9af0721fcc5906b307f2aeb69e837237759",
+      "created_at": "2026-12-21T05:54:49.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -20202,8 +20204,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "7f4b0013ed3f15b5b4219f88d151ae9841e13b5f5ba26519929d864604307b94",
-      "created_at": "2026-12-21T04:34:35.646Z"
+      "content_hash": "6cdeb7307f58ea71822948fb0db1ba3a650630725dd64f6cbadfaa387f082651",
+      "created_at": "2026-12-21T05:54:52.852Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -82005,6 +82007,24 @@
       "repository": "buriy-python-readability-learnings",
       "content_hash": "4f3c01f51dc74559b1a13c8645819ff0fa3985449430ab11c961bfd619838203",
       "created_at": "2026-12-21T05:30:00.116Z"
+    },
+    "domain_intelligence-design-intelligence-kubai087-kubai-icons-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-kubai087-kubai-icons-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: kubai087/kubai-icons Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kubai087-kubai-icons-design-intelligence-kubai087-kubai-icons-core-invariants.md",
+      "repository": "kubai087/kubai-icons",
+      "content_hash": "8a646b2838b80456db27892cf2affd49f5c63a77687eba67ef6ee3644fede1be",
+      "created_at": "2026-12-21T05:54:37.825Z"
+    },
+    "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: kubai087-kubai-icons-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kubai087-kubai-icons-learnings-design-intelligence-kubai087-kubai-icons-learning.md",
+      "repository": "kubai087-kubai-icons-learnings",
+      "content_hash": "390cdf5e1a6d2c0ce05428bda06ad03e0fc393618c3964ec8f1b477306327640",
+      "created_at": "2026-12-21T05:54:47.489Z"
     }
   }
 }

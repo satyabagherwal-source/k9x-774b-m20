@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T05:43:32.215Z",
+  "updated_at": "2026-12-21T05:54:48.900Z",
   "stats": {
-    "total_discovered": 21054,
-    "approved_pending_harvest": 20031,
+    "total_discovered": 21063,
+    "approved_pending_harvest": 20040,
     "harvested_count": 0,
     "rejected_count": 1023,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20002,
+      "COMMUNITY_AND_EXPERT": 20011,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -456058,6 +456058,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md",
         "fileName": "pointfreeco-swift-composable-architecture-learnings.md"
+      }
+    },
+    "SRC-A6C899D8001C": {
+      "id": "SRC-A6C899D8001C",
+      "url": "https://vibedesign.tips/032-scrollbars",
+      "title": "https://vibedesign.tips/032-scrollbars",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:45.807Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-A8B2469E39BF": {
+      "id": "SRC-A8B2469E39BF",
+      "url": "https://github.com/changesets/action",
+      "title": "https://github.com/changesets/action",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:45.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-E8E5B0CDBB43": {
+      "id": "SRC-E8E5B0CDBB43",
+      "url": "https://github.com/kubai087/kubai-icons/pull/282",
+      "title": "https://github.com/kubai087/kubai-icons/pull/282",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:46.180Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-92E9606BA64A": {
+      "id": "SRC-92E9606BA64A",
+      "url": "https://github.com/kubai087/kubai-icons.git",
+      "title": "https://github.com/kubai087/kubai-icons.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:46.346Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-EA4C07649A5E": {
+      "id": "SRC-EA4C07649A5E",
+      "url": "https://github.com/kubai087/kubai-icons/releases/tag/v3.4.0",
+      "title": "https://github.com/kubai087/kubai-icons/releases/tag/v3.4.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:46.533Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-7C68B9220EF6": {
+      "id": "SRC-7C68B9220EF6",
+      "url": "https://github.com/kubai087/kubai-icons/releases/tag/v3.5.0",
+      "title": "https://github.com/kubai087/kubai-icons/releases/tag/v3.5.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:46.702Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-195528F8851E": {
+      "id": "SRC-195528F8851E",
+      "url": "https://redirect.github.com/gardener/dashboard/releases/tag/1.86.5",
+      "title": "https://redirect.github.com/gardener/dashboard/releases/tag/1.86.5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:48.347Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-3D0C3FC34431": {
+      "id": "SRC-3D0C3FC34431",
+      "url": "https://github.com/gardener/gardener/pull/16622",
+      "title": "https://github.com/gardener/gardener/pull/16622",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:48.524Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-DDE8E6096551": {
+      "id": "SRC-DDE8E6096551",
+      "url": "https://github.com/gardener/gardener/pull/16620",
+      "title": "https://github.com/gardener/gardener/pull/16620",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:54:48.900Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
       }
     }
   }
