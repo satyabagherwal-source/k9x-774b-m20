@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T15:19:58.846Z",
+  "last_updated": "2026-12-21T15:40:53.009Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "80d6c3fcf38496295054dba41b2126a26c3dbd5816194736a88454cb96854d89",
-      "verified_at": "2026-12-21T14:32:39.006Z",
+      "content_hash": "6f1febccb7bc6f39698a2468a4d56b448072254d8c1047e427498638b99d1325",
+      "verified_at": "2026-12-21T15:40:53.008Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T14:32:39.006Z"
+      "last_updated": "2026-12-21T15:40:53.008Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "010a70e6d59e5984a655e1562858bd5434b9c913f1ab0e0892f306ea6f7ffe82",
-      "verified_at": "2026-12-19T00:43:05.892Z",
+      "content_hash": "9e796f019230b18a792b2bfdb24e742a0099526153b3344f60a83f4c9215b93e",
+      "verified_at": "2026-12-21T15:40:52.953Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:43:05.892Z"
+      "last_updated": "2026-12-21T15:40:52.953Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",

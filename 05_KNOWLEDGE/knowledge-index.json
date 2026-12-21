@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T15:20:10.951Z",
+  "last_updated": "2026-12-21T15:41:03.650Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39193,
+  "total_items": 39197,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "ebe7ee5d",
-      "content_hash": "f84940a7c661e72e50ee267ab772eb36d5678c4e6d6395a571e059ec0c578d4b",
+      "source_version": "9d1bb672",
+      "content_hash": "cc293773cae75051cb05662f4f86347bf1203f8a7e726b26f0b00d3f5a9471a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T14:32:40.360Z"
+      "persisted_at": "2026-12-21T15:40:54.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "e85b34b992fb1877e55154bb2a982d3970e7ad7ee4f1ba544c3f083b5a97f692",
+      "content_hash": "3413aceebba58e2f13ccfe55d8b6c729c14936cfc11a8694037a0164658ae3ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T14:32:47.306Z"
+      "persisted_at": "2026-12-21T15:41:01.992Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -222890,9 +222890,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "39146bfbc7ff33b88b830a5fe3590f5841acece9483cad07cfd1d185d10b723e",
+      "content_hash": "00991e5146c7d6dc8c5ec57a132197ad53f5bea294639f3509392ee67d6cb276",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:20:10.494Z"
+      "persisted_at": "2026-12-21T15:41:03.353Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222902,9 +222902,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "62d08f8ddaa393514d6938ce70b72344425f321d7eb57a16fc51102318014508",
+      "content_hash": "d30802771e77de974358fcb16df46b461a39f85166ad302c94cda7fdb9033378",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:20:10.951Z"
+      "persisted_at": "2026-12-21T15:41:03.650Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -224248,8 +224248,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "ebe7ee5d",
-      "content_hash": "80d6c3fcf38496295054dba41b2126a26c3dbd5816194736a88454cb96854d89",
+      "source_version": "9d1bb672",
+      "content_hash": "6f1febccb7bc6f39698a2468a4d56b448072254d8c1047e427498638b99d1325",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224827,6 +224827,11 @@
           "number": 15276,
           "title": "reject non-empty fields beyond rowskey input headers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15283,
+          "title": "weighted percentiles overshot by one rank on float rounding",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224834,7 +224839,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T14:32:38.354Z",
+      "verified_at": "2026-12-21T15:40:52.561Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226547,10 +226552,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "ebe7ee5d",
-      "content_hash": "9d88036fc0acdaa3ec26b984e1c5402174673667b77e97b6ba35d9e561c29952",
+      "source_version": "9d1bb672",
+      "content_hash": "0a33e3d198387800a5aebbcb2078e743636fdfcbac42f348e7cd8edfa36de3bd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T14:32:39.918Z"
+      "persisted_at": "2026-12-21T15:40:53.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -226620,9 +226625,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "096df076c4602d43274c4fd299cf55da5bdfb25db6cc458fc7d4d6172bc8ee0a",
+      "content_hash": "98c5e7dce80c2f8dec2c39c4b34b1f40b9c8336ee907f3171cd57b23fa134ef4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T14:32:46.867Z"
+      "persisted_at": "2026-12-21T15:41:01.698Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -243592,9 +243597,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "88daca8496daad00185954863cb3b3cee3dc3d900a88c8494c4241e62d574510",
+      "content_hash": "91e45acf24828f6e2cbdc175592283a754a2406d42d27458f2e6b3e9e032234d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T04:53:44.300Z"
+      "persisted_at": "2026-12-21T15:40:58.661Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -243604,9 +243609,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arangodb-arangodb-learnings",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8a8bb526b9d444765b0214e525b6c05e3d688d826ac343efade50a9f433b51c",
+      "content_hash": "e61a63652717ea635c60d71de3416a2d3209ff38b3fb79f44b09833abb49c099",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:53:44.557Z"
+      "persisted_at": "2026-12-21T15:40:58.956Z"
     },
     "learn-huggingface-zai-org-glm-5-3": {
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -482815,13 +482820,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8OAZ-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZJ52-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "073a2facb02f3590b05512f49d1c02f94a7c465e5d512bb81eb58901e702a589",
+      "content_hash": "e3fab37328c1e550c8d09f27510eaa294dc48b9dad43826055f7efe94ccd1f60",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T15:20:09.996Z"
+      "persisted_at": "2026-12-21T15:41:03.014Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -550624,6 +550629,56 @@
       "content_hash": "906c314e2ea3c4266995ab217438f2c1a8a6ee08487105c339f31a54f7d149f4",
       "domain_letter": "K",
       "persisted_at": "2026-12-21T15:20:05.049Z"
+    },
+    "rule-15283": {
+      "learning_id": "rule-15283",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15283,
+      "title": "weighted percentiles overshot by one rank on float rounding",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "9d1bb672",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T15:40:52.561Z"
+    },
+    "candidate_directive-weighted-percentiles-overshot-by-one-rank-on-float-rounding": {
+      "item_id": "candidate_directive-weighted-percentiles-overshot-by-one-rank-on-float-rounding",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZBPQ-weighted-percentiles-overshot-by-one-rank-on-float-rounding.md",
+      "title": "weighted percentiles overshot by one rank on float rounding",
+      "repository": "dathere/qsv",
+      "source_version": "9d1bb672",
+      "content_hash": "31f82e195ad21a7d50602d011768571c6efce5f175b717ff0fe66e1ad77cc780",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T15:40:53.391Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-aqlitemblocktest-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-aqlitemblocktest-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZFI0-empirical-invariant-guard-in-aqlitemblocktest-cpp.md",
+      "title": "Empirical Invariant Guard in AqlItemBlockTest.cpp",
+      "repository": "arangodb-arangodb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5dbfc01b61e867de76b1b9380cb1f1e286eb9403cb2a8dde0b4307d39f7f5b88",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T15:40:58.298Z"
+    },
+    "candidate_directive-stats-weighted-percentiles-overshot-by-one-rank-on-float-rounding": {
+      "item_id": "candidate_directive-stats-weighted-percentiles-overshot-by-one-rank-on-float-rounding",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZHVB-stats-weighted-percentiles-overshot-by-one-rank-on-float-rounding.md",
+      "title": "stats): weighted percentiles overshot by one rank on float rounding",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aeeccc84cb9b0c2582ac22f0d580b8f3a85d705eafbbf01ad18f6644c6789d08",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T15:41:01.368Z"
     }
   },
   "ai-builder-brain": {

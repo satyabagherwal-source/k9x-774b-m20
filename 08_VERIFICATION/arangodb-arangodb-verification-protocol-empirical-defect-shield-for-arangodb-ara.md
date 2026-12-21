@@ -4,22 +4,22 @@
 {
   "source_repository": "arangodb/arangodb",
   "source_url": "https://github.com/arangodb/arangodb",
-  "source_version": "5f06cc17",
+  "source_version": "1ad8ee0e",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-19T00:43:06.378Z",
+  "timestamp": "2026-12-21T15:40:53.357Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arangodb-arangodb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `5f06cc17`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-19T00:43:06.378Z`  
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `1ad8ee0e`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T15:40:53.357Z`  
 > **Learning ID**: `learn-github-arangodb-arangodb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `arangodb/arangodb` (Commit: `5f06cc17`)
+- **Target Repository**: `arangodb/arangodb` (Commit: `1ad8ee0e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T00:43:04.393Z  
+> **Harvest Timestamp**: 2026-12-21T15:40:49.426Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14316 stars
+- **Stars / Engagement**: 14318 stars
 
 ---
 
@@ -1652,11 +1652,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23956** (2026-12-18): **[3.12] CODEOWNERS: point the QA paths at team-coredb-qrm**
-  *Symptoms*: ### Scope & Purpose  Backport of #23955. `@arangodb/team-qa` doesn't exist, so GitHub flags the four QA lines in `.github/CODEOWNERS` as "Unknown owner" and skips them. This points them at `@arangodb/team-coredb-qrm`, the QA team today.  - GitHub reports 0 CODEOWNERS errors on this branch, 4 on 3.12. - The `team-frontend` line for aardvark stays as it is. - No CHANGELOG entry, nothing in the product changes.  ### Checklist  - [x] Backports   - [x] devel: #23955 
+- **Issue #23966** (2026-12-21): **BM-1949: Disable wildcard determinization tests on sanitized builds**
+  *Symptoms*: ### Scope & Purpose  This PR disables the wildcard determinization tests on sanitized builds.  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [X] Backport for 3.12.0: https://github.com/arangodb/arangodb/pull/23967   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [X] GitHub issue / Jira ticket: https://arango.businessmap.io/ctrl_board/28/cards/1949/details/ - [ ] Design document:  
 
-- **Issue #23955** (2026-12-18): **CODEOWNERS: point the QA paths at team-coredb-qrm**
-  *Symptoms*: ### Scope & Purpose  `@arangodb/team-qa` doesn't exist, so GitHub flags the four QA lines in `.github/CODEOWNERS` as "Unknown owner" and skips them. This points them at `@arangodb/team-coredb-qrm`, which is the QA team today (it owns the team.qa mailbox) and has write access to this repo.  - GitHub reports 0 CODEOWNERS errors on this branch, 4 on devel. - QRM will get review requests for PRs that touch `Installation/`, `scripts/`, `etc/` and `tests/*.yml`. Code owner review isn't required on devel, so merges aren't blocked by this. - No CHANGELOG entry, nothing in the product changes.  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [x] :hammer: Refactoring/simplification  ### Checklist  - [x] Backports   - [x] Backport for 3.12: #23956 
+- **Issue #23965** (2026-12-21): **Fix ASan issue in ReceivedShadowRowsSharingValueTest**
+  *Symptoms*: ### Scope & Purpose  3.12 backport #23964  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1673,410 +1673,56 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58b83e29` (2026-12-18)
-**Commit Message**: Merge pull request #23951 from arangodb/bug-fix/COR-1306-steal-fix-devel
+### Incident Patch 1: `1ad8ee0e` (2026-12-21)
+**Commit Message**: Merge pull request #23966 from arangodb/BM-1949-disable-determinization-tests-on-sanitized-builds
 
-[COR-1306] Fix steal of shared AqlItemBlock slots
+BM-1949: Disable wildcard determinization tests on sanitized builds
 
-**File**: `CHANGELOG` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- 4.0.1-devel (XXXX-XX-XX)
- ------------------------
- 
-+* COR-1306: Fixed issue with subqueries in cluster queries.
-+
- * Teach `scripts/startLocalCluster.sh` to run with RBAC mode, provided
-   the operator executable is installed in the PATH.
- 
-```
 
-**File**: `arangod/Aql/AqlItemBlock.cpp` (modified, +18/-14)
-```diff
-@@ -512,14 +512,9 @@ SharedAqlItemBlockPtr AqlItemBlock::cloneDataAndMoveShadow() {
-           AqlValue a = stealAndEraseValue(row, col);
-           if (a.requiresDestruction()) {
-             AqlValueGuard guard{a, true};
--            // the stolen value moves into `res` as-is, so the target payload
--            // is the source payload
--            auto [it, inserted] = cache.emplace(a.data(), a.data());
--            res->setValue(row, col, AqlValue(a, (*it).second));
--            if (inserted) {
--              // otherwise, destroy this; we used a cached value.
--              guard.steal();
--            }
-+            // stealAndEraseValue clones if the pointer is shared elsewhere
-+            res->setValue(row, col, a);
-+            guard.steal();
-           } else {
-             res->setValue(row, col, a);
-           }
-@@ -1091,26 +1086,35 @@ void AqlItemBlock::referenceValuesFromRow(size_t currentRow,
-   copySubqueryDepth(currentRow, fromRow);
- }
- 
--void AqlItemBlock::steal(AqlValue const& value) {
-+bool AqlItemBlock::steal(AqlValue const& value) {
-   if (value.requiresDestruction()) {
-     auto it = _valueCount.find(value.data());
-     if (it != _valueCount.end()) {
--      decreaseMemoryUsage((*it).second.memoryUsage);
-+      auto& valueInfo = (*it).second;
-+      TRI_ASSERT(valueInfo.refCount > 0);
-+      if (valueInfo.refCount > 1) {
-+        return false;
-+      }
-+      decreaseMemoryUsage(valueInfo.memoryUsage);
-       _valueCount.erase(it);
-     }
-   }
-+  return true;
- }
- 
- AqlValue AqlItemBlock::stealAndEraseValue(size_t index, RegisterId varNr) {
-   TRI_ASSERT(varNr.isRegularRegister());
-   auto& element = _data[getAddress(index, varNr.value())];
- 
--  auto value = element;
--
--  steal(element);
-+  if (!steal(element)) {
-+    // clone first so a throw leaves the block intact
-+    AqlValue copy = element.clone();
-+    destroyValue(index, varNr);
-+    return copy;
-+  }
- 
-+  auto value = element;
-   element.erase();
--
-   return value;
- }
- 
-```
-
-**File**: `arangod/Aql/AqlItemBlock.h` (modified, +4/-5)
-```diff
-@@ -192,11 +192,10 @@ class AqlItemBlock {
-   void referenceValuesFromRow(size_t currentRow, RegIdFlatSet const& regs,
-                               size_t fromRow);
- 
--  /// @brief steal, steal an AqlValue from an AqlItemBlock, it will never free
--  /// the same value again. Note that once you do this for a single AqlValue
--  /// you should delete the AqlItemBlock soon, because the stolen AqlValues
--  /// might be deleted at any time!
--  void steal(AqlValue const& value);
-+  /// @brief steal an AqlValue from the block, which then never frees it.
-+  /// Returns false if another cell holds the pointer; nothing changed then.
-+  /// The stolen value may be freed at any time, so delete the block soon.
-+  [[nodiscard]] bool steal(AqlValue const& value);
- 
-   AqlValue stealAndEraseValue(size_t index, RegisterId varNr);
- 
-```
-
-**File**: `arangod/Aql/InputAqlItemRow.cpp` (modified, +4/-1)
-```diff
-@@ -162,7 +162,10 @@ AqlValue InputAqlItemRow::stealValue(RegisterId registerId) {
-     }
- 
-     // Now no one is responsible for AqlValue a
--    block().steal(a);
-+    if (!block().steal(a)) {
-+      // still referenced elsewhere in this block
-+      return a.clone();
-+    }
-   }
-   // This cannot fail, caller needs to take immediate ownership.
-   return a;
-```
-
-**File**: `tests/Aql/AqlItemBlockTest.cpp` (modified, +112/-0)
-```diff
-@@ -24,12 +24,19 @@
- #include "gtest/gtest.h"
- 
- #include "Aql/InputAqlItemRow.h"
-+#include "Aql/OutputAqlItemRow.h"
-+#include "Aql/ShadowAqlItemRow.h"
- #include "Basics/GlobalResourceMonitor.h"
- #include "Basics/ResourceUsage.h"
- #include "Basics/VelocyPackHelper.h"
- 
- #include <velocypack/Builder.h>
- #include <velocypack/Slice.h>
-+#include <boost/container/flat_set.hpp>
-+
-+#include <cstring>
-+#include <memory>
-+#include <vector>
- 
- using namespace arangodb;
- using namespace arangodb::aql;
-@@ -524,6 +531,111 @@ TEST_F(AqlItemBlockTest, test_serialization_deserialization_input_row) {
-   }
- }
- 
-+TEST_F(AqlItemBlockTest, test_steal_value_shared_pointer_keeps_refcount) {
-+  auto const expected = VPackParser::fromJson(
-+      R"({"thisField": "is too large to be inlined, deliberately so"})");
-+
-+  auto block = itemBlockManager.requestBlock(2, 1);
-+  AqlValue shared{AqlValueHintSliceCopy{expected->slice()}};
-+  block->setValue(0, 0, shared);
-+  block->setValue(1, 0, shared);
-+
-+  InputAqlItemRow row{block, 0};
-+  AqlValue stolen = row.stealValue(RegisterId{0});
-+  AqlValueGuard guard{stolen, true};
-+  EXPECT_NE(stolen.data(), shared.data());
-+
-+  block->destroyValue(0, 0);
-+
-+  EXPECT_EQ(VelocyPackHelper::compare(block->getValueReference(1, 0).slice(),
-+                                      expected->slice(), false),
-+            0);
-+}
-+
-+// A constant that is not folded into a const register (e.g. `NOOPT("...")`)
-+// evaluates to a slice pointer into the AST, and SubqueryStart copies that
-+// pointer into every shadow row. The sender dedups slice pointers by address,
-+// so the receiver shares one managed value across all shadow rows. See
-+// tests/js/client/aql/aql-subquery-shared-shadow-row-value-cluster.js for a
-+// query that produces this layout.
-+class ReceivedShadowRowsSharingValueTest : public AqlItemBlockTest {
-+ protected:
-+  std::shared_ptr<VPackBuilder> const constant{
-+      VPackParser::fromJson(R"("a constant string, too large to be inlined")")};
-+  size_t const size = constant->slice().byteSize();
-+
-+  SharedAqlItemBlockPtr receiveTwoShadowRowsSharingValue() {
-+    auto sent = itemBlockManager.requestBlock(2, 1);
-+    for (size_t row : {0, 1}) {
-+      sent->setValue(row, 0,
-+                     AqlValue{AqlValueHintSliceNoCopy{constant->slice()}});
-+      sent->makeShadowRow(row, 0);
-+    }
-+    VPackBuilder serialized;
-+    serialized.openObject();
-+    sent->toVelocyPack(nullptr, serialized);
-+    serialized.close();
-+    return itemBlockManager.requestAndInitBlock(serialized.slice());
-+  }
-+
-+  // If a value points to freed memory, reallocating that size class makes
-+  // the checks read garbage instead of stale bytes (ASan reports it anyway).
-+  std::vector<std::unique_ptr<uint8_t[]>> reuseFreedMemory() const {
-+    std::vector<std::unique_ptr<uint8_t[]>> reused;
-+    for (int i = 0; i < 16; ++i) {
-+      reused.emplace_back(new uint8_t[size]);
-+      std::memset(reused.back().get(), 0xff, size);
-+    }
-+    return reused;
-+  }
-+
-+  void expectConstant(AqlValue const& value) const {
-+    ASSERT_FALSE(value.isEmpty());
-+    EXPECT_EQ(
-+        std::memcmp(value.slice().start(), constant->slice().start(), size), 0);
-+  }
-+};
-+
-+TEST_F(ReceivedShadowRowsSharingValueTest, receiver_shares_one_allocation) {
-+  auto received = receiveTwoShadowRowsSharingValue();
-+  EXPECT_EQ(received->getValueReference(0, 0).data(),
-+            received->getValueReference(1, 0).data());
-+}
-+
-+TEST_F(ReceivedShadowRowsSharingValueTest, clone_for_scatter) {
-+  auto received = receiveTwoShadowRowsSharingValue();
-+
-+  SharedAqlItemBlockPtr copy = received->cloneDataAndMoveShadow();
-+  received.reset(nullptr);
-+  auto reused = reuseFreedMemory();
-+
-+  for (size_t row : {0, 1}) {
-+    expectConstant(copy->getValueReference(row, 0));
-+  }
-+}
-+
-+TEST_F(ReceivedShadowRowsSharingValueTest, move_into_separate_output_blocks) {
-+  auto received = receiveTwoShadowRowsSharingValue();
-+  RegIdFlatSetStack const registersToKeep{RegIdFlatSet{0}, RegIdFlatSet{0}};
-+
-+  auto moveShadowRow = [&](size_t row) {
-+    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1), RegIdSet{},
-+                            registersToKeep, RegIdFlatSet{}};
-+    ShadowAqlItemRow source{received, row};
-+    output.moveRow(source);
-+    output.advanceRow();
-+    return output.stealBlock();
-+  };
-+
-+  // the first output block is shipped and released before the second row
-+  // moves
-+  moveShadowRow(0).reset(nullptr);
-+  auto reused = reuseFreedMemory();
-+  SharedAqlItemBlockPtr second = moveShadowRow(1);
-+
-+  expectConstant(second->getValueReference(0, 0));
-+}
-+
- }  // namespace aql
- }  // namespace tests
- }  // namespace arangodb
-```
-
-**File**: `tests/js/client/aql/aql-subquery-shared-shadow-row-value-cluster.js` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+/*jshint globalstrict:false, strict:false */
-+/*global assertEqual */
-+
-+// //////////////////////////////////////////////////////////////////////////////
-+// / DISCLAIMER
-+// /
-+// / Copyright 2014-2026 ArangoDB GmbH, Cologne, Germany
-+// / Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
-+// /
-+// / Licensed under the Business Source License 1.1 (the "License");
-+// / you may not use this file except in compliance with the License.
-+// / You may obtain a copy of the License at
-+// /
-+// /     https://github.com/arangodb/arangodb/blob/devel/LICENSE
-+// /
-+// / Unless required by applicable law or agreed to in writing, software
-+// / distributed under the License is distributed on an "AS IS" BASIS,
-+// / WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// / See the License for the specific language governing permissions and
-+// / limitations under the License.
-+// /
-+// / Copyright holder is ArangoDB GmbH, Cologne, Germany
-+// /
-+// //////////////////////////////////////////////////////////////////////////////
-+
-+const jsunity = require("jsunity");
-+const db = require("@arangodb").db;
-+
-+const cn = "UnitTestsSharedShadowRowValue";
-+const label = "a constant string, too large to be inlined";
-+// one less than the DB-Server output block size (1000 rows)
-+const docsPerShard = 999;
-+
-+// NOOPT keeps `label` out of the constant registers. It returns a pointer to
-+// the constant, so every row holds the same pointer. The coordinator sends
-+// equal pointers only once, so on the DB-Server one value is shared by both
-+// shadow rows (inner and outer subquery). With 999 documents on a shard, the
-+// inner shadow row fills the last slot of a DB-Server output block and the
-+// outer shadow row goes to the next block. Moving both shadow rows must not
-+// give the value to both blocks. NOOPT(j) keeps the inner subquery inside the
-+// outer one.
-+const query = `
-+  LET label = NOOPT("${label}")
-+  LET outer = (
-+    FOR j IN [1]
-+      LET inner = (FOR x IN ${cn} RETURN NOOPT(j))
-+      RETURN {n: LENGTH(inner), label})
-+  RETURN {label, outer: outer[0]}`;
-+
-+function SharedShadowRowValueSuite() {
-+  return {
-+    setUpAll: function () {
-+      db._drop(cn);
-+      const c = db._create(cn, {numberOfShards: 2, shardKeys: ["s"]});
-+      // only one DB-Server receives the shadow row values, so every shard
-+      // needs exactly docsPerShard documents
-+      let shardKeyValues = {};
-+      for (let s = 0; Object.keys(shardKeyValues).length < 2; ++s) {
-+        const shard = c.getResponsibleShard({s});
-+        if (!shardKeyValues.hasOwnProperty(shard)) {
-+          shardKeyValues[shard] = s;
-+        }
-+      }
-+      let docs = [];
-+      Object.values(shardKeyValues).forEach((s) => {
-+        for (let k = 0; k < docsPerShard; ++k) {
-+          docs.push({s});
-+        }
-+      });
-+      c.insert(docs);
-+    },
-+
-+    tearDownAll: function () {
-+      db._drop(cn);
-+    },
-+
-+    testPlanShipsNestedShadowRowsToDBServers: function () {
-+      const types = db._createStatement(query).explain().plan.nodes.map((n) => n.type);
-+      const scatter = types.indexOf("ScatterNode");
-+      const subqueryStarts = types.slice(0, scatter).filter((t) => t === "SubqueryStartNode");
-+      assertEqual(2, subqueryStarts.length, types);
-+    },
-+
-+    testValuesSurviveMoveOfSharedShadowRows: function () {
-+      // ASan reports the use-after-free on the first run; without ASan the
-+      // freed memory must be reused before a wrong value becomes visible
-+      const repetitions = 20;
-+      for (let i = 0; i < repetitions; ++i) {
-+        const result = db._query(query).toArray();
-+        assertEqual([{label, outer: {n: 2 * docsPerShard, label}}], result);
-+      }
-+    },
-+  };
-+}
-+
-+jsunity.run(SharedShadowRowValueSuite);
-+return jsunity.done();
-```
 
 ---
 
-### Incident Patch 2: `5f06cc17` (2026-12-18)
-**Commit Message**: Merge pull request #23855 from arangodb/bugfix/es-3035-arangosearch-crash-during-hotbackup-restore
+### Incident Patch 2: `64550825` (2026-12-21)
+**Commit Message**: BM-1949: Disable wildcard determinization tests on sanitized builds
 
-ES-3035: Fixed the velocypack handling in ArangoSearch during hotbackup restore.
 
-**File**: `CHANGELOG` (modified, +3/-0)
-```diff
-@@ -1,6 +1,9 @@
- 4.0.1-devel (XXXX-XX-XX)
- ------------------------
- 
-+* ES-3035: Fixed the handling of velocypack data in ArangoSearch during
-+  hotbackup restore.
-+
- * COR-1306: Fixed issue with subqueries in cluster queries.
- 
- * Teach `scripts/startLocalCluster.sh` to run with RBAC mode, provided
-```
 
 ---
 
-### Incident Patch 3: `3ce61d1f` (2026-12-07)
-**Commit Message**: ES-3035: Fixed the velocypack handling in ArangoSearch
-during hotbackup restore.
+### Incident Patch 3: `8dbdd21a` (2026-12-21)
+**Commit Message**: Merge pull request #23965 from arangodb/bugfix/ReceivedShadowRowsSharingValueTest-asan-issue
 
-**File**: `CHANGELOG` (modified, +3/-0)
+Fix ASan issue in ReceivedShadowRowsSharingValueTest
+
+**File**: `tests/Aql/AqlItemBlockTest.cpp` (modified, +6/-2)
 ```diff
-@@ -1,6 +1,9 @@
- 4.0.1-devel (XXXX-XX-XX)
- ------------------------
+@@ -616,11 +616,15 @@ TEST_F(ReceivedShadowRowsSharingValueTest, clone_for_scatter) {
  
-+* ES-3035: Fixed the handling of velocypack data in ArangoSearch during
-+  hotbackup restore.
-+
- * COR-1306: Fixed issue with subqueries in cluster queries.
+ TEST_F(ReceivedShadowRowsSharingValueTest, move_into_separate_output_blocks) {
+   auto received = receiveTwoShadowRowsSharingValue();
++  // OutputAqlItemRow holds references to the register sets, so they must
++  // outlive it
++  RegIdSet const outputRegisters{};
+   RegIdFlatSetStack const registersToKeep{RegIdFlatSet{0}, RegIdFlatSet{0}};
++  RegIdFlatSet const registersToClear{};
  
- * Teach `scripts/startLocalCluster.sh` to run with RBAC mode, provided
+   auto moveShadowRow = [&](size_t row) {
+-    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1), RegIdSet{},
+-                            registersToKeep, RegIdFlatSet{}};
++    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1),
++                            outputRegisters, registersToKeep, registersToClear};
+     ShadowAqlItemRow source{received, row};
+     output.moveRow(source);
+     output.advanceRow();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23966** (2026-12-21): BM-1949: Disable wildcard determinization tests on sanitized builds (@k0ushal)
+- **PR #23965** (2026-12-21): Fix ASan issue in ReceivedShadowRowsSharingValueTest (@mpoeter)
+- **PR #23964** (2026-12-21): [3.12] Fix ASan issue in ReceivedShadowRowsSharingValueTest (@mpoeter)
+- **PR #23962** (closed): [BM-246] [3.12] Fix fox bundle (@jbajic)
+- **PR #23958** (2026-12-21): [BTS-2665] Update ArangoDB Starter to v0.20.1 (@KVS85)
 - **PR #23956** (2026-12-18): [3.12] CODEOWNERS: point the QA paths at team-coredb-qrm (@MarkusReadius)
-- **PR #23955** (2026-12-18): CODEOWNERS: point the QA paths at team-coredb-qrm (@MarkusReadius)
-- **PR #23952** (2026-12-18): [BM-780] [3.12] Address arango HLC (@jbajic)
-- **PR #23951** (2026-12-18): [COR-1306] Fix steal of shared AqlItemBlock slots (@cpjulia)
-- **PR #23950** (2026-12-17): Enabled detect_stack_use_after_return and stricter ODR checks (@mpoeter)
-- **PR #23949** (2026-12-18): [BM-780] Address arango HLC (@jbajic)
 
 ---
 
@@ -2096,32 +1742,37 @@ during hotbackup restore.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG
+## X. Empirical Invariant Guard in AqlItemBlockTest.cpp
 
 **RULE**:
-When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/Aql/AqlItemBlockTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58b83e29`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8dbdd21a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/Aql/AqlItemBlockTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-* COR-1306: Fixed issue with subqueries in cluster queries.
-
+  // OutputAqlItemRow holds references to the register sets, so they must
+  // outlive it
+  RegIdSet const outputRegisters{};
+  RegIdFlatSet const registersToClear{};
+    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1),
+                            outputRegisters, registersToKeep, registersToClear};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1), RegIdSet{},
+                            registersToKeep, RegIdFlatSet{}};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58b83e29` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8dbdd21a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

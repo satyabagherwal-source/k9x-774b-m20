@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-A5DN",
-    "timestamp": "2026-12-19T03:10:08.315Z",
-    "repository": "iPlug2/iPlug2",
-    "learningId": "learn-github-iplug2-iplug2",
-    "contentHash": "15388d7a8287c4083253032f0ee133154bbc163afd5853bca85d39173c2abf18",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-A6QK",
-    "timestamp": "2026-12-19T03:10:10.076Z",
-    "repository": "nats-io/nats.go",
-    "learningId": "learn-github-nats-io-nats-go",
-    "contentHash": "f93ae6e5ecadff87fd851853f43f370e553837707312ee24a5dce96965b66352",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-ACYK",
     "timestamp": "2026-12-19T03:10:18.140Z",
     "repository": "ytsaurus/ytsaurus",
@@ -7490,6 +7460,36 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "88a1127d0683f0509c93c4fb5f8022a19a612bca890c94be2d180d2b6a187a54",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ZBD4",
+    "timestamp": "2026-12-21T15:40:52.936Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "9e796f019230b18a792b2bfdb24e742a0099526153b3344f60a83f4c9215b93e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ZBEL",
+    "timestamp": "2026-12-21T15:40:52.989Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "6f1febccb7bc6f39698a2468a4d56b448072254d8c1047e427498638b99d1325",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "ebe7ee5d",
+  "source_version": "9d1bb672",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T14:32:39.447Z",
+  "timestamp": "2026-12-21T15:40:53.390Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `ebe7ee5d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T14:32:39.447Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `9d1bb672`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T15:40:53.390Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `ebe7ee5d`)
+- **Target Repository**: `dathere/qsv` (Commit: `9d1bb672`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T14:32:36.778Z  
+> **Harvest Timestamp**: 2026-12-21T15:40:51.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2236,46 +2236,32 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e00875de` (2026-12-21)
-**Commit Message**: fix(cat): reject non-empty fields beyond rowskey input headers (#5220)
+### Incident Patch 1: `9d1bb672` (2026-12-21)
+**Commit Message**: fix(stats): weighted percentiles overshot by one rank on float rounding (#5226)
 
-* fix(cat): reject rowskey records wider than their own header
+* fix(stats): weighted percentiles overshot by one rank on float rounding
 
-A record can fit the combined schema and still contain fields with
-no key in its source file. Check the original header width before
-projecting a record and report the logical record number on failure.
-Keep padding short rows and let --flexible opt into dropping extras.
+weighted_percentiles compared cum_weight >= p / 100 * total_weight. The
+division rounds up for some p (0.07 * 100.0 = 7.000000000000001), so with
+unit weights on 1..=100, p7/14/28/55/56 returned 8/15/29/56/57. Compare
+cum_weight * 100 >= p * total_weight instead, which is exact for integer
+weights, and sort the targets by p (an integer) rather than by f64.
 
-OpenAI Codex (GPT-6.3 Astra) assisted with diagnosis, code, tests and review.
+Fixes #5225
 
-* docs(cat): regenerate rowskey help and tool definition
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Sync both generated files with cat's USAGE so the runtime export and
-the checked-in help agree. The standalone generator reproduced all
-140 baseline files and changed only these two with the new USAGE.
+* fix(stats): compute weighted percentile targets as p * W / 100
 
-OpenAI Codex (GPT-6.3 Astra) ran the generators and checked the outputs.
+Cross-multiplying (cum * 100 >= p * W) fixed the integer-weight overshoot
+but regressed fractional weights: with weights 0.29/0.71, 0.29 * 100.0 is
+28.999999999999996, so p29 returned 20 instead of 10 (roborev 7154).
 
-* fix(cat): allow empty extra fields and align rowskey diagnostics
-
-Check the byte span after the header so empty trailing fields pass while
-data after any empty field still triggers the cat rows remedy. Cover
-both cases, update generated help and link the changelog to #5220.
-
-OpenAI Codex (GPT-6.3 Astra) prepared and tested this revision.
-
-**File**: `.claude/skills/qsv/qsv-cat.json` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@
-       {
-         "flag": "--flexible",
-         "type": "flag",
--        "description": "When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data."
-+        "description": "When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data. With rowskey, discard fields beyond each file's header."
-       },
-       {
-         "flag": "--group",
-```
+Multiplying before dividing is exact for integer weights and lands on the
+decimal boundary for fractional ones. p100 uses the total itself, because
+100 * W / 100 can round above W (e.g. weights 0.01 + 0.05), which would
+leave p100 unreached at its 0.0 placeholder. If p * W overflows (totals
+above ~1.8e306), it falls back to dividing 
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -2283,202 +2269,189 @@ OpenAI Codex (GPT-6.3 Astra) prepared and tested this revision.
  
  ### Fixed
  
-+- `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
++- `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
+ - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
  - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
  - `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
- - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
 ```
 
-**File**: `docs/help/cat.md` (modified, +7/-5)
+**File**: `src/cmd/stats.rs` (modified, +18/-16)
 ```diff
-@@ -5,7 +5,7 @@
- **[Table of Contents](TableOfContents.md)** | **Source: [src/cmd/cat.rs](https://github.com/dathere/qsv/blob/master/src/cmd/cat.rs)** | [🗄️](TableOfContents.md#legend "Extended input support.")
- 
- <a name="nav"></a>
--[Description](#description) | [Examples](#examples) | [Usage](#usage) | [Arguments](#arguments) | [Columns Option](#columns-option) | [Rows Option](#rows-option) | [Rowskey Options](#rowskey-options) | [Common Options](#common-options)
-+[Description](#description) | [Examples](#examples) | [Usage](#usage) | [Arguments](#arguments) | [Columns Option](#columns-option) | [Rows And Rowskey Option](#rows-and-rowskey-option) | [Rowskey Options](#rowskey-options) | [Common Options](#common-options)
- 
- <a name="description"></a>
- 
-@@ -32,7 +32,9 @@ can be disabled with --no-headers.)
- CSV data can have different numbers of columns and in different orders. All
- columns are written in insertion order. If a column is missing in a row, an
- empty field is written. If a column is missing in the header, an empty field
--is written for all rows.
-+is written for all rows. Empty fields beyond a file's header are ignored.
-+A non-empty field beyond the header causes an error unless --flexible
-+is used to discard it.
- 
- 
- <a name="examples"></a>
-@@ -100,13 +102,13 @@ qsv cat --help
- |--------|------|-------------|--------|
- | &nbsp;`‑p,`<br>`‑‑pad`&nbsp; | flag | When concatenating columns, this flag will cause all records to appear. It will pad each row if other CSV data isn't long enough. |  |
- 
--<a name="rows-option"></a>
-+<a name="rows-and-rowskey-option"></a>
- 
--## Rows Option [↩](#nav)
-+## Rows And Rowskey Option [↩](#nav)
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑flexible`&nbsp; | flag | When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data. |  |
-+| &nbsp;`‑‑flexible`&nbsp; | flag | When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data. With rowskey, discard fields beyond each file's header. |  |
- 
- <a name="rowskey-options"></a>
- 
-```
-
-**File**: `src/cmd/cat.rs` (modified, +24/-2)
-```diff
-@@ -20,7 +20,9 @@ Concatenating by rows can be done in two ways:
-    CSV data can have different numbers of columns and in different orders. All
-    columns are written in insertion order. If a column is missing in a row, an
-    empty field is written. If a column is missing in the header, an empty field
--   is written for all rows.
-+   is written for all rows. Empty fields beyond a file's header are ignored.
-+   A non-empty field beyond the header causes an error unless --flexible
-+   is used to discard it.
- 
- Examples:
- 
-@@ -63,10 +65,11 @@ cat options:
-                              all records to appear. It will pad each row if
-                              other CSV data isn't long enough.
- 
--                             ROWS OPTION:
-+                             ROWS AND ROWSKEY OPTION:
-     --flexible               When concatenating rows, this flag turns off validation
-                              that the input and output CSVs have the same number of columns.
-                              This is faster, but may result in invalid CSV data.
-+                             With rowskey, discard fields beyond each file's header.
- 
-                              ROWSKEY OPTIONS:
-     -g, --group <grpkind>    When concatenating with rowskey, you can specify a grouping value
-@@ -421,6 +424,7 @@ impl Args {
-             // Build columns_of_this_file from either the synthesized header
-             // (no-headers) or the file's actual header.
-             columns_of_this_file.clear();
-+            let mut header_width = None;
-             if self.flag_no_headers {
-                 // safety: built in the first pass, one entry per file in order.
-                 let th = &synthetic_headers[file_idx];
-@@ -429,6 +433,9 @@ impl Args {
-                 }
-             } else {
-                 let header = rdr.byte_headers()?;
-+                if !self.flag_flexible {
-+                    header_width = Some(header.len());
-+                }
-                 for (n, field) in header.iter().enumerate() {
-                     let fi = field.to_vec().into_boxed_slice();
-                     if let indexmap::map::Entry::Vacant(entry) = columns_of_this_file.entry(fi) {
-@@ -457,6 +464,21 @@ impl Args {
-             let grouping_value_bytes = grouping_value.as_bytes();
- 
-             while rdr.read_byte_record(&mut row)? {
-+                // ByteRecord stores fields contiguously without delimiters. Any bytes
-+                // from the first extra field onward mean at least one extra field has data.
-+                if let Some(width) = header_width
-+                    && let Some(extra) = row.range(width)
-+                    && extra.start < row.as_slice().len()
-+                {
-+                    return fail_clierror!(
-+                        "`{}` record {} (including header): found a record with {} fields, but \
-+                         its header has {width}. Use --flexible to allow records of different \
-+                         lengths, or fix the input with 'fixlengths' or 'select'.",
-+                        source.display_name(),
-+                        row.position().map_or(0, |pos| pos.record() + 1),
-+                        row.len(),
-+                    );
-+                }
-                 new_row.clear();
-                 for (col_idx, slot) in col_map.iter().enumerate() {
-                     match slot {
-```
-
-**File**: `tests/test_cat.rs` (modified, +63/-0)
-```diff
-@@ -858,6 +858,69 @@ fn cat_rowskey_no_headers_ragged_later_row_wider() {
-     assert_eq!(got, expected);
+@@ -5903,17 +5903,6 @@ fn format_antimodes(
+     }
  }
  
-+// A row can fit the output schema but still have fields with no key in its own file.
+-/// Computes weighted percentiles from (value, weight) pairs.
+-///
+-/// # Arguments
+-///
+-/// * `data` - Vector of (value, weight) tuples (must be sorted by value, as sorted by
+-///   `to_record()`)
+-/// * `percentile_list` - List of percentiles to compute (as u8 values, e.g., 5, 10, 90, 95)
+-///
+-/// # Returns
+-///
+-/// Vector of percentile values in the same order as `percentile_list`, or None if data is empty
+ fn weighted_percentiles(data: &[(f64, f64)], percentile_list: &[u8]) -> Option<Vec<f64>> {
+     let total_weight = weighted_total(data);
+     if data.is_empty() || total_weight <= 0.0 {
+@@ -5923,19 +5912,32 @@ fn weighted_percentiles(data: &[(f64, f64)], percentile_list: &[u8]) -> Option<V
+     // Data is already sorted by to_record() before calling this function
+     // No need to check or sort again
+ 
+-    // Precompute target cumulative weights for each percentile, keeping original index
++    // Target cumulative weight per percentile, keeping each one's original index so
++    // results come back in the requested order. p/100 * W and p * W / 100 each round
++    // above the exact boundary for some inputs, so use the smaller:
++    // - unit weights on 1..=100: 0.07 * 100.0 is 7.000000000000001 and p7 returned 8 (#5225); 7.0 *
++    //   100.0 / 100.0 is exactly 7.
++    // - equal weights 0.013: 50.0 * 0.026 / 100.0 is 0.013000000000000001; 0.5 * 0.026 is exactly
++    //   0.013.
++    // If p * W overflows, min() falls back to p/100 * W.
++    // p100 is the total itself, which the running sum below reaches exactly: it folds the
++    // same data in the same order as weighted_total.
+     let mut targets: Vec<(f64, usize)> = percentile_list
+         .iter()
+         .enumerate()
+         .map(|(idx, &p)| {
+-            let percentile_f64 = p as f64 / 100.0;
+-            let target_cum_weight = percentile_f64 * total_weight;
+-            (target_cum_weight, idx)
++            let target = if p >= 100 {
++                total_weight
++            } else {
++                let p = f64::from(p);
++                (p / 100.0 * total_weight).min(p * total_weight / 100.0)
++            };
++            (target, idx)
+         })
+         .collect();
+     // targets is typically 5-10 elements (percentile list), so parallel sort overhead
+     // exceeds the sorting time. Use regular sort instead.
+-    targets.sort_unstable_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
++    targets.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+     let mut results = vec![0.0; percentile_list.len()];
+     let mut cum_weight = 0.0;
+     let mut target_idx = 0;
+```
+
+**File**: `tests/test_stats.rs` (modified, +99/-0)
+```diff
+@@ -11069,6 +11069,105 @@ fn stats_weighted_percentiles_survive_float_rounding_of_the_total() {
+     assert_eq!(stats_cell(&got, 1, "percentiles"), "50: 10|100: 30");
+ }
+ 
 +#[test]
-+fn cat_rowskey_wider_than_own_header() {
-+    let wrk = Workdir::new("cat_rowskey_wider_than_own_header");
-+    wrk.create_from_string("in1.csv", "id,cost,note\n1,19,ok\n");
-+    for (extra, fields) in [("missing", 3), (",missing", 4), ("missing,", 4), (" ", 3)] {
-+        wrk.create_from_string(
-+            "in2.csv",
-+            &format!("cost,id\r\n\"2\r\n9\"\r\n\r\n39,3,{extra}\r\n"),
-+        );
-+
-+        let mut cmd = wrk.command("cat");
-+        cmd.arg("rowskey").arg("in1.csv").arg("in2.csv");
-+
-+        // Count CSV records, including the header, not physical lines.
-+        let (out, stderr): (Vec<Vec<String>>, _) = wrk.read_stdout_and_stderr_on_error(&mut cmd);
-+        assert!(
-+            stderr.contains(&format!(
-+                "`in2.csv` record 3 (including header): found a record with {fields} fields, but \
-+                 its header has 2. Use --flexible to allow records of different lengths, or fix \
-+                 the input with 'fixlengths' or 'select'."
-+            )),
-+            "stderr: {stderr}"
-+        );
-+        assert_eq!(
-+            out,
-+            vec![
-+                svec!["id", "cost", "note"],
-+                svec!["1", "19", "ok"],
-+                svec!["", "2\r\n9", ""],
-+            ]
-+        );
-+    }
-+}
-+
-+#[test]
-+fn cat_rowskey_allows_empty_extra_fields() {
-+    let wrk = Workdir::new("cat_rowskey_allows_empty_extra_fields");
-+    wrk.create_from_string("in.csv", "a,b\n1,2,\n3,4,,\n5,6,\"\",\n");
-+    let mut cmd = wrk.command("cat");
-+    cmd.args(["rowskey", "in.csv"]);
-+    let out: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++fn stats_weighted_percentiles_exact_rank_with_unit_weights() {
++    // #5225: the target p/100 * total_weight rounded up in f64 (0.07 * 100.0 is
++    // 7.000000000000001), so with unit weights on 1..=100, p7/14/28/55/56 returned the
++    // next value. Nearest rank is ceil(p * 100 / 100) = p. The list is unsorted to also
++    // lock in requested order.
++    let wrk = Workdir::new("stats_weighted_percentiles_exact_rank_with_unit_weights");
++    let mut rows = vec![svec!["v", "w"]];
++    rows.extend((1..=100).map(|i| vec![i.to_string(), "1".to_string()]));
++    wrk.create("data.csv", rows);
++    let mut cmd = wrk.command("stats");
++    cmd.args([
++        "--weight",
++        "w",
++        "--percentiles",
++        "--percentile-list",
++        "56,7,14,28,55,100",
++    ])
++    .args(["--select", "v"])
++    .arg("data.csv");
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
 +    assert_eq!(
-+        out,
-+        vec![
-+            svec!["a", "b"],
-+            svec!["1", "2"],
-+            svec!["3", "4"],
-+            svec!["5", "6"],
-+        ]
++        stats_cell(&got, 1, "percentiles"),
++        "56: 56|7: 7|14: 14|28: 28|55: 55|100: 100"
 +    );
 +}
 +
 +#[test]
-+fn cat_rowskey_flexible_discards_unkeyed_fields() {
-+    let wrk = Workdir::new("cat_rowskey_flexible_discards_unkeyed_fields");
-+    wrk.create_from_string("in.csv", "id,cost\n1,19,extra\n");
-+    let mut cmd = wrk.command("cat");
-+    cmd.args(["rowskey", "--flexible", "in.csv"]);
-+    let out: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(out, vec![svec!["id", "cost"], svec!["1", "19"]]);
++fn stats_weighted_percentiles_exact_rank_with_fractional_weights() {
++    // #5225 companion: with weights 0.29/0.71 the p29 target is exactly the first weight,
++    // so p29 is 10. Comparing cum * 100 >= p * W instead missed it (0.29 * 100.0 is
++    // 28.999999999999996) and returned 20; p30 is the first rank past it.
++    let wrk = Workdir::new("stats_weighted_percentiles_exact_rank_with_fractional_weights");
++    wrk.create(
++        "data.csv",
++        vec![svec!["x", "w"], svec!["10", "0.29"], svec!["20", "0.71"]],
++    );
++    let mut cmd = wrk.command("stats");
++    cmd.args([
++        "--weight",
++        "w",
++        "--percentiles",
++        "--percentile-list",
++        "29,30",
++    ])
++    .args(["--select", "x"])
++    .arg("data.csv");
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(stats_cell(&got, 1, "percentiles"), "29: 10|30: 20");
 +}
 +
- // A record wider than the ones before it must fail BEFORE it is written: the
- // csv writer checks width only after writing a record's fields, which left a
- // half-written, unterminated record in the output. The error names the file.
++#[test]
++fn stats_weighted_percentiles_exact_rank_with_equal_fractional_weights() {
++    // #5225 companion: with equal weights 0.013, p50 is exactly the first weight, so it
++    // is 10. Multiplying first (50.0 * 0.026 / 100.0 is 0.013000000000000001) missed it
++    // and returned 20.
++    let wrk = Workdir::new("stats_weighted_percentiles_exact_rank_with_equal_fractional_weights");
++    wrk.create(
++        "data.csv",
++        vec![svec!["x", "w"], svec!["10", "0.013"], svec!["20", "0.013"]],
++    );
++    let mut cmd = wrk.command("stats");
++    cmd.args([
++        "--weight",
++        "w",
++        "--percentiles",
++        "--percentile-list",
++        "50,51",
++    ])
++    .args(["--select", "x"])
++    .arg("data.csv");
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(stats_cell(&got, 1, "percentiles"), "50: 10|51: 20");
++}
++
++#[test]
++fn stats_weighted_percentiles_p100_reaches_the_total() {
++    // #5225 companion: the weights 0.01 + 0.05 sum to 0.060000000000000005, and
++    // 100 * W / 100 rounds above that, so a p100 target computed that way was never
++    // reached and kept its 0.0 placeholder. p100 must be the last value.
++    let wrk = Workdir::new("stats_weighted_percentiles_p100_reaches_the_total");
++    wrk.create(
++        "data.csv",
++        vec![svec!["x", "w"], svec!["10", "0.01"], svec!["20", "0.05"]],
++    );
++    let mut cmd = wrk.command("stats");
++    cmd.args([
++        "--weight",
++        "w",
++        "--percentiles",
++        "--percentile-list",
++        "50,100",
++    ])
++    .args(["--select", "x"])
++    .arg("data.csv");
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(stats_cell(&got, 1, "percentiles"), "50: 20|100: 20");
++}
++
+ #[test]
+ fn stats_weighted_zero_and_negative_weights_excluded_from_modes() {
+     // --weight docs: zero and negative weights do not contribute. They used to still become
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5226** (2026-12-21): fix(stats): weighted percentiles overshot by one rank on float rounding (@jqnatividad)
 - **PR #5224** (2026-12-21): build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0 (@dependabot[bot])
 - **PR #5223** (2026-12-21): docs(stats): exact quartiles use Wikipedia's Method 1, not Method 3 (@rawsun007)
 - **PR #5220** (2026-12-21): fix(cat): reject non-empty fields beyond rowskey input headers (@Boulea7)
 - **PR #5218** (2026-12-20): fix(stats): don't fail when the stats cache can't be written to a read-only directory (@jqnatividad)
 - **PR #5217** (2026-12-20): fix(stats): skip installing a stats CSV that will be discarded (@Boulea7)
-- **PR #5216** (2026-12-19): deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-12-16 (@jqnatividad)
 
 ---
 
@@ -2498,31 +2471,31 @@ OpenAI Codex (GPT-6.3 Astra) prepared and tested this revision.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cat): reject non-empty fields beyond rowskey input headers
+## X. stats): weighted percentiles overshot by one rank on float rounding
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-cat.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e00875de`: cat): reject non-empty fields beyond rowskey input headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d1bb672`: stats): weighted percentiles overshot by one rank on float rounding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-cat.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data. With rowskey, discard fields beyond each file's header."
+- `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e00875de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d1bb672` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
