@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-IHJX",
-    "timestamp": "2026-12-19T06:04:35.037Z",
-    "repository": "astral-sh/ruff",
-    "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "66cb40225bc92a1ae1cba10943a34f961fd12bdb9248c5bd46feeccf060ddb8e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-IN41",
     "timestamp": "2026-12-19T06:04:42.241Z",
     "repository": "kumahq/kuma",
@@ -7490,6 +7475,21 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "000875c72137c2a750dc50e4e06c232389da5e0c9d0d9c5ebe0b7ded8d8ac30a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ZDQM",
+    "timestamp": "2026-12-21T18:28:53.710Z",
+    "repository": "preactjs/preact",
+    "learningId": "learn-github-preactjs-preact",
+    "contentHash": "2893f1fcb8cb0e8bfd8e1b44558f94244a28af1e8574d7e0ec4727e15c22f6ae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

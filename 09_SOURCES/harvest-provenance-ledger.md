@@ -20843,3 +20843,4 @@ Every entry in this ledger must capture:
 | `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `40991b16` | Multi-dimensional audit evidence | 2026-12-21T18:15:26.676Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `b2c84cff` | Multi-dimensional audit evidence | 2026-12-21T18:15:34.302Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `d8c3b330` | Multi-dimensional audit evidence | 2026-12-21T18:15:39.006Z |
+| `learn-github-preactjs-preact` | `https://github.com/preactjs/preact` | `de320a8d` | Multi-dimensional audit evidence | 2026-12-21T18:28:53.738Z |

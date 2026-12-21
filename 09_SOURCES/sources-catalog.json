@@ -10073,10 +10073,10 @@
     "repository": "preactjs/preact",
     "platform": "github",
     "sourceUrl": "https://github.com/preactjs/preact",
-    "sourceVersion": "78cec516",
+    "sourceVersion": "de320a8d",
     "license": "MIT",
-    "contentHash": "6ada57c2b77f1edf85af70dd199c890664a9ad99808df1bd9c00607637600c18",
-    "lastHarvestedAt": "2026-12-07T16:57:22.993Z",
+    "contentHash": "2893f1fcb8cb0e8bfd8e1b44558f94244a28af1e8574d7e0ec4727e15c22f6ae",
+    "lastHarvestedAt": "2026-12-21T18:28:53.738Z",
     "learningId": "learn-github-preactjs-preact"
   },
   "alyssaxuu-later": {

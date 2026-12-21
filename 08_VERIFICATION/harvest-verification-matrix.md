@@ -20810,3 +20810,4 @@
 | `CYCLE-20261221-I30U` | `2026-12-21T18:15:26.670Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15313` | Yes (`5ef44bbd...`) |
 | `CYCLE-20261221-I8WP` | `2026-12-21T18:15:34.297Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12102` | Yes (`4168b156...`) |
 | `CYCLE-20261221-ICJD` | `2026-12-21T18:15:39.001Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15314` | Yes (`000875c7...`) |
+| `CYCLE-20261221-ZDQM` | `2026-12-21T18:28:53.710Z` | `preactjs/preact` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15315` | Yes (`2893f1fc...`) |

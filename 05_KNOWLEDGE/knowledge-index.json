@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T18:15:51.894Z",
+  "last_updated": "2026-12-21T18:29:08.417Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39272,
+  "total_items": 39274,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237190,9 +237190,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5c229e16223ca8a966b9f2a8041f7e4d33897edbc053a107f8d679e24bac9a9",
+      "content_hash": "f2009d9ca4e9937d0c5180d1439cc88b002dd3dfcac653de3d0e6a1d66375e51",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T17:18:36.599Z"
+      "persisted_at": "2026-12-21T18:29:08.060Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237202,9 +237202,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcd110df02343cee7c7d0d786d228bcccf5ada8d135501b7be0f3e043f553dc2",
+      "content_hash": "eb58bf03d2867014d503a18cd96659af02b72ba88677cb20c94abf06e9f68454",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:18:36.884Z"
+      "persisted_at": "2026-12-21T18:29:08.417Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -250590,9 +250590,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4e316957643c60e66153450b25cac4bbe35a73927deedb23f07e73c193c01a8",
+      "content_hash": "c086bf44ac1a6960f6b6c23aabd6a1ee1bffb0e829953f4ce78b33a8580a8a12",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T16:51:46.254Z"
+      "persisted_at": "2026-12-21T18:29:06.104Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -289969,8 +289969,8 @@
       "slug": "preactjs-preact",
       "platform": "github",
       "source_url": "https://github.com/preactjs/preact",
-      "source_version": "78cec516",
-      "content_hash": "6ada57c2b77f1edf85af70dd199c890664a9ad99808df1bd9c00607637600c18",
+      "source_version": "de320a8d",
+      "content_hash": "2893f1fcb8cb0e8bfd8e1b44558f94244a28af1e8574d7e0ec4727e15c22f6ae",
       "dossier_path": "07_PROJECT_LEARNING/preactjs-preact-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/preactjs-preact-learnings.md",
       "promoted_rules": [
@@ -289993,6 +289993,11 @@
           "number": 12804,
           "title": "Empirical Invariant Guard in .oxlintrc.json",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15315,
+          "title": "Empirical Invariant Guard in component-stack.js",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290000,7 +290005,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T16:57:22.589Z",
+      "verified_at": "2026-12-21T18:28:53.102Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290042,10 +290047,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-preactjs-preact-architecture-intelligence-preactjs-preact-core-invariants.md",
       "title": "Architecture Intelligence: preactjs/preact Core Invariants",
       "repository": "preactjs/preact",
-      "source_version": "78cec516",
-      "content_hash": "39760ce71a6bcefdf26dcda3680fb7cfb9850a3afd758d01960b73fe68983724",
+      "source_version": "de320a8d",
+      "content_hash": "2cfcf062117319ef9180f14173e6d6144f36e8b44955aceabbb124e328334416",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:57:23.748Z"
+      "persisted_at": "2026-12-21T18:28:54.706Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-preactjs-preact": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-preactjs-preact",
@@ -290054,10 +290059,10 @@
       "relative_path": "08_VERIFICATION/preactjs-preact-verification-protocol-empirical-defect-shield-for-preactjs-preac.md",
       "title": "Verification Protocol: Empirical Defect Shield for preactjs/preact",
       "repository": "preactjs/preact",
-      "source_version": "78cec516",
-      "content_hash": "818af45146f90197b1de79c99f3074432627b0be0d6e8d99274fb7e281a0a7f1",
+      "source_version": "de320a8d",
+      "content_hash": "89b222d9ce9ecbcbd4cc5f068d37ac8d690a8654041fefbd53602bf5eacee2b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:57:24.079Z"
+      "persisted_at": "2026-12-21T18:28:55.162Z"
     },
     "learn-github-krakend-krakend-ce": {
       "learning_id": "learn-github-krakend-krakend-ce",
@@ -290186,9 +290191,9 @@
       "title": "Architecture Intelligence: preactjs-preact-learnings Core Invariants",
       "repository": "preactjs-preact-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc8f642109d6546bd40d1bb91c6c781542cbb16eabd6900ca7afa176b7838d09",
+      "content_hash": "9f8ff5cababe78ed2339f3f6661df1c474e168cc4d393a2fb1e1560b4a1689a3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:57:32.992Z"
+      "persisted_at": "2026-12-21T18:29:02.507Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-preactjs-preact-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-preactjs-preact-learnings",
@@ -290198,9 +290203,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for preactjs-preact-learnings",
       "repository": "preactjs-preact-learnings",
       "source_version": "HEAD",
-      "content_hash": "1574f9f71b9593bbf124f62660054124b45ffa044d2cc3d2e07bbe096b9d0e0a",
+      "content_hash": "d739cb65c3fbee8382169ccf867ec283146eac473395c2f53d6551d93911c99d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:57:33.319Z"
+      "persisted_at": "2026-12-21T18:29:02.835Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-learnings-core-invariants",
@@ -461314,13 +461319,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GZHA-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZOGB-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0115194466e3783e0970e2459ca5aebb1dc82eb955827b52d0bd86c91d4ae351",
+      "content_hash": "33d4942712ef0b9fa27c97f216c417a4e5ecc8c863a3ea5ba873adef40ca34da",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T17:18:36.191Z"
+      "persisted_at": "2026-12-21T18:29:07.595Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -551789,6 +551794,32 @@
       "content_hash": "5731c5621396715687db0f64843fb5d08d778cc9e0365d7110cd7199ac3b2cac",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T18:15:46.171Z"
+    },
+    "rule-15315": {
+      "learning_id": "rule-15315",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15315,
+      "title": "Empirical Invariant Guard in component-stack.js",
+      "source_url": "https://github.com/preactjs/preact",
+      "source_version": "de320a8d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T18:28:53.102Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-component-stack-js": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-component-stack-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZK5S-empirical-invariant-guard-in-component-stack-js.md",
+      "title": "Empirical Invariant Guard in component-stack.js",
+      "repository": "preactjs-preact-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cfd41717f0230c0cc8e7239fa48d43b2c5b6e25ce1b7f8783749987c82467bee",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T18:29:02.033Z"
     }
   },
   "ai-builder-brain": {

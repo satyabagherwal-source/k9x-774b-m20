@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T18:15:39.013Z",
-  "total_cycles_completed": 19541,
-  "total_learnings_persisted": 19541,
-  "total_rules_promoted": 16558,
+  "last_updated": "2026-12-21T18:28:53.746Z",
+  "total_cycles_completed": 19542,
+  "total_learnings_persisted": 19542,
+  "total_rules_promoted": 16559,
   "history": [
-    {
-      "timestamp": "2026-12-20T13:27:08.789Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T13:27:23.866Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T18:15:39.013Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T18:28:53.746Z",
+      "repository": "preactjs/preact",
+      "learningId": "learn-github-preactjs-preact",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
