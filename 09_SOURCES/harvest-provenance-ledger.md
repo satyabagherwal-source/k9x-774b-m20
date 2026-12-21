@@ -20742,3 +20742,7 @@ Every entry in this ledger must capture:
 | `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `cadd2b07` | Multi-dimensional audit evidence | 2026-12-21T06:07:14.144Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `fe334a3f` | Multi-dimensional audit evidence | 2026-12-21T06:07:19.022Z |
 | `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `141b781b` | Multi-dimensional audit evidence | 2026-12-21T06:24:44.620Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `cc02615c` | Multi-dimensional audit evidence | 2026-12-21T06:42:24.324Z |
+| `learn-github-fb55-css-select` | `https://github.com/fb55/css-select` | `dc0f889c` | Multi-dimensional audit evidence | 2026-12-21T06:42:26.538Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `3b4da244` | Multi-dimensional audit evidence | 2026-12-21T06:42:34.863Z |
+| `learn-dom-f-1fdcf823` | `project://fb55-css-select` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md` | 2026-12-21T06:43:27.965Z |

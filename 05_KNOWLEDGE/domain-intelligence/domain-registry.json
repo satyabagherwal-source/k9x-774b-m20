@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T06:25:02.241Z",
-  "total_records": 4554,
+  "last_updated": "2026-12-21T06:43:36.113Z",
+  "total_records": 4555,
   "domains": {
     "A": {
       "total": 55,
@@ -1620,7 +1620,7 @@
       ]
     },
     "F": {
-      "total": 215,
+      "total": 216,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1836,7 +1836,8 @@
         "DOM-F-60F32277",
         "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva",
         "domain_intelligence-design-intelligence-kubai087-kubai-icons-core-invariants",
-        "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants",
+        "DOM-F-1FDCF823"
       ]
     },
     "G": {
@@ -10441,8 +10442,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "7bb6cc185dc8e83646a1d309c78f9ab33eadd9770b369658dd5d7b673b5fdc92",
-      "created_at": "2026-12-19T02:56:08.082Z"
+      "content_hash": "8d15b4f959e4e47bf6a3f4ed4f841275a58342dc2f492ad3ce69dae75a052b09",
+      "created_at": "2026-12-21T06:42:35.840Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -15468,8 +15469,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "b33f1d650479133add4f8ab31cc4f7751c9e4e26c5f7aaea816e06364b3cea1a",
-      "created_at": "2026-12-19T02:56:13.037Z"
+      "content_hash": "ca86c11bd2e050b621d1dc4e1e8e2bd03f3cf07e0e19d28bddf55b7f01951411",
+      "created_at": "2026-12-21T06:43:36.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -26992,8 +26993,8 @@
       "title": "Technical Construction Intelligence: fb55/css-select Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-technical-construction-intelligence-fb55-css-select-core-invaria.md",
       "repository": "fb55/css-select",
-      "content_hash": "cfcb5d11bb378ce43d396b59a719a2b9c4d5daaf7651d646932ff8c758cff110",
-      "created_at": "2026-12-15T13:00:14.943Z"
+      "content_hash": "1cae201f69df7c4e104654f85d679b976199eea266f98f4f4876944736e935c6",
+      "created_at": "2026-12-21T06:42:27.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-css-select-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-css-select-learnings-core-invariants",
@@ -27001,8 +27002,8 @@
       "title": "Technical Construction Intelligence: fb55-css-select-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-learnings-technical-construction-intelligence-fb55-css-select-le.md",
       "repository": "fb55-css-select-learnings",
-      "content_hash": "49ade14e1f5bc7365c69b6bb968ad42c63ae6e22d201371cb084ab89bb2fecb5",
-      "created_at": "2026-12-15T13:00:27.961Z"
+      "content_hash": "b3d91e4e9677d585fe0871ffd7d78b1454f27c6424b3c565abec5efb50bf4835",
+      "created_at": "2026-12-21T06:43:34.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-cheeriojs-dom-serializer-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cheeriojs-dom-serializer-core-invariants",
@@ -42037,8 +42038,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "2185d241ea1d57ca9a72a2454003d73d6f99a16a358562c39e74f6838506aa59",
-      "created_at": "2026-12-19T14:36:34.217Z"
+      "content_hash": "7f4842dffcdc9dc3fb0aae379133e6d1774f2191091328c67ee93817e1c2e5a2",
+      "created_at": "2026-12-21T06:42:25.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -52268,8 +52269,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "c9556a261ae8099700abbe0d50c6bd8f54b1bcf5599d830940d4539bd8256c7b",
-      "created_at": "2026-12-19T14:36:48.473Z"
+      "content_hash": "1b5bb66d46ca3c8a89d719f138e89d7c013fc6b133f71dd5a4daf0c8bd34073c",
+      "created_at": "2026-12-21T06:42:41.616Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
@@ -82025,6 +82026,54 @@
       "repository": "kubai087-kubai-icons-learnings",
       "content_hash": "390cdf5e1a6d2c0ce05428bda06ad03e0fc393618c3964ec8f1b477306327640",
       "created_at": "2026-12-21T05:54:47.489Z"
+    },
+    "DOM-F-1FDCF823": {
+      "record_id": "DOM-F-1FDCF823",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): fb55/css-select",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  \n> **Source**: github ([https://github.com/fb55/css-select](https://github.com/fb55/css-select))  \n> **Source Version**: `dc0f889c`  \n> **License**: BSD-2-Clause  \n> **Synthesized By**: zero-clone-structural-synth",
+      "content_hash": "a85bd6c9cc43a547b56420b4b4fa64c761f522bc4dfb8d846f581b1e77e8e375",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  \n> **Source**: github ([https://github.com/fb55/css-s -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  \n> **Source**: github ([https://github.com/fb55/css-s",
+      "provenance": {
+        "source_uri": "project://fb55-css-select/fb55-css-select-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T06:42:42.749Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fb55-css-select)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of fb55-css-select"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T06:43:27.883Z"
     }
   }
 }

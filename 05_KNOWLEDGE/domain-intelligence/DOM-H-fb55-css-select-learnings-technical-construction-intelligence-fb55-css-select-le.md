@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T13:00:27.470Z",
+  "timestamp": "2026-12-21T06:43:33.913Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fb55-css-select-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fb55-css-select-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T13:00:27.470Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T06:43:33.913Z`  
 > **Learning ID**: `LEARN-EVO-fb55-css-select-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fb55-css-select-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  
 > **Source**: github ([https://github.com/fb55/css-select](https://github.com/fb55/css-select))  
-> **Source Version**: `4c1b4c83`  
+> **Source Version**: `dc0f889c`  
 > **License**: BSD-2-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T13:00:12.346Z  
+> **Timestamp**: 2026-12-21T06:42:25.255Z  
 > **Learning ID**: `learn-github-fb55-css-select`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fb55/css-select](https://github.com/fb55/css-select))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:00:07.087Z  
+> **Harvest Timestamp**: 2026-12-21T06:42:25.248Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -856,27 +856,28 @@ import { getElementParent } from "./querying.js";
  * @param options Configuration object for cache behavior.
  * @param options.adapter Adapter implementation used for DOM access.
  * @param options.cacheResults Whether results should be memoized by input root.
- * @param isMatch Compiled matcher function to wrap with caching.
+ * @param isMatch Compiled matcher function to wrap with caching. It returns
+ * `undefined` for an element that does not match where its descendants can.
  */
 export function cacheParentResults<Node, ElementNode extends Node>(
     next: CompiledQuery<ElementNode>,
     { adapter, cacheResults }: InternalOptions<Node, ElementNode>,
-    isMatch: (element: ElementNode) => boolean,
+    isMatch: (element: ElementNode) => boolean | undefined,
 ): CompiledQuery<ElementNode> {
     if (cacheResults === false || typeof WeakMap === "undefined") {
-        return (element) => next(element) && isMatch(element);
+        return (element) => next(element) && isMatch(element) === true;
     }
 
     // Use a cache to avoid re-checking children of an element.
 
     // @ts-expect-error `Node` is not extending object
-    const resultCache = new WeakMap<Node, boolean>();
+    const resultCache = new WeakMap<Node, boolean | undefined>();
 
     function addResultToCache(element: ElementNode) {
         const isMatched = isMatch(element);
 
         resultCache.set(element, isMatched);
-        return isMatched;
+        return isMatched === true;
     }
 
     return function cachedMatcher(element) {
@@ -900,7 +901,7 @@ export function cacheParentResults<Node, ElementNode extends Node>(
             node = parent;
         } while (!resultCache.has(node));
 
-        return resultCache.get(node) ? addResultToCache(element) : false;
+        return resultCache.get(node) !== false && addResultToCache(element);
     };
 }
 
@@ -1112,7 +1113,10 @@ export function isTraversal(token: InternalSelector): token is Traversal {
  */
 export function sortRules(array: InternalSelector[]): void {
     const ratings = array.map(getQuality);
-    for (let index = 1; index < array.length; index++) {
+    // Insertion sort is quadratic; past eight moves per token, the built-in sort takes over.
+    let moves = 8 * array.length;
+
+    insertion: for (let index = 1; index < array.length; index++) {
         const procNew = ratings[index];
 
         if (procNew < 0) {
@@ -1125,11 +1129,40 @@ export function sortRules(array: InternalSelector[]): void {
             currentIndex > 0 && procNew < ratings[currentIndex - 1];
             currentIndex--
         ) {
+            if (--moves < 0) {
+                break insertion;
+            }
+
             const token = array[currentIndex];
             array[currentIndex] = array[currentIndex - 1];
             array[currentIndex - 1] = token;
             ratings[currentIndex] = ratings[currentIndex - 1];
             ratings[currentIndex - 1] = procNew;
+        }
+    }
+
+    if (moves < 0) {
+        /*
+         * No swap moves a token past a traversal or a token of equal quality,
+         * so a stable sort by compound, then quality, gives the same order.
+         */
+        let compound = 0;
+        const compounds: number[] = [];
+        const order: number[] = [];
+        for (let index = 0; index < array.length; index++) {
+            compounds.push(ratings[index] < 0 ? ++compound : compound);
+            order.push(index);
+        }
+        const tokens = [...array];
+
+        order.sort(
+            (a, b) => compounds[a] - compounds[b] || ratings[a] - ratings[b],
+        );
+
+        for (let index = 0; index < array.length; index++) {
+            if (order[index] !== index) {
+                array[index] = tokens[order[index]];
+            }
         }
     }
 }
@@ -1235,7 +1268,7 @@ import type {
     Element as DomHandlerElement,
     AnyNode as DomHandlerNode,
 } from "domhandler";
-import { isTag } from "domhandler";
+import { isCDATA, isTag, isText } from "domhandler";
 import * as DomUtils from "domutils";
 import { compileToken } from "./compile.js";
 import { findAll, findOne, getNextSiblings } from "./helpers/querying.js";
@@ -1248,9 +1281,36 @@ import type {
     Query,
 } from "./types.js";
 
+/**
+ * Read a node's browser `textContent`. Unlike `DomUtils.textContent`, this
+ * skips the document the parse5 adapter keeps as a `<template>`'s content.
+ * @param node Node to read.
+ */
+function readTextContent(node: DomHandlerNode): string {
+    let text = "";
+    const stack: (DomHandlerNode | undefined)[] = [node];
+
+    while (stack.length > 0) {
+        const current = stack.pop();
+
+        if (current === undefined) {
+            continue;
+        }
+        if (isText(current)) {
+            text += current.data;
+        } else if (isTag(current) || isCDATA(current)) {
+            // Reversed, so the first child is read first.
+            for (let index = current.children.length - 1; index >= 0; index--) {
+                stack.push(current.children[index]);
+            }
+        }
+    }
+    return text;
+}
+
 const isEqualDefault = <Node>(a: Node, b: Node) => a === b;
 const defaultOptions: InternalOptions<DomHandlerNode, DomHandlerElement> = {
-    adapter: { ...DomUtils, isTag },
+    adapter: { ...DomUtils, isTag, getText: readTextContent },
     equals: isEqualDefault,
 };
 
@@ -1479,6 +1539,14 @@ const textControl =
     "input:is([type=text i],[type=search i],[type=url i],[type=tel i],[type=email i],[type=password i],[type=date i],[type=month i],[type=week i],[type=time i],[type=datetime-local i],[type=number i])";
 
 /**
+ * Inputs that the `required` attribute applies to. `:optional` doesn't use
+ * this, as browsers disagree on whether the excluded types are optional.
+ * @see {@link https://html.spec.whatwg.org/multipage/input.html#attr-input-required}
+ */
+const requirableInput =
+    "input:not([type=hidden i],[type=range i],[type=color i],[type=submit i],[type=image i],[type=reset i],[type=button i])";
+
+/**
  * Aliases are pseudos that are expressed as selectors.
  */
 export const aliases: Record<string, string> = {
@@ -1499,7 +1567,7 @@ export const aliases: Record<string, string> = {
         ":is(button, input, select, textarea, optgroup, option, fieldset):not(:disabled)",
     checked:
         ":is(:is(input[type=radio], input[type=checkbox])[checked], :selected)",
-    required: ":is(input, select, textarea)[required]",
+    required: `:is(${requirableInput}, select, textarea)[required]`,
     optional: ":is(input, select, textarea):not([required])",
 
     "read-only": `[readonly]:is(textarea, ${textControl})`,
@@ -1562,118 +1630,117 @@ export const aliases: Record<string, string> = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c1b4c83` (2026-12-10)
-**Commit Message**: fix: search a document root when a selector tests next siblings (#1970)
+### Incident Patch 1: `c522bfd2` (2026-12-20)
+**Commit Message**: docs: remove Tidelift security contact (#1985)
 
-When a selector list tests next siblings (`:scope +`, `:scope ~`, or a relative `+` / `~`), `prepareContext` wrapped a single root in an array with its next siblings instead of returning its children. Because `selectAll` and `selectOne` skip non-element nodes without descending into them, querying a document root returned nothing:
+**File**: `README.md` (modified, +0/-6)
+```diff
+@@ -310,9 +310,3 @@ _As defined by CSS 4 and / or jQuery._
+ ---
+ 
+ License: BSD-2-Clause
+-
+-## Security contact information
+-
+-To report a security vulnerability, please use the
+-[Tidelift security contact](https://tidelift.com/security). Tidelift will
+-coordinate the fix and disclosure.
+```
+
+---
+
+### Incident Patch 2: `612776cf` (2026-12-20)
+**Commit Message**: fix(pseudos): limit :required to inputs that can be required (#1974)
+
+`:required` matched every `<input>` with a `required` attribute, including types that `required` doesn't apply to:
 
 ```js
-const document = parseDocument("<p>1</p><p>2</p>");
-selectAll("p", document); // [p, p]
-selectAll("p, :scope + p", document); // was []; now [p, p]
-selectOne("p, :scope ~ p", document); // was null; now the first p
+selectAll(":required", parseDocument('<input type="hidden" name="csrf" required>'));
+// before: [input], now: []
 ```
 
-For a single non-element root, `prepareContext` now returns the root's children followed by its next siblings, so a document root is searched as it is when next siblings are not needed. A document has no next siblings, and a text or comment root has no children, so its next siblings are searched as before. Element and array roots are unchanged.
+The `required` attribute doesn't apply to hidden, range, color, submit, image, reset and button inputs ([attr-input-required](https://html.spec.whatwg.org/multipage/input.html#attr-input-required)), so they are never `:required` ([selector-required](https://html.spec.whatwg.org/multipage/semantics-other.html#selector-required)). Chrome, Firefox and Safari all leave a hidden input with `required` out of `:required` ([WPT test](https://github.com/web-platform-tests/wpt/blob/50ef8bc2b830689f21732e2637150ca4754c315e/html/semantics/selectors/pseudo-classes/required-optional-hidden.html), [results](https://wpt.fyi/results/html/semantics/selectors/pseudo-classes/required-optional-hidden.html?run_id=6217594651279360&run_id=4837850072481792&run_id=6230136828198912)), and Chrome and Firefox leave out the other six types too. `:required` now skips these types. A missing or unknown `type` 
 
-The new test in `test/api.ts` checks that `selectAll("p, :scope + p", document)` returns both `<p>` elements (master returns `[]`), and that `selectAll(":scope + p", text, { context: first })` still finds the `<p>` afte
-
-**File**: `src/index.ts` (modified, +8/-0)
+**File**: `src/pseudo-selectors/aliases.ts` (modified, +9/-1)
 ```diff
-@@ -124,8 +124,16 @@ export function prepareContext<Node, ElementNode extends Node>(
-     /*
-      * Add siblings if the query requires them.
-      * See https://github.com/fb55/css-select/pull/43#issuecomment-225414692
-+     * A non-element root, such as a document, is skipped by the search, so
-+     * its children are searched, followed by its next siblings.
-      */
-     if (shouldTestNextSiblings) {
-+        if (!(Array.isArray(elements) || adapter.isTag(elements))) {
-+            return [
-+                ...adapter.getChildren(elements),
-+                ...getNextSiblings(elements, adapter),
-+            ];
-+        }
-         elements = appendNextSiblings(elements, adapter);
-     }
+@@ -7,6 +7,14 @@
+ const textControl =
+     "input:is([type=text i],[type=search i],[type=url i],[type=tel i],[type=email i],[type=password i],[type=date i],[type=month i],[type=week i],[type=time i],[type=datetime-local i],[type=number i])";
  
++/**
++ * Inputs that the `required` attribute applies to. `:optional` doesn't use
++ * this, as browsers disagree on whether the excluded types are optional.
++ * @see {@link https://html.spec.whatwg.org/multipage/input.html#attr-input-required}
++ */
++const requirableInput =
++    "input:not([type=hidden i],[type=range i],[type=color i],[type=submit i],[type=image i],[type=reset i],[type=button i])";
++
+ /**
+  * Aliases are pseudos that are expressed as selectors.
+  */
+@@ -28,7 +36,7 @@ export const aliases: Record<string, string> = {
+         ":is(button, input, select, textarea, optgroup, option, fieldset):not(:disabled)",
+     checked:
+         ":is(:is(input[type=radio], input[type=checkbox])[checked], :selected)",
+-    required: ":is(input, select, textarea)[required]",
++    required: `:is(${requirableInput}, select, textarea)[required]`,
+     optional: ":is(input, select, textarea):not([required])",
+ 
+     "read-only": `[readonly]:is(textarea, ${textControl})`,
 ```
 
-**File**: `test/api.ts` (modified, +13/-0)
+**File**: `test/pseudo-classes.ts` (modified, +26/-0)
 ```diff
-@@ -83,6 +83,19 @@ describe("API", () => {
-             ).toHaveLength(2);
-         });
+@@ -459,6 +459,32 @@ describe(":enabled", () => {
+     });
+ });
  
-+        it("should search a non-element root's children and next siblings when a selector tests next siblings", () => {
-+            const document = parseDocument("<p>1</p><p>2</p>");
-+            expect(
-+                CSSselect.selectAll("p, :scope + p", document),
-+            ).toStrictEqual(document.children);
++describe(":required", () => {
++    it("should only match inputs that `required` applies to", () => {
++        const dom = parseDocument(`
++            <input id="text" required>
++            <input id="checkbox" type="checkbox" required>
++            <input id="file" type="FILE" required>
++            <input id="unknown" type="bogus" required>
++            <input id="hidden" type="Hidden" required>
++            <input id="range" type="range" required>
++            <input id="color" type="color" required>
++            <input id="submit" type="submit" required>
++            <input id="image" type="image" required>
++            <input id="reset" type="reset" required>
++            <input id="button" type="button" required>
++            <select id="select" required></select>
++            <textarea id="textarea"></textarea>
++        `);
 +
-+            const [first, text, second] =
-+                parseDocument("<p></p>text<p></p>").children;
-+            expect(
-+                CSSselect.selectAll(":scope + p", text, { context: first }),
-+            ).toStrictEqual([second]);
-+        });
++        expect(
++            CSSselect.selectAll<AnyNode, Element>(":required", dom).map(
++                (element) => element.attribs["id"],
++            ),
++        ).toEqual(["text", "checkbox", "file", "unknown", "select"]);
++    });
++});
 +
-         it("should support scoped selections relative to the root (#709)", () => {
-             const document = parseDocument(`
-                 <div class="parent">
+ describe(":nth-child(An+B of S)", () => {
+     it("should select odd elements matching selector", () => {
+         const dom = parseDocument(`
 ```
 
 ---
 
-### Incident Patch 2: `7544c54d` (2026-12-09)
-**Commit Message**: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#1965)
+### Incident Patch 3: `8142be6d` (2026-12-19)
+**Commit Message**: build(deps-dev): bump eslint-config-biome from 2.1.3 to 2.6.12 (#1981)
 
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.
-- [Release notes](https://github.com/isaacs/minimatch/releases)
-- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)
-- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)
+Bumps [eslint-config-biome](https://github.com/ftzi/eslint-config-biome) from 2.1.3 to 2.6.12.
+- [Release notes](https://github.com/ftzi/eslint-config-biome/releases)
+- [Changelog](https://github.com/ftzi/eslint-config-biome/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/ftzi/eslint-config-biome/commits)
 
 ---
 updated-dependencies:
-- dependency-name: minimatch
-  dependency-version: 11.0.10
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +3/-3)
-```diff
-@@ -2935,9 +2935,9 @@
-             }
-         },
-         "node_modules/minimatch": {
--            "version": "11.0.9",
--            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
--            "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
-+            "version": "11.0.10",
-+            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+            "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-             "dev": true,
-             "license": "BlueOak-1.0.0",
-             "dependencies": {
-```
-
----
-
-### Incident Patch 3: `7bf95765` (2026-12-09)
-**Commit Message**: build(deps): bump css-what from 8.0.0 to 8.1.0 (#1966)
-
-Bumps [css-what](https://github.com/fb55/css-what) from 8.0.0 to 8.1.0.
-- [Release notes](https://github.com/fb55/css-what/releases)
-- [Commits](https://github.com/fb55/css-what/compare/v8.0.0...v8.1.0)
-
----
-updated-dependencies:
-- dependency-name: css-what
-  dependency-version: 8.1.0
-  dependency-type: direct:production
+- dependency-name: eslint-config-biome
+  dependency-version: 2.6.12
+  dependency-type: direct:development
   update-type: version-update:semver-minor
 ...
 
@@ -1682,50 +1749,50 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `package-lock.json` (modified, +4/-4)
 ```diff
-@@ -10,7 +10,7 @@
-             "license": "BSD-2-Clause",
-             "dependencies": {
-                 "boolbase": "^2.0.0",
--                "css-what": "^8.0.0",
-+                "css-what": "^8.1.0",
-                 "domhandler": "^6.0.1",
-                 "domutils": "^4.1.2",
-                 "nth-check": "^3.0.1"
-@@ -1545,9 +1545,9 @@
+@@ -21,7 +21,7 @@
+                 "@feedic/eslint-config": "^0.5.0",
+                 "@types/node": "^26.6.11",
+                 "eslint": "^10.16.0",
+-                "eslint-config-biome": "^2.1.3",
++                "eslint-config-biome": "^2.6.12",
+                 "globals": "^17.15.0",
+                 "htmlparser2": "^12.0.0",
+                 "typescript": "^6.0.3",
+@@ -1842,9 +1842,9 @@
              }
          },
-         "node_modules/css-what": {
--            "version": "8.0.0",
--            "resolved": "https://registry.npmjs.org/css-what/-/css-what-8.0.0.tgz",
--            "integrity": "sha512-DH0Bqq3DNp5tdOReuNyAA+Ev4Y2GS5FMbZpeTLP6C4CDi0h5nL0BmUPChXw3o/qbHLDWHl49sbNqQVY7bMSDdw==",
-+            "version": "8.1.0",
-+            "resolved": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz",
-+            "integrity": "sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==",
-             "license": "BSD-2-Clause",
-             "engines": {
-                 "node": ">=20.19.0"
+         "node_modules/eslint-config-biome": {
+-            "version": "2.1.3",
+-            "resolved": "https://registry.npmjs.org/eslint-config-biome/-/eslint-config-biome-2.1.3.tgz",
+-            "integrity": "sha512-IL720kAN79egw8KyaoZsC0UMLn+NlVdPeX2ZmL0CIEcQdLJCf6d1ELCQTKnJ9Lpe6dzfP5ZF8yZ0PTMOirtT+w==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/eslint-config-biome/-/eslint-config-biome-2.6.12.tgz",
++            "integrity": "sha512-B97UpJfqpyjyqVe22q0iidVK/jH6I9l+WwSp7/KoyRacCq97zuO9H16E1e5wWml2Q0Pd3SvdQ4MUpcafh+nJew==",
+             "dev": true,
+             "license": "MIT"
+         },
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -33,7 +33,7 @@
-     ],
-     "dependencies": {
-         "boolbase": "^2.0.0",
--        "css-what": "^8.0.0",
-+        "css-what": "^8.1.0",
-         "domhandler": "^6.0.1",
-         "domutils": "^4.1.2",
-         "nth-check": "^3.0.1"
+@@ -44,7 +44,7 @@
+         "@feedic/eslint-config": "^0.5.0",
+         "@types/node": "^26.6.11",
+         "eslint": "^10.16.0",
+-        "eslint-config-biome": "^2.1.3",
++        "eslint-config-biome": "^2.6.12",
+         "globals": "^17.15.0",
+         "htmlparser2": "^12.0.0",
+         "typescript": "^6.0.3",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1970** (2026-12-10): fix: search a document root when a selector tests next siblings (@fb55)
-- **PR #1969** (2026-12-09): build(deps-dev): bump globals from 17.14.0 to 17.15.0 (@dependabot[bot])
-- **PR #1967** (2026-12-09): build(deps): bump domutils from 4.0.2 to 4.1.2 (@dependabot[bot])
-- **PR #1966** (2026-12-09): build(deps): bump css-what from 8.0.0 to 8.1.0 (@dependabot[bot])
-- **PR #1965** (2026-12-09): build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (@dependabot[bot])
-- **PR #1964** (2026-12-03): fix(pseudos): match detached and top-level elements with :nth-*(n) (@fb55)
+- **PR #1986** (2026-12-20): perf(sort): bound the work of sorting compound selectors (@fb55)
+- **PR #1985** (2026-12-20): docs: remove Tidelift security contact (@fb55)
+- **PR #1984** (2026-12-20): fix(pseudos): match jQuery `textContent` in `:contains()` and make `:icontains()` cache-consistent (@fb55)
+- **PR #1983** (2026-12-18): build(deps-dev): bump typescript-eslint from 8.74.0 to 8.76.0 (@dependabot[bot])
+- **PR #1982** (2026-12-18): build(deps): bump github/codeql-action from 4.39.5 to 4.39.7 (@dependabot[bot])
+- **PR #1981** (2026-12-19): build(deps-dev): bump eslint-config-biome from 2.1.3 to 2.6.12 (@dependabot[bot])
 
 ---
 
@@ -1739,44 +1806,6 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. search a document root when a selector tests next siblings
-
-**RULE**:
-When implementing operations in `src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/css-select. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `4c1b4c83`: search a document root when a selector tests next siblings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/index.ts`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-     * A non-element root, such as a document, is skipped by the search, so
-     * its children are searched, followed by its next siblings.
-        if (!(Array.isArray(elements) || adapter.isTag(elements))) {
-            return [
-                ...adapter.getChildren(elements),
-                ...getNextSiblings(elements, adapter),
-            ];
-        }
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c1b4c83` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

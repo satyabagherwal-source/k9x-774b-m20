@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T06:25:01.783Z",
+  "last_updated": "2026-12-21T06:43:35.613Z",
   "directives": [
     {
       "id": "CD-001",
@@ -174543,6 +174543,46 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-66D66C-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-R6UJ",
+      "directive_title": "allow circular renames in bulk rename",
+      "source_repo": "sxyazi-yazi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R6UJ-allow-circular-renames-in-bulk-rename.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SCVW",
+      "directive_title": "util/execqueue: return shutdown error from RunSync on closed queue",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SCVW-util-execqueue-return-shutdown-error-from-runsync-on-closed-queue.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-FC3FB5",
+      "directive_title": "allow circular renames in bulk rename",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sxyazi-yazi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FC3FB5-allow-circular-renames-in-bulk-rename.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-51AE1C",
+      "directive_title": "util/execqueue: return shutdown error from RunSync on closed queue",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-51AE1C-util-execqueue-return-shutdown-error-fro.md",
       "staged_date": "2026-12-21"
     }
   ]

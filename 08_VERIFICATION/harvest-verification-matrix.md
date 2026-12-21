@@ -20709,3 +20709,7 @@
 | `CYCLE-20261221-HLND` | `2026-12-21T06:07:14.137Z` | `mrkai77/Loop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15235` | Yes (`a47227db...`) |
 | `CYCLE-20261221-HPEV` | `2026-12-21T06:07:19.015Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15236` | Yes (`3d1bbc86...`) |
 | `CYCLE-20261221-447A` | `2026-12-21T06:24:44.614Z` | `inikulin/parse5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15237` | Yes (`e7b13c0e...`) |
+| `CYCLE-20261221-QTVH` | `2026-12-21T06:42:24.317Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15238` | Yes (`265763d2...`) |
+| `CYCLE-20261221-QVKZ` | `2026-12-21T06:42:26.531Z` | `fb55/css-select` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fb55-css-select-learnings.md` | Yes (`d92a2134...`) |
+| `CYCLE-20261221-R209` | `2026-12-21T06:42:34.857Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15239` | Yes (`e1c1444b...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T06:43:27.965Z` | `fb55-css-select` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-1FDCF823` [Domain F] | Yes (`a85bd6c9...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "sxyazi/yazi",
   "source_url": "https://github.com/sxyazi/yazi",
-  "source_version": "e4885b46",
+  "source_version": "cc02615c",
   "license": "MIT",
-  "timestamp": "2026-12-19T14:36:33.781Z",
+  "timestamp": "2026-12-21T06:42:24.871Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sxyazi-yazi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sxyazi/yazi](https://github.com/sxyazi/yazi) (Revision: `e4885b46`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T14:36:33.781Z`  
+> **Provenance**: Harvested from [sxyazi/yazi](https://github.com/sxyazi/yazi) (Revision: `cc02615c`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T06:42:24.871Z`  
 > **Learning ID**: `learn-github-sxyazi-yazi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), E (Creative Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sxyazi/yazi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T14:36:31.259Z  
+> **Harvest Timestamp**: 2026-12-21T06:42:21.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 💥 Blazing fast terminal file manager written in Rust, based on async I/O.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 44180 stars
+- **Stars / Engagement**: 44222 stars
 
 ---
 
@@ -448,612 +448,472 @@ pub struct Confirm {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e4885b46` (2026-12-19)
-**Commit Message**: feat: sync input history across instances (#4576)
+### Incident Patch 1: `cc02615c` (2026-12-20)
+**Commit Message**: feat: allow circular renames in bulk rename (#4579)
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- - Custom border shape ([#4439])
- - Sort trash items by deletion time ([#4574])
+@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
  - Support copy/move/rename/create/symlink/etc. capabilities for the trash VFS ([#4514])
-+- Sync input history across instances ([#4576])
+ - Sync input history across instances ([#4576])
  - Truncate long filenames in the middle for better readability ([#4570])
++- Allow circular renames in bulk rename ([#4579])
  - Per-directory sorting ([#4562])
  - Custom sorting ([#4363])
-@@ -1960,3 +1961,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- [#4566]: https://github.com/sxyazi/yazi/pull/4566
+ - Windows drives view ([#4412])
+@@ -1962,3 +1963,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
  [#4570]: https://github.com/sxyazi/yazi/pull/4570
  [#4574]: https://github.com/sxyazi/yazi/pull/4574
-+[#4576]: https://github.com/sxyazi/yazi/pull/4576
+ [#4576]: https://github.com/sxyazi/yazi/pull/4576
++[#4579]: https://github.com/sxyazi/yazi/pull/4579
 ```
 
-**File**: `Cargo.lock` (modified, +14/-14)
+**File**: `Cargo.lock` (modified, +9/-9)
 ```diff
-@@ -277,28 +277,28 @@ dependencies = [
+@@ -1884,9 +1884,9 @@ checksum = "7a79a3332a6609480d7d0c9eab957bca6b455b91bb84e66d19f5ff66294b85b8"
  
  [[package]]
- name = "block-buffer"
--version = "0.12.2"
-+version = "0.12.3"
+ name = "libc"
+-version = "0.2.191"
++version = "0.2.192"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
-+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
++checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+ 
+ [[package]]
+ name = "libm"
+@@ -2204,9 +2204,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "notify"
+-version = "9.0.0"
++version = "9.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5482d5bd11b91a337521980e5d52fe115bdccfb4c217099daaf0abd69159dc4e"
++checksum = "e881f5cf1b314c98756a76a7e169f7108228ab74654c749b1c7bcf9127ce257f"
  dependencies = [
-  "hybrid-array",
-  "zeroize",
+  "bitflags",
+  "inotify",
+@@ -2218,7 +2218,7 @@ dependencies = [
+  "objc2-core-foundation",
+  "objc2-core-services",
+  "walkdir",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+  "xxhash-rust",
  ]
  
- [[package]]
- name = "bon"
--version = "3.10.3"
-+version = "3.11.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a05442cd7005532d0cfedec676b5b9333d2b4c7c3afabe2b1a9ce2742fbe2ee6"
-+checksum = "7ed3b5bb051fa6dea4d3c76a53381fc77e0db320d30da832cdd1d5c1257b2206"
- dependencies = [
-  "bon-macros",
- ]
+@@ -3444,9 +3444,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
  
  [[package]]
- name = "bon-macros"
--version = "3.10.3"
-+version = "3.11.0"
+ name = "smallvec"
+-version = "1.16.6"
++version = "1.16.7"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "93833e97ac7c46ba97045afcf247238c27057538fcf2f06344662ddd5f567be6"
-+checksum = "7b8a07831e6b0d9038b116b052b6534bfb96d7a2363c77dcb3a141368bec7b42"
- dependencies = [
-  "darling",
-  "ident_case",
-@@ -388,9 +388,9 @@ dependencies = [
+-checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
++checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
  
  [[package]]
- name = "cc"
--version = "1.14.0"
-+version = "1.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
-+checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
- dependencies = [
-  "find-msvc-tools",
-  "shlex",
-@@ -1614,9 +1614,9 @@ dependencies = [
+ name = "socket2"
+@@ -3523,9 +3523,9 @@ dependencies = [
  
  [[package]]
- name = "inventory"
--version = "0.3.26"
-+version = "0.3.27"
+ name = "ssh-key"
+-version = "0.7.0"
++version = "0.7.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2f6a34cdc93c0207f6866c9d06c997c5d1dba66f39aac2866d351f5911f67da1"
-+checksum = "5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe"
+-checksum = "f6bea0e1abf950d9a4512167530a3610fedd97c2c818ef5e14063ee2a4655a27"
++checksum = "4d3568b7d177c15e3bfe93292648d8178e02069367a4a59721a921e98b993260"
  dependencies = [
-  "rustversion",
- ]
-@@ -3496,9 +3496,9 @@ dependencies = [
- 
- [[package]]
- name = "ssh-derive"
--version = "0.4.1"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0bbc661142a1aa08348e3a44998431cf38fcd253e31209152b8a15d56583cae0"
-+checksum = "1f3ee6c86c2c0ca12fb0d6e0ab534b17fb477ea4a9c80444b5c029f801b925fe"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -3507,9 +3507,9 @@ dependencies = [
- 
- [[package]]
- name = "ssh-encoding"
--version = "0.4.1"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "19ad4cd75a291e8d11849c57006442be90b7c871e2c0e7ea69ccadd5c44adc3b"
-+checksum = "9e3fce4dfaa4d4a2ea59d9d7deb463460fb8c0419acd0ca8614578c737fd219f"
- dependencies = [
-  "base64ct",
-  "bytes",
+  "ctutils",
+  "curve25519-dalek",
 ```
 
 **File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -58,7 +58,7 @@ globset                = "0.4.22"
- hashbrown              = { version = "0.17.2", features = [ "serde" ] }
+@@ -59,7 +59,7 @@ hashbrown              = { version = "0.17.2", features = [ "serde" ] }
  image                  = { version = "0.25.10", default-features = false, features = [ "bmp", "dds", "exr", "ff", "gif", "hdr", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp" ] }
  indexmap               = { version = "2.15.0", features = [ "serde" ] }
--inventory              = "0.3.26"
-+inventory              = "0.3.27"
- libc                   = "0.2.191"
+ inventory              = "0.3.27"
+-libc                   = "0.2.191"
++libc                   = "0.2.192"
  log                    = { version = "0.4.35", features = [ "release_max_level_off" ] }
  lru                    = "0.19.2"
+ mlua                   = { version = "0.12.3", features = [ "anyhow", "async", "error-send", "lua55", "macros", "serde", "userdata-wrappers" ] }
 ```
 
-**File**: `yazi-actor/src/input/close.rs` (modified, +2/-4)
+**File**: `yazi-actor/src/mgr/bulk_create.rs` (modified, +20/-28)
 ```diff
-@@ -15,11 +15,9 @@ impl Actor for Close {
- 	const NAME: &str = "close";
+@@ -1,18 +1,17 @@
+-use std::{fmt::{self, Display}, io::{self, Read, Write}, path::{MAIN_SEPARATOR, Path}};
++use std::{fmt::{self, Display}, io::{self, Read, Write}, mem::DropGuard, path::{MAIN_SEPARATOR, Path}};
  
- 	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
--		let Some(guard) = cx.input.lock_mut() else {
--			succ!();
--		};
--
-+		let Some(guard) = cx.input.lock_mut() else { succ!() };
- 		guard.ticket.next();
-+
- 		if let Some(cb) = guard.cb.as_ref() {
- 			let value = guard.value().to_owned();
- 			cb(if form.submit { InputEvent::Submit(value) } else { InputEvent::Cancel(value) });
-```
-
-**File**: `yazi-actor/src/input/mod.rs` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--yazi_macro::mod_flat!(close complete escape recall remember show);
-+yazi_macro::mod_flat!(close complete escape recall remember show update_history);
-```
-
-**File**: `yazi-actor/src/input/update_history.rs` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
+-use anyhow::{Result, anyhow};
+-use yazi_binding::Permit;
 +use anyhow::Result;
-+use yazi_core::Ctx;
-+use yazi_macro::succ;
-+use yazi_parser::input::UpdateHistoryForm;
-+use yazi_shared::data::Data;
-+
-+use crate::Actor;
-+
-+pub struct UpdateHistory;
-+
-+impl Actor for UpdateHistory {
-+	type Form = UpdateHistoryForm;
-+
-+	const NAME: &str = "update_history";
-+
-+	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
-+		cx.input.histories = form.0.into();
-+		succ!();
-+	}
-+}
-```
-
-**File**: `yazi-actor/src/lives/input_alt.rs` (modified, +4/-3)
-```diff
-@@ -2,19 +2,20 @@ use std::ops::Deref;
- 
- use mlua::{AnyUserData, UserData, UserDataFields};
- use yazi_shim::mlua::UserDataFieldsExt;
-+use yazi_widgets::input::InputArc;
- 
- use super::{Lives, PtrCell};
- 
--pub(super) struct InputAlt(PtrCell<yazi_core::input::InputAlt>);
-+pub(super) struct InputAlt(PtrCell<InputArc>);
- 
- impl Deref for InputAlt {
--	type Target = yazi_core::input::InputAlt;
-+	type Target = InputArc;
- 
- 	fn deref(&self) -> &Self::Target { &self.0 }
- }
- 
- impl InputAlt {
--	pub(super) fn make(inner: &yazi_core::input::InputAlt) -> mlua::Result<AnyUserData> {
-+	pub(super) fn make(inner: &InputArc) -> mlua::Result<AnyUserData> {
- 		Lives::scoped_userdata(Self(inner.into()))
- 	}
- }
-```
-
-**File**: `yazi-core/src/input/history.rs` (modified, +11/-5)
-```diff
-@@ -1,23 +1,29 @@
- use hashbrown::HashMap;
-+use yazi_dds::{Pubsub, ember::EmberInputs};
-+use yazi_macro::log_if_err;
- 
--#[derive(Default)]
-+#[derive(Debug, Default)]
- pub struct InputHistories {
- 	inner: HashMap<String, Vec<String>>,
- }
- 
-+impl From<EmberInputs<'_>> for InputHistories {
-+	fn from(inputs: EmberInputs<'_>) -> Self { Self { inner: inputs.into() } }
-+}
-+
- impl InputHistories {
- 	pub fn get(&self, group: &str) -> &[String] {
- 		self.inner.get(group).map(Vec::as_slice).unwrap_or(&[])
- 	}
- 
--	pub fn remember(&mut self, group: &str, value: &str) -> bool {
-+	pub fn remember(&mut self, group: &str, value: &str) {
- 		if group.is_empty() || value.is_empty() {
--			return false;
-+			return;
- 		}
- 
- 		let entries = self.inner.entry_ref(group).or_default();
- 		if entries.last().is_some_and(|last| last == value) {
--			return false;
-+			return;
- 		}
- 
- 		entries.retain(|entry| entry != value);
-@@ -26,6 +32,6 @@ impl InputHistories {
- 			entries.drain(..entries.len() - 20);
- 		}
- 
--		true
-+		log_if_err!(Pubsub::pub_after_inputs(&self.inner));
- 	}
- }
-```
-
----
-
-### Incident Patch 2: `b0b774a7` (2026-12-19)
-**Commit Message**: feat: new `query` parameter for `find` action (#4575)
-
-**File**: `yazi-actor/src/mgr/find.rs` (modified, +13/-10)
-```diff
-@@ -1,17 +1,16 @@
--use std::time::Duration;
-+use std::{pin::pin, time::Duration};
- 
- use anyhow::Result;
--use tokio::pin;
- use tokio_stream::{StreamExt, wrappers::UnboundedReceiverStream};
- use yazi_config::YAZI;
--use yazi_core::{Ctx, mgr::FindDoOpt};
-+use yazi_core::{Ctx, mgr::FindOpt};
- use yazi_macro::succ;
- use yazi_parser::mgr::FindForm;
- use yazi_proxy::MgrProxy;
- use yazi_shared::{Debounce, data::Data};
- use yazi_widgets::input::InputEvent;
- 
--use crate::{Actor, input};
-+use crate::{Actor, act, input};
- 
- pub struct Find;
- 
-@@ -20,17 +19,21 @@ impl Actor for Find {
- 
- 	const NAME: &str = "find";
- 
--	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
--		let input = input!(cx, YAZI.input.find(form.prev))?;
-+	fn act(cx: &mut Ctx, Self::Form { opt }: Self::Form) -> Result<Data> {
-+		if !opt.query.is_empty() && !opt.interactive {
-+			return act!(mgr:find_do, cx, opt);
-+		}
- 
-+		let input = input!(cx, YAZI.input.find(opt.previous).with_value(opt.query))?;
++use tokio::fs;
+ use yazi_config::{YAZI, opener::OpenerRuleArc};
+ use yazi_core::Ctx;
+ use yazi_dds::Pubsub;
+-use yazi_fs::{engine::{Engine, RwFile, local::Local}, files::Files, op::FilesOp, splatter::Splatter};
+-use yazi_macro::{defer, log_if_err, succ, writef};
++use yazi_fs::{engine::RwFile, files::Files, op::FilesOp, splatter::Splatter};
++use yazi_macro::{log_if_err, succ, writef};
+ use yazi_parser::VoidForm;
+ use yazi_proxy::TasksProxy;
+ use yazi_scheduler::{AppProxy, NotifyProxy, process::ShellOpt};
+ use yazi_shared::{data::Data, strand::Strand, url::{AsUrl, UrlBuf, UrlLike}};
+ use yazi_shim::path::CROSS_SEPARATOR;
+-use yazi_term::YIELD_TO_SUBPROCESS;
+ use yazi_tty::{TTY, sequence::EraseDisplay};
+ use yazi_vfs::engine;
+ use yazi_watcher::WATCHER;
+@@ -32,25 +31,21 @@ impl Actor for BulkCreate {
+ 		let cwd = cx.cwd().to_owned();
  		tokio::spawn(async move {
--			let rx = Debounce::new(UnboundedReceiverStream::new(input), Duration::from_millis(50));
--			pin!(rx);
-+			let mut rx =
-+				pin!(Debounce::new(UnboundedReceiverStream::new(input), Duration::from_millis(50)));
+ 			let tmp = YAZI.preview.tmpfile("bulk-create");
+-			let file = RwFile::create_new(&tmp).await?.into_file().await?;
++			let file = RwFile::create_new(&tmp).await?;
  
- 			while let Some(InputEvent::Submit(s) | InputEvent::Type(s)) = rx.next().await {
--				MgrProxy::find_do(FindDoOpt { query: s.into(), prev: form.prev, case: form.case });
-+				MgrProxy::find_do(FindOpt { query: s.into(), ..opt });
- 			}
- 		});
--		succ!();
-+
-+		succ!()
- 	}
- }
-```
-
-**File**: `yazi-actor/src/mgr/find_arrow.rs` (modified, +4/-9)
-```diff
-@@ -18,15 +18,10 @@ impl Actor for FindArrow {
- 		let Some(finder) = &mut tab.finder else { succ!() };
- 
- 		render!(finder.catchup(&tab.current));
--		let offset = if form.previous {
--			finder.prev(&tab.current.entries, tab.current.cursor, false)
--		} else {
--			finder.next(&tab.current.entries, tab.current.cursor, false)
--		};
--
--		if let Some(offset) = offset {
--			act!(mgr:arrow, cx, offset)?;
-+		if let Some(step) = finder.offset(&tab.current, form.previous, false) {
-+			act!(mgr:arrow, cx, step)?;
- 		}
--		succ!();
-+
-+		succ!()
- 	}
- }
-```
-
-**File**: `yazi-actor/src/mgr/find_do.rs` (modified, +3/-9)
-```diff
-@@ -1,15 +1,15 @@
- use anyhow::Result;
- use yazi_core::{Ctx, tab::Finder};
- use yazi_macro::{render, succ};
--use yazi_parser::mgr::FindDoForm;
-+use yazi_parser::mgr::FindForm;
- use yazi_shared::data::Data;
- 
- use crate::{Actor, act};
- 
- pub struct FindDo;
- 
- impl Actor for FindDo {
--	type Form = FindDoForm;
-+	type Form = FindForm;
- 
- 	const NAME: &str = "find_do";
- 
-@@ -23,13 +23,7 @@ impl Actor for FindDo {
- 			succ!();
- 		}
- 
--		let step = if opt.prev {
--			finder.prev(&cx.current().entries, cx.current().cursor, true)
--		} else {
--			finder.next(&cx.current().entries, cx.current().cursor, true)
--		};
--
--		if let Some(step) = step {
-+		if let Some(step) = finder.offset(cx.current(), opt.previous, true) {
- 			act!(mgr:arrow, cx, step)?;
- 		}
- 
-```
-
-**File**: `yazi-core/src/mgr/find.rs` (modified, +12/-18)
-```diff
-@@ -1,24 +1,18 @@
--use anyhow::bail;
-+use serde::Deserialize;
- use yazi_fs::FilterCase;
- use yazi_macro::impl_data_any;
--use yazi_shared::event::{ActionCow, FromAction};
- use yazi_shim::SStr;
- 
--#[derive(Clone, Debug)]
--pub struct FindDoOpt {
--	pub query: SStr,
--	pub prev:  bool,
--	pub case:  FilterCase,
-+#[derive(Clone, Debug, Deserialize)]
-+pub struct FindOpt {
-+	#[serde(default, rename = "0")]
-+	pub query:       SStr,
-+	#[serde(default)]
-+	pub previous:    bool,
-+	#[serde(flatten)]
-+	pub case:        FilterCase,
-+	#[serde(default)]
-+	pub interactive: bool,
- }
- 
--impl_data_any!(FindDoOpt);
--
--impl<C> FromAction<C> for FindDoOpt {
--	fn from_action(mut a: ActionCow, _: &C) -> anyhow::Result<Self> {
--		let Ok(query) = a.take_first() else {
--			bail!("Invalid 'query' in FindDoOpt");
--		};
--
--		Ok(Self { query, prev: a.bool("previous"), case: FilterCase::from(&*a) })
--	}
--}
-+impl_data_any!(FindOpt);
-```
-
-**File**: `yazi-core/src/tab/finder.rs` (modified, +16/-28)
-```diff
-@@ -1,6 +1,6 @@
- use anyhow::Result;
- use hashbrown::HashMap;
--use yazi_fs::{Entries, Filter, FilterCase};
-+use yazi_fs::{Filter, FilterCase};
- use yazi_shared::{path::{DynPath, PathBufDyn}, url::{UrlBuf, UrlLike}};
- 
- use crate::tab::Folder;
-@@ -11,12 +11,6 @@ pub struct Finder {
- 	lock:        FinderLock,
- }
- 
--#[derive(Default)]
--struct FinderLock {
--	cwd:      UrlBuf,
--	revision: u64,
--}
--
- impl Finder {
- 	pub fn new(s: &str, case: FilterCase) -> Result<Self> {
- 		Ok(Self {
-@@ -26,27 +20,17 @@ impl Finder {
- 		})
- 	}
- 
--	pub fn prev(&self, entries: &Entries, cursor: usize, include: bool) -> Option<isize> {
--		for i in !include as usize..entries.len() {
--			let idx = (cursor + entries.len() - i) % entries.len();
--			if let Some(s) = entries[idx].name()
--				&& self.filter.matches(s)
--			{
--				return Some(idx as isize - cursor as isize);
+-			defer! {
+-				let tmp = tmp.clone();
+-				tokio::spawn(async move { Local::regular(&tmp).remove_file().await });
 -			}
--		}
--		None
--	}
-+	pub fn offset(&self, folder: &Folder, prev: bool, include: bool) -> Option<isize> {
-+		let len = folder.entries.len();
++			let tmp = DropGuard::new(tmp, |tmp| _ = tokio::spawn(fs::remove_file(tmp)));
  
--	pub fn next(&self, entries: &Entries, cursor: usize, include: bool) -> Option<isize> {
--		for i in !include as usize..entries.len() {
--			let idx = (cursor + i) % entries.len();
--			if let Some(s) = entries[idx].name()
--				&& self.filter.matches(s)
--			{
--				return Some(idx as isize - cursor as isize);
-+		for i in !include as usize..len {
-+			let distance = if prev { len - i } else { i };
-+			let idx = (folder.cursor + distance) % len;
-+			if folder.entries[idx].name().is_some_and(|s| self.filter.matches(s)) {
-+				return Some(idx as isize - folder.cursor as isize);
+ 			TasksProxy::process_exec(ShellOpt {
+ 				cwd:    cwd.clone(),
+-				cmd:    Splatter::new(&[file]).splat(&opener.run)?,
++				cmd:    Splatter::new(&[file.into_file().await?]).splat(&opener.run)?,
+ 				block:  opener.block,
+ 				orphan: opener.orphan,
+ 			})
+ 			.await;
+ 
+-			let _permit = Permit::new(YIELD_TO_SUBPROCESS.acquire().await.unwrap(), AppProxy::resume());
+-			AppProxy::stop().await;
++			let _permit = AppProxy::suspend().await;
+ 
+-			let content = Local::regular(&tmp).read_to_string().await?;
++			let content = fs::read_to_string(&*tmp).await?;
+ 			Self::r#do(cwd, content.lines().filter_map(Entry::parse).collect()).await
+ 		});
+ 		succ!()
+@@ -66,11 +61,11 @@ impl BulkCreate {
+ 			return Ok(()); // TODO: support `bulk_exit`?
+ 		}
+ 
+-		let _permit = WATCHER.acquire().await.unwrap();
++		let permit = WATCHER.acquire().await.unwrap();
+ 		let (mut failed, mut succeeded) = (vec![], Files::with_capacity(todo.len()));
+ 		for entry in todo {
+ 			let Ok(dst) = cwd.try_join(entry.path) else {
+-				failed.push((entry, anyhow!("Invalid path")));
++				failed.push(format!("{entry}: Invalid path"));
+ 				continue;
+ 			};
+ 
+@@ -84,19 +79,19 @@ impl BulkCreate {
+ 			};
+ 
+ 			if let Err(e) = result {
+-				failed.push((entry, e.into()));
++				failed.push(format!("{entry}: {e}"));
+ 			} else if let Ok(f) = engine::file(dst).await {
+ 				succeeded.push(f);
+ 			} else {
+-				failed.push((entry, anyhow!("Failed to retrieve file info")));
++				failed.push(format!("{entry}: Failed to retrieve file info"));
  			}
  		}
+ 
+ 		if !succeeded.is_empty() {
+ 			log_if_err!(Pubsub::pub_after_bulk_create(succeeded.iter().map(AsUrl::as_url)));
+ 			FilesOp::create(succeeded);
+ 		}
+-		drop(_permit);
++		drop(permit);
+ 
+ 		if !failed.is_empty() {
+ 			Self::output_failed(failed)?;
+@@ -125,19 +120,16 @@ impl BulkCreate {
+ 		Ok(buf[0] == b'y' || buf[0] == b'Y')
+ 	}
+ 
+-	fn output_failed(failed: Vec<(Entry<'_>, anyhow::Error)>) -> Result<()> {
++	fn output_failed(failed: Vec<String>) -> io::Result<()> {
+ 		let mut stdout = TTY.lockout();
+-		writeln!(stdout, "{}", EraseDisplay::All)?;
++		writeln!(stdout, "{}\nFailed to create:", EraseDisplay::All)?;
+ 
+-		writeln!(stdout, "Failed to create:")?;
+-		for (entry, err) in failed {
+-			writeln!(stdout, "{entry}: {err}")?;
++		for err in failed {
++			writeln!(stdout, "{err}")?;
+ 		}
+ 
+ 		writef!(stdout, "\nPress ENTER to exit\n")?;
+-		TTY.reader().read_exact(&mut [0])?;
+-
+-		Ok(())
++		TTY.reader().read_exact(&mut [0])
+ 	}
+ }
+ 
+```
+
+**File**: `yazi-actor/src/mgr/bulk_rename.rs` (modified, +93/-197)
+```diff
+@@ -1,21 +1,19 @@
+-use std::{hash::Hash, io::{Read, Write}, ops::Deref, path::Path};
++use std::{io::{self, Read, Write}, mem::DropGuard, path::Path};
+ 
+-use anyhow::{Result, anyhow};
++use anyhow::Result;
+ use futures::TryFutureExt;
+ use hashbrown::HashMap;
+-use tokio::io::AsyncWriteExt;
+-use yazi_binding::Permit;
++use tokio::{fs, io::AsyncWriteExt};
+ use yazi_config::{YAZI, opener::OpenerRuleArc};
+ use yazi_core::Ctx;
+ use yazi_dds::Pubsub;
+-use yazi_fs::{engine::{Engine, RwFile, local::Local}, max_common_root, op::FilesOp, path::skip_url, splatter::Splatter};
+-use yazi_macro::{defer, log_if_err, succ, writef};
++use yazi_fs::{RenamePair, RenamePlan, engine::RwFile, file::File, max_common_root, op::FilesOp, path::skip_url, splatter::Splatter};
++use yazi_macro::{log_if_err, succ, writef};
+ use yazi_parser::VoidForm;
+ use yazi_proxy::TasksProxy;
+ use yazi_scheduler::{AppProxy, NotifyProxy, process::ShellOpt};
+-use yazi_shared::{data::Data, path::PathDyn, strand::{AsStrand, AsStrandJoin, Strand, StrandBuf, StrandLike}, url::{AsUrl, UrlBuf, UrlLike}};
++use yazi_shared::{data::Data, strand::{AsStrandJoin, StrandLike}, url::UrlBuf};
+ use yazi_shim::IteratorExt;
+-use yazi_term::YIELD_TO_SUBPROCESS;
+ use yazi_tty::{TTY, sequence::EraseDisplay};
+ use yazi_vfs::{engine, maybe_exists};
+ use yazi_watcher::WATCHER;
+@@ -39,47 +37,33 @@ impl Actor for BulkRename {
+ 			succ!(NotifyProxy::push_warn("Bulk rename", "No files selected"));
+ 		}
+ 
+-		let root = max_common_root(&selected);
+-		let old: Vec<_> =
+-			selected.iter().enumerate().map(|(i, u)| Tuple::new(i, skip_url(u, root))).collect();
+-
+ 		let cwd = cx.cwd().to_owned();
+-		let batcher = cx.core.mgr.batcher.clone();
++		let root = max_common_root(&selected);
++		let batcher = cx.mgr.batcher.clone();
+ 		tokio::spawn(async move {
+ 			let tmp = YAZI.preview.tmpfile("bulk-rename");
++			let old: Vec<_> = selected.iter().map(|u| skip_url(u, root)).collect();
+ 
+ 			let mut rw = RwFile::create_new(&tmp).await?;
+-			rw.write_all(old.join(Strand::Utf8("\n")).encoded_bytes()).await?;
++			let tmp = DropGuard::new(tmp, |tmp| _ = tokio::spawn(fs::remove_file(tmp)));
+ 
+-			defer! {
+-				let tmp = tmp.clone();
+-				batcher.drain(&tmp);
+-				tokio::spawn(async move { Local::regular(&tmp).remove_file().await });
+-			}
++			rw.write_all(old.iter().join("\n".into()).encoded_bytes()).await?;
++			rw.flush().await?;
++			let pending = batcher.prime(&tmp);
+ 
+-			batcher.prime(&tmp);
+ 			TasksProxy::process_exec(ShellOpt {
+ 				cwd,
+ 				cmd: Splatter::new(&[rw.into_file().await?]).splat(&opener.run)?,
+ 				block: opener.block,
+ 				orphan: opener.orphan,
+ 			})
+ 			.await;
++			let _permit = AppProxy::suspend().await;
+ 
+-			let _permit = Permit::new(YIELD_TO_SUBPROCESS.acquire().await.unwrap(), AppProxy::resume());
+-			AppProxy::stop().await;
+-
+-			let new: Vec<_> = Local::regular(&tmp)
+-				.read_to_string()
+-				.await?
+-				.lines()
+-				.take(old.len())
+-				.enumerate()
+-				.map(|(i, s)| Tuple::new(i, s))
+-				.collect();
+-
+-			let decision = batcher.drain(&tmp);
+-			Self::r#do(root, old, new, selected, decision).await
++			let content = fs::read_to_string(&*tmp).await?;
++			let pairs: Vec<_> = old.iter().zip(content.lines()).map(RenamePair::from).collect();
++			let decision = pending.finish();
++			Self::r#do(root, &selected, &pairs, decision).await
+ 		});
+ 		succ!();
+ 	}
+@@ -88,64 +72,98 @@ impl Actor for BulkRename {
+ impl BulkRename {
+ 	async fn r#do(
+ 		root: usize,
+-		old: Vec<Tuple>,
+-		new: Vec<Tuple>,
+-		selected: Vec<UrlBuf>,
++		selected: &[UrlBuf],
++		pairs: &[RenamePair<'_>],
+ 		decision: Option<bool>,
+ 	) -> Result<()> {
+ 		writef!(TTY.writer(), "{}\n", EraseDisplay::All)?;
+-		if old.len() != new.len() {
++		if selected.len() != pairs.len() {
+ 			#[rustfmt::skip]
+-			writef!(TTY.writer(), "Number of new and old file names mismatch (New: {}, Old: {}).\nPress <Enter> to exit...", new.len(), old.len())?;
++			writef!(TTY.writer(), "Number of new and old file names mismatch (New: {}, Old: {}).\nPress <Enter> to exit...", pairs.len(), selected.len())?;
+ 
+ 			TTY.reader().read_exact(&mut [0])?;
+ 			return Ok(());
+ 		}
+ 
+-		let (old, new) = old.into_iter().zip(new).filter(|(o, n)| o != n).unzip();
+-		let todo = Self::prioritized_paths(old, new);
+-		if todo.is_empty() {
++		let plan = RenamePlan::new(pairs);
++		if plan.order.is_empty() || !Self::ask_continue(&plan, decision)? {
+ 			return Ok(());
+ 		}
+ 
+-		if !Self::ask_continue(&todo, decision)? {
+-			return Ok(());
++		let permit = WATCHER.acquire().await.unwrap();
++		let (mut succeeded, mut failed) = Self::rename_linear(root, selected, &plan).await;
++		let (cycle_succeeded, cycle_failed) = Self::rename_cycles(selected, &plan).await;
++		succeeded.extend(cycle_succeeded);
++		failed.extend(cycle_failed);
 +
- 		None
- 	}
++		if !succeeded.is_empty() {
++			log_if_err!(Pubsub::pub_after_bulk_rename(succeeded.iter()));
++			FilesOp::rename(succeeded);
+ 		}
  
-@@ -73,9 +57,7 @@ impl Finder {
- 		self.lock = folder.into();
- 		true
- 	}
--}
+-		let permit = WATCHER.acquire().await.unwrap();
+-		let (mut failed, mut succeeded) = (Vec::new(), Hash
+```
+
+**File**: `yazi-config/src/theme/icon_names.rs` (modified, +3/-6)
+```diff
+@@ -5,7 +5,7 @@ use hashbrown::HashMap;
+ use serde::{Deserialize, Deserializer};
+ use yazi_codegen::Overlay;
+ use yazi_shared::{NonEmptyString, strand::AsStrand};
+-use yazi_shim::{CompactString, arc_swap::IntoPointee};
++use yazi_shim::{CompactString, StrExt, arc_swap::IntoPointee};
  
--impl Finder {
- 	pub fn matched_idx<T>(&self, folder: &Folder, key: T) -> Option<u8>
+ use crate::Icon;
+ 
+@@ -27,12 +27,9 @@ impl IconNames {
  	where
- 		T: DynPath,
-@@ -84,7 +66,13 @@ impl Finder {
+ 		S: AsStrand,
+ 	{
+-		let name = name.as_strand().to_str().ok()?;
+-		if name.is_empty() {
+-			return None;
+-		}
+-
++		let name = name.as_strand().to_str().ok()?.non_empty()?;
+ 		let inner = self.0.load();
++
+ 		inner.get(name).or_else(|| inner.get(&CompactString::new(name).into_ascii_lowercase())).cloned()
+ 	}
+ 
+```
+
+**File**: `yazi-core/src/mgr/batcher.rs` (modified, +31/-10)
+```diff
+@@ -1,4 +1,4 @@
+-use std::{path::{Path, PathBuf}, sync::Arc};
++use std::{ops::Deref, path::{Path, PathBuf}, sync::Arc};
+ 
+ use hashbrown::HashMap;
+ use parking_lot::Mutex;
+@@ -9,25 +9,46 @@ pub struct Batcher {
+ 	pending: Arc<Mutex<HashMap<PathBuf, Option<bool>>>>,
+ }
+ 
++impl Deref for Batcher {
++	type Target = Mutex<HashMap<PathBuf, Option<bool>>>;
++
++	fn deref(&self) -> &Self::Target { &self.pending }
++}
++
+ impl Batcher {
+-	pub fn prime<T>(&self, target: T)
+-	where
+-		T: Into<PathBuf>,
+-	{
+-		self.pending.lock().insert(target.into(), None);
+-	}
++	pub fn prime<'a>(&'a self, target: &'a Path) -> BatchGuard<'a> {
++		self.lock().insert(target.to_owned(), None);
+ 
+-	pub fn drain(&self, target: &Path) -> Option<bool> {
+-		self.pending.lock().remove(target).flatten()
++		BatchGuard { batcher: self, target: Some(target) }
+ 	}
+ 
+ 	pub fn decide<T>(&self, target: T, decision: bool)
+ 	where
+ 		T: AsUrl,
+ 	{
+ 		let Some(path) = target.as_url().as_local() else { return };
+-		if let Some(value) = self.pending.lock().get_mut(path) {
++		if let Some(value) = self.lock().get_mut(path) {
+ 			value.get_or_insert(decision);
+ 		}
+ 	}
+ }
++
++// --- BatchGuard
++#[must_use]
++pub struct BatchGuard<'a> {
++	batcher: &'a Batcher,
++	target:  Option<&'a Path>,
++}
++
++impl BatchGuard<'_> {
++	pub fn finish(mut self) -> Option<bool> { self.drain() }
++
++	fn drain(&mut self) -> Option<bool> {
++		let target = self.target.take()?;
++		self.batcher.lock().remove(target).flatten()
++	}
++}
++
++impl Drop for BatchGuard<'_> {
++	fn drop(&mut self) { self.drain(); }
++}
+```
+
+**File**: `yazi-dds/src/ember/bulk_create.rs` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ impl EmberBulkCreate<'static> {
+ 	where
+ 		I: Iterator<Item = Url<'a>>,
+ 	{
+-		Self { urls: urls.map(|url| url.to_owned().into()).collect() }.into()
++		Self { urls: urls.map(Url::to_cow).collect() }.into()
  	}
  }
  
--// --- Lock
-+// --- FinderLock
-+#[derive(Default)]
-+struct FinderLock {
-+	cwd:      UrlBuf,
-+	revision: u64,
-+}
-+
- impl From<&Folder> for FinderLock {
- 	fn from(value: &Folder) -> Self { Self { cwd: value.to_url(), revision: value.entries.revision } }
- }
-```
-
-**File**: `yazi-fs/src/filter.rs` (modified, +17/-3)
-```diff
-@@ -2,6 +2,7 @@ use std::{fmt::Display, ops::Range};
- 
- use anyhow::Result;
- use regex::bytes::{Regex, RegexBuilder};
-+use serde::Deserialize;
- use yazi_shared::{event::Action, strand::AsStrand};
- 
- use super::Normalizer;
-@@ -48,7 +49,8 @@ impl Display for Filter {
- }
- 
- // --- FilterCase
--#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
-+#[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq)]
-+#[serde(from = "FilterCaseRepr")]
- pub enum FilterCase {
- 	Smart,
- 	#[default]
-@@ -57,8 +59,20 @@ pub enum FilterCase {
- }
- 
- impl From<&Action> for FilterCase {
--	fn from(a: &Action) -> Self {
--		match (a.bool("smart"), a.bool("insensitive")) {
-+	fn from(a: &Action) -> Self { Self::deserialize(a).unwrap_or_default() }
-+}
-+
-+// --- FilterCaseRepr
-+#[derive(Default, Deserialize)]
-+#[serde(default)]
-+struct FilterCaseRepr {
-+	smart:       bool,
-+	insensitive: bool,
-+}
-+
-+impl From<FilterCaseRepr> for FilterCase {
-+	fn from(flags: FilterCaseRepr) -> Self {
-+		match (flags.smart, flags.insensitive) {
- 			(true, _) => Self::Smart,
- 			(_, false) => Self::Sensitive,
- 			(_, true) => Self::Insensitive,
-```
-
-**File**: `yazi-parser/src/mgr/find.rs` (modified, +9/-10)
-```diff
-@@ -1,21 +1,20 @@
--use mlua::{ExternalError, FromLua, IntoLua, Lua, Value};
--use yazi_fs::FilterCase;
-+use mlua::{ExternalError, IntoLua, Lua, Value};
-+use yazi_core::mgr::FindOpt;
- use yazi_shared::event::{ActionCow, FromAction};
- 
- #[derive(Debug)]
- pub struct FindForm {
--	pub prev: bool,
--	pub case: FilterCase,
-+	pub opt: FindOpt,
- }
- 
--impl<C> FromAction<C> for FindForm {
--	fn from_action(a: ActionCow, _: &C) -> anyhow::Result<Self> {
--		Ok(Self { prev: a.bool("previous"), case: FilterCase::from(&*a) })
--	}
-+impl From<FindOpt> for FindForm {
-+	fn from(opt: FindOpt) -> Self { Self { opt } }
- }
- 
--impl FromLua for FindForm {
--	fn from_lua(_: Value, _: &Lua) -> mlua::Result<Self> { Err("unsupported".into_lua_err()) }
-+impl<C> FromAction<C> for FindForm {
-+	fn from_action(mut a: ActionCow, _: &C) -> anyhow::Result<Self> {
-+		Ok(Self { opt: if let Some(opt) = a.take_any("opt") { opt } else { a.deserialize()? } })
-+	}
- }
- 
- impl IntoLua for FindForm {
-```
-
-**File**: `yazi-parser/src/mgr/find_do.rs` (removed, +0/-24)
-```diff
-@@ -1,24 +0,0 @@
--use mlua::{ExternalError, FromLua, IntoLua, Lua, Value};
--use yazi_core::mgr::FindDoOpt;
--use yazi_shared::event::{ActionCow, FromAction};
--
--#[derive(Clone, Debug)]
--pub struct FindDoForm {
--	pub opt: FindDoOpt,
--}
--
--impl<C> FromAction<C> for FindDoForm {
--	fn from_action(mut a: ActionCow, cx: &C) -> anyhow::Result<Self> {
--		Ok(Self {
--			opt: if let Some(opt) = a.take_any("opt") { opt } else { FromAction::from_action(a, cx)? },
--		})
--	}
--}
--
--impl FromLua for FindDoForm {
--	fn from_lua(_: Value, _: &Lua) -> mlua::Result<Self> { Err("unsupported".into_lua_err()) }
--}
--
--impl IntoLua for FindDoForm {
--	fn into_lua(self, _: &Lua) -> mlua::Result<Value> { Err("unsupported".into_lua_err()) }
--}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4579** (2026-12-20): feat: allow circular renames in bulk rename (@sxyazi)
 - **PR #4576** (2026-12-19): feat: sync input history across instances (@sxyazi)
 - **PR #4575** (2026-12-19): feat: new `query` parameter for `find` action (@sxyazi)
 - **PR #4574** (2026-12-19): feat!: sort trash items by deletion time (@sxyazi)
 - **PR #4570** (2026-12-16): feat: truncate long filenames in the middle for better readability (@sxyazi)
 - **PR #4569** (2026-12-16): fix: preserve Shift when normalizing indistinguishable keys (@sxyazi)
-- **PR #4567** (closed): fix(fs): sort canonically equivalent names together (@lacioris)
 
 ---
 
@@ -1073,13 +933,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync input history across instances
+## X. allow circular renames in bulk rename
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e4885b46`: sync input history across instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc02615c`: allow circular renames in bulk rename. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1087,8 +947,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Sync input history across instances ([#4576])
-[#4576]: https://github.com/sxyazi/yazi/pull/4576
+- Allow circular renames in bulk rename ([#4579])
+[#4579]: https://github.com/sxyazi/yazi/pull/4579
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1098,7 +958,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e4885b46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc02615c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

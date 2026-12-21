@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T06:24:44.628Z",
-  "total_cycles_completed": 19449,
-  "total_learnings_persisted": 19449,
-  "total_rules_promoted": 16474,
+  "last_updated": "2026-12-21T06:42:34.872Z",
+  "total_cycles_completed": 19452,
+  "total_learnings_persisted": 19452,
+  "total_rules_promoted": 16476,
   "history": [
-    {
-      "timestamp": "2026-12-20T00:41:05.667Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T00:41:10.325Z",
-      "repository": "maotoumao/MusicFree",
-      "learningId": "learn-github-maotoumao-musicfree",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T00:41:17.831Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T00:52:11.317Z",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-21T06:24:44.628Z",
       "repository": "inikulin/parse5",
       "learningId": "learn-github-inikulin-parse5",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T06:42:24.333Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T06:42:26.546Z",
+      "repository": "fb55/css-select",
+      "learningId": "learn-github-fb55-css-select",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T06:42:34.872Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

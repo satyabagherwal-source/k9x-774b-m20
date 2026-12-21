@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `9f221eac`  
+> **Source Version**: `3b4da244`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T23:03:32.481Z  
+> **Timestamp**: 2026-12-21T06:42:32.639Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T23:03:32.477Z  
+> **Harvest Timestamp**: 2026-12-21T06:42:32.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41244 stars
+- **Stars / Engagement**: 41277 stars
 
 ---
 
@@ -821,153 +821,198 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9f221eac` (2026-12-20)
-**Commit Message**: flake.nix: add meta attributes to tailscale package from our flake (#23345)
+### Incident Patch 1: `3b4da244` (2026-12-20)
+**Commit Message**: util/execqueue: return shutdown error from RunSync on closed queue
 
-Fixes #23344
+Check q.closed under q.mu before calling initCtxLocked in RunSync so a never-used queue that was shut down via Shutdown or ShutdownAndWait returns errExecQueueShutdown immediately instead of allocating an uncanceled context and blocking forever. This also avoids two no-op Add calls on a closed queue and matches Wait by deterministically returning errExecQueueShutdown even when the caller context is already canceled.
 
-Change-Id: I71bba9f28ba3615e63da98f6459096506a6a6964
+Fixes #21548
 
-Signed-off-by: Mike Shaver <[REDACTED_EMAIL]>
+Signed-off-by: hvboq <[REDACTED_EMAIL]>
 
-**File**: `flake.nix` (modified, +148/-123)
+**File**: `util/execqueue/execqueue.go` (modified, +4/-0)
 ```diff
-@@ -40,136 +40,161 @@
-     };
-   };
+@@ -40,6 +40,10 @@ func (q *ExecQueue) Add(f func()) {
+ // It returns an error if the queue is closed before f is run or ctx expires.
+ func (q *ExecQueue) RunSync(ctx context.Context, f func()) error {
+ 	q.mu.Lock()
++	if q.closed {
++		q.mu.Unlock()
++		return errExecQueueShutdown
++	}
+ 	q.initCtxLocked()
+ 	shutdownCtx := q.ctx
+ 	q.mu.Unlock()
+```
+
+**File**: `util/execqueue/execqueue_test.go` (modified, +146/-0)
+```diff
+@@ -5,6 +5,8 @@ package execqueue
  
--  outputs = {
--    self,
--    nixpkgs,
--    systems,
--    flake-compat,
--  }: let
--    goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
--    toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
--    flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
--    gitHash = flakeHashes.toolchain.sri;
--    eachSystem = f:
--      nixpkgs.lib.genAttrs (import systems) (system:
--        f (import nixpkgs {
--          system = system;
--          overlays = [
--            (final: prev: {
--              go_1_27 = prev.go_1_27.overrideAttrs (old: {
--                version = goVersion;
--                src = prev.fetchFromGitHub {
--                  owner = "tailscale";
--                  repo = "go";
--                  rev = toolChainRev;
--                  sha256 = gitHash;
--                };
--                # The Tailscale Go fork carries a placeholder in
--                # src/runtime/debug/mod.go that must be replaced with
--                # the actual toolchain git rev at build time. Without
--                # this, binaries report an empty tailscale.toolchain.rev
--                # and the runtime assertion in
--                # assert_ts_toolchain_match.go panics.
--                postPatch =
--                  (old.postPatch or "")
--                  + ''
--                    substituteInPlace src/runtime/debug/mod.go \
--                      --replace-fail "TAILSCALE_GIT_REV_TO_BE_REPLACED_AT_BUILD_TIME" "${toolChainRev}"
--                  '';
--              });
--            })
-+  outputs =
-+    {
-+      self,
-+      nixpkgs,
-+      systems,
-+      flake-compat,
-+    }:
-+    let
-+      goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
-+      toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
-+      flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
-+      gitHash = flakeHashes.toolchain.sri;
-+      eachSystem =
-+        f:
-+        nixpkgs.lib.genAttrs (import systems) (
-+          system:
-+          f (
-+            import nixpkgs {
-+              system = system;
-+              overlays = [
-+                (final: prev: {
-+                  go_1_27 = prev.go_1_27.overrideAttrs (old: {
-+                    version = goVersion;
-+                    src = prev.fetchFromGitHub {
-+                      owner = "tailscale";
-+                      repo = "go";
-+                      rev = toolChainRev;
-+                      sha256 = gitHash;
-+                    };
-+                    # The Tailscale Go fork carries a placeholder in
-+                    # src/runtime/debug/mod.go that must be replaced with
-+                    # the actual toolchain git rev at build time. Without
-+                    # this, binaries report an empty tailscale.toolchain.rev
-+                    # and the runtime assertion in
-+                    # assert_ts_toolchain_match.go panics.
-+                    postPatch = (old.postPatch or "") + ''
-+                      substituteInPlace src/runtime/debug/mod.go \
-+                        --replace-fail "TAILSCALE_GIT_REV_TO_BE_REPLACED_AT_BUILD_TIME" "${toolChainRev}"
-+                    '';
-+                  });
-+                })
-+              ];
-+            }
-+          )
-+        );
-+      tailscaleRev = self.rev or "";
-+    in
-+    {
-+      # tailscale takes a nixpkgs package set, and builds Tailscale from
-+      # the same commit as this flake. IOW, it provides "tailscale built
-+      # from HEAD", where HEAD is "whatever commit you imported the
-+      # flake at".
-+      #
-+      # This is currently unfortunately brittle, because we have to
-+      # specify vendorHash, and that sha changes any time we alter
-+      # go.mod. We don't want to force a nix dependency on everyone
-+      # hacking on Tailscale, so this flake is likely to have broken
-+      # builds periodically until someone comes through and manually
-+      # fixes them up. I sure wish there was a way to express "please
-+      # just trust the local go.mod, vendorHash has no benefit here",
-+      # but alas.
-+      #
-+      # So really, this flake is for tailscale devs to dogfood with, if
-+      # you're an end user you should be prepared for this flake to not
-+      # build periodically.
-+      packages = eachSystem (pkgs: rec {
-+        default = pkgs.buildGo127Module {
-+          name = "tailscale";
-+          pname = "tailscale";
-+          src = ./.;
-+          vendorHash = flakeHashes.vendor.sri;
-+          nativeBuildInputs = [
-+            pkgs.makeWrapper
-+            pkgs.installShellFiles
-           ];
--        }));
--    tailscaleRev = self.rev or "";
--  in {
--    # tailscale takes a nixpkgs package set, and builds Tailscale from
--    # the same commit as this flake. IOW, it provides "tailscale built
--    # from HEAD", where HEAD is "whatever commit you imported the
--    # flake at".
--    #
--    # This is currently unfortunately brittle, because we have to
--    # specify vendorHash, 
+ import (
+ 	"context"
++	"errors"
++	"sync"
+ 	"sync/atomic"
+ 	"testing"
+ 	"testing/synctest"
+@@ -83,3 +85,147 @@ func TestShutdownAndWaitTimeout(t *testing.T) {
+ 		close(release)
+ 	})
+ }
++
++func TestRunSyncAfterShutdownNeverUsed(t *testing.T) {
++	q := &ExecQueue{}
++	q.Shutdown()
++
++	for i := range 2 {
++		ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
++		var ran atomic.Bool
++		err := q.RunSync(ctx, func() { ran.Store(true) })
++		cancel()
++		if !errors.Is(err, errExecQueueShutdown) {
++			t.Fatalf("attempt %d: RunSync = %v; want %v", i, err, errExecQueueShutdown)
++		}
++		if ran.Load() {
++			t.Fatalf("attempt %d: function ran after Shutdown", i)
++		}
++		q.Shutdown() // idempotent
++	}
++}
++
++func TestRunSyncAfterShutdownAndWaitNeverUsed(t *testing.T) {
++	q := &ExecQueue{}
++	if err := q.ShutdownAndWait(context.Background()); err != nil {
++		t.Fatalf("ShutdownAndWait: %v", err)
++	}
++
++	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
++	defer cancel()
++	var ran atomic.Bool
++	if err := q.RunSync(ctx, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
++		t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
++	}
++	if ran.Load() {
++		t.Fatal("function ran after ShutdownAndWait")
++	}
++}
++
++func TestRunSyncAfterShutdownCanceledCtx(t *testing.T) {
++	canceled, cancel := context.WithCancel(context.Background())
++	cancel()
++
++	t.Run("never_used", func(t *testing.T) {
++		q := &ExecQueue{}
++		q.Shutdown()
++		var ran atomic.Bool
++		if err := q.RunSync(canceled, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
++			t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
++		}
++		if ran.Load() {
++			t.Fatal("function ran after Shutdown")
++		}
++	})
++
++	t.Run("previously_used", func(t *testing.T) {
++		q := &ExecQueue{}
++		q.Add(func() {})
++		if err := q.Wait(context.Background()); err != nil {
++			t.Fatalf("Wait: %v", err)
++		}
++		q.Shutdown()
++		var ran atomic.Bool
++		if err := q.RunSync(canceled, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
++			t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
++		}
++		if ran.Load() {
++			t.Fatal("function ran after Shutdown")
++		}
++	})
++}
++
++func TestRunSyncAfterShutdownPreviouslyUsed(t *testing.T) {
++	q := &ExecQueue{}
++	q.Add(func() {})
++	if err := q.Wait(context.Background()); err != nil {
++		t.Fatalf("Wait: %v", err)
++	}
++	q.Shutdown()
++
++	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
++	defer cancel()
++	var ran atomic.Bool
++	if err := q.RunSync(ctx, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
++		t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
++	}
++	if ran.Load() {
++		t.Fatal("function ran after Shutdown")
++	}
++}
++
++func TestWaitAndAddAfterShutdownNeverUsed(t *testing.T) {
++	q := &ExecQueue{}
++	q.Shutdown()
++
++	var ran atomic.Bool
++	q.Add(func() { ran.Store(true) })
++	if err := q.Wait(context.Background()); !errors.Is(err, errExecQueueShutdown) {
++		t.Fatalf("Wait(Background) = %v; want %v", err, errExecQueueShutdown)
++	}
++	canceled, cancel := context.WithCancel(context.Background())
++	cancel()
++	if err := q.Wait(canceled); !errors.Is(err, errExecQueueShutdown) {
++		t.Fatalf("Wait(canceled) = %v; want %v", err, errExecQueueShutdown)
++	}
++	if ran.Load() {
++		t.Fatal("function added after Shutdown ran")
++	}
++}
++
++func TestRunSyncShutdownConcurrent(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		shutdown func(q *ExecQueue)
++	}{
++		{name: "Shutdown", shutdown: func(q *ExecQueue) { q.Shutdown() }},
++		{name: "ShutdownAndWait", shutdown: func(q *ExecQueue) { _ = q.ShutdownAndWait(context.Background()) }},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			for range 500 {
++				q := &ExecQueue{}
++				ctx, cancel := context.WithTimeout(context.Background(), time.Second)
++				errs := make([]error, 2)
++				var wg sync.WaitGroup
++				wg.Add(3)
++				go func() {
++					defer wg.Done()
++					tc.shutdown(q)
++				}()
++				for i := range 2 {
++					go func() {
++						defer wg.Done()
++						errs[i] = q.RunSync(ctx, func() {})
++					}()
++				}
++				wg.Wait()
++				cancel()
++				for i, err := range errs {
++					if err != nil && !errors.Is(err, errExecQueueShutdown) {
++						t.Fatalf("RunSync[%d] = %v; want nil or %v", i, err, errExecQueueShutdown)
++					}
++				}
++			}
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
+- **PR #23332** (2026-12-21): util/execqueue: return shutdown error from RunSync on closed queue (@hvboq)
 - **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
 - **PR #23313** (2026-12-18): ipn/store, feature/tpm: only update in-memory cache after WriteState … (@jwhited)
 - **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
 - **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
-- **PR #23303** (closed): ipn/store, feature/tpm, ipn/store/awsstore: roll back cache on failed WriteState (@winckler)
 
 ---
 
@@ -987,90 +1032,31 @@ Signed-off-by: Mike Shaver <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flake.nix: add meta attributes to tailscale package from our flake
+## X. util/execqueue: return shutdown error from RunSync on closed queue
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `util/execqueue/execqueue.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9f221eac`: flake.nix: add meta attributes to tailscale package from our flake. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b4da244`: util/execqueue: return shutdown error from RunSync on closed queue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/execqueue/execqueue.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  outputs =
-    {
-      self,
-      nixpkgs,
-      systems,
-      flake-compat,
-    }:
-    let
-      goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
-      toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
-      flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
-      gitHash = flakeHashes.toolchain.sri;
-      eachSystem =
-        f:
-        nixpkgs.lib.genAttrs (import systems) (
-          system:
-          f (
-            import nixpkgs {
-              system = system;
-              overlays = [
-                (final: prev: {
-                  go_1_27 = prev.go_1_27.overrideAttrs (old: {
-                    version = goVersion;
-                    src = prev.fetchFromGitHub {
-                      owner = "tailscale";
-                      repo = "go";
-                      rev = toolChainRev;
-                      sha256 = gitHash;
-                    };
-                    # The Tailscale Go fork carries a placeholder in
-                    # src/runtime/debug/mod.go that must be replaced with
-                    # the actual toolchain git rev at build time. Without
-                    # this, binaries report an empty tailscale.toolch
+	if q.closed {
+		q.mu.Unlock()
+		return errExecQueueShutdown
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  outputs = {
-    self,
-    nixpkgs,
-    systems,
-    flake-compat,
-  }: let
-    goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
-    toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
-    flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
-    gitHash = flakeHashes.toolchain.sri;
-    eachSystem = f:
-      nixpkgs.lib.genAttrs (import systems) (system:
-        f (import nixpkgs {
-          system = system;
-          overlays = [
-            (final: prev: {
-              go_1_27 = prev.go_1_27.overrideAttrs (old: {
-                version = goVersion;
-                src = prev.fetchFromGitHub {
-                  owner = "tailscale";
-                  repo = "go";
-                  rev = toolChainRev;
-                  sha256 = gitHash;
-                };
-                # The Tailscale Go fork carries a placeholder in
-                # src/runtime/debug/mod.go that must be replaced with
-                # the actual toolchain git rev at build time. Without
-                # this, binaries report an empty tailscale.toolchain.rev
-                # and the runtime assertion in
-                # assert_ts_toolchain_match.go panics.
-              
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9f221eac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b4da244` are properly handled with clean fallback behavior.

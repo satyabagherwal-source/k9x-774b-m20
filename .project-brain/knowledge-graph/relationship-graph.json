@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T04:46:03.626Z",
+  "updated_at": "2026-12-21T06:43:27.958Z",
   "statistics": {
-    "total_nodes": 1140,
-    "total_edges": 394,
+    "total_nodes": 1141,
+    "total_edges": 396,
     "domain_distribution": {
       "D": 545,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 101,
       "L": 32,
       "G": 1,
-      "F": 72,
+      "F": 73,
       "B": 15,
       "E": 3,
       "I": 24,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 381,
+      "CONSTRAINED_BY_ARCHITECTURE": 383,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -25402,6 +25402,30 @@
       ],
       "created_at": "2026-12-21T04:46:03.626Z",
       "updated_at": "2026-12-21T04:46:03.626Z"
+    },
+    "DOM-F-1FDCF823": {
+      "id": "DOM-F-1FDCF823",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): fb55/css-select",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  \n> **Source**: github ([https://github.com/fb55/css-s -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  \n> **Source**: github ([https://github.com/fb55/css-s",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://fb55-css-select/fb55-css-select-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T06:42:42.749Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fb55-css-select)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "M",
+        "D"
+      ],
+      "created_at": "2026-12-21T06:43:27.958Z",
+      "updated_at": "2026-12-21T06:43:27.958Z"
     }
   },
   "edges": [
@@ -29344,6 +29368,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-8711D572 [H] with Domain J",
       "created_at": "2026-12-21T02:38:38.605Z"
+    },
+    {
+      "id": "EDGE-0E70177D4F59",
+      "sourceId": "DOM-F-1FDCF823",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-1FDCF823 [F] with Domain M",
+      "created_at": "2026-12-21T06:43:27.958Z"
+    },
+    {
+      "id": "EDGE-BB6A3784FB5B",
+      "sourceId": "DOM-F-1FDCF823",
+      "targetId": "NODE-D-domain-bridge-d",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-1FDCF823 [F] with Domain D",
+      "created_at": "2026-12-21T06:43:27.958Z"
     }
   ]
 }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-ZA25",
-    "timestamp": "2026-12-18T23:17:44.237Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "f64b7727bfb56a4359e427da33656238b28bcfddeeb131d908f7133c2ccc004d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-F8BO",
-    "timestamp": "2026-12-18T23:30:08.484Z",
-    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-    "contentHash": "afaa7138d171e73953bb03d209b27321e455a4ee6ded5fc5f845e7b0be7536e2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-FE1Q",
-    "timestamp": "2026-12-18T23:30:15.902Z",
-    "repository": "hmlongco/Factory",
-    "learningId": "learn-github-hmlongco-factory",
-    "contentHash": "24728f7ba8e3422386d9a935bd52be1815c909e41490ec07cb9bd85bf8b925c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-FJQA",
     "timestamp": "2026-12-18T23:30:23.266Z",
     "repository": "etcd-io/etcd",
@@ -7490,6 +7445,51 @@
     "repository": "inikulin/parse5",
     "learningId": "learn-github-inikulin-parse5",
     "contentHash": "e7b13c0e59ad4dff25a25223180d70a9472c840cb46b1703993fa3076f972247",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-QTVH",
+    "timestamp": "2026-12-21T06:42:24.317Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "265763d2ea8b5e1df40f3eb130c8e66a9a74cac1f2631033a6fa370e09b42be8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-QVKZ",
+    "timestamp": "2026-12-21T06:42:26.531Z",
+    "repository": "fb55/css-select",
+    "learningId": "learn-github-fb55-css-select",
+    "contentHash": "d92a2134d4e4a0099a7b6276263dd651b41a5611455a2432b64ca1390b310208",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-R209",
+    "timestamp": "2026-12-21T06:42:34.857Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "e1c1444b15dfe786196f0de3ef8ff7eb14258c38c98b191297c5b68e0fae4964",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

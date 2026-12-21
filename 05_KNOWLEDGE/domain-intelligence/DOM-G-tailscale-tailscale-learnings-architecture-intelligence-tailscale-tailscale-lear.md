@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T02:56:12.559Z",
+  "timestamp": "2026-12-21T06:43:35.403Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T02:56:12.559Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T06:43:35.403Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `6f3a7a0d`  
+> **Source Version**: `3b4da244`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T02:56:06.011Z  
+> **Timestamp**: 2026-12-21T06:42:32.639Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T02:56:06.007Z  
+> **Harvest Timestamp**: 2026-12-21T06:42:32.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41117 stars
+- **Stars / Engagement**: 41277 stars
 
 ---
 
@@ -828,11 +828,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23262** (2026-12-17): **Docker stable and latest tags appear to be outdated**
-  *Symptoms*: ### What is the issue?  Hello Tailscale team,  I've noticed that the Docker image tags stable and latest appear to be outdated.  As of December 16, 2026, both tags still point to version 1.104.7, while newer versions are already available, including 1.106.6.  Could you confirm whether this is intentional or if there is an issue with the Docker image publishing/tagging process?  According to the Docker image documentation, stable should track the latest stable release.  I'm currently using tailscale/tailscale:stable across multiple Docker containers and would prefer to keep using this tag rather than pinning a specific version.  Thanks for looking into this!  ### Steps to reproduce  _No response_  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #23344** (2026-12-20): **add `meta` attributes to tailscale packages in flake.nix**
+  *Symptoms*: ### What is the issue?  Our flake doesn't provide meta attributes for the packages, which means that `getExe` doesn't work on packages built from it (`getExe` needs `meta.mainProgram`). `rex` relies on `getExe` in its config, so our flake is incompatible with the `rex` modules.  ### Steps to reproduce  add `rex` as input via https://pkgs.superlogical.com/rex/nix/preview.tar.gz  import the default nixosModule (flake-parts example below)  ```     imports = [ inputs.rex.nixosModules.default ];     services.rex.loginServer = {       enable = true;       accounts.shaver.principals = [ "tailscale:mike.shaver@gmail.com" ];       tailscaleServe.enable = true;     };     users.users.shaver.extraGroups = [ "rex" ]; ```  try to build the config  ```        error: getExe: Package tailscale does not have the meta.mainProgram attribute. If the package has a main program, please set `meta.mainProgram` in its definition to make this error go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' (prime) to specify the name to the program, such as lib.getExe' foo "bar". ```  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  nixos unstable (27.05pre)  ### Tailscale version  HEAD at 6f3a7a0da92249fbf42880a18bb4649567fda9cb  ### Other software  _No response_  ### Bug report  _No response_
 
-- **Issue #23231** (2026-12-16): **tvOS: can't register an Apple TV with a custom coordination server (Headscale) by any method**
-  *Symptoms*: ### What is the issue?  Fresh install of Tailscale on an Apple TV, trying to join a Headscale server (v0.29.8, `https://<coordination server>`). Every login path fails, and the server never sees a single request from the Apple TV, so it looks like the app gives up before it talks to the control server. iPhone, iPad and Mac clients on the same Headscale server sign in fine, including the same person's iPhone.  What we tried, in order:  1. Opened the app, Install VPN configuration -> Allow, then set `https://connect.playerof.games` under Settings > Apps > Tailscale > Alternate coordination server URL. The QR code still points at login.tailscale.com (the Google sign-in page), same as #16083. 2. Reset Keychain on, restarted the Apple TV, reopened. Still login.tailscale.com. 3. Deleted the app, reinstalled, set the URL *before* first launch. Install VPN configuration now does nothing, same as #20844. 4. Cleared the URL, installed the VPN configuration, set the URL again, Reset Keychain, restart. Requesting the QR code just shows a spinner forever (looks like #23196). 5. Auth key (Headscale pre-auth key, single use), with the URL still set in Settings. Entering the URL in the auth key screen's server field too gives "custom coordination servers are not allowed on this device". Leaving that field empty: a spinner for about a second, then nothing. The key was never used and Headscale logged nothing.  The address was double checked. #16083 says this was fixed in 1.102.1, but this is a
+- **Issue #23307** (2026-12-19): **Funnel: one Tokyo ingress node (103.84.155.153 / 2403:2500:400:20::25a) slow or timing out, the other is fine (follow-up to #22576)**
+  *Symptoms*: ### What is the issue?  `<html> <body> <!--StartFragment--><p dir="ltr" data-ck-s="600" data-ck-e="1015" style="box-sizing: border-box; scrollbar-width: thin; app-region: initial; -electron-corner-smoothing: system-ui; border: 0px solid; margin: 0px; padding: 0px; text-wrap: pretty; margin-block: 10.005px 0px; padding-inline: 0px; min-width: 0px; text-rendering: optimizelegibility; unicode-bidi: plaintext; color: rgba(255, 255, 255, 0.93); font-family: ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, &quot;PingFang SC&quot;, &quot;PingFang TC&quot;, &quot;Hiragino Sans&quot;, &quot;Anthropic Ratio Fallback&quot;, &quot;Apple SD Gothic Neo&quot;, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space-collapse: collapse; background-color: rgb(25, 25, 25); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">My Funnel hostname resolves to four Tokyo ingress addresses: 103.84.155.153, 103.84.155.217, 2403:2500:400:20::25a and 2403:2500:400:20::e8e. Two of them (.153 and ::25a) are consistently slow and sometimes time out. The other two (.217 and ::e8e) are fast and steady. Real users (one of them in mainland China) see pages hang for several seconds about half the time, depen
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -849,520 +849,198 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6579fb6` (2026-12-18)
-**Commit Message**: ipn/store, feature/tpm: only update in-memory cache after WriteState persists
+### Incident Patch 1: `3b4da244` (2026-12-20)
+**Commit Message**: util/execqueue: return shutdown error from RunSync on closed queue
 
-Previously, FileStore, tpmStore, and awsStore updated their in-memory
-cache before persisting the state to disk or AWS SSM. If persistence
-failed, the unpersisted value remained in memory, causing subsequent
-ReadState calls in the same process to return unpersisted data (for
-example, advertising unpersisted machine key sets to control).
+Check q.closed under q.mu before calling initCtxLocked in RunSync so a never-used queue that was shut down via Shutdown or ShutdownAndWait returns errExecQueueShutdown immediately instead of allocating an uncanceled context and blocking forever. This also avoids two no-op Add calls on a closed queue and matches Wait by deterministically returning errExecQueueShutdown even when the caller context is already canceled.
 
-Update all three stores to clone the cache map, mutate and persist the
-clone, and only swap it into place once persistence succeeds. Also fix
-the no-op check to distinguish a missing key from an empty non-nil
-slice, and add a mutex to awsStore to serialize reads and writes across
-cache and SSM persistence.
+Fixes #21548
 
-Updates tailscale/corp#53654
+Signed-off-by: hvboq <[REDACTED_EMAIL]>
 
-Signed-off-by: Jordan Whited <[REDACTED_EMAIL]>
-
-**File**: `feature/tpm/tpm.go` (modified, +15/-7)
+**File**: `util/execqueue/execqueue.go` (modified, +4/-0)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 	"io/fs"
- 	"iter"
- 	"log"
-+	"maps"
- 	"os"
- 	"path/filepath"
- 	"runtime"
-@@ -33,6 +34,7 @@ import (
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/types/key"
- 	"tailscale.com/types/logger"
-+	"tailscale.com/util/mak"
- 	"tailscale.com/util/testenv"
- )
- 
-@@ -213,7 +215,7 @@ func newStore(logf logger.Logf, path string) (ipn.StateStore, error) {
- 			key:   key,
- 			cache: make(map[ipn.StateKey][]byte),
- 		}
--		if err := store.writeSealed(); err != nil {
-+		if err := store.writeSealed(store.cache); err != nil {
- 			return nil, fmt.Errorf("failed to write initial state file: %w", err)
- 		}
- 		return store, nil
-@@ -268,19 +270,25 @@ func (s *tpmStore) ReadState(k ipn.StateKey) ([]byte, error) {
- func (s *tpmStore) WriteState(k ipn.StateKey, bs []byte) error {
- 	s.mu.Lock()
- 	defer s.mu.Unlock()
--	if bytes.Equal(s.cache[k], bs) {
-+	prev, hadPrev := s.cache[k]
-+	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
- 		return nil
- 	}
-+	next := maps.Clone(s.cache)
- 	if bs == nil {
--		delete(s.cache, k)
-+		delete(next, k)
- 	} else {
--		s.cache[k] = bytes.Clone(bs)
-+		mak.Set(&next, k, bytes.Clone(bs))
- 	}
--	return s.writeSealed()
-+	if err := s.writeSealed(next); err != nil {
-+		return err
+@@ -40,6 +40,10 @@ func (q *ExecQueue) Add(f func()) {
+ // It returns an error if the queue is closed before f is run or ctx expires.
+ func (q *ExecQueue) RunSync(ctx context.Context, f func()) error {
+ 	q.mu.Lock()
++	if q.closed {
++		q.mu.Unlock()
++		return errExecQueueShutdown
 +	}
-+	s.cache = next
-+	return nil
- }
- 
--func (s *tpmStore) writeSealed() error {
--	bs, err := json.Marshal(s.cache)
-+func (s *tpmStore) writeSealed(cache map[ipn.StateKey][]byte) error {
-+	bs, err := json.Marshal(cache)
- 	if err != nil {
- 		return err
- 	}
+ 	q.initCtxLocked()
+ 	shutdownCtx := q.ctx
+ 	q.mu.Unlock()
 ```
 
-**File**: `feature/tpm/tpm_test.go` (modified, +32/-0)
+**File**: `util/execqueue/execqueue_test.go` (modified, +146/-0)
 ```diff
-@@ -99,6 +99,38 @@ func TestSealUnseal(t *testing.T) {
- 	}
- }
- 
-+func TestStoreWriteFailurePreservesCache(t *testing.T) {
-+	// path points inside a nonexistent directory so writeSealed fails at
-+	// atomicfile.WriteFile on hosts with a TPM (and earlier at tpmSeal on
-+	// hosts without one).
-+	s := &tpmStore{
-+		logf:  t.Logf,
-+		path:  filepath.Join(t.TempDir(), "nonexistent", "state"),
-+		cache: map[ipn.StateKey][]byte{"existing": []byte("v1")},
-+	}
-+
-+	if err := s.WriteState("new", []byte("v2")); err == nil {
-+		t.Fatal("WriteState(new) succeeded; want error")
-+	}
-+	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
-+		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
-+	}
-+
-+	if err := s.WriteState("existing", []byte("v2")); err == nil {
-+		t.Fatal("WriteState(existing, v2) succeeded; want error")
-+	}
-+	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
-+		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
-+	}
-+
-+	if err := s.WriteState("existing", nil); err == nil {
-+		t.Fatal("WriteState(existing, nil) succeeded; want error")
-+	}
-+	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
-+		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
-+	}
-+}
-+
- func TestStore(t *testing.T) {
- 	skipWithoutTPM(t)
- 
-```
-
-**File**: `ipn/ipnlocal/local_test.go` (modified, +42/-0)
-```diff
-@@ -50,6 +50,7 @@ import (
- 	"tailscale.com/ipn/ipnauth"
- 	"tailscale.com/ipn/ipnlocal/netmapcache"
- 	"tailscale.com/ipn/ipnstate"
-+	"tailscale.com/ipn/store"
- 	"tailscale.com/ipn/store/mem"
- 	"tailscale.com/net/netcheck"
- 	"tailscale.com/net/netmon"
-@@ -11795,3 +11796,44 @@ func TestEnableSSHRequiresAdminOnWindows(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestFileStoreMachineKeySetWriteFailure(t *testing.T) {
-+	subDir := filepath.Join(t.TempDir(), "sub")
-+	if err := os.Mkdir(subDir, 0700); err != nil {
-+		t.Fatal(err)
-+	}
-+	fs, err := store.NewFileStore(t.Logf, filepath.Join(subDir, "state.conf"))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	keyText, err := key.NewMachine().MarshalText()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := fs.WriteState(ipn.MachineKeyStateKey, keyText); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	// Make subsequent FileStore writes fail, then call initMachineKeyLocked
-+	// twice (as startLocked followed by controlclient's first login do) to
-+	// verify the failed write did not poison FileStore's in-memory cache.
-+	if err := os.RemoveAll(subDir); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	sys := tsd.NewSystemWithBus(eventbustest.NewBus(t))
-+	sys.Set(fs)
-+	b := newTestLocalBackendWithSys(t, sys)
-+	for i := range 2 {
-+		b.mu.Lock()
-+		err := b.initMachineKeyLocked()
-+		got := b.machineKeySet.Public()
-+		b.mu.Unlock()
-+		if err != nil {
-+			t.Fatalf("initMachineKeyLocked #%d: %v", i+1, err)
-+		}
-+		if got != nil {
-+			t.Fatalf("initMachineKeyLocked #%d advertised unpersisted keys: %v", i+1, slices.Sorted(maps.Keys(got)))
-+		}
-+	}
-+}
-```
-
-**File**: `ipn/store/awsstore/store_aws.go` (modified, +59/-25)
-```diff
-@@ -7,12 +7,16 @@
- package awsstore
- 
- import (
-+	"bytes"
- 	"context"
-+	"encoding/json"
- 	"errors"
- 	"fmt"
-+	"maps"
- 	"net/url"
- 	"regexp"
- 	"strings"
-+	"sync"
- 
- 	"github.com/aws/aws-sdk-go-v2/aws"
- 	"github.com/aws/aws-sdk-go-v2/aws/arn"
-@@ -22,8 +26,8 @@ import (
- 	"tailscale.com/feature"
- 	"tailscale.com/ipn"
- 	"tailscale.com/ipn/store"
--	"tailscale.com/ipn/store/mem"
- 	"tailscale.com/types/logger"
-+	"tailscale.com/util/mak"
- )
- 
- func init() {
-@@ -75,17 +79,17 @@ type awsStore struct {
- 	// If non-empty, the parameter is encrypted with this KMS key.
- 	kmsKey string
- 
--	memory mem.Store
-+	// mu serializes reads and writes across cache and SSM persistence.
-+	mu    sync.RWMutex
-+	cache map[ipn.StateKey][]byte
- }
- 
- // New returns a new ipn.StateStore using the AWS SSM storage
- // location given by ssmARN.
- //
--// Note that we store the entire store in a single parameter
--// key, therefore if the state is above 8kb, it can cause
--// Tailscaled to only store new state in-memory and
--// restarting Tailscaled can fail until you delete your state
--// from the AWS Parameter Store.
-+// Note that we store the entire store in a single parameter key, so if the
-+// serialized state exceeds 8KB, WriteState will fail until the state size is
-+// reduced or the parameter is deleted from the AWS Parameter Store.
- //
- // If you want to specify an optional KMS key,
- // pass one or more Option objects, e.g. awsstore.WithKeyID("alias/my-key").
-@@ -184,6 +188,8 @@ func newStore(ssmARN string, so storeOptions, client awsSSMClient) (ipn.StateSto
- 
- // LoadState attempts to read the state from AWS SSM parameter store key.
- func (s *awsStore) LoadState() error {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
- 	param, err := s.ssmClient.GetParameter(
- 		context.TODO(),
- 		&ssm.GetParameterInput{
-@@ -196,13 +202,18 @@ func (s *awsStore) LoadState() error {
- 		if _, ok := errors.AsType[*ssmTypes.ParameterNotFound](err); ok {
- 			// Create the parameter as it does not exist yet
- 			// and return directly as it is defacto empty
--			return s.persistState()
-+			return s.persistStateLocked(s.cache)
- 		}
- 		return err
- 	}
- 
- 	// Load the content in-memory
--	return s.memory.LoadFromJSON([]byte(*param.Parameter.Value))
-+	var cache map[ipn.StateKey][]byte
-+	if err := json.Unmarshal([]byte(*param.Parameter.Value), &cache); err != nil {
-+		return err
-+	}
-+	s.cache = cache
-+	return nil
- }
- 
- // ParameterName returns the parameter name extracted from
-@@ -220,27 +231,50 @@ func (s *awsStore) ParameterName() (name string) {
- func (s *awsStore) String() string { return fmt.Sprintf("awsStore(%q)", s.ssmARN.String()) }
- 
- // ReadState implements the Store interface.
--func (s *awsStore) ReadState(id ipn.StateKey) (bs []byte, err error) {
--	return s.memory.ReadState(id)
-+func (s *awsStore) ReadState(id ipn.StateKey) ([]byte, error) {
-+	s.mu.RLock()
-+	defer s.mu.RUnlock()
-+	bs, ok := s.cache[id]
-+	if !ok {
-+		return nil, ipn.ErrStateNotExist
-+	}
-+	return bs, nil
- }
- 
- // WriteState implements the Store interface.
--func (s *awsStore) WriteState(id ipn.StateKey, bs []byte) (err error) {
--	// Write the state in-memory
--	if err = s.memory.WriteState(id, bs); err != nil {
--		return
-+func (s *awsStore) WriteState(id ipn.StateKey, bs []byte) error {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	prev, hadPrev := s.cache[id]
-+	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
-+		return nil
- 	}
--
--	// Persist the state in AWS SSM parameter store
--	return s.persistState()
-+	next := maps.Clone(s.cache)
-+	if bs == nil {
-+		delete(next, id)
-+	} else {
-+		mak.Set(&next, id, bytes.Clone(bs))
-+	}
-+	if err := s.persistStateLocked(next); err != nil {
-+		return err
-+	}
-+	s.cache = next
-+	return nil
- }
- 
--// PersistState saves the states into the AWS SSM parameter store
--func (s *awsStore) persistState() error {
--	// Generate JSON from in-memory cache
--	bs, err := s.memory.ExportToJSON()
--	if err != nil {
--		return err
-+// persistStateLocked saves cache into the AWS SSM parameter store.
-+// s.mu must be held.
-+func (s *awsStore) persistStateLocked(cache map[ipn.StateKey][]byte) error {
-+	var bs []byte
-+	if len(cache) == 0 {
-+		// Avoid "null" serialization.
-+		bs = []byte("{}")
-+	} else {
-+		var err error
-+		bs, err = json.MarshalIndent(cache, "", "  ")
-+		if err != nil {
-+			return err
-+		}
- 	}
- 
- 	// Store in AWS SSM parameter store.
-@@ -264,6 +298,6 @@ func (s *awsStore) persistState() error {
- 		in.KeyId = aws.String(s.kmsKey)
- 	}
- 
--	_, err = s.ssmClient.PutParameter(context.TODO(), in)
-+	_, err := s.ssmClient.PutParameter(context.TODO(), in)
- 	return err
- }
-```
-
-**File**: `ipn/store/awsstore/store_aws_test.go` (modified, +42/-1)
-```diff
-@@ -7,6 +7,7 @@ package awsstore
+@@ -5,6 +5,8 @@ package execqueue
  
  import (
  	"context"
 +	"errors"
++	"sync"
+ 	"sync/atomic"
  	"testing"
- 
- 	"github.com/aws/aws-sdk-go-v2/aws"
-@@ -18,7 +19,8 @@ import (
- )
- 
- type mockedAWSSSMClient struct {
--	value string
-+	value  string
-+	putErr error
+ 	"testing/synctest"
+@@ -83,3 +85,147 @@ func TestShutdownAndWaitTimeout(t *testing.T) {
+ 		close(release)
+ 	})
  }
- 
- func (sp *mockedAWSSSMClient) GetParameter(_ context.Context, input *ssm.GetParameterInput, _ ...func(*ssm.Options)) (*ssm.GetParameterOutput, error) {
-@@ -35,6 +37,9 @@ func (sp *mockedAWSSSMClient) GetParameter(_ context.Context, input *ssm.GetPara
- }
- 
- func (sp *mockedAWSSSMClient) PutParameter(_ context.Context, input *ssm.PutParameterInput, _ ...func(*ssm.Options)) (*ssm.PutParameterOutput, error) {
-+	if sp.putErr != nil {
-+		return nil, sp.putErr
-+	}
- 	sp.value = *input.Value
- 	return new(ssm.PutParameterOutput), nil
- }
-@@ -54,6 +59,42 @@ func TestAWSStoreString(t *testing.T) {
- 	}
- }
- 
-+func TestAWSStoreWriteFailurePreservesCache(t *testing.T) {
-+	tstest.PanicOnLog()
 +
-+	mc := &mockedAWSSSMClient{}
-+	s, err := newStore("arn:aws:ssm:eu-west-1:123456789:parameter/foo", storeOptions{}, mc)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := s.WriteState("existing", []byte("v1")); err != nil {
-+		t.Fatal(err)
-+	}
++func TestRunSyncAfterShutdownNeverUsed(t *testing.T) {
++	q := &ExecQueue{}
++	q.Shutdown()
 +
-+	mc.putErr = errors.New("ssm write failed")
-+
-+	if err := s.WriteState("new", []byte("v2")); err == nil {
-+		t.Fatal("WriteState(new) succeeded; want error")
-+	}
-+	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
-+		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
-+	}
-+
-+	if err := s.WriteState("existing", []byte("v2")); err == nil {
-+		t.Fatal("WriteState(existing, v2) succeeded; want error")
-+	}
-+	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
-+		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
-+	}
-+
-+	if err := s.WriteState("existing", nil); err == nil {
-+		t.Fatal("WriteState(existing, nil) succeeded; want error")
-+	}
-+	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
-+		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
++	for i := range 2 {
++		ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
++		var ran atomic.Bool
++		err := q.RunSync(ctx, func() { ran.Store(true) })
++		cancel()
++		if !errors.Is(err, errExecQueueShutdown) {
++			t.Fatalf("attempt %d: RunSync = %v; want %v", i, err, errExecQueueShutdown)
++		}
++		if ran.Load() {
++			t.Fatalf("attempt %d: function ran after Shutdown", i)
++		}
++		q.Shutdown() // idempotent
 +	}
 +}
 +
- func TestNewAWSStore(t *testing.T) {
- 	tstest.PanicOnLog()
- 
-```
-
-**File**: `ipn/store/stores.go` (modified, +11/-5)
-```diff
-@@ -211,19 +211,25 @@ func (s *FileStore) ReadState(id ipn.StateKey) ([]byte, error) {
- func (s *FileStore) WriteState(id ipn.StateKey, bs []byte) error {
- 	s.mu.Lock()
- 	defer s.mu.Unlock()
--	if bytes.Equal(s.cache[id], bs) {
-+	prev, hadPrev := s.cache[id]
-+	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
- 		return nil
- 	}
-+	next := maps.Clone(s.cache)
- 	if bs == nil {
--		delete(s.cache, id)
-+		delete(next, id)
- 	} else {
--		s.cache[id] = bytes.Clone(bs)
-+		mak.Set(&next, id, bytes.Clone(bs))
- 	}
--	bs, err := json.MarshalIndent(s.cache, "", "  ")
-+	data, err := json.MarshalIndent(next, "", "  ")
- 	if err != nil {
- 		return err
- 	}
--	return atomicfile.WriteFile(s.path, bs, 0600)
-+	if err := atomicfile.WriteFile(s.path, data, 0600); err != nil {
-+		return err
-+	}
-+	s.cache = next
-+	return nil
- }
- 
- func (s *FileStore) All() iter.Seq2[ipn.StateKey, []byte] {
-```
-
-**File**: `ipn/store/stores_test.go` (modified, +43/-0)
-```diff
-@@ -5,6 +5,7 @@ package store
- 
- import (
- 	"maps"
-+	"os"
- 	"path/filepath"
- 	"testing"
- 
-@@ -213,3 +214,45 @@ func TestFileStore(t *testing.T) {
- 		t.Fatalf("reading deleted key from reloaded store: got err %v, want ErrStateNotExist", err)
- 	}
- }
-+
-+func TestFileStoreWriteFailurePreservesCache(t *testing.T) {
-+	tstest.PanicOnLog()
-+
-+	subDir := filepath.Join(t.TempDir(), "sub")
-+	if err := os.Mkdir(subDir, 0700); err != nil {
-+		t.Fatal(err)
-+	}
-+	s, err := NewFileStore(nil, filepath.Join(subDir, "state.conf"))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := s.WriteState("existing", []byte("v1")); err != nil {
-+		t.Fatal(err)
++func TestRunSyncAfterShutdownAndWaitNeverUsed(t *testing.T) {
++	q := &ExecQueue{}
++	if err := q.ShutdownAndWait(context.Background()); err != nil {
++		t.Fatalf("ShutdownAndWait: %v", err)
 +	}
 +
-+	// Remove the parent directory so subsequent atomic writes fail.
-+	if err := os.RemoveAll(subDir); err != nil {
-+		t.Fatal(err)
++	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
++	defer cancel()
++	var ran atomic.Bool
++	if err := q.RunSync(ctx, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
++		t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
 +	}
++	if ran.Load() {
++		t.Fatal("function ran after ShutdownAndWait")
++	}
++}
 +
-+	if err := s.WriteState("new", []byte("v2")); err == nil {
-+		t.Fatal("WriteState(new) succeeded; want error")
-+	}
-+	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
-+		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
-+	}
++func TestRunSyncAfterShutdownCanceledCtx(t *testing.T) {
++	canceled, cancel := context.WithCancel(context.Background())
++	cancel()
 +
-+	if err := s.WriteState("existing", []byte("v2")); err == nil {
-+		t.Fatal("WriteState(existing, v2) succeeded; want error")
-+	}
-+	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
-+		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
-+	}
++	t.Run("never_used", func(t *testing.T) {
++		q := &ExecQueue{}
++		q.Shutdown()
++		var ran atomic.Bool
++		if err := q.RunSync(canceled, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
++			t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
++		}
++		if ran.Load() {
++			t.Fatal("function ran after Shutdown")
++		}
++	})
 +
-+	if err := s.WriteState("existing", nil); err == nil {
-+		t.Fatal("WriteState(existing, nil) succeeded; want error")
++	t.Run("previously_used", func(t *testing.T) {
++		q := &ExecQueue{}
++		q.Add(func() {})
++		if err := q.Wait(context.Background()); err != nil {
++			t.Fatalf("Wait: %v", err)
++		}
++		q.Shutdown()
++		var ran atomic.Bool
++		if err := q.RunSync(canceled, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
++			t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
++		}
++		if ran.Load() {
++			t.Fatal("function ran after Shutdown")
++		}
++	})
++}
++
++func TestRunSyncAfterShutdownPreviouslyUsed(t *testing.T) {
++	q := &ExecQueue{}
++	q.Add(func() {})
++	if err := q.Wait(context.Background()); err != nil {
++		t.Fatalf("Wait: %v", err)
 +	}
-+	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
-+		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
++	q.Shutdown()
++
++	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
++	defer cancel()
++	var ran atomic.Bool
++	if err := q.RunSync(ctx, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
++		t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
++	}
++	if ran.Load() {
++		t.Fatal("function ran after Shutdown")
++	}
++}
++
++func TestWaitAndAddAfterShutdownNeverUsed(t *testing.T) {
++	q := &ExecQueue{}
++	q.Shutdown()
++
++	var ran atomic.Bool
++	q.Add(func() { ran.Store(true) })
++	if err := q.Wait(context.Background()); !errors.Is(err, errExecQueueShutdown) {
++		t.Fatalf("Wait(Background) = %v; want %v", err, errExecQueueShutdown)
++	}
++	canceled, cancel := context.WithCancel(context.Background())
++	cancel()
++	if err := q.Wait(canceled); !errors.Is(err, errExecQueueShutdown) {
++		t.Fatalf("Wait(canceled) = %v; want %v", err, errExecQueueShutdown)
++	}
++	if ran.Load() {
++		t.Fatal("function added after Shutdown ran")
++	}
++}
++
++func TestRunSyncShutdownConcurrent(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		shutdown func(q *ExecQueue)
++	}{
++		{name: "Shutdown", shutdown: func(q *ExecQueue) { q.Shutdown() }},
++		{name: "ShutdownAndWait", shutdown: func(q *ExecQueue) { _ = q.ShutdownAndWait(context.Background()) }},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			for range 500 {
++				q := &ExecQueue{}
++				ctx, cancel := context.WithTimeout(context.Background(), time.Second)
++				errs := make([]error, 2)
++				var wg sync.WaitGroup
++				wg.Add(3)
++				go func() {
++					defer wg.Done()
++					tc.shutdown(q)
++				}()
++				for i := range 2 {
++					go func() {
++						defer wg.Done()
++						errs[i] = q.RunSync(ctx, func() {})
++					}()
++				}
++				wg.Wait()
++				cancel()
++				for i, err := range errs {
++					if err != nil && !errors.Is(err, errExecQueueShutdown) {
++						t.Fatalf("RunSync[%d] = %v; want nil or %v", i, err, errExecQueueShutdown)
++					}
++				}
++			}
++		})
 +	}
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
+- **PR #23332** (2026-12-21): util/execqueue: return shutdown error from RunSync on closed queue (@hvboq)
 - **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
 - **PR #23313** (2026-12-18): ipn/store, feature/tpm: only update in-memory cache after WriteState … (@jwhited)
 - **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
 - **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
-- **PR #23303** (closed): ipn/store, feature/tpm, ipn/store/awsstore: roll back cache on failed WriteState (@winckler)
-- **PR #23291** (2026-12-18): all: share netmap nodes in peer change notifications (@nickkhyl)
 
 ---
 
@@ -1382,51 +1060,34 @@ Signed-off-by: Jordan Whited <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ipn/store, feature/tpm: only update in-memory cache after WriteState persists
+## X. util/execqueue: return shutdown error from RunSync on closed queue
 
 **RULE**:
-When implementing operations in `feature/tpm/tpm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `util/execqueue/execqueue.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6579fb6`: ipn/store, feature/tpm: only update in-memory cache after WriteState persists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b4da244`: util/execqueue: return shutdown error from RunSync on closed queue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/tpm/tpm.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/execqueue/execqueue.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"maps"
-	"tailscale.com/util/mak"
-		if err := store.writeSealed(store.cache); err != nil {
-	prev, hadPrev := s.cache[k]
-	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
-	next := maps.Clone(s.cache)
-		delete(next, k)
-		mak.Set(&next, k, bytes.Clone(bs))
-	if err := s.writeSealed(next); err != nil {
-		return err
+	if q.closed {
+		q.mu.Unlock()
+		return errExecQueueShutdown
 	}
-	s.cache = next
-	return nil
-func (s *tpmStore) writeSealed(cache map[ipn.StateKey][]byte) error {
-	bs, err := json.Marshal(cache)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if err := store.writeSealed(); err != nil {
-	if bytes.Equal(s.cache[k], bs) {
-		delete(s.cache, k)
-		s.cache[k] = bytes.Clone(bs)
-	return s.writeSealed()
-func (s *tpmStore) writeSealed() error {
-	bs, err := json.Marshal(s.cache)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6579fb6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b4da244` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
