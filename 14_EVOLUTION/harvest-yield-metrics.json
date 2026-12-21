@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T15:03:26.822Z",
-  "total_cycles_completed": 19503,
-  "total_learnings_persisted": 19503,
-  "total_rules_promoted": 16522,
+  "last_updated": "2026-12-21T15:19:58.841Z",
+  "total_cycles_completed": 19504,
+  "total_learnings_persisted": 19504,
+  "total_rules_promoted": 16523,
   "history": [
-    {
-      "timestamp": "2026-12-20T06:36:08.569Z",
-      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T06:36:10.042Z",
       "repository": "grpc/grpc-rust",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T15:03:26.822Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T15:19:58.841Z",
+      "repository": "apple/foundationdb",
+      "learningId": "learn-github-apple-foundationdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

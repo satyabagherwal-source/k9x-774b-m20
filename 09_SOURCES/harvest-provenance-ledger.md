@@ -20804,3 +20804,4 @@ Every entry in this ledger must capture:
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `f6ea8c2d` | Multi-dimensional audit evidence | 2026-12-21T15:03:22.570Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b0be220c` | Multi-dimensional audit evidence | 2026-12-21T15:03:26.813Z |
 | `learn-dom-d-8169595b` | `project://zeronsh-zeron` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md` | 2026-12-21T15:04:12.646Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `747ba0a5` | Multi-dimensional audit evidence | 2026-12-21T15:19:58.833Z |

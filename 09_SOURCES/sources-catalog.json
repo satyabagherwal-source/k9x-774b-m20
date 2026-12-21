@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "577ef21a",
+    "sourceVersion": "747ba0a5",
     "license": "Apache-2.0",
-    "contentHash": "d3c5d1402ff5e399e1414a56d6d43c44ffe5cf1cafdf03ae70f0099a8d114ca9",
-    "lastHarvestedAt": "2026-12-20T06:22:26.928Z",
+    "contentHash": "88a1127d0683f0509c93c4fb5f8022a19a612bca890c94be2d180d2b6a187a54",
+    "lastHarvestedAt": "2026-12-21T15:19:58.833Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {

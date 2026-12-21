@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-9YXZ",
-    "timestamp": "2026-12-19T03:09:59.975Z",
-    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-    "contentHash": "f26dffb1a1090437c810255e5344edab2362d11ea029828919f5ffe5ecb5ef12",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-A5DN",
     "timestamp": "2026-12-19T03:10:08.315Z",
     "repository": "iPlug2/iPlug2",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "80550a596821740885371b89cddda2bd5f45827c3f69b8ac011b07dc5097c5e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-8FOQ",
+    "timestamp": "2026-12-21T15:19:58.826Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "88a1127d0683f0509c93c4fb5f8022a19a612bca890c94be2d180d2b6a187a54",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

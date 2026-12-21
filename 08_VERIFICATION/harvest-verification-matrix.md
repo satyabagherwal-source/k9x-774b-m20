@@ -20771,3 +20771,4 @@
 | `CYCLE-20261221-N2YS` | `2026-12-21T15:03:22.564Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15281` | Yes (`7faa66db...`) |
 | `CYCLE-20261221-N68N` | `2026-12-21T15:03:26.807Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15282` | Yes (`80550a59...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T15:04:12.646Z` | `zeronsh-zeron` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8169595B` [Domain D] | Yes (`0e6f52c6...`) |
+| `CYCLE-20261221-8FOQ` | `2026-12-21T15:19:58.826Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7286` | Yes (`88a1127d...`) |

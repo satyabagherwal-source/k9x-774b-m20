@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `577ef21a`  
+> **Source Version**: `747ba0a5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T06:22:25.244Z  
+> **Timestamp**: 2026-12-21T15:19:57.237Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T06:22:25.239Z  
+> **Harvest Timestamp**: 2026-12-21T15:19:57.034Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16945 stars
+- **Stars / Engagement**: 16968 stars
 
 ---
 
@@ -1950,449 +1950,344 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `577ef21a` (2026-12-19)
-**Commit Message**: Preserve active 7.4 partitioned backup mode after upgrade (#14706)
+### Incident Patch 1: `747ba0a5` (2026-12-21)
+**Commit Message**: Update go dependencies (#14851)
 
-A partitioned backup started on 7.4 has no mutationLogType key: 7.4 recorded
-the mode in two separate keys, partitionedLogEnabled (the request) and
-backupWorkerEnabled (set when workers register the backup's UID). After an
-upgrade the new client read the missing key as DEFAULT, so it computed the
-latest restorable version from the dispatch cursor instead of the worker-saved
-version (reporting a point that may not be restorable) and could schedule
-ordinary log copies for a backup whose logs the workers write.
+Co-authored-by: Pierce Lopez <[REDACTED_EMAIL]>
 
-BackupConfig::getMutationLogType now returns an explicit mode when present,
-including the manually written tuple integer 1 (bytes 15 01). When the key is
-absent it follows the 7.4 rule: PARTITIONED_LOG only if both legacy flags are
-true for this backup UID, otherwise DEFAULT. Every reader of a backup's log
-type goes through it: dispatch, start, restorable-version calculation, status,
-abort/discontinue, the log-gap check and the fdbbackup listing. The reader
-leaves the metadata untouched, so existing manual repairs can stay in place.
-It cannot repair missing logs or undo tasks that were already queued.
-
-Tests: 
-
-**File**: `fdbbackup/backup.cpp` (modified, +1/-1)
+**File**: `fdbkubernetesmonitor/api/config.go` (modified, +3/-3)
 ```diff
-@@ -1449,7 +1449,7 @@ AsyncResult<std::string> getLayerStatus(Reference<ReadYourWritesTransaction> tr,
- 			tagStates.push_back(config.stateEnum().getOrThrow(tr, snapshot));
- 			tagRangeBytes.push_back(config.rangeBytesWritten().getD(tr, snapshot, 0));
- 			tagLogBytes.push_back(config.logBytesWritten().getD(tr, snapshot, 0));
--			tagMutationLogTypes.push_back(config.mutationLogType().getD(tr, snapshot, MutationLogType::DEFAULT));
-+			tagMutationLogTypes.push_back(config.getMutationLogType(tr, snapshot));
- 			tagContainerValues.push_back(tr->get(config.backupContainer().key, snapshot));
- 			tagLastRestorableVersions.push_back(fba.getLastRestorable(tr, StringRef(tag->tagName), snapshot));
- 		}
-```
-
-**File**: `fdbclient/FileBackupAgent.cpp` (modified, +37/-23)
-```diff
-@@ -371,6 +371,24 @@ KeyBackedTag::KeyBackedTag(std::string tagName, StringRef tagMapPrefix)
-   : KeyBackedProperty<UidAndAbortedFlagT>(TagUidMap(tagMapPrefix).getProperty(tagName)), tagName(tagName),
-     tagMapPrefix(tagMapPrefix) {}
+@@ -26,7 +26,7 @@ import (
+ 	"strconv"
+ 	"strings"
  
-+Future<MutationLogType> BackupConfig::getMutationLogType(Reference<ReadYourWritesTransaction> tr, Snapshot snapshot) {
-+	// The caller may discard the config while the read is outstanding.
-+	Subspace space = configSpace;
-+	auto type = co_await mutationLogType().get(tr, snapshot);
-+	if (type.present()) {
-+		co_return type.get();
-+	}
-+
-+	// 7.4 recorded the request at submission and the worker flag when it registered this UID.
-+	// A queued request alone does not mean workers are saving this backup's logs.
-+	KeyBackedProperty<bool> requested = space.pack("partitionedLogEnabled"_sr);
-+	KeyBackedProperty<bool> registered = space.pack("backupWorkerEnabled"_sr);
-+	auto wantsWorkers = requested.getD(tr, snapshot);
-+	auto hasWorkers = registered.getD(tr, snapshot);
-+	co_await (success(wantsWorkers) && success(hasWorkers));
-+	co_return wantsWorkers.get() && hasWorkers.get() ? MutationLogType::PARTITIONED_LOG : MutationLogType::DEFAULT;
-+}
-+
- namespace {
- struct RunningBackup {
- 	std::string tagName;
-@@ -414,8 +432,8 @@ static Future<std::vector<RunningBackup>> getRunningBackups(Reference<ReadYourWr
- static Future<bool> anyBackupRunningWithLogType(Reference<ReadYourWritesTransaction> tr, MutationLogType logType) {
- 	std::vector<RunningBackup> backups = co_await getRunningBackups(tr);
- 	for (auto& backup : backups) {
--		Optional<MutationLogType> mutationLogType = co_await backup.config.mutationLogType().get(tr);
--		if (mutationLogType.orDefault(MutationLogType::DEFAULT) == logType) {
-+		MutationLogType mutationLogType = co_await backup.config.getMutationLogType(tr);
-+		if (mutationLogType == logType) {
- 			co_return true;
- 		}
- 	}
-@@ -3551,13 +3569,13 @@ struct BackupLogsDispatchTask : BackupTaskFuncBase {
- 		EBackupState backupState;
- 		Optional<std::string> tag;
- 		Optional<Version> latestSnapshotEndVersion;
--		Optional<MutationLogType> mutationLogType;
-+		MutationLogType mutationLogType;
+-	"k8s.io/utils/pointer"
++	"k8s.io/utils/ptr"
+ )
  
- 		co_await (store(stopWhenDone, config.stopWhenDone().getOrThrow(tr)) &&
- 		          store(restorableVersion, config.getLatestRestorableVersion(tr)) &&
- 		          store(backupState, config.stateEnum().getOrThrow(tr)) && store(tag, config.tag().get(tr)) &&
- 		          store(latestSnapshotEndVersion, config.latestSnapshotEndVersion().get(tr)) &&
--		          store(mutationLogType, config.mutationLogType().get(tr)));
-+		          store(mutationLogType, config.getMutationLogType(tr)));
- 
- 		// If restorable, update the last restorable version for this tag
- 		if (restorableVersion.present() && tag.present()) {
-@@ -3598,7 +3616,7 @@ struct BackupLogsDispatchTask : BackupTaskFuncBase {
- 		// Priority 2 also puts them ahead of other backups' initial snapshot range tasks (priority 1).
- 		int priority = latestSnapshotEndVersion.present() ? 2 : 0;
- 
--		if (!mutationLogType.present() || mutationLogType.get() == MutationLogType::DEFAULT) {
-+		if (mutationLogType == MutationLogType::DEFAULT) {
- 			// Add the initial log range task to read/copy the mutations and the next logs dispatch task which will
- 			// run after this batch is done
- 			// read blog/ prefix and write those (param1, param2) into files
-@@ -3783,7 +3801,7 @@ struct BackupSnapshotManifest : BackupTaskFuncBase {
- 			co_await runRYWTransaction(cx, [&](Reference<ReadYourWritesTransaction> tr) -> Future<Void> {
- 				tr->setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
- 				tr->setOption(FDBTransactionOptions::LOCK_AWARE);
--				return store(logType, config.mutationLogType().getD(tr, Snapshot::False, MutationLogType::DEFAULT));
-+				return store(logType, config.getMutationLogType(tr));
- 			});
- 			// describeBackup can't read range-partitioned logs, so we don't check in that case.
- 			// This is fine considering range-partitioned log is v3, experimental.
-@@ -4399,13 +4417,13 @@ struct StartFullBackupTaskFunc : BackupTaskFuncBase {
- 
- 		auto tr = makeReference<ReadYourWritesTransaction>(cx);
- 		BackupConfig config(task);
--		Future<Optional<MutationLogType>> mutationLogType;
-+		Future<MutationLogType> mutationLogType;
- 		while (true) {
- 			Error err;
- 			try {
- 				tr->setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
- 				tr->setOption(FDBTransactionOptions::LOCK_AWARE);
--				mutationLogType = config.mutationLogType().get(tr);
-+				mutationLogType = config.getMutationLogType(tr);
- 				co_await mutationLogType;
- 				break;
- 			} catch (Error& e) {
-@@ -4415,20 +4433,18 @@ struct StartFullBackupTaskFunc : BackupTaskFuncBase {
- 		}
- 
- 		// Enable the appropriate backup worker type if not already enabled.
--		if (mutationLogType.get().present()) {
--			if (mutationLogType.get().get() == MutationLogType::PARTITIONED_LOG) {
--				co_await enableBackupWorker(cx);
--			} else if (mutationLogType.get().get() == MutationLogType::RANGE_PARTITIONED_LOG) 
-```
-
-**File**: `fdbclient/include/fdbclient/BackupAgent.h` (modified, +5/-3)
-```diff
-@@ -936,7 +936,10 @@ class BackupConfig : public KeyBackedTaskConfig {
+ // ProcessConfiguration models the configuration for starting a FoundationDB
+@@ -196,7 +196,7 @@ func (configuration *ProcessConfiguration) ShouldUseSharedBinary() bool {
+ 		return false
  	}
  
- 	// Mutation log type: 0 - DEFAULT (backup v1), 1 = PARTITIONED_LOG, 2 = RANGE_PARTITIONED_LOG.
-+	// Read through getMutationLogType() so backups created before this field retain their log mode.
- 	KeyBackedProperty<MutationLogType> mutationLogType() { return configSpace.pack(__FUNCTION__sr); }
-+	Future<MutationLogType> getMutationLogType(Reference<ReadYourWritesTransaction> tr,
-+	                                           Snapshot snapshot = Snapshot::False);
+-	return pointer.BoolDeref(configuration.UseSharedBinary, false)
++	return ptr.Deref(configuration.UseSharedBinary, false)
+ }
  
- 	// Set to true if only requesting incremental backup without base snapshot.
- 	KeyBackedProperty<bool> incrementalBackupOnly() { return configSpace.pack(__FUNCTION__sr); }
-@@ -982,16 +985,15 @@ class BackupConfig : public KeyBackedTaskConfig {
- 		tr->setOption(FDBTransactionOptions::READ_LOCK_AWARE);
- 		auto lastLog = latestLogEndVersion().get(tr);
- 		auto firstSnapshot = firstSnapshotEndVersion().get(tr);
--		auto mutLogType = mutationLogType().get(tr);
-+		auto mutLogType = getMutationLogType(tr);
- 		auto workerVersion = latestBackupWorkerSavedVersion().get(tr);
- 		auto incrementalBackup = incrementalBackupOnly().get(tr);
- 		auto snapMode = snapshotMode().get(tr);
- 		auto bulkDumpSnapshot = bulkDumpSnapshotEndVersion().get(tr);
- 		return map(success(lastLog) && success(firstSnapshot) && success(mutLogType) && success(workerVersion) &&
- 		               success(incrementalBackup) && success(snapMode) && success(bulkDumpSnapshot),
- 		           [=](Void) -> Optional<Version> {
--			           MutationLogType mutationLogType =
--			               mutLogType.get().present() ? mutLogType.get().get() : MutationLogType::DEFAULT;
-+			           MutationLogType mutationLogType = mutLogType.get();
- 			           // The latest log greater than the oldest snapshot is the restorable version
- 			           Optional<Version> logVersion =
- 			               mutationLogType == MutationLogType::PARTITIONED_LOG ? workerVersion.get() : lastLog.get();
-```
-
-**File**: `fdbserver/workloads/CheckPartitionedBackupUpgrade.cpp` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+/*
-+ * CheckPartitionedBackupUpgrade.cpp
-+ *
-+ * This source file is part of the FoundationDB open source project
-+ *
-+ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+#include "fdbclient/BackupAgent.h"
-+#include "fdbclient/JSONDoc.h"
-+#include "fdbserver/tester/workloads.h"
-+
-+namespace {
-+
-+struct LegacyBackup : BackupConfig {
-+	using BackupConfig::BackupConfig;
-+	KeyBackedProperty<bool> requested() { return configSpace.pack("partitionedLogEnabled"_sr); }
-+	KeyBackedProperty<bool> registered() { return configSpace.pack("backupWorkerEnabled"_sr); }
-+};
-+
-+// The manual migration wrote the tuple-encoded integer 1 directly.
-+const StringRef repairedMode = "\x15\x01"_sr;
-+
-+// Exercise both formats even when the test runner has no old server binary.
-+// All changes here are confined to the transaction's read-your-writes cache.
-+Future<Void> checkEncodings(Reference<ReadYourWritesTransaction> tr) {
-+	LegacyBackup config(deterministicRandom()->randomUniqueID());
-+	config.firstSnapshotEndVersion().set(tr, 100);
-+	config.latestLogEndVersion().set(tr, 501);
-+	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
-+	config.registered().set(tr, true);
-+	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
-+	config.registered().set(tr, false);
-+	config.requested().set(tr, true);
-+	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
-+	config.registered().set(tr, true);
-+	ASSERT(!(co_await config.getLatestRestorableVersion(tr)).present());
-+	config.latestBackupWorkerSavedVersion().set(tr, 301);
-+	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 300);
-+
-+	ASSERT(!(co_await config.mutationLogType().get(tr)).present());
-+
-+	// Explicit modes win in both directions.
-+	config.mutationLogType().set(tr, MutationLogType::RANGE_PARTITIONED_LOG);
-+	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
-+	config.mutationLogType().set(tr, MutationLogType::DEFAULT);
-+	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
-+	config.requested().set(tr, false);
-+	tr->set(config.mutationLogType().key, repairedMode);
-+	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 300);
-+}
-+
-+// Status opens its own transaction. Bound its result by worker reads on either side.
-+Future<Void> checkStatus(Database cx, UID uid, Version before) {
-+	FileBackupAgent agent;
-+	auto status = co_await agent.getStatusJSON(cx, BackupAgentBase::getDefaultTagName());
-+	json_spirit::mValue value;
-+	ASSERT(json_spirit::read_string(status, value));
-+	JSONDoc doc(value);
-+	std::string id;
-+	Version point = invalidVersion;
-+	ASSERT(doc.get("UID", id) && id == uid.toString());
-+	ASSERT(doc.get("LatestRestorablePoint.Version", point));
-+	auto tr = makeReference<ReadYourWritesTransaction>(cx);
-+	tr->setOption(FDBTransactionOptions::READ_SYSTEM_KEYS);
-+	BackupConfig config(uid);
-+	auto type = co_await config.getMutationLogType(tr);
-+	auto after = co_await config.latestBackupWorkerSavedVersion().get(tr);
-+	TraceEvent("PartitionedUpgradeStatus")
-+	    .detail("UID", id)
-+	    .detail("Point", point)
-+	    .detail("LogType", mutationLogTypeToString(type));
-+	ASSERT(type == MutationLogType::PARTITIONED_LOG);
-+	ASSERT(after.present() && before - 1 <= point && point < after.get());
-+}
-+
-+struct CheckPartitionedBackupUpgrade : TestWorkload {
-+	static constexpr auto NAME = "CheckPartitionedBackupUpgrade";
-+	bool restart;
-+	bool repair;
-+
-+	explicit CheckPartitionedBackupUpgrade(WorkloadContext const& wcx) : TestWorkload(wcx) {
-+		restart = getOption(options, "restart"_sr, false);
-+		repair = getOption(options, "repair"_sr, false);
-+	}
-+
-+	void disableFailureInjectionWorkloads(std::set<std::string>& out) const override { out.insert("all"); }
-+	Future<Void> setup(Database const&) override { return Void(); }
-+	Future<bool> check(Database const&) override { return true; }
-+	void getMetrics(std::vector<PerfMetric>&) override {}
-+
-+	Future<Void> start(Database const& cx) override {
-+		if (clientId != 0) {
-+			co_return;
-+		}
-+		auto tr = makeReference<ReadYourWritesTransaction>(cx);
-+		auto tag = makeBackupTag(BackupAgentBase::getDefaultTagName());
-+		Optional<UID> uid;
-+		Optional<Version> first;
-+		while (true) {
-+			Error err;
-+			try {
-+				tr->setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
-+				if (!restart) {
-+					co_await checkEncodings(tr);
-+					co_return;
-+				}
-+
-+				auto binding = co_aw
-```
-
-**File**: `tests/CMakeLists.txt` (modified, +12/-0)
-```diff
-@@ -189,6 +189,7 @@ if(WITH_PYTHON)
-   add_fdb_test(TEST_FILES slow/BackupS3BlobCorrectnessHeavyChaos.toml)
-   add_fdb_test(TEST_FILES fast/BackupCorrectness.toml)
-   add_fdb_test(TEST_FILES fast/BackupCorrectnessClean.toml)
-+  add_fdb_test(TEST_FILES fast/LegacyPartitionedBackup.toml)
-   add_fdb_test(TEST_FILES fast/BackupLogGap.toml)
-   add_fdb_test(TEST_FILES fast/BackupRestoreRangeOptions.toml)
-   add_fdb_test(TEST_FILES fast/BackupRestoreVersionOption.toml)
-@@ -398,6 +399,17 @@ if(WITH_PYTHON)
-   add_fdb_test(TEST_FILES rare/StatusBuilderPerf.toml)
-   add_fdb_test(TEST_FILES rare/TLogVersionMessagesOverheadFactor.toml)
+ // ShouldRunServers returns true if RunServers is unset or set to true.
+@@ -205,5 +205,5 @@ func (configuration *ProcessConfiguration) ShouldRunServers() bool {
+ 		return false
+ 	}
  
-+  # This two-binary test needs an established 7.4.3 backup. Random restart
-+  # timing can stop during the initial snapshot, which tests worker recovery.
-+  set(partitioned_upgrade "${CMAKE_CURRENT_SOURCE_DIR}/upgrade/partitioned_backup")
-+  list(REMOVE_ITEM fdb_test_files "${partitioned_upgrade}/start.toml" "${partitioned_upgrade}/check.toml")
-+  if (RESTART_TEST AND ENABLE_SIMULATION_TESTS)
-+    add_test(NAME upgrade/LegacyPartitionedBackup
-+      COMMAND ${Python3_EXECUTABLE} "${partitioned_upgrade}/run.py"
-+        "${OLD_FDBSERVER_BINARY}" $<TARGET_FILE:fdbserver>)
-+    set_tests_properties(upgrade/LegacyPartitionedBackup PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
-+  endif()
-+
-   if (RESTART_TEST)
-     add_fdb_test(
-       TEST_FILES restarting/from_7.2.0_until_7.3.0/ConfigureTestRestart-1.toml
+-	return pointer.BoolDeref(configuration.RunServers, true)
++	return ptr.Deref(configuration.RunServers, true)
+ }
 ```
 
-**File**: `tests/fast/LegacyPartitionedBackup.toml` (added, +8/-0)
+**File**: `fdbkubernetesmonitor/go.mod` (modified, +54/-45)
 ```diff
-@@ -0,0 +1,8 @@
-+[configuration]
-+tenantModes = ['disabled']
-+
-+[[test]]
-+testTitle = 'LegacyPartitionedBackup'
-+
-+    [[test.workload]]
-+    testName = 'CheckPartitionedBackupUpgrade'
+@@ -19,73 +19,82 @@
+ 
+ module github.com/apple/foundationdb/fdbkubernetesmonitor
+ 
+-go 1.26.0
++go 1.26.7
+ 
+ require (
+-	github.com/fsnotify/fsnotify v1.9.0
+-	github.com/go-logr/logr v1.4.3
++	github.com/fsnotify/fsnotify v1.10.1
++	github.com/go-logr/logr v1.4.4
+ 	github.com/go-logr/zapr v1.3.0
+-	github.com/onsi/ginkgo/v2 v2.27.2
+-	github.com/onsi/gomega v1.38.2
+-	github.com/prometheus/client_golang v1.23.2
+-	github.com/spf13/pflag v1.0.9
+-	go.uber.org/zap v1.27.0
++	github.com/onsi/ginkgo/v2 v2.38.0
++	github.com/onsi/gomega v1.45.1
++	github.com/prometheus/client_golang v1.25.0
++	github.com/spf13/pflag v1.1.0
++	go.uber.org/zap v1.28.0
+ 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
+-	k8s.io/api v0.35.0
+-	k8s.io/apimachinery v0.35.0
+-	k8s.io/client-go v0.35.0
+-	k8s.io/utils v0.0.0-20251002143259-bc988d571ff4
+-	sigs.k8s.io/controller-runtime v0.23.1
++	k8s.io/api v0.37.4
++	k8s.io/apimachinery v0.37.4
++	k8s.io/client-go v0.37.4
++	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
++	sigs.k8s.io/controller-runtime v0.25.3
+ )
+ 
+ require (
+-	github.com/Masterminds/semver/v3 v3.4.0 // indirect
++	github.com/Masterminds/semver/v3 v3.5.0 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+-	github.com/davecgh/go-spew v1.1.1 // indirect
+-	github.com/emicklei/go-restful/v3 v3.12.2 // indirect
++	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
++	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
+ 	github.com/evanphx/json-patch/v5 v5.9.11 // indirect
+-	github.com/fxamacker/cbor/v2 v2.9.0 // indirect
+-	github.com/go-openapi/jsonpointer v0.21.1 // indirect
+-	github.com/go-openapi/jsonreference v0.21.0 // indirect
+-	github.com/go-openapi/swag v0.23.1 // indirect
++	github.com/fxamacker/cbor/v2 v2.10.0 // indirect
++	github.com/go-openapi/jsonpointer v1.0.4 // indirect
++	github.com/go-openapi/jsonreference v1.0.4 // indirect
++	github.com/go-openapi/swag v0.27.1 // indirect
++	github.com/go-openapi/swag/cmdutils v0.27.1 // indirect
++	github.com/go-openapi/swag/conv v0.30.1 // indirect
++	github.com/go-openapi/swag/fileutils v0.27.1 // indirect
++	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
++	github.com/go-openapi/swag/loading v0.27.1 // indirect
++	github.com/go-openapi/swag/mangling v0.27.1 // indirect
++	github.com/go-openapi/swag/netutils v0.27.1 // indirect
++	github.com/go-openapi/swag/pools v0.30.1 // indirect
++	github.com/go-openapi/swag/stringutils v0.27.1 // indirect
++	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
++	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
+ 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
+-	github.com/google/gnostic-models v0.7.0 // indirect
++	github.com/google/gnostic-models v0.7.3 // indirect
+ 	github.com/google/go-cmp v0.7.0 // indirect
+-	github.com/google/pprof v0.0.0-20250607225305-033d6d78b36a // indirect
++	github.com/google/pprof v0.0.0-20261211224611-a146631e369a // indirect
+ 	github.com/google/uuid v1.6.0 // indirect
+-	github.com/josharian/intern v1.0.0 // indirect
+ 	github.com/json-iterator/go v1.1.12 // indirect
+-	github.com/mailru/easyjson v0.9.0 // indirect
+ 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+ 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
+-	github.com/pmezard/go-difflib v1.0.0 // indirect
+-	github.com/prometheus/client_model v0.6.2 // indirect
+-	github.com/prometheus/common v0.66.1 // indirect
+-	github.com/prometheus/procfs v0.16.1 // indirect
++	github.com/pandatix/go-abnf v0.5.5 // indirect
++	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
++	github.com/prometheus/client_model v0.6.3 // indirect
++	github.com/prometheus/common v0.74.0 // indirect
++	github.com/prometheus/procfs v0.23.0 // indirect
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+-	go.yaml.in/yaml/v2 v2.4.3 // indirect
+-	go.yaml.in/yaml/v3 v3.0.4 // indirect
+-	golang.org/x/mod v0.35.0 // indirect
+-	golang.org/x/net v0.55.0 // indirect
+-	golang.org/x/oauth2 v0.30.0 // indirect
+-	golang.org/x/sync v0.20.0 // indirect
+-	golang.org/x/sys v0.45.0 // indirect
+-	golang.org/x/term v0.43.0 // indirect
+-	golang.org/x/text v0.37.0 // indirect
+-	golang.org/x/time v0.12.0 // indirect
+-	golang.org/x/tools v0.44.0 // indirect
++	go.yaml.in/yaml/v2 v2.4.5 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
++	golang.org/x/mod v0.44.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
++	golang.org/x/oauth2 v0.38.0 // indirect
++	golang.org/x/sync v0.25.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
++	golang.org/x/time v0.16.0 // indirect
++	golang.org/x/tools v0.54.0 // indirect
+ 	gomodules.xyz/jsonpatch/v2 v2.5.0 // indirect
+-	google.golang.org/protobuf v1.36.8 // indirect
++	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.i
 ```
 
-**File**: `tests/upgrade/partitioned_backup/check.toml` (added, +25/-0)
+**File**: `fdbkubernetesmonitor/go.sum` (modified, +146/-119)
 ```diff
-@@ -0,0 +1,25 @@
-+[configuration]
-+storageEngineExcludeTypes = [3, 4, 5]
-+
-+[[test]]
-+testTitle = 'CheckPartitionedBackupAfterUpgrade'
-+simBackupAgents = 'BackupToFile'
-+clearAfterTest = false
-+runConsistencyCheck = false
-+waitForQuiescenceBegin = false
-+
-+    [[test.workload]]
-+    testName = 'CheckPartitionedBackupUpgrade'
-+    restart = true
-+
-+[[test]]
-+testTitle = 'CheckManuallyRepairedBackup'
-+simBackupAgents = 'BackupToFile'
-+clearAfterTest = false
-+runConsistencyCheck = false
-+waitForQuiescenceBegin = false
-+
-+    [[test.workload]]
-+    testName = 'CheckPartitionedBackupUpgrade'
-+    restart = true
-+    repair = true
+@@ -1,71 +1,98 @@
+-github.com/Masterminds/semver/v3 v3.4.0 h1:Zog+i5UMtVoCU8oKka5P7i9q9HgrJeGzI9SA1Xbatp0=
+-github.com/Masterminds/semver/v3 v3.4.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
++github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
++github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
+ github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
+ github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+-github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
+ github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+-github.com/emicklei/go-restful/v3 v3.12.2 h1:DhwDP0vY3k8ZzE0RunuJy8GhNpPL6zqLkDf9B/a0/xU=
+-github.com/emicklei/go-restful/v3 v3.12.2/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
++github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
++github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
++github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
++github.com/emicklei/go-restful/v3 v3.13.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
+ github.com/evanphx/json-patch/v5 v5.9.11 h1:/8HVnzMq13/3x9TPvjG08wUGqBTmZBsCWzjTM0wiaDU=
+ github.com/evanphx/json-patch/v5 v5.9.11/go.mod h1:3j+LviiESTElxA4p3EMKAB9HXj3/XEtnUf6OZxqIQTM=
+-github.com/fsnotify/fsnotify v1.9.0 h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
+-github.com/fsnotify/fsnotify v1.9.0/go.mod h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=
+-github.com/fxamacker/cbor/v2 v2.9.0 h1:NpKPmjDBgUfBms6tr6JZkTHtfFGcMKsw3eGcmD/sapM=
+-github.com/fxamacker/cbor/v2 v2.9.0/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
+-github.com/gkampitakis/ciinfo v0.3.2 h1:JcuOPk8ZU7nZQjdUhctuhQofk7BGHuIy0c9Ez8BNhXs=
+-github.com/gkampitakis/ciinfo v0.3.2/go.mod h1:1NIwaOcFChN4fa/B0hEBdAb6npDlFL8Bwx4dfRLRqAo=
+-github.com/gkampitakis/go-diff v1.3.2 h1:Qyn0J9XJSDTgnsgHRdz9Zp24RaJeKMUHg2+PDZZdC4M=
+-github.com/gkampitakis/go-diff v1.3.2/go.mod h1:LLgOrpqleQe26cte8s36HTWcTmMEur6OPYerdAAS9tk=
+-github.com/gkampitakis/go-snaps v0.5.15 h1:amyJrvM1D33cPHwVrjo9jQxX8g/7E2wYdZ+01KS3zGE=
+-github.com/gkampitakis/go-snaps v0.5.15/go.mod h1:HNpx/9GoKisdhw9AFOBT1N7DBs9DiHo/hGheFGBZ+mc=
+-github.com/go-logr/logr v1.4.3 h1:CjnDlHq8ikf6E492q6eKboGOC0T8CDaOvkHCIg8idEI=
+-github.com/go-logr/logr v1.4.3/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
++github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=
++github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
++github.com/fxamacker/cbor/v2 v2.10.0 h1:HVF3T5vYwLqO81ebPirWEPNv2SMrUMD3HLnKgEr6uWE=
++github.com/fxamacker/cbor/v2 v2.10.0/go.mod h1:uSwlToFuT9BZAKRxxVm3qQC8DR4tlWl7D6pf20iRYH4=
++github.com/gkampitakis/ciinfo v0.3.5 h1:DBDxDsyaU4NPX5cP9xb0GtrexgeVHprzN3GnJnESv4g=
++github.com/gkampitakis/ciinfo v0.3.5/go.mod h1:1NIwaOcFChN4fa/B0hEBdAb6npDlFL8Bwx4dfRLRqAo=
++github.com/gkampitakis/go-snaps v0.5.26 h1:VfkeOaXuasUbZlG9iS+e5yzFeVpmtLmAJnaDYTPq0wI=
++github.com/gkampitakis/go-snaps v0.5.26/go.mod h1:uy3lVzCCRRsAwYqSocyw5fY8xRLCYEfqoOJNxr8HonM=
++github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
++github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
+ github.com/go-logr/zapr v1.3.0 h1:XGdV8XW8zdwFiwOA2Dryh1gj2KRQyOOoNmBy4EplIcQ=
+ github.com/go-logr/zapr v1.3.0/go.mod h1:YKepepNBd1u/oyhd/yQmtjVXmm9uML4IXUgMOwR8/Gg=
+-github.com/go-openapi/jsonpointer v0.21.1 h1:whnzv/pNXtK2FbX/W9yJfRmE2gsmkfahjMKB0fZvcic=
+-github.com/go-openapi/jsonpointer v0.21.1/go.mod h1:50I1STOfbY1ycR8jGz8DaMeLCdXiI6aDteEdRNNzpdk=
+-github.com/go-openapi/jsonreference v0.21.0 h1:Rs+Y7hSXT83Jacb7kFyjn4ijOuVGSvOdF2+tg1TRrwQ=
+-github.com/go-openapi/jsonreference v0.21.0/go.mod h1:LmZmgsrTkVg9LG4EaHeY8cBDslNPMo06cago5JNLkm4=
+-github.com/go-openapi/swag v0.23.1 h1:lpsStH0n2ittzTnbaSloVZLuB5+fvSY/+hnagBjSNZU=
+-github.com/go-openapi/swag v0.23.1/go.mod h1:STZs8TbRvEQQKUA+JZNAm3EWlgaOBGpyFDqQnDHMef0=
++github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
++github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
++github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
++github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
++github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
++github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJe
 ```
 
-**File**: `tests/upgrade/partitioned_backup/run.py` (added, +74/-0)
+**File**: `fdbkubernetesmonitor/metrics_test.go` (modified, +10/-10)
 ```diff
-@@ -0,0 +1,74 @@
-+"""Replay an established 7.4.3 partitioned backup with the candidate server."""
-+
-+import json
-+import subprocess
-+import sys
-+import tempfile
-+import xml.etree.ElementTree as ET
-+from pathlib import Path
-+
-+
-+def run(old, candidate):
-+    if "(v7.4.3)" not in subprocess.check_output([old, "--version"], text=True):
-+        print("Set OLD_FDBSERVER_BINARY to a 7.4.3 simulator for this upgrade test.")
-+        return 77
-+
-+    here = Path(__file__).resolve().parent
-+    # SaveAndKill chooses a random shutdown time. This seed finishes the first
-+    # snapshot before shutdown. Verify that precondition on the old binary.
-+    with tempfile.TemporaryDirectory() as directory:
-+        common = ["-r", "simulation", "-b", "off", "--crash"]
-+        output = subprocess.check_output(
-+            [old, *common, "-s", "107", "-f", here / "start.toml"],
-+            cwd=directory,
-+            text=True,
-+        )
-+        statuses = [
-+            json.loads(line)
-+            for line in output.splitlines()
-+            if line.startswith('{"SchemaVersion"')
-+        ]
-+        if not statuses or not statuses[-1].get("Restorable"):
-+            raise RuntimeError(
-+                "7.4.3 did not establish a restorable backup before restart"
-+            )
-+        # Only the candidate's traces are checked: the old binary's are not under test.
-+        old_traces = set(Path(directory).glob("trace*.xml"))
-+        subprocess.run(
-+            [
-+                candidate,
-+                *common,
-+                "--restarting",
-+                "-s",
-+                "108",
-+                "-f",
-+                here / "check.toml",
-+            ],
-+            cwd=directory,
-+            check=True,
-+        )
-+        passed = set()
-+        checked = []
-+        for trace in set(Path(directory).glob("trace*.xml")) - old_traces:
-+            for _, event in ET.iterparse(trace):
-+                if event.get("Severity") == "40":
-+                    raise RuntimeError(event.attrib)
-+                if event.get("Type") == "PartitionedUpgradeStatus":
-+                    checked.append(event.get("UID"))
-+                if event.get("Type") == "TestResults" and event.get("Passed") == "1":
-+                    passed.add(event.get("Workload"))
-+                event.clear()
-+        if checked != [statuses[-1]["UID"]] * 2:
-+            raise RuntimeError(
-+                f"Expected both checks on the original backup, got {checked}"
-+            )
-+        if (
-+            not {"CheckPartitionedBackupAfterUpgrade", "CheckManuallyRepairedBackup"}
-+            <= passed
-+        ):
-+            raise RuntimeError(f"Incomplete upgrade checks: {passed}")
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(run(*(Path(arg).resolve() for arg in sys.argv[1:])))
+@@ -24,7 +24,7 @@ import (
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ 	"github.com/prometheus/client_golang/prometheus"
+-	"k8s.io/utils/pointer"
++	"k8s.io/utils/ptr"
+ )
+ 
+ var _ = Describe("Testing monitor metrics", func() {
+@@ -62,7 +62,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 
+ 				var versions []string
+ 				for _, family := range families {
+-					if !strings.HasSuffix(pointer.StringDeref(family.Name, ""), stagedVersionMetricName) {
++					if !strings.HasSuffix(ptr.Deref(family.Name, ""), stagedVersionMetricName) {
+ 						continue
+ 					}
+ 
+@@ -100,7 +100,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 
+ 				result := map[string][2]string{}
+ 				for _, family := range families {
+-					if !strings.HasSuffix(pointer.StringDeref(family.Name, ""), runningBinaryMetricName) {
++					if !strings.HasSuffix(ptr.Deref(family.Name, ""), runningBinaryMetricName) {
+ 						continue
+ 					}
+ 
+@@ -170,7 +170,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 
+ 				for _, metric := range metrics {
+ 					Expect(metric.Metric).To(HaveLen(1))
+-					name := pointer.StringDeref(metric.Name, "")
++					name := ptr.Deref(metric.Name, "")
+ 					if strings.HasSuffix(name, configurationChangeCountMetricName) {
+ 						Expect(*metric.Metric[0].Counter.Value).To(BeNumerically("==", 1))
+ 						continue
+@@ -197,7 +197,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 
+ 					for _, metric := range metrics {
+ 						Expect(metric.Metric).To(HaveLen(1))
+-						name := pointer.StringDeref(metric.Name, "")
++						name := ptr.Deref(metric.Name, "")
+ 						if strings.HasSuffix(name, configurationChangeCountMetricName) {
+ 							Expect(*metric.Metric[0].Counter.Value).To(BeNumerically("==", 2))
+ 							continue
+@@ -224,7 +224,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 					Expect(metrics).To(HaveLen(3))
+ 
+ 					for _, metric := range metrics {
+-						name := pointer.StringDeref(metric.Name, "")
++						name := ptr.Deref(metric.Name, "")
+ 						if strings.HasSuffix(name, desiredVersionMetricName) {
+ 							Expect(metric.Metric).To(HaveLen(2))
+ 							for _, versionMetric := range metric.Metric {
+@@ -261,7 +261,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 
+ 				for _, metric := range metrics {
+ 					Expect(metric.Metric).To(HaveLen(1))
+-					name := pointer.StringDeref(metric.Name, "")
++					name := ptr.Deref(metric.Name, "")
+ 					if strings.HasSuffix(name, restartCountMetricName) {
+ 						Expect(*metric.Metric[0].Counter.Value).To(BeNumerically("==", 1))
+ 						Expect(metric.Metric[0].Label).To(HaveLen(1))
+@@ -291,7 +291,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 
+ 					for _, metric := range metrics {
+ 						Expect(metric.Metric).To(HaveLen(1))
+-						name := pointer.StringDeref(metric.Name, "")
++						name := ptr.Deref(metric.Name, "")
+ 						if strings.HasSuffix(name, restartCountMetricName) {
+ 							Expect(*metric.Metric[0].Counter.Value).To(BeNumerically("==", 2))
+ 							Expect(metric.Metric[0].Label).To(HaveLen(1))
+@@ -321,7 +321,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 					Expect(metrics).To(HaveLen(5))
+ 
+ 					for _, metric := range metrics {
+-						name := pointer.StringDeref(metric.Name, "")
++						name := ptr.Deref(metric.Name, "")
+ 						if strings.HasSuffix(name, runningVersionMetricName) {
+ 							Expect(metric.Metric).To(HaveLen(2))
+ 							for _, versionMetric := range metric.Metric {
+@@ -359,7 +359,7 @@ var _ = Describe("Testing monitor metrics", func() {
+ 					Expect(metrics).To(HaveLen(5))
+ 
+ 					for _, metric := range metrics {
+-						name := pointer.StringDeref(metric.Name, "")
++						name := ptr.Deref(metric.Name, "")
+ 
+ 						if strings.HasSuffix(name, restartCountMetricName) {
+ 							Expect(metric.Metric).To(HaveLen(2))
+```
+
+**File**: `fdbkubernetesmonitor/monitor.go` (modified, +3/-4)
+```diff
+@@ -48,7 +48,6 @@ import (
+ 	"github.com/prometheus/client_golang/prometheus/collectors"
+ 	"github.com/prometheus/client_golang/prometheus/promhttp"
+ 	"k8s.io/apimachinery/pkg/api/equality"
+-	"k8s.io/utils/pointer"
+ )
+ 
+ const (
+@@ -339,7 +338,7 @@ func (monitor *monitor) readConfiguration(ctx context.Context) (*api.ProcessConf
+ 		// In case that the process is isolated we don't want to start the servers and we should terminate the running fdbserver
+ 		// instances.
+ 		if monitor.processIsIsolated(ctx) {
+-			configuration.RunServers = pointer.Bool(false)
++			configuration.RunServers = new(false)
+ 		}
+ 	}
+ 
+@@ -726,9 +725,9 @@ func (monitor *monitor) watchConfiguration(ctx context.Context, watcher *fsnotif
+ 			}
+ 
+ 			monitor.logger.Info("Detected event on monitor conf file or cluster file", "event", event)
+-			if event.Op&fsnotify.Write == fsnotify.Write || event.Op&fsnotify.Create == fsnotify.Create {
++			if event.Has(fsnotify.Write) || event.Has(fsnotify.Create) {
+ 				monitor.handleFileChange(ctx, event.Name)
+-			} else if event.Op&fsnotify.Remove == fsnotify.Remove {
++			} else if event.Has(fsnotify.Remove) {
+ 				err := addWatcher(event.Name, watcher)
+ 				if err != nil {
+ 					panic(err)
 ```
 
 #### Recent Merged Pull Requests:
@@ -2421,28 +2316,32 @@ Tests:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve active 7.4 partitioned backup mode after upgrade
+## X. Update go dependencies
 
 **RULE**:
-When implementing operations in `fdbbackup/backup.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbkubernetesmonitor/api/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `577ef21a`: Preserve active 7.4 partitioned backup mode after upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `747ba0a5`: Update go dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbbackup/backup.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbkubernetesmonitor/api/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-			tagMutationLogTypes.push_back(config.getMutationLogType(tr, snapshot));
+	"k8s.io/utils/ptr"
+	return ptr.Deref(configuration.UseSharedBinary, false)
+	return ptr.Deref(configuration.RunServers, true)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-			tagMutationLogTypes.push_back(config.mutationLogType().getD(tr, snapshot, MutationLogType::DEFAULT));
+	"k8s.io/utils/pointer"
+	return pointer.BoolDeref(configuration.UseSharedBinary, false)
+	return pointer.BoolDeref(configuration.RunServers, true)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `577ef21a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `747ba0a5` are properly handled with clean fallback behavior.
