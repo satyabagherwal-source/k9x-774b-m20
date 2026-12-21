@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T10:12:45.812Z",
+  "last_updated": "2026-12-21T10:34:41.780Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "c5d2e59b75130c514d388a88be85fb6a16c5c6e12e57abe75488a627d7186ea3",
-      "verified_at": "2026-12-20T22:52:19.454Z",
+      "content_hash": "5561d4d7b35fbd712d9f5eb51bde35dbc1250f33ce577d2aeb24746786bd3ae9",
+      "verified_at": "2026-12-21T10:29:43.321Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T22:52:19.454Z"
+      "last_updated": "2026-12-21T10:29:43.321Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -14436,14 +14436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-axios-axios",
-      "content_hash": "c9aed5242999e39d5e5c42b34cd8b0e06fb382d94e2f3c0b28f32807244f5d3f",
-      "verified_at": "2026-12-15T16:05:17.884Z",
+      "content_hash": "a1fa74e07faade9c1a644c6405369d2d2e1cd648720b26a4883c966d201f47e4",
+      "verified_at": "2026-12-21T10:34:41.779Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T16:05:17.884Z"
+      "last_updated": "2026-12-21T10:34:41.779Z"
     },
     "jasonjmcghee/rem": {
       "repository": "jasonjmcghee/rem",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T18:51:54.870Z",
+  "timestamp": "2026-12-21T10:34:47.535Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T18:51:54.870Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T10:34:47.535Z`  
 > **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `52214924`  
+> **Source Version**: `db09d0d9`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T18:51:43.009Z  
+> **Timestamp**: 2026-12-21T10:29:41.500Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T18:51:43.004Z  
+> **Harvest Timestamp**: 2026-12-21T10:29:38.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41282 stars
+- **Stars / Engagement**: 41300 stars
 
 ---
 
@@ -457,9 +457,9 @@ use codewhale_command_contract::handler::{
 use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
 use codewhale_command_contract::outcome::CommandResult;
 
-pub const SECURITY_POLICY_URL: &str = "https://github.com/codewhale-hq/CodeWhale/security/policy";
+pub const SECURITY_POLICY_URL: &str = "https://github.com/codewhale-hq/Codewhale/security/policy";
 pub const FEATURE_URL: &str =
-    "https://github.com/codewhale-hq/CodeWhale/issues/new?template=feature_request.yml";
+    "https://github.com/codewhale-hq/Codewhale/issues/new?template=feature_request.yml";
 
 pub struct ClearCmd;
 impl<A: From<ClearedConversation>> RegisterCommand<CommandResult<A>> for ClearCmd {
@@ -1900,11 +1900,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7886** (2026-12-21): **Runtime API returns 500 on session save when source costs sum one ULP above the stored total**
+  *Symptoms*: ## What happened  After a turn completed, `PUT /v1/sessions` returned HTTP 500 with this message.  ```text Failed to reconcile thread source accounting: session cost has no exact legacy/source decomposition ```  The reply was present in the runtime thread, but the saved session still ended at the previous turn. I reproduced this directly against the local Runtime API with an isolated profile, without a desktop client or a model request.  ## Reproduction  1. Resume a saved session with multiple settled primary usage sources. The session total was accumulated as the turns completed. 2. Save the resumed thread with `PUT /v1/sessions` and its `thread_id`. 3. When summing the same contributions in fingerprint order produces a slightly higher CNY subtotal, the save can fail before publication. In my isolated replay, changing only the traversal order gave HTTP 200. Raising the test total by one representable step also gave HTTP 200.  This minimal Rust example reproduces the failing comparison using synthetic values.  ```rust let total = (0.1_f64 + 0.4) + 1.8; let old = (0.1_f64 + 1.8) + 0.4; assert_eq!(old, total.next_up()); assert!(total + f64::EPSILON < old); ```  The gap is 4.44e-16. At this magnitude, adding the fixed absolute epsilon to the smaller value still leaves it below the larger one.  ## Expected behavior  A rounding difference from reordering the same nonnegative costs should allow the save to complete. Real deficits, invalid amounts and inconsistent coverage counters 
+
 - **Issue #7755** (2026-12-10): **bug(tui): resumed sessions drop saved tool cards except plan and data**
   *Symptoms*: ## Summary  Resuming a tool-heavy session drops most saved tool cards. The replay projection rebuilds only `update_plan` and `show_data`, so read, shell, write/edit/patch, review, MCP, image and search work disappears from the resumed transcript.  ## Evidence  - `crates/tui/src/tui/history.rs:955-989` handles only those two tool families. - PR #7745 restores the other tool cards, marks unpaired calls stopped, preserves saved failures, and restores workspace-relative labels and locale. - The PR reports 139 focused history tests passing, but no live `/resume` PTY acceptance has run.  ## Acceptance  - Merge #7745 after review. - Resume a saved 0.10.5 session containing every supported tool family. - Verify completed, failed and interrupted/unpaired calls render honestly and keep their output readable. - Verify path labels and locale remain stable after resume. 
-
-- **Issue #7752** (2026-12-10): **bug(tui): pending Work projections are reported as session save failures**
-  *Symptoms*: ## Summary  A pending Work/to-do projection can surface as `Session <id> could not be saved (a newer Work update remains pending). Recent work may not be saved.` even though the session persistence write succeeds.  Observed in 0.10.5 session `0ab39e59`: the main session had 436 messages and the newer checkpoint had 440 messages, with a later timestamp. Both documents parsed and retained their Work graph.  ## Cause  `publish_saved_work_projection` and `publish_saved_work_state` return `a newer Work update remains pending` when the active Work graph no longer matches the saved projection (`crates/tui/src/tui/ui/session_state.rs:108-127`, `crates/tui/src/tui/app.rs:7900-7913`). The stale-projection rejection is correct, but `persist_with_pending_work_boundary` propagates it through the session-save failure surface, which reports a generic persistence alarm.  ## Expected  - A stale Work projection remains pending and never rewinds newer Work state. - The UI distinguishes `session saved; Work views pending` from `session save failed`. - The generic SessionSaveFailed alarm is reserved for actual snapshot/build/actor failures. - A later successful save or matching Work publication retires the warning.  ## Acceptance  - Regression test: queue a stale session projection while a newer Work update is pending; assert no save-failure toast/standing alarm is emitted and the pending Work update survives. - Regression test: a real persistence actor failure still emits SessionSaveFailed and r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1921,850 +1921,746 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `695df9f1` (2026-12-19)
-**Commit Message**: fix(skills): document the default catalog lift and repair its tests
+### Incident Patch 1: `a60adc41` (2026-12-21)
+**Commit Message**: test: keep two engine tests off fixed real-time budgets on slow Windows runners
 
-The parent commit lifts the default skill listing budget so every skill
-keeps a shortened description (#7432), but it was pushed before it was
-compiled. On it, scripts/dev-test.sh skills ran 208 tests: 205 passed and
-3 failed, all because they still assumed the unlifted 2,400-character
-default:
+No-behaviour-change: test code only. Both tests failed once on hosted Windows because a slow runner outran a fixed real-time budget.
 
-- render_available_skills_context_keeps_every_name_when_descriptions_overflow
-  and tier3_names_only_preserves_skill_paths_when_budget_allows cover the
-  names-only tiers, so they now set an explicit 0.002 fraction like the
-  other names-only fixtures.
-- render_skills_block_holds_budget_with_five_digit_omission_counts now
-  renders 15,000 skills and warnings twice: at the explicit 2,400 floor and
-  with the default lift, which must stop at the 40,000-character ceiling.
+The RLM bridge deadline test set a 500 ms real-time parent deadline and
+asserted one settled usage record. On Windows run 50711925244 (9fd91a8df742,
+shard 1/4) the deadline elapsed before the provider request was recorded, and
+the test failed at bridge.rs:665 with 0 records. It now waits in real time
+until the pending client has been entered, advances a paused clock just past
+the inherited 45 s deadline and resumes it. That deadline stays below the
+fixture caller's own 60 s deadline and the final wait is 10 s, so a child that
+replaced the inherited budget still fails.
 
-The explicit-budget fixtures now build their config through
-SkillListingConfig::from_config with listing_budget_fraction set, the path
-a user's config takes, so the test-only with_explicit_budget helper goes.
-default_budget_keeps_a_description_for_every_skill now measures each row's
-description without its "(file: ...)" suffix; the suffix alone was long
-eno
+The agent-cohort crash-loop test failed on Windows run 50704130484
+(f002fd220c08, shard 4/4) with "host wait timed out" after 16.4 s. Passing
+runs took 5.7 s to 10.4 s across ten Windows runs, against a 10 s wait and a
+10 s crash window. Why that run was slow is not established; it did not
+reproduce on macOS. The helper now matches extension_host/tests.rs: a 60 s
+wait whose panic also prints the manager di
 
-**File**: `crates/skills/src/lib.rs` (modified, +2/-9)
+**File**: `crates/engine/src/extension_host/cohort_tests.rs` (modified, +7/-3)
 ```diff
-@@ -81,8 +81,8 @@ const MIN_AVAILABLE_SKILLS_CHARS: usize = 2_400;
- /// Ceiling for the index budget: past this, `load_skill name="list"` is a
- /// better deal than the preview page even on a 1M window.
- const MAX_AVAILABLE_SKILLS_CHARS_CEILING: usize = 40_000;
--/// Share of the context window the catalog preview may take. Conservative on
--/// purpose — the index is routing metadata, not the work.
-+/// Default share of the context window for the catalog preview. Conservative
-+/// on purpose — the index is routing metadata, not the work.
- const SKILL_BUDGET_CONTEXT_PERCENT: f64 = 0.2;
- /// Chars-per-token estimate for the budget; matches the conservative
- /// estimator used by the context report.
-@@ -137,13 +137,6 @@ impl SkillListingConfig {
+@@ -34,7 +34,7 @@ fn fast_supervision() -> super::SupervisionOptions {
+         ping_timeout: Duration::from_secs(3),
+         hang_timeout: Duration::from_secs(8),
+         restart_backoff: Duration::from_millis(10),
+-        crash_window: Duration::from_secs(10),
++        crash_window: Duration::from_secs(5 * 60),
+         crash_limit: 3,
+         start_retry_cooldown: Duration::from_millis(10),
+         dirty_window: Duration::from_secs(10),
+@@ -47,14 +47,18 @@ fn fast_supervision() -> super::SupervisionOptions {
+ }
+ 
+ async fn wait_host(manager: &ExtensionHostManager, predicate: impl Fn() -> bool) {
+-    tokio::time::timeout(Duration::from_secs(10), async {
++    tokio::time::timeout(Duration::from_secs(60), async {
+         while !predicate() {
+             tokio::time::sleep(Duration::from_millis(10)).await;
+         }
+     })
+     .await
+     .unwrap_or_else(|_| {
+-        panic!("host wait timed out: status={:?}", manager.status());
++        panic!(
++            "host wait timed out: status={:?}; {:?}",
++            manager.status(),
++            manager.diagnostics()
++        );
+     });
+ }
+ 
+```
+
+**File**: `crates/engine/src/rlm/bridge.rs` (modified, +32/-10)
+```diff
+@@ -611,7 +611,7 @@ mod tests {
+         assert!(bridge.usage_snapshot().await.nested_events.is_empty());
+     }
+ 
+-    struct PendingClient(MockLlmClient);
++    struct PendingClient(MockLlmClient, Arc<tokio::sync::Notify>);
+ 
+     impl Replies for PendingClient {
+         fn effective_route_envelope(
+@@ -628,30 +628,52 @@ mod tests {
+             &self,
+             _: MessageRequest,
+         ) -> Pin<Box<dyn Future<Output = Result<MessageResponse>> + Send + '_>> {
++            self.1.notify_one();
+             Box::pin(std::future::pending())
          }
      }
  
--    #[cfg(any(test, feature = "test-support"))]
--    pub const fn with_explicit_budget(mut self, budget_fraction: f64) -> Self {
--        self.budget_fraction = budget_fraction;
--        self.keep_every_description = false;
--        self
--    }
--
-     pub const fn max_description_chars(self) -> usize {
-         self.max_description_chars
-     }
-```
-
-**File**: `crates/skills/src/tests.rs` (modified, +47/-25)
-```diff
-@@ -763,10 +763,9 @@ fn render_available_skills_context_keeps_every_name_when_descriptions_overflow()
-         create_skill_dir(&tmpdir, &format!("skill-{i:03}"), &body);
-     }
- 
--    let rendered = crate::render_available_skills_context(&tmpdir.path().join("skills"))
--        .expect("skill context");
-+    let rendered = explicit_budget_index(&tmpdir.path().join("skills"));
- 
--    // 100 × 100 chars of description is ~10k, far over the default budget:
-+    // 100 × 100 chars of description is ~10k, far over the 2,400-char budget:
-     // tier 1 cannot fit, so descriptions shrink or names stand alone.
-     for i in 0..100 {
-         let name = format!("- skill-{i:03}");
-@@ -814,9 +813,16 @@ fn mixed_description_lengths_share_the_shortened_budget_without_losing_rows() {
-     }
- }
- 
-+fn explicit_budget_config() -> super::SkillListingConfig {
-+    super::SkillListingConfig::from_config(&codewhale_runtime::config::SkillsConfig {
-+        listing_budget_fraction: Some(0.002),
-+        ..Default::default()
-+    })
-+}
-+
- fn explicit_budget_index(root: &std::path::Path) -> String {
-     let registry = super::SkillRegistry::discover(root);
--    let config = super::SkillListingConfig::default().with_explicit_budget(0.002);
-+    let config = explicit_budget_config();
-     super::render_skills_block_with_configured_root(
-         &registry,
-         "en",
-@@ -848,6 +854,7 @@ fn default_budget_keeps_a_description_for_every_skill() {
-     assert_eq!(rows.len(), 65, "{rendered}");
-     for row in rows {
-         let (_, description) = row.split_once(": ").expect(row);
-+        let (description, _) = description.rsplit_once(" (file: ").expect(row);
-         assert!(
-             description.chars().count() >= super::MIN_SHORTENED_DESCRIPTION_CHARS - 1,
-             "{row}"
-@@ -1025,27 +1032,42 @@ fn render_skills_block_holds_budget_with_five_digit_omission_counts() {
-         registry.warnings.push(format!("warning {i:05}"));
-     }
- 
--    let rendered =
--        super::render_skills_block(&registry, "en", tmpdir.path()).expect("skill context");
--    let omitted_skills = rendered
--        .lines()
--        .find(|line| line.contains("additional skills omitted"))
--        .and_then(|line| line.split_whitespace().nth(2))
--        .and_then(|count| count.parse::<usize>().ok())
--        .expect("skill omission count");
--    let omitted_warnings = rendered
--        .lines()
--        .find(|line| line.contains("additional warnings omitted"))
--        .and_then(|line| line.split_whitespace().nth(2))
--        .and_then(|count| count.parse::<usize>().ok())
--        .expect("warning omission count");
-+    for (config, budget) in [
-+        (explicit_budget_config(), super::MIN_AVAILABLE_SKILLS_CHARS),
-+        (
-+            super::SkillListingConfig::default(),
-+            super::MAX_AVAILABLE_SKILLS_CHARS_CEILING,
-+        ),
-+    ] {
-+        let rendered = super::render_skills_block_with_configured_root(
-+            &registry,
-+            "en",
-+            tmpdir.path(),
-+            None,
-+            config,
-+            config.budget_chars(None),
-+        )
-+        .expect("skill context");
-+        let omitted_skills = rendered
-+            .lines()
-+            .find(|line| line.contains("additional skills omitted"))
-+            .and_then(|line| line.split_whitespace().nth(2))
-+            .and_then(|count| count.parse::<usize>().ok())
-+            .expect("skill omission count");
-+        let omitted_warnings = rendered
-+            .lines()
-+            .find(|line| line.contains("additional warnings omitted"))
-+            .and_then(|line| line.split_whitespace().nth(2))
-+            .and_then(|count| count.parse::<usize>().ok())
-+            .expect("warning omission count");
- 
--    assert!(omitted_skills > 9_999, "fixture must exercise five digits");
--    assert!(
--        omitted_warnings > 9_999,
--        "fixture must exercise five digits"
--    );
--    assert!(rendered.chars().count() <= super::MAX_AVAILABLE_SKILLS_CHARS);
-+        assert!(omitted_skills > 9_999, "fixture must exercise five digits");
-+        assert!(
-+            omitted_warnings > 9_999,
-+            "fixture must exercise five digits"
-+        );
-+        assert!(rendered.chars().count() <= budget, "{budget}");
-+    }
- }
- 
- #[test]
-@@ -3453,7 +3475,7 @@ fn tier3_names_only_preserves_skill_paths_when_budget_allows() {
-         "en",
-         tmpdir.path(),
-         None,
--        super::SkillListingConfig::default(),
-+        explicit_budget_config(),
-         3_000,
-     )
-     .expect("skill context");
-```
-
-**File**: `docs/CONFIGURATION.md` (modified, +1/-1)
-```diff
-@@ -3035,7 +3035,7 @@ deferred follow-up.
- - `[skills.bundled].install` (`"auto"` default, `"all"`, `"none"`): controls bundle writes independently of discovery. `auto` keeps deletion-as-opt-out and disables installation when `skills_dir` is set. `all` repairs enabled missing skills into `$CODEWHALE_HOME/skills/.system` (normally `~/.codewhale/skills/.system`) even with a discovery override. `none` writes nothing and leaves the marker untouched. Modified and managed bodies are preserved in every mode. The six starters share one content fingerprint.
- - `[skills.bundled].selected` / `disabled` / `explicit_only` (arrays of names, default `[]`): selection limits installation and discovery; empty selects the whole bundle. Disabled wins and reveals lower-root copies. Explicit-only retains user invocation while removing the shipped copy from the model index and model loading. Aliases share canonical policy. These settings affect recognized global bundle copies only and never delete files. Profile fields merge separately; `[]` clears an inherited list. `doctor` warns about unknown/ignored entries and `/skills inspect` reports per-path reasons. See [bundled skills](SKILLS.md#bundled-skills).
- - `[skills].listing_max_description_chars` (integer, default `120`, range `1..=40000`): description cap for the once-per-session `<codewhale:runtime_event kind="skills_context">` catalog (and `/context` / `doctor --context-json` preview), the description warning in `/skills inspect`, and the descriptions in the `load_skill` list. Unknown `[skills]` keys are rejected.
--- `[skills].listing_budget_fraction` (finite number, default `0.002`, greater than `0` and at most `1`): share of the route window for the bounded 3-tier `<codewhale:runtime_event kind="skills_context">` listing, estimated at four characters per token and clamped to `2400..=40000` characters. Installed skills (trusted project roots, `~/.codewhale/skills`, enabled plugins with descriptions, and compatible roots excluding Cursor/Claude vendor defaults under `/.cursor/` and `/.claude/`) are surfaced once per parent session in that history message — keeping the static system prompt cache-stable and re-injecting automatically after `/compact` — while sub-agents continue loading skills on demand through [`load_skill`](SKILLS.md#config-knobs). Explicit profile fields override inherited values independently.
-+- `[skills].listing_budget_fraction` (finite number, default `0.002`, greater than `0` and at most `1`): share of the route window for the bounded 3-tier `<codewhale:runtime_event kind="skills_context">` listing, estimated at four characters per token and clamped to `2400..=40000` characters. When the key is unset, the listing grows past that share, up to 40,000 characters, until every skill keeps at least 40 characters of its description (or all of a shorter one); a value you set, including `0.002`, is applied exactly. Installed skills (trusted project roots, `~/.codewhale/skills`, enabled plugins with descriptions, and compatible roots excluding Cursor/Claude vendor defaults under `/.cursor/` and `/.claude/`) are surfaced once per parent session in that history message — keeping the static system prompt cache-stable and re-injecting automatically after `/compact` — while sub-agents continue loading skills on demand through [`load_skill`](SKILLS.md#config-knobs). Explicit profile fields override inherited values independently.
- - `[skills].always_load` (array of skill names, default `[]`): preloads the full body of each named skill into the session's `skills_context` message at session start (mirroring `[tools] always_load`). An unavailable or model-ineligible skill produces a status warning and the turn continues. A user-owned override keeps its own invocation policy. Preloaded bodies are capped at 64 KiB per skill and 128 KiB total, with a warning on truncation.
- - Skill manifests may declare named tool and MCP dependencies in `agents/openai.yaml`. Explicit user mentions can activate enabled lazy servers already approved in MCP configuration, subject to the turn’s tool restrictions.
- - `[skills].scan_codewhale_only` (bool, default `false`): when `true`, session
-```
-
-**File**: `docs/SKILLS.md` (modified, +2/-2)
-```diff
-@@ -364,7 +364,7 @@ Installed skills from trusted project roots, `~/.codewhale/skills`, enabled plug
- 
- Bundled policy governs installed copies only: discovery applies `disabled` and `selected` to a shipped copy, identified by its path and a byte-for-byte body match, so a skill you wrote yourself survives them. `always_load` sees the result rather than re-deciding it — a name the registry carries is preloaded as-is, and only a name the registry does not carry is reported against the bundled list that excludes it. Naming your own skill in both `always_load` and `disabled` is therefore not a configuration error; the entry loads. Preloaded bodies are capped at 64 KiB per skill and 128 KiB total with a warning if truncated.
- 
--For a large catalog, tune both settings together. Raising only the description cap can still leave too little room for the full list. For example, a cap of `400` and a fraction of `0.05` allow up to 25,600 characters for the whole index on a 128,000-token route. Check the result with `codewhale doctor --context-json`. When the full list exceeds its budget, the renderer reserves up to 40 characters per description before sharing the remaining space. If even those previews cannot fit, it lists names. Automatic compaction retains the latest catalog or its withdrawal.
-+For a large catalog, tune both settings together. Raising only the description cap can still leave too little room for the full list. For example, a cap of `400` and a fraction of `0.05` allow up to 25,600 characters for the whole index on a 128,000-token route. Check the result with `codewhale doctor --context-json`. When the full list exceeds its budget, the renderer reserves up to 40 characters per description before sharing the remaining space. If `listing_budget_fraction` is unset, the budget first grows, up to 40,000 characters, until those previews fit; a fraction you set, including `0.002`, is applied exactly. If even those previews cannot fit, it lists names. Automatic compaction retains the latest catalog or its withdrawal.
- 
- The preview favors trigger clauses (`Use when:` and localized markers such as `Триггеры:` or `触发条件：`) and shortens descriptions before falling back to names; the names-only tier keeps a skill's path when it fits. When descriptions are shortened, the context report includes a count in the preview detail. Descriptions exceeding the configured cap without a recognized trigger produce a load warning. `/skills inspect` shows a localized note with the same effective cap.
- 
-@@ -386,7 +386,7 @@ skills_dir = "/path/to/skills"
- # Owned Codewhale roots and an explicit skills_dir override still apply.
- scan_codewhale_only = false
- listing_max_description_chars = 120
--listing_budget_fraction = 0.002
-+# listing_budget_fraction = 0.002
- always_load = []
- 
- # Optional registry / install size overrides used by --remote, sync, and install.
+     #[tokio::test]
+     async fn parent_deadline_interrupts_plain_and_recursive_model_calls() {
+         for depth in [0, 1] {
++            let entered = Arc::new(tokio::sync::Notify::new());
++            let deadline = tokio::time::Instant::now() + Duration::from_secs(45);
+             let bridge = BridgeFixture::new(
+-                Arc::new(PendingClient(MockLlmClient::new(Vec::new()))),
++                Arc::new(PendingClient(
++                    MockLlmClient::new(Vec::new()),
++                    entered.clone(),
++                )),
+                 "child-model".into(),
+                 depth,
+             )
+-            .with_deadline(Some(
+-                tokio::time::Instant::now() + Duration::from_millis(500),
+-            ))
++            .with_deadline(Some(deadline))
+             .with_gate(Some(
+                 crate::tools::codemode::NestedCallGate::admitting_for_test(),
+             ));
+-            let response = tokio::time::timeout(
+-                Duration::from_secs(5),
+-                bridge.dispatch_rlm("bounded nested context".into(), None),
+-            )
++            let mut dispatch =
++                std::pin::pin!(bridge.dispatch_rlm("bounded nested context".into(), None));
++            tokio::time::timeout(Duration::from_secs(45), async {
++                tokio::select! {
++                    biased;
++                    () = entered.notified() => {}
++                    response = &mut dispatch => panic!(
++                        "the nested call ended before reaching the model: {:?}",
++                        response.error
++                    ),
++                }
++            })
+             .await
+-            .expect("a child must not replace the inherited budget");
++            .expect("the nested call must reach the model");
++            tokio::time::pause();
++            tokio::time::advance(
++                deadline.saturating_duration_since(tokio::time::Instant::now())
++                    + Duration::from_millis(1),
++            )
++            .await;
++            tokio::time::resume();
++            let response = tokio::time::timeout(Duration::from_secs(10), &mut dispatch)
++                .await
++                .expect("a child must not replace the inherited budget");
+             assert!(
+                 response
+                     .error
 ```
 
 ---
 
-### Incident Patch 2: `871b9ef0` (2026-12-19)
-**Commit Message**: fix(custom-models): address review findings on output window sharing, host exclusions, and codex cap
+### Incident Patch 2: `b1299faa` (2026-12-21)
+**Commit Message**: fix(engine): scale the prior cost check by the session's peak
 
-1. Trigger `shares_context_window` when `output_declared` is true even if
-   `context_tokens` is `None` (and `output_tokens > window / 2`), preventing
-   output-only `[[custom_models]].limit.output = 128000` declarations from
-   reserving the full fallback window and collapsing `input_budget_ceiling` to
-   1,024 tokens. Reservation stays `(window / 4).clamp(1, 65_536)` and
-   `request_output_cap_for_input` shrinks cleanly to fit remaining room.
-   Added regression assertions for `Custom` (128K fallback) and `Ollama` (8K
-   fallback) with `context_tokens: None, output_tokens: Some(128_000),
-   output_declared: true`.
+Behaviour: Correcting a large request's cost down to nothing no longer blocks later cost updates, or a Runtime API save, for the smaller requests left in the session.
 
-2. Exclude official first-party `api.openai.com`, `api.x.ai`,
-   `api.{,eu.,us.}mistral.ai`, and DashScope/Model Studio `compatible-mode/v1`
-   and `coding-intl.dashscope.aliyuncs.com/v1` hosts in
-   `is_observed_reasoning_excluded_host` regardless of `ProviderKind` (covering
-   `ProviderKind::Custom` and `*Anthropic` routes on those endpoints). Added
-   regression assertions in `observed_reasoning_content_replays_on_custom_and_compat_routes_without_placeholders`.
+When a request's cost is revised, the session total is reduced by the old amount and raised by the new one. Taking a large amount off a total leaves the remainder with the rounding error of the large total. The next revision of a small request compared its old cost with that remainder and allowed a fixed 2.2e-16. Over 200,000 random sessions with one request of 1 to 60 corrected to zero and one of up to 0.005 left, that check refused 40.9%. An allowance relative to the current total still refused 11.4%.
 
-3. 
+The error scales with the largest total the session has reached, which is already saved as the displayed cost high-water mark. Both checks now use one rule: the allowance is the larger of the previous fixed step and one part in 1e12 of that peak. It refused none of the same sessions. On a session that peaked at 1,000 it is a billionth of a unit, so a lost contribution is still refused.
 
-**File**: `crates/engine/src/client/chat.rs` (modified, +44/-16)
+The same drift could refuse a save through merge_legacy, which #7887 
+
+**File**: `changes/session-cost-rounding.md` (modified, +1/-1)
 ```diff
-@@ -4152,22 +4152,6 @@ fn should_replay_reasoning_content_for_provider(
-     should_replay_reasoning_content_for_provider_on_route(provider, "", model, effort)
- }
+@@ -4,4 +4,4 @@ issues: #7886
+ prs: #7887
+ credit: @lisniuse
+ ---
+-Saving a resumed session through the Runtime API no longer fails with a server error when the same request costs add up to a very slightly different total in a different order.
++Saving a resumed session through the Runtime API no longer fails with a server error when the same request costs add up to a very slightly different total in a different order. The same rounding no longer blocks later cost updates after a large request's cost is corrected down.
+```
+
+**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +5/-0)
+```diff
+@@ -18,6 +18,7 @@ pub use permission_rules::{
+     StandingGrantView, StandingGrantsListing, StandingRuleIneligible,
+ };
+ use session_cost::merge_legacy;
++pub(crate) use session_cost::require_prior_spend;
+ pub(super) use tool_receipts::redact_runtime_tool_history;
+ pub use tool_receipts::{receipt_secret_values, tool_receipt_detail};
+ use workspace_mcp::WorkspaceMcpAuth;
+@@ -10405,24 +10406,28 @@ impl RuntimeThreadManager {
+                 old_primary.usd,
+                 all.parent.cost_usd,
+                 primary.usd,
++                cost.displayed_cost_high_water_usd,
+             )?;
+             merge_legacy(
+                 &mut cost.session_cost_cny,
+                 old_primary.cny,
+                 all.parent.cost_cny,
+                 primary.cny,
++                cost.displayed_cost_high_water_cny,
+             )?;
+             merge_legacy(
+                 &mut cost.subagent_cost_usd,
+                 old_aux.usd,
+                 all.routed_children.cost_usd,
+                 auxiliary.usd,
++                cost.displayed_cost_high_water_usd,
+             )?;
+             merge_legacy(
+                 &mut cost.subagent_cost_cny,
+                 old_aux.cny,
+                 all.routed_children.cost_cny,
+                 auxiliary.cny,
++                cost.displayed_cost_high_water_cny,
+             )?;
+             let combined = all.combined();
+             for (total, old, all, current) in [
+```
+
+**File**: `crates/engine/src/runtime_threads/manager/session_cost.rs` (modified, +54/-19)
+```diff
+@@ -1,21 +1,37 @@
+ const SUMMATION_ORDER_TOLERANCE: f64 = 1e-12;
  
--/// Route-aware reasoning replay policy.
--///
--/// Keep the bare K3 identifier out of the global model catalog: direct
--/// Moonshot and arbitrary OpenAI-compatible routes can also expose a `k3`
--/// model name, but only Kimi Code's exact membership-plan endpoint has this
--/// replay contract.
--///
--/// The K3.1 family spellings inherit the K3 replay contract verbatim through
--/// their own arm below — always-reasoning, so like bare K3 the arm precedes
--/// the effort check. All four spellings replay on both vendor routes (the
--/// membership and direct-platform endpoints, including the overseas
--/// `api.kimi.ai` alias); models-overview documents the K3-series constraints
--/// as shared with `kimi-k3`, and the API answers HTTP 400 — "thinking is
--/// enabled but reasoning_content is missing in assistant tool call message" —
--/// when a later tool turn's assistant message lost the field
--/// (<https://www.kimi.com/code/docs/kimi-code/error-reference.html>).
- #[derive(Clone, Copy, PartialEq, Eq)]
- enum ReasoningReplayMode {
-     None,
-@@ -4185,6 +4169,33 @@ impl ReasoningReplayMode {
-     }
- }
- 
-+fn is_observed_reasoning_excluded_host(base_url: &str) -> bool {
-+    let trimmed = base_url.trim().trim_end_matches('/').to_ascii_lowercase();
-+    let Some(rest) = trimmed.strip_prefix("https://") else {
-+        return false;
+-fn covers_sources(total: f64, sources: f64) -> bool {
++fn covers_sources(total: f64, sources: f64, peak: f64) -> bool {
++    let scale = if peak.is_finite() {
++        total.max(peak)
++    } else {
++        total
 +    };
-+    let rest = rest
-+        .split(['?', '#'])
-+        .next()
-+        .unwrap_or(rest)
-+        .trim_end_matches('/');
-+    let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
-+    let host = host.strip_suffix(":443").unwrap_or(host);
-+    matches!(
-+        host,
-+        "api.openai.com"
-+            | "api.x.ai"
-+            | "api.mistral.ai"
-+            | "api.eu.mistral.ai"
-+            | "api.us.mistral.ai"
-+    ) || (host.ends_with(".maas.aliyuncs.com") && path == "compatible-mode/v1")
-+        || (host == "coding-intl.dashscope.aliyuncs.com" && path == "v1")
-+        || (matches!(
-+            host,
-+            "dashscope.aliyuncs.com" | "dashscope-intl.aliyuncs.com"
-+        ) && path == "compatible-mode/v1")
+     total.is_finite()
+         && sources.is_finite()
+         && total >= 0.0
+         && sources >= 0.0
+-        && total + f64::EPSILON.max(total * SUMMATION_ORDER_TOLERANCE) >= sources
++        && total + f64::EPSILON.max(scale * SUMMATION_ORDER_TOLERANCE) >= sources
 +}
 +
- fn reasoning_replay_mode_for_route(
-     provider: ProviderKind,
-     base_url: &str,
-@@ -4196,6 +4207,7 @@ fn reasoning_replay_mode_for_route(
-     }
-     if !effort_explicitly_disables_thinking(effort)
-         && !is_exact_modelstudio_chat_route(provider, base_url)
-+        && !is_observed_reasoning_excluded_host(base_url)
-         && !matches!(
-             provider,
-             ProviderKind::Openai
-@@ -4209,6 +4221,22 @@ fn reasoning_replay_mode_for_route(
-     ReasoningReplayMode::None
++pub(crate) fn require_prior_spend(total: f64, prior: f64, peak: f64) -> std::io::Result<()> {
++    if covers_sources(total, prior, peak) {
++        return Ok(());
++    }
++    Err(std::io::Error::new(
++        std::io::ErrorKind::InvalidData,
++        "usage projection is missing its prior monetary contribution",
++    ))
  }
  
-+/// Route-aware reasoning replay policy.
-+///
-+/// Keep the bare K3 identifier out of the global model catalog: direct
-+/// Moonshot and arbitrary OpenAI-compatible routes can also expose a `k3`
-+/// model name, but only Kimi Code's exact membership-plan endpoint has this
-+/// replay contract.
-+///
-+/// The K3.1 family spellings inherit the K3 replay contract verbatim through
-+/// their own arm below — always-reasoning, so like bare K3 the arm precedes
-+/// the effort check. All four spellings replay on both vendor routes (the
-+/// membership and direct-platform endpoints, including the overseas
-+/// `api.kimi.ai` alias); models-overview documents the K3-series constraints
-+/// as shared with `kimi-k3`, and the API answers HTTP 400 — "thinking is
-+/// enabled but reasoning_content is missing in assistant tool call message" —
-+/// when a later tool turn's assistant message lost the field
-+/// (<https://www.kimi.com/code/docs/kimi-code/error-reference.html>).
- fn should_replay_reasoning_content_for_provider_on_route(
-     provider: ProviderKind,
-     base_url: &str,
-```
-
-**File**: `crates/engine/src/client/test_cases_04.rs` (modified, +36/-0)
-```diff
-@@ -951,6 +951,42 @@
-             );
-         }
- 
-+        for (provider, base_url) in [
-+            (ProviderKind::Custom, "https://api.openai.com/v1"),
-+            (ProviderKind::Custom, "https://api.x.ai/v1"),
-+            (ProviderKind::Custom, "https://api.mistral.ai/v1"),
-+            (
-+                ProviderKind::Custom,
-+                "https://dashscope.aliyuncs.com/compatible-mode/v1",
-+            ),
-+            (
-+                ProviderKind::Custom,
-+                "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
-+            ),
-+            (
-+                ProviderKind::Custom,
-+                "https://coding-intl.dashscope.aliyuncs.com/v1",
-+            ),
-+            (
-+                ProviderKind::Custom,
-+                "https://workspace-123.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
-+            ),
-+            (
-+                ProviderKind::ModelstudioTokenPlanAnthropic,
-+                "https://dashscope.aliyuncs.com/compatible-mode/v1",
-+            ),
-+        ] {
-+            let stripped = super::chat::build_chat_messages_for_request_and_provider_and_route(
-+                &with_thinking,
-+                provider,
-+                base_url,
-+            );
-+            assert!(
-+                find_assistant(&stripped).get("reasoning_content").is_none(),
-+                "{provider:?} {base_url}"
-+            );
-+        }
-+
-         let mut deepseek_on_custom = without_thinking.clone();
-         deepseek_on_custom.model = "deepseek-v4-flash".to_string();
-         let placeholder = super::chat::build_chat_messages_for_request_and_provider_and_route(
-```
-
-**File**: `crates/engine/src/route_budget.rs` (modified, +56/-3)
-```diff
-@@ -407,7 +407,8 @@ fn effective_max_output_tokens_for_route_with_cap(
-     // yields to the window-relative reservation.
-     // Explicit requests and documented ceilings retain their existing rules.
-     let explicit_override = explicit_max_output_tokens_override();
--    let declared_route_override = route_limits.is_some_and(|limits| limits.output_declared);
-+    let declared_route_override = provider != ProviderKind::OpenaiCodex
-+        && route_limits.is_some_and(|limits| limits.output_declared);
-     let model_only_cap = if let Some(tokens) = explicit_override {
-         tokens
-     } else if let Some(route_cap) = route_cap.filter(|_| declared_route_override) {
-@@ -565,9 +566,11 @@ pub fn route_output_reservation_with_window(
- }
- 
- fn shares_context_window(route_limits: Option<RouteLimits>, window: u32) -> bool {
--    route_limits
-+    let window_known = route_limits
-         .and_then(|limits| limits.context_tokens)
--        .is_some_and(|tokens| (1..=u64::from(u32::MAX)).contains(&tokens))
-+        .is_some_and(|tokens| (1..=u64::from(u32::MAX)).contains(&tokens));
-+    let output_declared = route_limits.is_some_and(|limits| limits.output_declared);
-+    (window_known || output_declared)
-         && explicit_max_output_tokens_override().is_none()
-         && route_output_limit_tokens(route_limits).is_some_and(|cap| cap > window / 2)
- }
-@@ -1554,6 +1557,56 @@ mod tests {
-             ),
-             32_000
-         );
-+        drop(_env_lower);
-+
-+        let output_only = RouteLimits {
-+            context_tokens: None,
-+            output_tokens: Some(128_000),
-+            output_declared: true,
-+            ..RouteLimits::default()
-+        };
-+        let custom_reservation =
-+            route_output_reservation(ProviderKind::Custom, model, Some(output_only));
-+        let custom_budget = route_context_budget(ProviderKind::Custom, model, Some(output_only), 0)
-+            .expect("output-only custom route budget");
-+        assert_eq!(custom_reservation, 32_000);
-+        assert!(custom_budget.input_budget_ceiling > 1_024);
-+        assert_eq!(
-+            request_output_cap_for_input(
-+                ProviderKind::Custom,
-+                model,
-+                Some(output_only),
-+                125_952,
-+                80_000
-+            ),
-+            Some(46_976)
-+        );
-+
-+        let ollama_reservation =
-+            route_output_reservation(ProviderKind::Ollama, model, Some(output_only));
-+        let ollama_budget = route_context_budget(ProviderKind::Ollama, model, Some(output_only), 0)
-+            .expect("output-only ollama route budget");
-+        assert_eq!(ollama_reservation, 2_048);
-+        assert!(ollama_budget.input_budget_ceiling > 1_024);
-+
-+        let codex_declared = RouteLimits {
-+            context_tokens: Some(1_000_000),
-+            output_tokens: Some(128_000),
-+            output_declared: true,
-+            ..RouteLimits::default()
-+        };
-+        assert_eq!(
-+            effective_max_output_tokens_for_route(
-+                ProviderKind::OpenaiCodex,
-+                "gpt-5.5",
-+                Some(codex_declared)
-+            ),
-+            CODEX_OAUTH_MAX_OUTPUT_TOKENS
-+        );
-+        assert_eq!(
-+            route_output_reservation(ProviderKind::OpenaiCodex, "gpt-5.5", Some(codex_declared)),
-+            CODEX_OAUTH_MAX_OUTPUT_TOKENS
-+        );
+ pub(super) fn merge_legacy(
+     total: &mut f64,
+     old: f64,
+     all: f64,
+     current: f64,
++    peak: f64,
+ ) -> anyhow::Result<()> {
+     anyhow::ensure!(
+-        covers_sources(*total, old) && covers_sources(all, current),
++        covers_sources(*total, old, peak) && covers_sources(all, current, all),
+         "session cost has no exact legacy/source decomposition"
+     );
+     *total = (*total - old).max((all - current).max(0.0)) + old;
+@@ -31,19 +47,19 @@ mod tests {
+         let mut saved = (0.1_f64 + 0.4) + 1.8;
+         let by_source = (0.1_f64 + 1.8) + 0.4;
+         assert_eq!(saved.next_up(), by_source);
+-        merge_legacy(&mut saved, by_source, 0.0, 0.0).unwrap();
++        merge_legacy(&mut saved, by_source, 0.0, 0.0, 0.0).unwrap();
+         assert_eq!(saved, by_source);
+-        merge_legacy(&mut saved, by_source, by_source, by_source).unwrap();
++        merge_legacy(&mut saved, by_source, by_source, by_source, 0.0).unwrap();
+         assert_eq!(saved, by_source);
      }
  
      #[test]
+     fn reordered_runtime_costs_preserve_legacy_spend() {
+         let mut saved = 3.25;
+         let runtime = 2.3_f64;
+-        merge_legacy(&mut saved, 2.0, runtime, runtime.next_up()).unwrap();
++        merge_legacy(&mut saved, 2.0, runtime, runtime.next_up(), 0.0).unwrap();
+         assert_eq!(saved, 3.25);
+-        merge_legacy(&mut saved, 2.0, 5.0, 3.0).unwrap();
++        merge_legacy(&mut saved, 2.0, 5.0, 3.0, 0.0).unwrap();
+         assert_eq!(saved, 4.0);
+     }
+ 
+@@ -55,42 +71,61 @@ mod tests {
+         let mut saved = costs.iter().fold(0.0_f64, |total, cost| total + cost);
+         let by_source = costs.iter().rev().fold(0.0_f64, |total, cost| total + cost);
+         assert!(by_source > saved.next_up().next_up());
+-        merge_legacy(&mut saved, by_source, 0.0, 0.0).unwrap();
++        merge_legacy(&mut saved, by_source, 0.0, 0.0, 0.0).unwrap();
+         assert_eq!(saved, by_source);
+     }
+ 
+     #[test]
+     fn inconsistent_costs_still_block_publication() {
+         let mut saved = 2.3_f64;
+         let larger = saved + 1e-9;
+-        assert!(merge_legacy(&mut saved, larger, 0.0, 0.0).is_err());
+-        assert!(merge_legacy(&mut saved, 0.0, 2.3, larger).is_err());
+-        assert!(merge_legacy(&mut saved, 2.4, 0.0, 0.0).is_err());
++        assert!(merge_legacy(&mut saved, larger, 0.0, 0.0, 0.0).is_err());
++        assert!(merge_legacy(&mut saved, 0.0, 2.3, larger, 0.0).is_err());
++        assert!(merge_legacy(&mut saved, 2.4, 0.0, 0.0, 0.0).is_err());
+         assert_eq!(saved, 2.3);
+     }
+ 
+     #[test]
+     fn small_amounts_keep_the_existing_absolute_tolerance() {
+         let mut saved = 0.25;
+         let sources = saved + f64::EPSILON;
+-        merge_legacy(&mut saved, sources, 0.0, 0.0).unwrap();
++        merge_legacy(&mut saved, sources, 0.0, 0.0, 0.0).unwrap();
+         assert_eq!(saved, sources);
+     }
+ 
+     #[test]
+     fn the_allowance_scales_with_the_total_and_keeps_its_floor() {
+-        assert!(super::covers_sources(1000.0, 1000.0 + 5e-10));
+-        assert!(!super::covers_sources(1000.0, 1000.0 + 2e-9));
+-        assert!(super::covers_sources(0.0, f64::EPSILON));
+-        assert!(!super::covers_sources(0.0, 2.0 * f64::EPSILON));
++        assert!(super::covers_sources(1000.0, 1000.0 + 5e-10, 0.0));
++        assert!(!super::covers_sources(1000.0, 1000.0 + 2e-9, 0.0));
++        assert!(super::covers_sources(0.0, f64::EPSILON, 0.0));
++        assert!(!super::covers_sources(0.0, 2.0 * f64::EPSILON, 0.0));
++    }
++
++    #[test]
++    fn a_large_cost_corrected_to_zero_does_not_block_a_session_save() {
++        let (large, small) = (40.0_f64, 0.001_f64);
++        let peak = large + small;
++        let mut saved = peak - large;
++        assert!(!super::covers_sources(saved, small, saved));
++        merge_legacy(&mut saved, small, 0.0, 0.0, peak).unwrap();
++        assert_eq!(saved, small);
++    }
++
++    #[test]
++    fn a_high_peak_does_not_hide_a_real_deficit() {
++        assert!(super::require_prior_spend(0.001, 0.001 + 5e-10, 1000.0).is_ok());
++        assert!(super::require_prior_spend(0.001, 0.00
+```
+
+**File**: `crates/engine/src/session_manager.rs` (modified, +3/-6)
+```diff
+@@ -10,6 +10,7 @@ use crate::approval_log::{ApprovalReceipt, ApprovalReceiptStore, ApprovalReplay}
+ use crate::model_routing::AutoRouteReceipt;
+ use crate::project_context::find_git_root;
+ use crate::route_runtime::ContextWindowResolution;
++use crate::runtime_threads::manager::require_prior_spend;
+ use crate::tools::goal::{GoalPauseReason, GoalSnapshot};
+ use crate::tools::plan::PlanSnapshot;
+ use crate::tools::todo::TodoListSnapshot;
+@@ -1599,12 +1600,8 @@ impl SessionCostSnapshot {
+         } else {
+             (&mut self.subagent_cost_usd, &mut self.subagent_cost_cny)
+         };
+-        if *usd + f64::EPSILON < old_usd || *cny + f64::EPSILON < old_cny {
+-            return Err(io::Error::new(
+-                io::ErrorKind::InvalidData,
+-                "usage projection is missing its prior monetary contribution",
+-            ));
+-        }
++        require_prior_spend(*usd, old_usd, self.displayed_cost_high_water_usd)?;
++        require_prior_spend(*cny, old_cny, self.displayed_cost_high_water_cny)?;
+         if previous.is_some_and(|old| {
+             self.priced_turns < old.priced
+                 || self.unpriced_turns < old.unpriced
+```
+
+**File**: `crates/engine/src/session_manager/test_cases_01.rs` (modified, +61/-0)
+```diff
+@@ -1611,6 +1611,67 @@
+         assert_eq!(loaded.metadata.cost.accounted_usage_sources.len(), 1);
+     }
+ 
++    #[test]
++    fn a_large_request_corrected_to_zero_does_not_block_later_cost_updates() {
++        use crate::cost_status::{
++            EffectiveRouteEnvelope, NativeUsageSource, RuntimeUsageMissingReason,
++            UsageSourceContribution, UsageSpendOwner, usage_source_fingerprint,
++        };
++        use crate::llm_client::ProviderUsageCoverage;
++
++        let route = EffectiveRouteEnvelope::capture_observed(
++            ProviderKind::Deepseek,
++            "deepseek",
++            "deepseek-v4-flash",
++            Some("https://api.deepseek.com/v1"),
++            Utc::now(),
++        );
++        let revise = |source: &NativeUsageSource, input_tokens, coverage| {
++            source.prepare(
++                &route,
++                &codewhale_models::Usage {
++                    input_tokens,
++                    ..Default::default()
++                },
++                coverage,
++                RuntimeUsageMissingReason::RequestOutcomeUnknown,
++            )
++        };
++        let corrected = |small_tokens| {
++            let large = NativeUsageSource::capture("large", UsageSpendOwner::Primary);
++            let small = NativeUsageSource::capture("small", UsageSpendOwner::Primary);
++            let mut cost = SessionCostSnapshot::default();
++            for record in [
++                revise(&large, 40_000_000, ProviderUsageCoverage::Incomplete),
++                revise(&small, small_tokens, ProviderUsageCoverage::Incomplete),
++                revise(&large, 0, ProviderUsageCoverage::Rejected),
++            ] {
++                cost.project_usage_record(&record).unwrap();
++            }
++            (cost, small)
++        };
++        let key = usage_source_fingerprint("small");
++        let tokens = (1..500)
++            .find(|tokens| {
++                let (cost, _) = corrected(*tokens);
++                cost.session_cost_cny + f64::EPSILON < cost.accounted_usage_sources[&key].cny
++            })
++            .expect("a large correction leaves the total short of the remaining request");
++
++        let (mut cost, small) = corrected(tokens);
++        let settled = revise(&small, tokens + 1, ProviderUsageCoverage::Reported);
++        cost.project_usage_record(&settled).unwrap();
++        let expected = UsageSourceContribution::for_record(&settled);
++        assert!((cost.session_cost_usd - expected.usd).abs() < 1e-12);
++        assert!((cost.session_cost_cny - expected.cny).abs() < 1e-12);
++        assert_eq!((cost.priced_turns, cost.unpriced_turns), (1, 0));
++
++        let (mut short, small) = corrected(tokens);
++        short.session_cost_cny = 0.0;
++        let settled = revise(&small, tokens + 1, ProviderUsageCoverage::Reported);
++        assert!(short.project_usage_record(&settled).is_err());
++    }
++
+     /// The USD and CNY totals a snapshot reports are projections of one
+     /// dual-currency accumulation, never two independent sums that could
+     /// disagree (#4939).
 ```
 
 ---
 
-### Incident Patch 3: `687d2cdb` (2026-12-19)
-**Commit Message**: feat(tui): add workbar drag-to-dock grip and raise resize stretch ceilings
+### Incident Patch 3: `db09d0d9` (2026-12-21)
+**Commit Message**: fix(release): package the license and notices with codewhale-tui-persistence
 
-Raise work_surface_top_height max from 16 to 40 (60% of terminal height,
-still bounded by rail_budget) and work_surface_side_width max from 80 to
-120 (60% of host width, preserving SIDE_RAIL_MIN_CHAT_WIDTH). Share the
-side-width constants from codewhale-runtime so settings, schema, and TUI
-stay aligned.
+The crate split out in a9346200286 (#7871) is on the publish list but had no codewhale-notices folder. The package preflight on 14d1819ab21 failed on it after 55 minutes: LICENSE, THIRD_PARTY_NOTICES.md and docs/THIRD_PARTY_NOTICES.md were missing from the archive (run 50750908752). All other crates and both npm packages were in sync. publish-crates.sh runs the same check before it uploads anything, so publishing 0.10.6 would have stopped there.
 
-Add a top-left dock grip handle (⠿ in Unicode, :: in ASCII-safe mode) on
-framed workbars >= 16 columns wide without shifting the resize divider
-or overlapping tab hitboxes. Dragging past a 2-cell threshold previews
-the target edge (Top/Bottom/Left/Right with narrow-terminal fallback)
-with a static contrast-safe outline; MouseUp commits and persists via
-Settings::transact, and Esc or clicking without dragging cancels.
+sync-package-notices.sh writes these copies. It now has a --check mode, and the version job runs it on every push, so a new crate without them fails in seconds rather than at release time.
 
-Update stale doc comments in mod.rs/model.rs and keep grandfathered
-files within budget. Update dock_80x24 golden and ascii-safe border
-assertion for the new grip handle.
+No-behaviour-change: only packaged license files, a CI step and the release runbook change.
 
-Checks:
-- scripts/dev-test.sh crates/tui/src/tui/work_surface/mod.rs work_surface: 174 passed, 2 failed initially (dock_80x24 golden & ascii border col 1); both updated and re-run: 1/1 and 1/1 passed
-- scripts/dev-test.sh cr
+Checked on macOS: --check passes for 49 packages here, fails naming the three files without them, and names a file that differs by one byte. cargo package --list now includes all three files. The full archive verification runs on GitHub once this is on main.
 
-**File**: `changes/workbar-drag-dock-and-stretch.md` (added, +5/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,5 @@
+@@ -187,6 +187,8 @@ jobs:
+         run: python3 scripts/check-bundled-plugin-claims.py
+       - name: Check docs version drift
+         run: python3 scripts/check-docs-drift.py --version-drift-only
++      - name: Check packaged license and notices
++        run: ./scripts/release/sync-package-notices.sh --check
+       - name: Check OHOS dependency graph
+         run: ./scripts/release/check-ohos-deps.sh
+       - name: Check release helper contracts
+```
+
+**File**: `crates/tui-persistence/codewhale-notices/LICENSE` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2024-2025 DeepSeek-TUI Contributors
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+```
+
+**File**: `crates/tui-persistence/codewhale-notices/THIRD_PARTY_NOTICES.md` (added, +1039/-0)
+```diff
+@@ -0,0 +1,1039 @@
++# Third-party notices
++
++Source vendored or ported into this repository, beyond the crates resolved by
++Cargo (whose licences are enforced by `deny.toml`).
++
++## pi (`pi-mono`) — MIT
++
++`crates/config/src/device_code.rs` is a Rust port of pi's OAuth device-code
++polling loop and verification-URI check:
++
++- `packages/ai/src/auth/oauth/device-code.ts` (`pollOAuthDeviceCodeFlow`,
++  the RFC 8628 polling behaviours)
++- `packages/ai/src/auth/oauth/xai.ts` (`validateVerificationUri`)
++
++Upstream: <https://github.com/badlogic/pi-mono>
++
++```
++MIT License
++
++Copyright (c) 2025 Mario Zechner
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
++```
++
++## OpenAI Codex (`codex-rs`) — Apache-2.0
++
++`crates/tui/src/tui/frame_rate_limiter.rs` is adapted from Codex's TUI draw-rate
++limiter, `codex-rs/tui/src/tui/frame_rate_limiter.rs`. It was simplified for a
++poll-based render loop; the file header records the change.
++
++Upstream: <https://github.com/openai/codex>
++
++The App Server request-ID, RPC envelope and initialization contracts in
++`crates/app-server-protocol/src/{rpc,lifecycle}.rs` are adapted from official
++Codex `rust-v0.166.0`, commit `6ff1e1ca3b30fc8b914720681fcf5fe62e95f856`.
++The changes and exact source paths are recorded in that crate's `UPSTREAM.md`.
++The crate retains `LICENSE-APACHE`, `LICENSE-MIT` and the upstream `NOTICE`;
++its combined license expression is `MIT AND Apache-2.0`.
++
++Upstream NOTICE, retained unchanged:
++
++```text
++OpenAI Codex
++Copyright 2025 OpenAI
++
++This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
++Copyright (c) 2016-2022 Florian Dehau
++Copyright (c) 2023-2025 The Ratatui Developers
++```
++
++```
++Copyright 2025 OpenAI
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++```
++
++The full Apache License 2.0 text ships in this repository at
++`patches/unicode-width-0.2.2/LICENSE-APACHE`.
++
++## Cordis, schemastery and cosmokit (Shigma, via DeepSeek Harness) — MIT
++
++The embedded extension host bundle
++(`crates/engine/extension-host/dist/codewhale-extension-host.mjs`) contains these
++packages, as published by DeepSeek Harness:
++
++- `@deepseek-ai/cordis` 4.1.0
++- `@deepseek-ai/schemastery` 3.19.0
++- `@deepseek-ai/cosmokit` 1.9.0
++
++Upstream: <https://github.com/deepseek-ai/deepseek-harness> (`vendor/cordis`,
++`vendor/schemastery`, `vendor/cosmokit`)
++
++```
++MIT License
++
++Copyright (c) 2021-present Shigma
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
++```
++
++## DeepSeek Harness 
+```
+
+**File**: `crates/tui-persistence/codewhale-notices/docs/THIRD_PARTY_NOTICES.md` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++# Third-party notices
++
++Codewhale is MIT licensed (see [`LICENSE`](../LICENSE)). Portions of it are
++adapted from other open-source projects. Their copyright and permission
++notices are reproduced here, and each adapted file carries an attribution
++header pointing back to its origin.
++
++Rust crate dependencies are covered by `cargo deny` (see [`deny.toml`](../deny.toml))
++and are not duplicated here; this file records source-level adaptations, where
++the licence obligation travels with the code rather than with a package.
++
 +---
-+section: Added
++
++## pi-mono — credential resolution design
++
++- **Project:** pi-mono (<https://github.com/earendil-works/pi-mono>)
++- **Author:** Mario Zechner
++- **Licence:** MIT
++- **Used in:** `crates/runtime/src/credentials/` and
++  `crates/runtime/src/config/credential_resolve.rs`
++- **What was taken:** the design of `packages/ai/src/auth/` — one type-tagged
++  credential per provider, `modify` as the only serialized write path, a single
++  stated precedence rule enforced in one place, an injectable auth context, and
++  a resolution result that names its source. This is a design port into
++  idiomatic synchronous Rust over Codewhale's existing stores, not a
++  line-for-line copy; several doc comments are adapted closely.
++
++```
++MIT License
++
++Copyright (c) 2025 Mario Zechner
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
++```
++
 +---
 +
-+- Drag the workbar's top-left grip handle (`⠿` / `::`) to dock it to the Top, Bottom, Left, or Right edge with a static edge preview, and stretch Bottom/Top bars up to 40 rows (60% of terminal height) and Left/Right rails up to 120 columns (60% of terminal width).
++## Other source-level adaptations
++
++These predate this file. Each already names its origin in a header comment on
++the adapting file; they are listed here so the set is discoverable from one
++place. Their licence text has not been reproduced below — that is a gap, not a
++claim that none is required.
++
++| Codewhale file | Adapted from |
++| --- | --- |
++| `crates/tui/src/tui/frame_rate_limiter.rs` | `codex-rs/tui/src/tui/frame_rate_limiter.rs`, [openai/codex](https://github.com/openai/codex) |
++| `crates/tui/src/tui/display_refresh.rs` | Grok CLI's host display-refresh probe |
++| `patches/unicode-width-0.2.2/` | vendored patch; upstream `LICENSE-MIT` retained in-tree |
++| `patches/crossterm-0.29.0/` | vendored patch (surrogate key-up handling in `src/event/sys/windows/parse.rs`, the change proposed upstream as crossterm-rs/crossterm#1073); upstream MIT `LICENSE` retained in-tree |
 ```
 
-**File**: `crates/runtime/src/config_keys.rs` (modified, +2/-1)
+**File**: `docs/RELEASE_RUNBOOK.md` (modified, +1/-1)
 ```diff
-@@ -482,7 +482,8 @@ mod tests {
-         assert_eq!(properties["max_input_history"]["type"], "integer");
-         assert_eq!(properties["max_input_history"]["minimum"], 0);
-         assert_eq!(properties["work_surface_top_height"]["minimum"], 5);
--        assert_eq!(properties["work_surface_side_width"]["maximum"], 80);
-+        assert_eq!(properties["work_surface_top_height"]["maximum"], 40);
-+        assert_eq!(properties["work_surface_side_width"]["maximum"], 120);
-         assert_eq!(properties["auto_compact_threshold_percent"]["maximum"], 100);
-         assert!(!properties.contains_key("max_history"));
-         assert!(!properties.contains_key("provider"));
-```
-
-**File**: `crates/runtime/src/settings.rs` (modified, +3/-3)
-```diff
-@@ -26,9 +26,9 @@ use codewhale_config::settings_schema::DEFAULT_TUI_THEME;
- /// keyboard state. Older releases accepted two rows, which left only one
- /// content row and could hide every actionable item behind the goal title.
- pub const WORK_SURFACE_TOP_HEIGHT_MIN: u16 = 5;
--pub const WORK_SURFACE_TOP_HEIGHT_MAX: u16 = 16;
--pub(crate) const WORK_SURFACE_SIDE_WIDTH_MIN: u16 = 26;
--pub(crate) const WORK_SURFACE_SIDE_WIDTH_MAX: u16 = 80;
-+pub const WORK_SURFACE_TOP_HEIGHT_MAX: u16 = 40;
-+pub const WORK_SURFACE_SIDE_WIDTH_MIN: u16 = 26;
-+pub const WORK_SURFACE_SIDE_WIDTH_MAX: u16 = 120;
- pub(crate) const THINKING_PREVIEW_LINES_MAX: usize = 40;
- pub(crate) const COMPACT_THRESHOLD_MIN: u8 = 10;
- pub(crate) const COMPACT_THRESHOLD_MAX: u8 = 100;
-```
-
-**File**: `crates/runtime/src/settings/tests.rs` (modified, +6/-1)
-```diff
-@@ -497,8 +497,13 @@ fn work_surface_drag_sizes_round_trip_with_bounded_values() {
-     let restored: Settings = toml::from_str(&body).expect("restore settings");
-     assert_eq!(restored.work_surface_top_height, 9);
-     assert_eq!(restored.work_surface_side_width, 54);
--    assert!(settings.set("work_surface_top_height", "17").is_err());
-+    settings.set("work_surface_top_height", "40").unwrap();
-+    settings.set("work_surface_side_width", "120").unwrap();
-+    assert_eq!(settings.work_surface_top_height, 40);
-+    assert_eq!(settings.work_surface_side_width, 120);
-+    assert!(settings.set("work_surface_top_height", "41").is_err());
-     assert!(settings.set("work_surface_top_height", "4").is_err());
-+    assert!(settings.set("work_surface_side_width", "121").is_err());
-     assert!(settings.set("work_surface_side_width", "25").is_err());
- }
+@@ -131,7 +131,7 @@ Every subsequent release must be signed. Confirm
+ `codewhale-artifacts-sha256.txt.sig` is among the release assets before the
+ release is announced.
  
-```
-
-**File**: `crates/tui/src/tui/goldens/dock_80x24.txt` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--╭─ Tasks 3 ── Fleet 1 ── Terminal ── Context ── Git ── Cost ──────────────── × ╮
-+╭⠿ ─ Tasks 3 ── Fleet 1 ── Terminal ── Context ── Git ── Cost ────────────── × ╮
- │ To-do · 0/3 · 3 left                                                         │
- │ 1 · ▸ work item 0                                                in progress │
- │ 2 · ○ work item 1                                                    pending │
-```
-
-**File**: `crates/tui/src/tui/ui/frame.rs` (modified, +1/-0)
-```diff
-@@ -2363,6 +2363,7 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
-         app.effective_low_motion_for_status(),
-         &app.ui_theme,
-     );
-+    crate::tui::work_surface::render_dock_preview(f, shell_area, app);
-     if !app.view_stack.is_empty() {
-         // The live transcript overlay snapshots the app's history + active
-         // cell on each render so streaming mutations propagate. Other views
-```
-
-**File**: `crates/tui/src/tui/work_surface/dock_drag.rs` (added, +508/-0)
-```diff
-@@ -0,0 +1,508 @@
-+use ratatui::{
-+    Frame,
-+    layout::Rect,
-+    style::{Modifier, Style},
-+    widgets::{Block, BorderType, Borders, Widget},
-+};
-+
-+use crate::tui::app::{App, StatusToastLevel};
-+
-+use super::model::{SIDE_WIDTH_MIN, TOP_HEIGHT_MIN, WorkSurfacePlacement};
-+use super::render::layout::effective_placement;
-+
-+pub(super) const GRIP_WIDTH: u16 = 2;
-+pub(super) const GRIP_MIN_BAR_WIDTH: u16 = 16;
-+const DRAG_THRESHOLD_CELLS: u16 = 2;
-+
-+#[derive(Debug, Clone, Default)]
-+pub(super) struct DockDragState {
-+    pub(super) active: bool,
-+    pub(super) hovered: bool,
-+    pub(super) grip_area: Option<Rect>,
-+    pub(super) viewport: Option<Rect>,
-+    pub(super) start_column: u16,
-+    pub(super) start_row: u16,
-+    pub(super) target: Option<WorkSurfacePlacement>,
-+}
-+
-+impl DockDragState {
-+    pub(super) fn cancel(&mut self) {
-+        self.active = false;
-+        self.target = None;
-+    }
-+
-+    pub(super) fn clear_all(&mut self) {
-+        self.active = false;
-+        self.hovered = false;
-+        self.grip_area = None;
-+        self.target = None;
-+    }
-+}
-+
-+pub(super) fn grip_rect(area: Rect, framed: bool) -> Option<Rect> {
-+    if framed && area.width >= GRIP_MIN_BAR_WIDTH && area.height >= 3 {
-+        Some(Rect::new(area.x.saturating_add(1), area.y, GRIP_WIDTH, 1))
-+    } else {
-+        None
-+    }
-+}
-+
-+pub(super) fn moved_past_threshold(drag: &DockDragState, column: u16, row: u16) -> bool {
-+    let dx = column.abs_diff(drag.start_column);
-+    let dy = row.abs_diff(drag.start_row);
-+    dx.saturating_add(dy) >= DRAG_THRESHOLD_CELLS
-+}
-+
-+pub(super) fn target_edge(viewport: Rect, column: u16, row: u16) -> WorkSurfacePlacement {
-+    if viewport.width == 0 || viewport.height == 0 {
-+        return WorkSurfacePlacement::Bottom;
-+    }
-+    let clamped_x = column.clamp(viewport.left(), viewport.right().saturating_sub(1));
-+    let clamped_y = row.clamp(viewport.top(), viewport.bottom().saturating_sub(1));
-+
-+    let norm_x = f32::from(clamped_x.saturating_sub(viewport.left()))
-+        / f32::from(viewport.width.saturating_sub(1).max(1));
-+    let norm_y = f32::from(clamped_y.saturating_sub(viewport.top()))
-+        / f32::from(viewport.height.saturating_sub(1).max(1));
-+
-+    let dist_left = norm_x;
-+    let dist_right = 1.0 - norm_x;
-+    let dist_top = norm_y;
-+    let dist_bottom = 1.0 - norm_y;
-+
-+    let min_vertical = dist_top.min(dist_bottom);
-+    let min_horizontal = dist_left.min(dist_right);
-+
-+    let candidate = if min_horizontal < min_vertical {
-+        if dist_left <= dist_right {
-+            WorkSurfacePlacement::Left
-+        } else {
-+            WorkSurfacePlacement::Right
-+        }
-+    } else if dist_top <= dist_bottom {
-+        WorkSurfacePlacement::Top
-+    } else {
-+        WorkSurfacePlacement::Bottom
-+    };
-+
-+    let resolved = effective_placement(candidate, viewport.width);
-+    if resolved != candidate {
-+        if dist_top <= dist_bottom {
-+            WorkSurfacePlacement::Top
-+        } else {
-+            WorkSurfacePlacement::Bottom
-+        }
-+    } else {
-+        candidate
-+    }
-+}
-+
-+pub(super) fn preview_rect(
-+    viewport: Rect,
-+    target: WorkSurfacePlacement,
-+    top_height: u16,
-+    side_width: u16,
-+) -> Option<Rect> {
-+    if viewport.width < 4 || viewport.height < 3 {
-+        return None;
-+    }
-+    match target {
-+        WorkSurfacePlacement::Top => {
-+            let h = top_height
-+                .max(TOP_HEIGHT_MIN)
-+                .min(viewport.height.saturating_div(2).max(3))
-+                .min(viewport.height);
-+            Some(Rect::new(viewport.x, viewport.y, viewport.width, h))
-+        }
-+        WorkSurfacePlacement::Bottom => {
-+            let h = top_height
-+                .max(TOP_HEIGHT_MIN)
-+                .min(viewport.height.saturating_div(2).max(3))
-+                .min(viewport.height);
-+            Some(Rect::new(
-+                viewport.x,
-+                viewport.bottom().saturating_sub(h),
-+                viewport.width,
-+                h,
-+            ))
-+        }
-+        WorkSurfacePlacement::Left => {
-+            let w = side_width
-+                .max(SIDE_WIDTH_MIN)
-+                .min(viewport.width.saturating_div(2).max(4))
-+                .min(viewport.width);
-+            Some(Rect::new(viewport.x, viewport.y, w, viewport.height))
-+        }
-+        WorkSurfacePlacement::Right => {
-+            let w = side_width
-+                .max(SIDE_WIDTH_MIN)
-+                .min(viewport.width.saturating_div(2).max(4))
-+                .min(viewport.width);
-+            Some(Rect::new(
-+                viewport.right().saturating_sub(w),
-+                viewport.y,
-+                w,
-+                viewport.height,
-+            ))
-+        }
-+        WorkSurfacePlacement::Off => None,
-+    }
-+}
-+
-+pub(super) fn render_grip(frame: &mut Frame, grip: Rect, app: &App, ascii: bool) {
-+    let active = app.work_surface.dock_drag.active || app.work_surface.dock_drag.hovere
-```
-
-**File**: `crates/tui/src/tui/work_surface/input.rs` (modified, +87/-5)
-```diff
-@@ -102,6 +102,11 @@ pub fn handle_key(app: &mut App, key: KeyEvent) -> Option<Option<SidebarRowActio
-         }
-         return None;
-     }
-+    if app.work_surface.dock_drag.active && key.code == KeyCode::Esc {
-+        app.work_surface.dock_drag.cancel();
-+        app.needs_redraw = true;
-+        return Some(None);
-+    }
-     if app.focus() == crate::tui::shell_key_routing::Focus::TerminalPanel {
-         return super::terminal::handle_key(app, key).then_some(None);
-     }
-@@ -235,7 +240,12 @@ pub fn handle_mouse(app: &mut App, mouse: MouseEvent) -> MouseOutcome {
-     };
-     let placement = app.work_surface.effective_placement;
-     let framed = area.width >= 4 && area.height >= 3;
--    let on_divider = if framed {
-+    let on_grip = app
-+        .work_surface
-+        .dock_drag
-+        .grip_area
-+        .is_some_and(|grip| grip.contains((mouse.column, mouse.row).into()));
-+    let on_divider = if framed && !on_grip {
-         match placement {
-             WorkSurfacePlacement::Off => false,
-             WorkSurfacePlacement::Top => {
-@@ -263,13 +273,85 @@ pub fn handle_mouse(app: &mut App, mouse: MouseEvent) -> MouseOutcome {
-         false
-     };
+-After changing `LICENSE`, `THIRD_PARTY_NOTICES.md` or `docs/THIRD_PARTY_NOTICES.md`, run `scripts/release/sync-package-notices.sh` and commit the refreshed package files. Cargo and npm archive checks compare their contents with these sources.
++After adding a published crate, or changing `LICENSE`, `THIRD_PARTY_NOTICES.md` or `docs/THIRD_PARTY_NOTICES.md`, run `scripts/release/sync-package-notices.sh` and commit the refreshed package files. CI runs it with `--check`. Cargo and npm archive checks compare their contents with these sources.
  
--    if matches!(mouse.kind, MouseEventKind::Moved) && app.work_surface.divider_hovered != on_divider
--    {
--        app.work_surface.divider_hovered = on_divider;
--        app.needs_redraw = true;
-+    if matches!(mouse.kind, MouseEventKind::Moved) {
-+        let mut changed = false;
-+        if app.work_surface.dock_drag.hovered != on_grip {
-+            app.work_surface.dock_drag.hovered = on_grip;
-+            changed = true;
-+        }
-+        if app.work_surface.divider_hovered != on_divider {
-+            app.work_surface.divider_hovered = on_divider;
-+            changed = true;
-+        }
-+        if changed {
-+            app.needs_redraw = true;
-+        }
-     }
+ `publish-crates.sh` requires Cargo 1.90 or newer for multi-package verification;
+ this release-tool requirement is separate from the workspace's Rust 1.89 MSRV.
+```
+
+**File**: `scripts/release/sync-package-notices.sh` (modified, +28/-3)
+```diff
+@@ -1,6 +1,13 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
  
-     match mouse.kind {
-+        MouseEventKind::Moved if on_grip => {
-+            if app.work_surface.hovered_tab.take().is_some()
-+                || app.work_surface.hovered.take().is_some()
-+            {
-+                app.needs_redraw = true;
-+            }
-+            return MouseOutcome {
-+                consumed: true,
-+                action: None,
-+            };
-+        }
-+        MouseEventKind::Down(MouseButton::Left) if on_grip => {
-+            app.work_surface.hovered_tab = None;
-+            app.work_surface.hovered = None;
-+            app.work_surface.divider_hovered = false;
-+            app.work_surface.dock_drag.active = true;
-+            app.work_surface.dock_drag.hovered = true;
-+            app.work_surface.dock_drag.start_column = mouse.column;
-+            app.work_surface.dock_drag.start_row = mouse.row;
-+            app.work_surface.dock_drag.target = None;
-+            app.needs_redraw = true;
-+            return MouseOutcome {
-+                consumed: true,
-+                action: None,
-+            };
-+        }
-+        MouseEventKind::Drag(MouseButton::Left) if app.work_surface.dock_drag.active => {
-+            let viewport = app.work_surface.dock_drag.viewport.unwrap_or(area);
-+            let target = if super::dock_drag::moved_past_threshold(
-+                &app.work_surface.dock_drag,
-+                mouse.column,
-+                mouse.row,
-+            ) {
-+                Some(super::dock_drag::target_edge(
-+                    viewport,
-+                    mouse.column,
-+                    mouse.row,
-+                ))
-+            } else {
-+                None
-+            };
-+            if app.work_surface.dock_drag.target != target {
-+                app.work_surface.dock_drag.target = target;
-+                app.needs_redraw = true;
-+            }
-+            return MouseOutcome {
-+                consumed: true,
-+                action: None,
-+            };
-+        }
-+        MouseEventKind::Up(MouseButton::Left) if app.work_surface.dock_drag.active => {
-+            let target = app.work_surface.dock_drag.target.take();
-+            app.work_surface.dock_drag.active = false;
-+            app.work_surface.dock_drag.hovered = on_grip;
-+            if let Some(target) = target {
-+                super::dock_drag::commit_placement(app, target);
-+            }
-+            app.needs_redraw = true;
-+            return MouseOutcome {
-+                consumed: true,
-+                action: None,
-+            };
-+        }
-         MouseEventKind::Moved if on_divider => {
-             if app.work_surface.hovered_tab.take().is_some()
-                 || app.work_surface.hovered.take().is_some()
++check=false
++case "${1:-}" in
++  "") ;;
++  --check) check=true ;;
++  *) echo "usage: scripts/release/sync-package-notices.sh [--check]" >&2; exit 2 ;;
++esac
++
+ cd "$(dirname "$0")/../.."
+ source scripts/release/crates.sh
+ metadata="$(cargo metadata --offline --locked --format-version 1 --no-deps)"
+@@ -10,8 +17,26 @@ for name in "${release_crates[@]}"; do
+   packages+=("$(dirname "$manifest")")
+ done
+ 
++stale=()
+ for package in "${packages[@]}"; do
+-  mkdir -p "$package/codewhale-notices/docs"
+-  cp LICENSE THIRD_PARTY_NOTICES.md "$package/codewhale-notices/"
+-  cp docs/THIRD_PARTY_NOTICES.md "$package/codewhale-notices/docs/"
++  for document in LICENSE THIRD_PARTY_NOTICES.md docs/THIRD_PARTY_NOTICES.md; do
++    copy="$package/codewhale-notices/$document"
++    if cmp -s "$document" "$copy"; then
++      continue
++    fi
++    if "$check"; then
++      stale+=("${copy#"$PWD/"}")
++      continue
++    fi
++    mkdir -p "$(dirname "$copy")"
++    cp "$document" "$copy"
++  done
+ done
++
++if ((${#stale[@]})); then
++  printf 'Missing or out of date: %s\n' "${stale[@]}" >&2
++  echo "Run scripts/release/sync-package-notices.sh and commit the result." >&2
++  exit 1
++fi
++"$check" && echo "Package notices OK: ${#packages[@]} packages match the repository's license and notices."
++exit 0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7867** (2026-12-19): fix(engine): keep isolated envelope timeouts out of foreground retry state (@Hmbown)
-- **PR #7859** (2026-12-19): fix(skills): keep a description for every skill under the default budget (@Hmbown)
-- **PR #7858** (2026-12-19): fix(engine): bound blocking Gemini calls across SSE keepalives (@Hmbown)
-- **PR #7856** (closed): Preserve an explicit search restriction across configuration refreshes (@Hmbown)
-- **PR #7855** (closed): Expect the app's own MCP path in the reload failure test (@Hmbown)
-- **PR #7854** (closed): Keep delegated configuration consistent across session changes (@Hmbown)
+- **PR #7890** (2026-12-21): fix(runtime-sdk): bound HTTP error body reads before buffering (@NieZhuZhu)
+- **PR #7889** (2026-12-21): fix(feishu-bridge): avoid resurrecting cleared activeTurnId on interrupt (@NieZhuZhu)
+- **PR #7888** (2026-12-21): fix(paths): hash raw encoded path bytes in stable_hex (@NieZhuZhu)
+- **PR #7887** (2026-12-21): fix(engine): tolerate one ULP of session cost roundoff (@lisniuse)
+- **PR #7885** (2026-12-21): fix(plugins): enforce marketplace state 1 MiB limit before saving (@NieZhuZhu)
+- **PR #7884** (2026-12-21): fix(memory): allow reusing expired checkpoint keys without expected revision (@NieZhuZhu)
 
 ---
 
@@ -2784,40 +2680,39 @@ Checks:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. skills): document the default catalog lift and repair its tests
+## X. test: keep two engine tests off fixed real-time budgets on slow Windows runners
 
 **RULE**:
-When implementing operations in `crates/skills/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/src/extension_host/cohort_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `695df9f1`: skills): document the default catalog lift and repair its tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a60adc41`: test: keep two engine tests off fixed real-time budgets on slow Windows runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/skills/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/extension_host/cohort_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Default share of the context window for the catalog preview. Conservative
-/// on purpose — the index is routing metadata, not the work.
+        crash_window: Duration::from_secs(5 * 60),
+    tokio::time::timeout(Duration::from_secs(60), async {
+        panic!(
+            "host wait timed out: status={:?}; {:?}",
+            manager.status(),
+            manager.diagnostics()
+        );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Share of the context window the catalog preview may take. Conservative on
-/// purpose — the index is routing metadata, not the work.
-    #[cfg(any(test, feature = "test-support"))]
-    pub const fn with_explicit_budget(mut self, budget_fraction: f64) -> Self {
-        self.budget_fraction = budget_fraction;
-        self.keep_every_description = false;
-        self
-    }
-
+        crash_window: Duration::from_secs(10),
+    tokio::time::timeout(Duration::from_secs(10), async {
+        panic!("host wait timed out: status={:?}", manager.status());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `695df9f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a60adc41` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

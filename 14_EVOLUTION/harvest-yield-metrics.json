@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T10:12:45.809Z",
-  "total_cycles_completed": 19473,
-  "total_learnings_persisted": 19473,
-  "total_rules_promoted": 16493,
+  "last_updated": "2026-12-21T10:34:41.776Z",
+  "total_cycles_completed": 19475,
+  "total_learnings_persisted": 19475,
+  "total_rules_promoted": 16495,
   "history": [
-    {
-      "timestamp": "2026-12-20T02:45:09.246Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T02:56:00.319Z",
-      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T02:56:10.090Z",
       "repository": "pingcap/tidb",
@@ -1403,6 +1389,20 @@
       "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
       "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T10:29:43.318Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T10:34:41.776Z",
+      "repository": "axios/axios",
+      "learningId": "learn-github-axios-axios",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

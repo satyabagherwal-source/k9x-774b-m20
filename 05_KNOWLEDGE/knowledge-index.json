@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T10:12:52.566Z",
+  "last_updated": "2026-12-21T10:34:56.899Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39118,
+  "total_items": 39124,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -241629,13 +241629,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "22c83275",
-      "content_hash": "c5d2e59b75130c514d388a88be85fb6a16c5c6e12e57abe75488a627d7186ea3",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "db09d0d9",
+      "content_hash": "5561d4d7b35fbd712d9f5eb51bde35dbc1250f33ce577d2aeb24746786bd3ae9",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -241896,6 +241896,11 @@
           "number": 15182,
           "title": "add workbar drag-to-dock grip and raise resize stretch ceilings",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15255,
+          "title": "keep two engine tests off fixed real-time budgets on slow Windows runners",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241903,7 +241908,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T22:52:18.862Z",
+      "verified_at": "2026-12-21T10:29:42.911Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241942,37 +241947,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "22c83275",
-      "content_hash": "707c797459f3a1508a2f5532a8d93531f28e45125d22910340435b5b15bd69fb",
+      "source_version": "db09d0d9",
+      "content_hash": "1561a65ad4e97f9f47fec538d07091c7fb9bd4d4368d28295f4c0019b4689758",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T22:52:20.477Z"
+      "persisted_at": "2026-12-21T10:29:44.074Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "22c83275",
-      "content_hash": "6c474c1ef3806eec5b97cb594808e5605aa87e40bc6756da3b31c83f3b980834",
+      "source_version": "db09d0d9",
+      "content_hash": "097fd9a7f70b1de37b2d17ed2ceb7161957a3f0d4161256b3880bb191282868f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T22:52:20.953Z"
+      "persisted_at": "2026-12-21T10:29:44.450Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "22c83275",
-      "content_hash": "6790f1e97ee634dd130eb9b25e6f1fedc2f74c2b7f1470edb3d1b30adab26de2",
+      "source_version": "db09d0d9",
+      "content_hash": "58d3a1bf45cfdaf40e00909547dde2eef560b8965b558fd0cd4c5f24bb1bb7c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T22:52:21.455Z"
+      "persisted_at": "2026-12-21T10:29:44.729Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -250475,9 +250480,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "57aadbb7d6263d28bebfc19a96db49f67ec4126dd93c23da4fcfdcc4424d07b0",
+      "content_hash": "4dd7756b78be0c64efa6ab59ee719953e5a299b08867a3296999cc77f9a852fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T09:54:35.744Z"
+      "persisted_at": "2026-12-21T10:34:56.899Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -254535,9 +254540,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c741b5602b07d1928d6777fe14a8cb5718962a4b5e00177451bd3aee252704a2",
+      "content_hash": "62314bf8cfc4a606d28cc449dced30ea05066d3273dea6d35eb885f61dd1a538",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T18:51:55.366Z"
+      "persisted_at": "2026-12-21T10:34:48.057Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -254559,9 +254564,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "799430fad6c12cdfcca7eeaf203884be821787c909c28bf0ffa5487bfec87855",
+      "content_hash": "62482234d6c1407e20c2ac28d716889db4ce1595653a82271db6010f48275dc8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T18:51:55.631Z"
+      "persisted_at": "2026-12-21T10:34:48.344Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -254571,9 +254576,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "88912b61e163057f69a89b23668c95542160ac297fa2c750e76970b7740d5ac0",
+      "content_hash": "6f644257f85a6e1a5d84746d925bfa00db78db096e8d75b57e51761fdf280ad4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:51:55.869Z"
+      "persisted_at": "2026-12-21T10:34:48.598Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -282980,8 +282985,8 @@
       "slug": "axios-axios",
       "platform": "github",
       "source_url": "https://github.com/axios/axios",
-      "source_version": "d0b4227c",
-      "content_hash": "c9aed5242999e39d5e5c42b34cd8b0e06fb382d94e2f3c0b28f32807244f5d3f",
+      "source_version": "ff6f6289",
+      "content_hash": "a1fa74e07faade9c1a644c6405369d2d2e1cd648720b26a4883c966d201f47e4",
       "dossier_path": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "promoted_rules": [
@@ -283019,6 +283024,11 @@
           "number": 14189,
           "title": "report timeout while the response body is downloading",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15256,
+          "title": "release pooled socket ownership when the agent frees the socket",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283026,7 +283036,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T16:05:17.311Z",
+      "verified_at": "2026-12-21T10:34:41.365Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283068,10 +283078,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-technical-construction-intelligence-axios-axios-core-invariants.md",
       "title": "Technical Construction Intelligence: axios/axios Core Invariants",
       "repository": "axios/axios",
-      "source_version": "d0b4227c",
-      "content_hash": "4e73b6589f7987ade4879cbda351a4518f94ece182aee72180e79e15a8d84d3e",
+      "source_version": "ff6f6289",
+      "content_hash": "9c2b6a30c554c5a5c3dc73b8a2fa003d3e839f7cc218e5688257946c4ad54691",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T16:05:18.667Z"
+      "persisted_at": "2026-12-21T10:34:42.454Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios",
@@ -283080,10 +283090,10 @@
       "relative_path": "08_VERIFICATION/axios-axios-verification-protocol-empirical-defect-shield-for-axios-axios.md",
       "title": "Verification Protocol: Empirical Defect Shield for axios/axios",
       "repository": "axios/axios",
-      "source_version": "d0b4227c",
-      "content_hash": "621d5fdbdaf1532882aa10a733192a6e7cf6b6c24276443b15c52740bb15745c",
+      "source_version": "ff6f6289",
+      "content_hash": "7a01312289d4bc785f8ea61813575016a7c465037754d8780dca9e47ed6c57ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:05:19.167Z"
+      "persisted_at": "2026-12-21T10:34:42.740Z"
     },
     "rule-8805": {
       "learning_id": "rule-8805",
@@ -283131,9 +283141,9 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c7e9e9c2b08a594d26ded10e02feb1cbc1eb9f9a8806bf2065af30b37cc7db9",
+      "content_hash": "dc08782993d1e7cc27f9baedc4eddbdb7e27f0d92963854301b85f479152f03f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T16:05:41.054Z"
+      "persisted_at": "2026-12-21T10:34:53.830Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings",
@@ -283143,9 +283153,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for axios-axios-learnings",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a31632952632ce11aea5e5f6b45c8f122806c1099f44777d2d0fdfb87bd483d",
+      "content_hash": "c94f0ef6e59ec629e36f0cf021896a7fb3bed7800c791e3045c1bb4fc29ab8ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:05:41.364Z"
+      "persisted_at": "2026-12-21T10:34:54.117Z"
     },
     "rule-8806": {
       "learning_id": "rule-8806",
@@ -549521,6 +549531,82 @@
       "content_hash": "4b57208a20be042bfd05c030ae1acca078bd359e3e707a5cca0a9bfab8a8813c",
       "domain_letter": "I",
       "persisted_at": "2026-12-21T10:12:51.850Z"
+    },
+    "rule-15255": {
+      "learning_id": "rule-15255",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15255,
+      "title": "keep two engine tests off fixed real-time budgets on slow Windows runners",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "db09d0d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T10:29:42.911Z"
+    },
+    "candidate_directive-keep-two-engine-tests-off-fixed-real-time-budgets-on-slow-windows-runners": {
+      "item_id": "candidate_directive-keep-two-engine-tests-off-fixed-real-time-budgets-on-slow-windows-runners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V63E-keep-two-engine-tests-off-fixed-real-time-budgets-on-slow-windows-runners.md",
+      "title": "keep two engine tests off fixed real-time budgets on slow Windows runners",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "db09d0d9",
+      "content_hash": "07d87533b44b098cbbca7e1da6977ef53e110e520d2cc0a573dbd21259cc6450",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T10:29:43.708Z"
+    },
+    "rule-15256": {
+      "learning_id": "rule-15256",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15256,
+      "title": "release pooled socket ownership when the agent frees the socket",
+      "source_url": "https://github.com/axios/axios",
+      "source_version": "ff6f6289",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T10:34:41.365Z"
+    },
+    "candidate_directive-release-pooled-socket-ownership-when-the-agent-frees-the-socket": {
+      "item_id": "candidate_directive-release-pooled-socket-ownership-when-the-agent-frees-the-socket",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1KD8-release-pooled-socket-ownership-when-the-agent-frees-the-socket.md",
+      "title": "release pooled socket ownership when the agent frees the socket",
+      "repository": "axios/axios",
+      "source_version": "ff6f6289",
+      "content_hash": "43e3eed8faa6114604c77b9b28bf69bba02b412cb763c10a342c8c7814c23c0c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T10:34:42.141Z"
+    },
+    "candidate_directive-test-keep-two-engine-tests-off-fixed-real-time-budgets-on-slow-windows-runners": {
+      "item_id": "candidate_directive-test-keep-two-engine-tests-off-fixed-real-time-budgets-on-slow-windows-runners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1OOG-test-keep-two-engine-tests-off-fixed-real-time-budgets-on-slow-windows-runners.md",
+      "title": "test: keep two engine tests off fixed real-time budgets on slow Windows runners",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e2056ded4b771182920af93934de0419db9e641a8ebc9157eccb6bc184f1534",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T10:34:47.730Z"
+    },
+    "candidate_directive-http-release-pooled-socket-ownership-when-the-agent-frees-the-socket": {
+      "item_id": "candidate_directive-http-release-pooled-socket-ownership-when-the-agent-frees-the-socket",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1T53-http-release-pooled-socket-ownership-when-the-agent-frees-the-socket.md",
+      "title": "http): release pooled socket ownership when the agent frees the socket",
+      "repository": "axios-axios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "682f84b2a33fc98711ffc0eb05d4a2e3afd6cd31af7547da5d659741b606e79a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T10:34:53.512Z"
     }
   },
   "ai-builder-brain": {

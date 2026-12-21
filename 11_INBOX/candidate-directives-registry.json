@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T10:12:51.850Z",
+  "last_updated": "2026-12-21T10:34:54.402Z",
   "directives": [
     {
       "id": "CD-001",
@@ -175043,6 +175043,59 @@
       "source_repo": "gravitl-netmaker",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BBC02E-v1-8-5-pre-release-fixes.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-V63E",
+      "directive_title": "keep two engine tests off fixed real-time budgets on slow Windows runners",
+      "source_repo": "codewhale-hq/Codewhale",
+      "source_commit": "db09d0d9",
+      "staged_file": "11_INBOX/candidate-directives/CD-V63E-keep-two-engine-tests-off-fixed-real-time-budgets-on-slow-windows-runners.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1KD8",
+      "directive_title": "release pooled socket ownership when the agent frees the socket",
+      "source_repo": "axios/axios",
+      "source_commit": "ff6f6289",
+      "staged_file": "11_INBOX/candidate-directives/CD-1KD8-release-pooled-socket-ownership-when-the-agent-frees-the-socket.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1OOG",
+      "directive_title": "test: keep two engine tests off fixed real-time budgets on slow Windows runners",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1OOG-test-keep-two-engine-tests-off-fixed-real-time-budgets-on-slow-windows-runners.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-1T53",
+      "directive_title": "http): release pooled socket ownership when the agent frees the socket",
+      "source_repo": "axios-axios-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1T53-http-release-pooled-socket-ownership-when-the-agent-frees-the-socket.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-173FA4",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-173FA4-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-21"
     }
   ]

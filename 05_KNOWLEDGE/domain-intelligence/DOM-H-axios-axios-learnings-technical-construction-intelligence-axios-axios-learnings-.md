@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T16:05:40.472Z",
+  "timestamp": "2026-12-21T10:34:53.320Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-axios-axios-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [axios-axios-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T16:05:40.472Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T10:34:53.320Z`  
 > **Learning ID**: `LEARN-EVO-axios-axios-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/axios-axios-learnings.md`  
 > **Source**: github ([https://github.com/axios/axios](https://github.com/axios/axios))  
-> **Source Version**: `d0b4227c`  
+> **Source Version**: `ff6f6289`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T16:05:15.934Z  
+> **Timestamp**: 2026-12-21T10:34:39.991Z  
 > **Learning ID**: `learn-github-axios-axios`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/axios-axios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/axios/axios](https://github.com/axios/axios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:05:15.926Z  
+> **Harvest Timestamp**: 2026-12-21T10:29:39.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Promise based HTTP client for the browser and node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 109410 stars
+- **Stars / Engagement**: 109514 stars
 
 ---
 
@@ -76,7 +76,7 @@ import dispatchRequest from './dispatchRequest.js';
 import assertValidRequestUrl from './assertValidRequestUrl.js';
 import adapters from '../adapters/adapters.js';
 import defaults from '../defaults/index.js';
-import mergeConfig from './mergeConfig.js';
+import mergeConfig, { mergeConfigWithUrl } from './mergeConfig.js';
 import buildFullPath from './buildFullPath.js';
 import methodList from './methodList.js';
 import validator from '../helpers/validator.js';
@@ -198,13 +198,17 @@ class Axios {
     /*eslint no-param-reassign:0*/
     // Allow for axios('example/url'[, config]) a la fetch API
     if (typeof configOrUrl === 'string') {
-      config = config || {};
-      config.url = configOrUrl;
+      // The url goes on the freshly merged config, never on the caller's
+      // config, which may be shared between requests or frozen. The caller's
+      // own `url` is not read, since the url argument replaces it.
+      config = mergeConfigWithUrl(
+        this.defaults,
+        utils.isObject(config) || utils.isFunction(config) ? config : {},
+        configOrUrl
+      );
     } else {
-      config = configOrUrl || {};
+      config = mergeConfig(this.defaults, configOrUrl || {});
     }
-
-    config = mergeConfig(this.defaults, config);
 
     const { transitional, paramsSerializer, headers } = config;
 
@@ -258,6 +262,7 @@ class Axios {
       {
         baseUrl: validators.spelling('baseURL'),
         withXsrfToken: validators.spelling('withXSRFToken'),
+        serializeErrorResponse: validators.boolean,
       },
       true
     );
@@ -365,25 +370,6 @@ class Axios {
     }
 
     if (!promise) {
-      try {
-        promise = dispatchRequest.call(this, newConfig);
-      } catch (error) {
-        promise = Promise.reject(error);
-      }
-    }
-
-    i = 0;
-    len = responseInterceptorChain.length;
-
-    while (i < len) {
-      promise = promise.then(responseInterceptorChain[i++], responseInterceptorChain[i++]);
-    }
-
-    return promise;
-  }
-
-  getUri(config) {
-    
 ```
 
 ### Core Architecture Module: `lib/core/AxiosError.js`
@@ -428,7 +414,14 @@ function hasOwnOrPrototypeToJSON(source) {
   const seen = new Set([source]);
   let prototype = Object.getPrototypeOf(source);
 
-  while (prototype && prototype !== Object.prototype && !seen.has(prototype)) {
+  // Hooks on the shared built-in prototypes come from prototype pollution, not
+  // from the value's own class, so they are never used.
+  while (
+    prototype &&
+    prototype !== Object.prototype &&
+    prototype !== Array.prototype &&
+    !seen.has(prototype)
+  ) {
     if (utils.hasOwnProp(prototype, 'toJSON')) {
       return true;
     }
@@ -606,91 +599,76 @@ function redactConfig(config, redactKeys, replaceAgent) {
   return visit(config);
 }
 
-function stringifySafely(value) {
-  try {
-    return String(value);
-  } catch (err) {
-    return '';
+// A response body is parsed server data, so a plain object carrying
+// `isAxiosError: true` is not treated as an error. Only real errors are. The
+// internal `[[ErrorData]]` check also matches an error from another realm (an
+// iframe or a `vm` context), which fails `instanceof` here.
+function isAxiosErrorLike(value) {
+  if (value instanceof AxiosError) {
+    return true;
   }
-}
-
-function aggregateErrorMessage(error) {
-  const message = error.errors
-    .map((entry) => {
-      try {
-        return entry && entry.message ? stringifySafely(entry.message) : stringifySafely(entry);
-      } catch (err) {
-        return '';
-      }
-    })
-    .filter(Boolean)
-    .join('; ');
-
-  return message || error.name || 'AggregateError';
-}
-
-// Shared with `Axios.prototype.request`, which splices the reconstructed
-// caller frames in ahead of this marker.
-export const CAUSED_BY_SEPARATOR = '\nCaused by: ';
-const $causeStack = Symbol('causeStack');
-
-// Match the section we appended, not marker-like text in an error message or
-// a replacement stack supplied by the caller. Do not re-read the cause's stack.
-export function getCauseStackIndex(error, stack) {
-  const causeStack = utils.hasOwnProp(error, $causeStack) && error[$causeStack];
-
-  return causeStack && stack.endsWith(causeStack) ? stack.length - causeStack.length : -1;
-}
-
-/**
- * Append the stack of a wrapped error to `target.stack`.
- *
- * `cause` already exposes the original error for tooling that walks the standard
- * cause chain, but many error reporters read `stack` and nothing else. Inlining
- * the wrapped stack there means those reporters surface the underlying failure
- * instead of the axios frames that normalized it (see #6670).
- *
- * Every read is defensive: a custom `Error.prepareStackTrace` hook, a runtime
- * without stack support, or a replaced `stack` property can leave the value
- * missing, non-string, or read-only, and normalizing an error must not throw
- * because of that.
- *
- * @param {Error} target The AxiosError being built.
- * @param {Error} source The error being wrapped.
- *
- * @returns {void}
- */
-function appendCauseStack(target, source) {
-  try {
-    const sourceStack = source && source.stack;
-
-    if (typeof sourceStack !== 'string' || !sourceStack) {
-      return;
-    }
-
-    const targetStack = target.stack;
-
-    if (typeof targetStack !== 'string' || !targetStack) {
-      return;
-    }
-
-    // Each call to `from()` creates a fresh target. Re-wrapping includes the
-    // previous stack verbatim, adding one cause section per wrap.
-    const causeStack = CAUSED_BY_SEPARATOR + sourceStack;
-    target.stack = targetStack + causeStack;
-    Object.defineProperty(target, $causeStack, { __proto__: null, value: causeStack });
-  } catch (e) {
-    // Ignore failures from custom stack hooks or un-writable stack properties.
+  if (!(value instanceof Error) && Object.prototype.toString.call(value) !== '[object Error]') {
+    return false;
   }
+  return utils.hasOwnProp(value, 'isAxiosError') && value.isAxiosError === true;
 }
 
-class AxiosError extends Error {
-  static from(error, code, config, request, response, customProps) {
-    // `AggregateError` (thrown by Node on dual-stack/Happy-Eyeballs connection
-    // failures) has an empty `message`; its detail lives in `errors[]`. Without
-    // this, the wrapped error surfaces with a blank message (see #6721).
-    let message = error.message;
-    if (!message && utils.isArray(error.errors) && error.errors.len
+function isUnsafeSnapshotKey(key) {
+  return key === '__proto__' || key === 'constructor' || key === 'prototype';
+}
+
+// Response bodies are controlled by the server, so the snapshot only walks this
+// many levels deep. Deeper values are omitted, like cyclic back-edges, which
+// keeps `toJSON()` well clear of the call stack limit.
+const MAX_SNAPSHOT_DEPTH = 100;
+
+// Binary bodies are omitted rather than copied byte by byte into the snapshot.
+function isBinarySnapshotValue(value) {
+  return (
+    utils.isArrayBuffer(value) ||
+    utils.isArrayBufferView(value) ||
+    utils.isBlob(value) ||
+    utils.isFile(value)
+  );
+}
+
+// Arrays keep their prototype so callers can still use array methods on the
+// snapshot. A non-enumerable own `toJSON` set to undefined shadows any hook a
+// polluted `Array.prototype` or `Object.prototype` adds, and `JSON.stringify`
+// ignores it because it is not a function.
+function createSnapshotArray(length) {
+  const array = new Array(length);
+  Object.defineProperty(array, 'toJSON', { __proto__: null, value: undefined });
+  return array;
+}
+
+// Define each element as an own property, so neither an accessor nor a value
+// that a polluted `Array.prototype` adds at that index is ever used.
+function setSnapshotElement(array, index, value) {
+  Object.defineProperty(array, index, {
+    __proto__: null,
+    value,
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
+}
+
+// Iterate Sets with the built-in iterator, so a subclass cannot substitute its own.
+// It checks the internal Set slot itself, so it also accepts a Set created in
+// another realm (an iframe or a `vm` context) and throws for a lookalike.
+const setValues = typeof Set !== 'undefined' ? Set.prototype.values : null;
+
+// `valueOf` of each boxed primitive type, read once. Calling one on a value
+// without the matching internal slot throws, so a spoofed `Symbol.toStringTag`
+// cannot pass an ordinary object off as a boxed primitive.
+const boxedPrimitiveValueOf = {
+  '[object Number]': Number.prototype.valueOf,
+  '[object String]': String.prototype.valueOf,
+  '[object Boolean]': Boolean.prototype.valueOf,
+};
+if (utils.isFunction(utils.global.BigInt)) {
+  boxedPrimitiveValueOf['[object BigIn
 ```
 
 ### Core Architecture Module: `lib/core/AxiosHeaders.js`
@@ -1853,6 +1831,28 @@ const mergeMap = {
  * @returns {Object} New object resulting from merging config2 to config1
  */
 export default function mergeConfig(config1, config2) {
+  return mergeConfigs(config1, config2, false);
+}
+
+/**
+ * Merges two configs like mergeConfig and sets `url` on the result, for the
+ * url-first `axios(url, config)` shorthand. Neither config's `url` is read,
+ * so a getter or Proxy trap for it never runs, and the caller's config is
+ * never written to.
+ *
+ * @param {Object} config1
+ * @param {Object} config2
+ * @param {string} url
+ *
+ * @returns {Object} New object resulting from merging config2 to config1
+ */
+export function mergeConfigWithUrl(config1, config2, url) {
+  const config = mergeConfigs(config1, config2, true);
+  config.url = url;
+  return config;
+}
+
+function mergeConfigs(config1, config2, skipUrl) {
   // eslint-disable-next-line no-param-reassign
   config1 = config1 || {};
   config2 = config2 || {};
@@ -1869,6 +1869,7 @@ export default function mergeConfig(config1, config2) {
   for (let i = 0, len = keys.length; i < len; i++) {
     const prop = keys[i];
     if (prop === '__proto__' || prop === 'constructor' || prop === 'prototype') continue;
+    if (skipUrl && prop === 'url') continue;
     const merge = utils.hasOwnProp(mergeMap, prop) ? mergeMap[prop] : mergeDeepProperties;
     const a = utils.hasOwnProp(config1, prop) ? config1[prop] : undefined;
     const b = utils.hasOwnProp(config2, prop) ? config2[prop] : undefined;
@@ -1922,11 +1923,11 @@ export default methodList;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11563** (2026-12-15): **chore(deps-dev): bump the development_dependencies group across 1 directory with 18 updates**
-  *Symptoms*: Bumps the development_dependencies group with 18 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [@babel/core](https://github.com/babel/babel/tree/HEAD/packages/babel-core) | `7.29.13` | `7.29.17` | | [@babel/preset-env](https://github.com/babel/babel/tree/HEAD/packages/babel-preset-env) | `7.29.14` | `7.29.17` | | [@commitlint/cli](https://github.com/conventional-changelog/commitlint/tree/HEAD/@commitlint/cli) | `21.2.4` | `21.3.0` | | [@commitlint/config-conventional](https://github.com/conventional-changelog/commitlint/tree/HEAD/@commitlint/config-conventional) | `21.2.4` | `21.3.0` | | [@rollup/plugin-alias](https://github.com/rollup/plugins/tree/HEAD/packages/alias) | `6.0.1` | `6.1.0` | | [@rollup/plugin-babel](https://github.com/rollup/plugins/tree/HEAD/packages/babel) | `7.1.0` | `7.2.0` | | [@rollup/plugin-commonjs](https://github.com/rollup/plugins/tree/HEAD/packages/commonjs) | `29.0.3` | `29.1.0` | | [@rollup/plugin-json](https://github.com/rollup/plugins/tree/HEAD/packages/json) | `6.1.0` | `6.2.0` | | [@rollup/plugin-terser](https://github.com/rollup/plugins/tree/HEAD/packages/terser) | `1.0.2` | `1.1.0` | | [@vitest/browser](https://github.com/vitest-dev/vitest/tree/HEAD/packages/browser) | `5.1.1` | `5.1.2` | | [@vitest/browser-playwright](https://github.com/vitest-dev/vitest/tree/HEAD/packages/browser-playwright) | `5.1.1` | `5.1.2` | | [eslint](https://github.com/eslint/eslint) | `10.15.0` | `10.16.0` | | [globals](https://github.c
+- **Issue #11581** (2026-12-20): **fix(headers): reset RegExp lastIndex per header in AxiosHeaders.delete() array mode**
+  *Symptoms*: Addresses #11570  Resets matcher.lastIndex before each header in AxiosHeaders.delete(headerArray, matcher) and restores the caller's original lastIndex afterward, preventing global (/g) and sticky (/y) RegExp filters from skipping subsequent matching headers while preserving single-header delete() cursor behavior.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic ## Description  Fixes `AxiosHeaders.delete(headerArray, matcher)` skipping matching headers when the matcher is a global (`/g`) or sticky (`/y`) RegExp, and resolves #11570.  A RegExp's `lastIndex` property persists across `test()` calls. In array mode, this caused the matcher to skip every other header. The fix resets `lastIndex` to 0 before each header check and restores the caller's original `lastIndex` afterwards, preserving the existing cursor behavior of single-header `delete()` calls.  ## Docs  No documentation update needed; this restores expected behavior without changing the public API.  ## Testing  No tests were added. Tests should cover `AxiosHeaders.delete()` with `/g` and `/y` RegExp matchers against an array of headers, verifying all matching headers are removed and the caller's `lastIndex` is left unchanged.  ## Semantic version impact  Patch version change — bug fix that restores expected behavior with no API changes.  <sup>Written for commit eca53af171f7415620247d951fd15ad93d36eae6. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/axios/axios/p
 
-- **Issue #11562** (2026-12-15): **chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the github-actions group**
-  *Symptoms*: Bumps the github-actions group with 1 update: [actions/setup-node](https://github.com/actions/setup-node).  Updates `actions/setup-node` from 7.1.0 to 7.2.0 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/actions/setup-node/releases">actions/setup-node's releases</a>.</em></p> <blockquote> <h2>v7.2.0</h2> <h2>What's Changed</h2> <h3>Enhancements:</h3> <ul> <li>fix: avoid GitHub API rate limits for the Node manifest by <a href="https://github.com/BridgeAR"><code>@​BridgeAR</code></a> in <a href="https://redirect.github.com/actions/setup-node/pull/1627">actions/setup-node#1627</a></li> <li>fix: exclude prereleases when resolving latest/current/node aliases by <a href="https://github.com/v-gowridurgad"><code>@​v-gowridurgad</code></a> in <a href="https://redirect.github.com/actions/setup-node/pull/1668">actions/setup-node#1668</a></li> <li>feat: add allow-alpha input for Node.js alpha releases by <a href="https://github.com/v-priyagupta108"><code>@​v-priyagupta108</code></a> in <a href="https://redirect.github.com/actions/setup-node/pull/1674">actions/setup-node#1674</a></li> <li>fix: send GitHub token instead of mirror-token to GitHub endpoints by <a href="https://github.com/EnesKartal"><code>@​EnesKartal</code></a> in <a href="https://redirect.github.com/actions/setup-node/pull/1669">actions/setup-node#1669</a></li> </ul> <h3>Dependency updates:</h3> <ul> <li>Bump handlebars from 4.7.9 to 4.7.10 by <a href="https://github.com/dependab
+- **Issue #11580** (2026-12-20): **fix(headers): reset RegExp lastIndex per header in AxiosHeaders.clear()**
+  *Symptoms*: Addresses #11570  Resets matcher.lastIndex before evaluating each header in AxiosHeaders.clear() and restores the caller's original lastIndex afterward, so global (/g) and sticky (/y) RegExp filters do not skip subsequent matching headers.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic ## Description  Fixes `AxiosHeaders.clear()` so global (`/g`) and sticky (`/y`) RegExp filters match all headers instead of skipping subsequent ones.  - RegExp `lastIndex` is now reset to `0` before evaluating each header in the clear loop, and the caller's original `lastIndex` is restored afterward via a `finally` block. - This prevents stateful RegExp matchers from carrying position state across header evaluations, which previously caused matching headers to be missed. - Addresses issue #11570.  ## Docs  No documentation update needed; this is an internal behavior fix with no API surface change.  ## Testing  No tests were added or modified in this PR. Tests covering global and sticky RegExp filters in `clear()` would be valuable to prevent regression, but are not strictly required given the targeted nature of the fix.  ## Semantic version impact  Patch version change. This fixes a bug without altering the public API or introducing breaking behavior.  <sup>Written for commit d433d78e026a6a284aaaffb464999d28fd834c8e. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/axios/axios/pull/11580?utm_source=github" target="_blank" rel="noopener 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1943,949 +1944,436 @@ export default methodList;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61978855` (2026-12-08)
-**Commit Message**: fix(http): report timeout while the response body is downloading (#11534)
+### Incident Patch 1: `ff6f6289` (2026-12-20)
+**Commit Message**: fix(http): release pooled socket ownership when the agent frees the socket (#11542)
 
-Co-authored-by: Batianxieshen1 <[REDACTED_EMAIL]>
+**File**: `PRE_RELEASE_CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -11,6 +11,7 @@
+ - **Fetch adapter - browser `User-Agent`:** The fetch adapter no longer adds a default `User-Agent: axios/<version>` header in browsers and web workers. Since v1.16.0 the default meant for server runtimes was also set in browsers. Firefox and Safari send a script-set `User-Agent`, which is not a CORS-safelisted request header, so every cross-origin request made through the fetch adapter gained a CORS preflight, and failed with `ERR_NETWORK` when the server did not list `user-agent` in `Access-Control-Allow-Headers`. This hit requests that chose `adapter: 'fetch'` and also requests in service workers, where the fetch adapter is the default because `XMLHttpRequest` is unavailable. Chromium was not affected because it drops the header. Browsers now send their own `User-Agent` again, as the XHR adapter does, which also restores the device `User-Agent` reported in [#10903](https://github.com/axios/axios/issues/10903). Node.js, Bun, Deno, React Native and other non-browser runtimes still get the `axios/<version>` default. Detection uses axios's existing browser checks, evaluated when axios is loaded: a Node.js process that defines global `window` and `document` before loading axios (jsdom or happy-dom test environments, or server-side rendering setups that polyfill them) is treated as a browser and now sends its fetch implementation's own `User-Agent` (`node` for the built-in fetch) instead of `axios/<version>`; set `User-Agent` explicitly if a server depends on it. A `User-Agent` set by the caller is still handed to `fetch` unchanged. No public API or type changes. (**[#11524](https://github.com/axios/axios/pull/11524)**, closes **[#11523](https://github.com/axios/axios/issues/11523)**)
+ - **Fetch adapter - native FormData Content-Type outside browsers:** Native `FormData` bodies sent through the fetch adapter outside browsers (Node.js, Bun, Deno) are now sent with a generated `multipart/form-data; boundary=...` header that matches the body. Previously the request kept the `application/x-www-form-urlencoded` default, or any other non-multipart `Content-Type` such as `text/plain`, while fetch serialized a multipart body, so servers could not parse it. This matches the Node HTTP adapter and axios in browsers. An explicit `multipart/form-data` type with a `boundary` parameter is still preserved and used to serialize the body; a `boundary=` that only appears inside another parameter's quoted value no longer counts. For a native `FormData` body, an empty `boundary=` (or `boundary=""`) now counts as no boundary in every environment, including browsers, so the request is sent with a generated boundary instead of rejecting with `ERR_BAD_OPTION_VALUE`; a non-empty invalid boundary, such as one longer than 70 characters, still rejects. No public API or type changes. (**[#11351](https://github.com/axios/axios/pull/11351)**, related to **[#6993](https://github.com/axios/axios/issues/6993)**)
+ - **Blob and File request bodies:** A POST, PUT or PATCH with a `Blob` or `File` body and no `Content-Type` is now sent with the Blob's own `type` as `Content-Type`, or `application/octet-stream` when the type is empty, instead of the default `application/x-www-form-urlencoded`. Previously the fetch and XHR adapters sent that default as an explicit header, which overrode the Blob's type; for example, an upload to a presigned URL got the wrong content type. The default is chosen in `dispatchRequest` after `transformRequest` runs, so it also applies when a custom `transformRequest` replaces the default and returns the Blob, and it never overwrites a `Content-Type` that the request sets. Other methods, such as a GET or DELETE with a Blob body, are unchanged. Behavior changes: in browsers, a cross-origin POST with a Blob or File body whose resulting type is not CORS-safelisted, such as `application/json` or the `application/octet-stream` fallback, now triggers a preflight `OPTIONS` request, as PUT and PATCH already did, so the server must answer the preflight and list `Content-Type` in `Access-Control-Allow-Headers`. A Blob whose type is still CORS-safelisted, such as `text/plain` or `text/plain;charset=utf-8`, does not add a preflight. On the Node HTTP adapter, a POST, PUT or PATCH with an empty Blob or File body now gets its type or `application/octet-stream` instead of `application/x-www-form-urlencoded`. With the fetch and XHR adapters, a `Content-Type` set on the request still wins, and `'Content-Type': false` leaves the header to the runtime; the Node HTTP adapter still replaces an explicit `Content-Type` string with the type of a non-empty Blob, as before, and keeps `'Content-Type': false`. No public API or type changes. ([#11532](https://github.com/axios/axios/pull/11532))
++- **Node HTTP adapter pooled socket retention:** A keep-alive socket returned to the agent pool no longer keeps the finished request reachable when the request went through follow-redirects (the default `maxRedirects`). The adapter records whi
+```
+
+**File**: `lib/adapters/http.js` (modified, +11/-0)
+```diff
+@@ -73,6 +73,16 @@ const kAxiosSocketListener = Symbol('axios.http.socketListener');
+ const kAxiosCurrentReq = Symbol('axios.http.currentReq');
+ const kAxiosDestroyCleanup = Symbol('axios.http.destroyCleanup');
+ 
++// Releases socket ownership when a keep-alive agent takes the socket back. The
++// request's 'close' listener does this too, but follow-redirects does not emit
++// 'close' after a successful response, so without this a pooled socket would
++// keep the finished request (and everything it references) reachable until the
++// socket is reused or closed. A request that reuses the socket only receives
++// its 'socket' event on a later tick, so this never clears the next owner.
++function releaseSocketOwner() {
++  this[kAxiosCurrentReq] = null;
++}
++
+ // A shared listener avoids retaining an adapter context for the lifetime of a
+ // pooled socket. EventEmitter invokes listeners with `this` set to the emitter.
+ function handleSocketError(err) {
+@@ -1696,6 +1706,7 @@ export default isHttpAdapterSupported &&
+         // currently-active request as pooled sockets are reassigned (issue #10780).
+         if (!socket[kAxiosSocketListener]) {
+           socket.on('error', handleSocketError);
++          socket.on('free', releaseSocketOwner);
+           socket[kAxiosSocketListener] = true;
+         }
+ 
+```
+
+**File**: `tests/unit/adapters/http.test.js` (modified, +75/-0)
+```diff
+@@ -21,6 +21,8 @@ import https from 'https';
+ import net from 'net';
+ import stream from 'stream';
+ import zlib from 'zlib';
++import v8 from 'v8';
++import vm from 'vm';
+ import fs from 'fs';
+ import os from 'os';
+ import path from 'path';
+@@ -42,6 +44,25 @@ const SERVER_PORT = 8020;
+ const PROXY_PORT = 8030;
+ const ALTERNATE_SERVER_PORT = 8040;
+ 
++// Returns a function that forces garbage collection, or undefined when the runtime cannot provide
++// one. Without --expose-gc, the flag is enabled only long enough to read gc from a new context and
++// then turned off again, so it does not change global.gc or leak to later tests in the worker.
++function getGC() {
++  if (typeof global.gc === 'function') {
++    return global.gc;
++  }
++
++  try {
++    v8.setFlagsFromString('--expose-gc');
++    const gc = vm.runInNewContext('gc');
++    return typeof gc === 'function' ? gc : undefined;
++  } catch {
++    return undefined;
++  } finally {
++    v8.setFlagsFromString('--no-expose-gc');
++  }
++}
++
+ describe('supports http with nodejs', () => {
+   const adaptersTestsDir = path.join(process.cwd(), 'tests/unit/adapters');
+   const thisTestFilePath = path.join(adaptersTestsDir, 'http.test.js');
+@@ -7158,6 +7179,60 @@ describe('supports http with nodejs', () => {
+       }
+     }, 30000);
+ 
++    it('should not keep a finished follow-redirects request reachable from a pooled keep-alive socket', async (ctx) => {
++      // follow-redirects never emits 'close' on its request after a successful response, so the
++      // socket ownership has to be released when the agent takes the socket back instead.
++      const gc = getGC();
++      if (!gc) {
++        ctx.skip();
++        return;
++      }
++
++      const server = await startHTTPServer(
++        (req, res) => {
++          req.resume();
++          req.on('end', () => res.end('ok'));
++        },
++        // Node does not pool a socket when the server's keep-alive hint is 1 second or less.
++        { keepAlive: 10000 }
++      );
++      const agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
++
++      try {
++        const baseURL = `http://localhost:${server.address().port}`;
++
++        const request = await (async () => {
++          // The default maxRedirects sends the request through follow-redirects.
++          const response = await axios.post(`${baseURL}/`, Buffer.alloc(1024 * 1024), {
++            httpAgent: agent,
++          });
++          assert.strictEqual(response.data, 'ok');
++          return new WeakRef(response.request._redirectable);
++        })();
++
++        assert.ok(request.deref(), 'the follow-redirects request should be reachable at first');
++
++        // Let the agent take the socket back, then collect.
++        await setTimeoutAsync(0);
++        assert.strictEqual([].concat(...Object.values(agent.freeSockets)).length, 1);
++
++        // Do not call deref() in the same job as gc(): it keeps the target alive until the job ends.
++        for (let i = 0; i < 3; i++) {
++          gc();
++          await setTimeoutAsync(10);
++        }
++
++        assert.strictEqual(
++          request.deref(),
++          undefined,
++          'the pooled socket should not keep the finished request reachable'
++        );
++      } finally {
++        agent.destroy();
++        await stopHTTPServer(server);
++      }
++    });
++
+     it('should not fail with "socket hang up" when using timeouts', async () => {
+       const server = await startHTTPServer(
+         async (req, res) => {
+```
+
+---
+
+### Incident Patch 2: `3384a7c3` (2026-12-20)
+**Commit Message**: fix(http): stop leaving a socket destroy listener on keep-alive sockets (#11442)
+
 Co-authored-by: Jason Saayman <[REDACTED_EMAIL]>
 
 **File**: `PRE_RELEASE_CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -19,6 +19,7 @@
- - **Node HTTP adapter - proxy environment variables:** The proxy lookup from `proxy-from-env` 2.1.0 now lives in `lib/helpers/proxyFromEnv.js` (MIT notice kept), with the same precedence and `no_proxy` matching. It skips a variable name that is only inherited from `Object.prototype` rather than set on `process.env`; a replaced or wrapped `process.env` is read as before. `proxy-from-env` is no longer a runtime dependency and is no longer inlined into the Node CJS bundle. `SECURITY.md` and `THREATMODEL.md` no longer list it, and the matching docs-site update is recorded in `PRE_RELEASE_DOCS.md`. Ported from the v0.x fix in [#11472](https://github.com/axios/axios/pull/11472). No public API or type changes.
- - **Node HTTP adapter - `allowedSocketPaths`:** When `allowedSocketPaths` is set, the request now connects to the same normalized `socketPath` that was checked against the allowlist, with `.` and `..` segments resolved. An absolute `socketPath` connects to its normalized absolute path. A relative `socketPath` connects to its resolved absolute path, or to the shorter path relative to the working directory when the absolute one exceeds the 103-byte Unix socket path limit. Because `..` is resolved without following symlinks, a path such as `/run/link/../app.sock` where `link` is a symlinked directory now connects to `/run/app.sock`, the path the allowlist was checked against. Windows named pipes and Linux abstract socket names (leading `\0`) are compared and connected to exactly as given. Without `allowedSocketPaths`, `socketPath` is used as given, as before. Ported from the v0.x fix in [#11475](https://github.com/axios/axios/pull/11475). No public API or type changes; the matching README and docs-site wording is recorded in `PRE_RELEASE_DOCS.md`.
- - **Node HTTP adapter - redirect options:** With redirects enabled (the default), the adapter now passes `follow-redirects` explicit values for the options it reads that axios does not otherwise set, and resets `auth` and `query` on each redirect hop before the redirect hooks run (own Basic credentials are still restored on same-origin hops). A custom `transport` gets the same explicit values on the first request. Requests are sent as before, and `maxRedirects: 0` is unchanged. On Deno, where `follow-redirects` parses the redirect `Location` with `url.parse`, credentials in that URL are no longer used for the next hop, matching Node.js. Ported from the v0.x fix in [#11473](https://github.com/axios/axios/pull/11473). No public API or type changes.
-+- **Node HTTP adapter - timeout while the response body downloads:** With the built-in follow-redirects transport (the default when redirects are enabled), a `timeout` that fires after the response headers arrive but while the body is still downloading now reports the configured timeout. follow-redirects removes the request-level timeout callback once the response arrives but keeps a socket timeout that destroys the socket, so axios previously surfaced the stall as a generic stream failure: buffered responses rejected with `ERR_BAD_RESPONSE` "stream has been aborted" and the partial response attached, or, when the body was decompressed (gzip is requested by default) or passed through `onDownloadProgress` or `maxRate`, with `ECONNRESET` "aborted"; streamed responses emitted a plain `Error` with code `ECONNRESET`. The adapter now attaches a timeout listener to the response socket: buffered responses reject with `ECONNABORTED` (or `ETIMEDOUT` with `transitional.clarifyTimeoutError`) and `timeoutErrorMessage`, and streamed responses emit the same `AxiosError` on the response stream. A timeout that fires after the whole body has arrived is ignored, so a stream read later or a response throttled by `maxRate` is not cut short. The listener is removed once the response finishes, so a reused keep-alive socket does not collect stale listeners. Because the error is now a timeout error, it no longer carries `error.response`; code that checked `ERR_BAD_RESPONSE` or `ECONNRESET` for a stalled body should check the timeout codes instead. With `transitional.clarifyTimeoutError`, these errors are `ETIMEDOUT` with no response, which retry helpers such as axios-retry retry by default. The timeout is still the socket idle timeout that follow-redirects already applied, so streams that previously survived are not cut short. `maxRedirects: 0` and custom `transport` configurations are unchanged; with `maxRedirects: 0`, a streamed body that stalls after the headers arrive is still not timed out, as before. New CJS smoke tests cover the stalled-body timeout and the keep-alive listener cleanup on Node.js 12 to 18. No public API or type changes. ([#11533](https://github.com/axios/axios/issues/11533), [#11534](https://github.com/axios/axios/pull/11534))
+@@ -14,6 +14,7 @@
+ - **Node HTTP adapter - timeout while the response body downloads:** With the built-in follow-redirects transport (the default when redirects are enabled), a `timeout` that fires after the response headers arrive but while the body is still downloading now reports the configured timeout. follow-redirects removes the request-level timeout callback once the response arrives but keeps a socket timeout that destroys the socket, so axios previously surfaced the stall as a generic stream failure: buffered responses rejected with `ERR_BAD_RESPONSE` "stream has been aborted" and the partial response attached, or, when the body was decompressed (gzip is requested by default) or passed through `onDownloadProgress` or `maxRate`, with `ECONNRESET` "aborted"; streamed responses emitted a plain `Error` with code `ECONNRESET`. The adapter now attaches a timeout listener to the response socket: buffered responses reject with `ECONNABORTED` (or `ETIMEDOUT` with `transitional.clarifyTimeoutError`) and `timeoutErrorMessage`, and streamed responses emit the same `AxiosError` on the response stream. A timeout that fires after the whole body has arrived is ignored, so a stream read later or a response throttled by `maxRate` is not cut short. The listener is removed once the response finishes, so a reused keep-alive socket does not collect stale listeners. Because the error is now a timeout error, it no longer carries `error.response`; code that checked `ERR_BAD_RESPONSE` or `ECONNRESET` for a stalled body should check the timeout codes instead. With `transitional.clarifyTimeoutError`, these errors are `ETIMEDOUT` with no response, which retry helpers such as axios-retry retry by default. The timeout is still the socket idle timeout that follow-redirects already applied, so streams that previously survived are not cut short. `maxRedirects: 0` and custom `transport` configurations are unchanged; with `maxRedirects: 0`, a streamed body that stalls after the headers arrive is still not timed out, as before. New CJS smoke tests cover the stalled-body timeout and the keep-alive listener cleanup on Node.js 12 to 18. No public API or type changes. ([#11533](https://github.com/axios/axios/issues/11533), [#11534](https://github.com/axios/axios/pull/11534))
+ - **`axios(url, config)` no longer writes to the caller's config:** The url-first shorthand (`axios(url, config)`, `axios.request(url, config)`, and `instance(url, config)`) used to assign `url` onto the config object the caller passed in, so a reused config kept the last url and a frozen or sealed config made the call throw a `TypeError`. The shorthand now merges the caller's config with the defaults as `axios(config)` does and sets the url on the merged config. The url argument still takes precedence, and the config's own `url` is no longer read. A `url` the config already had is left unchanged, but code that relied on the shorthand copying the url argument onto its config object and read it back as `config.url` after the call will no longer find it there. A non-object second argument such as a string is now ignored instead of throwing. No public API or type changes. ([#11470](https://github.com/axios/axios/pull/11470))
+ - **AxiosError toJSON agent serialization:** `error.toJSON()` and `JSON.stringify(error)` now replace a Node agent in the config snapshot with a `[ClassName]` label such as `[Agent]` instead of serializing it. An agent's socket pool holds sockets and requests that share subgraphs, and the snapshot serialized each shared subgraph once for every path that reached it, so logging a failed request could produce megabytes per error or exhaust the heap, even when the agent was reached only through a response stream passed as `data`. Three cases are labeled: a class instance under an `httpAgent` or `httpsAgent` key at any depth; any other reference to the agent set as an own data property at `config.httpAgent` or `config.httpsAgent`; and a class instance without a `toJSON` method that has a Node agent's shape (an `addRequest()` method and own `sockets`, `freeSockets`, and `requests` data properties), which is checked without invoking getters. Under the agent keys, plain objects, arrays, `Date`, `RegExp`, `URLSearchParams`, and values with a `toJSON` method keep their usual serialization, while other class instances such as `Map`, `Set`, and `Error` are labeled. The label falls back to `[Agent]` when the constructor name is empty or longer than 100 characters. The live config is not mutated, and a `toJSON` method on the config or on a nested value still controls its own output. Behavior changes: the snapshot no longer includes an agent's fields, such as its `options`, and a non-agent object with exactly the agent shape is also labeled. When `redact` is set, a redacted key's value is no longer read, so a getter there is not invoked; previously a throwing getter there made `toJSON()` throw. No public API or type changes. (**[#11362](https://github.com/axios/a
+```
+
+**File**: `lib/adapters/http.js` (modified, +39/-1)
+```diff
+@@ -71,6 +71,7 @@ const isHttps = /https:?/;
+ // the request currently owning that socket across keep-alive reuse (issue #10780).
+ const kAxiosSocketListener = Symbol('axios.http.socketListener');
+ const kAxiosCurrentReq = Symbol('axios.http.currentReq');
++const kAxiosDestroyCleanup = Symbol('axios.http.destroyCleanup');
+ 
+ // A shared listener avoids retaining an adapter context for the lifetime of a
+ // pooled socket. EventEmitter invokes listeners with `this` set to the emitter.
+@@ -1647,6 +1648,12 @@ export default isHttpAdapterSupported &&
+       // pool, causing an idle-pool 'error' to be attributed to a closed req.
+       const boundSockets = new Set();
+ 
++      // follow-redirects' setTimeout adds a socket 'timeout' listener that must be
++      // removed before the socket returns to the pool. Without a configured timeout,
++      // the built-in follow-redirects transport resets the socket timeout on the
++      // socket itself instead of through that setTimeout (#11440).
++      const hasTimeout = Boolean(own('timeout'));
++
+       req.on('socket', function handleRequestSocket(socket) {
+         // default interval of sending ack packet is 1 minute
+         // proxy agents (e.g. agent-base) may return a generic Duplex stream
+@@ -1655,6 +1662,36 @@ export default isHttpAdapterSupported &&
+           socket.setKeepAlive(true, 1000 * 60);
+         }
+ 
++        // follow-redirects adds `socket.destroy` as a timeout listener and never
++        // removes it (#11440). Count listeners before req.setTimeout runs (this
++        // handler fires first) and remove one on 'free' only if the count grew.
++        // A reused socket's 'socket' event fires on a later tick, so cleanup
++        // never touches a listener belonging to the next request.
++        if (!isNativeTransport && !isHttp2) {
++          const destroyListenersBefore = socket
++            .listeners('timeout')
++            .filter((fn) => fn === socket.destroy).length;
++
++          if (socket[kAxiosDestroyCleanup]) {
++            socket.removeListener('free', socket[kAxiosDestroyCleanup]);
++          }
++          socket[kAxiosDestroyCleanup] = function cleanupDestroyListener() {
++            const destroyListenersNow = this.listeners('timeout').filter(
++              (fn) => fn === this.destroy
++            ).length;
++            if (destroyListenersNow > destroyListenersBefore) {
++              this.removeListener('timeout', this.destroy);
++            }
++            delete this[kAxiosDestroyCleanup];
++          };
++          socket.once('free', socket[kAxiosDestroyCleanup]);
++        }
++
++        if (isFollowRedirectsTransport && !hasTimeout && typeof socket.setTimeout === 'function') {
++          // Reset the socket timeout for a possible `keep-alive` request.
++          socket.setTimeout(0);
++        }
++
+         // Install one shared 'error' listener per socket. The symbol follows the
+         // currently-active request as pooled sockets are reassigned (issue #10780).
+         if (!socket[kAxiosSocketListener]) {
+@@ -1715,8 +1752,9 @@ export default isHttpAdapterSupported &&
+         // And then these socket which be hang up will devouring CPU little by little.
+         // ClientRequest.setTimeout will be fired on the specify milliseconds, and can make sure that abort() will be fired after connect.
+         req.setTimeout(timeout, handleTimeout);
+-      } else {
++      } else if (!isFollowRedirectsTransport) {
+         // explicitly reset the socket timeout value for a possible `keep-alive` request
++        // (the follow-redirects transport does this in handleRequestSocket instead)
+         req.setTimeout(0);
+       }
+ 
+```
+
+**File**: `tests/unit/adapters/http.test.js` (modified, +677/-0)
+```diff
+@@ -35,6 +35,7 @@ import bodyParser from 'body-parser';
+ import { AbortController } from 'abortcontroller-polyfill/dist/cjs-ponyfill.js';
+ import { lookup } from 'dns';
+ import { EventEmitter } from 'events';
++import followRedirects from 'follow-redirects';
+ 
+ const OPEN_WEB_PORT = 80;
+ const SERVER_PORT = 8020;
+@@ -7575,6 +7576,682 @@ describe('supports http with nodejs', () => {
+ 
+       assert.strictEqual(result.status, 200);
+     });
++
++    // Shared by the keep-alive regression tests below: the slow response must outlast the
++    // agent idle timeout that Node re-arms on a reused socket, and the idle timeout must be long
++    // enough that the socket is never closed while it waits in the pool between requests.
++    const AGENT_IDLE_TIMEOUT = 1000;
++    const SLOW_RESPONSE_DELAY = AGENT_IDLE_TIMEOUT + 500;
++
++    const startDelayServer = () =>
++      startHTTPServer(
++        (req, res) => {
++          const delay = Number(new URL(req.url, 'http://localhost').searchParams.get('delay')) || 0;
++          setTimeout(() => res.end('ok'), delay);
++        },
++        // Keep the server keep-alive window well above the agent idle timeout so the socket is reused.
++        { keepAlive: 10000 }
++      );
++
++    // Mirrors http.globalAgent on Node >= 19 (keepAlive with an idle timeout). The idle timeout
++    // leaves a wide margin so a slow CI run does not close the pooled socket between requests.
++    const createIdleTimeoutAgent = () =>
++      new http.Agent({ keepAlive: true, maxSockets: 1, timeout: AGENT_IDLE_TIMEOUT });
++
++    const getPooledSocket = async (agent) => {
++      // The socket is returned to the pool when the response ends; give the agent a tick to
++      // finish that before inspecting it.
++      await setTimeoutAsync(0);
++
++      const [pooledSocket] = [].concat(...Object.values(agent.freeSockets));
++      assert.ok(
++        pooledSocket,
++        'the socket should be back in the agent pool; if this fails intermittently, the agent ' +
++          'may not have released the socket within one macrotask'
++      );
++      return pooledSocket;
++    };
++
++    const assertNoDestroyOnTimeoutListener = (socket) => {
++      assert.ok(
++        !socket.listeners('timeout').includes(socket.destroy),
++        'axios must not leave a socket.destroy timeout listener on a pooled socket'
++      );
++    };
++
++    // A plain http client on the same agent: it reuses the pooled socket, and its response
++    // takes longer than the agent idle timeout that Node re-arms on the socket.
++    const slowPlainGet = (baseURL, agent) =>
++      new Promise((resolve, reject) => {
++        const req = http.get(`${baseURL}/?delay=${SLOW_RESPONSE_DELAY}`, { agent }, (res) => {
++          let body = '';
++          res.setEncoding('utf8');
++          res.on('data', (chunk) => (body += chunk));
++          res.on('end', () => resolve({ body, reusedSocket: req.reusedSocket }));
++        });
++        req.on('error', reject);
++      });
++
++    it('should not leave a socket destroy-on-timeout listener that breaks other clients reusing the socket (regression #11440)', async () => {
++      const server = await startDelayServer();
++      const agent = createIdleTimeoutAgent();
++
++      try {
++        const baseURL = `http://localhost:${server.address().port}`;
++
++        // No axios timeout and the default maxRedirects, so the request goes through follow-redirects.
++        const first = await axios.get(`${baseURL}/?delay=0`, { httpAgent: agent });
++        assert.strictEqual(first.data, 'ok');
++
++        assertNoDestroyOnTimeoutListener(await getPooledSocket(agent));
++
++        const second = await slowPlainGet(baseURL, agent);
++        assert.strictEqual(second.reusedSocket, true);
++        assert.strictEqual(second.body, 'ok');
++      } finally {
++        agent.destroy();
++        await stopHTTPServer(server);
++      }
++    });
++
++    it('should remove the follow-redirects destroy-on-timeout listener from a pooled socket when a timeout is set (regression #11440)', async () => {
++      const server = await startDelayServer();
++      const agent = createIdleTimeoutAgent();
++
++      try {
++        const baseURL = `http://localhost:${server.address().port}`;
++
++        // A configured timeout goes through follow-redirects' setTimeout, which adds the listener.
++        const first = await axios.get(`${baseURL}/?delay=0`, { httpAgent: agent, timeout: 5000 });
++        assert.strictEqual(first.data, 'ok');
++
++        assertNoDestroyOnTimeoutListener(await getPooledSocket(agent));
++
++        const second = await slowPlainGet(baseURL, agent);
++        assert.strictEqual(second.reusedSocket, true);
++        assert.strictEqual(second.body, 'ok');
++      } finally {
++        agent.destroy();
++        await stopHTTPServer(server);
++      }
++    });
++
++    it('should still enforce a configured timeout through follow-redirects after reusing a keep-alive socket', async () => {
++      const server = await startDelayServer();
++      const agent = c
+```
+
+---
+
+### Incident Patch 3: `5ec9e546` (2026-12-20)
+**Commit Message**: docs: remove dead links from the migration and upgrade guides (#11458)
+
+Co-authored-by: Jason Saayman <[REDACTED_EMAIL]>
+
+**File**: `MIGRATION_GUIDE.md` (modified, +0/-4)
+```diff
+@@ -849,10 +849,6 @@ async function compareRequests(config) {
+ - [Axios GitHub Repository](https://github.com/axios/axios)
+ - [Axios Changelog](https://github.com/axios/axios/blob/main/CHANGELOG.md)
+ 
+-### Migration Tools
+-- [Axios Migration Codemod](https://github.com/axios/axios-migration-codemod) *(if available)*
+-- [ESLint Rules for Axios 1.x](https://github.com/axios/eslint-plugin-axios) *(if available)*
+-
+ ### Community Resources
+ - [Stack Overflow - Axios Migration Questions](https://stackoverflow.com/questions/tagged/axios+migration)
+ - [GitHub Discussions](https://github.com/axios/axios/discussions)
+```
+
+**File**: `PRE_RELEASE_CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -15,6 +15,8 @@
  
  ## Documentation
  
++- **Dead links in migration and upgrade guides:** Removed the "Migration Tools" links from `MIGRATION_GUIDE.md`; `axios/axios-migration-codemod` and `axios/eslint-plugin-axios` do not exist and both links returned 404. The English, Spanish, French, and Chinese upgrade guides told readers to report uncovered breaking changes on `github.com/axios/docs`, which also returns 404 now that the docs live in this repository, and to use a `breaking change` label that does not exist; they now link to the axios issue tracker. Documentation only; no runtime, public API, or type compatibility changes. ([#11458](https://github.com/axios/axios/pull/11458))
++
+ - **AngularJS link:** The README's "Credits" sentence now links AngularJS to `https://docs.angularjs.org/` instead of `https://angularjs.org/`, which returns 404. Documentation only; no runtime, public API, or type changes. ([#11545](https://github.com/axios/axios/issues/11545), [#11546](https://github.com/axios/axios/pull/11546))
+ 
+ - **Status validation in error handling:** Clarified that, for responses with an HTTP status code, `validateStatus` returns `true` to resolve the response promise and `false` to reject it, and explained the `status < 500` example: a 404 response resolves while a 500 response rejects. Updated the README and the English, Spanish, French, and Chinese error-handling guides. Documentation only; no runtime, default status handling, public API, or type changes. ([#11551](https://github.com/axios/axios/pull/11551), [related discussion #5818](https://github.com/axios/axios/discussions/5818))
 ```
 
-**File**: `lib/adapters/http.js` (modified, +39/-0)
+**File**: `docs/es/pages/getting-started/upgrade-guide.md` (modified, +1/-1)
 ```diff
-@@ -1224,6 +1224,7 @@ export default isHttpAdapterSupported &&
-       }
-       let transport;
-       let isNativeTransport = false;
-+      let isFollowRedirectsTransport = false;
-       const isHttpsRequest = isHttps.test(options.protocol);
-       // Don't clobber a CONNECT-tunneling agent installed by setProxy() for an
-       // HTTPS target.
-@@ -1324,6 +1325,7 @@ export default isHttpAdapterSupported &&
-           }
-           setRedirectDefaults(options);
-           transport = isHttpsRequest ? httpsFollow : httpFollow;
-+          isFollowRedirectsTransport = true;
-         }
-       }
+@@ -137,4 +137,4 @@ Hemos realizado cambios en el objeto de configuración de solicitud. Consulta la
  
-@@ -1400,6 +1402,43 @@ export default isHttpAdapterSupported &&
+ ### Cambios que rompen la compatibilidad no cubiertos
  
-         const streams = [res];
- 
-+        // follow-redirects clears the request-level timeout once the response
-+        // headers arrive, but leaves a socket timeout that destroys the socket
-+        // without reporting the configured timeout (see #11533). Attach a
-+        // timeout listener to the response socket so a stalled body rejects
-+        // with ECONNABORTED/ETIMEDOUT instead of "stream has been aborted". For
-+        // a streamed response the promise has already resolved, so the abort
-+        // listener below destroys the response stream with the timeout error.
-+        //
-+        // This works because follow-redirects' timeout listener calls
-+        // socket.destroy(), which defers the socket's 'close', and so the
-+        // response's 'aborted' event, to a later tick. The timeout error
-+        // therefore settles the request first, whichever listener runs first.
-+        // Recheck this when upgrading follow-redirects.
-+        //
-+        // Once the whole body has arrived, the server is no longer stalling:
-+        // a consumer that reads the body slowly (a late-read stream, or
-+        // maxRate throttling) must not be timed out, so the listener ignores
-+        // a timeout after res.complete is set.
-+        //
-+        // The listener is removed once the response finishes rather than on
-+        // 'close' alone: on Node.js 12 a keep-alive response does not emit
-+        // 'close' before the socket is reused, which would leave a stale
-+        // listener on the pooled socket for every reuse.
-+        if (isFollowRedirectsTransport && rawTimeout && res.socket) {
-+          const responseSocket = res.socket;
-+          const onResponseTimeout = function onResponseTimeout() {
-+            if (res.complete) return;
-+            abort(createTimeoutError(timeoutString));
-+          };
-+
-+          responseSocket.once('timeout', onResponseTimeout);
-+          const offResponseFinished = stream.finished(res, () => {
-+            offResponseFinished();
-+            responseSocket.removeListener('timeout', onResponseTimeout);
-+          });
-+        }
-+
-         const responseLength = utils.toFiniteNumber(res.headers['content-length']);
- 
-         if (onDownloadProgress || maxDownloadRate) {
+-Esta guía no es exhaustiva y puede no cubrir todos los cambios que rompen la compatibilidad. Si encuentras algún problema, por favor abre un issue en el [repositorio GitHub de la documentación](https://github.com/axios/docs) con la etiqueta `breaking change`.
++Esta guía no es exhaustiva y puede no cubrir todos los cambios que rompen la compatibilidad. Si encuentras algún problema, por favor abre un issue en el [repositorio GitHub de axios](https://github.com/axios/axios/issues).
 ```
 
-**File**: `tests/smoke/cjs/tests/responseTimeout.smoke.test.cjs` (added, +158/-0)
+**File**: `docs/fr/pages/getting-started/upgrade-guide.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,158 @@
-+const http = require('http');
-+const axios = require('axios');
-+const { describe, it, afterEach } = require('mocha');
-+const { expect } = require('chai');
-+
-+const startServer = (handler) => {
-+  return new Promise((resolve) => {
-+    const server = http.createServer(handler);
-+    const sockets = new Set();
-+
-+    // Keep pooled sockets open long enough to be reused by the client agent.
-+    server.keepAliveTimeout = 10000;
-+    server.on('connection', (socket) => {
-+      sockets.add(socket);
-+      socket.on('close', () => sockets.delete(socket));
-+    });
-+    server.destroySockets = () => sockets.forEach((socket) => socket.destroy());
-+
-+    server.listen(0, '127.0.0.1', () => {
-+      resolve(server);
-+    });
-+  });
-+};
-+
-+const stopServer = (server) => {
-+  if (!server || !server.listening) {
-+    return Promise.resolve();
-+  }
-+
-+  server.destroySockets();
-+
-+  return new Promise((resolve, reject) => {
-+    server.close((error) => {
-+      if (error) {
-+        reject(error);
-+        return;
-+      }
-+      resolve();
-+    });
-+  });
-+};
-+
-+const stallAfterFirstChunk = (req, res) => {
-+  res.writeHead(200, { 'Content-Type': 'text/plain' });
-+  res.write('chunk 1');
-+
-+  const timer = setTimeout(() => {
-+    if (!res.destroyed) {
-+      res.end('chunk 2');
-+    }
-+  }, 1000);
-+  res.once('close', () => clearTimeout(timer));
-+};
-+
-+describe('response body timeout compat (dist export only)', () => {
-+  let server;
-+  let agent;
-+
-+  afterEach(async () => {
-+    if (agent) {
-+      agent.destroy();
-+      agent = undefined;
-+    }
-+    await stopServer(server);
-+    server = undefined;
-+  });
-+
-+  it('rejects with ECONNABORTED when the response body stalls', async () => {
-+    server = await startServer(stallAfterFirstChunk);
-+    const { port } = server.address();
-+
-+    const err = await axios
-+      .get(`http://127.0.0.1:${port}/stall`, {
-+        proxy: false,
-+        timeout: 200,
-+        timeoutErrorMessage: 'custom timeout',
-+      })
-+      .catch((e) => e);
-+
-+    expect(axios.isAxiosError(err)).to.equal(true);
-+    expect(err.code).to.equal('ECONNABORTED');
-+    expect(err.message).to.equal('custom timeout');
-+  });
-+
-+  it('errors a streamed response with ECONNABORTED when the body stalls', async () => {
-+    server = await startServer(stallAfterFirstChunk);
-+    const { port } = server.address();
-+
-+    const response = await axios.get(`http://127.0.0.1:${port}/stall`, {
-+      proxy: false,
-+      responseType: 'stream',
-+      timeout: 200,
-+      timeoutErrorMessage: 'custom timeout',
-+    });
-+
-+    const err = await new Promise((resolve) => {
-+      response.data.on('error', resolve);
-+      response.data.on('end', () => resolve(new Error('stream ended without a timeout')));
-+      response.data.resume();
-+    });
-+
-+    expect(axios.isAxiosError(err)).to.equal(true);
-+    expect(err.code).to.equal('ECONNABORTED');
-+    expect(err.message).to.equal('custom timeout');
-+  });
-+
-+  it('does not leave response timeout listeners on a reused keep-alive socket', async () => {
-+    // On Node.js 12, a keep-alive response does not emit 'close' before its
-+    // socket is reused, so a listener removed only on 'close' would pile up
-+    // on the pooled socket.
-+    server = await startServer((req, res) => {
-+      res.end('ok');
-+    });
-+    const { port } = server.address();
-+    agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
-+
-+    const sockets = [];
-+    const createConnection = agent.createConnection;
-+    agent.createConnection = function () {
-+      const socket = createConnection.apply(agent, arguments);
-+      sockets.push(socket);
-+      return socket;
-+    };
-+
-+    const warnings = [];
-+    const onWarning = (warning) => warnings.push(warning);
-+    const settle = () => new Promise((resolve) => setTimeout(resolve, 10));
-+    const request = () =>
-+      axios.get(`http://127.0.0.1:${port}/keep-alive`, {
-+        proxy: false,
-+        httpAgent: agent,
-+        timeout: 1000,
-+      });
-+
-+    process.on('warning', onWarning);
-+
-+    try {
-+      expect((await request()).data).to.equal('ok');
-+      await settle();
-+
-+      expect(sockets).to.have.length(1);
-+      const baseline = sockets[0].listenerCount('timeout');
-+
-+      for (let i = 0; i < 12; i++) {
-+        expect((await request()).data).to.equal('ok');
-+      }
-+      await settle();
-+
-+      expect(sockets, 'the keep-alive socket should be reused').to.have.length(1);
-+      expect(sockets[0].listenerCount('timeout')).to.equal(baseline);
-+      expect(
-+        warnings.filter((warning) => warning.name === 'MaxListenersExceededWarning')
-+      ).to.deep.equal([]);
-+    } finally {
-+      process.removeListener('warning', onWarning);
-+    }
-+  });
-+});
+@@ -137,4 +137,4 @@ Nous avons apporté des modifications à l'objet de configuration de requête. V
+ 
+ ### Changements incompatibles non répertoriés
+ 
+-Ce guide n'est pas exhaustif et peut ne pas couvrir tous les changements incompatibles. Si vous rencontrez un problème, veuillez ouvrir un ticket sur le [dépôt GitHub de la documentation](https://github.com/axios/docs) avec le label `breaking change`.
++Ce guide n'est pas exhaustif et peut ne pas couvrir tous les changements incompatibles. Si vous rencontrez un problème, veuillez ouvrir un ticket sur le [dépôt GitHub d'axios](https://github.com/axios/axios/issues).
 ```
 
-**File**: `tests/unit/adapters/http.test.js` (modified, +246/-0)
+**File**: `docs/pages/getting-started/upgrade-guide.md` (modified, +1/-1)
 ```diff
-@@ -4592,6 +4592,252 @@ describe('supports http with nodejs', () => {
-     }
-   });
+@@ -137,4 +137,4 @@ We have made changes to the request config object. Please review the [config ref
  
-+  it('should report a timeout while the response body is downloading', async () => {
-+    const gzipped = zlib.gzipSync('x'.repeat(64 * 1024));
-+    const server = await startHTTPServer((req, res) => {
-+      if (req.url === '/redirect') {
-+        res.writeHead(302, { Location: '/slow-body' });
-+        res.end();
-+        return;
-+      }
-+
-+      if (req.url === '/slow-gzip') {
-+        // Send half of a gzipped body, then stall.
-+        res.writeHead(200, { 'Content-Type': 'text/plain', 'Content-Encoding': 'gzip' });
-+        res.write(gzipped.subarray(0, gzipped.length >> 1));
-+      } else {
-+        res.writeHead(200, { 'Content-Type': 'text/plain' });
-+        res.write('chunk 1');
-+      }
-+
-+      const timer = setTimeout(() => {
-+        if (!res.destroyed) {
-+          res.end(req.url === '/slow-gzip' ? gzipped.subarray(gzipped.length >> 1) : 'chunk 2');
-+        }
-+      }, 500);
-+      res.once('close', () => clearTimeout(timer));
-+    });
-+
-+    const baseURL = `http://localhost:${server.address().port}`;
-+    const cases = [
-+      { path: '/slow-body', config: {} },
-+      { path: '/slow-body', config: { maxRedirects: 0 } },
-+      { path: '/redirect', config: {} },
-+      { path: '/slow-gzip', config: {} },
-+      { path: '/slow-body', config: { onDownloadProgress: () => {} } },
-+    ];
-+
-+    try {
-+      for (const { path, config } of cases) {
-+        await assert.rejects(
-+          axios.get(path, {
-+            baseURL,
-+            timeout: 100,
-+            timeoutErrorMessage: 'custom timeout',
-+            ...config,
-+          }),
-+          (error) => {
-+            assert.ok(error instanceof AxiosError);
-+            assert.strictEqual(error.code, AxiosError.ECONNABORTED);
-+            assert.strictEqual(error.message, 'custom timeout');
-+            assert.strictEqual(error.response, undefined);
-+
-+            return true;
-+          },
-+          `${path} ${JSON.stringify(config)}`
-+        );
-+      }
-+
-+      await assert.rejects(
-+        axios.get('/slow-body', {
-+          baseURL,
-+          timeout: 100,
-+          transitional: { clarifyTimeoutError: true },
-+        }),
-+        (error) => {
-+          assert.ok(error instanceof AxiosError);
-+          assert.strictEqual(error.code, AxiosError.ETIMEDOUT);
-+
-+          return true;
-+        }
-+      );
-+    } finally {
-+      await stopHTTPServer(server);
-+    }
-+  });
-+
-+  it('should report a timeout on a stalled streamed response body', async () => {
-+    const server = await startHTTPServer((req, res) => {
-+      res.writeHead(200, { 'Content-Type': 'text/plain' });
-+      res.write('chunk 1');
-+
-+      const timer = setTimeout(() => {
-+        if (!res.destroyed) {
-+          res.end('chunk 2');
-+        }
-+      }, 500);
-+      res.once('close', () => clearTimeout(timer));
-+    });
-+
-+    const url = `http://localhost:${server.address().port}/slow-stream`;
-+
-+    try {
-+      const response = await axios.get(url, {
-+        responseType: 'stream',
-+        timeout: 100,
-+        timeoutErrorMessage: 'custom timeout',
-+      });
-+
-+      await assert.rejects(
-+        new Promise((resolve, reject) => {
-+          response.data.on('error', reject);
-+          response.data.on('end', () => resolve('ended'));
-+          response.data.resume();
-+        }),
-+        (error) => {
-+          assert.ok(error instanceof AxiosError);
-+          assert.strictEqual(error.code, AxiosError.ECONNABORTED);
-+          assert.strictEqual(error.message, 'custom timeout');
-+
-+          return true;
-+        }
-+      );
-+    } finally {
-+      await stopHTTPServer(server);
-+    }
-+  });
-+
-+  it('should not leave response timeout listeners on a reused keep-alive socket', async () => {
-+    // A general guard against leaking the response timeout listener onto a
-+    // pooled socket. On the Node.js versions this suite runs on, the response
-+    // emits 'close' before the socket is reused, so this does not distinguish
-+    // removing the listener on 'close' from removing it when the response
-+    // finishes; it fails if the listener is not removed at all.
-+    //
-+    // A short server keep-alive hint makes newer Node.js agents drop pooled
-+    // sockets right away, so give the socket long enough to be reused.
-+    const server = await startHTTPServer(
-+      (req, res) => {
-+        res.end('ok');
-+      },
-+      { keepAlive: 10000 }
-+    );
-+
-+    const agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
-+    const sockets = [];
-+    const createConnection = agent.createConnection;
-+    agent.createConnection = (...args) => {
-+      const socket = createConnection.apply(agent, args);
-+      sockets.push(socket);
-+      return socket;
-+    };
-+    const url = `http://localhost:${server.address().port}/keep-alive`;
-+    const warnings = [];
-+    const onWarning = (warning) => warnings.push(warning);
-+    const settle = () => new Promise
+ ### Missed breaking changes
+ 
+-This guide is not exhaustive and may not cover all breaking changes. Should you encounter any issue, please open an issue on the [docs GitHub repository](https://github.com/axios/docs) with the label `breaking change`.
++This guide is not exhaustive and may not cover all breaking changes. Should you encounter any issue, please open an issue on the [axios GitHub repository](https://github.com/axios/axios/issues).
 ```
 
----
-
-### Incident Patch 2: `d0b4227c` (2026-12-15)
-**Commit Message**: fix(core): bound AxiosError.toJSON by labeling agents instead of serializing them (#11362)
-
-Co-authored-by: Jason Saayman <[REDACTED_EMAIL]>
-
-**File**: `PRE_RELEASE_CHANGELOG.md` (modified, +1/-0)
+**File**: `docs/zh/pages/getting-started/upgrade-guide.md` (modified, +1/-1)
 ```diff
-@@ -9,6 +9,7 @@
- - **Fetch adapter - native FormData Content-Type outside browsers:** Native `FormData` bodies sent through the fetch adapter outside browsers (Node.js, Bun, Deno) are now sent with a generated `multipart/form-data; boundary=...` header that matches the body. Previously the request kept the `application/x-www-form-urlencoded` default, or any other non-multipart `Content-Type` such as `text/plain`, while fetch serialized a multipart body, so servers could not parse it. This matches the Node HTTP adapter and axios in browsers. An explicit `multipart/form-data` type with a `boundary` parameter is still preserved and used to serialize the body; a `boundary=` that only appears inside another parameter's quoted value no longer counts. For a native `FormData` body, an empty `boundary=` (or `boundary=""`) now counts as no boundary in every environment, including browsers, so the request is sent with a generated boundary instead of rejecting with `ERR_BAD_OPTION_VALUE`; a non-empty invalid boundary, such as one longer than 70 characters, still rejects. No public API or type changes. (**[#11351](https://github.com/axios/axios/pull/11351)**, related to **[#6993](https://github.com/axios/axios/issues/6993)**)
- - **Blob and File request bodies:** A POST, PUT or PATCH with a `Blob` or `File` body and no `Content-Type` is now sent with the Blob's own `type` as `Content-Type`, or `application/octet-stream` when the type is empty, instead of the default `application/x-www-form-urlencoded`. Previously the fetch and XHR adapters sent that default as an explicit header, which overrode the Blob's type; for example, an upload to a presigned URL got the wrong content type. The default is chosen in `dispatchRequest` after `transformRequest` runs, so it also applies when a custom `transformRequest` replaces the default and returns the Blob, and it never overwrites a `Content-Type` that the request sets. Other methods, such as a GET or DELETE with a Blob body, are unchanged. Behavior changes: in browsers, a cross-origin POST with a Blob or File body whose resulting type is not CORS-safelisted, such as `application/json` or the `application/octet-stream` fallback, now triggers a preflight `OPTIONS` request, as PUT and PATCH already did, so the server must answer the preflight and list `Content-Type` in `Access-Control-Allow-Headers`. A Blob whose type is still CORS-safelisted, such as `text/plain` or `text/plain;charset=utf-8`, does not add a preflight. On the Node HTTP adapter, a POST, PUT or PATCH with an empty Blob or File body now gets its type or `application/octet-stream` instead of `application/x-www-form-urlencoded`. With the fetch and XHR adapters, a `Content-Type` set on the request still wins, and `'Content-Type': false` leaves the header to the runtime; the Node HTTP adapter still replaces an explicit `Content-Type` string with the type of a non-empty Blob, as before, and keeps `'Content-Type': false`. No public API or type changes. ([#11532](https://github.com/axios/axios/pull/11532))
- - **Node HTTP adapter - timeout while the response body downloads:** With the built-in follow-redirects transport (the default when redirects are enabled), a `timeout` that fires after the response headers arrive but while the body is still downloading now reports the configured timeout. follow-redirects removes the request-level timeout callback once the response arrives but keeps a socket timeout that destroys the socket, so axios previously surfaced the stall as a generic stream failure: buffered responses rejected with `ERR_BAD_RESPONSE` "stream has been aborted" and the partial response attached, or, when the body was decompressed (gzip is requested by default) or passed through `onDownloadProgress` or `maxRate`, with `ECONNRESET` "aborted"; streamed responses emitted a plain `Error` with code `ECONNRESET`. The adapter now attaches a timeout listener to the response socket: buffered responses reject with `ECONNABORTED` (or `ETIMEDOUT` with `transitional.clarifyTimeoutError`) and `timeoutErrorMessage`, and streamed responses emit the same `AxiosError` on the response stream. A timeout that fires after the whole body has arrived is ignored, so a stream read later or a response throttled by `maxRate` is not cut short. The listener is removed once the response finishes, so a reused keep-alive socket does not collect stale listeners. Because the error is now a timeout error, it no longer carries `error.response`; code that checked `ERR_BAD_RESPONSE` or `ECONNRESET` for a stalled body should check the timeout codes instead. With `transitional.clarifyTimeoutError`, these errors are `ETIMEDOUT` with no response, which retry helpers such as axios-retry retry by default. The timeout is still the socket idle timeout that follow-redirects already applied, so streams that previously survived are not cut short. `maxRedirects: 0` and custom `transport` configurations are unchanged; with `maxRedirects: 0`, a streamed body that stalls 
-```
-
-**File**: `PRE_RELEASE_DOCS.md` (modified, +10/-0)
-```diff
-@@ -19,3 +19,13 @@ Do not store raw diffs or line-number-only instructions here; prefer stable sect
- - **Notes:** Constraints, release-only wording, translation follow-up, etc.
+@@ -137,4 +137,4 @@ axios.create({
  
- ## Unreleased
-+
-+### Agents in `AxiosError#toJSON()` snapshots
-+
-+- **Change:** `AxiosError#toJSON()` replaces Node agents in the config snapshot with a `[ClassName]` label instead of serializing them.
-+- **Source:** [PR #11362](https://github.com/axios/axios/pull/11362), [issue #11145](https://github.com/axios/axios/issues/11145).
-+- **Status:** Pending.
-+- **Docs targets:** The `toJSON` and `redact` paragraph in the README "Handling Errors" section; `docs/pages/advanced/error-handling.md` and its Spanish, French, and Chinese translations; the `httpAgent`/`httpsAgent` entries in the request config pages if they mention logging.
-+- **Required content:** Say that the config in `error.toJSON()` (and `JSON.stringify(error)`) shows an agent as a label such as `[Agent]` or `[HttpsProxyAgent]`, not its fields. This applies to class instances under `httpAgent` or `httpsAgent` keys at any depth, to other references to the agent set on `config.httpAgent` or `config.httpsAgent`, and to class instances (not plain objects) without a `toJSON()` method that have a Node agent's shape (an `addRequest()` method and own `sockets`, `freeSockets`, and `requests` data properties), such as the agent reached through a response stream sent as `data`. Values under the agent keys that are plain objects, arrays, `Date`, `RegExp`, `URLSearchParams`, or that have a `toJSON()` method keep their usual serialization. Applications that need agent details in logs should record them from the agent directly. Next to the existing `redact` text, note that a redacted key's value is no longer read, so a getter there is not invoked.
-+- **Examples:** `new AxiosError('Boom', 'ECODE', { httpAgent: new http.Agent() }).toJSON().config.httpAgent` is `'[Agent]'`.
-+- **Notes:** Reason for the change: snapshots that walked an in-use agent grew without bound and could exhaust the heap.
-```
-
-**File**: `lib/core/AxiosError.js` (modified, +154/-9)
-```diff
-@@ -5,28 +5,170 @@ import AxiosHeaders from './AxiosHeaders.js';
+ ### 遗漏的破坏性变更
  
- export const REDACTED = '[REDACTED ****]';
- 
-+// A Node agent keeps `sockets`, `freeSockets`, and `requests` maps whose
-+// sockets and requests share subgraphs, most of all Node's timer lists when a
-+// `timeout` is set. The snapshot walk serializes a shared subgraph once for
-+// every path that reaches it, so a logged AxiosError could grow without bound
-+// and exhaust the heap (#11145). During serialization, without mutating the
-+// live config, a bounded '[Name]' label replaces:
-+// - a class instance stored under an httpAgent/httpsAgent key at any depth;
-+// - any other reference, under any key or in an array or Set, to the agent
-+//   stored as an own data property at config.httpAgent or config.httpsAgent;
-+// - an object under any key that has the shape of a Node agent: an
-+//   addRequest() method and own sockets, freeSockets, and requests data
-+//   properties, such as the agent of a request reached through a stream
-+//   passed as `data`. The shape check never invokes a getter.
-+// Under the agent keys, plain objects, arrays, Date, RegExp, URLSearchParams,
-+// and values with their own or an inherited toJSON keep their usual
-+// serialization; other class instances, including Map, Set, and typed arrays,
-+// are labeled. A value with a toJSON method is never labeled by its shape.
-+// Agents set through a getter or inherited by the config are not collected
-+// for the identity check; the value at an agent key is inspected (no getter
-+// runs) even when that key is redacted.
-+const AGENT_KEYS = ['httpAgent', 'httpsAgent'];
-+const MAX_AGENT_LABEL_LENGTH = 100;
-+
-+// The prototype walks below stop at an object they have already visited, so a
-+// Proxy whose getPrototypeOf trap returns a cycle cannot loop forever.
- function hasOwnOrPrototypeToJSON(source) {
-   if (utils.hasOwnProp(source, 'toJSON')) {
-     return true;
-   }
- 
-+  const seen = new Set([source]);
-   let prototype = Object.getPrototypeOf(source);
- 
--  while (prototype && prototype !== Object.prototype) {
-+  while (prototype && prototype !== Object.prototype && !seen.has(prototype)) {
-     if (utils.hasOwnProp(prototype, 'toJSON')) {
-       return true;
-     }
- 
-+    seen.add(prototype);
-     prototype = Object.getPrototypeOf(prototype);
-   }
- 
-   return false;
- }
- 
-+function isAgentLike(value) {
-+  if (!utils.isObject(value)) {
-+    return false;
-+  }
-+
-+  try {
-+    return !(
-+      utils.isPlainObject(value) ||
-+      utils.isArray(value) ||
-+      hasOwnOrPrototypeToJSON(value) ||
-+      utils.isDate(value) ||
-+      utils.isRegExp(value) ||
-+      utils.isURLSearchParams(value)
-+    );
-+  } catch (e) {
-+    // an object that cannot be inspected is labeled rather than walked
-+    return true;
-+  }
-+}
-+
-+// Return the value of a data property found on `source` (or, with
-+// `inherited`, on its prototype chain) without invoking an accessor. A missing
-+// key or an accessor gives undefined.
-+function readDataProperty(source, key, inherited) {
-+  const seen = new Set();
-+  let target = source;
-+
-+  while (target && !seen.has(target)) {
-+    seen.add(target);
-+    const descriptor = Object.getOwnPropertyDescriptor(target, key);
-+
-+    if (descriptor) {
-+      return 'value' in descriptor ? descriptor.value : undefined;
-+    }
-+
-+    if (!inherited) {
-+      return undefined;
-+    }
-+
-+    target = Object.getPrototypeOf(target);
-+  }
-+
-+  return undefined;
-+}
-+
-+// The pool maps are own data properties of every Node agent instance, so a
-+// polluted Object.prototype cannot make an ordinary object match. The check
-+// reads property descriptors only, so no getter runs, including one on a key
-+// that `redact` will mask.
-+function hasAgentShape(value) {
-+  try {
-+    return (
-+      utils.isObject(readDataProperty(value, 'sockets')) &&
-+      utils.isObject(readDataProperty(value, 'freeSockets')) &&
-+      utils.isObject(readDataProperty(value, 'requests')) &&
-+      utils.isFunction(readDataProperty(value, 'addRequest', true)) &&
-+      !utils.isPlainObject(value) &&
-+      !hasOwnOrPrototypeToJSON(value)
-+    );
-+  } catch (e) {
-+    // an object that cannot be inspected keeps its usual serialization
-+    return false;
-+  }
-+}
-+
-+function agentLabel(value) {
-+  let name;
-+  try {
-+    const ctor = value.constructor;
-+    name = ctor && ctor.name;
-+  } catch (e) {
-+    // a throwing constructor or name accessor still gets the generic label
-+  }
-+  const isUsableName =
-+    typeof name === 'string' && name.length > 0 && name.length <= MAX_AGENT_LABEL_LENGTH;
-+  return `[${isUsableName ? name : 'Agent'}]`;
-+}
-+
-+// Collect the agents set directly on the config so other references to the
-+// same instance are labeled too. Only own data properties are read, so no
-+// getter runs here.
-+function createAgentReplacer(config) {
-+  const knownAgents = new Set();
-+
-+  if (utils.isObject(config)) {
-+    for (const key of AGENT_KEYS) {
-+      let descriptor;
-+      try {
-+        descripto
-```
-
-**File**: `lib/utils.js` (modified, +10/-3)
-```diff
-@@ -1012,9 +1012,16 @@ function isSpecCompliantForm(thing) {
-  * Recursively converts an object to a JSON-compatible object, handling circular references and Buffers.
-  *
-  * @param {Object} obj - The object to convert.
-+ * @param {Function} [replacer] - Optional `(value, key) => value` function, called for each
-+ *   child value before it is visited; any other truthy value throws when the first child
-+ *   is reached. Its return value is serialized in place of the
-+ *   original. `key` is the property name for object properties, the index for array
-+ *   elements, and `undefined` for Set elements. It is not called for the root value, or
-+ *   for the children of a Buffer or of an object with a `toJSON` method, because those
-+ *   are returned unchanged without being walked.
-  * @returns {Object} The JSON-compatible object.
-  */
--const toJSONObject = (obj) => {
-+const toJSONObject = (obj, replacer) => {
-   const visited = new WeakSet();
- 
-   const visit = (source) => {
-@@ -1037,14 +1044,14 @@ const toJSONObject = (obj) => {
-         if (isSet(source)) {
-           target = [];
-           for (const value of source) {
--            const reducedValue = visit(value);
-+            const reducedValue = visit(replacer ? replacer(value, undefined) : value);
-             !isUndefined(reducedValue) && target.push(reducedValue);
-           }
-         } else {
-           target = isArray(source) ? [] : {};
- 
-           forEach(source, (value, key) => {
--            const reducedValue = visit(value);
-+            const reducedValue = visit(replacer ? replacer(value, key) : value);
-             !isUndefined(reducedValue) && (target[key] = reducedValue);
-           });
-         }
-```
-
-**File**: `tests/unit/core/AxiosError.test.js` (modified, +685/-0)
-```diff
-@@ -1,7 +1,11 @@
- import { describe, it, expect } from 'vitest';
- import { isNativeError } from 'node:util/types';
-+import http from 'http';
-+import https from 'https';
- import AxiosError from '../../../lib/core/AxiosError.js';
- import AxiosHeaders from '../../../lib/core/AxiosHeaders.js';
-+import axios from '../../../index.js';
-+import { startHTTPServer, stopHTTPServer } from '../../setup/server.js';
- 
- describe('core::AxiosError', () => {
-   it('creates an error with message, config, code, request, response, stack and isAxiosError', () => {
-@@ -611,4 +615,685 @@ describe('core::AxiosError', () => {
-       expect(error.toJSON().config.redact).toEqual(['password']);
-     });
-   });
-+
-+  describe('toJSON agent serialization', () => {
-+    it('replaces agent instances with a label instead of walking the socket pool', () => {
-+      const httpAgent = new http.Agent({ keepAlive: true });
-+      const httpsAgent = new https.Agent({ keepAlive: true });
-+
-+      // a populated pool is the OOM trigger: every host key shares the same
-+      // request/response subgraphs, and the per-path walk re-serializes them
-+      // for each path (#11145)
-+      const shared = { remote: {}, queue: [] };
-+      for (let i = 0; i < 8; i++) {
-+        const socket = { req: { shared, socket: null }, res: { shared } };
-+        socket.req.socket = socket;
-+        httpAgent.sockets[`host${i}:80:`] = [socket];
-+        httpAgent.requests[`host${i}:80:`] = [{ shared }];
-+      }
-+      // a shared node reached through 2^14 paths, like the timer lists that
-+      // pooled sockets link together, serializes to hundreds of kilobytes
-+      // when the agent is walked
-+      let dag = { leaf: true };
-+      for (let i = 0; i < 14; i++) {
-+        dag = { a: dag, b: dag };
-+      }
-+      httpAgent.sockets['dag:80:'] = [{ dag }];
-+
-+      const config = { url: '/api', httpAgent, httpsAgent };
-+      const error = new AxiosError('Boom', 'ECODE', config);
-+      const json = error.toJSON();
-+
-+      expect(json.config).toEqual({ url: '/api', httpAgent: '[Agent]', httpsAgent: '[Agent]' });
-+      expect(JSON.stringify(json.config).length).toBeLessThan(2000);
-+
-+      // the live config is not mutated by serialization
-+      expect(config.httpAgent).toBe(httpAgent);
-+    });
-+
-+    it('labels third-party agent classes by their constructor name', () => {
-+      class AgentkeepAlive {}
-+      const config = { httpAgent: new AgentkeepAlive() };
-+      const error = new AxiosError('Boom', 'ECODE', config);
-+
-+      expect(error.toJSON().config.httpAgent).toBe('[AgentkeepAlive]');
-+    });
-+
-+    it('leaves non-instance values under agent keys untouched', () => {
-+      const config = {
-+        httpAgent: true,
-+        httpsAgent: { keepAlive: true },
-+        nested: { httpAgent: ['a'], httpsAgent: null },
-+      };
-+      const error = new AxiosError('Boom', 'ECODE', config);
-+      const json = error.toJSON();
-+
-+      expect(json.config.httpAgent).toBe(true);
-+      expect(json.config.httpsAgent).toEqual({ keepAlive: true });
-+      expect(json.config.nested.httpAgent).toEqual(['a']);
-+      expect(json.config.nested.httpsAgent).toBeNull();
-+    });
-+
-+    it('does not invoke inherited agent accessors', () => {
-+      const config = Object.create({
-+        get httpAgent() {
-+          throw new Error('inherited accessor invoked');
-+        },
-+      });
-+      config.url = '/api';
-+      const error = new AxiosError('Boom', 'ECODE', config);
-+
-+      expect(() => error.toJSON()).not.toThrow();
-+      expect(error.toJSON().config).not.toHaveProperty('httpAgent');
-+    });
-+
-+    it('labels agents reachable through a circular config reference', () => {
-+      const httpAgent = new http.Agent();
-+      const config = { url: '/api', httpAgent };
-+      config.self = config;
-+      const error = new AxiosError('Boom', 'ECODE', config);
-+      const json = error.toJSON();
-+
-+      // the circular key is dropped by the visited check, and every path into
-+      // the config sees the label rather than the live agent
-+      expect(json.config.httpAgent).toBe('[Agent]');
-+      expect(json.config).not.toHaveProperty('self');
-+      expect(JSON.stringify(json.config).length).toBeLessThan(2000);
-+      expect(config.httpAgent).toBe(httpAgent);
-+    });
-+
-+    it('labels agents inside a frozen config', () => {
-+      const httpAgent = new http.Agent();
-+      const config = Object.freeze({ url: '/api', httpAgent });
-+      const error = new AxiosError('Boom', 'ECODE', config);
-+      const json = error.toJSON();
-+
-+      // the label is substituted while building the snapshot, so a frozen
-+      // config is read but never written
-+      expect(json.config.httpAgent).toBe('[Agent]');
-+      expect(JSON.stringify(json.config).length).toBeLessThan(2000);
-+      expect(config.httpAgent).toBe(httpAgent);
-+      expect(Object.isFrozen(config)).toBe(true);
-+    });
-+
-+    it('labels agents exposed through an own accessor', () => {
-+      const httpAgent = new 
-```
-
----
-
-### Incident Patch 3: `26fd9fd4` (2026-12-08)
-**Commit Message**: fix(fetch): send native FormData as multipart/form-data in Node.js (#11351)
-
-Co-authored-by: Jason Saayman <[REDACTED_EMAIL]>
-
-**File**: `PRE_RELEASE_CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -6,6 +6,7 @@
- 
- ## Bug Fixes
- 
-+- **Fetch adapter - native FormData Content-Type outside browsers:** Native `FormData` bodies sent through the fetch adapter outside browsers (Node.js, Bun, Deno) are now sent with a generated `multipart/form-data; boundary=...` header that matches the body. Previously the request kept the `application/x-www-form-urlencoded` default, or any other non-multipart `Content-Type` such as `text/plain`, while fetch serialized a multipart body, so servers could not parse it. This matches the Node HTTP adapter and axios in browsers. An explicit `multipart/form-data` type with a `boundary` parameter is still preserved and used to serialize the body; a `boundary=` that only appears inside another parameter's quoted value no longer counts. For a native `FormData` body, an empty `boundary=` (or `boundary=""`) now counts as no boundary in every environment, including browsers, so the request is sent with a generated boundary instead of rejecting with `ERR_BAD_OPTION_VALUE`; a non-empty invalid boundary, such as one longer than 70 characters, still rejects. No public API or type changes. (**[#11351](https://github.com/axios/axios/pull/11351)**, related to **[#6993](https://github.com/axios/axios/issues/6993)**)
- - **Blob and File request bodies:** A POST, PUT or PATCH with a `Blob` or `File` body and no `Content-Type` is now sent with the Blob's own `type` as `Content-Type`, or `application/octet-stream` when the type is empty, instead of the default `application/x-www-form-urlencoded`. Previously the fetch and XHR adapters sent that default as an explicit header, which overrode the Blob's type; for example, an upload to a presigned URL got the wrong content type. The default is chosen in `dispatchRequest` after `transformRequest` runs, so it also applies when a custom `transformRequest` replaces the default and returns the Blob, and it never overwrites a `Content-Type` that the request sets. Other methods, such as a GET or DELETE with a Blob body, are unchanged. Behavior changes: in browsers, a cross-origin POST with a Blob or File body whose resulting type is not CORS-safelisted, such as `application/json` or the `application/octet-stream` fallback, now triggers a preflight `OPTIONS` request, as PUT and PATCH already did, so the server must answer the preflight and list `Content-Type` in `Access-Control-Allow-Headers`. A Blob whose type is still CORS-safelisted, such as `text/plain` or `text/plain;charset=utf-8`, does not add a preflight. On the Node HTTP adapter, a POST, PUT or PATCH with an empty Blob or File body now gets its type or `application/octet-stream` instead of `application/x-www-form-urlencoded`. With the fetch and XHR adapters, a `Content-Type` set on the request still wins, and `'Content-Type': false` leaves the header to the runtime; the Node HTTP adapter still replaces an explicit `Content-Type` string with the type of a non-empty Blob, as before, and keeps `'Content-Type': false`. No public API or type changes. ([#11532](https://github.com/axios/axios/pull/11532))
- - **Node HTTP adapter - timeout while the response body downloads:** With the built-in follow-redirects transport (the default when redirects are enabled), a `timeout` that fires after the response headers arrive but while the body is still downloading now reports the configured timeout. follow-redirects removes the request-level timeout callback once the response arrives but keeps a socket timeout that destroys the socket, so axios previously surfaced the stall as a generic stream failure: buffered responses rejected with `ERR_BAD_RESPONSE` "stream has been aborted" and the partial response attached, or, when the body was decompressed (gzip is requested by default) or passed through `onDownloadProgress` or `maxRate`, with `ECONNRESET` "aborted"; streamed responses emitted a plain `Error` with code `ECONNRESET`. The adapter now attaches a timeout listener to the response socket: buffered responses reject with `ECONNABORTED` (or `ETIMEDOUT` with `transitional.clarifyTimeoutError`) and `timeoutErrorMessage`, and streamed responses emit the same `AxiosError` on the response stream. A timeout that fires after the whole body has arrived is ignored, so a stream read later or a response throttled by `maxRate` is not cut short. The listener is removed once the response finishes, so a reused keep-alive socket does not collect stale listeners. Because the error is now a timeout error, it no longer carries `error.response`; code that checked `ERR_BAD_RESPONSE` or `ECONNRESET` for a stalled body should check the timeout codes instead. With `transitional.clarifyTimeoutError`, these errors are `ETIMEDOUT` with no response, which retry helpers such as axios-retry retry by default. The timeout is still the socket idle timeout that follow-redirects already applied, so streams that previously survived are not cut short. `maxRedirects: 0` and custom `transport` configurations are unchanged; with `maxRedirects: 0`, a streamed
-```
-
-**File**: `lib/adapters/fetch.js` (modified, +31/-19)
-```diff
-@@ -69,6 +69,30 @@ const test = (fn, ...args) => {
-   }
- };
- 
-+/**
-+ * Read the boundary parameter of a multipart/form-data Content-Type.
-+ *
-+ * @param {*} contentType The Content-Type header value
-+ *
-+ * @returns {string|undefined} The boundary, or undefined when the value is not
-+ * multipart/form-data or has no non-empty boundary parameter
-+ */
-+const getMultipartBoundary = (contentType) => {
-+  if (
-+    !utils.isString(contentType) ||
-+    !/^multipart\/form-data(?:\s*;|$)/i.test(contentType.trim())
-+  ) {
-+    return undefined;
-+  }
-+
-+  const parameters = AxiosHeaders.parseParameters(contentType);
-+
-+  // An empty boundary names no boundary, the same as leaving the parameter out.
-+  return utils.hasOwnProp(parameters, 'boundary') && parameters.boundary !== ''
-+    ? parameters.boundary
-+    : undefined;
-+};
-+
- // Marks a probe body's cancellation result as handled. Reads `then` once and
- // does not go through the global Promise or `Promise.prototype.catch`, so a
- // rejected cancellation from a custom body cannot surface as an unhandled
-@@ -375,14 +399,7 @@ const factory = (env) => {
- 
-       const formContentType =
-         utils.isSpecCompliantForm(data) && AxiosHeaders.from(own('headers')).getContentType();
--      let formBoundary;
--      if (
--        utils.isString(formContentType) &&
--        /^multipart\/form-data(?:\s*;|$)/i.test(formContentType.trim())
--      ) {
--        const parameters = AxiosHeaders.parseParameters(formContentType);
--        if (utils.hasOwnProp(parameters, 'boundary')) formBoundary = parameters.boundary;
--      }
-+      const formBoundary = getMultipartBoundary(formContentType);
- 
-       if (
-         utils.isSpecCompliantForm(data) &&
-@@ -510,17 +527,12 @@ const factory = (env) => {
-       // see https://github.com/cloudflare/workerd/issues/902
-       const isCredentialsSupported = isRequestSupported && 'credentials' in Request.prototype;
- 
--      // If data is FormData and Content-Type is multipart/form-data without boundary,
--      // delete it so fetch can set it correctly with the boundary
--      if (utils.isFormData(data)) {
--        const contentType = headers.getContentType();
--        if (
--          contentType &&
--          /^multipart\/form-data/i.test(contentType) &&
--          !/boundary=/i.test(contentType)
--        ) {
--          headers.delete('content-type');
--        }
-+      // fetch writes a FormData body with its own boundary, so drop a Content-Type that
-+      // does not name a non-empty multipart/form-data boundary (such as dispatchRequest's
-+      // urlencoded default) and let fetch set it. A spec-compliant FormData with an
-+      // explicit boundary was already serialized above.
-+      if (utils.isFormData(data) && getMultipartBoundary(headers.getContentType()) === undefined) {
-+        headers.delete('content-type');
-       }
- 
-       // Set User-Agent header if not already set (fetch defaults to 'node' in Node.js)
-```
-
-**File**: `tests/unit/adapters/fetch.test.js` (modified, +88/-3)
-```diff
-@@ -1513,6 +1513,93 @@ describe.runIf(typeof fetch === 'function')('supports fetch with nodejs', () =>
-       }
-     });
- 
-+    // Echoes the received Content-Type and the `foo` field parsed with that header,
-+    // so a header whose boundary does not match the body fails the assertion.
-+    const startFormDataEchoServer = () =>
-+      startHTTPServer(async (req, res) => {
-+        const chunks = [];
-+        for await (const chunk of req) chunks.push(chunk);
-+        const contentType = req.headers['content-type'] || '';
-+        const foo = await new Response(Buffer.concat(chunks), {
-+          headers: { 'Content-Type': contentType },
-+        })
-+          .formData()
-+          .then(
-+            (form) => form.get('foo'),
-+            (err) => err.message
-+          );
-+        res.end(JSON.stringify({ contentType, foo }));
-+      });
-+
-+    it('should send native FormData as multipart/form-data when no Content-Type is set', async () => {
-+      const server = await startFormDataEchoServer();
-+
-+      try {
-+        for (const method of ['post', 'put', 'patch']) {
-+          const form = new FormData();
-+          form.append('foo', 'bar');
-+
-+          const { data } = await fetchAxios[method](
-+            `http://localhost:${server.address().port}/form`,
-+            form
-+          );
-+
-+          assert.match(data.contentType, /^multipart\/form-data; boundary=/i, method);
-+          assert.strictEqual(data.foo, 'bar', method);
-+        }
-+      } finally {
-+        await stopHTTPServer(server);
-+      }
-+    });
-+
-+    it('should replace a Content-Type without a multipart boundary for native FormData', async () => {
-+      const server = await startFormDataEchoServer();
-+
-+      try {
-+        for (const contentType of [
-+          'application/x-www-form-urlencoded',
-+          'text/plain',
-+          'multipart/form-data; name="boundary=quoted"',
-+          'multipart/form-data; boundary=',
-+          'multipart/form-data; boundary=""',
-+          'text/plain; boundary=notmultipart',
-+          'multipart/form-data-x; boundary=notmultipart',
-+        ]) {
-+          const form = new FormData();
-+          form.append('foo', 'bar');
-+
-+          const { data } = await fetchAxios.post(
-+            `http://localhost:${server.address().port}/form`,
-+            form,
-+            { headers: { 'Content-Type': contentType } }
-+          );
-+
-+          assert.match(data.contentType, /^multipart\/form-data; boundary=/i, contentType);
-+          assert.strictEqual(data.foo, 'bar', contentType);
-+        }
-+      } finally {
-+        await stopHTTPServer(server);
-+      }
-+    });
-+
-+    it('should reject a non-empty invalid multipart boundary for native FormData', async () => {
-+      const server = await startFormDataEchoServer();
-+
-+      try {
-+        const form = new FormData();
-+        form.append('foo', 'bar');
-+
-+        await assert.rejects(
-+          fetchAxios.post(`http://localhost:${server.address().port}/form`, form, {
-+            headers: { 'Content-Type': `multipart/form-data; boundary=${'a'.repeat(71)}` },
-+          }),
-+          { code: 'ERR_BAD_OPTION_VALUE', message: 'Invalid multipart boundary' }
-+        );
-+      } finally {
-+        await stopHTTPServer(server);
-+      }
-+    });
-+
-     describe('Blob and File bodies', () => {
-       const sendBlob = async (blob, config, method = 'put') => {
-         const server = await startHTTPServer(async (req, res) => {
-@@ -2167,9 +2254,7 @@ describe.runIf(typeof fetch === 'function')('supports fetch with nodejs', () =>
-       });
- 
-       const results = await Promise.all(
--        ['/oversized', '/exact', '/empty'].map((path) =>
--          client.get(path).catch((error) => error)
--        )
-+        ['/oversized', '/exact', '/empty'].map((path) => client.get(path).catch((error) => error))
-       );
- 
-       assert.ok(results[0] instanceof AxiosError);
+-本指南并不详尽，可能未涵盖所有破坏性变更。如果你遇到任何问题，欢迎在 [docs GitHub 仓库](https://github.com/axios/docs)提交 issue，并添加 `breaking change` 标签。
++本指南并不详尽，可能未涵盖所有破坏性变更。如果你遇到任何问题，欢迎在 [axios GitHub 仓库](https://github.com/axios/axios/issues)提交 issue。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11563** (2026-12-15): chore(deps-dev): bump the development_dependencies group across 1 directory with 18 updates (@dependabot[bot])
-- **PR #11562** (2026-12-15): chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the github-actions group (@dependabot[bot])
-- **PR #11561** (2026-12-15): chore(deps): bump form-data from 4.0.6 to 4.0.7 in the production_dependencies group (@dependabot[bot])
-- **PR #11560** (2026-12-15): docs: demonstrate interceptor execution order and explain the FIFO option (@yagya23)
-- **PR #11556** (closed): docs: fix broken SvelteKit anchor in README table of contents (@PRIMITIFA)
-- **PR #11553** (2026-12-15): docs: remove broken README CI badge (@shashwatraajsingh)
+- **PR #11581** (closed): fix(headers): reset RegExp lastIndex per header in AxiosHeaders.delete() array mode (@Robotcell)
+- **PR #11580** (closed): fix(headers): reset RegExp lastIndex per header in AxiosHeaders.clear() (@Robotcell)
+- **PR #11578** (closed): fix(form): encode Buffer items in URL-encoded arrays as base64 (@StitchMonet)
+- **PR #11575** (closed): fix(headers): isolate RegExp lastIndex during bulk header removal (@codedbyroy)
+- **PR #11572** (closed): fix(http): send falsy primitive bodies (@anshdadhich)
+- **PR #11568** (2026-12-20): chore(deps-dev): bump vite from 8.3.5 to 8.4.4 in /tests/smoke/esm (@dependabot[bot])
 
 ---
 
@@ -2905,13 +2393,13 @@ Co-authored-by: Jason Saayman <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. http): report timeout while the response body is downloading
+## X. http): release pooled socket ownership when the agent frees the socket
 
 **RULE**:
 When implementing operations in `PRE_RELEASE_CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in axios/axios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61978855`: http): report timeout while the response body is downloading. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff6f6289`: http): release pooled socket ownership when the agent frees the socket. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `PRE_RELEASE_CHANGELOG.md`.
@@ -2919,7 +2407,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-- **Node HTTP adapter - timeout while the response body downloads:** With the built-in follow-redirects transport (the default when redirects are enabled), a `timeout` that fires after the response headers arrive but while the body is still downloading now reports the configured timeout. follow-redirects removes the request-level timeout callback once the response arrives but keeps a socket timeout that destroys the socket, so axios previously surfaced the stall as a generic stream failure: buffered responses rejected with `ERR_BAD_RESPONSE` "stream has been aborted" and the partial response attached, or, when the body was decompressed (gzip is requested by default) or passed through `onDownloadProgress` or `maxRate`, with `ECONNRESET` "aborted"; streamed responses emitted a plain `Error` with code `ECONNRESET`. The adapter now attaches a timeout listener to the response socket: buffered responses reject with `ECONNABORTED` (or `ETIMEDOUT` with `transitional.clarifyTimeoutError`) and `timeoutErrorMessage`, and streamed responses emit the same `AxiosError` on the response stream. A timeout that fires after the whole body has arrived is ignored, so a stream read later or a response t
+- **Node HTTP adapter pooled socket retention:** A keep-alive socket returned to the agent pool no longer keeps the finished request reachable when the request went through follow-redirects (the default `maxRedirects`). The adapter records whi
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2929,7 +2417,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61978855` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff6f6289` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
