@@ -20816,3 +20816,7 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `6333e041` | Multi-dimensional audit evidence | 2026-12-21T16:11:49.168Z |
 | `learn-github-apache-zookeeper` | `https://github.com/apache/zookeeper` | `2af57286` | Multi-dimensional audit evidence | 2026-12-21T16:11:52.937Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `72763abc` | Multi-dimensional audit evidence | 2026-12-21T16:11:56.055Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `14db97e2` | Multi-dimensional audit evidence | 2026-12-21T16:24:42.159Z |
+| `learn-github-sveltejs-svelte` | `https://github.com/sveltejs/svelte` | `25b9f812` | Multi-dimensional audit evidence | 2026-12-21T16:24:45.053Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `2be1c04c` | Multi-dimensional audit evidence | 2026-12-21T16:24:49.045Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `89230d27` | Multi-dimensional audit evidence | 2026-12-21T16:24:56.112Z |

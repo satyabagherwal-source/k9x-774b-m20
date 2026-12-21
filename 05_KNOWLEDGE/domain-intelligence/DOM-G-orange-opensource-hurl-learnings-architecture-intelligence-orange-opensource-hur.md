@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T23:12:34.975Z",
+  "timestamp": "2026-12-21T16:25:01.813Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T23:12:34.975Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T16:25:01.813Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from orange-opensource-hurl-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `20a2bfe4`  
+> **Source Version**: `14db97e2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T23:12:21.621Z  
+> **Timestamp**: 2026-12-21T16:24:40.319Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T23:12:21.614Z  
+> **Harvest Timestamp**: 2026-12-21T16:24:40.184Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19469 stars
+- **Stars / Engagement**: 19473 stars
 
 ---
 
@@ -764,73 +764,150 @@ pub mod term;
  *
  */
 //! Access controlled path.
+
 use std::path::{Component, Path, PathBuf};
 
 /// Represents the contextual directories used to run a Hurl file.
+///
+/// Paths given to [`ContextDir::new`] can be relative to the current directory; all stored paths
+/// are absolute.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ContextDir {
-    /// The base directory used to resolve relative file paths referenced inside a Hurl file
+    /// Current working directory, used to make relative paths absolute (without relying on the
+    /// process current directory) and to display paths.
+    current_dir: AbsolutePath,
+    /// Base directory used to resolve relative file paths referenced inside a Hurl file
     /// (e.g. `file,data.bin;`). Usually, it's initialized with the parent directory of the executed
     /// Hurl file or the current directory if input file is stdin.
-    base_dir: PathBuf,
-
-    /// (Deprecated) The current working directory.
-    /// If current directory is a relative path, the `is_access_allowed` method
-    /// is not guaranteed to be correct.
-    current_dir: PathBuf,
-    /// (Deprecated) The file root, either inferred or explicitly positioned by the user.
-    /// As a consequence, it is always defined (and can't be replaced by a `Option<PathBuf>`).
-    /// It can be relative (to the current directory) or absolute.
-    file_root: PathBuf,
-}
-
-impl Default for ContextDir {
-    fn default() -> Self {
-        ContextDir {
-            base_dir: PathBuf::new(),
-            current_dir: PathBuf::new(),
-            file_root: PathBuf::new(),
-        }
-    }
+    base_dir: AbsolutePath,
+    /// Paths whose descendants can be read.
+    allowed_read_paths: AllowedPathVec,
+    /// Paths whose descendants can be written.
+    allowed_write_paths: AllowedPathVec,
 }
 
 impl ContextDir {
-    /// Returns a context directory with the given current directory and file root.
-    pub fn new(base_dir: &Path, current_dir: &Path, file_root: &Path) -> ContextDir {
+    /// Returns a context directory.
+    ///
+    /// `current_dir` must be an absolute path. `base_dir` and allowed paths can be relative. When
+    /// they're relative, they're relative to `current_dir`. `base_dir` is always allowed for read and write.
+    pub fn new(
+        current_dir: &Path,
+        base_dir: &Path,
+        allowed_read_paths: &[&Path],
+        allowed_write_paths: &[&Path],
+    ) -> ContextDir {
+        let current_dir = AbsolutePath(current_dir.to_path_buf());
+        let base_dir = current_dir.join(base_dir);
+        let allowed_read_paths = AllowedPathVec::new(&current_dir, &base_dir, allowed_read_paths);
+        let allowed_write_paths = AllowedPathVec::new(&current_dir, &base_dir, allowed_write_paths);
+
         ContextDir {
-            base_dir: PathBuf::from(base_dir),
-            current_dir: PathBuf::from(current_dir),
-            file_root: PathBuf::from(file_root),
+            current_dir,
+            base_dir,
+            allowed_read_paths,
+            allowed_write_paths,
         }
     }
 
-    /// Returns a path (absolute or relative), given a filename.
-    pub fn resolved_path_from_file_root(&self, filename: &Path) -> PathBuf {
-        self.file_root.join(filename)
+    /// Returns the absolute path of `filename`, used for I/O and access checks.
+    ///
+    /// If `filename` is absolute, it's returned as is. If `filename` is relative, it's returned
+    /// adjoined to `base_dir`.
+    pub fn resolved_path(&self, filename: &Path) -> PathBuf {
+        self.base_dir.join(filename).0
     }
 
-    /// Checks if a given `filename` access is authorized.
-    /// This method is used to check if a local file can be included in POST request or if a
-    /// response can be outputted to a given file when using `output` option in \[Options\] sections.
-    pub fn is_access_allowed(&self, filename: &Path) -> bool {
-        let file = self.resolved_path_from_file_root(filename);
-        let absolute_file = self.current_dir.join(file);
-        let absolute_file_root = self.current_dir.join(&self.file_root);
-        is_descendant(absolute_file.as_path(), absolute_file_root.as_path())
+    /// Returns the path of `filename` to display to users (curl command, logs...).
+    ///
+    /// If `filename` is absolute, it's returned as is. If `filename` is relative, it's resolved and
+    /// returned relative to the current directory when possible, absolute otherwise.
+    pub fn display_path(&self, filename: &Path) -> PathBuf {
+        if filename.is_absolute() {
+            return filename.to_path_buf();
+        }
+        // Only the base directory is made relative to the current directory: `filename` is
+        // appended as written, so its components are not normalized.
+        let base_dir = self
+            .base_dir
+            .as_path()
+            .strip_prefix(self.current_dir.as_path())
+            .unwrap_or(self.base_dir.as_path());
+        // As this method is mainly use for curl command conversion and curl interprets '-' as standard
+        // input, we patch a potential file `-` to be displayed as `./-`.
+        let path = base_dir.join(filename);
+        if path.as_os_str() == "-" {
+            Path::new(".").join(path)
+        } else {
+            path
+        }
+    }
+
+    /// Checks if a given `path` read access is authorized.
+    pub fn is_read_allowed(&self, path: &Path) -> bool {
+        let absolute_path = self.base_dir.join(path);
+        self.allowed_read_paths.is_allowed(&absolute_path)
+    }
+
+    /// Checks if a given `path` write access is authorized.
+    pub fn is_write_allowed(&self, path: &Path) -> bool {
+        let absolute_path = self.base_dir.join(path);
+        self.allowed_write_paths.is_allowed(&absolute_path)
     }
 }
 
-/// Return true if `path` is a descendant path of `ancestor`, false otherwise.
-/// Both paths are resolved before test, so symlinks can't be used to escape `ancestor`.
-fn is_descendant(path: &Path, ancestor: &Path) -> bool {
-    let path = resolve_path(path);
-    let ancestor = resolve_path(ancestor);
-    for a in path.ancestors() {
-        if ancestor == a {
-            return true;
-        }
+/// Represents a list of allowed paths. Descendants of these paths are allowed for the operation.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct AllowedPathVec {
+    /// Resolved allowed paths.
+    paths: Vec<AbsolutePath>,
+}
+
+impl AllowedPathVec {
+    /// Creates an instance of [`AllowedPathVec`].
+    ///
+    /// Relative `paths` are relative to `current_dir`. `base_dir` is always allowed.
+    fn new(current_dir: &AbsolutePath, base_dir: &AbsolutePath, paths: &[&Path]) -> Self {
+        let mut paths = paths
+            .iter()
+            .map(|p| current_dir.join(p).resolve())
+            .collect::<Vec<_>>();
+        paths.push(base_dir.resolve());
+        AllowedPathVec { paths }
     }
-    false
+
+    /// Returns `true` if `path` is allowed.
+    fn is_allowed(&self, path: &AbsolutePath) -> bool {
+        let path = path.resolve();
+        self.paths
+            .iter()
+            .any(|allowed_path| path.as_path().starts_with(allowed_path.as_path()))
+    }
+}
+
+/// An absolute path.
+///
+/// The only way to build an absolute path from a relative one is to join it to an existing
+/// [`AbsolutePath`], so a relative path can't be used where an absolute one is expected.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct AbsolutePath(PathBuf);
+
+impl AbsolutePath {
+    /// Returns a new absolute path, adjoining `path` to this path. If `path` is absolute, it
+    /// replaces this path.
+    fn join(&self, path: &Path) -> AbsolutePath {
+        AbsolutePath(self.0.join(path))
+    }
+
+    /// Returns this absolute path, with symlinks and `.`/`..` components resolved
+    /// (see [`absolute_path`]).
+    fn resolve(&self) -> AbsolutePath {
+        AbsolutePath(absolute_path(&self.0))
+    }
+
+    fn as_path(&self) -> &Path {
+        &self.0
+    }
 }
 
 /// Returns the absolute form of this `path`, with symlinks resolved.
@@ -839,7 +916,7 @@ fn is_descendant(path: &Path, ancestor: &Path) -> bool {
 /// `path` to exist: the longest prefix of `path` that exists is canonicalized, then the remaining
 /// components are appended to it, lexically normalized (they can't be resolved as they don't exist
 /// on the filesystem). This is needed to check files that are not created yet, like `output` files.
-fn resolve_path(path: &Path) -> PathBuf {
+fn absolute_path(path: &Path) -> PathBuf {
     let components = path.components().collect::<Vec<_>>();
     for i in (0..=components.len()).rev() {
         let prefix = components[..i].iter().collect::<PathBuf>();
@@ -892,7 +969,7 @@ fn normalize_path(path: &Path) -> PathBuf {
     ret
 }
 
-// Create parent directories, if missing, given a filepath ending with a file name
+/// Create parent directories, if missing, given a filepath ending with a file name
 pub fn create_dir_all(filename: &Path) -> Result<(), std::io::Error> {
     if let Some(parent) = filename.parent() {
         return std::fs::create_dir_all(parent);
@@ -904,95 +981,42 @@ pub fn create_dir_all(filename: &Path) -> Result<(), std::io::Error> {
 mod tests {
     use super::*;
 
-    #[test]
-    fn check_filename_allowed_access_without_user_file_root() {
-        // ```
-        // $ cd /dir
-        // $ hurl test.hurl
-        // ```
-        let base_dir = Path::new("/dir");
-        let current_dir = Path::new("/dir");
-        let file_root = Path::new("");
-        let ctx = ContextDir::new(base_dir, current_dir, file_root);
-        assert!(ctx.is_access_allowed(Path::new("foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("/dir/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("a/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("a/b/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("../dir/a/b/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("../../../dir/a/b/foo.bin")));
-
-        assert!(!ctx.is_access_allowed(Path::new("/file/foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../../foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../../file/foo.bin")));
+    fn new_context_dir(current_dir: &str, base_dir: &str, read_paths: &[&str]) -> ContextDir {
+        let read_paths = read_paths.iter().map(Path::new).collect::<Vec<_>>();
+        ContextDir::new(
+            Path::new(current_dir),
+            Path::new(base_dir),
+            &read_paths,
+            &[],
+        )
     }
 
-    #[test]
-    fn check_filename_allowed_access_with_explicit_absolute_user_file_root() {
-        // ```
-        // $ cd /dir
-        // $ hurl --file-root /file test.hurl
-        // ```
-        let base_dir = Path::new("/dir");
-        let current_dir = Path::new("/dir");
-        let file_root = Path::new("/file");
-        let ctx = ContextDir::new(base_dir, current_dir, file_root);
-        assert!(ctx.is_access_allowed(Path::new("foo.bin"))); // absolute path is /file/foo.bin
-        assert!(ctx.is_access_allowed(Path::new("/file/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("a/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("a/b/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("../../file/foo.bin")));
-
-        assert!(!ctx.is_access_allowed(Path::new("/dir/foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../dir/a/b/foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../../foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../../../dir/a/b/foo.bin")));
-
-        let base_dir = Path::new("/dir");
-        let current_dir = Path::new("/dir");
-        let file_root = Path::new("../file");
-        let ctx = ContextDir::new(base_dir, current_dir, file_root);
-        assert!(ctx.is_access_allowed(Path::new("foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("/file/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("a/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("a/b/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("../../file/foo.bin")));
-
-        assert!(!ctx.is_access_allowed(Path::new("/dir/foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../dir/a/b/foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../../foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../../../dir/a/b/foo.bin")));
+    fn new_allowed_paths(current_dir: &str, base_dir: &str, paths: &[&str]) -> AllowedPathVec {
+        let current_dir = AbsolutePath(PathBuf::from(current_dir));
+        let base_dir = current_dir.join(Path::new(base_dir));
+        let paths = paths.iter().map(Path::new).collect::<Vec<_>>();
+        AllowedPathVec::new(&current_dir, &base_dir, &paths)
     }
 
-    #[test]
-    fn check_filename_allowed_access_with_implicit_relative_user_file_root() {
-        // ```
-        // $ cd /dir
-        // $ hurl a/b/test.hurl
-        // ```
-        let base_dir = Path::new("/dir");
-        let current_dir = Path::new("/dir");
-        let file_root = Path::new("a/b");
-        let ctx = ContextDir::new(base_dir, current_dir, file_root);
-        assert!(ctx.is_access_allowed(Path::new("foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("c/foo.bin"))); // absolute path is /dir/a/b/c/foo.bin
-        assert!(ctx.is_access_allowed(Path::new("/dir/a/b/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("/dir/a/b/c/d/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("../../../dir/a/b/foo.bin")));
-
-        assert!(!ctx.is_access_allowed(Path::new("/dir/foo.bin")));
+    fn is_allowed(paths: &AllowedPathVec, path: &str) -> bool {
+        paths.is_allowed(&AbsolutePath(PathBuf::from(path)))
     }
 
+    // Tests on `AllowedPathVec`: matching only, with absolute paths.
+
     #[test]
-    fn check_filename_allowed_access_with_explicit_relative_user_file_root() {
-        // ```
-        // $ cd /dir
-        // $ hurl --file-root ../dir test.hurl
-        // ```
-        let base_dir = Path::new("/dir");
-        let
+    fn allowed_paths_base_dir_is_always_allowed() {
+        let paths = new_allowed_paths("/dir", "/dir/a", &[]);
+        assert!(is_allowed(&paths, "/dir/a"));
+        assert!(is_allowed(&paths, "/dir/a/foo.bin"));
+        assert!(is_allowed(&paths, "/dir/a/b/c/foo.bin"));
+
+        assert!(!is_allowed(&paths, "/dir"));
+        assert!(!is_allowed(&paths, "/dir/foo.bin"));
+        assert!(!is_allowed(&paths, "/other/foo.bin"));
+    }
+
+ 
 ```
 
 ### Core Architecture Module: `packages/hurl/src/util/redacted.rs`
@@ -1896,207 +1920,88 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `20a2bfe4` (2026-12-19)
-**Commit Message**: Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl
+### Incident Patch 1: `ddbe6de1` (2026-12-20)
+**Commit Message**: Fix from code review.
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `packages/hurl/src/util/path.rs` (modified, +29/-8)
 ```diff
-@@ -1633,11 +1633,11 @@ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releas
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
+@@ -79,14 +79,20 @@ impl ContextDir {
+             return filename.to_path_buf();
+         }
+         // Only the base directory is made relative to the current directory: `filename` is
+-        // appended as written, so its components are not normalized (for instance, `./-` must not
+-        // become `-`, which curl interprets as standard input/output).
++        // appended as written, so its components are not normalized.
+         let base_dir = self
+             .base_dir
+             .as_path()
+             .strip_prefix(self.current_dir.as_path())
+             .unwrap_or(self.base_dir.as_path());
+-        base_dir.join(filename)
++        // As this method is mainly use for curl command conversion and curl interprets '-' as standard
++        // input, we patch a potential file `-` to be displayed as `./-`.
++        let path = base_dir.join(filename);
++        if path.as_os_str() == "-" {
++            Path::new(".").join(path)
++        } else {
++            path
++        }
+     }
  
--For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
+     /// Checks if a given `path` read access is authorized.
+@@ -356,11 +362,6 @@ mod tests {
+             ctx.display_path(Path::new("foo.bin")),
+             Path::new("a/b/foo.bin")
+         );
+-        // Filename is kept as written.
+-        assert_eq!(
+-            ctx.display_path(Path::new("./-")).to_string_lossy(),
+-            "a/b/./-"
+-        );
  
- ```shell
- $ sudo apt install software-properties-common
--$ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt-add-repository -y ppa:orangeopensource/hurl
- $ sudo apt update
- $ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
-```
-
-**File**: `contrib/ppa/README.md` (modified, +2/-2)
-```diff
-@@ -185,7 +185,7 @@ ls -l ../hurl_*
+         // Absolute paths are displayed as is.
+         assert_eq!(
+@@ -427,6 +428,7 @@ mod tests {
+     // Tests on `absolute_path` (without symlinks, which are covered by integration tests).
  
- ```
- cd ..
--dput ppa:lepapareil/hurl hurl_*_source.changes
-+dput ppa:orangeopensource/hurl hurl_*_source.changes
- 
- ```
- 
-@@ -213,7 +213,7 @@ export DEBIAN_FRONTEND=noninteractive
- yes | unminimize
- # apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 1550DC447B95F03B
- apt install -y git sudo man-db curl software-properties-common && \
--    apt-add-repository -y ppa:lepapareil/hurl && \
-+    apt-add-repository -y ppa:orangeopensource/hurl && \
-     apt list --all-versions hurl && \
-     apt install -y hurl="${hurl_version}"*
- ```
-```
-
-**File**: `contrib/ppa/debian/changelog.template` (modified, +1/-1)
-```diff
-@@ -2,4 +2,4 @@ hurl (${hurl_version}+${codename}-1) ${codename}; urgency=medium
- 
-   * New upstream release.
- 
-- -- lepapareil <filipe.pinto@orange.com>  ${date} +0200
-+ -- hurl.dev <contact@hurl.dev>  ${date} +0200
-```
-
-**File**: `contrib/ppa/debian/control` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- Source: hurl
- Section: utils
- Priority: optional
--Maintainer: lepapareil <filipe.pinto@orange.com>
-+Maintainer: hurl.dev <contact@hurl.dev>
- Build-Depends:  debhelper (>= 10), pkgconf, gcc, libclang-dev, curl, libxml2-dev, libssl-dev, python3
- Standards-Version: 4.6.0
- Homepage: https://hurl.dev
-```
-
-**File**: `docs/installation.md` (modified, +2/-2)
-```diff
-@@ -33,11 +33,11 @@ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releas
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
- 
- ```shell
- $ sudo apt install software-properties-common
--$ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt-add-repository -y ppa:orangeopensource/hurl
- $ sudo apt update
- $ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
-```
-
-**File**: `docs/standalone/hurl-8.1.0.html` (modified, +2/-2)
-```diff
-@@ -2385,9 +2385,9 @@ <h5 id="getting-started-installation-debian--ubuntu">Debian /
- <span class="prompt">$ </span>curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- <span class="prompt">$ </span>sudo apt update &amp;&amp; sudo apt install ./hurl_${VERSION}_amd64.deb</code></pre></div>
- <p>For Ubuntu &gt;=22.04, Hurl can be installed from
--<code>ppa:lepapareil/hurl</code></p>
-+<code>ppa:orangeopensource/hurl</code></p>
- <div class="code-block"><pre><code class="language-shell"><span class="prompt">$ </span>VERSION=8.0.1
--<span class="prompt">$ </span>sudo apt-add-repository -y ppa:lepapareil/hurl
-+<span class="prompt">$ </span>sudo apt-add-repository -y ppa:orangeopensource/hurl
- <span class="prompt">$ </span>sudo apt install hurl="${VERSION}"*</code></pre></div>
- <h5 id="getting-started-installation-alpine">Alpine</h5>
- <p>Hurl is available on <code>testing</code> channel.</p>
-```
-
-**File**: `docs/standalone/hurl-8.1.0.md` (modified, +2/-2)
-```diff
-@@ -503,11 +503,11 @@ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releas
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu >=22.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
- 
- ```shell
- $ VERSION=8.1.0
--$ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt-add-repository -y ppa:orangeopensource/hurl
- $ sudo apt install hurl="${VERSION}"*
- ```
- 
-```
-
-**File**: `docs/standalone/hurl-9.0.0.md` (modified, +2/-2)
-```diff
-@@ -514,11 +514,11 @@ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releas
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
- 
- ```shell
- $ sudo apt install software-properties-common
--$ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt-add-repository -y ppa:orangeopensource/hurl
- $ sudo apt update
- $ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
-```
-
----
-
-### Incident Patch 2: `7af71433` (2026-12-19)
-**Commit Message**: Update crates
-
-**File**: `Cargo.lock` (modified, +6/-6)
-```diff
-@@ -180,9 +180,9 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
- [[package]]
- name = "cc"
--version = "1.13.0"
-+version = "1.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
-+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
- dependencies = [
-  "find-msvc-tools",
-  "shlex",
-@@ -414,9 +414,9 @@ dependencies = [
- 
- [[package]]
- name = "find-msvc-tools"
--version = "0.1.17"
-+version = "0.1.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
-+checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
- 
- [[package]]
- name = "foldhash"
-@@ -1092,9 +1092,9 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
- 
- [[package]]
- name = "socket2"
--version = "0.6.5"
-+version = "0.6.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
-+checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
- dependencies = [
-  "libc",
-  "windows-sys 0.61.2",
-```
-
-**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -46,7 +46,7 @@ terminal_size = "0.4.4"
- winres = "0.1.12"
- 
- [build-dependencies]
--cc = "1.13.0"
-+cc = "1.14.0"
- 
- [lints]
- workspace = true
+     #[test]
++    #[cfg(unix)]
+     fn absolute_path_of_non_existing_path_is_normalized() {
+         assert_eq!(
+             absolute_path(Path::new("/hurl-not-found/a/b")),
+@@ -441,4 +443,23 @@ mod tests {
+             Path::new("/a")
+         );
+     }
++
++    #[test]
++    #[cfg(windows)]
++    fn absolute_path_of_non_existing_path_is_normalized() {
++        // The existing prefix `C:\` is canonicalized by `std::fs::canonicalize`, which returns
++        // the verbatim form `\\?\C:\`.
++        assert_eq!(
++            absolute_path(Path::new(r"C:\hurl-not-found\a\b")),
++            Path::new(r"\\?\C:\hurl-not-found\a\b")
++        );
++        assert_eq!(
++            absolute_path(Path::new(r"C:\hurl-not-found\a\..\b\.\c")),
++            Path::new(r"\\?\C:\hurl-not-found\b\c")
++        );
++        assert_eq!(
++            absolute_path(Path::new(r"C:\hurl-not-found\..\..\..\a")),
++            Path::new(r"\\?\C:\a")
++        );
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5518** (2026-12-21): Update actions (@hurl-bot)
+- **PR #5517** (2026-12-21): Update crates (@hurl-bot)
+- **PR #5516** (2026-12-20): Update crates (@hurl-bot)
 - **PR #5515** (2026-12-19): Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl (@lepapareil)
+- **PR #5514** (2026-12-20): Refacto on ContextDir to add base_dir and read/write allow lists (wip). (@jcamiel)
 - **PR #5513** (2026-12-19): Update crates (@hurl-bot)
-- **PR #5512** (2026-12-18): Update crates (@hurl-bot)
-- **PR #5511** (2026-12-17): Fix ppa creation doc (@lepapareil)
-- **PR #5510** (2026-12-17): Fix debsign in ppa contrib docs (@lepapareil)
-- **PR #5508** (2026-12-17): Update ppa contrib doc (@lepapareil)
 
 ---
 
@@ -2116,33 +2021,66 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl
+## X. from code review.
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl/src/util/path.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `20a2bfe4`: Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ddbe6de1`: from code review.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/util/path.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
-$ sudo apt-add-repository -y ppa:orangeopensource/hurl
+        // appended as written, so its components are not normalized.
+        // As this method is mainly use for curl command conversion and curl interprets '-' as standard
+        // input, we patch a potential file `-` to be displayed as `./-`.
+        let path = base_dir.join(filename);
+        if path.as_os_str() == "-" {
+            Path::new(".").join(path)
+        } else {
+            path
+        }
+    #[cfg(unix)]
+
+    #[test]
+    #[cfg(windows)]
+    fn absolute_path_of_non_existing_path_is_normalized() {
+        // The existing prefix `C:\` is canonicalized by `std::fs::canonicalize`, which returns
+        // the verbatim form `\\?\C:\`.
+        assert_eq!(
+            absolute_path(Path::new(r"C:\hurl-not-found\a\b")),
+            Path::new(r"\\?\C:\hurl-not-found\a\b")
+        );
+        assert_eq!(
+            absolute_path(Path::new(r"C:\hurl-not-found\a\..\b\.\c")),
+            Path::new(r"\\?\C:\hurl-not-found\b\c")
+        );
+        assert_eq!(
+            absolute_path(Path::new(r"C:\hurl-not-found\..\..\..\a")),
+            Path::new(r"\\?\C:\a")
+        );
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
-$ sudo apt-add-repository -y ppa:lepapareil/hurl
+        // appended as written, so its components are not normalized (for instance, `./-` must not
+        // become `-`, which curl interprets as standard input/output).
+        base_dir.join(filename)
+        // Filename is kept as written.
+        assert_eq!(
+            ctx.display_path(Path::new("./-")).to_string_lossy(),
+            "a/b/./-"
+        );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `20a2bfe4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ddbe6de1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

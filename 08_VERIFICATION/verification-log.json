@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-5N1V",
-    "timestamp": "2026-12-19T04:02:37.171Z",
-    "repository": "MariaDB/server",
-    "learningId": "learn-github-mariadb-server",
-    "contentHash": "57dc007b4f0f48a631348c42ab842d9fab523f7bc77258bfc4d5da068fbed7ae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-NRAZ",
-    "timestamp": "2026-12-19T04:16:42.491Z",
-    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-    "contentHash": "6812b7f7637b7ee0b70cc5cb96a7805b21f45a0e0371537be5aef4d4e59351d7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-NTF9",
-    "timestamp": "2026-12-19T04:16:45.237Z",
-    "repository": "pamburus/hl",
-    "learningId": "learn-github-pamburus-hl",
-    "contentHash": "5bb0e216bd9c0f2f9d1034cbf3413dd202a76c71dcfe7a904d39e9e717a3d3d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-NZT4",
-    "timestamp": "2026-12-19T04:16:53.512Z",
-    "repository": "kgateway-dev/kgateway",
-    "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "07c565fb643e45c422fb207790563d52ed64bf7f8c4a54df72f7a27ad74aa740",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-O46R",
     "timestamp": "2026-12-19T04:16:59.187Z",
     "repository": "vespa-engine/vespa",
@@ -7492,6 +7432,66 @@
     "contentHash": "6f44a72e4f6b5d5ca37f474fd534cfa8b4fa77554154b70f583ee80b19b2c68a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-JO2X",
+    "timestamp": "2026-12-21T16:24:42.153Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "2eec1f78e4b074f86a12c3db4ce3871656398ef549bd6cc6e00565d918c2791d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-JQBB",
+    "timestamp": "2026-12-21T16:24:45.047Z",
+    "repository": "sveltejs/svelte",
+    "learningId": "learn-github-sveltejs-svelte",
+    "contentHash": "0329860d067f53f9ddf755391838e5566acad14e94fa8ec97616941c578902ef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-JTE7",
+    "timestamp": "2026-12-21T16:24:49.039Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "f34cef19798f8b73ede6dac7406a5058739e4be4a345f626a9d8bcc2196fb1e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-JYUH",
+    "timestamp": "2026-12-21T16:24:56.105Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "945504e1c4c7b21c523e28db0869885f2899a135f80d43aa4e81bdae38393568",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

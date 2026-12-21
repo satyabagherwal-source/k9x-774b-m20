@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T16:11:56.064Z",
+  "last_updated": "2026-12-21T16:24:56.222Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "7f74c71e53ebfabc742ee5096c70f8e60dfcedb1836809945867901eedf94a2c",
-      "verified_at": "2026-12-21T02:38:00.033Z",
+      "content_hash": "945504e1c4c7b21c523e28db0869885f2899a135f80d43aa4e81bdae38393568",
+      "verified_at": "2026-12-21T16:24:56.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T02:38:00.033Z"
+      "last_updated": "2026-12-21T16:24:56.221Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "5e855bc5aa44ad969516935c436c4c808d28f449ef7d2e1ad5723632fdc99424",
-      "verified_at": "2026-12-20T10:55:14.107Z",
+      "content_hash": "f34cef19798f8b73ede6dac7406a5058739e4be4a345f626a9d8bcc2196fb1e5",
+      "verified_at": "2026-12-21T16:24:49.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T10:55:14.107Z"
+      "last_updated": "2026-12-21T16:24:49.054Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "72f233da8f5ba726f1e31409ed1f9f0e5a384d3750e5e8536266d9059df46430",
-      "verified_at": "2026-12-19T23:12:23.801Z",
+      "content_hash": "2eec1f78e4b074f86a12c3db4ce3871656398ef549bd6cc6e00565d918c2791d",
+      "verified_at": "2026-12-21T16:24:42.168Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T23:12:23.801Z"
+      "last_updated": "2026-12-21T16:24:42.168Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",
@@ -14991,14 +14991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sveltejs-svelte",
-      "content_hash": "b2811d155ceb0f81c72fc9b47b7cab0318720509f07fbe88933566ce8b3f6a65",
-      "verified_at": "2026-12-15T20:51:42.215Z",
+      "content_hash": "0329860d067f53f9ddf755391838e5566acad14e94fa8ec97616941c578902ef",
+      "verified_at": "2026-12-21T16:24:45.064Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:51:42.215Z"
+      "last_updated": "2026-12-21T16:24:45.064Z"
     },
     "solidjs/solid": {
       "repository": "solidjs/solid",

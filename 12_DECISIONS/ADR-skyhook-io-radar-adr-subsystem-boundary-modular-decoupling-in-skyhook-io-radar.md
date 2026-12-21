@@ -4,17 +4,17 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "c16220c5",
+  "source_version": "2be1c04c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T13:01:24.342Z",
+  "timestamp": "2026-12-21T16:24:49.420Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `c16220c5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T13:01:24.342Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `2be1c04c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T16:24:49.420Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
@@ -30,7 +30,7 @@ During deep inspection of skyhook-io/radar, modular boundaries, performance char
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:01:22.633Z  
+> **Harvest Timestamp**: 2026-12-21T16:24:47.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of skyhook-io/radar, modular boundaries, performance char
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4324 stars
+- **Stars / Engagement**: 4506 stars
 
 ---
 
@@ -489,6 +489,7 @@ var (
 package helm
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"io"
@@ -813,7 +814,7 @@ func hookEventTime(event corev1.Event) time.Time {
 	if !event.EventTime.Time.IsZero() {
 		return event.EventTime.Time
 	}
-	if !event.LastTimestamp.Time.IsZero()
+	if !event.LastTimestamp.Time
 ```
 
 ### Core Architecture Module: `internal/imageutil/image.go`
@@ -1198,6 +1199,10 @@ type ConnectionStatus struct {
 	// answers again. Absent means no signal: reachable, or an older Radar.
 	// Set by the publisher; callers leave it empty.
 	APIUnreachableSince string `json:"apiUnreachableSince,omitempty"`
+	// AutoRetryStopped: Radar has stopped reconnecting on its own (desktop
+	// app, after repeated failures) and waits for the user to retry. Set by
+	// the publisher; callers leave it false.
+	AutoRetryStopped bool `json:"autoRetryStopped,omitempty"`
 }
 
 var (
@@ -1439,17 +1444,11 @@ func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bo
 	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
 	status.ConnectionID = servingIDLocked()
 	status.APIUnreachableSince = apiUnreachableSinceLocked(status)
+	status.AutoRetryStopped = status.State == StateDisconnected && automaticRetriesStopped()
 	if connectionStatus == status {
 		return status, false
 	}
-	connectionStatus = status
-
-	// Owed survives a failed recovery probe with a different classification.
-	switch {
-	case status.State == StateConnected || status.ErrorType == switchStoppedErrorType:
-		runtimeAuthRecoveryOwed.Store(false)
-	case status.State == StateDisconnected && isAuthClassification(status.ErrorType):
-		runtimeAuthRecoveryOwed.Stor
+	connectio
 ```
 
 ### Core Architecture Module: `internal/k8s/coredns_rules.go`
@@ -1462,6 +1461,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	aicontext "github.com/skyhook-io/radar/pkg/ai/context"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/labels"
 )
@@ -1550,7 +1550,7 @@ func corefileRules(corefile string) []corefileRule {
 		for _, l := range rawLines[first-1 : last] {
 			lines = append(lines, strings.TrimSpace(l))
 		}
-		text := strings.Join(lines, "\n")
+		text := aicontext.BeforeCut(strings.Join(lines, "\n"), maxCoreDNSRuleChars)
 		if len(text) <= maxCoreDNSRuleChars {
 			return text, false
 		}
@@ -2217,292 +2217,108 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ```
 
-### Core Architecture Module: `internal/resourceactions/engine.go`
+### Core Architecture Module: `internal/poll/state.go`
 ```
-package resourceactions
+package poll
 
 import (
-	"bytes"
-	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
-	"net/http"
-	"slices"
-	"strings"
+	"os"
+	"path/filepath"
 	"sync"
 	"time"
-
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-	"k8s.io/apimachinery/pkg/runtime/schema"
-	"k8s.io/client-go/dynamic"
-	"k8s.io/client-go/kubernetes"
-
-	"github.com/skyhook-io/radar/pkg/k8score"
-	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
-	"github.com/skyhook-io/radar/pkg/resourceid"
 )
 
-// GVRResolver resolves a Kubernetes GroupVersionResource from discovery.
-type GVRResolver func(group, kind, resource string) (schema.GroupVersionResource, bool)
-
-// Permission describes one Kubernetes RBAC requirement evaluated by /access.
-type Permission struct {
-	Group       string
-	Resource    string
-	Subresource string
-	Verb        string
+// State is what a local Radar remembers about the poll, in ~/.radar/poll.json.
+// A shared Radar keeps none: one viewer's "Not now" must not hide the poll
+// from everyone else, so each browser keeps that state instead.
+type State struct {
+	ShownAt        time.Time `json:"shownAt,omitzero"`
+	NeverAt        time.Time `json:"neverAt,omitzero"`
+	SubmittedRound string    `json:"submittedRound,omitempty"`
+	SubmittedAt    time.Time `json:"submittedAt,omitzero"`
 }
 
-// FactsCollector computes best-effort preview facts (such as autoscaler or
-// gitops) using the live UID-verified object already read by Prepare, avoiding
-// an extra cluster GET. Facts never enter the digest.
-type FactsCollector func(ctx context.Context, def ActionDefinition, target pkgactions.ResolvedTarget, targetObj any) map[string]pkgactions.Fact
-
-// ActionCall carries request-bound clients, target, caller identity, clock, and
-// optional preview fact collector into a single engine invocation.
-type ActionCall struct {
-	Client       dynamic.Interface
-	TypedClient  kubernetes.Interface
-	ResolveGVR   GVRResolver
-	Target       pkgactions.TargetRef
-	Caller       pkgactions.CallerIdentity
-	Now          time.Time
-	CollectFacts FactsCollector
-	// ExpectedUID is set during execute so Prepare can report target_replaced
-	// before applicability checks when the target was recreated.
-	ExpectedUID string
+// Store serializes read-modify-write cycles. Several tabs can dismiss, record
+// a showing and submit at nearly the same moment.
+type Store struct {
+	mu   sync.Mutex
+	path string
 }
 
-// PreparedAction is the output of shared Prepare, consumed by both Preview and Execute.
-type PreparedAction struct {
-	Target        pkgactions.ResolvedTarget
-	Summary       string
-	Changes       []pkgactions.Change
-	Warnings      []pkgactions.Warning
-	Detail        any
-	Preconditions []Precondition
-	DigestInput   DigestInput
-	Noop          bool
-	// TargetObject holds the live UID-verified object read by Prepare
-	// (*unstructured.Unstructured or typed runtime object like *corev1.Pod).
-	// It stays strictly internal (off the wire and outside pkg/resourceactions)
-	// so preview fact collectors can reuse it without another cluster GET.
-	TargetObject any
-	// State holds private write inputs built by Prepare and dispatched directly
-	// by Execute without re-crossing the wire.
-	State any
+func NewStore(path string) *Store {
+	return &Store{path: path}
 }
 
-// ExecuteResult is returned by an action's Dispatch or Replay handler.
-// Replayed marks a matching duplicate receipt recovered during Dispatch (such
-// as AlreadyExists on CronJob trigger) so Execute omits executedAs rather than
-// attributing the current caller.
-type ExecuteResult struct {
-	Outcome  pkgactions.ExecuteOutcome
-	Effects  []pkgactions.Effect
-	Replayed bool
+// DefaultPath is ~/.radar/poll.json, or "" when there is no home directory.
+func DefaultPath() string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(home, ".radar", "poll.json")
 }
 
-// EvidenceLookup is returned by an action's read-only Replay/evidence check.
-// Matched reports verified attempt evidence; EvidenceDestroyed reports that the
-// sole evidence carrier (for example, a native restart target workload) is gone
-// or replaced with a different UID so /observe returns terminal unknown instead
-// of polling forever. Execute ignores EvidenceDestroyed and falls through to
-// Prepare so missing or replaced targets still report target_not_found or
-// target_replaced.
-type EvidenceLookup struct {
-	Result            *ExecuteResult
-	Matched           bool
-	EvidenceDestroyed bool
+func (s *Store) Load() State {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.loadLocked()
 }
 
-// ActionDefinition binds one D4 reviewable action by its canonical ActionID.
-// Key and Family are populated from the canonical Registry on Engine.Register.
-type ActionDefinition struct {
-	ID               ActionID
-	Key              ActionKey
-	ActionVersion    int
-	Family           Family
-	Scope            pkgactions.TargetScope
-	NeedsTypedClient bool
-	ParametersSchema func() map[string]any
-	Permissions      []Permission
-	ResolveGVR       func(resolver GVRResolver) (schema.GroupVersionResource, string, error)
-	DecodeParams     func(raw json.RawMessage) (any, error)
-	ValidateGuard    func(pre Precondition) error
-	Prepare          func(ctx context.Context, call ActionCall, params any) (*PreparedAction, error)
-	Replay           func(ctx context.Context, call ActionCall, digest string, pres []Precondition, executionID string) (EvidenceLookup, error)
-	Dispatch         func(ctx context.Context, call ActionCall, prepared *PreparedAction, digest string, pres []Precondition, executionID string) (*ExecuteResult, error)
-	useSharedCatalog bool
+// Update applies fn to the current state and saves the result.
+func (s *Store) Update(fn func(*State)) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	st := s.loadLocked()
+	fn(&st)
+	return s.saveLocked(st)
 }
 
-// CatalogEntry builds the static, caller-independent D4 catalog entry for d.
-func (d ActionDefinition) CatalogEntry() pkgactions.CatalogEntry {
-	if d.useSharedCatalog {
-		if entry, ok := pkgactions.LookupCatalogEntry(d.ID); ok {
-			return entry
-		}
+func (s *Store) loadLocked() State {
+	if s.path == "" {
+		return State{}
 	}
-	schema := map[string]any{
-		"type":                 "object",
-		"properties":           map[string]any{},
-		"additionalProperties": false,
+	data, err := os.ReadFile(s.path)
+	if err != nil {
+		return State{}
 	}
-	if d.ParametersSchema != nil {
-		schema = d.ParametersSchema()
+	var st State
+	if err := json.Unmarshal(data, &st); err != nil {
+		return State{}
 	}
-	return pkgactions.CatalogEntry{
-		ID:               d.ID,
-		ActionVersion:    d.ActionVersion,
-		Family:           d.Family,
-		Verb:             d.Key.Verb,
-		Scope:            d.Scope,
-		ParametersSchema: schema,
-		Observe:          d.Replay != nil,
-	}
+	return st
 }
 
-// ResolveTargetGVR resolves the action's GVR and apiVersion string.
-func (d ActionDefinition) ResolveTargetGVR(resolver GVRResolver) (schema.GroupVersionResource, string, error) {
-	if d.ResolveGVR != nil {
-		return d.ResolveGVR(resolver)
+func (s *Store) saveLocked(st State) error {
+	if s.path == "" {
+		return errors.New("no home directory to save poll state in")
 	}
-	if b, ok := resourceid.BuiltinForKind(d.Key.Kind); ok && b.Group == d.Key.Group && b.Version != "" {
-		gvr := schema.GroupVersionResource{Group: b.Group, Version: b.Version, Resource: b.Resource}
-		return gvr, gvr.GroupVersion().String(), nil
+	dir := filepath.Dir(s.path)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
 	}
-	if resolver != nil {
-		if gvr, ok := resolver(d.Key.Group, d.Key.Kind, ""); ok && gvr.Version != "" {
-			return gvr, gvr.GroupVersion().String(), nil
-		}
+	data, err := json.MarshalIndent(st, "", "  ")
+	if err != nil {
+		return err
 	}
-	return schema.GroupVersionResource{}, "", ErrAPIVersionUnavailable("API version for " + string(d.ID) + " is not available in this cluster")
+	// A unique temp file per write: two processes sharing ~/.radar (the CLI
+	// and the desktop app) must not clobber each other's half-written file.
+	tmp, err := os.CreateTemp(dir, "poll-*.json.tmp")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp.Name())
+	if _, err := tmp.Write(data); err != nil {
+		tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), s.path)
 }
 
-// Engine executes D4 catalog, preview, execute, and observe requests over the
-// registered reviewable actions, sourcing canonical ID/Key/Family metadata from
-// Registry.
-type Engine struct {
-	registry *Registry
-	byID     map[ActionID]ActionDefinition
-}
-
-// NewEngine creates an empty D4 action engine backed by the default canonical Registry.
-func NewEngine() *Engine {
-	return &Engine{
-		registry: Default(),
-		byID:     make(map[ActionID]ActionDefinition),
-	}
-}
-
-func (e *Engine) newAction(id ActionID) (ActionDefinition, error) {
-	entry, ok := e.registry.LookupByID(id)
-	if !ok {
-		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q is not registered in canonical Registry", id)
-	}
-	cat, ok := pkgactions.LookupCatalogEntry(id)
-	if !ok {
-		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q is not in shared public catalog", id)
-	}
-	if entry.Family != cat.Family || entry.Key.Verb != cat.Verb {
-		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q metadata drifted between Registry (%s/%s) and public catalog (%s/%s)", id, entry.Family, entry.Key.Verb, cat.Family, cat.Verb)
-	}
-	return ActionDefinition{
-		ID:               entry.ID,
-		Key:              entry.Key,
-		ActionVersion:    cat.ActionVersion,
-		Family:           entry.Family,
-		Scope:            cat.Scope,
-		useSharedCatalog: true,
-	}, nil
-}
-
-// Register adds one reviewable action definition keyed by its canonical ID in
-// the Registry, populating Key and Family from that single source of truth.
-func (e *Engine) Register(def ActionDefinition) error {
-	if def.ID == "" && def.Key.Valid() {
-		def.ID = def.Key.ID()
-	}
-	entry, ok := e.registry.LookupByID(def.ID)
-	if !ok {
-		return fmt.Errorf("resourceactions: action %q is not registered in canonical Registry", def.ID)
-	}
-	def.ID = entry.ID
-	def.Key = entry.Key
-	def.Family = entry.Family
-	if def.ActionVersion <= 0 {
-		def.ActionVersion = 1
-	}
-	if def.Scope == "" {
-		def.Scope = pkgactions.ScopeNamespaced
-	}
-	if def.useSharedCatalog {
-		cat, ok := pkgactions.LookupCatalogEntry(def.ID)
-		if !ok {
-			return fmt.Errorf("resourceactions: action %q is not in shared public catalog", def.ID)
-		}
-		if (def.Replay != nil) != cat.Observe {
-			return fmt.Errorf("resourceactions: action %q observe mismatch: Replay!=nil is %v, catalog Observe is %v", def.ID, def.Replay != nil, cat.Observe)
-		}
-	}
-	if _, dup := e.byID[def.ID]; dup {
-		return fmt.Errorf("resourceactions: duplicate engine action %q", def.ID)
-	}
-	if def.Prepare == nil || def.Dispatch == nil {
-		return fmt.Errorf("resourceactions: action %q requires Prepare and Dispatch", def.ID)
-	}
-	e.byID[def.ID] = def
-	return nil
-}
-
-// Lookup returns the reviewable ActionDefinition for id.
-func (e *Engine) Lookup(id ActionID) (ActionDefinition, bool) {
-	def, ok := e.byID[id]
-	return def, ok
-}
-
-// ActionIDs returns sorted ActionIDs registered in this engine.
-func (e *Engine) ActionIDs() []ActionID {
-	ids := make([]ActionID, 0, len(e.byID))
-	for id := range e.byID {
-		ids = append(ids, id)
-	}
-	slices.Sort(ids)
-	return ids
-}
-
-// Catalog returns the static, caller-independent D4 catalog sorted by ActionID.
-func (e *Engine) Catalog() pkgactions.CatalogResponse {
-	ids := e.ActionIDs()
-	entries := make([]pkgactions.CatalogEntry, 0, len(ids))
-	for _, id := range ids {
-		entries = append(entries, e.byID[id].CatalogEntry())
-	}
-	return pkgactions.CatalogResponse{
-		ContractVersion: pkgactions.ContractVersion,
-		Actions:         entries,
-	}
-}
-
-var (
-	defaultEngineOnce sync.Once
-	defaultEngine     *Engine
-)
-
-// DefaultEngine returns the process-wide D4 engine populated with all enabled
-// reviewable actions.
-func DefaultEngine() *Engine {
-	defaultEngineOnce.Do(func() {
-		defaultEngine = NewDefaultEngine()
-	})
-	return defaultEngine
-}
-
-// NewDefaultEngine constructs a fresh D4 engine populated with all enabled
-// reviewabl
 ```
 
 
@@ -2511,11 +2327,11 @@ func DefaultEngine() *Engine {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2784** (2026-11-27): **GitOps tree: a nested Flux HelmRelease or Kustomization reads Radar's estimate, not its own status (suspended shows Healthy)**
-  *Symptoms*: ## Describe the bug  In the GitOps tree of a Flux Kustomization, the Flux objects it applies (a child HelmRelease or Kustomization) are graded by Radar's topology instead of by their own status. A suspended child HelmRelease reads **Healthy**, and the header counts it among the healthy resources; on a real cluster we also saw one read **Unknown** while it upgraded. On its own page the same object reads Suspended.  The child is a declared node: `nodeFromTopology` gets the empty health of the Flux inventory entry and falls back to `healthFromTopology` ([builder.go#L311](https://github.com/skyhook-io/radar/blob/e02bbdaa3c06e36e13bdc02d7dc85975290f0b7c/pkg/gitops/tree/builder.go#L311)). The tree API shows it: the child's `healthSource` is `radar`, while the GitRepository and HelmRepository in the same tree read `controller`. The child's own `Ready` condition and `spec.suspend` are recorded only as data (`recordFluxReady`), never as its health.  On one cluster, 24 nested Flux nodes read this way.  ## To reproduce  1. A cluster with Flux, for example `./scripts/gitops-demo.sh up`. 2. Apply a Kustomization that applies a HelmRelease. This uses Flux's own example, pinned to a commit that works with Flux v2.4:     ```yaml    apiVersion: source.toolkit.fluxcd.io/v1    kind: GitRepository    metadata:      name: nested-example      namespace: flux-system    spec:      interval: 10m      url: https://github.com/fluxcd/flux2-kustomize-helm-example      ref:        commit: 386ef7488e05575d
+- **Issue #3234** (2026-12-13): **GitOps list: the row menu (⋮) is off-screen in windows up to 1440 px wide**
+  *Symptoms*: ## Describe the bug  Each row of the GitOps list has a ⋮ menu (for Flux: Reconcile, Reconcile with source, Suspend / Resume). In windows up to 1440 px wide it is off-screen. The table is at least 1040 px wide. With the sidebar and the Filters panel open, a 1280 px window leaves 816 px for it, and a 1440 px window 976 px. The ⋮ column shows only after you scroll the table sideways. On macOS, where scrollbars stay hidden until you scroll, nothing on screen shows it is there.  We thought the list had no actions, so we opened each object's page to suspend it. That page then runs into #3233.  ## To reproduce  1. Make the window 1440 px wide. 2. Open GitOps in list view, with the sidebar and the Filters panel open. 3. The rows have no ⋮. Scroll the table sideways and it appears.  ## Expected behavior  The row menu can be reached without scrolling sideways, e.g. as a sticky last column, or next to the name.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021" />  <img width="2880" height="1800" alt="2-row-menu-after-side-scroll-1440" src="https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de" />  <img width="3024" height="1800" alt="2-row-menu-visible-1512" src="https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03" />  - Radar version: v1.23.1 and main 6acffa5, same result - Measured in Chrome: the ⋮ is hidde
 
-- **Issue #2689** (2026-11-20): **Release Desktop workflow fails due to Go toolchain version mismatch**
-  *Symptoms*: ## Describe the bug  The Release Desktop GitHub Actions workflow is failing during dependency installation because the project is using Go 1.26.11 while a required dependency (`github.com/goreleaser/nfpm/v2@v2.49.0`) requires Go >= 1.27.4.  The failing job is `Release Desktop` for run `117535128137` / job `132767922940` (`https://github.com/skyhook-io/radar/actions/runs/43406103414/job/132767922940`).  ## To reproduce  1. Trigger the `Release Desktop` GitHub Actions workflow. 2. The job reaches the Go dependency installation step for `nfpm`. 3. The workflow exits with code 1 before producing the desktop artifacts.  ## Expected behavior  The Release Desktop workflow should complete successfully with the required Go toolchain version and produce the expected desktop release artifacts (`.tar.gz`, `.deb`, `.rpm`, `.AppImage`).  ## Screenshots  Not applicable.  ## Diagnostics (optional)  <details><summary>Diagnostics snapshot</summary>  <!-- Paste here -->  </details>  - Radar version: not specified - Kubernetes: not applicable to this CI release job  ## Logs  ```text go: downloading github.com/goreleaser/nfpm v1.10.3 go: downloading github.com/goreleaser/nfpm/v2 v2.49.0 go: github.com/goreleaser/nfpm/v2/cmd/nfpm@latest: github.com/goreleaser/nfpm/v2@v2.49.0 requires go >= 1.27.4 (running go 1.26.11; GOTOOLCHAIN=local) ##[error]Process completed with exit code 1. ```  ## Additional context  This appears to be a CI/toolchain mismatch rather than a code regression in the app itself.
+- **Issue #3233** (2026-12-13): **GitOps: opening an object resets the namespace picker to "All namespaces"**
+  *Symptoms*: ## Describe the bug  With one namespace picked in the header, opening a Flux object from the GitOps list switches Radar to "All namespaces". The empty pick is also sent to the server (`POST /api/cluster/namespace` with `{"namespaces":[]}`). The "GitOps" breadcrumb then leads back to a list of all namespaces. Browser Back restores the pick, because the previous URL still has `?namespaces=`.  Two more links that open a GitOps object do the same: - Applications → an app → "View Flux HelmRelease" - Helm → a release → `Managed by Flux · <namespace>/<name>`  In #2778 the team said most users stay in one namespace while they move between views, so the pick stays applied. These links drop it. This is how we run into it: pick our namespace, open GitOps, open a HelmRelease to suspend it, go back - the namespace is gone.  ## To reproduce  1. Pick one namespace, e.g. `podinfo`. The URL is `/gitops?namespaces=podinfo`. 2. On the GitOps list, click a HelmRelease row. 3. The detail page opens at `/gitops/detail/helmreleases/podinfo/podinfo?apiGroup=helm.toolkit.fluxcd.io`. The picker shows "All namespaces". 4. Click the "GitOps" breadcrumb: `/gitops`, still "All namespaces".  ## Expected behavior  The pick stays when an object is opened and when you go back. Some cross-view links already keep it, e.g. Applications → a Helm source.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/19557fd6-6745-4907-9090
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2532,1128 +2348,1184 @@ func DefaultEngine() *Engine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df8d8867` (2026-12-02)
-**Commit Message**: Stop the workload Timeline tab crashing when you pick a second event (#3047)
-
-## Why
-
-On a workload's Timeline tab, select one event in the list, then select
-another. The tab crashes with "Maximum update depth exceeded" (minified
-React error #185) and the error boundary replaces it. Any two ordinary
-rows do it, for example a Deployment's Available and Ready changes.
-
-`TimelineSwimlanes` kept the selection in two places: the host's
-`selectedEventId` and its own `drawer` state. Two effects copied it
-between them, one in each direction. When the host changed the selection
-from A to B, both effects ran in the same commit. The copy back still
-saw drawer A and sent A to the host, so the effects kept swapping A and
-B. The workload tab hits this because its event list changes the
-selection while the swimlane above it already has an event open. The
-main /timeline page only changes selection from inside the swimlane.
-
-Patching the two effects would mean more guards on code that is already
-hard to follow, so this removes the second copy instead.
-
-## What changes
-
-All in `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.tsx`:
-
-- When a host passes `onSelectedEventChange`, it owns the 
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx` (modified, +7/-4)
-```diff
-@@ -1,5 +1,5 @@
- // @vitest-environment jsdom
--import { act } from 'react'
-+import { act, useState } from 'react'
- import { createRoot, type Root } from 'react-dom/client'
- import { afterEach, beforeEach, expect, it, vi } from 'vitest'
- import type { TimelineEvent } from '../../types'
-@@ -38,10 +38,13 @@ it('scrolls the marker of an event opened from a link into view', () => {
-   expect(scrolled[0].hasAttribute('data-selected-event')).toBe(true)
- })
- 
-+function SelectionHost() {
-+  const [selected, setSelected] = useState<string | null>(null)
-+  return <TimelineSwimlanes events={events} grouping="flat" selectedEventId={selected} onSelectedEventChange={setSelected} />
-+}
-+
- it('does not scroll when the user opens an event by clicking its marker', () => {
--  act(() => root.render(
--    <TimelineSwimlanes events={events} grouping="flat" selectedEventId={null} onSelectedEventChange={() => {}} />,
--  ))
-+  act(() => root.render(<SelectionHost />))
-   const marker = host.querySelector<HTMLButtonElement>('button[aria-label^="● Modified"]')
-   expect(marker).not.toBeNull()
-   act(() => marker!.click())
-```
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.selection.test.tsx` (added, +332/-0)
-```diff
-@@ -0,0 +1,332 @@
-+// @vitest-environment jsdom
-+import { act, useEffect, useState } from 'react'
-+import { createRoot, type Root } from 'react-dom/client'
-+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
-+import type { TimelineEvent } from '../../types'
-+import { TimelineSwimlanes, type TimeWindow } from './TimelineSwimlanes'
-+import type { PinnedLaneRef } from '../../utils/resource-hierarchy'
-+
-+const now = Date.now()
-+const events: TimelineEvent[] = ['a', 'b', 'c'].map((name, i) => ({
-+  id: `ev-${name}`, timestamp: new Date(now - (i + 1) * 10 * 60_000).toISOString(), source: 'informer',
-+  kind: 'Deployment', namespace: 'shop', name, eventType: 'update',
-+}))
-+
-+let host: HTMLDivElement
-+let root: Root
-+let consoleError: MockInstance<typeof console.error>
-+let reports: (string | null)[]
-+
-+// The workload Timeline tab's shape: the host owns the selection, a second
-+// surface (the event list) changes it, and the compact swimlane mirrors it.
-+function Host({ compact, initial = null, focusOnMount }: { compact: boolean; initial?: string | null; focusOnMount?: string }) {
-+  const [selected, setSelected] = useState<string | null>(initial)
-+  // Like the workload tab opening a reported event: the host's own mount effect
-+  // runs after the swimlane's, so the swimlane first restores `initial`.
-+  useEffect(() => { if (focusOnMount) setSelected(focusOnMount) }, [focusOnMount])
-+  return (
-+    <>
-+      {events.map((e) => (
-+        <button key={e.id} data-list-row={e.id} onClick={() => setSelected(selected === e.id ? null : e.id)} />
-+      ))}
-+      <output data-selected={selected ?? ''} />
-+      <TimelineSwimlanes
-+        events={events}
-+        grouping="flat"
-+        compact={compact}
-+        selectedEventId={selected}
-+        onSelectedEventChange={(id) => {
-+          reports.push(id)
-+          // Inside act() a report/restore ping-pong never trips React's update
-+          // depth limit, so without this cap a regression hangs instead of failing.
-+          if (reports.length > 20) throw new Error(`selection loop: ${reports.slice(-4).join(' -> ')}`)
-+          setSelected(id)
-+        }}
-+      />
-+    </>
-+  )
-+}
-+
-+const clickListRow = (id: string) => act(() => host.querySelector<HTMLButtonElement>(`[data-list-row="${id}"]`)!.click())
-+const hostSelection = () => host.querySelector('output')!.getAttribute('data-selected') || null
-+const highlightedMarkers = () => host.querySelectorAll('[data-selected-event]').length
-+
-+beforeEach(() => {
-+  ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-+  reports = []
-+  consoleError = vi.spyOn(console, 'error')
-+  globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver
-+  Element.prototype.scrollIntoView = vi.fn()
-+  host = document.createElement('div')
-+  document.body.appendChild(host)
-+  root = createRoot(host)
-+})
-+
-+afterEach(() => {
-+  act(() => root.unmount())
-+  host.remove()
-+  consoleError.mockRestore()
-+})
-+
-+it.each([true, false])('follows each new selection from another surface without bouncing back (compact=%s)', (compact) => {
-+  act(() => root.render(<Host compact={compact} />))
-+
-+  for (const id of ['ev-a', 'ev-b', 'ev-c', 'ev-a']) {
-+    clickListRow(id)
-+    expect(hostSelection()).toBe(id)
-+    expect(highlightedMarkers()).toBe(1)
-+  }
-+  expect(reports).toEqual([])
-+  expect(consoleError).not.toHaveBeenCalled()
-+})
-+
-+it('closes when the other surface clears the selection, and reopens', () => {
-+  act(() => root.render(<Host compact />))
-+
-+  clickListRow('ev-b')
-+  clickListRow('ev-b')
-+  expect(hostSelection()).toBeNull()
-+  expect(highlightedMarkers()).toBe(0)
-+
-+  clickListRow('ev-b')
-+  expect(hostSelection()).toBe('ev-b')
-+  expect(highlightedMarkers()).toBe(1)
-+  expect(consoleError).not.toHaveBeenCalled()
-+})
-+
-+it('still reports a marker click and its close to the host', () => {
-+  act(() => root.render(<Host compact={false} />))
-+  const marker = () => host.querySelector<HTMLButtonElement>('button[aria-label^="● Modified"]')!
-+
-+  act(() => marker().click())
-+  const opened = hostSelection()
-+  expect(opened).not.toBeNull()
-+  expect(reports).toEqual([opened])
-+
-+  act(() => marker().click())
-+  expect(hostSelection()).toBeNull()
-+  expect(reports).toEqual([opened, null])
-+  expect(consoleError).not.toHaveBeenCalled()
-+})
-+
-+// Events are 10, 20 and 30 minutes old; a marker's accessible name ends with its age.
-+const markerFor = (id: string) => {
-+  const age = `${(events.findIndex((e) => e.id === id) + 1) * 10}m ago`
-+  return [...host.querySelectorAll<HTMLButtonElement>('button[aria-label^="● Modified"]')].find((b) => b.getAttribute('aria-label')!.includes(age))!
-+}
-+const highlightedIs = (id: string) => markerFor(id).closest('[data-selected-event]') != null || markerFor(id).hasAttribute('data-selected-event')
-+
-+it('follows the list back to an event it showed before a marker 
-```
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.test.tsx` (modified, +0/-82)
-```diff
-@@ -12,7 +12,6 @@ import {
-   clusterBreakdown,
-   clusterDrawerState,
-   resolveEventCluster,
--  restoreIsPending,
-   eventSeverityRank,
-   windowInsideGap,
-   computeAutoExpandedLanes,
-@@ -712,87 +711,6 @@ describe('resolveEventCluster (restore a persisted event id to its drawer state)
-   })
- })
- 
--describe('restoreIsPending (URL ↔ drawer reconciliation guard)', () => {
--  // [selectedEventId, drawerSelectedId, settledId, expectedPending, why]
--  // dismissedId defaults to null (3-arg call) — the pre-dismissal behavior.
--  const cases: [string | null, string | null, string | null, boolean, string][] = [
--    [null, null, null, false, 'no id to restore'],
--    ['X', null, null, true, 'fresh id, drawer closed, never settled — restore must win over strip'],
--    ['X', null, 'X', false, 'already resolved/ruled-out — report is free to sync the URL'],
--    ['X', 'X', 'X', false, 'drawer already shows it'],
--    ['Y', 'X', null, false, 'open drawer (showing X) is authoritative even for a different id'],
--    ['Y', null, 'X', true, 'a NEW fresh id (Y) is pending even though a prior id (X) settled'],
--  ]
--  it.each(cases)('selected=%s drawer=%s settled=%s → pending=%s (%s)', (sel, drawer, settled, want) => {
--    expect(restoreIsPending(sel, drawer, settled)).toBe(want)
--  })
--
--  // [selectedEventId, drawerSelectedId, settledId, dismissedId, expectedPending, why]
--  const dismissedCases: [string | null, string | null, string | null, string | null, boolean, string][] = [
--    ['X', null, null, 'X', false, 'user just dismissed X — the not-yet-stripped ?event=X must NOT read as a pending restore (no reopen; report free to strip)'],
--    ['X', null, null, 'Y', true, 'a different id (Y) was dismissed — X is still a genuine pending restore'],
--    ['X', 'X', null, 'X', false, 'open drawer already shows X (dismissed is moot while open)'],
--    ['X', null, 'X', 'X', false, 'settled AND dismissed — still not pending'],
--  ]
--  it.each(dismissedCases)(
--    'selected=%s drawer=%s settled=%s dismissed=%s → pending=%s (%s)',
--    (sel, drawer, settled, dismissed, want) => {
--      expect(restoreIsPending(sel, drawer, settled, dismissed)).toBe(want)
--    },
--  )
--})
--
--// The restore effect and the report effect share ONE decision: attempt a restore
--// (open) exactly when restoreIsPending is true; report/strip the URL exactly when
--// it's false. The dismissed-id ref set on a user close (and cleared when the
--// selection settles to null) is what lets a user close win over the ?event= echo
--// without losing deep-link / history-nav restore. This models the two ref rules
--// the component applies (set-on-close, clear-on-null) around that shared predicate.
--describe('drawer close vs echo state machine (dismissed-id)', () => {
--  // Faithful mirror of the component's two dismissed-id ref rules:
--  //   - user close records the open id
--  //   - selection settling to null clears it
--  const onClose = (openId: string): string => openId
--  const onSelectionSettledNull = (): string | null => null
--
--  it('open → close → echo(same id) stays closed across the not-yet-stripped ?event=', () => {
--    // Drawer open on D, URL ?event=D. User closes: dismissed := D, drawer closes,
--    // but selectedEventId is still D (the strip hasn't landed).
--    let dismissed: string | null = onClose('D')
--    // Restore effect must NOT reopen; report effect IS free to strip → both driven
--    // by restoreIsPending === false.
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
--    // A live poll re-renders mid-strip with selectedEventId still echoing D — still
--    // suppressed (the echo can't ride the poll into a reopen).
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
--    // Strip lands: selection settles to null → dismissed clears.
--    dismissed = onSelectionSettledNull()
--    expect(dismissed).toBeNull()
--  })
--
--  it('close then genuinely re-select the SAME id → restore attempts (opens)', () => {
--    let dismissed: string | null = onClose('D')
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(false) // close wins
--    dismissed = onSelectionSettledNull() // strip settled → cleared
--    // User selects D again: fresh id, drawer closed, nothing dismissed → restore.
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(true)
--  })
--
--  it('back/forward to the SAME id after close → restore attempts (history is not an echo)', () => {
--    let dismissed: string | null = onClose('D')
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
--    dismissed = onSelectionSettledNull() // the URL passed through clean, clearing dismissed
--    // History nav re-drives ?event=D → the cleared dismissal lets it restore.
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(true)
--  })
--
--  it('ruled-out-id retry (A2) is unaffected: a settled miss stays non-pending regardless of dismissal', () => {
--    // settledId === want (ruled out) keeps it non-pending; dismissal is or
-```
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.tsx` (modified, +141/-192)
-```diff
-@@ -510,30 +510,6 @@ export function resolveEventCluster(
-   return null
- }
- 
--/** URL ↔ drawer reconciliation guard. A `selectedEventId` (mount deep-link OR a
-- *  post-mount back/forward nav) must win over the "sync the drawer's id back to
-- *  the URL" effect until its restore attempt settles — otherwise a transient
-- *  closed-drawer null strips the param before the (possibly still-loading) rows
-- *  can resolve it. Pending stays true only while the drawer is CLOSED and the id
-- *  hasn't been resolved-or-ruled-out yet (`settledId`); an OPEN drawer is
-- *  authoritative, so the report effect is free to sync the URL to it. A
-- *  `dismissedId` (the id the user just closed) is NOT pending: the close is
-- *  authoritative, so the report effect must be free to strip the param even
-- *  before the URL has caught up — otherwise the still-present ?event=<id> echoes
-- *  back as a fresh restore and reopens the drawer. Pure + exported for tests. */
--export function restoreIsPending(
--  selectedEventId: string | null,
--  drawerSelectedId: string | null,
--  settledId: string | null,
--  dismissedId: string | null = null,
--): boolean {
--  if (selectedEventId == null) return false
--  if (drawerSelectedId != null) return false
--  if (selectedEventId === settledId) return false
--  if (selectedEventId === dismissedId) return false
--  return true
--}
--
- export interface TimelineSwimlanesProps {
-   events: TimelineEvent[]
-   isLoading?: boolean
-@@ -610,14 +586,13 @@ export interface TimelineSwimlanesProps {
-   onTogglePin?: (ref: PinnedLaneRef) => void
-   // App-group name click → host navigates to the Applications page (?app=<key>).
-   onAppClick?: (appKey: string) => void
--  // Observable drawer selection, for URL routing. When the host wires these,
--  // every drawer open/select/close (cluster row switches included) reports the
--  // SELECTED event id upward (close → null); and a non-null `selectedEventId` on
--  // a closed drawer is restored once lanes are built — resolved against the
--  // current render (same window/filters → same clustering → deterministic) via
--  // resolveEventCluster. An id absent after data settles reports null once (the
--  // host strips the stale param). Absent → the drawer stays fully internal and
--  // behavior is byte-identical.
-+  // Host-owned selection, for URL routing. When the host passes
-+  // onSelectedEventChange it owns the selection: `selectedEventId` is what the
-+  // swimlane shows (resolved against the current render via resolveEventCluster),
-+  // and every open, member switch and close calls onSelectedEventChange instead of
-+  // changing anything here. An id that is on no rendered row once loading has
-+  // settled is reported as null (the host strips the stale param). Without the
-+  // callback the selection stays internal.
-   selectedEventId?: string | null
-   onSelectedEventChange?: (id: string | null) => void
-   // True while the retained view is in LIVE mode (window latched to now, polling
-@@ -779,20 +754,28 @@ export function TimelineSwimlanes({ events, isLoading, onResourceClick, viewMode
-   const containerRef = useRef<HTMLDivElement>(null)
-   const [zoom, setZoom] = useState(1)
-   const [panOffset, setPanOffset] = useState(0)
--  // The detail drawer. A single marker opens a one-event drawer (today's exact
--  // panel); a cluster pill opens the SAME drawer carrying all N members so none
--  // is unreachable. `selectedId` is the member whose detail is shown.
--  const [drawer, setDrawer] = useState<{ events: TimelineEvent[]; selectedId: string } | null>(null)
--  // The id the user just closed, so the restore effect doesn't reopen it from a
--  // not-yet-stripped ?event= echo. Set on any user close (X / Escape / re-click),
--  // cleared when the selection settles to null or a new drawer opens.
--  const dismissedIdRef = useRef<string | null>(null)
--  // The member currently detailed — drives the marker/pill highlight so the pill
--  // whose cluster is open reads as selected.
--  const selectedEvent = useMemo(
--    () => (drawer ? drawer.events.find((e) => e.id === drawer.selectedId) ?? null : null),
--    [drawer],
--  )
-+  // The selected event. A host that passes onSelectedEventChange owns it through
-+  // selectedEventId; otherwise it lives here. Every user action goes through
-+  // selectEvent and the drawer is derived from the selection, so there is one
-+  // copy of it and nothing to keep in sync.
-+  const hostOwnsSelection = onSelectedEventChange != null
-+  const [internalSelectedId, setInternalSelectedId] = useState<string | null>(null)
-+  const selectedId = hostOwnsSelection ? (selectedEventId ?? null) : internalSelectedId
-+  // The id the user last picked in this swimlane. Its marker is already in view,
-+  // so only a selection made elsewhere (a link, the host's list) scrolls to it.
-+  const pickedHereRef = useRef<string | null>(null)
-+  const selectEvent = useCallback((id: string | null) => {
-+    pickedHereRef.current = id
-+    if (onSelectedEventChange) onSelec
-```
-
----
-
-### Incident Patch 2: `1a439049` (2026-12-01)
-**Commit Message**: Fix flaky TestDynamicGetRetryHitStandsDuringPromotion (#3054)
-
-TestDynamicGetRetryHitStandsDuringPromotion failed once on CI with
-`fixture already synced` and passed on rerun.
-
-**Cause.** The fixture keeps the namespace's dynamic store loading by
-holding its initial list until the test sets `allowNamespace`. It
-matched that list as `Limit == 0`, but client-go's reflector pages its
-initial list (`ResourceVersion="0"`, `Limit: 500` from the pager's
-default page size), so the list was never held. The store synced in the
-background, and the test only passed when its own `IsNamespaceSynced`
-check ran first. Under load it lost that race: either `fixture already
-synced`, or a first read that already saw the synced store (`reads=1`).
-
-**Fix.** Hold every namespaced list except Radar's access probe (`Limit:
-1`), the same condition the sibling fixtures in this file use.
-Test-only; no production change.
-
-**Testing.**
-- Before: 12 failures in 200 runs (4 parallel `GOGC=1 go test -race
--cpu=2 -count=50` workers under 16 CPU spinners), both failure messages
-seen.
-- After: 0 in 200 under the same load; 40 shuffled `-race` runs of this
-test with its two siblings pass.
-
-**File**: `internal/mcp/resource_reads_consistency_test.go` (modified, +3/-1)
-```diff
-@@ -141,7 +141,9 @@ func TestDynamicGetRetryHitStandsDuringPromotion(t *testing.T) {
- 			if !promote.Load() {
- 				return true, nil, collectorRefusal(gvr.GroupResource(), "list", "")
- 			}
--		} else if a.(ktesting.ListActionImpl).GetListOptions().Limit == 0 && !allowNamespace.Load() {
-+		} else if a.(ktesting.ListActionImpl).GetListOptions().Limit != 1 && !allowNamespace.Load() {
-+			// Hold every list but Radar's access probe (Limit 1): the
-+			// reflector pages its initial list with Limit 500, not 0.
- 			return true, nil, fmt.Errorf("initial list held")
- 		}
- 		return false, nil, nil
-```
-
----
-
-### Incident Patch 3: `c847bbf8` (2026-12-01)
-**Commit Message**: Expose seven Flux reconcile operations as resource actions (#3043)
+### Incident Patch 1: `0bdc7dbf` (2026-12-20)
+**Commit Message**: fix(gpus): fix table wrapping, overflow, singularization, and drain dialog layout (#3376)
 
 ## Summary
+Applies zero-tradeoff layout, wrapping, overflow, tooltip, and
+pluralization fixes across the GPUs workspace, Kueue ResourceFlavor
+capacity tables, and Node Drain dialogs audited at 1024px, 1280px, and
+1440px widths.
 
-Allow callers to preview and request reconciliation through the Resource
-Actions API for Flux GitRepository, OCIRepository, HelmRepository,
-HelmChart, Bucket, Kustomization, and HelmRelease.
+### What changed
+- **Workloads & Devices tables (`GPUWorkloads.tsx`, `GPUDevices.tsx`,
+`telemetryCells.tsx`, `status-tone.tsx`)**:
+- Added `shrink-0` to `StatusDot` and `GPUWorkloads` Kind `Badge` so
+neither collapses under tight row widths.
+- Replaced `whitespace-nowrap` on the `Pods` cell with `flex-wrap`
+(keeping dot + ratio together and wrapping the status phrase cleanly
+without overflowing into `Compute`).
+- Split `MemoryCell`'s `used / total` pair so each half stays atomic
+while wrapping cleanly before `/` at narrow widths instead of bleeding
+into `Nodes`.
+- Added `min-w-0 max-w-full [overflow-wrap:anywhere]` to DRA
+`ResourceSlice` links and long `Requested` / `UnitQuantityCell` labels
+so long identifiers never spill across adjacent columns.
+- Fixed single-namespace non-telemetry column sum (`34% → 40%`), gave
+Actions `48px` with `px-2`, lowered non-telemetry `m
 
-## Behavior
-
-- The approval binds the object and its configuration. Another
-reconciliation request alone leaves that approval valid. Execution
-writes a new `reconcile.fluxcd.io/requestedAt` annotation through the
-same writer used by existing Radar operations.
-- The receipt confirms Kubernetes stored that marker. Controller pickup
-and convergence remain separate. A suspended object prompts the caller
-to resume it. OCI-type HelmRepository objects and notification Alerts do
-not have an API reconcile operation in this slice.
-- The legacy single-object reconciliation route and existing
-`manage_gitops` MCP tool keep their current behavior.
-
-## Verification
-
-- Focused Go and contract QA through `make test-changed`.
-- Mounted tests cover named RBAC, CRD discovery, stale approvals, and
-exact marker confirmation.
-- Test EKS exercised all seven objects. The Flux source controller
-reported the stored GitRepository marker in `l
-
-**File**: `docs/resource-actions.md` (modified, +5/-3)
+**File**: `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx` (modified, +3/-3)
 ```diff
-@@ -85,7 +85,8 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
-   - `argoproj.io/Workflow/stop`: canonical SHA-256 of the live `spec` (`specHash`), alongside the `/spec/shutdown` change delta and target UID. Excludes `status.phase`, `status.startedAt`, `metadata.generation`, `metadata.resourceVersion`, and node progress so `Pending` -> `Running` transitions and controller status churn on the same unchanged Workflow keep the approval valid.
-   - Restarts: canonical SHA-256 of the live pod template (failing closed with `422` if missing or empty), normalized `spec.replicas` (Deployment, StatefulSet, Rollout), full native `spec.strategy` or `spec.updateStrategy`, `spec.paused` (Deployment, Rollout), raw prior restart marker or cutoff (plus `alreadyCovered` for Rollouts), and for `spec.workloadRef` Rollouts the referenced workload identity/UID, raw `spec.workloadRef`, and referenced pod template hash.
-   - `argoproj.io/Rollout/abort` and `argoproj.io/Rollout/retry`: `/status/abort` before/after transition, `operation`, `metadata.generation`, `status.currentPodHash`, and `status.stableRS` (`metadata.generation` conservatively binds spec changes without duplicating `spec.replicas`, `spec.strategy`, or `spec.paused`; volatile controller status fields such as `conditions`, `phase`, `currentStepIndex`, `pauseConditions`, `observedGeneration`, replica counts, and `resourceVersion` are excluded).
--- Excluded: `resourceVersion`, `facts`, `warnings`, display strings (`summary`, `message`), caller identity, and execute-time one-off values (generated restart timestamps, derived Job names, `executionId`).
-+  - Flux `reconcile`: canonical SHA-256 of the non-empty live `spec` (failing closed with `422` if missing or empty); excludes prior `reconcile.fluxcd.io/requestedAt` annotations and status-only changes so concurrent reconcile requests (for example, from a Flux `Receiver` or another actor) do not invalidate an approved target and spec.
-+- Excluded: `resourceVersion`, `facts`, `warnings`, display strings (`summary`, `message`), caller identity, and execute-time one-off values (generated restart or Flux reconcile timestamps, derived Job names, `executionId`).
- - Normalization rules:
-   - Object keys are sorted lexicographically by UTF-8 byte order; arrays preserve element order.
-   - Exact 64-bit signed (`int64`) and unsigned (`uint64`) integers encode in base-10 without fractional or exponent parts. Whole-valued finite `float64` numbers in `[-2^53, 2^53]` (`-9007199254740992` to `9007199254740992`) also encode in base-10 without fractional or exponent parts, and `-0.0` encodes as `0`. Other finite floats (fractional numbers and whole floats outside `[-2^53, 2^53]`) use shortest round-trip Go `%g` formatting. `NaN` and `Inf` are rejected.
-@@ -94,7 +95,7 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
-   - Omitted booleans (`spec.paused`, `spec.suspend`, `spec.unschedulable`) normalize to `false` for intent; omitted `spec.replicas` normalizes to `1` for intent. All scalar actions (scale, Deployment pause/resume, CronJob suspend/resume, Flux suspend/resume, and Node cordon/uncordon) use fresh `metadata.uid` + `metadata.resourceVersion` merge patches.
- - The opaque v1 digest binds the internally normalized changes and resolved inputs. A no-op preview retains its observed state in the digest, so drift in that state can still invalidate the approval.
- - Redaction by omission: raw pod templates, secret/env values, arbitrary annotation values, and per-value hashes/lengths are omitted from public `changes`, `detail`, errors, and logs. Rollback previews surface only bounded structural sections, container image transitions, and changed annotation keys.
--- Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest.
-+- Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest. On Flux `reconcile`, `changes[].deltas[].before` is always `null` (the live prior `reconcile.fluxcd.io/requestedAt` value is read only to generate a distinct execute-time value and is neither shown in preview nor bound in the digest).
- - Golden digest vectors and consumer wire fixtures live in `pkg/resourceaction
+@@ -122,11 +122,11 @@ export function ActionConfirmContent({
+             id={resolvedTitleId}
+             ref={titleRef}
+             tabIndex={titleRef ? -1 : undefined}
+-            className="text-lg font-semibold text-theme-text-primary outline-none"
++            className="text-lg font-semibold text-theme-text-primary outline-none [overflow-wrap:anywhere]"
+           >
+             {title}
+           </h3>
+-          <div className="mt-0.5 text-xs text-theme-text-tertiary">
++          <div className="mt-0.5 text-xs text-theme-text-tertiary [overflow-wrap:anywhere]">
+             {subject.kind} <span className="font-mono">{where}</span>
+             {context && (
+               <>
+@@ -148,7 +148,7 @@ export function ActionConfirmContent({
+       </div>
+ 
+       <div className="min-h-0 flex-1 max-h-[70vh] space-y-4 overflow-y-auto p-4 text-sm text-theme-text-primary">
+-        <div className="text-theme-text-primary">{effect}</div>
++        <div className="text-theme-text-primary [overflow-wrap:anywhere]">{effect}</div>
+ 
+         {disabledReason && <AlertBanner variant="info" title="This action is not available" message={disabledReason} />}
+ 
 ```
 
-**File**: `internal/resourceactions/engine_catalog_test.go` (modified, +34/-17)
+**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.test.tsx` (modified, +6/-0)
 ```diff
-@@ -112,13 +112,19 @@ func TestDefaultEngineCatalogMatchesSharedFixtureAndRegistry(t *testing.T) {
- 	}
- }
+@@ -181,4 +181,10 @@ describe('DrainPlanContent', () => {
+     const html = render({ plan: plan([pod('web', 'evict')], { deleteEmptyDirData: true }), options: emptyDirOn })
+     expect(html).toContain('No pod that would be evicted uses emptyDir right now')
+   })
++
++  it('uses a fixed-layout table and safe wrapping for long pod and reason identifiers', () => {
++    const html = render({ plan: plan([pod('very-long-pod-name-without-spaces-0', 'may-block', { reason: 'PDB very-long-pdb-name allows 0 disruptions' })]) })
++    expect(html).toContain('table-fixed')
++    expect(html).toContain('[overflow-wrap:anywhere]')
++  })
+ })
+```
+
+**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.tsx` (modified, +9/-4)
+```diff
+@@ -220,7 +220,12 @@ export function DrainPlanContent({
+           )}
  
--func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
--	// Derive the authoritative Flux suspend/resume action set from pkg/gitops's
--	// single provider kind table via the internal provider helpers.
-+func TestPublicCatalogFluxBidirectionalParity(t *testing.T) {
-+	// Derive the authoritative public Flux action set from pkg/gitops's
-+	// single provider kind table: suspend + resume for all kinds (16) plus
-+	// reconcile for kinds where SupportsFluxReconcile is true (7) = 23.
- 	wantFluxIDs := append(FluxActionIDs("suspend"), FluxActionIDs("resume")...)
-+	for _, fk := range gitops.FluxKinds() {
-+		if gitops.SupportsFluxReconcile(fk.Kind) {
-+			wantFluxIDs = append(wantFluxIDs, ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: "reconcile"}.ID())
-+		}
+           <div className="max-h-72 overflow-auto rounded border border-theme-border">
+-            <table className="w-full text-xs">
++            <table className="w-full table-fixed text-xs">
++              <colgroup>
++                <col className="w-36" />
++                <col className="w-[44%]" />
++                <col />
++              </colgroup>
+               <tbody>
+                 {current.pods.map((p) => (
+                   <tr key={`${p.namespace}/${p.name}`} className="border-b border-theme-border last:border-b-0 align-top">
+@@ -244,10 +249,10 @@ export function DrainPlanContent({
+                             : OUTCOME_LABEL[p.outcome]}
+                       </Badge>
+                     </td>
+-                    <td className="px-2 py-1.5 font-mono whitespace-nowrap text-theme-text-primary">
++                    <td className="px-2 py-1.5 font-mono [overflow-wrap:anywhere] text-theme-text-primary">
+                       {p.namespace}/{p.name}
+                     </td>
+-                    <td className="px-2 py-1.5 text-theme-text-secondary">{p.reason}</td>
++                    <td className="px-2 py-1.5 [overflow-wrap:anywhere] text-theme-text-secondary">{p.reason}</td>
+                   </tr>
+                 ))}
+                 {current.pods.length === 0 && (
+@@ -316,7 +321,7 @@ export function DrainPlanDialog({
+       isLoading={isDraining}
+       isClosable
+       confirmDisabled={!confirmEnabled}
+-      className="max-w-3xl"
++      className="max-w-3xl max-h-[85vh] flex flex-col"
+     >
+       <DrainPlanContent
+         nodeName={nodeName}
+```
+
+**File**: `packages/k8s-ui/src/components/ui/ConfirmDialog.tsx` (modified, +5/-5)
+```diff
+@@ -49,7 +49,7 @@ export function ConfirmDialog({
+   return (
+     <DialogPortal open={open} onClose={onClose} closable={canClose} className={clsx('w-full', className ?? 'max-w-md')} ariaLabelledBy={titleId}>
+       {/* Header */}
+-      <div className="flex items-start gap-3 p-4 border-b border-theme-border">
++      <div className="flex shrink-0 items-start gap-3 p-4 border-b border-theme-border">
+         {variant !== 'default' && (
+           <div
+             className={clsx(
+@@ -61,8 +61,8 @@ export function ConfirmDialog({
+           </div>
+         )}
+         <div className="flex-1 min-w-0">
+-          <h3 id={titleId} className="text-lg font-semibold text-theme-text-primary">{title}</h3>
+-          <p className="text-sm text-theme-text-secondary mt-1">{message}</p>
++          <h3 id={titleId} className="text-lg font-semibold text-theme-text-primary [overflow-wrap:anywhere]">{title}</h3>
++          <p className="text-sm text-theme-text-secondary mt-1 [overflow-wrap:anywhere]">{message}</p>
+         </div>
+         <button
+           onClick={onClose}
+@@ -85,7 +85,7 @@ export function ConfirmDialog({
+ 
+       {/* Custom content */}
+       {children && (
+-        <div className="px-4 py-4">
++        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+           {children}
+         </div>
+       )}
+@@ -110,7 +110,7 @@ export function ConfirmDialog({
+       )}
+ 
+       {/* Actions */}
+-      <div className="flex items-center justify-end gap-3 p-4 border-t border-theme-border">
++      <div className="flex shrink-0 items-center justify-end gap-3 p-4 border-t border-theme-border">
+         <button
+           onClick={onClose}
+           disabled={!canClose}
+```
+
+**File**: `packages/k8s-ui/src/components/ui/status-tone.tsx` (modified, +1/-1)
+```diff
+@@ -127,7 +127,7 @@ const DOT_SIZE: Record<NonNullable<StatusDotProps['size']>, string> = {
+ export function StatusDot({ tone, size = 'sm', className = '' }: StatusDotProps) {
+   return (
+     <span
+-      className={`inline-block rounded-full ${DOT_SIZE[size]} ${DOT_CLASS[tone]} ${className}`}
++      className={`inline-block shrink-0 rounded-full ${DOT_SIZE[size]} ${DOT_CLASS[tone]} ${className}`}
+       aria-hidden
+     />
+   );
+```
+
+**File**: `web/src/components/capacity/KueueFlavorCapacitySection.tsx` (modified, +21/-21)
+```diff
+@@ -17,7 +17,7 @@ import type {
+ } from "@skyhook-io/k8s-ui/types";
+ import type { SelectedResource } from "../../types";
+ import { Notice } from "../workspace/layout";
+-import { TABLE_HEAD, TABLE_WRAP, TBODY, TD, TH } from "../workspace/table";
++import { TABLE_HEAD, TABLE_WRAP, TBODY, TD, TH_BASE } from "../workspace/table";
+ import {
+   InlineEmpty,
+   SectionCard,
+@@ -58,7 +58,7 @@ function ResourceLinkBtn({
+   const target = identityToSelectedResource(identity);
+   if (!onOpenResource || !target) {
+     return (
+-      <span className="font-mono text-xs text-theme-text-primary">
++      <span className="min-w-0 max-w-full font-mono text-xs text-theme-text-primary [overflow-wrap:anywhere]">
+         {identity.ref.name}
+       </span>
+     );
+@@ -67,7 +67,7 @@ function ResourceLinkBtn({
+     <button
+       type="button"
+       onClick={() => onOpenResource(target)}
+-      className="font-mono text-xs text-accent-text hover:underline text-left"
++      className="min-w-0 max-w-full font-mono text-xs text-accent-text hover:underline text-left [overflow-wrap:anywhere]"
+     >
+       {identity.ref.name}
+     </button>
+@@ -101,7 +101,7 @@ function FlavorComparisonBlock({
+             {flavor.flavor ? (
+               <ResourceLinkBtn identity={flavor.flavor} onOpenResource={onOpenResource} />
+             ) : (
+-              <span className="font-mono text-xs font-medium text-theme-text-primary">
++              <span className="min-w-0 max-w-full font-mono text-xs font-medium text-theme-text-primary [overflow-wrap:anywhere]">
+                 {flavor.name}
+               </span>
+             )}
+@@ -121,15 +121,15 @@ function FlavorComparisonBlock({
+               </Badge>
+             )}
+             {flavor.topologyName && (
+-              <Badge tone="note" size="sm">
++              <Badge tone="note" size="sm" className="max-w-full [overflow-wrap:anywhere]">
+                 Topology: {flavor.topologyName}
+               </Badge>
+             )}
+             {flavor.overlapsWith && flavor.overlapsWith.length > 0 && (
+               <WithTooltip
+                 tip={`Shares at least one label-matched node with: ${flavor.overlapsWith.join(", ")}. Never add allocatable capacities across overlapping flavors.`}
+               >
+-                <Badge tone="note" size="sm">
++                <Badge tone="note" size="sm" className="max-w-full [overflow-wrap:anywhere]">
+                   {flavor.overlapsWith.length <= 2
+                     ? `Overlaps ${flavor.overlapsWith.join(", ")}`
+                     : `Overlaps ${flavor.overlapsWith.length} flavors`}
+@@ -151,7 +151,7 @@ function FlavorComparisonBlock({
+               {labelEntries.map(([k, v]) => (
+                 <code
+                   key={k}
+-                  className="rounded border border-theme-border-subtle bg-theme-base px-1.5 py-0.5 font-mono text-[11px] text-theme-text-secondary"
++                  className="max-w-full rounded border border-theme-border-subtle bg-theme-base px-1.5 py-0.5 font-mono text-[11px] text-theme-text-secondary [overflow-wrap:anywhere]"
+                 >
+                   {v === "" ? k : `${k}=${v}`}
+                 </code>
+@@ -197,7 +197,7 @@ function FlavorComparisonBlock({
+             <>
+               {" "}
+               (
+-              <code className="font-mono">
++              <code className="font-mono [overflow-wrap:anywhere]">
+                 {flavor.nodes.undeclaredTaintKeys.join(", ")}
+                 {flavor.nodes.undeclaredTaintKeysTruncated ? ", …" : ""}
+               </code>
+@@ -213,10 +213,10 @@ function FlavorComparisonBlock({
+           <table className="w-full text-left text-xs">
+             <thead className={TABLE_HEAD}>
+               <tr>
+-                <th className={TH}>Resource</th>
+-                <th className={`${TH} text-right`}>Configured nominal quota</th>
+-                <th className={`${TH} text-right`}>Ready &amp; schedulable allocatable</th>
+-                <th className={`${TH} text-right`}>All matched allocatable</th>
++                <th className={`${TH_BASE} whitespace-normal`}>Resource</th>
++                <th className={`${TH_BASE} whitespace-normal text-right`}>Configured nominal quota</th>
++                <th className={`${TH_BASE} whitespace-normal text-right`}>Ready &amp; schedulable allocatable</th>
++                <th className={`${TH_BASE} whitespace-normal text-right`}>All matched allocatable</th>
+               </tr>
+             </thead>
+             <tbody className={TBODY}>
+@@ -314,21 +314,21 @@ function FlavorComparisonBlock({
+                 <table className="w-full text-left text-xs">
+                   <thead className={TABLE_HEAD}>
+                     <tr>
+-                      <th className={TH}>ClusterQueue</th>
+-                      <th className={TH}>Cohort</th>
+-                      <th className={TH}>Resource</th>
+-                      <th className={`${TH} text-right`}>Nominal</th>
+-                      <th className={`${TH} t
+```
+
+**File**: `web/src/components/gpus/GPUAllocationCard.tsx` (modified, +41/-36)
+```diff
+@@ -7,6 +7,8 @@ import {
+   CollapseChevron,
+   StatusDot,
+   Tooltip,
++  TruncatedText,
++  pluralNoun,
+   type StatusTone,
+ } from '@skyhook-io/k8s-ui'
+ import { prefersReducedMotion } from '@skyhook-io/k8s-ui/utils/animation'
+@@ -19,7 +21,7 @@ import type {
+ } from '../../api/gpus'
+ import type { SelectedResource } from '../../types'
+ import { coverageLabel, type WorkspaceKindCoverage } from '../workspace/coverage'
+-import { PhysicalInventorySummary, SharingBadge } from './shared'
++import { PhysicalInventorySummary, SharingBadge, formatUnitNoun } from './shared'
+ import {
+   advisoryAllMissingDCGM,
+   advisoryLastKnownNote,
+@@ -264,8 +266,10 @@ function ClassAllocationRow({
+       ? n === 1
+         ? 'GPU unit'
+         : 'GPU units'
+-      : row.unitLabel
++      : formatUnitNoun(row.unitLabel, n)
+   const displayUnitLabel = unitLabelFor(alloc)
++  const reqUnitLabel = unitLabelFor(req)
++  const excessUnitLabel = unitLabelFor(excessAboveAllocatable)
+   const notAllocUnitLabel = unitLabelFor(row.notAllocatable)
+ 
+   const reqDisplay =
+@@ -331,11 +335,10 @@ function ClassAllocationRow({
+       <div className="grid w-full min-w-0 grid-cols-1 gap-2 @[720px]/gpus:grid-cols-[minmax(180px,1fr)_minmax(170px,1.4fr)_240px] @[720px]/gpus:items-center @[720px]/gpus:gap-4">
+         <div className="min-w-0">
+           <div className="flex flex-wrap items-center gap-1.5">
+-            <Tooltip content={`Resource key: ${row.resourceKey}`} wrapperClassName="min-w-0">
+-              <span className="truncate text-sm font-medium text-theme-text-primary group-hover:text-accent">
+-                {row.product}
+-              </span>
+-            </Tooltip>
++            <TruncatedText
++              text={row.product}
++              className="text-sm font-medium text-theme-text-primary group-hover:text-accent"
++            />
+             {row.sharing !== 'exclusive' && (
+               <SharingBadge
+                 sharing={row.sharing}
+@@ -345,7 +348,7 @@ function ClassAllocationRow({
+             )}
+           </div>
+           <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] text-theme-text-tertiary">
+-            <span className="min-w-0 truncate font-mono">{row.resourceKey}</span>
++            <TruncatedText text={row.resourceKey} className="min-w-0 font-mono" />
+             {row.sharing !== 'dra' && row.nodes.value === 1 && row.singleNodeName && !nodesDenied && (
+               <Tooltip
+                 content={`Single-node class on ${row.singleNodeName} — click to open Node`}
+@@ -423,7 +426,7 @@ function ClassAllocationRow({
+         </Tooltip>
+ 
+         <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 @[720px]/gpus:flex-nowrap @[720px]/gpus:justify-end">
+-          <span className="inline-flex min-w-0 flex-wrap items-baseline gap-1 font-mono text-xs tabular-nums text-theme-text-primary">
++          <span className="inline-flex min-w-0 flex-wrap items-baseline gap-1 font-mono text-xs tabular-nums text-theme-text-primary @[720px]/gpus:justify-end">
+             {verifiedOccupancy ? (
+               <>
+                 <span className="font-semibold">{numeratorDisplay}</span>
+@@ -446,7 +449,7 @@ function ClassAllocationRow({
+               <>
+                 <span className="font-semibold">{reqDisplay}</span>
+                 <span className="font-sans text-[11px] text-theme-text-tertiary">
+-                  {`req ${displayUnitLabel}`}
++                  {`req ${reqUnitLabel}`}
+                 </span>
+               </>
+             ) : alloc !== null ? (
+@@ -510,7 +513,7 @@ function ClassAllocationRow({
+           ) : null}
+ 
+           {excessAboveAllocatable > 0 && (
+-            <Tooltip content={`${excessLowerBound ? 'At least ' : ''}${excessAboveAllocatable.toLocaleString()} bound ${displayUnitLabel} requested beyond what their nodes currently advertise (${reqDisplay} requested total).`}>
++            <Tooltip content={`${excessLowerBound ? 'At least ' : ''}${excessAboveAllocatable.toLocaleString()} bound ${excessUnitLabel} requested beyond what their nodes currently advertise (${reqDisplay} requested total).`}>
+               <span>
+                 <Badge severity="warning" size="sm">
+                   {excessLowerBound ? '≥' : ''}
+@@ -672,7 +675,7 @@ export function GPUStackStrip({
+         const inspectable = Boolean(ds && !ds.readOnly)
+         const degraded = s.ready < s.desired
+         const dsList = s.daemonSets.map((d) => `${d.namespace}/${d.name}`).join(', ')
+-        const tip = `${s.label}: ${s.ready.toLocaleString()} of ${s.desired.toLocaleString()} Pods ready${
++        const tip = `${s.label}: ${s.ready.toLocaleString()} of ${s.desired.toLocaleString()} ${pluralNoun(s.desired, 'Pod')} ready${
+           dsList ? ` · ${dsList}` : ''
+         }${ds && ds.readOnly ? ' (get DaemonSet permission required to inspect)' : ''}`
+         const content = (
+@@ -878,8 +881,8 @@ export function GPUAllocationCard({
+                 </span>
+        
+```
+
+**File**: `web/src/components/gpus/GPUDevices.tsx` (modified, +12/-12)
+```diff
+@@ -181,12 +181,12 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
+               className="font-medium text-theme-text-primary"
+             />
+             <Sub>
+-              <span className="font-mono text-[11px]">{row.resourceKey}</span>
++              <span className="font-mono text-[11px] [overflow-wrap:anywhere]">{row.resourceKey}</span>
+               {row.sliceName && (
+                 <>
+                   <span className="mx-1 text-theme-text-tertiary">·</span>
+                   {canInspectNode && canInspectSlice ? (
+-                    <Tooltip content={`Open ResourceSlice ${row.sliceName}`}>
++                    <Tooltip content={`Open ResourceSlice ${row.sliceName}`} wrapperClassName="max-w-full">
+                       <button
+                         type="button"
+                         onClick={(e) => {
+@@ -198,13 +198,13 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
+                             name: row.sliceName!,
+                           })
+                         }}
+-                        className="font-mono text-[11px] text-accent hover:underline"
++                        className="min-w-0 max-w-full text-left font-mono text-[11px] text-accent hover:underline [overflow-wrap:anywhere]"
+                       >
+                         {row.sliceName}
+                       </button>
+                     </Tooltip>
+                   ) : (
+-                    <span className="font-mono text-[11px]">{row.sliceName}</span>
++                    <span className="font-mono text-[11px] [overflow-wrap:anywhere]">{row.sliceName}</span>
+                   )}
+                 </>
+               )}
+@@ -273,7 +273,7 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
+         const isPoolRow = !row.nodeName && Boolean(row.poolName)
+         const dotShowsPoolState = isPoolRow && !(row.issues.length > 0 || draTainted)
+         return (
+-          <div className="flex flex-wrap items-center gap-1.5">
++          <div className="flex flex-wrap items-center gap-1.5 leading-5">
+             <DeviceHealthDot
+               ready={row.nodeReady}
+               unschedulable={row.unschedulable}
+@@ -328,8 +328,8 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
+     },
+     {
+       header: <span className="sr-only">Actions</span>,
+-      width: '44px',
+-      className: 'text-right',
++      width: '48px',
++      className: 'px-2 text-right',
+       cell: (row) => <GPUDeviceRowActions row={row} nodeReadOnly={Boolean(data?.nodeReadOnly)} onStart={onStartAction} />,
+     },
+   ]
+@@ -466,7 +466,7 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
+               onInspect={onInspect}
+               inspected={inspected}
+               empty="No devices in this class."
+-              minWidth={showTelemetry ? 1000 : 780}
++              minWidth={showTelemetry ? 1000 : 720}
+             />
+           ))}
+         </div>
+@@ -489,20 +489,20 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
+ 
+ function formatDeviceGroupCount(rows: GPUDeviceRow[]): string {
+   const realNodes = new Set<string>()
+-  let pools = 0
++  const pools = new Set<string>()
+   for (const row of rows) {
+     if (row.nodeName) {
+       realNodes.add(row.nodeName)
+     } else if (row.poolName) {
+-      pools++
++      pools.add(row.poolName)
+     }
+   }
+   const parts: string[] = []
+   if (realNodes.size > 0) {
+     parts.push(`${realNodes.size} ${realNodes.size === 1 ? 'node' : 'nodes'}`)
+   }
+-  if (pools > 0) {
+-    parts.push(`${pools} ${pools === 1 ? 'pool' : 'pools'}`)
++  if (pools.size > 0) {
++    parts.push(`${pools.size} ${pools.size === 1 ? 'pool' : 'pools'}`)
+   }
+   if (parts.length === 0) {
+     return `${rows.length} ${rows.length === 1 ? 'entry' : 'entries'}`
+```
+
+---
+
+### Incident Patch 2: `ec162e83` (2026-12-21)
+**Commit Message**: feat(openobserve): link workloads to their logs and traces (#3365)
+
+## Description
+
+When local Radar reads a cluster's metrics from OpenObserve, Pods and
+the built-in workloads (Deployment, ReplicaSet, StatefulSet, DaemonSet,
+Job, CronJob) now link to it:
+
+- **Logs:** a line above the logs, "Last 24 hours in OpenObserve", in
+the Logs tab and in the bottom log panel. For a workload this includes
+Pods that are gone. A workload with no Pods left keeps its Logs tab, so
+the link is still there when it's scaled to zero: it then sits under "No
+pods found" instead of above the logs. A direct `?tab=logs` address
+waits for the link instead of falling back to Overview.
+- **Traces:** an **OpenObserve traces** chip next to the name, on the
+page and in the drawer, for the last hour. It shows only on workloads
+that sent traces in that hour.
+
+Each opens a new tab, filtered to that workload in that cluster. Logs
+and traces are decided separately.
+
+**How it works**
+- `GET /api/integrations/openobserve/links?kind&namespace&name` reads
+the fields of the `default` log and trace streams and builds the filter
+from fields that exist. OpenObserve answers a filter on an unknown field
+with an error, so a lin
+
+**File**: `docs/configuration.md` (modified, +18/-0)
+```diff
+@@ -1036,6 +1036,24 @@ by its kube-system namespace UID:
+ Changing the address or organization removes the saved matches, since they
+ describe another organization's data.
+ 
++**Links to logs and traces.** On a cluster that uses OpenObserve, Pods,
++Deployments, ReplicaSets, StatefulSets, DaemonSets, Jobs and CronJobs link to
++OpenObserve: **Last 24 hours in OpenObserve** with the logs, which for a
++workload includes Pods that are gone, and **OpenObserve traces** next to the
++name, for the last hour. Each opens a new tab, filtered to that workload in
++this cluster. You sign in to OpenObserve as yourself; Radar doesn't pass on its
++token. The links open the `default` log and trace streams, where OpenObserve's
++collector writes. A link is missing when its stream doesn't exist, or lacks the
++fields that tell the cluster, namespace and workload apart. The logs link is
++also missing when the cluster sent no logs in the last 15 minutes, and the
++traces link when the workload sent no traces in the last hour. To check, Radar
++searches each stream once for the whole cluster, reading one timestamp from the
++logs and the names of the workloads and Pods that sent traces. It keeps the
++answer for up to an hour, and searches again after 10 minutes when the answer
++hides the link. If the search fails, the link stays. On a cluster matched by
++name, the logs and traces must carry the name under the same label, and rows
++that carry another cluster's ID are left out.
++
+ **Matching.** Radar finds each cluster by its kube-system namespace UID. It
+ looks for that UID in a `radar_cluster_uid` label (Prometheus remote write) or
+ in the OpenObserve collector's `k8s_cluster_uid`. When neither is there,
+```
+
+**File**: `internal/k8s/capabilities.go` (modified, +2/-0)
+```diff
+@@ -358,6 +358,8 @@ type FeatureCapabilities struct {
+ 	// GET/DELETE /api/integrations/openobserve, POST .../setup and DELETE
+ 	// .../cluster: local Radar's OpenObserve setup in Settings → Metrics.
+ 	OpenObserveLocalSetup bool `json:"openobserveLocalSetup"`
++	// GET /api/integrations/openobserve/links.
++	OpenObserveLinks bool `json:"openobserveLinks"`
+ 	// GET /api/nodes/{name}/allocated — per-node scheduled resource requests with Pod visibility coverage.
+ 	NodeAllocatedResources bool `json:"nodeAllocatedResources"`
+ 	// GET /api/prometheus/gpu/{cluster,nodes/{name},workloads/{kind}/{namespace}/{name}}.
+```
+
+**File**: `internal/openobserve/activate.go` (modified, +6/-1)
+```diff
+@@ -144,7 +144,12 @@ func (a *Activator) ApplyConfig(t Target, cfg *config.OpenObserveConfig) {
+ 		return
+ 	}
+ 	a.disableLocked()
+-	a.metrics.SetSourceNote(nil)
++	// Until the UID is read, the context name is the only hint of a match.
++	var note *prom.MetricsSource
++	if savedFromContext(*cfg, t.Context) {
++		note = &prom.MetricsSource{Kind: "openobserve", Via: "local", Warning: checkingNote, Pending: true}
 +	}
- 	slices.Sort(wantFluxIDs)
--	if wantCount := len(gitops.FluxKinds()) * 2; len(wantFluxIDs) != wantCount || wantCount != 16 {
--		t.Fatalf("provider Flux suspend/resume IDs = %d (want %d from %d kinds)", len(wantFluxIDs), wantCount, len(gitops.FluxKinds()))
-+	if len(wantFluxIDs) != 23 {
-+		t.Fatalf("provider public Flux IDs = %d (want 23)", len(wantFluxIDs))
- 	}
- 
- 	// Collect every Flux entry in the dependency-light public catalog, checking
-@@ -143,37 +149,48 @@ func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
- 	}
- 	slices.Sort(gotFluxIDs)
- 
--	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume IDs.
-+	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume + reconcile IDs.
- 	if !slices.Equal(gotFluxIDs, wantFluxIDs) {
--		t.Fatalf("public Flux catalog IDs drifted from provider-derived suspend/resume IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
-+		t.Fatalf("public Flux catalog IDs drifted from provider-derived IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
- 	}
- 
--	// Internal registry Flux suspend/resume entries must match identically, while
--	// reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
-+	// Internal registry Flux entries must match identically for public actions, while
-+	// Alert/reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
- 	reg := Default()
- 	eng := DefaultEngine()
--	var regSuspendResume []ActionID
-+	var regPublicFlux []ActionID
- 	for _, id := range reg.FamilyActionIDs(FamilyFluxCD) {
- 		entry, ok := reg.LookupByID(id)
- 		if !ok {
- 			t.Fatalf("missing registry entry %q", id)
- 		}
- 		switch entry.Key.Verb {
- 		case "suspend", "resume":
--			regSuspendResume = append(regSuspendResume, id)
--		case "reconcile", "sync-with-source":
-+			regPublicFlux = append(regPublicFlux, id)
-+		case "reconcile":
-+			if gitops.SupportsFluxReconcile(entry.Key.Kind) {
-+				regPublicFlux = append(regPublicFlux, id)
-+				continue
-+			}
-+			if _, ok := pkgactions.LookupCatalogEntry(id); ok {
-+				t.Errorf("unsupported Flux reconcile action %q must not be in public catalog", id)
-+			}
-+			if _, ok := eng.Lookup(id); ok {
-+				t.Errorf("unsupported Flux reconcile action %q must not be in DefaultEngine", id)
-+			}
-+		case "sync-with-source":
- 			if _, ok := pkgactions.LookupCatalogEntry(id); ok {
--				t.Errorf("non-suspend Flux action %q must not be in public catalog", id)
-+				t.Errorf("Flux sync-with-source action %q must not be in public catalog", id)
- 			}
- 			if _, ok := eng.Lookup(id); ok {
--				t.Errorf("non-suspend Flux action %q must not be in DefaultEngine", id)
-+				t.Errorf("Flux sync-with-source action %q must not be in DefaultEngine", id)
- 			}
- 		default:
- 			t.Errorf("unexpected Flux verb %q for %q", entry.Key.Verb, id)
- 		}
- 	}
--	slices.Sort(regSuspendResume)
--	if !slices.Equal(regSuspendResume, gotFluxIDs) {
--		t.Fatalf("registry Flux suspend/resume IDs = %v, want %v", regSuspendResume, gotFluxIDs)
-+	slices.Sort(regPublicFlux)
-+	if !slices.Equal(regPublicFlux, gotFluxIDs) {
-+		t.Fatalf("registry public Flux IDs = %v, want %v", regPublicFlux, gotFluxIDs)
- 	}
- }
++	a.metrics.SetSourceNote(note)
+ 	go func() {
+ 		defer a.finished()
+ 		a.matchAfterUID(gen, t, *cfg, false)
 ```
 
-**File**: `internal/resourceactions/flux_reconcile.go` (added, +190/-0)
+**File**: `internal/openobserve/activate_test.go` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,190 @@
-+package resourceactions
+@@ -255,16 +255,22 @@ func TestFailedClusterUIDReadIsRetried(t *testing.T) {
+ 
+ 	kube := kubeWithUID(uidB)
+ 	var reads atomic.Int32
++	answer := make(chan struct{})
+ 	kube.PrependReactor("get", "namespaces", func(k8stesting.Action) (bool, runtime.Object, error) {
++		<-answer
+ 		if reads.Add(1) == 1 {
+ 			return true, nil, errors.New("apiserver timeout")
+ 		}
+ 		return false, nil, nil
+ 	})
+ 
+ 	ta.Apply(Target{Context: "kind-oo-b", Fingerprint: "fp-b", Client: kube})
++	if st := client.GetStatus(); st.Source == nil || !st.Source.Pending {
++		t.Errorf("while reading the cluster ID: source=%+v, want pending", st.Source)
++	}
++	close(answer)
+ 	ta.wait(t)
+-	if st := client.GetStatus(); client.RelayActive() || st.Source == nil || !strings.Contains(st.Source.Error, "Couldn't read this cluster's ID") {
++	if st := client.GetStatus(); client.RelayActive() || st.Source == nil || st.Source.Pending || !strings.Contains(st.Source.Error, "Couldn't read this cluster's ID") {
+ 		t.Fatalf("after the failed read: relay=%v source=%+v", client.RelayActive(), st.Source)
+ 	}
+ 	ta.wait(t)
+```
+
+**File**: `internal/openobserve/links.go` (added, +159/-0)
+```diff
+@@ -0,0 +1,159 @@
++package openobserve
 +
 +import (
 +	"context"
-+	"encoding/json"
++	"errors"
 +	"fmt"
-+	"net/http"
++	"log"
++	"maps"
++	"sync"
 +	"time"
 +
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/types"
++	"golang.org/x/sync/singleflight"
 +
-+	"github.com/skyhook-io/radar/pkg/gitops"
-+	"github.com/skyhook-io/radar/pkg/k8score"
-+	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
++	"github.com/skyhook-io/radar/internal/config"
++	"github.com/skyhook-io/radar/pkg/prom"
++	oo "github.com/skyhook-io/radar/pkg/prom/openobserve"
 +)
 +
-+func init() {
-+	registerEngineActions(registerFluxReconcileActions)
++const (
++	linkTimeout     = 10 * time.Second
++	presenceTimeout = 5 * time.Second
++
++	// How long an answer serves a link it shows, one it hides, and one it
++	// couldn't decide. A yes lasts longer, so a collector that stops doesn't
++	// soon hide the logs from before it did.
++	showTTL    = time.Hour
++	hideTTL    = 10 * time.Minute
++	unknownTTL = time.Minute
++)
++
++// WorkloadLinks are addresses in OpenObserve's own web app. An empty one means
++// OpenObserve has no such stream, nothing in it to filter by, no recent logs
++// from this cluster, or no recent traces from this workload.
++type WorkloadLinks struct {
++	Logs   string `json:"logs,omitempty"`
++	Traces string `json:"traces,omitempty"`
 +}
 +
-+var fluxReconcileAnnotationPath = []string{"metadata", "annotations", gitops.FluxReconcileRequestedAtAnnotation}
-+
-+type preparedFluxReconcileState struct {
-+	gvr              schema.GroupVersionResource
-+	apiVersion       string
-+	targetUID        string
-+	priorRequestedAt string
-+}
-+
-+func registerFluxReconcileActions(e *Engine) error {
-+	for _, fk := range gitops.FluxKinds() {
-+		if !gitops.SupportsFluxReconcile(fk.Kind) {
-+			continue
-+		}
-+		def, err := buildFluxReconcileAction(e, fk)
-+		if err != nil {
-+			return err
-+		}
-+		if err := e.Register(def); err != nil {
-+			return err
-+		}
-+	}
-+	return nil
-+}
-+
-+func buildFluxReconcileAction(e *Engine, fk gitops.FluxKindEntry) (ActionDefinition, error) {
-+	id := ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: "reconcile"}.ID()
-+	def, err := e.newAction(id)
++// Links builds w's links from the fields OpenObserve's log and trace streams
++// have now. It fails only when neither stream could be read.
++func Links(ctx context.Context, cfg config.OpenObserveConfig, uid string, match config.OpenObserveMatch, w oo.LinkWorkload) (WorkloadLinks, error) {
++	conn, err := Connection(cfg)
 +	if err != nil {
-+		return ActionDefinition{}, err
++		return WorkloadLinks{}, err
 +	}
-+	ptr := k8score.JSONPointer(fluxReconcileAnnotationPath...)
-+	def.Permissions = targetGetPatchPermissions(def.Key.Group, fk.GVR.Resource)
-+	def.ValidateGuard = requireStrategyGuard(def.ID, PreconditionResourceVersion)
-+	def.ResolveGVR = resolveServedGVR(def.Key.Group, def.Key.Kind, fk.GVR.Resource)
++	t, err := conn.NewHTTPTransport(linkTimeout)
++	if err != nil {
++		return WorkloadLinks{}, err
++	}
++	cluster := oo.LinkCluster{UID: uid}
++	if match.By != config.OpenObserveMatchByID {
++		cluster.Label, cluster.Name = match.Label, match.Value
++	}
 +
-+	def.Prepare = func(ctx context.Context, call ActionCall, _ any) (*PreparedAction, error) {
-+		gvr, apiVersion, live, uid, err := fetchDynamicTarget(ctx, def, call)
++	var links WorkloadLinks
++	var logsErr, tracesErr error
++	read := func(signal oo.LinkSignal, link *string, failed *error) {
++		fields, err := oo.StreamFields(ctx, t, string(signal), oo.LinkStream)
 +		if err != nil {
-+			return nil, err
-+		}
-+		targetDesc := formatTargetDesc(def.Key.Kind, call.Target.Namespace, call.Target.Name)
-+		if !live.GetDeletionTimestamp().IsZero() {
-+			return nil, ErrActionNotApplicable(targetDesc+" is terminating", nil)
-+		}
-+		if def.Key.Group == "source.toolkit.fluxcd.io" && def.Key.Kind == "HelmRepository" {
-+			if err := rejectOCIHelmRepository(live, targetDesc, "reconcile requests are ignored by Flux; reconcile the consuming HelmChart or HelmRelease instead"); err != nil {
-+				return nil, err
++			if !errors.Is(err, oo.ErrStreamNotFound) {
++				*failed = err
 +			}
++			return
 +		}
-+		suspended, _, readErr := readBoolField(live.Object, "spec", "suspend")
-+		if readErr != nil {
-+			return nil, ErrActionNotApplicable(targetDesc+" has an unreadable /spec/suspend field", readErr)
++		built, ok := oo.WorkloadLink(conn.BaseURL, conn.Org, signal, fields, cluster, w)
++		if ok && mayHaveData(ctx, t, presenceKey{conn.BaseURL, conn.Org, conn.User, signal, cluster}, fields, w) {
++			*link = built
 +		}
-+		if suspended {
-+			return nil, ErrActionNotApplicable(targetDesc+" is suspended; resume it before requesting reconciliation", nil)
++	}
++	var wg sync.WaitGroup
++	wg.Go(func() { read(oo.LinkLogs, &links.Logs, &logsErr) })
++	wg.Go(func() { read(oo.LinkTraces, &links.Traces, &tracesErr) })
++	wg.Wait()
++	if logsErr != nil && tracesErr != nil {
++		return WorkloadLinks{}, logsErr
++	}
++	return links, nil
++}
++
++type presenceKey struct {
++	baseURL, org, user string
++	signal             oo.LinkSignal
++	cluster            oo.LinkCluster
++}
++
++// presenceEntry is what one search of one cluster found.
++type presenceEntry struct {
++	at      time.Time
++	failed  bool
++	logs    bool
++	tracing oo.TracingWorkloads
++}
++
++// show reports whether to link w, and whether the entry is recent enough to say.
++func (e presenceEntry) show(signal oo.LinkSignal, w oo.LinkWorkload) (show, fresh bool) {
++	show, ttl := e.logs, hideTTL
++	if signal == oo.LinkTraces {
++		show = e.tracing.Include(w)
++	}
++	switch {
++	case e.failed:
++		show, ttl = true, unknownTTL
++	case show:
++		ttl = showTTL
++	}
++	return show, time.Since(e.at) < ttl
++}
++
++var presence = struct {
++	mu      sync.Mutex
++	entries map[presenceKey]presenceEntry
++	flight  singleflight.Group
++}{entries: map[presenceKey]presenceEntry{}}
++
++func knownPresence(key presenceKey) presenceEntry {
++	presence.mu.Lock()
++	defer presence.mu.Unlock()
++	return presence.entries[key]
++}
++
++// mayHaveData reports whether w's link is worth showing: false only when
++// OpenObserve answered that the cluster sends no logs, or w no traces. One
++// search answers for the whole cluster and is kept, so opening workloads
++// doesn't search again. A search that fails, as for an account that may read
++// metrics but not logs, says nothing about the data, and the person opening the
++// link signs in as themselves.
++func mayHaveData(ctx context.Context, t *prom.HTTPTransport, key presenceKey, fields []string, w oo.LinkWorkload) bool {
++	if show, fresh := knownPresence(key).show(key.signal, w); fresh {
++		return show
++	}
++	found, _, _ := presence.flight.Do(fmt.Sprintf("%q", key), func() (any, error) {
++		e := knownPresence(key)
++		if _, fresh := e.show(key.signal, w); fresh {
++			return e, nil
 +		}
-+		spec, err := readOptionalMapField(live.Object, "spec")
-+		if err != nil || len(spec) == 0 {
-+			return nil, ErrActionNotApplicable(targetDesc+" does not define a valid spec", err)
++		// Others may be waiting on this search, so it outlives its request.
++		searchCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), presenceTimeout)
++		defer cancel()
++		e = presenceEntry{}
++		var err error
++		if key.signal == oo.LinkTraces {
++			e.tracing, err = oo.ListTracingWorkloads(searchCtx, t, fields, key.cluster)
++		} else {
++			e.logs, err = oo.ClusterSendsLogs(searchCtx, t, fields, key.cluster)
 +		}
-+		specHash, err := canonicalSHA256(spec)
 +		if err != nil {
-+			return nil, ErrTemporarilyUnavailable(http.StatusServiceUnavailable, "failed to hash target spec", err)
++			e.failed = true
++			log.Printf("[openobserve] Couldn't check whether this cluster sends %s: %s", key.signal, prom.RedactURLs(err.Error()))
 +		}
-+
-+		var priorRequestedAt string
-+		rawAnn, found, err := unstructured.NestedFieldNoCopy(live.Object, fluxReconcileAnnotationPath...)
-+		if err != nil {
-+			return nil, ErrActionNotApplicable(targetDesc+" has an unreadable "+ptr+" annotation", err)
-+		}
-+		if found && rawAnn != nil {
-+			prev, ok := rawAnn.(string)
-+			if !ok {
-+				return nil, ErrActionNotApplicable(targetDesc+" has an unreadable "+ptr+" annotation", fmt.Errorf("expected string, got %T", rawAnn))
-+			}
-+			priorRequestedAt = prev
-+		}
-+
-+		target := pkgactions.ResolvedTarget{
-+			Namespace:  call.Target.Namespace,
-+			Name:       call.Target.Name,
-+			UID:        uid,
-+			APIVersion: apiVersion,
-+		}
-+		objRef := targetObjectRef(apiVersion, def.Key.Kind, call.Target.Namespace, call.Target.Name, uid)
-+		digestChanges := []pkgactions.Change{{
-+			Object:     objRef,
-+			ChangeType: pkgactions.ChangeTypeUpdate,
-+			Deltas:     []pkgactions.Delta{{Path: ptr, Before: nil, After: nil}},
-+		}}
-+		inputs := map[string]any{
-+			"operation": "reconcile",
-+			"specHash":  specHash,
-+		}
-+
-+		return &PreparedAction{
-+			Target:  target,
-+			Summary: fmt.Sprintf("Request reconciliation for %s", targetDesc),
-+			Changes: []pkgactions.Change{{
-+				Object:     objRef,
-+				ChangeType: pkgactions.ChangeTypeUpdate,
-+				Deltas:     []pkgactions.Delta{{Path: ptr, Before: nil, After: "<generated-at-execute>"}},
-+			}},
-+			Preconditions: []Precondition{{
-+				Object:          objRef,
-+				Strategy:        PreconditionResourceVersion,
-+				UID:             uid,
-+				ResourceVersion: live.GetResourceVersion(),
-+			}},
-+			DigestInput:  buildDigestInput(def, target, map[string]any{}, digestChanges, inputs),
-+			TargetObject: live,
-+			State: preparedFluxReconcileState{
-+				gvr:              gvr,
-+				apiVersion:       apiVersion,
-+				targetUID:        uid,
-+				priorRequestedAt: priorRequested
++		e.at = time.Now()
++		presence.mu.Lock()
++		maps.DeleteFunc(presence.entries, func(_ presenceKey, old presenceEntry) bool { return time.Since(old.at) 
 ```
 
-**File**: `internal/resourceactions/flux_reconcile_test.go` (added, +143/-0)
+**File**: `internal/server/openobserve_links.go` (added, +63/-0)
 ```diff
-@@ -0,0 +1,143 @@
-+package resourceactions
+@@ -0,0 +1,63 @@
++package server
 +
 +import (
-+	"context"
-+	"encoding/json"
-+	"io"
++	"log"
 +	"net/http"
++
++	"k8s.io/apimachinery/pkg/util/validation"
++
++	"github.com/skyhook-io/radar/internal/config"
++	"github.com/skyhook-io/radar/internal/openobserve"
++	"github.com/skyhook-io/radar/pkg/prom"
++	oo "github.com/skyhook-io/radar/pkg/prom/openobserve"
++)
++
++// handleOpenObserveLinks answers with one workload's addresses in OpenObserve's
++// web app. Gated like the setup view: only local Radar holds the connection,
++// and a shared listener may read this. It carries no token, and a link's
++// presence tells only that the cluster sends logs or the workload traces, less
++// than the metrics Radar shows there from the same connection. Whoever opens a
++// link signs in to OpenObserve as themselves.
++func (s *Server) handleOpenObserveLinks(w http.ResponseWriter, r *http.Request) {
++	if !s.requireOpenObserveLocal(w) {
++		return
++	}
++	q := r.URL.Query()
++	workload := oo.LinkWorkload{Kind: q.Get("kind"), Namespace: q.Get("namespace"), Name: q.Get("name")}
++	if !oo.SupportsLinks(workload.Kind) {
++		s.writeError(w, http.StatusBadRequest, "OpenObserve links cover Pods and the built-in workload kinds.")
++		return
++	}
++	if len(validation.IsDNS1123Label(workload.Namespace)) > 0 || len(validation.IsDNS1123Subdomain(workload.Name)) > 0 {
++		s.writeError(w, http.StatusBadRequest, "A valid namespace and name are required.")
++		return
++	}
++	cfg := config.Load().OpenObserve
++	if cfg == nil || len(cfg.Matches) == 0 {
++		s.writeJSON(w, openobserve.WorkloadLinks{})
++		return
++	}
++	_, target, err := currentOpenObserveTarget(r.Context())
++	if err != nil {
++		s.writeError(w, http.StatusServiceUnavailable, openObserveTargetError(err).Error())
++		return
++	}
++	uid, err := s.openObserveClusterUID(r.Context(), target)
++	if err != nil {
++		s.writeError(w, http.StatusServiceUnavailable, err.Error())
++		return
++	}
++	match, ok := cfg.Matches[uid]
++	if !ok {
++		s.writeJSON(w, openobserve.WorkloadLinks{})
++		return
++	}
++	links, err := openobserve.Links(r.Context(), *cfg, uid, match, workload)
++	if err != nil {
++		message := prom.RedactURLs(err.Error())
++		log.Printf("[openobserve] Failed to build links for %s %s/%s: %s", workload.Kind, workload.Namespace, workload.Name, sanitizeForLog(message))
++		s.writeError(w, http.StatusServiceUnavailable, "Radar couldn't read OpenObserve's streams: "+message)
++		return
++	}
++	s.writeJSON(w, links)
++}
+```
+
+**File**: `internal/server/openobserve_links_test.go` (added, +161/-0)
+```diff
+@@ -0,0 +1,161 @@
++package server
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
 +	"strings"
 +	"sync"
 +	"testing"
-+	"time"
 +
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+
-+	"github.com/skyhook-io/radar/pkg/gitops"
-+	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
++	"github.com/skyhook-io/radar/internal/auth"
++	"github.com/skyhook-io/radar/internal/config"
++	"github.com/skyhook-io/radar/internal/openobserve"
 +)
 +
-+func TestFluxReconcileSameClockBumpAndConflictRetryDeterminism(t *testing.T) {
-+	eng := DefaultEngine()
-+	def, ok := eng.Lookup(pkgactions.ActionFluxKustomizationReconcile)
-+	if !ok {
-+		t.Fatal("missing Flux Kustomization reconcile action")
-+	}
++const ooLinksPath = "/api/integrations/openobserve/links?kind=deployments&namespace=shop&name=cart"
 +
-+	const (
-+		fixedNowStr = "2026-12-01T10:00:00Z"
-+		bumpedStr   = "2026-12-01T10:00:00.000000001Z"
-+	)
-+	fixedNow, err := time.Parse(time.RFC3339Nano, fixedNowStr)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
++func getOOLinks(s *Server, path string) (*httptest.ResponseRecorder, openobserve.WorkloadLinks) {
++	w := httptest.NewRecorder()
++	s.handleOpenObserveLinks(w, httptest.NewRequest(http.MethodGet, path, nil))
++	var links openobserve.WorkloadLinks
++	_ = json.Unmarshal(w.Body.Bytes(), &links)
++	return w, links
++}
 +
-+	var (
-+		mu          sync.Mutex
-+		rv          = "10"
-+		liveMarker  = "2026-12-01T09:59:00Z"
-+		statusPhase = "Progressing"
-+		patchBodies []string
-+	)
-+	dynClient, _ := newRealSingleAttemptClients(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++const (
++	ooSends   = `{"hits":[{"_timestamp":1}],"is_partial":false}`
++	ooTracing = `{"hits":[{"service_k8s_namespace_name":"shop","service_k8s_deployment_name":"cart"}],"is_partial":false}`
++	ooSilent  = `{"hits":[],"is_partial":false}`
++	ooPartial = `{"hits":[],"is_partial":true}`
++	ooRefused = ""
++)
++
++// streams maps a stream type to its schema; a missing type is a missing stream.
++// searches maps one to its search answer; a missing one finds data for shop/cart.
++func startOOStreams(t *testing.T, streams, searches map[string]string) (string, func() []string) {
++	t.Helper()
++	var mu sync.Mutex
++	var seen []string
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 +		mu.Lock()
-+		defer mu.Unlock()
-+		if r.URL.Path != "/apis/kustomize.toolkit.fluxcd.io/v1/namespaces/flux-system/kustomizations/apps" {
-+			writeJSONResponse(w, http.StatusNotFound, nil, statusBody(404, metav1.StatusReasonNotFound, "not found", nil))
-+			return
-+		}
-+		switch r.Method {
-+		case http.MethodGet:
-+			writeJSONResponse(w, http.StatusOK, nil, map[string]any{
-+				"apiVersion": "kustomize.toolkit.fluxcd.io/v1",
-+				"kind":       "Kustomization",
-+				"metadata": map[string]any{
-+					"namespace":       "flux-system",
-+					"name":            "apps",
-+					"uid":             "uid-ks-1",
-+					"resourceVersion": rv,
-+					"annotations": map[string]any{
-+						gitops.FluxReconcileRequestedAtAnnotation: liveMarker,
-+					},
-+				},
-+				"spec":   map[string]any{"interval": "5m", "path": "./apps", "prune": true},
-+				"status": map[string]any{"lastAttemptedRevision": statusPhase},
-+			})
-+		case http.MethodPatch:
-+			raw, _ := io.ReadAll(r.Body)
-+			patchBodies = append(patchBodies, string(raw))
-+			if len(patchBodies) == 1 {
-+				// Simulate a concurrent Receiver or actor stamping fixedNowStr
-+				// and bumping RV, causing a guarded 409 Conflict.
-+				rv = "11"
-+				liveMarker = fixedNowStr
-+				statusPhase = "Reconciling"
-+				writeJSONResponse(w, http.StatusConflict, nil, statusBody(409, metav1.StatusReasonConflict, "object has been modified", nil))
-+				return
++		seen = append(seen, r.URL.String())
++		mu.Unlock()
++		signal := r.URL.Query().Get("type")
++		body, ok := streams[signal]
++		if r.Method == http.MethodPost && r.URL.Path == "/api/default/_search" {
++			if body, ok = searches[signal]; !ok {
++				body, ok = map[string]string{"logs": ooSends, "traces": ooTracing}[signal], true
 +			}
-+			var body map[string]any
-+			_ = json.Unmarshal(raw, &body)
-+			ann := body["metadata"].(map[string]any)["annotations"].(map[string]any)
-+			writeJSONResponse(w, http.StatusOK, nil, map[string]any{
-+				"apiVersion": "kustomize.toolkit.fluxcd.io/v1",
-+				"kind":       "Kustomization",
-+				"metadata": map[string]any{
-+					"namespace":       "flux-system",
-+					"name":            "apps",
-+					"uid":             "uid-ks-1",
-+					"resourceVersion": "12",
-+					"annotations":     ann,
-+				},
-+				"spec": map[string]any{"interval": "5m", "path": "./apps", "prune": true},
-+			})
++		}
++		switch {
++		case !ok:
++			w.WriteHeader(http.StatusNotFound)
++			_, _ = w.Write([]byte(`{"code":404,"message":"stream not found"}`))
++		case body == "":
++			w.WriteHeader(http.StatusInternalServerError)
 +		default:
-+			w.WriteHeader(http.StatusMethodNotAllowed)
++			_, _ = w.Write([]byte(body))
 +		}
 +	}))
++	t.Cleanup(srv.Close)
++	return srv.URL, func() []string { mu.Lock(); defer mu.Unlock(); return seen }
++}
 +
-+	resolve := func(group, kind, resource string) (schema.GroupVersionResource, bool) {
-+		if group == "kustomize.toolkit.fluxcd.io" && kind == "Kustomization" && resource == "kustomizations" {
-+			return schema.GroupVersionResource{Group: group, Version: "v1", Resource: resource}, true
-+		}
-+		return schema.GroupVersionResource{}, false
-+	}
++func saveOOMatch(t *testing.T, baseURL, uid string) {
++	t.Helper()
++	saveOOForSetup(t, config.OpenObserveConfig{BaseURL: baseURL, Org: "default", User: "sa@example.com", Token: "oo-secret",
++		Matches: map[string]config.OpenObserveMatch{uid: {Label: "k8s_cluster_uid", Value: uid, By: "id"}}})
++}
 +
-+	call := ActionCall{
-+		Client:     dynClient,
-+		ResolveGVR: resolve,
-+		Caller:     pkgactions.CallerIdentity{User: "alice"},
-+		Now:        fixedNow,
-+	}
-+	prev, prevErr := eng.Preview(context.Background(), def, call, pkgactions.PreviewRequest{
-+		Target: pkgactions.TargetRef{Namespace: "flux-system", Name: "apps"},
-+	})
-+	if prevErr != nil {
-+		t.Fatalf("Preview failed: %+v", prevErr)
-+	}
-+	if prev.Changes[0].Deltas[0].Before != nil {
-+		t.Fatalf("preview before = %v, want nil (prior marker is not a material before value)", prev.Changes[0].Deltas[0].Before)
-+	}
++const (
++	ooLogSchema   = `{"schema":[{"name":"k8s_cluster_uid"},{"name":"k8s_namespace_name"},{"name":"k8s_deployment_name"},{"name":"k8s_pod_name"}]}`
++	ooTraceSchema = `{"schema":[{"name":"service_k8s_cluster_uid"},{"name":"service_k8s_namespace_name"},{"name":"service_k8s_deployment_name"}]}`
++)
 +
-+	resp, status, _, execErr := eng.Execute(context.Background(), def, call, pkgactions.ExecuteRequest{
-+		Target:      pkgactions.TargetRef{Namespace: "flux-system", Name: "apps"},
-+		ExecutionID: "exec-flux-retry",
-+		FromPreview: &prev.FromPreview,
-+	})
-+	if execErr != nil || status != http.StatusOK || resp.Outcome != pkgactions.OutcomeApplied {
-+		t.Fatalf("Execute = (%+v, %d, %+v), want 200 applied", resp, status, execErr)
-+	}
-+	if len(patchBodies) != 2 {
-+		t.Fatalf("patch count = %d, want 2 (initial + single bounded 409 retry)", len(patchBodies))
-+	}
-+	for i, want := range []struct{ rv, ts string }{
-+		{rv: "10", ts: fixedNowStr},
-+		{rv: "11", ts: bumpedStr},
++func TestOpenObserveLinks(t *testing.T) {
++	both := map[string]string{"logs": ooLogSchema, "traces": ooTraceSchema}
++	for _, tc := range []struct {
++		name         string
++		streams      map[string]string
++		searches     map[string]string
++		uid          string
++		code         int
++		logs, traces bool
++	}{
++		{name: "both", streams: both, uid: ooSetupUID, code: 200, logs: true, traces: true},
++		{name: "no traces stream", streams: map[string]string{"logs": ooLogSchema}, uid: ooSetupUID, code: 200, logs: true},
++		{name: "traces unreadable", streams: map[string]string{"logs": ooLogSchema, "traces": ""}, uid: ooSetupUID, code: 200, logs: true},
++		{name: "nothing readable", streams: map[string]string{"logs": "", "traces": ""}, uid: ooSetupUID, code: 503},
++		{name: "cluster sends no logs", streams: both, searches: map[string]string{"logs": ooSilent}, uid: ooSetupUID, code: 200, traces: true},
++		{name: "cluster sends neither", streams: both, searches: map[string]string{"logs": ooSilent, "traces": ooSilent}, uid: ooSetupUID, code: 200},
++		{name: "search refused", streams: both, searches: map[string]string{"logs": ooRefused}, uid: ooSetupUID, code: 200, logs: true, traces: true},
++		{name: "search cut short", streams: both, searches: map[string]string{"logs": ooPartial}, uid: ooSetupUID, code: 200, logs: true, traces: true},
++		{name: "another cluster's match", streams: map[string]string{"logs": ooLogSchema}, uid: "other-uid", code: 200},
 +	} {
-+		if !strings.Contains(patchBodies[i], `"resourceVersion":"`+want.rv+`"`) ||
-+			!strings.Contains(patchBodies[i], `"uid":"uid-ks-1"`) ||
-+			!strings.Contains(patchBodies[i], `"`+gitops.FluxReconcileRequestedAtAnnotation+`":"`+want.ts+`"`) {
-+			t.Fatalf("patc
++		t.Run(tc.name, func(t *testing.T) {
++			s := setupOpenObserveTest(t)
++			base, seen := startOOStreams(t, tc.streams, tc.searches)
++			saveOOMatch(t, base, tc.uid)
++			w, links := getOOLinks(s, ooLinksPath)
++			if w.Code != tc.code || (links.Logs != "") != tc.logs || (links.Traces != "") != tc.traces {
++				t.Fatalf("%d %s", w.Code, w.Body.String())
++			}
++			if tc.logs && !strings.HasPrefix(links.Logs, base+"/web/logs?") {
++				t.Errorf("logs = %s", links.Logs)
++			}
++			if strings.Contains(w.Body.String(), "oo-secret") {
++				t.Error("answer carries the token")
++			}
++			if tc.uid != ooSetupUID && len(seen()) > 0 {
++				t.Errorf("asked OpenObserve for an unmatched cluster: %v", seen())
++			}
++		})
++	}
++}
++
++func TestOpenObserveLinksTracesPerWorkload(t *testing.T) {
++	s :=
 ```
 
-**File**: `internal/resourceactions/scalar.go` (modified, +5/-3)
+**File**: `internal/server/server.go` (modified, +2/-0)
 ```diff
-@@ -52,7 +52,9 @@ func registerScalarActions(e *Engine) error {
- 	for _, fk := range gitops.FluxKinds() {
- 		var check func(live *unstructured.Unstructured, targetDesc string) error
- 		if fk.GVR.Group == "source.toolkit.fluxcd.io" && fk.Kind == "HelmRepository" {
--			check = rejectOCIHelmRepository
-+			check = func(live *unstructured.Unstructured, targetDesc string) error {
-+				return rejectOCIHelmRepository(live, targetDesc, "spec.suspend is ignored by Flux")
-+			}
- 		}
- 		for _, tc := range []struct {
- 			verb       string
-@@ -99,7 +101,7 @@ func resolveRolloutGVR(resolver GVRResolver) (schema.GroupVersionResource, strin
- 	return resolveServedGVR(rollouts.GVR.Group, "Rollout", rollouts.GVR.Resource)(resolver)
+@@ -1108,6 +1108,7 @@ func (s *Server) setupAppRoutes(r chi.Router) {
+ 			r.Put("/integrations/connections", s.handleUpdateLocalConnection)
+ 			r.Get("/integrations/openobserve", s.handleOpenObserveSetupView)
+ 			r.Delete("/integrations/openobserve", s.handleOpenObserveRemoveAll)
++			r.Get("/integrations/openobserve/links", s.handleOpenObserveLinks)
+ 			r.Post("/integrations/openobserve/setup", s.handleOpenObserveSetup)
+ 			r.Delete("/integrations/openobserve/cluster", s.handleOpenObserveRemoveCluster)
+ 
+@@ -1742,6 +1743,7 @@ func advertisedFeatures() k8s.FeatureCapabilities {
+ 
+ 		OpenObserveCollectorPresence: true,
+ 		OpenObserveLocalSetup:        true,
++		OpenObserveLinks:             true,
+ 		ConstrainedImpersonation:     true,
+ 		ResourceDeleteAccess:         true,
+ 		NodeAllocatedResources:       true,
+```
+
+---
+
+### Incident Patch 3: `2be1c04c` (2026-12-21)
+**Commit Message**: fix(cloud): support a Hub served under a path (#3350)
+
+## Description
+
+A self-managed Radar Hub can be served under a path on an address it
+shares with other apps, such as `https://example.com/hub`. Radar could
+not use such a Hub:
+
+- With `--cloud-url=wss://example.com/hub/agent` the tunnel connected,
+but `HubOriginFromWebSocketURL` dropped the path, so every Hub API call
+derived from it went to `https://example.com/api/...` instead of
+`https://example.com/hub/api/...`.
+- `--cloud-hub-url`, `radar cloud install --hub-url`, `RADAR_HUB_URL`
+and the chart's `cloud.hubURL` refused any address with a path: `Hub API
+origin must not include a path`.
+- Links to the Hub's cluster pages were built from the host alone.
+
+Radar now keeps the path:
+
+- `HubOriginFromWebSocketURL` keeps what comes before a trailing
+`/agent`.
+- `ValidateHubOrigin` and `NormalizeHubOrigin` accept a path made of
+plain segments (letters, digits, `.`, `_`, `~`, `-`). The chart's
+`cloud.hubURL` check follows the same rule.
+- `FrontendOrigin` keeps the path, so `ClusterURL` and `ClustersURL`
+give `https://example.com/hub/c/<id>` and
+`https://example.com/hub/clusters`. A connect link goes through
+`FrontendOriginFromConnec
+
+**File**: `cmd/explorer/cloud_cmd.go` (modified, +2/-2)
+```diff
+@@ -477,11 +477,11 @@ func resolveCloudInstallClusterName(explicit, contextName string) string {
  }
  
--func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string) error {
-+func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc, effect string) error {
- 	val, found, err := unstructured.NestedFieldNoCopy(live.Object, "spec", "type")
- 	if err != nil {
- 		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", err)
-@@ -112,7 +114,7 @@ func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string)
- 		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", fmt.Errorf("expected string, got %T", val))
- 	}
- 	if strings.EqualFold(strings.TrimSpace(repoType), "oci") {
--		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where spec.suspend is ignored by Flux", nil)
-+		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where "+effect, nil)
- 	}
- 	return nil
+ func cloudClusterURL(connectURL, clusterID string) string {
+-	return cloud.ClusterURL(connectURL, clusterID)
++	return cloud.ClusterURL(cloud.FrontendOriginFromConnectURL(connectURL), clusterID)
  }
+ 
+ func cloudClustersURL(connectURL string) string {
+-	return cloud.ClustersURL(connectURL)
++	return cloud.ClustersURL(cloud.FrontendOriginFromConnectURL(connectURL))
+ }
+ 
+ func printConnectFailure(w io.Writer, err error, clustersURL string) {
 ```
 
-**File**: `internal/server/resource_actions_evict_test.go` (modified, +45/-38)
+**File**: `cmd/explorer/cloud_cmd_test.go` (modified, +2/-1)
 ```diff
-@@ -70,44 +70,51 @@ func TestMountedD4CatalogContainsExactApprovedActions(t *testing.T) {
- 		observe bool
- 		scope   pkgactions.TargetScope
- 	}{
--		"apps/Deployment/scale":                             {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/StatefulSet/scale":                            {observe: false, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Rollout/scale":                         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Workflow/stop":                         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/Deployment/pause":                             {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/Deployment/resume":                            {observe: false, scope: pkgactions.ScopeNamespaced},
--		"batch/CronJob/suspend":                             {observe: false, scope: pkgactions.ScopeNamespaced},
--		"batch/CronJob/resume":                              {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/Deployment/restart":                           {observe: true, scope: pkgactions.ScopeNamespaced},
--		"apps/StatefulSet/restart":                          {observe: true, scope: pkgactions.ScopeNamespaced},
--		"apps/DaemonSet/restart":                            {observe: true, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Rollout/abort":                         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Rollout/restart":                       {observe: false, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Rollout/retry":                         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/Deployment/rollback":                          {observe: false, scope: pkgactions.ScopeNamespaced},
--		"batch/CronJob/trigger":                             {observe: true, scope: pkgactions.ScopeNamespaced},
--		"core/Pod/evict":                                    {observe: false, scope: pkgactions.ScopeNamespaced},
--		"helm.toolkit.fluxcd.io/HelmRelease/resume":         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"helm.toolkit.fluxcd.io/HelmRelease/suspend":        {observe: false, scope: pkgactions.ScopeNamespaced},
--		"kustomize.toolkit.fluxcd.io/Kustomization/resume":  {observe: false, scope: pkgactions.ScopeNamespaced},
--		"kustomize.toolkit.fluxcd.io/Kustomization/suspend": {observe: false, scope: pkgactions.ScopeNamespaced},
--		"notification.toolkit.fluxcd.io/Alert/resume":       {observe: false, scope: pkgactions.ScopeNamespaced},
--		"notification.toolkit.fluxcd.io/Alert/suspend":      {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/Bucket/resume":            {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/Bucket/suspend":           {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/GitRepository/resume":     {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/GitRepository/suspend":    {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/HelmChart/resume":         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/HelmChart/suspend":        {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/HelmRepository/resume":    {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/HelmRepository/suspend":   {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/OCIRepository/resume":     {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/OCIRepository/suspend":    {observe: false, scope: pkgactions.ScopeNamespaced},
--		"core/Node/cordon":                                  {observe: false, scope: pkgactions.ScopeCluster},
--		"core/Node/uncordon":                                {observe: false, scope: pkgactions.ScopeCluster},
--		"apps/Deployment/set-images":                        {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/StatefulSet/set-images":                       {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/DaemonSet/set-images":                         {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"apps/Deployment/scale":                               {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"apps/StatefulSet/scale":                              {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"argoproj.io/Rollout/scale":                           {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"argoproj.io/Workflow/stop":                           {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"apps/Deployment/pause":                               {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"apps/Deployment/resume":                              {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"batch/CronJob/suspend":                              
+@@ -252,6 +252,7 @@ func TestNormalizeHubOrigin(t *testing.T) {
+ 		{raw: "http://127.0.0.2:9091", want: "http://127.0.0.2:9091"},
+ 		{raw: "http://[::1]:9091", want: "http://[::1]:9091"},
+ 		{raw: "https://[::1]:8443/", want: "https://[::1]:8443"},
++		{raw: "https://example.com/hub/", want: "https://example.com/hub"},
+ 	} {
+ 		t.Run(tc.raw, func(t *testing.T) {
+ 			got, err := normalizeHubOrigin(tc.raw)
+@@ -264,7 +265,7 @@ func TestNormalizeHubOrigin(t *testing.T) {
+ 
+ func TestNormalizeHubOriginRejectsNonOrigins(t *testing.T) {
+ 	for _, raw := range []string{
+-		"", "hub.example", "ftp://hub.example", "https://", "https://hub.example/api",
++		"", "hub.example", "ftp://hub.example", "https://", "https://hub.example/api", "https://hub.example/hub/../other",
+ 		"https://hub.example?org=acme", "https://hub.example#fragment",
+ 		"https://user:password@hub.example", "https://hub.example:0", "https://hub.example:65536",
+ 		"http://hub.example", "http://10.0.0.1", "http://localhost.example",
 ```
 
-**File**: `internal/server/resource_actions_flux_test.go` (modified, +557/-191)
+**File**: `cmd/explorer/cloud_status.go` (modified, +1/-1)
 ```diff
-@@ -4,9 +4,11 @@ import (
- 	"encoding/json"
- 	"io"
- 	"net/http"
-+	"net/http/httptest"
- 	"strings"
- 	"sync"
- 	"testing"
-+	"time"
- 
- 	authv1 "k8s.io/api/authorization/v1"
- 
-@@ -17,6 +19,127 @@ import (
- 	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
- )
- 
-+type mountedFluxStub struct {
-+	mu        sync.Mutex
-+	objects   map[string]map[string]any
-+	sarChecks []authv1.ResourceAttributes
-+	onPatch   func(path string, patch map[string]any) (int, map[string]any)
-+	server    *Server
-+	calls     *[]recordedK8sCall
-+}
-+
-+func newMountedFluxStub(t *testing.T, resources []k8s.APIResource, objects map[string]map[string]any) *mountedFluxStub {
-+	t.Helper()
-+	st := &mountedFluxStub{objects: objects}
-+	st.server, st.calls = setupInProcessK8sStubWithResources(t, resources, func(w http.ResponseWriter, r *http.Request) {
-+		st.mu.Lock()
-+		defer st.mu.Unlock()
-+		if r.Method == http.MethodPost && r.URL.Path == "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews" {
-+			var review authv1.SelfSubjectAccessReview
-+			if err := json.NewDecoder(r.Body).Decode(&review); err != nil || review.Spec.ResourceAttributes == nil {
-+				w.WriteHeader(http.StatusBadRequest)
-+				return
-+			}
-+			st.sarChecks = append(st.sarChecks, *review.Spec.ResourceAttributes)
-+			review.APIVersion = authv1.SchemeGroupVersion.String()
-+			review.Kind = "SelfSubjectAccessReview"
-+			review.Status.Allowed = true
-+			_ = json.NewEncoder(w).Encode(review)
-+			return
-+		}
-+		obj, ok := st.objects[r.URL.Path]
-+		if !ok {
-+			w.WriteHeader(http.StatusNotFound)
-+			_ = json.NewEncoder(w).Encode(map[string]any{"kind": "Status", "apiVersion": "v1", "status": "Failure", "reason": "NotFound", "code": 404})
-+			return
-+		}
-+		switch r.Method {
-+		case http.MethodGet:
-+			_ = json.NewEncoder(w).Encode(obj)
-+		case http.MethodPatch:
-+			var patch map[string]any
-+			_ = json.NewDecoder(r.Body).Decode(&patch)
-+			if st.onPatch != nil {
-+				if status, resp := st.onPatch(r.URL.Path, patch); status != 0 {
-+					w.WriteHeader(status)
-+					_ = json.NewEncoder(w).Encode(resp)
-+					return
-+				}
-+			}
-+			meta := obj["metadata"].(map[string]any)
-+			if sp, ok := patch["spec"].(map[string]any); ok {
-+				spec := obj["spec"].(map[string]any)
-+				for k, v := range sp {
-+					spec[k] = v
-+				}
-+				meta["generation"] = meta["generation"].(int64) + 1
-+			}
-+			if pMeta, ok := patch["metadata"].(map[string]any); ok {
-+				if pAnn, ok := pMeta["annotations"].(map[string]any); ok {
-+					ann, _ := meta["annotations"].(map[string]any)
-+					if ann == nil {
-+						ann = map[string]any{}
-+						meta["annotations"] = ann
-+					}
-+					for k, v := range pAnn {
-+						ann[k] = v
-+					}
-+				}
-+			}
-+			meta["resourceVersion"] = meta["resourceVersion"].(string) + "1"
-+			_ = json.NewEncoder(w).Encode(obj)
-+		default:
-+			w.WriteHeader(http.StatusMethodNotAllowed)
-+		}
-+	})
-+	return st
-+}
-+
-+func (st *mountedFluxStub) resetSAR() {
-+	st.mu.Lock()
-+	st.sarChecks = nil
-+	st.mu.Unlock()
-+}
-+
-+func (st *mountedFluxStub) takeSAR() []authv1.ResourceAttributes {
-+	st.mu.Lock()
-+	defer st.mu.Unlock()
-+	return append([]authv1.ResourceAttributes(nil), st.sarChecks...)
-+}
-+
-+func (st *mountedFluxStub) countCallsContaining(substr string) int {
-+	n := 0
-+	for _, c := range *st.calls {
-+		if strings.Contains(c.Path, substr) {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+func assertD4ErrorResponse(t *testing.T, rec *httptest.ResponseRecorder, wantStatus int, wantCode pkgactions.ErrorCode, wantRetry pkgactions.RetryPolicy, wantDispatch pkgactions.DispatchState) pkgactions.ErrorResponse {
-+	t.Helper()
-+	if rec.Code != wantStatus {
-+		t.Fatalf("status = %d, want %d: %s", rec.Code, wantStatus, rec.Body.String())
-+	}
-+	e := decodeD4Error(t, rec)
-+	if e.Code != wantCode || e.Retry != wantRetry || e.Dispatch != wantDispatch {
-+		t.Fatalf("error = %+v, want (%s, %s, %s)", e, wantCode, wantRetry, wantDispatch)
-+	}
-+	return e
-+}
-+
-+func assertFluxNamedSAR(t *testing.T, got []authv1.ResourceAttributes, fk gitops.FluxKindEntry, ns, name string) {
-+	t.Helper()
-+	if len(got) != 2 ||
-+		got[0].Group != fk.GVR.Group || got[0].Version != fk.GVR.Version || got[0].Resource != fk.GVR.Resource ||
-+		got[0].Namespace != ns || got[0].Name != name || got[0].Verb != "get" ||
-+		got[1].Group != fk.GVR.Group || got[1].Version != fk.GVR.Version || got[1].Resource != fk.GVR.Resource ||
-+		got[1].Namespace != ns || got[1].Name != name || got[1].Verb != "patch" {
-+		t.Fatalf("unexpected SAR checks = %+v", got)
-+	}
-+}
-+
- func fluxTestAPIResources(versions map[string]string) []k8s.APIResource {
- 	verbs := []string{"get", "list", "watch", "patch"}
- 	out := make([]k8s.APIResource, 0, len(gitops.FluxKinds()))
-@@ -72,52 +195,8 @@ func TestMountedD4FluxAll8KindsSuspendResumeAccessObserveAndFacts(t *testing.T)
- 		objects[path] = resourceActionFluxObject(apiVersion, fk.Kind, "flux-system", name, "uid-"+name, "10", spec)
+@@ -497,7 +497,7 @@ func checkHubTunnelStatus(ctx context.Context, kc kubernetes.Interface, target c
+ func addHubFrontendLinks(result hubTunnelResult, frontendURL string) hubTunnelResult {
+ 	result.openURL = strings.TrimRight(frontendURL, "/") + "/clusters"
+ 	if result.verdict == hubTunnelHealthy && result.hubClusterID != "" {
+-		result.openURL = cloudClusterURL(frontendURL, result.hubClusterID)
++		result.openURL = cloud.ClusterURL(frontendURL, result.hubClusterID)
  	}
- 
--	var (
--		mu        sync.Mutex
--		sarChecks []authv1.ResourceAttributes
--	)
--	s, calls := setupInProcessK8sStubW
+ 	if result.reinstall {
+ 		result.next = "in the Clusters page above, choose the matching cluster, select Reinstall, ensure “Already running Radar” is selected, and run the generated command in this Kubernetes context. Then rerun this status command."
 ```
 
-**File**: `internal/testdata/integration-write-actions.yaml` (modified, +7/-0)
+**File**: `deploy/helm/radar/README.md` (modified, +4/-3)
 ```diff
-@@ -50,14 +50,19 @@ entries:
-       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
-       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
-       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/suspend"
-       - "MCP manage_gitops tool=fluxcd action=reconcile"
-@@ -75,6 +80,7 @@ entries:
-       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
-       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
-       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/suspend"
-       - "MCP manage_gitops tool=fluxcd action=reconcile"
-@@ -92,6 +98,7 @@ entries:
-       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
-       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
-       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/suspend"
-       - "MCP manage_gitops tool=fluxcd action=reconcile"
+@@ -217,7 +217,7 @@ there removes it.
+ 
+ | Value | Meaning |
+ | --- | --- |
+-| `cloud.hubURL` | The Hub's address. `https://`, or `http://` for localhost only. |
++| `cloud.hubURL` | The Hub's address, with its path when the Hub is served under one (`https://example.com/hub`). `https://`, or `http://` for localhost only. |
+ | `cloud.enrollment.existingSecret` / `existingSecretKey` | The Secret holding the key (key `key` by default). |
+ | `cloud.enrollment.key` | The key (`rhe_...`) inline, for trials. It ends up in the Helm release; prefer `existingSecret`. |
+ | `cloud.clusterName` | The exact name shown in the Hub. |
+@@ -852,8 +852,9 @@ the first problem. The chart checks values even when schema validation is skippe
+   and `RADAR_CLOUD_OWNER_ACCESS_SETUP` are refused: the chart sets them along
+   with the RBAC they need.
+ - A `cloud.url` or `cloud.hubURL` that is plainly not the address Radar needs:
+-  another scheme or no host, and for `cloud.hubURL` credentials, a path, a
+-  query or a fragment, or `http://` to a host that isn't loopback.
++  another scheme or no host, and for `cloud.hubURL` credentials, a query or a
++  fragment, a path that ends in `/api` or holds anything but plain parts, or
++  `http://` to a host that isn't loopback.
+   Radar checks the rest, such as the port, before connecting. An address that
+   contains a `$(VAR)`, which Kubernetes fills in before Radar starts, is left
+   to Radar's own check. To keep the address in a Secret, set
+```
+
+**File**: `deploy/helm/radar/templates/_validate.tpl` (modified, +6/-2)
+```diff
+@@ -884,8 +884,12 @@ error. Radar checks its own addresses fully at startup.
+ {{- if $hub.userinfo -}}
+ {{- $errs = append $errs "cloud.hubURL must not include credentials" -}}
+ {{- end -}}
+-{{- if not (has $hub.path (list "" "/")) -}}
+-{{- $errs = append $errs "cloud.hubURL must not include a path: use the Hub's address only, like https://hub.example.com" -}}
++{{- /* A Hub can be served under a path, such as https://example.com/hub. */ -}}
++{{- $hubPath := regexReplaceAll "/+$" $hub.path "" -}}
++{{- if or (not (regexMatch "^(/[A-Za-z0-9._~-]+)*$" $hubPath)) (regexMatch "(^|/)\\.{1,2}(/|$)" $hubPath) -}}
++{{- $errs = append $errs "cloud.hubURL has a path Radar can't use: each part may contain only letters, digits, \".\", \"_\", \"~\" and \"-\"" -}}
++{{- else if hasSuffix "/api" $hubPath -}}
++{{- $errs = append $errs "cloud.hubURL must not end in /api: use the Hub's address, like https://hub.example.com" -}}
+ {{- end -}}
+ {{- if or $hub.query $hub.fragment -}}
+ {{- $errs = append $errs "cloud.hubURL must not include a query string or fragment" -}}
+```
+
+**File**: `deploy/helm/radar/tests/cloud_enrollment_test.yaml` (modified, +40/-1)
+```diff
+@@ -366,7 +366,46 @@ tests:
+           existingSecret: hub-enrollment
+     asserts:
+       - failedTemplate:
+-          errorPattern: "must not include a path"
++          errorPattern: "must not end in /api"
++
++  - it: refuses a cloud.hubURL path that steps out of itself
++    templates:
++      - validate.yaml
++    set:
++      cloud:
++        enabled: true
++        hubURL: "https://example.com/hub/../other"
++        enrollment:
++          existingSecret: hub-enrollment
++    asserts:
++      - failedTemplate:
++          errorPattern: "has a path Radar can't use"
++
++  - it: passes a Hub served under a path to Radar
++    templates:
++      - deployment.yaml
++    set:
++      cloud:
++        enabled: true
++        hubURL: "https://example.com/hub"
++        enrollment:
++          existingSecret: hub-enrollment
++    asserts:
++      - contains:
++          path: spec.template.spec.containers[0].args
++          content: --cloud-hub-url=https://example.com/hub
++
++  - it: accepts cloud.hubURL https://example.com/hub//
++    template: deployment.yaml
++    set:
++      cloud:
++        enabled: true
++        hubURL: "https://example.com/hub//"
++        enrollment:
++          existingSecret: hub-enrollment
++    asserts:
++      - hasDocuments:
++          count: 1
+ 
+   - it: refuses cloud.hubURL http://hub.example.com
+     templates:
+```
+
+**File**: `deploy/helm/radar/values.yaml` (modified, +3/-2)
+```diff
+@@ -673,8 +673,9 @@ cloud:
+   # Every Radar installed with the same key shows up in the Hub as its own
+   # cluster, and joins again with the key every time it starts. Requires
+   # replicaCount: 1.
+-  # Hub address, e.g. https://hub.example.com. http:// works only for
+-  # localhost or a loopback address.
++  # Hub address, e.g. https://hub.example.com, or https://example.com/hub
++  # when the Hub is served under a path. http:// works only for localhost or
++  # a loopback address.
+   hubURL: ""
+   enrollment:
+     # Enrollment key (rhe_...). An owner creates one in Radar Hub under
+```
+
+**File**: `internal/cloud/agent_status_test.go` (modified, +31/-0)
+```diff
+@@ -179,3 +179,34 @@ func TestAgentStatusClientRejectsRedirects(t *testing.T) {
+ 		t.Fatalf("Get error = %v", err)
+ 	}
+ }
++
++func TestAgentStatusClientKeepsTheHubPath(t *testing.T) {
++	c, err := NewAgentStatusClient("wss://example.com/hub/agent")
++	if err != nil {
++		t.Fatalf("NewAgentStatusClient: %v", err)
++	}
++	var called []string
++	c.HTTP = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
++		called = append(called, r.URL.String())
++		body := `{"cluster_id":"clus_123","status":"connected"}`
++		if strings.HasSuffix(r.URL.Path, "/api/config") {
++			body = `{"frontend_url":"https://example.com/hub"}`
++		}
++		return &http.Response{StatusCode: http.StatusOK, Status: "200 OK", Header: make(http.Header), Body: io.NopCloser(strings.NewReader(body))}, nil
++	})}
++
++	if _, err := c.Get(context.Background(), "rhc_secret"); err != nil {
++		t.Fatalf("Get: %v", err)
++	}
++	frontend, err := c.GetFrontendURL(context.Background())
++	if err != nil {
++		t.Fatalf("GetFrontendURL: %v", err)
++	}
++	if frontend != "https://example.com/hub" {
++		t.Errorf("frontend URL = %q, want the Hub's address with its path", frontend)
++	}
++	want := []string{"https://example.com/hub/api/agent/status", "https://example.com/hub/api/config"}
++	if strings.Join(called, " ") != strings.Join(want, " ") {
++		t.Errorf("called %v, want %v", called, want)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3078** (2026-12-02): Vulnerabilities: name the risky image past the cap, and check Radar Cloud's feeds only on reads (@hisco)
-- **PR #3077** (2026-12-02): deps(npm): bump react-virtuoso to 4.18.24 and update timeline jsdom test harness (@nadaverell)
-- **PR #3076** (2026-12-02): deps(go): bump pgx/v5 to v5.13.0 and handle ErrConnClosed in outage detection (@nadaverell)
-- **PR #3074** (2026-12-02): deps: batch weekly Dependabot updates (2026-12-02) (@nadaverell)
-- **PR #3068** (2026-12-02): Vulnerabilities: one line of filters, two-line rows, colour only for what decides priority (@roylibman)
-- **PR #3067** (closed): deps(go): bump github.com/aws/aws-sdk-go-v2 from 1.48.0 to 1.48.2 (@dependabot[bot])
+- **PR #3382** (2026-12-21): chore(topology): remove legacy Network Flow (view=traffic) topology mode (@nadaverell)
+- **PR #3379** (2026-12-21): feat(architecture): scoped K8s objects drill-down, anatomy tree, zoom transition, and anchor highlight (@nadaverell)
+- **PR #3378** (2026-12-20): fix(redact): hide passwords that start with = (redact v0.2.0) (@nadaverell)
+- **PR #3377** (2026-12-20): docs(gpus): make docs/gpus.md the canonical GPU hub and fix stale integrations copy (@nadaverell)
+- **PR #3376** (2026-12-20): fix(gpus): fix table wrapping, overflow, singularization, and drain dialog layout (@nadaverell)
+- **PR #3375** (2026-12-21): feat(architecture): structured endpoints projection, non-secret cloud identities, and MCP include_traffic (@nadaverell)
 
 ---
 
@@ -3673,40 +3545,35 @@ reported the stored GitRepository marker in `l
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop the workload Timeline tab crashing when you pick a second event
+## X. gpus): fix table wrapping, overflow, singularization, and drain dialog layout
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df8d8867`: Stop the workload Timeline tab crashing when you pick a second event. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0bdc7dbf`: gpus): fix table wrapping, overflow, singularization, and drain dialog layout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import { act, useState } from 'react'
-function SelectionHost() {
-  const [selected, setSelected] = useState<string | null>(null)
-  return <TimelineSwimlanes events={events} grouping="flat" selectedEventId={selected} onSelectedEventChange={setSelected} />
-}
-
-  act(() => root.render(<SelectionHost />))
+            className="text-lg font-semibold text-theme-text-primary outline-none [overflow-wrap:anywhere]"
+          <div className="mt-0.5 text-xs text-theme-text-tertiary [overflow-wrap:anywhere]">
+        <div className="text-theme-text-primary [overflow-wrap:anywhere]">{effect}</div>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-import { act } from 'react'
-  act(() => root.render(
-    <TimelineSwimlanes events={events} grouping="flat" selectedEventId={null} onSelectedEventChange={() => {}} />,
-  ))
+            className="text-lg font-semibold text-theme-text-primary outline-none"
+          <div className="mt-0.5 text-xs text-theme-text-tertiary">
+        <div className="text-theme-text-primary">{effect}</div>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df8d8867` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0bdc7dbf` are properly handled with clean fallback behavior.
 
 
 ## Consequences

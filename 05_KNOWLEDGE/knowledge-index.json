@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T16:12:08.013Z",
+  "last_updated": "2026-12-21T16:25:12.383Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39213,
+  "total_items": 39221,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222386,8 +222386,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "1d06737d",
-      "content_hash": "7f74c71e53ebfabc742ee5096c70f8e60dfcedb1836809945867901eedf94a2c",
+      "source_version": "89230d27",
+      "content_hash": "945504e1c4c7b21c523e28db0869885f2899a135f80d43aa4e81bdae38393568",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222582,7 +222582,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T02:37:59.617Z",
+      "verified_at": "2026-12-21T16:24:55.701Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222633,13 +222633,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
-      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "source_version": "HEAD",
-      "content_hash": "bc65f6260f8c4084c4e127ec781aed34dbce6d02221aa2c667a2634533566649",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "89230d27",
+      "content_hash": "2fe39bbdfcc67e696661649a9d6446185c950604988a026604e9bad7b37c11c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:38:40.309Z"
+      "persisted_at": "2026-12-21T16:24:57.247Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -237687,8 +237687,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "7f505001",
-      "content_hash": "5e855bc5aa44ad969516935c436c4c808d28f449ef7d2e1ad5723632fdc99424",
+      "source_version": "2be1c04c",
+      "content_hash": "f34cef19798f8b73ede6dac7406a5058739e4be4a345f626a9d8bcc2196fb1e5",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -237856,6 +237856,11 @@
           "number": 15126,
           "title": "replace shared services rail with quiet edges and 3-tab toolbar",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15294,
+          "title": "fix table wrapping, overflow, singularization, and drain dialog layout",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237863,7 +237868,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T10:55:13.616Z",
+      "verified_at": "2026-12-21T16:24:48.662Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237905,10 +237910,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "7f505001",
-      "content_hash": "b93aafe916601edb8359d8a504260d327a962adb6bc09e8f291db24e7ac2fc02",
+      "source_version": "2be1c04c",
+      "content_hash": "2cfb42648961801f68d64b9217637ae093b1ea222372ecc2f3a29ef79162a4ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:55:15.081Z"
+      "persisted_at": "2026-12-21T16:24:49.761Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -237917,10 +237922,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "7f505001",
-      "content_hash": "e8685d5aba507d1faa6dcb1afc39a45b7e967fb4a7e1b9c6f5a012409bb4cbe1",
+      "source_version": "2be1c04c",
+      "content_hash": "21b419a2850d24c7c58a809b1f9e4c47e61fb77fdace1125be99566f0774d4d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:55:15.499Z"
+      "persisted_at": "2026-12-21T16:24:50.383Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -237954,9 +237959,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "6218dc31a7a24d74dae083bd4cffc3d0edfffd2480fe1ecfb2b8dc1a9790d934",
+      "content_hash": "14321d608c6be9d2f6d315e1a913032158ec9f8df076b5d15ec460f7afbd0304",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:56:57.821Z"
+      "persisted_at": "2026-12-21T16:25:11.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -237966,9 +237971,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0297118b95adf57424d7f9c1d03c722af05a819503a82d96be54d122087ad0f",
+      "content_hash": "c99f104f739e6f0b3e794e9949735b8f523cc4f008f57d4061a3d0a6d3fcdd23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:56:58.251Z"
+      "persisted_at": "2026-12-21T16:25:12.383Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -254323,10 +254328,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "1d06737d",
-      "content_hash": "3f5c2312137d5834efb4c7c71051f128bba0d5548da7cb5206bed59ac1404c33",
+      "source_version": "89230d27",
+      "content_hash": "c1c1c0126541dfbf075889300e089aede64a32b7d7ca02806ce80bdb59237c58",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T02:38:00.692Z"
+      "persisted_at": "2026-12-21T16:24:56.926Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -260994,8 +260999,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "20a2bfe4",
-      "content_hash": "72f233da8f5ba726f1e31409ed1f9f0e5a384d3750e5e8536266d9059df46430",
+      "source_version": "14db97e2",
+      "content_hash": "2eec1f78e4b074f86a12c3db4ce3871656398ef549bd6cc6e00565d918c2791d",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -261103,6 +261108,11 @@
           "number": 15058,
           "title": "Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15292,
+          "title": "from code review.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261110,7 +261120,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T23:12:23.296Z",
+      "verified_at": "2026-12-21T16:24:41.773Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261164,10 +261174,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "20a2bfe4",
-      "content_hash": "6d9f300706f15191fa9b82d80911dae570a7b7d46d8da6de42e48f1058bc95b2",
+      "source_version": "14db97e2",
+      "content_hash": "1c20a462a4a1d9bf3e5528cd9eb9c2ecd466076bfddde1af9eb78d8b6d01c866",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T23:12:25.198Z"
+      "persisted_at": "2026-12-21T16:24:43.228Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -261189,9 +261199,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "652c05d00d51ed71f9d8e871c63bc6da1aabae3dea2a0ea4c02971e93babc8d0",
+      "content_hash": "0942cd34b460fa75738be5de11a12e3b595ff2feca7cbcb81d3477aac1576cf3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T23:12:35.995Z"
+      "persisted_at": "2026-12-21T16:25:02.648Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -287929,8 +287939,8 @@
       "slug": "sveltejs-svelte",
       "platform": "github",
       "source_url": "https://github.com/sveltejs/svelte",
-      "source_version": "43ae2ffc",
-      "content_hash": "5609d5aaa23da21e01d094fe98c88ef93799d92f5634b59802860fc697125c0f",
+      "source_version": "25b9f812",
+      "content_hash": "0329860d067f53f9ddf755391838e5566acad14e94fa8ec97616941c578902ef",
       "dossier_path": "07_PROJECT_LEARNING/sveltejs-svelte-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sveltejs-svelte-learnings.md",
       "promoted_rules": [
@@ -287958,6 +287968,11 @@
           "number": 11059,
           "title": "catch errors in deferred await block branches",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15293,
+          "title": "cache trailing-comment gap boundaries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287965,7 +287980,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:45:30.363Z",
+      "verified_at": "2026-12-21T16:24:44.631Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288007,10 +288022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-technical-construction-intelligence-sveltejs-svelte-core-invaria.md",
       "title": "Technical Construction Intelligence: sveltejs/svelte Core Invariants",
       "repository": "sveltejs/svelte",
-      "source_version": "a3e90573",
-      "content_hash": "12ac3883f9953afdc9928a8fd736e5c211674d6279439b4ee17973ecc4f19bc6",
+      "source_version": "25b9f812",
+      "content_hash": "754835fc95ba2c88e9c6b9aa137eb05805f5baa79224ef2026f94c9072278c8f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:51:43.203Z"
+      "persisted_at": "2026-12-21T16:24:45.752Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte",
@@ -288019,10 +288034,10 @@
       "relative_path": "08_VERIFICATION/sveltejs-svelte-verification-protocol-empirical-defect-shield-for-sveltejs-svelt.md",
       "title": "Verification Protocol: Empirical Defect Shield for sveltejs/svelte",
       "repository": "sveltejs/svelte",
-      "source_version": "09b3f114",
-      "content_hash": "7edac3f8a1f9ffe5caccd6f80ced7941b29f8ac0b78699b79f99bade541906fd",
+      "source_version": "25b9f812",
+      "content_hash": "2fc98b49efc6d9fc079eb7278cb88a8e322cd1523ba8b45b41073ff19cde8542",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:12:26.176Z"
+      "persisted_at": "2026-12-21T16:24:46.055Z"
     },
     "rule-8860": {
       "learning_id": "rule-8860",
@@ -288106,9 +288121,9 @@
       "title": "Technical Construction Intelligence: sveltejs-svelte-learnings Core Invariants",
       "repository": "sveltejs-svelte-learnings",
       "source_version": "HEAD",
-      "content_hash": "d479344576b4a624b9bda1efcb18718adb78facd2183a8a158180cc48677662d",
+      "content_hash": "e6a5c2a6e3f0752314e42d9b7a817862cf371e4cd56468c39b9e594424dd8831",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:54:47.943Z"
+      "persisted_at": "2026-12-21T16:25:05.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte-learnings",
@@ -288118,9 +288133,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sveltejs-svelte-learnings",
       "repository": "sveltejs-svelte-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebe117ff23b7fe97a9b52cec7aba38eaaca1f61e5dd6bae33c1ee6d3a3df6678",
+      "content_hash": "13e6f948ed3640c129151f2fe4144a90be4614c337fb2fc146f4ded28b69d676",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:54:48.305Z"
+      "persisted_at": "2026-12-21T16:25:06.115Z"
     },
     "candidate_directive-persist-build-txn-wal-batches-without-hollow-runs": {
       "item_id": "candidate_directive-persist-build-txn-wal-batches-without-hollow-runs",
@@ -309227,10 +309242,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "20a2bfe4",
-      "content_hash": "9d063276ab5f5078a5eed35d01c3a196d2b5b2981f71148d4d7a0bf8d4d065aa",
+      "source_version": "14db97e2",
+      "content_hash": "25b149824af30f5054449d48464a1a9303ee79454a94038d9cf9fffed7aa27a1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T23:12:24.731Z"
+      "persisted_at": "2026-12-21T16:24:42.879Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -309278,9 +309293,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "259ab6f447523a5fbe59879fa1980684fc612148ee37e315bef13305329e8317",
+      "content_hash": "1495fb1522f0ffadfab0cc92679115e95e895e11b1084942fa4b15143d5085b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T23:12:35.615Z"
+      "persisted_at": "2026-12-21T16:25:02.350Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -333022,10 +333037,10 @@
       "relative_path": "12_DECISIONS/ADR-skyhook-io-radar-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "c16220c5",
-      "content_hash": "d2fb870cbc0628524a73d3eaba432a660788322bbe7df63e0913aa7c23a8e4cd",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-02T13:01:24.844Z"
+      "source_version": "2be1c04c",
+      "content_hash": "d310ebca0b94de815ba1d178e08122c543098b2b52aced5bb1d06f45b1cc3bdb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:24:50.077Z"
     },
     "candidate_directive-docs-update-user-guides-for-appports-2-3-1": {
       "item_id": "candidate_directive-docs-update-user-guides-for-appports-2-3-1",
@@ -333059,9 +333074,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "289dd5011ab1018050f9bc6157607f6b63da473f35a71fc2f7e8037afd494616",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-02T13:02:01.113Z"
+      "content_hash": "324c2aa3cc780b2e94da87e0c81aad5dd2a2fa2ef296c3dc8554395564d30102",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:25:12.121Z"
     },
     "rule-9649": {
       "learning_id": "rule-9649",
@@ -550920,6 +550935,108 @@
       "content_hash": "9f0718cef0b0dc434911ad35175612d4e413c996970668e20c96cef31a185cff",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T16:12:07.421Z"
+    },
+    "rule-15292": {
+      "learning_id": "rule-15292",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15292,
+      "title": "from code review.",
+      "source_url": "https://github.com/Orange-OpenSource/hurl",
+      "source_version": "14db97e2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:24:41.773Z"
+    },
+    "candidate_directive-from-code-review": {
+      "item_id": "candidate_directive-from-code-review",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K3EB-from-code-review.md",
+      "title": "from code review.",
+      "repository": "orange-opensource-hurl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f55b2fb8c854215f036e43750bb1a947f4e35610d3a375c586301af4fdd8e749",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T16:25:02.004Z"
+    },
+    "rule-15293": {
+      "learning_id": "rule-15293",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15293,
+      "title": "cache trailing-comment gap boundaries",
+      "source_url": "https://github.com/sveltejs/svelte",
+      "source_version": "25b9f812",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:24:44.631Z"
+    },
+    "candidate_directive-cache-trailing-comment-gap-boundaries": {
+      "item_id": "candidate_directive-cache-trailing-comment-gap-boundaries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K62Z-cache-trailing-comment-gap-boundaries.md",
+      "title": "cache trailing-comment gap boundaries",
+      "repository": "sveltejs-svelte-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a59e450d5015f07efe5e2d77a866b795d108af8466f3b2f051759711c3b37d3a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T16:25:05.484Z"
+    },
+    "rule-15294": {
+      "learning_id": "rule-15294",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15294,
+      "title": "fix table wrapping, overflow, singularization, and drain dialog layout",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "2be1c04c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:24:48.662Z"
+    },
+    "candidate_directive-fix-table-wrapping-overflow-singularization-and-drain-dialog-layout": {
+      "item_id": "candidate_directive-fix-table-wrapping-overflow-singularization-and-drain-dialog-layout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JTOS-fix-table-wrapping-overflow-singularization-and-drain-dialog-layout.md",
+      "title": "fix table wrapping, overflow, singularization, and drain dialog layout",
+      "repository": "skyhook-io/radar",
+      "source_version": "2be1c04c",
+      "content_hash": "2d504e666774808e92cda402ea19cb752cdc4e90d28af9b515376f46235aa684",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-21T16:24:49.421Z"
+    },
+    "candidate_directive-add-independent-views-approved-helpers-signed-recovery-and-local-bet": {
+      "item_id": "candidate_directive-add-independent-views-approved-helpers-signed-recovery-and-local-bet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JZ7Y-add-independent-views-approved-helpers-signed-recovery-and-local-bet.md",
+      "title": "add independent views, approved helpers, signed recovery and local bet",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "89230d27",
+      "content_hash": "bf37c53cc076754600bc141c79791bdfcd2e59ce7809b3d427ad11c8f1244ed2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:24:56.591Z"
+    },
+    "candidate_directive-gpus-fix-table-wrapping-overflow-singularization-and-drain-dialog-layout": {
+      "item_id": "candidate_directive-gpus-fix-table-wrapping-overflow-singularization-and-drain-dialog-layout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KAPO-gpus-fix-table-wrapping-overflow-singularization-and-drain-dialog-layout.md",
+      "title": "gpus): fix table wrapping, overflow, singularization, and drain dialog layout",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8560f9ba6cbd971bfcf46336be75fec3cf697d3862caf6742f59c05637e4ae3b",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-21T16:25:11.486Z"
     }
   },
   "ai-builder-brain": {

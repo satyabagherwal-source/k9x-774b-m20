@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T16:12:07.741Z",
+  "last_updated": "2026-12-21T16:25:11.825Z",
   "total_records": 4568,
   "domains": {
     "A": {
@@ -17491,8 +17491,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "b93aafe916601edb8359d8a504260d327a962adb6bc09e8f291db24e7ac2fc02",
-      "created_at": "2026-12-20T10:55:15.081Z"
+      "content_hash": "2cfb42648961801f68d64b9217637ae093b1ea222372ecc2f3a29ef79162a4ff",
+      "created_at": "2026-12-21T16:24:49.761Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -17602,8 +17602,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "6218dc31a7a24d74dae083bd4cffc3d0edfffd2480fe1ecfb2b8dc1a9790d934",
-      "created_at": "2026-12-20T10:56:57.821Z"
+      "content_hash": "14321d608c6be9d2f6d315e1a913032158ec9f8df076b5d15ec460f7afbd0304",
+      "created_at": "2026-12-21T16:25:11.825Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -20846,8 +20846,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "3f5c2312137d5834efb4c7c71051f128bba0d5548da7cb5206bed59ac1404c33",
-      "created_at": "2026-12-21T02:38:00.692Z"
+      "content_hash": "c1c1c0126541dfbf075889300e089aede64a32b7d7ca02806ce80bdb59237c58",
+      "created_at": "2026-12-21T16:24:56.926Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -28139,8 +28139,8 @@
       "title": "Technical Construction Intelligence: sveltejs/svelte Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-technical-construction-intelligence-sveltejs-svelte-core-invaria.md",
       "repository": "sveltejs/svelte",
-      "content_hash": "12ac3883f9953afdc9928a8fd736e5c211674d6279439b4ee17973ecc4f19bc6",
-      "created_at": "2026-12-15T20:51:43.203Z"
+      "content_hash": "754835fc95ba2c88e9c6b9aa137eb05805f5baa79224ef2026f94c9072278c8f",
+      "created_at": "2026-12-21T16:24:45.752Z"
     },
     "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-core-invariants",
@@ -28166,8 +28166,8 @@
       "title": "Technical Construction Intelligence: sveltejs-svelte-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-learnings-technical-construction-intelligence-sveltejs-svelte-le.md",
       "repository": "sveltejs-svelte-learnings",
-      "content_hash": "d479344576b4a624b9bda1efcb18718adb78facd2183a8a158180cc48677662d",
-      "created_at": "2026-12-15T20:54:47.943Z"
+      "content_hash": "e6a5c2a6e3f0752314e42d9b7a817862cf371e4cd56468c39b9e594424dd8831",
+      "created_at": "2026-12-21T16:25:05.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-learnings-core-invari",
@@ -32527,8 +32527,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "9d063276ab5f5078a5eed35d01c3a196d2b5b2981f71148d4d7a0bf8d4d065aa",
-      "created_at": "2026-12-19T23:12:24.731Z"
+      "content_hash": "25b149824af30f5054449d48464a1a9303ee79454a94038d9cf9fffed7aa27a1",
+      "created_at": "2026-12-21T16:24:42.879Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -32545,8 +32545,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "259ab6f447523a5fbe59879fa1980684fc612148ee37e315bef13305329e8317",
-      "created_at": "2026-12-19T23:12:35.615Z"
+      "content_hash": "1495fb1522f0ffadfab0cc92679115e95e895e11b1084942fa4b15143d5085b9",
+      "created_at": "2026-12-21T16:25:02.350Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",

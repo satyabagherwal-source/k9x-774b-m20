@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T20:54:47.353Z",
+  "timestamp": "2026-12-21T16:25:05.286Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sveltejs-svelte-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sveltejs-svelte-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T20:54:47.353Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T16:25:05.286Z`  
 > **Learning ID**: `LEARN-EVO-sveltejs-svelte-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sveltejs-svelte-learnings.md`  
 > **Source**: github ([https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte))  
-> **Source Version**: `a3e90573`  
+> **Source Version**: `25b9f812`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T20:51:40.035Z  
+> **Timestamp**: 2026-12-21T16:24:43.227Z  
 > **Learning ID**: `learn-github-sveltejs-svelte`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sveltejs-svelte-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T20:51:37.816Z  
+> **Harvest Timestamp**: 2026-12-21T16:24:43.222Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: web development for the rest of us
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 90173 stars
+- **Stars / Engagement**: 90307 stars
 
 ---
 
@@ -688,15 +688,17 @@ export default function element(parser) {
 					const end = parent.fragment.nodes[0]?.start ?? start;
 					w.element_implicitly_closed(
 						{ start: parent.start, end },
-						`</${name}>`,
-						`</${parent.name}>`
+						{ tag: `</${name}>`, closing: `</${parent.name}>` }
 					);
 				}
 			} else if (!parser.loose) {
 				if (parser.last_auto_closed_tag && parser.last_auto_closed_tag.tag === name) {
-					e.element_invalid_closing_tag_autoclosed(start, name, parser.last_auto_closed_tag.reason);
+					e.element_invalid_closing_tag_autoclosed(start, {
+						name,
+						reason: parser.last_auto_closed_tag.reason
+					});
 				} else {
-					e.element_invalid_closing_tag(start, name);
+					e.element_invalid_closing_tag(start, { name });
 				}
 			}
 
@@ -720,7 +722,7 @@ export default function element(parser) {
 
 	if (tag.name.startsWith('svelte:') && !meta_tags.has(tag.name)) {
 		const bounds = { start: start + 1, end: start + 1 + tag.name.length };
-		e.svelte_meta_invalid_tag(bounds, list(Array.from(meta_tags.keys())));
+		e.svelte_meta_invalid_tag(bounds, { list: list(Array.from(meta_tags.keys())) });
 	}
 
 	if (!is_valid_element_name(tag.name) && !regex_valid_component_name.test(tag.name)) {
@@ -733,11 +735,11 @@ export default function element(parser) {
 
 	if (root_only_meta_tags.has(tag.name)) {
 		if (tag.name in parser.meta_tags) {
-			e.svelte_meta_duplicate(start, tag.name);
+			e.svelte_meta_duplicate(start, { name: tag.name });
 		}
 
 		if (parent.type !== 'Root') {
-			e.svelte_meta_invalid_placement(start, tag.name);
+			e.svelte_meta_invalid_placement(start, { name: tag.name });
 		}
 
 		parser.meta_tags[tag.name] = true;
@@ -791,7 +793,10 @@ export default function element(parser) {
 
 	if (parent.type === 'RegularElement' && closing_tag_omitted(parent.name, tag.name)) {
 		const end = parent.fragment.nodes[0]?.start ?? start;
-		w.element_implicitly_closed({ start: parent.start, end }, `<${tag.name}>`, `</${parent.name}>`);
+		w.element_implicitly_closed(
+			{ start: parent.start, end },
+			{ tag: `<${tag.name}>`, closing: `</${parent.name}>` }
+		);
 		parent.end = start;
 		parser.pop();
 		parser.last_auto_closed_tag = {
@@ -881,11 +886,7 @@ export default function element(parser) {
 			// it would be much better to just error here, but we are preserving the existing buggy
 			// Svelte 4 behaviour out of an overabundance of caution regarding breaking changes.
 			// TODO in 6.0, error
-			const chunk = /** @type {Array<AST.ExpressionTag | AST.Text>} */ (definition.value)[0];
-			element.tag =
-				chunk.type === 'Text'
-					? {
-				
+			const chunk = /** @type {Array<AST.Expres
 ```
 
 ### Core Architecture Module: `packages/svelte/src/compiler/phases/1-parse/state/fragment.js`
@@ -1901,520 +1902,363 @@ export default {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75b480ae` (2026-12-15)
-**Commit Message**: fix: discard deferred commits in deselected branch managers (#19588)
+### Incident Patch 1: `69ec460e` (2026-12-20)
+**Commit Message**: fix: cache trailing-comment gap boundaries (#19892)
 
-Fixes https://github.com/sveltejs/svelte/issues/19587
+Nested expressions can repeatedly scan the same long whitespace gap when
+a newline prevents a pending comment from attaching. Moving checks after
+descent alone does not prevent repeated failed scans while unwinding.
 
-An effect can eagerly rerun a nested block and queue its commit, then a
-later effect in the same flush can deselect its enclosing branch. If
-that ancestor has an outro, the nested branch remains onscreen but
-inert. Its deferred commit can then resume it—or append its speculative
-replacement—despite the ancestor's removal. Replaying an intro in this
-state can read props through a parent getter whose guarded value is now
-null.
+Cache the maximal permitted suffix before the pending comment, keyed by
+its source position. Each ancestor then checks a boundary instead of
+rescanning the gap, including rejected gaps. Descendant-first attachment
+and the special handling of final nodes in bodies remain unchanged.
 
-[#19030](https://github.com/sveltejs/svelte/pull/19030) intentionally
-defers eager block commits in normal mode as well as async mode,
-preserving teardown views and batch isolation. Resuming retained
-offscreen branches also remains necessary for the behavior fixed by
-[#18291](https://github.com/sveltejs/svelte/pull/18291). Removing either
-mechanism would address the symptom by breaking valid behavior.
+Finding: [Trailing newlines preserve repeated gap scans and allow
+compiler CPU
+exhaustion](https://vercel.com/svelte/~/security/vulnerabilities/01MAA9M5E1V5Z5D6BB9QC5XK2V)
 
-Capture the controlling effect when BranchManager selects a branch, and
-check the committing batch's ancestor-aware selection before
-reconciliation. A deselected manager discards that batch's selection
-using the existing cleanup, retaining
+Related: #19880. This fixes the existing upstream path as well as the
+retained case in that PR. The regression reproduced on the reviewed
+commit `646bf314c02e8db377f44f86920ca78700240ac4`, and the
+cached-boundary fix was also checked against that version.
 
-**File**: `.changeset/calm-branches-rest.md` (added, +5/-0)
+The regression covers spaces and tabs with LF, CR, Unicode line
+separators, and no newline. It verifies that a representative gap
+character is visited fewer than eight times rather than 66 times at
+depth 64, while ret
+
+**File**: `.changeset/fix-cache-trailing-comment-gaps.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: prevent deferred block updates from replaying intros or replacing content during a parent outro
++fix: avoid repeatedly scanning rejected trailing-comment gaps in nested expressions
 ```
 
-**File**: `packages/svelte/src/internal/client/dom/blocks/branches.js` (modified, +20/-5)
+**File**: `packages/svelte/src/compiler/phases/1-parse/acorn.js` (modified, +28/-2)
 ```diff
-@@ -1,6 +1,7 @@
- /** @import { Effect, TemplateNode } from '#client' */
- /** @import { Renderer } from '../../custom-renderer/types.js' */
- /** @import { Batch } from '../../reactivity/batch.js' */
-+import { active_effect } from '../../runtime.js';
- import { current_batch } from '../../reactivity/batch.js';
- import {
- 	branch,
-@@ -10,7 +11,8 @@ import {
- 	resume_effect
- } from '../../reactivity/effects.js';
- import { HMR_ANCHOR } from '../../constants.js';
--import { EFFECT_OFFSCREEN } from '#client/constants';
-+import { DIRTY, EFFECT_OFFSCREEN } from '#client/constants';
-+import { set_signal_status } from '../../reactivity/status.js';
- import { hydrate_node, hydrating } from '../hydration.js';
- import {
- 	create_anchor,
-@@ -82,6 +84,9 @@ export class BranchManager {
- 	 */
- 	#renderer = null;
- 
-+	/** @type {((batch: Batch) => void) | null} */
-+	#oncommit = null;
+@@ -318,6 +318,30 @@ export function remove_parens(node) {
+  * @param {number} index
+  */
+ function get_comment_handlers(source, comments, index = 0) {
++	let trailing_end = -1;
++	let trailing_start = 0;
 +
- 	/**
- 	 * @param {TemplateNode} anchor
- 	 * @param {boolean} transition
-@@ -93,12 +98,21 @@ export class BranchManager {
++	/**
++	 * Cache the permitted suffix before the pending comment. Failed checks must also be
++	 * constant-time for ancestors, even when a long whitespace gap ends in a newline.
++	 * @param {number} start
++	 * @param {number} end
++	 */
++	function only_trailing(start, end) {
++		if (end !== trailing_end) {
++			trailing_end = end;
++			trailing_start = end;
++
++			while (trailing_start > 0) {
++				const code = source.charCodeAt(trailing_start - 1);
++				if (code !== 44 && code !== 41 && code !== 32 && code !== 9) break;
++				trailing_start -= 1;
++			}
++		}
++
++		return start >= trailing_start;
++	}
++
+ 	return {
+ 		/**
+ 		 * @param {boolean} block
+@@ -374,7 +398,6 @@ function get_comment_handlers(source, comments, index = 0) {
+ 						const parent = /** @type {any} */ (path.at(-1));
+ 
+ 						if (parent === undefined || node.end !== parent.end) {
+-							const slice = source.slice(node.end, comments[0].start);
+ 							const is_last_in_body =
+ 								((parent?.type === 'BlockStatement' || parent?.type === 'Program') &&
+ 									parent.body.indexOf(node) === parent.body.length - 1) ||
+@@ -393,7 +416,10 @@ function get_comment_handlers(source, comments, index = 0) {
+ 									(node.trailingComments ||= []).push(comment);
+ 									comments.shift();
+ 								}
+-							} else if (node.end <= comments[0].start && /^[,) \t]*$/.test(slice)) {
++							} else if (
++								node.end <= comments[0].start &&
++								only_trailing(node.end, comments[0].start)
++							) {
+ 								node.trailingComments = [/** @type {CommentWithLocation} */ (comments.shift())];
+ 							}
+ 						}
+```
+
+**File**: `packages/svelte/tests/parser-modern/test.ts` (modified, +48/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import * as fs from 'node:fs';
+-import { assert, it } from 'vitest';
++import { assert, it, vi } from 'vitest';
+ import { parse, print } from 'svelte/compiler';
+ import { try_load_json } from '../helpers.js';
+ import { suite, type BaseTest } from '../suite.js';
+@@ -285,3 +285,50 @@ it.each<[string, string]>([
+ 		assert.equal((attribute.value[0] as AST.Text).data, expected);
  	}
- 
- 	/**
-+	 * @param {Effect | null} block The controlling block for deferred commits
- 	 * @param {Batch} batch
- 	 */
--	#commit = (batch) => {
-+	#commit(block, batch) {
- 		// if this batch was made obsolete, bail
- 		if (!this.#batches.has(batch)) return;
- 
-+		// A later eager block run may have deselected an ancestor before we commit.
-+		if (block && batch.is_skipped(block)) {
-+			// If the outro reverses, rerun the block even if its inputs haven't changed.
-+			set_signal_status(block, DIRTY);
-+			this.#discard(batch);
-+			return;
-+		}
+ });
 +
- 		var previous_renderer = custom_renderers_flag ? push_renderer(this.#renderer) : null;
- 
- 		try {
-@@ -175,7 +189,7 @@ export class BranchManager {
- 		} finally {
- 			if (custom_renderers_flag) pop_renderer(previous_renderer);
- 		}
--	};
-+	}
- 
- 	/**
- 	 * @param {Batch} batch
-@@ -252,10 +266,11 @@ export class BranchManager {
- 				}
- 			}
- 
--			batch.oncommit(this.#commit);
-+			this.#oncommit ??= this.#commit.bind(this, active_effect);
-+			batch.oncommit(this.#oncommit);
- 			batch.ondiscard(this.#discard);
- 		} else {
--			this.#commit(batch);
-+			this.#commit(null, batch);
- 
- 			// Sync mode only (remove once non-async mode is removed): an earlier eager block run
- 			// during `flush_queued_effects` ran with `defer = true` and may have skipped this branch
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/key-deferred-commit-outro/_config.js` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+import { flushSync } from 'svelte';
-+import { test } from '../../test';
-+
-+export default test({
-+	test({ assert, target, raf }) {
-+		const [hide, show] = target.querySelectorAll('button');
-+		const [output] = target.querySelectorAll('output');
-+		const [p] = output.querySelectorAll('p');
-+		raf.tick(100);
-+
-+		// Don't replay the intro (item is null) or insert the new branch during the outro.
-+		flushSync(() => hide.click());
-+		assert.equal(output.textContent, 'old');
-+
-+		// Reversing the outro must apply the change without another write to `changed`.
-+		flushSync(() => show.click());
-+		raf.tick(500);
-+		assert.equal(output.querySelector('p'), p);
-+		assert.equal(output.textContent, 'new');
-+	}
-+});
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/key-deferred-commit-outro/main.svelte` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+<script lang="ts">
-+	import { fade } from 'svelte/transition';
-+
-+	let item = $state<{ duration: number } | null>({ duration: 100 });
-+	let hide = $state(false);
-+	let changed = $state(false);
-+
-+	// Queue both nested blocks, then start their parent's outro in the same flush.
-+	$effect(() => {
-+		if (hide) {
-+			item = { duration: 100 };
-+			changed = true;
-+		}
-+	});
-+
-+	$effect(() => {
-+		if (hide) item = null;
-+	});
-+</script>
-+
-+<button onclick={() => (hide = true)}>hide</button>
-+<button onclick={() => (item = { duration: 100 })}>show</button>
-+
-+<output>
-+	{#if item}
-+		<div out:fade>
-+			{#key item.duration}
-+				<p in:fade={{ duration: item.duration }}>{#if changed}new{:else}old{/if}</p>
-+			{/key}
-+		</div>
-+	{/if}
-+</output>
-```
-
----
-
-### Incident Patch 2: `828711dd` (2026-12-14)
-**Commit Message**: fix: preserve dependency tracking across untracked nested reads (#19507)
-
-Fixes https://github.com/sveltejs/svelte/issues/19506
-
-A keyed each block can permanently unsubscribe from its collection when
-removing an item runs a teardown that reads a derived. The teardown
-temporarily clears `active_reaction`, but evaluating the derived
-advances the read-version counter. When the suspended block resumes and
-rereads its collection, it records the same dependency twice. A
-subsequent run removes the duplicate and inadvertently removes its only
-subscription, leaving the list stale while other expressions continue
-updating.
-
-The version-based deduplication introduced by
-[#17503](https://github.com/sveltejs/svelte/pull/17503) refreshes the
-outer reaction’s read stamps after nested evaluations, avoiding per-read
-array/Set deduplication. It used the tracking context to identify that
-outer reaction, overlooking evaluations inside temporarily untracked
-contexts. The teardown-derived evaluations introduced by
-[#19030](https://github.com/sveltejs/svelte/pull/19030) expose this
-distinction during normal-mode each commits.
-
-Track the executing reaction independently of the tracking context, and
-refre
-
-**File**: `.changeset/tidy-reactions-return.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'svelte': patch
-+---
-+
-+fix: preserve reaction dependencies across untracked nested reads
-```
-
-**File**: `packages/svelte/src/internal/client/runtime.js` (modified, +34/-27)
-```diff
-@@ -95,6 +95,13 @@ let teardown_run = { v: undefined, wv: 0, e: false, assigned: false };
- /** @type {null | Reaction} */
- export let active_reaction = null;
- 
-+/**
-+ * The reaction whose dependencies are being collected. Unlike `active_reaction`, this
-+ * stays set when tracking is temporarily disabled (for example, during a teardown).
-+ * @type {null | Reaction}
-+ */
-+let updating_reaction = null;
-+
- export let untracking = false;
- 
- /** @param {null | Reaction} reaction */
-@@ -651,6 +658,7 @@ export function update_reaction(reaction) {
- 	var previous_view_read_versions = view_read_versions;
- 	var previous_untracked_writes = untracked_writes;
- 	var previous_reaction = active_reaction;
-+	var previous_updating_reaction = updating_reaction;
- 	var previous_sources = current_sources;
- 	var previous_component_context = component_context;
- 	var previous_untracking = untracking;
-@@ -665,6 +673,7 @@ export function update_reaction(reaction) {
- 	active_reaction = (flags & (BRANCH_EFFECT | ROOT_EFFECT)) === 0 ? reaction : null;
- 
- 	current_sources = null;
-+	updating_reaction = reaction;
- 	set_component_context(reaction.ctx);
- 	untracking = false;
- 	update_version = ++read_version;
-@@ -702,33 +711,11 @@ export function update_reaction(reaction) {
- 			}
- 		}
- 
--		// If we are returning to an previous reaction then
--		// we need to increment the read version to ensure that
--		// any dependencies in this reaction aren't marked with
--		// the same version
--		if (previous_reaction !== null && previous_reaction !== reaction) {
--			read_version++;
--
--			// update the `rv` of the previous reaction's deps — both existing and new —
--			// so that they are not added again
--			if (previous_reaction.deps !== null) {
--				for (let i = 0; i < previous_skipped_deps; i += 1) {
--					previous_reaction.deps[i].rv = read_version;
--				}
--			}
--
--			if (previous_deps !== null) {
--				for (const dep of previous_deps) {
--					dep.rv = read_version;
--				}
--			}
--
--			if (untracked_writes !== null) {
--				if (previous_untracked_writes === null) {
--					previous_untracked_writes = untracked_writes;
--				} else {
--					previous_untracked_writes.push(.../** @type {Source[]} */ (untracked_writes));
--				}
-+		if (previous_reaction !== null && previous_reaction !== reaction && untracked_writes !== null) {
-+			if (previous_untracked_writes === null) {
-+				previous_untracked_writes = untracked_writes;
-+			} else {
-+				previous_untracked_writes.push(.../** @type {Source[]} */ (untracked_writes));
- 			}
- 		}
- 
-@@ -763,12 +750,32 @@ export function update_reaction(reaction) {
- 			});
- 		}
- 
-+		// A nested run advances the read version even if tracking was temporarily
-+		// disabled. Refresh the suspended run's reads so that they aren't added again,
-+		// and so that values read only by the nested run can still become dependencies.
-+		if (previous_updating_reaction !== null && previous_updating_reaction !== reaction) {
-+			read_version++;
-+
-+			if (previous_updating_reaction.deps !== null) {
-+				for (let i = 0; i < previous_skipped_deps; i += 1) {
-+					previous_updating_reaction.deps[i].rv = read_version;
-+				}
-+			}
-+
-+			if (previous_deps !== null) {
-+				for (const dep of previous_deps) {
-+					dep.rv = read_version;
-+				}
-+			}
-+		}
-+
- 		reaction.f ^= REACTION_IS_UPDATING;
- 		new_deps = previous_deps;
- 		skipped_deps = previous_skipped_deps;
- 		view_read_versions = previous_view_read_versions;
- 		untracked_writes = previous_untracked_writes;
- 		active_reaction = previous_reaction;
-+		updating_reaction = previous_updating_reaction;
- 		current_sources = previous_sources;
- 		set_component_context(previous_component_context);
- 		untracking = previous_untracking;
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/derived-throw-untrack/_config.js` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+import { flushSync } from 'svelte';
-+import { test } from '../../test';
-+
-+export default test({
-+	test({ assert, target }) {
-+		const [button] = target.querySelectorAll('button');
-+		const [output] = target.querySelectorAll('output');
-+
-+		assert.htmlEqual(output.innerHTML, '0');
-+		flushSync(() => button.click());
-+		assert.htmlEqual(output.innerHTML, '1');
-+	}
-+});
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/derived-throw-untrack/main.svelte` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+<script lang="ts">
-+	import { untrack } from 'svelte';
-+
-+	let count = $state(0);
-+	let value = $state(-1);
-+
-+	const throwing = $derived.by(() => {
-+		throw new Error(String(count));
-+	});
-+
-+	$effect(() => {
-+		try {
-+			untrack(() => throwing);
-+		} catch {
-+			// The derived already read count, but the effect must track it independently.
-+			value = count;
-+		}
-+	});
-+</script>
-+
-+<button onclick={() => count++}>increment</button>
-+<output>{value}</output>
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/nested-untracked-derived-read/_config.js` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+import { flushSync } from 'svelte';
-+import { test } from '../../test';
-+
-+export default test({
-+	test({ assert, target }) {
-+		const [a, b, toggle] = target.querySelectorAll('button');
-+		const [sum, list] = target.querySelectorAll('output');
-+
-+		// The effect must track b even though the teardown already read it.
-+		assert.htmlEqual(sum.innerHTML, '0');
-+		flushSync(() => b.click());
-+		assert.htmlEqual(sum.innerHTML, '1');
-+		flushSync(() => a.click());
-+		assert.htmlEqual(sum.innerHTML, '3');
-+		flushSync(() => b.click());
-+		assert.htmlEqual(sum.innerHTML, '4');
-+
-+		// Removing an item must not unsubscribe the block from shown.
-+		assert.equal(list.textContent, '123');
-+		flushSync(() => toggle.click());
-+		assert.equal(list.textContent, '23');
-+		flushSync(() => toggle.click());
-+		assert.equal(list.textContent, '123');
-+	}
-+});
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/nested-untracked-derived-read/main.svelte` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+<script lang="ts">
-+	let a = $state(0);
-+	let b = $state(0);
-+	let sum = $state(0);
-+	const inner = $derived(b * 2);
-+
-+	$effect(() => {
-+		const first = a;
-+		const cleanup = $effect.root(() => () => {
-+			inner;
++it.each([' ', '\t'])('does not repeatedly scan trailing %j gaps in nested expressions', (space) => {
++	for (const newline of ['\n', '\r', '\u2028', '\u2029', '']) {
++		const depth = 64;
++		const prefix = '{' + '('.repeat(depth) + '0' + ')'.repeat(depth);
++		const source = prefix + space.repeat(4096) + newline + '/* trailing */}';
++		const gap_index = prefix.length + 2048;
++		const char_code_at = String.prototype.charCodeAt;
++		const slice = String.prototype.slice;
++		let reads = 0;
++		const char_spy = vi.spyOn(String.prototype, 'charCodeAt').mockImplementation(function (
++			this: string,
++			index
++		) {
++			if (this === source && index === gap_index) reads += 1;
++			return char_code_at.call(this, index);
 +		});
-+		cleanup();
++		// Also count gaps sliced out for a regexp check, rather than scanned in place.
++		const slice_spy = vi.spyOn(String.prototype, 'slice').mockImplementation(function (
++			this: string,
++			start = 0,
++			end
++		) {
++			if (this === source && start <= gap_index && end !== undefined && end > gap_index) {
++				reads += 1;
++			}
++			return slice.call(this, start, end);
++		});
 +
-+		sum = first + a + b;
-+	});
++		let ast: AST.Root;
++		try {
++			ast = parse(source, { modern: true });
++		} finally {
++			char_spy.mockRestore();
++			slice_spy.mockRestore();
++		}
 +
-+	let hidden = $state(false);
-+	let count = $state(3);
-+	const list = $derived(hidden ? [2, 3] : [1, 2, 3]);
-+	const shown = $derived(list.slice(-count));
-+
-+	$effect(() => {
-+		count = list.length;
-+	});
-+</script>
-+
-+<button onclick={() => a++}>a</button>
-+<button onclick={() => b++}>b</button>
-+<button onclick={() => (hidden = !hidden)}>toggle</button>
-+
-+<output>{sum}</output>
-+<output>
-+	{#each shown as item (item)}
-+		<span {@attach () => () => list}>{item}</span>
-+	{/each}
-+</output>
++		const tag = ast.fragment.nodes[0] as AST.ExpressionTag;
++		assert.equal(tag.expression.type, 'Literal');
++		assert.deepEqual(
++			tag.expression.trailingComments?.map((comment) => comment.value),
++			[' trailing ']
++		);
++		// Parsing and comment attachment may each read the gap, but not once per parenthesis.
++		assert.isBelow(reads, 8);
++	}
++});
 ```
 
 ---
 
-### Incident Patch 3: `635d020b` (2026-12-15)
-**Commit Message**: fix: don't replay an effect that threw while async work is pending (#19259)
+### Incident Patch 2: `947f48e6` (2026-12-20)
+**Commit Message**: fix: preserve store subscriptions started during cleanup (#19861)
 
-When a block effect throws during traversal and the batch still has
-blocking async work, `#process` keeps the batch so it can commit once
-that work finishes (#18264). The effect that threw stayed in
-`#dirty_reactions`, so every later pass over the batch replayed it, and
-a deterministic error like a duplicate key threw again and got the batch
-discarded before the async result rendered. The fix removes the effect
-from `#dirty_reactions` when it throws.
-`async-each-key-duplicate-pending` fails on main, and the two
-`async-error-while-pending` samples pass on main to keep the #18264
-behavior covered.
+I found that a store can stop notifying a new subscriber if the last
+subscriber's cleanup starts another subscription.
+
+I reproduced this with a readable store whose cleanup signals another
+store to reconnect. The new subscriber received the initial value,
+missed the next update and left its event handler registered after
+unsubscribing.
+
+The old unsubscribe call cleared `stop` after cleanup returned,
+overwriting the new subscription's teardown. I now clear the old
+reference before calling it. This leaves any new teardown in place.
 
 ### Before submitting the PR, please make sure you do the following
 
-- [x] It's really useful if your PR references an issue where it is
-discussed ahead of time. In many cases, features are absent for a
-reason. For large changes, please create an RFC:
-https://github.com/sveltejs/rfcs
-- [x] Prefix your PR title with `feat:`, `fix:`, `chore:`, or `docs:`.
-- [x] This message body should clearly illustrate what problems it
-solves.
-- [x] Ideally, include a test that fails without this PR but passes with
-it.
-- [x] If th
+- [ ] Reference a prior discussion if applicable. I found this while
+testing cleanup and couldn't find a matching issue.
+- [x] Prefix the title with `fix:`.
+- [x] Explain the problem.
+- [x] Include a regression test that fails on main.
+- [x] Add a changeset.
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-each-key-duplicate-pending/_config.js` (added, +18/-0)
+### Tests and linting
+
+- [x] Run `pnpm test` and `pnpm lint`.
+
+**File**: `.changeset/store-subscription-cleanup.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,18 @@
-+import { flushSync, tick } from 'svelte';
-+import { test } from '../../test';
+@@ -0,0 +1,5 @@
++---
++'svelte': patch
++---
 +
-+export default test({
-+	mode: ['client'],
-+
-+	async test({ assert, target }) {
-+		await tick();
-+		const [add] = target.querySelectorAll('button');
-+		assert.htmlEqual(target.innerHTML, '<button>add</button><p>1</p><span>1</span>');
-+
-+		assert.throws(() => flushSync(() => add.click()), /each_key_duplicate/);
-+
-+		// The pending length update should commit without retrying the failed each block.
-+		await tick();
-+		assert.htmlEqual(target.innerHTML, '<button>add</button><p>2</p><span>1</span>');
-+	}
-+});
++fix: preserve store subscriptions started during cleanup
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-each-key-duplicate-pending/main.svelte` (added, +14/-0)
+**File**: `packages/svelte/src/store/shared/index.js` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,14 @@
-+<script>
-+	let items = $state([1]);
-+</script>
+@@ -86,8 +86,10 @@ export function writable(value, start = noop) {
+ 		return () => {
+ 			subscribers.delete(subscriber);
+ 			if (subscribers.size === 0 && stop) {
+-				stop();
++				// Cleanup can start a new subscription with its own stop function.
++				const cleanup = stop;
+ 				stop = null;
++				cleanup();
+ 			}
+ 		};
+ 	}
+```
+
+**File**: `packages/svelte/tests/store/test.ts` (modified, +23/-0)
+```diff
+@@ -70,6 +70,29 @@ describe('writable', () => {
+ 		assert.equal(called, 0);
+ 	});
+ 
++	it('keeps a subscription started during cleanup', () => {
++		const values: number[] = [];
++		let cleanups = 0;
++		let unsubscribe: () => void;
 +
-+<button onclick={() => items.push(1)}>add</button>
++		const store = writable(0, () => {
++			return () => {
++				cleanups += 1;
++				if (cleanups === 1) {
++					unsubscribe = store.subscribe((value) => values.push(value));
++				}
++			};
++		});
 +
-+<svelte:boundary>
-+	<p>{await items.length}</p>
-+	{#snippet pending()}{/snippet}
-+</svelte:boundary>
++		unsubscribe = store.subscribe(() => {});
++		unsubscribe();
++		store.set(1);
++		unsubscribe();
 +
-+{#each items as item (item)}
-+	<span>{item}</span>
-+{/each}
++		assert.deepEqual(values, [0, 1]);
++		assert.equal(cleanups, 2);
++	});
++
+ 	it('does not assume immutable data', () => {
+ 		const obj = {};
+ 		let called = 0;
+```
+
+---
+
+### Incident Patch 3: `25b9f812` (2026-12-21)
+**Commit Message**: fix: warn about classes inside top-level functions in Svelte modules (#19729)
+
+Fixes https://github.com/sveltejs/svelte/issues/19728
+
+A class declared inside a module function is recreated on every call.
+That's the cost `perf_avoid_nested_class` was introduced to flag
+([#9583](https://github.com/sveltejs/svelte/pull/9583),
+[#9592](https://github.com/sveltejs/svelte/pull/9592)). But the warning
+allowed one level of function nesting everywhere except `<script
+module>`. That allowance is needed for a component's instance script,
+where depth 1 is the top level. In a `.svelte.js` or `.svelte.ts` file,
+it skipped the first nested class.
+
+Give only instance scripts the depth-1 allowance. Standalone modules use
+`ast_type: null`
+([#15297](https://github.com/sveltejs/svelte/pull/15297)), now explicit
+in the analysis state type. Changing that to `'module'` would conflate
+them with `<script module>` and reject valid default exports, including
+`export { x as default }`
+([#14368](https://github.com/sveltejs/svelte/pull/14368),
+[#16447](https://github.com/sveltejs/svelte/pull/16447)). The
+distinction also leaves `$host` placement checks untouched.
+
+The regression case puts a default-exported top-
+
+**File**: `.changeset/quiet-classes-warn.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'svelte': patch
++---
++
++fix: warn about classes declared inside top-level functions in `.svelte.js` and `.svelte.ts` modules
+```
+
+**File**: `packages/svelte/src/compiler/phases/2-analyze/index.js` (modified, +1/-1)
+```diff
+@@ -339,9 +339,9 @@ export function analyze_module(source, options) {
+ 			scopes,
+ 			analysis: /** @type {ComponentAnalysis} */ (analysis),
+ 			state_fields: null,
++			ast_type: null,
+ 			// TODO the following are not needed for modules, but we have to pass them in order to avoid type error,
+ 			// and reducing the type would result in a lot of tedious type casts elsewhere - find a good solution one day
+-			ast_type: /** @type {any} */ (null),
+ 			component_slots: /** @type {Set<string>} */ (new Set()),
+ 			expression: null,
+ 			function_depth: 0,
+```
+
+**File**: `packages/svelte/src/compiler/phases/2-analyze/types.d.ts` (modified, +2/-1)
+```diff
+@@ -9,7 +9,8 @@ export interface AnalysisState {
+ 	scopes: Map<AST.SvelteNode, Scope>;
+ 	analysis: ComponentAnalysis;
+ 	options: ValidatedCompileOptions;
+-	ast_type: 'instance' | 'template' | 'module';
++	/** The part of the component being analyzed, or `null` for a standalone module. */
++	ast_type: 'instance' | 'template' | 'module' | null;
+ 	fragment: AST.Fragment | null;
+ 	/**
+ 	 * Tag name of the parent element. `null` if the parent is `svelte:element`, `#snippet`, a component or the root.
+```
+
+**File**: `packages/svelte/src/compiler/phases/2-analyze/visitors/ClassDeclaration.js` (modified, +2/-4)
+```diff
+@@ -12,10 +12,8 @@ export function ClassDeclaration(node, context) {
+ 		validate_identifier_name(context.state.scope.get(node.id.name));
+ 	}
+ 
+-	// In modules, we allow top-level module scope only, in components, we allow the component scope,
+-	// which is function_depth of 1. With the exception of `new class` which is also not allowed at
+-	// component scope level either.
+-	const allowed_depth = context.state.ast_type === 'module' ? 0 : 1;
++	// Only the instance script has a top-level function depth of 1.
++	const allowed_depth = context.state.ast_type === 'instance' ? 1 : 0;
+ 
+ 	if (context.state.scope.function_depth > allowed_depth) {
+ 		w.perf_avoid_nested_class(node);
+```
+
+**File**: `packages/svelte/tests/validator/samples/nested-class-module/input.svelte.js` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++export default class TopLevel {}
++
++function f() {
++	class A {}
++}
+```
+
+**File**: `packages/svelte/tests/validator/samples/nested-class-module/warnings.json` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++[
++	{
++		"code": "perf_avoid_nested_class",
++		"message": "Avoid declaring classes below the top level scope",
++		"start": { "line": 4, "column": 1 },
++		"end": { "line": 4, "column": 11 }
++	}
++]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19724** (2026-12-15): fix: prevent DOM clobbering in FLIP ancestor traversal (@Rich-Harris)
-- **PR #19723** (2026-12-15): chore: remove unnecessary RENDER_EFFECT flag (@Rich-Harris)
-- **PR #19720** (2026-12-15): chore: fix bitmask collision (@Rich-Harris)
-- **PR #19715** (2026-12-15): fix: support `let:` directives on `<svelte:element>` (@wfatih)
-- **PR #19695** (2026-12-15): fix: defer `$state.eager` dirty checks until after pending updates (@Rich-Harris)
-- **PR #19686** (2026-12-14): fix: let acorn read patterns, types and snippet parameters from the template (@Nic-Polumeyv)
+- **PR #19897** (2026-12-21): fix: fall back to defaultValue/defaultChecked when value/checked is nullish during SSR (@r00tkrnl)
+- **PR #19895** (2026-12-20): chore: describe each element in one a11y table (@Nic-Polumeyv)
+- **PR #19893** (2026-12-20): fix: explain when browsers reject the device-pixel content box (@Rich-Harris)
+- **PR #19892** (2026-12-20): fix: cache trailing-comment gap boundaries (@Rich-Harris)
+- **PR #19891** (2026-12-21): docs: suggest `npx sv migrate class` in class directive deprecation details (@Rich-Harris)
+- **PR #19887** (2026-12-20): fix: warn about every string that contains bidirectional control characters (@Nic-Polumeyv)
 
 ---
 
@@ -2434,16 +2278,16 @@ it.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. discard deferred commits in deselected branch managers
+## X. cache trailing-comment gap boundaries
 
 **RULE**:
-When implementing operations in `.changeset/calm-branches-rest.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/fix-cache-trailing-comment-gaps.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75b480ae`: discard deferred commits in deselected branch managers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `69ec460e`: cache trailing-comment gap boundaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/calm-branches-rest.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/fix-cache-trailing-comment-gaps.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
@@ -2452,7 +2296,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 'svelte': patch
 ---
 
-fix: prevent deferred block updates from replaying intros or replacing content during a parent outro
+fix: avoid repeatedly scanning rejected trailing-comment gaps in nested expressions
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2462,7 +2306,7 @@ fix: prevent deferred block updates from replaying intros or replacing content d
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75b480ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `69ec460e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

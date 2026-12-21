@@ -20783,3 +20783,7 @@
 | `CYCLE-20261221-33MX` | `2026-12-21T16:11:49.161Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14036` | Yes (`027a507c...`) |
 | `CYCLE-20261221-36JN` | `2026-12-21T16:11:52.931Z` | `apache/zookeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15290` | Yes (`4ae28737...`) |
 | `CYCLE-20261221-38Y9` | `2026-12-21T16:11:56.049Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15291` | Yes (`6f44a72e...`) |
+| `CYCLE-20261221-JO2X` | `2026-12-21T16:24:42.153Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15292` | Yes (`2eec1f78...`) |
+| `CYCLE-20261221-JQBB` | `2026-12-21T16:24:45.047Z` | `sveltejs/svelte` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15293` | Yes (`0329860d...`) |
+| `CYCLE-20261221-JTE7` | `2026-12-21T16:24:49.039Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15294` | Yes (`f34cef19...`) |
+| `CYCLE-20261221-JYUH` | `2026-12-21T16:24:56.105Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`945504e1...`) |
