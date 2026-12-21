@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-X8Y8",
-    "timestamp": "2026-12-19T07:40:02.576Z",
-    "repository": "CompVis/stable-diffusion-v1-4",
-    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-    "contentHash": "249346619290af8aaa267d67b275e7a26976bb5e2bb8a0c068de62f7554b9edb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-XB69",
-    "timestamp": "2026-12-19T07:40:05.457Z",
-    "repository": "google/tcmalloc",
-    "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-XG1H",
-    "timestamp": "2026-12-19T07:40:11.765Z",
-    "repository": "TypeWhisper/typewhisper-mac",
-    "learningId": "learn-github-typewhisper-typewhisper-mac",
-    "contentHash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-AOGW",
     "timestamp": "2026-12-19T07:50:29.216Z",
     "repository": "hexgrad/Kokoro-82M",
@@ -7492,6 +7447,51 @@
     "contentHash": "b790f2aec5b53e7aeb2a3dbf70a4b34d4ad6a8285514b515aa26964ac58610a6",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-B0W4",
+    "timestamp": "2026-12-21T21:25:54.628Z",
+    "repository": "dubzzz/fast-check",
+    "learningId": "learn-github-dubzzz-fast-check",
+    "contentHash": "a654baa43082397752b8d4aa4f8e41c53626f91559e525336a616cffad6f2091",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-B6MW",
+    "timestamp": "2026-12-21T21:26:02.072Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "8c2c6fa5b49b5a1f98b5f36162a6ecc03e0fbf5466a66d2cd0047a4040d6883d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-BAFA",
+    "timestamp": "2026-12-21T21:26:06.982Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "7916e3d3",
+    "sourceVersion": "f3f035b9",
     "license": "Apache-2.0",
-    "contentHash": "9c09389f65df6da965824b271eaba493a85576398bde30f55e467c4b61270224",
-    "lastHarvestedAt": "2026-12-19T02:03:37.584Z",
+    "contentHash": "8c2c6fa5b49b5a1f98b5f36162a6ecc03e0fbf5466a66d2cd0047a4040d6883d",
+    "lastHarvestedAt": "2026-12-21T21:26:02.079Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "1fcf62e9",
+    "sourceVersion": "6fedf4f5",
     "license": "MIT",
-    "contentHash": "52647a41eb05ffdaf266e789759e08fccff4cbf20227f3e42db946549a2f5ef4",
-    "lastHarvestedAt": "2026-12-20T13:45:29.849Z",
+    "contentHash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
+    "lastHarvestedAt": "2026-12-21T21:26:06.988Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -10263,10 +10263,10 @@
     "repository": "dubzzz/fast-check",
     "platform": "github",
     "sourceUrl": "https://github.com/dubzzz/fast-check",
-    "sourceVersion": "b82c8a58",
+    "sourceVersion": "1ee59510",
     "license": "MIT",
-    "contentHash": "439f319247d43c2dbee6344746807321475778fdfff5b8377d5abd620fbce461",
-    "lastHarvestedAt": "2026-12-16T01:26:37.499Z",
+    "contentHash": "a654baa43082397752b8d4aa4f8e41c53626f91559e525336a616cffad6f2091",
+    "lastHarvestedAt": "2026-12-21T21:25:54.634Z",
     "learningId": "learn-github-dubzzz-fast-check"
   },
   "react-react-native": {

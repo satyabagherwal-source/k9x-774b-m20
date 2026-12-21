@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T21:10:30.803Z",
+  "last_updated": "2026-12-21T21:26:06.998Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "9c09389f65df6da965824b271eaba493a85576398bde30f55e467c4b61270224",
-      "verified_at": "2026-12-19T02:03:37.596Z",
+      "content_hash": "8c2c6fa5b49b5a1f98b5f36162a6ecc03e0fbf5466a66d2cd0047a4040d6883d",
+      "verified_at": "2026-12-21T21:26:02.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:03:37.596Z"
+      "last_updated": "2026-12-21T21:26:02.088Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "552faf417500b63c4873936cbfd5865c67f83e595a8ddb106ba4ea2562d74d93",
-      "verified_at": "2026-12-20T20:48:10.055Z",
+      "content_hash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
+      "verified_at": "2026-12-21T21:26:06.997Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T20:48:10.055Z"
+      "last_updated": "2026-12-21T21:26:06.997Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -15411,14 +15411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dubzzz-fast-check",
-      "content_hash": "439f319247d43c2dbee6344746807321475778fdfff5b8377d5abd620fbce461",
-      "verified_at": "2026-12-16T01:26:37.509Z",
+      "content_hash": "a654baa43082397752b8d4aa4f8e41c53626f91559e525336a616cffad6f2091",
+      "verified_at": "2026-12-21T21:25:54.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:26:37.509Z"
+      "last_updated": "2026-12-21T21:25:54.642Z"
     },
     "react/react-native": {
       "repository": "react/react-native",

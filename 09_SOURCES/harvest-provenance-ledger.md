@@ -20871,3 +20871,6 @@ Every entry in this ledger must capture:
 | `learn-github-mochajs-mocha` | `https://github.com/mochajs/mocha` | `2276e75a` | Multi-dimensional audit evidence | 2026-12-21T21:10:20.584Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `16f204be` | Multi-dimensional audit evidence | 2026-12-21T21:10:30.791Z |
 | `learn-dom-d-48e56e8b` | `project://bitterbot-ai-bitterbot-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | 2026-12-21T21:11:16.754Z |
+| `learn-github-dubzzz-fast-check` | `https://github.com/dubzzz/fast-check` | `1ee59510` | Multi-dimensional audit evidence | 2026-12-21T21:25:54.634Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `f3f035b9` | Multi-dimensional audit evidence | 2026-12-21T21:26:02.079Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `6fedf4f5` | Multi-dimensional audit evidence | 2026-12-21T21:26:06.988Z |

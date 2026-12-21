@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T21:11:22.343Z",
+  "last_updated": "2026-12-21T21:26:19.265Z",
   "total_records": 4576,
   "domains": {
     "A": {
@@ -10785,10 +10785,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "88d178d982041bb45c76c1bca9379c18a10a7fa93a707bae9001033d6ae208cd",
-      "created_at": "2026-12-20T20:48:10.732Z"
+      "content_hash": "1fcde2460d9200ff3620a239752179cc02a2d68736f906481c081bf426ef06b7",
+      "created_at": "2026-12-21T21:26:07.708Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -26248,8 +26248,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "ba4e4fb311476ba73416c96f268e2aae4e2fd793d861fb2516f7bfcbe5c27c7c",
-      "created_at": "2026-12-20T13:45:35.656Z"
+      "content_hash": "537f83b1285ce63514ac9b5461919cc8aa13d05b8578f50add02115ae2897db2",
+      "created_at": "2026-12-21T21:26:19.265Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -27362,8 +27362,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "ecca6199071e9a259c55c47dce8af76541d3170264bfcb9509bac9fd6d290ec7",
-      "created_at": "2026-12-19T02:03:38.266Z"
+      "content_hash": "095804c2d7fe7810340279595a697497bd7234a7cb2048d217200be167782be3",
+      "created_at": "2026-12-21T21:26:02.777Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -27380,8 +27380,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "4ed4f101e8022da4d3dba1a1d38e1068c1651b86a83613a2058f251e660817fd",
-      "created_at": "2026-12-19T02:03:52.013Z"
+      "content_hash": "f70db172b03ac836d5361eeb294d9a8e8af7e996d27034586c3fa9ee1d59372c",
+      "created_at": "2026-12-21T21:26:17.764Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",
@@ -29189,8 +29189,8 @@
       "title": "Technical Construction Intelligence: dubzzz/fast-check Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dubzzz-fast-check-technical-construction-intelligence-dubzzz-fast-check-core-inv.md",
       "repository": "dubzzz/fast-check",
-      "content_hash": "3a44641f45f10844b7907dfc971f9bd0e603a4dc23df18050814cf7cf6ba30f3",
-      "created_at": "2026-12-16T01:26:38.307Z"
+      "content_hash": "11ba8249ff7c249f6ea49b45e043465f041f9e97a802c259ef162f1b53552f26",
+      "created_at": "2026-12-21T21:25:55.347Z"
     },
     "domain_intelligence-technical-construction-intelligence-trinodb-trino-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-trinodb-trino-core-invariants",
@@ -29275,8 +29275,8 @@
       "title": "Technical Construction Intelligence: dubzzz-fast-check-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dubzzz-fast-check-learnings-technical-construction-intelligence-dubzzz-fast-chec.md",
       "repository": "dubzzz-fast-check-learnings",
-      "content_hash": "7fdb757b42769ab6189da3bf8638eb51276e7e97748ce090c6820dd8bbcd02cd",
-      "created_at": "2026-12-16T01:26:57.061Z"
+      "content_hash": "5574825f18f42a6f7e0bbcab1089b412669515c7a1c9f1fb6e011b4411b43203",
+      "created_at": "2026-12-21T21:26:15.137Z"
     },
     "DOM-H-C6C068D9": {
       "record_id": "DOM-H-C6C068D9",

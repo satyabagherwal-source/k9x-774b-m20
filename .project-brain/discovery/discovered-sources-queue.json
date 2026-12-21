@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T21:11:17.491Z",
+  "updated_at": "2026-12-21T21:26:16.983Z",
   "stats": {
-    "total_discovered": 21384,
-    "approved_pending_harvest": 20338,
+    "total_discovered": 21403,
+    "approved_pending_harvest": 20357,
     "harvested_count": 0,
     "rejected_count": 1046,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20319,
+      "COMMUNITY_AND_EXPERT": 20338,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -463157,6 +463157,424 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
         "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-B8CDA0ED99EA": {
+      "id": "SRC-B8CDA0ED99EA",
+      "url": "https://knip.dev/",
+      "title": "https://knip.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:11.381Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-40D99E4B1617": {
+      "id": "SRC-40D99E4B1617",
+      "url": "https://redirect.github.com/webpro-nl/knip/tree/HEAD/packages/knip",
+      "title": "https://redirect.github.com/webpro-nl/knip/tree/HEAD/packages/knip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:11.573Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-30D8D42112B6": {
+      "id": "SRC-30D8D42112B6",
+      "url": "https://renovatebot.com/diffs/npm/knip/6.56.2/6.57.0",
+      "title": "https://renovatebot.com/diffs/npm/knip/6.56.2/6.57.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:11.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-6C8D27A34416": {
+      "id": "SRC-6C8D27A34416",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/knip/6.57.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/knip/6.57.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:11.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-36B4A75FCA40": {
+      "id": "SRC-36B4A75FCA40",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/knip/6.56.2/6.57.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/knip/6.56.2/6.57.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:12.123Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-26CDE815F148": {
+      "id": "SRC-26CDE815F148",
+      "url": "https://redirect.github.com/webpro-nl/knip/releases/tag/knip%406.57.0",
+      "title": "https://redirect.github.com/webpro-nl/knip/releases/tag/knip%406.57.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:12.298Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-D151FEDE0DCB": {
+      "id": "SRC-D151FEDE0DCB",
+      "url": "https://redirect.github.com/webpro-nl/knip/compare/knip@6.56.2...knip@6.57.0",
+      "title": "https://redirect.github.com/webpro-nl/knip/compare/knip@6.56.2...knip@6.57.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:12.482Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-E67A8104AC83": {
+      "id": "SRC-E67A8104AC83",
+      "url": "https://redirect.github.com/webpro-nl/knip/issues/2620",
+      "title": "https://redirect.github.com/webpro-nl/knip/issues/2620",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:12.663Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-A05AAAF86867": {
+      "id": "SRC-A05AAAF86867",
+      "url": "https://redirect.github.com/webpro-nl/knip/commit/5fff66b6af59f8fd6a424a393438b9dfc4417053",
+      "title": "https://redirect.github.com/webpro-nl/knip/commit/5fff66b6af59f8fd6a424a393438b9dfc4417053",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:12.844Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-EB4CBBBD8E56": {
+      "id": "SRC-EB4CBBBD8E56",
+      "url": "https://redirect.github.com/derdossi",
+      "title": "https://redirect.github.com/derdossi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:13.017Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-77CBC5E16DC7": {
+      "id": "SRC-77CBC5E16DC7",
+      "url": "https://redirect.github.com/webpro-nl/knip/issues/2621",
+      "title": "https://redirect.github.com/webpro-nl/knip/issues/2621",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:13.196Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-65BAB63975D4": {
+      "id": "SRC-65BAB63975D4",
+      "url": "https://redirect.github.com/webpro-nl/knip/commit/52af0e7f48bed4de8d6c793bf9631e6264dd50b9",
+      "title": "https://redirect.github.com/webpro-nl/knip/commit/52af0e7f48bed4de8d6c793bf9631e6264dd50b9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:13.374Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-B3CD09CE5DB3": {
+      "id": "SRC-B3CD09CE5DB3",
+      "url": "https://github.com/dubzzz/fast-check/new/renovate/knip-6.x?filename=.changeset%2Fold-friends-bathe.md&value=---%0A%0A---%0A%0A%E2%AC%86%EF%B8%8F+Update+dependency+knip+to+%5E6.57.0%0A",
+      "title": "https://github.com/dubzzz/fast-check/new/renovate/knip-6.x?filename=.changeset%2Fold-friends-bathe.md&value=---%0A%0A---%0A%0A%E2%AC%86%EF%B8%8F+Update+dependency+knip+to+%5E6.57.0%0A",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:13.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-F4471BE529F0": {
+      "id": "SRC-F4471BE529F0",
+      "url": "https://github.com/dubzzz/fast-check/new/claude/drop-lookarounds-word-boundaries?filename=.changeset%2Fperky-paths-hammer.md&value=---%0A%22fast-check%22%3A+patch%0A---%0A%0A%F0%9F%94%A5+Reject+lookarounds+and+word+boundaries+in+the+tokenizer+of+%60stringMatching%60%0A",
+      "title": "https://github.com/dubzzz/fast-check/new/claude/drop-lookarounds-word-boundaries?filename=.changeset%2Fperky-paths-hammer.md&value=---%0A%22fast-check%22%3A+patch%0A---%0A%0A%F0%9F%94%A5+Reject+lookarounds+and+word+boundaries+in+the+tokenizer+of+%60stringMatching%60%0A",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:14.162Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-E14318E87D24": {
+      "id": "SRC-E14318E87D24",
+      "url": "https://github.com/nodejs/node/issues/68197",
+      "title": "https://github.com/nodejs/node/issues/68197",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:14.338Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-1879DEF7A32A": {
+      "id": "SRC-1879DEF7A32A",
+      "url": "https://github.com/go-piv/piv-go",
+      "title": "https://github.com/go-piv/piv-go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:16.195Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
+        "fileName": "sigstore-cosign-learnings.md"
+      }
+    },
+    "SRC-62AA19505017": {
+      "id": "SRC-62AA19505017",
+      "url": "https://github.com/go-piv/piv-go/releases",
+      "title": "https://github.com/go-piv/piv-go/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:16.382Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
+        "fileName": "sigstore-cosign-learnings.md"
+      }
+    },
+    "SRC-477DE1D00CF9": {
+      "id": "SRC-477DE1D00CF9",
+      "url": "https://github.com/go-piv/piv-go/compare/v2.6.0...v2.7.0",
+      "title": "https://github.com/go-piv/piv-go/compare/v2.6.0...v2.7.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:16.563Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
+        "fileName": "sigstore-cosign-learnings.md"
+      }
+    },
+    "SRC-A3BA45798335": {
+      "id": "SRC-A3BA45798335",
+      "url": "https://gitlab.com/gitlab-org/api/client-go/compare/v3.63.0...v3.70.0",
+      "title": "https://gitlab.com/gitlab-org/api/client-go/compare/v3.63.0...v3.70.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:26:16.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
+        "fileName": "sigstore-cosign-learnings.md"
       }
     }
   }

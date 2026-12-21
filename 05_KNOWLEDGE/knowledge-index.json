@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T21:11:22.783Z",
+  "last_updated": "2026-12-21T21:26:19.565Z",
   "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39320,
+  "total_items": 39327,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "49f9fd02",
-      "content_hash": "88d178d982041bb45c76c1bca9379c18a10a7fa93a707bae9001033d6ae208cd",
+      "source_version": "6fedf4f5",
+      "content_hash": "1fcde2460d9200ff3620a239752179cc02a2d68736f906481c081bf426ef06b7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T20:48:10.732Z"
+      "persisted_at": "2026-12-21T21:26:07.708Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "49f9fd02",
-      "content_hash": "e9ffae07f6e5bdec0104fcad4539fe81ecb5c977936e753be3bf3bd7481295eb",
+      "source_version": "6fedf4f5",
+      "content_hash": "9dd45a074ba71f3d8d4bc95f44e8a7573534e81c89a1a39b35f520059897cef2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T20:48:11.042Z"
+      "persisted_at": "2026-12-21T21:26:08.046Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214502,13 +214502,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "49f9fd02",
-      "content_hash": "552faf417500b63c4873936cbfd5865c67f83e595a8ddb106ba4ea2562d74d93",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "6fedf4f5",
+      "content_hash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214754,6 +214754,11 @@
           "number": 15171,
           "title": "Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHER",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15336,
+          "title": "Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214761,7 +214766,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T20:48:09.607Z",
+      "verified_at": "2026-12-21T21:26:06.609Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276260,9 +276265,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba4e4fb311476ba73416c96f268e2aae4e2fd793d861fb2516f7bfcbe5c27c7c",
+      "content_hash": "537f83b1285ce63514ac9b5461919cc8aa13d05b8578f50add02115ae2897db2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:45:35.656Z"
+      "persisted_at": "2026-12-21T21:26:19.265Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -276272,9 +276277,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f597fe6c19f2922a482b5abe15b308f8aacba92762c23dc0c16fa752561117b",
+      "content_hash": "abac2f4807fbe060e1ac0d808dd342220e4d1e7bc8984c0a8d0f79a9db1aea79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:45:36.043Z"
+      "persisted_at": "2026-12-21T21:26:19.565Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -283786,8 +283791,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "7916e3d3",
-      "content_hash": "9c09389f65df6da965824b271eaba493a85576398bde30f55e467c4b61270224",
+      "source_version": "f3f035b9",
+      "content_hash": "8c2c6fa5b49b5a1f98b5f36162a6ecc03e0fbf5466a66d2cd0047a4040d6883d",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -283920,6 +283925,11 @@
           "number": 14876,
           "title": "propagate shell completion generation errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15335,
+          "title": "bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283927,7 +283937,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:03:37.240Z",
+      "verified_at": "2026-12-21T21:26:01.651Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283969,10 +283979,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "7916e3d3",
-      "content_hash": "ecca6199071e9a259c55c47dce8af76541d3170264bfcb9509bac9fd6d290ec7",
+      "source_version": "f3f035b9",
+      "content_hash": "095804c2d7fe7810340279595a697497bd7234a7cb2048d217200be167782be3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T02:03:38.266Z"
+      "persisted_at": "2026-12-21T21:26:02.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -283981,10 +283991,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "7916e3d3",
-      "content_hash": "b1bead595cb4b9db17284a8ea472171d9962a3163eda03b10f6c10ba6786a94a",
+      "source_version": "f3f035b9",
+      "content_hash": "66d3fa03f6b0806365b6d80beb7c24f4efa91bcce8d33257aa32998cbec6607c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:03:38.655Z"
+      "persisted_at": "2026-12-21T21:26:03.082Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -284030,9 +284040,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ed4f101e8022da4d3dba1a1d38e1068c1651b86a83613a2058f251e660817fd",
+      "content_hash": "f70db172b03ac836d5361eeb294d9a8e8af7e996d27034586c3fa9ee1d59372c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T02:03:52.013Z"
+      "persisted_at": "2026-12-21T21:26:17.764Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -284042,9 +284052,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7e3e312d8b767f7edee22bf000c06fdc7950367247c438bba1bd5d62bc58796",
+      "content_hash": "9b2293a43ae6fd763303a4952b7d968f828de4238f1fc3cc2bb50b2081e1538e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:03:52.282Z"
+      "persisted_at": "2026-12-21T21:26:18.068Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -294259,8 +294269,8 @@
       "slug": "dubzzz-fast-check",
       "platform": "github",
       "source_url": "https://github.com/dubzzz/fast-check",
-      "source_version": "b82c8a58",
-      "content_hash": "439f319247d43c2dbee6344746807321475778fdfff5b8377d5abd620fbce461",
+      "source_version": "1ee59510",
+      "content_hash": "a654baa43082397752b8d4aa4f8e41c53626f91559e525336a616cffad6f2091",
       "dossier_path": "07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
       "promoted_rules": [
@@ -294308,6 +294318,11 @@
           "number": 14271,
           "title": "📝 Fix broken external links on fast-check.dev",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15334,
+          "title": "💚 Work around Node 26 regex bug in stringMatching tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294315,7 +294330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:26:37.117Z",
+      "verified_at": "2026-12-21T21:25:54.259Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294409,10 +294424,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dubzzz-fast-check-technical-construction-intelligence-dubzzz-fast-check-core-inv.md",
       "title": "Technical Construction Intelligence: dubzzz/fast-check Core Invariants",
       "repository": "dubzzz/fast-check",
-      "source_version": "b82c8a58",
-      "content_hash": "3a44641f45f10844b7907dfc971f9bd0e603a4dc23df18050814cf7cf6ba30f3",
+      "source_version": "1ee59510",
+      "content_hash": "11ba8249ff7c249f6ea49b45e043465f041f9e97a802c259ef162f1b53552f26",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:26:38.307Z"
+      "persisted_at": "2026-12-21T21:25:55.347Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dubzzz-fast-check": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dubzzz-fast-check",
@@ -294421,10 +294436,10 @@
       "relative_path": "08_VERIFICATION/dubzzz-fast-check-verification-protocol-empirical-defect-shield-for-dubzzz-fast-.md",
       "title": "Verification Protocol: Empirical Defect Shield for dubzzz/fast-check",
       "repository": "dubzzz/fast-check",
-      "source_version": "b82c8a58",
-      "content_hash": "5a918f101bd01458faff6d0f4ba4d05e48c9c9ddf80af92aab4ce992f91b8dff",
+      "source_version": "1ee59510",
+      "content_hash": "1363ae3ce00123f3faff59220746f0997ec36ad11ebf72bc13a3dd6808f3052b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:26:38.747Z"
+      "persisted_at": "2026-12-21T21:25:55.704Z"
     },
     "rule-8937": {
       "learning_id": "rule-8937",
@@ -294524,9 +294539,9 @@
       "title": "Technical Construction Intelligence: dubzzz-fast-check-learnings Core Invariants",
       "repository": "dubzzz-fast-check-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fdb757b42769ab6189da3bf8638eb51276e7e97748ce090c6820dd8bbcd02cd",
+      "content_hash": "5574825f18f42a6f7e0bbcab1089b412669515c7a1c9f1fb6e011b4411b43203",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:26:57.061Z"
+      "persisted_at": "2026-12-21T21:26:15.137Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dubzzz-fast-check-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dubzzz-fast-check-learnings",
@@ -294536,9 +294551,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dubzzz-fast-check-learnings",
       "repository": "dubzzz-fast-check-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa5c0c20a287e5f98302c1b9888045cec13ec8149924625a3835849733ceb7ac",
+      "content_hash": "6a79f76bc34385ecc8013401329ffec3a3e12558f04b584d71bb44eca96ec615",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:26:57.426Z"
+      "persisted_at": "2026-12-21T21:26:15.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-trinodb-trino-learnings-core-invariants",
@@ -552505,6 +552520,96 @@
       "content_hash": "ce4cd90592a854bb99ae2c8b0ca94bf45e310ca1c932cc6444c89f9d50c44105",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T21:10:39.163Z"
+    },
+    "rule-15334": {
+      "learning_id": "rule-15334",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15334,
+      "title": "💚 Work around Node 26 regex bug in stringMatching tests",
+      "source_url": "https://github.com/dubzzz/fast-check",
+      "source_version": "1ee59510",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T21:25:54.259Z"
+    },
+    "candidate_directive-work-around-node-26-regex-bug-in-stringmatching-tests": {
+      "item_id": "candidate_directive-work-around-node-26-regex-bug-in-stringmatching-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BGG7-work-around-node-26-regex-bug-in-stringmatching-tests.md",
+      "title": "💚 Work around Node 26 regex bug in stringMatching tests",
+      "repository": "dubzzz-fast-check-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b7bebb2f88cc978dd1097418fb64cb995eee1a3b48632c4f674e77096550699",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T21:26:14.794Z"
+    },
+    "rule-15335": {
+      "learning_id": "rule-15335",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15335,
+      "title": "bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "f3f035b9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T21:26:01.651Z"
+    },
+    "candidate_directive-bump-github-com-go-piv-piv-go-v2-from-2-6-0-to-2-7-0": {
+      "item_id": "candidate_directive-bump-github-com-go-piv-piv-go-v2-from-2-6-0-to-2-7-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B6XH-bump-github-com-go-piv-piv-go-v2-from-2-6-0-to-2-7-0.md",
+      "title": "bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0",
+      "repository": "sigstore/cosign",
+      "source_version": "f3f035b9",
+      "content_hash": "3c138840771573a68d5e34ecc2473cdff5638bf539900792786b4805705d6ad0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T21:26:02.454Z"
+    },
+    "rule-15336": {
+      "learning_id": "rule-15336",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15336,
+      "title": "Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "6fedf4f5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T21:26:06.609Z"
+    },
+    "candidate_directive-merge-differential-fuzzer-accept-subquery-overflow-gap-from-jordan-mcqueen": {
+      "item_id": "candidate_directive-merge-differential-fuzzer-accept-subquery-overflow-gap-from-jordan-mcqueen",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BJMX-merge-differential-fuzzer-accept-subquery-overflow-gap-from-jordan-mcqueen.md",
+      "title": "Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen",
+      "repository": "tursodatabase-limbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48df44512119b5b66e9081fdca1214b718fb65356d06f14089d8a56dd9e8d16f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T21:26:18.923Z"
+    },
+    "candidate_directive-deps-bump-github-com-go-piv-piv-go-v2-from-2-6-0-to-2-7-0": {
+      "item_id": "candidate_directive-deps-bump-github-com-go-piv-piv-go-v2-from-2-6-0-to-2-7-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BIHF-deps-bump-github-com-go-piv-piv-go-v2-from-2-6-0-to-2-7-0.md",
+      "title": "deps): bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3f473b3506d3fd30994ade5d322aa0d3b6ed088099deac23f871b5245998c94d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T21:26:17.428Z"
     }
   },
   "ai-builder-brain": {

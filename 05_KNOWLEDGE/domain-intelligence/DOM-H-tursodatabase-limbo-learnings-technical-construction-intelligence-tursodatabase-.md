@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T13:45:35.006Z",
+  "timestamp": "2026-12-21T21:26:18.716Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T13:45:35.006Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T21:26:18.716Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-limbo-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `1fcf62e9`  
+> **Source Version**: `6fedf4f5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T13:45:27.739Z  
+> **Timestamp**: 2026-12-21T21:26:05.218Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T13:45:27.567Z  
+> **Harvest Timestamp**: 2026-12-21T21:26:05.212Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25632 stars
+- **Stars / Engagement**: 25641 stars
 
 ---
 
@@ -1461,11 +1461,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14015** (2026-12-20): **core: add error types for ambiguous columns and misused aggregates**
-  *Symptoms*: ## Background  PostgreSQL has a SQLSTATE for each of these errors of a query:  | SQLSTATE | Error | |---|---| | 42702 | A column name that can mean more than one column | | 42803 | An aggregate function in a place that cannot have one | | 42P20 | A window function in a place that cannot have one | | 42P10 | A clause that refers to a column it cannot use, such as `ORDER BY 2` with one result column |  Core returned all of them as `LimboError::ParseError`. The PostgreSQL frontend searched the message of each `ParseError` for texts such as `ambiguous column name`, `misuse of aggregate` or ` term out of range - should be between ` to find the SQLSTATE.  This PR is the next step of #13894. Earlier steps (#13983, #13984, #13988, #13991, #13993, #13994, #14006) replaced other text rules of the frontend with error types.  ## Problem  The SQLSTATE of these errors depended on the text of the message. I did not find a statement that gets a wrong SQLSTATE today: this PR removes the text matching and does not fix a wrong result that I know of.  ## Solution  Core now returns `AmbiguousColumn`, `MisusedAggregate`, `MisusedWindowFunction` and `InvalidColumnReference`, and the frontend maps them to 42702, 42803, 42P20 and 42P10. The four text rules are removed. The messages do not change, and no SQLite result code changes.  Each of these errors was a `ParseError`, so `LimboError::is_parse_error()` is true for the new types. The sync engine and the simulators call that method, so they handle t
+- **Issue #14074** (2026-12-21): **postgres: serve pg_parameter_acl from a stored table**
+  *Symptoms*: ## Background  The PostgreSQL frontend serves some catalogs of `pg_catalog` from a stored table with an overlay. The stored table holds the rows that statements wrote. The overlay is a virtual table of the same name that returns the built-in rows of the binary and the rows of the stored table. `CATALOG_TABLES` in `postgres/frontend/catalog_table.rs` lists these catalogs, and `BUILTIN_CATALOGS` in `postgres/frontend/catalog.rs` gives each one its row in `pg_class`.  `pg_parameter_acl` is the catalog of PostgreSQL that holds the privileges on configuration parameters. `GRANT ... ON PARAMETER` writes it. A new database has no row in it.  ## Problem  The frontend did not register `pg_parameter_acl` at all. `SELECT * FROM pg_parameter_acl` failed with `no such table: pg_parameter_acl`, where PostgreSQL returns no rows. `pg_class` and `pg_attribute` had no rows for the catalog, and `'pg_parameter_acl'::regclass` did not give a relation that `pg_class` lists.  ## Solution  `pg_parameter_acl` is now a catalog of `CATALOG_TABLES`, so it is a stored table with the overlay, as `pg_namespace` and `pg_policy` are. The catalog has no built-in rows and no statement writes it yet, so a query returns no rows. `pg_class` lists it with oid 6243 as a shared catalog (`relisshared = true`), as PostgreSQL does. The name is also in `is_catalog_table_name`, so a query finds the catalog with an empty `search_path`.  `postgres/COMPAT.md` describes the catalog.  This pull request is only the conversion.
 
-- **Issue #14006** (2026-12-20): **core: add an error type for malformed JSON**
-  *Symptoms*: ## Background  PostgreSQL reports SQLSTATE 22P02 for text that is not valid JSON. Core returned this error as `LimboError::ParseError("malformed JSON")`, a type that says nothing about the cause. The PostgreSQL frontend compared the message of each `ParseError` with `malformed JSON` to find it.  This PR is the seventh step of #13894. The first six (#13983, #13984, #13988, #13991, #13993, #13994) replaced other text rules of the frontend with error types.  ## Problem  The SQLSTATE of this error depended on the text of the message. I did not find a statement that gets a wrong SQLSTATE today: this PR removes the text matching and does not fix a wrong result that I know of.  ## Solution  Core now returns `LimboError::MalformedJson`, and the frontend maps it to 22P02. The text rule is removed. The message does not change, and no SQLite result code changes.  The JSON parser has its own error type. In three places it returned a message error with the text `malformed JSON`, and a `From` conversion made a `ParseError` of it. The parser error now has the variant `Malformed` for these places, and the conversion makes `MalformedJson` of it. The other messages of the parser stay a `ParseError`, as on main.  `MalformedJson` was a `ParseError`, so `LimboError::is_parse_error()` is true for it. The sync engine and the simulators call that method, so they handle the error as before.  Three places in `core/json/mod.rs` return `SqlError("malformed JSON")` for a JSON number that core cannot conv
+- **Issue #14066** (2026-12-21): **postgres: store a pg_constraint row for each NOT NULL constraint**
+  *Symptoms*: ## Background  The PostgreSQL frontend stores the constraints of a table in `pg_constraint` (`postgres/frontend/constraints.rs`). It had rows for PRIMARY KEY, UNIQUE, FOREIGN KEY and CHECK constraints. A NOT NULL column was only visible in `pg_attribute.attnotnull`.  PostgreSQL 18 also has a row with `contype = 'n'` for each NOT NULL constraint. For a server of version 18, pg_dump 18 reads NOT NULL from these rows (the join in `getTableAttrs`), and not from `attnotnull`.  ## Problem  #14065 changes the reported server version to 18.7. With that version, pg_dump 18 finds no `contype = 'n'` rows, so each dump loses every NOT NULL. In CI on #14065, the test `dump_of_serial_and_sequence_tables_restores_into_postgres` fails with `column "id" of relation "ident" must be declared NOT NULL before identity can be added`.  #14065 depends on this pull request.  ## Solution  CREATE TABLE and ALTER TABLE ADD COLUMN write a row with `contype = 'n'` for each NOT NULL column: a column with NOT NULL, a column of a PRIMARY KEY, a serial column and an identity column. The rows follow PostgreSQL 18.7:  - The name is `<table>_<column>_not_null`, cut to the identifier length, with a number when the schema or the table uses the name. `CONSTRAINT name NOT NULL` gives the name. - The oids are after the CHECK constraints and before the indexes. The columns of a PRIMARY KEY table constraint come last, in the order of the key. - `connoinherit` is false, `pg_depend` has an automatic dependency on the col
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1482,611 +1482,1144 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac8af29f` (2026-12-20)
-**Commit Message**: postgres/frontend: fix the translation headers of the typer files
+### Incident Patch 1: `6f816741` (2026-12-21)
+**Commit Message**: Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen
 
-pg_proc.rs is a port of pg_proc.c and had no translation header. typer.rs named
-nodeFuncs.c, but the nodeFuncs.c port is in nodes.rs.
+## Background
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The differential fuzzer runs each generated statement on Turso and on
+SQLite and compares the results. `sql_gen/src/known_gap.rs` lists the
+known differences. For each one, the generator does not write the SQL
+that shows it, or the oracle accepts the difference, so that a run
+reports only new bugs.
 
-**File**: `postgres/frontend/typing/pg_proc.rs` (modified, +2/-0)
+Turso runs an uncorrelated subquery one time, before the loops of the
+outer query (#9851). SQLite runs it only when an expression reads its
+result. So Turso also runs the subquery when the outer query reads no
+row, or when the subquery is in a CASE branch that SQLite does not take.
+
+## Problem
+
+When such a subquery raises an error, Turso fails and SQLite succeeds.
+The fuzzer's minimized reproduction of seed 1306412122875360169
+(#13937):
+
+```sql
+ATTACH ':memory:' AS aux;
+CREATE TABLE aux.tbl_humorous_archet (col_relaxed_pugnale INTEGER PRIMARY KEY, col_wondrous_corlu DECIMAL(10,2) UNIQUE, col_patient_weir BLOB, col_dynamic_libertarias TEXT GENERATED ALWAYS AS (NOT 931948 > col_wondrous_corlu) STORED, col_helpful_tendency DECIMAL(10,2) NOT NULL DEFAULT (-163188.3522670248), col_gorgeous_mehling T
+
+**File**: `testing/differential-oracle/fuzzer/generate.rs` (modified, +11/-0)
 ```diff
-@@ -1,3 +1,5 @@
-+// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
+@@ -25,6 +25,11 @@ pub struct GeneratedStatement {
+     /// of an INSERT, UPDATE or DELETE, or the table of a DROP TABLE. The
+     /// foreign key coverage report counts these writes.
+     pub written_table: Option<String>,
++    /// The known gap that explains an "integer overflow" error of Turso
++    /// alone: [`KnownGap::SubqueryRunsWhereSqliteSkipsIt`] when the statement
++    /// contains a subquery expression and the run avoids that gap. The oracle
++    /// then accepts the error and does not run the statement on SQLite.
++    pub turso_overflow_gap: Option<KnownGap>,
+ }
+ 
+ impl std::fmt::Display for GeneratedStatement {
+@@ -522,6 +527,10 @@ impl SqlGenerator for SqlGenBackend {
+             .or_else(|| stmt.non_unique_order_by_reason(schema))
+             .map(str::to_string);
+         let check_unnesting_invariant = self.ctx.take_generated_correlated_subquery();
++        let has_expression_subquery = self.ctx.take_generated_expression_subquery();
++        let gap = KnownGap::SubqueryRunsWhereSqliteSkipsIt;
++        let turso_overflow_gap =
++            (has_expression_subquery && self.policy.avoids(gap)).then_some(gap);
+         Ok(GeneratedStatement {
+             sql,
+             is_ddl,
+@@ -530,6 +539,7 @@ impl SqlGenerator for SqlGenBackend {
+             unordered_limit_reason,
+             check_unnesting_invariant,
+             written_table: stmt.written_table().map(str::to_string),
++            turso_overflow_gap,
+         })
+     }
+ 
+@@ -655,6 +665,7 @@ impl SqlGenerator for PropTestBackend {
+             unordered_limit_reason: None,
+             check_unnesting_invariant: false,
+             written_table: None,
++            turso_overflow_gap: None,
+         })
+     }
+ }
+```
+
+**File**: `testing/differential-oracle/fuzzer/oracle.rs` (modified, +80/-0)
+```diff
+@@ -36,6 +36,9 @@ pub enum OracleResult {
+     PassWithUnnestingInvariant,
+     /// EXPLAIN failed in at least one engine, so neither engine ran the statement.
+     Skipped(String),
++    /// Turso failed in a way that the known gap explains. SQLite did not run
++    /// the statement, so that both databases stay the same.
++    AcceptedGap(KnownGap),
+     /// The oracle check passed but with a warning (e.g., LIMIT without ORDER BY).
+     Warning(String),
+     /// The oracle check failed with a reason.
+@@ -659,6 +662,11 @@ fn check_differential_inner(
+ 
+     let transaction_was_open = !turso_conn.get_auto_commit();
+     let turso_result = DifferentialOracle::execute_turso(turso_conn, &stmt.sql);
++    if let (QueryResult::Error(turso_error), Some(gap)) = (&turso_result, stmt.turso_overflow_gap) {
++        if *turso_error == turso_core::LimboError::IntegerOverflow.to_string() {
++            return OracleResult::AcceptedGap(gap);
++        }
++    }
+     let (sqlite_result, sqlite_invalid_utf8) =
+         DifferentialOracle::execute_sqlite_reporting_invalid_utf8(sqlite_conn, &stmt.sql);
+ 
+@@ -1799,6 +1807,7 @@ mod tests {
+             unordered_limit_reason: Some("limit_order_by_scalar_subquery".to_string()),
+             check_unnesting_invariant: false,
+             written_table: None,
++            turso_overflow_gap: None,
+         };
+         let turso =
+             QueryResult::Rows(ResultSet::new(1, vec![Row(vec![QueryValue::Integer(1)])]).unwrap());
+@@ -1830,6 +1839,7 @@ mod tests {
+             unordered_limit_reason: None,
+             check_unnesting_invariant: false,
+             written_table: None,
++            turso_overflow_gap: None,
+         };
+         let oracle = DifferentialOracle;
+ 
+@@ -1912,6 +1922,7 @@ mod tests {
+             unordered_limit_reason: None,
+             check_unnesting_invariant: false,
+             written_table: None,
++            turso_overflow_gap: None,
+         };
+ 
+         let result = check_differential(
+@@ -1955,6 +1966,7 @@ mod tests {
+             unordered_limit_reason: None,
+             check_unnesting_invariant: false,
+             written_table: None,
++            turso_overflow_gap: None,
+         }
+     }
+ 
+@@ -1992,6 +2004,7 @@ mod tests {
+             unordered_limit_reason: None,
+             check_unnesting_invariant: false,
+             written_table: None,
++            turso_overflow_gap: None,
+         };
+         let check =
+             |rowids| check_differential(&turso_conn, &sqlite_conn, &schema, &write, false, rowids);
+@@ -2003,6 +2016,69 @@ mod tests {
+         assert!(!violations_differ(HiddenRowids::Ignore));
+     }
+ 
++    #[test]
++    fn an_overflow_in_a_subquery_that_sqlite_skips_is_accepted_without_the_write() {
++        let (turso_conn, sqlite_conn) = engine_pair("oracle-subquery-overflow.db");
++        let schema = SchemaBuilder::new()
++            .table(Table::new(
++                "t",
++                vec![ColumnDef::new("a", DataType::Integer).primary_key()],
++            ))
++            .table(Table::new(
++                "s",
++                vec![ColumnDef::new("x", DataType::Integer)],
++            ))
++            .build();
++        let setup = [
++            "CREATE TABLE t(a INTEGER PRIMARY KEY)",
++            "CREATE TABLE s(x INTEGER)",
++            "INSERT INTO t VALUES (1)",
++            "INSERT INTO s VALUES (-9223372036854775808)",
++        ];
++        for sql in setup {
++            DifferentialOracle::execute_turso(&turso_conn, sql);
++            DifferentialOracle::execute_sqlite(&sqlite_conn, sql);
++        }
++        // SQLite never runs the subquery, so it updates the row. Turso runs
++        // the subquery, and abs() of the smallest integer overflows.
++        let mut write = GeneratedStatement {
++            sql: "UPDATE t SET a = 2 WHERE CASE WHEN 1 THEN 1 \
++                  ELSE 1 IN (SELECT 1 FROM s WHERE abs(x)) END"
++                .to_string(),
++            is_ddl: false,
++            mutates_data: true,
++            has_unordered_limit: false,
++            unordered_limit_reason: None,
++            check_unnesting_invariant: false,
++            written_table: None,
++            turso_overflow_gap: Some(KnownGap::SubqueryRunsWhereSqliteSkipsIt),
++        };
++        let check = |stmt: &GeneratedStatement| {
++            check_differential(
++                &turso_conn,
++                &sqlite_conn,
++                &schema,
++                stmt,
++                false,
++                HiddenRowids::Compare,
++            )
++        };
 +
- //! The checks that PostgreSQL makes on a function's declared types when it creates the
- //! function (catalog/pg_proc.c).
++        assert!(matches!(
++            check(&write),
++            OracleResult::AcceptedGap(KnownGap::SubqueryRunsWhereSqliteSkipsIt)
++        ));
++        let unchanged =
++            QueryResult::Rows(ResultSet::new(1, vec![Row(vec![QueryValue::Integer(1)])]).unwrap());
++        assert_eq!(
++            DifferentialOracle::execute_sqlite(&sqlite_conn, "SELECT a FROM t"),
++            unchanged
++        );
++
++        write.turso_overflow_gap = None;
++        asse
+```
+
+**File**: `testing/differential-oracle/fuzzer/pg/runner.rs` (modified, +1/-0)
+```diff
+@@ -261,6 +261,7 @@ fn recovery_statement(rng: &mut ChaCha8Rng, savepoints: &[String]) -> GeneratedS
+         unordered_limit_reason: None,
+         check_unnesting_invariant: false,
+         written_table: None,
++        turso_overflow_gap: None,
+     }
+ }
  
 ```
 
-**File**: `postgres/frontend/typing/typer.rs` (modified, +1/-1)
+**File**: `testing/differential-oracle/fuzzer/runner.rs` (modified, +15/-0)
 ```diff
-@@ -1,4 +1,4 @@
--// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c and src/backend/nodes/nodeFuncs.c. See licenses/postgres-license.md.
-+// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c. See licenses/postgres-license.md.
+@@ -663,6 +663,7 @@ impl Fuzzer {
+             unordered_limit_reason: None,
+             check_unnesting_invariant: false,
+             written_table: None,
++            turso_overflow_gap: None,
+         };
+         match check_differential(
+             &self.turso_conn,
+@@ -681,6 +682,11 @@ impl Fuzzer {
+                 executed_sql.push(format!("-- {label} SKIPPED ({reason}): {sql}"));
+                 return Ok(());
+             }
++            OracleResult::AcceptedGap(gap) => {
++                unreachable!(
++                    "the statement has no turso_overflow_gap, so the oracle cannot accept {gap:?}"
++                )
++            }
+             OracleResult::Pass
+             | OracleResult::PassWithUnnestingInvariant
+             | OracleResult::Warning(_) => {}
+@@ -996,6 +1002,15 @@ impl Fuzzer {
+                     tracing::debug!("Skipped generated statement {i}: {reason}");
+                     continue;
+                 }
++                OracleResult::AcceptedGap(gap) => {
++                    stats.statements_executed += 1;
++                    *stats.accepted_gap_differences.entry(gap).or_default() += 1;
++                    // SQLite did not run the statement, so a replay of the
++                    // history must not run it either.
++                    executed_sql.push(format!("-- KNOWN GAP {gap:?}: {}", stmt.sql));
++                    tracing::debug!("Accepted known gap {gap:?} at statement {i}");
++                    continue;
++                }
+                 OracleResult::Warning(reason) => {
+                     stats.statements_executed += 1;
+                     stats.warnings += 1;
+```
+
+**File**: `testing/differential-oracle/fuzzer/tests/pg_smoke.rs` (modified, +1/-0)
+```diff
+@@ -41,6 +41,7 @@ fn statement(sql: &str, kind: Kind) -> GeneratedStatement {
+         unordered_limit_reason: None,
+         check_unnesting_invariant: false,
+         written_table: None,
++        turso_overflow_gap: None,
+     }
+ }
  
- //! The typer and the typing state of one statement.
- //!
+```
+
+**File**: `testing/differential-oracle/sql_gen/src/ast.rs` (modified, +3/-0)
+```diff
+@@ -1941,6 +1941,7 @@ impl Expr {
+     /// Create a subquery (records to context).
+     pub(crate) fn subquery(ctx: &mut Context, select: SelectStmt) -> Self {
+         ctx.record(ExprKind::Subquery);
++        ctx.record_expression_subquery();
+         Expr::Subquery(Box::new(select))
+     }
+ 
+@@ -2021,6 +2022,7 @@ impl Expr {
+     /// Create an EXISTS expression (records to context).
+     pub(crate) fn exists(ctx: &mut Context, subquery: SelectStmt, negated: bool) -> Self {
+         ctx.record(ExprKind::Exists);
++        ctx.record_expression_subquery();
+         Expr::Exists(Box::new(ExistsExpr { subquery, negated }))
+     }
+ 
+@@ -2032,6 +2034,7 @@ impl Expr {
+         negated: bool,
+     ) -> Self {
+         ctx.record(ExprKind::InSubquery);
++        ctx.record_expression_subquery();
+         Expr::InSubquery(Box::new(InSubqueryExpr {
+             expr,
+             subquery,
+```
+
+**File**: `testing/differential-oracle/sql_gen/src/context.rs` (modified, +12/-0)
+```diff
+@@ -155,6 +155,9 @@ pub struct Context {
+     /// Counter for generating unique table aliases (t0, t1, t2, ...).
+     alias_counter: usize,
+     generated_correlated_subquery: bool,
++    /// A subquery expression (scalar, EXISTS or IN) was generated since the
++    /// last `take_generated_expression_subquery`.
++    generated_expression_subquery: bool,
+     transaction: TransactionState,
+     /// The most recent literals that INSERT values and UPDATE SET clauses
+     /// wrote to each column, keyed by table name and column name, newest
+@@ -195,6 +198,7 @@ impl Context {
+             table_scope: Vec::new(),
+             alias_counter: 0,
+             generated_correlated_subquery: false,
++            generated_expression_subquery: false,
+             trigger_insert_targets: HashSet::new(),
+             transaction: TransactionState::default(),
+             stored_literals: HashMap::new(),
+@@ -392,6 +396,14 @@ impl Context {
+         std::mem::take(&mut self.generated_correlated_subquery)
+     }
+ 
++    pub(crate) fn record_expression_subquery(&mut self) {
++        self.generated_expression_subquery = true;
++    }
++
++    pub fn take_generated_expression_subquery(&mut self) -> bool {
++        std::mem::take(&mut self.generated_expression_subquery)
++    }
++
+     pub(crate) fn transaction(&self) -> &TransactionState {
+         &self.transaction
+     }
+```
+
+**File**: `testing/differential-oracle/sql_gen/src/edge_values.rs` (modified, +2/-1)
+```diff
+@@ -10,7 +10,8 @@
+ /// overflow, and Turso evaluates some uncorrelated subqueries that SQLite never
+ /// evaluates: in a select-list column of a query that returns no rows, in a
+ /// CASE branch that is not taken, and in the FILTER clause of an aggregate over
+-/// no rows. Turso then fails with "integer overflow" where SQLite succeeds.
++/// no rows. Turso then fails with "integer overflow" where SQLite succeeds
++/// ([`crate::KnownGap::SubqueryRunsWhereSqliteSkipsIt`]).
+ pub const INTEGERS: &[i64] = &[0, 1, -1, i32::MAX as i64 + 1, i32::MIN as i64 - 1];
+ 
+ /// Zero of both signs, the extremes of the f64 range, the smallest normal and
 ```
 
 ---
 
-### Incident Patch 2: `e7f39489` (2026-12-20)
-**Commit Message**: postgres/frontend: build the typer port's errors as the function ports do
+### Incident Patch 2: `db35d3ef` (2026-12-21)
+**Commit Message**: Merge 'Automated CPU Optimization: fewer allocations and less memory for statements, cursors and databases' from Mikaël Francoeur
 
-The typer port had its own error type with the four fields of
-turso_core::DialectError. Each caller of the port then converted it to a
-LimboError, and each call from the port into a function port converted a
-LimboError back, which had to guess an SQLSTATE for an error that has none.
-The port now returns turso_core::Result and builds its errors with the
-Report of the function ports, so no conversion is left.
+Each pull request of this automated optimization task has a title that
+starts with "Automated CPU Optimization". This run reduces heap
+allocations and memory, not CPU instructions.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+## Background
 
-**File**: `postgres/frontend/functions.rs` (modified, +1/-1)
+The `CodSpeed Memory` workflow runs the benchmarks of
+`perf/memory/codspeed/`, and reports the peak heap, the allocated bytes
+and the number of allocations of each one. The memory profiles run SQL
+workloads in WAL and MVCC mode. The `footprint` benchmarks keep 1, 8 or
+32 databases, connections or prepared statements open.
+
+## Problem
+
+Statements, cursors, connections and schemas kept state that most of
+them do not use, and the translation of each statement allocated such
+state too:
+
+- Translation: a list of required privileges, an `Rc` for the settings
+of trigger bodies and a layer for planned subqueries in each resolver,
+two column lists for each INSERT, a second join order for each SELECT,
+five empty maps in each program builder (160 bytes), four ON CONFLICT
+lists in each bound INSERT (120 bytes), and two lists of rare records in
+each `TableReferences` (48 b
+
+**File**: `core/connection.rs` (modified, +43/-12)
 ```diff
-@@ -3177,7 +3177,7 @@ fn validate_json_braces(s: &str) -> bool {
- 
- mod call;
- mod datum;
--mod error;
-+pub(crate) mod error;
- mod numutils;
- pub(crate) mod session;
- 
-```
-
-**File**: `postgres/frontend/functions/error.rs` (modified, +14/-3)
-```diff
-@@ -44,7 +44,7 @@ pub(super) fn ereport(code: &'static str, message: impl Into<String>) -> LimboEr
- pub(crate) struct Report(DialectError);
- 
- impl Report {
--    pub(super) fn new(code: &'static str, message: impl Into<String>) -> Self {
-+    pub(crate) fn new(code: &'static str, message: impl Into<String>) -> Self {
-         Self(DialectError {
-             code,
-             message: message.into(),
-@@ -53,14 +53,25 @@ impl Report {
-         })
+@@ -521,8 +521,9 @@ pub struct Connection {
+     /// off; see `start_explicit_transaction`.
+     explicit_transaction_start: RwLock<Option<WallClockInstant>>,
+     /// The times of the client command being executed, set by a server that
+-    /// receives commands. See `Connection::set_command_times`.
+-    command_times: RwLock<Option<crate::dialect::StatementTimes>>,
++    /// receives commands. See `Connection::set_command_times`. Boxed because
++    /// most connections never set them.
++    command_times: RwLock<Option<Box<crate::dialect::StatementTimes>>>,
+     pub(super) transaction_state: AtomicTransactionState,
+     /// True when an unfinished write statement inside an explicit transaction
+     /// was reset or dropped and there was no statement savepoint to undo only
+@@ -649,7 +650,9 @@ pub struct Connection {
+     /// while it runs (see `op_program`), but other triggers on the same table
+     /// fire.
+     pub executing_triggers: TriggerStack,
+-    pub(crate) encryption_key: Option<EncryptionKey>,
++    /// Boxed, because only the connections of an encrypted database have a
++    /// key, and inline it takes 33 bytes.
++    pub(crate) encryption_key: Option<Box<EncryptionKey>>,
+     sync_mode: AtomicSyncMode,
+     temp_store: AtomicTempStore,
+     data_sync_retry: AtomicBool,
+@@ -668,8 +671,8 @@ pub struct Connection {
+     /// Whether pragma foreign_keys=ON for this connection
+     fk_pragma: CompiledFlag,
+     /// What the statements that this connection prepares remove together
+-    /// with their targets.
+-    removal_scope: RwLock<Option<RemovalScope>>,
++    /// with their targets. Boxed because most connections never set it.
++    removal_scope: RwLock<Option<Box<RemovalScope>>>,
+     /// Whether pragma defer_foreign_keys=ON for this connection
+     defer_fk_pragma: CompiledFlag,
+     /// The count of [DeferredFkCounter::DeferredKeys].
+@@ -907,7 +910,7 @@ impl Connection {
+             metrics: RwLock::new(ConnectionMetrics::new()),
+             nestedness: AtomicI32::new(0),
+             executing_triggers: crate::connection::TriggerStack::new(),
+-            encryption_key,
++            encryption_key: encryption_key.map(Box::new),
+             sync_mode: AtomicSyncMode::new(SyncMode::Full),
+             temp_store: AtomicTempStore::new(crate::TempStore::Default),
+             data_sync_retry: AtomicBool::new(false),
+@@ -1937,11 +1940,11 @@ impl Connection {
+     /// scope runs with another, and a `TRUNCATE` of several tables does not
+     /// make every prepared statement of the connection prepare again.
+     pub fn set_removal_scope(&self, scope: Option<RemovalScope>) {
+-        *self.removal_scope.write() = scope;
++        *self.removal_scope.write() = scope.map(Box::new);
      }
  
-+    /// PostgreSQL's `elog(ERROR, ...)`: a state that the catalog or the caller must not produce.
-+    pub(crate) fn internal(message: impl Into<String>) -> Self {
-+        Self::new(ERRCODE_INTERNAL_ERROR, message)
+     pub(crate) fn removal_scope(&self) -> Option<RemovalScope> {
+-        self.removal_scope.read().clone()
++        self.removal_scope.read().as_deref().cloned()
+     }
+ 
+     /// Turns non-TEMP triggers on or off for statements prepared from now on.
+@@ -2717,7 +2720,7 @@ impl Connection {
+ 
+     #[cfg(feature = "conn_raw_api")]
+     pub fn reload_wal_after_external_restore(&self) -> Result<()> {
+-        let encryption_key = self.encryption_key.clone();
++        let encryption_key = self.encryption_key.as_deref().cloned();
+         self.db
+             .reload_wal_after_external_restore_with_encryption_key(encryption_key)
+     }
+@@ -3005,12 +3008,12 @@ impl Connection {
+     /// of the time at which the statement starts. A server calls this when
+     /// it receives a command message that holds several statements.
+     pub fn set_command_times(&self, times: Option<crate::dialect::StatementTimes>) {
+-        *self.command_times.write() = times;
++        *self.command_times.write() = times.map(Box::new);
+     }
+ 
+     /// The times set by `set_command_times`.
+     pub(crate) fn command_times(&self) -> Option<crate::dialect::StatementTimes> {
+-        *self.command_times.read()
++        self.command_times.read().as_deref().copied()
+     }
+ 
+     /// The wall clock now.
+@@ -5662,7 +5665,7 @@ pub type StepResult = vdbe::StepResult;
+ /// Each map is in an [Arc], so that a connection shares the maps of the
+ /// built-in symbols of its database. A change to a map copies it first, with
+ /// [Arc::make_mut], so that the change is visible only to its owner.
+-#[derive(Default, Clone)]
++#[derive(Clone)]
+ pub struct SymbolTable {
+     pub functions: Arc<HashMap<String, Arc<function::ExternalFunc>>>,
+     /// The functions that typed calls run, by the id the dialect registered
+@@ -5679,6 +5682,34 @@ pub struct SymbolTable {
+     pub(crate) table_overlays: Arc<HashMap<String, Arc<VirtualTable>>>,
+ }
+ 
++/// An [Arc] of the empty map of type `$map`, which all the callers share.
++/// [Arc::make_mut] copies the map before the first change of a caller.
++macro_rules! shared_empty_map {
++    ($map:ty) => {{
++        static EMPTY: std::sync::LazyLock<Arc<$map>> = std::sync::LazyLock::new(Arc::default);
++        Arc::clone(&EMPTY)
 +    }
+```
+
+**File**: `core/incremental/vdbe_maintenance.rs` (modified, +9/-2)
+```diff
+@@ -100,16 +100,21 @@ struct MaintenanceProgramCacheKey {
+     input: MaintenanceInput,
+ }
+ 
++/// The prepared maintenance programs of a connection, by their cache key.
++type MaintenancePrograms = FxHashMap<MaintenanceProgramCacheKey, Arc<PreparedProgram>>;
 +
-+    /// The 0A000 error for a statement that PostgreSQL accepts but Turso cannot run as
-+    /// PostgreSQL does.
-+    pub(crate) fn unsupported(message: impl Into<String>) -> Self {
-+        Self::new(ERRCODE_FEATURE_NOT_SUPPORTED, message)
-+    }
-+
-     /// PostgreSQL's `errdetail`.
--    pub(super) fn detail(mut self, detail: impl Into<String>) -> Self {
-+    pub(crate) fn detail(mut self, detail: impl Into<String>) -> Self {
-         self.0.detail = Some(detail.into());
-         self
+ /// Per-connection prepared maintenance programs, invalidated by the schema
+ /// cookie and normal prepared-statement context generation.
+ pub(crate) struct MaintenanceProgramCache {
+-    entries: crate::sync::RwLock<FxHashMap<MaintenanceProgramCacheKey, Arc<PreparedProgram>>>,
++    /// Made at the first insert, because only a connection that maintains
++    /// a materialized view uses the cache.
++    entries: crate::sync::RwLock<Option<Box<MaintenancePrograms>>>,
+ }
+ 
+ impl MaintenanceProgramCache {
+     pub(crate) fn new() -> Self {
+         Self {
+-            entries: crate::sync::RwLock::new(FxHashMap::default()),
++            entries: crate::sync::RwLock::new(None),
+         }
      }
  
-     /// PostgreSQL's `errhint`.
--    pub(super) fn hint(mut self, hint: impl Into<String>) -> Self {
-+    pub(crate) fn hint(mut self, hint: impl Into<String>) -> Self {
-         self.0.hint = Some(hint.into());
-         self
+@@ -120,13 +125,15 @@ impl MaintenanceProgramCache {
+     ) -> Option<Arc<PreparedProgram>> {
+         self.entries
+             .read()
++            .as_deref()?
+             .get(key)
+             .filter(|program| program.is_compatible_with(connection))
+             .cloned()
+     }
+ 
+     fn insert(&self, key: MaintenanceProgramCacheKey, program: Arc<PreparedProgram>) {
+         let mut entries = self.entries.write();
++        let entries = entries.get_or_insert_with(Box::default);
+         entries.retain(|existing, _| existing.schema_version == key.schema_version);
+         entries.insert(key, program);
      }
 ```
 
-**File**: `postgres/frontend/typing/coerce.rs` (modified, +40/-30)
+**File**: `core/io/clock.rs` (modified, +6/-0)
 ```diff
-@@ -5,6 +5,7 @@
- use turso_ast::{CoercionForm, CollationId, Datum, Expr, TypeId, Typed};
- use turso_pg_catalog::errcodes;
+@@ -2,7 +2,13 @@ use std::sync::LazyLock;
+ use std::time::{Duration, SystemTime, UNIX_EPOCH};
  
-+use crate::functions::error::Report;
- use crate::functions::lsyscache::{
-     ANYARRAYOID, ANYCOMPATIBLEARRAYOID, ANYCOMPATIBLEMULTIRANGEOID, ANYCOMPATIBLENONARRAYOID,
-     ANYCOMPATIBLEOID, ANYCOMPATIBLERANGEOID, ANYELEMENTOID, ANYENUMOID, ANYMULTIRANGEOID,
-@@ -13,13 +14,13 @@ use crate::functions::lsyscache::{
- };
- use crate::functions::INVALID_OID;
- use crate::typing::catalog::Oid;
--use crate::typing::error::{Error, Result};
- use crate::typing::nodes::{
-     apply_relabel_type, as_typed, dialect_type, expression_returns_set, is_const, make_bool_const,
-     make_int4_const, typed,
- };
- use crate::typing::oids::*;
- use crate::typing::typer::{ParseState, TyperState};
-+use turso_core::{LimboError, Result};
- 
- /// Port of `CoercionContext`: where a cast is inserted. A later context allows every cast that
- /// an earlier one allows. Example: int8 to int4 is an assignment cast, so `INSERT` of `8::int8`
-@@ -259,10 +260,11 @@ impl ParseState<'_> {
-         if input_type_id == RECORDOID && self.is_complex(target_type_id)? {
-             // FIXME(pg-composite): converting a ROW() to a composite type needs the fields'
-             // types from pg_attribute. The typer has no pg_attribute lookup.
--            return Err(Error::unsupported(format!(
-+            return Err(Report::unsupported(format!(
-                 "cast of a row to composite type {} is not supported",
-                 self.format_type_be(target_type_id)?
--            )));
-+            ))
-+            .into());
-         }
-         if target_type_id == RECORDOID && self.is_complex(input_type_id)? {
-             return Ok(node);
-@@ -533,21 +535,23 @@ impl ParseState<'_> {
-             node = match coerced {
-                 Some(coerced) => coerced,
-                 None => {
--                    return Err(Error::new(
-+                    return Err(Report::new(
-                         errcodes::ERRCODE_DATATYPE_MISMATCH,
-                         format!(
-                             "argument of {construct_name} must be type boolean, not type {}",
-                             self.format_type_be(input_type_id)?
-                         ),
--                    ))
-+                    )
-+                    .into())
-                 }
-             };
-         }
-         if expression_returns_set(&node) {
--            return Err(Error::new(
-+            return Err(Report::new(
-                 errcodes::ERRCODE_DATATYPE_MISMATCH,
-                 format!("argument of {construct_name} must not return a set"),
--            ));
-+            )
-+            .into());
-         }
-         Ok(node)
-     }
-@@ -574,22 +578,24 @@ impl ParseState<'_> {
-             node = match coerced {
-                 Some(coerced) => coerced,
-                 None => {
--                    return Err(Error::new(
-+                    return Err(Report::new(
-                         errcodes::ERRCODE_DATATYPE_MISMATCH,
-                         format!(
-                             "argument of {construct_name} must be type {}, not type {}",
-                             self.format_type_be(target_type_id)?,
-                             self.format_type_be(input_type_id)?
-                         ),
--                    ))
-+                    )
-+                    .into())
-                 }
-             };
-         }
-         if expression_returns_set(&node) {
--            return Err(Error::new(
-+            return Err(Report::new(
-                 errcodes::ERRCODE_DATATYPE_MISMATCH,
-                 format!("argument of {construct_name} must not return a set"),
--            ));
-+            )
-+            .into());
-         }
-         Ok(node)
-     }
-@@ -629,14 +635,15 @@ impl ParseState<'_> {
-                 CoercionForm::ImplicitCast,
-             )
-         } else {
--            Err(Error::new(
-+            Err(Report::new(
-                 errcodes::ERRCODE_CANNOT_COERCE,
-                 format!(
-                     "{context} could not convert type {} to {}",
-                     self.format_type_be(input_type_id)?,
-                     self.format_type_be(target_type_id)?
-                 ),
--            ))
-+            )
-+            .into())
-         }
-     }
- 
-@@ -766,7 +773,7 @@ impl TyperState {
-                         self.format_type_be(ntype)?
-                     ),
-                 };
--                return Err(Error::new(errcodes::ERRCODE_DATATYPE_MISMATCH, message));
-+                return Err(Report::new(errcodes::ERRCODE_DATATYPE_MISMATCH, message).into());
-             } else if !pispreferred
-                 && self.can_coerce_type(&[ptype], &[ntype], CoercionContext::Implicit)?
-                 && !self.can_coerce_type(&[ntype], &[ptype], CoercionContext::Implicit)?
-@@ -1016,28 +1023,31 @@ impl TyperState {
-         declared_arg_types: &mut [Oid],
-         rettype: Oid,
-     ) -> Result<Oid> {
--        let mismatch = |messa
-```
-
-**File**: `postgres/frontend/typing/collate.rs` (modified, +10/-8)
-```diff
-@@ -8,14 +8,15 @@
- use turso_ast::{CoercionForm, CollationId, Expr, Operator, SubqueryType, Typed, UnaryOperator};
- use turso_pg_catalog::errcodes;
- 
-+use crate::functions::error::Report;
- use crate::functions::pg_locale::DEFAULT_COLLATION_OID;
- use crate::functions::INVALID_OID;
- use crate::typing::catalog::Oid;
--use crate::typing::error::{Error, Result};
- use crate::typing::namespace::get_collation_name;
- use crate::typing::nodes::{self, apply_relabel_type, as_typed};
- use crate::typing::oids::*;
- use crate::typing::typer::{ParseState, TyperState};
-+use turso_core::{LimboError, Result};
- 
- /// Port of `CollateStrength`. Ordered as in PostgreSQL: a stronger state wins.
+ /// A monotonic instant in time, backed by `std::time::Instant`.
++///
++/// A `u128` has an alignment of 16 bytes, which a struct that keeps an
++/// instant gets too: each prepared statement keeps an optional deadline, and
++/// its state had 14 bytes of padding. Packed to 8 bytes, the instant keeps
++/// the same value and the same order.
  #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-@@ -87,33 +88,34 @@ impl CollationState {
-                 }
-                 CollateStrength::Explicit => {
-                     if collation != self.collation {
--                        return Err(Error::new(
-+                        return Err(Report::new(
-                             errcodes::ERRCODE_COLLATION_MISMATCH,
-                             format!(
-                                 "collation mismatch between explicit collations \"{}\" and \"{}\"",
-                                 get_collation_name(&*typer.catalog, self.collation),
-                                 get_collation_name(&*typer.catalog, collation)
-                             ),
--                        ));
-+                        )
-+                        .into());
-                     }
-                 }
-             }
++#[repr(Rust, packed(8))]
+ pub struct MonotonicInstant(u128);
+ 
+ impl MonotonicInstant {
+```
+
+**File**: `core/schema.rs` (modified, +144/-53)
+```diff
+@@ -1343,7 +1343,9 @@ pub struct Schema {
+     /// The views met before the names of the namespaces were
+     /// loaded, built once they are. A view body names tables by their
+     /// namespace, so a view cannot be built until the names are known.
+-    pending_views: Option<UnbuiltViews>,
++    /// Boxed because few schemas have such views, and each database and
++    /// each copy of its schema keeps this field.
++    pending_views: Option<Box<UnbuiltViews>>,
+ 
+     /// What the dialect loaded from its own tables, such as the classes and
+     /// roles of the PostgreSQL frontend. The steps of
+@@ -1371,11 +1373,6 @@ struct NamespaceSchema {
+     name: Option<String>,
+     tables: HashMap<Arc<str>, Arc<Table>>,
+ 
+-    /// The materialized views, by name, with the definitions that
+-    /// the compiled incremental view maintenance programs use. Each one is
+-    /// also in `tables`.
+-    incremental_views: HashMap<String, Arc<Mutex<IncrementalView>>>,
+-
+     views: ViewsMap,
+     /// The names of `views` in the order in which they were added. The schema
+     /// load of a SQLite database adds the views in the order of their rows in
+@@ -1390,6 +1387,25 @@ struct NamespaceSchema {
+     /// The indexes, by table and by name.
+     indexes: indexes::NamespaceIndexes,
+ 
++    /// The maps of the materialized views and of the views that the schema
++    /// cannot build. None until the first insert: see [ViewMaps].
++    view_maps: Option<Box<ViewMaps>>,
++
++    /// Named sequences (CREATE SEQUENCE)
++    sequences: HashMap<String, Arc<Sequence>>,
++}
++
++/// The maps of a namespace that only materialized views, and views that the
++/// schema cannot build, fill. Most namespaces have none of these views, and
++/// each namespace of each copy of a schema has the maps, so a namespace makes
++/// them at the first insert. Until then, [NO_VIEW_MAPS] stands for them.
++#[derive(Debug, Default)]
++struct ViewMaps {
++    /// The materialized views, by name, with the definitions that
++    /// the compiled incremental view maintenance programs use. Each one is
++    /// also in `tables`.
++    incremental_views: HashMap<String, Arc<Mutex<IncrementalView>>>,
++
+     /// Mapping from table names to the materialized views that depend on them
+     table_to_materialized_views: HashMap<String, Vec<String>>,
+ 
+@@ -1405,11 +1421,17 @@ struct NamespaceSchema {
+     /// The rows are tolerated at load time so the database stays usable;
+     /// tracking the names lets DROP VIEW remove them.
+     broken_views: HashSet<String>,
+-
+-    /// Named sequences (CREATE SEQUENCE)
+-    sequences: HashMap<String, Arc<Sequence>>,
+ }
+ 
++/// The view maps of a namespace that has none of these views.
++static NO_VIEW_MAPS: ViewMaps = ViewMaps {
++    incremental_views: HashMap::with_hasher(rustc_hash::FxBuildHasher),
++    table_to_materialized_views: HashMap::with_hasher(rustc_hash::FxBuildHasher),
++    incompatible_views: HashSet::with_hasher(rustc_hash::FxBuildHasher),
++    incompatible_materialized_view_roots: HashMap::with_hasher(rustc_hash::FxBuildHasher),
++    broken_views: HashSet::with_hasher(rustc_hash::FxBuildHasher),
++};
++
+ impl Default for Schema {
+     fn default() -> Self {
+         Self::new()
+@@ -1753,7 +1775,7 @@ impl Schema {
+         }
+         self.namespace_names_loaded = true;
+         if let Some(pending) = self.pending_views.take() {
+-            self.populate_views(dialect, pending)?;
++            self.populate_views(dialect, *pending)?;
          }
          Ok(())
      }
+@@ -1796,7 +1818,7 @@ impl Schema {
+         let mut relations = vec![];
+         for (namespace, objects) in &self.namespaces {
+             for (name, table) in &objects.tables {
+-                let kind = if objects.incremental_views.contains_key(&**name) {
++                let kind = if objects.view_maps().incremental_views.contains_key(&**name) {
+                     RelationKind::MaterializedView
+                 } else {
+                     RelationKind::Table
+@@ -1977,12 +1999,16 @@ impl Schema {
  
--    fn implicit_mismatch(&self, typer: &TyperState) -> Error {
--        Error::new(
-+    fn implicit_mismatch(&self, typer: &TyperState) -> LimboError {
-+        Report::new(
-             errcodes::ERRCODE_COLLATION_MISMATCH,
-             format!(
-                 "collation mismatch between implicit collations \"{}\" and \"{}\"",
-                 get_collation_name(&*typer.catalog, self.collation),
-                 get_collation_name(&*typer.catalog, self.collation2)
-             ),
-         )
--        .with_hint(
-+        .hint(
-             "You can choose the collation by applying the COLLATE clause to one or both expressions.",
--        )
-+        ).into()
+     pub(crate) fn is_incompatible_view(&self, namespace: NamespaceId, name: &str) -> bool {
+         self.namespace(namespace)
++            .view_maps()
+             .incompatible_views
+             .contains(&normalize_ident(self.ident_rules, name))
      }
  
-     /// Returns the collation, as the end of `select_common_collation` does. On a conflict it
-@@ -277,7 +279,7 @@ impl ParseState<'_> {
-                         self.catalog
-                             .aggregate(function.0)
-                             .ok_or_else(|| {
--                                Error::internal(format!(
-+                                Report::internal(format!(
-                                     "cache lookup failed for aggregate {}",
-                                     function.0
-                                 ))
-```
-
-**File**: `postgres/frontend/typing/env.rs` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- use turso_ast::Datum;
- 
- use crate::typing::catalog::Oid;
--use crate::typing::error::Result;
-+use turso_core::Result;
- 
- /// The functions that the typer runs while it types a statement.
- /// Example: `'12'::int4` runs `int4in` on the text `12`.
-```
-
-**File**: `postgres/frontend/typing/error.rs` (removed, +0/-56)
-```diff
-@@ -1,56 +0,0 @@
--//! The typer's error: the fields of PostgreSQL's `ereport` that a client reads.
--
--use std::fmt;
--
--use turso_pg_catalog::errcodes;
--
--/// A parse analysis error, with PostgreSQL 18's SQLSTATE, message, detail and hint.
--#[derive(Debug, Clone, PartialEq, Eq)]
--pub(crate) struct Error {
--    pub(super) code: &'static str,
--    pub(super) message: String,
--    pub(super) detail: Option<String>,
--    pub(super) hint: Option<String>,
--}
--
--pub(crate) type Result<T> = std::result::Result<T, Error>;
--
--impl Error {
--    pub(super) fn new(code: &'static str, message: impl Into<String>) -> Self {
--        Self {
--            code,
--            message: message.into(),
--            detail: None,
--            hint: None,
--        }
--    }
--
--    pub(super) fn with_detail(mut self, detail: impl Into<String>) -> Self {
--        self.detail = Some(detail.into());
--        self
--    }
--
--    pub(super) fn with_hint(mut self, hint: impl Into<String>) -> Self {
--        self.hint = Some(hint.into());
--        self
--    }
--
--    /// PostgreSQL's `elog(ERROR, ...)`: a state that the catalog or the caller must not produce.
--    pub(super) fn internal(message: impl Into<String>) -> Self {
--        Self::new(errcodes::ERRCODE_INTERNAL_ERROR, message)
--    }
--
--    /// The 0A000 error for a statement that PostgreSQL accepts but the typer or core cannot
--    /// run yet.
--    pub(super) fn unsupported(message: impl Into<String>) -> Self {
--        Self::new(errcodes::ERRCODE_FEATURE_NOT_SUPPORTED, message)
--    }
--}
--
--impl fmt::Display for Error {
--    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
--        f.write_str(&self.message)
--    }
--}
--
--impl std::error::Error for Error {}
-```
-
-**File**: `postgres/frontend/typing/expr.rs` (modified, +68/-57)
-```diff
-@@ -13,6 +13,7 @@ use turso_ast::{
- };
- use turso_pg_catalog::errcodes;
- 
-+use crate::functions::error::Report;
- use crate::functions::lsyscache::{
-     BOOLOID, BTREE_AM_OID, BT_EQUAL_STRATEGY_NUMBER, BT_GREATER_STRATEGY_NUMBER,
-     BT_LESS_STRATEGY_NUMBER, DATEOID, INT2VECTOROID, NAMEOID, OIDVECTOROID, RECORDOID, TEXTOID,
-@@ -21,14 +22,14 @@ use crate::functions::lsyscache::{
- use crate::functions::INVALID_OID;
- use crate::typing::catalog::Oid;
- use crate::typing::coerce::CoercionContext;
--use crate::typing::error::{Error, Result};
- use crate::typing::namespace::{get_collation_oid, QualifiedName};
- use crate::typing::nodes::{
-     as_typed, dialect_type, expression_returns_set, for_each_child, for_each_child_mut,
-     make_bool_const, make_bool_expr, make_const_node, make_not, typed,
- };
- use crate::typing::oids::*;
- use crate::typing::typer::ParseState;
-+use turso_core::{LimboError, Result};
- 
- /// What an operator means in a btree operator family. Ordered as PostgreSQL's `CompareType`.
- #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-@@ -102,9 +103,7 @@ impl ParseState<'_> {
-             Expr::Qualified(_, column) if column.as_str() == "*" => {
-                 // FIXME(pg-composite): `t.*` in an expression is a whole-row value. A typed node
-                 // for a whole row replaces this refusal.
--                Err(Error::unsupported(
--                    "a reference to a whole row is not supported",
--                ))
-+                Err(Report::unsupported("a reference to a whole row is not supported").into())
-             }
-             Expr::Unresolved(node) => self.transform_unresolved(*node),
-             Expr::Binary(left, Operator::And, right) => {
-@@ -157,9 +156,7 @@ impl ParseState<'_> {
-             }
-             other => {
-                 let name: &'static str = (&other).into();
--                Err(Error::unsupported(format!(
--                    "the expression {name} is not supported"
--                )))
-+                Err(Report::unsupported(format!("the expression {name} is not supported")).into())
-             }
-         }
+     pub(crate) fn is_broken_view(&self, namespace: NamespaceId, name: &str) -> bool {
+-        self.namespace(namespace).broken_views.contains(name)
++        self.namespace(namespace)
++            .view_maps()
++            .broken_views
++            .contains(name)
      }
-@@ -178,9 +175,10 @@ impl ParseState<'_> {
-                 if matches!(right, Expr::SubqueryResult { .. } | Expr::Subquery(_)) {
-                     // FIXME(pg-typer-hooks): `op ANY (subquery)` compares each column.
-                     // Core's subquery node has no place for that. Such a node replaces this.
--                    return Err(Error::unsupported(
-+                    return Err(Report::unsupported(
-                         "a comparison with ANY or ALL of a subquery is not supported",
--                    ));
-+                    )
-+                    .into());
-                 }
-                 self.make_scalar_array_op(&name, !all, left, right)
+ 
+     /// The name of a B-tree table as the CREATE TABLE statement wrote it,
+@@ -1995,7 +2021,10 @@ impl Schema {
+     }
+ 
+     pub(crate) fn remove_broken_view(&mut self, namespace: NamespaceId, name: &str) -> bool {
+-        self.namespace_mut(namespace).broken_views.remove(name)
++        self.namespace_mut(namespace)
++            .view_maps
++            .as_deref_mut()
++            .is_some_and(|maps| maps.broken_views.remove(name))
+     }
+ 
+   
+```
+
+**File**: `core/security/permission.rs` (modified, +50/-13)
+```diff
+@@ -304,7 +304,8 @@ pub(crate) enum ColumnUse {
+ /// range table entry.
+ #[derive(Debug, Clone)]
+ pub(crate) struct RecordedPermissions {
+-    permissions: RequiredPermissions,
++    /// The list of [`RequiredPermissions`] that has the record.
++    permissions: Arc<Mutex<RequiredPermissionsState>>,
+     /// The position of the record in the list. Records keep their positions
+     /// until the statement takes them out.
+     record: usize,
+@@ -319,7 +320,7 @@ impl RecordedPermissions {
+     /// (`markRTEForSelectPriv`): an UPDATE or DELETE needs SELECT on its
+     /// table only when it reads a column of it.
+     pub(crate) fn use_column(&self, column_use: ColumnUse, name: Option<&str>) {
+-        let mut state = self.permissions.0.lock();
++        let mut state = self.permissions.lock();
+         let permissions = &mut state
+             .relations
+             .get_mut(self.record)
+@@ -353,8 +354,14 @@ impl RecordedPermissions {
+ /// plans, which add the columns that the statement reads. A plan can go to
+ /// another thread, so the list is behind a mutex. Only the thread that
+ /// translates the statement uses it.
++///
++/// Only a statement that a role that is not a superuser compiles needs
++/// privileges, so the list is `None` until
++/// [`RequiredPermissions::start_recording`] makes it. Without the list, the
++/// statement records nothing, and the translation of each statement of a
++/// superuser does not allocate a list.
+ #[derive(Debug, Clone, Default)]
+-pub(crate) struct RequiredPermissions(Arc<Mutex<RequiredPermissionsState>>);
++pub(crate) struct RequiredPermissions(Option<Arc<Mutex<RequiredPermissionsState>>>);
+ 
+ #[derive(Debug, Default)]
+ struct RequiredPermissionsState {
+@@ -378,6 +385,16 @@ struct RecordedRelation {
+ }
+ 
+ impl RequiredPermissions {
++    /// Makes the list, if it is not made, so that the statement records the
++    /// privileges that it needs. The resolver of a statement calls this
++    /// before it records a privilege, when the role that compiles the
++    /// statement is not a superuser.
++    pub(crate) fn start_recording(&mut self) {
++        if self.0.is_none() {
++            self.0 = Some(Arc::default());
++        }
++    }
++
+     /// Records that the statement needs `privilege` on relation `name` of
+     /// `namespace` for the role that `check_as_user` says. `is_target` says
+     /// that the relation is the table that the statement writes. Returns the
+@@ -391,7 +408,11 @@ impl RequiredPermissions {
+         privilege: Privilege,
+         is_target: bool,
+     ) -> RecordedPermissions {
+-        let mut state = self.0.lock();
++        let list = self
++            .0
++            .as_ref()
++            .expect("a statement records privileges only after start_recording");
++        let mut state = list.lock();
+         let query_path = if is_target {
+             smallvec::SmallVec::new()
+         } else {
+@@ -431,7 +452,7 @@ impl RequiredPermissions {
              }
-@@ -214,12 +212,13 @@ impl ParseState<'_> {
-             } => self.transform_a_expr_between(&lhs, not, true, &start, &end),
-             Unresolved::Row(args) => {
-                 if args.len() > MAX_TUPLE_ATTRIBUTE_NUMBER {
--                    return Err(Error::new(
-+                    return Err(Report::new(
-                         errcodes::ERRCODE_TOO_MANY_COLUMNS,
-                         format!(
-                             "ROW expressions can have at most {MAX_TUPLE_ATTRIBUTE_NUMBER} entries"
-                         ),
--                    ));
-+                    )
-+                    .into());
-                 }
-                 // Without a cast, a row has the type record: `pg_typeof(ROW(1, 2))` is record.
-                 Ok(typed(Typed::Row {
-@@ -261,10 +260,11 @@ impl ParseState<'_> {
-     ) -> Result<Expr> {
-         let columns = self.cx.subquery_columns(subquery_id);
-         let [column] = columns.as_slice() else {
--            return Err(Error::new(
-+            return Err(Report::new(
-                 errcodes::ERRCODE_SYNTAX_ERROR,
-                 "subquery must return only one column",
--            ));
-+            )
-+            .into());
          };
-         let element_type = column.ty.id.0;
-         let array_type = self.get_promoted_array_type(element_type);
-@@ -297,9 +297,10 @@ impl ParseState<'_> {
-                     // FIXME(pg-row-compare): `(a, b) = (SELECT ...)` compares the row with every
-                     // column. Core's subquery node reads one column. A subquery node that
-                     // carries a comparison per column replaces this.
--                    return Err(Error::unsupported(
-+                    return Err(Report::unsupported(
-                         "the comparison of a row with a subquery is not supported",
--                    ));
-+                    )
-+                    .into());
-                 }
-                 if is_row_expr(&rexpr) {
-                     let (largs, rargs) = (row_args(lexpr.clone()), row_args(rexpr));
-@@ -325,9 +326,7 @@ impl ParseState<'_> {
-             // FIXME(pg-row-compare): `(a, b) IN (SELECT ...)` compares each field with one
-             // column. 
+         RecordedPermissions {
+-            permissions: self.clone(),
++            permissions: list.clone(),
+             record,
+         }
+     }
+@@ -447,7 +468,10 @@ impl RequiredPermissions {
+     /// Starts the planning of a query inside the query that is being
+     /// planned. [`RequiredPermissions::leave_query`] ends it.
+     pub(crate) fn enter_query(&self) {
+-        let mut state = self.0.lock();
++        let Some(list) = &self.0 else {
++            return;
++        };
++        let mut state = list.lock();
+         state.queries += 1;
+         let query = state.queries;
+         state.query_path.push(query);
+@@ -456,7 +480,9 @@ impl RequiredPermissions {
+     /// Ends the planning of the query that the last
+     /// [`RequiredPermissions::enter_query`] started.
+     pub(crate) fn leave_query(&self) {
+-        self.0.lock().query_path.pop();
++        if let Some(list) = &self.0 {
++            list.lock().query_path.pop();
++        }
+     }
+ 
+     /// Takes the records out, in the order that the statement checks them.
+@@ -469,7 +495,10 @@ impl RequiredPermissions {
+     /// a path comes before the paths that it starts, and queries have
+     /// numbers in the order that they were planned.
+     pub(crate) fn take(&self) -> Vec<RelationPermissions> {
+-        let mut relations = std::mem::take(&mut self.0.lock().relations);
++        let Some(list) = &self.0 else {
++            return Vec::new();
++        };
++        let mut relations = std::mem::take(&mut list.lock().relations);
+         relations.sort_by(|a, b| {
+             b.is_target
+                 .cmp(&a.is_target)
+@@ -520,7 +549,7 @@ mod tests {
+ 
+     #[test]
+     fn relations_of_a_query_come_before_the_relations_of_the_queries_inside_it() {
+-        let permissions = RequiredPermissions::default();
++        let permissions = recording();
+         // SELECT ... FROM (SELECT ... FROM (SELECT ... FROM a), b), c
+         permissions.enter_query();
+         permissions.enter_query();
+@@ -537,7 +566,7 @@ mod tests {
+ 
+     #[test]
+     
 ```
 
-**File**: `postgres/frontend/typing/func.rs` (modified, +59/-40)
+**File**: `core/statement.rs` (modified, +38/-1)
 ```diff
-@@ -10,18 +10,19 @@ use turso_ast::{
- };
- use turso_pg_catalog::errcodes;
- 
-+use crate::functions::error::Report;
- use crate::functions::lsyscache::{ANYOID, RECORDOID, TEXTOID, UNKNOWNOID};
- use crate::functions::regproc::FUNC_MAX_ARGS;
- use crate::functions::ruleutils::{PROKIND_AGGREGATE, PROKIND_PROCEDURE};
- use crate::functions::session::split_constant_list;
- use crate::functions::INVALID_OID;
- use crate::typing::catalog::Oid;
- use crate::typing::coerce::{CoercionContext, CoercionPath};
--use crate::typing::error::{Error, Result};
- use crate::typing::namespace::{funcname_get_candidates, Candidate, QualifiedName};
- use crate::typing::nodes::{dialect_type, is_const, is_param, typed};
- use crate::typing::oids::*;
- use crate::typing::typer::{ParseState, TyperState};
-+use turso_core::{LimboError, Result};
- 
- /// Port of `FuncDetailCode`.
+@@ -73,6 +73,15 @@ pub(crate) enum SqlText {
+ /// Such a statement is a top-level statement like a root statement, so it
+ /// runs in its own read transaction, but its names are looked up like in a
+ /// helper statement: in every database, whatever the search path says.
++///
++/// A statement in normal mode makes its registers and cursor slots in
++/// `Statement::prepare_step`, which its first step goes through. Only a
++/// [`StatementOrigin::Subprogram`] makes them at the prepare, because its
++/// steps go through `Statement::step_subprogram` and not `prepare_step`.
++/// `Statement::new_with_origin` names each origin, so a new origin does not
++/// compile before it chooses. An origin whose steps do not go through
++/// `prepare_step` must make them at the prepare: else its first step panics
++/// on an index out of the registers.
  #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-@@ -408,7 +409,7 @@ impl TyperState {
-     /// Port of `resolve_aggregate_transtype`.
-     fn resolve_aggregate_transtype(&self, aggfuncid: Oid, input_types: &[Oid]) -> Result<Oid> {
-         let aggform = self.catalog.aggregate(aggfuncid).ok_or_else(|| {
--            Error::internal(format!("cache lookup failed for aggregate {aggfuncid}"))
-+            Report::internal(format!("cache lookup failed for aggregate {aggfuncid}"))
-         })?;
-         let mut aggtranstype = aggform.aggtranstype;
-         if is_polymorphic_type(aggtranstype) {
-@@ -448,11 +449,12 @@ fn keep_best(
-     Ok(best)
- }
- 
--fn too_many_arguments() -> Error {
--    Error::new(
-+fn too_many_arguments() -> LimboError {
-+    Report::new(
-         errcodes::ERRCODE_TOO_MANY_ARGUMENTS,
-         format!("cannot pass more than {FUNC_MAX_ARGS} arguments to a function"),
-     )
-+    .into()
- }
- 
- /// The parts of a call that `ParseFuncOrColumn` reads.
-@@ -640,10 +642,10 @@ impl ParseState<'_> {
-                     .iter()
-                     .any(|sorted| !fargs.iter().any(|arg| *arg == *sorted.expr))
-                 {
--                    return Err(Error::new(
-+                    return Err(Report::new(
-                         errcodes::ERRCODE_INVALID_COLUMN_REFERENCE,
-                         "in an aggregate with DISTINCT, ORDER BY expressions must appear in argument list",
--                    ));
-+                    ).into());
+ pub(crate) enum StatementOrigin {
+     Root,
+@@ -347,7 +356,22 @@ impl Statement {
+         nested_guard_active: bool,
+     ) -> Result<Self> {
+         let (max_registers, cursor_count) = match query_mode {
+-            QueryMode::Normal => (program.max_registers, program.cursor_ref.len()),
++            // This match names each origin, so that a new origin does not
++            // compile before it chooses where it makes its registers.
++            QueryMode::Normal => match origin {
++                // The steps of a subprogram do not go through `prepare_step`,
++                // and a subprogram runs when it is made, so it makes its
++                // registers and cursor slots here.
++                StatementOrigin::Subprogram => (program.max_registers, program.cursor_ref.len()),
++                // The first step of these statements goes through
++                // `prepare_step`, which makes the registers and the cursor
++                // slots, so that a statement that is prepared and not run, as
++                // in a cache of statements, does not keep them.
++                StatementOrigin::Root
++                | StatementOrigin::InternalHelper
++                | StatementOrigin::EngineMetadataRead
++                | StatementOrigin::EngineSchemaWrite => (0, 0),
++            },
+             QueryMode::Explain => (EXPLAIN_COLUMNS.len(), 0),
+             QueryMode::ExplainQueryPlan {
+                 format: EqpFormat::Text,
+@@ -745,6 +769,19 @@ impl Statement {
                  }
-                 for arg in &mut fargs {
-                     self.add_distinct_aggregate_argument(arg)?;
-@@ -733,12 +735,17 @@ impl ParseState<'_> {
-         )?;
-         let fdresult = detail.code;
-         let signature = self.func_signature_string(funcname_text, &actual_arg_types)?;
--        let wrong_object =
--            |message: String| Error::new(errcodes::ERRCODE_WRONG_OBJECT_TYPE, message);
-+        let wrong_object = |message: String| -> LimboError {
-+            Report::new(errcodes::ERRCODE_WRONG_OBJECT_TYPE, message).into()
-+        };
- 
-         if fdresult == FuncDetailCode::Procedure {
--            return Err(wrong_object(format!("{signature} is a procedure"))
--                .with_hint("To call a procedure, use CALL."));
-+            return Err(Report::new(
-+                errcodes::ERRCODE_WRONG_OBJECT_TYPE,
-+                format!("{signature} is a procedure"),
-+            )
-+            .hint("To call a procedure, use CALL.")
-+            .into());
+             }
          }
++        // A statement in normal mode makes its registers and cursor slots at
++        // its first step (see `new_with_origin`). The first step of each
++        // statement gets here, because the statement does not count as an
++        // active root before it, also when its state is not `Init`: an
++        // interrupt before the first step sets it to `Interrupted`. The steps
++        // in the middle of a run of a root statement do not get here, so they
++        // do not pay for this check.
++        if self.query_mode == QueryMode::Normal {
++            self.state.make_registers_and_cursors(
++                self.program.max_registers,
++                self.program.cursor_ref.len(),
++            );
++        }
  
-         if matches!(fdresult, FuncDetailCode::Normal | FuncDetailCode::Coercion) {
-@@ -780,7 +787,7 @@ impl ParseState<'_> {
-             FuncDetailCode::Procedure => unreachable!("a procedure failed above"),
-             FuncDetailCode::Aggregate => {
-                 let class_form = self.catalog.aggregate(detail.funcid).ok_or_else(|| {
--                    Error::internal(format!(
-+                    Report::internal(format!(
-                         "cache lookup failed for aggregate {}",
-                         detail.funcid
-                     ))
-@@ -794,9 +801,10 @@ impl ParseState<'_> {
-                         )));
-                     }
-                     if over {
--                        return Err(Error::unsupported(format!(
-+                        return Err(Report::unsupported(format!(
-                             "OVER is not supported for ordered-set aggregate {funcname}"
--                        )));
-+                        ))
-+                        .into());
-                     }
-                     assert!(
-                         !agg_distinct,
-@@ -805,11 +813,12 @@ impl ParseState<'_> {
-                     let num_aggregated_args = agg_order_len;
-                     let num_direct_args = nargs - num_aggregated_args;
-                     let not_exist = |hint: String| {
--                        Error::new(
-+                        Report::new(
-                             errcodes::ERRCODE_UNDEFINED_FUNCTION,
-                             format!("function {signature} does not exist"),
-                         )
--                        .with_hint(hint)
-+                        .hint(hint)
-+         
+         self.arm_query_timeout_if_needed();
+ 
+```
+
+**File**: `core/storage/btree.rs` (modified, +156/-77)
+```diff
+@@ -411,6 +411,11 @@ impl YieldPointMarker for BTreeWriteYieldPoint {
+ /// pages.
+ const OVERFLOW_READ_MAX_RESERVE: usize = 16 * 1024 * 1024;
+ 
++/// The room of a new record buffer of a cursor, which holds the record that
++/// the cursor reads. Most rows are smaller than this, while a page is
++/// usually 4096 bytes. A cursor that reads a larger record grows its buffer.
++const NEW_RECORD_BUF_CAPACITY: usize = 256;
++
+ struct ReadPayloadOverflow {
+     payload: crate::alloc::Vec<u8>,
+     next_page: u32,
+@@ -908,8 +913,11 @@ pub struct BTreeCursor {
+     going_upwards: bool,
+     /// Information maintained across execution attempts when an operation yields due to I/O.
+     state: CursorState,
+-    /// State machine for balancing.
+-    balance_state: BalanceState,
++    /// State machine for balancing. None until the first balance of the
++    /// cursor, because most cursors only read, and inline the state makes
++    /// each cursor about 300 bytes larger. The cursor then keeps it until it
++    /// is dropped, with the buffers that later balances reuse.
++    balance_state: Option<Box<BalanceState>>,
+     /// Information maintained while freeing overflow pages. Maintained separately from cursor state since
+     /// any method could require freeing overflow pages
+     overflow_state: OverflowState,
+@@ -970,8 +978,11 @@ pub struct BTreeCursor {
+     /// overflow chain — turning each access into an O(1) page lookup. Marked
+     /// invalid on every cursor move, like SQLite's BTCF_ValidOvfl, and reset before
+     /// every write through the cursor and when its position is saved. The on-disk
+-    /// format is unchanged; this index lives only in RAM.
+-    blob_cache: BlobCellCache,
++    /// format is unchanged; this index lives only in RAM. None until the cursor
++    /// first reads an overflowing record or does blob I/O, because most cursors
++    /// do neither: inline, the cache makes each cursor 224 bytes larger. The
++    /// cursor then keeps it until it is dropped.
++    blob_cache: Option<Box<BlobCellCache>>,
+     /// Rowid the incremental-blob machinery last addressed. Unlike `blob_cache` it
+     /// survives position saves: it is what `note_external_row_write` compares against
+     /// to decide whether a peer's write hit *this* handle's row (expire, like SQLite's
+@@ -1327,7 +1338,7 @@ impl BTreeCursor {
+             null_flag: false,
+             going_upwards: false,
+             state: CursorState::None,
+-            balance_state: BalanceState::default(),
++            balance_state: None,
+             overflow_state: OverflowState::Start,
+             stack: PageStack {
+                 current_page: -1,
+@@ -1352,7 +1363,7 @@ impl BTreeCursor {
+             move_to_state: MoveToState::Start,
+             skip_advance: false,
+             reusable_cell_payload: crate::alloc::vec![],
+-            blob_cache: BlobCellCache::default(),
++            blob_cache: None,
+             blob_pinned_rowid: None,
+             blob_expired: false,
+             iteration_pending_descent: None,
+@@ -3401,7 +3412,7 @@ impl BTreeCursor {
+ 
+                     if overflows {
+                         *write_state = WriteState::Balancing;
+-                        turso_assert!(matches!(self.balance_state.sub_state, BalanceSubState::Start), "no balancing operation should be in progress during insert", { "state": self.state, "sub_state": self.balance_state.sub_state });
++                        turso_assert!(Self::balance_is_idle(self.balance_state.as_deref()), "no balancing operation should be in progress during insert", { "state": self.state, "sub_state": self.balance_state.as_deref().map(|balance_state| &balance_state.sub_state) });
+                         // If we balance, we must save the cursor position and seek to it later.
+                         self.save_context(CursorContext::seek_eq_only(bkey));
+                         inject_io_yield!(
+@@ -3448,7 +3459,7 @@ impl BTreeCursor {
+                     };
+                     if overflows || underflows {
+                         *write_state = WriteState::Balancing;
+-                        turso_assert!(matches!(self.balance_state.sub_state, BalanceSubState::Start), "no balancing operation should be in progress during overwrite", { "state": self.state, "sub_state": self.balance_state.sub_state });
++                        turso_assert!(Self::balance_is_idle(self.balance_state.as_deref()), "no balancing operation should be in progress during overwrite", { "state": self.state, "sub_state": self.balance_state.as_deref().map(|balance_state| &balance_state.sub_state) });
+                         // If we balance, we must save the cursor position and seek to it later.
+                         self.save_context(CursorContext::seek_eq_only(bkey));
+                     } else {
+@@ -3561,6 +3572,15 @@ impl BTreeCursor {
+         sorted && at_key
+     }
+ 
++    /// Whether no balance is in progress, from the balance state of a cursor:
++    /// the cursor has no balance state, or i
+```
+
+**File**: `core/translate/emitter/mod.rs` (modified, +46/-14)
+```diff
+@@ -63,7 +63,7 @@ use compact_str::CompactString;
+ use rustc_hash::FxHashMap as HashMap;
+ use smallvec::SmallVec;
+ use std::borrow::Cow;
+-use std::cell::{Cell, RefCell};
++use std::cell::{Cell, OnceCell, RefCell};
+ use std::rc::Rc;
+ use turso_macros::turso_assert;
+ 
+@@ -162,7 +162,7 @@ pub struct Resolver<'a> {
+     pub(super) register_columns: HashMap<usize, RegisterColumn>,
+     /// The planned subqueries that give one row, and the types of the result
+     /// columns of the planned IN subqueries.
+-    pub(super) subqueries: Rc<PlannedSubqueries>,
++    pub(super) subqueries: PlannedSubqueries,
+     /// Context and metadata for resolving Expr::Column values that use
+     /// [TableInternalId::SELF_TABLE] as a placeholder. It is boxed because
+     /// few expressions set it, for example the keys of expression indexes
+@@ -271,9 +271,22 @@ impl RegisterColumn {
+ /// can compile a separate program (a trigger or a foreign key action) whose
+ /// internal IDs repeat the parent's. A fork forks both kinds, so one layer
+ /// holds both.
++///
++/// The layer of a resolver is made at its first entry, or when a fork needs
++/// it as its parent. Thus a resolver that plans no subquery and is not
++/// forked, as the resolver of most INSERTs, allocates no layer.
+ #[derive(Default)]
+ pub(super) struct PlannedSubqueries {
+-    parent: Option<Rc<PlannedSubqueries>>,
++    /// The layer of the resolver that this resolver is a fork of.
++    parent: Option<Rc<SubqueryLayer>>,
++    /// The layer of this resolver, once it is made.
++    layer: OnceCell<Rc<SubqueryLayer>>,
++}
++
++/// One layer of [PlannedSubqueries].
++#[derive(Default)]
++struct SubqueryLayer {
++    parent: Option<Rc<SubqueryLayer>>,
+     row_values: RefCell<HashMap<TableInternalId, Rc<RowValueSubquery>>>,
+     in_column_types: RefCell<HashMap<TableInternalId, Rc<Vec<ExprType>>>>,
+ }
+@@ -284,7 +297,8 @@ impl PlannedSubqueries {
+         subquery_id: TableInternalId,
+         subquery: RowValueSubquery,
+     ) {
+-        self.row_values
++        self.layer()
++            .row_values
+             .borrow_mut()
+             .insert(subquery_id, Rc::new(subquery));
+     }
+@@ -299,7 +313,8 @@ impl PlannedSubqueries {
+         subquery_id: TableInternalId,
+         types: Vec<ExprType>,
+     ) {
+-        self.in_column_types
++        self.layer()
++            .in_column_types
+             .borrow_mut()
+             .insert(subquery_id, Rc::new(types));
+     }
+@@ -312,21 +327,38 @@ impl PlannedSubqueries {
+         self.find(|layer| &layer.in_column_types, subquery_id)
+     }
+ 
+-    fn fork(self: &Rc<Self>) -> Rc<Self> {
+-        Rc::new(Self {
+-            parent: Some(self.clone()),
+-            ..Self::default()
++    /// The subqueries of a fork of the resolver. The layer of the fork is
++    /// made at its first entry. Its parent is the layer of this resolver,
++    /// which is made now, so that the fork also finds what this resolver
++    /// adds later.
++    fn fork(&self) -> Self {
++        Self {
++            parent: Some(Rc::clone(self.layer())),
++            layer: OnceCell::new(),
++        }
++    }
++
++    /// The layer of this resolver. Makes it if it is not made.
++    fn layer(&self) -> &Rc<SubqueryLayer> {
++        self.layer.get_or_init(|| {
++            Rc::new(SubqueryLayer {
++                parent: self.parent.clone(),
++                ..SubqueryLayer::default()
++            })
+         })
+     }
+ 
+-    /// The entry `subquery_id` of the map that `map` selects, from this layer
+-    /// or the nearest parent layer that has it.
++    /// The entry `subquery_id` of the map that `map` selects, from the layer
++    /// of this resolver or the nearest parent layer that has it.
+     fn find<T>(
+         &self,
+-        map: impl Fn(&Self) -> &RefCell<HashMap<TableInternalId, Rc<T>>>,
++        map: impl Fn(&SubqueryLayer) -> &RefCell<HashMap<TableInternalId, Rc<T>>>,
+         subquery_id: TableInternalId,
+     ) -> Option<Rc<T>> {
+-        let mut layer = self;
++        let mut layer = match self.layer.get() {
++            Some(layer) => layer.as_ref(),
++            None => self.parent.as_deref()?,
++        };
+         loop {
+             if let Some(entry) = map(layer).borrow().get(&subquery_id) {
+                 return Some(entry.clone());
+@@ -489,7 +521,7 @@ impl<'a> Resolver<'a> {
+             expr_to_reg_cache: Vec::new(),
+             query_level: 0,
+             register_columns: HashMap::default(),
+-            subqueries: Rc::default(),
++            subqueries: PlannedSubqueries::default(),
+             self_table_scope: RefCell::new(None),
+             dqs_dml,
+             automatic_index: true,
+```
+
+---
+
+### Incident Patch 3: `1ab420ed` (2026-12-17)
+**Commit Message**: core/translate: keep BitSet overflow None when a reservation fails
+
+set_overflow_bit and union_overflow_with put an empty vector in overflow
+before they reserve memory. When try_reserve failed, overflow stayed
+Some(empty). This broke the invariant that overflow is None iff no bit
+at or above 64 is set: is_empty returned false for an empty set, and
+equality with an empty set failed. Reserve memory first, then store the
+vector.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/translate/plan.rs` (modified, +30/-2)
+```diff
+@@ -3030,7 +3030,16 @@ where
+     fn set_overflow_bit(&mut self, index: usize) -> Result<(), alloc::TryReserveError> {
+         let overflow_idx = (index - Self::INLINE_BITS) / 64;
+         let bit = (index - Self::INLINE_BITS) % 64;
+-        let overflow = self.overflow.get_or_insert_with(|| alloc::vec![]);
++        // Reserve before `overflow` becomes `Some`, so that a failed
++        // reservation does not leave `Some(empty)`.
++        let overflow = match &mut self.overflow {
++            Some(overflow) => overflow,
++            None => {
++                let mut overflow = alloc::vec![];
++                overflow.try_reserve(overflow_idx + 1)?;
++                self.overflow.insert(overflow)
++            }
++        };
+         if overflow_idx >= overflow.len() {
+             overflow.try_reserve(overflow_idx + 1 - overflow.len())?;
+             overflow.resize(overflow_idx + 1, 0);
+@@ -3148,7 +3157,16 @@ where
+     #[cold]
+     #[inline(never)]
+     fn union_overflow_with(&mut self, other_ov: &[u64]) -> Result<(), alloc::TryReserveError> {
+-        let self_ov = self.overflow.get_or_insert_with(|| alloc::vec![]);
++        // Reserve before `overflow` becomes `Some`, so that a failed
++        // reservation does not leave `Some(empty)`.
++        let self_ov = match &mut self.overflow {
++            Some(self_ov) => self_ov,
++            None => {
++                let mut self_ov = alloc::vec![];
++                self_ov.try_reserve(other_ov.len())?;
++                self.overflow.insert(self_ov)
++            }
++        };
+         if self_ov.len() < other_ov.len() {
+             self_ov.try_reserve(other_ov.len() - self_ov.len())?;
+             self_ov.resize(other_ov.len(), 0);
+@@ -6239,6 +6257,16 @@ mod tests {
+         Ok(())
+     }
+ 
++    /// A failed reservation must leave the set unchanged. The index `usize::MAX`
++    /// needs about 2^61 bytes of overflow words, so the allocator refuses it.
++    #[test]
++    fn test_bitset_failed_set_keeps_set_empty() {
++        let mut mask: BitSet = BitSet::default();
++        assert!(mask.set(usize::MAX).is_err());
++        assert!(mask.is_empty());
++        assert_eq!(mask, BitSet::default());
++    }
++
+     #[test]
+     fn test_bitset_with_table_internal_id() -> TestResult {
+         let a = TableInternalId::from(3);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14015** (2026-12-20): core: add error types for ambiguous columns and misused aggregates (@penberg)
-- **PR #14006** (2026-12-20): core: add an error type for malformed JSON (@penberg)
-- **PR #14003** (closed): postgres/frontend: skip the catalog rows that an = on an index column cannot match (@jussisaurio)
-- **PR #13994** (2026-12-19): core: add an error type for a missing savepoint (@penberg)
-- **PR #13993** (2026-12-19): core: add error types for a missing schema (@penberg)
-- **PR #13991** (2026-12-19): core: add error types for duplicate objects (@penberg)
+- **PR #14074** (2026-12-21): postgres: serve pg_parameter_acl from a stored table (@pedrocarlo)
+- **PR #14066** (2026-12-21): postgres: store a pg_constraint row for each NOT NULL constraint (@pedrocarlo)
+- **PR #14065** (2026-12-21): postgres: report PostgreSQL 18.7 as the server version (@pedrocarlo)
+- **PR #14025** (2026-12-21): postgres: PostgreSQL's rule for the ORDER BY of a set operation (@jussisaurio)
+- **PR #14024** (2026-12-21): postgres: 0A000 for RETURNING of a FROM table in UPDATE ... FROM (@jussisaurio)
+- **PR #14023** (2026-12-21): postgres: error for a column in LIMIT or OFFSET (@jussisaurio)
 
 ---
 
@@ -2106,22 +2639,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres/frontend: fix the translation headers of the typer files
+## X. Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen
 
 **RULE**:
-When implementing operations in `postgres/frontend/typing/pg_proc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `testing/differential-oracle/fuzzer/generate.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac8af29f`: postgres/frontend: fix the translation headers of the typer files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f816741`: Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/frontend/typing/pg_proc.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/differential-oracle/fuzzer/generate.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
-
+    /// The known gap that explains an "integer overflow" error of Turso
+    /// alone: [`KnownGap::SubqueryRunsWhereSqliteSkipsIt`] when the statement
+    /// contains a subquery expression and the run avoids that gap. The oracle
+    /// then accepts the error and does not run the statement on SQLite.
+    pub turso_overflow_gap: Option<KnownGap>,
+        let has_expression_subquery = self.ctx.take_generated_expression_subquery();
+        let gap = KnownGap::SubqueryRunsWhereSqliteSkipsIt;
+        let turso_overflow_gap =
+            (has_expression_subquery && self.policy.avoids(gap)).then_some(gap);
+            turso_overflow_gap,
+            turso_overflow_gap: None,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2131,7 +2673,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac8af29f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f816741` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

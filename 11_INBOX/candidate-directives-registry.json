@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T21:11:21.804Z",
+  "last_updated": "2026-12-21T21:26:18.923Z",
   "directives": [
     {
       "id": "CD-001",
@@ -177044,6 +177044,68 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-13F72D-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-BGG7",
+      "directive_title": "💚 Work around Node 26 regex bug in stringMatching tests",
+      "source_repo": "dubzzz-fast-check-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BGG7-work-around-node-26-regex-bug-in-stringmatching-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-B6XH",
+      "directive_title": "bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0",
+      "source_repo": "sigstore/cosign",
+      "source_commit": "f3f035b9",
+      "staged_file": "11_INBOX/candidate-directives/CD-B6XH-bump-github-com-go-piv-piv-go-v2-from-2-6-0-to-2-7-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-BJMX",
+      "directive_title": "Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen",
+      "source_repo": "tursodatabase-limbo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BJMX-merge-differential-fuzzer-accept-subquery-overflow-gap-from-jordan-mcqueen.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-654184",
+      "directive_title": "💚 Work around Node 26 regex bug in stringMatching tests",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dubzzz-fast-check",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-654184--work-around-node-26-regex-bug-in-string.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-BIHF",
+      "directive_title": "deps): bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0",
+      "source_repo": "sigstore-cosign-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BIHF-deps-bump-github-com-go-piv-piv-go-v2-from-2-6-0-to-2-7-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-ED8493",
+      "directive_title": "Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tursodatabase-limbo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-ED8493-merge-differential-fuzzer-accept-subquer.md",
       "staged_date": "2026-12-21"
     }
   ]

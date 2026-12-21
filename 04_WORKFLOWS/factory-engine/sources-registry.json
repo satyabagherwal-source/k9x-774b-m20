@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T21:10:34.237Z",
-    "lastVerified": "2026-12-21T21:10:34.237Z",
+    "lastChecked": "2026-12-21T21:26:10.835Z",
+    "lastVerified": "2026-12-21T21:26:10.835Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -139,12 +139,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T20:30:37.990Z",
-    "lastVerified": "2026-12-21T20:30:37.990Z",
+    "lastChecked": "2026-12-21T21:26:00.126Z",
+    "lastVerified": "2026-12-21T21:26:00.126Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -153,7 +153,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e5601f4f"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1898,22 +1899,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T14:32:27.698Z",
-    "lastVerified": "2026-12-21T14:32:27.698Z",
+    "lastChecked": "2026-12-21T21:26:00.264Z",
+    "lastVerified": "2026-12-21T21:26:00.264Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "9c09389f65df6da965824b271eaba493a85576398bde30f55e467c4b61270224",
+    "contentHash": "8c2c6fa5b49b5a1f98b5f36162a6ecc03e0fbf5466a66d2cd0047a4040d6883d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7916e3d3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -4059,9 +4059,9 @@
   "pimalaya-himalaya": {
     "name": "himalaya",
     "officialUrl": "https://github.com/pimalaya/himalaya",
-    "lastChecked": "2026-12-20T04:30:45.965Z",
+    "lastChecked": "2026-12-21T21:25:45.124Z",
     "revisionIdentifier": "4a408ddc",
-    "lastVerified": "2026-12-20T04:30:45.965Z"
+    "lastVerified": "2026-12-21T21:25:45.124Z"
   },
   "hf-comfy-org-minimax-h3": {
     "name": "Comfy-Org/MiniMax-H3",
@@ -4838,9 +4838,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-20T16:59:14.075Z",
+    "lastChecked": "2026-12-21T21:25:52.818Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-20T16:59:14.075Z"
+    "lastVerified": "2026-12-21T21:25:52.818Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -7500,14 +7500,14 @@
     "officialUrl": "https://github.com/tursodatabase/limbo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T13:45:27.567Z",
-    "lastVerified": "2026-12-20T13:45:27.567Z",
+    "lastChecked": "2026-12-21T21:26:05.212Z",
+    "lastVerified": "2026-12-21T21:26:05.212Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "52647a41eb05ffdaf266e789759e08fccff4cbf20227f3e42db946549a2f5ef4",
+    "contentHash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10101,12 +10101,12 @@
     "lastVerified": "2026-12-20T18:37:26.251Z"
   },
   "touchlab-skie": {
-    "name": "touchlab/SKIE",
+    "name": "SKIE",
     "officialUrl": "https://github.com/touchlab/SKIE",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-18T08:46:51.500Z",
-    "lastVerified": "2026-12-18T08:46:51.500Z",
+    "lastChecked": "2026-12-21T21:25:50.273Z",
+    "lastVerified": "2026-12-21T21:25:50.273Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-touchlab-skie",
@@ -10115,7 +10115,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "573bcae6"
   },
   "melbahja-seo": {
     "name": "seo",
@@ -12225,14 +12226,14 @@
     "officialUrl": "https://github.com/dubzzz/fast-check",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T01:26:35.776Z",
-    "lastVerified": "2026-12-16T01:26:35.776Z",
+    "lastChecked": "2026-12-21T21:25:52.734Z",
+    "lastVerified": "2026-12-21T21:25:52.734Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dubzzz-fast-check",
-    "contentHash": "439f319247d43c2dbee6344746807321475778fdfff5b8377d5abd620fbce461",
+    "contentHash": "a654baa43082397752b8d4aa4f8e41c53626f91559e525336a616cffad6f2091",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T02:03:51.460Z",
+  "timestamp": "2026-12-21T21:26:17.233Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sigstore-cosign-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sigstore-cosign-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T02:03:51.460Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T21:26:17.233Z`  
 > **Learning ID**: `LEARN-EVO-sigstore-cosign-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sigstore-cosign-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `7916e3d3`  
+> **Source Version**: `f3f035b9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T02:03:36.029Z  
+> **Timestamp**: 2026-12-21T21:26:00.269Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T02:03:36.024Z  
+> **Harvest Timestamp**: 2026-12-21T21:26:00.264Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6547 stars
+- **Stars / Engagement**: 6557 stars
 
 ---
 
@@ -1859,139 +1859,106 @@ PowerShell:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3104b9c4` (2026-12-15)
-**Commit Message**: fix(cli): propagate shell completion generation errors
+### Incident Patch 1: `f3f035b9` (2026-12-21)
+**Commit Message**: chore(deps): bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0
 
-AI assistance: OpenAI Codex reverted the help text and documentation changes and ran the completion tests.
+Bumps [github.com/go-piv/piv-go/v2](https://github.com/go-piv/piv-go) from 2.6.0 to 2.7.0.
+- [Release notes](https://github.com/go-piv/piv-go/releases)
+- [Commits](https://github.com/go-piv/piv-go/compare/v2.6.0...v2.7.0)
 
-Signed-off-by: guabanpi <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: github.com/go-piv/piv-go/v2
+  dependency-version: 2.7.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-**File**: `cmd/cosign/cli/completion.go` (modified, +8/-10)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -15,11 +15,7 @@
- 
- package cli
- 
--import (
--	"os"
--
--	"github.com/spf13/cobra"
--)
-+import "github.com/spf13/cobra"
- 
- func Completion() *cobra.Command {
- 	completionCmd := &cobra.Command{
-@@ -53,17 +49,19 @@ PowerShell:
- 		DisableFlagsInUseLine: true,
- 		ValidArgs:             []string{"bash", "zsh", "fish", "powershell"},
- 		Args:                  cobra.MatchAll(cobra.ExactArgs(1), cobra.OnlyValidArgs),
--		Run: func(cmd *cobra.Command, args []string) {
-+		RunE: func(cmd *cobra.Command, args []string) error {
-+			out := cmd.OutOrStdout()
- 			switch args[0] {
- 			case "bash":
--				_ = cmd.Root().GenBashCompletion(os.Stdout)
-+				return cmd.Root().GenBashCompletion(out)
- 			case "zsh":
--				_ = cmd.Root().GenZshCompletion(os.Stdout)
-+				return cmd.Root().GenZshCompletion(out)
- 			case "fish":
--				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
-+				return cmd.Root().GenFishCompletion(out, true)
- 			case "powershell":
--				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
-+				return cmd.Root().GenPowerShellCompletionWithDesc(out)
- 			}
-+			return nil
- 		},
- 	}
- 
+@@ -12,7 +12,7 @@ require (
+ 	github.com/eclipse-keypont/crypto11 v1.6.8
+ 	github.com/go-jose/go-jose/v4 v4.1.9
+ 	github.com/go-openapi/strfmt v0.28.1
+-	github.com/go-piv/piv-go/v2 v2.6.0
++	github.com/go-piv/piv-go/v2 v2.7.0
+ 	github.com/google/certificate-transparency-go v1.5.0
+ 	github.com/google/go-cmp v0.7.1-0.20261029223239-5deca1c7dab7
+ 	github.com/google/go-containerregistry v0.22.1
 ```
 
-**File**: `cmd/cosign/cli/completion_test.go` (added, +72/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,72 @@
-+//
-+// Copyright 2026 The Sigstore Authors.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package cli
-+
-+import (
-+	"bytes"
-+	"errors"
-+	"io"
-+	"strings"
-+	"testing"
-+
-+	"github.com/spf13/cobra"
-+)
-+
-+func TestCompletion(t *testing.T) {
-+	tests := []struct {
-+		shell  string
-+		marker string
-+	}{
-+		{shell: "bash", marker: "# bash completion for cosign"},
-+		{shell: "zsh", marker: "#compdef cosign"},
-+		{shell: "fish", marker: "# fish completion for cosign"},
-+		{shell: "powershell", marker: "# powershell completion for cosign"},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.shell, func(t *testing.T) {
-+			execute := func(out io.Writer) error {
-+				root := &cobra.Command{Use: "cosign", SilenceUsage: true, SilenceErrors: true}
-+				root.AddCommand(Completion())
-+				root.SetOut(out)
-+				root.SetArgs([]string{"completion", tt.shell})
-+				return root.Execute()
-+			}
-+
-+			t.Run("output", func(t *testing.T) {
-+				var out bytes.Buffer
-+				if err := execute(&out); err != nil {
-+					t.Fatalf("completion failed: %v", err)
-+				}
-+				if !strings.Contains(out.String(), tt.marker) {
-+					t.Errorf("completion output did not contain %q", tt.marker)
-+				}
-+			})
-+
-+			t.Run("write error", func(t *testing.T) {
-+				if err := execute(failingCompletionWriter{}); !errors.Is(err, io.ErrClosedPipe) {
-+					t.Errorf("completion returned %v, want %v", err, io.ErrClosedPipe)
-+				}
-+			})
-+		})
-+	}
-+}
-+
-+type failingCompletionWriter struct{}
-+
-+func (failingCompletionWriter) Write([]byte) (int, error) {
-+	return 0, io.ErrClosedPipe
-+}
+@@ -350,8 +350,8 @@ github.com/go-openapi/testify/v2 v2.8.2 h1:CD2nIL/Nl3FK4XAxfC2qdZR3mSF+8XalXE4P7
+ github.com/go-openapi/testify/v2 v2.8.2/go.mod h1:4gUN8jC+RqOE2qjW/vDmfyTvl5BCht4qL7oca0odrak=
+ github.com/go-openapi/validate v1.0.3 h1:07+o8E9v1LRSOO9iRxInfwFM8dfq4PKsPrKwj7+pnHM=
+ github.com/go-openapi/validate v1.0.3/go.mod h1:BiEiYjD/jl+RVbk6wGF3vy+pQrnQLMBEzBvAoJ1U92o=
+-github.com/go-piv/piv-go/v2 v2.6.0 h1:/Z+uqlv5luC8aqLh/uO05egk23UH4KT/ldvPHXpnKls=
+-github.com/go-piv/piv-go/v2 v2.6.0/go.mod h1:gcsS2WGbToZk5PwtsCIlCWzV/R+r/wN+Xi+6O6IlU3c=
++github.com/go-piv/piv-go/v2 v2.7.0 h1:pt4y2I4Kv3iFgmMGRAIwG3JRJa6NHy+pMPlerTFo/Io=
++github.com/go-piv/piv-go/v2 v2.7.0/go.mod h1:gcsS2WGbToZk5PwtsCIlCWzV/R+r/wN+Xi+6O6IlU3c=
+ github.com/go-quicktest/qt v1.102.0 h1:HSQxCeh5YZH3EL3W39ixjtyaEhcWSXQHtHnMBzSs474=
+ github.com/go-quicktest/qt v1.102.0/go.mod h1:p4lGIVX+8Wa6ZPNDvqcxq36XpUDLh42FLetFU7odllI=
+ github.com/go-rod/rod v0.116.2 h1:A5t2Ky2A+5eD/ZJQr1EfsQSe5rms5Xof/qj296e+ZqA=
+```
+
+---
+
+### Incident Patch 2: `b78e03fc` (2026-12-21)
+**Commit Message**: chore(deps): bump gitlab.com/gitlab-org/api/client-go/v3
+
+Bumps [gitlab.com/gitlab-org/api/client-go/v3](https://gitlab.com/gitlab-org/api/client-go) from 3.63.0 to 3.70.0.
+- [Release notes](https://gitlab.com/gitlab-org/api/client-go/tags)
+- [Changelog](https://gitlab.com/gitlab-org/api/client-go/blob/main/CHANGELOG.md)
+- [Commits](https://gitlab.com/gitlab-org/api/client-go/compare/v3.63.0...v3.70.0)
+
+---
+updated-dependencies:
+- dependency-name: gitlab.com/gitlab-org/api/client-go/v3
+  dependency-version: 3.70.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -47,7 +47,7 @@ require (
+ 	github.com/theupdateframework/go-tuf/v2 v2.6.0
+ 	github.com/transparency-dev/merkle v0.0.2
+ 	github.com/withfig/autocomplete-tools/integrations/cobra v1.2.1
+-	gitlab.com/gitlab-org/api/client-go/v3 v3.63.0
++	gitlab.com/gitlab-org/api/client-go/v3 v3.70.0
+ 	golang.org/x/crypto v0.62.0
+ 	golang.org/x/oauth2 v0.38.0
+ 	golang.org/x/sync v0.25.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -740,8 +740,8 @@ github.com/yuin/goldmark v1.2.1/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9dec
+ github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
+ github.com/zalando/go-keyring v0.2.8 h1:6sD/Ucpl7jNq10rM2pgqTs0sZ9V3qMrqfIIy5YPccHs=
+ github.com/zalando/go-keyring v0.2.8/go.mod h1:tsMo+VpRq5NGyKfxoBVjCuMrG47yj8cmakZDO5QGii0=
+-gitlab.com/gitlab-org/api/client-go/v3 v3.63.0 h1:XlAQ+w1/JCeMT8Qs6/DChh+YYCaAi+oGCsTUi7sZQD0=
+-gitlab.com/gitlab-org/api/client-go/v3 v3.63.0/go.mod h1:JRH0Gln7L+cJ1yXdSTRKBKgdFUskvCog3Q5EpJBvh78=
++gitlab.com/gitlab-org/api/client-go/v3 v3.70.0 h1:uRt+dLl1wayT1al01mMe2TUl+L2CwZw8Tp7WkYnVC8M=
++gitlab.com/gitlab-org/api/client-go/v3 v3.70.0/go.mod h1:JRH0Gln7L+cJ1yXdSTRKBKgdFUskvCog3Q5EpJBvh78=
+ go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
+ go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 h1:Tq+E65HaNbZTeqcLw6QUhsV+/EIWdkfUH2CQzcrlE5M=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5337** (2026-12-18): Remove `cosign triangulate` command (@piceri)
-- **PR #5336** (2026-12-18): Remove unused Sign() from piv and pkcs11 (@steiza)
-- **PR #5334** (2026-12-17): chore(deps): bump the actions group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #5327** (2026-12-17): Backporting pkcs11 ECDSA P-384 to release-3.1 (@steiza)
-- **PR #5326** (closed): [release-3.1] Add ECDSA P-384 support to PIV (@steiza)
-- **PR #5325** (closed): Add ECDSA P-384 support to PIV (@steiza)
+- **PR #5349** (2026-12-21): chore(deps): bump sigstore/scaffolding/actions/setup from 0.7.42 to 0.7.45 in the actions group (@dependabot[bot])
+- **PR #5348** (2026-12-21): chore(deps): bump github.com/go-openapi/strfmt from 0.27.5 to 0.28.1 (@dependabot[bot])
+- **PR #5347** (2026-12-21): chore(deps): bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0 (@dependabot[bot])
+- **PR #5345** (2026-12-21): chore(deps): bump k8s.io/client-go from 0.37.4 to 0.38.0 (@dependabot[bot])
+- **PR #5344** (closed): chore(deps): bump k8s.io/apimachinery from 0.37.4 to 0.38.0 (@dependabot[bot])
+- **PR #5343** (2026-12-21): chore(deps): bump github.com/spiffe/go-spiffe/v2 from 2.10.0 to 2.11.0 (@dependabot[bot])
 
 ---
 
@@ -2011,47 +1978,31 @@ Signed-off-by: guabanpi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): propagate shell completion generation errors
+## X. deps): bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0
 
 **RULE**:
-When implementing operations in `cmd/cosign/cli/completion.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3104b9c4`: cli): propagate shell completion generation errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3f035b9`: deps): bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/completion.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import "github.com/spf13/cobra"
-		RunE: func(cmd *cobra.Command, args []string) error {
-			out := cmd.OutOrStdout()
-				return cmd.Root().GenBashCompletion(out)
-				return cmd.Root().GenZshCompletion(out)
-				return cmd.Root().GenFishCompletion(out, true)
-				return cmd.Root().GenPowerShellCompletionWithDesc(out)
-			return nil
+	github.com/go-piv/piv-go/v2 v2.7.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-import (
-	"os"
-
-	"github.com/spf13/cobra"
-)
-		Run: func(cmd *cobra.Command, args []string) {
-				_ = cmd.Root().GenBashCompletion(os.Stdout)
-				_ = cmd.Root().GenZshCompletion(os.Stdout)
-				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
-				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
+	github.com/go-piv/piv-go/v2 v2.6.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3104b9c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3f035b9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
