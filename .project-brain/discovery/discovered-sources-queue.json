@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T14:14:05.933Z",
+  "updated_at": "2026-12-21T14:32:45.643Z",
   "stats": {
-    "total_discovered": 21196,
-    "approved_pending_harvest": 20170,
+    "total_discovered": 21198,
+    "approved_pending_harvest": 20172,
     "harvested_count": 0,
     "rejected_count": 1026,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20134,
+      "COMMUNITY_AND_EXPERT": 20136,
       "OFFICIAL_DOCUMENTATION": 612,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -459161,6 +459161,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
         "fileName": "flox-flox-learnings.md"
+      }
+    },
+    "SRC-C39811CF5F91": {
+      "id": "SRC-C39811CF5F91",
+      "url": "https://github.com/dathere/qsv/pull/5220",
+      "title": "https://github.com/dathere/qsv/pull/5220",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T14:32:44.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-8332AF22A3A0": {
+      "id": "SRC-8332AF22A3A0",
+      "url": "https://github.com/dathere/qsv/blob/master/src/cmd/cat.rs",
+      "title": "https://github.com/dathere/qsv/blob/master/src/cmd/cat.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T14:32:45.642Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

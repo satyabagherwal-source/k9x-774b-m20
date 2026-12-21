@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T14:14:12.002Z",
+  "last_updated": "2026-12-21T14:32:53.066Z",
   "total_records": 4567,
   "domains": {
     "A": {
@@ -14624,8 +14624,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "c6a3abbdf32164c138dec8461b75ea3747a6b91a56bdbb28d888972d9e449754",
-      "created_at": "2026-12-21T13:16:26.548Z"
+      "content_hash": "9d88036fc0acdaa3ec26b984e1c5402174673667b77e97b6ba35d9e561c29952",
+      "created_at": "2026-12-21T14:32:39.918Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14693,8 +14693,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "2257f09cc7e6c7ee7f12441fa71fa5318eee9a55c75cf8ef4a90bba781857919",
-      "created_at": "2026-12-21T13:16:31.908Z"
+      "content_hash": "096df076c4602d43274c4fd299cf55da5bdfb25db6cc458fc7d4d6172bc8ee0a",
+      "created_at": "2026-12-21T14:32:46.867Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -17358,8 +17358,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "f6ca6dea6c23f6278e4bedda6fca41a113688b6ec1cfe09faab28c55997cec1e",
-      "created_at": "2026-12-21T14:14:09.703Z"
+      "content_hash": "18262e859e405e26e1641effdca692eb092a4f62b16939cb2aa085c8865e7819",
+      "created_at": "2026-12-21T14:32:53.066Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -20217,8 +20217,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "4dd7756b78be0c64efa6ab59ee719953e5a299b08867a3296999cc77f9a852fa",
-      "created_at": "2026-12-21T10:34:56.899Z"
+      "content_hash": "74b92b620e64214664e1425abed31549f57aa78d184b2cc7577da72fb7446829",
+      "created_at": "2026-12-21T14:32:50.783Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

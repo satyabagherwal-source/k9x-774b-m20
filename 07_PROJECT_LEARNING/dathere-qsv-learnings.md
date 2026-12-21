@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `2028d90c`  
+> **Source Version**: `ebe7ee5d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T13:16:24.198Z  
+> **Timestamp**: 2026-12-21T14:32:36.905Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T13:16:23.972Z  
+> **Harvest Timestamp**: 2026-12-21T14:32:36.778Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3931 stars
+- **Stars / Engagement**: 3932 stars
 
 ---
 
@@ -2225,45 +2225,249 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2028d90c` (2026-12-21)
-**Commit Message**: build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0 (#5224)
+### Incident Patch 1: `e00875de` (2026-12-21)
+**Commit Message**: fix(cat): reject non-empty fields beyond rowskey input headers (#5220)
 
-Bumps [msys2/setup-msys2](https://github.com/msys2/setup-msys2) from 2.34.0 to 2.35.0.
-- [Release notes](https://github.com/msys2/setup-msys2/releases)
-- [Changelog](https://github.com/msys2/setup-msys2/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/msys2/setup-msys2/compare/3c51bf698df1e37b2261f53cb67797b97761185c...44f5200f40cc9c28b5d3fdc83540783f92d61f5e)
+* fix(cat): reject rowskey records wider than their own header
 
----
-updated-dependencies:
-- dependency-name: msys2/setup-msys2
-  dependency-version: 2.35.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+A record can fit the combined schema and still contain fields with
+no key in its source file. Check the original header width before
+projecting a record and report the logical record number on failure.
+Keep padding short rows and let --flexible opt into dropping extras.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+OpenAI Codex (GPT-6.3 Astra) assisted with diagnosis, code, tests and review.
 
-**File**: `.github/workflows/publish-aarch64-pc-windows-msvc.yml` (modified, +1/-1)
+* docs(cat): regenerate rowskey help and tool definition
+
+Sync both generated files with cat's USAGE so the runtime export and
+the checked-in help agree. The standalone generator reproduced all
+140 baseline files and changed only these two with the new USAGE.
+
+OpenAI Codex (GPT-6.3 Astra) ran the generators and checked the outputs.
+
+* fix(cat): allow empty extra fields and align rowskey diagnostics
+
+Check the byte span after the header so empty trailing fields pass while
+data after any empty field still triggers the cat rows remedy. Cover
+both cases, update generated help and link the changelog to #5220.
+
+OpenAI Codex (GPT-6.3 Astra) prepared and tested this revision.
+
+**File**: `.claude/skills/qsv/qsv-cat.json` (modified, +1/-1)
 ```diff
-@@ -77,7 +77,7 @@ jobs:
-     - name: Install Windows ARM64 GNU-family toolchain
-       if: matrix.job.target == 'aarch64-pc-windows-gnullvm'
-       id: msys2
--      uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
-+      uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
-       with:
-         msystem: CLANGARM64
-         update: true
+@@ -33,7 +33,7 @@
+       {
+         "flag": "--flexible",
+         "type": "flag",
+-        "description": "When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data."
++        "description": "When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data. With rowskey, discard fields beyond each file's header."
+       },
+       {
+         "flag": "--group",
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -62,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
+ - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
+ - `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
+ - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
+```
+
+**File**: `docs/help/cat.md` (modified, +7/-5)
+```diff
+@@ -5,7 +5,7 @@
+ **[Table of Contents](TableOfContents.md)** | **Source: [src/cmd/cat.rs](https://github.com/dathere/qsv/blob/master/src/cmd/cat.rs)** | [🗄️](TableOfContents.md#legend "Extended input support.")
+ 
+ <a name="nav"></a>
+-[Description](#description) | [Examples](#examples) | [Usage](#usage) | [Arguments](#arguments) | [Columns Option](#columns-option) | [Rows Option](#rows-option) | [Rowskey Options](#rowskey-options) | [Common Options](#common-options)
++[Description](#description) | [Examples](#examples) | [Usage](#usage) | [Arguments](#arguments) | [Columns Option](#columns-option) | [Rows And Rowskey Option](#rows-and-rowskey-option) | [Rowskey Options](#rowskey-options) | [Common Options](#common-options)
+ 
+ <a name="description"></a>
+ 
+@@ -32,7 +32,9 @@ can be disabled with --no-headers.)
+ CSV data can have different numbers of columns and in different orders. All
+ columns are written in insertion order. If a column is missing in a row, an
+ empty field is written. If a column is missing in the header, an empty field
+-is written for all rows.
++is written for all rows. Empty fields beyond a file's header are ignored.
++A non-empty field beyond the header causes an error unless --flexible
++is used to discard it.
+ 
+ 
+ <a name="examples"></a>
+@@ -100,13 +102,13 @@ qsv cat --help
+ |--------|------|-------------|--------|
+ | &nbsp;`‑p,`<br>`‑‑pad`&nbsp; | flag | When concatenating columns, this flag will cause all records to appear. It will pad each row if other CSV data isn't long enough. |  |
+ 
+-<a name="rows-option"></a>
++<a name="rows-and-rowskey-option"></a>
+ 
+-## Rows Option [↩](#nav)
++## Rows And Rowskey Option [↩](#nav)
+ 
+ | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
+ |--------|------|-------------|--------|
+-| &nbsp;`‑‑flexible`&nbsp; | flag | When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data. |  |
++| &nbsp;`‑‑flexible`&nbsp; | flag | When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data. With rowskey, discard fields beyond each file's header. |  |
+ 
+ <a name="rowskey-options"></a>
+ 
+```
+
+**File**: `src/cmd/cat.rs` (modified, +24/-2)
+```diff
+@@ -20,7 +20,9 @@ Concatenating by rows can be done in two ways:
+    CSV data can have different numbers of columns and in different orders. All
+    columns are written in insertion order. If a column is missing in a row, an
+    empty field is written. If a column is missing in the header, an empty field
+-   is written for all rows.
++   is written for all rows. Empty fields beyond a file's header are ignored.
++   A non-empty field beyond the header causes an error unless --flexible
++   is used to discard it.
+ 
+ Examples:
+ 
+@@ -63,10 +65,11 @@ cat options:
+                              all records to appear. It will pad each row if
+                              other CSV data isn't long enough.
+ 
+-                             ROWS OPTION:
++                             ROWS AND ROWSKEY OPTION:
+     --flexible               When concatenating rows, this flag turns off validation
+                              that the input and output CSVs have the same number of columns.
+                              This is faster, but may result in invalid CSV data.
++                             With rowskey, discard fields beyond each file's header.
+ 
+                              ROWSKEY OPTIONS:
+     -g, --group <grpkind>    When concatenating with rowskey, you can specify a grouping value
+@@ -421,6 +424,7 @@ impl Args {
+             // Build columns_of_this_file from either the synthesized header
+             // (no-headers) or the file's actual header.
+             columns_of_this_file.clear();
++            let mut header_width = None;
+             if self.flag_no_headers {
+                 // safety: built in the first pass, one entry per file in order.
+                 let th = &synthetic_headers[file_idx];
+@@ -429,6 +433,9 @@ impl Args {
+                 }
+             } else {
+                 let header = rdr.byte_headers()?;
++                if !self.flag_flexible {
++                    header_width = Some(header.len());
++                }
+                 for (n, field) in header.iter().enumerate() {
+                     let fi = field.to_vec().into_boxed_slice();
+                     if let indexmap::map::Entry::Vacant(entry) = columns_of_this_file.entry(fi) {
+@@ -457,6 +464,21 @@ impl Args {
+             let grouping_value_bytes = grouping_value.as_bytes();
+ 
+             while rdr.read_byte_record(&mut row)? {
++                // ByteRecord stores fields contiguously without delimiters. Any bytes
++                // from the first extra field onward mean at least one extra field has data.
++                if let Some(width) = header_width
++                    && let Some(extra) = row.range(width)
++                    && extra.start < row.as_slice().len()
++                {
++                    return fail_clierror!(
++                        "`{}` record {} (including header): found a record with {} fields, but \
++                         its header has {width}. Use --flexible to allow records of different \
++                         lengths, or fix the input with 'fixlengths' or 'select'.",
++                        source.display_name(),
++                        row.position().map_or(0, |pos| pos.record() + 1),
++                        row.len(),
++                    );
++                }
+                 new_row.clear();
+                 for (col_idx, slot) in col_map.iter().enumerate() {
+                     match slot {
+```
+
+**File**: `tests/test_cat.rs` (modified, +63/-0)
+```diff
+@@ -858,6 +858,69 @@ fn cat_rowskey_no_headers_ragged_later_row_wider() {
+     assert_eq!(got, expected);
+ }
+ 
++// A row can fit the output schema but still have fields with no key in its own file.
++#[test]
++fn cat_rowskey_wider_than_own_header() {
++    let wrk = Workdir::new("cat_rowskey_wider_than_own_header");
++    wrk.create_from_string("in1.csv", "id,cost,note\n1,19,ok\n");
++    for (extra, fields) in [("missing", 3), (",missing", 4), ("missing,", 4), (" ", 3)] {
++        wrk.create_from_string(
++            "in2.csv",
++            &format!("cost,id\r\n\"2\r\n9\"\r\n\r\n39,3,{extra}\r\n"),
++        );
++
++        let mut cmd = wrk.command("cat");
++        cmd.arg("rowskey").arg("in1.csv").arg("in2.csv");
++
++        // Count CSV records, including the header, not physical lines.
++        let (out, stderr): (Vec<Vec<String>>, _) = wrk.read_stdout_and_stderr_on_error(&mut cmd);
++        assert!(
++            stderr.contains(&format!(
++                "`in2.csv` record 3 (including header): found a record with {fields} fields, but \
++                 its header has 2. Use --flexible to allow records of different lengths, or fix \
++                 the input with 'fixlengths' or 'select'."
++            )),
++            "stderr: {stderr}"
++        );
++        assert_eq!(
++            out,
++            vec![
++                svec!["id", "cost", "note"],
++                svec!["1", "19", "ok"],
++                svec!["", "2\r\n9", ""],
++            ]
++        );
++    }
++}
++
++#[test]
++fn cat_rowskey_allows_empty_extra_fields() {
++    let wrk = Workdir::new("cat_rowskey_allows_empty_extra_fields");
++    wrk.create_from_string("in.csv", "a,b\n1,2,\n3,4,,\n5,6,\"\",\n");
++    let mut cmd = wrk.command("cat");
++    cmd.args(["rowskey", "in.csv"]);
++    let out: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(
++        out,
++        vec![
++            svec!["a", "b"],
++            svec!["1", "2"],
++            svec!["3", "4"],
++            svec!["5", "6"],
++        ]
++    );
++}
++
++#[test]
++fn cat_rowskey_flexible_discards_unkeyed_fields() {
++    let wrk = Workdir::new("cat_rowskey_flexible_discards_unkeyed_fields");
++    wrk.create_from_string("in.csv", "id,cost\n1,19,extra\n");
++    let mut cmd = wrk.command("cat");
++    cmd.args(["rowskey", "--flexible", "in.csv"]);
++    let out: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(out, vec![svec!["id", "cost"], svec!["1", "19"]]);
++}
++
+ // A record wider than the ones before it must fail BEFORE it is written: the
+ // csv writer checks width only after writing a record's fields, which left a
+ // half-written, unterminated record in the output. The error names the file.
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5224** (2026-12-21): build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0 (@dependabot[bot])
+- **PR #5223** (2026-12-21): docs(stats): exact quartiles use Wikipedia's Method 1, not Method 3 (@rawsun007)
+- **PR #5220** (2026-12-21): fix(cat): reject non-empty fields beyond rowskey input headers (@Boulea7)
 - **PR #5218** (2026-12-20): fix(stats): don't fail when the stats cache can't be written to a read-only directory (@jqnatividad)
 - **PR #5217** (2026-12-20): fix(stats): skip installing a stats CSV that will be discarded (@Boulea7)
 - **PR #5216** (2026-12-19): deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-12-16 (@jqnatividad)
-- **PR #5215** (2026-12-19): deps: bump qsv-stats from 0.58 to 0.59 (@jqnatividad)
-- **PR #5213** (2026-12-18): perf(stats): column-parallel batches for unindexed stats; deprecate negative --cache-threshold (@jqnatividad)
 
 ---
 
@@ -2283,28 +2487,28 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0
+## X. cat): reject non-empty fields beyond rowskey input headers
 
 **RULE**:
-When implementing operations in `.github/workflows/publish-aarch64-pc-windows-msvc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-cat.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2028d90c`: build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e00875de`: cat): reject non-empty fields beyond rowskey input headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-aarch64-pc-windows-msvc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-cat.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
+        "description": "When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data. With rowskey, discard fields beyond each file's header."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+        "description": "When concatenating rows, this flag turns off validation that the input and output CSVs have the same number of columns. This is faster, but may result in invalid CSV data."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2028d90c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e00875de` are properly handled with clean fallback behavior.

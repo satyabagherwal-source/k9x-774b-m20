@@ -20794,3 +20794,4 @@ Every entry in this ledger must capture:
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `193aef90` | Multi-dimensional audit evidence | 2026-12-21T13:58:33.694Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b5fd051d` | Multi-dimensional audit evidence | 2026-12-21T13:58:35.409Z |
 | `learn-github-flox-flox` | `https://github.com/flox/flox` | `e80b31d9` | Multi-dimensional audit evidence | 2026-12-21T14:13:56.105Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ebe7ee5d` | Multi-dimensional audit evidence | 2026-12-21T14:32:38.995Z |

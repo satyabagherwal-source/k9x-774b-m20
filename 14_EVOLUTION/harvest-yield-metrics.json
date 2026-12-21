@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T14:13:56.113Z",
-  "total_cycles_completed": 19494,
-  "total_learnings_persisted": 19494,
-  "total_rules_promoted": 16515,
+  "last_updated": "2026-12-21T14:32:39.002Z",
+  "total_cycles_completed": 19495,
+  "total_learnings_persisted": 19495,
+  "total_rules_promoted": 16516,
   "history": [
-    {
-      "timestamp": "2026-12-20T05:41:31.266Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T05:56:34.105Z",
       "repository": "pyannote/speaker-diarization-community-1",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T14:13:56.113Z",
       "repository": "flox/flox",
       "learningId": "learn-github-flox-flox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T14:32:39.002Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

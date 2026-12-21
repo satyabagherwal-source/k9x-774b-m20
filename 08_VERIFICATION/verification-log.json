@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-FAYC",
-    "timestamp": "2026-12-19T02:18:09.589Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "8de3a95959d164258b9080e98b3f60876f8647397240711e97e967bb3b0dc286",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-UQTC",
     "timestamp": "2026-12-19T02:30:09.984Z",
     "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -7490,6 +7475,21 @@
     "repository": "flox/flox",
     "learningId": "learn-github-flox-flox",
     "contentHash": "97eb2bb0be2d8c07a44b4440af635d952a5002465e9128699e47482338991b3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-JKGD",
+    "timestamp": "2026-12-21T14:32:38.989Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "80d6c3fcf38496295054dba41b2126a26c3dbd5816194736a88454cb96854d89",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
