@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "ee9a953a",
+    "sourceVersion": "fd4591dd",
     "license": "NOASSERTION",
-    "contentHash": "e7482346a3c69ee4383aca7fcd5aac5b61de0ad1fa274c964286b49c328c25c1",
-    "lastHarvestedAt": "2026-12-20T20:35:39.817Z",
+    "contentHash": "d16f90b1dec31655e2eb95c3e6b807d019f889da24c91aa402e4c32c8397d3d2",
+    "lastHarvestedAt": "2026-12-21T04:02:53.259Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7603,10 +7603,10 @@
     "repository": "CrossPaste/crosspaste-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/CrossPaste/crosspaste-desktop",
-    "sourceVersion": "8ce08a76",
+    "sourceVersion": "82ed0828",
     "license": "AGPL-3.0",
-    "contentHash": "4fea7392f2a78141fbdfabf403a1df2851abbab6d449813614a1203dbc25f155",
-    "lastHarvestedAt": "2026-12-17T17:54:41.688Z",
+    "contentHash": "30e68ef0c0c62582a1ba0d9c0e8f6c99b9857cce6a095002250d59cddb80d752",
+    "lastHarvestedAt": "2026-12-21T04:02:48.074Z",
     "learningId": "learn-github-crosspaste-crosspaste-desktop"
   },
   "infiniflow-infinity": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "216384e6",
+    "sourceVersion": "46080161",
     "license": "NOASSERTION",
-    "contentHash": "b6dcfea80beb07e76c44229ff660f80383d99b612a4ba8a41415d4fdc6ca1cab",
-    "lastHarvestedAt": "2026-12-19T09:59:51.997Z",
+    "contentHash": "c2b97b4c6175e248ffebc4ce16f1606158c78dc2ccd0363836e00c4f1b82581d",
+    "lastHarvestedAt": "2026-12-21T04:07:44.724Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T03:50:30.130Z",
+  "last_updated": "2026-12-21T04:07:53.637Z",
   "total_records": 4544,
   "domains": {
     "A": {
@@ -11910,8 +11910,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "45c76fa0f62e7183bf3a2f4985728a18a520c21996b1b4777b4ee3dc76f2f90e",
-      "created_at": "2026-12-20T20:35:40.761Z"
+      "content_hash": "973fad1e1a657e527415b8f453860a4bfa2b58b0faf416104105d2de4774845e",
+      "created_at": "2026-12-21T04:02:53.972Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11988,8 +11988,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "b5105fe4703e8f0bb655b426835f31b3bd5d54f94421ca83b90aceab7abbcc3a",
-      "created_at": "2026-12-20T20:35:50.465Z"
+      "content_hash": "dd75dd087edc9ad2115853cc3eae4b35aca22abf7984e491b28c8d454c1be902",
+      "created_at": "2026-12-21T04:07:53.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -22217,8 +22217,8 @@
       "title": "Design Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-crosspaste-crosspaste-desktop-design-intelligence-crosspaste-crosspaste-desktop-.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "a027e37c08195ce4185e9fdbc53d430b6215c4e2ee73b140c51bb0be990cc4a1",
-      "created_at": "2026-12-12T13:32:34.938Z"
+      "content_hash": "dfed3517ab6af1bdf6d36a747193b75c16eae952650ea5710b2d19cf0d9093c2",
+      "created_at": "2026-12-21T04:02:48.842Z"
     },
     "DOM-D-5D6E0080": {
       "record_id": "DOM-D-5D6E0080",
@@ -22277,8 +22277,8 @@
       "title": "Design Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-crosspaste-crosspaste-desktop-learnings-design-intelligence-crosspaste-crosspast.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "e73d6abb0baf69105530ff21779cb38d5676d50f9d10147e1c7a1a9dfb2f06b6",
-      "created_at": "2026-12-12T13:32:42.337Z"
+      "content_hash": "c25c7c5db4c3d2634cec2322be6986c3f8a31a9b08b2de35b674f59e5c5fa401",
+      "created_at": "2026-12-21T04:07:52.251Z"
     },
     "domain_intelligence-content-information-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-1jehuang-jcode-core-invariants",
@@ -22880,8 +22880,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "a37031d91318b33a34522f6a78d95d5d9f9b8d2a2c43d995570fefaf7717d7a6",
-      "created_at": "2026-12-19T09:59:53.948Z"
+      "content_hash": "f7d35736258ef9f6119833b6b154b917b815721b91c7f4404b63b1a7bf19f035",
+      "created_at": "2026-12-21T04:07:45.416Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -22907,8 +22907,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "f68703657b4cd9b5294b362dae6c73c44ca34bba866f565c4f0a1001469bca0e",
-      "created_at": "2026-12-19T10:00:43.919Z"
+      "content_hash": "da920ae44411754d792baa0ed3462df3bcb7a6e02bcd94c39d445c27cb8d50d1",
+      "created_at": "2026-12-21T04:07:50.618Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",

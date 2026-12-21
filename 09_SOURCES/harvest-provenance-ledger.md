@@ -20714,3 +20714,6 @@ Every entry in this ledger must capture:
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `7e290f2b` | Multi-dimensional audit evidence | 2026-12-21T03:50:12.466Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `7f7229e9` | Multi-dimensional audit evidence | 2026-12-21T03:50:14.770Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `3649b7a1` | Multi-dimensional audit evidence | 2026-12-21T03:50:21.283Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `82ed0828` | Multi-dimensional audit evidence | 2026-12-21T04:02:48.074Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `fd4591dd` | Multi-dimensional audit evidence | 2026-12-21T04:02:53.259Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `46080161` | Multi-dimensional audit evidence | 2026-12-21T04:07:44.724Z |

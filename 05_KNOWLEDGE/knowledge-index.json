@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T03:50:30.397Z",
+  "last_updated": "2026-12-21T04:07:53.925Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38996,
+  "total_items": 39005,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "ee9a953a",
-      "content_hash": "45c76fa0f62e7183bf3a2f4985728a18a520c21996b1b4777b4ee3dc76f2f90e",
+      "source_version": "fd4591dd",
+      "content_hash": "973fad1e1a657e527415b8f453860a4bfa2b58b0faf416104105d2de4774845e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T20:35:40.761Z"
+      "persisted_at": "2026-12-21T04:02:53.972Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "ee9a953a",
-      "content_hash": "2b0d412d628460c76763784ca4dd5808d67cc0cc36b4aa68837a24280622159e",
+      "source_version": "fd4591dd",
+      "content_hash": "6e6905ecb310c9dff7cfc622aafd348c9c09e9a3c5664e893a7a04dd7463d6f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T20:35:41.528Z"
+      "persisted_at": "2026-12-21T04:02:54.272Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5105fe4703e8f0bb655b426835f31b3bd5d54f94421ca83b90aceab7abbcc3a",
+      "content_hash": "dd75dd087edc9ad2115853cc3eae4b35aca22abf7984e491b28c8d454c1be902",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T20:35:50.465Z"
+      "persisted_at": "2026-12-21T04:07:53.637Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "2102f86d36bd68d60481a248cdbfbbe2a89ed824272f4010116841b29f10fffb",
+      "content_hash": "03e23961b87840c05fd8493adff6b3c3c97a670285b03b809168ea89a3d2e5d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T20:35:51.209Z"
+      "persisted_at": "2026-12-21T04:07:53.925Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225200,8 +225200,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "ee9a953a",
-      "content_hash": "e7482346a3c69ee4383aca7fcd5aac5b61de0ad1fa274c964286b49c328c25c1",
+      "source_version": "fd4591dd",
+      "content_hash": "d16f90b1dec31655e2eb95c3e6b807d019f889da24c91aa402e4c32c8397d3d2",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -225764,6 +225764,11 @@
           "number": 15170,
           "title": "bump Rust toolchain pin to 1.100.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15215,
+          "title": "sync main to 0.2.179 after release",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225771,7 +225776,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T20:35:39.338Z",
+      "verified_at": "2026-12-21T04:02:52.826Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260027,8 +260032,8 @@
       "slug": "crosspaste-crosspaste-desktop",
       "platform": "github",
       "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-      "source_version": "8ce08a76",
-      "content_hash": "4fea7392f2a78141fbdfabf403a1df2851abbab6d449813614a1203dbc25f155",
+      "source_version": "82ed0828",
+      "content_hash": "30e68ef0c0c62582a1ba0d9c0e8f6c99b9857cce6a095002250d59cddb80d752",
       "dossier_path": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "promoted_rules": [
@@ -260111,6 +260116,11 @@
           "number": 14636,
           "title": ":bug: Fix paired peer reconnection and Pairing v3 sync when discovery is off",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15214,
+          "title": "treat JSON null primitives as None when decoding stored paste items",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260118,7 +260128,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T17:54:41.218Z",
+      "verified_at": "2026-12-21T04:02:47.684Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260160,10 +260170,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-crosspaste-crosspaste-desktop-design-intelligence-crosspaste-crosspaste-desktop-.md",
       "title": "Design Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "797b2758",
-      "content_hash": "a027e37c08195ce4185e9fdbc53d430b6215c4e2ee73b140c51bb0be990cc4a1",
+      "source_version": "82ed0828",
+      "content_hash": "dfed3517ab6af1bdf6d36a747193b75c16eae952650ea5710b2d19cf0d9093c2",
       "domain_letter": "F",
-      "persisted_at": "2026-12-12T13:32:34.938Z"
+      "persisted_at": "2026-12-21T04:02:48.842Z"
     },
     "agent_contract-agent-contract-crosspaste-crosspaste-desktop-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-crosspaste-crosspaste-desktop-autonomous-specialist-persona",
@@ -260184,10 +260194,10 @@
       "relative_path": "08_VERIFICATION/crosspaste-crosspaste-desktop-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrossPaste/crosspaste-desktop",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "8ce08a76",
-      "content_hash": "8007ce7c7b948f11fcafa25250441ea2c2a617668c29e86350665749c979b00f",
+      "source_version": "82ed0828",
+      "content_hash": "f5d967459d19ce3a6d10d3be1008b3e3434033022ff986f1930c81bc595432d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:54:43.115Z"
+      "persisted_at": "2026-12-21T04:02:49.155Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-base-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-base-learnings-core-",
@@ -260209,9 +260219,9 @@
       "title": "Design Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "e73d6abb0baf69105530ff21779cb38d5676d50f9d10147e1c7a1a9dfb2f06b6",
+      "content_hash": "c25c7c5db4c3d2634cec2322be6986c3f8a31a9b08b2de35b674f59e5c5fa401",
       "domain_letter": "F",
-      "persisted_at": "2026-12-12T13:32:42.337Z"
+      "persisted_at": "2026-12-21T04:07:52.251Z"
     },
     "agent_contract-agent-contract-crosspaste-crosspaste-desktop-learnings-autonomous-specialist-per": {
       "item_id": "agent_contract-agent-contract-crosspaste-crosspaste-desktop-learnings-autonomous-specialist-per",
@@ -260233,9 +260243,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crosspaste-crosspaste-desktop-learnings",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f83a036611d08ac3a65643d9d235413a387ffa360884ac6fc7c19621ea47103",
+      "content_hash": "2af0d234091fa16ecbb61a40a1cd7cae12feb66b69a165af4be45b013c98b46e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:54:59.657Z"
+      "persisted_at": "2026-12-21T04:07:52.542Z"
     },
     "learn-github-1jehuang-jcode": {
       "learning_id": "learn-github-1jehuang-jcode",
@@ -261913,8 +261923,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "216384e6",
-      "content_hash": "b6dcfea80beb07e76c44229ff660f80383d99b612a4ba8a41415d4fdc6ca1cab",
+      "source_version": "46080161",
+      "content_hash": "c2b97b4c6175e248ffebc4ce16f1606158c78dc2ccd0363836e00c4f1b82581d",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -262062,6 +262072,11 @@
           "number": 14965,
           "title": "Constant-Time Webhook Verification with Dual-Layer Replay Shielding",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15216,
+          "title": "rebuild the runtime apt layer for Debian's Chromium 156.0.8078.159 fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262069,7 +262084,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T09:59:51.530Z",
+      "verified_at": "2026-12-21T04:07:44.311Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262111,10 +262126,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "216384e6",
-      "content_hash": "a37031d91318b33a34522f6a78d95d5d9f9b8d2a2c43d995570fefaf7717d7a6",
+      "source_version": "46080161",
+      "content_hash": "f7d35736258ef9f6119833b6b154b917b815721b91c7f4404b63b1a7bf19f035",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T09:59:53.948Z"
+      "persisted_at": "2026-12-21T04:07:45.416Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -262123,10 +262138,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "216384e6",
-      "content_hash": "cf95d0d88f95503c98f1b70a4e261c2f789fd07962677ac1b4fdb92d279bf294",
+      "source_version": "46080161",
+      "content_hash": "99dd2a1e4c416513f380bc946239925c618d10b5a895f9b376a9608b30c71404",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:59:54.693Z"
+      "persisted_at": "2026-12-21T04:07:45.711Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -262449,9 +262464,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "f68703657b4cd9b5294b362dae6c73c44ca34bba866f565c4f0a1001469bca0e",
+      "content_hash": "da920ae44411754d792baa0ed3462df3bcb7a6e02bcd94c39d445c27cb8d50d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T10:00:43.919Z"
+      "persisted_at": "2026-12-21T04:07:50.618Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -262461,9 +262476,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "55c8cb4c42474b5e198ee0c82bab5c4c0d7d77cccd9fcdeefccadc23b935ab18",
+      "content_hash": "46f4b0fa6a1356e221121c729f179c0d85adecd63954ee53cbc2f6a718468e1a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T10:00:44.709Z"
+      "persisted_at": "2026-12-21T04:07:50.895Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -547728,6 +547743,120 @@
       "content_hash": "77e63cfe23ee0b47a1960379247abc6e65fe9b24ba4537b420271e3d43b1ebda",
       "domain_letter": "D",
       "persisted_at": "2026-12-21T03:50:29.745Z"
+    },
+    "rule-15214": {
+      "learning_id": "rule-15214",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15214,
+      "title": "treat JSON null primitives as None when decoding stored paste items",
+      "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
+      "source_version": "82ed0828",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:02:47.684Z"
+    },
+    "candidate_directive-treat-json-null-primitives-as-none-when-decoding-stored-paste-items": {
+      "item_id": "candidate_directive-treat-json-null-primitives-as-none-when-decoding-stored-paste-items",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1L3G-treat-json-null-primitives-as-none-when-decoding-stored-paste-items.md",
+      "title": "treat JSON null primitives as None when decoding stored paste items",
+      "repository": "CrossPaste/crosspaste-desktop",
+      "source_version": "82ed0828",
+      "content_hash": "9b33f459921004108c360ac2d4fc6a08da5676f504743fa731db6e02b3f71657",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-21T04:02:48.461Z"
+    },
+    "rule-15215": {
+      "learning_id": "rule-15215",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15215,
+      "title": "sync main to 0.2.179 after release",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "fd4591dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:02:52.826Z"
+    },
+    "candidate_directive-sync-main-to-0-2-179-after-release": {
+      "item_id": "candidate_directive-sync-main-to-0-2-179-after-release",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1P37-sync-main-to-0-2-179-after-release.md",
+      "title": "sync main to 0.2.179 after release",
+      "repository": "freenet/freenet-core",
+      "source_version": "fd4591dd",
+      "content_hash": "63763c54221e1d950e82c5ac30096b75a435bb92f0fe82481f590135e797772c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T04:02:53.637Z"
+    },
+    "rule-15216": {
+      "learning_id": "rule-15216",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15216,
+      "title": "rebuild the runtime apt layer for Debian's Chromium 156.0.8078.159 fix",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "46080161",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:07:44.311Z"
+    },
+    "candidate_directive-rebuild-the-runtime-apt-layer-for-debian-s-chromium-156-0-8078-159-fix": {
+      "item_id": "candidate_directive-rebuild-the-runtime-apt-layer-for-debian-s-chromium-156-0-8078-159-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7XZA-rebuild-the-runtime-apt-layer-for-debian-s-chromium-156-0-8078-159-fix.md",
+      "title": "rebuild the runtime apt layer for Debian's Chromium 156.0.8078.159 fix",
+      "repository": "tuist/tuist",
+      "source_version": "46080161",
+      "content_hash": "34480699aee772ad0a8e4a198d67373c81a9a2efef2ec8bd100a4810101dad2a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T04:07:45.095Z"
+    },
+    "candidate_directive-server-rebuild-the-runtime-apt-layer-for-debian-s-chromium-156-0-8078-159-fix": {
+      "item_id": "candidate_directive-server-rebuild-the-runtime-apt-layer-for-debian-s-chromium-156-0-8078-159-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-81ZP-server-rebuild-the-runtime-apt-layer-for-debian-s-chromium-156-0-8078-159-fix.md",
+      "title": "server): rebuild the runtime apt layer for Debian's Chromium 156.0.8078.159 fix",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "21faeae0fd8b21ce5cb1b5a4037c0679fe7c4d8f0dc6d09708245d4675f4a815",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T04:07:50.294Z"
+    },
+    "candidate_directive-core-treat-json-null-primitives-as-none-when-decoding-stored-paste-items": {
+      "item_id": "candidate_directive-core-treat-json-null-primitives-as-none-when-decoding-stored-paste-items",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-838T-core-treat-json-null-primitives-as-none-when-decoding-stored-paste-items.md",
+      "title": "core): treat JSON null primitives as None when decoding stored paste items",
+      "repository": "crosspaste-crosspaste-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e08aa8b923e8b759c1b2a11764839f44cd850cfdcf174c0916d192ba4271536",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-21T04:07:51.918Z"
+    },
+    "candidate_directive-build-sync-main-to-0-2-179-after-release": {
+      "item_id": "candidate_directive-build-sync-main-to-0-2-179-after-release",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-84BC-build-sync-main-to-0-2-179-after-release.md",
+      "title": "build: sync main to 0.2.179 after release",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ef834e733b8baf23507007fcc12a2f59ed534d1697be2e6f73879eee7cf31bc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T04:07:53.304Z"
     }
   },
   "ai-builder-brain": {

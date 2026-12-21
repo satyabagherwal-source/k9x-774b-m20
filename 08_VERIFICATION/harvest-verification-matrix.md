@@ -20681,3 +20681,6 @@
 | `CYCLE-20261221-LDRI` | `2026-12-21T03:50:12.462Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15211` | Yes (`83b4a5f0...`) |
 | `CYCLE-20261221-LFJI` | `2026-12-21T03:50:14.766Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15212` | Yes (`84ddb64c...`) |
 | `CYCLE-20261221-LKKE` | `2026-12-21T03:50:21.278Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15213` | Yes (`2b5f019e...`) |
+| `CYCLE-20261221-1KSJ` | `2026-12-21T04:02:48.067Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15214` | Yes (`30e68ef0...`) |
+| `CYCLE-20261221-1OSL` | `2026-12-21T04:02:53.253Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15215` | Yes (`d16f90b1...`) |
+| `CYCLE-20261221-7XOU` | `2026-12-21T04:07:44.718Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15216` | Yes (`c2b97b4c...`) |
