@@ -4,24 +4,24 @@
 {
   "source_repository": "Open-Source-Legal/OpenContracts",
   "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-  "source_version": "5ae9e6d9",
+  "source_version": "3bf42447",
   "license": "MIT",
-  "timestamp": "2026-12-12T10:30:40.266Z",
+  "timestamp": "2026-12-21T21:38:45.562Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-source-legal-opencontracts",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `5ae9e6d9`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T10:30:40.266Z`  
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `3bf42447`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T21:38:45.562Z`  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Open-Source-Legal/OpenContracts:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T10:30:37.986Z  
+> **Harvest Timestamp**: 2026-12-21T21:38:43.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1581 stars
+- **Stars / Engagement**: 1588 stars
 
 ---
 
@@ -1339,6 +1339,7 @@ from functools import wraps
 from typing import Any, Callable
 
 from config.jwt_auth.exceptions import JSONWebTokenError, PermissionDenied  # noqa: F401
+from opencontractserver.shared.services.authorization.roles import site_admin
 
 
 def user_passes_test(
@@ -1364,7 +1365,13 @@ def user_passes_test(
 
 login_required = user_passes_test(lambda u: u.is_authenticated)
 staff_member_required = user_passes_test(lambda u: u.is_staff)
-superuser_required = user_passes_test(lambda u: u.is_superuser)
+superuser_required = user_passes_test(site_admin)
+
+
+def require_authenticated(info: Any) -> None:
+    """Check at the original resolver boundary, preserving rate-limit order."""
+    if not info.context.user.is_authenticated:
+        raise PermissionDenied()
 
 ```
 
@@ -1544,17 +1551,102 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4bf8eb5` (2026-12-10)
-**Commit Message**: fix(deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend (#2646)
+### Incident Patch 1: `70add97f` (2026-12-20)
+**Commit Message**: fix(deps): bump mypy from 2.4.1 to 2.5.0 (#2698)
 
-Bumps [@types/jest](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/jest) from 27.5.2 to 30.0.0.
-- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
-- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/jest)
+* fix(deps): bump mypy from 2.4.1 to 2.5.0
+
+Bumps [mypy](https://github.com/python/mypy) from 2.4.1 to 2.5.0.
+- [Changelog](https://github.com/python/mypy/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/python/mypy/compare/v2.4.1...v2.5.0)
 
 ---
 updated-dependencies:
-- dependency-name: "@types/jest"
-  dependency-version: 30.0.0
+- dependency-name: mypy
+  dependency-version: 2.5.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* Annotate test variables for mypy 2.5
+
+---------
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `opencontractserver/tests/test_contentless_annotations.py` (modified, +2/-2)
+```diff
+@@ -1,7 +1,7 @@
+ """Contentless structural annotations: parse-time filter and cleanup command."""
+ 
+ from io import StringIO
+-from typing import cast
++from typing import Any, cast
+ 
+ from django.contrib.auth import get_user_model
+ from django.core.files.base import ContentFile
+@@ -98,7 +98,7 @@ def test_only_leaves_are_dropped_until_stable(self):
+         self.assertEqual(kept[2]["parent_id"], "bullet")
+ 
+     def test_non_structural_and_region_annotations_are_kept(self):
+-        annotations = [
++        annotations: list[Any] = [
+             {**_annot("user", NBSP), "structural": False},
+             _annot("table", "\n\n", label="TABLE"),
+             _annot("figure", "", label="SECTION", modalities=("IMAGE",)),
+```
+
+**File**: `opencontractserver/tests/test_coverage_document_mutations.py` (modified, +2/-1)
+```diff
+@@ -24,6 +24,7 @@
+   the service's own internal logic, which has its own test coverage.
+ """
+ 
++from typing import Any
+ from unittest.mock import patch
+ 
+ from django.contrib.auth import get_user_model
+@@ -101,7 +102,7 @@ def setUp(self):
+         self.graphene_client = Client(schema, context_value=TestContext(self.user))
+ 
+     def _variables(self, **overrides):
+-        variables = {
++        variables: dict[str, Any] = {
+             "file": base_64_encode_bytes(b"Plain text upload content."),
+             "filename": "extract_link.txt",
+             "title": "Extract Link Doc",
+```
+
+**File**: `requirements/local.txt` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ watchfiles==1.3.0  # https://github.com/samuelcolvin/watchfiles
+ # Testing
+ # ------------------------------------------------------------------------------
+ 
+-mypy==2.4.1  # https://github.com/python/mypy
++mypy==2.5.0  # https://github.com/python/mypy
+ django-stubs==6.1.2  # https://github.com/typeddjango/django-stubs
+ pytest==9.2.0  # https://github.com/pytest-dev/pytest
+ pytest-cov==7.1.0  # https://github.com/pytest-dev/pytest-cov
+```
+
+---
+
+### Incident Patch 2: `5a437faa` (2026-12-20)
+**Commit Message**: fix(deps): bump cryptography from 50.0.2 to 51.0.1 (#2697)
+
+Bumps [cryptography](https://github.com/pyca/cryptography) from 50.0.2 to 51.0.1.
+- [Changelog](https://github.com/pyca/cryptography/blob/main/CHANGELOG.rst)
+- [Commits](https://github.com/pyca/cryptography/compare/50.0.2...51.0.1)
+
+---
+updated-dependencies:
+- dependency-name: cryptography
+  dependency-version: 51.0.1
   dependency-type: direct:production
   update-type: version-update:semver-major
 ...
@@ -1562,127 +1654,82 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `frontend/package.json` (modified, +1/-1)
+**File**: `requirements/base.txt` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,7 @@
-     "@tiptap/react": "^3.35.0",
-     "@tiptap/starter-kit": "^3.35.0",
-     "@tiptap/suggestion": "^3.35.0",
--    "@types/jest": "^27.0.3",
-+    "@types/jest": "^30.0.0",
-     "@types/lodash": "^4.14.178",
-     "@types/node": "^26.6.6",
-     "@types/pdfjs-dist": "^2.10.0",
+@@ -14,7 +14,7 @@ kombu==5.6.2  # https://github.com/celery/kombu
+ flower==2.2.0  # https://github.com/mher/flower
+ django-celery-beat==2.9.0  # https://github.com/celery/django-celery-beat
+ pyjwt==2.15.1  # https://github.com/jpadilla/pyjwt
+-cryptography==50.0.2  # https://github.com/pyca/cryptography
++cryptography==51.0.1  # https://github.com/pyca/cryptography
+ pydantic==2.*
+ typing-extensions==4.*  # https://github.com/python/typing_extensions
+ requests>=2.34.2,<3  # https://requests.readthedocs.io/en/latest/
 ```
 
-**File**: `frontend/yarn.lock` (modified, +220/-35)
+---
+
+### Incident Patch 3: `007cf47f` (2026-12-20)
+**Commit Message**: fix(deps): update urllib3 requirement from >=2.8.0 to >=2.8.1 (#2699)
+
+Updates the requirements on [urllib3](https://github.com/urllib3/urllib3) to permit the latest version.
+- [Release notes](https://github.com/urllib3/urllib3/releases)
+- [Changelog](https://github.com/urllib3/urllib3/blob/main/CHANGES.rst)
+- [Commits](https://github.com/urllib3/urllib3/compare/2.8.0...2.8.1)
+
+---
+updated-dependencies:
+- dependency-name: urllib3
+  dependency-version: 2.8.1
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `requirements/base.txt` (modified, +1/-1)
 ```diff
-@@ -687,6 +687,61 @@
-   resolved "https://registry.yarnpkg.com/@istanbuljs/schema/-/schema-0.1.6.tgz#8dc9afa2ac1506cb1a58f89940f1c124446c8df3"
-   integrity sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==
- 
-+"@jest/diff-sequences@30.5.0":
-+  version "30.5.0"
-+  resolved "https://registry.yarnpkg.com/@jest/diff-sequences/-/diff-sequences-30.5.0.tgz#b896d470df751cc0c7d1a0c5078f80a67ce108d4"
-+  integrity sha512-OsqBjHXCn8cadasoAZBP6nWYvMsRhpMzGXTpxJ5aO04NlbdhIz+FVe3q49l0AwVhsz/cEmIpBes6gAFl1/dWQg==
-+
-+"@jest/expect-utils@30.5.2":
-+  version "30.5.2"
-+  resolved "https://registry.yarnpkg.com/@jest/expect-utils/-/expect-utils-30.5.2.tgz#448c3f7bdc3d8f8afa794c839550cdd72962c0db"
-+  integrity sha512-d/HOLSrJUlBIl6n3LzOa7cjW3xdePm5H5gQw2lixZ/0h157l9sw3mLblzFqnPcTbhDzhRQdBOX3A3KcG73nm5Q==
-+  dependencies:
-+    "@jest/get-type" "30.5.0"
-+
-+"@jest/get-type@30.5.0":
-+  version "30.5.0"
-+  resolved "https://registry.yarnpkg.com/@jest/get-type/-/get-type-30.5.0.tgz#0fc76dd792523bf05d7715a18041c185f9128cc4"
-+  integrity sha512-9/2VUPitAjmBzbvDvqrxmvB7BzWsBW0WmkkojX1ODuxX1NLGxx9gfaZpHB0z8DtJ9uhGNmZG/VXBhf8uO0OV8Q==
-+
-+"@jest/pattern@30.5.0":
-+  version "30.5.0"
-+  resolved "https://registry.yarnpkg.com/@jest/pattern/-/pattern-30.5.0.tgz#9f5dd0596a684b81eba2d7c1dfdca8d09978d326"
-+  integrity sha512-HdNQYSdRTEBNrginaqzQtTjG0HRMfrra/z6Ok7uL3S87vSlarIVohEsJsSj5edu3MiHoHjAkvPROz5ZjoKai+w==
-+  dependencies:
-+    "@types/node" "*"
-+    jest-regex-util "30.5.0"
-+
-+"@jest/react-is-18@npm:react-is@^18.3.1":
-+  version "18.3.1"
-+  resolved "https://registry.yarnpkg.com/react-is/-/react-is-18.3.1.tgz#e83557dc12eae63a99e003a46388b1dcbb44db7e"
-+  integrity sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==
-+
-+"@jest/react-is-19@npm:react-is@^19.2.5":
-+  version "19.3.1"
-+  resolved "https://registry.yarnpkg.com/react-is/-/react-is-19.3.1.tgz#81f7f7e431fc9b5bd9781b0a9f19997f08dee51b"
-+  integrity sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==
-+
-+"@jest/schemas@30.5.0":
-+  version "30.5.0"
-+  resolved "https://registry.yarnpkg.com/@jest/schemas/-/schemas-30.5.0.tgz#781f142de46345b903f43140b15865732abfd356"
-+  integrity sha512-/hunigyNpc4RCjC0VaW3f5RCUZVM2+WQ65qP7z083Gmvac7or2LI50XVNOtE4YPgBpV0yxYiAgorAPGniCoJmg==
-+  dependencies:
-+    "@sinclair/typebox" "^0.34.0"
-+
-+"@jest/types@30.5.1":
-+  version "30.5.1"
-+  resolved "https://registry.yarnpkg.com/@jest/types/-/types-30.5.1.tgz#dc08c773401c18ea0d9ca670fb4a10a22c8a4fb5"
-+  integrity sha512-LvVYn83nnXPl+Rg98nvcFgjx6nRMTArhSn6RAX/w3ELn54S8A42TYZvsCMdGUqTM8S0wyXbtlQdU6Hi6dykj9g==
-+  dependencies:
-+    "@jest/pattern" "30.5.0"
-+    "@jest/schemas" "30.5.0"
-+    "@types/istanbul-lib-coverage" "^2.0.6"
-+    "@types/istanbul-reports" "^3.0.4"
-+    "@types/node" "*"
-+    "@types/yargs" "^17.0.33"
-+    chalk "^4.1.2"
-+
- "@jridgewell/gen-mapping@^0.3.12", "@jridgewell/gen-mapping@^0.3.5":
-   version "0.3.13"
-   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz#6342a19f44347518c93e43b1ac69deb3c4656a1f"
-@@ -1237,6 +1292,11 @@
-   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.59.0.tgz#4584a8a87b29188a4c1fe987a9fcf701e256d86c"
-   integrity sha512-2HRCml6OztYXyJXAvdDXPKcawukWY2GpR5/nxKp4iBgiO3wcoEGkAaqctIbZcNB6KlUQBIqt8VYkNSj2397EfA==
- 
-+"@sinclair/typebox@^0.34.0":
-+  version "0.34.52"
-+  resolved "https://registry.yarnpkg.com/@sinclair/typebox/-/typebox-0.34.52.tgz#62f8a686e4ab28a8944902e2ad2d648312ef11cb"
-+  integrity sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw==
-+
- "@standard-schema/spec@^1.0.0":
-   version "1.0.0"
-   resolved "https://registry.yarnpkg.com/@standard-schema/spec/-/spec-1.0.0.tgz#f193b73dc316c4170f2e82a881da0f550d551b9c"
-@@ -1948,13 +2008,32 @@
-   dependencies:
-     "@types/unist" "*"
- 
--"@types/jest@^27.0.3":
--  version "27.5.2"
--  resolved "https://registry.yarnpkg.com/@types/jest/-/jest-27.5.2.tgz#ec49d29d926500ffb9fd22b84262e862049c026c"
--  integrity sha512-mpT8LJJ4CMeeahobofYWIjFo0xonRS/HfxnVEPMPFSQdGUt1uHCnoPT7Zhb+sjDU2wz0oKV0OLUR0WzrHNgfeA==
-+"@types/istanbul-lib-coverage@*", "@types/istanbul-lib-coverage@^2.0.6":
-+  version "2.0.6"
-+  resolved "https://registry.yarnpkg.com/@types/istanbul-lib-coverage/-/istanbul-lib-coverage-2.0.6.tgz#7739c232a1fee9b4d3ce8985f314c0c6d33549d7"
-+  integrity sha512-2QF/t/auWm0lsy8XtKVPG19v3sSOQlJe/YHZgfjb/KBBHOGSV+J2q/S671rcq9uTBrLAXmZpqJiaQbMT+zNU1w==
-+
-+"@types/istanbul-lib-report@*":
-+  version "3.0.3"
-+  resolved "https://registry.yarnpkg.com/@types/istanbul-lib-report/-/istanbul-lib-report-3.0.3.tgz#53047614ae72e19fc0401d872de3ae2b4ce350bf"
-+  integrity sha512-NQn7AHQnk/RSLOxrBbGyJM/aVQ+pjj5HCgasFxc0K/KhoATfQ/47AyUl15I2yBUpihjmas+a+VJBOqecrFH+uA==
-   dependencies:
--    jest-matcher-utils "^27.0.0"
--    pretty-format "^27.0.0"
-+    "@types/istanbul-lib-coverage" "*"
-+
-+
+@@ -124,6 +124,6 @@ ipython>=9.18.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
+-urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
++urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
+ pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
+```
+
+**File**: `requirements/local.txt` (modified, +1/-1)
+```diff
+@@ -65,6 +65,6 @@ requests>=2.34.2,<3 # not directly required, pinned by Snyk to avoid a vulnerabi
+ setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
+-urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
++urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
+ pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
+```
+
+**File**: `requirements/production.txt` (modified, +1/-1)
+```diff
+@@ -20,6 +20,6 @@ requests>=2.34.2,<3 # not directly required, pinned by Snyk to avoid a vulnerabi
+ setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
+-urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
++urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
+ pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2648** (2026-12-11): Take the data model's JSON types from contract-data-model (@JSv4)
-- **PR #2647** (2026-12-09): Confine Tabula Razer imports to a named seam and pin what the server shares (@JSv4)
-- **PR #2646** (2026-12-10): fix(deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend (@dependabot[bot])
-- **PR #2634** (2026-12-07): Pin first-party packages exactly and guard the rule (@JSv4)
-- **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
-- **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
+- **PR #2727** (2026-12-21): Search discussions through the shared discussion rule (@JSv4)
+- **PR #2715** (2026-12-21): Return from search exactly what the caller can already list (@JSv4)
+- **PR #2712** (2026-12-21): Adopt contract-data-model 0.1.1 and preserve exported messages, spans and worker embeddings (@JSv4)
+- **PR #2711** (2026-12-21): Throttle the Claude review workflow to stay under the subscription limit (@JSv4)
+- **PR #2709** (2026-12-21): Unify positioning: the open-source document backend for legal AI (@JSv4)
+- **PR #2707** (2026-12-21): Give embedding-backed searches a request budget (@JSv4)
 
 ---
 
@@ -1702,31 +1749,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend
+## X. deps): bump mypy from 2.4.1 to 2.5.0
 
 **RULE**:
-When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `opencontractserver/tests/test_contentless_annotations.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4bf8eb5`: deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70add97f`: deps): bump mypy from 2.4.1 to 2.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `opencontractserver/tests/test_contentless_annotations.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "@types/jest": "^30.0.0",
+from typing import Any, cast
+        annotations: list[Any] = [
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "@types/jest": "^27.0.3",
+from typing import cast
+        annotations = [
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4bf8eb5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70add97f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

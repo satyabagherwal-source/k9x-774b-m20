@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T21:26:10.835Z",
-    "lastVerified": "2026-12-21T21:26:10.835Z",
+    "lastChecked": "2026-12-21T21:38:49.189Z",
+    "lastVerified": "2026-12-21T21:38:49.189Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T20:43:18.910Z",
+    "lastChecked": "2026-12-21T21:38:41.423Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T20:43:18.910Z"
+    "lastVerified": "2026-12-21T21:38:41.423Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2008,14 +2008,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T14:45:56.916Z",
-    "lastVerified": "2026-12-21T14:45:56.916Z",
+    "lastChecked": "2026-12-21T21:38:41.556Z",
+    "lastVerified": "2026-12-21T21:38:41.556Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
+    "contentHash": "af03656a2682b56361c5e5f87daf5ec5c4072e85b52dd87f6d93e7ddb80a1335",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4127,8 +4127,8 @@
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T04:43:44.142Z",
-    "lastVerified": "2026-12-20T04:43:44.142Z",
+    "lastChecked": "2026-12-21T21:38:26.431Z",
+    "lastVerified": "2026-12-21T21:38:26.431Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wasm-bindgen-wasm-pack",
@@ -4893,9 +4893,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-20T17:18:31.007Z",
+    "lastChecked": "2026-12-21T21:38:33.915Z",
     "revisionIdentifier": "5ff5a27b",
-    "lastVerified": "2026-12-20T17:18:31.007Z"
+    "lastVerified": "2026-12-21T21:38:33.915Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -7575,14 +7575,14 @@
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-20T14:03:46.996Z",
-    "lastVerified": "2026-12-20T14:03:46.996Z",
+    "lastChecked": "2026-12-21T21:38:43.153Z",
+    "lastVerified": "2026-12-21T21:38:43.153Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "589de96fe31aacef61cf9f7fe7ba80823a5a69236ea58f50e5ab41b164de8a03",
+    "contentHash": "1badcee25d7f5a1503d9184b59386e8884489eb291bdae915fc69dad27bafcf0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10128,9 +10128,9 @@
   "dimillian-redditos": {
     "name": "RedditOS",
     "officialUrl": "https://github.com/Dimillian/RedditOS",
-    "lastChecked": "2026-12-18T09:06:32.902Z",
+    "lastChecked": "2026-12-21T21:38:31.423Z",
     "revisionIdentifier": "525cd241",
-    "lastVerified": "2026-12-18T09:06:32.902Z"
+    "lastVerified": "2026-12-21T21:38:31.423Z"
   },
   "alfa546-crawler": {
     "name": "Crawler",
@@ -12260,14 +12260,14 @@
     "officialUrl": "https://github.com/faker-js/faker",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T01:40:37.610Z",
-    "lastVerified": "2026-12-16T01:40:37.610Z",
+    "lastChecked": "2026-12-21T21:38:33.594Z",
+    "lastVerified": "2026-12-21T21:38:33.594Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-faker-js-faker",
-    "contentHash": "577ef4bde2b965b1dc4bd66d69a48de4d2d18f54d2f671b9bc591bb64a606ae0",
+    "contentHash": "1d27fb3d9fc7e712d912c041065059b98c5660d0167a85377397a3600f4f0d6e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

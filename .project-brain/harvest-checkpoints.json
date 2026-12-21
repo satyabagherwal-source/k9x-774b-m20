@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T21:26:06.998Z",
+  "last_updated": "2026-12-21T21:38:45.174Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "589de96fe31aacef61cf9f7fe7ba80823a5a69236ea58f50e5ab41b164de8a03",
-      "verified_at": "2026-12-20T14:03:49.161Z",
+      "content_hash": "1badcee25d7f5a1503d9184b59386e8884489eb291bdae915fc69dad27bafcf0",
+      "verified_at": "2026-12-21T21:38:45.174Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T14:03:49.161Z"
+      "last_updated": "2026-12-21T21:38:45.174Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
-      "verified_at": "2026-12-21T14:45:58.848Z",
+      "content_hash": "af03656a2682b56361c5e5f87daf5ec5c4072e85b52dd87f6d93e7ddb80a1335",
+      "verified_at": "2026-12-21T21:38:43.521Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T14:45:58.848Z"
+      "last_updated": "2026-12-21T21:38:43.521Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -15441,14 +15441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-faker-js-faker",
-      "content_hash": "577ef4bde2b965b1dc4bd66d69a48de4d2d18f54d2f671b9bc591bb64a606ae0",
-      "verified_at": "2026-12-16T01:40:39.794Z",
+      "content_hash": "1d27fb3d9fc7e712d912c041065059b98c5660d0167a85377397a3600f4f0d6e",
+      "verified_at": "2026-12-21T21:38:35.810Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:40:39.794Z"
+      "last_updated": "2026-12-21T21:38:35.810Z"
     },
     "storybookjs/storybook": {
       "repository": "storybookjs/storybook",

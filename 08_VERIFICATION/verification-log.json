@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-AOGW",
-    "timestamp": "2026-12-19T07:50:29.216Z",
-    "repository": "hexgrad/Kokoro-82M",
-    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-    "contentHash": "11881eb7d7f505c7d35da5871b046d4c8ae2c34799f36a07a7c528dbb63ca91c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-AZWT",
-    "timestamp": "2026-12-19T07:50:44.045Z",
-    "repository": "oracle-devrel/oracle-ai-developer-hub",
-    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-    "contentHash": "e700347f536eaabbd764aacd4207573f8dd2582a5e8db5a8ffbd85366b748abf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-B2AM",
-    "timestamp": "2026-12-19T07:50:47.134Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "777925e49971977add7f952693668af3bce561823f54bea220b8e5158aa56cc3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-0VQB",
     "timestamp": "2026-12-19T08:10:51.683Z",
     "repository": "meta-llama/Meta-Llama-3-8B",
@@ -7490,6 +7445,51 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-RC7L",
+    "timestamp": "2026-12-21T21:38:35.793Z",
+    "repository": "faker-js/faker",
+    "learningId": "learn-github-faker-js-faker",
+    "contentHash": "1d27fb3d9fc7e712d912c041065059b98c5660d0167a85377397a3600f4f0d6e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-RI5S",
+    "timestamp": "2026-12-21T21:38:43.504Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "af03656a2682b56361c5e5f87daf5ec5c4072e85b52dd87f6d93e7ddb80a1335",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-RJFO",
+    "timestamp": "2026-12-21T21:38:45.156Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "1badcee25d7f5a1503d9184b59386e8884489eb291bdae915fc69dad27bafcf0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

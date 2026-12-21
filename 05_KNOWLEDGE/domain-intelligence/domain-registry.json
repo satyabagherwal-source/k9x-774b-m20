@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T21:26:19.265Z",
-  "total_records": 4576,
+  "last_updated": "2026-12-21T21:38:59.529Z",
+  "total_records": 4578,
   "domains": {
     "A": {
       "total": 55,
@@ -2548,7 +2548,7 @@
       ]
     },
     "H": {
-      "total": 1235,
+      "total": 1237,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3784,7 +3784,9 @@
         "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-learnings-core-in",
         "domain_intelligence-technical-construction-intelligence-chen9965-shift-core-invariants",
         "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants",
-        "DOM-H-8711D572"
+        "DOM-H-8711D572",
+        "domain_intelligence-technical-construction-intelligence-faker-js-faker-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants"
       ]
     },
     "I": {
@@ -10319,8 +10321,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "b4583e5f464e2d9d1754315c91f788081f0e4c567c33eafc248a0150e181633c",
-      "created_at": "2026-12-21T14:45:59.760Z"
+      "content_hash": "2411fa70b0b3fc04c03950f2da598ec79279b45be7aeee46f5b8360176ee2bda",
+      "created_at": "2026-12-21T21:38:44.325Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10337,8 +10339,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "f4913196e708884462e09b31094491b27653d7d54337f822f811fba9d4bcda2e",
-      "created_at": "2026-12-21T14:46:12.844Z"
+      "content_hash": "8e9f210b5c894866832976ee3d0502134ac8f961aa7cdb53edc3823e0cc8a83c",
+      "created_at": "2026-12-21T21:38:54.538Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -38417,8 +38419,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "6296dd8aae43b1c4db5550de82c67e578083ac4941f75272eb70906fee9140d0",
-      "created_at": "2026-12-12T10:30:40.638Z"
+      "content_hash": "26c6958fcfe532ea6919fff96456dad35b0c8bda7acf8a570b6b89d3f839dab0",
+      "created_at": "2026-12-21T21:38:45.963Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -38426,8 +38428,8 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-learnings-search-distribution-intelligence-open-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "c4ebbfbbe84d4ec3b69b5aac41af58c095ace359eff122fd2e16bea4a6d3dbef",
-      "created_at": "2026-12-08T05:00:22.193Z"
+      "content_hash": "ddd2eec489c0018e8e86240023d1791d2e5fa5de30be8eaf048b295513b7549f",
+      "created_at": "2026-12-21T21:38:59.529Z"
     },
     "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants",
@@ -82629,6 +82631,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T21:11:16.662Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-faker-js-faker-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-faker-js-faker-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: faker-js/faker Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-faker-js-faker-technical-construction-intelligence-faker-js-faker-core-invariant.md",
+      "repository": "faker-js/faker",
+      "content_hash": "8dc4fa9d5929be88c227d1a7e4016d45ea8b268939198f3e862244ada0fd877b",
+      "created_at": "2026-12-21T21:38:36.622Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: faker-js-faker-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-faker-js-faker-learnings-technical-construction-intelligence-faker-js-faker-lear.md",
+      "repository": "faker-js-faker-learnings",
+      "content_hash": "50c45e269038839a41440ed803c9e793b38dfc4eae7bb4c5be180090174798f0",
+      "created_at": "2026-12-21T21:38:52.870Z"
     }
   }
 }

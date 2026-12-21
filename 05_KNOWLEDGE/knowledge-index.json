@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T21:26:19.565Z",
+  "last_updated": "2026-12-21T21:38:59.840Z",
   "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39327,
+  "total_items": 39337,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "f53d248c",
-      "content_hash": "b4583e5f464e2d9d1754315c91f788081f0e4c567c33eafc248a0150e181633c",
+      "source_version": "a290ffee",
+      "content_hash": "2411fa70b0b3fc04c03950f2da598ec79279b45be7aeee46f5b8360176ee2bda",
       "domain_letter": "B",
-      "persisted_at": "2026-12-21T14:45:59.760Z"
+      "persisted_at": "2026-12-21T21:38:44.325Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "9c6a5f21",
-      "content_hash": "94540bd054686c8fb26ae8378654b2a6e1d2be768f04f5218e46c9f45d937466",
+      "source_version": "a290ffee",
+      "content_hash": "34290edbe5e5c9484499616b4aa766fee77bcc2e60a99a0a43e64db91b588d87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T11:04:51.916Z"
+      "persisted_at": "2026-12-21T21:38:44.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4913196e708884462e09b31094491b27653d7d54337f822f811fba9d4bcda2e",
+      "content_hash": "8e9f210b5c894866832976ee3d0502134ac8f961aa7cdb53edc3823e0cc8a83c",
       "domain_letter": "B",
-      "persisted_at": "2026-12-21T14:46:12.844Z"
+      "persisted_at": "2026-12-21T21:38:54.538Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a033b66b19dc50a56ff3d10fa3c4ba3ab9f79f34ae6ecba9cb6e25c33d3b129",
+      "content_hash": "97a6225fa5d65ed10d9e4f21220df9fb351b01f9ec18be3174ae855e77f7ba99",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T14:46:13.182Z"
+      "persisted_at": "2026-12-21T21:38:54.846Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -113187,9 +113187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-source-legal-opencontracts-learnings",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "444e8198520d0c3a5cd159bcd926503730d5c33cf6af61e1713eb2cb4445a1e8",
+      "content_hash": "9fc5f007040b7c6c5a533f63cf17715ce2f802b50a8066bb82d319081366da8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T14:04:13.129Z"
+      "persisted_at": "2026-12-21T21:38:59.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -215444,8 +215444,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "f53d248c",
-      "content_hash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
+      "source_version": "a290ffee",
+      "content_hash": "af03656a2682b56361c5e5f87daf5ec5c4072e85b52dd87f6d93e7ddb80a1335",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215858,6 +215858,11 @@
           "number": 15278,
           "title": "nat: reduce IPv4 SNAT stack usage with auxvars",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15338,
+          "title": "remove reconciliationTriggerInterval from manager struct",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215865,7 +215870,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T14:45:58.423Z",
+      "verified_at": "2026-12-21T21:38:43.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294635,8 +294640,8 @@
       "slug": "faker-js-faker",
       "platform": "github",
       "source_url": "https://github.com/faker-js/faker",
-      "source_version": "88556131",
-      "content_hash": "577ef4bde2b965b1dc4bd66d69a48de4d2d18f54d2f671b9bc591bb64a606ae0",
+      "source_version": "f52e20d3",
+      "content_hash": "1d27fb3d9fc7e712d912c041065059b98c5660d0167a85377397a3600f4f0d6e",
       "dossier_path": "07_PROJECT_LEARNING/faker-js-faker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/faker-js-faker-learnings.md",
       "promoted_rules": [
@@ -294669,6 +294674,11 @@
           "number": 14275,
           "title": "correct Urdu month and weekday names",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15337,
+          "title": "use valid Turkish phone destination codes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294676,7 +294686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:40:39.203Z",
+      "verified_at": "2026-12-21T21:38:35.232Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -329866,10 +329876,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "849d631e",
-      "content_hash": "63b3fc7a78eafe7a8eb28e57f1a62524076b6a46ba38b8bcb74924f3b3032b57",
+      "source_version": "3bf42447",
+      "content_hash": "26c6958fcfe532ea6919fff96456dad35b0c8bda7acf8a570b6b89d3f839dab0",
       "domain_letter": "J",
-      "persisted_at": "2026-12-08T05:00:11.471Z"
+      "persisted_at": "2026-12-21T21:38:45.963Z"
     },
     "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1": {
       "item_id": "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1",
@@ -329891,9 +329901,9 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4ebbfbbe84d4ec3b69b5aac41af58c095ace359eff122fd2e16bea4a6d3dbef",
+      "content_hash": "ddd2eec489c0018e8e86240023d1791d2e5fa5de30be8eaf048b295513b7549f",
       "domain_letter": "J",
-      "persisted_at": "2026-12-08T05:00:22.193Z"
+      "persisted_at": "2026-12-21T21:38:59.529Z"
     },
     "rule-9581": {
       "learning_id": "rule-9581",
@@ -336082,10 +336092,10 @@
       "relative_path": "08_VERIFICATION/faker-js-faker-verification-protocol-empirical-defect-shield-for-faker-js-faker.md",
       "title": "Verification Protocol: Empirical Defect Shield for faker-js/faker",
       "repository": "faker-js/faker",
-      "source_version": "88556131",
-      "content_hash": "a650a60b4948fade147fd166e3b7d880833b5f0b2d852a25ec52395eab8576e1",
+      "source_version": "f52e20d3",
+      "content_hash": "eb674ed1e0bba1f31b01b99f63e07f281c2fd7c1182b1731235be4beb3edc937",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:40:41.090Z"
+      "persisted_at": "2026-12-21T21:38:36.950Z"
     },
     "rule-9711": {
       "learning_id": "rule-9711",
@@ -336171,9 +336181,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for faker-js-faker-learnings",
       "repository": "faker-js-faker-learnings",
       "source_version": "HEAD",
-      "content_hash": "cce7c033b868e7ea65604d9cbad5847827d50ad2d79bd9c8d299577889cbb125",
+      "content_hash": "dc61f07769fb5c5064ead6171e7f7045495cf215ef40f011213311cdc6d9c5b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:41:30.945Z"
+      "persisted_at": "2026-12-21T21:38:53.284Z"
     },
     "candidate_directive-steps-privacy-lock-s-close-out-turn-ran-the-build-live-py-48-of-48-the-previ": {
       "item_id": "candidate_directive-steps-privacy-lock-s-close-out-turn-ran-the-build-live-py-48-of-48-the-previ",
@@ -552610,6 +552620,130 @@
       "content_hash": "3f473b3506d3fd30994ade5d322aa0d3b6ed088099deac23f871b5245998c94d",
       "domain_letter": "I",
       "persisted_at": "2026-12-21T21:26:17.428Z"
+    },
+    "rule-15337": {
+      "learning_id": "rule-15337",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15337,
+      "title": "use valid Turkish phone destination codes",
+      "source_url": "https://github.com/faker-js/faker",
+      "source_version": "f52e20d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T21:38:35.232Z"
+    },
+    "candidate_directive-use-valid-turkish-phone-destination-codes": {
+      "item_id": "candidate_directive-use-valid-turkish-phone-destination-codes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RCIK-use-valid-turkish-phone-destination-codes.md",
+      "title": "use valid Turkish phone destination codes",
+      "repository": "faker-js/faker",
+      "source_version": "f52e20d3",
+      "content_hash": "02c9c53e7fe48b9076687ea665357b9201a4e65a24dec5013e761de6fc800db0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T21:38:36.190Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-faker-js-faker-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-faker-js-faker-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-faker-js-faker-technical-construction-intelligence-faker-js-faker-core-invariant.md",
+      "title": "Technical Construction Intelligence: faker-js/faker Core Invariants",
+      "repository": "faker-js/faker",
+      "source_version": "f52e20d3",
+      "content_hash": "8dc4fa9d5929be88c227d1a7e4016d45ea8b268939198f3e862244ada0fd877b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T21:38:36.622Z"
+    },
+    "rule-15338": {
+      "learning_id": "rule-15338",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15338,
+      "title": "remove reconciliationTriggerInterval from manager struct",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "a290ffee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T21:38:43.017Z"
+    },
+    "candidate_directive-remove-reconciliationtriggerinterval-from-manager-struct": {
+      "item_id": "candidate_directive-remove-reconciliationtriggerinterval-from-manager-struct",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RIH2-remove-reconciliationtriggerinterval-from-manager-struct.md",
+      "title": "remove reconciliationTriggerInterval from manager struct",
+      "repository": "cilium/cilium",
+      "source_version": "a290ffee",
+      "content_hash": "a697707bd9ab67583678bf78be67a07ec4090d0e1d6e4cb02f7964e000cb34b2",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-21T21:38:43.911Z"
+    },
+    "candidate_directive-bump-mypy-from-2-4-1-to-2-5-0": {
+      "item_id": "candidate_directive-bump-mypy-from-2-4-1-to-2-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJQY-bump-mypy-from-2-4-1-to-2-5-0.md",
+      "title": "bump mypy from 2.4.1 to 2.5.0",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "source_version": "3bf42447",
+      "content_hash": "a87aa534aec798492f31d6fa528f387e9c29acd25e6c132f8494882da75b6537",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-21T21:38:45.563Z"
+    },
+    "candidate_directive-locale-use-valid-turkish-phone-destination-codes": {
+      "item_id": "candidate_directive-locale-use-valid-turkish-phone-destination-codes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RP3T-locale-use-valid-turkish-phone-destination-codes.md",
+      "title": "locale): use valid Turkish phone destination codes",
+      "repository": "faker-js-faker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b64d4eb1bdbf4b92a979b306b29c46b39d4f3cd675e4490fdf62f5f84ed71cb8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T21:38:52.506Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-faker-js-faker-learnings-technical-construction-intelligence-faker-js-faker-lear.md",
+      "title": "Technical Construction Intelligence: faker-js-faker-learnings Core Invariants",
+      "repository": "faker-js-faker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50c45e269038839a41440ed803c9e793b38dfc4eae7bb4c5be180090174798f0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T21:38:52.870Z"
+    },
+    "candidate_directive-egressgw-remove-reconciliationtriggerinterval-from-manager-struct": {
+      "item_id": "candidate_directive-egressgw-remove-reconciliationtriggerinterval-from-manager-struct",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RQDT-egressgw-remove-reconciliationtriggerinterval-from-manager-struct.md",
+      "title": "egressgw: remove reconciliationTriggerInterval from manager struct",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60791710128be35643996fe6d05c96ed7bc12b21d3b9065c9c47d9c3e3d235aa",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-21T21:38:54.162Z"
+    },
+    "candidate_directive-deps-bump-mypy-from-2-4-1-to-2-5-0": {
+      "item_id": "candidate_directive-deps-bump-mypy-from-2-4-1-to-2-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RU8E-deps-bump-mypy-from-2-4-1-to-2-5-0.md",
+      "title": "deps): bump mypy from 2.4.1 to 2.5.0",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "source_version": "HEAD",
+      "content_hash": "313f6ea29849151da2eead5e142cef90bf7ac3e8317b96bb38d4a67d61123441",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-21T21:38:59.151Z"
     }
   },
   "ai-builder-brain": {

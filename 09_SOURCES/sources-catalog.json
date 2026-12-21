@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "f53d248c",
+    "sourceVersion": "a290ffee",
     "license": "Apache-2.0",
-    "contentHash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
-    "lastHarvestedAt": "2026-12-21T14:45:58.837Z",
+    "contentHash": "af03656a2682b56361c5e5f87daf5ec5c4072e85b52dd87f6d93e7ddb80a1335",
+    "lastHarvestedAt": "2026-12-21T21:38:43.511Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "e9cedfc2",
+    "sourceVersion": "3bf42447",
     "license": "MIT",
-    "contentHash": "589de96fe31aacef61cf9f7fe7ba80823a5a69236ea58f50e5ab41b164de8a03",
-    "lastHarvestedAt": "2026-12-20T14:03:49.149Z",
+    "contentHash": "1badcee25d7f5a1503d9184b59386e8884489eb291bdae915fc69dad27bafcf0",
+    "lastHarvestedAt": "2026-12-21T21:38:45.163Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -10283,10 +10283,10 @@
     "repository": "faker-js/faker",
     "platform": "github",
     "sourceUrl": "https://github.com/faker-js/faker",
-    "sourceVersion": "88556131",
+    "sourceVersion": "f52e20d3",
     "license": "NOASSERTION",
-    "contentHash": "577ef4bde2b965b1dc4bd66d69a48de4d2d18f54d2f671b9bc591bb64a606ae0",
-    "lastHarvestedAt": "2026-12-16T01:40:39.781Z",
+    "contentHash": "1d27fb3d9fc7e712d912c041065059b98c5660d0167a85377397a3600f4f0d6e",
+    "lastHarvestedAt": "2026-12-21T21:38:35.800Z",
     "learningId": "learn-github-faker-js-faker"
   },
   "storybookjs-storybook": {

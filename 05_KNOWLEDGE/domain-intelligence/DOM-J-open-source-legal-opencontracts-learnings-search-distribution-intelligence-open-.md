@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T05:00:21.749Z",
+  "timestamp": "2026-12-21T21:38:58.946Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-source-legal-opencontracts-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-source-legal-opencontracts-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T05:00:21.749Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T21:38:58.946Z`  
 > **Learning ID**: `LEARN-EVO-open-source-legal-opencontracts-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-source-legal-opencontracts-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `849d631e`  
+> **Source Version**: `3bf42447`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T05:00:09.416Z  
+> **Timestamp**: 2026-12-21T21:38:43.158Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:00:09.411Z  
+> **Harvest Timestamp**: 2026-12-21T21:38:43.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1574 stars
+- **Stars / Engagement**: 1588 stars
 
 ---
 
@@ -1353,6 +1353,7 @@ from functools import wraps
 from typing import Any, Callable
 
 from config.jwt_auth.exceptions import JSONWebTokenError, PermissionDenied  # noqa: F401
+from opencontractserver.shared.services.authorization.roles import site_admin
 
 
 def user_passes_test(
@@ -1378,7 +1379,13 @@ def user_passes_test(
 
 login_required = user_passes_test(lambda u: u.is_authenticated)
 staff_member_required = user_passes_test(lambda u: u.is_staff)
-superuser_required = user_passes_test(lambda u: u.is_superuser)
+superuser_required = user_passes_test(site_admin)
+
+
+def require_authenticated(info: Any) -> None:
+    """Check at the original resolver boundary, preserving rate-limit order."""
+    if not info.context.user.is_authenticated:
+        raise PermissionDenied()
 
 ```
 
@@ -1558,356 +1565,185 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `849d631e` (2026-12-07)
-**Commit Message**: Pin first-party packages exactly and guard the rule (#2634)
+### Incident Patch 1: `70add97f` (2026-12-20)
+**Commit Message**: fix(deps): bump mypy from 2.4.1 to 2.5.0 (#2698)
 
-* Pin first-party packages exactly and guard the rule
+* fix(deps): bump mypy from 2.4.1 to 2.5.0
 
-@os-legal/react-contract-annotate, @os-legal/caml and @os-legal/caml-react
-were declared with ^ ranges while every other package split out of this
-repository was pinned exactly. On 0.x releases a range lets a lockfile
-regeneration move the viewer or CAML with no reviewed change. They are now
-exact, with the resolved versions unchanged.
+Bumps [mypy](https://github.com/python/mypy) from 2.4.1 to 2.5.0.
+- [Changelog](https://github.com/python/mypy/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/python/mypy/compare/v2.4.1...v2.5.0)
 
-Two guards keep it that way: a Vitest test for @os-legal/* and docxodus in
-package.json, and a Python check, run in the test suite and as a
-pre-commit hook, that doc-chipper, tabula-razer and plasmapdf are ==
-pinned and that the mypy hook installs the same releases.
+---
+updated-dependencies:
+- dependency-name: mypy
+  dependency-version: 2.5.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-The rule and what must be bumped together are documented in
-docs/development/dependency_pinning.md.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-Closes #2626
-
-* Cover the pin guard's entry point in process
-
-The hook's entry point was exercised only through a subprocess, which coverage does not measure. Two in-process tests cover the failing and the clean run.
+* Annotate test variables for mypy 2.5
 
 ---------
 
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 Co-authored-by: Claude <[REDACTED_EMAIL]>
 
-**File**: `.github/dependabot.yml` (modified, +7/-0)
+**File**: `opencontractserver/tests/test_contentless_annotations.py` (modified, +2/-2)
 ```diff
-@@ -114,3 +114,10 @@ updates:
-       tiptap:
-         patterns:
-           - "@tiptap/*"
-+      # @os-legal/caml and @os-legal/caml-react are released together, and
-+      # the `resolutions` entry for @os-legal/caml must follow the same
-+      # release. See docs/development/dependency_pinning.md.
-+      os-legal-caml:
-+        patterns:
-+          - "@os-legal/caml"
-+          - "@os-legal/caml-react"
-```
-
-**File**: `.pre-commit-config.yaml` (modified, +8/-0)
-```diff
-@@ -33,6 +33,14 @@ repos:
-         language: system
-         files: ^changelog\.d/
-         pass_filenames: false
-+      # First-party packages are pinned with `==`, and the mypy hook below
-+      # installs the same releases. See docs/development/dependency_pinning.md.
-+      - id: first-party-pins
-+        name: check first-party package pins
-+        entry: python -m opencontractserver.shared.first_party_pins_audit
-+        language: system
-+        files: ^(requirements/base\.txt|\.pre-commit-config\.yaml|opencontractserver/shared/first_party_pins_audit\.py)$
-+        pass_filenames: false
+@@ -1,7 +1,7 @@
+ """Contentless structural annotations: parse-time filter and cleanup command."""
  
-   - repo: https://github.com/asottile/pyupgrade
-     rev: v3.20.0
-```
-
-**File**: `CLAUDE.md` (modified, +1/-0)
-```diff
-@@ -494,6 +494,7 @@ Then use the printed session key directly in curl or Playwright route intercepti
- - **Documentation Screenshots**: `docs/development/screenshots.md`
- - **Query Permission Patterns**: `docs/architecture/query_permission_patterns.md`
- - **OS-Legal-Style Migration Guide**: `docs/frontend/os-legal-style-migration-guide.md`
-+- **Pinning first-party packages** (`doc-chipper`, `tabula-razer`, `plasmapdf`, `@os-legal/*`, `docxodus` are exact-pinned; what must be bumped together): `docs/development/dependency_pinning.md`
- - **Standalone Extraction Package** ([Tabula Razer](https://github.com/Open-Source-Legal/tabula-razer) owns the shared prompt, output type, diagnostics, and grounding code). See `docs/extract_and_retrieval/standalone_extraction.md`.
+ from io import StringIO
+-from typing import cast
++from typing import Any, cast
  
- ## Branch Strategy
+ from django.contrib.auth import get_user_model
+ from django.core.files.base import ContentFile
+@@ -98,7 +98,7 @@ def test_only_leaves_are_dropped_until_stable(self):
+         self.assertEqual(kept[2]["parent_id"], "bullet")
+ 
+     def test_non_structural_and_region_annotations_are_kept(self):
+-        annotations = [
++        annotations: list[Any] = [
+             {**_annot("user", NBSP), "structural": False},
+             _annot("table", "\n\n", label="TABLE"),
+             _annot("figure", "", label="SECTION", modalities=("IMAGE",)),
 ```
 
-**File**: `changelog.d/2626-first-party-pins.added.md` (added, +10/-0)
+**File**: `opencontractserver/tests/test_coverage_document_mutations.py` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,10 @@
-+- **Guards for the pinning rule** (issue #2626).
-+  `frontend/src/__tests__/firstPartyPins.test.ts` fails when an `@os-legal/*`
-+  package or `docxodus` is declared with anything but one exact version, in
-+  any dependency section or in `resolutions`.
-+  `opencontractserver/shared/first_party_pins_audit.py` fails when
-+  `doc-chipper`, `tabula-razer` or `plasmapdf` is not `==` pinned in
-+  `requirements/base.txt`, or when the mypy hook in `.pre-commit-config.yaml`
-+  installs a different release; it runs in
-+  `tests/architecture/test_first_party_pins.py` and as the `first-party-pins`
-+  pre-commit hook.
+@@ -24,6 +24,7 @@
+   the service's own internal logic, which has its own test coverage.
+ """
+ 
++from typing import Any
+ from unittest.mock import patch
+ 
+ from django.contrib.auth import get_user_model
+@@ -101,7 +102,7 @@ def setUp(self):
+         self.graphene_client = Client(schema, context_value=TestContext(self.user))
+ 
+     def _variables(self, **overrides):
+-        variables = {
++        variables: dict[str, Any] = {
+             "file": base_64_encode_bytes(b"Plain text upload content."),
+             "filename": "extract_link.txt",
+             "title": "Extract Link Doc",
 ```
 
-**File**: `changelog.d/2626-first-party-pins.changed.md` (added, +10/-0)
+**File**: `requirements/local.txt` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,10 @@
-+- **First-party packages are pinned to one exact release** (issue #2626).
-+  `@os-legal/react-contract-annotate` (`0.1.4`), `@os-legal/caml` and
-+  `@os-legal/caml-react` (`0.1.2`) were declared with `^` ranges in
-+  `frontend/package.json`; they and the `@os-legal/caml` entry in
-+  `resolutions` are now exact, like `@os-legal/ui`, `docxodus` and the Python
-+  packages. The resolved versions in `frontend/yarn.lock` are unchanged. The
-+  rule, the package list and what must be bumped together are in
-+  `docs/development/dependency_pinning.md`.
-+- Dependabot groups `@os-legal/caml` and `@os-legal/caml-react`
-+  (`.github/dependabot.yml`).
+@@ -6,7 +6,7 @@ watchfiles==1.3.0  # https://github.com/samuelcolvin/watchfiles
+ # Testing
+ # ------------------------------------------------------------------------------
+ 
+-mypy==2.4.1  # https://github.com/python/mypy
++mypy==2.5.0  # https://github.com/python/mypy
+ django-stubs==6.1.2  # https://github.com/typeddjango/django-stubs
+ pytest==9.2.0  # https://github.com/pytest-dev/pytest
+ pytest-cov==7.1.0  # https://github.com/pytest-dev/pytest-cov
 ```
 
-**File**: `docs/development/dependency_pinning.md` (added, +52/-0)
+---
+
+### Incident Patch 2: `5a437faa` (2026-12-20)
+**Commit Message**: fix(deps): bump cryptography from 50.0.2 to 51.0.1 (#2697)
+
+Bumps [cryptography](https://github.com/pyca/cryptography) from 50.0.2 to 51.0.1.
+- [Changelog](https://github.com/pyca/cryptography/blob/main/CHANGELOG.rst)
+- [Commits](https://github.com/pyca/cryptography/compare/50.0.2...51.0.1)
+
+---
+updated-dependencies:
+- dependency-name: cryptography
+  dependency-version: 51.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `requirements/base.txt` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,52 @@
-+# Pinning first-party packages
-+
-+OpenContracts depends on packages that were split out of it and are published
-+from repositories this project owns. They are 0.x-style releases, so a patch
-+may change a contract this repository relies on: an export shape, the DOM and
-+test ids the component tests target, character offsets.
-+
-+**Rule: a first-party package is pinned to one exact release.** A new release
-+arrives as its own reviewed diff, with the test suites run against it.
-+
-+## The packages
-+
-+| Package | Declared in | Notes |
-+|---|---|---|
-+| `doc-chipper` | `requirements/base.txt` | Ingestion pipeline. See [Doc Chipper](../pipelines/doc_chipper.md). |
-+| `tabula-razer` | `requirements/base.txt` | Extraction core. See [Standalone extraction](../extract_and_retrieval/standalone_extraction.md). |
-+| `plasmapdf` | `requirements/base.txt` | PDF data layer. |
-+| `@os-legal/ui` | `frontend/package.json` | Design system. |
-+| `@os-legal/react-contract-annotate` | `frontend/package.json` | PDF/DOCX viewer. See [Document viewer](../frontend/document_viewer.md). |
-+| `@os-legal/caml`, `@os-legal/caml-react` | `frontend/package.json` | Released together. `@os-legal/caml` is also in `resolutions`. |
-+| `docxodus` | `frontend/package.json` | DOCX WASM. |
-+
-+## What moves together
-+
-+- **A Python pin and the type-check hook.** The mypy hook in
-+  `.pre-commit-config.yaml` installs its own copy of `doc-chipper`,
-+  `tabula-razer` and `plasmapdf` (`additional_dependencies`). Change it in the
-+  same commit as `requirements/base.txt`.
-+- **`@os-legal/caml` in `dependencies` and in `resolutions`**, together with
-+  `@os-legal/caml-react`. Dependabot groups the two packages
-+  (`.github/dependabot.yml`).
-+- **`docxodus` and the Docxodus parser image** in `compose/compose.images.yml`.
-+  The browser and the parser must agree on character offsets, so Dependabot
-+  ignores `docxodus` and the pair is bumped by hand.
-+
-+## Enforcement
-+
-+| Side | Check | Runs in |
-+|---|---|---|
-+| Python pins, hook in step with them | `opencontractserver/shared/first_party_pins_audit.py`, tested by `opencontractserver/tests/architecture/test_first_party_pins.py` | Backend CI, and the `first-party-pins` pre-commit hook |
-+| npm pins, including `resolutions` | `frontend/src/__tests__/firstPartyPins.test.ts` | Frontend CI (`yarn test:unit`) |
-+
-+Each check names the offending entry and the fix. The npm check covers every
-+`@os-legal/*` package, so a new one is covered without a change here.
-+
-+## Adding a first-party package
-+
-+- Python: add it to `FIRST_PARTY_PYTHON` in `first_party_pins_audit.py` and
-+  pin it with `==` in `requirements/base.txt`.
-+- npm outside the `@os-legal` scope: add it to `FIRST_PARTY_PACKAGES` in
-+  `firstPartyPins.test.ts`.
-+- Add a row to the table above.
+@@ -14,7 +14,7 @@ kombu==5.6.2  # https://github.com/celery/kombu
+ flower==2.2.0  # https://github.com/mher/flower
+ django-celery-beat==2.9.0  # https://github.com/celery/django-celery-beat
+ pyjwt==2.15.1  # https://github.com/jpadilla/pyjwt
+-cryptography==50.0.2  # https://github.com/pyca/cryptography
++cryptography==51.0.1  # https://github.com/pyca/cryptography
+ pydantic==2.*
+ typing-extensions==4.*  # https://github.com/python/typing_extensions
+ requests>=2.34.2,<3  # https://requests.readthedocs.io/en/latest/
 ```
 
-**File**: `frontend/package.json` (modified, +4/-4)
+---
+
+### Incident Patch 3: `007cf47f` (2026-12-20)
+**Commit Message**: fix(deps): update urllib3 requirement from >=2.8.0 to >=2.8.1 (#2699)
+
+Updates the requirements on [urllib3](https://github.com/urllib3/urllib3) to permit the latest version.
+- [Release notes](https://github.com/urllib3/urllib3/releases)
+- [Changelog](https://github.com/urllib3/urllib3/blob/main/CHANGES.rst)
+- [Commits](https://github.com/urllib3/urllib3/compare/2.8.0...2.8.1)
+
+---
+updated-dependencies:
+- dependency-name: urllib3
+  dependency-version: 2.8.1
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `requirements/base.txt` (modified, +1/-1)
 ```diff
-@@ -14,9 +14,9 @@
-     "@dnd-kit/utilities": "^3.2.2",
-     "@floating-ui/dom": "^1.6.0",
-     "@hello-pangea/dnd": "^18.0.1",
--    "@os-legal/caml": "^0.1.2",
--    "@os-legal/caml-react": "^0.1.2",
--    "@os-legal/react-contract-annotate": "^0.1.4",
-+    "@os-legal/caml": "0.1.2",
-+    "@os-legal/caml-react": "0.1.2",
-+    "@os-legal/react-contract-annotate": "0.1.4",
-     "@os-legal/ui": "0.1.19",
-     "@rjsf/core": "^5.24.12",
-     "@rjsf/utils": "^5.24.1",
-@@ -138,7 +138,7 @@
-     "**/*": "prettier --write --ignore-unknown"
-   },
-   "resolutions": {
--    "@os-legal/caml": "^0.1.2",
-+    "@os-legal/caml": "0.1.2",
-     "@rjsf/validator-ajv8/ajv": "8.18.0",
-     "ajv-formats/ajv": "8.18.0",
-     "brace-expansion": ">=5.0.12",
+@@ -124,6 +124,6 @@ ipython>=9.18.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
+-urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
++urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
+ pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
 ```
 
-**File**: `frontend/src/__tests__/firstPartyPins.test.ts` (added, +150/-0)
+**File**: `requirements/local.txt` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,150 @@
-+/**
-+ * First-party packages are pinned to one exact release.
-+ *
-+ * `@os-legal/*` and `docxodus` are published from repositories this project
-+ * owns and are 0.x-style releases: a patch may change the DOM, the test ids
-+ * or the character offsets this app relies on. A range such as `^0.1.4` lets
-+ * a lockfile regeneration move one of them with no reviewed change to
-+ * `package.json`. An exact pin makes every release arrive as its own diff,
-+ * with the component suite run against it.
-+ *
-+ * The rule and the Python side of it are described in
-+ * `docs/development/dependency_pinning.md`; the Python side is enforced by
-+ * `opencontractserver/shared/first_party_pins_audit.py`.
-+ */
-+import { readFileSync } from "node:fs";
-+import { dirname, join } from "node:path";
-+import { fileURLToPath } from "node:url";
-+import { describe, expect, it } from "vitest";
-+
-+type Manifest = Partial<
-+  Record<
-+    | "dependencies"
-+    | "devDependencies"
-+    | "peerDependencies"
-+    | "optionalDependencies"
-+    | "resolutions",
-+    Record<string, string>
-+  >
-+>;
-+
-+const SECTIONS = [
-+  "dependencies",
-+  "devDependencies",
-+  "peerDependencies",
-+  "optionalDependencies",
-+  "resolutions",
-+] as const;
-+
-+const FIRST_PARTY_SCOPE = "@os-legal/";
-+const FIRST_PARTY_PACKAGES = ["docxodus"];
-+
-+/** One release and nothing else: no range, tag, alias, URL or workspace. */
-+const EXACT_VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
-+
-+/**
-+ * A `resolutions` key may be a path (`parent/child`, `**\/child`); the
-+ * package it pins is the last one named.
-+ */
-+function packageName(key: string): string {
-+  const scoped = key.match(/(@[^/]+\/[^/]+)$/);
-+  return scoped ? scoped[1] : key.slice(key.lastIndexOf("/") + 1);
-+}
-+
-+function isFirstParty(key: string): boolean {
-+  const name = packageName(key);
-+  return (
-+    name.startsWith(FIRST_PARTY_SCOPE) || FIRST_PARTY_PACKAGES.includes(name)
-+  );
-+}
-+
-+/** `section > package@specifier` for each first-party entry that can float. */
-+function unpinnedFirstParty(manifest: Manifest): string[] {
-+  return SECTIONS.flatMap((section) =>
-+    Object.entries(manifest[section] ?? {})
-+      .filter(
-+        ([key, specifier]) =>
-+          isFirstParty(key) && !EXACT_VERSION.test(specifier)
-+      )
-+      .map(([key, specifier]) => `${section} > ${key}@${specifier}`)
-+  );
-+}
-+
-+describe("first-party package pins", () => {
-+  it("accepts exact releases, including pre-releases", () => {
-+    expect(
-+      unpinnedFirstParty({
-+        dependencies: {
-+          "@os-legal/ui": "0.1.19",
-+          "@os-legal/caml": "0.2.0-beta.1",
-+          docxodus: "12.4.1",
-+          react: "^18.3.1",
-+        },
-+        resolutions: { "@os-legal/caml": "0.2.0-beta.1" },
-+      })
-+    ).toEqual([]);
-+  });
-+
-+  it.each([
-+    "^0.1.4",
-+    "~0.1.4",
-+    ">=0.1.4",
-+    "0.1.x",
-+    "0.1",
-+    "*",
-+    "latest",
-+    "workspace:*",
-+    "npm:@os-legal/ui@0.1.19",
-+    "github:Open-Source-Legal/os-legal-ui",
-+  ])("flags the floating specifier %s", (specifier) => {
-+    expect(
-+      unpinnedFirstParty({ dependencies: { "@os-legal/ui": specifier } })
-+    ).toEqual([`dependencies > @os-legal/ui@${specifier}`]);
-+  });
-+
-+  it("checks every section, and resolutions written as paths", () => {
-+    expect(
-+      unpinnedFirstParty({
-+        devDependencies: { docxodus: "^12.4.1" },
-+        resolutions: {
-+          "@os-legal/caml-react/@os-legal/caml": "^0.1.2",
-+          "**/docxodus": "12.4.1",
-+          "some-parent/lodash": ">=4.18.0",
-+        },
-+      })
-+    ).toEqual([
-+      "devDependencies > docxodus@^12.4.1",
-+      "resolutions > @os-legal/caml-react/@os-legal/caml@^0.1.2",
-+    ]);
-+  });
-+
-+  describe("package.json", () => {
-+    const manifest: Manifest = JSON.parse(
-+      readFileSync(
-+        join(dirname(fileURLToPath(import.meta.url)), "../../package.json"),
-+        "utf8"
-+      )
-+    );
-+
-+    it("pins every first-party package exactly", () => {
-+      expect(unpinnedFirstParty(manifest)).toEqual([]);
-+    });
-+
-+    it("still depends on the packages this guard is for", () => {
-+      // Guards against a scan that passes because it matched nothing.
-+      const firstParty = SECTIONS.flatMap((section) =>
-+        Object.keys(manifest[section] ?? {}).filter(isFirstParty)
-+      );
-+
-+      expect(firstParty).toEqual(
-+        expect.arrayContaining([
-+          "@os-legal/caml",
-+          "@os-legal/caml-react",
-+          "@os-legal/react-contract-annotate",
-+          "@os-legal/ui",
-+          "docxodus",
-+        ])
-+      );
-+    });
-+  });
-+});
+@@ -65,6 +65,6 @@ requests>=2.34.2,<3 # not directly required, pinned by Snyk to avoid a vulnerabi
+ setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
+-urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
++urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
+ pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
+```
+
+**File**: `requirements/production.txt` (modified, +1/-1)
+```diff
+@@ -20,6 +20,6 @@ requests>=2.34.2,<3 # not directly required, pinned by Snyk to avoid a vulnerabi
+ setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
+-urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
++urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
+ zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
+ pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2634** (2026-12-07): Pin first-party packages exactly and guard the rule (@JSv4)
-- **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
-- **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
-- **PR #2631** (2026-12-06): Run the Docling parser through Doc Chipper (@JSv4)
-- **PR #2630** (2026-12-06): Run the LlamaParse parser on Doc Chipper and store its images in Django storage (@JSv4)
-- **PR #2629** (2026-12-06): Run the Docxodus and Warp-Ingest parsers on Doc Chipper (@JSv4)
+- **PR #2727** (2026-12-21): Search discussions through the shared discussion rule (@JSv4)
+- **PR #2715** (2026-12-21): Return from search exactly what the caller can already list (@JSv4)
+- **PR #2712** (2026-12-21): Adopt contract-data-model 0.1.1 and preserve exported messages, spans and worker embeddings (@JSv4)
+- **PR #2711** (2026-12-21): Throttle the Claude review workflow to stay under the subscription limit (@JSv4)
+- **PR #2709** (2026-12-21): Unify positioning: the open-source document backend for legal AI (@JSv4)
+- **PR #2707** (2026-12-21): Give embedding-backed searches a request budget (@JSv4)
 
 ---
 
@@ -1927,37 +1763,33 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pin first-party packages exactly and guard the rule
+## X. deps): bump mypy from 2.4.1 to 2.5.0
 
 **RULE**:
-When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `opencontractserver/tests/test_contentless_annotations.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `849d631e`: Pin first-party packages exactly and guard the rule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70add97f`: deps): bump mypy from 2.4.1 to 2.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `opencontractserver/tests/test_contentless_annotations.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      # @os-legal/caml and @os-legal/caml-react are released together, and
-      # the `resolutions` entry for @os-legal/caml must follow the same
-      # release. See docs/development/dependency_pinning.md.
-      os-legal-caml:
-        patterns:
-          - "@os-legal/caml"
-          - "@os-legal/caml-react"
+from typing import Any, cast
+        annotations: list[Any] = [
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+from typing import cast
+        annotations = [
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `849d631e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70add97f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

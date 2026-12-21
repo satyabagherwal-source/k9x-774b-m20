@@ -20841,3 +20841,6 @@
 | `CYCLE-20261221-B0W4` | `2026-12-21T21:25:54.628Z` | `dubzzz/fast-check` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15334` | Yes (`a654baa4...`) |
 | `CYCLE-20261221-B6MW` | `2026-12-21T21:26:02.072Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15335` | Yes (`8c2c6fa5...`) |
 | `CYCLE-20261221-BAFA` | `2026-12-21T21:26:06.982Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15336` | Yes (`686b4308...`) |
+| `CYCLE-20261221-RC7L` | `2026-12-21T21:38:35.793Z` | `faker-js/faker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15337` | Yes (`1d27fb3d...`) |
+| `CYCLE-20261221-RI5S` | `2026-12-21T21:38:43.504Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15338` | Yes (`af03656a...`) |
+| `CYCLE-20261221-RJFO` | `2026-12-21T21:38:45.156Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15339` | Yes (`1badcee2...`) |

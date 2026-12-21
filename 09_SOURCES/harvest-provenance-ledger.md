@@ -20874,3 +20874,6 @@ Every entry in this ledger must capture:
 | `learn-github-dubzzz-fast-check` | `https://github.com/dubzzz/fast-check` | `1ee59510` | Multi-dimensional audit evidence | 2026-12-21T21:25:54.634Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `f3f035b9` | Multi-dimensional audit evidence | 2026-12-21T21:26:02.079Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `6fedf4f5` | Multi-dimensional audit evidence | 2026-12-21T21:26:06.988Z |
+| `learn-github-faker-js-faker` | `https://github.com/faker-js/faker` | `f52e20d3` | Multi-dimensional audit evidence | 2026-12-21T21:38:35.800Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a290ffee` | Multi-dimensional audit evidence | 2026-12-21T21:38:43.511Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `3bf42447` | Multi-dimensional audit evidence | 2026-12-21T21:38:45.163Z |
