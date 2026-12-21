@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T03:08:30.418Z",
+  "last_updated": "2026-12-21T03:23:07.300Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38983,
+  "total_items": 38990,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221718,8 +221718,8 @@
       "slug": "vercel-labs-agent-desktop",
       "platform": "github",
       "source_url": "https://github.com/vercel-labs/agent-desktop",
-      "source_version": "5cea3a7d",
-      "content_hash": "b2713da22ca6b031c7254d8b2689e4b052ee9bcf5871440cfb78b702f3ee37cb",
+      "source_version": "433a9ca3",
+      "content_hash": "fbcae135826bbb120f2a458c5c98afb18aca8bd786137a51f073ff2d511b23c9",
       "dossier_path": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "promoted_rules": [
@@ -221802,6 +221802,11 @@
           "number": 14644,
           "title": "install private file checks before the cursor overlay child",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15209,
+          "title": "add cursor-overlay enable --rest-ms",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221809,7 +221814,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T18:42:35.442Z",
+      "verified_at": "2026-12-21T03:22:11.836Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221863,10 +221868,10 @@
       "relative_path": "08_VERIFICATION/vercel-labs-agent-desktop-verification-protocol-empirical-defect-shield-for-verc.md",
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs/agent-desktop",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "5cea3a7d",
-      "content_hash": "fc7cb697f6280a06b77b24506aeef099229c41597365b690cfbde012f8dc3ba9",
+      "source_version": "433a9ca3",
+      "content_hash": "791ba678e12a98ce3044fe6533cd27cf80bef79f3454a2cfc54399375c19f6fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:42:37.255Z"
+      "persisted_at": "2026-12-21T03:22:14.693Z"
     },
     "learn-github-nginx-kubernetes-ingress": {
       "learning_id": "learn-github-nginx-kubernetes-ingress",
@@ -222066,9 +222071,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs-agent-desktop-learnings",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba62b0c46303f06f314837427657d9e623076453306c102f1a0def5bb3721c2d",
+      "content_hash": "d2cc303be85485bb2c9f3a2d73e81b7a26089ff2645f12657640d4bf7460808c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:42:58.605Z"
+      "persisted_at": "2026-12-21T03:22:26.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant",
@@ -269101,8 +269106,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "520c7ec9",
-      "content_hash": "bcbfd0d9dcf9c060b0a9226d4bed0c2898b4ac0fb57b8c64fcb715f78836d87c",
+      "source_version": "fa0a10f2",
+      "content_hash": "0da5ef8b2c695d3e2663e3f8c18b5fba95e051c14306620336aaa1840a119170",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -269150,6 +269155,11 @@
           "number": 12780,
           "title": "Merge branch 'fix/464-lock-covers-statements' into land/463-470",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15210,
+          "title": "Release 2.2.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269157,7 +269167,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T07:37:03.819Z",
+      "verified_at": "2026-12-21T03:22:18.803Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269199,10 +269209,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "dfb8fd6a",
-      "content_hash": "90b399abfe8f4bd4fe4355de35180d633cb9fda815b64dd0709d2c39fef67ca3",
+      "source_version": "fa0a10f2",
+      "content_hash": "020e92f9afa05cbd4506db6cde3129f43fcf858d5570b4707c77b560c976add5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T18:25:20.306Z"
+      "persisted_at": "2026-12-21T03:22:20.270Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies",
@@ -269211,10 +269221,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "520c7ec9",
-      "content_hash": "d0f10ad64afe1d52f8bfcfa02e49874d1ac266ac86d62aea41697d534a64981b",
+      "source_version": "fa0a10f2",
+      "content_hash": "531c7229c1a7643cc9c640bf6f35da2e653c5de86d3cc9e0621c877856891520",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:37:05.038Z"
+      "persisted_at": "2026-12-21T03:22:20.793Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -269236,9 +269246,9 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "537c9659b9bba40a9b1f368f751d7b544eee3d4a6e0418a36d6d5b4e6b3324eb",
+      "content_hash": "d037ec683547414e552bde6208598db8c19b006155e0d83cf45afc3359e63398",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T19:16:56.461Z"
+      "persisted_at": "2026-12-21T03:23:06.817Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le",
@@ -269248,9 +269258,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf4213663c41df0693084451685a3f92645b582c669d192730d249aa040054c2",
+      "content_hash": "c2ad278bb6fe7641f256b6405d430f1cc41ebdeab6fb9cbb4c30a0b076cf196a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:37:16.827Z"
+      "persisted_at": "2026-12-21T03:23:07.300Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -322005,10 +322015,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vercel-labs-agent-desktop-architecture-intelligence-vercel-labs-agent-desktop-co.md",
       "title": "Architecture Intelligence: vercel-labs/agent-desktop Core Invariants",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "2740d38a",
-      "content_hash": "fdeece9d789a6a3d7b47657754caa2212410fe98941fe76f80d4145fb2f9e090",
+      "source_version": "433a9ca3",
+      "content_hash": "1425fb72bcfe45eb5a85efb51b1bd5c581fb8d6ad418e381a50735b6cb3f3735",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T09:54:45.270Z"
+      "persisted_at": "2026-12-21T03:22:13.359Z"
     },
     "rule-9430": {
       "learning_id": "rule-9430",
@@ -322070,9 +322080,9 @@
       "title": "Architecture Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "10b622e7fe0773176b16355e23f485c8c28c09714e5af6cbe4b600f2830f867d",
+      "content_hash": "2f47bc4d28087fb3e8ccf8137d27f874f7650b0e01469e8ef415a2b17c1ca90f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T09:54:57.880Z"
+      "persisted_at": "2026-12-21T03:22:25.078Z"
     },
     "candidate_directive-cli-clean-up-stale-juicefs-mounts": {
       "item_id": "candidate_directive-cli-clean-up-stale-juicefs-mounts",
@@ -415194,8 +415204,8 @@
       "slug": "linkwarden-linkwarden",
       "platform": "github",
       "source_url": "https://github.com/linkwarden/linkwarden",
-      "source_version": "a244b74b",
-      "content_hash": "d71d324524e6358441393f324bee3adcea178abf34ea00ff8972487270398107",
+      "source_version": "9c83eff0",
+      "content_hash": "c51352b67dc0927496ae2f1892f0670f8155adf2e2f5611896a55fbd82e47552",
       "dossier_path": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "promoted_rules": [
@@ -415220,7 +415230,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:03:21.894Z",
+      "verified_at": "2026-12-21T03:22:15.614Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -415262,10 +415272,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-architecture-intelligence-linkwarden-linkwarden-core-invar.md",
       "title": "Architecture Intelligence: linkwarden/linkwarden Core Invariants",
       "repository": "linkwarden/linkwarden",
-      "source_version": "a244b74b",
-      "content_hash": "bedc82f62d70e15a95ecdce51ff026d5da660d0fd991e0f0feac375a5cf19955",
+      "source_version": "9c83eff0",
+      "content_hash": "12aeb3aeb6feef99692136f284fc664dda0d05d650e7aafc66f80242163747a4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T12:03:23.197Z"
+      "persisted_at": "2026-12-21T03:22:16.622Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden",
@@ -415339,9 +415349,9 @@
       "title": "Architecture Intelligence: linkwarden-linkwarden-learnings Core Invariants",
       "repository": "linkwarden-linkwarden-learnings",
       "source_version": "HEAD",
-      "content_hash": "865858759a74f26dff7cdf5645ce86852971f95b5f03ad0ab734218cd042de17",
+      "content_hash": "5c600cea91eef9551e791705f5dba99411f74d4e9425b4a5ae588b47bc312b8e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T12:03:35.439Z"
+      "persisted_at": "2026-12-21T03:23:03.797Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning",
@@ -465449,10 +465459,10 @@
       "relative_path": "12_DECISIONS/ADR-vercel-labs-agent-desktop-adr-subsystem-boundary-modular-decoupling-in-vercel-la.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in vercel-labs/agent-desktop",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "6956fe07",
-      "content_hash": "60313c5720ca9665ca3298e6c156b4d0462d61aab82053476b6d460d893b3d26",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:33:46.510Z"
+      "source_version": "433a9ca3",
+      "content_hash": "65cc9612f519aaa638aa587b7edf2f9c6baaccf2b2029a08368ded03aa6a2312",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:22:14.308Z"
     },
     "candidate_directive-linux-add-portal-remotedesktop-and-eis-input": {
       "item_id": "candidate_directive-linux-add-portal-remotedesktop-and-eis-input",
@@ -465486,9 +465496,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in vercel-labs-agent-desktop-learnings",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "96c9673be078beb30a56a6e911f8005a703821d09e959f7ea4cb6055ca6e590c",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:33:55.100Z"
+      "content_hash": "885e9315213f49da8568db55a4eff8d433cbb45e4187eaae2f09a3d1b464bd93",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:22:25.937Z"
     },
     "rule-13031": {
       "learning_id": "rule-13031",
@@ -547537,6 +547547,94 @@
       "content_hash": "d00b5db984b9dec1829a7f0f93abded9f4f6ed8a9f40a8076dd55e8f49c77bc3",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T03:08:27.360Z"
+    },
+    "rule-15209": {
+      "learning_id": "rule-15209",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15209,
+      "title": "add cursor-overlay enable --rest-ms",
+      "source_url": "https://github.com/vercel-labs/agent-desktop",
+      "source_version": "433a9ca3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T03:22:11.836Z"
+    },
+    "candidate_directive-add-cursor-overlay-enable-rest-ms": {
+      "item_id": "candidate_directive-add-cursor-overlay-enable-rest-ms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LDR7-add-cursor-overlay-enable-rest-ms.md",
+      "title": "add cursor-overlay enable --rest-ms",
+      "repository": "vercel-labs/agent-desktop",
+      "source_version": "433a9ca3",
+      "content_hash": "fbb4a4e3c96892ea19c4d3a3f087d5c55ae02f8f63804d0a0ff1c5b351ca81f8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:22:12.837Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-vercel-labs-agent-desktop": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-vercel-labs-agent-desktop",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/vercel-labs-agent-desktop-skill-operational-integration-playbook-for-vercel-labs.md",
+      "title": "Skill: Operational & Integration Playbook for vercel-labs/agent-desktop",
+      "repository": "vercel-labs/agent-desktop",
+      "source_version": "433a9ca3",
+      "content_hash": "32d9189be4bc51e9e3b8744dae550837980b8cbb1ecbe4a24a13029541731fa4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:22:13.916Z"
+    },
+    "rule-15210": {
+      "learning_id": "rule-15210",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15210,
+      "title": "Release 2.2.0",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "fa0a10f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T03:22:18.803Z"
+    },
+    "candidate_directive-release-2-2-0": {
+      "item_id": "candidate_directive-release-2-2-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MJ1O-release-2-2-0.md",
+      "title": "Release 2.2.0",
+      "repository": "fabio-rovai-open-ontologies-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d4ea3e01f53285b6a9b0968591f5483e21488d2060d01d81b003c13d2f86da99",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:23:06.349Z"
+    },
+    "candidate_directive-cursor-add-cursor-overlay-enable-rest-ms": {
+      "item_id": "candidate_directive-cursor-add-cursor-overlay-enable-rest-ms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LMT5-cursor-add-cursor-overlay-enable-rest-ms.md",
+      "title": "cursor): add cursor-overlay enable --rest-ms",
+      "repository": "vercel-labs-agent-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "033e050c28819bfb49679fce6c8761b966b22dc64f684a755aa873f3930722dd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:22:24.571Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-vercel-labs-agent-desktop-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-vercel-labs-agent-desktop-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/vercel-labs-agent-desktop-learnings-skill-operational-integration-playbook-for-v.md",
+      "title": "Skill: Operational & Integration Playbook for vercel-labs-agent-desktop-learnings",
+      "repository": "vercel-labs-agent-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d34e1997950d48858dd7780b7f3095f938229a83459342b7789221a463dcc70",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:22:25.550Z"
     }
   },
   "ai-builder-brain": {

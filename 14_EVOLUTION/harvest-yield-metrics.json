@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T03:08:17.170Z",
-  "total_cycles_completed": 19417,
-  "total_learnings_persisted": 19417,
-  "total_rules_promoted": 16444,
+  "last_updated": "2026-12-21T03:22:19.311Z",
+  "total_cycles_completed": 19420,
+  "total_learnings_persisted": 19420,
+  "total_rules_promoted": 16446,
   "history": [
-    {
-      "timestamp": "2026-12-19T21:46:21.943Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T21:59:05.105Z",
-      "repository": "autotrust/GEV-26B-Decide",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T21:59:08.131Z",
-      "repository": "zeronsh/zeron",
-      "learningId": "learn-github-zeronsh-zeron",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T22:14:43.809Z",
       "repository": "google/embeddinggemma-2",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-21T03:08:17.170Z",
       "repository": "NativeScript/NativeScript",
       "learningId": "learn-github-nativescript-nativescript",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T03:22:12.393Z",
+      "repository": "vercel-labs/agent-desktop",
+      "learningId": "learn-github-vercel-labs-agent-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T03:22:16.182Z",
+      "repository": "linkwarden/linkwarden",
+      "learningId": "learn-github-linkwarden-linkwarden",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T03:22:19.311Z",
+      "repository": "fabio-rovai/open-ontologies",
+      "learningId": "learn-github-fabio-rovai-open-ontologies",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

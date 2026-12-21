@@ -20674,3 +20674,7 @@
 | `CYCLE-20261221-KBF5` | `2026-12-21T02:53:23.537Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15206` | Yes (`c820a802...`) |
 | `CYCLE-20261221-3EQY` | `2026-12-21T03:08:14.314Z` | `scrapy/scrapy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15207` | Yes (`aa082d69...`) |
 | `CYCLE-20261221-3GXV` | `2026-12-21T03:08:17.155Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15208` | Yes (`c874d0d5...`) |
+| `CYCLE-20261221-LDEK` | `2026-12-21T03:22:12.380Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15209` | Yes (`fbcae135...`) |
+| `CYCLE-20261221-LGBT` | `2026-12-21T03:22:16.169Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md` | Yes (`c51352b6...`) |
+| `CYCLE-20261221-LIQQ` | `2026-12-21T03:22:19.298Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15210` | Yes (`0da5ef8b...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T03:23:03.185Z` | `linkwarden-linkwarden` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-9895A721` [Domain D] | Yes (`26657ee5...`) |

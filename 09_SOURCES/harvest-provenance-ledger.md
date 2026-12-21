@@ -20707,3 +20707,7 @@ Every entry in this ledger must capture:
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `d16d66f6` | Multi-dimensional audit evidence | 2026-12-21T02:53:23.544Z |
 | `learn-github-scrapy-scrapy` | `https://github.com/scrapy/scrapy` | `585bfeca` | Multi-dimensional audit evidence | 2026-12-21T03:08:14.321Z |
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `3525b342` | Multi-dimensional audit evidence | 2026-12-21T03:08:17.162Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `433a9ca3` | Multi-dimensional audit evidence | 2026-12-21T03:22:12.386Z |
+| `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `9c83eff0` | Multi-dimensional audit evidence | 2026-12-21T03:22:16.175Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `fa0a10f2` | Multi-dimensional audit evidence | 2026-12-21T03:22:19.303Z |
+| `learn-dom-d-9895a721` | `project://linkwarden-linkwarden` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md` | 2026-12-21T03:23:03.185Z |

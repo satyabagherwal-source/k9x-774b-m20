@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T03:08:30.033Z",
-  "total_records": 4543,
+  "last_updated": "2026-12-21T03:23:06.817Z",
+  "total_records": 4544,
   "domains": {
     "A": {
       "total": 53,
@@ -135,7 +135,7 @@
       ]
     },
     "D": {
-      "total": 1465,
+      "total": 1466,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1601,7 +1601,8 @@
         "DOM-D-F41366D0",
         "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
         "DOM-D-B52E2B73",
-        "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i"
+        "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i",
+        "DOM-D-9895A721"
       ]
     },
     "E": {
@@ -24887,8 +24888,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "90b399abfe8f4bd4fe4355de35180d633cb9fda815b64dd0709d2c39fef67ca3",
-      "created_at": "2026-12-04T18:25:20.306Z"
+      "content_hash": "020e92f9afa05cbd4506db6cde3129f43fcf858d5570b4707c77b560c976add5",
+      "created_at": "2026-12-21T03:22:20.270Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -24947,8 +24948,8 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-learnings-architecture-intelligence-fabio-rovai-open.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "537c9659b9bba40a9b1f368f751d7b544eee3d4a6e0418a36d6d5b4e6b3324eb",
-      "created_at": "2026-12-03T19:16:56.461Z"
+      "content_hash": "d037ec683547414e552bde6208598db8c19b006155e0d83cf45afc3359e63398",
+      "created_at": "2026-12-21T03:23:06.817Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants",
@@ -36324,8 +36325,8 @@
       "title": "Architecture Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vercel-labs-agent-desktop-architecture-intelligence-vercel-labs-agent-desktop-co.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "fdeece9d789a6a3d7b47657754caa2212410fe98941fe76f80d4145fb2f9e090",
-      "created_at": "2026-12-10T09:54:45.270Z"
+      "content_hash": "1425fb72bcfe45eb5a85efb51b1bd5c581fb8d6ad418e381a50735b6cb3f3735",
+      "created_at": "2026-12-21T03:22:13.359Z"
     },
     "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-learnings-core-invariants",
@@ -36333,8 +36334,8 @@
       "title": "Architecture Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vercel-labs-agent-desktop-learnings-architecture-intelligence-vercel-labs-agent-.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "10b622e7fe0773176b16355e23f485c8c28c09714e5af6cbe4b600f2830f867d",
-      "created_at": "2026-12-10T09:54:57.880Z"
+      "content_hash": "2f47bc4d28087fb3e8ccf8137d27f874f7650b0e01469e8ef415a2b17c1ca90f",
+      "created_at": "2026-12-21T03:22:25.078Z"
     },
     "domain_intelligence-search-distribution-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -55393,8 +55394,8 @@
       "title": "Architecture Intelligence: linkwarden/linkwarden Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-architecture-intelligence-linkwarden-linkwarden-core-invar.md",
       "repository": "linkwarden/linkwarden",
-      "content_hash": "bedc82f62d70e15a95ecdce51ff026d5da660d0fd991e0f0feac375a5cf19955",
-      "created_at": "2026-12-07T12:03:23.197Z"
+      "content_hash": "12aeb3aeb6feef99692136f284fc664dda0d05d650e7aafc66f80242163747a4",
+      "created_at": "2026-12-21T03:22:16.622Z"
     },
     "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants",
@@ -55402,8 +55403,8 @@
       "title": "Architecture Intelligence: linkwarden-linkwarden-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-learnings-architecture-intelligence-linkwarden-linkwarden-.md",
       "repository": "linkwarden-linkwarden-learnings",
-      "content_hash": "865858759a74f26dff7cdf5645ce86852971f95b5f03ad0ab734218cd042de17",
-      "created_at": "2026-12-07T12:03:35.439Z"
+      "content_hash": "5c600cea91eef9551e791705f5dba99411f74d4e9425b4a5ae588b47bc312b8e",
+      "created_at": "2026-12-21T03:23:03.797Z"
     },
     "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants",
@@ -81816,6 +81817,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T02:38:38.551Z"
+    },
+    "DOM-D-9895A721": {
+      "record_id": "DOM-D-9895A721",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): linkwarden/linkwarden",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  \n> **Source**: github ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  \n> **Source Version**: `9c83eff0`  \n> **License**: AGPL-3.0  \n> **Synthesized By**: zero-clone-st",
+      "content_hash": "26657ee57796c61a693f982598ddc319bff58d733a92cde43ecb496faef7cb3c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  \n> **Source**: github ([https://github.com/link -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  \n> **Source**: github ([https://github.com/link",
+      "provenance": {
+        "source_uri": "project://linkwarden-linkwarden/linkwarden-linkwarden-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T03:22:26.710Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (linkwarden-linkwarden)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of linkwarden-linkwarden"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T03:23:03.013Z"
     }
   }
 }

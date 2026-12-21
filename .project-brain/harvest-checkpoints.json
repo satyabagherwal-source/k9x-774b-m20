@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T03:08:17.175Z",
+  "last_updated": "2026-12-21T03:22:19.316Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11271,14 +11271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkwarden-linkwarden",
-      "content_hash": "d71d324524e6358441393f324bee3adcea178abf34ea00ff8972487270398107",
-      "verified_at": "2026-12-07T12:03:22.406Z",
+      "content_hash": "c51352b67dc0927496ae2f1892f0670f8155adf2e2f5611896a55fbd82e47552",
+      "verified_at": "2026-12-21T03:22:16.186Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:03:22.406Z"
+      "last_updated": "2026-12-21T03:22:16.186Z"
     },
     "databendlabs/databend": {
       "repository": "databendlabs/databend",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "bcbfd0d9dcf9c060b0a9226d4bed0c2898b4ac0fb57b8c64fcb715f78836d87c",
-      "verified_at": "2026-12-15T07:37:04.131Z",
+      "content_hash": "0da5ef8b2c695d3e2663e3f8c18b5fba95e051c14306620336aaa1840a119170",
+      "verified_at": "2026-12-21T03:22:19.315Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T07:37:04.131Z"
+      "last_updated": "2026-12-21T03:22:19.315Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "b2713da22ca6b031c7254d8b2689e4b052ee9bcf5871440cfb78b702f3ee37cb",
-      "verified_at": "2026-12-17T18:42:36.022Z",
+      "content_hash": "fbcae135826bbb120f2a458c5c98afb18aca8bd786137a51f073ff2d511b23c9",
+      "verified_at": "2026-12-21T03:22:12.397Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:42:36.022Z"
+      "last_updated": "2026-12-21T03:22:12.397Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",

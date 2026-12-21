@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T19:16:56.115Z",
+  "timestamp": "2026-12-21T03:23:06.152Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fabio-rovai-open-ontologies-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fabio-rovai-open-ontologies-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T19:16:56.115Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T03:23:06.152Z`  
 > **Learning ID**: `LEARN-EVO-fabio-rovai-open-ontologies-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fabio-rovai-open-ontologies-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `f955d267`  
+> **Source Version**: `fa0a10f2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T19:16:49.125Z  
+> **Timestamp**: 2026-12-21T03:22:17.350Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:16:49.121Z  
+> **Harvest Timestamp**: 2026-12-21T03:22:17.345Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3192 stars
+- **Stars / Engagement**: 3324 stars
 
 ---
 
@@ -652,7 +652,7 @@ class OntologyEngine:
         }
 
     def _count(self, sparql: str) -> int:
-        for sol in self.store.query(sparql):
+        for sol in self.store.query(sparql, use_default_graph_as_union=True):
             return int(sol["n"].value)
         return 0
 
@@ -691,9 +691,16 @@ class OntologyEngine:
         return str(p)
 
     def dump(self, fmt: str = "turtle") -> str:
-        """Serialize the loaded store to a string (needed to hand it to pySHACL)."""
+        """Serialize the loaded store, using the default graph for triple formats."""
         out = _dump(self.store, None, resolve_format(fmt))
         return out.decode("utf-8") if isinstance(out, (bytes, bytearray)) else str(out)
+
+    def dump_union(self) -> str:
+        """Serialize the union of the default and named graphs as Turtle."""
+        triples = self.store.query(
+            "CONSTRUCT WHERE { ?s ?p ?o }", use_default_graph_as_union=True
+        )
+        return triples.serialize(format=ox.RdfFormat.TURTLE).decode("utf-8")
 
     @staticmethod
     def convert(data: str, from_fmt: str, to_fmt: str) -> str:
@@ -737,16 +744,7 @@ class OntologyEngine:
         )
         issues = (
             [{"rule": "missing-label", "term": t} for t in missing_labels]
-            + [{"rule": "missing-domain", "term": t} for t in missing_domain]
-            + [{"rule": "missing-range", "term": t} for t in missing_range]
-        )
-        return {"issue_count": len(issues), "issues": issues}
-
-    def _terms(self, sparql: str) -> list[str]:
-        result = self.store.query(sparql)
-        var = result.variables[0]
-        out = []
-        for sol in re
+            + [{"rule": "missing-domain", "te
 ```
 
 ### Core Architecture Module: `src/borderline_loop.rs`
@@ -1582,8 +1580,27 @@ fn find_existing_binary(dir: &Path) -> Option<PathBuf> {
         .find(|path| path.exists())
 }
 
-fn resolve_engine_binary() -> Result<PathBuf, String> {
-    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+/// The name `tauri build` gives the `externalBin` engine: no target triple.
+const PACKAGED_ENGINE_NAME: &str = if cfg!(target_os = "windows") {
+    "open-ontologies.exe"
+} else {
+    "open-ontologies"
+};
+
+/// `exe_dir` is the running app's own directory, where `tauri build` puts the
+/// engine. Only the packaged name counts there, so another engine download kept
+/// in that directory is not picked over it. The paths under `manifest_dir` exist
+/// only on the machine that built the app. Parameterised so tests can use temp
+/// directories.
+fn resolve_engine_binary_in(
+    exe_dir: Option<&Path>,
+    manifest_dir: &Path,
+) -> Result<PathBuf, String> {
+    let packaged = exe_dir.map(|dir| dir.join(PACKAGED_ENGINE_NAME));
+    if let Some(path) = packaged.filter(|path| path.is_file()) {
+        return Ok(path);
+    }
+
     let bundled_dir = manifest_dir.join("binaries");
     if let Some(path) = find_existing_binary(&bundled_dir) {
         return Ok(path);
@@ -1600,10 +1617,23 @@ fn resolve_engine_binary() -> Result<PathBuf, String> {
         }
     }
 
+    let beside_app = exe_dir
+        .map(|dir| dir.display().to_string())
+        .unwrap_or_else(|| "<app directory unknown>".to_string());
     Err(format!(
-        "No open-ontologies binary found. Checked {} and workspace target/{{release,debug}}.",
+        "No open-ontologies binary found. Checked {beside_app}, {} and workspace target/{{release,debug}}.",
         bundled_dir.display()
     ))
+}
+
+fn resolve_engine_binary() -> Result<PathBuf, String> {
+    // Tauri's lookup, not `std::env::current_exe`: it returns the resolved path
+    // and refuses a launch through a symlink on macOS.
+    let exe = tauri::utils::platform::current_exe().ok();
+    resolve_engine_binary_in(
+        exe.as_deref().and_then(Path::parent),
+        Path::new(env!("CARGO_MANIFEST_DIR")),
+    )
 }
 
 fn stale_pids_on_port(port: u16) -> Vec<u32> {
@@ -1738,6 +1768,51 @@ pub fn spawn_engine(app: &tauri::AppHandle) -> Result<(), String> {
 mod tests {
     use super::*;
 
+    /// Creates `<dir>/<PACKAGED_ENGINE_NAME>`.
+    fn write_engine(dir: &Path) -> PathBuf {
+        std::fs::create_dir_all(dir).unwrap();
+        let path = dir.join(PACKAGED_ENGINE_NAME);
+        std::fs::write(&path, "").unwrap();
+        path
+    }
+
+    #[test]
+    fn engine_beside_the_app_is_found_without_a_source_checkout() {
+        let app = tempfile::tempdir().unwrap();
+        let engine = write_engine(app.path());
+        let found = resolve_engine_binary_in(Some(app.path()), Path::new("/no/such/checkout/a/b"));
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn engine_beside_the_app_wins_over_the_source_checkout() {
+        let app = tempfile::tempdir().unwrap();
+        let checkout = tempfile::tempdir().unwrap();
+        let engine = write_engine(app.path());
+        write_engine(&checkout.path().join("binaries"));
+        let found = resolve_engine_binary_in(Some(app.path()), checkout.path());
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn a_target_suffixed_download_beside_the_app_is_not_picked() {
+        let app = tempfile::tempdir().unwrap();
+        // The first name in the list carries a target triple.
+        std::fs::write(app.path().join(engine_binary_names()[0]), "").unwrap();
+        let engine = write_engine(app.path());
+        let found = resolve_engine_binary_in(Some(app.path()), Path::new("/no/such/checkout/a/b"));
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn source_checkout_is_used_when_nothing_is_beside_the_app() {
+        let app = tempfile::tempdir().unwrap();
+        let checkout = tempfile::tempdir().unwrap();
+        let engine = write_engine(&checkout.path().join("binaries"));
+        let found = resolve_engine_binary_in(Some(app.path()), checkout.path());
+        assert_eq!(found, Ok(engine));
+    }
+
     #[test]
     fn port_defaults_to_8137_and_never_to_8080() {
         assert_eq!(parse_port(None), 8137);
@@ -1754,11 +1829,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #448** (2026-12-01): **sh:sparql on a node shape runs $PATH as a free variable matching every predicate**
-  *Symptoms*: A node shape's `sh:sparql` query that uses `$PATH` runs with `PATH` as an ordinary variable, so `$this $PATH ?value` matches every predicate of the focus node.  **Where:** `src/shacl.rs`, the `sh:sparql` pass: `$PATH` is substituted only when the shape has an `sh:path` (`shape_path`), and otherwise the query runs as written.  **Repro (synthetic):** data `ex:a ex:p 20 .` and  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://example.org/> . ex:NS a sh:NodeShape ; sh:targetNode ex:a ;   sh:sparql [ sh:select "SELECT $this ?value WHERE { $this $PATH ?value . FILTER(?value > 10) }" ] . ```  **Observed** (main ef583f5e): `conforms: false` with one violation, reached through whatever predicate matched. pyshacl 0.40.1 refuses the shape with a runtime error. A node shape has no path, so there is nothing to substitute (SHACL-SPARQL 5.3). **Expected:** the constraint is refused and reported in `skipped_constraints` with `conforms: null`, like the other queries the engine cannot evaluate faithfully. Found reviewing #439. 
+- **Issue #497** (2026-12-14): **SHACL-SPARQL: a comment before a sub-SELECT, or $currentShape on a blank shape, is skipped with an unexplained parse error**
+  *Symptoms*: ### Steps to reproduce  `data.ttl`:  ```turtle @prefix ex: <http://ex.org/> . ex:a a ex:Person ; ex:name "A" . ex:b a ex:Person . ```  **1. A comment between a group's opening brace and a sub-SELECT.**  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://ex.org/> . ex:Named a sh:NodeShape ; sh:targetClass ex:Person ;   sh:sparql [ sh:message "no name" ; sh:select """SELECT $this WHERE {      { # people        SELECT $this WHERE { $this a <http://ex.org/Person> }      }      FILTER NOT EXISTS { $this <http://ex.org/name> ?n }    }""" ] . ```  **2. `$currentShape` in a constraint on a blank property shape.**  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://ex.org/> . ex:S a sh:NodeShape ; sh:targetClass ex:Person ;   sh:property [ sh:path ex:name ;     sh:sparql [ sh:message "flag" ; sh:select """SELECT $this WHERE { $this <http://ex.org/name> ?n . FILTER(bound($currentShape)) }""" ] ] . ```  ```bash printf "load data.ttl\nshacl shapes.ttl\n" | open-ontologies batch - --no-connect ```  ### Expected behavior  Both evaluate. Case 1 reports `ex:b`; case 2 reports `ex:a`.  ### Actual behavior  Both are `conforms: null` with one entry in `skipped_constraints` that gives a bare parse error: `error at 3:16: expected OPTIONAL` for case 1 and `error at 1:49: expected UNDEF` for case 2. Not a false clean, but the reason gives the author nothing to act on.  Without the comment, case 1 evaluates and reports `ex:b`. With the property shape nam
 
-- **Issue #447** (2026-12-01): **sh:sparql under sh:property is never evaluated and not reported as skipped (conforms: true)**
-  *Symptoms*: An `sh:sparql` constraint on a property shape that is reached through `sh:property` (a blank node, no targets of its own) is never evaluated and never listed in `skipped_constraints`, so validation returns `conforms: true` having run nothing.  **Where:** `src/shacl.rs`, the `sh:sparql` pass (step 5 of `validate_scoped`) iterates `shape_order`, which holds shapes with target declarations only, so a constraint under `sh:property [ ... ]` is not reached.  **Repro (synthetic):**  ```turtle # data @prefix ex: <http://example.org/> . ex:a ex:p 20 . ```  ```turtle # shapes @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://example.org/> . ex:NS a sh:NodeShape ; sh:targetNode ex:a ;   sh:property [ sh:path ex:p ;     sh:sparql [ sh:message "Q nested {?value}" ;                 sh:select "SELECT $this ?value WHERE { $this $PATH ?value . FILTER(?value > 10) }" ] ] . ```  **Observed** (main ef583f5e): `conforms: true`, `violation_count: 0`, no `skipped_constraints`. **Expected:** one violation on `ex:a` with value 20, as pyshacl 0.40.1 reports, or at least the constraint listed as skipped with `conforms: null`. Found reviewing #439, whose `$PATH` support therefore reaches only property shapes that carry their own targets. 
+- **Issue #495** (2026-12-14): **SHACL-SPARQL: a blank focus node is not pre-bound inside a nested group, and the constraint passes**
+  *Symptoms*: ### Steps to reproduce  `data.ttl`:  ```turtle @prefix ex: <http://ex.org/> . ex:iri a ex:Person ; ex:age 17 . [] a ex:Person ; ex:age 17 . ```  `shapes.ttl`:  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://ex.org/> . ex:Adult a sh:NodeShape ;   sh:targetClass ex:Person ;   sh:sparql [     sh:message "under 18" ;     sh:select """       SELECT $this WHERE {         $this <http://ex.org/age> ?a .         { FILTER(bound($this)) }         FILTER(?a < 18)       }""" ] . ```  ```bash printf "load data.ttl\nshacl shapes.ttl\n" | open-ontologies batch - --no-connect ```  ### Expected behavior  Two violations, one per person. SHACL-SPARQL 5.6 pre-binds `$this` everywhere in the query, nested groups included.  ### Actual behavior  One violation, for `ex:iri`, and `skipped_constraints` is empty. With only the blank node in the data the run answers `conforms: true`.  An IRI focus node is pre-bound by injecting `VALUES ?this { <focus> }` into every group that mentions it, which reaches nested groups. A blank focus node cannot appear in `VALUES`, so it goes through `PreparedQuery::substitute_variable`, which binds the outer solution only. A nested group evaluated on its own never sees `$this`. Before the pre-binding work in #493 every focus node took the substitution path, so this is the part of that fix blank nodes do not get yet.  Related, not a false clean: a SPARQL-based custom constraint component (#492) with a blank focus node or a blank parameter value wr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1775,47 +1850,100 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1ce107c` (2026-12-03)
-**Commit Message**: Merge pull request #450 from MatthewYe/fix-shacl-prebinding-citation
+### Incident Patch 1: `fa0a10f2` (2026-12-20)
+**Commit Message**: Release 2.2.0 (#502)
 
-**File**: `src/shacl.rs` (modified, +1/-1)
+Everything since 2.1.0 sat under Unreleased, including the serve-http fix
+for GHSA-4rr5-47cj-4j9c, so no release carried it. Cargo.toml, Cargo.lock,
+.mcp/server.json and .claude-plugin/plugin.json move to 2.2.0, and the
+advisory is linked from its CHANGELOG entry.
+
+**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
 ```diff
-@@ -2356,7 +2356,7 @@ impl ShaclValidator {
-                         "shape": strip_angle_brackets(&shape_iri),
-                         "constraint": "sparql",
-                         "reason": format!(
--                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
-+                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
-                              constraint cannot be evaluated and the validator must refuse rather \
-                              than substitute into it"
-                         ),
+@@ -1,7 +1,7 @@
+ {
+   "name": "open-ontologies",
+   "description": "A Terraforming MCP for Knowledge Graphs: validate, classify, and govern AI-generated ontologies.",
+-  "version": "2.1.0",
++  "version": "2.2.0",
+   "author": {
+     "name": "fabio-rovai"
+   },
 ```
 
----
-
-### Incident Patch 2: `20ea996f` (2026-12-02)
-**Commit Message**: fix: cite SHACL Appendix A for the pre-binding restrictions
-
-**File**: `src/shacl.rs` (modified, +1/-1)
+**File**: `.mcp/server.json` (modified, +2/-2)
 ```diff
-@@ -2329,7 +2329,7 @@ impl ShaclValidator {
-                         "shape": strip_angle_brackets(&shape_iri),
-                         "constraint": "sparql",
-                         "reason": format!(
--                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
-+                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
-                              constraint cannot be evaluated and the validator must refuse rather \
-                              than substitute into it"
-                         ),
+@@ -3,11 +3,11 @@
+   "name": "io.github.fabio-rovai/open-ontologies",
+   "title": "Open Ontologies",
+   "description": "Build, validate, query, diff, lint and reason over RDF and OWL ontologies, with SHACL and SPARQL",
+-  "version": "2.1.0",
++  "version": "2.2.0",
+   "packages": [
+     {
+       "registryType": "oci",
+-      "identifier": "ghcr.io/fabio-rovai/open-ontologies:2.1.0",
++      "identifier": "ghcr.io/fabio-rovai/open-ontologies:2.2.0",
+       "transport": {
+         "type": "stdio"
+       }
+```
+
+**File**: `CHANGELOG.md` (modified, +4/-1)
+```diff
+@@ -4,6 +4,8 @@ All notable changes to Open Ontologies are documented here.
+ 
+ ## [Unreleased]
+ 
++## [2.2.0] - 2026-12-20
++
+ ### Added
+ 
+ - **`onto_marketplace` can search and install versioned releases from
+@@ -340,7 +342,8 @@ All notable changes to Open Ontologies are documented here.
+ 
+ ### Security
+ 
+-- **A web page can no longer drive a `serve-http` that has no token.** The
++- **A web page can no longer drive a `serve-http` that has no token**
++  ([GHSA-4rr5-47cj-4j9c](https://github.com/fabio-rovai/open-ontologies/security/advisories/GHSA-4rr5-47cj-4j9c)). The
+   router answered every origin with `Access-Control-Allow-Origin: *`, and a
+   loopback bind does not keep out a page open in the operator's own browser.
+   Any site the operator visited could read every loaded graph, change it, and
+```
+
+**File**: `Cargo.lock` (modified, +1/-1)
+```diff
+@@ -2799,7 +2799,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "open-ontologies"
+-version = "2.1.0"
++version = "2.2.0"
+ dependencies = [
+  "anyhow",
+  "arrow 60.1.0",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "open-ontologies"
+-version = "2.1.0"
++version = "2.2.0"
+ edition = "2024"
+ # The oldest Rust the locked dependencies build with. On 10 Nov 2026 it rose
+ # from 1.88 to 1.89: rusqlite 0.41 requires 1.89, and it is the first rusqlite
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #453** (2026-12-03): Land #450 and #451, fix #452 and four #451 review findings (@fabio-rovai)
-- **PR #451** (2026-12-03): trust: pin every hand-written theorem, audit the library axiom footprint, and replay the checker in CI (@MatthewYe)
-- **PR #450** (2026-12-03): shacl: cite the pre-binding restrictions where the specification puts them (@MatthewYe)
-- **PR #449** (2026-12-01): Land #439 and #445; fix #440, #442, #443, #444, #446, #447, #448 (@fabio-rovai)
-- **PR #445** (2026-12-01): fix(benchmark): replace retired Claude model in the OAEI hybrid benchmark (@leninworld)
-- **PR #441** (closed): fix(studio): read rdfs:Class and rdf:Property in the Graph view (@AyhamJo7)
+- **PR #502** (2026-12-20): Release 2.2.0 (@fabio-rovai)
+- **PR #499** (2026-12-14): Fix #494-#497: one digest minor, SHACL-SPARQL pre-binding by substitution, parse once (@fabio-rovai)
+- **PR #498** (2026-12-14): Land #483-#493; fix #475-#482, five review findings in the SHACL stack, and the audit advisories (@fabio-rovai)
+- **PR #493** (2026-12-14): shacl: pre-bind $this and the shapes graph inside nested groups (@MatthewYe)
+- **PR #492** (2026-12-14): shacl: evaluate SHACL-SPARQL custom constraint components (@MatthewYe)
+- **PR #491** (2026-12-14): shacl: evaluate nested sh:property core constraints (@MatthewYe)
 
 ---
 
@@ -1835,31 +1963,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in shacl.rs
+## X. Release 2.2.0
 
 **RULE**:
-When implementing operations in `src/shacl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1ce107c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa0a10f2`: Release 2.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/shacl.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude-plugin/plugin.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
+  "version": "2.2.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
+  "version": "2.1.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1ce107c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa0a10f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T03:08:21.583Z",
-    "lastVerified": "2026-12-21T03:08:21.583Z",
+    "lastChecked": "2026-12-21T03:22:23.752Z",
+    "lastVerified": "2026-12-21T03:22:23.752Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T02:26:56.256Z",
-    "lastVerified": "2026-12-21T02:26:56.256Z",
+    "lastChecked": "2026-12-21T03:22:21.030Z",
+    "lastVerified": "2026-12-21T03:22:21.030Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1027,12 +1027,12 @@
     "revisionIdentifier": "d543d21a"
   },
   "rustls-rustls": {
-    "name": "rustls/rustls",
+    "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T19:50:07.656Z",
-    "lastVerified": "2026-12-20T19:50:07.656Z",
+    "lastChecked": "2026-12-21T03:22:16.038Z",
+    "lastVerified": "2026-12-21T03:22:16.038Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -1041,7 +1041,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b99155a4"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -3180,8 +3181,8 @@
     "officialUrl": "https://github.com/xerj-org/xerj",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T20:42:41.333Z",
-    "lastVerified": "2026-12-19T20:42:41.333Z",
+    "lastChecked": "2026-12-21T03:22:18.457Z",
+    "lastVerified": "2026-12-21T03:22:18.457Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xerj-org-xerj",
@@ -7466,22 +7467,21 @@
     "lastVerified": "2026-12-21T00:12:38.218Z"
   },
   "fabio-rovai-open-ontologies": {
-    "name": "open-ontologies",
+    "name": "fabio-rovai/open-ontologies",
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T23:12:23.801Z",
-    "lastVerified": "2026-12-19T23:12:23.801Z",
+    "lastChecked": "2026-12-21T03:22:17.345Z",
+    "lastVerified": "2026-12-21T03:22:17.345Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "bcbfd0d9dcf9c060b0a9226d4bed0c2898b4ac0fb57b8c64fcb715f78836d87c",
+    "contentHash": "0da5ef8b2c695d3e2663e3f8c18b5fba95e051c14306620336aaa1840a119170",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "520c7ec9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tursodatabase-limbo": {
     "name": "tursodatabase/turso",
@@ -8127,11 +8127,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "linkwarden-linkwarden": {
-    "name": "linkwarden",
+    "name": "linkwarden/linkwarden",
     "officialUrl": "https://github.com/linkwarden/linkwarden",
-    "lastChecked": "2026-12-17T17:09:27.094Z",
-    "revisionIdentifier": "a244b74b",
-    "lastVerified": "2026-12-17T17:09:27.094Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-21T03:22:15.040Z",
+    "lastVerified": "2026-12-21T03:22:15.040Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-linkwarden-linkwarden",
+    "contentHash": "c51352b67dc0927496ae2f1892f0670f8155adf2e2f5611896a55fbd82e47552",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "shayanabbas1-dbdelve": {
     "name": "ShayanAbbas1/dbdelve",
@@ -8972,22 +8982,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "vercel-labs-agent-desktop": {
-    "name": "agent-desktop",
+    "name": "vercel-labs/agent-desktop",
     "officialUrl": "https://github.com/vercel-labs/agent-desktop",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T08:55:14.266Z",
-    "lastVerified": "2026-12-19T08:55:14.266Z",
+    "lastChecked": "2026-12-21T03:22:10.188Z",
+    "lastVerified": "2026-12-21T03:22:10.188Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vercel-labs-agent-desktop",
-    "contentHash": "b2713da22ca6b031c7254d8b2689e4b052ee9bcf5871440cfb78b702f3ee37cb",
+    "contentHash": "fbcae135826bbb120f2a458c5c98afb18aca8bd786137a51f073ff2d511b23c9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5cea3a7d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-black-forest-labs-flux-3-image-klein": {
     "name": "black-forest-labs/flux-3-image-klein",
@@ -10664,12 +10673,12 @@
     "lastVerified": "2026-12-18T18:37:37.003Z"
   },
   "scrapy-plugins-scrapy-playwright": {
-    "name": "scrapy-plugins/scrapy-playwright",
+    "name": "scrapy-playwright",
     "officialUrl": "https://github.com/scrapy-plugins/scrapy-playwright",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T08:00:47.443Z",
-    "lastVerified": "2026-12-15T08:00:47.443Z",
+    "lastChecked": "2026-12-21T03:22:08.309Z",
+    "lastVerified": "2026-12-21T03:22:08.309Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
@@ -10678,7 +10687,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "dd0fd459"
   },
   "gonzalezreal-swift-markdown-ui": {
     "name": "swift-markdown-ui",

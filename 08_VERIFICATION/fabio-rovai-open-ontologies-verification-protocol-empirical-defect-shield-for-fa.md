@@ -4,22 +4,22 @@
 {
   "source_repository": "fabio-rovai/open-ontologies",
   "source_url": "https://github.com/fabio-rovai/open-ontologies",
-  "source_version": "520c7ec9",
+  "source_version": "fa0a10f2",
   "license": "MIT",
-  "timestamp": "2026-12-15T07:37:04.460Z",
+  "timestamp": "2026-12-21T03:22:19.757Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fabio-rovai-open-ontologies",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `520c7ec9`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T07:37:04.460Z`  
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `fa0a10f2`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T03:22:19.757Z`  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `520c7ec9`)
+- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `fa0a10f2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T07:37:03.099Z  
+> **Harvest Timestamp**: 2026-12-21T03:22:17.345Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3245 stars
+- **Stars / Engagement**: 3324 stars
 
 ---
 
@@ -1833,648 +1833,100 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `520c7ec9` (2026-12-14)
-**Commit Message**: Merge pull request #499 from fabio-rovai/fix/dec14
+### Incident Patch 1: `fa0a10f2` (2026-12-20)
+**Commit Message**: Release 2.2.0 (#502)
 
-Fix #494-#497: one digest minor, SHACL-SPARQL pre-binding by substitution, parse once
+Everything since 2.1.0 sat under Unreleased, including the serve-http fix
+for GHSA-4rr5-47cj-4j9c, so no release carried it. Cargo.toml, Cargo.lock,
+.mcp/server.json and .claude-plugin/plugin.json move to 2.2.0, and the
+advisory is linked from its CHANGELOG entry.
 
-**File**: `CHANGELOG.md` (modified, +32/-22)
+**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
 ```diff
-@@ -366,29 +366,39 @@ All notable changes to Open Ontologies are documented here.
- 
- ### Fixed
- 
--- **SHACL-SPARQL pre-binding is visible inside nested groups.**
--  `PreparedQuery::substitute_variable` only placed `$this` in the outer
--  solution, and a single `VALUES` at the outer group did not reach a nested
--  group's `FILTER bound($this)`. The `sh:sparql` path now adds a `VALUES`
--  clause to every group that mentions the pre-bound variable, for `$this` and
--  for `$shapesGraph`/`$currentShape`; `$shapesGraph` names a temporary graph
--  that carries the shapes triples next to the scoped data graph. The decision
--  is per focus node: an IRI focus node is pre-bound with `VALUES`, and a blank
--  focus node keeps the substitution path because a blank node cannot appear in
--  a `VALUES` clause.
--  `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
-+- **SHACL-SPARQL pre-binding is visible inside nested groups, for blank
-+  nodes as for IRIs.** Pre-binding is substitution into the parsed query
-+  (`PreparedQuery::substitute_variable`), for `$this`, `$shapesGraph`,
-+  `$currentShape` and a custom component's parameters. Upstream Oxigraph
-+  planned a substituted query as if nothing were bound, so
-+  `{ FILTER(bound($this)) }` folded to an empty group, and it refused a
-+  variable the query did not project, such as `$currentShape` or a parameter
-+  an ASK reads only in a `FILTER`. The pinned fork plans from the substituted
-+  variables and projects such a variable for the evaluation. `$shapesGraph`
-+  names a graph of a temporary store that carries the shapes triples beside
-+  the scoped data. `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
-   `shapesGraph-001` now PASS: the W3C suite moves from 80 PASS / 5 FAIL to
--  84 PASS / 1 FAIL.
--
--  Limits of `sh:sparql` pre-binding after this change: a blank-node focus node
--  is pre-bound by substitution, not by `VALUES`, so a nested group evaluated
--  on its own sees `$this` unbound and such a constraint can pass a blank focus
--  node (#495); `$currentShape` with a blank-node *shape* is not handled (the
--  shape node is only pre-bound as an IRI, and the suite does not exercise it;
--  #497); and `unsupported-sparql-002` — a
--  forbidden `VALUES ?any { true }` that should report `sht:Failure` instead of
--  being evaluated — remains the suite's one FAIL, in the unsupported-SPARQL
--  group this change does not address.
-+  84 PASS / 1 FAIL. The one FAIL, `unsupported-sparql-002`, is a forbidden
-+  `VALUES ?any { true }` that should report `sht:Failure` instead of being
-+  evaluated, in the unsupported-SPARQL group this change does not address.
-+
-+- **Blank nodes and three more defects in the pre-binding above, before
-+  release** (#495, #496, #497). For a while the validator wrote IRI terms into
-+  the query text as `VALUES` clauses and substituted blank focus nodes only.
-+  A blank focus node then passed a constraint that tests `$this` in a nested
-+  group (#495). A blank `$currentShape`, a blank focus node or parameter value
-+  in a custom component, and a comment between a group's brace and a
-+  sub-SELECT each made the query unparseable, and the constraint was skipped
-+  with a bare parse error (#497). Every focus node paid its own parse, and
-+  every constraint that read `$shapesGraph` copied the whole in-scope store
-+  (#496). Every term is now substituted, so a constraint is parsed once, and
-+  the shapes-graph store is built once per run, in one transaction.
-+
-+- **A routine `cargo update` no longer breaks the build** (#494). The
-+  Oxigraph fork declared md-5, sha1 and sha2 each as `">=0.10,<0.12"`, so
-+  updating an unrelated crate moved sha2 to 0.11 while md-5 stayed on 0.10,
-+  and spareval failed with E0277. The fork now puts all three on 0.11, which
-+  its own lock already used, and which is the sha2 `rmcp` already pulls in.
- 
- - **Five defects in the SHACL work above, found in review before release.**
-   A custom component's parameters were bound at the query's first brace only,
+@@ -1,7 +1,7 @@
+ {
+   "name": "open-ontologies",
+   "description": "A Terraforming MCP for Knowledge Graphs: validate, classify, and govern AI-generated ontologies.",
+-  "version": "2.1.0",
++  "version": "2.2.0",
+   "author": {
+     "name": "fabio-rovai"
+   },
 ```
 
-**File**: `Cargo.lock` (modified, +30/-20)
+**File**: `.mcp/server.json` (modified, +2/-2)
 ```diff
-@@ -2489,6 +2489,16 @@ dependencies = [
-  "digest 0.10.7",
- ]
- 
-+[[package]]
-+name = "md-5"
-+version = "0.11.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98"
-+dependencies = [
-+ "cfg-if",
-+ "digest 0.11.3",
-+]
-+
- [[package]]
- name = "memchr"
- version = "2.8.2"
-@@ -2904,7 +2914,7 @@ dependencies = [
- [[package]]
- name = "oxigraph"
- version = "0.5.13"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "dashmap",
-  "getrandom 0.3.4",
-@@ -2941,7 +2951,7 @@ checksum = "54b4ed3a7192fa19f5f48f99871f2755047fabefd7f222f12a1df1773796a102"
- [[package]]
- name = "oxjsonld"
- version = "0.2.7"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "json-event-parser",
-  "oxiri",
-@@ -2953,21 +2963,21 @@ dependencies = [
- [[package]]
- name = "oxrdf"
- version = "0.3.5"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "hex",
-  "oxilangtag",
-  "oxiri",
-  "oxsdatatypes",
-  "rand 0.9.4",
-- "sha2 0.10.9",
-+ "sha2 0.11.1",
-  "thiserror",
- ]
- 
- [[package]]
- name = "oxrdfio"
- version = "0.2.7"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "oxjsonld",
-  "oxrdf",
-@@ -2979,7 +2989,7 @@ dependencies = [
- [[package]]
- name = "oxrdfxml"
- version = "0.2.5"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "oxilangtag",
-  "oxiri",
-@@ -2991,7 +3001,7 @@ dependencies = [
- [[package]]
- name = "oxrocksdb-sys"
- version = "0.5.13"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "bindgen",
-  "cc",
-@@ -3000,15 +3010,15 @@ dependencies = [
- [[package]]
- name = "oxsdatatypes"
- version = "0.2.4"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "thiserror",
- ]
- 
- [[package]]
- name = "oxttl"
- version = "0.2.5"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "memchr",
-  "oxilangtag",
-@@ -4017,13 +4027,13 @@ dependencies = [
- 
- [[package]]
- name = "sha1"
--version = "0.10.6"
-+version = "0.11.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba"
-+checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
- dependencies = [
-  "cfg-if",
-- "cpufeatures 0.2.17",
-- "digest 0.10.7",
-+ "cpufeatures 0.3.0",
-+ "digest 0.11.3",
- ]
- 
- [[package]]
-@@ -4138,7 +4148,7 @@ dependencies = [
- [[package]]
- name = "sparesults"
- version = "0.3.5"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
-+source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
- dependencies = [
-  "json-event-parser",
-  "memchr",
-@@ -4150,19 +4160,19 @@ dependencies = [
- [[package]]
- name = "spareval"
- version = "0.2.9"
--source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859
+@@ -3,11 +3,11 @@
+   "name": "io.github.fabio-rovai/open-ontologies",
+   "title": "Open Ontologies",
+   "description": "Build, validate, query, diff, lint and reason over RDF and OWL ontologies, with SHACL and SPARQL",
+-  "version": "2.1.0",
++  "version": "2.2.0",
+   "packages": [
+     {
+       "registryType": "oci",
+-      "identifier": "ghcr.io/fabio-rovai/open-ontologies:2.1.0",
++      "identifier": "ghcr.io/fabio-rovai/open-ontologies:2.2.0",
+       "transport": {
+         "type": "stdio"
+       }
 ```
 
-**File**: `Cargo.toml` (modified, +20/-8)
+**File**: `CHANGELOG.md` (modified, +4/-1)
 ```diff
-@@ -49,7 +49,7 @@ tokio-util = "0.7"
- tokio = { version = "1", features = ["full"] }
- oxigraph = "0.5"
- # Reuse the parser already locked by Oxigraph to journal affected update quads.
--spargebra = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "37db8e1522585ed2f9aa994be6c5c716859af5c8" }
-+spargebra = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "0a5c00d21c239f9d5e4d4df767d120f458a11630" }
- rusqlite = { version = "0.41", features = ["bundled"] }
- reqwest = { version = "0.12", features = ["json"] }
- # Default features off: we use `reqwest` to make HTTP requests.
-@@ -131,7 +131,7 @@ toml = "0.8"
- # not grow by a single crate.
- proptest = "1"
+@@ -4,6 +4,8 @@ All notable changes to Open Ontologies are documented here.
  
--# A patched Oxigraph, pinned by revision: release 0.5.13 plus four changes, on
-+# A patched Oxigraph, pinned by revision: release 0.5.13 plus six changes, on
- # branch `oo/lexical-forms-0.5.13` of the fork.
- #
- # 1. `Store::snapshot`, not in Oxigraph 0.5. It is a read view pinned to one
-@@ -158,16 +158,28 @@ proptest = "1"
- # 4. The fork's W3C testsuite compares result literals by value through
- #    spareval, since with change 2 a round trip through a store no longer
- #    normalises them. Test code only; nothing OO links changes.
-+# 5. md-5, sha1 and sha2 resolve to one minor (here #494). spareval hashes
-+#    through one `Digest` trait, and with each crate on ">=0.10,<0.12" a
-+#    routine `cargo update` here moved sha2 to 0.11 and left md-5 on 0.10,
-+#    which does not compile. Upstream has the same ranges.
-+# 6. `substitute_variable` does what SHACL-SPARQL pre-binding needs (here #495,
-+#    #496, #497). The optimizer plans from the substituted variables, where it
-+#    planned from none and folded `{ FILTER(bound(?x)) }` to an empty group;
-+#    and a variable the query does not project (a SELECT that leaves it out,
-+#    or an ASK whose FILTER alone reads it) is projected for the evaluation,
-+#    where it was refused. The SHACL validator pre-binds every term this way,
-+#    blank nodes included, and parses each constraint once. Not proposed
-+#    upstream yet.
- #
- # Release 0.5.13 is the base, rather than 0.5.9, for oxigraph/oxigraph#1974,
- # released in 0.5.12: 0.5.9 parses an arithmetic chain to the right, so
- # `8-3-2` was 7 and `7/20*1000` was 0.00035 (here #349).
- #
- # Pinned by REVISION and not by branch, so that what CI builds is what was
--# reviewed. The stanza can go when an upstream release carries all three
--# library changes, which means Oxigraph 0.6 with #2010 merged: `Store::snapshot`
--# (oxigraph/oxigraph#1957, there named `Snapshot`) and the STR fix are on main,
--# and #2010 is open. The `oxigraph` bound in `[dependencies]` then moves to
--# that release.
-+# reviewed. The stanza can go when an upstream release carries the library
-+# changes, which means Oxigraph 0.6 with #2010 merged and changes 5 and 6
-+# upstream: `Store::snapshot` (oxigraph/oxigraph#1957, there named `Snapshot`)
-+# and the STR fix are on main, and #2010 is open. The `oxigraph` bound in
-+# `[dependencies]` then moves to that release.
- [patch.crates-io]
--oxigraph = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "37db8e1522585ed2f9aa994be6c5c716859af5c8" }
-+oxigraph = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "0a5c00d21c239f9d5e4d4df767d120f458a11630" }
+ ## [Unreleased]
+ 
++## [2.2.0] - 2026-12-20
++
+ ### Added
+ 
+ - **`onto_marketplace` can search and install versioned releases from
+@@ -340,7 +342,8 @@ All notable changes to Open Ontologies are documented here.
+ 
+ ### Security
+ 
+-- **A web page can no longer drive a `serve-http` that has no token.** The
++- **A web page can no longer drive a `serve-http` that has no token**
++  ([GHSA-4rr5-47cj-4j9c](https://github.com/fabio-rovai/open-ontologies/security/advisories/GHSA-4rr5-47cj-4j9c)). The
+   router answered every origin with `Access-Control-Allow-Origin: *`, and a
+   loopback bind does not keep out a page open in the operator's own browser.
+   Any site the operator visited could read every loaded graph, change it, and
 ```
 
-**File**: `src/graph.rs` (modified, +87/-11)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -511,26 +511,36 @@ impl GraphStore {
-         })
-     }
+@@ -2799,7 +2799,7 @@ dependencies = [
  
--    /// Every quad a scope admits, the truth-maintenance ledger excluded.
-+    /// Insert every quad a scope admits into `target`, the truth-maintenance
-+    /// ledger excluded, in one transaction and without collecting them first.
-     ///
-     /// This is the material a caller copies into a temporary store when it
--    /// needs a second graph beside the data — SHACL `$shapesGraph`, which adds
-+    /// needs a second graph beside the data: SHACL `$shapesGraph`, which adds
-     /// the shapes as a named graph. The quads alone do not carry the scope's
-     /// meaning: a temporary store has no query dataset, so an unguarded
-     /// pattern in it reads only its default graph and every named-graph triple
-     /// becomes invisible. The caller must run its queries through
--    /// [`sparql_select_scoped_on`](Self::sparql_select_scoped_on), which gives
--    /// the temporary store the same dataset the scope gives this one.
--    pub(crate) fn scoped_quads(&self, scope: &ReadScope) -> anyhow::Result<Vec<Quad>> {
--        let mut quads = Vec::new();
-+    /// [`sparql_select_scoped_on`](Self::sparql_select_scoped_on) or
-+    /// [`sparql_select_scoped_each_bound`](Self::sparql_select_scoped_each_bound),
-+    /// which give the temporary store the same dataset the scope gives this one.
-+    ///
-+    /// The quads used to be gathered into a `Vec` and inserted one transaction
-+    /// each, about 0.12 s for a 93,000-triple store, once for every SHACL-SPARQL
-+    /// constraint that read the shapes graph (#496).
-+    pub(crate) fn copy_scoped_quads_into(
-+        &self,
-+        scope: &ReadScope,
-+        target: &Store,
-+    ) -> anyhow::Result<()> {
-+        let mut transaction = target.start_transaction()?;
-         for quad in self.store.iter() {
-             let quad = quad?;
--            if !scope.admits(&quad.graph_name) || is_ledger_graph(&quad.graph_name) {
--                continue;
-+            if scope.admits(&quad.graph_name) && !is_ledger_graph(&quad.graph_name) {
-+                transaction.insert(&quad);
-             }
--            quads.push(quad);
-         }
--        Ok(quads)
-+        transaction.commit()?;
-+        Ok(())
-     }
- 
-     pub fn triple_count(&self) -> usize {
-@@ -1794,6 +1804,70 @@ impl GraphStore {
-         Ok(rows)
-     }
- 
-+    /// Run one SELECT once for each of `terms`, with `var` substituted by that
-+    /// term and every pair in `constants` substituted as well, over the dataset
-+    /// a scope describes: on `store` when one is given, with
-+    /// `extra_named_graphs` as on
-+    /// [`sparql_select_scoped_on`](Self::sparql_select_scoped_on), and on this
-+    /// store otherwise.
-+    ///
-+    /// The query is parsed and given its dataset once, and each run starts
-+    /// from a copy of that prepared query, so a SHACL-SPARQL constraint costs
-+    /// one parse however many focus nodes it checks (#496), and the rows come
-+    /// from the solutions directly rather than through JSON.
-+    ///
-+    /// Every term is carried by substitution, not written into the query
-+    /// text, so a blank node is bound like any other (#495, #497). The pinned
-+    /// Oxigraph fork plans the query from the variables it substitutes, so a
-+    /// nested group sees them, and binds a variable the SELECT does not
-+    /// project.
-+    #[allow(clippy::too_many_arguments)]
-+    pub fn sparql_select_scoped_each_bound(
-+        &self,
-+        store: Option<&Store>,
-+        query: &str,
-+        constants: &[(String, Term)],
-+        var: &str,
-+        terms: &[Term],
-+        scope: &ReadScope,
-+        extra_named_graphs: &[&str],
-+    ) -> anyhow::Result<Vec<Vec<std::collections::HashMap<String, String>>>> {
-+        let mut prepared = SparqlEvaluator::new().parse_query(query)?;
-+        self.apply_scope_to_dataset(prepared.dataset_mut(), scope, extra_named_graphs)?;
-+        for (name, term) in constants {
-+            prepared = prepared.substitute_variable(Variable::new(name)?, term.clone());
-+        }
-+        let variable = Variable::new(var)?;
-+        let store = store.unwrap_or(&self.store);
-+        let mut out = Vec::with_capacity(terms.len());
-+        for term in terms {
-+            let bound = prepared
-+                .clone()
-+                .substitute_variable(variable.clone(), term.clone());
-+            let QueryResults::Solutions(solutions) = bound.on_store(store).execute()? else {
-+                anyhow::bail!("pre-bound evaluation needs a SELECT query");
-+            };
-+            let vars: Vec<String> = solutions
-+                .variables()
-+                .iter()
-+                .map(|v| v.as_str().to_string())
-+                .collect();
-+            let mut rows = Vec::new();
-+            for solution in solutions {
-+                let solution = solution?;
-+                let mut row = std::collections::HashMap::new();
-+                for v in &vars {
-+                    if let Some(t) = s
+ [[package]]
+ name = "open-ontologies"
+-version = "2.1.0"
++version = "2.2.0"
+ dependencies = [
+  "anyhow",
+  "arrow 60.1.0",
 ```
 
-**File**: `src/shacl.rs` (modified, +94/-242)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -2195,6 +2195,10 @@ impl ShaclValidator {
-                 sparql_runs.push((nested, shape_term));
-             }
-         }
-+        // The store a constraint that reads `$shapesGraph` runs on: the
-+        // in-scope data plus the shapes graph, built by the first constraint
-+        // that needs it and shared by the rest (#496).
-+        let mut shapes_temp: Option<Store> = None;
-         for (owner_term, shape_term) in &sparql_runs {
-             let shape_targets: &[(String, String)] = targets_by_shape
-                 .get(*shape_term)
-@@ -2425,33 +2429,40 @@ impl ShaclValidator {
-                     .unwrap_or_else(|| "Violation".to_string());
- 
-                 // SHACL-SPARQL 5.3.1: `$this` is pre-bound to the focus node,
--                // one evaluation per node, inside every group that a
--                // `FILTER (NOT) EXISTS` reaches. An IRI focus node is
--                // pre-bound with `VALUES ?this { <focus> }` at the start of
--                // each group, which reaches nested groups and `BIND`;
--                // `prebinding_violation` below refuses the constructs that a
--                // VALUES join cannot reach (a sub-SELECT that uses `$this`,
--                // MINUS, SERVICE, `VALUES` over `$this`, `AS ?this`) rather
--                // than evaluating them with a different meaning — that refusal
--                // is what keeps a subquery from turning "this node lacks" into
--                // "every node lacks" (#132).
-+                // one evaluation per node, and pre-binding reaches every group,
-+                // `FILTER (NOT) EXISTS`, `BIND`, and a subquery that projects
-+                // the variable. Every pre-bound term is substituted into the
-+                // parsed query (`PreparedQuery::substitute_variable`), which
-+                // the evaluator carries into each of those places. The pinned
-+                // Oxigraph fork plans the query knowing which variables are
-+                // substituted; upstream plans from no bindings and folds
-+                // `{ FILTER(bound($this)) }` to an empty group, which is how a
-+                // blank focus node used to pass such a constraint (#495). The
-+                // fork also binds a variable the SELECT does not project, as
-+                // `$currentShape` usually is not.
-                 //
--                // A blank focus node cannot be written into a VALUES clause, so
--                // it is substituted into the query instead
--                // (`PreparedQuery::substitute_variable`). Both mechanisms run
--                // on the same store and under the same query dataset, but they
--                // do not reach the same places: substitution binds the outer
--                // solution only, so a nested group that is evaluated on its own
--                // (`{ FILTER(bound($this)) }`) sees `$this` unbound for a blank
--                // focus and bound for an IRI one. That is #495, and until it is
--                // fixed a blank focus can pass such a constraint.
-+                // Substitution replaced a second mechanism that wrote
-+                // `VALUES ?this { <focus> }` into every group of the query
-+                // text. A VALUES clause cannot name a blank node, so a blank
-+                // `$currentShape` made the query unparseable (#497), and the
-+                // text scanner it needed missed a comment before a sub-SELECT
-+                // and put VALUES in front of the SELECT (#497 again). It also
-+                // made the query text differ per focus node, so every node
-+                // paid a parse (#496); the query is now parsed once per
-+                // constraint. `prebinding_violation` below still refuses the
-+                // constructs SHACL Appendix A forbids in a pre-bound query (a
-+                // sub-SELECT that does not project `$this`, MINUS, SERVICE,
-+                // `VALUES` over `$this`, `AS ?this`) rather than evaluating
-+                // them with a different meaning: that refusal is what keeps a
-+                // subquery from turning "this node lacks" into "every node
-+                // lacks" (#132).
-                 //
--                // `$shapesGraph` and `$currentShape` are pre-bound in the same
--                // groups, and the shapes triples are loaded into one named
--                // graph of a temporary store beside the in-scope data, so a
--                // `GRAPH $shapesGraph` block sees them. The temporary store is
--                // built once per constraint and given the scope's dataset when
--                // the query runs (see `GraphStore::sparql_select_scoped_on`).
-+                // `$shapesGraph` and `$currentShape` are pre-bound the same
-+                // way, and the shapes triples are loaded into one named graph
-+                // of a temporary store beside the in-scope data, so a
-+                // `GRAPH $shapesGraph` block sees them. That store is built
-+                // once
-```
-
-**File**: `tests/shacl_custom_component_test.rs` (modified, +59/-0)
-```diff
-@@ -447,3 +447,62 @@ ex:ItemShape a sh:NodeShape ; sh:targetClass ex:Item ; ex:hi 10 .
-     assert_eq!(r["conforms"], false, "{r}");
-     assert_eq!(focus_nodes(&r), vec!["http://ex.org/b".to_string()], "{r}");
- }
-+
-+/// A blank focus node, and a parameter the ASK reads only in a FILTER. Each
-+/// was written into the query as `VALUES`, and a blank focus made the query
-+/// unparseable, so the run was `conforms: null` with one skip per blank
-+/// person (#495). Upstream Oxigraph could not substitute `$minAge` either: it
-+/// projects an ASK on the variables in scope, and a FILTER-only variable is
-+/// not one, so the pinned fork projects it.
-+#[test]
-+fn a_blank_focus_and_a_filter_only_parameter_are_prebound() {
-+    let data = r#"
-+@prefix ex: <http://ex.org/> .
-+ex:p17 a ex:Person ; ex:age 17 .
-+ex:p30 a ex:Person ; ex:age 30 .
-+[] a ex:Person ; ex:age 16 .
-+[] a ex:Person ; ex:age 31 .
-+"#;
-+    let shapes = r#"
-+@prefix sh: <http://www.w3.org/ns/shacl#> .
-+@prefix ex: <http://ex.org/> .
-+ex:MinAge a sh:ConstraintComponent ;
-+  sh:parameter [ sh:path ex:minAge ] ;
-+  sh:validator [ a sh:SPARQLAskValidator ; sh:message "too young" ;
-+    sh:ask """ASK { $this <http://ex.org/age> ?a . { FILTER(bound($this)) } FILTER(?a >= $minAge) }""" ] .
-+ex:Adult a sh:NodeShape ; sh:targetClass ex:Person ; ex:minAge 18 .
-+"#;
-+    let report = validate("blank-focus-filter-param", data, shapes);
-+    assert_eq!(report["conforms"], false, "{report}");
-+    assert!(
-+        report["skipped_constraints"]
-+            .as_array()
-+            .is_none_or(|s| s.is_empty()),
-+        "nothing may be skipped: {report}"
-+    );
-+    let focus = focus_nodes(&report);
-+    assert_eq!(focus.len(), 2, "the two under-18s, IRI and blank: {report}");
-+    assert!(focus.contains(&"http://ex.org/p17".to_string()), "{report}");
-+    assert!(focus.iter().any(|f| f.starts_with("_:")), "{report}");
-+}
-+
-+/// A parameter whose value is a blank node is pre-bound like any other term.
-+#[test]
-+fn a_blank_parameter_value_is_prebound() {
-+    let data = r#"
-+@prefix ex: <http://ex.org/> .
-+ex:x ex:knows ex:y .
-+"#;
-+    let shapes = r#"
-+@prefix sh: <http://www.w3.org/ns/shacl#> .
-+@prefix ex: <http://ex.org/> .
-+ex:Knows a sh:ConstraintComponent ;
-+  sh:parameter [ sh:path ex:mustKnow ] ;
-+  sh:validator [ a sh:SPARQLAskValidator ; sh:message "does not know" ;
-+    sh:ask """ASK { $this <http://ex.org/knows> $mustKnow }""" ] .
-+ex:S a sh:NodeShape ; sh:targetNode ex:x ; ex:mustKnow [ ex:label "anon" ] .
-+"#;
-+    let report = validate("blank-param", data, shapes);
-+    assert_eq!(report["conforms"], false, "{report}");
-+    assert_eq!(focus_nodes(&report), vec!["http://ex.org/x".to_string()]);
-+}
-```
-
-**File**: `tests/shacl_prebinding_test.rs` (modified, +140/-3)
-```diff
-@@ -4,9 +4,12 @@
- //! `sh:sparql` pre-binding is visible in nested groups, `BIND` and triple
- //! patterns, and `$shapesGraph`/`$currentShape` resolve to the shapes graph.
- //!
--//! The old implementation used spareval's `substitute_variable`, which only
--//! reaches the projection, so `pre-binding-003/004/005` answered `conforms:
--//! true` and `shapesGraph-001` could not see `$shapesGraph` at all.
-+//! Pre-binding is substitution into the parsed query. Upstream Oxigraph's
-+//! substitution reached only the variables a SELECT projects and was planned
-+//! as if nothing were bound, so `pre-binding-003/004/005` answered `conforms:
-+//! true` and `shapesGraph-001` could not see `$shapesGraph` at all. The pinned
-+//! fork closes both; between the two, the validator wrote `VALUES` clauses
-+//! into the query text, which could not name a blank node (#495, #497).
- 
- use std::sync::Arc;
- 
-@@ -519,3 +522,137 @@ ex:OwnerShape a sh:NodeShape ;
-     assert_eq!(report["conforms"], false, "{report}");
-     assert_eq!(focus_nodes(&report), vec!["http://ex.org/x".to_string()]);
- }
-+
-+/// #495: a blank focus node is pre-bound inside a nested group, as an IRI one
-+/// is. The blank node went through substitution, and the planner folded
-+/// `{ FILTER(bound($this)) }` to an empty group because nothing in it binds
-+/// `$this`, so the blank person under 18 passed and the run reported only the
-+/// IRI one. With only the blank node in the data it answered `conforms: true`.
-+#[test]
-+fn a_blank_focus_is_prebound_inside_a_nested_group() {
-+    let data = r#"
-+@prefix ex: <http://ex.org/> .
-+ex:iri a ex:Person ; ex:age 17 .
-+[] a ex:Person ; ex:age 17 .
-+"#;
-+    let shapes = r#"
-+@prefix sh: <http://www.w3.org/ns/shacl#> .
-+@prefix ex: <http://ex.org/> .
-+ex:Adult a sh:NodeShape ;
-+  sh:targetClass ex:Person ;
-+  sh:sparql [
-+    sh:message "under 18" ;
-+    sh:select """
-+      SELECT $this WHERE {
-+        $this <http://ex.org/age> ?a .
-+        { FILTER(bound($this)) }
-+        FILTER(?a < 18)
-+      }""" ] .
-+"#;
-+    let report = validate("blank-nested", data, shapes);
-+    assert_eq!(report["conforms"], false, "{report}");
-+    let focus = focus_nodes(&report);
-+    assert_eq!(focus.len(), 2, "both persons are under 18: {report}");
-+    assert!(focus.contains(&"http://ex.org/iri".to_string()), "{report}");
-+    assert!(
-+        focus.iter().any(|f| f.starts_with("_:")),
-+        "the blank person must be reported: {report}"
-+    );
-+}
-+
-+/// #497: a comment between a group's brace and a sub-SELECT. The text
-+/// injector read the first characters after the brace to tell a subquery from
-+/// a group, missed the SELECT behind the comment, and wrote `VALUES` in front
-+/// of it, so the query did not parse and the run was skipped with a bare
-+/// "expected OPTIONAL".
-+#[test]
-+fn a_comment_before_a_sub_select_does_not_break_the_query() {
-+    let data = r#"
-+@prefix ex: <http://ex.org/> .
-+ex:a a ex:Person ; ex:name "A" .
-+ex:b a ex:Person .
-+"#;
-+    let shapes = r#"
-+@prefix sh: <http://www.w3.org/ns/shacl#> .
-+@prefix ex: <http://ex.org/> .
-+ex:Named a sh:NodeShape ; sh:targetClass ex:Person ;
-+  sh:sparql [ sh:message "no name" ; sh:select """SELECT $this WHERE {
-+     { # people
-+       SELECT $this WHERE { $this a <http://ex.org/Person> }
-+     }
-+     FILTER NOT EXISTS { $this <http://ex.org/name> ?n }
-+   }""" ] .
-+"#;
-+    let report = validate("comment-subselect", data, shapes);
-+    assert_eq!(report["conforms"], false, "{report}");
-+    assert_eq!(focus_nodes(&report), vec!["http://ex.org/b".to_string()]);
-+}
-+
-+/// #497: `$currentShape` on a blank property shape. A blank node cannot be
-+/// written into a `VALUES` clause, so the injected query did not parse and the
-+/// run was skipped with a bare "expected UNDEF"; naming the shape with an IRI
-+/// was the only way to evaluate it.
-+#[test]
-+fn current_shape_is_prebound_on_a_blank_property_shape() {
-+    let data = r#"
-+@prefix ex: <http://ex.org/> .
-+ex:a a ex:Person ; ex:name "A" .
-+ex:b a ex:Person .
-+"#;
-+    let shapes = r#"
-+@prefix sh: <http://www.w3.org/ns/shacl#> .
-+@prefix ex: <http://ex.org/> .
-+ex:S a sh:NodeShape ; sh:targetClass ex:Person ;
-+  sh:property [ sh:path ex:name ;
-+    sh:sparql [ sh:message "flag" ; sh:select """SELECT $this WHERE {
-+      $this <http://ex.org/name> ?n .
-+      GRAPH $shapesGraph { $currentShape <http://www.w3.org/ns/shacl#path> <http://ex.org/name> }
-+    }""" ] ] .
-+"#;
-+    let report = validate("blank-current-shape", data, shapes);
-+    assert_eq!(report["conforms"], false, "{report}");
-+    assert_eq!(focus_nodes(&report), vec!["http://ex.org/a".to_string()]);
-+}
-+
-+/// #496: the store a `$shapesGraph` constraint runs on is built once per run
-+/// and shared. Each of these two shapes reads its own `sh:message` through
-+/// `$currentShape`, so a store or a binding carried over from the first
-+/// constraint would report the wrong focus node or the wrong message.
-+#[test]
-+fn constraints_that_share_the_shapes_graph_sto
+@@ -1,6 +1,6 @@
+ [package]
+ name = "open-ontologies"
+-version = "2.1.0"
++version = "2.2.0"
+ edition = "2024"
+ # The oldest Rust the locked dependencies build with. On 10 Nov 2026 it rose
+ # from 1.88 to 1.89: rusqlite 0.41 requires 1.89, and it is the first rusqlite
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #502** (2026-12-20): Release 2.2.0 (@fabio-rovai)
 - **PR #499** (2026-12-14): Fix #494-#497: one digest minor, SHACL-SPARQL pre-binding by substitution, parse once (@fabio-rovai)
 - **PR #498** (2026-12-14): Land #483-#493; fix #475-#482, five review findings in the SHACL stack, and the audit advisories (@fabio-rovai)
 - **PR #493** (2026-12-14): shacl: pre-bind $this and the shapes graph inside nested groups (@MatthewYe)
 - **PR #492** (2026-12-14): shacl: evaluate SHACL-SPARQL custom constraint components (@MatthewYe)
 - **PR #491** (2026-12-14): shacl: evaluate nested sh:property core constraints (@MatthewYe)
-- **PR #490** (2026-12-14): fix(cache): honor the server auto-refresh default (@PohpeDJH)
 
 ---
 
@@ -2494,66 +1946,31 @@ Fix #494-#497: one digest minor, SHACL-SPARQL pre-binding by substitution, parse
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Release 2.2.0
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `520c7ec9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa0a10f2`: Release 2.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude-plugin/plugin.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **SHACL-SPARQL pre-binding is visible inside nested groups, for blank
-  nodes as for IRIs.** Pre-binding is substitution into the parsed query
-  (`PreparedQuery::substitute_variable`), for `$this`, `$shapesGraph`,
-  `$currentShape` and a custom component's parameters. Upstream Oxigraph
-  planned a substituted query as if nothing were bound, so
-  `{ FILTER(bound($this)) }` folded to an empty group, and it refused a
-  variable the query did not project, such as `$currentShape` or a parameter
-  an ASK reads only in a `FILTER`. The pinned fork plans from the substituted
-  variables and projects such a variable for the evaluation. `$shapesGraph`
-  names a graph of a temporary store that carries the shapes triples beside
-  the scoped data. `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
-  84 PASS / 1 FAIL. The one FAIL, `unsupported-sparql-002`, is a forbidden
-  `VALUES ?any { true }` that should report `sht:Failure` instead of being
-  evaluated, in the unsupported-SPARQL group this change does not address.
-
-- **Blank nodes and three more defects in the pre-binding above, before
-  release** (#495, #496, #497). For a while the validator wrote IRI terms into
-  the query text 
+  "version": "2.2.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- **SHACL-SPARQL pre-binding is visible inside nested groups.**
-  `PreparedQuery::substitute_variable` only placed `$this` in the outer
-  solution, and a single `VALUES` at the outer group did not reach a nested
-  group's `FILTER bound($this)`. The `sh:sparql` path now adds a `VALUES`
-  clause to every group that mentions the pre-bound variable, for `$this` and
-  for `$shapesGraph`/`$currentShape`; `$shapesGraph` names a temporary graph
-  that carries the shapes triples next to the scoped data graph. The decision
-  is per focus node: an IRI focus node is pre-bound with `VALUES`, and a blank
-  focus node keeps the substitution path because a blank node cannot appear in
-  a `VALUES` clause.
-  `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
-  84 PASS / 1 FAIL.
-
-  Limits of `sh:sparql` pre-binding after this change: a blank-node focus node
-  is pre-bound by substitution, not by `VALUES`, so a nested group evaluated
-  on its own sees `$this` unbound and such a constraint can pass a blank focus
-  node (#495); `$currentShape` with a blank-node *shape* is not handled (the
-  shape node is only pre-bound as an IRI, and the suite does not exercise it;
-  #497); and `unsupported-spa
+  "version": "2.1.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `520c7ec9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa0a10f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

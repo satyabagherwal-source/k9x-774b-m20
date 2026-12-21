@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T03:08:23.422Z",
+  "updated_at": "2026-12-21T03:23:05.669Z",
   "stats": {
-    "total_discovered": 20991,
-    "approved_pending_harvest": 19971,
+    "total_discovered": 20992,
+    "approved_pending_harvest": 19972,
     "harvested_count": 0,
     "rejected_count": 1020,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19940,
+      "COMMUNITY_AND_EXPERT": 19941,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -454693,6 +454693,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
         "fileName": "scrapy-scrapy-learnings.md"
+      }
+    },
+    "SRC-CD29983C38DD": {
+      "id": "SRC-CD29983C38DD",
+      "url": "https://github.com/fabio-rovai/open-ontologies/security/advisories/GHSA-4rr5-47cj-4j9c",
+      "title": "https://github.com/fabio-rovai/open-ontologies/security/advisories/GHSA-4rr5-47cj-4j9c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T03:23:05.669Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
       }
     }
   }
