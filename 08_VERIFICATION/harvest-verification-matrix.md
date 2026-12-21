@@ -20832,3 +20832,4 @@
 | `CYCLE-20261221-V9XK` | `2026-12-21T20:17:40.616Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15327` | Yes (`711b25d0...`) |
 | `CYCLE-20261221-BWMP` | `2026-12-21T20:30:36.529Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15328` | Yes (`b5115129...`) |
 | `CYCLE-20261221-BZ3K` | `2026-12-21T20:30:39.728Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15329` | Yes (`280eacef...`) |
+| `CYCLE-20261221-SCVJ` | `2026-12-21T20:43:24.079Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15330` | Yes (`a9093320...`) |

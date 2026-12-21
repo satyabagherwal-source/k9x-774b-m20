@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T20:30:39.740Z",
-  "total_cycles_completed": 19561,
-  "total_learnings_persisted": 19561,
-  "total_rules_promoted": 16576,
+  "last_updated": "2026-12-21T20:43:24.092Z",
+  "total_cycles_completed": 19562,
+  "total_learnings_persisted": 19562,
+  "total_rules_promoted": 16577,
   "history": [
-    {
-      "timestamp": "2026-12-20T17:47:10.285Z",
-      "repository": "topgrade-rs/topgrade",
-      "learningId": "learn-github-topgrade-rs-topgrade",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T18:00:09.797Z",
       "repository": "pulumi/pulumi",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T20:30:39.740Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T20:43:24.092Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

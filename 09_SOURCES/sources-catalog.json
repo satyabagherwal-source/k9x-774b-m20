@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "7a68f047",
+    "sourceVersion": "1855fd57",
     "license": "MIT",
-    "contentHash": "5f171b00ac97d51521dbe35cbad342cb383d2259010eea5a989b8ff10e553607",
-    "lastHarvestedAt": "2026-12-19T05:29:29.718Z",
+    "contentHash": "a9093320f1d00a5cfb377ef2a6f834ccc2aff2f582dbb573b6016ff4797b0645",
+    "lastHarvestedAt": "2026-12-21T20:43:24.086Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {

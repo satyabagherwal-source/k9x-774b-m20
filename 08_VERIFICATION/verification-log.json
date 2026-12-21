@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-XY80",
-    "timestamp": "2026-12-19T07:12:35.712Z",
-    "repository": "Comfy-Org/MiniMax-H3",
-    "learningId": "learn-huggingface-comfy-org-minimax-h3",
-    "contentHash": "e2f9044972809ac0dff3364afb629b512fd960396c7629111783addd015a7a31",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-XZY9",
     "timestamp": "2026-12-19T07:12:37.953Z",
     "repository": "apache/arrow",
@@ -7490,6 +7475,21 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-SCVJ",
+    "timestamp": "2026-12-21T20:43:24.079Z",
+    "repository": "duckdb/duckdb",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "a9093320f1d00a5cfb377ef2a6f834ccc2aff2f582dbb573b6016ff4797b0645",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
