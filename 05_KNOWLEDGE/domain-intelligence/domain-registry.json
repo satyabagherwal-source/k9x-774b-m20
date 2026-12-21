@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T17:07:13.245Z",
+  "last_updated": "2026-12-21T17:18:36.599Z",
   "total_records": 4569,
   "domains": {
     "A": {
@@ -17360,8 +17360,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5aa1e192076014062d1e7449c92f63fa55bcceb6a09d34f118b289d5869e2309",
-      "created_at": "2026-12-21T15:20:08.154Z"
+      "content_hash": "c5c229e16223ca8a966b9f2a8041f7e4d33897edbc053a107f8d679e24bac9a9",
+      "created_at": "2026-12-21T17:18:36.599Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19661,8 +19661,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "94dfd9a6a323bbc12a288350bf5ed46685bc042dad899c020a43e44b3984baad",
-      "created_at": "2026-12-20T08:28:22.803Z"
+      "content_hash": "2a219f5d9e397c52243814b182d03270429a4b58e0b0fa062f7af70f10f5512c",
+      "created_at": "2026-12-21T17:18:28.509Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -25722,8 +25722,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "e25e9db75e7da1dbb105d66e83b65ae5b2857659f2f061d289b73dc7dd793910",
-      "created_at": "2026-12-20T08:31:27.488Z"
+      "content_hash": "42db6d37891f0c7819aeeaeb3213a8be26f4832aa4416b03650a0eb58d99d910",
+      "created_at": "2026-12-21T17:18:34.747Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -63437,8 +63437,8 @@
       "title": "Architecture Intelligence: rollup/rollup Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rollup-rollup-architecture-intelligence-rollup-rollup-core-invariants.md",
       "repository": "rollup/rollup",
-      "content_hash": "963df60903e0ea06b646b06534337def4ff5cdcea84025ab0dca86895bd0783e",
-      "created_at": "2026-12-07T16:00:02.731Z"
+      "content_hash": "0b0e83ff85c629b039e59fb44de9753d0b9c04e1406797b62e2e506f59c1149e",
+      "created_at": "2026-12-21T17:18:17.398Z"
     },
     "domain_intelligence-architecture-intelligence-rollup-rollup-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rollup-rollup-learnings-core-invariants",
@@ -63446,8 +63446,8 @@
       "title": "Architecture Intelligence: rollup-rollup-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rollup-rollup-learnings-architecture-intelligence-rollup-rollup-learnings-core-i.md",
       "repository": "rollup-rollup-learnings",
-      "content_hash": "77eb758dc90f5314ae15dbfd901f05d40d969a60a47ac563db06f947db09f0ed",
-      "created_at": "2026-12-07T16:00:20.036Z"
+      "content_hash": "339b8416e67d8013514cfcdee568daf58386ff15fe9931db354873948457c704",
+      "created_at": "2026-12-21T17:18:33.289Z"
     },
     "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-core-invariants",

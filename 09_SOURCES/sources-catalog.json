@@ -1903,10 +1903,10 @@
     "repository": "rollup/rollup",
     "platform": "github",
     "sourceUrl": "https://github.com/rollup/rollup",
-    "sourceVersion": "d9deae0e",
+    "sourceVersion": "1fa4d252",
     "license": "NOASSERTION",
-    "contentHash": "e3929c3f3890b2687ba805b9c89d66b80d76518b89919032ed419d53c73a99d7",
-    "lastHarvestedAt": "2026-12-15T21:49:31.391Z",
+    "contentHash": "9b574881e4e6676f0e4fad55c0b72b05a88fbab3de298d96ceb0e47a99625d58",
+    "lastHarvestedAt": "2026-12-21T17:18:16.504Z",
     "learningId": "learn-github-rollup-rollup"
   },
   "rmax-scrapy-redis": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "329d19f2",
+    "sourceVersion": "f412564e",
     "license": "Apache-2.0",
-    "contentHash": "c6421a334760d950ef33d73f8b90b35437dd106674cdb508ece92ad4709894e3",
-    "lastHarvestedAt": "2026-12-20T08:28:21.887Z",
+    "contentHash": "df2457b37d0492031a9c69943782ef509fa3aeb020b110e61d5ccc624838ec51",
+    "lastHarvestedAt": "2026-12-21T17:18:27.765Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {

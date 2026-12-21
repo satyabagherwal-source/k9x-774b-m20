@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T17:07:01.676Z",
+  "last_updated": "2026-12-21T17:18:27.774Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2991,14 +2991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rollup-rollup",
-      "content_hash": "e3929c3f3890b2687ba805b9c89d66b80d76518b89919032ed419d53c73a99d7",
-      "verified_at": "2026-12-15T21:49:31.404Z",
+      "content_hash": "9b574881e4e6676f0e4fad55c0b72b05a88fbab3de298d96ceb0e47a99625d58",
+      "verified_at": "2026-12-21T17:18:16.606Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T21:49:31.404Z"
+      "last_updated": "2026-12-21T17:18:16.606Z"
     },
     "rmax/scrapy-redis": {
       "repository": "rmax/scrapy-redis",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "c6421a334760d950ef33d73f8b90b35437dd106674cdb508ece92ad4709894e3",
-      "verified_at": "2026-12-20T08:28:21.897Z",
+      "content_hash": "df2457b37d0492031a9c69943782ef509fa3aeb020b110e61d5ccc624838ec51",
+      "verified_at": "2026-12-21T17:18:27.773Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T08:28:21.897Z"
+      "last_updated": "2026-12-21T17:18:27.773Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",

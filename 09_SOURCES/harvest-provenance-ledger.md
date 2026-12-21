@@ -20830,3 +20830,5 @@ Every entry in this ledger must capture:
 | `learn-github-nsh07-tomato` | `https://github.com/nsh07/Tomato` | `e731e611` | Multi-dimensional audit evidence | 2026-12-21T17:06:52.838Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `d1030389` | Multi-dimensional audit evidence | 2026-12-21T17:06:55.134Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `ced4828a` | Multi-dimensional audit evidence | 2026-12-21T17:07:01.665Z |
+| `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `1fa4d252` | Multi-dimensional audit evidence | 2026-12-21T17:18:16.504Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `f412564e` | Multi-dimensional audit evidence | 2026-12-21T17:18:27.765Z |

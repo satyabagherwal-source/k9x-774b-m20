@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T17:07:12.769Z",
+  "last_updated": "2026-12-21T17:18:36.191Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-8MHY",
+      "id": "CD-GZHA",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-8MHY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GZHA-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -176261,6 +176261,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
       "domain_letter": "F"
+    },
+    {
+      "id": "CD-GWZM",
+      "directive_title": "Explain browser entry resolution in the missing shims guide",
+      "source_repo": "rollup-rollup-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GWZM-explain-browser-entry-resolution-in-the-missing-shims-guide.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GY41",
+      "directive_title": "await a fresh build tx after a recovered one and keep alter errors on the target",
+      "source_repo": "ydb-platform-ydb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GY41-await-a-fresh-build-tx-after-a-recovered-one-and-keep-alter-errors-on-the-target.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-091995",
+      "directive_title": "Explain browser entry resolution in the missing shims guide",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rollup-rollup",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-091995-explain-browser-entry-resolution-in-the-.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-1E1483",
+      "directive_title": "await a fresh build tx after a recovered one and keep alter errors on the target",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ydb-platform-ydb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1E1483-await-a-fresh-build-tx-after-a-recovered.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-12CD25",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-12CD25-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-21"
     }
   ]
 }

@@ -20797,3 +20797,5 @@
 | `CYCLE-20261221-1WRL` | `2026-12-21T17:06:52.833Z` | `nsh07/Tomato` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15301` | Yes (`ffdc4b9a...`) |
 | `CYCLE-20261221-1YJD` | `2026-12-21T17:06:55.129Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15302` | Yes (`f0f747b2...`) |
 | `CYCLE-20261221-23KR` | `2026-12-21T17:07:01.659Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15303` | Yes (`197b3d38...`) |
+| `CYCLE-20261221-GKA5` | `2026-12-21T17:18:16.493Z` | `rollup/rollup` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rollup-rollup-learnings.md` | Yes (`9b574881...`) |
+| `CYCLE-20261221-GSZ4` | `2026-12-21T17:18:27.760Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15304` | Yes (`df2457b3...`) |

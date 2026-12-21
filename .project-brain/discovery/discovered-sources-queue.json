@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T17:07:09.831Z",
+  "updated_at": "2026-12-21T17:18:32.460Z",
   "stats": {
-    "total_discovered": 21280,
-    "approved_pending_harvest": 20245,
+    "total_discovered": 21282,
+    "approved_pending_harvest": 20247,
     "harvested_count": 0,
     "rejected_count": 1035,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20217,
+      "COMMUNITY_AND_EXPERT": 20219,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -460946,6 +460946,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webpack-webpack-learnings.md",
         "fileName": "webpack-webpack-learnings.md"
+      }
+    },
+    "SRC-55ED67695C03": {
+      "id": "SRC-55ED67695C03",
+      "url": "https://vercel.com/git/authorize?team=rollup-js&slug=rollup-js&teamId=team_cdFV5jImY32UB9C9rzQ0JCXL&type=github&job=%7B%22headInfo%22%3A%7B%22sha%22%3A%227c1fb1f64cf8d52b8961d1d329e50da85719caaf%22%7D%2C%22id%22%3A%22QmT3cDy5RFqWah3Ezx6yzeD922sbVMzfvJoGpbc3nied7R%22%2C%22org%22%3A%22rollup%22%2C%22prId%22%3A6797%2C%22repo%22%3A%22rollup%22%7D",
+      "title": "https://vercel.com/git/authorize?team=rollup-js&slug=rollup-js&teamId=team_cdFV5jImY32UB9C9rzQ0JCXL&type=github&job=%7B%22headInfo%22%3A%7B%22sha%22%3A%227c1fb1f64cf8d52b8961d1d329e50da85719caaf%22%7D%2C%22id%22%3A%22QmT3cDy5RFqWah3Ezx6yzeD922sbVMzfvJoGpbc3nied7R%22%2C%22org%22%3A%22rollup%22%2C%22prId%22%3A6797%2C%22repo%22%3A%22rollup%22%7D",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:18:32.198Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md",
+        "fileName": "rollup-rollup-learnings.md"
+      }
+    },
+    "SRC-474B5D0307EF": {
+      "id": "SRC-474B5D0307EF",
+      "url": "https://github.com/FredKSchott/rollup-plugin-polyfill-node",
+      "title": "https://github.com/FredKSchott/rollup-plugin-polyfill-node",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:18:32.460Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md",
+        "fileName": "rollup-rollup-learnings.md"
       }
     }
   }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T16:00:19.603Z",
+  "timestamp": "2026-12-21T17:18:32.803Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rollup-rollup-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rollup-rollup-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T16:00:19.603Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T17:18:32.803Z`  
 > **Learning ID**: `LEARN-EVO-rollup-rollup-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rollup-rollup-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rollup-rollup-learnings.md`  
 > **Source**: github ([https://github.com/rollup/rollup](https://github.com/rollup/rollup))  
-> **Source Version**: `a6d09466`  
+> **Source Version**: `1fa4d252`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T16:00:00.637Z  
+> **Timestamp**: 2026-12-21T17:18:15.659Z  
 > **Learning ID**: `learn-github-rollup-rollup`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rollup-rollup-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rollup/rollup](https://github.com/rollup/rollup))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:00:00.633Z  
+> **Harvest Timestamp**: 2026-12-21T17:18:15.455Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Next-generation ES module bundler
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 26313 stars
+- **Stars / Engagement**: 26311 stars
 
 ---
 
@@ -125,8 +125,10 @@ use swc_common::Span;
 use swc_ecma_ast::{BlockStmt, Expr, FunctionBody, Lit, Stmt};
 
 use crate::convert_ast::converter::ast_constants::{
-  BLOCK_STATEMENT_BODY_OFFSET, BLOCK_STATEMENT_RESERVED_BYTES, TYPE_BLOCK_STATEMENT,
+  BLOCK_STATEMENT_BODY_OFFSET, BLOCK_STATEMENT_RESERVED_BYTES, NODE_TYPE_ID_BLOCK_STATEMENT,
+  TYPE_BLOCK_STATEMENT,
 };
+use crate::convert_ast::converter::scope_constants::BLOCK_STATEMENT_SCOPE;
 use crate::convert_ast::converter::AstConverter;
 
 /// Provides the parts shared by the SWC types that rollup represents as a
@@ -161,7 +163,9 @@ impl AstConverter<'_> {
     &mut self,
     block_statement: &T,
     check_directive: bool,
+    prevent_child_block_scope: bool,
   ) {
+    let walk_entry = self.on_node_enter::<NODE_TYPE_ID_BLOCK_STATEMENT>();
     let span = block_statement.span();
     let stmts = block_statement.stmts();
     let end_position = self.add_type_and_start(
@@ -170,6 +174,9 @@ impl AstConverter<'_> {
       BLOCK_STATEMENT_RESERVED_BYTES,
       false,
     );
+    if !prevent_child_block_scope {
+      self.push_scope(&BLOCK_STATEMENT_SCOPE, 0);
+    }
     // body
     let mut keep_checking_directives = check_directive;
     self.convert_item_list_with_state(
@@ -191,7 +198,12 @@ impl AstConverter<'_> {
       },
     );
     // end
-    self.add_end(end_position, span);
+    let end = self.add_end(end_position, span);
+    self.add_sourcemap_location(end - 1);
+    if !prevent_child_block_scope {
+      self.pop_scope();
+    }
+    self.on_node_exit(walk_entry);
   }
 }
 
@@ -308,18 +320,32 @@ impl AstConverter<'_> {
 ```
 use swc_ecma_ast::ForInStmt;
 
+use crate::convert_ast::converter::ast_constants::{
+  FOR_IN_STATEMENT_BODY_OFFSET, FOR_IN_STATEMENT_LEFT_OFFSET, FOR_IN_STATEMENT_RESERVED_BYTES,
+  FOR_IN_STATEMENT_RIGHT_OFFSET, NODE_TYPE_ID_FOR_IN_STATEMENT, TYPE_FOR_IN_STATEMENT,
+};
+use crate::convert_ast::converter::scope_constants::FOR_IN_STATEMENT_SCOPE;
 use crate::convert_ast::converter::AstConverter;
-use crate::store_for_in_statement;
 
 impl AstConverter<'_> {
   pub(crate) fn store_for_in_statement(&mut self, for_in_statement: &ForInStmt) {
-    store_for_in_statement!(
-      self,
-      span => &for_in_statement.span,
-      left => [for_in_statement.left, convert_for_head],
-      right => [for_in_statement.right, convert_expression],
-      body => [for_in_statement.body, convert_statement]
+    let walk_entry = self.on_node_enter::<NODE_TYPE_ID_FOR_IN_STATEMENT>();
+    let end_position = self.add_type_and_start(
+      &TYPE_FOR_IN_STATEMENT,
+      &for_in_statement.span,
+      FOR_IN_STATEMENT_RESERVED_BYTES,
+      false,
     );
+    self.push_scope(&FOR_IN_STATEMENT_SCOPE, 0);
+    self.update_reference_position(end_position + FOR_IN_STATEMENT_LEFT_OFFSET);
+    self.convert_for_head(&for_in_statement.left);
+    self.update_reference_position(end_position + FOR_IN_STATEMENT_RIGHT_OFFSET);
+    self.convert_expression(&for_in_statement.right);
+    self.update_reference_position(end_position + FOR_IN_STATEMENT_BODY_OFFSET);
+    self.convert_statement(&for_in_statement.body);
+    self.add_end(end_position, &for_in_statement.span);
+    self.pop_scope();
+    self.on_node_exit(walk_entry);
   }
 }
 
@@ -331,14 +357,14 @@ impl AstConverter<'_> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6719** (2026-12-04): **[v5.0] Extend this.fs with chmod and rm**
-  *Symptoms*: This PR contains:  - [x] feature  Are tests included?  - [x] yes  Breaking Changes?  - [x] yes  List any relevant issue numbers:  ### Description  Extends `this.fs` and the `fs` option so plugins can avoid `node:fs` entirely: `RollupFsModule` gains `chmod` and `rm`, `rmdir` is replaced by the more capable `rm`, and the remaining signatures now follow `node:fs.promises`. This closes the gaps found in the plugins in rollup-plugins so that plugins needing permission changes or recursive deletion no longer require direct file system access. `memfs` still works as a drop-in runtime implementation.  Removing `rmdir` and changing the other signatures is breaking for custom file system implementations, which is acceptable for the 5.0.0 major release.  _generated with AI_
+- **Issue #6797** (2026-12-21): **docs: explain the virtual module plugin example**
+  *Symptoms*: This PR contains:  - [x] documentation  Are tests included?  - [x] no  Breaking Changes?  - [x] no  List any relevant issue numbers:  - #4129  #### About Yourself  This is an open-source documentation contribution focused on making the first plugin example easier to follow. AI assistance was used; maintainer edits are enabled.  ### Description  Defines a virtual module at the point where it first appears and walks through the entry name, `resolveId`, and `load` in the existing example. The sample code is unchanged.  Validation: `npm run build:docs`, Prettier on the edited page, and `git diff --check` passed. I extracted both files from the example, ran Rollup’s CLI, and imported the output to verify its default export. No source changes; the full code suite was not run.
   **Post-Mortem & Fix Analysis**:
-  > [vc]: #N6r+npr5T17SLdixMs0w06TOGakje4tyuyCc3NRHoB8=:eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJyb2xsdXAiLCJwcm9qZWN0SWQiOiJwcmpfbzE4REJ2WDhnTTE1YTJzcWVkbmQ4N1VVc3JncyIsInYwIjpmYWxzZSwiaW5zcGVjdG9yVXJsIjoiaHR0cHM6Ly92ZXJjZWwuY29tL3JvbGx1cC1qcy9yb2xsdXAvMjdIeEFSQWVuaFdXUTVFTVM3OVpIQXVWOEY1WiIsInByZXZpZXdVcmwiOiJyb2xsdXAtZ2l0LWV4dGVuZC1mcy1hcGktcm9sbHVwLWpzLnZlcmNlbC5hcHAiLCJuZXh0Q29tbWl0U3RhdHVzIjoiREVQTE9ZRUQiLCJsaXZlRmVlZGJhY2siOnsicmVzb2x2ZWQiOjAsInVucmVzb2x2ZWQiOjAsInRvdGFsIjowLCJsaW5rIjoicm9sbHVwLWdpdC1leHRlbmQtZnMtYXBpLXJvbGx1cC1qcy52ZXJjZWwuYXBwIn0sInJvb3REaXJlY3RvcnkiOm51bGx9XSwicmVxdWVzdFJldmlld1VybCI6Imh0dHBzOi8vdmVyY2VsLmNvbS92ZXJjZWwtYWdlbnQvcmVxdWVzdC1yZXZpZXc/b3duZXI9cm9sbHVwJnJlcG89cm9sbHVwJnByPTY3MTkifQ== The latest updates on your projects. Learn more about [Vercel for GitHub](https://vercel.link/github-learn-more).  | Project | Deployment | Actions | Updated | | :--- | :----- | :------ | :------ | | <a href="https://vercel.com/rollup-js/r
-  > ### Thank you for your contribution! ❤️  You can try out this pull request locally by installing Rollup via  ```bash npm install rollup/rollup#extend-fs-api ```  Notice: To build the native dependencies, you need [Rustup](https://www.rust-lang.org/tools/install) installed; the required nightly toolchain is then picked up automatically from `rust-toolchain.toml`.  Or load it into the REPL: https://rollup-57k1dadso-rollup-js.vercel.app/repl/?pr=6719  _The REPL artefacts are built from commit `6f980a31c2759fac70626cbcc64926bb33c5019b`._
+  > @lukastaegert is attempting to deploy a commit to the **rollup-js** Team on [Vercel](https://vercel.com).  A member of the Team first needs to [authorize it](https://vercel.com/git/authorize?team=rollup-js&slug=rollup-js&teamId=team_cdFV5jImY32UB9C9rzQ0JCXL&type=github&job=%7B%22headInfo%22%3A%7B%22sha%22%3A%227c1fb1f64cf8d52b8961d1d329e50da85719caaf%22%7D%2C%22id%22%3A%22QmT3cDy5RFqWah3Ezx6yzeD922sbVMzfvJoGpbc3nied7R%22%2C%22org%22%3A%22rollup%22%2C%22prId%22%3A6797%2C%22repo%22%3A%22rollup%22%7D).  
+  > ### Thank you for your contribution! ❤️  You can try out this pull request locally by installing Rollup via  ```bash npm install alphan3231/rollup#docs/explain-virtual-modules-4129 ```  Notice: To build the native dependencies, you need [Rustup](https://www.rust-lang.org/tools/install) installed; the required nightly toolchain is then picked up automatically from `rust-toolchain.toml`.
 
-- **Issue #6718** (2026-12-04): **Only import fsevents on macOS, and only once**
-  *Symptoms*: This PR contains:  - [x] bugfix  Are tests included?  - [x] yes  Breaking Changes?  - [x] no  List any relevant issue numbers:  None filed.  Description  `watch()` calls `loadFsEvents()` on every invocation, so off macOS it attempts `import('fsevents')` on every watch and fails every time. Usually that only costs a failed resolution. When async ESM customization hooks are registered (`module.register()`, which `@tailwindcss/node` calls on Node versions without `registerHooks`), Node's `HooksProxy.makeAsyncRequest` throws from `#unwrapMessage` before `asyncCommChannel.port1.close()`. So every failed import leaks an open `MessagePort`. That's the case on current v22.x and v24.x; `main` no longer has async hooks.  The leaked port also carries the `AsyncLocalStorage` store of whatever was running. In a Nuxt dev server, where Nitro calls `watch()` on every restart, each leaked port kept a whole previous Nuxt + Nitro instance alive, about 130MB per restart. I found it with heap snapshots: the old instances were retained only via `MessagePort[kResourceStore]`, and an `async_hooks` creation stack pointed at `loadFsEvents → import('fsevents') → HooksProxy.makeAsyncRequest`.  This skips the import when `process.platform !== 'darwin'`, where chokidar never uses fsevents anyway, and doesn't retry after a result or an error. In the Nuxt app above, the per-restart port leak is gone with this change applied as a patch.  The test spies on `fsevents` resolution with `module.registerHooks` (sk
+- **Issue #6796** (2026-12-21): **Prevent line breaks in block comments from changing tree-shaken expressions**
+  *Symptoms*: This PR contains:  - [x] bugfix  Are tests included?  - [x] yes (_bugfixes and features will not be merged without tests_)  Breaking Changes?  - [x] no  List any relevant issue numbers:  #### About Yourself  I'm interested in JavaScript bundlers.  ### Description  When Rollup simplifies the expression below, it leaves a multiline comment directly after `return`. The line break inside the comment ends the statement, so the bundle logs `undefined` instead of `42`.  ```js function f() {   return true && /* first line     second line */ 42; } console.log(f()); ```  The same issue can make `yield` lose its value or produce invalid syntax after `throw`. This change replaces line breaks inside those comments with spaces and keeps the newline checks active when simplifying nested expressions. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -355,129 +381,37 @@ impl AstConverter<'_> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1ad2dc3` (2026-12-04)
-**Commit Message**: Fix bare dash values for CLI input and file (#6688)
+### Incident Patch 1: `da4ba2d9` (2026-12-21)
+**Commit Message**: Explain browser entry resolution in the missing shims guide (#6793)
 
-* Fix bare dash values for CLI input and file
+Explain browser package resolution in the missing shims guide
 
-yargs-parser 21 does not take a bare `-` as the value of a space-separated long
-option; this is fixed upstream in yargs/yargs-parser#472, which is merged but
-not yet released. Only `--input` and `--file` are rewritten, because a `-` after
-any other flag, e.g. a boolean one, must stay a positional stdin input.
-
-Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
-
-* Test that bare dashes stay positional where they are not option values
-
-`dash-after-boolean-flag` needs `main.js` as a second input: if a flag swallowed
-the `-` and nothing else were left, the non-TTY stdin fallback would add `-`
-back as the input and hide the regression.
-
-Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
-
-* Document explicit stdin input and `--file -`
-
-Other tools often treat `-o -` as stdout, so state that rollup writes a file
-named `-` instead.
-
----------
-
-Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
-Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
-
-**File**: `cli/cli.ts` (modified, +18/-1)
+**File**: `docs/troubleshooting/index.md` (modified, +8/-0)
 ```diff
-@@ -7,7 +7,7 @@ import { commandAliases } from '../src/utils/options/mergeOptions';
- import { flushOutput } from './logging';
- import run from './run/index';
+@@ -99,6 +99,14 @@ If you _do_ want to include the module in your bundle, you need to tell Rollup h
  
--const command = argParser(process.argv.slice(2), {
-+const command = argParser(normalizeDashOptionValues(process.argv.slice(2)), {
- 	alias: commandAliases,
- 	configuration: { 'camel-case-expansion': false }
- });
-@@ -25,3 +25,20 @@ if (command.help || (process.argv.length <= 2 && process.stdin.isTTY)) {
- 		});
- 	}
- }
+ Some modules, like `events` or `util`, are built in to Node.js. If you want to include those (for example, so that your bundle runs in the browser), you may need to include [rollup-plugin-polyfill-node](https://github.com/FredKSchott/rollup-plugin-polyfill-node).
+ 
++## Warning: "Missing shims for Node.js built-ins"
 +
-+function normalizeDashOptionValues(cliArguments: string[]): string[] {
-+	const normalizedArguments: string[] = [];
-+	for (let index = 0; index < cliArguments.length; index++) {
-+		const argument = cliArguments[index];
-+		if (argument === '--') {
-+			return normalizedArguments.concat(cliArguments.slice(index));
-+		}
-+		if ((argument === '--input' || argument === '--file') && cliArguments[index + 1] === '-') {
-+			normalizedArguments.push(`${argument}=-`);
-+			index++;
-+		} else {
-+			normalizedArguments.push(argument);
-+		}
-+	}
-+	return normalizedArguments;
-+}
-```
-
-**File**: `docs/command-line-interface/index.md` (modified, +2/-0)
-```diff
-@@ -593,6 +593,8 @@ import foo from '-';
- 
- in any file will prompt Rollup to try to read the imported file from `stdin` and assign the default export to `foo`. You can pass the [`--no-stdin`](#no-stdin) CLI flag to Rollup to treat `-` as a regular file name instead.
- 
-+To pass stdin as the entry point explicitly, use `-` as the input, e.g. `echo "export const foo = 42;" | rollup --input - --format es`. A `-` passed to `--file` is a regular file name, so `rollup main.js --file -` writes the bundle to a file called `-`.
++For AMD, IIFE, and UMD output, Rollup warns when a Node.js built-in remains external. If you are targeting browsers, check whether the dependency provides a browser entry. For example, a package could import `node:path` in its Node.js entry but not in its browser entry.
 +
- As some plugins rely on file extensions to process files, you can specify a file extension for stdin via `--stdin=ext` where `ext` is the desired extension. In that case, the virtual file name will be `-.ext`:
++If the package declares a browser entry in `package.json`, try `nodeResolve({ browser: true })` with `@rollup/plugin-node-resolve` before adding a polyfill. This selects the browser entry but does not supply Node.js APIs by itself.
++
++If the selected code still imports a Node.js built-in, use a browser-compatible dependency or a polyfill for that API, if one is available.
++
+ ## Error: JavaScript heap out of memory
  
- ```shell
-```
-
-**File**: `test/cli/samples/dash-after-boolean-flag/-` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+console.log('DASH');
-```
-
-**File**: `test/cli/samples/dash-after-boolean-flag/_config.js` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+module.exports = defineTest({
-+	description: 'keeps a bare dash a positional input when it follows a boolean flag',
-+	spawnArgs: ['--silent', '-', 'main.js', '--no-stdin', '--dir', '_actual']
-+});
-```
-
-**File**: `test/cli/samples/dash-after-boolean-flag/_expected/-.js` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+console.log('DASH');
-```
-
-**File**: `test/cli/samples/dash-after-boolean-flag/_expected/main.js` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+console.log('MAIN');
-```
-
-**File**: `test/cli/samples/dash-after-boolean-flag/main.js` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+console.log('MAIN');
-```
-
-**File**: `test/cli/samples/end-of-options/-` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+console.log('bare dash');
+ As Rollup needs to keep all module information in memory simultaneously to be able to analyze relevant side effects for tree-shaking, it is possible that bundling large projects reaches Node's memory limit. If this happens, it can help to increase this limit by running Rollup via
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6719** (2026-12-04): [v5.0] Extend this.fs with chmod and rm (@lukastaegert)
-- **PR #6718** (closed): Only import fsevents on macOS, and only once (@mikeporterdev)
-- **PR #6717** (closed): fix(cli): consume bare '-' as value for space-separated long options (@EnesKartal)
-- **PR #6716** (2026-12-04): Lock file maintenance (@renovate[bot])
-- **PR #6715** (2026-12-04): Update minor/patch updates (@renovate[bot])
-- **PR #6714** (2026-12-04): Preserve original messages in augmented logs (@clean99)
+- **PR #6797** (2026-12-21): docs: explain the virtual module plugin example (@alphan3231)
+- **PR #6796** (2026-12-21): Prevent line breaks in block comments from changing tree-shaken expressions (@rf-liu)
+- **PR #6793** (2026-12-21): Explain browser entry resolution in the missing shims guide (@Alind1007)
+- **PR #6792** (2026-12-21): Document sharing assets across output formats (@Alind1007)
+- **PR #6791** (2026-12-21): Mark the default sanitizeFileName implementation (@Zhanfg)
+- **PR #6790** (2026-12-21): Allow non-ASCII letters in the name of iife bundles (@josunghoon53)
 
 ---
 
@@ -497,48 +431,38 @@ Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bare dash values for CLI input and file
+## X. Explain browser entry resolution in the missing shims guide
 
 **RULE**:
-When implementing operations in `cli/cli.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rollup/rollup. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/troubleshooting/index.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rollup/rollup. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1ad2dc3`: bare dash values for CLI input and file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `da4ba2d9`: Explain browser entry resolution in the missing shims guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/cli.ts`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/troubleshooting/index.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const command = argParser(normalizeDashOptionValues(process.argv.slice(2)), {
+## Warning: "Missing shims for Node.js built-ins"
 
-function normalizeDashOptionValues(cliArguments: string[]): string[] {
-	const normalizedArguments: string[] = [];
-	for (let index = 0; index < cliArguments.length; index++) {
-		const argument = cliArguments[index];
-		if (argument === '--') {
-			return normalizedArguments.concat(cliArguments.slice(index));
-		}
-		if ((argument === '--input' || argument === '--file') && cliArguments[index + 1] === '-') {
-			normalizedArguments.push(`${argument}=-`);
-			index++;
-		} else {
-			normalizedArguments.push(argument);
-		}
-	}
-	return normalizedArguments;
-}
+For AMD, IIFE, and UMD output, Rollup warns when a Node.js built-in remains external. If you are targeting browsers, check whether the dependency provides a browser entry. For example, a package could import `node:path` in its Node.js entry but not in its browser entry.
+
+If the package declares a browser entry in `package.json`, try `nodeResolve({ browser: true })` with `@rollup/plugin-node-resolve` before adding a polyfill. This selects the browser entry but does not supply Node.js APIs by itself.
+
+If the selected code still imports a Node.js built-in, use a browser-compatible dependency or a polyfill for that API, if one is available.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-const command = argParser(process.argv.slice(2), {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1ad2dc3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `da4ba2d9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

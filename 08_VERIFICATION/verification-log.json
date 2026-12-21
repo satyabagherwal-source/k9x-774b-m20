@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-5H0K",
-    "timestamp": "2026-12-19T04:58:28.580Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "22a6d4a67f356064fbe3ed0c4175bd076a4abd703d51d6187782590c50f3e69b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-QVYM",
-    "timestamp": "2026-12-19T05:15:07.726Z",
-    "repository": "Cloudflare/clef",
-    "learningId": "learn-huggingface-cloudflare-clef",
-    "contentHash": "9c1fb4fdce4e009a83d21542d891ecf84e6f8e2a80e0743de707ac45c8495ffd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-QYAN",
     "timestamp": "2026-12-19T05:15:10.751Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7460,36 @@
     "repository": "GreptimeTeam/greptimedb",
     "learningId": "learn-github-greptimeteam-greptimedb",
     "contentHash": "197b3d38392723e96fb06955ffa53947a3125e8c670d7d759d5bd0f2815cff16",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-GKA5",
+    "timestamp": "2026-12-21T17:18:16.493Z",
+    "repository": "rollup/rollup",
+    "learningId": "learn-github-rollup-rollup",
+    "contentHash": "9b574881e4e6676f0e4fad55c0b72b05a88fbab3de298d96ceb0e47a99625d58",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-GSZ4",
+    "timestamp": "2026-12-21T17:18:27.760Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "df2457b37d0492031a9c69943782ef509fa3aeb020b110e61d5ccc624838ec51",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

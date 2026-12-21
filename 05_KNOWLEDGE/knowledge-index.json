@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T17:07:13.580Z",
+  "last_updated": "2026-12-21T17:18:36.884Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39244,
+  "total_items": 39247,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237190,9 +237190,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5aa1e192076014062d1e7449c92f63fa55bcceb6a09d34f118b289d5869e2309",
+      "content_hash": "c5c229e16223ca8a966b9f2a8041f7e4d33897edbc053a107f8d679e24bac9a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:20:08.154Z"
+      "persisted_at": "2026-12-21T17:18:36.599Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237202,9 +237202,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "9be74cea956aa1e01f437b36e1a741facddd889b83689576c90f65ebd8097857",
+      "content_hash": "fcd110df02343cee7c7d0d786d228bcccf5ada8d135501b7be0f3e043f553dc2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:20:08.592Z"
+      "persisted_at": "2026-12-21T17:18:36.884Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -248059,8 +248059,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "329d19f2",
-      "content_hash": "c6421a334760d950ef33d73f8b90b35437dd106674cdb508ece92ad4709894e3",
+      "source_version": "f412564e",
+      "content_hash": "df2457b37d0492031a9c69943782ef509fa3aeb020b110e61d5ccc624838ec51",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -248203,6 +248203,11 @@
           "number": 15109,
           "title": "Backport CVE-2026-124851 fix to zstd 1.5.7",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15304,
+          "title": "await a fresh build tx after a recovered one and keep alter errors on the target",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248210,7 +248215,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T08:28:21.373Z",
+      "verified_at": "2026-12-21T17:18:27.332Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248252,10 +248257,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "329d19f2",
-      "content_hash": "94dfd9a6a323bbc12a288350bf5ed46685bc042dad899c020a43e44b3984baad",
+      "source_version": "f412564e",
+      "content_hash": "2a219f5d9e397c52243814b182d03270429a4b58e0b0fa062f7af70f10f5512c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T08:28:22.803Z"
+      "persisted_at": "2026-12-21T17:18:28.509Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -248264,10 +248269,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "329d19f2",
-      "content_hash": "b289dd6246c2f02caaf42200d1aa8b245ecb56730c5f29094dc65bd466a1a0a0",
+      "source_version": "f412564e",
+      "content_hash": "3bd89f446b52b114c8247a793f741453642daf8766404846f0afe4acd185bd36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T08:28:23.314Z"
+      "persisted_at": "2026-12-21T17:18:28.797Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -273398,9 +273403,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e25e9db75e7da1dbb105d66e83b65ae5b2857659f2f061d289b73dc7dd793910",
+      "content_hash": "42db6d37891f0c7819aeeaeb3213a8be26f4832aa4416b03650a0eb58d99d910",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T08:31:27.488Z"
+      "persisted_at": "2026-12-21T17:18:34.747Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -273410,9 +273415,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fd26ded2fbbd0d51e28347070d55089d84916ca1c72f6e4571c6cf8bb6a77fa",
+      "content_hash": "cb30ba93266c6e6b9d53c9828ee82cf0f457f66b2d330624f193a802e17ed07f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T08:31:27.950Z"
+      "persisted_at": "2026-12-21T17:18:35.030Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -289192,8 +289197,8 @@
       "slug": "rollup-rollup",
       "platform": "github",
       "source_url": "https://github.com/rollup/rollup",
-      "source_version": "d9deae0e",
-      "content_hash": "e3929c3f3890b2687ba805b9c89d66b80d76518b89919032ed419d53c73a99d7",
+      "source_version": "1fa4d252",
+      "content_hash": "9b574881e4e6676f0e4fad55c0b72b05a88fbab3de298d96ceb0e47a99625d58",
       "dossier_path": "07_PROJECT_LEARNING/rollup-rollup-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rollup-rollup-learnings.md",
       "promoted_rules": [
@@ -289248,7 +289253,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T21:49:30.865Z",
+      "verified_at": "2026-12-21T17:18:16.109Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289302,10 +289307,10 @@
       "relative_path": "08_VERIFICATION/rollup-rollup-verification-protocol-empirical-defect-shield-for-rollup-rollup.md",
       "title": "Verification Protocol: Empirical Defect Shield for rollup/rollup",
       "repository": "rollup/rollup",
-      "source_version": "d9deae0e",
-      "content_hash": "bedec7690e8bcf301bca60eb46c315151f26882848ade1201f721ca2b0fc99d6",
+      "source_version": "1fa4d252",
+      "content_hash": "304b4e916e0b864526635086dd8eb81892e80829348809d74e72faf06bb0c90e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:49:34.063Z"
+      "persisted_at": "2026-12-21T17:18:17.684Z"
     },
     "rule-8032": {
       "learning_id": "rule-8032",
@@ -289353,9 +289358,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rollup-rollup-learnings",
       "repository": "rollup-rollup-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad2aa33059dd232c65a6228b55b8f314b08fa9986dcefd565eed389ed4b842ab",
+      "content_hash": "292df4ce98d2b32a66b5d9e93500a5902d8d054c27fc13f09f26b2291599b7ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:51:12.860Z"
+      "persisted_at": "2026-12-21T17:18:33.612Z"
     },
     "learn-huggingface-liquidai-lfm3-1-7b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
@@ -457226,10 +457231,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rollup-rollup-architecture-intelligence-rollup-rollup-core-invariants.md",
       "title": "Architecture Intelligence: rollup/rollup Core Invariants",
       "repository": "rollup/rollup",
-      "source_version": "a6d09466",
-      "content_hash": "963df60903e0ea06b646b06534337def4ff5cdcea84025ab0dca86895bd0783e",
+      "source_version": "1fa4d252",
+      "content_hash": "0b0e83ff85c629b039e59fb44de9753d0b9c04e1406797b62e2e506f59c1149e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:00:02.731Z"
+      "persisted_at": "2026-12-21T17:18:17.398Z"
     },
     "rule-12796": {
       "learning_id": "rule-12796",
@@ -457265,9 +457270,9 @@
       "title": "Architecture Intelligence: rollup-rollup-learnings Core Invariants",
       "repository": "rollup-rollup-learnings",
       "source_version": "HEAD",
-      "content_hash": "77eb758dc90f5314ae15dbfd901f05d40d969a60a47ac563db06f947db09f0ed",
+      "content_hash": "339b8416e67d8013514cfcdee568daf58386ff15fe9931db354873948457c704",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:00:20.036Z"
+      "persisted_at": "2026-12-21T17:18:33.289Z"
     },
     "candidate_directive-cluster-spec-sheet-fix-the-qps-sweep-on-the-docker-target": {
       "item_id": "candidate_directive-cluster-spec-sheet-fix-the-qps-sweep-on-the-docker-target",
@@ -461259,13 +461264,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8MHY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GZHA-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "106e223e8260a4ada464c4474aff6dfaf85e5eb572fe2dcd3a5cc4fe733754b9",
+      "content_hash": "0115194466e3783e0970e2459ca5aebb1dc82eb955827b52d0bd86c91d4ae351",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T15:20:07.655Z"
+      "persisted_at": "2026-12-21T17:18:36.191Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -551376,6 +551381,44 @@
       "content_hash": "f3437838163266b03dadc30687c2e20adafa046885624acc07d7d15ad456f0f4",
       "domain_letter": "F",
       "persisted_at": "2026-12-21T17:07:12.769Z"
+    },
+    "candidate_directive-explain-browser-entry-resolution-in-the-missing-shims-guide": {
+      "item_id": "candidate_directive-explain-browser-entry-resolution-in-the-missing-shims-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GWZM-explain-browser-entry-resolution-in-the-missing-shims-guide.md",
+      "title": "Explain browser entry resolution in the missing shims guide",
+      "repository": "rollup-rollup-learnings",
+      "source_version": "HEAD",
+      "content_hash": "961e9bf9d8cd011d94eba816628724edd374c070ec75c55da811c7c84c49d3f0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T17:18:32.963Z"
+    },
+    "rule-15304": {
+      "learning_id": "rule-15304",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15304,
+      "title": "await a fresh build tx after a recovered one and keep alter errors on the target",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "f412564e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T17:18:27.332Z"
+    },
+    "candidate_directive-await-a-fresh-build-tx-after-a-recovered-one-and-keep-alter-errors-on-the-target": {
+      "item_id": "candidate_directive-await-a-fresh-build-tx-after-a-recovered-one-and-keep-alter-errors-on-the-target",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GY41-await-a-fresh-build-tx-after-a-recovered-one-and-keep-alter-errors-on-the-target.md",
+      "title": "await a fresh build tx after a recovered one and keep alter errors on the target",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f25468c6fa9e3f70f408b51879dd766a50e61b72faed8c85d3e458c3f3edd56f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T17:18:34.418Z"
     }
   },
   "ai-builder-brain": {
