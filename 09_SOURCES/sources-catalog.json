@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "41fb8241",
+    "sourceVersion": "d53264db",
     "license": "Apache-2.0",
-    "contentHash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
-    "lastHarvestedAt": "2026-12-19T15:34:41.282Z",
+    "contentHash": "9fa2dbd98e729f7ef9d8db4e8c2f456fa6ddb1592779fbe8245f952680bf8d01",
+    "lastHarvestedAt": "2026-12-21T23:30:56.777Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {
@@ -15268,5 +15268,15 @@
     "contentHash": "7e70c4d46ae023c79f90a30e0160d2d06d5a25ea465f37db2d061f93f96107d3",
     "lastHarvestedAt": "2026-12-21T22:49:41.250Z",
     "learningId": "learn-github-stencil-hq-tern"
+  },
+  "hf-huggingfaceswarms-smolswarm-9b": {
+    "repository": "HuggingFaceSwarms/SmolSwarm-9B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+    "sourceVersion": "hf-huggingfaceswarms-smolswarm-9b",
+    "license": "Open-Source",
+    "contentHash": "d2378dd32d1bffe488f4cb4e456a9d5ba744b01af0277ce8e0d4a9bf03b6f9d9",
+    "lastHarvestedAt": "2026-12-21T23:30:44.008Z",
+    "learningId": "learn-huggingface-huggingfaceswarms-smolswarm-9b"
   }
 }

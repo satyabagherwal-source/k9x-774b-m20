@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T23:18:25.750Z",
-  "total_records": 4582,
+  "last_updated": "2026-12-21T23:31:38.201Z",
+  "total_records": 4585,
   "domains": {
     "A": {
       "total": 55,
@@ -137,7 +137,7 @@
       ]
     },
     "D": {
-      "total": 1479,
+      "total": 1482,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1617,7 +1617,10 @@
         "DOM-D-41FD5AC3",
         "DOM-D-48E56E8B",
         "DOM-D-3526EDA1",
-        "DOM-D-A98CA79D"
+        "DOM-D-A98CA79D",
+        "domain_intelligence-research-knowledge-intelligence-huggingfaceswarms-smolswarm-9b-core-invariants",
+        "DOM-D-2434814C",
+        "domain_intelligence-research-knowledge-intelligence-hf-huggingfaceswarms-smolswarm-9b-learnings-core"
       ]
     },
     "E": {
@@ -10565,8 +10568,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "12578765d11d358054b32d99420a76491250a3b7a3cb3b748f18b4b8b52482a1",
-      "created_at": "2026-12-19T15:34:42.230Z"
+      "content_hash": "5d9504f7bfc6d9677b6ccde909e6f8947c04520bb5f3443dca7155e66ceb3dd3",
+      "created_at": "2026-12-21T23:30:57.474Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -10643,8 +10646,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "ddece418ef7efc3859d7bd6ac3c1040c775e10a3ef554dcf8d19b9f92e84b713",
-      "created_at": "2026-12-19T15:36:08.073Z"
+      "content_hash": "2e538fa49e7a13fe69f620caf8541da0d34914d795a70a74a7511f8dc58c84f4",
+      "created_at": "2026-12-21T23:31:36.020Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -80989,8 +80992,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "f7bcd0a16906c9474ad1bc61a4dfe6d959a1395f83b94261b2f330c3c0242817",
-      "created_at": "2026-12-21T21:11:22.343Z"
+      "content_hash": "d683fa377103af2e426576500191136230f56667f2c2b2c12a3cebd91d1f2805",
+      "created_at": "2026-12-21T23:31:38.201Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -82755,6 +82758,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T22:50:23.070Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-huggingfaceswarms-smolswarm-9b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfaceswarms-smolswarm-9b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: HuggingFaceSwarms/SmolSwarm-9B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfaceswarms-smolswarm-9b-research-knowledge-intelligence-huggingfaceswa.md",
+      "repository": "HuggingFaceSwarms/SmolSwarm-9B",
+      "content_hash": "2b69867eb637c310186ee896d52c97bfae2f1a737a1ba6fcc7bc1b2a254bebdc",
+      "created_at": "2026-12-21T23:30:44.374Z"
+    },
+    "DOM-D-2434814C": {
+      "record_id": "DOM-D-2434814C",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): HuggingFaceSwarms/SmolSwarm-9B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B))  \n> **Source Version**: `hf-huggingfa`  \n> **License**:",
+      "content_hash": "3d98534dc92aedddd7dda6c1a5ad35442d95fae00318c6ae94b1b28ec8985464",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md`  \n> **Source**: huggingface ([https: -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md`  \n> **Source**: huggingface ([https:",
+      "provenance": {
+        "source_uri": "project://hf-huggingfaceswarms-smolswarm-9b/hf-huggingfaceswarms-smolswarm-9b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T23:31:00.797Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-huggingfaceswarms-smolswarm-9b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-huggingfaceswarms-smolswarm-9b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T23:31:30.325Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-huggingfaceswarms-smolswarm-9b-learnings-core": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfaceswarms-smolswarm-9b-learnings-core",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-huggingfaceswarms-smolswarm-9b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfaceswarms-smolswarm-9b-learnings-research-knowledge-intelligence-hf-h.md",
+      "repository": "hf-huggingfaceswarms-smolswarm-9b-learnings",
+      "content_hash": "47edd1c93f6a477840e8ef6666cc53705151b3704a3226ef23a0a4b62927d4f6",
+      "created_at": "2026-12-21T23:31:30.997Z"
     }
   }
 }

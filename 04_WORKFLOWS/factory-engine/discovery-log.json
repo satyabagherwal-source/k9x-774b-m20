@@ -24703,5 +24703,17 @@
     "qualityScore": 1666,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-21T22:46:58.287Z"
+  },
+  {
+    "name": "HuggingFaceSwarms/SmolSwarm-9B",
+    "fullName": "HuggingFaceSwarms/SmolSwarm-9B",
+    "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: HuggingFaceSwarms/SmolSwarm-9B (314 likes, 1468 downloads)",
+    "likes": 314,
+    "downloads": 1468,
+    "qualityScore": 4608,
+    "discoveredAt": "2026-12-21T23:28:28.812Z"
   }
 ]

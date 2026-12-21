@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T23:18:31.486Z",
+  "last_updated": "2026-12-21T23:31:38.811Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T21:52:32.282Z",
@@ -1923,7 +1923,7 @@
       "staged_for_review": 0
     },
     "crossplane-crossplane-learnings.md": {
-      "processed_at": "2026-12-19T15:36:06.539Z",
+      "processed_at": "2026-12-21T23:31:31.416Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-21T21:11:18.750Z",
+      "processed_at": "2026-12-21T23:31:36.719Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5176,9 +5176,14 @@
       "processed_at": "2026-12-21T22:49:53.134Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-huggingfaceswarms-smolswarm-9b-learnings.md": {
+      "processed_at": "2026-12-21T23:31:30.390Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12786,
-  "total_canonical_promoted": 1138,
-  "total_staged_for_review": 9489
+  "total_dossiers_evaluated": 12789,
+  "total_canonical_promoted": 1139,
+  "total_staged_for_review": 9491
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T23:18:28.432Z",
+  "updated_at": "2026-12-21T23:31:35.169Z",
   "stats": {
-    "total_discovered": 21481,
-    "approved_pending_harvest": 20434,
+    "total_discovered": 21492,
+    "approved_pending_harvest": 20445,
     "harvested_count": 0,
     "rejected_count": 1047,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20414,
+      "COMMUNITY_AND_EXPERT": 20425,
       "OFFICIAL_DOCUMENTATION": 615,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -465284,6 +465284,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
         "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-11EB84C9A4CA": {
+      "id": "SRC-11EB84C9A4CA",
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "title": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:30.494Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md",
+        "fileName": "hf-huggingfaceswarms-smolswarm-9b-learnings.md"
+      }
+    },
+    "SRC-74D27AB9AB03": {
+      "id": "SRC-74D27AB9AB03",
+      "url": "https://juliusbaer.com/",
+      "title": "https://juliusbaer.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:33.419Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-B655FD296733": {
+      "id": "SRC-B655FD296733",
+      "url": "https://github.com/erost",
+      "title": "https://github.com/erost",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:33.616Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-91F6292212B2": {
+      "id": "SRC-91F6292212B2",
+      "url": "https://github.com/BigGold1310",
+      "title": "https://github.com/BigGold1310",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:33.815Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-627C158E7B1A": {
+      "id": "SRC-627C158E7B1A",
+      "url": "https://github.com/juliusbaer/conferences",
+      "title": "https://github.com/juliusbaer/conferences",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:34.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-E5429F8F2C2A": {
+      "id": "SRC-E5429F8F2C2A",
+      "url": "https://www.rtl.nl/",
+      "title": "https://www.rtl.nl/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:34.198Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-3883C31B6A20": {
+      "id": "SRC-3883C31B6A20",
+      "url": "https://github.com/nilpntr",
+      "title": "https://github.com/nilpntr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:34.388Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-183522AE50B5": {
+      "id": "SRC-183522AE50B5",
+      "url": "https://wordfully.ai/",
+      "title": "https://wordfully.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:34.578Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-A4080EF75082": {
+      "id": "SRC-A4080EF75082",
+      "url": "https://github.com/vlbaluk",
+      "title": "https://github.com/vlbaluk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:34.782Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-16679CC58E27": {
+      "id": "SRC-16679CC58E27",
+      "url": "https://deezer.com/",
+      "title": "https://deezer.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:34.977Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-3215A0C4E586": {
+      "id": "SRC-3215A0C4E586",
+      "url": "https://github.com/barnabehvrd",
+      "title": "https://github.com/barnabehvrd",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:31:35.169Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
+        "fileName": "crossplane-crossplane-learnings.md"
       }
     }
   }

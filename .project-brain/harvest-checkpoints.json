@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T23:18:17.473Z",
+  "last_updated": "2026-12-21T23:30:56.787Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
-      "verified_at": "2026-12-19T15:34:41.294Z",
+      "content_hash": "9fa2dbd98e729f7ef9d8db4e8c2f456fa6ddb1592779fbe8245f952680bf8d01",
+      "verified_at": "2026-12-21T23:30:56.786Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:34:41.294Z"
+      "last_updated": "2026-12-21T23:30:56.786Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -23114,6 +23114,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-21T22:49:41.430Z"
+    },
+    "HuggingFaceSwarms/SmolSwarm-9B": {
+      "repository": "HuggingFaceSwarms/SmolSwarm-9B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-huggingfaceswarms-smolswarm-9b",
+      "content_hash": "d2378dd32d1bffe488f4cb4e456a9d5ba744b01af0277ce8e0d4a9bf03b6f9d9",
+      "verified_at": "2026-12-21T23:30:44.018Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-21T23:30:44.018Z"
     }
   },
   "repos": {

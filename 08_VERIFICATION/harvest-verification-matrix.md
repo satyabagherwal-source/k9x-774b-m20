@@ -20865,3 +20865,6 @@
 | `CYCLE-20261221-BD2W` | `2026-12-21T23:18:08.888Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15352` | Yes (`4ae15890...`) |
 | `CYCLE-20261221-BFED` | `2026-12-21T23:18:11.893Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15353` | Yes (`19c02e0d...`) |
 | `CYCLE-20261221-BJOV` | `2026-12-21T23:18:17.455Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15354` | Yes (`db0e015c...`) |
+| `CYCLE-20261221-RJQA` | `2026-12-21T23:30:44.002Z` | `HuggingFaceSwarms/SmolSwarm-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md` | Yes (`d2378dd3...`) |
+| `CYCLE-20261221-RTKZ` | `2026-12-21T23:30:56.771Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15355` | Yes (`9fa2dbd9...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T23:31:30.389Z` | `hf-huggingfaceswarms-smolswarm-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2434814C` [Domain D] | Yes (`3d98534d...`) |

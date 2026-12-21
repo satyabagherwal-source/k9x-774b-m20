@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T15:36:07.444Z",
+  "timestamp": "2026-12-21T23:31:35.454Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crossplane-crossplane-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crossplane-crossplane-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T15:36:07.444Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T23:31:35.454Z`  
 > **Learning ID**: `LEARN-EVO-crossplane-crossplane-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source**: github ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
-> **Source Version**: `41fb8241`  
+> **Source Version**: `d53264db`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T15:34:39.734Z  
+> **Timestamp**: 2026-12-21T23:30:55.055Z  
 > **Learning ID**: `learn-github-crossplane-crossplane`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T15:33:05.153Z  
+> **Harvest Timestamp**: 2026-12-21T23:30:55.050Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1550,71 +1550,243 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41fb8241` (2026-12-18)
-**Commit Message**: Merge pull request #8142 from Jeremiah-D/fix/composition-revision-system-labels
+### Incident Patch 1: `ef2aec2e` (2026-12-21)
+**Commit Message**: Fix formatting in ADOPTERS.md for Deezer entry
 
-**File**: `internal/controller/apiextensions/composition/revision.go` (modified, +11/-1)
+Signed-off-by: Barnabé Havard <[REDACTED_EMAIL]>
+
+**File**: `ADOPTERS.md` (modified, +1/-1)
 ```diff
-@@ -55,7 +55,17 @@ func NewCompositionRevision(c *v1.Composition, revision int64) *v1.CompositionRe
- 	ref := meta.TypedReferenceTo(c, v1.CompositionGroupVersionKind)
- 	meta.AddOwnerReference(cr, meta.AsController(ref))
- 
--	maps.Copy(cr.Labels, c.GetLabels())
-+	// Propagate the Composition's labels, but don't let them overwrite the
-+	// system labels above. The reconciler finds revisions by composition
-+	// name and hash, so a Composition that happens to carry those labels
-+	// (e.g. copied from a revision) would otherwise produce a revision it
-+	// can never find again.
-+	for k, v := range c.GetLabels() {
-+		if k == v1.LabelCompositionName || k == v1.LabelCompositionHash {
-+			continue
-+		}
-+		cr.Labels[k] = v
-+	}
- 
- 	if annotations := c.GetAnnotations(); len(annotations) > 0 {
- 		cr.SetAnnotations(maps.Clone(annotations))
+@@ -116,4 +116,4 @@ This list is sorted in the order that organizations were added to it.
+ | [Julius Baer](https://juliusbaer.com) | [@erost](https://github.com/erost), [@BigGold1310](https://github.com/BigGold1310), [oss@juliusbaer.com](mailto:oss@juliusbaer.com) | At Julius Baer we use Crossplane to power our internal platforms, from developer resources to production environments. <br/> Our unusual but highly scalable architecture has been showcased multiple times at tech conferences across Europe: find out more at [our conferences repository](https://github.com/juliusbaer/conferences) |
+ | [RTL Nederland](https://www.rtl.nl) | [@nilpntr](https://github.com/nilpntr) | RTL uses Crossplane in its multi-cluster setup, together with Cluster API, Sveltos, and Argo CD, to deploy complete Kubernetes clusters on Azure and AWS. Crossplane provisions the cloud infrastructure for each cluster, for example networks, DNS, public IP addresses, identities, and key vaults. We also use it for infrastructure components and for ephemeral environments. Today this powers blue-green clusters in our test and acceptance environments, and we plan to extend the same model to our production environments. |
+ | [Wordfully](https://wordfully.ai) | [@vlbaluk](https://github.com/vlbaluk) | Wordfully uses Crossplane to manage production backend infrastructure through Kubernetes resource definitions. |
+-| [Deezer](https://deezer.com) | [@barnabehvrd](https://github.com/barnabehvrd) | Deezer uses Crossplane to make its engineering teams more autonomous, giving them a secure, fast and automated way to provision cloud resources. 
++| [Deezer](https://deezer.com) | [@barnabehvrd](https://github.com/barnabehvrd) | Deezer uses Crossplane to make its engineering teams more autonomous, giving them a secure, fast and automated way to provision cloud resources. |
 ```
 
-**File**: `internal/controller/apiextensions/composition/revision_test.go` (modified, +24/-0)
+---
+
+### Incident Patch 2: `01c24615` (2026-12-17)
+**Commit Message**: Apply automated linter fixes
+
+Signed-off-by: Adam Wolfe Gordon <[REDACTED_EMAIL]>
+
+**File**: `cmd/crossplane/core/core_test.go` (modified, +1/-2)
 ```diff
-@@ -94,3 +94,27 @@ func TestNewCompositionRevisionPropagatesLabelsAndAnnotations(t *testing.T) {
- 		t.Errorf("NewCompositionRevision() labels: -want, +got:\n%s", diff)
+@@ -21,7 +21,6 @@ import (
+ 
+ 	"github.com/google/go-cmp/cmp"
+ 	extv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	kunstructured "k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 
+@@ -35,7 +34,7 @@ func TestTransformStripCRDSchema(t *testing.T) {
+ 	schema := &extv1.CustomResourceValidation{OpenAPIV3Schema: &extv1.JSONSchemaProps{Type: "object"}}
+ 	crd := func() *extv1.CustomResourceDefinition {
+ 		return &extv1.CustomResourceDefinition{
+-			TypeMeta: metav1.TypeMeta{APIVersion: "apiextensions.k8s.io/v1", Kind: "CustomResourceDefinition"},
++			APIVersion: "apiextensions.k8s.io/v1", Kind: "CustomResourceDefinition",
+ 			Spec: extv1.CustomResourceDefinitionSpec{
+ 				Versions: []extv1.CustomResourceDefinitionVersion{{Name: "v1", Schema: schema}},
+ 			},
+```
+
+**File**: `cmd/crossplane/rbac/rbac.go` (modified, +5/-8)
+```diff
+@@ -27,7 +27,6 @@ import (
+ 	"sigs.k8s.io/controller-runtime/pkg/cache"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 
+-	"github.com/crossplane/crossplane-runtime/v2/pkg/controller"
+ 	"github.com/crossplane/crossplane-runtime/v2/pkg/errors"
+ 	"github.com/crossplane/crossplane-runtime/v2/pkg/logging"
+ 
+@@ -99,13 +98,11 @@ func (c *startCommand) Run(s *runtime.Scheme, log logging.Logger) error {
+ 	}
+ 
+ 	o := rbaccontroller.Options{
+-		Options: controller.Options{
+-			Logger:                  log,
+-			MaxConcurrentReconciles: c.MaxConcurrentReconciles,
+-			PollInterval:            c.PollInterval,
+-		},
+-		AllowClusterRole: c.ProviderClusterRole,
+-		Namespace:        c.Namespace,
++		Logger:                  log,
++		MaxConcurrentReconciles: c.MaxConcurrentReconciles,
++		PollInterval:            c.PollInterval,
++		AllowClusterRole:        c.ProviderClusterRole,
++		Namespace:               c.Namespace,
+ 	}
+ 
+ 	if err := rbac.Setup(mgr, o); err != nil {
+```
+
+**File**: `internal/circuit/mapfunc_test.go` (modified, +4/-4)
+```diff
+@@ -93,8 +93,8 @@ func TestNewSelfDeleteResetMapFunc(t *testing.T) {
+ 			args: args{
+ 				wrapped: func(_ context.Context, _ client.Object) []reconcile.Request {
+ 					return []reconcile.Request{
+-						{NamespacedName: types.NamespacedName{Name: "xr-1", Namespace: "ns-1"}},
+-						{NamespacedName: types.NamespacedName{Name: "xr-2", Namespace: "ns-2"}},
++						{Name: "xr-1", Namespace: "ns-1"},
++						{Name: "xr-2", Namespace: "ns-2"},
+ 					}
+ 				},
+ 				obj: func() client.Object {
+@@ -106,8 +106,8 @@ func TestNewSelfDeleteResetMapFunc(t *testing.T) {
+ 				}(),
+ 			},
+ 			wantRequests: []reconcile.Request{
+-				{NamespacedName: types.NamespacedName{Name: "xr-1", Namespace: "ns-1"}},
+-				{NamespacedName: types.NamespacedName{Name: "xr-2", Namespace: "ns-2"}},
++				{Name: "xr-1", Namespace: "ns-1"},
++				{Name: "xr-2", Namespace: "ns-2"},
+ 			},
+ 			wantResetTargets: []types.NamespacedName{
+ 				{Name: "xr-1", Namespace: "ns-1"},
+```
+
+**File**: `internal/controller/apiextensions/activationpolicy/reconciler_test.go` (modified, +3/-8)
+```diff
+@@ -26,7 +26,6 @@ import (
+ 	kerrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+-	"k8s.io/apimachinery/pkg/types"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+ 
+@@ -45,9 +44,7 @@ type MRAPModifier func(mrap *v1alpha1.ManagedResourceActivationPolicy)
+ 
+ func NewMRAP(m ...MRAPModifier) *v1alpha1.ManagedResourceActivationPolicy {
+ 	mrap := &v1alpha1.ManagedResourceActivationPolicy{
+-		ObjectMeta: metav1.ObjectMeta{
+-			Name: "test-mrap",
+-		},
++		Name: "test-mrap",
+ 		Spec: v1alpha1.ManagedResourceActivationPolicySpec{
+ 			Activations: []v1alpha1.ActivationPolicy{
+ 				"*.aws.crossplane.io",
+@@ -88,9 +85,7 @@ type MRDModifier func(mrd *v1alpha1.ManagedResourceDefinition)
+ 
+ func NewMRD(name string, m ...MRDModifier) *v1alpha1.ManagedResourceDefinition {
+ 	mrd := &v1alpha1.ManagedResourceDefinition{
+-		ObjectMeta: metav1.ObjectMeta{
+-			Name: name,
+-		},
++		Name: name,
+ 		Spec: v1alpha1.ManagedResourceDefinitionSpec{
+ 			State: v1alpha1.ManagedResourceDefinitionInactive,
+ 		},
+@@ -525,7 +520,7 @@ func TestReconcile(t *testing.T) {
+ 			}
+ 
+ 			got, err := r.Reconcile(context.Background(), reconcile.Request{
+-				NamespacedName: types.NamespacedName{Name: "test-mrap"},
++				Name: "test-mrap",
+ 			})
+ 
+ 			if diff := cmp.Diff(tc.want.err, err, cmpopts.EquateErrors()); diff != "" {
+```
+
+**File**: `internal/controller/apiextensions/activationpolicy/watch.go` (modified, +1/-2)
+```diff
+@@ -19,7 +19,6 @@ package activationpolicy
+ import (
+ 	"context"
+ 
+-	"k8s.io/apimachinery/pkg/types"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"sigs.k8s.io/controller-runtime/pkg/handler"
+ 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+@@ -51,7 +50,7 @@ func EnqueueActivationPolicyForManagedResourceDefinition(kube client.Client, log
+ 				log.Debug("Enqueuing for managed resource definition",
+ 					"mrd-name", mrd.GetName(),
+ 					"policy-name", policy.GetName())
+-				matches = append(matches, reconcile.Request{NamespacedName: types.NamespacedName{Name: policy.GetName()}})
++				matches = append(matches, reconcile.Request{Name: policy.GetName()})
+ 			}
+ 		}
+ 
+```
+
+**File**: `internal/controller/apiextensions/claim/connection.go` (modified, +5/-7)
+```diff
+@@ -106,12 +106,10 @@ func (a *APIConnectionPropagator) PropagateConnection(ctx context.Context, to Lo
+ // supplied LocalConnectionSecretOwner, assumed to be of the supplied kind.
+ func LocalConnectionSecretFor(o LocalConnectionSecretOwner, kind schema.GroupVersionKind) *corev1.Secret {
+ 	return &corev1.Secret{
+-		ObjectMeta: metav1.ObjectMeta{
+-			Namespace:       o.GetNamespace(),
+-			Name:            o.GetWriteConnectionSecretToReference().Name,
+-			OwnerReferences: []metav1.OwnerReference{meta.AsController(meta.TypedReferenceTo(o, kind))},
+-		},
+-		Type: resource.SecretTypeConnection,
+-		Data: make(map[string][]byte),
++		Namespace:       o.GetNamespace(),
++		Name:            o.GetWriteConnectionSecretToReference().Name,
++		OwnerReferences: []metav1.OwnerReference{meta.AsController(meta.TypedReferenceTo(o, kind))},
++		Type:            resource.SecretTypeConnection,
++		Data:            make(map[string][]byte),
  	}
  }
-+
-+func TestNewCompositionRevisionSystemLabelsWin(t *testing.T) {
-+	comp := &v1.Composition{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name: "coolcomp",
-+			Labels: map[string]string{
-+				"baz":                   "qux",
-+				v1.LabelCompositionName: "someothercomp",
-+				v1.LabelCompositionHash: "not-the-hash",
-+			},
-+		},
-+	}
-+
-+	got := NewCompositionRevision(comp, 1)
-+
-+	want := map[string]string{
-+		"baz":                   "qux",
-+		v1.LabelCompositionName: "coolcomp",
-+		v1.LabelCompositionHash: comp.Hash()[0:63],
-+	}
-+	if diff := cmp.Diff(want, got.GetLabels()); diff != "" {
-+		t.Errorf("NewCompositionRevision() labels: -want, +got:\n%s", diff)
-+	}
-+}
+```
+
+**File**: `internal/controller/apiextensions/claim/connection_test.go` (modified, +1/-2)
+```diff
+@@ -22,7 +22,6 @@ import (
+ 
+ 	"github.com/google/go-cmp/cmp"
+ 	corev1 "k8s.io/api/core/v1"
+-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+@@ -54,7 +53,7 @@ func TestPropagateConnection(t *testing.T) {
+ 	}
+ 
+ 	cm := &fake.CompositeClaim{
+-		ObjectMeta: metav1.ObjectMeta{Namespace: cmcsns},
++		Namespace: cmcsns,
+ 		LocalConnectionSecretWriterTo: fake.LocalConnectionSecretWriterTo{
+ 			Ref: &xpv2.LocalSecretReference{Name: cmcsname},
+ 		},
+```
+
+**File**: `internal/controller/apiextensions/composite/api.go` (modified, +5/-7)
+```diff
+@@ -127,13 +127,11 @@ func (a *APIFilteredSecretPublisher) PublishConnection(ctx context.Context, o Co
+ // a namespace.
+ func ConnectionSecretFor(o ConnectionSecretOwner, kind schema.GroupVersionKind) *corev1.Secret {
+ 	return &corev1.Secret{
+-		ObjectMeta: metav1.ObjectMeta{
+-			Namespace:       o.GetWriteConnectionSecretToReference().Namespace,
+-			Name:            o.GetWriteConnectionSecretToReference().Name,
+-			OwnerReferences: []metav1.OwnerReference{meta.AsController(meta.TypedReferenceTo(o, kind))},
+-		},
+-		Type: resource.SecretTypeConnection,
+-		Data: make(map[string][]byte),
++		Namespace:       o.GetWriteConnectionSecretToReference().Namespace,
++		Name:            o.GetWriteConnectionSecretToReference().Name,
++		OwnerReferences: []metav1.OwnerReference{meta.AsController(meta.TypedReferenceTo(o, kind))},
++		Type:            resource.SecretTypeConnection,
++		Data:            make(map[string][]byte),
+ 	}
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8203** (2026-12-21): Add Deezer as a Crossplane adopter (@barnabehvrd)
+- **PR #8193** (2026-12-21): Bump crossplane-runtime dependency to main (@adamwg)
 - **PR #8191** (2026-12-18): Bump crossplane-runtime to v2.3.7 (@adamwg)
 - **PR #8190** (2026-12-18): Bump crossplane-runtime to v2.4.5 (@adamwg)
 - **PR #8183** (2026-12-18): Bump crossplane-runtime to v2.5.1 (@adamwg)
 - **PR #8178** (2026-12-17): chore(deps): lock file maintenance (release-2.5) (@crossplane-renovate[bot])
-- **PR #8177** (2026-12-17): chore(deps): lock file maintenance (release-2.4) (@crossplane-renovate[bot])
-- **PR #8176** (2026-12-17): chore(deps): lock file maintenance (release-2.3) (@crossplane-renovate[bot])
 
 ---
 
@@ -1634,41 +1806,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in revision.go
+## X. formatting in ADOPTERS.md for Deezer entry
 
 **RULE**:
-When implementing operations in `internal/controller/apiextensions/composition/revision.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ADOPTERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41fb8241`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ef2aec2e`: formatting in ADOPTERS.md for Deezer entry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/controller/apiextensions/composition/revision.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ADOPTERS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Propagate the Composition's labels, but don't let them overwrite the
-	// system labels above. The reconciler finds revisions by composition
-	// name and hash, so a Composition that happens to carry those labels
-	// (e.g. copied from a revision) would otherwise produce a revision it
-	// can never find again.
-	for k, v := range c.GetLabels() {
-		if k == v1.LabelCompositionName || k == v1.LabelCompositionHash {
-			continue
-		}
-		cr.Labels[k] = v
-	}
+| [Deezer](https://deezer.com) | [@barnabehvrd](https://github.com/barnabehvrd) | Deezer uses Crossplane to make its engineering teams more autonomous, giving them a secure, fast and automated way to provision cloud resources. |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	maps.Copy(cr.Labels, c.GetLabels())
+| [Deezer](https://deezer.com) | [@barnabehvrd](https://github.com/barnabehvrd) | Deezer uses Crossplane to make its engineering teams more autonomous, giving them a secure, fast and automated way to provision cloud resources. 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41fb8241` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ef2aec2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

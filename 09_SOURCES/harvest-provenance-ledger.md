@@ -20898,3 +20898,6 @@ Every entry in this ledger must capture:
 | `learn-github-fastapi-fastapi` | `https://github.com/tiangolo/fastapi` | `2d6a8849` | Multi-dimensional audit evidence | 2026-12-21T23:18:08.895Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `13df7d0b` | Multi-dimensional audit evidence | 2026-12-21T23:18:11.900Z |
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `b93959d2` | Multi-dimensional audit evidence | 2026-12-21T23:18:17.461Z |
+| `learn-huggingface-huggingfaceswarms-smolswarm-9b` | `https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-21T23:30:44.008Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `d53264db` | Multi-dimensional audit evidence | 2026-12-21T23:30:56.777Z |
+| `learn-dom-d-2434814c` | `project://hf-huggingfaceswarms-smolswarm-9b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md` | 2026-12-21T23:31:30.389Z |

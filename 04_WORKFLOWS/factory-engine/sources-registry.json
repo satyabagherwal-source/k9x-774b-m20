@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T23:18:21.349Z",
-    "lastVerified": "2026-12-21T23:18:21.349Z",
+    "lastChecked": "2026-12-21T23:31:00.631Z",
+    "lastVerified": "2026-12-21T23:31:00.631Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T22:36:53.835Z",
+    "lastChecked": "2026-12-21T23:30:58.330Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T22:36:53.835Z"
+    "lastVerified": "2026-12-21T23:30:58.330Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -311,8 +311,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T16:51:24.646Z",
-    "lastVerified": "2026-12-21T16:51:24.646Z",
+    "lastChecked": "2026-12-21T23:30:52.849Z",
+    "lastVerified": "2026-12-21T23:30:52.849Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -5382,22 +5382,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "crossplane-crossplane": {
-    "name": "crossplane",
+    "name": "crossplane/crossplane",
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T19:09:05.999Z",
-    "lastVerified": "2026-12-20T19:09:05.999Z",
+    "lastChecked": "2026-12-21T23:30:55.050Z",
+    "lastVerified": "2026-12-21T23:30:55.050Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
+    "contentHash": "9fa2dbd98e729f7ef9d8db4e8c2f456fa6ddb1592779fbe8245f952680bf8d01",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "41fb8241"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sfu-db-connector-x": {
     "name": "sfu-db/connector-x",
@@ -8012,8 +8011,8 @@
     "officialUrl": "https://github.com/datalevin/datalevin",
     "sourceType": "github",
     "technology": "Clojure",
-    "lastChecked": "2026-12-20T16:30:48.315Z",
-    "lastVerified": "2026-12-20T16:30:48.315Z",
+    "lastChecked": "2026-12-21T23:30:55.301Z",
+    "lastVerified": "2026-12-21T23:30:55.301Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-datalevin-datalevin",
@@ -10270,9 +10269,9 @@
   "zoontek-react-native-bootsplash": {
     "name": "react-native-bootsplash",
     "officialUrl": "https://github.com/zoontek/react-native-bootsplash",
-    "lastChecked": "2026-12-18T11:50:11.984Z",
+    "lastChecked": "2026-12-21T23:30:47.814Z",
     "revisionIdentifier": "b1edfdf3",
-    "lastVerified": "2026-12-18T11:50:11.984Z"
+    "lastVerified": "2026-12-21T23:30:47.814Z"
   },
   "aliarifsoydas-sitemap-checker": {
     "name": "sitemap-checker",
@@ -12458,9 +12457,9 @@
   "pallets-flask": {
     "name": "flask",
     "officialUrl": "https://github.com/pallets/flask",
-    "lastChecked": "2026-12-16T03:20:57.770Z",
+    "lastChecked": "2026-12-21T23:30:45.504Z",
     "revisionIdentifier": "49943b5a",
-    "lastVerified": "2026-12-16T03:20:57.770Z"
+    "lastVerified": "2026-12-21T23:30:45.504Z"
   },
   "xotahal-react-native-material-ui": {
     "name": "react-native-material-ui",
@@ -17487,6 +17486,23 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 23,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-huggingfaceswarms-smolswarm-9b": {
+    "name": "HuggingFaceSwarms/SmolSwarm-9B",
+    "officialUrl": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-21T23:30:43.026Z",
+    "lastVerified": "2026-12-21T23:30:43.026Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-huggingfaceswarms-smolswarm-9b",
+    "contentHash": "d2378dd32d1bffe488f4cb4e456a9d5ba744b01af0277ce8e0d4a9bf03b6f9d9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

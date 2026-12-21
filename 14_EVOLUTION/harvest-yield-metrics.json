@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T23:18:17.469Z",
-  "total_cycles_completed": 19591,
-  "total_learnings_persisted": 19591,
-  "total_rules_promoted": 16602,
+  "last_updated": "2026-12-21T23:30:56.783Z",
+  "total_cycles_completed": 19593,
+  "total_learnings_persisted": 19593,
+  "total_rules_promoted": 16603,
   "history": [
-    {
-      "timestamp": "2026-12-20T23:03:25.880Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T23:03:34.052Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T23:15:47.746Z",
       "repository": "oxc-project/oxc",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T23:18:17.469Z",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
       "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:30:44.015Z",
+      "repository": "HuggingFaceSwarms/SmolSwarm-9B",
+      "learningId": "learn-huggingface-huggingfaceswarms-smolswarm-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:30:56.783Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

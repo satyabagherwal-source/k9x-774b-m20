@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T23:18:31.230Z",
-  "total_verified_learnings": 9380,
+  "last_updated": "2026-12-21T23:31:38.525Z",
+  "total_verified_learnings": 9381,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39377,
+  "total_items": 39382,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112574,10 +112574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "repository": "crossplane/crossplane",
-      "source_version": "41fb8241",
-      "content_hash": "12578765d11d358054b32d99420a76491250a3b7a3cb3b748f18b4b8b52482a1",
+      "source_version": "d53264db",
+      "content_hash": "5d9504f7bfc6d9677b6ccde909e6f8947c04520bb5f3443dca7155e66ceb3dd3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T15:34:42.230Z"
+      "persisted_at": "2026-12-21T23:30:57.474Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane",
@@ -112586,10 +112586,10 @@
       "relative_path": "08_VERIFICATION/crossplane-crossplane-verification-protocol-empirical-defect-shield-for-crosspla.md",
       "title": "Verification Protocol: Empirical Defect Shield for crossplane/crossplane",
       "repository": "crossplane/crossplane",
-      "source_version": "41fb8241",
-      "content_hash": "91f037f3cd44f12cd60ac343021f03a1be0299b25343b3c002325ad765b1f8d2",
+      "source_version": "d53264db",
+      "content_hash": "6121c391618af3371a034291d9e45754e38be906717d7afe34d6f7d0a462a1a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:34:42.632Z"
+      "persisted_at": "2026-12-21T23:30:57.840Z"
     },
     "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594": {
       "item_id": "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594",
@@ -112695,9 +112695,9 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddece418ef7efc3859d7bd6ac3c1040c775e10a3ef554dcf8d19b9f92e84b713",
+      "content_hash": "2e538fa49e7a13fe69f620caf8541da0d34914d795a70a74a7511f8dc58c84f4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T15:36:08.073Z"
+      "persisted_at": "2026-12-21T23:31:36.020Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning",
@@ -112707,9 +112707,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crossplane-crossplane-learnings",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "70fea73771ce3295443a668bc701b10502ffde60fabab0cdbc071dfa476d38d3",
+      "content_hash": "18cb4ef1047b65093539b73feb0d61d5ee6c1690c527bd7e786fe2e5bd8058a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:36:08.447Z"
+      "persisted_at": "2026-12-21T23:31:36.352Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -273911,8 +273911,8 @@
       "slug": "crossplane-crossplane",
       "platform": "github",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "41fb8241",
-      "content_hash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
+      "source_version": "d53264db",
+      "content_hash": "9fa2dbd98e729f7ef9d8db4e8c2f456fa6ddb1592779fbe8245f952680bf8d01",
       "dossier_path": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "promoted_rules": [
@@ -273955,6 +273955,11 @@
           "number": 14779,
           "title": "Empirical Invariant Guard in revision.go",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15355,
+          "title": "formatting in ADOPTERS.md for Deezer entry",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273962,7 +273967,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T15:34:40.814Z",
+      "verified_at": "2026-12-21T23:30:56.415Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -543340,13 +543345,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SBEZ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SP9I-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ae768dfc7f01dda50c34a77aa91ac9d7e3cf66aae8127f8382c6ce68c8aa803",
+      "content_hash": "6efff6d23ad508b21d574557c76433946a0524e92f468ca00a83406ff2bdd331",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T21:11:21.804Z"
+      "persisted_at": "2026-12-21T23:31:37.831Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -543356,9 +543361,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7bcd0a16906c9474ad1bc61a4dfe6d959a1395f83b94261b2f330c3c0242817",
+      "content_hash": "d683fa377103af2e426576500191136230f56667f2c2b2c12a3cebd91d1f2805",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T21:11:22.343Z"
+      "persisted_at": "2026-12-21T23:31:38.201Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -543368,9 +543373,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "30c24d6405658a648142d7e244e0e94810d375fbf6b8f937ba7a0f8d5a841426",
+      "content_hash": "6e8fae7f0db62ad3a64e9f83298707f395f49712ab76eca8463667580576e3df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:11:22.783Z"
+      "persisted_at": "2026-12-21T23:31:38.525Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -553337,6 +553342,83 @@
       "content_hash": "8940500b1f907f7177ebe970675349b573a8614edc79cc82408436c4bf6c9bd0",
       "domain_letter": "M",
       "persisted_at": "2026-12-21T23:18:30.592Z"
+    },
+    "learn-huggingface-huggingfaceswarms-smolswarm-9b": {
+      "learning_id": "learn-huggingface-huggingfaceswarms-smolswarm-9b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "HuggingFaceSwarms/SmolSwarm-9B",
+      "repository": "HuggingFaceSwarms/SmolSwarm-9B",
+      "slug": "hf-huggingfaceswarms-smolswarm-9b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "source_version": "hf-huggingfaceswarms-smolswarm-9b",
+      "content_hash": "d2378dd32d1bffe488f4cb4e456a9d5ba744b01af0277ce8e0d4a9bf03b6f9d9",
+      "dossier_path": "07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-21T23:30:43.574Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-huggingfaceswarms-smolswarm-9b-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-huggingfaceswarms-smolswarm-9b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfaceswarms-smolswarm-9b-research-knowledge-intelligence-huggingfaceswa.md",
+      "title": "Research & Knowledge Intelligence: HuggingFaceSwarms/SmolSwarm-9B Core Invariants",
+      "repository": "HuggingFaceSwarms/SmolSwarm-9B",
+      "source_version": "hf-huggingfaceswarms-smolswarm-9b",
+      "content_hash": "2b69867eb637c310186ee896d52c97bfae2f1a737a1ba6fcc7bc1b2a254bebdc",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T23:30:44.374Z"
+    },
+    "rule-15355": {
+      "learning_id": "rule-15355",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15355,
+      "title": "formatting in ADOPTERS.md for Deezer entry",
+      "source_url": "https://github.com/crossplane/crossplane",
+      "source_version": "d53264db",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T23:30:56.415Z"
+    },
+    "candidate_directive-formatting-in-adopters-md-for-deezer-entry": {
+      "item_id": "candidate_directive-formatting-in-adopters-md-for-deezer-entry",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SNKV-formatting-in-adopters-md-for-deezer-entry.md",
+      "title": "formatting in ADOPTERS.md for Deezer entry",
+      "repository": "crossplane-crossplane-learnings",
+      "source_version": "HEAD",
+      "content_hash": "332b3fc743a3be1bc6554d5bc3528d1b3476d5d73ee35d4b0ee792123d93ddeb",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T23:31:35.647Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-huggingfaceswarms-smolswarm-9b-learnings-core": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfaceswarms-smolswarm-9b-learnings-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfaceswarms-smolswarm-9b-learnings-research-knowledge-intelligence-hf-h.md",
+      "title": "Research & Knowledge Intelligence: hf-huggingfaceswarms-smolswarm-9b-learnings Core Invariants",
+      "repository": "hf-huggingfaceswarms-smolswarm-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47edd1c93f6a477840e8ef6666cc53705151b3704a3226ef23a0a4b62927d4f6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T23:31:30.997Z"
     }
   },
   "ai-builder-brain": {
