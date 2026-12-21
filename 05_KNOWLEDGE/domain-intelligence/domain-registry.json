@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T16:51:46.254Z",
+  "last_updated": "2026-12-21T17:07:13.245Z",
   "total_records": 4569,
   "domains": {
     "A": {
@@ -19556,8 +19556,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "6b6b49a97bd21bc6618b1dfd744a260e25728a8e7f0eab47df5b835ac67576e6",
-      "created_at": "2026-12-20T08:06:52.909Z"
+      "content_hash": "f7cf09abea5ed015af504d5cef66865417ce50c7812dfd8f4ddba350eee24352",
+      "created_at": "2026-12-21T17:07:02.508Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -22731,8 +22731,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "26fc4589261e7a36aec24995879c1a5dd72c67881768804a28934695d4fc66ab",
-      "created_at": "2026-12-20T00:00:06.036Z"
+      "content_hash": "24fb36f91e0b40f9ba63e88cf202e4080e99be8a8d096c51cbd70c259ccab790",
+      "created_at": "2026-12-21T17:06:47.674Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -22740,8 +22740,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "672ff56f9d404b87e9938f22b35f8b237b0819b878812e17ac883cfa92847b8b",
-      "created_at": "2026-12-20T00:00:19.094Z"
+      "content_hash": "5739d1531c63b48965d3931a08918226cb514c38be4244f6ce4a1840dfef6f28",
+      "created_at": "2026-12-21T17:07:08.261Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -28293,8 +28293,8 @@
       "title": "Technical Construction Intelligence: webpack/webpack Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-technical-construction-intelligence-webpack-webpack-core-invaria.md",
       "repository": "webpack/webpack",
-      "content_hash": "0f2319edc9da9640fb530a21a03f816eb1c735775a185c547658270252f06556",
-      "created_at": "2026-12-15T21:33:52.947Z"
+      "content_hash": "65923f79ac546edbd935e4a150677731d22e9c33f1160aa186e76593590fc6ba",
+      "created_at": "2026-12-21T17:06:51.724Z"
     },
     "domain_intelligence-technical-construction-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-electron-electron-core-invariants",
@@ -28353,8 +28353,8 @@
       "title": "Technical Construction Intelligence: webpack-webpack-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-learnings-technical-construction-intelligence-webpack-webpack-le.md",
       "repository": "webpack-webpack-learnings",
-      "content_hash": "c438268c37523dd5d904a023a68088c4ed65860b55ee82dfb434376a75f6d8ec",
-      "created_at": "2026-12-15T21:34:06.291Z"
+      "content_hash": "06d74538e0da1a4ea6c5c1b0911f5d4c81f196a7a8c5fb0bdbd2dad215c2082d",
+      "created_at": "2026-12-21T17:07:10.812Z"
     },
     "domain_intelligence-technical-construction-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-electron-electron-learnings-core-invariants",
@@ -32107,8 +32107,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "f8fcce92f42ac2f86198be2601349de11941391b4cb228578d4a9d53c50b54a3",
-      "created_at": "2026-12-19T06:58:17.656Z"
+      "content_hash": "4002eb1aede32e1b7163ac648ad2a7594511a643036f13fa39f1b45ae39fa140",
+      "created_at": "2026-12-21T17:06:55.976Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -53961,8 +53961,8 @@
       "title": "Design Intelligence: nsh07/Tomato Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nsh07-tomato-design-intelligence-nsh07-tomato-core-invariants.md",
       "repository": "nsh07/Tomato",
-      "content_hash": "d313b0ea6b2d8b999e8cef3ef6c686d8c3bde0b9e797bb6825f99f7aca3e0a47",
-      "created_at": "2026-12-11T07:16:27.173Z"
+      "content_hash": "d37b5d2ee99698306ca4fa625fdd15694c287211ae13a1b681b43fd219ab6887",
+      "created_at": "2026-12-21T17:06:53.898Z"
     },
     "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants",
@@ -53970,8 +53970,8 @@
       "title": "Design Intelligence: nsh07-tomato-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nsh07-tomato-learnings-design-intelligence-nsh07-tomato-learnings-core-invariant.md",
       "repository": "nsh07-tomato-learnings",
-      "content_hash": "d5548491e06a1e572509712ba591d4737e2cb983fdd49de05e3b958f75426a17",
-      "created_at": "2026-12-01T05:19:22.457Z"
+      "content_hash": "1692e7dda91fbb8c4fb2dbd32894393297a114ced0d8a76e3f7ccdd25645a833",
+      "created_at": "2026-12-21T17:07:13.245Z"
     },
     "domain_intelligence-research-knowledge-intelligence-harness-hub-inkling-2-mini-pi-adapted-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-harness-hub-inkling-2-mini-pi-adapted-core-invar",

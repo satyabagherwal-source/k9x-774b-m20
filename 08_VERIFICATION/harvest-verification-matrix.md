@@ -20792,3 +20792,8 @@
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T16:38:27.088Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-77496ED6` [Domain K] | Yes (`6921f9f1...`) |
 | `CYCLE-20261221-I0JR` | `2026-12-21T16:51:24.615Z` | `vitejs/vite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15297` | Yes (`a12a64dd...`) |
 | `CYCLE-20261221-I93W` | `2026-12-21T16:51:35.708Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15298` | Yes (`7f744e46...`) |
+| `CYCLE-20261221-1S0Z` | `2026-12-21T17:06:46.691Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15299` | Yes (`e6269ff0...`) |
+| `CYCLE-20261221-1V4O` | `2026-12-21T17:06:50.712Z` | `webpack/webpack` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15300` | Yes (`34238cf5...`) |
+| `CYCLE-20261221-1WRL` | `2026-12-21T17:06:52.833Z` | `nsh07/Tomato` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15301` | Yes (`ffdc4b9a...`) |
+| `CYCLE-20261221-1YJD` | `2026-12-21T17:06:55.129Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15302` | Yes (`f0f747b2...`) |
+| `CYCLE-20261221-23KR` | `2026-12-21T17:07:01.659Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15303` | Yes (`197b3d38...`) |

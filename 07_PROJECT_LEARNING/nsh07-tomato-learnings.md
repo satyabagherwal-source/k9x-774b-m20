@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nsh07-tomato-learnings.md`  
 > **Source**: github ([https://github.com/nsh07/Tomato](https://github.com/nsh07/Tomato))  
-> **Source Version**: `30d4172b`  
+> **Source Version**: `e731e611`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T07:16:24.084Z  
+> **Timestamp**: 2026-12-21T17:06:50.592Z  
 > **Learning ID**: `learn-github-nsh07-tomato`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nsh07-tomato-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nsh07/Tomato](https://github.com/nsh07/Tomato))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T07:16:24.076Z  
+> **Harvest Timestamp**: 2026-12-21T17:06:50.587Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Minimalist, data-oriented pomodoro timer for Android and Desktop based on Material 3 Expressive
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1582 stars
+- **Stars / Engagement**: 1591 stars
 
 ---
 
@@ -172,6 +172,8 @@ import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -338,6 +340,18 @@ actual fun Modifier.hideCursor(): Modifier {
     // TODO: implement this later
     return this
 }
+
+actual fun blurredDialogProperties(
+    dismissOnBackPress: Boolean,
+    dismissOnClickOutside: Boolean,
+    usePlatformDefaultWidth: Boolean,
+    blurBehindRadius: Dp,
+): DialogProperties = DialogProperties(
+    dismissOnBackPress = dismissOnBackPress,
+    dismissOnClickOutside = dismissOnClickOutside,
+    usePlatformDefaultWidth = usePlatformDefaultWidth,
+    blurBehindRadius = blurBehindRadius,
+)
 ```
 
 ### Core Architecture Module: `shared/src/androidMain/kotlin/org/nsh07/pomodoro/utils/Utils.android.kt`
@@ -714,6 +728,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.window.core.layout.WindowSizeClass
 import org.nsh07.pomodoro.ui.settingsScreen.viewModel.SettingsAction
 
@@ -874,6 +889,22 @@ expect fun Modifier.androidSystemGestureExclusion(): Modifier
 expect fun htmlToAnnotatedString(html: String): AnnotatedString
 
 expect fun Modifier.hideCursor(): Modifier
+
+/**
+ * Default backdrop blur radius applied behind dialogs.
+ */
+val ModalBackdropBlurRadius: Dp = 20.dp
+
+/**
+ * Returns [DialogProperties] configured with a cross-window blur behind the dialog on platforms
+ * that support it (Android 12+).
+ */
+expect fun blurredDialogProperties(
+    dismissOnBackPress: Boolean = true,
+    dismissOnClickOutside: Boolean = true,
+    usePlatformDefaultWidth: Boolean = true,
+    blurBehindRadius: Dp = ModalBackdropBlurRadius,
+): DialogProperties
 ```
 
 ### Core Architecture Module: `shared/src/commonMain/kotlin/org/nsh07/pomodoro/ui/settingsScreen/screens/backupRestore/viewModel/BackupRestoreState.kt`
@@ -1137,259 +1168,102 @@ expect val currentOS: OS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cfe57447` (2026-12-08)
-**Commit Message**: fix(strings): remove duplicate Android res registration and use CMP Res in androidApp
+### Incident Patch 1: `149fae7a` (2026-12-19)
+**Commit Message**: fix(desktop): bundle jdk.security.auth module for Linux file dialogs
 
-**File**: `androidApp/build.gradle.kts` (modified, +1/-0)
+**File**: `desktopApp/build.gradle.kts` (modified, +4/-0)
 ```diff
-@@ -145,6 +145,7 @@ dependencies {
-     implementation(libs.androidx.adaptive)
-     implementation(libs.compose.ui)
-     implementation(libs.androidx.material3)
-+    implementation(libs.components.resources)
+@@ -45,6 +45,10 @@ compose.desktop {
+             vendor = "Nishant Mishra"
+             licenseFile.set(project.file("../LICENSE"))
  
-     implementation(libs.androidx.glance.appwidget)
-     implementation(libs.androidx.glance.material3)
++            // Required by FileKit / dbus-java-transport-native-unixsocket on Linux
++            // (prevents NoClassDefFoundError: com/sun/security/auth/module/UnixSystem)
++            modules("jdk.security.auth")
++
+             targetFormats(
+                 TargetFormat.AppImage,
+                 TargetFormat.Deb,
 ```
 
-**File**: `androidApp/src/foss/java/org/nsh07/pomodoro/billing/TomatoPlusPaywallDialog.kt` (modified, +10/-7)
-```diff
-@@ -35,12 +35,15 @@ import androidx.compose.runtime.Composable
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.platform.LocalUriHandler
--import androidx.compose.ui.res.painterResource
--import androidx.compose.ui.res.stringResource
- import androidx.compose.ui.text.style.TextAlign
- import androidx.compose.ui.unit.dp
--import org.nsh07.pomodoro.R
-+import org.jetbrains.compose.resources.painterResource
-+import org.jetbrains.compose.resources.stringResource
- import org.nsh07.pomodoro.ui.theme.LocalAppFonts
-+import tomato.shared.generated.resources.Res
-+import tomato.shared.generated.resources.bmc
-+import tomato.shared.generated.resources.tomato_foss
-+import tomato.shared.generated.resources.tomato_foss_desc
- 
- @Composable
- fun TomatoPlusPaywallDialog(
-@@ -59,20 +62,20 @@ fun TomatoPlusPaywallDialog(
-     ) {
-         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-             Icon(
--                painterResource(R.drawable.bmc),
-+                painterResource(Res.drawable.bmc),
-                 null,
-                 tint = colorScheme.onSurface
-             )
-             Spacer(Modifier.height(16.dp))
-             Text(
--                stringResource(R.string.tomato_foss),
-+                stringResource(Res.string.tomato_foss),
-                 style = typography.headlineSmall,
-                 fontFamily = LocalAppFonts.current.topBarTitle,
-                 color = colorScheme.onSurface
-             )
-             Spacer(Modifier.height(8.dp))
-             Text(
--                stringResource(R.string.tomato_foss_desc, "BuyMeACoffee"),
-+                stringResource(Res.string.tomato_foss_desc, "BuyMeACoffee"),
-                 textAlign = TextAlign.Center,
-                 color = colorScheme.onSurfaceVariant,
-                 modifier = Modifier.padding(horizontal = 24.dp)
-@@ -82,7 +85,7 @@ fun TomatoPlusPaywallDialog(
-                 onClick = { uriHandler.openUri("https://coff.ee/nsh07") },
-                 shapes = ButtonDefaults.shapes()
-             ) {
--                Text(stringResource(R.string.bmc))
-+                Text(stringResource(Res.string.bmc))
-             }
-         }
-     }
-```
+---
 
-**File**: `androidApp/src/foss/java/org/nsh07/pomodoro/ui/settingsScreen/components/AboutButtons.kt` (modified, +17/-11)
+### Incident Patch 2: `88329f39` (2026-12-19)
+**Commit Message**: fix(ui): side panel not adapting to screen size changes in timer screen
+
+**File**: `shared/src/commonMain/kotlin/org/nsh07/pomodoro/ui/timerScreen/TimerScreen.kt` (modified, +15/-5)
 ```diff
-@@ -25,12 +25,18 @@ import androidx.compose.material3.Text
+@@ -24,12 +24,16 @@ import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.VerticalDragHandle
+ import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
++import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+ import androidx.compose.material3.adaptive.layout.AdaptStrategy
+ import androidx.compose.material3.adaptive.layout.AnimatedPane
+ import androidx.compose.material3.adaptive.layout.SupportingPaneScaffold
+ import androidx.compose.material3.adaptive.layout.SupportingPaneScaffoldDefaults
++import androidx.compose.material3.adaptive.layout.SupportingPaneScaffoldRole
++import androidx.compose.material3.adaptive.layout.ThreePaneScaffoldDestinationItem
++import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
++import androidx.compose.material3.adaptive.layout.calculateThreePaneScaffoldValue
+ import androidx.compose.material3.adaptive.layout.rememberPaneExpansionState
+-import androidx.compose.material3.adaptive.navigation.rememberSupportingPaneScaffoldNavigator
  import androidx.compose.runtime.Composable
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.platform.LocalUriHandler
--import androidx.compose.ui.res.painterResource
--import androidx.compose.ui.res.stringResource
- import androidx.compose.ui.unit.dp
--import org.nsh07.pomodoro.R
-+import org.jetbrains.compose.resources.painterResource
-+import org.jetbrains.compose.resources.stringResource
- import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
- import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
-+import tomato.shared.generated.resources.Res
-+import tomato.shared.generated.resources.bmc
-+import tomato.shared.generated.resources.bmc_desc
-+import tomato.shared.generated.resources.help_with_translation
-+import tomato.shared.generated.resources.help_with_translation_desc
-+import tomato.shared.generated.resources.open_in_browser
-+import tomato.shared.generated.resources.weblate
- 
- @Composable
- fun TopButton(modifier: Modifier = Modifier) {
-@@ -39,15 +45,15 @@ fun TopButton(modifier: Modifier = Modifier) {
-         onClick = { uriHandler.openUri("https://coff.ee/nsh07") },
-         leadingContent = {
-             Icon(
--                painterResource(R.drawable.bmc),
-+                painterResource(Res.drawable.bmc),
-                 tint = colorScheme.primary,
-                 contentDescription = null,
-                 modifier = Modifier.size(24.dp)
-             )
-         },
--        content = { Text(stringResource(R.string.bmc)) },
--        supportingContent = { Text(stringResource(R.string.bmc_desc)) },
--        trailingContent = { Icon(painterResource(R.drawable.open_in_browser), null) },
-+        content = { Text(stringResource(Res.string.bmc)) },
-+        supportingContent = { Text(stringResource(Res.string.bmc_desc)) },
-+        trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
-         shapes = segmentedListItemShapes(0, 2),
-         colors = listItemColors,
-         modifier = modifier
-@@ -61,15 +67,15 @@ fun BottomButton(modifier: Modifier = Modifier) {
-         onClick = { uriHandler.openUri("https://hosted.weblate.org/engage/tomato/") },
-         leadingContent = {
-             Icon(
--                painterResource(R.drawable.weblate),
-+                painterResource(Res.drawable.weblate),
-                 tint = colorScheme.secondary,
-                 contentDescription = null,
-                 modifier = Modifier.size(24.dp)
-             )
-         },
--        content = { Text(stringResource(R.string.help_with_translation)) },
--        supportingContent = { Text(stringResource(R.string.help_with_translation_desc)) },
--        trailingContent = { Icon(painterResource(R.drawable.open_in_browser), null) },
-+        content = { Text(stringResource(Res.string.help_with_translation)) },
-+        supportingContent = { Text(stringResource(Res.string.help_with_translation_desc)) },
-+        trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
-         shapes = segmentedListItemShapes(1, 2),
-         colors = listItemColors,
-         modifier = modifier
-```
-
-**File**: `androidApp/src/play/java/org/nsh07/pomodoro/billing/TomatoPlusPaywallDialog.kt` (modified, +4/-3)
-```diff
-@@ -25,13 +25,14 @@ import androidx.compose.material3.Scaffold
- import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.CompositionLocalProvider
  import androidx.compose.runtime.remember
- import androidx.compose.ui.Modifier
--import androidx.compose.ui.res.painterResource
- import androidx.compose.ui.unit.dp
- import com.revenuecat.purchases.ui.revenuecatui.Paywall
- import com.revenuecat.purchases.ui.revenuecatui.PaywallOptions
- import com.revenuecat.purchases.ui.revenuecatui.customercenter.CustomerCenter
--import org.nsh07.pomodoro.R
-+import org.jetbrains.compose.resources.painterResource
- import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
-+import tomato.shared.generated.resources.Res
-+import tomato.shared.generated.resources.clear
+@@ -59,15 +63,21 @@ fun SharedTransitionScope.TimerScreen(
+     onOpenTopicSettings: () -> Unit,
+     modifier: Modifier = Modifier
+ ) {
+-    val navigator = rememberSupportingPaneScaffoldNavigator(
+-        adaptStrategies = SupportingPaneScaffoldDefaults.adaptStrategies(supportingPaneAdaptStrategy = AdaptStrategy.Hide)
++    val directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())
++    val scaffoldValue = calculateThreePaneScaffoldValue(
++        maxHorizontalPartitions = directive.maxHorizontalPartitions,
++        adaptStrategies = SupportingPaneScaffoldDefaults.adaptStrategies(
++            supportingPaneAdaptStrategy = AdaptStrategy.Hide
++        ),
++        currentDestination = ThreePaneScaffoldDestinationItem<Any>(SupportingPaneScaffoldRole.Main),
++        maxVerticalPartitions = directive.maxVerticalPartitions
+     )
+     val expansionState = rememberPaneExpansionState()
  
- @Composable
- fun TomatoPlusPaywallDialog(
-@@ -55,7 +56,7 @@ fun TomatoPlusPaywallDialog(
-                     .padding(16.dp)
-             ) {
-                 Icon(
--                    painterResource(R.drawable.clear),
-+                    painterResource(Res.drawable.clear),
-                     null
-                 )
-             }
+     SeededTheme(seedColor = currentTopic.color) {
+         SupportingPaneScaffold(
+-            directive = navigator.scaffoldDirective,
+-            scaffoldState = navigator.scaffoldState,
++            directive = directive,
++            value = scaffoldValue,
+             mainPane = {
+                 AnimatedPane {
+                     TimerMainPane(
 ```
 
-**File**: `androidApp/src/play/java/org/nsh07/pomodoro/ui/settingsScreen/components/AboutButtons.kt` (modified, +17/-10)
-```diff
-@@ -25,12 +25,19 @@ import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.platform.LocalUriHandler
--import androidx.compose.ui.res.painterResource
--import androidx.compose.ui.res.stringResource
- import androidx.compose.ui.unit.dp
--import org.nsh07.pomodoro.R
-+import org.jetbrains.compose.resources.painterResource
-+import org.jetbrains.compose.resources.stringResource
- import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
- import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
-+import tomato.shared.generated.resources.Res
-+import tomato.shared.generated.resources.help_with_translation
-+import tomato.shared.generated.resources.help_with_translation_desc
-+import tomato.shared.generated.resources.open_in_browser
-+import tomato.shared.generated.resources.play_store
-+import tomato.shared.generated.resources.rate_on_google_play
-+import tomato.shared.generated.resources.rate_on_google_play_desc
-+import tomato.shared.generated.resources.weblate
- 
- @Composable
- fun TopButton(modifier: Modifier = Modifier) {
-@@ -39,15 +46,15 @@ fun TopButton(modifier: Modifier = Modifier) {
-         onClick = { uriHandler.openUri("https://hosted.weblate.org/engage/tomato/") },
-         leadingContent = {
-             Icon(
--                painterResource(R.drawable.weblate),
-+                painterResource(Res.drawable.weblate),
-                 tint = colorScheme.primary,
-                 contentDescription = null,
-                 modifier = Modifier.size(24.dp)
-             )
-         },
--        content = { Text(stringResource(R.string.help_with_translation)) },
--        supportingContent = { Text(stringResource(R.string.help_with_translation_desc)) },
--        trailingContent = { Icon(painterResource(R.drawable.open_in_browser), null) },
-+        content = { Text(stringResource(Res.string.help_with_translation)) },
-+        supportingContent = { Text(stringResource(Res.string.help_with_translation_desc)) },
-+        trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
-         shapes = segmentedListItemShapes(0, 2),
-         colors = listItemColors,
-         modifier = modifier
-@@ -61,14 +68,14 @@ fun BottomButton(modifier: Modifier = Modifier) {
-         onClick = { uriHandler.openUri("https://play.google.com/store/apps/details?id=org.nsh07.pomodoro") },
-         leadingContent = {
-             Icon(
--                painterResource(R.drawable.play_store),
-+                painterResource(Res.drawable.play_store),
-                 tint = colorScheme.secondary,
-                 contentDescription = null,
-                 modifier = Modifier.size(24.dp)
-             )
-         },
--        content = { Text(stringResource(R.string.rate_on_google_play)) },
--        supportingContent = { Text(stringResource(R.string.rate_on_google_play_desc)) },
-+        content = { Text(stringResource(Res.string.rate_on_google_play)) },
-+        supportingContent = { Text(stringResource(Res.string.rate_on_google_play_desc)) },
-         shapes = segmentedListItemShapes(1, 2),
-         colors = listItemColors,
-         modifier = modifier
-```
+---
 
-**File**: `shared/build.gradle.kts` (modified, +0/-6)
+### Incident Patch 3: `6ccdad5c` (2026-12-10)
+**Commit Message**: fix(deps): update revenuecat to v11
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -166,9 +166,3 @@ dependencies {
- ksp {
-     arg("room.schemaLocation", "$projectDir/schemas")
- }
--
--androidComponents {
--    onVariants { variant ->
--        variant.sources.res?.addStaticSourceDirectory("src/commonMain/composeResources")
--    }
--}
+@@ -22,7 +22,7 @@ ksp = "2.3.12"
+ lifecycleRuntime = "2.11.0"
+ materialKolor = "6.0.0"
+ navigation3 = "1.3.0-alpha01"
+-revenuecat = "10.22.0"
++revenuecat = "11.8.0"
+ room = "3.0.3"
+ sqlite = "2.7.1"
+ vico = "3.3.1"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #334** (2026-12-20): fix(desktop): bundle jdk.security.auth module for Linux file dialogs (@cnvuls)
+- **PR #325** (2026-12-20): fix(deps): update revenuecat to v11 (@renovate[bot])
 - **PR #324** (closed): test: add end-to-end UI tests for the timer (@rahulj-123)
 - **PR #310** (2026-09-17): fix(deps): update all non-major dependencies (@renovate[bot])
 - **PR #308** (2026-09-10): fix(deps): update all non-major dependencies (@renovate[bot])
 - **PR #304** (2026-09-01): chore(deps): update actions/setup-java action to v6 (@renovate[bot])
-- **PR #303** (2026-09-10): Add Dimu under the Special Thanks section of the README (@pdimu)
-- **PR #300** (2026-09-01): fix(deps): update all non-major dependencies (@renovate[bot])
 
 ---
 
@@ -1409,21 +1283,24 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. strings): remove duplicate Android res registration and use CMP Res in androidAp
+## X. desktop): bundle jdk.security.auth module for Linux file dialogs
 
 **RULE**:
-When implementing operations in `androidApp/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nsh07/Tomato. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktopApp/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nsh07/Tomato. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cfe57447`: strings): remove duplicate Android res registration and use CMP Res in androidApp. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `149fae7a`: desktop): bundle jdk.security.auth module for Linux file dialogs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `androidApp/build.gradle.kts`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/build.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    implementation(libs.components.resources)
+            // Required by FileKit / dbus-java-transport-native-unixsocket on Linux
+            // (prevents NoClassDefFoundError: com/sun/security/auth/module/UnixSystem)
+            modules("jdk.security.auth")
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1433,4 +1310,4 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cfe57447` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `149fae7a` are properly handled with clean fallback behavior.

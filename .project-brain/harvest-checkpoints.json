@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T16:51:35.724Z",
+  "last_updated": "2026-12-21T17:07:01.676Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2976,14 +2976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webpack-webpack",
-      "content_hash": "067ebd5ce2a198dc83d4aa1d3139651b40097d0c8100bfdec8b9a8c3f9b99fe0",
-      "verified_at": "2026-12-15T21:33:52.295Z",
+      "content_hash": "34238cf5204511e843f07c003f01c7249850e5f6ce453fb494559a1f62d03217",
+      "verified_at": "2026-12-21T17:06:50.733Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T21:33:52.295Z"
+      "last_updated": "2026-12-21T17:06:50.733Z"
     },
     "rollup/rollup": {
       "repository": "rollup/rollup",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "543fe4134caee151ad012bd17e5b509cbae1af43010020366c490cd264e8cb4b",
-      "verified_at": "2026-12-19T06:58:16.662Z",
+      "content_hash": "f0f747b2fb7de8e0857d4df385718fc07b12b012db62b4a095a45b1b7e74f224",
+      "verified_at": "2026-12-21T17:06:55.145Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:58:16.662Z"
+      "last_updated": "2026-12-21T17:06:55.145Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -5961,14 +5961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clementtsang-bottom",
-      "content_hash": "601c3d9e9de59f0b7d45043cdf5b048c168c78e4107c424ae26150cff64ba444",
-      "verified_at": "2026-12-20T00:00:05.022Z",
+      "content_hash": "e6269ff00785b47c7db12d59455aec8f5256123bf3ab1e6f074c4327dbca96c9",
+      "verified_at": "2026-12-21T17:06:46.709Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:00:05.022Z"
+      "last_updated": "2026-12-21T17:06:46.709Z"
     },
     "jhen0409/react-native-debugger": {
       "repository": "jhen0409/react-native-debugger",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "3bbb21953b0a659512ab5930cad448175fe0a44217ac37c79010ef7366234afa",
-      "verified_at": "2026-12-20T08:06:50.990Z",
+      "content_hash": "197b3d38392723e96fb06955ffa53947a3125e8c670d7d759d5bd0f2815cff16",
+      "verified_at": "2026-12-21T17:07:01.675Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T08:06:50.990Z"
+      "last_updated": "2026-12-21T17:07:01.675Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -12321,14 +12321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nsh07-tomato",
-      "content_hash": "3791e6b675d9ce1395a1efc32c858bbe449461d7a99a32f7eb316ae65282d3d7",
-      "verified_at": "2026-12-11T07:16:26.349Z",
+      "content_hash": "ffdc4b9ad62b8f5c8a29fc1d21c40752447766f95ebb8af8a5df9f323ac8c950",
+      "verified_at": "2026-12-21T17:06:52.849Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T07:16:26.349Z"
+      "last_updated": "2026-12-21T17:06:52.849Z"
     },
     "modelcontextprotocol/kotlin-sdk": {
       "repository": "modelcontextprotocol/kotlin-sdk",
