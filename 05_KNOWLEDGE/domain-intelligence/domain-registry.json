@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T04:34:39.445Z",
-  "total_records": 4547,
+  "last_updated": "2026-12-21T04:46:04.951Z",
+  "total_records": 4548,
   "domains": {
     "A": {
       "total": 53,
@@ -135,7 +135,7 @@
       ]
     },
     "D": {
-      "total": 1466,
+      "total": 1467,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1602,7 +1602,8 @@
         "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
         "DOM-D-B52E2B73",
         "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i",
-        "DOM-D-9895A721"
+        "DOM-D-9895A721",
+        "DOM-D-38D6A50D"
       ]
     },
     "E": {
@@ -26504,8 +26505,8 @@
       "title": "Technical Construction Intelligence: webrecorder/pywb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-technical-construction-intelligence-webrecorder-pywb-core-invar.md",
       "repository": "webrecorder/pywb",
-      "content_hash": "2393f264733063cefaf7af9df52f5bb6b8ced83f2c3daed669ee50bfaecd52d8",
-      "created_at": "2026-12-15T10:13:37.340Z"
+      "content_hash": "7ef1aeac0e1a008bc15fd4d94c3bdf7b01f1c319a2ab1875bfc4f64e89a4d395",
+      "created_at": "2026-12-21T04:45:26.444Z"
     },
     "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-core-invariants",
@@ -26556,8 +26557,8 @@
       "title": "Technical Construction Intelligence: webrecorder-pywb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-learnings-technical-construction-intelligence-webrecorder-pywb-.md",
       "repository": "webrecorder-pywb-learnings",
-      "content_hash": "a78520bf20759555ff3d55f9395e9805d6148ff16c7a51a17dacb5788d7aa70c",
-      "created_at": "2026-12-15T10:14:46.263Z"
+      "content_hash": "e8c2fa422e30ac4fd3ae5cd23104112064b414a69eeb36d30dc06e1ea2dd471a",
+      "created_at": "2026-12-21T04:45:38.710Z"
     },
     "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-learnings-core-invariants",
@@ -41738,8 +41739,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "7512ceeae2b1fd703bca5a8006073e2428d25f1809a78aa662587150d7c979ed",
-      "created_at": "2026-12-19T11:46:33.479Z"
+      "content_hash": "a94136a972d95c202ee271563df2bbc9818c9ba3eaee548347b9f4a334c2baab",
+      "created_at": "2026-12-21T04:45:23.774Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -41747,8 +41748,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "b07ae4fcd52cc663700bde49848ad3f396a55892a3cdd29ab2ee5b4fda6917a0",
-      "created_at": "2026-12-19T11:46:40.775Z"
+      "content_hash": "99025362c3d778389dc537d4edf9a5e1eb6bfdf1f863cb4d597827c24d1c7fda",
+      "created_at": "2026-12-21T04:45:33.512Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",
@@ -45902,8 +45903,8 @@
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "8a563176b47f940982bb4407dbf7c9dbcb5c480a18597fa1617b99ab67e9932e",
-      "created_at": "2026-12-17T18:42:41.983Z"
+      "content_hash": "d8f0c7a07edbc0ab1052dc92e000fe23d2dd97f75563f48d83b01ad48c5669ca",
+      "created_at": "2026-12-21T04:45:27.410Z"
     },
     "DOM-D-95A94518": {
       "record_id": "DOM-D-95A94518",
@@ -45962,8 +45963,8 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-learnings-search-distribution-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "85021358edc864a22eef37b7fd6843289f7cdfd6324e2dd95fd6d07949b05cc2",
-      "created_at": "2026-12-17T18:43:00.970Z"
+      "content_hash": "546b5040d66185cf55d1f59db443f7ec3a90531ad1e5a8d5d12304a9eed152c0",
+      "created_at": "2026-12-21T04:46:04.951Z"
     },
     "DOM-D-615F4579": {
       "record_id": "DOM-D-615F4579",
@@ -81922,6 +81923,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T04:34:29.684Z"
+    },
+    "DOM-D-38D6A50D": {
+      "record_id": "DOM-D-38D6A50D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): msasikanth/twine",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  \n> **Source**: github ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  \n> **Source Version**: `30a874c6`  \n> **License**: GPL-3.0  \n> **Synthesized By**: zero-clone-structural-synthes",
+      "content_hash": "0be54acfffef8e955cbd001f058d600043d0476b90cc67d22d81e803c3f8b11a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  \n> **Source**: github ([https://github.com/msasikant -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  \n> **Source**: github ([https://github.com/msasikant",
+      "provenance": {
+        "source_uri": "project://msasikanth-twine/msasikanth-twine-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T04:45:39.180Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (msasikanth-twine)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of msasikanth-twine"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T04:46:03.575Z"
     }
   }
 }

@@ -7653,10 +7653,10 @@
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "f2fa49ca",
+    "sourceVersion": "30a874c6",
     "license": "GPL-3.0",
-    "contentHash": "cd5e0bf33a0d43e5f0508d05c2979a3b40e9bafadd5e11ee538d8c3f3ce0de67",
-    "lastHarvestedAt": "2026-12-17T18:42:41.188Z",
+    "contentHash": "f610020764022efe303f78a07fa12dcb2c635605776a8819843637eff1ba4bfa",
+    "lastHarvestedAt": "2026-12-21T04:45:27.043Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {
@@ -9233,10 +9233,10 @@
     "repository": "webrecorder/pywb",
     "platform": "github",
     "sourceUrl": "https://github.com/webrecorder/pywb",
-    "sourceVersion": "c67763d2",
+    "sourceVersion": "2e227f23",
     "license": "GPL-3.0",
-    "contentHash": "2e51a62f8293e2a6dfba6d6de336d088ac7b1a4d2d4d74155619df22cd4363f6",
-    "lastHarvestedAt": "2026-12-15T10:13:36.152Z",
+    "contentHash": "dfca77726ed57f27cefd556e90d277f4b04808e2c2802af96d3682aa77314391",
+    "lastHarvestedAt": "2026-12-21T04:45:25.717Z",
     "learningId": "learn-github-webrecorder-pywb"
   },
   "kruszoneq-macusb": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "e268dc21",
+    "sourceVersion": "5be33725",
     "license": "Apache-2.0",
-    "contentHash": "3287ed4a85baced394aeab4853252c260dae9c83bd36bb986e11e7e76cec6e2a",
-    "lastHarvestedAt": "2026-12-19T11:46:32.505Z",
+    "contentHash": "b1fb6624a5e4bd7fc4b8064d471acc093729a83d8fc53a5f9a741cfa292a9f0c",
+    "lastHarvestedAt": "2026-12-21T04:45:23.020Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

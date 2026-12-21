@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-SMQ8",
-    "timestamp": "2026-12-18T21:20:35.600Z",
-    "repository": "microsoft/Security-101",
-    "learningId": "learn-github-microsoft-security-101",
-    "contentHash": "8dba188f22e55b8ff9748937781f93a6145654d2cfc4a76c11e5c3cca58b92d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-7OSG",
-    "timestamp": "2026-12-18T21:32:18.112Z",
-    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "ed9e10bbdda9d51d23e40ba8693ba5d058f076dd480485316e8f7e1eec1b59f6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-7V07",
-    "timestamp": "2026-12-18T21:32:26.167Z",
-    "repository": "RevenueCat/purchases-ios",
-    "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "290976a15716b00cffa4c276c9f7d1a6cee88edad8fc720ac23b89d77f72d3d2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-Q9US",
     "timestamp": "2026-12-18T21:46:45.220Z",
     "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -7492,6 +7447,51 @@
     "contentHash": "d9801b7f81d27601ce63fcf5a59b14fe4c4e4fb97be9fba3f528489d5eb0a278",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-KC7C",
+    "timestamp": "2026-12-21T04:45:23.016Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "b1fb6624a5e4bd7fc4b8064d471acc093729a83d8fc53a5f9a741cfa292a9f0c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-KEA9",
+    "timestamp": "2026-12-21T04:45:25.713Z",
+    "repository": "webrecorder/pywb",
+    "learningId": "learn-github-webrecorder-pywb",
+    "contentHash": "dfca77726ed57f27cefd556e90d277f4b04808e2c2802af96d3682aa77314391",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-KFB0",
+    "timestamp": "2026-12-21T04:45:27.036Z",
+    "repository": "msasikanth/twine",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "f610020764022efe303f78a07fa12dcb2c635605776a8819843637eff1ba4bfa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

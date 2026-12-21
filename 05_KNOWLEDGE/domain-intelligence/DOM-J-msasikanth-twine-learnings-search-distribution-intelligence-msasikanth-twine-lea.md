@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T18:43:00.464Z",
+  "timestamp": "2026-12-21T04:46:04.808Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-msasikanth-twine-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [msasikanth-twine-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T18:43:00.464Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T04:46:04.808Z`  
 > **Learning ID**: `LEARN-EVO-msasikanth-twine-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from msasikanth-twine-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source**: github ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
-> **Source Version**: `f2fa49ca`  
+> **Source Version**: `30a874c6`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T18:42:39.295Z  
+> **Timestamp**: 2026-12-21T04:45:26.074Z  
 > **Learning ID**: `learn-github-msasikanth-twine`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:42:39.290Z  
+> **Harvest Timestamp**: 2026-12-21T04:45:26.071Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Twine: A multiplatform RSS reader built using Kotlin and Compose
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2475 stars
+- **Stars / Engagement**: 2480 stars
 
 ---
 
@@ -64,6 +64,110 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `androidApp/src/foss/kotlin/dev/sasikanth/rss/reader/media/tts/SherpaAndroidEngineFactoryImpl.kt`
+```
+/*
+ * Copyright 2026 Sasikanth Miriyampalli
+ *
+ * Licensed under the GPL, Version 3.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.gnu.org/licenses/gpl-3.0.en.html
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+package dev.sasikanth.rss.reader.media.tts
+
+import android.content.Context
+import android.util.Log
+import com.k2fsa.sherpa.onnx.GenerationConfig
+import com.k2fsa.sherpa.onnx.OfflineTts
+import com.k2fsa.sherpa.onnx.OfflineTtsConfig
+import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
+import com.k2fsa.sherpa.onnx.OfflineTtsSupertonicModelConfig
+import java.io.File
+
+class SherpaAndroidEngineFactoryImpl : AndroidSherpaEngineFactory {
+
+  override fun create(context: Context, modelDir: File): AndroidSherpaEngine {
+    System.loadLibrary("sherpa-onnx-jni")
+
+    val supertonicConfig =
+      OfflineTtsSupertonicModelConfig(
+        durationPredictor = File(modelDir, "duration_predictor.int8.onnx").absolutePath,
+        textEncoder = File(modelDir, "text_encoder.int8.onnx").absolutePath,
+        vectorEstimator = File(modelDir, "vector_estimator.int8.onnx").absolutePath,
+        vocoder = File(modelDir, "vocoder.int8.onnx").absolutePath,
+        ttsJson = File(modelDir, "tts.json").absolutePath,
+        unicodeIndexer = File(modelDir, "unicode_indexer.bin").absolutePath,
+        voiceStyle = File(modelDir, "voice.bin").absolutePath,
+      )
+    val numThreads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
+    val modelConfig =
+      OfflineTtsModelConfig(
+        supertonic = supertonicConfig,
+        numThreads = numThreads,
+        provider = "cpu",
+        debug = false,
+      )
+    val config = OfflineTtsConfig(model = modelConfig)
+    val tts = OfflineTts(assetManager = null, config = config)
+
+    return SherpaAndroidEngineImpl(tts)
+  }
+}
+
+private class SherpaAndroidEngineImpl(private val tts: OfflineTts) : AndroidSherpaEngine {
+
+  override fun synthesize(
+    text: String,
+    voiceId: Int,
+    speed: Float,
+    shouldContinue: () -> Boolean,
+  ): SynthesizedSpeech? {
+    val maxSpeakerId = (tts.numSpeakers() - 1).coerceAtLeast(0)
+    val genConfig =
+      GenerationConfig(
+        sid = voiceId.coerceIn(0, maxSpeakerId),
+        speed =
+          speed.coerceIn(
+            ArticleTtsModelSpec.MIN_SPEECH_SPEED,
+            ArticleTtsModelSpec.MAX_SPEECH_SPEED,
+          ),
+        numSteps = ArticleTtsModelSpec.DEFAULT_NUM_STEPS,
+        extra = mapOf("lang" to "na", "silence_duration" to "0.2"),
+      )
+
+    val audio =
+      try {
+        tts.generateWithConfigAndCallback(text, genConfig) { _ -> if (shouldContinue()) 1 else 0 }
+      } catch (e: Throwable) {
+        Log.e(TAG, "Failed to synthesize speech segment", e)
+        return null
+      }
+
+    if (!shouldContinue()) return null
+    val samples = audio.samples
+    if (samples.isEmpty()) return null
+    return SynthesizedSpeech(pcm16Le = floatsToPcm16Le(samples), sampleRate = audio.sampleRate)
+  }
+
+  override fun release() {
+    tts.release()
+  }
+}
+
+private const val TAG = "SherpaTtsEngine"
+
+```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/dev/sasikanth/rss/reader/CloudSyncWorker.kt`
 ```
@@ -273,6 +377,7 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequest
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkerParameters
+import dev.sasikanth.rss.reader.data.audio.AudioDownloadManager
 import dev.sasikanth.rss.reader.data.repository.RssRepository
 import dev.sasikanth.rss.reader.data.repository.SettingsRepository
 import dev.sasikanth.rss.reader.logging.CrashReporter
@@ -285,6 +390,7 @@ class PostsCleanUpWorker(
   workerParameters: WorkerParameters,
   private val rssRepository: RssRepository,
   private val settingsRepository: SettingsRepository,
+  private val audioDownloadManager: AudioDownloadManager,
 ) : CoroutineWorker(context, workerParameters) {
 
   companion object {
@@ -312,6 +418,7 @@ class PostsCleanUpWorker(
 
       if (feedsDeletedFrom.isNotEmpty()) {
         rssRepository.updateFeedsLastCleanUpAt(feedsDeletedFrom)
+        audioDownloadManager.pruneOrphanFiles()
       }
       return Result.success()
     } catch (e: CancellationException) {
@@ -598,7 +705,8 @@ class AndroidNotifier(private val context: Context) : Notifier {
         PermissionChecker.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
 
       if (status != PermissionChecker.PERMISSION_GRANTED) {
-        val result = PermissionRequestBridge.requestPermission()?.await()
+        val result =
+          PermissionRequestBridge.requestPermission(Manifest.permission.POST_NOTIFICATIONS)?.await()
         if (result == PermissionRequestBridge.PermissionResult.PermanentlyDenied) {
           openSettings()
         }
@@ -620,75 +728,17 @@ class AndroidNotifier(private val context: Context) : Notifier {
 
 ```
 
-### Core Architecture Module: `core/base/src/androidMain/kotlin/dev/sasikanth/rss/reader/notifications/PermissionRequestBridge.kt`
-```
-/*
- * Copyright 2026 Sasikanth Miriyampalli
- *
- * Licensed under the GPL, Version 3.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     https://www.gnu.org/licenses/gpl-3.0.en.html
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- *
- */
-
-package dev.sasikanth.rss.reader.notifications
-
-import kotlinx.coroutines.CompletableDeferred
-
-object PermissionRequestBridge {
-  private var requestAction: ((CompletableDeferred<PermissionResult>) -> Unit)? = null
-
-  fun register(action: (CompletableDeferred<PermissionResult>) -> Unit) {
-    requestAction = action
-  }
-
-  fun unregister() {
-    requestAction = null
-  }
-
-  fun requestPermission(): CompletableDeferred<PermissionResult>? {
-    val deferred = CompletableDeferred<PermissionResult>()
-    val action = requestAction
-    return if (action != null) {
-      action(deferred)
-      deferred
-    } else {
-      null
-    }
-  }
-
-  sealed interface PermissionResult {
-    data object Granted : PermissionResult
-
-    data object Denied : PermissionResult
-
-    data object PermanentlyDenied : PermissionResult
-  }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2058** (2026-12-16): **Expanded layout not working as expected on iPad**
-  *Symptoms*: **Describe the bug** On iPad, When a thumbnail for the feed item is available, title and description overlap it instead of showing below it  **To Reproduce** Steps to reproduce the behavior: 1. Menu -> Settings -> Appearence & Layout -> Layout 2. Click on 'Expanded' 3. Open a feed with items with a thumbnail  **Screenshots** ![image](https://github.com/user-attachments/assets/debd235d-e2b5-437e-92c5-e7e8e0e4abc8)  **Device Information**  - Device: IPad Air 11  - OS: iPadOS 27.2.1  - App Version: 3.14.0
+- **Issue #2086** (2026-12-21): **Feed not working**
+  *Symptoms*: Hi,  this RSS works in other readers, but not in Twine https://www.elcorreogallego.es/rss/section/47029 🤔  Any idea?  Thank you for your work!  Greetings, ifrit
 
-- **Issue #2042** (2026-12-12): **Mark read on scroll causes jumpy UI**
-  *Symptoms*: Enabling the option to mark as read causes the feed list to jump as the reas items are removed.  **To Reproduce** Steps to reproduce the behavior: 1. Enable mark as read on scroll  2. Switch to the unread view on home 3. Scroll down through articles 4. Watch the list jump as you scroll past read articles.   **Device Information**  - OS: Android 17  - App Version 3.13.0-FOSS
-  **Post-Mortem & Fix Analysis**:
-  > Can you share a screen recording of the issue, please
+- **Issue #2066** (2026-12-18): **Very slow feed and feed group loading**
+  *Symptoms*: **Describe the bug** Feeds and feed groups load very slowly since the last update. When switching between groups or opening an article and returning back to a feed or feed group, only the top article shows and the rest of the articles in the feed are gone as the feed lags and tries to load. Initial loads of content take a while too.    **To Reproduce** Steps to reproduce the behavior: 1. Click into a group 2. Open an article 3. Scroll down to end of article 4. Exit article back to feed group. Top article will be there most of the time (tho not always), but the rest of the articles in the feed will be gone and they'll take a little bit to load and reappear.    **Feed Information** All feeds are having this issue   **Device Information**  - Device: Pixel 9 XL Pro  - OS: Android 17 via GrapheneOS   - App Version: 3.14.0-FOSS   **Screenshots**  <img width="1008" height="2244" alt="Screenshot_20261216-224807" src="https://github.com/user-attachments/assets/508b6a06-4367-4dd5-9d82-f773354cb607" /> <img width="1008" height="2244" alt="Screenshot_20261216-230656" src="https://github.com/user-attachments/assets/b609945e-01d4-47ba-a14d-b3218f60d852" /> <img width="1008" height="2244" alt="Screenshot_20261217-083839" src="https://github.com/user-attachments/assets/91369b27-b138-4c6c-a89d-38889eb86153" />
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -705,122 +755,453 @@ object PermissionRequestBridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a461a94d` (2026-12-17)
-**Commit Message**: Backfill articles for newly added feeds in FreshRSS and Miniflux sync
+### Incident Patch 1: `3a573cae` (2026-12-20)
+**Commit Message**: Move reader audio download action into post overflow menu
 
-Return newly added remote stream and feed IDs from syncSubscriptions and run per-feed article syncs during incremental refreshes so new subscriptions are not limited to the 24-hour window.
-
-**File**: `core/data/src/commonMain/kotlin/dev/sasikanth/rss/reader/data/sync/freshrss/FreshRSSSyncCoordinator.kt` (modified, +8/-5)
+**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +0/-1)
 ```diff
-@@ -122,10 +122,13 @@ class FreshRSSSyncCoordinator(
-       pushChanges(syncStartTime)
- 
-       // 2. Sync Subscriptions
--      syncSubscriptions(syncStartTime)
-+      val newRemoteStreamIds = syncSubscriptions(syncStartTime)
-       updateSyncState(SyncState.InProgress(0.3f))
- 
-       // 3. Sync Articles
-+      if (!isInitialSync) {
-+        newRemoteStreamIds.forEach { streamId -> syncArticles(streamId = streamId) }
-+      }
-       val lastSyncedAt =
-         refreshPolicy.fetchLastSyncedAt()?.minus(24.hours) ?: syncStartTime.minus(14.days)
-       val newerThan = lastSyncedAt.epochSeconds
-@@ -345,11 +348,11 @@ class FreshRSSSyncCoordinator(
-       }
-   }
- 
--  private suspend fun syncSubscriptions(syncStartTime: Instant): Boolean {
-+  private suspend fun syncSubscriptions(syncStartTime: Instant): List<String> {
-     val subscriptions = freshRssSource.subscriptions().subscriptions
-     val localFeeds = rssRepository.allFeedsBlocking()
-     val localGroups = rssRepository.allFeedGroupsBlocking()
--    var hasNewSubscriptions = false
-+    val newRemoteStreamIds = mutableListOf<String>()
- 
-     // 1. Handle remote deletions
-     val remoteIds = subscriptions.map { it.id }.toSet()
-@@ -433,7 +436,7 @@ class FreshRSSSyncCoordinator(
-               fetchedAt = null,
-             )
-             .also {
--              hasNewSubscriptions = true
-+              newRemoteStreamIds.add(subscription.id)
-               rssRepository.updateFeedRemoteId(subscription.id, it, syncStartTime)
-             }
-         }
-@@ -491,7 +494,7 @@ class FreshRSSSyncCoordinator(
- 
-     purgeDeletedSources()
- 
--    return hasNewSubscriptions
-+    return newRemoteStreamIds
-   }
- 
-   private suspend fun syncArticles(
+@@ -865,7 +865,6 @@
+   <string name="downloadsClearAll">Clear all</string>
+   <string name="downloadsClearAllTitle">Clear all downloads?</string>
+   <string name="downloadsClearAllMessage">Episodes stay in your feeds and can be downloaded again.</string>
+-  <string name="removeDownloadDialogTitle">Remove download?</string>
+   <string name="downloadsSectionActive">Downloading</string>
+   <string name="downloadsSectionFailed">Failed</string>
+   <plurals name="downloadsEpisodeCount">
 ```
 
-**File**: `core/data/src/commonMain/kotlin/dev/sasikanth/rss/reader/data/sync/miniflux/MinifluxSyncCoordinator.kt` (modified, +6/-5)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/home/ui/PostActionBar.kt` (modified, +35/-26)
 ```diff
-@@ -129,7 +129,7 @@ class MinifluxSyncCoordinator(
-       pushChanges(syncStartTime)
+@@ -322,32 +322,7 @@ internal fun PostActionBar(
  
-       // 2. Sync Subscriptions
--      syncSubscriptions(syncStartTime)
-+      val newRemoteFeedIds = syncSubscriptions(syncStartTime)
-       updateSyncState(SyncState.InProgress(0.3f))
+       if (showAudioDownloadIndicator && audioDownloadStatus != null) {
+         Spacer(Modifier.requiredWidth(6.dp))
+-        when (audioDownloadStatus) {
+-          AudioDownloadStatus.QUEUED,
+-          AudioDownloadStatus.DOWNLOADING -> {
+-            CircularProgressIndicator(
+-              modifier = Modifier.requiredSize(12.dp),
+-              strokeWidth = 1.5.dp,
+-              color = colorScheme.onSurfaceVariant,
+-            )
+-          }
+-          AudioDownloadStatus.COMPLETED -> {
+-            Icon(
+-              imageVector = TwineIcons.DownloadDone,
+-              contentDescription = stringResource(Res.string.audioDownloaded),
+-              tint = colorScheme.onSurfaceVariant,
+-              modifier = Modifier.requiredSize(14.dp),
+-            )
+-          }
+-          AudioDownloadStatus.FAILED -> {
+-            Icon(
+-              imageVector = TwineIcons.Refresh,
+-              contentDescription = stringResource(Res.string.audioDownloadFailed),
+-              tint = colorScheme.error,
+-              modifier = Modifier.requiredSize(14.dp),
+-            )
+-          }
+-        }
++        AudioDownloadStatusIndicator(status = audioDownloadStatus)
+       }
+     }
  
-       // 3. Sync Articles
-@@ -142,6 +142,7 @@ class MinifluxSyncCoordinator(
-           updateSyncState(SyncState.InProgress(0.3f + (0.4f * (index + 1) / allFeeds.size)))
+@@ -373,6 +348,40 @@ internal fun PostActionBar(
+   }
+ }
+ 
++@Composable
++internal fun AudioDownloadStatusIndicator(
++  status: AudioDownloadStatus,
++  modifier: Modifier = Modifier,
++) {
++  val colorScheme = AppTheme.colorScheme
++  when (status) {
++    AudioDownloadStatus.QUEUED,
++    AudioDownloadStatus.DOWNLOADING -> {
++      CircularProgressIndicator(
++        modifier = modifier.requiredSize(12.dp),
++        strokeWidth = 1.5.dp,
++        color = colorScheme.onSurfaceVariant,
++      )
++    }
++    AudioDownloadStatus.COMPLETED -> {
++      Icon(
++        imageVector = TwineIcons.DownloadDone,
++        contentDescription = stringResource(Res.string.audioDownloaded),
++        tint = colorScheme.onSurfaceVariant,
++        modifier = modifier.requiredSize(14.dp),
++      )
++    }
++    AudioDownloadStatus.FAILED -> {
++      Icon(
++        imageVector = TwineIcons.Refresh,
++        contentDescription = stringResource(Res.string.audioDownloadFailed),
++        tint = colorScheme.error,
++        modifier = modifier.requiredSize(14.dp),
++      )
++    }
++  }
++}
++
+ @Composable
+ private fun SourceInfo(
+   feedIcon: String,
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/PodcastReaderPage.kt` (modified, +10/-132)
+```diff
+@@ -44,11 +44,8 @@ import androidx.compose.foundation.lazy.LazyListState
+ import androidx.compose.foundation.lazy.itemsIndexed
+ import androidx.compose.foundation.lazy.rememberLazyListState
+ import androidx.compose.foundation.rememberScrollState
+-import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.text.selection.DisableSelection
+ import androidx.compose.foundation.verticalScroll
+-import androidx.compose.material3.CircularProgressIndicator
+-import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+@@ -58,15 +55,13 @@ import androidx.compose.runtime.derivedStateOf
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+-import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.runtime.saveable.rememberSaveable
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.platform.LocalDensity
+ import androidx.compose.ui.semantics.Role
+-import androidx.compose.ui.semantics.contentDescription
+ import androidx.compose.ui.semantics.role
+ import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.font.FontWeight
+@@ -79,21 +74,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
+ import androidx.window.core.layout.WindowSizeClass
+ import com.mikepenz.markdown.compose.components.MarkdownComponents
+ import com.mikepenz.markdown.model.State
+-import dev.sasikanth.rss.reader.components.ActionTooltip
+-import dev.sasikanth.rss.reader.components.AlertDialog
+ import dev.sasikanth.rss.reader.components.ConnectedButtonPosition
+ import dev.sasikanth.rss.reader.components.ConnectedIconButtonGroup
+ import dev.sasikanth.rss.reader.components.ConnectedLabelButton
+-import dev.sasikanth.rss.reader.components.IconButton
+-import dev.sasikanth.rss.reader.components.IconButtonSize
+ import dev.sasikanth.rss.reader.components.InverseButton
+ import dev.sasikanth.rss.reader.components.image.FeedIcon
+-import dev.sasikanth.rss.reader.core.model.local.AudioDownloadStatus
+ import dev.sasikanth.rss.reader.core.model.local.MediaChapter
+ import dev.sasikanth.rss.reader.core.model.local.ResolvedPost
+ import dev.sasikanth.rss.reader.data.repository.AudioSeekDuration
++import dev.sasikanth.rss.reader.home.ui.AudioDownloadStatusIndicator
+ import dev.sasikanth.rss.reader.home.ui.PostActions
+-import dev.sasikanth.rss.reader.media.LocalAudioDownloadManager
++import dev.sasikanth.rss.reader.home.ui.rememberAudioDownloadActionState
+ import dev.sasikanth.rss.reader.media.PlaybackState
+ import dev.sasikanth.rss.reader.reader.ReaderContentType
+ import dev.sasikanth.rss.reader.reader.ReaderScreenArgs
+@@ -102,11 +93,7 @@ import dev.sasikanth.rss.reader.reader.resolvePostListImageUrl
+ import dev.sasikanth.rss.reader.reader.ui.ImageClickEvent
+ import dev.sasikanth.rss.reader.reader.ui.READER_BACKDROP_SCROLL_FADE_DISTANCE
+ import dev.sasikanth.rss.reader.reader.ui.resolveReaderBackdropScrollVisibility
+-import dev.sasikanth.rss.reader.resources.icons.Close
+-import dev.sasikanth.rss.reader.resources.icons.Download
+-import dev.sasikanth.rss.reader.resources.icons.DownloadDone
+ import dev.sasikanth.rss.reader.resources.icons.OpenBrowser
+-import dev.sasikanth.rss.reader.resources.icons.Refresh
+ import dev.sasikanth.rss.reader.resources.icons.TwineIcons
+ import dev.sasikanth.rss.reader.ui.AppTheme
+ import dev.sasikanth.rss.reader.ui.FloatingEnterEffectSpec
+@@ -124,20 +111,12 @@ import dev.sasikanth.rss.reader.utils.truncateForDisplay
+ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.distinctUntilChanged
+ import kotlinx.coroutines.flow.map
+-import kotlinx.coroutines.launch
+ import org.jetbrains.compose.resources.stringResource
+ import twine.shared.generated.resources.Res
+-import twine.shared.generated.resources.buttonCancel
+-import twine.shared.generated.resources.cancelDownload
+-import twine.shared.generated.resources.downloadAudio
+ import twine.shared.generated.resources.openWebsite
+ import twine.shared.generated.resources.readerChapterSponsor
+ import twine.shared.generated.resources.readerChapters
+ import twine.shared.generated.resources.readerShowNotes
+-import twine.shared.generated.resources.remove
+-import twine.shared.generated.resources.removeDownload
+-import twine.shared.generated.resources.removeDownloadDialogTitle
+-import twine.shared.generated.resources.retryDownload
+ 
+ private const val HERO_ARTWORK_KEY = "podcast-hero-artwork"
+ private const val HERO_CONTROLS_KEY = "podcast-hero-controls"
+@@ -559,6 +538,7 @@ private fun PodcastHeroIdentity(
+   Spacer(Modifier.requiredHeight(12.dp))
+ 
+   DisableSelection {
++    val (audioDownloadStatus, onAudioDownloadAction) = rememberAudioDownloadActionState(readerPost)
+     var showDropdown by remember 
+```
+
+---
+
+### Incident Patch 2: `2ab3d9d1` (2026-12-20)
+**Commit Message**: Fix Android media session commands and speech playback sync
+
+Migrate MediaService.Callback from deprecated onConnect to onConnectAsync so controllers keep default player commands alongside custom speech commands, and start speech before swapping the session player.
+
+Expose timeline, audio attribute, and prepare commands on AndroidSpeechMediaPlayer, and listen for metadata, timeline, command, and parameter updates in AndroidAudioPlayer while tracking the active speech voice ID and awaiting command availability when switching back to ExoPlayer.
+
+**File**: `shared/src/androidMain/kotlin/dev/sasikanth/rss/reader/media/AndroidAudioPlayer.kt` (modified, +53/-3)
+```diff
+@@ -23,7 +23,9 @@ import android.os.Bundle
+ import androidx.core.net.toUri
+ import androidx.media3.common.MediaItem
+ import androidx.media3.common.MediaMetadata
++import androidx.media3.common.PlaybackParameters
+ import androidx.media3.common.Player
++import androidx.media3.common.Timeline
+ import androidx.media3.session.MediaController
+ import androidx.media3.session.SessionCommand
+ import androidx.media3.session.SessionToken
+@@ -40,11 +42,13 @@ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.asStateFlow
++import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.flow.update
+ import kotlinx.coroutines.guava.await
+ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
++import kotlinx.coroutines.withTimeoutOrNull
+ import me.tatarka.inject.annotations.Inject
+ 
+ private const val EXTRA_ORIGINAL_AUDIO_URL = "dev.sasikanth.rss.reader.EXTRA_ORIGINAL_AUDIO_URL"
+@@ -67,6 +71,8 @@ class AndroidAudioPlayer(
+   private val scope = CoroutineScope(SupervisorJob() + dispatchersProvider.main)
+   private var controller: MediaController? = null
+   private val controllerDeferred = CompletableDeferred<MediaController>()
++  private val availableCommandsFlow = MutableStateFlow(Player.Commands.EMPTY)
++  private var currentSpeechVoiceId: Int? = null
+   private var playJob: Job? = null
+   private var progressJob: Job? = null
+   private var sleepTimerJob: Job? = null
+@@ -78,6 +84,7 @@ class AndroidAudioPlayer(
+       val sessionToken = SessionToken(context, ComponentName(context, MediaService::class.java))
+       val controller = MediaController.Builder(context, sessionToken).buildAsync().await()
+       this@AndroidAudioPlayer.controller = controller
++      availableCommandsFlow.value = controller.availableCommands
+       controllerDeferred.complete(controller)
+ 
+       controller.addListener(
+@@ -108,9 +115,37 @@ class AndroidAudioPlayer(
+           ) {
+             updatePlaybackState()
+           }
++
++          override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
++            updatePlaybackState()
++          }
++
++          override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
++            updatePlaybackState()
++          }
++
++          override fun onTimelineChanged(timeline: Timeline, reason: Int) {
++            updatePlaybackState()
++          }
++
++          override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
++            updatePlaybackState()
++          }
++
++          override fun onPlaybackParametersChanged(playbackParameters: PlaybackParameters) {
++            updatePlaybackState()
++          }
++
++          override fun onAvailableCommandsChanged(availableCommands: Player.Commands) {
++            availableCommandsFlow.value = availableCommands
++            updatePlaybackState()
++          }
          }
-       } else {
-+        newRemoteFeedIds.forEach { remoteFeedId -> syncArticles(feedId = remoteFeedId) }
-         val after = lastSyncedAt.minus(24.hours).epochSeconds
-         syncArticles(after = after)
-       }
-@@ -385,11 +386,11 @@ class MinifluxSyncCoordinator(
-       }
+       )
+       updatePlaybackState()
++      if (controller.isPlaying) {
++        startProgressUpdate()
++      }
+     }
    }
  
--  private suspend fun syncSubscriptions(syncStartTime: Instant): Boolean {
-+  private suspend fun syncSubscriptions(syncStartTime: Instant): List<Long> {
-     val remoteFeeds = minifluxSource.feeds()
-     val localFeeds = rssRepository.allFeedsBlocking()
-     val localGroups = rssRepository.allFeedGroupsBlocking()
--    var hasNewSubscriptions = false
-+    val newRemoteFeedIds = mutableListOf<Long>()
- 
-     // 1. Handle remote deletions
-     val remoteIds = remoteFeeds.map { it.id.toString() }.toSet()
-@@ -499,7 +500,7 @@ class MinifluxSyncCoordinator(
-               fetchedAt = null,
+@@ -144,13 +179,19 @@ class AndroidAudioPlayer(
              )
-             .also {
--              hasNewSubscriptions = true
-+              newRemoteFeedIds.add(remoteFeed.id)
-               rssRepository.updateFeedRemoteId(remoteFeed.id.toString(), it, syncStartTime)
-             }
-         }
-@@ -561,7 +562,7 @@ class MinifluxSyncCoordinator(
-     rssRepository.applyRemoteFeedsHealth(remoteHealthUpdates)
-     purgeDeletedSources()
+             .build()
  
--    return hasNewSubscriptions
-+    return newRemoteFeedIds
++        currentSpeechVoiceId = null
+         val controller = controllerDeferred.await()
+         controller
+           .sendCustomCommand(
+             SessionCommand(MediaService.CMD_USE_EXO_PLAYER, Bundle.EMPTY),
+             Bundle.EMPTY,
+           )
+           .await()
++        if (!controller.isCommandAvailable(Player.COMMAND_SET_MEDIA_ITEM)) {
++          withTimeoutOrNull(2000L) {
++            availableCommandsFlow.first { it.contains(Player.COMMAND_SET_MEDIA_ITEM) }
++          }
++        }
+         controller.setMediaItem(mediaItem)
+         controller.prepare()
+ 
+@@ -174,6 +215,7 @@ class AndroidAudioPlayer(
+   ) {
+     if (segments.isEmpty()) return
+     playJob?.cancel()
++    currentSpeechVoiceId = voiceId
+     playJob =
+       scope.launch {
+         val controller = controllerDeferred.await()
+@@ -195,6 +237,8 @@ class AndroidAudioPlayer(
    }
  
-   private suspend fun syncArticles(
+   override fun setSpeechVoice(voiceId: Int) {
++    currentSpeechVoiceId = voiceId
++    updatePlaybackState()
+     scope.launch {
+       val controller = controller ?: return@launch
+       val args = Bundle().apply { putInt(MediaService.ARG_VOICE_ID, voiceId) }
+@@ -212,9 +256,12 @@ class AndroidAudioPlayer(
+ 
+   override fun stop() {
+     playJob?.cancel()
++    currentSpeechVoiceId = null
+     stopProgressUpdate()
+     controller?.stop()
+-    controller?.clearMediaItems()
++    if (controller?.isCommandAvailable(Player.COMMAND_CHANGE_MEDIA_ITEMS) == true) {
++      controller?.clearMediaItems()
++    }
+     sleepTimerJob?.cancel()
+     sleepTimerRemainingMillis = null
+     selectedSleepTimerOption = SleepTimerOption.None
+@@ -287,8 +334,11 @@ class AndroidAudioPlayer(
+     val extras = player.currentMediaItem?.mediaMetadata?.extras ?: player.mediaMetadata.extras
+     val isSpeech = extras?.getBoolean(AndroidSpeechMediaPlayer.EXTRA_IS_SPEECH, false) 
+```
+
+**File**: `shared/src/androidMain/kotlin/dev/sasikanth/rss/reader/media/AndroidSpeechMediaPlayer.kt` (modified, +7/-1)
+```diff
+@@ -40,6 +40,7 @@ import androidx.media3.common.PlaybackParameters
+ import androidx.media3.common.Player
+ import androidx.media3.common.SimpleBasePlayer
+ import androidx.media3.common.util.UnstableApi
++import androidx.media3.common.util.Util
+ import com.google.common.util.concurrent.Futures
+ import com.google.common.util.concurrent.ListenableFuture
+ import dev.sasikanth.rss.reader.data.repository.AudioSeekDuration
+@@ -81,14 +82,17 @@ internal class AndroidSpeechMediaPlayer(
+   private val availableCommands =
+     Player.Commands.Builder()
+       .addAll(
++        Player.COMMAND_PREPARE,
+         Player.COMMAND_PLAY_PAUSE,
+         Player.COMMAND_STOP,
+         Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM,
+         Player.COMMAND_SEEK_BACK,
+         Player.COMMAND_SEEK_FORWARD,
+         Player.COMMAND_SET_SPEED_AND_PITCH,
+         Player.COMMAND_GET_CURRENT_MEDIA_ITEM,
++        Player.COMMAND_GET_TIMELINE,
+         Player.COMMAND_GET_METADATA,
++        Player.COMMAND_GET_AUDIO_ATTRIBUTES,
+       )
+       .build()
+ 
+@@ -281,7 +285,7 @@ internal class AndroidSpeechMediaPlayer(
+           .setExtras(extras)
+           .build()
+       val mediaItem = MediaItem.Builder().setMediaId(postId).setMediaMetadata(metadata).build()
+-      val durationUs = if (currentDurationMs > 0L) C.msToUs(currentDurationMs) else C.TIME_UNSET
++      val durationUs = if (currentDurationMs > 0L) Util.msToUs(currentDurationMs) else C.TIME_UNSET
+       val itemData =
+         MediaItemData.Builder(postId)
+           .setMediaItem(mediaItem)
+@@ -298,6 +302,8 @@ internal class AndroidSpeechMediaPlayer(
+     return builder.build()
+   }
+ 
++  override fun handlePrepare(): ListenableFuture<*> = Futures.immediateVoidFuture()
++
+   override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
+     val session = activeSession
+     if (session == null) {
+```
+
+**File**: `shared/src/androidMain/kotlin/dev/sasikanth/rss/reader/media/MediaService.kt` (modified, +16/-14)
+```diff
+@@ -130,21 +130,23 @@ class MediaService : MediaSessionService() {
+ 
+     val sessionCallback =
+       object : MediaSession.Callback {
+-        override fun onConnect(
++        override fun onConnectAsync(
+           session: MediaSession,
+           controller: MediaSession.ControllerInfo,
+-        ): MediaSession.ConnectionResult {
+-          val baseResult = super.onConnect(session, controller)
+-          val commandsBuilder =
+-            baseResult.availableSessionCommands
+-              .buildUpon()
+-              .add(SessionCommand(CMD_PLAY_SPEECH, Bundle.EMPTY))
+-              .add(SessionCommand(CMD_SET_SPEECH_VOICE, Bundle.EMPTY))
+-              .add(SessionCommand(CMD_USE_EXO_PLAYER, Bundle.EMPTY))
+-          return MediaSession.ConnectionResult.accept(
+-            commandsBuilder.build(),
+-            baseResult.availablePlayerCommands,
+-          )
++        ): ListenableFuture<MediaSession.ConnectionResult> {
++          val builder = MediaSession.ConnectionResult.AcceptedResultBuilder(session, controller)
++          if (controller.isTrusted) {
++            val baseResult = builder.build()
++            val sessionCommands =
++              baseResult.availableSessionCommands
++                .buildUpon()
++                .add(SessionCommand(CMD_PLAY_SPEECH, Bundle.EMPTY))
++                .add(SessionCommand(CMD_SET_SPEECH_VOICE, Bundle.EMPTY))
++                .add(SessionCommand(CMD_USE_EXO_PLAYER, Bundle.EMPTY))
++                .build()
++            builder.setAvailableSessionCommands(sessionCommands)
++          }
++          return Futures.immediateFuture(builder.build())
+         }
+ 
+         override fun onCustomCommand(
+@@ -170,7 +172,6 @@ class MediaService : MediaSessionService() {
+               val speed = args.getFloat(ARG_SPEED, 1f)
+               exoPlayer.pause()
+               exoPlayer.clearMediaItems()
+-              session.setPlayer(activeSpeech)
+               activeSpeech.startSpeech(
+                 postId = postId,
+                 title = title,
+@@ -180,6 +181,7 @@ class MediaService : MediaSessionService() {
+                 voiceId = voiceId,
+                 speed = speed,
+               )
++              session.setPlayer(activeSpeech)
+               return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+             }
+             CMD_SET_SPEECH_VOICE -> {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2067** (2026-12-17): [300.161.*] Pre-release merge (@tramline-github[bot])
-- **PR #2064** (2026-12-17): [300.160.*] Pre-release merge (@tramline-github[bot])
-- **PR #2063** (2026-12-17): [300.159.*] Pre-release merge (@tramline-github[bot])
-- **PR #2062** (2026-12-17): [300.158.*] Pre-release merge (@tramline-github[bot])
-- **PR #2061** (2026-12-16): [300.157.*] Pre-release merge (@tramline-github[bot])
-- **PR #2060** (2026-12-16): Skip HTML extraction and postContent upserts for unchanged posts (@EliBlauBalto)
+- **PR #2088** (2026-12-21): [300.176.*] Pre-release merge (@tramline-github[bot])
+- **PR #2087** (2026-12-21): Fallback to browser headers in FeedFetcher when blocked by WAF (@msasikanth)
+- **PR #2085** (2026-12-20): [300.175.*] Pre-release merge (@tramline-github[bot])
+- **PR #2084** (2026-12-20): New Crowdin updates (@msasikanth)
+- **PR #2083** (2026-12-20): [300.174.*] Pre-release merge (@tramline-github[bot])
+- **PR #2082** (2026-12-20): [300.173.*] Pre-release merge (@tramline-github[bot])
 
 ---
 
@@ -834,48 +1215,6 @@ Return newly added remote stream and feed IDs from syncSubscriptions and run per
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Backfill articles for newly added feeds in FreshRSS and Miniflux sync
-
-**RULE**:
-When implementing operations in `core/data/src/commonMain/kotlin/dev/sasikanth/rss/reader/data/sync/freshrss/FreshRSSSyncCoordinator.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `a461a94d`: Backfill articles for newly added feeds in FreshRSS and Miniflux sync. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/data/src/commonMain/kotlin/dev/sasikanth/rss/reader/data/sync/freshrss/FreshRSSSyncCoordinator.kt`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```kotlin
-// Verified production-grade fix pattern:
-      val newRemoteStreamIds = syncSubscriptions(syncStartTime)
-      if (!isInitialSync) {
-        newRemoteStreamIds.forEach { streamId -> syncArticles(streamId = streamId) }
-      }
-  private suspend fun syncSubscriptions(syncStartTime: Instant): List<String> {
-    val newRemoteStreamIds = mutableListOf<String>()
-              newRemoteStreamIds.add(subscription.id)
-    return newRemoteStreamIds
-```
-
-**NEGATIVE CONSTRAINT**:
-```kotlin
-// Induced defect failure mode:
-      syncSubscriptions(syncStartTime)
-  private suspend fun syncSubscriptions(syncStartTime: Instant): Boolean {
-    var hasNewSubscriptions = false
-              hasNewSubscriptions = true
-    return hasNewSubscriptions
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a461a94d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

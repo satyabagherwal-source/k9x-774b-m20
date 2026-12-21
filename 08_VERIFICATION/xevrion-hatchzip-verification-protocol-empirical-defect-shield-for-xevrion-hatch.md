@@ -4,22 +4,22 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "e268dc21",
+  "source_version": "5be33725",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T11:46:33.040Z",
+  "timestamp": "2026-12-21T04:45:23.371Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `e268dc21`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T11:46:33.040Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `5be33725`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T04:45:23.371Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `xevrion/hatchzip` (Commit: `e268dc21`)
+- **Target Repository**: `xevrion/hatchzip` (Commit: `5be33725`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T11:46:30.079Z  
+> **Harvest Timestamp**: 2026-12-21T04:45:21.286Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3855 stars
+- **Stars / Engagement**: 3889 stars
 
 ---
 
@@ -1734,503 +1734,876 @@ fn drive() -> Result<&'static str> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a7b50ec` (2026-12-18)
-**Commit Message**: feat(gui): opt-in update checks and Update now through the update helper (#766)
+### Incident Patch 1: `b2eba93c` (2026-12-20)
+**Commit Message**: feat(updater): install updates from the Linux AppImage (#772)
 
-* feat(gui): opt-in update checks and Update now through the update helper
+* feat(updater): install updates from the Linux AppImage
 
-On the first start of an install that carries hatchzip-updater, the app
-asks once whether to check for updates automatically; it stays off
-unless the person says yes, and Settings changes it. When on, the
-helper is asked at most once a day, never while an extraction or a pack
-runs, and a newer version opens a window with its notes as plain text
-and Update now, Later and Skip this version. Update now is refused
-while a job runs; otherwise the helper downloads and checks the update,
-the app reads its output only up to ready and quits, and the helper
-installs it. A failed install is reported on the next start. With
-checks on, the 60-day reminder is not shown.
+The app passes the AppImage file it runs from, and the helper checks the
+download is a type 2 AppImage, copies it next to the installed one,
+checks the copy's SHA-256 against the signed feed, and renames it over
+the installed file once the app has quit and nothing runs from the
+AppImage: its runtime, or any process the runtime gave its path in
+APPIMAGE. The person's file name is kept, and the new AppImage is
+started without the old run's mount variables.
 
-README, SECURITY.md, the site and llms.txt say what the helper sends and
-that the extractor itself still never connects.
+* fix(updater): count only programs from the AppImage's mount as busy
 
-* fix(gui): never quit for an update while a job runs, and hold offers until idle
+In FUSE mode the AppImage runtime forks a mount process whose program
+is the AppImage file and which isn't the app's parent, so counting the
+file's own processes made every install busy. A process now counts when
+the runtime's APPIMAGE names the file and its program lies under the
+runtime's APPDIR, which leaves out the mount process and programs the
+app started elsewhere. apply starts with nothing but its standard
+streams open and without the AppImage variables, so it can't keep the
+old mount alive. CI builds an AppImage with the pinned runti
 
-No extraction, test, restore or pack starts while Update now downloads,
-and when the helper says ready the app checks again and stays open if a
-job runs; the helper then gi
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.github/workflows/ci.yml` (modified, +30/-0)
 ```diff
-@@ -23,6 +23,7 @@ When a version is tagged, the release workflow publishes its section below as th
+@@ -447,6 +447,36 @@ jobs:
+       - run: cargo fmt --manifest-path updater/Cargo.toml --check
+       - run: cargo clippy --manifest-path updater/Cargo.toml --all-targets --locked -- -D warnings
+       - run: cargo test --manifest-path updater/Cargo.toml --locked
++      # A real AppImage made with the runtime the release pins
++      # (packaging/linux/build-appimage.sh), its AppRun running sleep, to
++      # check which processes count as running from it, in FUSE mode, which
++      # is what people get. A runner without FUSE fails the step rather than
++      # test another mode.
++      - if: runner.os == 'Linux'
++        name: updater against a real AppImage
++        run: |
++          # Without the Microsoft package source, as above.
++          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
++          sudo apt-get update
++          sudo apt-get install -y --no-install-recommends squashfs-tools fuse3
++          url=$(sed -n 's/^RUNTIME_URL=//p' packaging/linux/build-appimage.sh)
++          sha=$(sed -n 's/^RUNTIME_SHA256=//p' packaging/linux/build-appimage.sh)
++          dir="$RUNNER_TEMP/appimage"
++          mkdir -p "$dir/AppDir/usr/bin"
++          curl -fsSL --proto '=https' -o "$dir/runtime" "$url"
++          echo "$sha  $dir/runtime" | sha256sum -c -
++          cp /bin/sleep "$dir/AppDir/usr/bin/sleep"
++          printf '#!/bin/sh\nexec "$APPDIR/usr/bin/sleep" "$@"\n' > "$dir/AppDir/AppRun"
++          chmod +x "$dir/AppDir/AppRun"
++          mksquashfs "$dir/AppDir" "$dir/app.squashfs" -root-owned -noappend -quiet
++          cat "$dir/runtime" "$dir/app.squashfs" > "$dir/Test.AppImage"
++          chmod +x "$dir/Test.AppImage"
++          if ! timeout 20 "$dir/Test.AppImage" 0; then
++            echo "::error::the AppImage runtime could not mount with FUSE on this runner"
++            exit 1
++          fi
++          HATCHZIP_TEST_APPIMAGE="$dir/Test.AppImage" \
++            cargo test --manifest-path updater/Cargo.toml --locked --lib a_real_appimage -- --ignored --nocapture
+       - if: runner.os == 'Linux'
+         uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+         with:
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ When a version is tagged, the release workflow publishes its section below as th
  - **Android: extract RAR archives,** single files and volume sets, with passwords. (#677)
  - **Android: extract several archives in a queue,** picked together or shared together. (#699, #717)
  - **App: What's new after an update, and a reminder when the version is old.** The first start of a newer version shows its highlights from the release notes built into the app, never on a first install. A build 60 days old or more says so on the start screen at most once every 14 days, except in Microsoft Store, Flatpak and Snap installs, which update themselves. Help > Check for updates shows the update command for Chocolatey, Homebrew cask, Flatpak and Snap installs. Nothing is fetched; Settings turns both notices off.
-+- **App: opt-in update checks and one-click updates on Windows and macOS.** The first start asks once whether to check for updates automatically (off unless you say yes). When on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub at most once a day and the app shows the new version's notes with Update now, Later and Skip this version. Update now downloads and verifies the setup, the MSI or the dmg, installs it once the app has quit and no other HatchZip program runs, and opens the app again. The extractor itself still makes no network connections. (#745, #746, #764)
+-- **App: opt-in update checks and one-click updates on Windows and macOS.** The first start asks once whether to check for updates automatically (off unless you say yes). When on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub at most once a day and the app shows the new version's notes with Update now, Later and Skip this version. Update now downloads and verifies the setup, the MSI or the dmg, installs it once the app has quit and no other HatchZip program runs, and opens the app again. The extractor itself still makes no network connections. (#745, #746, #764)
++- **App: opt-in update checks and one-click updates on Windows, macOS and Linux (AppImage).** The first start asks once whether to check for updates automatically (off unless you say yes). When on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub at most once a day and the app shows the new version's notes with Update now, Later and Skip this version. Update now downloads and verifies the setup, the MSI, the dmg or the AppImage, installs it once the app has quit and no other HatchZip program runs, and opens the app again. The extractor itself still makes no network connections. (#745, #746, #764, #766, #772)
  
  ### Changed
  
 ```
 
-**File**: `README.md` (modified, +5/-3)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -73,11 +73,11 @@ To keep the archive when there is room for both, choose **Extract here (keep arc
- 
- Open them with **File > Settings…** (Ctrl+, or Cmd+, on macOS), or the gear at the top right of the window. Every change applies at once and is saved; the main window's own controls and the right-click menu's windows use the same settings.
- 
--The app is in English, Arabic, Spanish, Hindi, Indonesian, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**. In Arabic the windows are laid out right to left.
-+The app is in English, Arabic, Spanish, Hindi, Indonesian, Korean, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**. In Arabic the windows are laid out right to left.
- 
- | Section | Setting | Default |
- |---|---|---|
--| General | **Language**: the system's, or English, Arabic, Spanish, Hindi, Indonesian, Russian, Simplified Chinese, Swedish or Turkish | The system language |
-+| General | **Language**: the system's, or English, Arabic, Spanish, Hindi, Indonesian, Korean, Russian, Simplified Chinese, Swedish or Turkish | The system language |
- | General | **Appearance**: System, Light or Dark | System |
- | General | **After extracting**: do nothing, or open the destination folder | Do nothing |
- | General | **Close the progress window when extraction completes**, for the window the right-click menu opens | On |
-@@ -206,6 +206,8 @@ winget and Chocolatey install the same setup as a manual install. The app recogn
+@@ -206,7 +206,7 @@ winget and Chocolatey install the same setup as a manual install. The app recogn
  
  After an update, the first start shows a short **What's new** window with the main changes of the new version, from the release notes built into the app, and a button for the full release notes. It does not appear on a first install. When the version running is 60 days old or more, the start screen shows one line saying how old it is, with **Check for updates**, at most once every 14 days. Installs from the Microsoft Store, Flatpak and Snap update themselves and never show it. Both are worked out from the version and the date of the source built into the app; nothing is fetched. Settings > General turns each off.
  
-+**Automatic update checks** are off unless you turn them on. The setup, the MSI, the portable zip, the dmg and the AppImage come with a small separate program, `hatchzip-updater`; on its first start the desktop app asks once whether to check for updates automatically, and Settings > General changes the answer. When on, the helper downloads one file from GitHub at most once a day, never while an extraction or a pack runs, signed with HatchZip's release key, and the app shows **HatchZip X is available** with the release notes as plain text and **Update now**, **Later** and **Skip this version**. On Windows and macOS, **Update now** downloads the setup, the MSI or the dmg for the install and checks its signature (on macOS also the app's Developer ID signature and Gatekeeper's verdict), waits for the app to quit and for no other HatchZip program to run (so an extraction is never interrupted), installs it (the dmg's app replaces the old one in a single rename) and opens the app again. No extraction or pack can start while the update downloads. The portable zip and the AppImage open the download for now. Installs from a store or a package manager leave updates to it, and the app shows none of this. With checks on, the 60-day reminder is not shown. [updater/README.md](updater/README.md) lists exactly what the helper sends and checks.
-+
+-**Automatic update checks** are off unless you turn them on. The setup, the MSI, the portable zip, the dmg and the AppImage come with a small separate program, `hatchzip-updater`; on its first start the desktop app asks once whether to check for updates automatically, and Settings > General changes the answer. When on, the helper downloads one file from GitHub at most once a day, never while an extraction or a pack runs, signed with HatchZip's release key, and the app shows **HatchZip X is available** with the release notes as plain text and **Update now**, **Later** and **Skip this version**. On Windows and macOS, **Update now** downloads the setup, the MSI or the dmg for the install and checks its signature (on macOS also the app's Developer ID signature and Gatekeeper's verdict), waits for the app to quit and for no other HatchZip program to run (so an extraction is never interrupted), installs it (the dmg's app replaces the old one in a single rename) and opens the app again. No extraction or pack can start while the update downloads. The portable zip and the AppImage open the download for now. Installs from a store or a package manager leave updates to it, and the app shows none of this. With checks on, the 60-day reminder is not shown. [updater/README.md](updater/README.md) lists exactly what the helper sends and checks.
++**Automatic update checks** are off unless you turn them on. The setup, the MSI, the portable zip, the dmg and the AppImage come with a small separate program, `hatchzip-updater`; on its first start the desktop app asks once whether to check for updates automatically, and Settings > General changes the answer. When on, the helper downloads one file from GitHub at most once a day, never while an extraction or a pack runs, signed with HatchZip's release key, and the app shows **HatchZip X is available** with the release notes as plain text and **Update now**, **Later** and **Skip this version**. On Windows, macOS and Linux, **Update now** downloads the setup, the MSI, the dmg or the AppImage for the install and checks its signature (on macOS also the app's Developer ID signature and Gatekeeper's verdict), waits for the app to quit and for no other HatchZip program to run (so an extraction is never interrupted), installs it (the dmg's app and the AppImage replace the old ones in a single rename, keeping the AppImage's file name) and opens the app again. No extraction or pack can start while the update downloads. The portable zip opens the download. Installs from a store or a package manager leave updates to it, and the app shows none of this. With checks on, the 60-day reminder is not shown. [updater/README.md](updater/README.md) lists exactly what the helper sends and checks.
+ 
  ### With Cargo
  
- ```sh
-@@ -861,7 +863,7 @@ What it cannot protect against: if the download itself is damaged, the files bef
- 
- ### Antivirus warnings
- 
--HatchZip does not connect to the network. It has no networking code and no networking library, and CI fails if an HTTP, TLS or socket crate enters the dependency tree ([deny.toml](deny.toml)). It collects nothing and sends nothing.
-+HatchZip does not connect to the network to extract, pack or restore. The engine, the `hatchzip` command and the desktop app have no networking code and no networking library, and CI fails if an HTTP, TLS or socket crate enters their dependency tree ([deny.toml](deny.toml)). The one exception is opt-in: with **Check for updates automatically** on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub once a day, and the installer when you click **Update now**. Both are plain HTTPS requests with no ID, no cookie and no query string. HatchZip collects nothing and sends nothing about you.
- 
- The Windows release files are not code-signed yet, and some antivirus engines that score files by machine learning or behaviour flag new, unsigned programs. From 0.1.12 the macOS downloads are signed with a Developer ID and notarized by Apple. On VirusTotal, the v0.1.3 Windows setup is flagged by 4 of 70 engines, all heuristic or machine-learning scores; Microsoft Defender reports it clean. What sandboxes list is what any installer d
 ```
 
-**File**: `SECURITY.md` (modified, +4/-3)
+**File**: `crates/gui/src/main_window.rs` (modified, +13/-4)
 ```diff
-@@ -22,8 +22,8 @@ Findings from automated scanners are accepted only when they have been confirmed
- ## What HatchZip does and does not do
- 
- - It works only with local files: it reads the archive it is given, writes the extracted files, and shrinks or deletes the archive as it goes.
--- It makes no network connections of its own. It has no HTTP, TLS or DNS code; CI runs `cargo deny` against a ban list of HTTP, TLS and socket crates ([deny.toml](deny.toml)), so one entering the dependency tree fails the build. The one connection it opens is on Linux, to the D-Bus session bus, through zbus: the desktop app for accessibility, and both programs for the Secret Service when saved passwords are used. That is a local socket at the address the desktop session puts in `DBUS_SESSION_BUS_ADDRESS`; zbus would also follow a `tcp:` or `unixexec:` address put there, which no desktop sets by default. The desktop app's links, such as the GitHub repository in the About window, the latest release under Help, Check for updates, and the full release notes in the What's new window, are handed to your web browser only when you click them.
--- It has no telemetry and no accounts, and it never checks for updates itself. It collects nothing and sends nothing. The desktop app's "What's new" window and its reminder that a version is old use only the release notes and the source date built into the program.
-+- The extractor (the engine, the `hatchzip` command and the desktop app) makes no network connections of its own. It has no HTTP, TLS or DNS code; CI runs `cargo deny` against a ban list of HTTP, TLS and socket crates ([deny.toml](deny.toml)), so one entering the dependency tree fails the build. The one connection it opens is on Linux, to the D-Bus session bus, through zbus: the desktop app for accessibility, and both programs for the Secret Service when saved passwords are used. That is a local socket at the address the desktop session puts in `DBUS_SESSION_BUS_ADDRESS`; zbus would also follow a `tcp:` or `unixexec:` address put there, which no desktop sets by default. The desktop app's links, such as the GitHub repository in the About window, the latest release under Help, Check for updates, and the full release notes in the What's new window, are handed to your web browser only when you click them.
-+- It has no telemetry and no accounts. Update checks are opt-in and made by a separate program: if you turn on Check for updates automatically (the desktop app asks once, and it is off unless you say yes), `hatchzip-updater` fetches one file from GitHub at most once a day. The file is signed with HatchZip's release key (Ed25519, minisign), and the helper refuses it unless the signature checks out, it names a version newer than the one running, and it is not older than the last one accepted. When you click Update now, the helper downloads the one installer for your install and checks its size, SHA-256 and release-key signature, plus its Authenticode or Developer ID signature, before it runs. Both requests are plain HTTPS GETs with no ID, cookie or query string. The extractor itself never connects. It collects nothing and sends nothing about you. The desktop app's "What's new" window and its reminder that a version is old use only the release notes and the source date built into the program.
- - It never saves archive passwords, unless you turn on saved passwords (`hatchzip passwords add`, or Settings, Passwords in the app). They are then kept only in the system's password store: the login keychain on macOS, Credential Manager on Windows (on this computer only, not roaming) and the Secret Service on Linux, reached over the D-Bus session bus as above. They are never written to a file or a log, and nothing prints them.
- - It decrypts, and encrypts in one place only: `hatchzip restore` on a RAR with encrypted file names writes the archive's end header back encrypted like the rest, with the password given, as the format requires (AES-256-CBC for RAR 5, AES-128-CBC for RAR 4). The IV (RAR 5) or salt (RAR 4) in front of that header comes fresh from the operating system's random source; the key is derived as the format specifies, for RAR 5 with the archive's own salt and iteration count. The password is never stored. `pack` writes no encrypted archives. An encrypted archive uses the cipher its creator chose. ZIP's legacy ZipCrypto is broken: with about 12 known bytes of one file, tools such as bkcrack recover the contents without the password. HatchZip opens ZipCrypto archives so that old archives stay usable; do not count on one to keep data private, and use ZIP AES-256 or 7z AES-256 instead. RAR 4 derives its key with SHA-1 and ZIP AES with PBKDF2-HMAC-SHA1, as those formats specify. An `.sfv` check uses CRC32 and detects damage, not tampering; use `--sha256` for that.
- - The Windows setup installs per user, without administrator rights, and its changes (program files, right-click menu, "Open with" entries, `PATH`) are removed by the uninstalle
-```
-
-**File**: `crates/gui/README.md` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ The task forms are what file manager menus call, and installers run the two shel
- | Passwords | Asked in the window when an archive needs one, and again after a wrong one. Kept in memory for this process only; a run continued later asks again. |
- | RAR volumes in separate folders | Open the first volume to pick missing volumes from other folders or drives. For following volumes, HatchZip also checks the last folder you picked from. When in-place extraction is available, the space plan counts only space freed on the destination drive. Clear "Remove the archive during extraction" to keep every volume. To resume, reopen the first volume. Reconnect disconnected drives or pick the new locations of volumes still needed. |
- | Existing files | When files the archive would write already exist in the destination, the main window and the task window ask once, with the number of files, whether to replace them, before anything is touched. "Replace" extracts as `hatchzip extract --replace` does; "Cancel" stops with nothing modified. Settings, "When a file already exists" can answer for every file instead: Replace as `--replace`, Skip as `--skip-existing`. A resumed run follows its journal and does not ask again. |
--| Updates | Help > "Check for updates" opens the download for the install it is running: the setup, the MSI or the portable zip on Windows, the dmg for this Mac's architecture on macOS, and the AppImage when it was started from one. Anywhere else it opens the latest release page. A Chocolatey, Homebrew cask, Flatpak or Snap install shows its update command in a small window instead (`platform::update_channel`). After an update, a What's new window lists the version's highlights, which `build.rs` takes from CHANGELOG.md; once the build is 60 days old (from SOURCE_DATE_EPOCH or the last commit's date, never the build clock), the start screen shows a reminder at most once every 14 days, except where the install updates itself (`src/updates.rs`). The app makes no network connections itself. |
-+| Updates | Help > "Check for updates" opens the download for the install it is running: the setup, the MSI or the portable zip on Windows, the dmg for this Mac's architecture on macOS, and the AppImage when it was started from one. Anywhere else it opens the latest release page. A Chocolatey, Homebrew cask, Flatpak or Snap install shows its update command in a small window instead (`platform::update_channel`). After an update, a What's new window lists the version's highlights, which `build.rs` takes from CHANGELOG.md; once the build is 60 days old (from SOURCE_DATE_EPOCH or the last commit's date, never the build clock), the start screen shows a reminder at most once every 14 days, except where the install updates itself (`src/updates.rs`). With the update helper next to it (`platform::updater`), the app asks once whether to check automatically; when on, it runs `hatchzip-updater check` once a day while no job runs, shows the offer (`UpdateWindow`), and on Update now runs `hatchzip-updater install`, reads its output up to `ready` and quits (`src/updater.rs`); the 60-day reminder is then not shown. The app makes no network connections itself. |
- | Giving up | A paused or partially extracted archive offers "Restore archive", which runs `hatchzip_core::restore` on a worker thread. Not for an extraction that keeps its archive, which was never changed. |
- | Dragging out | Rows of the contents tree dragged into Explorer, the Finder or a Linux file manager are extracted there, with the archive kept, through the engine as for "Extract selected…" (`src/drag.rs`). A drag starts once a press moves 5 px; a selected row takes the selection, another row goes alone, and the dragged rows are dimmed until the drop. Only for an archive nothing was extracted from, while nothing runs; a run that changes the archive waits for a drop still being written. Windows (`platform/windows.rs`): OLE `DoDragDrop` with a CF_HDROP of paths under `%TEMP%\hatchzip-drag-<pid>`, extracted when the button is released over a folder that accepts the files, before Explorer copies them; the window waits for that, so a drag is limited to 1 GB, and the folder is removed when the app closes (or a day later, after a crash). macOS (`platform/macos.rs`): one `NSFilePromiseProvider` per row; the Finder asks for each once it knows the folder, and it is extracted next to it, on a thread of its own, and moved into place. Linux (`platform/linux/`): winit has no drag source, so the app starts the drag itself and offers a `text/uri-list` of paths under `/tmp/hatchzip-drag-<pid>` (the app's cache folder in a Flatpak or a Snap, whose `/tmp` the file manager can't read), removed as on Windows, with the same 1 GB limit. On X11 (`drag_x11.rs`) the window hands its pointer grab to an XDND source on an X connection of its own, and the entries are extracted when the button is released over a window that takes files, before it hears of the drop. On Wayland (`drag_wayla
-```
-
-**File**: `crates/gui/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@ pub mod shell;
- mod task;
- pub mod task_window;
- mod text;
-+pub mod updater;
- pub mod updates;
- mod work;
- 
-```
-
-**File**: `crates/gui/src/main_window.rs` (modified, +604/-6)
-```diff
-@@ -31,8 +31,8 @@ use crate::text::{self, gb_text, parse_gb, plan_view};
- use crate::work::{Request, sentence};
- use crate::{
-     AboutWindow, MainWindow, Messages, Mode, PackPhase, PackView, Palette, Phase, PlanView, Screen,
--    SettingsWindow, TaskView, Theme, UpdateCommandWindow, WhatsNewWindow, locale, pack, platform,
--    shell, updates,
-+    SettingsWindow, TaskView, Theme, UpdateAskWindow, UpdateCommandWindow, UpdateWindow,
-+    WhatsNewWindow, locale, pack, platform, shell, updater, updates,
- };
- 
- const REPO: &str = "https://github.com/xevrion/hatchzip";
-@@ -347,6 +347,22 @@ struct App {
-     about: RefCell<Option<AboutWindow>>,
-     whats_new: RefCell<Option<WhatsNewWindow>>,
-     update_command: RefCell<Option<UpdateCommandWindow>>,
-+    update_ask: RefCell<Option<UpdateAskWindow>>,
-+    update_window: RefCell<Option<UpdateWindow>>,
-+    /// The release the update window offers.
-+    update_release: RefCell<Option<updater::Release>>,
-+    /// A check or a download by the update helper is under way.
-+    update_busy: Cell<bool>,
-+    /// Update now is downloading; no job may start until it ends.
-+    update_installing: Cell<bool>,
-+    /// Help > Check for updates was chosen while a check ran, so that
-+    /// check's answer is shown as the manual one's would be.
-+    update_manual_pending: Cell<bool>,
-+    /// What waits for the update window: an offer while a job runs, or
-+    /// anything while the window shows something else.
-+    update_queue: RefCell<std::collections::VecDeque<UpdateShown>>,
-+    update_timer: Timer,
-+    update_hold_timer: Timer,
-     /// How old this build is in months while the start screen's reminder
-     /// shows, to word it again in another language.
-     old_version_months: Cell<Option<u64>>,
-@@ -512,6 +528,7 @@ pub fn run(archive: Option<PathBuf>, pick_pack: bool, drops: Rc<Drops>) -> Resul
-     let saved = file.as_deref().map(Settings::load_from).unwrap_or_default();
-     let ui = build(archive, &drops, saved, file)?;
-     startup_notices(had_settings, updates::source_date(), updates::now());
-+    update_checks(updates::now());
-     if pick_pack {
-         Timer::single_shot(Duration::ZERO, || {
-             with_app(|app| app.pick_pack_folder());
-@@ -603,6 +620,15 @@ pub fn build(
-         about: RefCell::new(None),
-         whats_new: RefCell::new(None),
-         update_command: RefCell::new(None),
-+        update_ask: RefCell::new(None),
-+        update_window: RefCell::new(None),
-+        update_release: RefCell::new(None),
-+        update_busy: Cell::new(false),
-+        update_installing: Cell::new(false),
-+        update_manual_pending: Cell::new(false),
-+        update_queue: RefCell::default(),
-+        update_timer: Timer::default(),
-+        update_hold_timer: Timer::default(),
-         old_version_months: Cell::new(None),
-         settings_window: RefCell::new(None),
-         password: RefCell::new(None),
-@@ -700,6 +726,110 @@ pub fn startup_notices(had_settings: bool, source_date: Option<u64>, now: u64) {
-     with_app(|app| app.startup_notices(had_settings, source_date, now));
+@@ -860,17 +860,26 @@ pub fn settings_window() -> Option<SettingsWindow> {
+     })
  }
  
-+/// The update helper's part at startup: how the last install ended, the
-+/// question whether to check for updates, asked once, and the daily check
-+/// when that was answered yes.
-+pub fn update_checks(now: u64) {
-+    with_app(|app| app.start_update_checks(now));
++/// What the helper starts again after installing, and replaces when the
++/// install is one file: the AppImage the app runs from, not the program
++/// inside its temporary mount; elsewhere the app's own program.
++fn relaunch_target() -> std::io::Result<PathBuf> {
++    platform::appimage().map_or_else(std::env::current_exe, Ok)
 +}
 +
-+/// Help > Check for updates, as the menu runs it.
-+pub fn check_for_updates() {
-+    with_app(|app| app.check_for_updates());
-+}
-+
-+/// The question whether to check for updates, once it has been asked.
-+pub fn update_ask_window() -> Option<UpdateAskWindow> {
-+    APP.with(|a| {
-+        a.borrow()
-+            .as_ref()
-+            .and_then(|app| app.update_ask.borrow().as_ref().map(|w| w.clone_strong()))
-+    })
-+}
-+
-+/// The window offering a newer version, once it has been opened.
-+pub fn update_window() -> Option<UpdateWindow> {
-+    APP.with(|a| {
-+        a.borrow().as_ref().and_then(|app| {
-+            app.update_window
-+                .borrow()
-+                .as_ref()
-+                .map(|w| w.clone_strong())
-+        })
-+    })
-+}
-+
-+/// Shows what waited for the update window, as the app does once a job
-+/// ends or the window closes.
-+pub fn update_idle() {
-+    with_app(|app| app.show_next_update());
-+}
-+
-+/// Update now is downloading.
-+pub fn update_downloading() -> bool {
-+    APP.with(|a| {
-+        a.borrow()
-+            .as_ref()
-+            .is_some_and(|app| app.update_installing.get())
-+    })
-+}
-+
-+/// The settings as they stand, for tests.
-+pub fn current_settings() -> Option<Settings> {
-+    APP.with(|a| a.borrow().as_ref().map(|app| app.settings.borrow().clone()))
-+}
-+
-+type SharedHelper = Arc<dyn updater::Helper>;
-+
-+thread_local! {
-+    /// Answers for the update helper in tests, on this thread.
-+    static FAKE_UPDATER: RefCell<Option<SharedHelper>> = const { RefCell::new(None) };
-+    /// Makes the app see a job running, for tests.
-+    static FAKE_JOB: Cell<boo
-```
-
-**File**: `crates/gui/src/platform/linux.rs` (modified, +3/-0)
-```diff
-@@ -333,6 +333,9 @@ fn uri_list(paths: impl IntoIterator<Item = PathBuf>) -> Vec<u8> {
- /// their own D-Bus interface. The end of a run still marks the window urgent.
- pub fn show_progress(_window: &slint::Window, _shown: crate::progress::Indicator) {}
- 
-+/// Only Windows opens a console window for a program the app starts.
-+pub fn hide_console(_command: &mut std::process::Command) {}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
-```
-
-**File**: `crates/gui/src/platform/macos.rs` (modified, +3/-0)
-```diff
-@@ -488,6 +488,9 @@ pub fn show_progress(_window: &slint::Window, shown: crate::progress::Indicator)
-         .setBadgeLabel(label.as_deref());
+ /// What the update window shows.
+ enum UpdateShown {
+     Offer(updater::Release),
+     Message(slint::SharedString, slint::SharedString),
  }
  
-+/// Only Windows opens a console window for a program the app starts.
-+pub fn hide_console(_command: &mut std::process::Command) {}
+ /// The downloads the helper installs: the setup and the MSI on Windows,
+-/// the dmg on macOS. Anything else (the portable zip, the AppImage for now)
+-/// is opened in the browser instead.
++/// the dmg on macOS, the AppImage on Linux. Anything else (the portable
++/// zip) is opened in the browser instead.
+ fn installs_here(asset: &str) -> bool {
+-    asset.ends_with("-setup.exe") || asset.ends_with(".msi") || asset.ends_with(".dmg")
++    ["-setup.exe", ".msi", ".dmg", ".AppImage"]
++        .iter()
++        .any(|end| asset.ends_with(end))
+ }
+ 
+ /// Runs `f` with the app, for callbacks of windows the app owns, which
+@@ -3566,7 +3575,7 @@ impl App {
+             return;
+         }
+         let (Some((helper, inline)), Some(asset), Ok(relaunch)) =
+-            (helper(), release.asset.clone(), std::env::current_exe())
++            (helper(), release.asset.clone(), relaunch_target())
+         else {
+             let _ = open::that_detached(platform::update_url());
+             return;
+```
+
+**File**: `site/llms.txt` (modified, +1/-1)
+```diff
+@@ -74,7 +74,7 @@ How it works: it extracts from the end of the archive and cuts each finished par
+ ## Common questions
+ 
+ - Is it safe? A file is written and flushed to disk before the part of the archive holding it is cut off, so a crash leaves each file either extracted, still in the archive, or, inside a large file, saved up to a point a resume continues from. Each file is read back and compared before its part of the archive is cut, so a file antivirus software blocked or another program changed stops the run. Every file's CRC-32 is checked; a damaged file stops the run unless `--skip-damaged` is given.
+-- Does it need internet? No. The engine, the CLI and the desktop app have no networking code or library, no telemetry, no accounts. Update checks are opt-in: the desktop app asks once (off unless you say yes); when on, a separate program, hatchzip-updater, fetches one Ed25519-signed file from GitHub at most once a day and shows the new version's notes with Update now, Later and Skip this version. On Windows and macOS, Update now downloads and verifies the setup, MSI or dmg (on macOS also the Developer ID signature and Gatekeeper) and installs it after the app quits, never while an extraction or another HatchZip program runs; the portable zip and AppImage open the download. Without it, Help, Check for updates in the app opens the download for that install (setup, MSI, portable zip, dmg or AppImage) in the browser, or the latest release page when it can't tell; for a Chocolatey, Homebrew cask, Flatpak or Snap install it shows the update command instead. After an update the app shows the new version's highlights from notes built into it, and once a version is 60 days old it shows a one-line reminder on the start screen (not in Microsoft Store, Flatpak or Snap installs, which update themselves); nothing is fetched for either. CI fails if an HTTP, TLS or socket library enters the dependencies. To extract from a URL, HatchZip Link (https://github.com/xevrion/hatchzip-link, `cargo install hatchzip-link`) is a separate tool: it checks the fit before downloading, resumes, and extracts in place with hatchzip-core.
++- Does it need internet? No. The engine, the CLI and the desktop app have no networking code or library, no telemetry, no accounts. Update checks are opt-in: the desktop app asks once (off unless you say yes); when on, a separate program, hatchzip-updater, fetches one Ed25519-signed file from GitHub at most once a day and shows the new version's notes with Update now, Later and Skip this version. On Windows, macOS and Linux, Update now downloads and verifies the setup, MSI, dmg or AppImage (on macOS also the Developer ID signature and Gatekeeper) and installs it after the app quits, never while an extraction or another HatchZip program runs; the portable zip opens the download. Without it, Help, Check for updates in the app opens the download for that install (setup, MSI, portable zip, dmg or AppImage) in the browser, or the latest release page when it can't tell; for a Chocolatey, Homebrew cask, Flatpak or Snap install it shows the update command instead. After an update the app shows the new version's highlights from notes built into it, and once a version is 60 days old it shows a one-line reminder on the start screen (not in Microsoft Store, Flatpak or Snap installs, which update themselves); nothing is fetched for either. CI fails if an HTTP, TLS or socket library enters the dependencies. To extract from a URL, HatchZip Link (https://github.com/xevrion/hatchzip-link, `cargo install hatchzip-link`) is a separate tool: it checks the fit before downloading, resumes, and extracts in place with hatchzip-core.
+ - How much space does it need? About the size of the extracted files plus the largest part it can free at once (one file for ZIP, tar and RAR; one solid block for 7z), and 2 GB kept free by default (`--keep-free`). A 180 GB archive that unpacks to 200 GB needs a little over 200 GB, not 380 GB.
+ - What if it crashes? Archive data is deleted only after what was extracted from it is flushed to disk and read back, so a crash or power cut leaves every file either extracted, still in the archive, or, inside a large file, saved up to a point a resume continues from. Progress is saved in small files next to the archive; run the same command, or open the archive in the app and choose Resume extraction, to continue where it stopped. To stop for good, `hatchzip restore` (Restore archive in the app) turns what is left back into a normal archive and keeps the files already extracted, in most cases. When it can't (partway through a compressed tar, a 7z solid block or a large file, or a split archive on Android), it says so before changing anything, and the extraction has to be finished. Details: https://github.com/xevrion/hatchzip/blob/main/docs/how-it-works.md#crash-safety and https://github.com/xevrion/hatchzip/blob/main/docs/how-it-works.md#restore
+ - Does it work on FAT32 or exFAT? Yes, for ZIP, 7z, tar a
+```
+
+**File**: `updater/README.md` (modified, +36/-4)
+```diff
+@@ -56,10 +56,10 @@ See `src/main.rs`.
+ 
+ ## Installing
+ 
+-Windows (the setup and the MSI; the portable zip only opens the download)
+-and macOS (the dmg). See `src/install.rs`, `src/main.rs` and
+-`src/platform/`. The steps below are Windows'; macOS differs where noted
+-under "macOS".
++Windows (the setup and the MSI; the portable zip only opens the download),
++macOS (the dmg) and Linux (the AppImage). See `src/install.rs`,
++`src/main.rs` and `src/platform/`. The steps below are Windows'; macOS and
++Linux differ where noted under their names.
+ 
+ 1. `install`, started by the app: refuses with `busy` if any program other
+    than the app runs from the install folder, such as an extraction in
+@@ -124,6 +124,38 @@ resumes the journals older versions wrote.
+   the release's no-networking check exists to stop, and this helper
+   already downloads and checks the update.
+ 
++### Linux
 +
- #[cfg(test)]
- mod tests {
-     use super::*;
++- The app passes the AppImage file it runs from (`APPIMAGE`), not the
++  program inside the AppImage's temporary mount, which disappears when the
++  app quits. `install` refuses anything else, and a folder this user can't
++  write to.
++- "Programs running from the install" are the processes started from the
++  AppImage's mount: the runtime gives them the file's path in `APPIMAGE`
++  and the mount in `APPDIR`, and their own program lies under `APPDIR`
++  (read from `/proc/<pid>/environ` and `/proc/<pid>/exe`, this user's
++  processes only). Programs the app started elsewhere, such as the
++  browser, inherit both variables but don't count. The runtime itself
++  doesn't either: in FUSE mode it forks a process that serves the mount
++  and outlives the app by a moment, while the original process becomes
++  the app; extracted, it waits for the app and then removes the folder.
++- `apply` is started with nothing open but its standard streams, and
++  without `APPIMAGE` and `APPDIR`: the runtime leaves descriptors open
++  across exec that would keep the old mount alive.
++- Copies an earlier install left next to the AppImage
++  (`.HatchZip-update-*.AppImage`) are removed before a new one starts.
++- After the download, the file must be a type 2 AppImage (`AI` and 2 at
++  byte 8 of an ELF file). `apply` copies it next to the installed one,
++  with the installed file's permissions (at least executable by its
++  owner), checks the copy's SHA-256 against the one the release key
++  signed, waits as on Windows, and renames it over the installed file, so
++  the file is the old version or the new one; the folder is flushed after
++  the rename. The person's own file name
++  is kept. It then starts the new AppImage without the old run's
++  `APPDIR`, `APPIMAGE`, `ARGV0` and `OWD`.
++- The deb, the rpm, Flatpak, Snap and the AUR carry no helper; their
++  package managers update them.
++
+ ## The release key
+ 
+ The release workflow signs every download (`<file>.minisig` next to it) and
+```
+
+**File**: `updater/src/install.rs` (modified, +36/-24)
+```diff
+@@ -43,6 +43,8 @@ pub enum Kind {
+     Msi,
+     /// The macOS disk image, `HatchZip-aarch64.dmg`, holding HatchZip.app.
+     Dmg,
++    /// The Linux AppImage, `HatchZip-x86_64.AppImage`, a program in one file.
++    AppImage,
+ }
+ 
+ impl Kind {
+@@ -55,6 +57,8 @@ impl Kind {
+             Some(Kind::Msi)
+         } else if name.ends_with(".dmg") {
+             Some(Kind::Dmg)
++        } else if name.ends_with(".AppImage") {
++            Some(Kind::AppImage)
+         } else {
+             None
+         }
+@@ -71,6 +75,7 @@ impl Kind {
+             Kind::Setup => "setup",
+             Kind::Msi => "msi",
+             Kind::Dmg => "dmg",
++            Kind::AppImage => "appimage",
+         }
+     }
+ 
+@@ -105,7 +110,7 @@ impl Kind {
+                     log.as_os_str().to_owned(),
+                 ],
+             ),
+-            Kind::Dmg => return None,
++            Kind::Dmg | Kind::AppImage => return None,
+         })
+     }
+ 
+@@ -115,7 +120,7 @@ impl Kind {
+         match self {
+             Kind::Setup => code == Some(0),
+             Kind::Msi => matches!(code, Some(0 | 1641 | 3010)),
+-            Kind::Dmg => false,
++            Kind::Dmg | Kind::AppImage => false,
+         }
+     }
+ }
+@@ -188,9 +193,10 @@ pub enum Outcome {
+     },
+ }
+ 
+-/// The HatchZip programs other than `except` running from `dir`, as names.
+-pub fn busy(dir: &Path, except: &[u32]) -> Vec<String> {
+-    platform::running_from(dir, except)
++/// The HatchZip programs other than `except` running from the install
++/// `program` (the app the helper starts again) belongs to, as names.
++pub fn busy(program: &Path, except: &[u32]) -> Vec<String> {
++    platform::running_from_install(program, except)
+         .iter()
+         .map(|p| {
+             p.file_name().map_or_else(
+@@ -201,12 +207,12 @@ pub fn busy(dir: &Path, except: &[u32]) -> Vec<String> {
+         .collect()
+ }
+ 
+-/// Waits until nothing but `except` runs from `dir`, or `timeout` passes.
+-/// Returns what was still running then, or nothing.
+-pub fn wait_until_idle(dir: &Path, except: &[u32], timeout: Duration) -> Vec<String> {
++/// Waits until nothing but `except` runs from the install, or `timeout`
++/// passes. Returns what was still running then, or nothing.
++pub fn wait_until_idle(program: &Path, except: &[u32], timeout: Duration) -> Vec<String> {
+     let start = Instant::now();
+     loop {
+-        let running = busy(dir, except);
++        let running = busy(program, except);
+         if running.is_empty() || start.elapsed() >= timeout {
+             return running;
+         }
+@@ -271,24 +277,24 @@ fn apply_inner(job: &Apply) -> (Outcome, bool) {
+ }
+ 
+ fn installed(job: &Apply, failed: impl Fn(String) -> Outcome) -> Outcome {
+-    let Some(dir) = job.relaunch.parent() else {
+-        return failed(format!("{} is not in a folder", job.relaunch.display()));
+-    };
++    let program = job.relaunch.as_path();
+     let busy = |programs| Outcome::Busy {
+         version: job.version.clone(),
+         programs,
+     };
+-    let Some(sha256) = job.sha256.as_deref() else {
+-        // A dmg: the app copied out of it is copied next to the old one and
+-        // checked, then, once nothing runs from the old one, swapped in.
+-        let prepared = match platform::prepare(job.kind, &job.file, &job.relaunch) {
+-            Ok(prepared) => prepared,
+-            Err(message) => return failed(message),
+-        };
+-        let mut still = wait_until_idle(dir, &[std::process::id()], job.busy_timeout);
++    if !job.kind.runs_installer() {
++        // A dmg's app or an AppImage: copied next to the old one and
++        // checked there, then, once nothing runs from the old one, put in
++        // its place in one rename.
++        let prepared =
++            match platform::prepare(job.kind, &job.file, &job.relaunch, job.sha256.as_deref()) {
++                Ok(prepared) => prepared,
++                Err(message) => return failed(message),
++            };
++        let mut still = wait_until_idle(program, &[std::process::id()], job.busy_timeout);
+         if still.is_empty() {
+             // Once more right before the swap, which is a single rename.
+-            still = self::busy(dir, &[std::process::id()]);
++            still = self::busy(program, &[std::process::id()]);
+         }
+         if !still.is_empty() {
+             platform::discard(&prepared);
+@@ -301,8 +307,11 @@ fn installed(job: &Apply, failed: impl Fn(String) -> Outcome) -> Outcome {
+             },
+             Err(message) => failed(message),
+         };
++    }
++    let Some(sha256) = job.sha256.as_deref() else {
++        return failed(format!("{} has no SHA-256 to check", job.file.display()));
+     };
+-    let still = wait_until_idle(dir, &[std::process::id()], job.busy_timeout);
++    let still = wait_until_idle(program, &[std::process::id()], job.busy_timeout);
+     if !still.is_empty() {
+         return busy(still);
+     }
+@@ -424,7 +433,10 @@ mod tests {
+         assert_eq!(Kind::of_asset("HatchZip-x64.msi"), Some(Kind::M
+```
+
+**File**: `updater/src/main.rs` (modified, +10/-7)
+```diff
+@@ -246,13 +246,10 @@ fn install(flags: &Flags) -> Result<Value, String> {
+     let relaunch = flags.path("relaunch")?;
+     let seen = flags.number("seen")?;
+     platform::preflight(kind, &relaunch)?;
+-    let dir = relaunch
+-        .parent()
+-        .ok_or_else(|| format!("{} is not in a folder", relaunch.display()))?;
+ 
+     // Refused before anything is downloaded, and checked again before the
+     // installer runs.
+-    let busy = install::busy(dir, &[std::process::id(), app_pid]);
++    let busy = install::busy(&relaunch, &[std::process::id(), app_pid]);
+     if !busy.is_empty() {
+         return Ok(json!({"status": "busy", "programs": busy}));
+     }
+@@ -316,10 +313,15 @@ fn install(flags: &Flags) -> Result<Value, String> {
+         .arg("--relaunch")
+         .arg(&relaunch)
+         .current_dir(&work)
++        // Not a program of the AppImage: it runs from the work folder.
++        .env_remove("APPIMAGE")
++        .env_remove("APPDIR")
+         .stdin(Stdio::null())
+         .stdout(Stdio::null())
+         .stderr(Stdio::null());
+-    if kind.runs_installer() {
++    // A dmg's app is a folder, checked again by its code signature; the
++    // others are checked again by their hash.
++    if kind != Kind::Dmg {
+         apply.args(["--sha256", &asset.sha256]);
+     }
+     platform::spawn_detached(&mut apply)
+@@ -335,8 +337,9 @@ fn apply(flags: &Flags) -> Result<Value, String> {
+         .filter(|&k| platform::supports(k))
+         .ok_or_else(|| format!("{asset} is not something HatchZip can install here"))?;
+     let sha256 = flags.text("sha256")?.map(str::to_owned);
+-    // An installer is run as the file it was downloaded as, with its hash.
+-    if kind.runs_installer()
++    // An installer or an AppImage is used as the file it was downloaded as,
++    // with its hash.
++    if kind != Kind::Dmg
+         && (sha256.is_none() || file.file_name().and_then(|n| n.to_str()) != Some(asset.as_str()))
+     {
+         return Err(format!(
 ```
 
 ---
 
-### Incident Patch 2: `abe2fe60` (2026-12-19)
-**Commit Message**: fix(archive): prevent integer overflows in tar resume, scan, and rar5 (#778)
+### Incident Patch 2: `7fb76329` (2026-12-20)
+**Commit Message**: fix(archive): guard remaining tar, bzip2, and zstd resume arithmetic (#780)
 
-**File**: `crates/core/src/archive/mod.rs` (modified, +6/-5)
+* fix(archive): guard remaining tar, bzip2, and zstd resume arithmetic
+
+* fix(targz): preserve 'too large to pad' error for overflowing file size
+
+**File**: `crates/core/src/archive/tarbz2.rs` (modified, +56/-10)
 ```diff
-@@ -1078,28 +1078,29 @@ fn walk_scan(solid: &dyn SolidStream, from: Option<&Resume>) -> Result<(Vec<Item
-                 items.push(item);
+@@ -62,19 +62,23 @@ macro_rules! damaged {
+ const NO_STREAM: &str = "the file does not start with a bzip2 stream; the archive is damaged";
+ 
+ fn find_magic(bytes: &[u8], base: u64, from_bit: u64) -> Option<(u64, u64)> {
+-    let mut next = from_bit.max(base * 8);
++    let base_bit = base.checked_mul(8)?;
++    let mut next = from_bit.max(base_bit);
+     if bytes.len() < 6 {
+         return None;
+     }
+-    let last = (base + bytes.len() as u64) * 8 - 48;
++    let last = base
++        .checked_add(bytes.len() as u64)?
++        .checked_mul(8)?
++        .checked_sub(48)?;
+     if next > last {
+         return None;
+     }
+-    let mut pair = (next.div_ceil(16) * 2 - base) as usize;
++    let mut pair = usize::try_from(next.div_ceil(16).checked_mul(2)?.checked_sub(base)?).ok()?;
+     while pair + 1 < bytes.len() {
+         let value = usize::from(u16::from_be_bytes([bytes[pair], bytes[pair + 1]]));
+         if MAGIC_PAIRS[value / 64] & (1 << (value % 64)) != 0 {
+-            let bit = (base + pair as u64) * 8;
++            let bit = base.checked_add(pair as u64)?.checked_mul(8)?;
+             // Five whole bytes guarantee an even-offset pair in every magic.
+             // Its first such pair tests its start before any later match;
+             // the cursor prevents overlapping pairs from testing starts twice.
+@@ -432,7 +436,10 @@ pub(crate) struct Bzip2<R = Reader> {
+ 
+ impl<R: Read + Seek> Bzip2<R> {
+     pub(crate) fn new(reader: R, end: u64, at: &BzPoint) -> Result<Self> {
+-        if at.bit / 8 > end
++        let end_bit = end.checked_mul(8).ok_or_else(|| {
++            anyhow!("the archive length overflows bzip2 bit indexing; the archive was not changed")
++        })?;
++        if at.bit > end_bit
+             || !(1..=9).contains(&at.level)
+             || (at.stream_start && !at.bit.is_multiple_of(8))
+             || (at.stream_start && at.crc != 0)
+@@ -474,7 +481,7 @@ impl<R: Read + Seek> Bzip2<R> {
+         // The end of the file or zero padding only ends an archive after a
+         // stream, or an empty or zeroed file would pass as an empty archive.
+         let none_yet = self.input.bit == 0;
+-        if self.input.bit == self.input.end * 8 {
++        if self.input.bit == self.input.end_bit {
+             if none_yet {
+                 return Err(damaged!("{NO_STREAM}"));
              }
-             Event::Data(d) => {
--                out += d.len() as u64;
--                seen += d.len() as u64;
-+                out = out.saturating_add(d.len() as u64);
-+                seen = seen.saturating_add(d.len() as u64);
+@@ -491,11 +498,18 @@ impl<R: Read + Seek> Bzip2<R> {
              }
-             Event::FileEnd => {
-                 if let Some(file) = items.last_mut() {
-                     file.size = seen;
-                 }
--                out += seen.next_multiple_of(4096) - seen;
-+                let pad = seen.checked_next_multiple_of(4096).unwrap_or(u64::MAX) - seen;
-+                out = out.saturating_add(pad);
+             // Check zero padding a chunk at a time and drop each one, so a
+             // long padded tail costs no more memory than one chunk.
+-            while self.input.bit < self.input.end * 8 {
++            while self.input.bit < self.input.end_bit {
+                 let byte = self.input.bit / 8;
+                 self.input.ensure(byte)?;
+                 self.input.discard_before(byte);
+-                self.input.bit = (self.input.base + self.input.bytes.len() as u64) * 8;
++                self.input.bit = self
++                    .input
++                    .base
++                    .checked_add(self.input.bytes.len() as u64)
++                    .and_then(|b| b.checked_mul(8))
++                    .ok_or_else(|| {
++                        anyhow!("the bzip2 stream offset overflows; the archive was not changed")
++                    })?;
+                 if self.input.bytes.iter().any(|&b| b != 0) {
+                     return Err(damaged!(
+                         "unexpected data follows the compressed data at byte {at}; the archive is damaged"
+@@ -622,7 +636,13 @@ impl<R: Read + Seek> Bzip2<R> {
+                 ));
              }
-             Event::Point => {
-                 let consumed = w
-                     .point_byte()
-                     .unwrap_or(from_byte)
-                     .saturating_sub(from_byte);
-                 p.lead = p.lead.max(out as i128 - consumed as i128);
--                p.gap = p.gap.max(out - last);
-+                p.gap = p.gap.max(out.saturating_sub(last));
-                 last = out;
-             }
-             Event::End => break,
+             // A signature in the final 47 bits may finish in the next chunk.
+-            next = next.max(stop * 8 - 47);
++            let tail = stop
++                .checked_mul(8)
++                .ok_or_else(|| {
++                    anyhow!("the bzip2 stream offset overflows; the archive was not changed")
++                })?
++                .saturating_sub(47);
++            next = next.max(tail);
          }
      }
--    p.gap = p.gap.max(out - last);
-+    p.gap = p.gap.max(out.saturating_sub(last));
-     p.files = out;
-     size_links(&mut items);
-     p.links = items
+ }
+@@ -694,10 +714,14 @@ struct Bits<R> {
+     base: u64,
+     bit: u64,
+     end: u64,
++    end_bit: u64,
+ }
+ 
+ impl<R: Read + Seek> Bits<R> {
+     fn new(mut reader: R, end: u64, bit: u64) -> Result<Self> {
++        let end_bit = end.checked_mul(8).ok_or_else(|| {
++            anyhow!("the archive length overflows bzip2 bit indexing; the archive was not changed")
++        })?;
+         reader
+             .seek(SeekFrom::Start(bit / 8))
+             .context("seeking to the bzip2 resume point")?;
+@@ -707,6 +731,7 @@ impl<R: Read + Seek> Bits<R> {
+             base: bit / 8,
+             bit,
+             end,
++            end_bit,
+         })
+     }
+ 
+@@ -735,7 +760,7 @@ impl<R: Read + Seek> Bits<R> {
+     }
+ 
+     fn take(&mut self, n: usize) -> Result<u64> {
+-        if n as u64 > (self.end * 8).saturating_sub(self.bit) {
++        if n as u64 > self.end_bit.saturating_sub(self.bit) {
+             return Err(damaged!(
+                 "the bzip2 data ends early or is damaged (no 
 ```
 
-**File**: `crates/core/src/archive/rar.rs` (modified, +3/-3)
+**File**: `crates/core/src/archive/targz.rs` (modified, +48/-13)
 ```diff
-@@ -239,7 +239,7 @@ impl Parsed {
-                     v,
-                     format!(
-                         "volume {} {} encrypted file names, and the first volume {}",
--                        v + 1,
-+                        v.saturating_add(1),
-                         if encrypted { "has" } else { "does not have" },
-                         if first { "does" } else { "does not" }
-                     ),
-@@ -788,7 +788,7 @@ fn files(headers: &[Header], resuming: bool) -> Result<Vec<File>> {
-                     format!(
-                         "volume {} starts with the rest of '{}', but the volume before it does \
-                          not end with its start",
--                        h.volume + 1,
-+                        h.volume.saturating_add(1),
-                         h.name
-                     ),
-                 ));
-@@ -1079,7 +1079,7 @@ fn parse5(vol: &mut Volume, v: usize, password: Option<&str>, out: &mut Parsed)
-                         format!(
-                             "this is volume {} of its set, found in position {}",
-                             u128::from(number) + 1,
--                            v + 1
-+                            v.saturating_add(1)
-                         ),
-                     ));
-                 }
-```
-
-**File**: `crates/core/src/archive/targz.rs` (modified, +49/-0)
-```diff
-@@ -723,6 +723,12 @@ pub(super) fn resumed_state(s: &StreamPoint, written: u64) -> Result<(State, Opt
-                 mode: *mode,
-                 mtime: mtime.and_then(fsutil::from_epoch_secs),
-             };
+@@ -700,7 +700,14 @@ pub(super) fn end_state(state: &State) -> Result<Event<'static>> {
+ pub(super) fn resumed_state(s: &StreamPoint, written: u64) -> Result<(State, Option<(Item, u64)>)> {
+     Ok(match &s.at {
+         TarAt::Boundary => (State::Header(Vec::new()), None),
+-        TarAt::Skip { left } => (State::Skip(*left), None),
++        TarAt::Skip { left } => {
++            if s.tar_pos.checked_add(*left).is_none() {
++                bail!(
++                    "the journal's resume point is inconsistent; the archive will not be modified"
++                );
++            }
++            (State::Skip(*left), None)
++        }
+         TarAt::End => (State::Trailer, None),
+         TarAt::File {
+             path,
+@@ -716,29 +723,35 @@ pub(super) fn resumed_state(s: &StreamPoint, written: u64) -> Result<(State, Opt
+                     "the journal's resume point is inconsistent; the archive will not be modified"
+                 );
+             }
 +            if size.checked_next_multiple_of(4096).is_none() {
 +                bail!(
 +                    "the journal's resume point names a file too large to pad; the \
 +                         archive will not be modified"
 +                );
 +            }
++            let span = size.checked_next_multiple_of(512).ok_or_else(|| {
++                anyhow!(
++                    "the journal's resume point names a file too large to pad; the \
++                         archive will not be modified"
++                )
++            })?;
++            if data_start.checked_add(span).is_none() {
++                bail!(
++                    "the journal's resume point is inconsistent; the archive will not be modified"
++                );
++            }
+             let item = Item {
+                 path: path.clone(),
+                 size: *size,
+                 kind: Kind::File,
+                 mode: *mode,
+                 mtime: mtime.and_then(fsutil::from_epoch_secs),
+             };
+-            if size.checked_next_multiple_of(4096).is_none() {
+-                bail!(
+-                    "the journal's resume point names a file too large to pad; the \
+-                         archive will not be modified"
+-                );
+-            }
              let state = State::File {
                  item: item.clone(),
                  data_start: *data_start,
-@@ -1215,4 +1221,47 @@ mod tests {
-             "combined_crc is new and stays out"
-         );
-     }
+                 left: size - written,
+-                pad: size.checked_next_multiple_of(512).ok_or_else(|| {
+-                    anyhow!(
+-                        "the journal's resume point names a file too large to pad; the \
+-                             archive will not be modified"
+-                    )
+-                })? - size,
++                pad: span - size,
+             };
+             (state, Some((item, written)))
+         }
+@@ -1263,5 +1276,27 @@ mod tests {
+             ..point
+         };
+         assert!(resumed_state(&valid_point, max_valid).is_ok());
 +
-+    #[test]
-+    fn resumed_file_size_overflowing_4096_rounding_returns_error() {
-+        let overflow_size = u64::MAX - 511;
-+        let point = StreamPoint {
-+            kind: CodecKind::Gzip,
-+            member_start: true,
-+            member_crc: 0,
-+            member_len: 0,
-+            window: Vec::new(),
-+            block: 0,
-+            level: None,
-+            combined_crc: None,
-+            tar_pos: overflow_size,
++        // `data_start + span` overflows even when `size` fits 4096-byte rounding.
++        let shifted = StreamPoint {
++            tar_pos: 4096,
 +            at: TarAt::File {
-+                path: PathBuf::from("huge.bin"),
-+                size: overflow_size,
-+                mode: None,
-+                mtime: None,
-+                data_start: 0,
-+            },
-+            inside: None,
-+        };
-+        let err = match resumed_state(&point, overflow_size) {
-+            Ok(_) => panic!("expected error for size = u64::MAX - 511"),
-+            Err(e) => e,
-+        };
-+        assert!(format!("{err:#}").contains("too large to pad"), "{err:#}");
-+
-+        let max_valid = u64::MAX - 4095;
-+        let valid_point = StreamPoint {
-+            tar_pos: max_valid,
-+            at: TarAt::File {
-+                path: PathBuf::from("max_aligned.bin"),
++                path: PathBuf::from("shifted.bin"),
 +                size: max_valid,
 +                mode: None,
 +                mtime: None,
-+                data_start: 0,
++                data_start: 4096,
 +            },
-+            ..point
++            ..valid_point
 +        };
-+        assert!(resumed_state(&valid_point, max_valid).is_ok());
-+    }
++        assert!(resumed_state(&shifted, 0).is_err());
++
++        // `TarAt::Skip` whose remaining bytes overflow `tar_pos`.
++        let skip_overflow = StreamPoint {
++            tar_pos: u64::MAX - 10,
++            at: TarAt::Skip { left: 100 },
++            ..shifted
++        };
++        assert!(resumed_state(&skip_overflow, 0).is_err());
+     }
  }
 ```
 
-**File**: `crates/core/src/engine.rs` (modified, +10/-4)
+**File**: `crates/core/src/archive/tarzst.rs` (modified, +48/-13)
 ```diff
-@@ -2647,13 +2647,17 @@ impl Job {
-         // entry under its `.damaged` name; in any other, a file there is not
-         // the run's.
-         let damaged = self.skipped.then(|| damaged_path(&dest));
--        let kept = r.written.next_multiple_of(4096);
-+        let kept = r.written.checked_next_multiple_of(4096).unwrap_or(u64::MAX);
-         [Some(part_path(&dest)), damaged, Some(dest)]
-             .iter()
-             .flatten()
-             .find_map(|p| Some((p, fs::metadata(p).ok()?)))
-             .map_or(0, |(p, m)| {
--                let past = m.len().next_multiple_of(4096).saturating_sub(kept);
-+                let past = m
-+                    .len()
-+                    .checked_next_multiple_of(4096)
-+                    .unwrap_or(u64::MAX)
-+                    .saturating_sub(kept);
-                 // Only what the file occupies is given back when it is cut:
-                 // a tail with holes in it holds less than its length says.
-                 let occupied = platform::allocated_bytes(p).map_or(0, |a| a.saturating_sub(kept));
-@@ -4463,7 +4467,7 @@ impl Run<'_> {
-             self.journal.done = before.done;
-             self.job.resume = before.job_resume;
-             let what = describe(batch);
--            let more = more.next_multiple_of(4096);
-+            let more = more.checked_next_multiple_of(4096).unwrap_or(u64::MAX);
-             crash_point("journal-not-saved");
-             return Err(e.context(NoRoom {
-                 message: format!(
-@@ -5470,7 +5474,9 @@ impl Run<'_> {
-             .saturating_add(credit)
-             .saturating_sub(self.keep_free)
-             .saturating_sub(self.journal_room(out));
--        let left = left.next_multiple_of(fsutil::allocation_unit(out));
-+        let left = left
-+            .checked_next_multiple_of(fsutil::allocation_unit(out))
-+            .unwrap_or(u64::MAX);
-         // `kept` is what a punch may leave allocated, `None` when nothing
-         // is punched.
-         let need = match kept {
+@@ -519,6 +519,13 @@ impl Solid {
+                     .context("reading the zstd stream's structure")?,
+             }
+         };
++        if from_index
++            .checked_add(frames.len() as u64)
++            .and_then(|n| n.checked_add(1))
++            .is_none()
++        {
++            bail!("the journal's resume point is inconsistent; the archive will not be modified");
++        }
+         // A resume reads the same container, so it meets the same refusals;
+         // a journal that names a frame this build cannot decode fails here
+         // rather than halfway into the stream.
+@@ -715,7 +722,7 @@ impl Format for TarZst {
+         let frames = &self.solid.frames;
+         // On a resume, frames before the point were punched away, but the
+         // count they contributed is in the journal.
+-        let whole = self.solid.from_index + (frames.len() as u64) < 2;
++        let whole = self.solid.from_index.saturating_add(frames.len() as u64) < 2;
+         let unchecked = frames.iter().any(|f| !f.checksum);
+         let what = if self.solid.raw.is_some() {
+             "file"
+@@ -871,7 +878,10 @@ impl ZstdFeed {
+                 None => inside::Inner::fresh(&self.storage, f.start, f.end, f.window)?,
+             }),
+         };
+-        let frame = self.base + self.frame as u64 + 1;
++        let frame = self
++            .base
++            .saturating_add(self.frame as u64)
++            .saturating_add(1);
+         let n = unpanicked(frame, || inner.fill(buf))
+             .with_context(|| format!("decoding zstd frame {frame}; the archive is damaged"))?;
+         if n == 0 {
+@@ -884,25 +894,34 @@ impl ZstdFeed {
+     fn build(&self) -> Result<zstd::stream::read::Decoder<'static, BufReader<Bytes>>> {
+         let f = &self.frames[self.frame];
+         let mut reader = self.storage.reader(None);
+-        reader
+-            .seek(SeekFrom::Start(f.start))
+-            .with_context(|| format!("reading zstd frame {}", self.base + self.frame as u64 + 1))?;
++        reader.seek(SeekFrom::Start(f.start)).with_context(|| {
++            format!(
++                "reading zstd frame {}",
++                self.base
++                    .saturating_add(self.frame as u64)
++                    .saturating_add(1)
++            )
++        })?;
+         let bytes = Bytes {
+             reader,
+             left: f.end - f.start,
+         };
+         let mut decoder = zstd::stream::read::Decoder::new(bytes).with_context(|| {
+             format!(
+                 "starting the decoder for zstd frame {}",
+-                self.base + self.frame as u64 + 1
++                self.base
++                    .saturating_add(self.frame as u64)
++                    .saturating_add(1)
+             )
+         })?;
+         decoder
+             .window_log_max(window_log(f.window))
+             .with_context(|| {
+                 format!(
+                     "setting the window limit for zstd frame {}",
+-                    self.base + self.frame as u64 + 1
++                    self.base
++                        .saturating_add(self.frame as u64)
++                        .saturating_add(1)
+                 )
+             })?;
+         Ok(decoder.single_frame())
+@@ -916,7 +935,9 @@ impl ZstdFeed {
+             decoder.finish_frame().with_context(|| {
+                 format!(
+                     "the archive's zstd frame {} is damaged or fails its checksum",
+-                    self.base + self.frame as u64 + 1
++                    self.base
++                        .saturating_add(self.frame as u64)
++                        .saturating_add(1)
+                 )
+             })?;
+         }
+@@ -958,7 +979,9 @@ impl Feed for ZstdFeed {
+                 .with_context(|| {
+                     format!(
+                         "decoding zstd frame {}; the archive is damaged",
+-                        self.base + self.frame as u64 + 1
++                        self.base
++                            .saturating_add(self.frame as u64)
++                            .saturating_add(1)
+                     )
+                 })?;
+             if n == 0 {
+@@ -982,7 +1005,9 @@ impl Feed for ZstdFeed {
+                 .with_context(|| {
+                     format!(
+                         "reading the end of zstd frame {}; the archive is damaged",
+-                        self.base + self.frame as u64 + 1
++                        self.base
++                            .saturating_add(self.frame as u64)
++                            .saturating_add(1)
+                     )
+                 })?;
+             if more == 0 {
+@@ -1006,7 +1031,10 @@ impl Feed for ZstdFeed {
+     }
+ 
+     fn keep_state(&mut self, keep: super::Keep<'_>) -> Result<bool> {
+-        let frame = self.base + self.frame as u64 + 1;
++        let frame = self
++            .base
++            .saturating_add(self.frame as u64)
++            .saturating_add(1);
+         match &mut self.inner {
+             Some(inner) => unpanicked(frame, || inner.keep_state(keep)),
+       
 ```
 
 ---
 
-### Incident Patch 3: `d9e37997` (2026-12-18)
-**Commit Message**: fix(core): drop fetch_update, deprecated from Rust 1.99, in tar.xz resume (#771)
+### Incident Patch 3: `884046f7` (2026-12-20)
+**Commit Message**: fix(zip): refuse archives with central directory entries past the EOCD count (#776)
 
-Rust 1.99 deprecates the atomics' `fetch_update` as renamed to
-`try_update`, so `clippy -D warnings` fails on the one call once the
-pinned toolchain moves past it. `try_update` is stable only from 1.95,
-past the 1.93 the crates support, so the call becomes the same
-compare-exchange loop `fetch_update` ran, which every version has.
-
-**File**: `crates/core/src/archive/tarxz.rs` (modified, +12/-7)
+**File**: `crates/core/src/archive/zip.rs` (modified, +151/-11)
 ```diff
-@@ -1059,13 +1059,18 @@ impl XzFeed {
-         let b = &self.blocks[self.block];
-         let len = b.uncomp_len as usize;
-         let counted = b.comp_len * at as u64 / len as u64;
--        let _ = self
--            .storage
--            .reads()
--            .done
--            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |d| {
--                Some(d.saturating_sub(counted))
--            });
-+        // `fetch_update` is deprecated from Rust 1.99, and `try_update`, its
-+        // new name, needs 1.95, past the 1.93 this crate supports.
-+        let reads = self.storage.reads();
-+        let mut d = reads.done.load(Ordering::Relaxed);
-+        while let Err(now) = reads.done.compare_exchange_weak(
-+            d,
-+            d.saturating_sub(counted),
-+            Ordering::Relaxed,
-+            Ordering::Relaxed,
-+        ) {
-+            d = now;
-+        }
-         let mut stage = Stage::build(b, self.storage.reader(None), None)?;
-         self.running = Running::new(self.check);
-         let mut skip = vec![0u8; AHEAD_PIECE.min(at.max(1))];
+@@ -116,8 +116,8 @@ pub(crate) fn open(
+     } else {
+         open_archive(move || storage.reader(tail.clone()))?
+     };
+-    let ((tail_start, duplicate), refusal) = match resuming {
+-        Some(t) => ((t.start, None), None),
++    let ((tail_start, refusals), doubt) = match resuming {
++        Some(t) => ((t.start, Refusals::default()), None),
+         None => {
+             // A `.zip.001` set ends with its end record; a part after it
+             // has the set's name and nothing else of it.
+@@ -132,7 +132,10 @@ pub(crate) fn open(
+             )
+         }
+     };
+-    let refusals = Refusals { refusal, duplicate };
++    let refusals = Refusals {
++        refusal: refusals.refusal.or(doubt),
++        duplicate: refusals.duplicate,
++    };
+     listing("zip", storage, zip, tail_start, password, refusals, names)
+ }
+ 
+@@ -150,20 +153,27 @@ struct Refusals {
+ fn fresh_checks<R: Read + Seek>(
+     zip: &mut ZipArchive<R>,
+     records: Reader,
+-) -> Result<(u64, Option<String>)> {
++) -> Result<(u64, Refusals)> {
+     if zip.has_overlapping_entries()? {
+         bail!(
+             "entries in this archive overlap, which in-place extraction \
+              cannot handle safely"
+         );
+     }
+-    let duplicate = check_records(records, zip.central_directory_start())?;
++    let (duplicate, walked) = check_records(records, zip.central_directory_start())?;
++    let refusal = (walked != zip.len() && duplicate.is_none()).then(|| {
++        format!(
++            "this ZIP's central directory holds {walked} entries, but its end record lists {}, \
++             so extracting in place would lose the unlisted entries",
++            zip.len()
++        )
++    });
+     let mut end = 0;
+     for i in 0..zip.len() {
+         let f = zip.by_index_raw(i)?;
+         end = end.max(f.data_start().unwrap_or(f.header_start()) + f.compressed_size());
+     }
+-    Ok((end, duplicate))
++    Ok((end, Refusals { refusal, duplicate }))
+ }
+ 
+ /// The units of an opened ZIP, plain or split: one per entry.
+@@ -675,22 +685,24 @@ fn right_password<R: Read + Seek>(
+ /// on another disk than the first: a ZIP that is one file has only that
+ /// one, and a split ZIP's records reach the crate rewritten to it (see
+ /// [`open_split`]).
+-fn check_records(reader: Reader, dir_start: u64) -> Result<Option<String>> {
++fn check_records(reader: Reader, dir_start: u64) -> Result<(Option<String>, usize)> {
+     let mut r = BufReader::with_capacity(1 << 20, reader);
+     r.seek(SeekFrom::Start(dir_start))?;
+     let mut seen = std::collections::HashSet::new();
+     let mut duplicate = None;
++    let mut count = 0usize;
+     let mut fixed = [0u8; 46];
+     loop {
+         // The records end where the end records begin, or with the file.
+         match r.read_exact(&mut fixed) {
+             Ok(()) => {}
+-            Err(e) if e.kind() == std::io::ErrorKind::UnexpectedEof => return Ok(duplicate),
++            Err(e) if e.kind() == std::io::ErrorKind::UnexpectedEof => break,
+             Err(e) => return Err(e).context("reading the ZIP central directory"),
+         }
+         if u32_at(&fixed, 0) != Some(CDFH) {
+-            return Ok(duplicate);
++            break;
+         }
++        count += 1;
+         let len = |at| u16_at(&fixed, at).map_or(0, usize::from);
+         let mut name = vec![0; len(28)];
+         r.read_exact(&mut name)
+@@ -726,6 +738,7 @@ fn check_records(reader: Reader, dir_start: u64) -> Result<Option<String>> {
+             );
+         }
+     }
++    Ok((duplicate, count))
+ }
+ 
+ /// The end records of a ZIP that is one file must say so. The last segment
+@@ -1703,12 +1716,12 @@ pub(crate) fn open_split(
+     let (tail_start, duplicate) = match &saved {
+         Some(t) => (t.start, None),
+         None => {
+-            let (end, duplicate) = fresh_checks(&mut zip, storage.reader(Some(tail.clone())))?;
++            let (end, refusals) = fresh_checks(&mut zip, storage.reader(Some(tail.clone())))?;
+             if end > index.cd_start {
+                 return Err(damaged("an entry's data runs into the central directory"));
+             }
+             check_local_headers(storage, &index)?;
+-            (end, duplicate)
++            (end, refusals.duplicate)
+         }
+     };
+     // What the crate reads must be the index checked above.
+@@ -2978,4 +2991,131 @@ mod tests {
+         assert!(cp437_exp);
+         assert_eq!(cp437_units[0].items[0].path, PathBuf::from("─┐┬╝/a.txt"));
+     }
++
++    #[test]
++    fn refuses_zip_whose_central_directory_holds_more_entries_than_eocd() -> Result<()> {
++        let mut buf = Vec::new();
++        {
++            let mut w = ::zip::ZipWriter::new(std::io::Cursor::new(&mut buf));
++            let opts = ::zip::write::SimpleFileOptions::default()
++                .compression_method(::zip::CompressionMethod::Stored);
++            w.start_file("a.txt", opts)?;
++            std::io::Write::write_all(&mut w, b"one")?;
++            w.start_file("b.txt", opts)?;
++            std::io::Write::write_all(&mut w, 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #778** (2026-12-19): fix(archive): prevent integer overflows in tar resume, scan, and rar5 (@652036)
-- **PR #775** (2026-12-19): fix(shell): escape % and key-file sequences in Linux exec_quote (@samyyy2311)
-- **PR #774** (2026-12-19): fix(core): find split ZIP last-segment checksums and strip .\\ prefix (@samyyy2311)
-- **PR #773** (2026-12-19): fix(core): bound SFV file reads and drop duplicate candidate (@samyyy2311)
-- **PR #771** (2026-12-18): fix(core): drop fetch_update, deprecated from Rust 1.99, in tar.xz resume (@Xnick417x)
-- **PR #770** (2026-12-17): test(updater): find a program in a folder of its own on macOS (@xevrion)
+- **PR #791** (2026-12-20): fix(core): stop before commit if a volume read hit a gap (@samyyy2311)
+- **PR #790** (2026-12-20): feat(cli): pack folders into 7z with one LZMA2 block per non-empty file (@garvrao80)
+- **PR #789** (2026-12-20): fix(gui): allow picking the auto-detected ZIP encoding directly (@samyyy2311)
+- **PR #788** (2026-12-20): test(gui): wait for the GBK name reread before checking the tree (@garvrao80)
+- **PR #787** (2026-12-20): fix(site): link calculator fallback to CLI downloads (@AbhikRao)
+- **PR #786** (2026-12-20): perf(core): index open volumes when matching SFV checksums (@garvrao80)
 
 ---
 
@@ -2250,21 +2623,42 @@ compare-exchange loop `fetch_update` ran, which every version has.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gui): opt-in update checks and Update now through the update helper
+## X. updater): install updates from the Linux AppImage
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a7b50ec`: gui): opt-in update checks and Update now through the update helper. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2eba93c`: updater): install updates from the Linux AppImage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **App: opt-in update checks and one-click updates on Windows and macOS.** The first start asks once whether to check for updates automatically (off unless you say yes). When on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub at most once a day and the app shows the new version's notes with Update now, Later and Skip this version. Update now downloads and verifies the setup, the MSI or the dmg, installs it once the app has quit and no other HatchZip program runs, and opens the app again. The extractor itself still makes no network connections. (#745, #746, #764)
+      # A real AppImage made with the runtime the release pins
+      # (packaging/linux/build-appimage.sh), its AppRun running sleep, to
+      # check which processes count as running from it, in FUSE mode, which
+      # is what people get. A runner without FUSE fails the step rather than
+      # test another mode.
+      - if: runner.os == 'Linux'
+        name: updater against a real AppImage
+        run: |
+          # Without the Microsoft package source, as above.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends squashfs-tools fuse3
+          url=$(sed -n 's/^RUNTIME_URL=//p' packaging/linux/build-appimage.sh)
+          sha=$(sed -n 's/^RUNTIME_SHA256=//p' packaging/linux/build-appimage.sh)
+          dir="$RUNNER_TEMP/appimage"
+          mkdir -p "$dir/AppDir/usr/bin"
+          curl -fsSL --proto '=https' -o "$dir/runtime" "$url"
+          echo "$sha  $dir/runtime" | sha256sum -c -
+          cp /bin/sleep "$dir/AppDir/usr/bin/sleep"
+          printf '#!/bin/sh\nexec "$APPDIR/usr/bin/sleep" "$@"\n' > "$dir/AppDir/AppRun"
+          chmod +x "$dir/AppDir/AppRun"
+          mksquashfs 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2274,7 +2668,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a7b50ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2eba93c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

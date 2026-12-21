@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T04:34:39.913Z",
+  "last_updated": "2026-12-21T04:46:04.951Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39011,
+  "total_items": 39016,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -277977,8 +277977,8 @@
       "slug": "webrecorder-pywb",
       "platform": "github",
       "source_url": "https://github.com/webrecorder/pywb",
-      "source_version": "c67763d2",
-      "content_hash": "2e51a62f8293e2a6dfba6d6de336d088ac7b1a4d2d4d74155619df22cd4363f6",
+      "source_version": "2e227f23",
+      "content_hash": "dfca77726ed57f27cefd556e90d277f4b04808e2c2802af96d3682aa77314391",
       "dossier_path": "07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
       "promoted_rules": [
@@ -278021,6 +278021,11 @@
           "number": 14153,
           "title": "Bidirectional Asymmetric Hash-State Synchronization Barrier",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15220,
+          "title": "Keep typed search URL when the banner re-renders",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278028,7 +278033,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T10:13:35.753Z",
+      "verified_at": "2026-12-21T04:45:25.296Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278070,10 +278075,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-technical-construction-intelligence-webrecorder-pywb-core-invar.md",
       "title": "Technical Construction Intelligence: webrecorder/pywb Core Invariants",
       "repository": "webrecorder/pywb",
-      "source_version": "c67763d2",
-      "content_hash": "2393f264733063cefaf7af9df52f5bb6b8ced83f2c3daed669ee50bfaecd52d8",
+      "source_version": "2e227f23",
+      "content_hash": "7ef1aeac0e1a008bc15fd4d94c3bdf7b01f1c319a2ab1875bfc4f64e89a4d395",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T10:13:37.340Z"
+      "persisted_at": "2026-12-21T04:45:26.444Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb",
@@ -278082,10 +278087,10 @@
       "relative_path": "08_VERIFICATION/webrecorder-pywb-verification-protocol-empirical-defect-shield-for-webrecorder-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrecorder/pywb",
       "repository": "webrecorder/pywb",
-      "source_version": "c67763d2",
-      "content_hash": "556a1633179bf6c2abe6058cce89a1fba9c31f42db3d8ddd2979a07cb3a77369",
+      "source_version": "2e227f23",
+      "content_hash": "be32bc79def1741099fb6d7a47c5d62449168ad2233a96162c8bcfad97290ae4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T10:13:37.867Z"
+      "persisted_at": "2026-12-21T04:45:26.806Z"
     },
     "learn-github-0xcub3-wblock": {
       "learning_id": "learn-github-0xcub3-wblock",
@@ -278409,9 +278414,9 @@
       "title": "Technical Construction Intelligence: webrecorder-pywb-learnings Core Invariants",
       "repository": "webrecorder-pywb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a78520bf20759555ff3d55f9395e9805d6148ff16c7a51a17dacb5788d7aa70c",
+      "content_hash": "e8c2fa422e30ac4fd3ae5cd23104112064b414a69eeb36d30dc06e1ea2dd471a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T10:14:46.263Z"
+      "persisted_at": "2026-12-21T04:45:38.710Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb-learnings",
@@ -278421,9 +278426,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrecorder-pywb-learnings",
       "repository": "webrecorder-pywb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e858370b5160f8a58b640d29a1cbfd4a3f2eeed31b51747255c8a82ff85d4cf9",
+      "content_hash": "6f4e7dd8b85539bed9b234536ee5795015c22c4a21f034f7455b81cf6e06c971",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T10:14:46.847Z"
+      "persisted_at": "2026-12-21T04:45:38.957Z"
     },
     "candidate_directive-engine-respect-spotify-music-exceptions-across-blockers": {
       "item_id": "candidate_directive-engine-respect-spotify-music-exceptions-across-blockers",
@@ -319947,8 +319952,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "e268dc21",
-      "content_hash": "3287ed4a85baced394aeab4853252c260dae9c83bd36bb986e11e7e76cec6e2a",
+      "source_version": "5be33725",
+      "content_hash": "b1fb6624a5e4bd7fc4b8064d471acc093729a83d8fc53a5f9a741cfa292a9f0c",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -320056,6 +320061,11 @@
           "number": 14978,
           "title": "opt-in update checks and Update now through the update helper",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15219,
+          "title": "install updates from the Linux AppImage",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -320063,7 +320073,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T11:46:31.919Z",
+      "verified_at": "2026-12-21T04:45:22.539Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320117,10 +320127,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "e268dc21",
-      "content_hash": "8939863f90731f735dc3332989d19b8085a84bd00d73d7c57006c9b2364c4c60",
+      "source_version": "5be33725",
+      "content_hash": "130b0bf80f6d5542951dcae1573b5a089a1dbf02f8833c718bbaf4113c92f88f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T11:46:33.876Z"
+      "persisted_at": "2026-12-21T04:45:24.130Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -320180,9 +320190,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e77eb6dbcdf08142d54db50990fceac3c9018141d4331a424f51940d6d5e1119",
+      "content_hash": "2e2eebe515e393f6164dc09d88a05d795a2d49d4306f159d9f5b448cd7542a4b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T11:46:41.156Z"
+      "persisted_at": "2026-12-21T04:45:33.756Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -344476,10 +344486,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "e268dc21",
-      "content_hash": "7512ceeae2b1fd703bca5a8006073e2428d25f1809a78aa662587150d7c979ed",
+      "source_version": "5be33725",
+      "content_hash": "a94136a972d95c202ee271563df2bbc9818c9ba3eaee548347b9f4a334c2baab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T11:46:33.479Z"
+      "persisted_at": "2026-12-21T04:45:23.774Z"
     },
     "rule-9921": {
       "learning_id": "rule-9921",
@@ -344527,9 +344537,9 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b07ae4fcd52cc663700bde49848ad3f396a55892a3cdd29ab2ee5b4fda6917a0",
+      "content_hash": "99025362c3d778389dc537d4edf9a5e1eb6bfdf1f863cb4d597827c24d1c7fda",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T11:46:40.775Z"
+      "persisted_at": "2026-12-21T04:45:33.512Z"
     },
     "rule-9922": {
       "learning_id": "rule-9922",
@@ -366125,10 +366135,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "repository": "msasikanth/twine",
-      "source_version": "f2fa49ca",
-      "content_hash": "8a563176b47f940982bb4407dbf7c9dbcb5c480a18597fa1617b99ab67e9932e",
+      "source_version": "30a874c6",
+      "content_hash": "d8f0c7a07edbc0ab1052dc92e000fe23d2dd97f75563f48d83b01ad48c5669ca",
       "domain_letter": "J",
-      "persisted_at": "2026-12-17T18:42:41.983Z"
+      "persisted_at": "2026-12-21T04:45:27.410Z"
     },
     "rule-10433": {
       "learning_id": "rule-10433",
@@ -366202,9 +366212,9 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "85021358edc864a22eef37b7fd6843289f7cdfd6324e2dd95fd6d07949b05cc2",
+      "content_hash": "546b5040d66185cf55d1f59db443f7ec3a90531ad1e5a8d5d12304a9eed152c0",
       "domain_letter": "J",
-      "persisted_at": "2026-12-17T18:43:00.970Z"
+      "persisted_at": "2026-12-21T04:46:04.951Z"
     },
     "rule-10435": {
       "learning_id": "rule-10435",
@@ -547943,6 +547953,70 @@
       "content_hash": "820c1e90401109ebf5765dd4739dda40aedcf820dea1ed5f65117439c4576120",
       "domain_letter": "K",
       "persisted_at": "2026-12-21T04:34:30.492Z"
+    },
+    "rule-15219": {
+      "learning_id": "rule-15219",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15219,
+      "title": "install updates from the Linux AppImage",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "5be33725",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:45:22.539Z"
+    },
+    "candidate_directive-install-updates-from-the-linux-appimage": {
+      "item_id": "candidate_directive-install-updates-from-the-linux-appimage",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KCH6-install-updates-from-the-linux-appimage.md",
+      "title": "install updates from the Linux AppImage",
+      "repository": "xevrion/hatchzip",
+      "source_version": "5be33725",
+      "content_hash": "2d22a82b8448212f97f3b47298e88c1c431fb4f21aa2ae233054f0ebc64b130f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T04:45:23.371Z"
+    },
+    "rule-15220": {
+      "learning_id": "rule-15220",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15220,
+      "title": "Keep typed search URL when the banner re-renders",
+      "source_url": "https://github.com/webrecorder/pywb",
+      "source_version": "2e227f23",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:45:25.296Z"
+    },
+    "candidate_directive-keep-typed-search-url-when-the-banner-re-renders": {
+      "item_id": "candidate_directive-keep-typed-search-url-when-the-banner-re-renders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KO11-keep-typed-search-url-when-the-banner-re-renders.md",
+      "title": "Keep typed search URL when the banner re-renders",
+      "repository": "webrecorder-pywb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43b7be99fa293d0784f10f16015b9f8eda603d4c9337c1fee160231424856088",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-21T04:45:38.342Z"
+    },
+    "candidate_directive-updater-install-updates-from-the-linux-appimage": {
+      "item_id": "candidate_directive-updater-install-updates-from-the-linux-appimage",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KK23-updater-install-updates-from-the-linux-appimage.md",
+      "title": "updater): install updates from the Linux AppImage",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbc0afc24edd3a21dc62040b89a452b0ce90a7224c4f7f04830e0d525248fbc0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T04:45:33.196Z"
     }
   },
   "ai-builder-brain": {

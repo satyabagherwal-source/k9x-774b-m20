@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T04:33:44.942Z",
-  "total_cycles_completed": 19428,
-  "total_learnings_persisted": 19428,
-  "total_rules_promoted": 16454,
+  "last_updated": "2026-12-21T04:45:27.049Z",
+  "total_cycles_completed": 19431,
+  "total_learnings_persisted": 19431,
+  "total_rules_promoted": 16456,
   "history": [
-    {
-      "timestamp": "2026-12-19T22:44:53.048Z",
-      "repository": "unsloth/embeddinggemma-2-GGUF",
-      "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T22:44:56.798Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T22:45:03.482Z",
-      "repository": "expo/expo",
-      "learningId": "learn-github-expo-expo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T22:45:09.266Z",
       "repository": "doobidoo/mcp-memory-service",
@@ -1403,6 +1382,27 @@
       "repository": "erkamyaman/rust-anything",
       "learningId": "learn-github-erkamyaman-rust-anything",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T04:45:23.026Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T04:45:25.722Z",
+      "repository": "webrecorder/pywb",
+      "learningId": "learn-github-webrecorder-pywb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T04:45:27.049Z",
+      "repository": "msasikanth/twine",
+      "learningId": "learn-github-msasikanth-twine",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

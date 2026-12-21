@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T04:33:44.947Z",
+  "last_updated": "2026-12-21T04:45:27.053Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11526,14 +11526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-msasikanth-twine",
-      "content_hash": "cd5e0bf33a0d43e5f0508d05c2979a3b40e9bafadd5e11ee538d8c3f3ce0de67",
-      "verified_at": "2026-12-17T18:42:41.199Z",
+      "content_hash": "f610020764022efe303f78a07fa12dcb2c635605776a8819843637eff1ba4bfa",
+      "verified_at": "2026-12-21T04:45:27.053Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:42:41.199Z"
+      "last_updated": "2026-12-21T04:45:27.053Z"
     },
     "facebook/folly": {
       "repository": "facebook/folly",
@@ -13896,14 +13896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrecorder-pywb",
-      "content_hash": "2e51a62f8293e2a6dfba6d6de336d088ac7b1a4d2d4d74155619df22cd4363f6",
-      "verified_at": "2026-12-15T10:13:36.160Z",
+      "content_hash": "dfca77726ed57f27cefd556e90d277f4b04808e2c2802af96d3682aa77314391",
+      "verified_at": "2026-12-21T04:45:25.725Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T10:13:36.160Z"
+      "last_updated": "2026-12-21T04:45:25.725Z"
     },
     "Kruszoneq/macUSB": {
       "repository": "Kruszoneq/macUSB",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "3287ed4a85baced394aeab4853252c260dae9c83bd36bb986e11e7e76cec6e2a",
-      "verified_at": "2026-12-19T11:46:32.519Z",
+      "content_hash": "b1fb6624a5e4bd7fc4b8064d471acc093729a83d8fc53a5f9a741cfa292a9f0c",
+      "verified_at": "2026-12-21T04:45:23.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T11:46:32.519Z"
+      "last_updated": "2026-12-21T04:45:23.029Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",
