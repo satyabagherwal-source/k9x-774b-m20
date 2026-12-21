@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "8e0e5ed6",
+    "sourceVersion": "3fa55740",
     "license": "GPL-3.0",
-    "contentHash": "49c92c6f2f99f14c4b85d045b3cd7d7a14f3114c803fa7c4835913ab15ac17d2",
-    "lastHarvestedAt": "2026-12-17T20:40:59.246Z",
+    "contentHash": "aa472673032becd25460544f5c93b3ca5e4047dad60821c90a7bc2a4bc433811",
+    "lastHarvestedAt": "2026-12-21T06:56:42.038Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {
@@ -9413,10 +9413,10 @@
     "repository": "cheeriojs/dom-serializer",
     "platform": "github",
     "sourceUrl": "https://github.com/cheeriojs/dom-serializer",
-    "sourceVersion": "30b5c3ae",
+    "sourceVersion": "86fbd30e",
     "license": "MIT",
-    "contentHash": "d1f25b109101cb89af72cf4b55ffc694adaea5916145f4a9bf85eb157588d7b7",
-    "lastHarvestedAt": "2026-12-15T13:27:31.809Z",
+    "contentHash": "065365ddaf98b5e2a9015ad8746bafef21825bffa4b6138b6b0745675479a47c",
+    "lastHarvestedAt": "2026-12-21T06:56:38.196Z",
     "learningId": "learn-github-cheeriojs-dom-serializer"
   },
   "paololeonardi-waterfallgrid": {

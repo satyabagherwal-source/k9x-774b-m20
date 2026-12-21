@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T06:43:36.970Z",
+  "last_updated": "2026-12-21T06:56:59.469Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T04:21:01.793Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-21T05:54:50.611Z",
+      "processed_at": "2026-12-21T06:56:56.171Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -583,7 +583,7 @@
       "staged_for_review": 1
     },
     "meshtastic-meshtastic-android-learnings.md": {
-      "processed_at": "2026-12-17T20:41:11.568Z",
+      "processed_at": "2026-12-21T06:56:54.050Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -728,7 +728,7 @@
       "staged_for_review": 1
     },
     "cheeriojs-dom-serializer-learnings.md": {
-      "processed_at": "2026-12-15T13:27:41.511Z",
+      "processed_at": "2026-12-21T06:56:46.641Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5158,7 +5158,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12606,
+  "total_dossiers_evaluated": 12609,
   "total_canonical_promoted": 1125,
-  "total_staged_for_review": 9325
+  "total_staged_for_review": 9328
 }

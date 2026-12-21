@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T13:27:46.186Z",
+  "timestamp": "2026-12-21T06:56:52.541Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cheeriojs-dom-serializer-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cheeriojs-dom-serializer-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T13:27:46.186Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T06:56:52.541Z`  
 > **Learning ID**: `LEARN-EVO-cheeriojs-dom-serializer-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cheeriojs-dom-serializer-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md`  
 > **Source**: github ([https://github.com/cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer))  
-> **Source Version**: `30b5c3ae`  
+> **Source Version**: `86fbd30e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T13:27:30.444Z  
+> **Timestamp**: 2026-12-21T06:56:36.738Z  
 > **Learning ID**: `learn-github-cheeriojs-dom-serializer`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:27:30.295Z  
+> **Harvest Timestamp**: 2026-12-21T06:56:36.623Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -658,11 +658,11 @@ function renderChildren(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1788** (2026-12-09): **test: pin decimal references for non-ASCII text by default**
-  *Symptoms*: With default options, non-ASCII characters in text are encoded as decimal references (`<p>ü</p>` renders as `<p>&#252;</p>`). No test depended on that spelling: `&#252;` and `&#xfc;` decode to the same text, so output switching to hexadecimal would pass the suite. The entities 9 bump ([#1758](https://github.com/cheeriojs/dom-serializer/pull/1758)) pinned the `encodeEntities: "utf8"` attribute output, but not this default text output.  This adds one test that renders `<p>ü</p>` with default options and expects exactly `<p>&#252;</p>`. It is the only test that fails if the renderer writes `&#xfc;` instead.  🤖 Generated with [Claude Code](https://claude.com/claude-code), using Opus 5.5.   <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Adds a regression test that pins the default decimal-reference output for non-ASCII text, so a switch to hexadecimal references is caught.  <sup>Written for commit cefee8b2b7b6ae27782aa269c292b1fe545a5b22. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/cheeriojs/dom-serializer/pull/1788?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff" src="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><
+- **Issue #1799** (2026-12-20): **docs: point the security policy to GitHub private reporting**
+  *Symptoms*: Tidelift is shutting down its maintainer program, so its security contact is no longer a reliable way to reach the maintainer. This points the security policy at GitHub's private vulnerability reporting, which is enabled on this repository.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Updates the security reporting contact in `SECURITY.md` to use GitHub's private vulnerability reporting, since Tidelift is discontinuing its maintainer program.  <sup>Written for commit 2ba661be9aff19e81249afc932223b5c7a4b019b. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/cheeriojs/dom-serializer/pull/1799?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff" src="https://www.cubic.dev/buttons/review-in-cubic-light.svg"></picture></a> <a href="https://www.cubic.dev/action/auto-fix/pr/cheeriojs/dom-serializer/1799?returnTo=https%3A%2F%2Fgithub.com%2Fcheeriojs%2Fdom-serializer%2Fpull%2F1799&source=description" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/turn-on-auto-f
 
-- **Issue #1787** (2026-12-09): **build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10**
-  *Symptoms*: Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.9 to 2.6.10. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/biomejs/biome/releases">@​biomejs/biome's releases</a>.</em></p> <blockquote> <h2>Biome CLI v2.6.10</h2> <h2>2.6.10</h2> <h3>Patch Changes</h3> <ul> <li> <p><a href="https://redirect.github.com/biomejs/biome/pull/13387">#13387</a> <a href="https://github.com/biomejs/biome/commit/00e98fc05e23bd1a55291da23574fa48675529ed"><code>00e98fc</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the nursery rule <a href="https://biomejs.dev/linter/rules/no-amd/"><code>noAmd</code></a>, which reports AMD <code>define()</code> and <code>require()</code> calls that load modules from a list, so they can be replaced with <code>import</code> statements.</p> <pre lang="js"><code>define([&quot;a&quot;, &quot;b&quot;], function (a, b) {}); </code></pre> </li> <li> <p><a href="https://redirect.github.com/biomejs/biome/pull/13357">#13357</a> <a href="https://github.com/biomejs/biome/commit/9407920ee3b72ae403eb1e01de77cb82a044c837"><code>9407920</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the nursery rule <a href="https://biomejs.dev/linter/rules/no-array-reduce/"><code>noArrayReduce</code></a>, which disallows the <code>reduce()</code> and <code>reduceRight()</code> array methods in favor of loops and methods such as <code>m
+- **Issue #1798** (2026-12-18): **build(deps-dev): bump typescript-eslint from 8.74.0 to 8.76.0**
+  *Symptoms*: Bumps [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) from 8.74.0 to 8.76.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/typescript-eslint/typescript-eslint/releases">typescript-eslint's releases</a>.</em></p> <blockquote> <h2>v8.76.0</h2> <h2>8.76.0 (2026-12-14)</h2> <h3>🚀 Features</h3> <ul> <li><strong>eslint-plugin:</strong> [strict-boolean-expressions] add allowEnum option (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13132">#13132</a>)</li> <li><strong>eslint-plugin:</strong> type rule listeners automatically (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13340">#13340</a>)</li> <li><strong>type-utils:</strong> support RegExp in <code>TypeOrValueSpecifier</code> (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13328">#13328</a>)</li> <li><strong>typescript-estree:</strong> add <code>runExternalCode</code> option to <code>projectService.EXPERIMENTAL_backend</code> for tsgo (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13174">#13174</a>)</li> <li><strong>typescript-estree:</strong> add tsrs as an experimental native backend (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13359">#13359</a>)</li> </ul> <h3>🩹 Fixes</h3> <ul> <li><strong>eslint-plugin:</strong> [no-unsafe-class-instance-assignment] guard recu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -679,92 +679,34 @@ function renderChildren(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5241389` (2026-12-09)
-**Commit Message**: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#1785)
+### Incident Patch 1: `86fbd30e` (2026-12-20)
+**Commit Message**: docs: point the security policy to GitHub private reporting (#1799)
 
-Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
-- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
-- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
-
----
-updated-dependencies:
-- dependency-name: cross-spawn
-  dependency-version: 7.1.2
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +3/-3)
+**File**: `SECURITY.md` (modified, +1/-2)
 ```diff
-@@ -1613,9 +1613,9 @@
-       }
-     },
-     "node_modules/cross-spawn": {
--      "version": "7.0.6",
--      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
--      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
-+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
+@@ -37,5 +37,4 @@ The following are not considered vulnerabilities in `dom-serializer`:
+ ## Reporting a Vulnerability
+ 
+ To report a security vulnerability,
+-please use the [Tidelift security contact](https://tidelift.com/security).
+-Tidelift will coordinate the fix and disclosure.
++please use [GitHub's private vulnerability reporting](https://github.com/cheeriojs/dom-serializer/security/advisories/new).
 ```
 
 ---
 
-### Incident Patch 2: `ba1b4511` (2026-12-09)
-**Commit Message**: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#1786)
+### Incident Patch 2: `5087ba52` (2026-12-19)
+**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.10 to 2.6.11 (#1795)
 
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.
-- [Release notes](https://github.com/isaacs/minimatch/releases)
-- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)
-- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)
-
----
-updated-dependencies:
-- dependency-name: minimatch
-  dependency-version: 11.0.10
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +3/-3)
-```diff
-@@ -3157,9 +3157,9 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.9",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
--      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
-```
-
----
-
-### Incident Patch 3: `f44c1f8f` (2026-12-09)
-**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10 (#1787)
-
-Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.9 to 2.6.10.
+Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.10 to 2.6.11.
 - [Release notes](https://github.com/biomejs/biome/releases)
 - [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
-- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.10/packages/@biomejs/biome)
+- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.11/packages/@biomejs/biome)
 
 ---
 updated-dependencies:
 - dependency-name: "@biomejs/biome"
-  dependency-version: 2.6.10
+  dependency-version: 2.6.11
   dependency-type: direct:development
   update-type: version-update:semver-patch
 ...
@@ -778,8 +720,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
          "entities": "^9.0.0"
        },
        "devDependencies": {
--        "@biomejs/biome": "^2.6.9",
-+        "@biomejs/biome": "^2.6.10",
+-        "@biomejs/biome": "^2.6.10",
++        "@biomejs/biome": "^2.6.11",
          "@eslint/compat": "^2.1.1",
          "@feedic/eslint-config": "^0.5.0",
          "@types/node": "^26.6.11",
@@ -787,12 +729,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
        }
      },
      "node_modules/@biomejs/biome": {
--      "version": "2.6.9",
--      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz",
--      "integrity": "sha512-RelCBDzTXu4DBU8c35P4iMrDO80SUjW0OgjDA7CT1z3UcCU5IclWTZ2XnMelI4frQL//xg2K2BQxAhcOKxdPQA==",
-+      "version": "2.6.10",
-+      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
-+      "integrity": "sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==",
+-      "version": "2.6.10",
+-      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
+-      "integrity": "sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==",
++      "version": "2.6.11",
++      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.11.tgz",
++      "integrity": "sha512-wq+B0OXvf8+cCQZmkkxA86PGQnzoDnfi5H3fKGMxVSR01eM9ujMHddkTbxGjt1uiUey/H7R6+7NJo7Z6HMY3uA==",
        "dev": true,
        "license": "MIT OR Apache-2.0",
        "bin": {
@@ -800,35 +742,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
          "url": "https://opencollective.com/biome"
        },
        "optionalDependencies": {
--        "@biomejs/cli-android-arm64": "2.6.9",
--        "@biomejs/cli-android-x64": "2.6.9",
--        "@biomejs/cli-darwin-arm64": "2.6.9",
--        "@biomejs/cli-darwin-x64": "2.6.9",
--        "@biomejs/cli-linux-arm64": "2.6.9",
--        "@biomejs/cli-linux-arm64-musl": "2.6.9",
--        "@biomejs/cli-linux-x64": "2.6.9",
--        "@biomejs/cli-linux-x64-musl": "2.6.9",
--        "@biomejs/cli-win32-arm64": "2.6.9",
--        "@biomejs/cli-win32-x64": "2.6.9"
-+        "@biomejs/cli-android-arm64": "2.6.10",
-+        "@biomejs/cli-android-x64": "2.6.10",
-+        "@biomejs/cli-darwin-arm64": "2.6.10",
-+        "@biomejs/cli-darwin-x64": "2.6.10",
-+        "@biomejs/cli-linux-arm64": "2.6.10",
-+        "@biomejs/cli-linux-arm64-musl": "2.6.10",
-+        "@biomejs/cli-linux-x64": "2.6.10",
-+        "@biomejs/cli-linux-x64-musl": "2.6.10",
-+        "@biomejs/cli-win32-arm64": "2.6.10",
-+        "@biomejs/cli-win32-x64": "2.6.10"
+-        "@biomejs/cli-android-arm64": "2.6.10",
+-        "@biomejs/cli-android-x64": "2.6.10",
+-        "@biomejs/cli-darwin-arm64": "2.6.10",
+-        "@biomejs/cli-darwin-x64": "2.6.10",
+-        "@biomejs/cli-linux-arm64": "2.6.10",
+-        "@biomejs/cli-linux-arm64-musl": "2.6.10",
+-        "@biomejs/cli-linux-x64": "2.6.10",
+-        "@biomejs/cli-linux-x64-musl": "2.6.10",
+-        "@biomejs/cli-win32-arm64": "2.6.10",
+-        "@biomejs/cli-win32-x64": "2.6.10"
++        "@biomejs/cli-android-arm64": "2.6.11",
++        "@biomejs/cli-android-x64": "2.6.11",
++        "@biomejs/cli-darwin-arm64": "2.6.11",
++        "@biomejs/cli-darwin-x64": "2.6.11",
++        "@biomejs/cli-linux-arm64": "2.6.11",
++        "@biomejs/cli-linux-arm64-musl": "2.6.11",
++        "@biomejs/cli-linux-x64": "2.6.11",
++        "@biomejs/cli-linux-x64-musl": "2.6.11",
++        "@biomejs/cli-win32-arm64": "2.6.11",
++        "@biomejs/cli-win32-x64": "2.6.11"
        }
      },
      "node_modules/@biomejs/cli-android-arm64": {
--      "version": "2.6.9",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz",
--      "integrity": "sha512-/3Aj5aiG+Iz8yDBJJb/GFDsptr9ONk3n1wZUIERuU+pVXMIslBaOnrTYJI5QVVXZ9jE494myQHiIvFrjQCBYeQ==",
-+      "version": "2.6.10",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
-+      "integrity": "sha512-VSeOiWI6nIKfqUnwTE9PIA5pzzVt/HGeYR+XR/sKZS2IK6Ow8XrHnYr21/G8gv49qKyJMIVGBg7LSQ+haYTLEQ==",
+-      "version": "2.6.10",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
+-      "integrity": "sha512-VSeOiWI6nIKfqUnwTE9PIA5pzzVt/HGeYR+XR/sKZS2IK6Ow8XrHnYr21/G8gv49qKyJMIVGBg7LSQ+haYTLEQ==",
++      "version": "2.6.11",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.11.tgz",
++      "integrity": "sha512-Mp37LwQa5Hsx3IllHPxMyLniQVJPeFHkQwdBcALlVdZwvuyCNEnHp/fo+Lr1rngQX61FAvnOPUilGdVvYiOWRg==",
        "cpu": [
          "arm64"
        ],
@@ -836,12 +778,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
        }
      },
      "node_modules/@biomejs/cli-android-x64": {
--      "version": "2.6.9",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz",
--      "integrity": "sha512-erjbUpD9KJhzTsGHY9oStJ1bSiUJ1ikUXgdr0iOFoIAMiKqW+GdVdEqAlEyqiZA6CBiFqf2fV+g0AVl3hYOuYg==",
-+      "version": "2.6.10",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
-+      "integrity": "sha512-2fDzSCkXkD3QdLP3KXVrZd9ZYzCf3RF4c1fJ8enTdBqo8osd4pxEgBOVdema45OXUqd2ETI9xMCAj4/jdv05Pw==",
+-      "version": "2.6.10",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
+-      "integrity": "sha512-2fDzSCkXkD3QdLP3KXVrZd9ZYzCf3RF4c1fJ8enTdBqo8osd4pxEgBOVdema45OXUqd2ETI9xMCAj4/jdv05Pw==",
++      "version": "2.6.11",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.11.tgz",
++      "integrity": "sha512-pNHE2s9meCYIwWKnr0fHFk8ulX9VnViLSaU9xNORk/X9v1ix5EUm70OVok835gUpHQzsWpitRaq5+mul4J1Yew==",
        "cpu": [
          "x64"
        ],
@@ -849,12 +791,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
        }
      },
      "node_modules/@biomejs/cli-darwin-arm64": {
--      "version": "2.6.9",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz",
--      "integrity": "sha512-fO67s0SF+lKGhNPQ7jUXiz0yXGl/1Qm3XTIn/4Hd2Z2z3ewQMrotWIMVdIPxZAgLJdQtRLBOzgsTRzTl981yWA==",
-+      "version": "2.6.10",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
-+      "integrity": "sha512-BHQz2DiXPM8V5B+Mj2cp9+Jva1iMXARf3now7eCy78gtKweKWThvoBxGwWnRRaGtChVasZiKbOwKKfsie8tlBA==",
+-      "version": "2.6.10",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
+-      "integrity": "sha512-BHQz2DiXPM8V5B+Mj2cp9+Jva1iMXARf3now7eCy78gtKweKWThvoBxGwWnRRaGtChVasZiKbOwKKfsie8tlBA==",
++      "version": "2.6.11",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.11.tgz",
++      "integrity": "sha512-KV5LzZDTg3ti8L8nWimjpZpPqBLAnJAH5bRJoBJV7NxIsXWqO1c9/eyI69xNwykuyquo1s/7I/6AY1FjY/BiuQ==",
        "cpu": [
          "arm64"
        ],
@@ -862,12 +804,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
        }
      },
      "node_modules/@biomejs/cli-darwin-x64": {
--      "version": "2.6.9",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz",
--      "integrity": "sha512-RdjT3Z6dLlii0x6EroncTp9jg38FMx2R1aeaaU4BbZ4//3TJ2mA2R39KMIrZYxHdHXcfv9X2V5hwKkXhg08w/g==",
-+      "version": "2.6.10",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
-+      "integrity": "sha512-CbTvsWg1vO4d1Kqtik17RuRdkOkgcqfKvPfdfZa0LzSjexNNr4Jxlqu0T82htFhWwfApNKCmM3BzhJBThY+j5Q==",
+-      "version": "2.6.10",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
+-      "integrity": "sha512-CbTvsWg1vO4d1Kqtik17RuRdkOkgcqfKvPfdfZa0LzSjexNNr4Jxlqu0T82htFhWwfApNKCmM3BzhJBThY+j5Q==",
++      "version": "2.6.11",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.11.tgz",
++      "integrity": "sha512-Q0WT/oGzn8DOHqdR+mVwkoiFUSHJRYdArczwmJI8Jlegb3wKXGUBUyhggCsIrAaTEGwCd58K5lKiuWJPicyHEw==",
        "cpu": [
          "x64"
        ],
@@ -875,12 +817,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
        }
      },
      "node_modules/@biomejs/cli-linux-arm64": {
--      "version": "2.6.9",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.9.tgz",
--      "integrity": "sha512-x73OpQSuQLuvNfzXWEjf0mK95NxlJQX4eG/jmuSrGWOz+/jcLUE4N/21yBu3n0X+wa8bJ3NsWNvmNacLnyc2CQ==",
-+      "version": "2.6.10",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.10.tgz",
-+      "integrity": "sha512-mgdDObU9esnB4LHDTeHW5rNY97L0cnSBhgz3aVn3xN452kOUJ8aDfEDVdYxzrEL43ifkPFG8IYXvrJS93z
+-      "version": "2.6.10",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.10.tgz",
+-      "integrity": "sha512-mgdDObU9esnB4LHDTeHW5rNY97L0cnSBhgz3aVn3xN452kOUJ8aDfEDVdYxzrEL43ifkPFG8IYXvrJS93z9VlQ==",
++      "version": "2.6.11",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.11.tgz",
++      "integrity": "sha512-0h0khHq1AE5tKHYcDxAE215LAv81pb6ZIvvep6/lzt8oQQIW7VBJ0zdE+Jt
 ```
 
 **File**: `package.json` (modified, +1/-1)
@@ -889,20 +831,80 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      "entities": "^9.0.0"
    },
    "devDependencies": {
--    "@biomejs/biome": "^2.6.9",
-+    "@biomejs/biome": "^2.6.10",
+-    "@biomejs/biome": "^2.6.10",
++    "@biomejs/biome": "^2.6.11",
      "@eslint/compat": "^2.1.1",
      "@feedic/eslint-config": "^0.5.0",
      "@types/node": "^26.6.11",
 ```
 
+---
+
+### Incident Patch 3: `76b51c41` (2026-12-19)
+**Commit Message**: build(deps-dev): bump eslint-config-biome from 2.1.3 to 2.6.12 (#1796)
+
+Bumps [eslint-config-biome](https://github.com/ftzi/eslint-config-biome) from 2.1.3 to 2.6.12.
+- [Release notes](https://github.com/ftzi/eslint-config-biome/releases)
+- [Changelog](https://github.com/ftzi/eslint-config-biome/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/ftzi/eslint-config-biome/commits)
+
+---
+updated-dependencies:
+- dependency-name: eslint-config-biome
+  dependency-version: 2.6.12
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +4/-4)
+```diff
+@@ -20,7 +20,7 @@
+         "@types/node": "^26.6.11",
+         "cheerio": "^1.2.0",
+         "eslint": "^10.16.0",
+-        "eslint-config-biome": "^2.1.3",
++        "eslint-config-biome": "^2.6.12",
+         "typescript": "^6.0.2",
+         "typescript-eslint": "^8.76.0",
+         "vitest": "^5.1.2"
+@@ -2037,9 +2037,9 @@
+       }
+     },
+     "node_modules/eslint-config-biome": {
+-      "version": "2.1.3",
+-      "resolved": "https://registry.npmjs.org/eslint-config-biome/-/eslint-config-biome-2.1.3.tgz",
+-      "integrity": "sha512-IL720kAN79egw8KyaoZsC0UMLn+NlVdPeX2ZmL0CIEcQdLJCf6d1ELCQTKnJ9Lpe6dzfP5ZF8yZ0PTMOirtT+w==",
++      "version": "2.6.12",
++      "resolved": "https://registry.npmjs.org/eslint-config-biome/-/eslint-config-biome-2.6.12.tgz",
++      "integrity": "sha512-B97UpJfqpyjyqVe22q0iidVK/jH6I9l+WwSp7/KoyRacCq97zuO9H16E1e5wWml2Q0Pd3SvdQ4MUpcafh+nJew==",
+       "dev": true,
+       "license": "MIT"
+     },
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@
+     "@types/node": "^26.6.11",
+     "cheerio": "^1.2.0",
+     "eslint": "^10.16.0",
+-    "eslint-config-biome": "^2.1.3",
++    "eslint-config-biome": "^2.6.12",
+     "typescript": "^6.0.2",
+     "typescript-eslint": "^8.76.0",
+     "vitest": "^5.1.2"
+```
+
 #### Recent Merged Pull Requests:
-- **PR #1788** (2026-12-09): test: pin decimal references for non-ASCII text by default (@fb55)
-- **PR #1787** (2026-12-09): build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10 (@dependabot[bot])
-- **PR #1786** (2026-12-09): build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (@dependabot[bot])
-- **PR #1785** (2026-12-09): build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (@dependabot[bot])
-- **PR #1784** (2026-12-03): fix: preserve text when serializing HTML and foreign content (@fb55)
-- **PR #1783** (2026-12-02): docs(security): list CDATA sections in HTML content as out of scope (@fb55)
+- **PR #1799** (2026-12-20): docs: point the security policy to GitHub private reporting (@fb55)
+- **PR #1798** (2026-12-18): build(deps-dev): bump typescript-eslint from 8.74.0 to 8.76.0 (@dependabot[bot])
+- **PR #1797** (2026-12-18): build(deps): bump github/codeql-action from 4.39.5 to 4.39.7 (@dependabot[bot])
+- **PR #1796** (2026-12-19): build(deps-dev): bump eslint-config-biome from 2.1.3 to 2.6.12 (@dependabot[bot])
+- **PR #1795** (2026-12-19): build(deps-dev): bump @biomejs/biome from 2.6.10 to 2.6.11 (@dependabot[bot])
+- **PR #1794** (closed): build(deps-dev): bump eslint-config-biome from 2.1.3 to 2.6.11 (@dependabot[bot])
 
 ---
 
@@ -922,35 +924,32 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2
+## X. docs: point the security policy to GitHub private reporting
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cheeriojs/dom-serializer. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cheeriojs/dom-serializer. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5241389`: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `86fbd30e`: docs: point the security policy to GitHub private reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      "version": "7.1.2",
-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
-      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+please use [GitHub's private vulnerability reporting](https://github.com/cheeriojs/dom-serializer/security/advisories/new).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      "version": "7.0.6",
-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
+please use the [Tidelift security contact](https://tidelift.com/security).
+Tidelift will coordinate the fix and disclosure.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5241389` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `86fbd30e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -20746,3 +20746,5 @@ Every entry in this ledger must capture:
 | `learn-github-fb55-css-select` | `https://github.com/fb55/css-select` | `dc0f889c` | Multi-dimensional audit evidence | 2026-12-21T06:42:26.538Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `3b4da244` | Multi-dimensional audit evidence | 2026-12-21T06:42:34.863Z |
 | `learn-dom-f-1fdcf823` | `project://fb55-css-select` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md` | 2026-12-21T06:43:27.965Z |
+| `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `86fbd30e` | Multi-dimensional audit evidence | 2026-12-21T06:56:38.196Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `3fa55740` | Multi-dimensional audit evidence | 2026-12-21T06:56:42.038Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T06:42:34.877Z",
+  "last_updated": "2026-12-21T06:56:42.049Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "49c92c6f2f99f14c4b85d045b3cd7d7a14f3114c803fa7c4835913ab15ac17d2",
-      "verified_at": "2026-12-17T20:40:59.259Z",
+      "content_hash": "aa472673032becd25460544f5c93b3ca5e4047dad60821c90a7bc2a4bc433811",
+      "verified_at": "2026-12-21T06:56:42.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:40:59.259Z"
+      "last_updated": "2026-12-21T06:56:42.048Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -14166,14 +14166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cheeriojs-dom-serializer",
-      "content_hash": "d1f25b109101cb89af72cf4b55ffc694adaea5916145f4a9bf85eb157588d7b7",
-      "verified_at": "2026-12-15T13:27:31.820Z",
+      "content_hash": "065365ddaf98b5e2a9015ad8746bafef21825bffa4b6138b6b0745675479a47c",
+      "verified_at": "2026-12-21T06:56:38.206Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T13:27:31.820Z"
+      "last_updated": "2026-12-21T06:56:38.206Z"
     },
     "paololeonardi/WaterfallGrid": {
       "repository": "paololeonardi/WaterfallGrid",

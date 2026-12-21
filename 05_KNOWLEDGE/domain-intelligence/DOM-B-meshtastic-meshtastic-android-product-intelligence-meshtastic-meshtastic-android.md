@@ -4,24 +4,24 @@
 {
   "source_repository": "meshtastic/Meshtastic-Android",
   "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-  "source_version": "8e0e5ed6",
+  "source_version": "3fa55740",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-17T20:40:59.712Z",
+  "timestamp": "2026-12-21T06:56:42.482Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshtastic-meshtastic-android",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `8e0e5ed6`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-17T20:40:59.712Z`  
+> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `3fa55740`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-21T06:56:42.482Z`  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshtastic/Meshtastic-Android:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:40:56.843Z  
+> **Harvest Timestamp**: 2026-12-21T06:56:40.097Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1987 stars
+- **Stars / Engagement**: 1996 stars
 
 ---
 
@@ -167,7 +167,6 @@ open class MeshUtilApplication :
         RoomPoolTimeoutLog.install()
         if (BuildConfig.DEBUG) enableDebugVmPolicy()
         ContextServices.app = this
-        configureFlavorApplication(BuildConfig.APPLICATION_ID)
 
         val started =
             startGraph(
@@ -263,7 +262,8 @@ open class MeshUtilApplication :
         // The engine stays UI-free — we localize the "restored" notice here and push it through the app-wide alert.
         applicationScope.launch {
             val serviceRepository = accessors.serviceRepository
-            accessors.discoveryScanEngine.restoreInterruptedSess
+            accessors.discoveryScanEngine.restoreInterruptedSessionsOnReconnect { homePreset ->
+                serviceReposito
 ```
 
 ### Core Architecture Module: `appShell/src/org/meshtastic/appshell/MeshServiceLifecycle.kt`
@@ -288,12 +288,18 @@ package org.meshtastic.appshell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.withContext
 import org.meshtastic.appshell.di.AppShellCommonAccessors
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.service.MeshServiceOrchestrator
 
-/** Starts [MeshServiceOrchestrator] on composition and stops it on disposal, for a host with no platform service. */
+/**
+ * Starts [MeshServiceOrchestrator] on composition and stops it on disposal, for a host with no platform service. Such a
+ * host has no WorkManager either, so the hourly mesh log cleanup runs for as long as this composition does.
+ */
 @Composable
 fun MeshServiceLifecycle() {
     val orchestrator = remember { graphAccessor<AppShellCommonAccessors>().meshServiceOrchestrator }
@@ -301,6 +307,8 @@ fun MeshServiceLifecycle() {
         orchestrator.start()
         onDispose { orchestrator.stop() }
     }
+    val meshLogCleanup = remember { graphAccessor<AppShellCommonAccessors>().meshLogCleanup }
+    LaunchedEffect(meshLogCleanup) { withContext(ioDispatcher) { meshLogCleanup.runHourly() } }
 }
 
 ```
@@ -347,9 +355,10 @@ package org.meshtastic.app
 
 import kotlinx.coroutines.launch
 import org.meshtastic.app.di.AndroidAppGoogleAccessors
+import org.meshtastic.app.xr.PhotorealKeyHost
 import org.meshtastic.core.common.di.graphAccessor
 
-/** Google flavor Application subclass that starts the App Functions enabled-state sync. */
+/** Google flavor Application subclass that starts the App Functions enabled-state sync and the terrain keeper. */
 class GoogleMeshUtilApplication : MeshUtilApplication() {
 
     override fun onCreate() {
@@ -359,6 +368,14 @@ class GoogleMeshUtilApplication : MeshUtilApplication() {
         // so graphs built outside a running app stay lazily constructible.
         // Off-main: construction forces the AppFunctionsPrefs subgraph and fires AppSearch binder calls.
         applicationScope.launch { graphAccessor<AndroidAppGoogleAccessors>().appFunctionStateSync }
+        applicationScope.launch { graphAccessor<AndroidAppGoogleAccessors>().terrainKeeperHost.start() }
+        graphAccessor<AndroidAppGoogleAccessors>().trafficHost.start()
+        graphAccessor<AndroidAppGoogleAccessors>().tableDownloadHost.start()
+        graphAccessor<AndroidAppGoogleAccessors>().cinemaBoardsHost.start()
+        graphAccessor<AndroidAppGoogleAccessors>().tableWeatherHost.start()
+        graphAccessor<AndroidAppGoogleAccessors>().palmStatusHost.start()
+        applicationScope.launch { graphAccessor<AndroidAppGoogleAccessors>().rooftopHost.start() }
+        PhotorealKeyHost.start(this, graphAccessor<AndroidAppGoogleAccessors>().photorealFeed)
     }
 }
 
@@ -542,6 +559,9 @@ import com.google.android.gms.maps.model.LatLngBounds
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.protobuf.ProtoBuf
+import org.meshtastic.feature.map.terrain.vector.MvtDecoder
+import org.meshtastic.feature.map.terrain.vector.TileCoord
+import org.meshtastic.feature.map.terrain.vector.VectorTile
 
 /** A polygon in real-world coordinates: an exterior ring and the holes cut out of it. */
 internal data class OfflinePolygon(val outer: List<LatLng>, val holes: List<List<LatLng>>)
@@ -743,797 +763,53 @@ private data class GeoBox(val south: Double, val west: Double, val north: Double
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3929ccf6` (2026-12-16)
-**Commit Message**: fix(messaging): a stale ACK timeout no longer fails a resent message (#8627)
+### Incident Patch 1: `30f293be` (2026-12-20)
+**Commit Message**: chore(deps): update com.google.guava:guava to v33.8.0 [security] (#8721)
 
-**File**: `core/data/src/org/meshtastic/core/data/manager/PacketHandlerImpl.kt` (modified, +18/-5)
-```diff
-@@ -265,13 +265,14 @@ class PacketHandlerImpl(
-         target: PersistedStatusTarget?,
-     ) {
-         when (val reason = (handle.message.await() as? SendOutcome.Failure)?.reason) {
--            SendFailure.AckTimeout -> target?.let { scheduleSendAckTimeout(session, database, it, Duration.ZERO) }
-+            SendFailure.AckTimeout ->
-+                target?.let { scheduleSendAckTimeout(session, database, it, packet.id, Duration.ZERO) }
- 
-             SendFailure.Disconnected ->
-                 if (receipt == QueueReceipt.Unconfirmed) {
-                     projectStatus(session, database, packet, MessageStatus.ERROR, LocalSendError.CONNECTION_LOST)
-                 } else {
--                    target?.let { scheduleSendAckTimeout(session, database, it) }
-+                    target?.let { scheduleSendAckTimeout(session, database, it, packet.id) }
-                 }
- 
-             is SendFailure.QueueRejected ->
-@@ -325,6 +326,7 @@ class PacketHandlerImpl(
-                     session,
-                     database,
-                     PersistedStatusTarget.DataPacket(persisted.id),
-+                    persisted.packet.id,
-                     remaining.milliseconds.coerceAtLeast(REARM_GRACE),
-                 )
-             }
-@@ -334,6 +336,7 @@ class PacketHandlerImpl(
-                     session,
-                     database,
-                     PersistedStatusTarget.Reaction(persisted.id),
-+                    persisted.reaction.packetId,
-                     remaining.milliseconds.coerceAtLeast(REARM_GRACE),
-                 )
-             }
-@@ -346,12 +349,14 @@ class PacketHandlerImpl(
-      * still upgrades it via handleAckNak.
-      *
-      * Timers survive disconnects. One fires while [session] is still active or [database], the one selected when it was
--     * armed, is still selected; reconnecting re-arms the selected database's rows.
-+     * armed, is still selected; reconnecting re-arms the selected database's rows. A retry keeps the row but sends
-+     * under a new packet ID, so the timer writes only while the row still carries [packetId].
-      */
-     private suspend fun scheduleSendAckTimeout(
-         session: RadioSessionContext,
-         database: MeshtasticDatabase,
-         target: PersistedStatusTarget,
-+        packetId: Int,
-         delayFor: Duration = SEND_ACK_TIMEOUT,
-     ) {
-         timeoutMutex.withLock {
-@@ -363,10 +368,18 @@ class PacketHandlerImpl(
-                 if (mayWrite(session, database)) {
-                     when (target) {
-                         is PersistedStatusTarget.DataPacket ->
--                            packetRepository.value.timeOutEnroutePacket(target.id, Routing.Error.TIMEOUT.value)
-+                            packetRepository.value.timeOutEnroutePacket(
-+                                target.id,
-+                                packetId,
-+                                Routing.Error.TIMEOUT.value,
-+                            )
- 
-                         is PersistedStatusTarget.Reaction ->
--                            packetRepository.value.timeOutEnrouteReaction(target.id, Routing.Error.TIMEOUT.value)
-+                            packetRepository.value.timeOutEnrouteReaction(
-+                                target.id,
-+                                packetId,
-+                                Routing.Error.TIMEOUT.value,
-+                            )
-                     }
-                 }
-             }
-```
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
 
-**File**: `core/data/src/org/meshtastic/core/data/repository/PacketRepositoryImpl.kt` (modified, +5/-3)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -154,13 +154,14 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val
-     }
- 
-     // A null from withDb means no database was available, so nothing was timed out.
--    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, routingError: Int): Boolean =
-+    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, packetId: Int, routingError: Int): Boolean =
-         withContext(dispatchers.io + NonCancellable) {
--            dbManager.withDb { it.packetDao().timeOutEnroutePacket(id.myNodeNum, id.uuid, routingError) } ?: false
-+            dbManager.withDb { it.packetDao().timeOutEnroutePacket(id.myNodeNum, id.uuid, packetId, routingError) }
-+                ?: false
-         }
- 
-     // A null from withDb means no database was available, so nothing was timed out.
--    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, routingError: Int): Boolean =
-+    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, packetId: Int, routingError: Int): Boolean =
-         withContext(dispatchers.io + NonCancellable) {
-             dbManager.withDb {
-                 it.packetDao()
-@@ -169,6 +170,7 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val
-                         replyId = id.replyId,
-                         userId = id.userId,
-                         emoji = id.emoji,
-+                        packetId = packetId,
-                         routingError = routingError,
-                     )
-             } ?: false
-```
-
-**File**: `core/data/test/org/meshtastic/core/data/manager/PacketHandlerImplTest.kt` (modified, +5/-2)
-```diff
-@@ -271,6 +271,7 @@ class PacketHandlerImplTest {
-             DataPacket(
-                 bytes = null,
-                 dataType = PortNum.TEXT_MESSAGE_APP.value,
-+                id = 741,
-                 status = MessageStatus.ENROUTE,
-                 time = 0,
-             ),
-@@ -478,8 +479,10 @@ class PacketHandlerImplTest {
-         fun applied(packet: MeshPacket, status: MessageStatus) =
-             repository.applyOutgoingQueueStatusCalls.count { it == packet to status }
- 
--        fun timedOut(id: PersistedPacketId, routingError: Int) =
--            repository.timeOutEnroutePacketCalls.contains(id to routingError)
-+        /** Whether a timeout actually failed row [id], not just whether one was attempted. */
-+        suspend fun timedOut(id: PersistedPacketId, routingError: Int) =
-+            repository.getPacketByPersistedId(id)?.status == MessageStatus.ERROR &&
-+                repository.storedRoutingError(id) == routingError
- 
-         fun sentTextIds(): List<Int> =
-             transport.outboundPackets().filter { it.decoded?.portnum == PortNum.TEXT_MESSAGE_APP }.map { it.id }
-```
-
-**File**: `core/database/src/org/meshtastic/core/database/dao/PacketDao.kt` (modified, +10/-4)
-```diff
-@@ -966,14 +966,15 @@ interface PacketDao {
-     /**
-      * Stamps [routingError] on a sent packet only while it is still [MessageStatus.ENROUTE]. The read and the write
-      * share one transaction so an ACK/NAK that resolves the packet concurrently is never overwritten by a send-ack
--     * timeout that sampled the row before it landed.
-+     * timeout that sampled the row before it landed. A retry resends the row under a new packet ID, so a timer armed
-+     * for an earlier attempt's [packetId] leaves it alone.
-      *
-      * @return true if a row was timed out.
-      */
-     @Transaction
--    suspend fun timeOutEnroutePacket(myNodeNum: Int, uuid: Long, routingError: Int): Boolean {
-+    suspend fun timeOutEnroutePacket(myNodeNum: Int, uuid: Long, packetId: Int, routingError: Int): Boolean {
-         val existing = getPacketByPersistedId(myNodeNum, uuid)
--        val canTimeOut = existing?.data?.status == MessageStatus.ENROUTE
-+        val canTimeOut = existing?.data?.status == MessageStatus.ENROUTE && existing.packetId == packetId
-         if (canTimeOut) {
-             update(existing.copy(data = existing.data.copy(status = MessageStatus.ERROR), routingError = routingError))
-         }
-@@ -988,6 +989,7 @@ interface PacketDao {
-         AND reply_id = :replyId
-         AND user_id = :userId
-         AND emoji = :emoji
-+        AND packet_id = :packetId
-         AND status = :enrouteStatus
-         """,
-     )
-@@ -996,13 +998,15 @@ interface PacketDao {
-         replyId: Int,
-         userId: String,
-         emoji: String,
-+        packetId: Int,
-         routingError: Int,
-         enrouteStatus: MessageStatus,
-         failedStatus: MessageStatus,
-     ): Int
- 
-     /**
--     * Atomically stamps [routingError] on a sent reaction only while it is still [MessageStatus.ENROUTE].
-+     * Atomically stamps [routingError] on a sent reaction only while it is still [MessageStatus.ENROUTE] under
-+     * [packetId]; a resent reaction carries a new one.
-      *
-      * @return true if a row was timed out.
-      */
-@@ -1011,12 +1015,14 @@ interface PacketDao {
-         replyId: Int,
-         userId: String,
-         emoji: String,
-+        packetId: Int,
-         routingError: Int,
-     ): Boolean = updateEnrouteReactionStatus(
-         myNodeNum = myNodeNum,
-         replyId = replyId,
-         userId = userId,
-         emoji = emoji,
-+        packetId = packetId,
-         routingError = routingError,
-         enrouteStatus = MessageStatus.ENROUTE,
-         failedStatus = MessageStatus.ERROR,
-```
-
-**File**: `core/database/test@nonAndroid/org/meshtastic/core/database/dao/CommonPacketDaoTest.kt` (modified, +34/-6)
-```diff
-@@ -255,22 +255,37 @@ abstract class CommonPacketDaoTest {
-         createDb()
-         val uuid = insertSentPacket(packetId = 8001, status = MessageStatus.ENROUTE)
- 
--        assertTrue(packetDao.timeOutEnroutePacket(myNodeNum, uuid, TIMEOUT_ROUTING_ERROR))
-+        assertTrue(packetDao.timeOutEnroutePacket(myNodeNum, uuid, 8001, TIMEOUT_ROUTING_ERROR))
- 
-         val timedOut = packetDao.getPacketByPacketId(8001)
-         assertNotNull(timedOut)
-         assertEquals(MessageStatus.ERROR, timedOut.packet.data.status)
-         assertEquals(TIMEOUT_ROUTING_ERROR, timedOut.packet.routingError)
-     }
- 
-+    @Test
-+    fun timeOutEnroutePacketLeavesAResentPacketAlone() = runTest {
-+        createDb()
-+        // A retry requeues the same row under a new packet ID; the timer armed for the first attempt must not fail it.
-+        val uuid = insertSentPacket(packetId = 8012, status = MessageStatus.ERROR)
-+        packetDao.requeueMessage(uuid, 8013)
-+        assertNotNull(packetDao.claimQueuedPacket(myNodeNum, uuid))
-+
-+        assertFalse(packetDao.timeOutEnroutePacket(myNodeNum, uuid, 8012, TIMEOUT_ROUTING_ERROR))
-+
-+        val resent = assertNotNull(packetDao.getPacketByPersistedId(myNodeNum, uuid))
-+        assertEquals(MessageStatus.ENROUTE, resent.data.status)
-+        assertEquals(-1, resent.routingError)
-+    }
-+
-     @Test
-     fun timeOutEnroutePacketLeavesAnAlreadyResolvedPacketAlone() = runTest {
-         createDb()
-         // The ACK that resolved this packet landed while a send-ack timeout was pending; the timeout must not
-         // overwrite the delivered status it sampled before the ACK arrived.
-         val uuid = insertSentPacket(packetId = 8002, status = MessageStatus.DELIVERED)
- 
--        assertFalse(packetDao.timeOutEnroutePacket(myNodeNum, uuid, TIMEOUT_ROUTING_ERROR))
-+        assertFalse(packetDao.timeOutEnroutePacket(myNodeNum, uuid, 8002, TIMEOUT_ROUTING_ERROR))
- 
-         val untouched = packetDao.getPacketByPacketId(8002)
-         assertNotNull(untouched)
-@@ -333,20 +348,33 @@ abstract class CommonPacketDaoTest {
-         createDb()
-         insertSentReaction(packetId = 8003, status = MessageStatus.ENROUTE)
- 
--        assertTrue(packetDao.timeOutEnrouteReaction(myNodeNum, 8003, "!local", "👍", TIMEOUT_ROUTING_ERROR))
-+        assertTrue(packetDao.timeOutEnrouteReaction(myNodeNum, 8003, "!local", "👍", 8003, TIMEOUT_ROUTING_ERROR))
- 
-         val timedOut = packetDao.getReactionByPacketId(8003)
-         assertNotNull(timedOut)
-         assertEquals(MessageStatus.ERROR, timedOut.status)
-         assertEquals(TIMEOUT_ROUTING_ERROR, timedOut.routingError)
-     }
- 
-+    @Test
-+    fun timeOutEnrouteReactionLeavesAResentReactionAlone() = runTest {
-+        createDb()
-+        // A resent reaction replaces its row under a new packet ID; the first attempt's timer must not fail it.
-+        insertSentReaction(packetId = 8014, replyId = 7014, status = MessageStatus.ERROR)
-+        insertSentReaction(packetId = 8015, replyId = 7014, status = MessageStatus.ENROUTE)
-+
-+        assertFalse(packetDao.timeOutEnrouteReaction(myNodeNum, 7014, "!local", "👍", 8014, TIMEOUT_ROUTING_ERROR))
-+
-+        val resent = assertNotNull(packetDao.getReactionByPacketId(8015))
-+        assertEquals(MessageStatus.ENROUTE, resent.status)
-+    }
-+
-     @Test
-     fun timeOutEnrouteReactionLeavesAnAlreadyResolvedReactionAlone() = runTest {
-         createDb()
-         insertSentReaction(packetId = 8004, status = MessageStatus.DELIVERED)
- 
--        assertFalse(packetDao.timeOutEnrouteReaction(myNodeNum, 8004, "!local", "👍", TIMEOUT_ROUTING_ERROR))
-+        assertFalse(packetDao.timeOutEnrouteReaction(myNodeNum, 8004, "!local", "👍", 8004, TIMEOUT_ROUTING_ERROR))
- 
-         val untouched = packetDao.getReactionByPacketId(8004)
-         assertNotNull(untouched)
-@@ -371,7 +399,7 @@ abstract class CommonPacketDaoTest {
-         insertSentReaction(packetId = 8008, replyId = 1, emoji = "👍", status = MessageStatus.ENROUTE)
-         insertSentReaction(packetId = 8008, replyId = 2, emoji = "❤️", status = MessageStatus.ENROUTE)
- 
--        assertTrue(packetDao.timeOutEnrouteReaction(myNodeNum, 1, "!local", "👍", TIMEOUT_ROUTING_ERROR))
-+        assertTrue(packetDao.timeOutEnrouteReaction(myNodeNum, 1, "!local", "👍", 8008, TIMEOUT_ROUTING_ERROR))
- 
-         val reactions = packetDao.findReactionsWithId(8008).associateBy { it.replyId }
-         assertEquals(MessageStatus.ERROR, reactions.getValue(1).status)
-@@ -384,7 +412,7 @@ abstract class CommonPacketDaoTest {
-         val firstUuid = insertSentPacket(packetId = 8003, status = MessageStatus.ENROUTE)
-         val secondUuid = insertSentPacket(packetId = 8003, status = MessageStatus.ENROUTE)
- 
--        assertTrue(packetDao.timeOutEnroutePacket(myNodeNum, firstUuid, TIMEOUT_ROUTING_ERROR))
-+        assertTrue(packetDao.timeOutEnroutePacket(myNodeNum, firstUuid, 8003, TIMEOUT_ROUTING_ERROR))
- 
-         assertEquals(MessageStatus.ERROR, packetDao.getPacketByPersistedId(myNodeNum
-```
-
-**File**: `core/repository/src/org/meshtastic/core/repository/PacketRepository.kt` (modified, +4/-4)
-```diff
-@@ -93,19 +93,19 @@ interface PacketRepository {
- 
-     /**
-      * Atomically marks a still-[MessageStatus.ENROUTE] packet as failed with [routingError], leaving it untouched if an
--     * ACK/NAK already resolved it.
-+     * ACK/NAK already resolved it or a retry resent it under a packet ID other than [packetId].
-      *
-      * @return true if the packet was timed out.
-      */
--    suspend fun timeOutEnroutePacket(id: PersistedPacketId, routingError: Int): Boolean
-+    suspend fun timeOutEnroutePacket(id: PersistedPacketId, packetId: Int, routingError: Int): Boolean
- 
-     /**
-      * Atomically marks a still-[MessageStatus.ENROUTE] reaction as failed with [routingError], leaving it untouched if
--     * an ACK/NAK already resolved it.
-+     * an ACK/NAK already resolved it or a retry resent it under a packet ID other than [packetId].
-      *
-      * @return true if a reaction was timed out.
-      */
--    suspend fun timeOutEnrouteReaction(id: PersistedReactionId, routingError: Int): Boolean
-+    suspend fun timeOutEnrouteReaction(id: PersistedReactionId, packetId: Int, routingError: Int): Boolean
- 
-     /**
-      * Persists a packet in the database.
-```
-
-**File**: `core/service/test@android/org/meshtastic/core/service/ScriptedPacketRepository.kt` (modified, +4/-2)
-```diff
-@@ -79,9 +79,11 @@ internal class ScriptedPacketRepository : PacketRepository {
- 
-     override suspend fun getEnrouteReactions(): List<PersistedReaction> = error("not used")
- 
--    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, routingError: Int): Boolean = error("not used")
-+    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, packetId: Int, routingError: Int): Boolean =
-+        error("not used")
- 
--    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, routingError: Int): Boolean = error("not used")
-+    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, packetId: Int, routingError: Int): Boolean =
-+        error("not used")
- 
-     override suspend fun savePacket(
-         myNodeNum: Int,
-```
-
-**File**: `core/testing/src/org/meshtastic/core/testing/packet/FakePacketRepository.kt` (modified, +4/-9)
-```diff
-@@ -97,9 +97,6 @@ class FakePacketRepository :
-     /** Every [rollbackEnroutePacket] id, in call order. */
-     val rollbackEnroutePacketCalls = mutableListOf<PersistedPacketId>()
- 
--    /** Every [timeOutEnroutePacket] id with its routing error, in call order. */
--    val timeOutEnroutePacketCalls = mutableListOf<Pair<PersistedPacketId, Int>>()
--
-     /** Every [applyOutgoingQueueStatus] packet with its status, in call order. */
-     val applyOutgoingQueueStatusCalls = mutableListOf<Pair<MeshPacket, MessageStatus>>()
- 
-@@ -172,7 +169,6 @@ class FakePacketRepository :
-             savePacketFailure = null
-             claimQueuedPacketCalls.clear()
-             rollbackEnroutePacketCalls.clear()
--            timeOutEnroutePacketCalls.clear()
-             applyOutgoingQueueStatusCalls.clear()
-             sfppStatusUpdates.clear()
-             sfppHashStatusUpdates.clear()
-@@ -386,17 +382,16 @@ class FakePacketRepository :
-         .filter { it.reaction.status == MessageStatus.ENROUTE }
-         .map { PersistedReaction(it.id, it.reaction) }
- 
--    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, routingError: Int): Boolean {
--        timeOutEnroutePacketCalls += id to routingError
-+    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, packetId: Int, routingError: Int): Boolean {
-         val row = rows.value.firstOrNull { it.id == id }
--        if (row?.packet?.status != MessageStatus.ENROUTE) return false
-+        if (row?.packet?.status != MessageStatus.ENROUTE || row.packet.id != packetId) return false
-         updateRow(id) { it.copy(packet = it.packet.copy(status = MessageStatus.ERROR), routingError = routingError) }
-         return true
-     }
- 
--    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, routingError: Int): Boolean {
-+    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, packetId: Int, routingError: Int): Boolean {
-         val row = reactions.value.firstOrNull { it.id == id }
--        if (row?.reaction?.status != MessageStatus.ENROUTE) return false
-+        if (row?.reaction?.status != MessageStatus.ENROUTE || row.reaction.packetId != packetId) return false
-         reactions.update { list ->
-             list.map {
-                 if (it.id == id) {
+@@ -231,7 +231,7 @@ arsceneview = { module = "io.github.sceneview:arsceneview", version.ref = "scene
+ kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
+ # The apps ship guava's android flavor. The Toolchain resolves a conflict by version string alone, so this has to sort
+ # above the -jre version CameraX brings, or it is overridden.
+-guava-android = { module = "com.google.guava:guava", version = "33.3.1-android" }
++guava-android = { module = "com.google.guava:guava", version = "33.8.0-android" }
+ android-maps-utils = { module = "com.google.maps.android:android-maps-utils", version.ref = "android-maps-utils" }
+ maplibre-compose = { module = "org.maplibre.compose:maplibre-compose", version.ref = "maplibre-compose" }
+ maplibre-compose-material3 = { module = "org.maplibre.compose:maplibre-compose-material3", version.ref = "maplibre-compose" }
 ```
 
 ---
 
-### Incident Patch 2: `8d7b2328` (2026-12-16)
-**Commit Message**: fix(desktop): MCP messages tool reports why a send failed before the mesh (#8625)
+### Incident Patch 2: `9c66a49b` (2026-12-20)
+**Commit Message**: fix(xr): keep the main window inside the cinema room (#8708)
 
-**File**: `desktopApp/src/main/kotlin/org/meshtastic/desktop/mcp/McpMessagesTool.kt` (modified, +12/-2)
+**File**: `feature/xr/src/org/meshtastic/feature/xr/FullSpaceScenes.kt` (modified, +2/-0)
 ```diff
-@@ -27,6 +27,7 @@ import kotlinx.serialization.json.buildJsonObject
- import kotlinx.serialization.json.put
- import kotlinx.serialization.json.putJsonArray
- import kotlinx.serialization.json.putJsonObject
-+import org.meshtastic.core.model.LocalSendError
- import org.meshtastic.core.model.Message
- import org.meshtastic.core.model.NodeAddress
- import org.meshtastic.core.repository.NodeRepository
-@@ -45,7 +46,8 @@ internal class McpMessagesTool(
-             description =
-             "Messages in the app's history, newest first, with their delivery status. contact is a node id " +
-                 "(!1a2b3c4d, every channel's conversation with it), ^all (every channel's broadcast) or a full " +
--                "contact key like 0^all; without it, every conversation.",
-+                "contact key like 0^all; without it, every conversation. routing_error is the Routing.Error a " +
-+                "failed send got, or RADIO_REJECTED, CONNECTION_LOST or NOT_SENT when it failed before the mesh.",
-             inputSchema =
-             ToolSchema(
-                 properties =
-@@ -91,7 +93,7 @@ internal class McpMessagesTool(
-         put("from", if (message.fromLocal) myId ?: NodeAddress.ID_LOCAL else message.node.user.id)
-         put("to", mcpMessageTo(contactKey, message.fromLocal, myId))
-         put("status", message.status?.name)
--        put("routing_error", message.routingError.takeIf { it > 0 }?.let { Routing.Error.fromValue(it)?.name ?: "$it" })
-+        put("routing_error", mcpRoutingError(message.routingError))
-         put("time", message.receivedTime)
-         put("mesh_time", message.meshTime.takeIf { it > 0 })
-         put("text", message.text)
-@@ -113,6 +115,14 @@ internal fun matchMcpContactKeys(keys: Collection<String>, contact: String): Lis
-     }
-     .sorted()
+@@ -17,13 +17,15 @@
+ package org.meshtastic.feature.xr
  
-+/** A stored routing error by name: the [Routing.Error], or the [LocalSendError] of a send that missed the mesh. */
-+internal fun mcpRoutingError(routingError: Int): String? = when (routingError) {
-+    LocalSendError.RADIO_REJECTED -> "RADIO_REJECTED"
-+    LocalSendError.CONNECTION_LOST -> "CONNECTION_LOST"
-+    LocalSendError.NOT_SENT -> "NOT_SENT"
-+    else -> routingError.takeIf { it > 0 }?.let { Routing.Error.fromValue(it)?.name ?: "$it" }
-+}
-+
- /** Who a message in [contactKey]'s conversation went to: the broadcast, the contact we sent to, or us. */
- internal fun mcpMessageTo(contactKey: String, fromLocal: Boolean, myId: String?): String? = when {
-     contactKey.endsWith(NodeAddress.ID_BROADCAST) -> NodeAddress.ID_BROADCAST
+ import androidx.compose.runtime.Composable
++import androidx.xr.compose.platform.LocalSession
+ 
+ /**
+  * What stands around the panel in Full Space, one host call per scene. The cinema environment is hosted by
+  * [SpatialShell] instead, so its rooms stay loaded in Home Space.
+  */
+ @Composable
+ internal fun FullSpaceScenes(inputs: SpatialShellInputs, state: FullSpaceState) {
++    LocalSession.current?.let { MainPanelOnScreen(it, state.rooms.getOrNull(state.roomIndex)) }
+     TerrainMapScene(inputs, state)
+     MessageCue(inputs.unreadMessages, inputs.ioDispatcher) { state.table }
+ }
 ```
 
-**File**: `desktopApp/src/test/kotlin/org/meshtastic/desktop/mcp/McpToolMappingTest.kt` (modified, +12/-0)
+**File**: `feature/xr/src/org/meshtastic/feature/xr/MainPanelOnScreen.kt` (added, +89/-0)
 ```diff
-@@ -21,6 +21,7 @@ import kotlinx.serialization.json.buildJsonObject
- import kotlinx.serialization.json.put
- import okio.ByteString
- import okio.ByteString.Companion.toByteString
-+import org.meshtastic.core.model.LocalSendError
- import org.meshtastic.core.model.MeshLog
- import org.meshtastic.core.model.NodeAddress
- import org.meshtastic.proto.AdminMessage
-@@ -34,6 +35,7 @@ import org.meshtastic.proto.LocalModuleConfig
- import org.meshtastic.proto.LocalStats
- import org.meshtastic.proto.MeshPacket
- import org.meshtastic.proto.PortNum
-+import org.meshtastic.proto.Routing
- import org.meshtastic.proto.Telemetry
- import org.meshtastic.proto.User
- import kotlin.test.Test
-@@ -195,6 +197,16 @@ class McpToolMappingTest {
-         assertEquals(emptyList(), matchMcpContactKeys(keys, "ccdd"))
-     }
- 
-+    @Test
-+    fun `a send that failed before the mesh reports its local cause as the routing error`() {
-+        assertEquals("RADIO_REJECTED", mcpRoutingError(LocalSendError.RADIO_REJECTED))
-+        assertEquals("CONNECTION_LOST", mcpRoutingError(LocalSendError.CONNECTION_LOST))
-+        assertEquals("NOT_SENT", mcpRoutingError(LocalSendError.NOT_SENT))
-+        assertEquals("MAX_RETRANSMIT", mcpRoutingError(Routing.Error.MAX_RETRANSMIT.value))
-+        assertNull(mcpRoutingError(-1))
-+        assertNull(mcpRoutingError(Routing.Error.NONE.value))
-+    }
-+
-     @Test
-     fun `a received broadcast went to everyone and a received DM went to us`() {
-         assertEquals("^all", mcpMessageTo("1^all", fromLocal = false, myId = MY_ID))
-```
-
----
-
-### Incident Patch 3: `1eaa1623` (2026-12-16)
-**Commit Message**: fix(messaging): name the cause of a send that failed before the mesh (#8624)
-
-**File**: `.skills/compose-ui/strings-index.txt` (modified, +6/-0)
-```diff
-@@ -1477,6 +1477,12 @@ message_routing_error_rate_limit_exceeded_detail
- message_routing_error_timeout_detail
- message_routing_error_too_large
- message_routing_error_too_large_detail
-+message_send_error_connection_lost
-+message_send_error_connection_lost_detail
-+message_send_error_not_sent
-+message_send_error_not_sent_detail
-+message_send_error_radio_rejected
-+message_send_error_radio_rejected_detail
- message_status_ack_proof_invalid
- message_status_delivered
- message_status_enroute
-```
-
-**File**: `core/data/src/org/meshtastic/core/data/manager/PacketHandlerImpl.kt` (modified, +39/-17)
-```diff
-@@ -34,6 +34,7 @@ import org.meshtastic.core.common.util.safeCatching
- import org.meshtastic.core.database.DatabaseProvider
- import org.meshtastic.core.database.MeshtasticDatabase
- import org.meshtastic.core.model.DataPacket
-+import org.meshtastic.core.model.LocalSendError
- import org.meshtastic.core.model.MessageStatus
- import org.meshtastic.core.model.NodeAddress
- import org.meshtastic.core.model.util.isWithinSizeLimit
-@@ -227,15 +228,16 @@ class PacketHandlerImpl(
-     ) {
-         if (!handle.awaitAdmission()) return
-         if (!handle.awaitDispatch()) {
--            projectStatus(session, database, packet, MessageStatus.ERROR)
-+            projectStatus(session, database, packet, MessageStatus.ERROR, handle.failureCause(LocalSendError.NOT_SENT))
-             return
-         }
-         val target = projectStatus(session, database, packet, MessageStatus.ENROUTE)
- 
-         val receipt = handle.awaitQueueReceipt()
-         when (receipt) {
-             QueueReceipt.Rejected -> {
--                projectStatus(session, database, packet, MessageStatus.ERROR)
-+                val cause = handle.failureCause(LocalSendError.RADIO_REJECTED)
-+                projectStatus(session, database, packet, MessageStatus.ERROR, cause)
-                 return
-             }
- 
-@@ -262,34 +264,51 @@ class PacketHandlerImpl(
-         receipt: QueueReceipt,
-         target: PersistedStatusTarget?,
-     ) {
--        when ((handle.message.await() as? SendOutcome.Failure)?.reason) {
-+        when (val reason = (handle.message.await() as? SendOutcome.Failure)?.reason) {
-             SendFailure.AckTimeout -> target?.let { scheduleSendAckTimeout(session, database, it, Duration.ZERO) }
- 
-             SendFailure.Disconnected ->
-                 if (receipt == QueueReceipt.Unconfirmed) {
--                    projectStatus(session, database, packet, MessageStatus.ERROR)
-+                    projectStatus(session, database, packet, MessageStatus.ERROR, LocalSendError.CONNECTION_LOST)
-                 } else {
-                     target?.let { scheduleSendAckTimeout(session, database, it) }
-                 }
- 
--            is SendFailure.QueueRejected -> projectStatus(session, database, packet, MessageStatus.ERROR)
-+            is SendFailure.QueueRejected ->
-+                projectStatus(session, database, packet, MessageStatus.ERROR, reason.storedRoutingError())
- 
-             else -> Unit
-         }
-     }
- 
-+    /** The `routing_error` stored for a send that failed before the mesh, so the UI can name its cause. */
-+    private suspend fun PacedMessageHandle.failureCause(fallback: Int): Int =
-+        when (val reason = (message.await() as? SendOutcome.Failure)?.reason) {
-+            is SendFailure.QueueRejected -> reason.storedRoutingError()
-+
-+            SendFailure.Disconnected,
-+            SendFailure.HandshakeFailed,
-+            -> LocalSendError.CONNECTION_LOST
-+
-+            else -> fallback
-+        }
-+
-+    private fun SendFailure.QueueRejected.storedRoutingError(): Int =
-+        routingError?.value ?: LocalSendError.RADIO_REJECTED
-+
-     private suspend fun projectStatus(
-         session: RadioSessionContext,
-         database: MeshtasticDatabase,
-         packet: MeshPacket,
-         status: MessageStatus,
-+        routingError: Int? = null,
-     ): PersistedStatusTarget? {
-         val persistence = packet.statusPersistence() ?: return null
-         val target = PacketStatusTarget(packet, persistence)
-         return withTimeoutOrNull(PERSISTED_STATUS_WAIT) {
-             var applied: PersistedStatusTarget? = null
-             while (mayWrite(session, database) && applied == null) {
--                applied = applyQueueStatus(target, status)
-+                applied = applyQueueStatus(target, status, routingError)
-                 if (applied == null) delay(PERSISTED_STATUS_RETRY_DELAY)
-             }
-             applied
-@@ -354,18 +373,21 @@ class PacketHandlerImpl(
-         }
-     }
- 
--    private suspend fun applyQueueStatus(target: PacketStatusTarget, status: MessageStatus): PersistedStatusTarget? =
--        when (target.persistence) {
--            StatusPersistence.DATA_PACKET ->
--                packetRepository.value.applyOutgoingQueueStatus(target.packet, status)?.let {
--                    PersistedStatusTarget.DataPacket(it.id)
--                }
-+    private suspend fun applyQueueStatus(
-+        target: PacketStatusTarget,
-+        status: MessageStatus,
-+        routingError: Int?,
-+    ): PersistedStatusTarget? = when (target.persistence) {
-+        StatusPersistence.DATA_PACKET ->
-+            packetRepository.value.applyOutgoingQueueStatus(target.packet, status, routingError)?.let {
-+                PersistedStatusTarget.DataPacket(it.id)
-+            }
- 
--            StatusPersistence.REACTION ->
--                packetRepository.value.applyOutgoingReactionQueueStatus(target.packet.id, status)?.let {
--                    PersistedStatusTarget.Reaction(it.id)
--                }
--        }
-+   
-```
-
-**File**: `core/data/src/org/meshtastic/core/data/repository/PacketRepositoryImpl.kt` (modified, +23/-17)
-```diff
-@@ -314,24 +314,30 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val
-         .withReadDb { it.packetDao().resolveOutgoingPacket(packet) }
-         ?.let { stored -> PersistedPacket(PersistedPacketId(stored.myNodeNum, stored.uuid), stored.data) }
- 
--    override suspend fun applyOutgoingQueueStatus(packet: MeshPacket, status: MessageStatus): PersistedPacket? =
--        withContext(dispatchers.io + NonCancellable) {
--            dbManager
--                .withDb { it.packetDao().applyOutgoingQueueStatus(packet, status) }
--                ?.let { stored -> PersistedPacket(PersistedPacketId(stored.myNodeNum, stored.uuid), stored.data) }
--        }
-+    override suspend fun applyOutgoingQueueStatus(
-+        packet: MeshPacket,
-+        status: MessageStatus,
-+        routingError: Int?,
-+    ): PersistedPacket? = withContext(dispatchers.io + NonCancellable) {
-+        dbManager
-+            .withDb { it.packetDao().applyOutgoingQueueStatus(packet, status, routingError) }
-+            ?.let { stored -> PersistedPacket(PersistedPacketId(stored.myNodeNum, stored.uuid), stored.data) }
-+    }
- 
--    override suspend fun applyOutgoingReactionQueueStatus(packetId: Int, status: MessageStatus): PersistedReaction? =
--        withContext(dispatchers.io + NonCancellable) {
--            dbManager
--                .withDb { it.packetDao().applyOutgoingReactionQueueStatus(packetId, status) }
--                ?.let { entity ->
--                    PersistedReaction(
--                        id = PersistedReactionId(entity.myNodeNum, entity.replyId, entity.userId, entity.emoji),
--                        reaction = entity.toReaction { null },
--                    )
--                }
--        }
-+    override suspend fun applyOutgoingReactionQueueStatus(
-+        packetId: Int,
-+        status: MessageStatus,
-+        routingError: Int?,
-+    ): PersistedReaction? = withContext(dispatchers.io + NonCancellable) {
-+        dbManager
-+            .withDb { it.packetDao().applyOutgoingReactionQueueStatus(packetId, status, routingError) }
-+            ?.let { entity ->
-+                PersistedReaction(
-+                    id = PersistedReactionId(entity.myNodeNum, entity.replyId, entity.userId, entity.emoji),
-+                    reaction = entity.toReaction { null },
-+                )
-+            }
-+    }
- 
-     override suspend fun updateMessageId(d: DataPacket, id: Int) {
-         withContext(dispatchers.io) { dbManager.withDb { it.packetDao().updateMessageId(d, id) } }
-```
-
-**File**: `core/data/test/org/meshtastic/core/data/manager/PacketHandlerImplTest.kt` (modified, +20/-0)
-```diff
-@@ -26,6 +26,7 @@ import okio.ByteString.Companion.encodeUtf8
- import okio.ByteString.Companion.toByteString
- import org.meshtastic.core.common.di.asServiceScope
- import org.meshtastic.core.model.DataPacket
-+import org.meshtastic.core.model.LocalSendError
- import org.meshtastic.core.model.MessageStatus
- import org.meshtastic.core.model.Node
- import org.meshtastic.core.model.NodeAddress
-@@ -191,6 +192,25 @@ class PacketHandlerImplTest {
-         fixture.client.disconnect()
-         runCurrent()
-         assertTrue(fixture.applied(outgoing, MessageStatus.ERROR) > 0)
-+        assertEquals(LocalSendError.CONNECTION_LOST, fixture.repository.storedRoutingError(fixture.persistedId(801)))
-+        fixture.shutdown()
-+    }
-+
-+    @Test
-+    fun `a send still waiting in the SDK queue when the link drops is marked connection lost`() = runTest {
-+        val fixture = fixture()
-+        fixture.seedRow(811)
-+        fixture.seedRow(812)
-+        assertTrue(fixture.handler.sendToRadio(packet(811)))
-+        assertTrue(fixture.handler.sendToRadio(packet(812)))
-+        runCurrent()
-+        assertEquals(listOf(811), fixture.sentTextIds())
-+
-+        fixture.radio.disconnect()
-+        fixture.client.disconnect()
-+        runCurrent()
-+        assertTrue(fixture.applied(packet(812), MessageStatus.ERROR) > 0)
-+        assertEquals(LocalSendError.CONNECTION_LOST, fixture.repository.storedRoutingError(fixture.persistedId(812)))
-         fixture.shutdown()
-     }
- 
-```
-
-**File**: `core/data/test@jvm/org/meshtastic/core/data/manager/PacketHandlerRoomStatusTest.kt` (modified, +23/-1)
-```diff
-@@ -35,6 +35,7 @@ import org.meshtastic.core.database.entity.MyNodeEntity
- import org.meshtastic.core.database.getInMemoryDatabaseBuilder
- import org.meshtastic.core.di.CoroutineDispatchers
- import org.meshtastic.core.model.DataPacket
-+import org.meshtastic.core.model.LocalSendError
- import org.meshtastic.core.model.MessageStatus
- import org.meshtastic.core.model.NodeAddress
- import org.meshtastic.core.repository.PersistedPacketId
-@@ -91,7 +92,28 @@ class PacketHandlerRoomStatusTest {
-         fixture.queueStatus(902, result = 32)
-         runCurrent()
- 
--        assertEquals(MessageStatus.ERROR, fixture.repository.getPacketByPersistedId(id)?.status)
-+        val row = fixture.db.packetDao().getPacketByPersistedId(id.myNodeNum, id.uuid)
-+        assertEquals(MessageStatus.ERROR, row?.data?.status)
-+        // 32 is not a Routing.Error the firmware can mean unambiguously, so the row names a local rejection.
-+        assertEquals(LocalSendError.RADIO_REJECTED, row?.routingError)
-+        fixture.client.disconnect()
-+        fixture.db.close()
-+    }
-+
-+    @Test
-+    fun `a rejection naming a routing error stores that error on the Room row`() = runTest {
-+        val fixture = fixture()
-+        val (id, packet) = fixture.saveUiMessage(packetId = 903)
-+
-+        fixture.handler.sendData(packet)
-+        runCurrent()
-+        // Router::send refuses an oversized packet with TOO_LARGE, which reaches the phone as QueueStatus.res.
-+        fixture.queueStatus(903, result = Routing.Error.TOO_LARGE.value)
-+        runCurrent()
-+
-+        val row = fixture.db.packetDao().getPacketByPersistedId(id.myNodeNum, id.uuid)
-+        assertEquals(MessageStatus.ERROR, row?.data?.status)
-+        assertEquals(Routing.Error.TOO_LARGE.value, row?.routingError)
-         fixture.client.disconnect()
-         fixture.db.close()
-     }
-```
-
-**File**: `core/database/src/org/meshtastic/core/database/dao/PacketDao.kt` (modified, +21/-5)
-```diff
-@@ -332,15 +332,25 @@ interface PacketDao {
-         outgoingCandidates(packet, findPacketsWithId(packet.id)).singleOrNull()
- 
-     /**
--     * Resolves and conditionally applies a queue-stage status without racing a terminal ACK/NAK update.
-+     * Resolves and conditionally applies a queue-stage status without racing a terminal ACK/NAK update. A non-null
-+     * [routingError] is written with the status, in the same update.
-      *
-      * @return the resolved row as read before the update, or null when no unambiguous outgoing row matches.
-      */
-     @Transaction
--    suspend fun applyOutgoingQueueStatus(packet: MeshPacket, status: MessageStatus): Packet? {
-+    suspend fun applyOutgoingQueueStatus(
-+        packet: MeshPacket,
-+        status: MessageStatus,
-+        routingError: Int? = null,
-+    ): Packet? {
-         val match = resolveOutgoingPacket(packet) ?: return null
-         if (shouldApplyOutgoingQueueStatus(match.data.status, status)) {
--            update(match.copy(data = match.data.copy(status = status)))
-+            update(
-+                match.copy(
-+                    data = match.data.copy(status = status),
-+                    routingError = routingError ?: match.routingError,
-+                ),
-+            )
-         }
-         return match
-     }
-@@ -351,9 +361,15 @@ interface PacketDao {
-      * @return the resolved reaction as read before the update, or null when no unambiguous non-received row matches.
-      */
-     @Transaction
--    suspend fun applyOutgoingReactionQueueStatus(packetId: Int, status: MessageStatus): ReactionEntity? {
-+    suspend fun applyOutgoingReactionQueueStatus(
-+        packetId: Int,
-+        status: MessageStatus,
-+        routingError: Int? = null,
-+    ): ReactionEntity? {
-         val match = findReactionsWithId(packetId).singleOrNull { it.status != MessageStatus.RECEIVED } ?: return null
--        if (shouldApplyOutgoingQueueStatus(match.status, status)) update(match.copy(status = status))
-+        if (shouldApplyOutgoingQueueStatus(match.status, status)) {
-+            update(match.copy(status = status, routingError = routingError ?: match.routingError))
-+        }
-         return match
-     }
- 
-```
-
-**File**: `core/model/src/org/meshtastic/core/model/LocalSendError.kt` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,89 @@
 +/*
 + * Copyright (c) 2026 Meshtastic LLC
 + *
@@ -1550,90 +826,181 @@ Observed empirical fixes and code patches:
 + * You should have received a copy of the GNU General Public License
 + * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 + */
-+package org.meshtastic.core.model
++package org.meshtastic.feature.xr
++
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.xr.runtime.Session
++import androidx.xr.runtime.math.Pose
++import androidx.xr.runtime.math.Quaternion
++import androidx.xr.runtime.math.Vector3
++import androidx.xr.scenecore.Space
++import androidx.xr.scenecore.scene
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.withContext
++import org.meshtastic.feature.map.terrain.cinema.CinemaAnchors
++import org.meshtastic.feature.map.terrain.cinema.CinemaBoard
++import org.meshtastic.feature.map.terrain.cinema.CinemaBoardPose
++import org.meshtastic.feature.map.terrain.spatial.Vec3
++import java.io.File
++import java.io.IOException
 +
 +/**
-+ * Why a send failed before the radio put it on the mesh, stored in `routing_error`. Values sit below -1 (no error) so
-+ * they never collide with a [org.meshtastic.proto.Routing.Error].
++ * Puts the main panel on [room]'s screen anchor, as visionOS's cinema puts its window, and gives back the panel's own
++ * pose when the room goes. A room without an anchors file leaves the panel where it is. The table, its controls and the
++ * orbiter are the panel's children and move with it, so the panel keeps its size.
 + */
-+object LocalSendError {
-+    /** The radio refused the packet at its transmit queue with a code that names no routing error. */
-+    const val RADIO_REJECTED = -2
++@Composable
++internal fun MainPanelOnScreen(session: Session, room: CinemaRoom?) {
++    LaunchedEffect(session, room) {
++        val screen = room?.let { loadAnchors(it) }?.let(::screenPanelPose) ?: return@LaunchedEffect
++        val panel = session.scene.mainPanelEntity
++        val before = panel.getPose(Space.ACTIVITY)
++        val at = screen.position
++        val turn = screen.orientation
++        panel.setPose(Pose(Vector3(at.x, at.y, at.z), Quaternion(turn.x, turn.y, turn.z, turn.w)), Space.ACTIVITY)
++        try {
++            awaitCancellation()
++        } finally {
++            if (!panel.isDisposed) panel.setPose(before, Space.ACTIVITY)
++        }
++    }
++}
 +
-+    /** The link to the radio ended before the radio confirmed the packet. */
-+    const val CONNECTION_LOST = -3
++/** The screen anchor's pose brought [SCREEN_WALL_GAP] out from the wall toward the seat, or null without a screen. */
++internal fun screenPanelPose(anchors: CinemaAnchors): CinemaBoardPose? {
++    val pose = anchors.pose(CinemaBoard.Screen)
++    val front = anchors.board(CinemaBoard.Screen)?.normal
++    val out = SCREEN_WALL_GAP - CinemaAnchors.BOARD_CLEARANCE
++    return if (pose == null || front == null) {
++        null
++    } else {
++        val p = pose.position
++        pose.copy(position = Vec3(p.x + front.x * out, p.y + front.y * out, p.z + front.z * out))
++    }
++}
 +
-+    /** The packet never left the app's send queue. */
-+    const val NOT_SENT = -4
++/** How far the main panel stands in front of the screen's wall, so the panel and its children stay in the room. */
++internal const val SCREEN_WALL_GAP = 0.3f
 +
-+    fun isLocal(routingError: Int): Boolean = routingError in NOT_SENT..RADIO_REJECTED
++/** `<room>_anchors.json` beside the room's glb, or null when it is missing or not one a room script writes. */
++internal suspend fun loadAnchors(room: CinemaRoom): CinemaAnchors? = withContext(Dispatchers.IO) {
++    File(room.geometry.parentFile, "${room.name}$ANCHORS_SUFFIX")
++        .takeIf { it.isFile }
++        ?.let { file ->
++            try {
++                file.readText()
++            } catch (_: IOException) {
++                null
++            }
++        }
++        ?.let(CinemaAnchors::parse)
++}
++
++private const val ANCHORS_SUFFIX = "_anchors.json"
+```
+
+**File**: `feature/xr/test/org/meshtastic/feature/xr/MainPanelOnScreenTest.kt` (added, +69/-0)
+```diff
+@@ -0,0 +1,69 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++package org.meshtastic.feature.xr
++
++import org.meshtastic.feature.map.terrain.cinema.CinemaAnchors
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
++
++/** The main panel must stand inside the room, in front of the screen's wall, or it draws behind the wall. */
++class MainPanelOnScreenTest {
++
++    private fun room(center: String, normal: String, right: String) = assertNotNull(
++        CinemaAnchors.parse(
++            """{"eyeHeight": 1.15, "boards": {"screen": {"center": $center, "normal": $normal, "right": $right,
++               "size": [2.0, 1.2533]}}}""",
++        ),
++    )
++
++    @Test
++    fun `the fire lookout panel stands 0_3 m out from its front wall at eye height`() {
++        // fire_lookout_anchors.json as the reseated build writes it.
++        val pose = assertNotNull(screenPanelPose(room("[0, 0.34, -1.35]", "[0, 0, 1]", "[1, 0, 0]")))
++
++        assertEquals(0f, pose.position.x, TOLERANCE)
++        assertEquals(1.49f, pose.position.y, TOLERANCE)
++        assertEquals(-1.05f, pose.position.z, TOLERANCE)
++    }
++
++    @Test
++    fun `a screen on a side wall pushes the panel out along that wall's front`() {
++        val pose = assertNotNull(screenPanelPose(room("[-2, 0, 0]", "[1, 0, 0]", "[0, 0, -1]")))
++
++        assertEquals(-1.7f, pose.position.x, TOLERANCE)
++        assertEquals(0f, pose.position.z, TOLERANCE)
++    }
++
++    @Test
++    fun `a room without a screen anchor leaves the panel alone`() {
++        val anchors =
++            assertNotNull(
++                CinemaAnchors.parse(
++                    """{"eyeHeight": 1.15, "boards": {"traceRoute": {"center": [2, 0, 0], "normal": [-1, 0, 0],
++                   "right": [0, 0, 1], "size": [0.9, 0.74]}}}""",
++                ),
++            )
++
++        assertNull(screenPanelPose(anchors))
++    }
++
++    private companion object {
++        const val TOLERANCE = 1e-4f
++    }
 +}
 ```
 
-**File**: `core/model/src/org/meshtastic/core/model/Message.kt` (modified, +24/-1)
+---
+
+### Incident Patch 3: `bb12228a` (2026-12-20)
+**Commit Message**: fix(renovate): drop the null matchManagers that crashes every run (#8720)
+
+**File**: `.github/renovate.json` (modified, +1/-2)
 ```diff
-@@ -51,6 +51,12 @@ import org.meshtastic.core.resources.message_routing_error_rate_limit_exceeded_d
- import org.meshtastic.core.resources.message_routing_error_timeout_detail
- import org.meshtastic.core.resources.message_routing_error_too_large
- import org.meshtastic.core.resources.message_routing_error_too_large_detail
-+import org.meshtastic.core.resources.message_send_error_connection_lost
-+import org.meshtastic.core.resources.message_send_error_connection_lost_detail
-+import org.meshtastic.core.resources.message_send_error_not_sent
-+import org.meshtastic.core.resources.message_send_error_not_sent_detail
-+import org.meshtastic.core.resources.message_send_error_radio_rejected
-+import org.meshtastic.core.resources.message_send_error_radio_rejected_detail
- import org.meshtastic.core.resources.message_status_ack_proof_invalid
- import org.meshtastic.core.resources.message_status_delivered
- import org.meshtastic.core.resources.message_status_enroute
-@@ -145,6 +151,12 @@ fun getMessageRoutingErrorStringResFrom(routingError: Int): StringResource = whe
-     Routing.Error.ADMIN_PUBLIC_KEY_UNAUTHORIZED.value ->
-         Res.string.message_routing_error_admin_public_key_unauthorized
- 
-+    LocalSendError.RADIO_REJECTED -> Res.string.message_send_error_radio_rejected
-+
-+    LocalSendError.CONNECTION_LOST -> Res.string.message_send_error_connection_lost
-+
-+    LocalSendError.NOT_SENT -> Res.string.message_send_error_not_sent
-+
-     else -> getStringResFrom(routingError)
- }
- 
-@@ -185,6 +197,12 @@ fun getMessageRoutingErrorDetailResFrom(routingError: Int): StringResource? = wh
-     Routing.Error.ADMIN_PUBLIC_KEY_UNAUTHORIZED.value ->
-         Res.string.message_routing_error_admin_public_key_unauthorized_detail
- 
-+    LocalSendError.RADIO_REJECTED -> Res.string.message_send_error_radio_rejected_detail
-+
-+    LocalSendError.CONNECTION_LOST -> Res.string.message_send_error_connection_lost_detail
-+
-+    LocalSendError.NOT_SENT -> Res.string.message_send_error_not_sent_detail
-+
-     else -> null
- }
- 
-@@ -223,7 +241,12 @@ fun getMessageStatusStringRes(
-     isDirectMessage: Boolean = false,
-     ackProofStatus: Int = 0,
- ): Pair<StringResource, StringResource> {
--    val title = if (routingError > 0) Res.string.error else Res.string.message_delivery_status
-+    val title =
-+        if (status == MessageStatus.ERROR && (routingError > 0 || LocalSendError.isLocal(routingError))) {
-+            Res.string.error
-+        } else {
-+            Res.string.message_delivery_status
-+        }
-     val proven = MeshPacket.AckProofStatus.fromValue(ackProofStatus) == MeshPacket.AckProofStatus.ACK_PROOF_VALID
-     val text =
-         when {
+@@ -108,8 +108,7 @@
+         "androidx.compose.ui:ui-test-manifest",
+         "androidx.compose.material:material",
+         "androidx.compose.ui:ui-text-google-fonts"
+-      ],
+-      "matchManagers": null
++      ]
+     },
+     {
+       "description": "Restrict sensitive infrastructure to manual minor updates",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8639** (2026-12-17): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8638** (2026-12-17): docs: update CHANGELOG.md (@jamesarich)
-- **PR #8637** (2026-12-17): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8636** (2026-12-17): build(deps): toolchain-plugins v0.3.5 (@jamesarich)
-- **PR #8635** (2026-12-17): build: generate the license lists with kmp-toolchain's aboutlibraries plugin (@jamesarich)
-- **PR #8634** (2026-12-17): chore(deps): meshtastic-sdk 0.9.2 and takpacket-sdk 0.11.4 (@jamesarich)
+- **PR #8731** (2026-12-21): chore(deps): update vercel to v69.6.1 (@renovate[bot])
+- **PR #8730** (2026-12-21): chore: Scheduled updates (Baseline Profile) (@jamesarich)
+- **PR #8727** (2026-12-20): chore(deps): update vercel to v69.6.0 (@renovate[bot])
+- **PR #8726** (2026-12-20): chore(deps): update com.google.zxing:core to v3.6.0 (@renovate[bot])
+- **PR #8725** (2026-12-20): refactor(xr): module boundaries, injected feeds and named constants (@jamesarich)
+- **PR #8723** (2026-12-20): chore(deps): update sceneview to 4.82.1 (@jamesarich)
 
 ---
 
@@ -1653,52 +1020,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. messaging): a stale ACK timeout no longer fails a resent message
+## X. deps): update com.google.guava:guava to v33.8.0 [security]
 
 **RULE**:
-When implementing operations in `core/data/src/org/meshtastic/core/data/manager/PacketHandlerImpl.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3929ccf6`: messaging): a stale ACK timeout no longer fails a resent message. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30f293be`: deps): update com.google.guava:guava to v33.8.0 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/data/src/org/meshtastic/core/data/manager/PacketHandlerImpl.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-            SendFailure.AckTimeout ->
-                target?.let { scheduleSendAckTimeout(session, database, it, packet.id, Duration.ZERO) }
-                    target?.let { scheduleSendAckTimeout(session, database, it, packet.id) }
-                    persisted.packet.id,
-                    persisted.reaction.packetId,
-     * armed, is still selected; reconnecting re-arms the selected database's rows. A retry keeps the row but sends
-     * under a new packet ID, so the timer writes only while the row still carries [packetId].
-        packetId: Int,
-                            packetRepository.value.timeOutEnroutePacket(
-                                target.id,
-                                packetId,
-                                Routing.Error.TIMEOUT.value,
-                            )
-                            packetRepository.value.timeOutEnrouteReaction(
-                                target.id,
-                                packetId,
-                                Routing.Error.TIMEOUT.value,
-                            )
+guava-android = { module = "com.google.guava:guava", version = "33.8.0-android" }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-            SendFailure.AckTimeout -> target?.let { scheduleSendAckTimeout(session, database, it, Duration.ZERO) }
-                    target?.let { scheduleSendAckTimeout(session, database, it) }
-     * armed, is still selected; reconnecting re-arms the selected database's rows.
-                            packetRepository.value.timeOutEnroutePacket(target.id, Routing.Error.TIMEOUT.value)
-                            packetRepository.value.timeOutEnrouteReaction(target.id, Routing.Error.TIMEOUT.value)
+guava-android = { module = "com.google.guava:guava", version = "33.3.1-android" }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3929ccf6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30f293be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

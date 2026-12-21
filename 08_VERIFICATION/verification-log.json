@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-FJQA",
-    "timestamp": "2026-12-18T23:30:23.266Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "cc2a5a6954b48656f4195484f62cdf2f165c909c841bc89c86a411293bcd0192",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-WNKU",
-    "timestamp": "2026-12-18T23:43:41.406Z",
-    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-    "contentHash": "eb164eb3e179cc653cf7b248ebba827b805034ced698b734ebefc9b7d9aa26f0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-WX6P",
     "timestamp": "2026-12-18T23:43:53.857Z",
     "repository": "rustls/rustls",
@@ -7490,6 +7460,36 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "e1c1444b15dfe786196f0de3ef8ff7eb14258c38c98b191297c5b68e0fae4964",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-94Q7",
+    "timestamp": "2026-12-21T06:56:38.191Z",
+    "repository": "cheeriojs/dom-serializer",
+    "learningId": "learn-github-cheeriojs-dom-serializer",
+    "contentHash": "065365ddaf98b5e2a9015ad8746bafef21825bffa4b6138b6b0745675479a47c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-97OW",
+    "timestamp": "2026-12-21T06:56:42.032Z",
+    "repository": "meshtastic/Meshtastic-Android",
+    "learningId": "learn-github-meshtastic-meshtastic-android",
+    "contentHash": "aa472673032becd25460544f5c93b3ca5e4047dad60821c90a7bc2a4bc433811",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

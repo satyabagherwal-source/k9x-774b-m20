@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T06:42:34.872Z",
-  "total_cycles_completed": 19452,
-  "total_learnings_persisted": 19452,
-  "total_rules_promoted": 16476,
+  "last_updated": "2026-12-21T06:56:42.045Z",
+  "total_cycles_completed": 19454,
+  "total_learnings_persisted": 19454,
+  "total_rules_promoted": 16478,
   "history": [
-    {
-      "timestamp": "2026-12-20T00:52:11.317Z",
-      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T00:52:20.979Z",
-      "repository": "zulip/zulip",
-      "learningId": "learn-github-zulip-zulip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T01:09:17.368Z",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T06:42:34.872Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T06:56:38.203Z",
+      "repository": "cheeriojs/dom-serializer",
+      "learningId": "learn-github-cheeriojs-dom-serializer",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T06:56:42.045Z",
+      "repository": "meshtastic/Meshtastic-Android",
+      "learningId": "learn-github-meshtastic-meshtastic-android",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

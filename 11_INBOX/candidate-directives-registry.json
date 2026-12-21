@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T06:43:35.613Z",
+  "last_updated": "2026-12-21T06:56:56.135Z",
   "directives": [
     {
       "id": "CD-001",
@@ -174444,11 +174444,11 @@
       "staged_date": "2026-12-21"
     },
     {
-      "id": "CD-HK3F",
+      "id": "CD-952J",
       "directive_title": "point the security policy to GitHub private reporting",
-      "source_repo": "fb55/htmlparser2",
-      "source_commit": "48811477",
-      "staged_file": "11_INBOX/candidate-directives/CD-HK3F-point-the-security-policy-to-github-private-reporting.md",
+      "source_repo": "cheeriojs/dom-serializer",
+      "source_commit": "86fbd30e",
+      "staged_file": "11_INBOX/candidate-directives/CD-952J-point-the-security-policy-to-github-private-reporting.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-21",
@@ -174477,11 +174477,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-HUTL",
+      "id": "CD-9FXY",
       "directive_title": "docs: point the security policy to GitHub private reporting",
-      "source_repo": "fb55-htmlparser2-learnings",
+      "source_repo": "cheeriojs-dom-serializer-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HUTL-docs-point-the-security-policy-to-github-private-reporting.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9FXY-docs-point-the-security-policy-to-github-private-reporting.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -174583,6 +174583,46 @@
       "source_repo": "tailscale-tailscale",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-51AE1C-util-execqueue-return-shutdown-error-fro.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-981D",
+      "directive_title": "update com.google.guava:guava to v33.8.0 [security]",
+      "source_repo": "meshtastic/Meshtastic-Android",
+      "source_commit": "3fa55740",
+      "staged_file": "11_INBOX/candidate-directives/CD-981D-update-com-google-guava-guava-to-v33-8-0-security.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-69FE9D",
+      "directive_title": "docs: point the security policy to GitHub private reporting",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "cheeriojs-dom-serializer",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-69FE9D-docs-point-the-security-policy-to-github.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-9HLG",
+      "directive_title": "deps): update com.google.guava:guava to v33.8.0 [security]",
+      "source_repo": "meshtastic-meshtastic-android-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9HLG-deps-update-com-google-guava-guava-to-v33-8-0-security.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-F90451",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F90451-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-21"
     }
   ]

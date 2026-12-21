@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T06:42:39.255Z",
-    "lastVerified": "2026-12-21T06:42:39.255Z",
+    "lastChecked": "2026-12-21T06:56:46.384Z",
+    "lastVerified": "2026-12-21T06:56:46.384Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,16 +245,16 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T05:54:40.439Z",
+    "lastChecked": "2026-12-21T06:56:45.673Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T05:54:40.439Z"
+    "lastVerified": "2026-12-21T06:56:45.673Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
     "officialUrl": "https://github.com/herdrdev/herdr",
-    "lastChecked": "2026-12-19T14:53:09.511Z",
+    "lastChecked": "2026-12-21T06:56:30.511Z",
     "revisionIdentifier": "fc0f99a5",
-    "lastVerified": "2026-12-19T14:53:09.511Z"
+    "lastVerified": "2026-12-21T06:56:30.511Z"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
     "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -1179,9 +1179,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-20T02:44:54.926Z",
+    "lastChecked": "2026-12-21T06:56:37.994Z",
     "revisionIdentifier": "0bc04b2f",
-    "lastVerified": "2026-12-20T02:44:54.926Z"
+    "lastVerified": "2026-12-21T06:56:37.994Z"
   },
   "provablehq-snarkos": {
     "name": "snarkOS",
@@ -2313,8 +2313,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-20T23:15:51.226Z",
-    "lastVerified": "2026-12-20T23:15:51.226Z",
+    "lastChecked": "2026-12-21T06:56:40.726Z",
+    "lastVerified": "2026-12-21T06:56:40.726Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -4117,9 +4117,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-20T00:13:25.298Z",
+    "lastChecked": "2026-12-21T06:56:43.356Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-20T00:13:25.298Z"
+    "lastVerified": "2026-12-21T06:56:43.356Z"
   },
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
@@ -8807,14 +8807,14 @@
     "officialUrl": "https://github.com/meshtastic/Meshtastic-Android",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-17T20:40:56.843Z",
-    "lastVerified": "2026-12-17T20:40:56.843Z",
+    "lastChecked": "2026-12-21T06:56:40.097Z",
+    "lastVerified": "2026-12-21T06:56:40.097Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "49c92c6f2f99f14c4b85d045b3cd7d7a14f3114c803fa7c4835913ab15ac17d2",
+    "contentHash": "aa472673032becd25460544f5c93b3ca5e4047dad60821c90a7bc2a4bc433811",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11033,14 +11033,14 @@
     "officialUrl": "https://github.com/cheeriojs/dom-serializer",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T13:27:30.295Z",
-    "lastVerified": "2026-12-15T13:27:30.295Z",
+    "lastChecked": "2026-12-21T06:56:36.623Z",
+    "lastVerified": "2026-12-21T06:56:36.623Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cheeriojs-dom-serializer",
-    "contentHash": "d1f25b109101cb89af72cf4b55ffc694adaea5916145f4a9bf85eb157588d7b7",
+    "contentHash": "065365ddaf98b5e2a9015ad8746bafef21825bffa4b6138b6b0745675479a47c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
