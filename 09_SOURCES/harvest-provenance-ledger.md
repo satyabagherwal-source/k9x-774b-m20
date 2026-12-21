@@ -20857,3 +20857,4 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `6333e041` | Multi-dimensional audit evidence | 2026-12-21T19:31:54.141Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `150a6143` | Multi-dimensional audit evidence | 2026-12-21T19:31:57.625Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `61ce953e` | Multi-dimensional audit evidence | 2026-12-21T19:31:58.775Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `3f9382dc` | Multi-dimensional audit evidence | 2026-12-21T19:44:49.365Z |

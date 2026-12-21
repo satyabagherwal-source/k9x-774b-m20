@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "eb525848",
+    "sourceVersion": "3f9382dc",
     "license": "NOASSERTION",
-    "contentHash": "0de753512473d466f0b6801ef298de2710392e92395ecbb56d5c452845f20321",
-    "lastHarvestedAt": "2026-12-21T12:29:22.886Z",
+    "contentHash": "82276c2d064808adbce7c85b63331606652418b74fac6137ca5e6cb487217389",
+    "lastHarvestedAt": "2026-12-21T19:44:49.365Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {

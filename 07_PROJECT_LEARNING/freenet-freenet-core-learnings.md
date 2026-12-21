@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `eb525848`  
+> **Source Version**: `3f9382dc`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T12:29:20.919Z  
+> **Timestamp**: 2026-12-21T19:44:47.541Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T12:29:16.214Z  
+> **Harvest Timestamp**: 2026-12-21T19:44:47.437Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,17 +1738,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6889** (2026-12-21): **fix(installer): check for release update before stopping on exit 47**
-  *Symptoms*: When another process holds the client API port (exit 47), the runit finish script and the hand-run loop printed by `install.sh` previously stopped without checking for a newer release.  - Hand-run loop: runs `freenet update --quiet` once on exit 47 and continues only if a release was installed. - runit finish script: after 50 consecutive failures, runs `freenet update --quiet` once and resets the counter if a release was installed. - Narrows exit-47 opt-out wording in docs to record the supervisor difference.  Refs freenet/freenet-core#5619, backlog #440.  [AI-assisted - Gemini]
-  **Post-Mortem & Fix Analysis**:
-  > ## PR Review Summary (HEAD `7f73b2a44e799db41f03a51973d20e96dbab7c01`, Full tier)  **Blind lenses run:** - `code-first-reviewer` (Claude Opus 5.5, thread #4179): `VERDICT: BLOCKING=0` - `testing-reviewer` (Claude Opus 5.5, thread #4180): `VERDICT: BLOCKING=0` - `skeptical-reviewer` (Claude Opus 5.5, thread #4181): `VERDICT: BLOCKING=0` - `big-picture-reviewer` (Claude Opus 5.5, thread #4182): `VERDICT: BLOCKING=0` - Additional Opus pass (Claude Opus 5.5, thread #4183): `VERDICT: BLOCKING=0`  Enabling auto-merge once CI passes.
-  > <!-- claude-rule-review --> I've finished checking the diff against the rules and the surrounding docs. Here is the report.  ### Rule Review: Minor style notes only  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 5  The change is limited to the runit `finish` script, the install.sh hand-run loop, their tests, and docs. I found no `.unwrap()`, spawns, `biased;` selects, or push-before-send issues. The retry/backoff and DST rules don't apply, because the changes are shell scripts and Rust format-string templates, not `crates/core` async code.  - **Regression tests:** The `fix:` PR adds new Rust `#[test]` functions in `runit.rs`. They cover:   - the cap boundary (failures at 48 versus 49)   - update exit codes 0, 1 and 2   - the empty `FREENET_POST_STOP_EXIT_CODE` assertion   - the failure-streak reset after an update is installed    It also extends the `test-install-sh.sh` loop matrix to 47:0, 47:1 and 47:2. - **Docs:** `deployment.md`, the `auto_update
+- **Issue #6892** (2026-12-21): **ci: expect exit-47 release check in hand-run loop e2e (#6889)**
+  *Symptoms*: ## Problem  `#6890` merged the non-systemd installer e2e suite (`scripts/install-e2e-linux.sh` and `.github/workflows/install-e2e-linux.yml`), which expected the hand-run loop to exit on status 47 without running `freenet update`. `#6889` changed the hand-run loop to run `freenet update --quiet` once on exit 47 (without `FREENET_POST_STOP_EXIT_CODE`) and then stop if nothing newer is installed.  ## Solution  Update `scripts/install-e2e-linux.sh` and `.github/workflows/install-e2e-linux.yml` to assert the `#6889` exit-47 release-check behavior in the hand-run loop and document how it differs from the runit service backoff.  ## Testing  - `shellcheck scripts/install-e2e-linux.sh` and `bash -n scripts/install-e2e-linux.sh` pass on `085859dc6`. - Local Alpine and Devuan container runs and exit-47 stub checks passed on the identical file contents prior to rebase onto `#6890`.  Refs backlog #439.  [AI-assisted - Gemini]
 
-- **Issue #6888** (2026-12-21): **ci: check freenet.org installers against latest release tag**
-  *Symptoms*: Adds a daily check (`scripts/check-website-installers.sh`) that compares the installers served by freenet.org (`install.sh`, `install.ps1`, `uninstall.sh`) against the latest `vX.Y.Z` release tag so stale website installers are caught promptly.  - Compares against the latest release tag rather than `main` so installers are not promoted ahead of binaries they reference. - Includes regression tests for version sorting, side-branch release tags, and fixture tag dating.  Refs backlog #437 (the freenet/web sync half is tracked in backlog #443).  [AI-assisted - Gemini]
+- **Issue #6891** (2026-12-21): **CI: Claude rule review is failing to run**
+  *Symptoms*: <!-- claude-rule-review-outage --> @sanity: the `Claude PR Rule Review` workflow could not complete a review, so affected PRs were not reviewed. They show a red `rule-review/warnings` status; the required `Claude Rule Review` check stays green, so merges are not blocked.  If the run ended within about a turn, before any model work, that points at the credential or account behind `CLAUDE_CODE_OAUTH_TOKEN` rather than the diff (usage exhausted, or the token revoked or expired); see #5628 for that pattern. This was opened for a run that did not complete; the error annotation on the run below carries what the action recorded.  First failing run: https://github.com/freenet/freenet-core/actions/runs/50800756057  This issue is opened and closed automatically. It closes itself after the next review that completes, so a flaky reviewer can open and close it repeatedly.
   **Post-Mortem & Fix Analysis**:
-  > ## PR Review Summary (HEAD `76c55cb11cb970e66e0481d642edfe030b3ff841`, Full tier)  **Blind lenses run:** - `code-first-reviewer` (Claude Opus 5.5, thread #4150): `VERDICT: BLOCKING=0` - `testing-reviewer` (Claude Opus 5.5, thread #4151): `VERDICT: BLOCKING=0` - `skeptical-reviewer` (Claude Opus 5.5, thread #4152): `VERDICT: BLOCKING=0` - `big-picture-reviewer` (Claude Opus 5.5, thread #4153): `VERDICT: BLOCKING=0` - Cross-model pass (Gemini 4 Neon High, thread #4154): `VERDICT: BLOCKING=0`  All blocking and non-blocking findings were addressed prior to `76c55cb11`. Enabling auto-merge once CI passes.
-  > <!-- claude-rule-review --> ### Rule Review: PR title uses a prefix that is not allowed  **Rules checked:** git-workflow.md **Files reviewed:** 5  #### Warnings None.  #### Info - PR title (`ops: check freenet.org installers against latest release tag`): `ops` is not an allowed conventional-commit type. `git-workflow.md` and the `conventional_commits` job in `ci.yml:106-117` accept only feat, fix, docs, style, refactor, perf, test, build, ci, chore and revert. That CI check will fail on this title. `ci:` or `chore:` would fit, since the change is a scheduled workflow plus a script and its self-test. (rule: git-workflow.md, "WHEN creating a PR", item 1. This is INFO under the reviewer-severity note, though the CI check will still fail.) - Commit subjects: all four use valid prefixes (`test:` and `ci:`) and are under 72 characters. I couldn't check the PR description, because it isn't among the provided inputs.  The diff has no Rust code and no `#[ignore]` tests. The new script has a sel
+  > A review completed again: https://github.com/freenet/freenet-core/actions/runs/50811598748. Closing.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1765,655 +1761,92 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb525848` (2026-12-21)
-**Commit Message**: fix(installer): check for release update before stopping on exit 47 (#6889)
+### Incident Patch 1: `3f9382dc` (2026-12-21)
+**Commit Message**: ci: expect exit-47 release check in hand-run loop e2e (#6889) (#6892)
 
-**File**: `.claude/rules/deployment.md` (modified, +6/-0)
+**File**: `.github/workflows/install-e2e-linux.yml` (modified, +3/-1)
 ```diff
-@@ -36,6 +36,12 @@ The other supervisors carry the same exit-code contract in shell and must be
- updated with the unit: the runit `finish` script
- (crates/core/src/bin/commands/service/runit.rs), the macOS launchd wrapper
- (service/macos.rs), and nix/freenet-node.sh.
-+
-+One deliberate difference: on exit 47 the systemd unit and the other wrappers
-+never run `freenet update`, but the runit `finish` script (at its give-up cap)
-+and install.sh's hand-run loop (at once) run it once before giving up, with
-+FREENET_POST_STOP_EXIT_CODE set but empty, because a release can cause a 47
-+itself (#6842). See `auto_update::EXIT_CODE_PORT_IN_USE`.
- ```
- 
- ### WHEN implementing auto-update
+@@ -5,7 +5,9 @@ name: Install E2E (Linux without systemd)
+ # container, driven by scripts/install-e2e-linux.sh (read its header for what
+ # each run checks). It installs real releases, runs the supervisor the
+ # installer points to, crashes the node to exercise the update path, holds the
+-# client API port to check exit 47 does not update, and uninstalls (#5125).
++# client API port to check the exit 47 handling (runit backs off without
++# updating; the hand-run loop checks for a release once, then stops), and
++# uninstalls (#5125).
+ #
+ # A one-off run of the same journey by hand (2026-12-19) found five defects
+ # that no CI job saw; this makes it repeatable.
 ```
 
-**File**: `crates/core/src/bin/commands/auto_update.rs` (modified, +8/-0)
+**File**: `scripts/install-e2e-linux.sh` (modified, +22/-7)
 ```diff
-@@ -97,6 +97,14 @@ pub const EXIT_CODE_UPDATE_TASK_ENDED: i32 = 46;
- ///   `pkill` / `kill_stale_freenet_processes` or `freenet update` on 47; they
- ///   back off with a message pointing at the conflicting non-Freenet program.
- /// - The Nix and Docker wrappers skip `freenet update` and exit 47.
-+/// - The runit `finish` script (service/runit.rs) and install.sh's hand-run
-+///   loop are the exception: before they give up on 47 (runit at its
-+///   failure cap, the loop at once) they run `freenet update` once with
-+///   `FREENET_POST_STOP_EXIT_CODE` set but empty, and restart only if it
-+///   installed a release. A release
-+///   can cause a 47 itself (#6842), and a node that gives up never checks
-+///   for the fix. A 47 in that variable makes the updater skip the check
-+///   (`rollback::PostStopOutcome::PortInUse`).
- pub const EXIT_CODE_PORT_IN_USE: i32 = 47;
+@@ -16,8 +16,11 @@
+ #     (sysvinit);
+ #   - the update path: a manual `freenet update`, and a crashed node that the
+ #     supervisor updates to the LATEST release and restarts;
+-#   - exit 47 (a non-Freenet program holds the client API port): the hand-run
+-#     loop and the runit service stop or back off instead of updating;
++#   - exit 47 (a non-Freenet program holds the client API port): the runit
++#     service backs off without updating (below its give-up cap, where it
++#     checks once for a release; the run does not reach the cap); the
++#     hand-run loop checks once for a newer release (#6889) and, with the
++#     latest already installed, stops;
+ #   - uninstalling with the command the installer prints.
+ #
+ # Inside the container runit is a runsvdir scanning /var/service (not runit as
+@@ -391,7 +394,7 @@ test_runit() {
  
- /// Environment variable set by every Freenet supervisor (systemd unit, macOS
-```
-
-**File**: `crates/core/src/bin/commands/service/runit.rs` (modified, +95/-6)
-```diff
-@@ -11,7 +11,10 @@
- //!   counterpart of the unit's `ExecStopPost`: every exit except 0, 43, 47 and
- //!   a stop signal runs `freenet update` with the stop status in
- //!   `FREENET_POST_STOP_EXIT_CODE`, so the 42 update exit is applied and
--//!   crash-loop rollback (#4073) still counts crashes. Like the unit, and
-+//!   crash-loop rollback (#4073) still counts crashes. A run of 47s reaching
-+//!   the give-up cap runs `freenet update` once first, with the stop status
-+//!   variable empty (a 47 in it makes the updater skip the check), so a release
-+//!   that itself causes the 47 does not strand the node (#6842). Like the unit, and
- //!   unlike the macOS and Windows run wrapper's `crash_update_due` schedule,
- //!   it runs the updater after every such exit. It also carries the restart
- //!   backoff and the give-up cap that systemd's `RestartSec` /
-@@ -271,9 +274,10 @@ fail() {
-     back_off "$1; failure $failures in a row"
- }
+     # With the latest release installed: an older node exits 42 for its
+     # update before it ever checks the port.
+-    log "Void: exit 47 (port held by another program) must not run the updater"
++    log "Void: exit 47 (port held by another program) must not run the updater below the give-up cap"
+     svc stop || fail "service stop failed"
+     wait_for 60 node_gone || fail "node still running after service stop"
+     # Only lines logged from here on count.
+@@ -484,7 +487,7 @@ test_hand_run_loop() {
  
--# Apply an update or a rollback as the service account, with the stop status
--# the post-stop logic in `freenet update` classifies (#4073). Bounded, with a
--# KILL if TERM is ignored, where this host's timeout(1) supports -k.
-+# Apply an update or a rollback as the service account. The arguments are
-+# extra environment assignments: the post-stop runs pass the stop status that
-+# `freenet update` classifies (#4073). Bounded, with a KILL if TERM is
-+# ignored, where this host's timeout(1) supports -k.
- run_update() {
-     t=
-     if timeout -k 1 5 true >/dev/null 2>&1; then
-@@ -283,7 +287,7 @@ run_update() {
+     # With the latest release installed by the crash test: an older node exits
+     # 42 for its update before it ever checks the port.
+-    log "$distro: exit 47 (port held by another program) must end the loop without updating"
++    log "$distro: exit 47 (port held by another program) must check for a release once, then end the loop"
+     start_port_holder
+     rc=0
+     as_user timeout 180 sh -x /tmp/loop.sh > /tmp/loop47.log 2>&1 || rc=$?
+@@ -499,9 +502,21 @@ test_hand_run_loop() {
+     if ! grep -qE '^\+* *s=47$' /tmp/loop47.log; then
+         fail "the node did not exit 47 with the client API port held"
      fi
-     # shellcheck disable=SC2086  # $t is empty or several words
-     $t chpst -u @USER@ env HOME=@HOME@ USER=@USER@ LOGNAME=@USER@ \
--        @POST_STOP@="$status" @BINARY@ update --quiet
-+        "$@" @BINARY@ update --quiet
- }
+-    # One grep: under pipefail, `grep -q` closing a pipe early fails it.
+-    if grep -qE '^\+.*update --quiet' /tmp/loop47.log; then
+-        fail "exit 47 ran 'freenet update' in the loop"
++    # Since #6889 the loop runs `freenet update` once on 47, without the stop
++    # status (a 47 there makes the updater skip the check), and stops unless
++    # it installed a release. The latest is installed, so: one update, no
++    # stop status in it, and no second start of the node.
++    # grep -c, not `grep -q` in a pipe: under pipefail an early close fails it.
++    updates=$(grep -cE '^\+.*update --quiet' /tmp/loop47.log || true)
++    if [ "$updates" -ne 1 ]; then
++        fail "exit 47 ran 'freenet update' $updates times in the loop, expected once"
++    fi
++    if grep -qE '^\+.*FREENET_POST_STOP_EXIT_CODE=[^ ]' /tmp/loop47.log; then
++        fail "the update after exit 47 got a stop status, so it skipped the release check"
++    fi
++    starts=$(grep -cE '^\+.* network$' /tmp/loop47.log || true)
++    if [ "$starts" -ne 1 ]; then
++        fail "with nothing newer to install, the loop started the node $starts times after exit 47, expected once"
+     fi
  
- mkdir -p "$STATE"
-@@ -359,14 +363,33 @@ case "$status" in
-     @PORT_IN_USE@)
-         # A non-Freenet program holds the client API port. Updating cannot
-         # fix that; back off and retry.
-+        # But a release can cause a 47 itself (#6842), so check for a newer
-+        # one once before giving up; a node that gives up never checks
-+        # again. The stop status variable is passed EMPTY: with 47 in it the
-+        # updater skips the check, and an empty one still marks the run as the
-+        # supervisor's, so the download budget and an auto-update opt-out
-+        # (#6664) still apply; the opt-out record is written only by a start
-+        # that held the port, so it covers an earlier such start. If a release went in, run it with a new streak;
-+        # its own 50th 47 checks again and finds nothing newer.
-+        if [ $((failures + 1)) -ge "$MAX_CONSECUTIVE_FAILURES" ]; then
-+            log "the client API port is used by another program; checking for a newer release before giving up"
-+            if run_update @POST_STOP@=; then
-+                log "exit $status: installed a newer release; restarting"
-+                failures=0
-+                backoff=10
-+                save
-+                pause 2
-+                exit 0
-+            fi
-+        fi
-         fail "the client API port is used by another program"
-         exit 0
-         ;;
- esac
- 
- # Every other exit: the update exit 42, the fast crash 45, panics, signals and
- # startup errors all run the updater, as the unit's ExecStopPost does.
--run_update
-+run_update @POST_STOP@="$status"
- update_rc=$?
- if [ "$update_rc" -eq 0 ]; then
-     log "exit $status: updated or rolled back; restarting"
-@@ -1518,6 +1541,72 @@ mod tests {
-         assert_eq!(rig.get("failures"), "1");
-     }
- 
-+    /// Exit 47 never runs the post-stop updater, so before this the service
-+    /// gave up after 50 of them without ever checking for a release, and a
-+    /// release whose own bug causes the 47 (#6842) stranded the node on it.
-+    /// At the cap it now runs `freenet update` once with the post-stop status
-+    /// variable present but EMPTY: a 47 in it makes the updater skip the
-+    /// check, and its absence would make the run ignore an auto-update
-+    /// opt-out (#6664) and the download budget. The fake `freenet` prints an
-+    /// unset and an empty variable alike, so the `chpst` command line is what
-+    /// checks that it is passed.
-+    #[test]
-+    fn finish_exit_47_at_the_cap_checks_for_a_release_before_giving_up() {
-+        for update_rc in [1, 2] {
-+            let rig = Rig::new();
-+            rig.started(1);
-+            rig.set("failures", "49");
-+            rig.set("backoff", "300");
-+            let log = rig.finish("47", "0", update_rc);
-+            assert_eq!(
-+                updates(&log),
-+                ["freenet update --quiet status= home=/home/alice user=alice"],
-+                "update exit {update_rc}"
-+            );
-+            assert!(
-+                log.contains("LOGNAME=alice FREENET_POST_STOP_EXIT_CODE= "),
-+                "{log}"
-+            );
-+            assert!(log.lines().any(|l| l == "sv down ."), "{log}");
-+            asse
-```
-
-**File**: `scripts/install.sh` (modified, +16/-5)
-```diff
-@@ -1029,9 +1029,17 @@ has_runit_service() {
- #   $1 = installed binary, $2 = detected init system (detect_init_system)
- # The printed loop follows the same contract as the systemd unit and
- # nix/freenet-node.sh: FREENET_SUPERVISED=1 tells the node a supervisor will
--# apply its update (#4580); exit 0, 43 (another node already holds the port)
--# or 47 (a non-Freenet process holds the client API port) stops without
--# updating, the unit's ExecStopPost skip set. The node catches TERM and INT
-+# apply its update (#4580); exit 0 or 43 (another node already holds the port)
-+# stops without updating, as the unit's ExecStopPost skips them. Exit 47 (a
-+# non-Freenet process holds the client API port) checks for a newer release
-+# and stops unless one was installed: a release can cause a 47 itself
-+# (#6842), and a loop that stopped at once left the node on that release for
-+# good. That update gets FREENET_POST_STOP_EXIT_CODE set but empty: with 47
-+# in it the updater skips the check, and an empty one still marks the run as
-+# the supervisor's, so an auto-update opt-out (#6664) recorded by an earlier
-+# start that held the port still applies. The
-+# runit finish script does the same at its give-up cap; the systemd unit and
-+# the other wrappers still never update on 47. The node catches TERM and INT
- # and exits 0, so `kill <pid>` ends the loop too. Any other exit, including
- # a signal the node does not catch (KILL gives 137), runs `freenet update` with the stop status in FREENET_POST_STOP_EXIT_CODE so
- # crash-loop rollback still works. Ctrl-C at the terminal ends the whole loop.
-@@ -1097,9 +1105,12 @@ warn_no_systemd() {
-     echo "  while :; do"
-     printf '    FREENET_SUPERVISED=1 %s network; s=$?\n' "$cmd"
-     # shellcheck disable=SC2016  # $s is for the user's shell, not ours
--    echo '    case $s in 0|43|47) break ;; esac'
-+    echo '    case $s in'
-+    echo '      0|43) break ;;'
-+    printf '      47) FREENET_POST_STOP_EXIT_CODE= %s update --quiet || break ;;\n' "$cmd"
-     # shellcheck disable=SC2016  # $s is for the user's shell, not ours
--    printf '    FREENET_POST_STOP_EXIT_CODE=$s %s update --quiet\n' "$cmd"
-+    printf '      *) FREENET_POST_STOP_EXIT_CODE=$s %s update --quiet ;;\n' "$cmd"
-+    echo '    esac'
-     echo "    sleep 10"
-     echo "  done"
-     echo "Start the loop again after a reboot; nothing restarts it for you."
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +20/-10)
-```diff
-@@ -2263,7 +2263,7 @@ case "$nosd_out" in
-     *) fail "setup_service (no systemd): names the detected init system" "got: $nosd_out" ;;
- esac
- case "$nosd_out" in
--    *"FREENET_SUPERVISED=1 $FAKE_SVC_BIN network; s=\$?"*"0|43|47) break"*"FREENET_POST_STOP_EXIT_CODE=\$s $FAKE_SVC_BIN update --quiet"*) pass "setup_service (no systemd): shows how to run and update the node by hand" ;;
-+    *"FREENET_SUPERVISED=1 $FAKE_SVC_BIN network; s=\$?"*"0|43) break"*"47) FREENET_POST_STOP_EXIT_CODE= $FAKE_SVC_BIN update --quiet || break"*"*) FREENET_POST_STOP_EXIT_CODE=\$s $FAKE_SVC_BIN update --quiet"*) pass "setup_service (no systemd): shows how to run and update the node by hand" ;;
-     *) fail "setup_service (no systemd): shows how to run and update the node by hand" "got: $nosd_out" ;;
- esac
- case "$nosd_out" in
-@@ -2370,7 +2370,9 @@ if [ "$1" = network ]; then
-     # fails this test (an extra network line) instead of hanging it.
-     case "$n" in 1) exit "${LOOP_FIRST_EXIT:-42}" ;; 2) exit 1 ;; 3) exit 43 ;; *) exit 0 ;; esac
- fi
--echo "update post=${FREENET_POST_STOP_EXIT_CODE:-} $*" >> "$d/log"
-+# "unset" when the variable is absent: the update after a 47 must set it empty.
-+echo "update post=${FREENET_POST_STOP_EXIT_CODE-unset} $*" >> "$d/log"
-+exit "${LOOP_UPDATE_RC:-0}"
- EOF
- chmod +x "$LOOP_BIN"
- # shellcheck disable=SC2016
-@@ -2380,20 +2382,28 @@ loop_src=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -c '. "$INSTALL"; warn
- sh -c 'sleep() { :; }; eval "$1"' _ "$loop_src"
- expected=$(printf 'network sup=1\nupdate post=42 update --quiet\nnetwork sup=1\nupdate post=1 update --quiet\nnetwork sup=1')
- check_eq "warn_no_systemd: printed loop updates with the stop status and stops on 43" "$expected" "$(cat "$TEST_TMP/loop bin/log")"
--# A clean exit 0, or 47 (a non-Freenet process holds the client API port),
--# stops the loop without updating, as the unit's ExecStopPost skips the
--# updater for 0|43|47. A signal the node does not catch (SIGKILL, 137) is a
-+# A clean exit 0 stops the loop without updating, as the unit's ExecStopPost
-+# skips the updater for 0. A signal the node does not catch (SIGKILL, 137) is a
- # stop like any other: update with that status and restart. (TERM and INT are
- # caught by the node, which then exits 0.)
--for first in 0 47 137; do
-+# Exit 47 (a non-Freenet process holds the client API port) checks for a
-+# release before the loop gives up, without the stop status, which would make
-+# the updater skip the check. If a release was installed the loop restarts
-+# the node on it; otherwise (2: nothing newer, or an update error) it stops.
-+# Before this the loop stopped on 47 at once, so a release whose own bug
-+# caused the 47 left the node on that release for good.
-+for case_ in 0:0 47:0 47:2 47:1 137:0; do
-+    first=${case_%:*}
-     rm -f "$TEST_TMP/loop bin/log" "$TEST_TMP/loop bin/n"
-     # shellcheck disable=SC2016
--    LOOP_FIRST_EXIT=$first sh -c 'sleep() { :; }; eval "$1"' _ "$loop_src"
--    case "$first" in
--        0|47) expected='network sup=1' ;;
-+    LOOP_FIRST_EXIT=$first LOOP_UPDATE_RC=${case_#*:} sh -c 'sleep() { :; }; eval "$1"' _ "$loop_src"
-+    case "$case_" in
-+        0:0) expected='network sup=1' ;;
-+        47:0) expected=$(printf 'network sup=1\nupdate post= update --quiet\nnetwork sup=1\nupdate post=1 update --quiet\nnetwork sup=1') ;;
-+        47:*) expected=$(printf 'network sup=1\nupdate post= update --quiet') ;;
-         *) expected=$(printf 'network sup=1\nupdate post=137 update --quiet\nnetwork sup=1\nupdate post=1 update --quiet\nnetwork sup=1') ;;
-     esac
--    check_eq "warn_no_systemd: printed loop on first exit $first" "$expected" "$(cat "$TEST_TMP/loop bin/log")"
-+    check_eq "warn_no_systemd: printed loop on first exit $first, update exit ${case_#*:}" "$expected" "$(cat "$TEST_TMP/loop bin/log")"
- done
- 
- # The loop is POSIX sh, which fish and csh users cannot paste as is, and
-```
-
----
-
-### Incident Patch 2: `af8c6057` (2026-12-21)
-**Commit Message**: fix: demand-gate local-hit subscribe reroot (#6841) (#6887)
-
-**File**: `crates/core/src/node/op_state_manager.rs` (modified, +251/-20)
-```diff
-@@ -2646,29 +2646,66 @@ impl OpManager {
-         wants
-     }
- 
--    /// Re-root a contract this peer just started hosting through a stranded-holder
--    /// recovery (#5846, design §5d(b)), so the chain toward the key keeps
--    /// forming without waiting for the lease to come due (~6 min per hop).
-+    /// Re-root a contract a stranded-holder recovery just made this peer a host
-+    /// of (#5846, design §5d(b)), so the chain toward the key keeps forming
-+    /// without waiting for the lease to come due (~6 min per hop).
-     ///
-     /// The recovery made the stranded holder our downstream, so the contract is
-     /// in use here; if no connected co-host is closer to the key and we are not
--    /// the root, we are now the stranded one and re-root the same way. Same
--    /// guards as [`select_prompt_reroots`](Self::select_prompt_reroots) for one
--    /// key (connections, ban, per-contract backoff and in-flight dedup, the
--    /// reconcile `ReRootSearch` gate) and the same shared spawn path, so its
--    /// jitter and outer deadline apply. One recovery spawns at most one re-root.
-+    /// the root, we are now the stranded one and re-root the same way (the
-+    /// reconcile `ReRootSearch` gate). Bounded by the recovery rate limit (at
-+    /// most one re-root per recovery, so 20 a minute node-wide). Returns whether
-+    /// a re-root was spawned; see [`spawn_host_reroot`](Self::spawn_host_reroot).
-+    pub(crate) fn spawn_stranded_recovery_reroot(self: &Arc<Self>, key: ContractKey) -> bool {
-+        self.spawn_host_reroot(key, None)
-+    }
-+
-+    /// Link a host toward the key promptly after it answered a relay SUBSCRIBE
-+    /// from `requester` out of its local copy (#6841).
-     ///
--    /// These re-roots are bounded by the recovery rate limit (at most one per
--    /// recovery, so 20 a minute node-wide), not by the renewal loop's
--    /// per-cycle cap, and they back off under the same event-loop pressure.
-+    /// That copy is often a transit PUT store with no link toward the key, and
-+    /// answering stamps it subscribed with a fresh lease, so without this the
-+    /// host does not subscribe anywhere until that lease comes due (~6 min).
-+    /// Until then every update the requester sends stays on the requester and
-+    /// this host. The requester is now our downstream, which is demand, so act
-+    /// now unless we are the verified root or already hold an upstream link:
-+    /// with no closer co-host we re-root (`ReRootSearch`); with a closer co-host
-+    /// but no upstream interest registered (it is just another unlinked copy)
-+    /// we subscribe toward it, which is a local hit there and links it the same
-+    /// way, one hop at a time.
-+    ///
-+    /// Rate limited per requester and node-wide
-+    /// ([`try_admit_local_hit_reroot`](crate::ring::stranded_recovery::StrandedRecoveryLimiter::try_admit_local_hit_reroot)),
-+    /// so one peer subscribing to many cached contracts cannot fan out a re-root
-+    /// per contract; a refused one waits for the lease renewal as before.
-+    pub(crate) fn spawn_local_hit_reroot(
-+        self: &Arc<Self>,
-+        key: ContractKey,
-+        requester: std::net::SocketAddr,
-+    ) -> bool {
-+        self.spawn_host_reroot(key, Some(requester))
-+    }
-+
-+    /// Shared body of the two prompt host re-roots above. Same guards as
-+    /// [`select_prompt_reroots`](Self::select_prompt_reroots) for one key
-+    /// (connections, ban, event-loop pressure, per-contract backoff and
-+    /// in-flight dedup, the reconcile gate) and the same shared spawn path, so
-+    /// its jitter and outer deadline apply. Neither caller is bounded by the
-+    /// renewal loop's per-cycle cap; each has its own rate limit, and the
-+    /// per-contract dedup keeps a contract to one re-root at a time however many
-+    /// subscribes arrive. `local_hit` is the requester of a local-hit SUBSCRIBE,
-+    /// `None` for a recovery.
-     ///
-     /// The reconcile gate is evaluated here directly rather than through
-     /// [`reconcile_wants_reroot`](Self::reconcile_wants_reroot), which records
--    /// every evaluation on the connection-drop counter. Returns whether a
--    /// re-root was spawned.
--    pub(crate) fn spawn_stranded_recovery_reroot(self: &Arc<Self>, key: ContractKey) -> bool {
-+    /// every evaluation on the connection-drop counter.
-+    fn spawn_host_reroot(
-+        self: &Arc<Self>,
-+        key: ContractKey,
-+        local_hit: Option<std::net::SocketAddr>,
-+    ) -> bool {
-         let skip = |reason: &str| {
--            tracing::debug!(contract = %key, reason, "stranded-holder recovery: no re-root");
-+            tracing::debug!(contract = %key, reason, ?local_hit, "stranded host re-root: skipped");
-             false
-         };
-         if self.ring.open_connections() == 0 {
-@@ -2694,17 +2731,49 @@ impl OpManager {
-         let Some(inputs) = self.build_reconcile_inputs(&key) else {
-             return skip("own location unknown");
-         };
--      
-```
-
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +36/-2)
-```diff
-@@ -2049,6 +2049,18 @@ async fn drive_relay_subscribe(
-                     )
-                     .await;
-                     super::announce_local_host(op_manager, &key, pending).await;
-+                    // The requester is now our downstream, which is demand.
-+                    // Our copy may be a transit PUT store with no link toward
-+                    // the key (design §5d(b)): link it now, by re-rooting or by
-+                    // subscribing to a closer co-host, instead of waiting ~6 min
-+                    // for this lease's renewal, during which every update the
-+                    // requester sends stays on it and us (#6841). A no-op for
-+                    // the root or a host that already has an upstream; rate
-+                    // limited per requester and node-wide. A loopback is our
-+                    // own client, handled by the client subscribe path.
-+                    if !originator_loopback && send_result.is_ok() {
-+                        op_manager.spawn_local_hit_reroot(key, upstream_addr);
-+                    }
-                     return send_result;
-                 }
-                 Err(cause @ super::UnadmittedCause::LaneOverload) if !originator_loopback => {
-@@ -4209,6 +4221,24 @@ mod tests {
-             body[local..reply].contains("Ok(pending) =>"),
-             "the local-hit reply must be gated on a successful host formation"
-         );
-+        // #6841: a host that answers from its local copy has just gained a
-+        // downstream; if it is stranded it must re-root toward the key now, not
-+        // at its lease renewal ~6 min later. The call sits in the success arm,
-+        // after the announce, as a statement.
-+        let arm_end = body[announce..]
-+            .find("Err(cause @ super::UnadmittedCause::LaneOverload)")
-+            .map(|o| announce + o)
-+            .expect("the local-hit failure arms follow the success arm");
-+        assert!(
-+            body[announce..arm_end]
-+                .lines()
-+                .any(|l| l.trim() == "op_manager.spawn_local_hit_reroot(key, upstream_addr);"),
-+            "the local-hit success arm must link a stranded host after the announce (#6841)"
-+        );
-+        assert!(
-+            body[announce..arm_end].contains("if !originator_loopback && send_result.is_ok() {"),
-+            "the local-hit link must skip a loopback (our own client) and a failed reply"
-+        );
-         // Forwarded: the downstream already answered, so `Subscribed` goes
-         // upstream FIRST and the (possibly network-bound) fetch follows.
-         let forwarded = body
-@@ -7072,16 +7102,20 @@ mod relay_subscribe_admission_tests {
-         }
-         let sent = Arc::new(parking_lot::Mutex::new(Vec::new()));
-         let log = sent.clone();
-+        let tx = Transaction::new::<SubscribeMsg>();
-         tokio::spawn(async move {
-             let mut held = Vec::new();
-             while let Some((reply_tx, msg, target)) = rx.recv().await {
--                if matches!(msg, NetMessage::V1(NetMessageV1::Subscribe(_))) {
-+                // Only this request's own messages: a local hit may also start
-+                // a prompt re-root of its own (#6841), a separate transaction.
-+                if matches!(msg, NetMessage::V1(NetMessageV1::Subscribe(_)))
-+                    && *crate::message::MessageStats::id(&msg) == tx
-+                {
-                     log.lock().push((msg, target));
-                 }
-                 held.push(reply_tx);
-             }
-         });
--        let tx = Transaction::new::<SubscribeMsg>();
-         start_relay_subscribe(
-             op_manager.clone(),
-             tx,
-```
-
-**File**: `crates/core/src/ring/stranded_recovery.rs` (modified, +53/-0)
-```diff
-@@ -210,6 +210,11 @@ pub(crate) struct StrandedRecoveryLimiter {
-     per_requester: TokenBucketLimiter<SocketAddr>,
-     per_contract: TokenBucketLimiter<ContractInstanceId>,
-     global: TokenBucketLimiter<()>,
-+    /// Prompt re-roots started because this node answered a relay SUBSCRIBE
-+    /// from its local copy (#6841), per requester and node-wide. Separate from
-+    /// the recovery buckets so neither path can starve the other.
-+    local_hit_per_requester: TokenBucketLimiter<SocketAddr>,
-+    local_hit_global: TokenBucketLimiter<()>,
-     /// The fetches in flight, at most [`MAX_IN_FLIGHT_FETCHES`] entries.
-     in_flight: Arc<parking_lot::Mutex<Vec<(SocketAddr, ContractInstanceId)>>>,
-     /// Pairs whose fetch failed, with when they may be tried again.
-@@ -256,6 +261,18 @@ impl StrandedRecoveryLimiter {
-                 GLOBAL_REFILL_INTERVAL,
-                 1,
-             ),
-+            local_hit_per_requester: TokenBucketLimiter::new(
-+                time_source.clone(),
-+                PER_REQUESTER_BURST,
-+                PER_REQUESTER_REFILL_INTERVAL,
-+                MAX_TRACKED_KEYS,
-+            ),
-+            local_hit_global: TokenBucketLimiter::new(
-+                time_source.clone(),
-+                GLOBAL_BURST,
-+                GLOBAL_REFILL_INTERVAL,
-+                1,
-+            ),
-             in_flight: Arc::new(parking_lot::Mutex::new(Vec::new())),
-             failed: crate::util::compact_dashmap(),
-             time_source,
-@@ -321,11 +338,25 @@ impl StrandedRecoveryLimiter {
-         })
-     }
- 
-+    /// Admit one prompt re-root of a contract this node just answered a relay
-+    /// SUBSCRIBE from `requester` for out of its local copy (#6841). Same rates
-+    /// as a recovery: [`PER_REQUESTER_BURST`] per requester, refilled every
-+    /// [`PER_REQUESTER_REFILL_INTERVAL`], and [`GLOBAL_BURST`] node-wide,
-+    /// refilled every [`GLOBAL_REFILL_INTERVAL`], so one peer subscribing to
-+    /// many cached contracts cannot fan out a re-root per contract. A refusal
-+    /// costs only latency: the host re-roots at its lease renewal instead.
-+    pub(crate) fn try_admit_local_hit_reroot(&self, requester: SocketAddr) -> bool {
-+        self.local_hit_per_requester.check_and_record(requester)
-+            && self.local_hit_global.check_and_record(())
-+    }
-+
-     /// Drop idle, fully-refilled buckets. Called from the Ring reaper.
-     pub(crate) fn cleanup(&self) {
-         self.per_requester.cleanup();
-         self.per_contract.cleanup();
-         self.global.cleanup();
-+        self.local_hit_per_requester.cleanup();
-+        self.local_hit_global.cleanup();
-         let now = self.time_source.now();
-         self.failed.retain(|_, until| now < *until);
-     }
-@@ -421,6 +452,28 @@ mod tests {
-         (StrandedRecoveryLimiter::new(Arc::new(clock.clone())), clock)
-     }
- 
-+    #[test]
-+    fn local_hit_reroots_are_capped_per_requester_and_node_wide() {
-+        let (l, clock) = limiter();
-+        let burst = PER_REQUESTER_BURST as usize;
-+        let one = (0..10)
-+            .filter(|_| l.try_admit_local_hit_reroot(addr(1)))
-+            .count();
-+        assert_eq!(one, burst, "one requester is capped at its burst");
-+        // Many requesters: the node-wide bucket bounds the rest.
-+        let many = (2..100u8)
-+            .filter(|n| l.try_admit_local_hit_reroot(addr(*n)))
-+            .count();
-+        assert_eq!(many, GLOBAL_BURST as usize - burst);
-+        clock.advance_time(GLOBAL_REFILL_INTERVAL);
-+        let refilled = (100..200u8)
-+            .filter(|n| l.try_admit_local_hit_reroot(addr(*n)))
-+            .count();
-+        assert_eq!(refilled, 1, "one more per node-wide refill interval");
-+        // The recovery buckets are separate and still full.
-+        assert!(admit(&l, addr(200), contract(1)));
-+    }
-+
-     #[test]
-     fn one_attempt_per_contract_per_cycle() {
-         let (l, clock) = limiter();
-```
-
-**File**: `crates/core/tests/simulation_integration.rs` (modified, +189/-15)
-```diff
-@@ -15013,6 +15013,181 @@ fn stranded_recovery_totals(result: &freenet::dev_tool::ControlledSimulationResu
-         })
- }
- 
-+// =============================================================================
-+// #6841: a subscribe answered by a stranded host re-roots it promptly
-+// =============================================================================
-+
-+/// A writer subscribes through a host that is not linked toward the key: it
-+/// holds the contract (a transit PUT copy) but none of its closer neighbours
-+/// host it, so it has no upstream and is not the root (§5d(b)). Answering the
-+/// subscribe gives it a downstream, which is real demand, so it must re-root
-+/// toward the key at once, the way a stranded-holder recovery does. Before
-+/// #6841 nothing re-rooted it until its new lease came due for renewal, about
-+/// six minutes later, and every update the writer sent in that window stayed
-+/// on the writer and that one host: a reader subscribed near the key never
-+/// saw it. This is the release large-state failure where a 50 KB update the
-+/// writer sent through its first relay did not reach the reader in 600 s.
-+///
-+/// Layout (offsets from the key): nodes 1..=4 sit on the key and node 4 is the
-+/// subscribed reader; node 5 at +0.12 relays near the key; node 6 at +0.25 is
-+/// the stranded host, seeded with a demandless copy; node 7 at +0.38 is the
-+/// writer; node 8 at +0.18 is node 6's closer, non-hosting neighbour; node 9
-+/// is far away. Partitions keep nodes 6 and 7 off the key cluster and node 7
-+/// off node 5, so the writer's nearest host is node 6 and node 6 can only
-+/// reach the key through a peer that does not host the contract.
-+#[test_log::test]
-+fn test_subscribe_through_stranded_host_reroots_it_promptly() {
-+    use freenet::dev_tool::{
-+        Location, NodeLabel, ScheduledOperation, SimNetwork, SimOperation, register_crdt_contract,
-+    };
-+    use freenet::simulation::{FaultConfig, Partition};
-+
-+    const NAME: &str = "stranded-host-reroot-6841";
-+    const SEED: u64 = 0x1520_0005;
-+    const READER: usize = 4;
-+    const STRANDED: usize = 6;
-+    const WRITER: usize = 7;
-+    const BRIDGE: usize = 8;
-+
-+    setup_deterministic_state(SEED);
-+    let contract = SimOperation::create_test_contract(0x44);
-+    let key = contract.key();
-+    register_crdt_contract(*key.id());
-+    let k = Location::from(&key).as_f64();
-+    let at = |offset: f64| (k + offset).rem_euclid(1.0);
-+    let locations = [
-+        at(-0.010),
-+        at(-0.004),
-+        at(0.004),
-+        at(0.010),
-+        at(0.12),
-+        at(0.25),
-+        at(0.38),
-+        at(0.18),
-+        at(0.70),
-+    ];
-+
-+    let rt = create_runtime();
-+    let mut sim = rt.block_on(SimNetwork::new_with_node_locations(
-+        NAME,
-+        1,
-+        locations.len(),
-+        10,
-+        7,
-+        5,
-+        2,
-+        SEED,
-+        &locations,
-+    ));
-+    let addr = |n: usize| {
-+        sim.node_address(&NodeLabel::node(NAME, n))
-+            .expect("node address")
-+    };
-+    let cluster: HashSet<SocketAddr> = (1..=4).map(addr).collect();
-+    let off_cluster: HashSet<SocketAddr> = [addr(STRANDED), addr(WRITER)].into_iter().collect();
-+    let writer_only: HashSet<SocketAddr> = [addr(WRITER)].into_iter().collect();
-+    let near_relay: HashSet<SocketAddr> = [addr(5)].into_iter().collect();
-+    sim.with_fault_injection(
-+        FaultConfig::builder()
-+            .partition(Partition::new(off_cluster, cluster).permanent(0))
-+            .partition(Partition::new(writer_only, near_relay).permanent(0))
-+            .build(),
-+    );
-+    sim.enable_seeded_host_advertisements();
-+    sim.with_controlled_op_interval(Duration::from_secs(3));
-+    sim.wait_for_join_convergence_before_ops(1.0, Duration::from_secs(120));
-+
-+    let v1 = SimOperation::create_crdt_state(1, 0x44);
-+    let operations = vec![
-+        ScheduledOperation::new(
-+            NodeLabel::node(NAME, 1),
-+            SimOperation::Put {
-+                contract: contract.clone(),
-+                state: v1.clone(),
-+                subscribe: true,
-+            },
-+        ),
-+        ScheduledOperation::new(
-+            NodeLabel::node(NAME, READER),
-+            SimOperation::Get {
-+                contract_id: *key.id(),
-+                return_contract_code: true,
-+                subscribe: true,
-+            },
-+        ),
-+        ScheduledOperation::new(
-+            NodeLabel::node(NAME, STRANDED),
-+            SimOperation::SeedDemandlessCopy {
-+                contract: contract.clone(),
-+                state: v1,
-+            },
-+        ),
-+        ScheduledOperation::new(
-+            NodeLabel::node(NAME, WRITER),
-+            SimOperation::Get {
-+                contract_id: *key.id(),
-+                return_contract_code: true,
-+                subscribe: true,
-+            },
-+        ),
-+        ScheduledOperation::new(
-+            NodeLabel::node(NAME, WRITER),
-+            SimOperation::Update {
-+     
-```
-
-**File**: `docs/design/demand-driven-hosting.md` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ One freshness guard: C hosts (joins the mesh) but **must not serve reads until i
- 
- **Why this is not the placement-push anti-pattern.** Re-rooting is **demand-gated**. It fires because real demand (a local client or a downstream on the stranded holder) needs the contract kept fresh, and it works by a SUBSCRIBE/pull toward the key, not by a peer pushing a contract outward because it happens to hold one. That demand-gating is precisely the line between this legitimate recovery and the holding-driven placement-push anti-pattern the invariants forbid (section 9): the same keyward movement of state, but the opposite trigger.
- 
--*Implementation note (#5846).* As built, C is the FIRST hop of the stranded host's subscribe, the one hop connected to it and so the only peer that can become its computed upstream (§4). C bootstraps with a GET pinned to the stranded host rather than the summary/delta sync described above: C must hold the state before it answers `Subscribed` (it must not claim to host what it cannot serve), and that answer carries the contract key, which only the fetched contract supplies. It happens when C's onward search came back empty (no candidate, or every peer C asked answered a clean NotFound) and the requester is a connected peer that advertises hosting the contract and is strictly farther from the key. C then answers `Subscribed` and becomes the requester's upstream. A deeper hop's requester does not advertise the contract, so one request makes at most one new host. The new host then has demand of its own and re-roots the same way, which is the recursion above. Receiving-side limits bound it: token buckets per requester, per contract and node-wide; at most two fetches in flight, one per requester and one per contract, each cancelled after 120 s; and a pair whose fetch failed (the deadline, or the state not stored or not served) is not fetched again for ten minutes, since cancelling does not stop the sender and a retry would repeat the upload for the same result. Two accepted residuals: the advertisement is the requester's own unverified claim (bounded by those limits, and no more than the same peer could place with a PUT followed by a SUBSCRIBE); and a NotFound from deeper in the search can hide a timeout or HTL exhaustion, so C can occasionally host next to an unseen mesh component, the §5d(a) situation the commutative merge resolves once they connect. Fetching before answering upstream is a deliberate exception to the relay rule of forwarding first. It does not stack across a chain, because only one hop recovers. Code: `operations::subscribe::op_ctx_task::recover_from_stranded_requester` and `ring::stranded_recovery`.
-+*Implementation note (#5846).* As built, C is the FIRST hop of the stranded host's subscribe, the one hop connected to it and so the only peer that can become its computed upstream (§4). C bootstraps with a GET pinned to the stranded host rather than the summary/delta sync described above: C must hold the state before it answers `Subscribed` (it must not claim to host what it cannot serve), and that answer carries the contract key, which only the fetched contract supplies. It happens when C's onward search came back empty (no candidate, or every peer C asked answered a clean NotFound) and the requester is a connected peer that advertises hosting the contract and is strictly farther from the key. C then answers `Subscribed` and becomes the requester's upstream. A deeper hop's requester does not advertise the contract, so one request makes at most one new host. The new host then has demand of its own and re-roots the same way, which is the recursion above. Receiving-side limits bound it: token buckets per requester, per contract and node-wide; at most two fetches in flight, one per requester and one per contract, each cancelled after 120 s; and a pair whose fetch failed (the deadline, or the state not stored or not served) is not fetched again for ten minutes, since cancelling does not stop the sender and a retry would repeat the upload for the same result. Two accepted residuals: the advertisement is the requester's own unverified claim (bounded by those limits, and no more than the same peer could place with a PUT followed by a SUBSCRIBE); and a NotFound from deeper in the search can hide a timeout or HTL exhaustion, so C can occasionally host next to an unseen mesh component, the §5d(a) situation the commutative merge resolves once they connect. Fetching before answering upstream is a deliberate exception to the relay rule of forwarding first. It does not stack across a chain, because only one hop recovers. Code: `operations::subscribe::op_ctx_task::recover_from_stranded_requester` and `ring::stranded_recovery`. The same recursion runs when a peer answers a relay SUBSCRIBE from a copy it already holds (often a transit PUT store with no link toward the key): the requester is now its downstream, so unless it is the root or already has an upstream it re-roots,
+     log "$distro: uninstall with the printed command"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6892** (2026-12-21): ci: expect exit-47 release check in hand-run loop e2e (#6889) (@sanity)
+- **PR #6890** (2026-12-21): ci: run install.sh end to end on Void, Alpine, and Devuan (@sanity)
 - **PR #6889** (2026-12-21): fix(installer): check for release update before stopping on exit 47 (@sanity)
 - **PR #6888** (2026-12-21): ci: check freenet.org installers against latest release tag (@sanity)
 - **PR #6887** (2026-12-21): fix: demand-gate local-hit subscribe reroot (#6841) (@sanity)
 - **PR #6886** (2026-12-21): build: sync main to 0.2.179 after release (@sanity)
-- **PR #6883** (2026-12-20): build: bump Rust toolchain pin to 1.100.1 (@sanity)
-- **PR #6882** (2026-12-20): fix: release MEM_ADDR shard guard before host-function disk I/O (@sanity)
 
 ---
 
@@ -2433,33 +1866,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. installer): check for release update before stopping on exit 47
+## X. ci: expect exit-47 release check in hand-run loop e2e
 
 **RULE**:
-When implementing operations in `.claude/rules/deployment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/install-e2e-linux.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb525848`: installer): check for release update before stopping on exit 47. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f9382dc`: ci: expect exit-47 release check in hand-run loop e2e. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/deployment.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/install-e2e-linux.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-One deliberate difference: on exit 47 the systemd unit and the other wrappers
-never run `freenet update`, but the runit `finish` script (at its give-up cap)
-and install.sh's hand-run loop (at once) run it once before giving up, with
-FREENET_POST_STOP_EXIT_CODE set but empty, because a release can cause a 47
-itself (#6842). See `auto_update::EXIT_CODE_PORT_IN_USE`.
+# client API port to check the exit 47 handling (runit backs off without
+# updating; the hand-run loop checks for a release once, then stops), and
+# uninstalls (#5125).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# client API port to check exit 47 does not update, and uninstalls (#5125).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb525848` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f9382dc` are properly handled with clean fallback behavior.

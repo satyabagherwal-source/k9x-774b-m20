@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-WQQJ",
-    "timestamp": "2026-12-19T06:43:39.739Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "2ee7363d8d17543ccf218387f1e7e1d8060d2650bd718e278fb6ed64cb0329c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-FBJ5",
     "timestamp": "2026-12-19T06:58:06.497Z",
     "repository": "amazon/chronos-2",
@@ -7490,6 +7475,21 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "24e0edd8325199bfb86bd726c4bd9d1d569965703ba3f70344ccab1a47fd64d7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-P0WF",
+    "timestamp": "2026-12-21T19:44:49.359Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "82276c2d064808adbce7c85b63331606652418b74fac6137ca5e6cb487217389",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

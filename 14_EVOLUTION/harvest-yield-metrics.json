@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T19:31:58.784Z",
-  "total_cycles_completed": 19554,
-  "total_learnings_persisted": 19554,
-  "total_rules_promoted": 16571,
+  "last_updated": "2026-12-21T19:44:49.373Z",
+  "total_cycles_completed": 19555,
+  "total_learnings_persisted": 19555,
+  "total_rules_promoted": 16572,
   "history": [
-    {
-      "timestamp": "2026-12-20T16:30:46.398Z",
-      "repository": "lingodotdev/lingo.dev",
-      "learningId": "learn-github-lingodotdev-lingo-dev",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T16:30:56.813Z",
       "repository": "dathere/qsv",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T19:31:58.784Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T19:44:49.373Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

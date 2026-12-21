@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T19:32:12.982Z",
+  "last_updated": "2026-12-21T19:45:00.265Z",
   "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39297,
+  "total_items": 39300,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "21c28526c2d4c659cb31c09ab257ba7c95747760c9ecd3a18fdbebd897cf3b53",
+      "content_hash": "0b8098510bd3f46449c6b1a9776dd734113ffd739ffe0e3f06010757e026df0e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T09:06:51.538Z"
+      "persisted_at": "2026-12-21T19:44:59.997Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cee33b85209f6b198abe483ea56aeac2f583d829f0b9ad4317760be9b957f99",
+      "content_hash": "6039836bcceed6bed6619183a3be38d1a981c691193c4766bbc9f93f40f942d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T09:06:51.784Z"
+      "persisted_at": "2026-12-21T19:45:00.265Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d938f318ea7a43258bfd9b1d5dbab155a097cd31b3d34c1fa6f4355067c87ef",
+      "content_hash": "1db7ed930fb64e013ce4fc775d552b8f88dce9eca6f691a89c9996ee7cf068ab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T11:13:59.557Z"
+      "persisted_at": "2026-12-21T19:44:56.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9ecd51fbed69c05b6423e0e3cee53c02df61565c13b8c354d8f5789dea8ed95",
+      "content_hash": "ee98ea2a5349469857b2931ba5c4e8874260884f3be90372a36d1718911f23fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T11:13:59.970Z"
+      "persisted_at": "2026-12-21T19:44:57.153Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "eb525848",
-      "content_hash": "6d6d21ef35be690061c125e354a9dc2fee0d43ede113d694a6ec686ce1470712",
+      "source_version": "3f9382dc",
+      "content_hash": "fd6c2d9fc6cfe7b136160fc37b22b9a79b0651577957823e6fa72a34c0e6d5ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T12:29:23.687Z"
+      "persisted_at": "2026-12-21T19:44:50.102Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "eb525848",
-      "content_hash": "24bc8a43947fac2348c39ec5637c711899e6e69341193d81d219c3a6a1224fc3",
+      "source_version": "3f9382dc",
+      "content_hash": "196985ceb18311aa02cb8458b545c472c8453df109cf700f645ffe0b5ab05234",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T12:29:24.041Z"
+      "persisted_at": "2026-12-21T19:44:50.462Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "aea95da07c999f8b622b18f025e596c4258f751a3bbf760d1fa16bb26428a08e",
+      "content_hash": "e86596b1475f8522adc16b3b970a4d4be46bc13dbf11528280df31636c9101a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T12:31:09.308Z"
+      "persisted_at": "2026-12-21T19:44:54.729Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3b30b43fa9533c0c4e8289705e547853a30e974eed55b577e0997f3ac2632bc",
+      "content_hash": "e3bd3c317caf64c99421fb28917826ee0f95bbf3c55a5ccd4c4b284396c60b5c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T12:31:09.613Z"
+      "persisted_at": "2026-12-21T19:44:55.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225230,8 +225230,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "eb525848",
-      "content_hash": "0de753512473d466f0b6801ef298de2710392e92395ecbb56d5c452845f20321",
+      "source_version": "3f9382dc",
+      "content_hash": "82276c2d064808adbce7c85b63331606652418b74fac6137ca5e6cb487217389",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -225804,6 +225804,11 @@
           "number": 15263,
           "title": "check for release update before stopping on exit 47",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15325,
+          "title": "expect exit-47 release check in hand-run loop e2e",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225811,7 +225816,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T12:29:22.373Z",
+      "verified_at": "2026-12-21T19:44:48.967Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -415532,9 +415537,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3883f4912dfb1423bbbf29f828e363923c5e6d42be60cbbdec1db075b8a7546a",
+      "content_hash": "6dc1af1f1d6d82d075295970e3b95e6769be1f8be5d0402634f16b3e56c25915",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T09:06:51.248Z"
+      "persisted_at": "2026-12-21T19:44:59.694Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -535934,13 +535939,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WL25-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P8LU-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "82c96cbcb84d09f791547021aa36a1da8caaf07d05167cbcce53b3bd1269d916",
+      "content_hash": "4e623458248ec3dce1449da707c4180ba38721978f388d924db80e73de59785d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T09:06:50.911Z"
+      "persisted_at": "2026-12-21T19:44:59.347Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -542858,13 +542863,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-G30O-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P6EW-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e3417ecda58e1c0bda421ef370fd587f42e6702ef020d1bb97caf03af0297c7",
+      "content_hash": "0f98496a9349d3333375897bc863ddfc06dc897fa89252b985a7350ff008084b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T11:13:59.112Z"
+      "persisted_at": "2026-12-21T19:44:56.504Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -552166,6 +552171,44 @@
       "content_hash": "9f5980eb37e0ce0cb86036f1a0eb4b47a7c9ed6eb0108b9ec25b604563221a54",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T19:32:08.642Z"
+    },
+    "rule-15325": {
+      "learning_id": "rule-15325",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15325,
+      "title": "expect exit-47 release check in hand-run loop e2e",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "3f9382dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T19:44:48.967Z"
+    },
+    "candidate_directive-expect-exit-47-release-check-in-hand-run-loop-e2e": {
+      "item_id": "candidate_directive-expect-exit-47-release-check-in-hand-run-loop-e2e",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P177-expect-exit-47-release-check-in-hand-run-loop-e2e.md",
+      "title": "expect exit-47 release check in hand-run loop e2e",
+      "repository": "freenet/freenet-core",
+      "source_version": "3f9382dc",
+      "content_hash": "ea44374353c04f1210295d4c5c3e57080fbc2aa1c238678cfdf32bfedc79cdbf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T19:44:49.748Z"
+    },
+    "candidate_directive-ci-expect-exit-47-release-check-in-hand-run-loop-e2e": {
+      "item_id": "candidate_directive-ci-expect-exit-47-release-check-in-hand-run-loop-e2e",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P4RX-ci-expect-exit-47-release-check-in-hand-run-loop-e2e.md",
+      "title": "ci: expect exit-47 release check in hand-run loop e2e",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ac0130471ae0e6d2c266513f3e95731dcee6c83ae720502eb9177b0105bd50b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T19:44:54.383Z"
     }
   },
   "ai-builder-brain": {

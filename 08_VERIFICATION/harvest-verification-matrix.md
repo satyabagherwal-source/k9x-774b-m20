@@ -20824,3 +20824,4 @@
 | `CYCLE-20261221-8EQF` | `2026-12-21T19:31:54.135Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14036` | Yes (`fc691b4d...`) |
 | `CYCLE-20261221-8HF7` | `2026-12-21T19:31:57.619Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`17d0fb6f...`) |
 | `CYCLE-20261221-8I3L` | `2026-12-21T19:31:58.497Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15324` | Yes (`24e0edd8...`) |
+| `CYCLE-20261221-P0WF` | `2026-12-21T19:44:49.359Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15325` | Yes (`82276c2d...`) |
