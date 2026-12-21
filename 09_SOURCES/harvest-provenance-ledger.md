@@ -20868,3 +20868,6 @@ Every entry in this ledger must capture:
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `1855fd57` | Multi-dimensional audit evidence | 2026-12-21T20:43:24.086Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `1991417a` | Multi-dimensional audit evidence | 2026-12-21T20:56:49.226Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `2e70484d` | Multi-dimensional audit evidence | 2026-12-21T20:56:55.913Z |
+| `learn-github-mochajs-mocha` | `https://github.com/mochajs/mocha` | `2276e75a` | Multi-dimensional audit evidence | 2026-12-21T21:10:20.584Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `16f204be` | Multi-dimensional audit evidence | 2026-12-21T21:10:30.791Z |
+| `learn-dom-d-48e56e8b` | `project://bitterbot-ai-bitterbot-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | 2026-12-21T21:11:16.754Z |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T20:56:55.921Z",
-  "total_cycles_completed": 19564,
-  "total_learnings_persisted": 19564,
-  "total_rules_promoted": 16579,
+  "last_updated": "2026-12-21T21:10:30.799Z",
+  "total_cycles_completed": 19566,
+  "total_learnings_persisted": 19566,
+  "total_rules_promoted": 16580,
   "history": [
-    {
-      "timestamp": "2026-12-20T18:24:21.586Z",
-      "repository": "chen9965/shift",
-      "learningId": "learn-github-chen9965-shift",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T18:24:35.714Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T18:24:40.404Z",
       "repository": "milvus-io/milvus",
@@ -1403,6 +1389,20 @@
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T21:10:20.591Z",
+      "repository": "mochajs/mocha",
+      "learningId": "learn-github-mochajs-mocha",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T21:10:30.799Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T20:43:28.916Z",
+  "updated_at": "2026-12-21T21:11:17.491Z",
   "stats": {
-    "total_discovered": 21368,
-    "approved_pending_harvest": 20322,
+    "total_discovered": 21384,
+    "approved_pending_harvest": 20338,
     "harvested_count": 0,
     "rejected_count": 1046,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20303,
+      "COMMUNITY_AND_EXPERT": 20319,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -462805,6 +462805,358 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
         "fileName": "duckdb-duckdb-learnings.md"
+      }
+    },
+    "SRC-1EC8BC2FC516": {
+      "id": "SRC-1EC8BC2FC516",
+      "url": "https://redirect.github.com/rollup/plugins/tree/master/packages/json",
+      "title": "https://redirect.github.com/rollup/plugins/tree/master/packages/json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:35.258Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-4516DF955485": {
+      "id": "SRC-4516DF955485",
+      "url": "https://redirect.github.com/rollup/plugins/tree/HEAD/packages/json",
+      "title": "https://redirect.github.com/rollup/plugins/tree/HEAD/packages/json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:35.540Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-2974E7A5E281": {
+      "id": "SRC-2974E7A5E281",
+      "url": "https://renovatebot.com/diffs/npm/@rollup%2fplugin-json/6.1.0/6.2.0",
+      "title": "https://renovatebot.com/diffs/npm/@rollup%2fplugin-json/6.1.0/6.2.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:35.851Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-E591864CC929": {
+      "id": "SRC-E591864CC929",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/@rollup%2fplugin-json/6.2.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/@rollup%2fplugin-json/6.2.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:36.070Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-D1B107A3965F": {
+      "id": "SRC-D1B107A3965F",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/@rollup%2fplugin-json/6.1.0/6.2.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/@rollup%2fplugin-json/6.1.0/6.2.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:36.284Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-68BD57A26219": {
+      "id": "SRC-68BD57A26219",
+      "url": "https://redirect.github.com/rollup/plugins/blob/HEAD/packages/json/CHANGELOG.md",
+      "title": "https://redirect.github.com/rollup/plugins/blob/HEAD/packages/json/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:36.503Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-7FE68E8B8DB8": {
+      "id": "SRC-7FE68E8B8DB8",
+      "url": "https://redirect.github.com/rollup/plugins/issues/2017",
+      "title": "https://redirect.github.com/rollup/plugins/issues/2017",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:36.735Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-A4ADDF78CBA5": {
+      "id": "SRC-A4ADDF78CBA5",
+      "url": "https://redirect.github.com/rollup/plugins/tree/master/packages/commonjs",
+      "title": "https://redirect.github.com/rollup/plugins/tree/master/packages/commonjs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:36.953Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-17E4B89EF4D0": {
+      "id": "SRC-17E4B89EF4D0",
+      "url": "https://redirect.github.com/rollup/plugins/tree/HEAD/packages/commonjs",
+      "title": "https://redirect.github.com/rollup/plugins/tree/HEAD/packages/commonjs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:37.232Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-7163D89EE70F": {
+      "id": "SRC-7163D89EE70F",
+      "url": "https://renovatebot.com/diffs/npm/@rollup%2fplugin-commonjs/29.0.0/29.1.2",
+      "title": "https://renovatebot.com/diffs/npm/@rollup%2fplugin-commonjs/29.0.0/29.1.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:37.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-B7AB84601E29": {
+      "id": "SRC-B7AB84601E29",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/@rollup%2fplugin-commonjs/29.1.2?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/@rollup%2fplugin-commonjs/29.1.2?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:37.679Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-5579EC713955": {
+      "id": "SRC-5579EC713955",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/@rollup%2fplugin-commonjs/29.0.0/29.1.2?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/@rollup%2fplugin-commonjs/29.0.0/29.1.2?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:37.899Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-F7ACBAD78C8D": {
+      "id": "SRC-F7ACBAD78C8D",
+      "url": "https://redirect.github.com/rollup/plugins/blob/HEAD/packages/commonjs/CHANGELOG.md",
+      "title": "https://redirect.github.com/rollup/plugins/blob/HEAD/packages/commonjs/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:38.168Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-5D2E200DC98D": {
+      "id": "SRC-5D2E200DC98D",
+      "url": "https://redirect.github.com/rollup/plugins/issues/2080",
+      "title": "https://redirect.github.com/rollup/plugins/issues/2080",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:38.387Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-B921F984DE42": {
+      "id": "SRC-B921F984DE42",
+      "url": "https://redirect.github.com/rollup/plugins/issues/1989",
+      "title": "https://redirect.github.com/rollup/plugins/issues/1989",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:10:38.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
+        "fileName": "mochajs-mocha-learnings.md"
+      }
+    },
+    "SRC-DC0D6F20E6C7": {
+      "id": "SRC-DC0D6F20E6C7",
+      "url": "https://carol.test/",
+      "title": "https://carol.test/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:11:17.491Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
       }
     }
   }

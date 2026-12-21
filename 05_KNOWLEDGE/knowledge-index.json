@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T20:57:08.257Z",
+  "last_updated": "2026-12-21T21:11:22.783Z",
   "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39318,
+  "total_items": 39320,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222386,8 +222386,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "89230d27",
-      "content_hash": "945504e1c4c7b21c523e28db0869885f2899a135f80d43aa4e81bdae38393568",
+      "source_version": "16f204be",
+      "content_hash": "b790f2aec5b53e7aeb2a3dbf70a4b34d4ad6a8285514b515aa26964ac58610a6",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222582,7 +222582,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T16:24:55.701Z",
+      "verified_at": "2026-12-21T21:10:30.319Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254398,10 +254398,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "89230d27",
-      "content_hash": "c1c1c0126541dfbf075889300e089aede64a32b7d7ca02806ce80bdb59237c58",
+      "source_version": "16f204be",
+      "content_hash": "02f0b5ca73024a79f840b0ed64ed72c0d88597307132712c1e50af7f95355752",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T16:24:56.926Z"
+      "persisted_at": "2026-12-21T21:10:31.258Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -298847,9 +298847,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "d297dbd348841f981019e4264093732ae89b054b8fdb0939479bbc4e4e1c5d10",
+      "content_hash": "d8e16b31d46aa0f3527cd7d6e8e89fb774c6118bc6092361360b7269c3127359",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T02:38:39.982Z"
+      "persisted_at": "2026-12-21T21:11:18.185Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -366077,8 +366077,8 @@
       "slug": "mochajs-mocha",
       "platform": "github",
       "source_url": "https://github.com/mochajs/mocha",
-      "source_version": "7ba3304e",
-      "content_hash": "20d5ef39716d012a0dccf3f61a06aa710da4aa296050c15396dab950a92b4c79",
+      "source_version": "2276e75a",
+      "content_hash": "97d094ffe6d8911afa3acc6f86f912efef6b39460db44702f4871256f91c8af9",
       "dossier_path": "07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
       "promoted_rules": [
@@ -366096,6 +366096,11 @@
           "number": 14266,
           "title": "allow new sponsor",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15333,
+          "title": "fix docs knip failure and check docs changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -366103,7 +366108,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:14:34.922Z",
+      "verified_at": "2026-12-21T21:10:19.889Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -366145,10 +366150,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mochajs-mocha-architecture-intelligence-mochajs-mocha-core-invariants.md",
       "title": "Architecture Intelligence: mochajs/mocha Core Invariants",
       "repository": "mochajs/mocha",
-      "source_version": "7ba3304e",
-      "content_hash": "9a52d348231ac5f43b5f85ca8dc58444e051e429be1e60a14114d25026a5ce54",
+      "source_version": "2276e75a",
+      "content_hash": "b2318235bca7377cf8e0dc974e543b0abd61584a33e1db10487ad276d586a244",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:14:35.956Z"
+      "persisted_at": "2026-12-21T21:10:21.541Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mochajs-mocha": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mochajs-mocha",
@@ -366157,10 +366162,10 @@
       "relative_path": "08_VERIFICATION/mochajs-mocha-verification-protocol-empirical-defect-shield-for-mochajs-mocha.md",
       "title": "Verification Protocol: Empirical Defect Shield for mochajs/mocha",
       "repository": "mochajs/mocha",
-      "source_version": "7ba3304e",
-      "content_hash": "d0d75d37fa448c43fbfc22794842ac915ed8158de5791b08beddc732c0eae89a",
+      "source_version": "2276e75a",
+      "content_hash": "49ca1714bf8beeef131a99ee10354a7a67a534fa32566f7c1934034e950cf255",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:14:36.293Z"
+      "persisted_at": "2026-12-21T21:10:22.068Z"
     },
     "rule-10423": {
       "learning_id": "rule-10423",
@@ -366196,9 +366201,9 @@
       "title": "Architecture Intelligence: mochajs-mocha-learnings Core Invariants",
       "repository": "mochajs-mocha-learnings",
       "source_version": "HEAD",
-      "content_hash": "453f3c02f7a27e83cc8db028085346d8c7c39105554870bf358e19693d4e8055",
+      "content_hash": "c622254419d5b19a2051806c973876e4033a33648f57aacecf0f5daf6f66f119",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:14:53.475Z"
+      "persisted_at": "2026-12-21T21:10:39.596Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mochajs-mocha-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mochajs-mocha-learnings",
@@ -366208,9 +366213,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mochajs-mocha-learnings",
       "repository": "mochajs-mocha-learnings",
       "source_version": "HEAD",
-      "content_hash": "5455aa78a67ced791f14ee3c1623f2d4c359f003a41eb495afbb2bc185828e80",
+      "content_hash": "3c6c3c80284472ba23b54fa8b621a722cc96220a6ef4c4c073a9c61ae64206d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:14:53.744Z"
+      "persisted_at": "2026-12-21T21:10:40.025Z"
     },
     "rule-10424": {
       "learning_id": "rule-10424",
@@ -543240,13 +543245,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C5WH-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SBEZ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef5d8d3702f5b43f459e3bae7edef526aae1ce4bca1ac382836359c022597baa",
+      "content_hash": "5ae768dfc7f01dda50c34a77aa91ac9d7e3cf66aae8127f8382c6ce68c8aa803",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T20:30:48.545Z"
+      "persisted_at": "2026-12-21T21:11:21.804Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -543256,9 +543261,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7011fbb757d963b51521bd5d35b850145c74d4ff36f9f8f6d301bb14b7368fc",
+      "content_hash": "f7bcd0a16906c9474ad1bc61a4dfe6d959a1395f83b94261b2f330c3c0242817",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T20:30:48.888Z"
+      "persisted_at": "2026-12-21T21:11:22.343Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -543268,9 +543273,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "37ba0fb419e01a1e6aa283f2af1f54e7a296d04899e23d45a98f3d298653f91e",
+      "content_hash": "30c24d6405658a648142d7e244e0e94810d375fbf6b8f937ba7a0f8d5a841426",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T20:30:49.173Z"
+      "persisted_at": "2026-12-21T21:11:22.783Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -552474,6 +552479,32 @@
       "content_hash": "c1407a705952873daf5b327b07b415b32ab003ff52caca8077f3bef2830dc92c",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T20:57:01.268Z"
+    },
+    "rule-15333": {
+      "learning_id": "rule-15333",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15333,
+      "title": "fix docs knip failure and check docs changes",
+      "source_url": "https://github.com/mochajs/mocha",
+      "source_version": "2276e75a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T21:10:19.889Z"
+    },
+    "candidate_directive-fix-docs-knip-failure-and-check-docs-changes": {
+      "item_id": "candidate_directive-fix-docs-knip-failure-and-check-docs-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-REII-fix-docs-knip-failure-and-check-docs-changes.md",
+      "title": "fix docs knip failure and check docs changes",
+      "repository": "mochajs-mocha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce4cd90592a854bb99ae2c8b0ca94bf45e310ca1c932cc6444c89f9d50c44105",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T21:10:39.163Z"
     }
   },
   "ai-builder-brain": {

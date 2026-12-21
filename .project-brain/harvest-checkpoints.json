@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T20:56:55.926Z",
+  "last_updated": "2026-12-21T21:10:30.803Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "945504e1c4c7b21c523e28db0869885f2899a135f80d43aa4e81bdae38393568",
-      "verified_at": "2026-12-21T16:24:56.221Z",
+      "content_hash": "b790f2aec5b53e7aeb2a3dbf70a4b34d4ad6a8285514b515aa26964ac58610a6",
+      "verified_at": "2026-12-21T21:10:30.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:24:56.221Z"
+      "last_updated": "2026-12-21T21:10:30.802Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -15381,14 +15381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mochajs-mocha",
-      "content_hash": "20d5ef39716d012a0dccf3f61a06aa710da4aa296050c15396dab950a92b4c79",
-      "verified_at": "2026-12-16T01:14:35.311Z",
+      "content_hash": "97d094ffe6d8911afa3acc6f86f912efef6b39460db44702f4871256f91c8af9",
+      "verified_at": "2026-12-21T21:10:20.595Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:14:35.311Z"
+      "last_updated": "2026-12-21T21:10:20.595Z"
     },
     "justjavac/free-programming-books-zh_CN": {
       "repository": "justjavac/free-programming-books-zh_CN",

@@ -4,22 +4,22 @@
 {
   "source_repository": "mochajs/mocha",
   "source_url": "https://github.com/mochajs/mocha",
-  "source_version": "7ba3304e",
+  "source_version": "2276e75a",
   "license": "MIT",
-  "timestamp": "2026-12-16T01:14:35.652Z",
+  "timestamp": "2026-12-21T21:10:21.037Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mochajs-mocha",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mochajs/mocha](https://github.com/mochajs/mocha) (Revision: `7ba3304e`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T01:14:35.652Z`  
+> **Provenance**: Harvested from [mochajs/mocha](https://github.com/mochajs/mocha) (Revision: `2276e75a`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T21:10:21.037Z`  
 > **Learning ID**: `learn-github-mochajs-mocha`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `mochajs/mocha` (Commit: `7ba3304e`)
+- **Target Repository**: `mochajs/mocha` (Commit: `2276e75a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mochajs-mocha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mochajs/mocha](https://github.com/mochajs/mocha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:14:33.509Z  
+> **Harvest Timestamp**: 2026-12-21T21:10:18.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ☕️ Classic, reliable, trusted test framework for Node.js and the browser
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 22906 stars
+- **Stars / Engagement**: 22899 stars
 
 ---
 
@@ -346,7 +346,7 @@ export class BufferedWorkerPool {
 
 import debugModule from "debug";
 import Mocha from "../mocha.cjs";
-import runHelpers from "../cli/run-helpers.cjs";
+import { handleRequires, validateLegacyPlugin } from "../cli/run-helpers.js";
 import {
   createInvalidArgumentTypeError,
   createInvalidArgumentValueError,
@@ -360,7 +360,6 @@ import workerpool from "workerpool";
  */
 
 const { setInterval, clearInterval } = global;
-const { handleRequires, validateLegacyPlugin } = runHelpers;
 
 const debug = debugModule(`mocha:parallel:worker:${process.pid}`);
 const isDebugEnabled = debugModule.enabled(
@@ -585,7 +584,7 @@ import {
   unparseNodeFlags,
   isNodeFlag,
   impliesNoTimeouts,
-} from "../lib/cli/node-flags.cjs";
+} from "../lib/cli/node-flags.js";
 import { fileURLToPath } from "node:url";
 
 const debug = d.debug("mocha:cli:mocha");
@@ -1036,11 +1035,11 @@ export function parseQuery(qs) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6509** (2026-12-10): **chore: allow new sponsor**
-  *Symptoms*: <!-- 👋 Hi, thanks for sending a PR to mocha! 💖. Please fill out all fields below and make sure each item is true and [x] checked. Otherwise we may not be able to review your PR. -->  ## PR Checklist  - [x] Addresses an existing open issue: fixes #000 (or is a [trivial change](https://github.com/mochajs/mocha/blob/main/.github/CONTRIBUTING.md#trivial-changes)) - [x] That issue was marked as [`status: accepting prs`](https://github.com/mochajs/mocha/issues?q=is%3Aopen+is%3Aissue+label%3A%22status%3A+accepting+prs%22) - [x] Steps in [CONTRIBUTING.md](https://github.com/mochajs/mocha/blob/main/.github/CONTRIBUTING.md) were taken  ## Overview  This sponsor does not violate our guidelines and was wrongly blocked.
+- **Issue #6526** (2026-12-21): **chore(deps): update dependency @rollup/plugin-json to v6.2.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@rollup/plugin-json](https://redirect.github.com/rollup/plugins/tree/master/packages/json#readme) ([source](https://redirect.github.com/rollup/plugins/tree/HEAD/packages/json)) | [`6.1.0` → `6.2.0`](https://renovatebot.com/diffs/npm/@rollup%2fplugin-json/6.1.0/6.2.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@rollup%2fplugin-json/6.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@rollup%2fplugin-json/6.1.0/6.2.0?slim=true) |  ---  ### Release Notes  <details> <summary>rollup/plugins (@&#8203;rollup/plugin-json)</summary>  ### [`v6.2.0`](https://redirect.github.com/rollup/plugins/blob/HEAD/packages/json/CHANGELOG.md#v620)  *2026-12-04*  ##### Features  - json: add Rollup 5 compatibility ([#&#8203;2017](https://redirect.github.com/rollup/plugins/issues/2017))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to re
 
-- **Issue #6502** (2026-12-03): **Remove Tidelift references**
-  *Symptoms*: AI-generated:  Tidelift is ending, so project documentation should no longer direct users or funding discussions through it.  ### Changes - Replaced Tidelift security reporting in `SECURITY.md` with GitHub private vulnerability reporting. - Removed Tidelift from the external funding references in `CONTRIBUTING.md`.  ```markdown To report a security vulnerability, please use the [GitHub private vulnerability reporting](https://github.com/mochajs/mocha/security/advisories/new). ```  <!-- START COPILOT CODING AGENT SUFFIX -->  - Fixes #6501
+- **Issue #6525** (2026-12-21): **chore(deps): update dependency @rollup/plugin-commonjs to v29.1.2**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@rollup/plugin-commonjs](https://redirect.github.com/rollup/plugins/tree/master/packages/commonjs/#readme) ([source](https://redirect.github.com/rollup/plugins/tree/HEAD/packages/commonjs)) | [`29.0.0` → `29.1.2`](https://renovatebot.com/diffs/npm/@rollup%2fplugin-commonjs/29.0.0/29.1.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@rollup%2fplugin-commonjs/29.1.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@rollup%2fplugin-commonjs/29.0.0/29.1.2?slim=true) |  ---  ### Release Notes  <details> <summary>rollup/plugins (@&#8203;rollup/plugin-commonjs)</summary>  ### [`v29.1.2`](https://redirect.github.com/rollup/plugins/blob/HEAD/packages/commonjs/CHANGELOG.md#v2912)  *2026-12-14*  ##### Bugfixes  - commonjs: preserve resolved import attributes for static requires ([#&#8203;2080](https://redirect.github.com/rollup/plugins/issues/2080))  ### [`v29.1.1`](https://redirect.github.com/rollup/plugins/blob/HEAD/packages/commonjs/CHANGELOG.md#v2911)  *2026-12-10*  ##### Updates  - commonjs,pluginutils: upgrade `picomatch` to v4.0.4 ([#&#8203;1989](https://redirect.github.com/rollup/plugins/issues/1989))  ### [`v29.1.0`](https://redirect.github.com/rollup/plugins/blob/HEAD/packages/commonjs/CHANGELOG.md#v2910)  *2026-12-04*  ##### Features
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1057,41 +1056,310 @@ export function parseQuery(qs) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ba3304e` (2026-12-10)
-**Commit Message**: chore: allow new sponsor (#6509)
+### Incident Patch 1: `62d61db6` (2026-12-20)
+**Commit Message**: chore: fix docs knip failure and check docs changes (#6513)
 
-**File**: `docs/_data/blocklist.json` (modified, +1/-0)
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/docs.yml` (modified, +1/-0)
 ```diff
-@@ -26,6 +26,7 @@
-   "superclones",
-   "tikninja",
-   "tikster",
-+  "tiktokfameco",
-   "thetoy",
-   "trust-my-paper",
-   "twtservices",
+@@ -35,4 +35,5 @@ jobs:
+       - uses: actions/setup-node@v7
+         with:
+           node-version: "26"
++      - run: npm run lint:knip-docs
+       - run: npm run docs
 ```
 
-**File**: `docs/_data/supporters.cjs` (modified, +1/-1)
+**File**: `docs/package.json` (modified, +1/-2)
 ```diff
-@@ -30,7 +30,7 @@ const blocklist = new Set(require("./blocklist.json"));
-  * be displayed on the website.
-  */
- const BLOCKED_STRINGS =
--  /(?:[ck]a[sz]ino|seo|slot|gambl(?:e|ing)|crypto|cheap|instagram|hacks|tiktok|likes|subscriber|boost|deposit|mushroom|bingo|broker|promotion|groundskeeping|links|review|refer|promocode|rabattkod|jämför|betting|reddit|hire|fortune|equity|download|marketing|comment|rank|scrapcar|lawyer|celeb|concrete|firestick|playground|betking)/i;
-+  /(?:[ck]a[sz]ino|seo|slot|gambl(?:e|ing)|crypto|cheap|instagram|hacks|likes|subscriber|boost|deposit|mushroom|bingo|broker|promotion|groundskeeping|links|review|refer|promocode|rabattkod|jämför|betting|reddit|hire|fortune|equity|download|marketing|comment|rank|scrapcar|lawyer|celeb|concrete|firestick|playground|betking)/i;
+@@ -17,8 +17,7 @@
+     "@astrojs/check": "^0.9.12",
+     "@astrojs/starlight": "^0.42.7",
+     "astro": "^7.4.2",
+-    "satteri": "^0.10.5",
+-    "starlight-blog": "^0.29.0",
++    "starlight-blog": "^0.31.1",
+     "starlight-package-managers": "^0.12.0",
+     "typescript": "^5.9.3"
+   },
+```
+
+---
+
+### Incident Patch 2: `611f78fd` (2026-12-21)
+**Commit Message**: fix: fail when a test file never finishes loading (#6497)
+
+Co-authored-by: Mark Wiemer <[REDACTED_EMAIL]>
+
+**File**: `lib/nodejs/esm-utils.cjs` (modified, +27/-4)
+```diff
+@@ -1,7 +1,7 @@
+ const path = require("node:path");
+ const url = require("node:url");
+ const debug = require("debug")("mocha:esm-utils");
+-const { isMochaError } = require("../errors.js");
++const { createFatalError, isMochaError } = require("../errors.js");
  
- /**
-  * Add a few Categories exposed by Open Collective to help moderation
+ const forward = (x) => x;
+ 
+@@ -171,6 +171,29 @@ const resolveFile = (file) => {
+   return path.resolve(file);
+ };
+ 
++/**
++ * Reject with a fatal error if `beforeExit` is emitted before the `loading` promise for `file` is resolved.
++ * Node.js exits once the event loop is empty, even if an import() is still pending
++ * (e.g. a top-level await that never settles). It emits `beforeExit` right before that,
++ * so fail the load at `beforeExit` instead of letting the process exit with code 0 and no output.
++ */
++const failOnBeforeExit = (loading, file) => {
++  let onBeforeExit;
++  const exiting = new Promise((resolve, reject) => {
++    onBeforeExit = () =>
++      reject(
++        createFatalError(
++          `Test file "${file}" never finished loading. Check it and the modules it imports for a top-level await that never settles, or a loader hook that never returns.`,
++          file,
++        ),
++      );
++  });
++  process.once("beforeExit", onBeforeExit);
++  return Promise.race([loading, exiting]).finally(() => {
++    process.removeListener("beforeExit", onBeforeExit);
++  });
++};
++
+ exports.loadFilesAsync = async (
+   files,
+   preLoadFunc,
+@@ -179,9 +202,9 @@ exports.loadFilesAsync = async (
+ ) => {
+   for (const file of files) {
+     preLoadFunc(file);
+-    const result = await exports.requireOrImport(
+-      resolveFile(file),
+-      esmDecorator,
++    const result = await failOnBeforeExit(
++      exports.requireOrImport(resolveFile(file), esmDecorator),
++      file,
+     );
+     postLoadFunc(file, result);
+   }
+```
+
+**File**: `test/integration/esm.spec.cjs` (modified, +31/-1)
+```diff
+@@ -1,6 +1,10 @@
+ "use strict";
+ var path = require("node:path");
+-const { runMochaJSON: run, runMochaAsync } = require("./helpers.cjs");
++const {
++  runMochaJSON: run,
++  runMochaAsync,
++  resolveFixturePath,
++} = require("./helpers.cjs");
+ var args = [];
+ 
+ describe("esm", function () {
+@@ -102,4 +106,30 @@ describe("esm", function () {
+       "non-existent-package",
+     );
+   });
++
++  it("should fail and name the file when a test file never finishes loading", async function () {
++    const fixture = "esm/top-level-await/never-settles.fixture.mjs";
++    const result = await runMochaAsync(
++      fixture,
++      [resolveFixturePath("esm/esm-success.fixture.js")],
++      { stdio: "pipe" },
++    );
++
++    expect(result, "to have completed with exit code", 1);
++    expect(
++      result.output,
++      "to contain",
++      `Test file "${resolveFixturePath(fixture)}" never finished loading`,
++    );
++  });
++
++  it("should run a test file whose top-level await settles", async function () {
++    const result = await runMochaAsync(
++      "esm/top-level-await/settles.fixture.mjs",
++      [],
++      { stdio: "pipe" },
++    );
++
++    expect(result, "to have passed").and("to have passed test count", 1);
++  });
+ });
+```
+
+**File**: `test/integration/fixtures/esm/top-level-await/never-settles.fixture.mjs` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++// Nothing ever resolves this, so the file never finishes loading
++await new Promise(() => {});
++
++it("should never be loaded", () => {});
+```
+
+**File**: `test/integration/fixtures/esm/top-level-await/settles.fixture.mjs` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++const value = await new Promise((resolve) => setTimeout(() => resolve(42), 50));
++
++it("should run after the top-level await settles", () => {
++  expect(value, "to be", 42);
++});
+```
+
+**File**: `test/node-unit/esm-utils.spec.cjs` (modified, +28/-0)
+```diff
+@@ -179,6 +179,34 @@ describe("esm-utils", function () {
+       );
+     });
+ 
++    it("should remove its beforeExit listener after loading files", async function () {
++      const listenerCount = process.listenerCount("beforeExit");
++      await esmUtils.loadFilesAsync(
++        ["/foo/bar.mjs", "/foo/baz.mjs"],
++        () => {},
++        () => {},
++      );
++
++      expect(process.listenerCount("beforeExit"), "to be", listenerCount);
++    });
++
++    it("should remove its beforeExit listener when a file fails to load", async function () {
++      const listenerCount = process.listenerCount("beforeExit");
++      esmUtils.doImport.rejects(new Error("load failed"));
++
++      await expect(
++        () =>
++          esmUtils.loadFilesAsync(
++            ["/foo/bar.mjs"],
++            () => {},
++            () => {},
++          ),
++        "to be rejected with",
++        "load failed",
++      );
++      expect(process.listenerCount("beforeExit"), "to be", listenerCount);
++    });
++
+     it("should throw for unsupported URL protocols", async function () {
+       return expect(
+         () =>
+```
+
+---
+
+### Incident Patch 3: `ec5f7c60` (2026-12-21)
+**Commit Message**: fix: keep the original error as cause when a reporter fails to load (#6507)
+
+**File**: `lib/errors.js` (modified, +3/-2)
+```diff
+@@ -42,10 +42,11 @@ function createNoFilesMatchPatternError(message, pattern) {
+  * @public
+  * @param {string} message - Error message to be displayed.
+  * @param {string} reporter - User-specified reporter value.
++ * @param {Error} [cause] - Error thrown while loading the reporter, if any.
+  * @returns {Error} instance detailing the error condition
+  */
+-function createInvalidReporterError(message, reporter) {
+-  var err = new TypeError(message);
++function createInvalidReporterError(message, reporter, cause) {
++  var err = new TypeError(message, cause ? { cause } : undefined);
+   err.code = constants.INVALID_REPORTER;
+   err.reporter = reporter;
+   return err;
+```
+
+**File**: `lib/mocha.cjs` (modified, +2/-2)
+```diff
+@@ -325,13 +325,13 @@ Mocha.prototype.reporter = function (reporterName, reporterOptions) {
+         reporter = require(foundReporter);
+       } catch (err) {
+         if (foundReporter) {
+-          throw createInvalidReporterError(err.message, foundReporter);
++          throw createInvalidReporterError(err.message, foundReporter, err);
+         }
+         // Try to load reporters from a cwd-relative path
+         try {
+           reporter = require(path.resolve(reporterName));
+         } catch (err) {
+-          throw createInvalidReporterError(err.message, reporterName);
++          throw createInvalidReporterError(err.message, reporterName, err);
+         }
+       }
+     }
+```
+
+**File**: `test/node-unit/mocha.spec.cjs` (modified, +18/-0)
+```diff
+@@ -284,6 +284,15 @@ describe("Mocha", function () {
+                 code: "ERR_MOCHA_INVALID_REPORTER",
+               },
+             );
++            expect(
++              stubs.errors.createInvalidReporterError,
++              "to have a call satisfying",
++              [
++                "bad weirdness in this one",
++                expect.it("to be a string"),
++                { message: "bad weirdness in this one" },
++              ],
++            );
+           });
+         });
+       });
+@@ -308,6 +317,15 @@ describe("Mocha", function () {
+                 code: "ERR_MOCHA_INVALID_REPORTER",
+               },
+             );
++            expect(
++              stubs.errors.createInvalidReporterError,
++              "to have a call satisfying",
++              [
++                "bad weirdness in this one",
++                expect.it("to be a string"),
++                { message: "bad weirdness in this one" },
++              ],
++            );
+           });
+         });
+       });
+```
+
+**File**: `test/unit/errors.spec.cjs` (modified, +10/-0)
+```diff
+@@ -24,6 +24,16 @@ describe("Errors", function () {
+         },
+       );
+     });
++
++    it("should keep the original error as cause when given one", function () {
++      var cause = new Error("bad weirdness");
++      expect(
++        errors.createInvalidReporterError(message, "badReporter", cause),
++        "to have property",
++        "cause",
++        cause,
++      );
++    });
+   });
+ 
+   describe("createInvalidInterfaceError()", function () {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6509** (2026-12-10): chore: allow new sponsor (@mark-wiemer)
-- **PR #6502** (2026-12-03): Remove Tidelift references (@mark-wiemer)
-- **PR #6499** (closed): fix: propagate original error when a third-party reporter fails to load (@abu-tahir-0)
-- **PR #6496** (closed): build(deps): bump the github-actions group across 1 directory with 3 updates (@dependabot[bot])
-- **PR #6495** (2026-11-23): chore: fix maintainer validation for reopened spam PRs (@mark-wiemer)
-- **PR #6494** (2026-11-23): chore: allow maintainers to reopen "spam" PRs (@mark-wiemer)
+- **PR #6526** (2026-12-21): chore(deps): update dependency @rollup/plugin-json to v6.2.0 (@renovate[bot])
+- **PR #6525** (2026-12-21): chore(deps): update dependency @rollup/plugin-commonjs to v29.1.2 (@renovate[bot])
+- **PR #6523** (2026-12-21): test: fix reporter load tests when run without nyc (@mostafaNazari702)
+- **PR #6522** (2026-12-21): chore: untrust pull_request_target for now (@mark-wiemer)
+- **PR #6520** (2026-12-21): chore: make parallel worker shutdown test resilient to process-list lag (@mark-wiemer)
+- **PR #6518** (2026-12-21): chore(v11.x): fixup release configuration (@mark-wiemer)
 
 ---
 
@@ -1111,21 +1379,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. allow new sponsor
+## X. fix docs knip failure and check docs changes
 
 **RULE**:
-When implementing operations in `docs/_data/blocklist.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mochajs/mocha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mochajs/mocha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ba3304e`: allow new sponsor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `62d61db6`: fix docs knip failure and check docs changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/_data/blocklist.json`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  "tiktokfameco",
+      - run: npm run lint:knip-docs
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1135,7 +1403,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ba3304e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `62d61db6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `89230d27`  
+> **Source Version**: `16f204be`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T16:24:55.227Z  
+> **Timestamp**: 2026-12-21T21:10:29.765Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:24:55.221Z  
+> **Harvest Timestamp**: 2026-12-21T21:10:29.760Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,738 +1570,187 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89230d27` (2026-12-21)
-**Commit Message**: feat(circles): add independent views, approved helpers, signed recovery and local beta tools
+### Incident Patch 1: `16f204be` (2026-12-21)
+**Commit Message**: fix(circles): verify the reviewed audience and restore CI checks
 
-Add per-circle briefings and question threads. Bound gateway consolidation work and normalize Windows entry banners.
+Match the complete set of recipients before sharing prior messages. Test invalid and reordered recipients, move read markers into history actions, and format the offline study page.
 
-**File**: `benchmarks/circles/README.md` (added, +60/-0)
+**File**: `benchmarks/circles/index.html` (modified, +305/-55)
 ```diff
-@@ -0,0 +1,60 @@
-+# Circles comparative beta
-+
-+Open [index.html](./index.html) in a browser. The observation tool works offline with
-+the adjacent study.js file. It has no account, chat connection, automatic analytics
-+or network submission. Export a study before closing the tab. Resume it in a fresh
-+tab by importing that JSON file. Treat study numbers and results as sensitive.
-+Keep the link between participant numbers and people outside the export. Restrict
-+access to the study team and agree on deletion dates before recruiting.
-+
-+## Protocol
-+
-+1. Obtain consent for observation, local record keeping and any follow-up. Use
-+   synthetic questions, group names and answers. Stop if anyone withdraws. Never
-+   enter a name, invitation, public key, chat text, recording, prompt or token.
-+2. Assign group and participant numbers once. Counterbalance system order across
-+   groups. Compare the current member journey, the original member flow and Buzz
-+   using the same synthetic meeting task. Record the exact versions, dates, device
-+   class and task order in a separate study log with no identifying data. Keep one
-+   export per device or accessibility condition. Use a separate file for each
-+   additional peer. Record missing capabilities as such in the study log.
-+3. Read the script in **Set up a trial**. Start on opening the invitation. For a
-+   member, stop on verified owner acceptance or explicit abandonment. For a guest,
-+   stop on a confirmed answer, a recorded pass or exit. Measure approval delays
-+   separately. For a revoked invitation, expected behavior is refusal with no
-+   disclosure. Keep this separate from ordinary completion. Do not compare guest
-+   participation with a member signup as if they were equivalent.
-+4. Record whether the person needed coaching and whether they correctly understood
-+   the audience and limits. Retain missing responses and dissent in the comparison.
-+   A page view is never a completed task. Treat access, duplicate, tally or
-+   unsolicited model-call errors as incidents and stop expansion for review.
-+5. Export and reopen the same data after at least 14 calendar days. Repeat with
-+   the same participant and group numbers, system, journey and condition. Ask the
-+   participant to find what changed, open the source and identify the owner.
-+   Report loss to follow-up explicitly. Compare paired outcomes and times,
-+   with denominators for each system and journey. The observer enforces pairing
-+   by UTC day and rejects duplicate observations.
-+
-+## Device and rollout checks
-+
-+- Run on physical iOS and Android devices with the software keyboard, IME,
-+  landscape, 200% zoom, VoiceOver or TalkBack, keyboard navigation, and reduced
-+  motion. Verify visible focus, readable status changes and reachable actions.
-+  Check an old reader, offline owner, delayed join, reconnect after a lost
-+  receipt, revoked access, and a changed audience.
-+- Run the guest cohort only within the [pilot boundaries](../../docs/network/circles-guest-plan.md).
-+  This study does not provision public access. The guest pilot specifies 30 first-time
-+  guests in 10 real groups, at least 90% unassisted participation, a p90 below
-+  60 seconds for normal preauthorized attempts and at least 95% audience comprehension.
-+  Record assisted completions, intentional passes and failures separately. No
-+  real-world figures have been measured by the synthetic checks.
-+
-+## Reproducible checks
-+
-+After a desktop production build, run `node benchmarks/circles/check-ui.mjs`
-+from the repository root for the real React surface with isolated, in-memory RPC
-+fixtures. Run `node benchmarks/circles/check.mjs` for the study recorder.
-+Both use Playwright. Set `CIRCLES_TEST_CHANNEL=msedge` to use installed Edge.
-+These checks cover seven viewport widths, named helper selection, absence of
-+implicit model calls, independent views, catch-up, consent, export, import,
-+cohort separation and follow-up timing. No real participants are involved.
+@@ -1,58 +1,308 @@
+ <!doctype html>
+ <html lang="en">
+-<meta charset="utf-8">
+-<meta name="viewport" content="width=device-width,initial-scale=1">
+-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+-<title>Circles · Collaboration study</title>
+-<style>
+-*{box-sizing:border-box}body{background:#f5f6f3;color:#192e30;margin:auto;padding:clamp(12px,4vw,44px);max-width:1080px;font:16px/1.5 system-ui,sans-serif}
+-header{display:flex;align-items:center;gap:12px;font-weight:650;color:#205b52}header:before{content:"";width:22px;height:22px;border:3px solid;border-radius:50%;box-shadow:8px 0 0 -2px #f5f6f3,8px 0 #439a80;margin-right:7px}
+-h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin-bottom:12px}p{max-width:75ch;color:#456264}
+-section{padding:clamp(14px,3vw,28px);background:white;border:1px solid #d9e2dd;border-radius:18px;margin:20px 0}
+-h2{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px}
+-label{display:block;font-size:14px;font-weight:560}input,button,select{background:white;color:inherit;min-height:44px;border-radius:9px;border:1px solid #b7c9c0;padding:9px 12px;font:inherit}
+-select,input:not([type=checkbox]){display:block;width:100%;margin-top:5px}input[type=checkbox]{min-height:20px;width:20px;vertical-align:middle;accent-color:#206b5a}
+-button{cursor:pointer;font-weight:600;font-size:14px}.primary{background:#165849;color:white;border-color:#165849}button:disabled{cursor:default;opacity:.45}
+-.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+-fieldset{padding:0;border:0;min-width:0;margin:0}#timer{font-size:26px;font-variant-numeric:tabular-nums}
+-table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:12px;border-bottom:1px solid #d9e2dd}th{color:#456264;font-weight:500}
+-[role=status]{font-weight:600;color:#8a481c}.scroll{overflow-x:auto}small{display:block;color:#456264;margin:10px 0}summary{cursor:pointer;min-height:40px}
+-</style>
+-<header>Bitterbot Circles &nbsp; / &nbsp; Research</header>
+-<h1>From invitation to outcome</h1>
+-<p>Record a consented trial on this device. Nothing is sent, and no conversation content is collected. Export before closing the tab to keep your observations.</p>
+-<section>
+-<h2>1 &nbsp; Set up a trial</h2>
+-<details><summary>Read the task to the participant</summary>
+-<p>“Open your invitation. Find the group’s question about a meeting time. Decide what you’re comfortable sharing. Respond or pass, then check who received it.”</p>
+-<p>For members, also collect an independent reason, find a different view and agree on the next step with an owner. Check whether the owner accepted. At follow-up, ask them to find what changed without help. Record access and helper mistakes as incidents.</p></details>
+-<form id="trial">
+-<fieldset id="setup"><div class="grid">
+-<label>System<select id="system"><option value="circles">Circles</option><option value="baseline">Original member flow</option><option value="buzz">Buzz</option><option value="peer">Other comparison system</option></select></label>
+-<label>Journey<select id="cohort"><option value="member">Member</option><option value="guest">Guest</option></select></label>
+-<label>Visit<select id="visit"><option value="first">First session</option><option value="return">Two-week follow-up</option></select></label>
+-<label>Group number<input type="number" id="group" min="1" max="9999" required></label>
+-<label>Participant number within group<input type="number" id="person" min="1" max="9999" required></label>
+-<label>Conditions<select id="condition"><option value="normal">Normal</option><option value="approval">Approval needed</option><option value="offline">Offline or reconnecting</option><option value="expired">Expired or revoked</option><option value="changed">Changed audience</option></select></label>
+-</div>
+-<small>Use study numbers only. Repeat each participant’s numbers across systems and visits.</small>
+-<label><input required type="checkbox" id="consent"> The participant has agreed to this observation.</label>
+-</fieldset>
+-<div class="actions"><button class="primary" id="start" type="submit">Start timer</button><output id="timer" aria-live="off">0.0 s</output>
+-<button type="button" id="stop" disabled>Stop timer</button><button type="button" id="discard" disabled>Discard trial</button></div>
+-<fieldset id="finish" disabled hidden><h2>2 &nbsp; Record the outcome</h2>
+-<div class="grid"><label>Outcome<select id="outcome" required><option value="">Choose an outcome</option><option value="complete">Completed</option><option value="pass">Intentional pass</option><option value="exit">Left early</option><option value="failed">Failed</option></select></label>
+-<label>Assistance<select id="help" required><option value="">Choose</option><option value
 ```
 
-**File**: `benchmarks/circles/check-ui.mjs` (added, +136/-0)
+**File**: `desktop/renderer/src/stores/circles-history.ts` (modified, +25/-1)
 ```diff
-@@ -0,0 +1,136 @@
-+// Built CSS and the real React Circles surface, using only in-memory fixture RPCs.
-+// Run from the repo root after a desktop build. No live accounts or model calls.
-+import { strict as assert } from "node:assert";
-+import { readFileSync, readdirSync } from "node:fs";
-+import { resolve } from "node:path";
-+import { build } from "esbuild";
-+import { chromium } from "playwright";
-+
-+const dir = resolve("desktop/renderer/src");
-+const assets = resolve("desktop/dist-renderer/assets");
-+const css = readFileSync(
-+  resolve(
-+    assets,
-+    readdirSync(assets).find((x) => /^index-.*\.css$/.test(x)),
-+  ),
-+  "utf8",
-+);
-+const result = await build({
-+  stdin: {
-+    loader: "tsx",
-+    resolveDir: dir,
-+    contents: `
-+ import {createRoot} from "react-dom/client";
-+ import {CirclesView} from "./components/circles/CirclesView";
-+ createRoot(document.getElementById("app")!).render(<CirclesView/>);
-+ `,
-+  },
-+  bundle: true,
-+  jsx: "automatic",
-+  write: false,
-+  platform: "browser",
-+  define: { "process.env.NODE_ENV": '"production"', "import.meta.env": "{}" },
-+  plugins: [
-+    {
-+      name: "test-gateway",
-+      setup(b) {
-+        b.onLoad({ filter: /[\\/]stores[\\/]gateway-store\.ts$/ }, () => ({
-+          loader: "js",
-+          contents: `
-+ const self="ed25519:self",peer="ed25519:peer";
-+ const circle={circleId:"test",name:"Trip planning",kind:"connection",status:"active",members:[
-+ {memberPubkey:self,displayName:"Me",role:"creator",isSelf:true},
-+ {memberPubkey:peer,displayName:"Maya",role:"member",isSelf:false}]};
-+ const card={cardId:"one",title:"What time should we leave?",revision:"v1",text:"",cardType:"perspectives",updatedAt:0,authorPubkey:peer,slices:[{slot:"perspective",authorPubkey:peer,value:"v1\\nanswer\\nAfter lunch",note:"Train schedule",updatedAt:1}]};
-+ window.calls=[];
-+ const state={subscribe:()=>()=>{},status:"connected",request:async(method,p)=>{
-+ window.calls.push(method);
-+ switch(method){
-+ case "circles.status":return {enabled:true,workVersion:1,pubkey:self};
-+ case "circles.list":return {circles:[circle]};
-+ case "circles.messages":return {messages:[{messageId:"q",envelopeId:"mq",authorPubkey:peer,direction:"in",kind:"ask",content:"Are you coming?",threadId:"plans:one",createdAt:1}]};
-+ case "circles.drafts.list":return {model:"local",drafts:[],enabled:true,mode:"request",scopedReview:true,namedHelpers:true};
-+ case "circles.canvas.list":return {cards:[{...card,slices:[...card.slices]}]};
-+ case "circles.canvas.slice":card.slices.push({...p,authorPubkey:self,updatedAt:2});return {};
-+ case "circles.briefing":return {circleId:"test",briefing:{compiledAt:Date.now(),content:"Two messages this week."},chatRecovery:true};
-+ case "circles.sandbox.state":return {sessions:[],thinkingCardIds:[]};
-+ default:return {};
-+ }
-+ }};
-+ export const useGatewayStore=Object.assign(s=>s(state),{getState:()=>state,subscribe:state.subscribe});
-+ `,
-+        }));
-+      },
-+    },
-+  ],
-+});
-+const browser = await chromium.launch({
-+  channel: process.env.CIRCLES_TEST_CHANNEL || undefined,
-+  headless: true,
-+});
-+try {
-+  const errors = [];
-+  for (const width of [320, 390, 620, 760, 980, 1024, 1440]) {
-+    const page = await browser.newPage({
-+      viewport: { width, height: 780 },
-+      hasTouch: true,
-+      isMobile: width < 760,
-+    });
-+    page.on("pageerror", (e) => errors.push(e.message));
-+    page.setDefaultTimeout(20000);
-+    await page.route("**/*", (r) =>
-+      r.request().url() === "http://circles.test/"
-+        ? r.fulfill({
-+            contentType: "text/html",
-+            body: '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="app" style="height:100dvh;display:flex;flex-direction:column;"></div></body></html>',
-+          })
-+        : r.abort(),
-+    );
-+    await page.goto("http://circles.test/");
-+    await page.addStyleTag({ content: css });
-+    await page.addScriptTag({ content: result.outputFiles[0].text });
-+    const button = (name) => page.getByRole("button", { name, exact: true });
-+    const fits = async () =>
-+      assert(
-+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-+        "page overflow at " + width,
-+      );
-+    try {
-+      await page.getByLabel("Message the circle").waitFor();
-+      await fits();
-+      await button("Open private assistant").click();
-+      await page.getByLabel("Private helper").selectOption("Scout");
-+      await button("Approve & ask Scout").waitFor();
-+      await fits();
-+      await button("Close assistant").tap();
-+      if ((await button("Work").getAttribute("aria-pressed")) !== "true")
-+        await button("Work").tap();
-+      await button("Share answer").waitFor();
-+      assert.equal(await page.getByText("After lunch", { exact: true }).count(), 0);
-+      await page.getByLabel("Your independent answer").fill("Before lunch");
-+      await button("Share answer").tap();
-+      await 
-```
-
-**File**: `benchmarks/circles/check.mjs` (added, +101/-0)
-```diff
-@@ -0,0 +1,101 @@
-+// Run with node benchmarks/circles/check.mjs. Set CIRCLES_TEST_CHANNEL=msedge to use local Edge.
-+import { strict as assert } from "node:assert";
-+import { chromium } from "playwright";
-+const browser = await chromium.launch({
-+  headless: true,
-+  channel: process.env.CIRCLES_TEST_CHANNEL || undefined,
-+});
-+try {
-+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, offline: true });
-+  page.setDefaultTimeout(6000);
-+  const errors = [];
-+  page.on("pageerror", (e) => errors.push(e.message));
-+  page.on("request", (r) => {
-+    if (!r.url().startsWith("file:")) errors.push("Unexpected network request");
-+  });
-+  await page.goto(new URL("./index.html", import.meta.url).href);
-+  await page.fill("#group", "1");
-+  await page.fill("#person", "1");
-+  await page.click("#start");
-+  assert(await page.isDisabled("#stop"));
-+  await page.check("#consent");
-+  await page.click("#start");
-+  await page.click("#stop");
-+  for (const [id, value] of Object.entries({
-+    outcome: "complete",
-+    help: "alone",
-+    audience: "yes",
-+    incident: "no",
-+  }))
-+    await page.selectOption("#" + id, value);
-+  await page.click("#finish button");
-+  assert.match(await page.innerText("#summary"), /1 observations/);
-+  await page.selectOption("#visit", "return");
-+  await page.check("#consent");
-+  await page.click("#start");
-+  assert.match(await page.innerText("#status"), /14 days/);
-+  const download = page.waitForEvent("download");
-+  await page.click("#export");
-+  const file = await download;
-+  await page.reload();
-+  await page.setInputFiles("#import", await file.path());
-+  await page.waitForSelector("#rows tr");
-+  assert.match(await page.innerText("#rows"), /100.0%/);
-+  for (const width of [320, 390, 620, 760, 980, 1024, 1440]) {
-+    await page.setViewportSize({ width, height: 800 });
-+    assert.equal(
-+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-+      true,
-+      "Overflow at " + width,
-+    );
-+  }
-+  // Exercise the same allowlist and cohort calculations with synthetic observations.
-+  const actual = await page.evaluate(() => {
-+    const sample = {
-+      system: "circles",
-+      cohort: "member",
-+      visit: "first",
-+      group: 1,
-+      person: 1,
-+      day: 18000,
-+      ms: 45000,
-+      condition: "normal",
-+      outcome: "complete",
-+      help: "alone",
-+      audience: "yes",
-+      incident: "no",
-+    };
-+    const data = [
-+      sample,
-+      { ...sample, cohort: "guest", outcome: "pass" },
-+      { ...sample, visit: "return", day: 18014 },
-+      { ...sample, person: 2, outcome: "exit" },
-+      { ...sample, system: "buzz", incident: "yes" },
-+      { ...sample, system: "baseline" },
-+    ];
-+    let rejected = 0;
-+    for (const item of [
-+      sample,
-+      { ...sample, person: 3, name: "private" },
-+      { ...sample, system: "baseline", cohort: "guest" },
-+      { ...sample, visit: "return", day: 18013 },
-+    ]) {
-+      try {
-+        validate([sample, item]);
-+      } catch {
-+        rejected++;
-+      }
-+    }
-+    return { rows: summarize(validate(data)), rejected };
-+  });
-+  assert.equal(actual.rows.length, 5);
-+  assert.equal(actual.rows[0][6], "1/2 (50.0%)");
-+  assert.equal(actual.rows[1][3], 1);
-+  assert.equal(actual.rejected, 4);
-+  assert.deepEqual(errors, []);
-+  console.log(
-+    "Offline study checks passed. Consent, timing, cohort separation, 14-day pairing, export, import and seven viewport widths.",
-+  );
-+} finally {
-+  await browser.close();
-+}
-```
-
-**File**: `benchmarks/circles/index.html` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+<!doctype html>
-+<html lang="en">
-+<meta charset="utf-8">
-+<meta name="viewport" content="width=device-width,initial-scale=1">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-+<title>Circles · Collaboration study</title>
-+<style>
-+*{box-sizing:border-box}body{background:#f5f6f3;color:#192e30;margin:auto;padding:clamp(12px,4vw,44px);max-width:1080px;font:16px/1.5 system-ui,sans-serif}
-+header{display:flex;align-items:center;gap:12px;font-weight:650;color:#205b52}header:before{content:"";width:22px;height:22px;border:3px solid;border-radius:50%;box-shadow:8px 0 0 -2px #f5f6f3,8px 0 #439a80;margin-right:7px}
-+h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin-bottom:12px}p{max-width:75ch;color:#456264}
-+section{padding:clamp(14px,3vw,28px);background:white;border:1px solid #d9e2dd;border-radius:18px;margin:20px 0}
-+h2{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px}
-+label{display:block;font-size:14px;font-weight:560}input,button,select{background:white;color:inherit;min-height:44px;border-radius:9px;border:1px solid #b7c9c0;padding:9px 12px;font:inherit}
-+select,input:not([type=checkbox]){display:block;width:100%;margin-top:5px}input[type=checkbox]{min-height:20px;width:20px;vertical-align:middle;accent-color:#206b5a}
-+button{cursor:pointer;font-weight:600;font-size:14px}.primary{background:#165849;color:white;border-color:#165849}button:disabled{cursor:default;opacity:.45}
-+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
-+fieldset{padding:0;border:0;min-width:0;margin:0}#timer{font-size:26px;font-variant-numeric:tabular-nums}
-+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:12px;border-bottom:1px solid #d9e2dd}th{color:#456264;font-weight:500}
-+[role=status]{font-weight:600;color:#8a481c}.scroll{overflow-x:auto}small{display:block;color:#456264;margin:10px 0}summary{cursor:pointer;min-height:40px}
-+</style>
-+<header>Bitterbot Circles &nbsp; / &nbsp; Research</header>
-+<h1>From invitation to outcome</h1>
-+<p>Record a consented trial on this device. Nothing is sent, and no conversation content is collected. Export before closing the tab to keep your observations.</p>
-+<section>
-+<h2>1 &nbsp; Set up a trial</h2>
-+<details><summary>Read the task to the participant</summary>
-+<p>“Open your invitation. Find the group’s question about a meeting time. Decide what you’re comfortable sharing. Respond or pass, then check who received it.”</p>
-+<p>For members, also collect an independent reason, find a different view and agree on the next step with an owner. Check whether the owner accepted. At follow-up, ask them to find what changed without help. Record access and helper mistakes as incidents.</p></details>
-+<form id="trial">
-+<fieldset id="setup"><div class="grid">
-+<label>System<select id="system"><option value="circles">Circles</option><option value="baseline">Original member flow</option><option value="buzz">Buzz</option><option value="peer">Other comparison system</option></select></label>
-+<label>Journey<select id="cohort"><option value="member">Member</option><option value="guest">Guest</option></select></label>
-+<label>Visit<select id="visit"><option value="first">First session</option><option value="return">Two-week follow-up</option></select></label>
-+<label>Group number<input type="number" id="group" min="1" max="9999" required></label>
-+<label>Participant number within group<input type="number" id="person" min="1" max="9999" required></label>
-+<label>Conditions<select id="condition"><option value="normal">Normal</option><option value="approval">Approval needed</option><option value="offline">Offline or reconnecting</option><option value="expired">Expired or revoked</option><option value="changed">Changed audience</option></select></label>
-+</div>
-+<small>Use study numbers only. Repeat each participant’s numbers across systems and visits.</small>
-+<label><input required type="checkbox" id="consent"> The participant has agreed to this observation.</label>
-+</fieldset>
-+<div class="actions"><button class="primary" id="start" type="submit">Start timer</button><output id="timer" aria-live="off">0.0 s</output>
-+<button type="button" id="stop" disabled>Stop timer</button><button type="button" id="discard" disabled>Discard trial</button></div>
-+<fieldset id="finish" disabled hidden><h2>2 &nbsp; Record the outcome</h2>
-+<div class="grid"><label>Outcome<select id="outcome" required><option value="">Choose an outcome</option><option value="complete">Completed</option><option value="pass">Intentional pass</option><option value="exit">Left early</option><option value="failed">Failed</option></select></label>
-+<label>Assistance<select id="help" required><option value="">Choose</option><option value="
-```
-
-**File**: `benchmarks/circles/study.js` (added, +209/-0)
-```diff
-@@ -0,0 +1,209 @@
-+"use strict";
-+// Standalone, local-only observer. The file format is an allowlist, including on import.
-+const fields = {
-+  system: ["baseline", "circles", "buzz", "peer"],
-+  cohort: ["member", "guest"],
-+  visit: ["first", "return"],
-+  condition: ["normal", "approval", "offline", "expired", "changed"],
-+  outcome: ["complete", "pass", "exit", "failed"],
-+  help: ["alone", "helped"],
-+  audience: ["yes", "no"],
-+  incident: ["yes", "no"],
-+};
-+function validate(rows) {
-+  if (!Array.isArray(rows) || rows.length > 10000)
-+    throw Error("Choose a study with up to 10,000 observations.");
-+  const first = new Map(),
-+    seen = new Set();
-+  for (const r of rows) {
-+    if (
-+      !r ||
-+      Object.keys(r).length !== 12 ||
-+      ![r.group, r.person].every((n) => Number.isInteger(n) && n > 0 && n <= 9999) ||
-+      !Number.isInteger(r.day) ||
-+      r.day < 1 ||
-+      r.day > Math.floor(Date.now() / 86400000) ||
-+      !Number.isInteger(r.ms) ||
-+      r.ms <= 0 ||
-+      r.ms > 86400000 ||
-+      !Object.entries(fields).every(([k, values]) => values.includes(r[k]))
-+    )
-+      throw Error("Unsupported study entry. Use study numbers and the provided choices only.");
-+    if (r.system === "baseline" && r.cohort === "guest")
-+      throw Error("The original flow requires membership.");
-+    const key = [r.system, r.cohort, r.condition, r.group, r.person].join("/");
-+    if (seen.has(key + r.visit)) throw Error("That observation is already recorded.");
-+    if (r.visit === "first") first.set(key, r.day);
-+    else if (!first.has(key) || r.day - first.get(key) < 14)
-+      throw Error("Record the same first session at least 14 days before this follow-up.");
-+    seen.add(key + r.visit);
-+  }
-+  return rows;
-+}
-+function summarize(rows) {
-+  const groups = new Map();
-+  for (const r of rows) {
-+    const k = [r.system, r.cohort, r.visit, r.condition].join(" / ");
-+    if (!groups.has(k)) groups.set(k, []);
-+    groups.get(k).push(r);
-+  }
-+  return [...groups].map(([k, g]) => {
-+    const count = (x) => g.filter((r) => r.outcome === x).length;
-+    const times = g
-+      .filter((r) => ["complete", "pass"].includes(r.outcome) && r.help === "alone")
-+      .map((r) => r.ms)
-+      .sort((a, b) => a - b);
-+    const rate = (n) => n + "/" + g.length + " (" + ((n / g.length) * 100).toFixed(1) + "%)";
-+    return [
-+      k,
-+      g.length,
-+      count("complete"),
-+      count("pass"),
-+      count("exit"),
-+      count("failed"),
-+      rate(times.length),
-+      times.length ? (times[Math.ceil(times.length * 0.9) - 1] / 1000).toFixed(1) + " s" : "—",
-+      rate(g.filter((r) => r.audience === "yes").length),
-+      g.filter((r) => r.incident === "yes").length,
-+    ];
-+  });
-+}
-+function startStudy() {
-+  const el = (id) => document.getElementById(id);
-+  let rows = [],
-+    start = 0,
-+    interval,
-+    ms = 0,
-+    undoFloor = 0;
-+  const reset = () => {
-+    clearInterval(interval);
-+    start = 0;
-+    ms = 0;
-+    el("setup").disabled = false;
-+    el("start").disabled = false;
-+    el("stop").disabled = true;
-+    el("discard").disabled = true;
-+    el("finish").hidden = el("finish").disabled = true;
-+    el("consent").checked = false;
-+    el("timer").textContent = "0.0 s";
-+    for (const key of ["outcome", "audience", "incident", "help"]) el(key).value = "";
-+  };
-+  function draw() {
-+    el("rows").replaceChildren();
-+    for (const values of summarize(rows)) {
-+      const tr = document.createElement("tr");
-+      for (const text of values) {
-+        const cell = document.createElement("td");
-+        cell.textContent = text;
-+        tr.append(cell);
-+      }
-+      el("rows").append(tr);
-+    }
-+    const guests = rows.filter(
-+      (r) => r.system === "circles" && r.cohort === "guest" && r.visit === "first",
-+    );
-+    el("summary").textContent =
-+      rows.length +
-+      " observations · " +
-+      rows.filter((r) => r.visit === "return").length +
-+      " paired follow-ups · " +
-+      new Set(guests.map((r) => r.group + "/" + r.person)).size +
-+      " first-time Circles guests in " +
-+      new Set(guests.map((r) => r.group)).size +
-+      " groups." +
-+      (rows.some((r) => r.incident === "yes") ? " Stop rollout and review incidents." : "");
-+    el("export").disabled = !rows.length;
-+    el("undo").disabled = rows.length <= undoFloor;
-+    el("import").disabled = !!rows.length;
-+  }
-+  el("trial").onsubmit = (e) => {
-+    e.preventDefault();
-+    if (!start) {
-+      const selection = Object.fromEntries(Object.keys(fields).map((k) => [k, el(k).value]));
-+      const r = {
-+        ...selection,
-+        group: Number(el("group").value),
-+        person: Number(el("person").value),
-+        day: Math.floor(Date.now() / 86400000),
+@@ -10,11 +10,35 @@ export function historyActions(
+   set: StoreApi<CirclesState>["setState"],
+   get: StoreApi<CirclesState>["getState"],
+   request: <T>(method: string, params?: unknown) => Promise<T>,
+-): Pick<CirclesState, "loadMessages" | "loadOlderMessages"> {
++): Pick<CirclesState, "markRead" | "loadMessages" | "loadOlderMessages"> {
+   // Older messages may have arrived after this tab paged to the beginning.
+   // Remember only the progress counter, never conversation text.
+   const revisions = new Map<string, number>();
+   return {
++    markRead: (circleId) => {
++      // Optimistically clear the badge AND bump the local read marker — the
++      // next selectCircle freeze must see this visit, not the pre-visit marker
++      // the 45s-stale circles.list still carries. readSyncByCircle records the
++      // act so refreshList can guard against a racing/stale list resurrecting
++      // the badge, and the persist retries a couple of times instead of one
++      // swallowed fire-and-forget (d638276 review #5).
++      const now = Date.now();
++      set((s) => ({
++        readSyncByCircle: { ...s.readSyncByCircle, [circleId]: now },
++        circles: s.circles.map((c) =>
++          c.circleId === circleId
++            ? { ...c, unread: 0, lastReadAt: Math.max(c.lastReadAt ?? 0, now) }
++            : c,
++        ),
++      }));
++      const push = (attempt: number) => {
++        void request("circles.markRead", { circleId }).catch(() => {
++          if (attempt < 3) setTimeout(() => push(attempt + 1), attempt * 5000);
++        });
 +      };
-+      try {
-+        validate([
-+          ...rows,
-+          { ...r, ms: 1, outcome: "exit", help: "alone", audience: "no", incident: "no" },
-+        ]);
-+      } catch (err) {
-+        el("status").textContent = err.
++      push(1);
++    },
++
+     loadMessages: async (circleId) => {
+       try {
+         const res = await request<{
 ```
 
-**File**: `desktop/renderer/src/components/circles/CircleCanvas.tsx` (modified, +65/-3)
+**File**: `desktop/renderer/src/stores/circles-store.ts` (modified, +0/-24)
 ```diff
-@@ -21,6 +21,7 @@ import { CardLiveLayer } from "./CardLiveLayer";
- import { CircleHistoryStatus } from "./CircleHistoryStatus";
- import { CircleMarkdown } from "./CircleMarkdown";
- import { EditCircleNoteDialog } from "./EditCircleNoteDialog";
-+import { IndependentAnswers } from "./IndependentAnswers";
- import { MermaidDiagram } from "./MermaidDiagram";
- import { StudyGuideCard } from "./StudyGuideCard";
- import { WorkCardActions, Poll, WorkComposer } from "./WorkCards";
-@@ -34,7 +35,7 @@ import { TaskSummary } from "./WorkCards";
- // injection-scanned on receipt; notes use restricted Markdown without raw HTML
- // or image loads, just like messages.
+@@ -896,30 +896,6 @@ export const useCirclesStore = create<CirclesState>((set, get) => ({
+     }
+   },
  
--type Mode = "note" | "decision" | "study" | "diagram" | null;
-+type Mode = "perspectives" | "note" | "decision" | "study" | "diagram" | null;
+-  markRead: (circleId) => {
+-    // Optimistically clear the badge AND bump the local read marker — the
+-    // next selectCircle freeze must see this visit, not the pre-visit marker
+-    // the 45s-stale circles.list still carries. readSyncByCircle records the
+-    // act so refreshList can guard against a racing/stale list resurrecting
+-    // the badge, and the persist retries a couple of times instead of one
+-    // swallowed fire-and-forget (d638276 review #5).
+-    const now = Date.now();
+-    set((s) => ({
+-      readSyncByCircle: { ...s.readSyncByCircle, [circleId]: now },
+-      circles: s.circles.map((c) =>
+-        c.circleId === circleId
+-          ? { ...c, unread: 0, lastReadAt: Math.max(c.lastReadAt ?? 0, now) }
+-          : c,
+-      ),
+-    }));
+-    const push = (attempt: number) => {
+-      void request("circles.markRead", { circleId }).catch(() => {
+-        if (attempt < 3) setTimeout(() => push(attempt + 1), attempt * 5000);
+-      });
+-    };
+-    push(1);
+-  },
+-
+   ...historyActions(set, get, request),
  
- function nameFor(circle: Circle, pubkey: string, selfPubkey: string | undefined): string {
-   if (pubkey === selfPubkey) return "You";
-@@ -138,9 +139,12 @@ export function CircleCanvas({
- 
-   const submitDecision = async () => {
-     const opts = options.map((o) => o.trim()).filter(Boolean);
--    if (!question.trim() || opts.length < 2 || saving) return;
-+    if (!question.trim() || (mode !== "perspectives" && opts.length < 2) || saving) return;
-     setSaving(true);
--    const ok = await putDecision(circle.circleId, question, opts);
-+    const ok =
-+      mode === "perspectives"
-+        ? await putDecision(circle.circleId, question, [], "perspectives")
-+        : await putDecision(circle.circleId, question, opts);
-     setSaving(false);
-     if (ok) reset();
-   };
-@@ -195,6 +199,13 @@ export function CircleCanvas({
-             >
-               <ListChecks className="w-3.5 h-3.5" /> Decision
-             </button>
-+            <button
-+              type="button"
-+              onClick={() => setMode("perspectives")}
-+              className="text-xs font-medium text-circle-you flex items-center gap-1"
-+            >
-+              <ListChecks className="size-3.5" /> Independent answers
-+            </button>
-             <button
-               type="button"
-               onClick={() => setMode("study")}
-@@ -335,6 +346,45 @@ export function CircleCanvas({
-           </div>
-         )}
- 
-+        {mode === "perspectives" && (
-+          <form
-+            className="space-y-2 rounded-xl border bg-card p-3"
-+            onSubmit={(e) => {
-+              e.preventDefault();
-+              void submitDecision();
-+            }}
-+          >
-+            <label className="text-sm font-semibold">
-+              Ask for independent views
-+              <input
-+                autoFocus
-+                className="mt-2 p-2 w-full border rounded-lg bg-background"
-+                value={question}
-+                maxLength={200}
-+                placeholder="What should each person consider?"
-+                onChange={(e) => setQuestion(e.target.value)}
-+              />
-+            </label>
-+            <p className="text-xs text-muted-foreground">
-+              Each member can share an answer with evidence or pass. Responses are attributed and
-+              separate from votes.
-+            </p>
-+            <button
-+              className="min-h-11 rounded-lg bg-circle-you text-circle-you-fg px-3 text-sm disabled:opacity-50"
-+              disabled={saving || !question.trim()}
-+            >
-+              Invite answers
-+            </button>
-+            <button
-+              className="px-3 min-h-11 text-sm"
-+              type="button"
-+              disabled={saving}
-+              onClick={reset}
-+            >
-+              Cancel
-+            </button>
-+          </form>
-+        )}
-         {mode === "decision" && (
-           <div className="rounded-lg border bg-card p-2.5 space-y-2">
-             <input
-@@ -481,6 +531,18 @@ export function CircleCanvas({
-               </DropdownMenu>
-             </div>
-           );
-+          if (card.cardType === "perspectives")
-+            return (
-+              <section
-+                key={card.cardId}
-+                id={"canvas-card-" + card.cardId}
-+                tabIndex={-1}
-+                className={"relative rounded-xl border bg-card p-3 " + focusRing(card.cardId)}
-+              >
-+                {actions}
-+                <IndependentAnswers key={card.revision} card={card} circle={circle} />
-+              </section>
-+            );
-           if (card.cardType === "decision") {
-             return (
-               <div
+   react: async (circleId, envelopeId, emojis) => {
 ```
 
-**File**: `desktop/renderer/src/components/circles/CircleChat.tsx` (modified, +51/-8)
+**File**: `src/circles/service.test.ts` (modified, +17/-0)
 ```diff
-@@ -1,4 +1,14 @@
--import { Pin, Reply, Send, LockKeyhole, X, Search, BellOff, Bell } from "lucide-react";
-+import {
-+  MessageCircleQuestion,
-+  Pin,
-+  Reply,
-+  Send,
-+  LockKeyhole,
-+  X,
-+  Search,
-+  BellOff,
-+  Bell,
-+} from "lucide-react";
- import { useEffect, useState, useRef } from "react";
- import { unwrapForDisplay } from "../../lib/external-content-display";
- import { cn } from "../../lib/utils";
-@@ -167,14 +177,18 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-   const composer = useCirclesStore((s) => s.composerByCircle[circle.circleId]);
-   const draft = composer?.text ?? "";
-   const replyTo = composer?.reply ?? null;
--  const changeComposer = (patch: { text?: string; reply?: CircleMessage | null }) =>
-+  const changeComposer = (patch: {
-+    text?: string;
-+    reply?: CircleMessage | null;
-+    question?: boolean;
-+  }) =>
-     useCirclesStore.setState((s) => ({
-       composerByCircle: {
-         ...s.composerByCircle,
-         [circle.circleId]: { ...(s.composerByCircle[circle.circleId] ?? { text: "" }), ...patch },
-       },
-     }));
--  const setReplyTo = (reply: CircleMessage | null) => changeComposer({ reply });
-+  const setReplyTo = (reply: CircleMessage | null) => changeComposer({ reply, question: false });
-   const [sending, setSending] = useState(false);
-   const [showPins, setShowPins] = useState(false);
-   const [showSkills, setShowSkills] = useState(false);
-@@ -241,10 +255,17 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
+@@ -915,6 +915,23 @@ describe("CirclesService end-to-end (two nodes)", () => {
+     ).toHaveLength(2);
+   });
+ 
++  it("shares earlier chat only with the exact reviewed peers, in any order", async () => {
++    const circleId = ana.createCircle({ name: "Crew", kind: "trip" });
++    await ana.sendMessage({ circleId, text: "before the join" });
++    await bob.redeemInviteCode(ana.createInviteCode({ circleId }).code);
++    const carol = pubkeyId(generateKeyPair());
++    ana.store.addMember({
++      circleId,
++      memberPubkey: carol,
++      displayName: "Carol",
++      a2aUrl: "https://carol.test",
++    });
++    for (const invalid of [null, [bob.pubkey], [bob.pubkey, bob.pubkey], [bob.pubkey, {}]]) {
++      expect(() => ana.sharePreviousChat(circleId, invalid)).toThrow(/Membership/);
++    }
++    expect(ana.sharePreviousChat(circleId, [carol, bob.pubkey]).shared).toBe(1);
++  });
++
+   it("pages history with `before` and exposes read markers (Phase A timeline)", async () => {
+     const invite = ana.createInviteCode({ name: "Ana & Bob" });
+     await bob.redeemInviteCode(invite.code);
+```
+
+**File**: `src/circles/service.ts` (modified, +5/-4)
+```diff
+@@ -3248,14 +3248,15 @@ export class CirclesService {
+   }
+ 
+   sharePreviousChat(circleId: string, audience: unknown) {
+-    const peers = this.peerMembers(circleId)
+-      .map((m) => m.memberPubkey)
+-      .toSorted();
++    const peers = this.peerMembers(circleId).map((m) => m.memberPubkey);
++    // Each active key is unique. Check every current peer so a repeated key
++    // cannot stand in for someone the author did not review.
+     if (
+       !this.store.isWritable(circleId) ||
+       !peers.length ||
+       !Array.isArray(audience) ||
+-      JSON.stringify(peers) !== JSON.stringify(audience.toSorted())
++      audience.length !== peers.length ||
++      !peers.every((key) => audience.includes(key))
      )
-       return;
-     setSending(true);
--    const ok = await send(circle.circleId, draft, replyTo?.envelopeId ?? threadId ?? undefined);
-+    const target = replyTo?.envelopeId ?? threadId ?? undefined;
-+    const parent = replyTo ?? thread?.find((m) => m.envelopeId === threadId);
-+    const answering = parent?.kind === "ask" && parent.threadId && target;
-+    const ok = answering
-+      ? await send(circle.circleId, draft, target, "answer")
-+      : composer?.question && !target
-+        ? await send(circle.circleId, draft, undefined, "ask")
-+        : await send(circle.circleId, draft, target);
-     setSending(false);
-     if (ok && useCirclesStore.getState().composerByCircle[circle.circleId] === composer)
--      changeComposer({ text: "", reply: null });
-+      changeComposer({ text: "", reply: null, question: false });
-   };
- 
-   return (
-@@ -511,7 +532,8 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-           <div className="mx-3 -mb-1 flex items-center gap-2 text-xs text-muted-foreground border rounded-t-lg bg-muted/50 px-3 py-1.5">
-             <Reply className="w-3.5 h-3.5 shrink-0" />
-             <span className="shrink-0 font-medium">
--              Replying to {replyLabel(replyTo, selfPubkey, circle.members)}
-+              {replyTo.kind === "ask" && replyTo.threadId ? "Answering" : "Replying to"}{" "}
-+              {replyLabel(replyTo, selfPubkey, circle.members)}
-             </span>
-             <span className="truncate opacity-80">{unwrapForDisplay(replyTo.content).text}</span>
-             <button
-@@ -575,6 +597,19 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-           </div>
-         )}
-         <div className="m-2 rounded-xl border bg-card flex items-end gap-2 p-2 focus-within:ring-2 focus-within:ring-circle-you">
-+          {!replyTo && !threadId && (
-+            <button
-+              type="button"
-+              aria-label="Ask the circle a question"
-+              title="Ask the circle a question"
-+              aria-pressed={!!composer?.question}
-+              onClick={() => changeComposer({ question: !composer?.question })}
-+              disabled={sending || circle.status !== "active"}
-+              className="rounded-lg min-h-11 min-w-11 px-2 inline-grid place-items-center text-sm font-medium text-muted-foreground hover:bg-muted aria-pressed:bg-circle-you aria-pressed:text-circle-you-fg"
-+            >
-+              {composer?.question ? "Ask" : <MessageCircleQuestion className="size-4" />}
-+            </button>
-+          )}
-           <textarea
-             aria-label="Message the circle"
-             value={draft}
-@@ -595,7 +630,9 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-               circle.status === "active"
-                 ? threadId
-                   ? "Reply to thread…"
--                  : "Message the circle…"
-+                  : composer?.question && !replyTo
-+                    ? "Ask everyone…"
-+                    : "Message the circle…"
-                 : "This circle is frozen — messages are paused"
-             }
-             disabled={circle.status !== "active"}
-@@ -606,7 +643,13 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-             onClick={() => void submit()}
-             disabled={!draft.trim() || draft.length > 8000 || sending || circle.status !== "active"}
-     
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleMessageList.tsx` (modified, +11/-1)
-```diff
-@@ -457,7 +457,7 @@ export function CircleMessageList({
-                       </div>
-                     )}
-                     <DropdownMenuItem onSelect={() => onReply(m)}>
--                      <Reply /> Reply to {name}
-+                      <Reply /> {m.kind === "ask" && m.threadId ? "Answer" : "Reply to"} {name}
-                     </DropdownMenuItem>
-                     {m.envelopeId && onThread && (
-                       <DropdownMenuItem onSelect={() => onThread(m)}>Open thread</DropdownMenuItem>
-@@ -606,6 +606,16 @@ export function CircleMessageList({
-                     <CircleMarkdown text={display.text} />
-                   </div>
-                 )}
-+                {m.kind === "ask" && m.threadId && !m.deleted && (
-+                  <button
-+                    type="button"
-+                    className="mt-1 min-h-11 inline-flex items-center gap-1 text-xs text-circle-you font-semibold"
-+                    onClick={() => onReply(m)}
-+                  >
-+                    <Reply className="size-3.5" />
-+                    Answer question
-+                  </button>
-+                )}
-                 {(() => {
-                   // M2: only while the named member is still on OUR roster
-                   // (the roster is active-only) and isn't us.
+       throw new Error("Membership changed. Review the audience again.");
+     return releaseMyHistory(this.db, this.key, circleId, peers);
 ```
 
 #### Recent Merged Pull Requests:
@@ -2324,53 +1773,3 @@ Add per-circle briefings and question threads. Bound gateway consolidation work 
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. circles): add independent views, approved helpers, signed recovery and local bet
-
-**RULE**:
-When implementing operations in `benchmarks/circles/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `89230d27`: circles): add independent views, approved helpers, signed recovery and local beta tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/circles/README.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-# Circles comparative beta
-
-Open [index.html](./index.html) in a browser. The observation tool works offline with
-the adjacent study.js file. It has no account, chat connection, automatic analytics
-or network submission. Export a study before closing the tab. Resume it in a fresh
-tab by importing that JSON file. Treat study numbers and results as sensitive.
-Keep the link between participant numbers and people outside the export. Restrict
-access to the study team and agree on deletion dates before recruiting.
-
-## Protocol
-
-1. Obtain consent for observation, local record keeping and any follow-up. Use
-   synthetic questions, group names and answers. Stop if anyone withdraws. Never
-   enter a name, invitation, public key, chat text, recording, prompt or token.
-2. Assign group and participant numbers once. Counterbalance system order across
-   groups. Compare the current member journey, the original member flow and Buzz
-   using the same synthetic meeting task. Record the exact versions, dates, device
-   class and task order in a separate study log with no identifying data. Keep one
-   export per device or accessibility condition. Use a separate file for each
-   additional peer. Record
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89230d27` are properly handled with clean fallback behavior.

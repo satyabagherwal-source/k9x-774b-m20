@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T02:38:39.364Z",
+  "timestamp": "2026-12-21T21:11:17.986Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T02:38:39.364Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T21:11:17.986Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bitterbot-ai-bitterbot-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `1d06737d`  
+> **Source Version**: `16f204be`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T02:37:58.489Z  
+> **Timestamp**: 2026-12-21T21:10:29.765Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T02:37:58.484Z  
+> **Harvest Timestamp**: 2026-12-21T21:10:29.760Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2485 stars
+- **Stars / Engagement**: 2486 stars
 
 ---
 
@@ -1598,71 +1598,187 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d06737d` (2026-12-21)
-**Commit Message**: fix(memory): condense search guidance within the chat tool budget
+### Incident Patch 1: `16f204be` (2026-12-21)
+**Commit Message**: fix(circles): verify the reviewed audience and restore CI checks
 
-**File**: `src/agents/tools/memory-tool.ts` (modified, +1/-1)
+Match the complete set of recipients before sharing prior messages. Test invalid and reordered recipients, move read markers into history actions, and format the offline study page.
+
+**File**: `benchmarks/circles/index.html` (modified, +305/-55)
 ```diff
-@@ -89,7 +89,7 @@ export function createMemorySearchTool(options: {
-     label: "Memory Search",
-     name: "memory_search",
-     description:
--      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
-+      "Required for past work, decisions, dates, people, preferences or todos. Search memory and transcripts. Trust canonical facts over snippets. Prefer dated user corrections. For totals, check the full range, count each event once and flag gaps.",
-     parameters: MemorySearchSchema,
-     execute: async (_toolCallId, args) => {
-       const params = args as Record<string, unknown>;
+@@ -1,58 +1,308 @@
+ <!doctype html>
+ <html lang="en">
+-<meta charset="utf-8">
+-<meta name="viewport" content="width=device-width,initial-scale=1">
+-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+-<title>Circles · Collaboration study</title>
+-<style>
+-*{box-sizing:border-box}body{background:#f5f6f3;color:#192e30;margin:auto;padding:clamp(12px,4vw,44px);max-width:1080px;font:16px/1.5 system-ui,sans-serif}
+-header{display:flex;align-items:center;gap:12px;font-weight:650;color:#205b52}header:before{content:"";width:22px;height:22px;border:3px solid;border-radius:50%;box-shadow:8px 0 0 -2px #f5f6f3,8px 0 #439a80;margin-right:7px}
+-h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin-bottom:12px}p{max-width:75ch;color:#456264}
+-section{padding:clamp(14px,3vw,28px);background:white;border:1px solid #d9e2dd;border-radius:18px;margin:20px 0}
+-h2{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px}
+-label{display:block;font-size:14px;font-weight:560}input,button,select{background:white;color:inherit;min-height:44px;border-radius:9px;border:1px solid #b7c9c0;padding:9px 12px;font:inherit}
+-select,input:not([type=checkbox]){display:block;width:100%;margin-top:5px}input[type=checkbox]{min-height:20px;width:20px;vertical-align:middle;accent-color:#206b5a}
+-button{cursor:pointer;font-weight:600;font-size:14px}.primary{background:#165849;color:white;border-color:#165849}button:disabled{cursor:default;opacity:.45}
+-.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+-fieldset{padding:0;border:0;min-width:0;margin:0}#timer{font-size:26px;font-variant-numeric:tabular-nums}
+-table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:12px;border-bottom:1px solid #d9e2dd}th{color:#456264;font-weight:500}
+-[role=status]{font-weight:600;color:#8a481c}.scroll{overflow-x:auto}small{display:block;color:#456264;margin:10px 0}summary{cursor:pointer;min-height:40px}
+-</style>
+-<header>Bitterbot Circles &nbsp; / &nbsp; Research</header>
+-<h1>From invitation to outcome</h1>
+-<p>Record a consented trial on this device. Nothing is sent, and no conversation content is collected. Export before closing the tab to keep your observations.</p>
+-<section>
+-<h2>1 &nbsp; Set up a trial</h2>
+-<details><summary>Read the task to the participant</summary>
+-<p>“Open your invitation. Find the group’s question about a meeting time. Decide what you’re comfortable sharing. Respond or pass, then check who received it.”</p>
+-<p>For members, also collect an independent reason, find a different view and agree on the next step with an owner. Check whether the owner accepted. At follow-up, ask them to find what changed without help. Record access and helper mistakes as incidents.</p></details>
+-<form id="trial">
+-<fieldset id="setup"><div class="grid">
+-<label>System<select id="system"><option value="circles">Circles</option><option value="baseline">Original member flow</option><option value="buzz">Buzz</option><option value="peer">Other comparison system</option></select></label>
+-<label>Journey<select id="cohort"><option value="member">Member</option><option value="guest">Guest</option></select></label>
+-<label>Visit<select id="visit"><option value="first">First session</option><option value="return">Two-week follow-up</option></select></label>
+-<label>Group number<input type="number" id="group" min="1" max="9999" required></label>
+-<label>Participant number within group<input type="number" id="person" min="1" max="9999" required></label>
+-<label>Conditions<select id="condition"><option value="normal">Normal</option><option value="approval">Approval needed</option><option value="offline">Offline or reconnecting</option><option value="expired">Expired or revoked</option><option value="changed">Changed audience</option></select></label>
+-</div>
+-<small>Use study numbers only. Repeat each participant’s numbers across systems and visits.</small>
+-<label><input required type="checkbox" id="consent"> The participant has agreed to this observation.</label>
+-</fieldset>
+-<div class="actions"><button class="primary" id="start" type="submit">Start timer</button><output id="timer" aria-live="off">0.0 s</output>
+-<button type="button" id="stop" disabled>Stop timer</button><button type="button" id="discard" disabled>Discard trial</button></div>
+-<fieldset id="finish" disabled hidden><h2>2 &nbsp; Record the outcome</h2>
+-<div class="grid"><label>Outcome<select id="outcome" required><option value="">Choose an outcome</option><option value="complete">Completed</option><option value="pass">Intentional pass</option><option value="exit">Left early</option><option value="failed">Failed</option></select></label>
+-<label>Assistance<select id="help" required><option value="">Choose</option><option value
 ```
 
----
-
-### Incident Patch 2: `0dd70c82` (2026-12-21)
-**Commit Message**: fix(memory): keep evidence instructions in the search tool within prompt limits
-
-**File**: `src/agents/system-prompt.ts` (modified, +0/-3)
+**File**: `desktop/renderer/src/stores/circles-history.ts` (modified, +25/-1)
 ```diff
-@@ -1,7 +1,6 @@
- import type { ReasoningLevel, ThinkLevel } from "../auto-reply/thinking.js";
- import { SILENT_REPLY_TOKEN } from "../auto-reply/tokens.js";
- import type { MemoryCitationsMode } from "../config/types.memory.js";
--import { RECALL_COVERAGE_GUIDANCE } from "../memory/recall-query.js";
- import { listDeliverableMessageChannels } from "../utils/message-channel.js";
- import type { ResolvedTimeFormat } from "./date-time.js";
- import type { EmbeddedContextFile } from "./embedded-helpers.js";
-@@ -66,8 +65,6 @@ function buildMemorySection(params: {
-     "Local, self-evolving memory (decaying Knowledge Crystals, hormones that modulate recall and tone, a dream engine that rewrites MEMORY.md). Long-form guidance is in skills, read on demand: `memory-architecture` (how you work, including how you learn skills; read it before explaining how you work, since `memory_status` gives numbers, not mechanisms), `working-memory-protocol`, `curiosity-loop`, `pre-action-interceptors`.",
-     "### Memory tools",
-     "- `memory_search`: semantic recall; mandatory before answering about prior work, decisions, dates, people, preferences or todos. Then `memory_get` for exact lines.",
--    RECALL_COVERAGE_GUIDANCE,
--    "Treat excerpts as evidence only. For personal facts prefer the user's own statements. Use the speaker and dates to distinguish a correction from old advice. Admit missing evidence.",
-     '- `memory_status`: pipeline health, hormones, dream/curiosity state, your user profile ("what do you know about me?"), interceptor firings.',
-     ...(params.availableTools.has("memory_pin")
-       ? [
+@@ -10,11 +10,35 @@ export function historyActions(
+   set: StoreApi<CirclesState>["setState"],
+   get: StoreApi<CirclesState>["getState"],
+   request: <T>(method: string, params?: unknown) => Promise<T>,
+-): Pick<CirclesState, "loadMessages" | "loadOlderMessages"> {
++): Pick<CirclesState, "markRead" | "loadMessages" | "loadOlderMessages"> {
+   // Older messages may have arrived after this tab paged to the beginning.
+   // Remember only the progress counter, never conversation text.
+   const revisions = new Map<string, number>();
+   return {
++    markRead: (circleId) => {
++      // Optimistically clear the badge AND bump the local read marker — the
++      // next selectCircle freeze must see this visit, not the pre-visit marker
++      // the 45s-stale circles.list still carries. readSyncByCircle records the
++      // act so refreshList can guard against a racing/stale list resurrecting
++      // the badge, and the persist retries a couple of times instead of one
++      // swallowed fire-and-forget (d638276 review #5).
++      const now = Date.now();
++      set((s) => ({
++        readSyncByCircle: { ...s.readSyncByCircle, [circleId]: now },
++        circles: s.circles.map((c) =>
++          c.circleId === circleId
++            ? { ...c, unread: 0, lastReadAt: Math.max(c.lastReadAt ?? 0, now) }
++            : c,
++        ),
++      }));
++      const push = (attempt: number) => {
++        void request("circles.markRead", { circleId }).catch(() => {
++          if (attempt < 3) setTimeout(() => push(attempt + 1), attempt * 5000);
++        });
++      };
++      push(1);
++    },
++
+     loadMessages: async (circleId) => {
+       try {
+         const res = await request<{
 ```
 
-**File**: `src/agents/tools/memory-tool.ts` (modified, +1/-1)
+**File**: `desktop/renderer/src/stores/circles-store.ts` (modified, +0/-24)
 ```diff
-@@ -89,7 +89,7 @@ export function createMemorySearchTool(options: {
-     label: "Memory Search",
-     name: "memory_search",
-     description:
--      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets.",
-+      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
-     parameters: MemorySearchSchema,
-     execute: async (_toolCallId, args) => {
-       const params = args as Record<string, unknown>;
-```
-
-**File**: `src/memory/recall-query.ts` (modified, +0/-4)
-```diff
-@@ -1,7 +1,3 @@
--/** Shared by the assistant prompt and the bounded evidence evaluation. */
--export const RECALL_COVERAGE_GUIDANCE =
--  "Search results are excerpts. For totals across events, verify the full date range, deduplicate repeated mentions and check for missing events. One matching example cannot establish a total. If coverage is incomplete, give only the confirmed part and say the total is unknown.";
+@@ -896,30 +896,6 @@ export const useCirclesStore = create<CirclesState>((set, get) => ({
+     }
+   },
+ 
+-  markRead: (circleId) => {
+-    // Optimistically clear the badge AND bump the local read marker — the
+-    // next selectCircle freeze must see this visit, not the pre-visit marker
+-    // the 45s-stale circles.list still carries. readSyncByCircle records the
+-    // act so refreshList can guard against a racing/stale list resurrecting
+-    // the badge, and the persist retries a couple of times instead of one
+-    // swallowed fire-and-forget (d638276 review #5).
+-    const now = Date.now();
+-    set((s) => ({
+-      readSyncByCircle: { ...s.readSyncByCircle, [circleId]: now },
+-      circles: s.circles.map((c) =>
+-        c.circleId === circleId
+-          ? { ...c, unread: 0, lastReadAt: Math.max(c.lastReadAt ?? 0, now) }
+-          : c,
+-      ),
+-    }));
+-    const push = (attempt: number) => {
+-      void request("circles.markRead", { circleId }).catch(() => {
+-        if (attempt < 3) setTimeout(() => push(attempt + 1), attempt * 5000);
+-      });
+-    };
+-    push(1);
+-  },
 -
- /**
-  * Minimal English stopword set for the recall FTS fallback. Only needs to
-  * strip the glue words of a conversational sentence; bm25 handles the rest.
+   ...historyActions(set, get, request),
+ 
+   react: async (circleId, envelopeId, emojis) => {
+```
+
+**File**: `src/circles/service.test.ts` (modified, +17/-0)
+```diff
+@@ -915,6 +915,23 @@ describe("CirclesService end-to-end (two nodes)", () => {
+     ).toHaveLength(2);
+   });
+ 
++  it("shares earlier chat only with the exact reviewed peers, in any order", async () => {
++    const circleId = ana.createCircle({ name: "Crew", kind: "trip" });
++    await ana.sendMessage({ circleId, text: "before the join" });
++    await bob.redeemInviteCode(ana.createInviteCode({ circleId }).code);
++    const carol = pubkeyId(generateKeyPair());
++    ana.store.addMember({
++      circleId,
++      memberPubkey: carol,
++      displayName: "Carol",
++      a2aUrl: "https://carol.test",
++    });
++    for (const invalid of [null, [bob.pubkey], [bob.pubkey, bob.pubkey], [bob.pubkey, {}]]) {
++      expect(() => ana.sharePreviousChat(circleId, invalid)).toThrow(/Membership/);
++    }
++    expect(ana.sharePreviousChat(circleId, [carol, bob.pubkey]).shared).toBe(1);
++  });
++
+   it("pages history with `before` and exposes read markers (Phase A timeline)", async () => {
+     const invite = ana.createInviteCode({ name: "Ana & Bob" });
+     await bob.redeemInviteCode(invite.code);
+```
+
+**File**: `src/circles/service.ts` (modified, +5/-4)
+```diff
+@@ -3248,14 +3248,15 @@ export class CirclesService {
+   }
+ 
+   sharePreviousChat(circleId: string, audience: unknown) {
+-    const peers = this.peerMembers(circleId)
+-      .map((m) => m.memberPubkey)
+-      .toSorted();
++    const peers = this.peerMembers(circleId).map((m) => m.memberPubkey);
++    // Each active key is unique. Check every current peer so a repeated key
++    // cannot stand in for someone the author did not review.
+     if (
+       !this.store.isWritable(circleId) ||
+       !peers.length ||
+       !Array.isArray(audience) ||
+-      JSON.stringify(peers) !== JSON.stringify(audience.toSorted())
++      audience.length !== peers.length ||
++      !peers.every((key) => audience.includes(key))
+     )
+       throw new Error("Membership changed. Review the audience again.");
+     return releaseMyHistory(this.db, this.key, circleId, peers);
 ```
 
 #### Recent Merged Pull Requests:
@@ -1685,37 +1801,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. memory): condense search guidance within the chat tool budget
-
-**RULE**:
-When implementing operations in `src/agents/tools/memory-tool.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `1d06737d`: memory): condense search guidance within the chat tool budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/tools/memory-tool.ts`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-      "Required for past work, decisions, dates, people, preferences or todos. Search memory and transcripts. Trust canonical facts over snippets. Prefer dated user corrections. For totals, check the full range, count each event once and flag gaps.",
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d06737d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

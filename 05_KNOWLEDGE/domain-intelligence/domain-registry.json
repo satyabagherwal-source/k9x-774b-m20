@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T20:57:08.257Z",
-  "total_records": 4575,
+  "last_updated": "2026-12-21T21:11:22.343Z",
+  "total_records": 4576,
   "domains": {
     "A": {
       "total": 55,
@@ -137,7 +137,7 @@
       ]
     },
     "D": {
-      "total": 1476,
+      "total": 1477,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1614,7 +1614,8 @@
         "DOM-D-2007C062",
         "DOM-D-655B1296",
         "DOM-D-8169595B",
-        "DOM-D-41FD5AC3"
+        "DOM-D-41FD5AC3",
+        "DOM-D-48E56E8B"
       ]
     },
     "E": {
@@ -20853,8 +20854,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "c1c1c0126541dfbf075889300e089aede64a32b7d7ca02806ce80bdb59237c58",
-      "created_at": "2026-12-21T16:24:56.926Z"
+      "content_hash": "02f0b5ca73024a79f840b0ed64ed72c0d88597307132712c1e50af7f95355752",
+      "created_at": "2026-12-21T21:10:31.258Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -30465,8 +30466,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "d297dbd348841f981019e4264093732ae89b054b8fdb0939479bbc4e4e1c5d10",
-      "created_at": "2026-12-21T02:38:39.982Z"
+      "content_hash": "d8e16b31d46aa0f3527cd7d6e8e89fb774c6118bc6092361360b7269c3127359",
+      "created_at": "2026-12-21T21:11:18.185Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -45867,8 +45868,8 @@
       "title": "Architecture Intelligence: mochajs/mocha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mochajs-mocha-architecture-intelligence-mochajs-mocha-core-invariants.md",
       "repository": "mochajs/mocha",
-      "content_hash": "9a52d348231ac5f43b5f85ca8dc58444e051e429be1e60a14114d25026a5ce54",
-      "created_at": "2026-12-16T01:14:35.956Z"
+      "content_hash": "b2318235bca7377cf8e0dc974e543b0abd61584a33e1db10487ad276d586a244",
+      "created_at": "2026-12-21T21:10:21.541Z"
     },
     "domain_intelligence-architecture-intelligence-mochajs-mocha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mochajs-mocha-learnings-core-invariants",
@@ -45876,8 +45877,8 @@
       "title": "Architecture Intelligence: mochajs-mocha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mochajs-mocha-learnings-architecture-intelligence-mochajs-mocha-learnings-core-i.md",
       "repository": "mochajs-mocha-learnings",
-      "content_hash": "453f3c02f7a27e83cc8db028085346d8c7c39105554870bf358e19693d4e8055",
-      "created_at": "2026-12-16T01:14:53.475Z"
+      "content_hash": "c622254419d5b19a2051806c973876e4033a33648f57aacecf0f5daf6f66f119",
+      "created_at": "2026-12-21T21:10:39.596Z"
     },
     "domain_intelligence-quality-verification-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -80982,8 +80983,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "c7011fbb757d963b51521bd5d35b850145c74d4ff36f9f8f6d301bb14b7368fc",
-      "created_at": "2026-12-21T20:30:48.888Z"
+      "content_hash": "f7bcd0a16906c9474ad1bc61a4dfe6d959a1395f83b94261b2f330c3c0242817",
+      "created_at": "2026-12-21T21:11:22.343Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -82586,6 +82587,48 @@
       "repository": "genkit-ai-genkit-learnings",
       "content_hash": "e245208b17fa8e01643b1ebf0f5a054f6accc25c732a53bbb1a8866c6c42f69a",
       "created_at": "2026-12-21T19:58:55.629Z"
+    },
+    "DOM-D-48E56E8B": {
+      "record_id": "DOM-D-48E56E8B",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Bitterbot-AI/bitterbot-desktop",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  \n> **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  \n> **Source Version**: `16f204be`  \n> **License**: MIT  \n> **Synthesiz",
+      "content_hash": "c84117a14258c9931269515620cf0da8785b66eca93a03572a7d8c023f7660e6",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  \n> **Source**: github ([https://github -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  \n> **Source**: github ([https://github",
+      "provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T21:10:40.413Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of bitterbot-ai-bitterbot-desktop"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T21:11:16.662Z"
     }
   }
 }
