@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T14:46:13.182Z",
+  "last_updated": "2026-12-21T15:04:23.817Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39184,
+  "total_items": 39191,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238546,8 +238546,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "99ce135c",
-      "content_hash": "3c7e09386f4f1bf3db70112df6eb029d843302a5dd127576308ab5312cb54d95",
+      "source_version": "b0be220c",
+      "content_hash": "80550a596821740885371b89cddda2bd5f45827c3f69b8ac011b07dc5097c5e4",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239335,6 +239335,11 @@
           "number": 15257,
           "title": "Remove ARC workbench and simplify entry point",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15282,
+          "title": "Validate ARC objects without inspecting pixels",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239342,7 +239347,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T11:13:47.131Z",
+      "verified_at": "2026-12-21T15:03:26.317Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239384,10 +239389,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b5fd051d",
-      "content_hash": "a40edfd1098c87a1ef3eae87026e20427d12aad25a160b4782036399b5981a71",
+      "source_version": "b0be220c",
+      "content_hash": "6b8e67dc9ef4571644e7161081f233fc86cb41eb575465ed0fbd8820b785de80",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T13:58:36.516Z"
+      "persisted_at": "2026-12-21T15:03:27.790Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -239396,10 +239401,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b5fd051d",
-      "content_hash": "8a3fec70a078d7a068954a8015ae7c743dd9982863e41245009e45c190ef8a1d",
+      "source_version": "b0be220c",
+      "content_hash": "847f103f73d0220e9d74123e440473d0a715902bf5111a6968b325822634fbfb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:58:36.948Z"
+      "persisted_at": "2026-12-21T15:03:28.247Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240485,8 +240490,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "fe334a3f",
-      "content_hash": "3d1bbc86fed277cf6e4165aaf9dfaa42a81554eabf7ee0279cfcb4438a957bfa",
+      "source_version": "f09f5c19",
+      "content_hash": "ed43e19916f5daf67aa9f33d58fec2ded3d9f122cd0376dd146c9e42d1335bf9",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -240759,6 +240764,11 @@
           "number": 15236,
           "title": "input/raw): strip UTF-8 BOM and avoid duplicate CR when terminating headers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15280,
+          "title": "stop a cancelled scan instead of waiting out the handshake",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240766,7 +240776,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T06:07:18.627Z",
+      "verified_at": "2026-12-21T15:03:19.337Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240808,10 +240818,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "fe334a3f",
-      "content_hash": "c1a6048f7dd5c09b906c7c727d22e596ab41edc8fbd995ef8e87c9db251d3c36",
+      "source_version": "f09f5c19",
+      "content_hash": "be85ddd5bf0c76fe7b9433ad3bf59dec9ee6ab58d53e3d3340b929d087d53d84",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T06:07:19.730Z"
+      "persisted_at": "2026-12-21T15:03:20.859Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -240820,10 +240830,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "fe334a3f",
-      "content_hash": "2ff0972e40e552c31d841a8ec375a8cac66a530a8f5a0fe55a8fc7d6fa04e831",
+      "source_version": "f09f5c19",
+      "content_hash": "7a32883bfe53f3c76592d08ccb3aa3b5af8dc255892a13e61f32d507a0856f80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:07:20.071Z"
+      "persisted_at": "2026-12-21T15:03:21.339Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -242268,8 +242278,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "1a31abd0",
-      "content_hash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
+      "source_version": "f6ea8c2d",
+      "content_hash": "7faa66db59af66501405716dada8f4f942690e2cf13229c54606b9911da1047b",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -242367,6 +242377,11 @@
           "number": 15093,
           "title": "Replicate automatic VACUUM through the Raft log",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15281,
+          "title": "Add a package which opens a URL in the default browser",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242374,7 +242389,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T06:09:40.905Z",
+      "verified_at": "2026-12-21T15:03:21.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242428,10 +242443,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "1a31abd0",
-      "content_hash": "91f38cb8acbea985a2a2681d74b55c7084fed1debad424274fa7786e5c7c9dc0",
+      "source_version": "f6ea8c2d",
+      "content_hash": "56038feab09fa0ff50cc263365575e770eb670b45fa4f942ce343f40159c9a00",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T06:09:42.714Z"
+      "persisted_at": "2026-12-21T15:03:23.928Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -259461,8 +259476,8 @@
       "slug": "zeronsh-zeron",
       "platform": "github",
       "source_url": "https://github.com/zeronsh/zeron",
-      "source_version": "e981fe43",
-      "content_hash": "7bd55215f11051801d5cfdbca4efbacac9f9569d0ee9a013ef5d9bef2db381bc",
+      "source_version": "a9a9e969",
+      "content_hash": "effcd40ef6ea75a5af438d64f0f6e4e33851e667ac045c3b9dad1569a8f0b3ed",
       "dossier_path": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "promoted_rules": [
@@ -259597,7 +259612,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:59:07.752Z",
+      "verified_at": "2026-12-21T15:03:10.560Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260891,9 +260906,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "270ee647ec58823fe120a89077dc5137e52f971072f83629c23bb8f703595406",
+      "content_hash": "61604bf082129f5ae55941458f008d8fd0aa375ef6dbd47ddcb1015577900222",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T06:07:29.788Z"
+      "persisted_at": "2026-12-21T15:04:19.108Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -260903,9 +260918,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0d5646d4532b36eb57afa2e23312a2761e2147e0a0381125ea389288f1ea3e4",
+      "content_hash": "a3eafe2b702f41b81a2286e3350da446e8e75c29bf755fed90fbd0dd99a6ec4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:07:30.080Z"
+      "persisted_at": "2026-12-21T15:04:19.542Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -271551,9 +271566,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "21985ee0195ba53ee61ca44acdd3eee8624afd7be4ebf4c5a36a21d1691ff1ad",
+      "content_hash": "eabc9ecdd13b5f0aa5c46102edd9a04b61088d4b7dbf79be7bf73249bca6114f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T06:09:49.602Z"
+      "persisted_at": "2026-12-21T15:04:23.817Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -284865,10 +284880,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "repository": "zeronsh/zeron",
-      "source_version": "e981fe43",
-      "content_hash": "d43c644c0216cd857c08399bd791701fe2e5ce63635d73347003a8e2d5d2622e",
+      "source_version": "a9a9e969",
+      "content_hash": "9e42fa39487ff5b3acaa4300af1c4700cabac145357efe8716181fb8a197087d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:59:08.823Z"
+      "persisted_at": "2026-12-21T15:03:11.644Z"
     },
     "rule-8821": {
       "learning_id": "rule-8821",
@@ -284981,9 +284996,9 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9a3cc51dcc185d209f260137df98ce7c247264480d3bb86c61fd59c1c30f464",
+      "content_hash": "ab1df61f6d2dedb328fab2ebee83add71afb0af040f311225cf4f935b6318e6c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:59:17.896Z"
+      "persisted_at": "2026-12-21T15:04:17.280Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -293090,10 +293105,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rqlite-rqlite-technical-construction-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Technical Construction Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "b9dc726d",
-      "content_hash": "c1edcc1086cd19fd2bd41a7b13d88ed411767ca11e27dadbd1550f9c5f5cd6c8",
+      "source_version": "f6ea8c2d",
+      "content_hash": "4509f0b1ed3dd91963d75e1fb956cffbc99c2b650c8968535fe42c8741b72179",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T08:09:13.443Z"
+      "persisted_at": "2026-12-21T15:03:23.523Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-rqlite-rqlite": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-rqlite-rqlite",
@@ -293115,9 +293130,9 @@
       "title": "Technical Construction Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "0209bcf20b0fee5e2a187c5c9f1ea8e7f31bcef6f494a4611a517acdc33b1a16",
+      "content_hash": "479e9cbfef1c5039ad92577c06cc190f2a0da73e28f89096cb19041f1a26d7b0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T08:09:42.430Z"
+      "persisted_at": "2026-12-21T15:04:23.388Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-rqlite-rqlite-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-rqlite-rqlite-learnings",
@@ -550488,6 +550503,96 @@
       "content_hash": "74419a6d99a711afd02922d6a1a011e688b327ce0213c80671eb8431c437df39",
       "domain_letter": "B",
       "persisted_at": "2026-12-21T14:46:12.393Z"
+    },
+    "rule-15280": {
+      "learning_id": "rule-15280",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15280,
+      "title": "stop a cancelled scan instead of waiting out the handshake",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "f09f5c19",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T15:03:19.337Z"
+    },
+    "candidate_directive-stop-a-cancelled-scan-instead-of-waiting-out-the-handshake": {
+      "item_id": "candidate_directive-stop-a-cancelled-scan-instead-of-waiting-out-the-handshake",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N1A6-stop-a-cancelled-scan-instead-of-waiting-out-the-handshake.md",
+      "title": "stop a cancelled scan instead of waiting out the handshake",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "f09f5c19",
+      "content_hash": "592541196d1f5ef8885b146926ba3f320a9ace2afc4fe1eec5683e78760a0bb3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T15:03:20.383Z"
+    },
+    "rule-15281": {
+      "learning_id": "rule-15281",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15281,
+      "title": "Add a package which opens a URL in the default browser",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "f6ea8c2d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T15:03:21.987Z"
+    },
+    "candidate_directive-add-a-package-which-opens-a-url-in-the-default-browser": {
+      "item_id": "candidate_directive-add-a-package-which-opens-a-url-in-the-default-browser",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ODJ1-add-a-package-which-opens-a-url-in-the-default-browser.md",
+      "title": "Add a package which opens a URL in the default browser",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "51edae678091c28def2e3bb39bffeae3d78c25b46dab5af5ed0ca6d178e927b9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T15:04:22.909Z"
+    },
+    "rule-15282": {
+      "learning_id": "rule-15282",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15282,
+      "title": "Validate ARC objects without inspecting pixels",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "b0be220c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T15:03:26.317Z"
+    },
+    "candidate_directive-validate-arc-objects-without-inspecting-pixels": {
+      "item_id": "candidate_directive-validate-arc-objects-without-inspecting-pixels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N6NE-validate-arc-objects-without-inspecting-pixels.md",
+      "title": "Validate ARC objects without inspecting pixels",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "b0be220c",
+      "content_hash": "6ade85d475ce7de06bd0155a960630953cd7a8d8f64470c03d47d3b6122fd837",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T15:03:27.340Z"
+    },
+    "candidate_directive-ssl-stop-a-cancelled-scan-instead-of-waiting-out-the-handshake": {
+      "item_id": "candidate_directive-ssl-stop-a-cancelled-scan-instead-of-waiting-out-the-handshake",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OA7V-ssl-stop-a-cancelled-scan-instead-of-waiting-out-the-handshake.md",
+      "title": "ssl): stop a cancelled scan instead of waiting out the handshake",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "486908f3f7d37fb4dd92812d0e38f0ffff92553d99c7bfacfb89513d5266c364",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T15:04:18.620Z"
     }
   },
   "ai-builder-brain": {

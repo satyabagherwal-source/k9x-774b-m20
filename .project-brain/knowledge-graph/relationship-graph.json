@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T12:02:43.330Z",
+  "updated_at": "2026-12-21T15:04:12.639Z",
   "statistics": {
-    "total_nodes": 1147,
+    "total_nodes": 1148,
     "total_edges": 397,
     "domain_distribution": {
-      "D": 548,
+      "D": 549,
       "M": 1,
       "H": 303,
       "J": 41,
@@ -25559,6 +25559,28 @@
       ],
       "created_at": "2026-12-21T12:02:43.330Z",
       "updated_at": "2026-12-21T12:02:43.330Z"
+    },
+    "DOM-D-8169595B": {
+      "id": "DOM-D-8169595B",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): zeronsh/zeron",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  \n> **Source**: github ([https://github.com/zeronsh/zero -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  \n> **Source**: github ([https://github.com/zeronsh/zero",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://zeronsh-zeron/zeronsh-zeron-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T15:03:31.396Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zeronsh-zeron)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-21T15:04:12.639Z",
+      "updated_at": "2026-12-21T15:04:12.639Z"
     }
   },
   "edges": [

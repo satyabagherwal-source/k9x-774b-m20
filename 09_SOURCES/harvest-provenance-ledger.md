@@ -20799,3 +20799,8 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `9e64781e` | Multi-dimensional audit evidence | 2026-12-21T14:45:56.239Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f53d248c` | Multi-dimensional audit evidence | 2026-12-21T14:45:58.837Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `cdf9e0b2` | Multi-dimensional audit evidence | 2026-12-21T14:46:01.165Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `a9a9e969` | Multi-dimensional audit evidence | 2026-12-21T15:03:11.078Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `f09f5c19` | Multi-dimensional audit evidence | 2026-12-21T15:03:19.846Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `f6ea8c2d` | Multi-dimensional audit evidence | 2026-12-21T15:03:22.570Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b0be220c` | Multi-dimensional audit evidence | 2026-12-21T15:03:26.813Z |
+| `learn-dom-d-8169595b` | `project://zeronsh-zeron` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md` | 2026-12-21T15:04:12.646Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T14:46:12.844Z",
-  "total_records": 4567,
+  "last_updated": "2026-12-21T15:04:23.388Z",
+  "total_records": 4568,
   "domains": {
     "A": {
       "total": 55,
@@ -137,7 +137,7 @@
       ]
     },
     "D": {
-      "total": 1474,
+      "total": 1475,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1612,7 +1612,8 @@
         "DOM-D-41463284",
         "domain_intelligence-research-knowledge-intelligence-hf-systran-faster-whisper-small-learnings-core-i",
         "DOM-D-2007C062",
-        "DOM-D-655B1296"
+        "DOM-D-655B1296",
+        "DOM-D-8169595B"
       ]
     },
     "E": {
@@ -17646,8 +17647,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a40edfd1098c87a1ef3eae87026e20427d12aad25a160b4782036399b5981a71",
-      "created_at": "2026-12-21T13:58:36.516Z"
+      "content_hash": "6b8e67dc9ef4571644e7161081f233fc86cb41eb575465ed0fbd8820b785de80",
+      "created_at": "2026-12-21T15:03:27.790Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17916,8 +17917,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "c1a6048f7dd5c09b906c7c727d22e596ab41edc8fbd995ef8e87c9db251d3c36",
-      "created_at": "2026-12-21T06:07:19.730Z"
+      "content_hash": "be85ddd5bf0c76fe7b9433ad3bf59dec9ee6ab58d53e3d3340b929d087d53d84",
+      "created_at": "2026-12-21T15:03:20.859Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -22465,8 +22466,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "270ee647ec58823fe120a89077dc5137e52f971072f83629c23bb8f703595406",
-      "created_at": "2026-12-21T06:07:29.788Z"
+      "content_hash": "61604bf082129f5ae55941458f008d8fd0aa375ef6dbd47ddcb1015577900222",
+      "created_at": "2026-12-21T15:04:19.108Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -27470,8 +27471,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "d43c644c0216cd857c08399bd791701fe2e5ce63635d73347003a8e2d5d2622e",
-      "created_at": "2026-12-19T21:59:08.823Z"
+      "content_hash": "9e42fa39487ff5b3acaa4300af1c4700cabac145357efe8716181fb8a197087d",
+      "created_at": "2026-12-21T15:03:11.644Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -27497,8 +27498,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "c9a3cc51dcc185d209f260137df98ce7c247264480d3bb86c61fd59c1c30f464",
-      "created_at": "2026-12-19T21:59:17.896Z"
+      "content_hash": "ab1df61f6d2dedb328fab2ebee83add71afb0af040f311225cf4f935b6318e6c",
+      "created_at": "2026-12-21T15:04:17.280Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -28856,8 +28857,8 @@
       "title": "Technical Construction Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rqlite-rqlite-technical-construction-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "c1edcc1086cd19fd2bd41a7b13d88ed411767ca11e27dadbd1550f9c5f5cd6c8",
-      "created_at": "2026-11-17T08:09:13.443Z"
+      "content_hash": "4509f0b1ed3dd91963d75e1fb956cffbc99c2b650c8968535fe42c8741b72179",
+      "created_at": "2026-12-21T15:03:23.523Z"
     },
     "DOM-K-642A388A": {
       "record_id": "DOM-K-642A388A",
@@ -28899,8 +28900,8 @@
       "title": "Technical Construction Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rqlite-rqlite-learnings-technical-construction-intelligence-rqlite-rqlite-learni.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "0209bcf20b0fee5e2a187c5c9f1ea8e7f31bcef6f494a4611a517acdc33b1a16",
-      "created_at": "2026-11-17T08:09:42.430Z"
+      "content_hash": "479e9cbfef1c5039ad92577c06cc190f2a0da73e28f89096cb19041f1a26d7b0",
+      "created_at": "2026-12-21T15:04:23.388Z"
     },
     "domain_intelligence-architecture-intelligence-avajs-ava-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-avajs-ava-core-invariants",
@@ -82376,6 +82377,48 @@
       "repository": "kgateway-dev-kgateway-learnings",
       "content_hash": "00fa262c4ccf82567717dc46c08345dce6b60a82c3f5489f386be17321bd3aa9",
       "created_at": "2026-12-21T13:58:43.514Z"
+    },
+    "DOM-D-8169595B": {
+      "record_id": "DOM-D-8169595B",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): zeronsh/zeron",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  \n> **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  \n> **Source Version**: `a9a9e969`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Ti",
+      "content_hash": "0e6f52c628660f92a11ec4053496444976e58b8d538262db5437188eef6efc44",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  \n> **Source**: github ([https://github.com/zeronsh/zero -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  \n> **Source**: github ([https://github.com/zeronsh/zero",
+      "provenance": {
+        "source_uri": "project://zeronsh-zeron/zeronsh-zeron-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T15:03:31.396Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zeronsh-zeron)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of zeronsh-zeron"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T15:04:12.557Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T14:46:01.177Z",
+  "last_updated": "2026-12-21T15:03:26.827Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9b7fca5d859acfa0a9730bef7c4743eebf351d65aa08ef88cd563a3678726bfa",
-      "verified_at": "2026-12-21T13:58:35.563Z",
+      "content_hash": "80550a596821740885371b89cddda2bd5f45827c3f69b8ac011b07dc5097c5e4",
+      "verified_at": "2026-12-21T15:03:26.826Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T13:58:35.563Z"
+      "last_updated": "2026-12-21T15:03:26.826Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "7bd55215f11051801d5cfdbca4efbacac9f9569d0ee9a013ef5d9bef2db381bc",
-      "verified_at": "2026-12-19T21:59:08.133Z",
+      "content_hash": "effcd40ef6ea75a5af438d64f0f6e4e33851e667ac045c3b9dad1569a8f0b3ed",
+      "verified_at": "2026-12-21T15:03:11.104Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:59:08.133Z"
+      "last_updated": "2026-12-21T15:03:11.104Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "3d1bbc86fed277cf6e4165aaf9dfaa42a81554eabf7ee0279cfcb4438a957bfa",
-      "verified_at": "2026-12-21T06:07:19.031Z",
+      "content_hash": "ed43e19916f5daf67aa9f33d58fec2ded3d9f122cd0376dd146c9e42d1335bf9",
+      "verified_at": "2026-12-21T15:03:19.858Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T06:07:19.031Z"
+      "last_updated": "2026-12-21T15:03:19.858Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
-      "verified_at": "2026-12-20T06:09:41.360Z",
+      "content_hash": "7faa66db59af66501405716dada8f4f942690e2cf13229c54606b9911da1047b",
+      "verified_at": "2026-12-21T15:03:22.583Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T06:09:41.360Z"
+      "last_updated": "2026-12-21T15:03:22.583Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",

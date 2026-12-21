@@ -20766,3 +20766,8 @@
 | `CYCLE-20261221-0NM2` | `2026-12-21T14:45:56.234Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15277` | Yes (`7cc61458...`) |
 | `CYCLE-20261221-0PM7` | `2026-12-21T14:45:58.831Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15278` | Yes (`42542018...`) |
 | `CYCLE-20261221-0REW` | `2026-12-21T14:46:01.160Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15279` | Yes (`61e54453...`) |
+| `CYCLE-20261221-MU3J` | `2026-12-21T15:03:11.071Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md` | Yes (`effcd40e...`) |
+| `CYCLE-20261221-N0V3` | `2026-12-21T15:03:19.839Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15280` | Yes (`ed43e199...`) |
+| `CYCLE-20261221-N2YS` | `2026-12-21T15:03:22.564Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15281` | Yes (`7faa66db...`) |
+| `CYCLE-20261221-N68N` | `2026-12-21T15:03:26.807Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15282` | Yes (`80550a59...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T15:04:12.646Z` | `zeronsh-zeron` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8169595B` [Domain D] | Yes (`0e6f52c6...`) |

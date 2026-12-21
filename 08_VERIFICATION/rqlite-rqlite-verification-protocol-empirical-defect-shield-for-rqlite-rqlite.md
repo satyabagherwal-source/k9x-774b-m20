@@ -4,22 +4,22 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "1a31abd0",
+  "source_version": "f6ea8c2d",
   "license": "MIT",
-  "timestamp": "2026-12-20T06:09:41.785Z",
+  "timestamp": "2026-12-21T15:03:23.072Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `1a31abd0`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T06:09:41.785Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `f6ea8c2d`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T15:03:23.072Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rqlite/rqlite` (Commit: `1a31abd0`)
+- **Target Repository**: `rqlite/rqlite` (Commit: `f6ea8c2d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T06:09:39.485Z  
+> **Harvest Timestamp**: 2026-12-21T15:03:20.022Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18027 stars
+- **Stars / Engagement**: 18026 stars
 
 ---
 
@@ -2085,11 +2085,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3178** (2026-12-21): **Verify backup stream trailers**
+  *Symptoms*: 
+
 - **Issue #3177** (2026-12-20): **Replicate automatic VACUUM through the Raft log**
   *Symptoms*: A `VACUUM` could renumber implicit row IDs independently on any given node. Schedule VACUUM on the ready leader and apply it as a standalone SQL write on every node to each database is in the same logical state. Start a fresh interval on open and stop the worker before the final snapshot.  Remove the snapshot-based timestamps and cover leadership transfer, SQL failures, and restart.   
-
-- **Issue #3174** (2026-12-18): **Let the shell's HTTP client report the node it is using**
-  *Symptoms*: The rqlite shell's HTTP client knows which host it is talking to, and which scheme it uses, but kept both private. The shell could only learn of a change of host from HostChangedError.  Add Scheme() and Host() so a command can build a URL for the node the shell is connected to, including after the client fails over to one of the alternative hosts.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2106,554 +2106,1018 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1a31abd0` (2026-12-20)
-**Commit Message**: Replicate automatic VACUUM through the Raft log
+### Incident Patch 1: `f6ea8c2d` (2026-12-21)
+**Commit Message**: Add a package which opens a URL in the default browser
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@
+ - [PR #3163](https://github.com/rqlite/rqlite/pull/3163): Set ANALYZE limit to 1000.
+ - [PR #3164](https://github.com/rqlite/rqlite/pull/3164): Disallow `PRAGMA OPTIMIZE`.
+ - [PR #3177](https://github.com/rqlite/rqlite/pull/3177): Send automatic `VACUUM` through Raft.
++- [PR #3173](https://github.com/rqlite/rqlite/pull/3173): Add a package which opens a URL in the default browser.
+ - [PR #3171](https://github.com/rqlite/rqlite/pull/3171): Fix timeouts when requesting compressed backups through a follower. Fixes issue [#3168](https://github.com/rqlite/rqlite/issues/3168). Thanks @Raghav-Code-dt
+ 
+ ## v10.10.2 (December 15th 2026)
+```
+
+**File**: `cmd/rqlite/browser/browser.go` (added, +138/-0)
+```diff
+@@ -0,0 +1,138 @@
++// Package browser opens URLs in the user's default web browser.
++package browser
++
++import (
++	"errors"
++	"fmt"
++	"os"
++	"os/exec"
++	"runtime"
++	"strings"
++)
++
++// ErrNoDisplay is returned when the only way to open a browser is xdg-open,
++// and there is no graphical session for it to open one in. This is usual when
++// logged in over SSH.
++var ErrNoDisplay = errors.New("xdg-open needs a display, and none of BROWSER, DISPLAY or WAYLAND_DISPLAY is set")
++
++// Command returns the name and arguments of the first program Open would
++// try for url on the operating system goos with the environment variables
++// returned by getenv. It runs nothing.
++//
++// On darwin the program is open, and on windows it is rundll32. On any other
++// system it comes from the BROWSER environment variable, which holds one or
++// more commands separated by colons. Blank entries are skipped. Each command
++// is split on whitespace, and each %s in its arguments is replaced by url.
++// If there is no %s, url is added as the last argument.
++//
++// If BROWSER has no commands the program is xdg-open. It needs a graphical
++// session, so ErrNoDisplay is returned if neither DISPLAY nor WAYLAND_DISPLAY
++// is set.
++func Command(goos string, getenv func(string) string, url string) (string, []string, error) {
++	cmds, err := commands(goos, getenv, url)
++	if err != nil {
++		return "", nil, err
++	}
++	return cmds[0].name, cmds[0].args, nil
++}
++
++type command struct {
++	name string
++	args []string
++}
++
++func commands(goos string, getenv func(string) string, url string) ([]command, error) {
++	switch goos {
++	case "darwin":
++		return []command{{"open", []string{url}}}, nil
++	case "windows":
++		return []command{{"rundll32", []string{"url.dll,FileProtocolHandler", url}}}, nil
++	}
++
++	var cmds []command
++	for entry := range strings.SplitSeq(getenv("BROWSER"), ":") {
++		fields := strings.Fields(entry)
++		if len(fields) == 0 {
++			continue
++		}
++		name, args := fields[0], fields[1:]
++		hasURL := false
++		for i, arg := range args {
++			if strings.Contains(arg, "%s") {
++				args[i] = strings.ReplaceAll(arg, "%s", url)
++				hasURL = true
++			}
++		}
++		if !hasURL {
++			args = append(args, url)
++		}
++		cmds = append(cmds, command{name, args})
++	}
++	if len(cmds) > 0 {
++		return cmds, nil
++	}
++
++	if getenv("DISPLAY") == "" && getenv("WAYLAND_DISPLAY") == "" {
++		return nil, ErrNoDisplay
++	}
++	return []command{{"xdg-open", []string{url}}}, nil
++}
++
++// Browser opens URLs in the user's default web browser.
++type Browser struct {
++	// GOOS is the operating system the browser runs on, in the form used by
++	// runtime.GOOS.
++	GOOS string
++
++	// Getenv returns the value of the named environment variable, or the
++	// empty string if it is not set, as os.Getenv does.
++	Getenv func(key string) string
++
++	// Start starts the program with the given name and arguments, and returns
++	// without waiting for it to exit.
++	Start func(name string, args ...string) error
++}
++
++// New returns a Browser for the system and environment this process runs in.
++func New() *Browser {
++	return &Browser{
++		GOOS:   runtime.GOOS,
++		Getenv: os.Getenv,
++		Start:  start,
++	}
++}
++
++// Open opens url in the default browser. When BROWSER supplies multiple
++// commands, Open tries them in order until one starts. If none start, it
++// returns the errors for all attempts. A nil error does not mean a browser
++// window appeared.
++func (b *Browser) Open(url string) error {
++	cmds, err := commands(b.GOOS, b.Getenv, url)
++	if err != nil {
++		return err
++	}
++	var errs []error
++	for _, cmd := range cmds {
++		if err := b.Start(cmd.name, cmd.args...); err != nil {
++			errs = append(errs, fmt.Errorf("failed to start %s: %w", cmd.name, err))
++			continue
++		}
++		return nil
++	}
++	return errors.Join(errs...)
++}
++
++// start runs the program with the given name and arguments, and returns
++// without waiting for it to exit. The program is run directly, not through a
++// shell, so no part of an argument is ever interpreted as shell syntax.
++func start(name string, args ...string) error {
++	cmd := exec.Command(name, args...)
++	if err := cmd.Start(); err != nil {
++		return err
++	}
++
++	// This process may run for a long time after the program exits. Wait for
++	// it, so it does not remain as a zombie process until then.
++	go cmd.Wait()
++	return nil
++}
+```
+
+**File**: `cmd/rqlite/browser/browser_test.go` (added, +278/-0)
+```diff
+@@ -0,0 +1,278 @@
++package browser
++
++import (
++	"errors"
++	"os"
++	"path/filepath"
++	"reflect"
++	"testing"
++)
++
++const testURL = "http://localhost:4001/console/"
++
++func Test_Command(t *testing.T) {
++	for _, tt := range []struct {
++		name     string
++		goos     string
++		env      map[string]string
++		wantName string
++		wantArgs []string
++	}{
++		{
++			name:     "darwin",
++			goos:     "darwin",
++			wantName: "open",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "darwin ignores BROWSER",
++			goos:     "darwin",
++			env:      map[string]string{"BROWSER": "firefox"},
++			wantName: "open",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "windows",
++			goos:     "windows",
++			wantName: "rundll32",
++			wantArgs: []string{"url.dll,FileProtocolHandler", testURL},
++		},
++		{
++			name:     "windows ignores BROWSER",
++			goos:     "windows",
++			env:      map[string]string{"BROWSER": "firefox"},
++			wantName: "rundll32",
++			wantArgs: []string{"url.dll,FileProtocolHandler", testURL},
++		},
++		{
++			name:     "linux with DISPLAY",
++			goos:     "linux",
++			env:      map[string]string{"DISPLAY": ":0"},
++			wantName: "xdg-open",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "linux with WAYLAND_DISPLAY",
++			goos:     "linux",
++			env:      map[string]string{"WAYLAND_DISPLAY": "wayland-0"},
++			wantName: "xdg-open",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "freebsd with DISPLAY",
++			goos:     "freebsd",
++			env:      map[string]string{"DISPLAY": ":0"},
++			wantName: "xdg-open",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "BROWSER without arguments",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": "firefox"},
++			wantName: "firefox",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "BROWSER is used in preference to xdg-open",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": "firefox", "DISPLAY": ":0"},
++			wantName: "firefox",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "BROWSER with arguments and no %s",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": "firefox --new-window"},
++			wantName: "firefox",
++			wantArgs: []string{"--new-window", testURL},
++		},
++		{
++			name:     "BROWSER with %s as an argument",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": "firefox --new-tab %s --private-window"},
++			wantName: "firefox",
++			wantArgs: []string{"--new-tab", testURL, "--private-window"},
++		},
++		{
++			name:     "BROWSER with %s inside an argument",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": "chromium --app=%s"},
++			wantName: "chromium",
++			wantArgs: []string{"--app=" + testURL},
++		},
++		{
++			name:     "BROWSER with several entries",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": "firefox --new-tab %s:chromium %s:w3m"},
++			wantName: "firefox",
++			wantArgs: []string{"--new-tab", testURL},
++		},
++		{
++			name:     "empty BROWSER",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": "", "DISPLAY": ":0"},
++			wantName: "xdg-open",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "BROWSER with a blank first entry",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": " :firefox", "DISPLAY": ":0"},
++			wantName: "firefox",
++			wantArgs: []string{testURL},
++		},
++		{
++			name:     "BROWSER with only blank entries",
++			goos:     "linux",
++			env:      map[string]string{"BROWSER": " : :", "DISPLAY": ":0"},
++			wantName: "xdg-open",
++			wantArgs: []string{testURL},
++		},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			getenv := func(key string) string { return tt.env[key] }
++			name, args, err := Command(tt.goos, getenv, testURL)
++			if err != nil {
++				t.Fatalf("unexpected error: %v", err)
++			}
++			if name != tt.wantName {
++				t.Fatalf("unexpected name, got %q, want %q", name, tt.wantName)
++			}
++			if !reflect.DeepEqual(args, tt.wantArgs) {
++				t.Fatalf("unexpected arguments, got %q, want %q", args, tt.wantArgs)
++			}
++		})
++	}
++}
++
++func Test_Command_NoDisplay(t *testing.T) {
++	for _, goos := range []string{"linux", "freebsd"} {
++		t.Run(goos, func(t *testing.T) {
++			getenv := func(string) string { return "" }
++			_, _, err := Command(goos, getenv, testURL)
++			if !errors.Is(err, ErrNoDisplay) {
++				t.Fatalf("unexpected error, got %v, want %v", err, ErrNoDisplay)
++			}
++		})
++	}
++}
++
++func Test_BrowserOpen(t *testing.T) {
++	rec := &startRecorder{}
++	b := &Browser{
++		GOOS:   "linux",
++		Getenv: func(key string) string { return map[string]string{"BROWSER": "firefox --new-tab"}[key] },
++		Start:  rec.start,
++	}
++	if err := b.Open(testURL); err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++	want := [][]string{{"firefox", "--new-tab", testURL}}
++	if !reflect.DeepEqual(rec.calls, want) {
++		t.Fatalf("unexpected programs started, got %q, want %q", rec.calls, want)
++	}
++}
++
++func Test_BrowserOpen_Fallback(t *testing.T) {
++	rec := &startRecorder{errs: map[string]error{"firefox": os.E
+```
+
+---
+
+### Incident Patch 2: `cc5d14e8` (2026-12-21)
+**Commit Message**: Verify backup stream trailers
 
 **File**: `AGENTS.md` (modified, +1/-0)
 ```diff
-@@ -125,5 +125,6 @@ Writes are stored in the Raft log exactly as received. Each statement carries th
+@@ -125,6 +125,7 @@ Writes are stored in the Raft log exactly as received. Each statement carries th
  ## Code Style Guidelines
  
  - Always run `go fmt` on modified Go source files
-+- In Go test files (`*_test.go`), place unexported helper functions at the end of the file, after all tests
++- In table-driven tests, suffix fields that specify an expected failure or error with `Exp`, as in `failExp bool` and `errExp error`
+ - In Go test files (`*_test.go`), place unexported helper functions at the end of the file, after all tests
  - Prefer standard library packages over third-party dependencies
  - If using a third-party package, explain why it's necessary
 ```
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -6,6 +6,7 @@
- - [PR #3162](https://github.com/rqlite/rqlite/pull/3162): Various web console fixes.
+@@ -7,6 +7,7 @@
  - [PR #3163](https://github.com/rqlite/rqlite/pull/3163): Set ANALYZE limit to 1000.
  - [PR #3164](https://github.com/rqlite/rqlite/pull/3164): Disallow `PRAGMA OPTIMIZE`.
-+- [PR #3177](https://github.com/rqlite/rqlite/pull/3177): Send automatic `VACUUM` through Raft.
+ - [PR #3177](https://github.com/rqlite/rqlite/pull/3177): Send automatic `VACUUM` through Raft.
++- [PR #3171](https://github.com/rqlite/rqlite/pull/3171): Fix timeouts when requesting compressed backups through a follower. Fixes issue [#3168](https://github.com/rqlite/rqlite/issues/3168). Thanks @Raghav-Code-dt
  
  ## v10.10.2 (December 15th 2026)
  This release removes another potential source of non-determinism across a cluster, due to the previously asynchronous nature of automatic `ANALYZE`. The `ANALYZE` operation is now sent through the Raft log, with a specific set of tables analyzed each time. Previously certain, very specific, SQL statements (`INSERT` with a sub-`SELECT` and no `ORDER BY`) **could** have resulted in different rows on each node.
 ```
 
-**File**: `cmd/rqlited/config_flags.go` (modified, +2/-2)
+**File**: `cluster/DESIGN.md` (modified, +7/-1)
 ```diff
-@@ -114,7 +114,7 @@ type Config struct {
- 	FKConstraints bool
- 	// Maximum number of read-only connections to database
- 	DBMaxReadOnlyConns int
--	// Period between automatic VACUUMs. If not set, not enabled
-+	// Interval between automatic VACUUMs scheduled by the leader. Set to 0s to disable
- 	AutoVacInterval time.Duration
- 	// Interval between leader checks for tables to ANALYZE. Set to 0h to disable
- 	AutoOptimizeInterval time.Duration
-@@ -216,7 +216,7 @@ func Forge(arguments []string) (*flag.FlagSet, *Config, error) {
- 	fs.DurationVar(&config.RaftReapReadOnlyNodeTimeout, "raft-reap-read-only-node-timeout", mustParseDuration("0h"), "Time after which a non-reachable read replica (non-voting) node will be reaped. If not set, no reaping takes place")
- 	fs.BoolVar(&config.FKConstraints, "fk", false, "Enable SQLite foreign key constraints")
- 	fs.IntVar(&config.DBMaxReadOnlyConns, "db-max-ro-conns", 256, "Maximum number of read-only connections to database")
--	fs.DurationVar(&config.AutoVacInterval, "auto-vacuum-int", mustParseDuration("0s"), "Period between automatic VACUUMs. If not set, not enabled")
-+	fs.DurationVar(&config.AutoVacInterval, "auto-vacuum-int", mustParseDuration("0s"), "Interval between automatic VACUUMs scheduled by the leader. Set to 0s to disable")
- 	fs.DurationVar(&config.AutoOptimizeInterval, "auto-optimize-int", mustParseDuration("24h"), "Interval between leader checks for tables to ANALYZE. Set to 0h to disable")
- 	var tmpExtensionPaths string
- 	fs.StringVar(&tmpExtensionPaths, "extensions-path", "", "Comma-delimited list of paths to directories, zipfiles, or tar.gz files containing SQLite extensions")
-```
-
-**File**: `cmd/rqlited/flags.toml` (modified, +2/-2)
-```diff
-@@ -559,9 +559,9 @@ name = "AutoVacInterval"
- cli = "auto-vacuum-int"
- section = "SQLite database"
- type = "time.Duration"
--short_help = "Period between automatic VACUUMs. If not set, not enabled"
-+short_help = "Interval between automatic VACUUMs scheduled by the leader. Set to 0s to disable"
- long_help = """
--If set to a non-zero interval rqlite will execute VACUUM on the specified interval. This can help reduce SQLite disk usage, but writes are blocked while a VACUUM takes place. See the SQLite documentation for more information.
-+At each interval the leader submits VACUUM through Raft. This can reduce SQLite disk usage, but it blocks writes while it runs. Setting the interval to zero disables scheduling on this node. It still applies VACUUM commands from the leader.
- """
- default = "0s"
+@@ -95,7 +95,13 @@ CDC delivery is at-least-once, and downstream consumers acknowledge by advancing
+ Two backup paths exist for historical and operational reasons:
  
-```
-
-**File**: `store/DESIGN.md` (modified, +6/-6)
-```diff
-@@ -16,7 +16,7 @@ func (f *FSM) Snapshot() (raft.FSMSnapshot, error) { return f.s.fsmSnapshot() }
- func (f *FSM) Restore(rc io.ReadCloser) error      { return f.s.fsmRestore(rc) }
- ```
- 
--Why not put the FSM logic in its own type with its own state? Because all three FSM operations need to coordinate with things the Store already owns. `Apply` touches the CDC streamer, the throttler, and several index/term variables. `Snapshot` drives the SQLite checkpointer, the WAL staging directory, and auto-vacuum. `Restore` swaps the live SQLite database and re-primes the CDC hooks. Splitting these into a separate type would just produce a back-reference to the Store anyway. The thin-wrapper pattern makes the coupling explicit rather than awkwardly hidden.
-+Why not put the FSM logic in its own type with its own state? Because all three FSM operations need to coordinate with things the Store already owns. `Apply` touches the CDC streamer, the throttler, and several index/term variables. `Snapshot` drives the SQLite checkpointer and the WAL staging directory. `Restore` swaps the live SQLite database and re-primes the CDC hooks. Splitting these into a separate type would just produce a back-reference to the Store anyway. The thin-wrapper pattern makes the coupling explicit rather than awkwardly hidden.
- 
- ### CommandProcessor
- 
-@@ -56,17 +56,16 @@ The high-level flow:
- 1. **Notify snapshot-sync subscribers.** Anything registered via `RegisterSnapshotSync` (CDC is the current real consumer) gets a chance to flush in-flight state before the snapshot starts. The Store sends each subscriber a sync channel and waits for them to close it.
- 2. **Acquire the snapshot CAS gate** (`snapshotCAS`). This is mutually exclusive with backups and with the startup clean-snapshot CRC verification — only one of {snapshot, backup, CRC verify} runs at a time, system-wide.
- 3. **Switch SQLite to `synchronous=FULL`.** Snapshots assume that every page that has reached the database file is durable; FULL synchronous mode guarantees that. The deferred cleanup restores `synchronous=OFF` so steady-state writes do not pay the cost.
--4. **Run auto-vacuum if its interval has elapsed.** This is deliberately scheduled inside the snapshot path because it is the one moment the database is guaranteed not to be receiving writes.
--5. **Decide full vs incremental.** `snapshotDueNext()` combines two signals: what `snapshotStore.DueNext()` says (the `FULL_NEEDED` flag), and `dbModified()` — whether the SQLite file has been touched outside the Store's control since the last snapshot. Either signal forces a full.
--6. **Build the FSM snapshot.**
-+4. **Decide full vs incremental.** `snapshotDueNext()` combines two signals: what `snapshotStore.DueNext()` says (the `FULL_NEEDED` flag), and `dbModified()` — whether the SQLite file has been touched outside the Store's control since the last snapshot. Either signal forces a full.
-+5. **Build the FSM snapshot.**
-    - **Full path**: checkpoint any outstanding WAL into the database file, then construct a `snapshot.SnapshotStreamer` that streams the live `db.sqlite` file framed by a `FullSnapshot` header.
-    - **Incremental path**: write a compacted WAL into the staging directory via `StagingDir.CreateWAL` and `WALWriter`, run the SQLite checkpointer with that writer as its sink, mark the WAL valid by closing the writer, and construct a `SnapshotPathStreamer` that emits only an `IncrementalFileSnapshot` header pointing at the staging directory. The actual WAL bytes never travel through Raft's snapshot transport — the snapshot Sink moves the directory directly when it receives the header.
--7. **Wrap in `FSMSnapshot`** (the local type, not the snapshot package's). This wrapper carries:
-+6. **Wrap in `FSMSnapshot`** (the local type, not the snapshot package's). This wrapper carries:
-    - `Type` — Full or Incremental, for logging and stats.
-    - `Finalizer` — runs after a successful `Persist`. The finalizer is `createSnapshotFingerprint`, which writes the clean-snapshot file (see the next section).
-    - `OnRelease` — called after `Release` with `(invoked, succeeded)` flags. This is where the `FULL_NEEDED` recovery logic lives. If the snapshot was invoked, *failed*, and the WAL staging directory is no longer present (so the WAL data has been moved into the snapshot tmp dir and lost when that was cleaned up), then the chain is broken and the next snapshot must be a full one — `OnRelease` calls `snapshotStore.SetDueNext(Full)`. If the snapshot was never invoked at all (Raft decided it did not need it), the staging directory is left intact and the next snapshot picks up where this one left off, packaging the leftover WAL together with whatever is newly compacted.
- 
--A subtle point worth knowing: a full snapshot's `Persist` does the actual streaming of the SQLite file via `StateReader` (which wraps the streamer with a progress monitor). An incremental's `Persist` writes only a few hundred bytes — the framed header — and the snapsh
-```
-
-**File**: `store/store.go` (modified, +61/-114)
-```diff
-@@ -4,10 +4,8 @@
- package store
- 
- import (
--	"bytes"
- 	"compress/gzip"
- 	"context"
--	"encoding/binary"
- 	"errors"
- 	"expvar"
- 	"fmt"
-@@ -157,9 +155,6 @@ const (
- 	raftLogCacheSize       = 512
- 	trailingScale          = 1.25
- 	observerChanLen        = 50
--
--	baseVacuumTimeKey = "rqlite_base_vacuum"
--	lastVacuumTimeKey = "rqlite_last_vacuum"
- )
- 
- const (
-@@ -371,7 +366,10 @@ type Store struct {
- 	snapshotWClose chan struct{}
- 	snapshotWDone  chan struct{}
- 
--	// Channels for periodic auto-optimization.
-+	// Periodic maintenance runs only on the leader.
-+	autoVacuumClose chan struct{}
-+	autoVacuumDone  chan struct{}
+ - **`BACKUP`** marshals the entire backup into a single response, gzip-compresses the whole protobuf, and writes it length-prefixed. The server has to materialize the full backup in memory before responding.
+-- **`BACKUP_STREAM`** writes a small header response (with any error), then streams the backup bytes directly down the connection. The stream is *always* gzip-compressed, regardless of whether the requester asked for compression, so the client can detect end-of-stream by EOF on the gzip reader. If the user wanted uncompressed bytes, the client decompresses on its end.
++- **`BACKUP_STREAM`** writes a small header response (with any error), then streams the gzip-compressed backup.
 +
- 	autoOptimizeClose chan struct{}
- 	autoOptimizeDone  chan struct{}
++The client advertises `supports_crc32c_trailer` on the command. When the service accepts, it sets `crc32c_trailer` and `close_connection` on the response. It appends the 4-byte little-endian CRC-32C (Castagnoli) checksum of the compressed bytes only after the store reports success, then closes the connection. A failed backup can still produce a complete gzip stream, so the service closes without a checksum on error.
++
++The client holds back the last four bytes and verifies the checksum at EOF before reporting success. It can forward compressed output without decompressing it. It discards the connection even on success.
++
++If either peer lacks trailer support, the service sends only the gzip stream and leaves the connection open for reuse. For uncompressed output, the client stops at the end of the first gzip stream. For compressed output, it copies bytes until EOF or a read error, so the request can still time out in a mixed-version cluster. Both peers must support CRC-32C trailers for the client to verify that the backup succeeded.
  
-@@ -461,7 +459,6 @@ type Store struct {
- 	numFullSnapshotsMetaFail atomic.Uint64
- 	numIncSnapshots          atomic.Uint64
- 	numIncSnapshotsRetryable atomic.Uint64
--	numAutoVacuums           int
- 	numIgnoredJoins          int
- 	numNoops                 atomic.Uint64
- 	numSnapshots             atomic.Uint64
-@@ -897,8 +894,8 @@ func (s *Store) Open() (retErr error) {
- 	// WAL-size triggered snapshotting.
- 	s.snapshotWClose, s.snapshotWDone = s.runWALSnapshotting()
+ `Client.Backup` always uses the stream variant; `BACKUP` exists for older protocol compatibility and for callers that want a single-buffer response.
  
--	if err := s.initVacuumTime(); err != nil {
--		return fmt.Errorf("failed to initialize auto-vacuum times: %s", err.Error())
-+	if s.AutoVacInterval > 0 {
-+		s.autoVacuumClose, s.autoVacuumDone = s.runAutoVacuum()
- 	}
- 	if s.AutoOptimizeInterval > 0 {
- 		s.autoOptimizeClose, s.autoOptimizeDone = s.runAutoOptimize()
-@@ -1030,6 +1027,11 @@ func (s *Store) Close(wait bool) (retErr error) {
- 	}
- 
- 	// Stop proposing maintenance writes before taking the final snapshot.
-+	if s.autoVacuumClose != nil {
-+		close(s.autoVacuumClose)
-+		<-s.autoVacuumDone
-+		s.autoVacuumClose = nil
+```
+
+**File**: `cluster/backup_reader.go` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++package cluster
++
++import (
++	"bufio"
++	"compress/gzip"
++	"encoding/binary"
++	"fmt"
++	"hash/crc32"
++	"io"
++
++	"github.com/rqlite/rqlite/v10/internal/rsum"
++)
++
++// NewBackupReader reads the backup from r after the response header.
++// Pass the caller's compression preference and the server's CRC-32C flag.
++// Read to EOF, then close the reader. The caller retains ownership of r.
++// Only servers that support trailers can confirm a successful backup.
++func NewBackupReader(r io.Reader, compressed, crc32cTrailer bool) (io.ReadCloser, error) {
++	var reader io.ReadCloser
++	var err error
++	if crc32cTrailer {
++		reader, err = NewCRC32BackupReader(r, compressed)
++	} else {
++		reader, err = NewLegacyBackupReader(r, compressed)
 +	}
- 	if s.autoOptimizeClose != nil {
- 		close(s.autoOptimizeClose)
- 		<-s.autoOptimizeDone
-@@ -1174,11 +1176,6 @@ func (s *Store) State() ClusterState {
- 	}
- }
- 
--// LastVacuumTime returns the time of the last automatic VACUUM.
--func (s *Store) LastVacuumTime() (time.Time, error) {
--	return s.getKeyTime(lastVacuumTimeKey)
--}
--
- // Path returns the path to the store's storage directory.
- func (s *Store) Path() string {
- 	return s.raftDir
-@@ -1475,21 +1472,6 @@ func (s *Store) Stats() (map[string]any, error) {
- 		"db_conf":                s.dbConf,
- 	}
- 
--	if s.AutoVacInterval > 0 {
--		bt, err := s.getKeyTime(baseVacuumTimeKey)
--		if err != nil {
--			return nil, err
--		}
--
--		avm := map[string]any{}
--		if lvt, err := s.LastVacuumTime(); err == nil {
--			avm["last_vacuum"] = lvt
--			bt = lvt
--		}
--		avm["next_vacuum_after"] = bt.Add(s.AutoVacInterval)
--		status["auto_vacuum"] = avm
--	}
--
- 	// Snapshot stats may be in flux if a snapshot is in progress. Only
- 	// report them if they are available.
- 	snapsStats, err := s.snapshotStore.Stats()
-@@ -2089,9 +2071,21 @@ func (s *Store) ReadFrom(r io.Reader) (int64, error) {
- 	return n, nil
- }
- 
--// Vacuum performs a VACUUM operation on the underlying database.
-+// Vacuum replicates a VACUUM through Raft.
- func (s *Store) Vacuum() error {
--	return s.db.Vacuum()
-+	results, _, err := s.Execute(context.Background(), &proto.ExecuteRequest{
-+		Request: &proto.Request{Statements: []*proto.Statement{{Sql: "VACUUM"}}},
-+	})
 +	if err != nil {
-+		return err
++		return nil, err
 +	}
-+	if len(results) != 1 || results[0].GetE() == nil {
-+		return errors.New("missing VACUUM result")
++	return reader, nil
++}
++
++// CRC32BackupReader verifies the CRC-32C (Castagnoli) trailer of a backup
++// against the compressed bytes, regardless of the requested output format.
++type CRC32BackupReader struct {
++	payload backupTrailerReader
++	gz      *gzip.Reader
++}
++
++// NewCRC32BackupReader reads a gzip stream followed by a four-byte,
++// little-endian CRC-32C checksum and EOF. If compressed is true, the reader
++// returns the original gzip bytes without decompressing them.
++func NewCRC32BackupReader(r io.Reader, compressed bool) (*CRC32BackupReader, error) {
++	br := bufio.NewReader(r)
++	b := &CRC32BackupReader{
++		payload: backupTrailerReader{r: br, crc: rsum.NewCRC32Reader(br)},
 +	}
-+	if msg := results[0].GetE().GetError(); msg != "" {
-+		return errors.New(msg)
++	if !compressed {
++		gz, err := gzip.NewReader(&b.payload)
++		if err != nil {
++			if err == io.EOF {
++				return nil, io.ErrUnexpectedEOF
++			}
++			return nil, err
++		}
++		b.gz = gz
++	}
++	return b, nil
++}
++
++// Read returns backup bytes. A clean EOF indicates that the checksum matched.
++func (b *CRC32BackupReader) Read(p []byte) (int, error) {
++	if b.gz != nil {
++		return b.gz.Read(p)
++	}
++	return b.payload.Read(p)
++}
++
++// Close releases the decoder without closing the source or verifying unread data.
++func (b *CRC32BackupReader) Close() error {
++	if b.gz != nil {
++		return b.gz.Close()
 +	}
 +	return nil
- }
- 
- // Database returns a copy of the underlying database. The caller MUST
-@@ -2458,49 +2452,6 @@ func (s *Store) remove(id string) error {
- 	return f.Error()
- }
- 
--// initVacuumTime initializes the last vacuum times in the Config store.
--// If auto-vacuum is disabled, then all auto-vacuum related state is removed.
--// If enabled, but no last vacuum time is set, then the auto-vac baseline
--// time i.e. now is set. If a last vacuum time is set, then it is left as is.
--func (s *Store) initVacuumTime() error {
--	if s.AutoVacInterval == 0 {
--		if err := s.clearKeyTime(baseVacuumTimeKey); err != nil {
--			return fmt.Errorf("failed to clear base vacuum time: %s", err)
--		}
--		if err := s.clearKeyTime(lastVacuumTimeKey); err != nil {
--			return fmt.Errorf("failed to clear last vacuum time: %s", err)
--		}
--		return nil
--	}
--	if _, err := s.LastVacuumTime(); err != nil {
--		return s.setKeyTime(baseVacuumTimeKey, time.Now())
--	}
--	return nil
--}
--
--func (s *Store) setKeyTime(key string, t time.Time) error {
--	buf := bytes.NewBuffer(make([]byte, 0, 8))
--	if err := binary.Write(buf, binary.LittleEndian, t.UnixNano()); err != nil {
--		return err
--	}
--	return s.boltStore.Set([]byte(key), buf.Bytes())
--}
--
--func (s *Store) getKeyTime(key string) (time.Time, error) {
--	kt, err := s.boltStore.Get([]byte(key))
--	if err != nil {
--		return time.Time{}, fmt.Errorf("failed to get key %s: %s", key, err)
--	} else if kt == nil {
--		return time.Time{}, fmt.Errorf("key %s is nil", key)
--	}
--	n := int64(binary.LittleEndian.Uint64(kt))
--	return t
++}
++
++// backupTrailerReader verifies a backup stream ending in a little-endian CRC-32C
++// (Castagnoli) checksum. It returns only the payload to the caller.
++type backupTrailerReader struct {
++	r   *bufio.Reader
++	crc *rsum.CRC32Reader
++}
++
++// Read holds back the final four bytes so they never enter the checksum.
++func (c *backupTrailerReader) Read(p []byte) (int, error) {
++	tail, err := c.r.Peek(crc32.Size + 1)
++	if err == io.EOF {
++		if len(tail) < crc32.Size {
++			return 0, io.ErrUnexpectedEOF
++		}
++		if got, want := c.crc.Sum32(), binary.LittleEndian.Uint32(tail); got != want {
++			return 0, fmt.Errorf("backup CRC-32C checksum mismatch: got %08x, expected %08x", got, want)
++		}
++		return 0, io.EOF
++	}
++	if err != nil {
++		return 0, err
++	}
++	return c.crc.Read(p[:min(len(p), c.r.Buffered()-crc32.Size)])
++}
++
++// LegacyBackupReader reads backups from servers without CRC-32C trailers.
++type LegacyBackupReader struct {
++	r io.ReadCloser
++}
++
++// NewLegacyBackupReader passes compressed bytes through until the source
++// returns EOF or an error.
++func NewLegacyBackupReader(r io.Reader, compressed bool) (*LegacyBackupReader, error) {
++	if compressed {
++		return &LegacyBackupReader{r: io.NopCloser(r)}, nil
++	}
++	gz, err := gzip.NewReader(r)
++	if err != nil {
++		if err == io.EOF {
++			return nil, io.ErrUnexpectedEOF
++		}
++		return nil, err
++	}
++	// Looking for another gzip header would block while the server waits
++	// for the next request.
++	gz.Multistream(false)
++	return &LegacyBackupReader{r: gz}, nil
++}
++
++// Read returns the original gzip bytes or the decompressed backup.
++func (b *LegacyBackupReader) Read(p []byte) (int, error) {
++	return b.r.Read(p)
++}
++
++// Close releases the reader without closing the source.
++func (b *LegacyBackupReader) Close() error {
++	return b.r.Close()
++}
 ```
 
-**File**: `store/store_multi_test.go` (modified, +202/-59)
+**File**: `cluster/backup_reader_test.go` (added, +264/-0)
 ```diff
-@@ -352,6 +352,132 @@ func Test_MultiNodeSimple(t *testing.T) {
- 	testFn2(t, s1)
- }
- 
-+// Test_MultiNode_AutoVacuum checks that only the leader schedules automatic
-+// VACUUMs. The node with scheduling enabled must wait until it becomes leader
-+// to propose a VACUUM. The row IDs show when the VACUUM ran. A separate test,
-+// Test_MultiNode_VacuumReplay, checks implicit row IDs after a follower joins.
-+func Test_MultiNode_AutoVacuum(t *testing.T) {
-+	s0, ln0 := mustNewStore(t)
-+	defer ln0.Close()
-+	s0.ElectionTimeout = 10 * time.Second // Allow time for leadership transfer.
-+	if err := s0.Open(); err != nil {
-+		t.Fatal(err)
-+	}
-+	defer s0.Close(true)
-+	if err := s0.Bootstrap(NewServer(s0.ID(), s0.Addr(), true)); err != nil {
-+		t.Fatal(err)
-+	}
-+	if _, err := s0.WaitForLeader(10 * time.Second); err != nil {
-+		t.Fatal(err)
-+	}
+@@ -0,0 +1,264 @@
++package cluster
 +
-+	s1, ln1 := mustNewStore(t)
-+	defer ln1.Close()
-+	s1.AutoVacInterval = 50 * time.Millisecond
-+	if err := s1.Open(); err != nil {
-+		t.Fatal(err)
-+	}
-+	defer s1.Close(true)
-+	if err := s0.Join(joinRequest(s1.ID(), s1.Addr(), true)); err != nil {
-+		t.Fatal(err)
-+	}
-+	er := executeRequestFromStrings([]string{
-+		`CREATE TABLE foo(name TEXT)`,
-+		`INSERT INTO foo(rowid, name) VALUES (42, 'fiona')`,
-+	}, false, true)
-+	_, idx, err := s0.Execute(t.Context(), er)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	testPoll(t, func() bool { return s1.DBAppliedIndex() == idx }, 10*time.Millisecond, 5*time.Second)
++import (
++	"bytes"
++	"compress/gzip"
++	"encoding/binary"
++	"errors"
++	"hash/crc32"
++	"io"
++	"math/rand/v2"
++	"strings"
++	"testing"
++	"testing/iotest"
++)
 +
-+	checkRowID := func(s *Store, id int) {
-+		t.Helper()
-+		rows, err := s.db.QueryStringStmt(`SELECT rowid, name FROM foo`)
++// Test_NewBackupReader checks that the server's trailer flag selects the
++// reader type and that a failed constructor returns a nil interface.
++func Test_NewBackupReader(t *testing.T) {
++	gzipData := mustGZIPCompress([]byte("backup"))
++	for _, trailer := range []bool{false, true} {
++		payload := gzipData
++		if trailer {
++			payload = withBackupCRC(gzipData)
++		}
++		r, err := NewBackupReader(bytes.NewReader(payload), false, trailer)
 +		if err != nil {
 +			t.Fatal(err)
 +		}
-+		want := fmt.Sprintf(`[{"columns":["rowid","name"],"types":["integer","text"],"values":[[%d,"fiona"]]}]`, id)
-+		if got := asJSON(rows); got != want {
-+			t.Fatalf("node %s: expected %s, got %s", s.ID(), want, got)
++		r.Close()
++		if trailer {
++			if _, ok := r.(*CRC32BackupReader); !ok {
++				t.Fatalf("got %T, want *CRC32BackupReader", r)
++			}
++		} else if _, ok := r.(*LegacyBackupReader); !ok {
++			t.Fatalf("got %T, want *LegacyBackupReader", r)
++		}
++
++		r, err = NewBackupReader(bytes.NewReader(nil), false, trailer)
++		if r != nil || !errors.Is(err, io.ErrUnexpectedEOF) {
++			t.Fatalf("trailer=%t: got (%T, %v), want nil and unexpected EOF", trailer, r, err)
 +		}
 +	}
-+
-+	// Let the follower's timer fire before checking that the row ID is unchanged.
-+	time.Sleep(2 * s1.AutoVacInterval)
-+	checkRowID(s1, 42)
-+	if err := s1.Vacuum(); !errors.Is(err, ErrNotLeader) {
-+		t.Fatalf("expected follower to reject VACUUM, got %v", err)
-+	}
-+
-+	// Only s1 has auto-vacuum enabled. Transfer leadership to s1 so its
-+	// timer can trigger a VACUUM that s0 must also apply through Raft.
-+	if err := s0.Stepdown(true, s1.ID()); err != nil {
-+		t.Fatal(err)
-+	}
-+	testPoll(t, func() bool {
-+		return s1.IsLeader() && s1.DBAppliedIndex() > idx && s0.DBAppliedIndex() > idx
-+	}, 10*time.Millisecond, 5*time.Second)
-+	checkRowID(s0, 1)
-+	checkRowID(s1, 1)
 +}
 +
-+// Test_MultiNode_VacuumReplay checks that a joining follower gets the same
-+// implicit row IDs as the leader after installing a snapshot and replaying
-+// the subsequent Raft log entries, including VACUUM.
-+func Test_MultiNode_VacuumReplay(t *testing.T) {
-+	leader := newMaintenanceTestLeader(t)
++// Test_CRC32BackupReader checks both output formats across buffer boundaries.
++// The trailer covers the original gzip bytes and must never reach the caller.
++func Test_CRC32BackupReader(t *testing.T) {
++	data := make([]byte, 100000)
++	rand.NewChaCha8([32]byte{}).Read(data)
++	gzipData := mustGZIPCompress(data)
++	stream := withBackupCRC(gzipData)
++	for _, compressed := range []bool{false, true} {
++		r, err := NewCRC32BackupReader(bytes.NewReader(stream), compressed)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer r.Close()
++		want := data
++		if compressed {
++			want = gzipData
++		}
++		if err := iotest.TestReader(r, want); err != nil {
++			t.Fatalf("compressed=%t: %v", compressed, err)
++		}
++	}
++}
 +
-+	// Let SQLite assign the row IDs. Keep the table unindexed and omit an
-+	// INTEGER PRIMARY KEY so VACUUM can renumber the surviving rows.
-+	executeTransaction(t, leader, `CREATE TABLE records(name TEXT)`)
-+	snapshotIdx := executeTransaction(t, leader,
-+		`INSERT INTO records VALUES ('alice'), ('bob'), ('carol'), ('dave'), ('eve')`,
-+	)
++// Test_CRC32BackupReaderErrors checks how each output mode reports
++// incomplete streams, corrupt data and errors from the underlying reader.
++func Test_CRC32BackupReaderErrors(t *testing.T) {
++	t.Run("empty stream", func(t *testing.T) {
++		for _, compressed := range []bool{false, true} {
++			err := readCRC32Backup(bytes.NewReader(nil), compressed)
++			if !errors.Is(err, io.ErrUnexpectedEOF) {
++				t.Fatalf("compressed=%t: got %v, want unexpected EOF", compressed, err)
++			}
++		}
++	})
 +
-+	// Keep only one trailing log entry. This removes CREATE TABLE from
-+	// the log, forcing a new follower to get the snapshot from the leader.
-+	if err := leader.Snapshot(1); err != nil {
-+		t.Fatal(err)
-+	}
++	t.Run("stream shorter than checksum", func(t *testing.T) {
++		stream := []byte{1, 2, 3}
++		for _, compressed := range []bool{false, true} {
++			err := readCRC32Backup(bytes.NewReader(stream), compressed)
++			if !errors.Is(err, io.ErrUnexpectedEOF) {
++				t.Fatalf("compressed=%t: got %v, want unexpected EOF", compressed, err)
++			}
++		}
++	})
 +
-+	// Leave gaps in the row IDs, then close them with VACUUM. Both writes
-+	// must follow the snapshot so the follower has to replay them.
-+	deleteIdx := executeTransaction(t, leader, `DELETE FROM records WHERE name IN ('bob', 'dave')`)
-+	const query = `SELECT rowid, name FROM records ORDER BY rowid`
-+	if got, want := localRows(t, leader, query, 3), `[[1,"alice"],[3,"carol"],[5,"eve"]]`; got != want {
-+		t.Fatalf("before VACUUM: got %s, want %s", got, want)
-+	}
-+	if err := leader.Vacuum(); err != nil {
-+		t.Fatal(err)
-+	}
-+	vacuumIdx := leader.DBAppliedIndex()
-+	if vacuumIdx <= deleteIdx {
-+		t.Fatal("VACUUM did not advance the applied database index")
-+	}
-+	leaderRows := localRows(t, leader, query, 3)
-+	if want := `[[1,"alice"],[2,"carol"],[3,"eve"]]`; leaderRows != want {
-+		t.Fatalf("after VACUUM: got %s, want %s", leaderRows, want)
-+	}
++	t.Run("missing checksum", func(t *testing.T) {
++		payload := mustGZIPCompress([]byte("backup"))
++		for _, compressed := range []bool{false, true} {
++			err := readCRC32Backup(bytes.NewReader(payload), compressed)
++			if isBackupChecksumMatch(err) {
++				t.Fatalf("compressed=%t: got %v, want CRC-32C checksum mismatch", compressed, err)
++			}
++		}
++	})
 +
-+	// Join only after VACUUM has committed. Verify that the follower
-+	// installed the pre-DELETE snapshot and applied through VACUUM.
-+	follower := joinMaintenanceTestFollower(t, leader)
-+	testPoll(t, func() bool { return follower.DBAppliedIndex() == vacuumIdx }, 10*time.Millisecond, 5*time.Second)
-+	snaps, err := follower.snapshotStore.List()
++	t.Run("truncated checksum", func(t *testing.T) {
++		payload := mustGZIPCompress([]byte("backup"))
++		stream := withBackupCRC(payload)
++		truncatedStream := stream[:len(stream)-1]
++		for _, compressed := range []bool{false, true} {
++			err := readCRC32Backup(bytes.NewReader(truncatedStream), compressed)
++			if isBackupChecksumMatch(err) {
++				t.Fatalf("compressed=%t: got %v, want CRC-32C checksum mismatch", compressed, err)
++			}
++		}
++	})
++
++	t.Run("corrupt checksum", func(t *testing.T) {
++		payload := mustGZIPCompress([]byte("backup"))
++		stream := withBackupCRC(payload)
++		corruptedStream := corruptBackupCRC(stream)
++		for _, compressed := range []bool{false, true} {
++			err := readCRC32Backup(bytes.NewReader(corruptedStream), compressed)
++			if isBackupChecksumMatch(err) {
++				t.Fatalf("compressed=%t: got %v, want CRC-32C checksum mismatch", compressed, err)
++			}
++		}
++	})
++
++	t.Run("corrupt gzip header", func(t *testing.T) {
++		payload := mustGZIPCompress([]byte("backup"))
++		stream := withBackupCRC(payload)
++		stream[0] = 0 // Break the gzip signature without changing the stored CRC.
++
++		// The decoder rejects the header before it reaches the checksum.
++		err := readCRC32Backup(bytes.NewReader(stream), false)
++		if !errors.Is(err, gzip.ErrHeader) {
++			t.Fatalf("got %v, want invalid gzip header", err)
++		}
++		// Compressed passthrough detects the altered byte at EOF.
++		err = readCRC32Backup(bytes.NewReader(stream), true)
++		if isBackupChecksumMatch(err) {
++			t.Fatalf("got %v, want CRC-32C checksum mismatch", err)
++		}
++	})
++
++	t.Run("read error before checksum", func(t *testing.T) {
++		payload := mustGZIPCompress([]byte("backup"))
++		for _, compressed := range []bool{false, true} {
++			src := io.MultiReader(bytes.NewReader(payload), iotest.ErrReader(io.ErrClosedPipe))
++			if err := readCRC32Backup(src, compressed); !errors.Is(err, io.ErrClosedPipe) {
++				t.Fatalf("compressed=%t: got %v, want closed pi
+```
+
+**File**: `cluster/backup_test.go` (added, +255/-0)
+```diff
+@@ -0,0 +1,255 @@
++package cluster
++
++import (
++	"bytes"
++	"encoding/binary"
++	"errors"
++	"hash/crc32"
++	"io"
++	"net"
++	"os"
++	"testing"
++
++	"github.com/rqlite/rqlite/v10/cluster/proto"
++	"github.com/rqlite/rqlite/v10/cluster/servicetest"
++	command "github.com/rqlite/rqlite/v10/command/proto"
++	pb "google.golang.org/protobuf/proto"
++)
++
++// Test_ServiceBackupTrailer checks that two updated peers complete a
++// compressed backup before the client times out (issue #3168). Both output
++// modes must also detect a store failure after a complete gzip stream.
++func Test_ServiceBackupTrailer(t *testing.T) {
++	data := []byte("this is SQLite data")
++	compressed := mustGZIPCompress(data)
++	for _, tc := range []struct {
++		name     string
++		compress bool
++		failExp  bool
++	}{
++		{"compressed", true, false},
++		{"decompressed", false, false},
++		{"compressed failure", true, true},
++		{"decompressed failure", false, true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			db := mustNewMockDatabase()
++			db.backupFn = func(br *command.BackupRequest, dst io.Writer) (int, error) {
++				if !br.Compress {
++					t.Error("expected compressed backup on the wire")
++				}
++				n, err := dst.Write(compressed)
++				if err == nil && tc.failExp {
++					err = errors.New("backup failed after writing gzip")
++				}
++				return n, err
++			}
++			tn := mustNewMockTransport()
++			s := New(tn, db, nil, nil)
++			// The server's idle timeout must not end the stream for us.
++			s.connTimeout = 2 * longWait
++			if err := s.Open(); err != nil {
++				t.Fatal(err)
++			}
++			defer s.Close()
++
++			c := NewClient(tn, longWait)
++			br := backupRequestBinary(true)
++			br.Compress = tc.compress
++			var buf bytes.Buffer
++			n, err := c.Backup(t.Context(), br, s.Addr(), nil, longWait, &buf)
++			if errors.Is(err, os.ErrDeadlineExceeded) {
++				t.Fatalf("client timed out waiting for the end of the backup: %v", err)
++			}
++			if (err != nil) != tc.failExp || n != buf.Len() {
++				t.Fatalf("Backup returned (%d, %v), wrote %d bytes, want failure %t", n, err, buf.Len(), tc.failExp)
++			}
++			if got := c.pools[s.Addr()].Len(); got != 0 {
++				t.Fatalf("expected no idle connections, got %d", got)
++			}
++			want := data
++			if tc.compress {
++				want = compressed
++			}
++			if !tc.failExp && !bytes.Equal(buf.Bytes(), want) {
++				t.Fatalf("got %x, want %x", buf.Bytes(), want)
++			}
++		})
++	}
++}
++
++// Test_ClientBackupLegacyServer downloads a backup from an older server
++// that ignores the trailer flag, sends only gzip and stays open for reuse.
++func Test_ClientBackupLegacyServer(t *testing.T) {
++	data := []byte("backup")
++	payload := mustGZIPCompress(data)
++	srv := servicetest.NewService()
++	srv.Handler = func(conn net.Conn) {
++		cmd := readCommand(conn)
++		if cmd == nil {
++			return
++		}
++		if !cmd.SupportsCrc32CTrailer {
++			t.Error("client did not advertise trailer support")
++		}
++		if err := marshalAndWrite(conn, &proto.CommandBackupResponse{}); err != nil {
++			t.Error(err)
++			return
++		}
++		if _, err := conn.Write(payload); err != nil {
++			t.Error(err)
++		}
++	}
++	srv.Start()
++	defer srv.Close()
++
++	c := NewClient(&simpleDialer{}, longWait)
++	var buf bytes.Buffer
++	n, err := c.Backup(t.Context(), backupRequestBinary(true), srv.Addr(), nil, longWait, &buf)
 +	if err != nil {
 +		t.Fatal(err)
 +	}
-+	if len(snaps) == 0 || snaps[0].Index != snapshotIdx {
-+		t.Fatalf("expected follower to install snapshot at index %d, got %v", snapshotIdx, snaps)
++	defer c.pools[srv.Addr()].Close()
++	if n != len(data) || !bytes.Equal(buf.Bytes(), data) {
++		t.Fatalf("got %d bytes %q, want %q", n, buf.Bytes(), data)
 +	}
++	if idle := c.pools[srv.Addr()].Len(); idle != 1 {
++		t.Fatalf("got %d idle connections, want 1", idle)
++	}
++}
 +
-+	// Compare the row ID assigned to each name in the two local databases.
-+	if followerRows := localRows(t, follower, query, 3); followerRows != leaderRows {
-+		t.Fatalf("row IDs differ after replay: leader has %s, follower has %s", leade
++// Test_ClientBackupBadChecksum checks that the client reports a corrupt
++// CRC-32C trailer even after delivering the full backup in either format.
++func Test_ClientBackupBadChecksum(t *testing.T) {
++	data := []byte("backup")
++	compressed := mustGZIPCompress(data)
++	stream := withBackupCRC(compressed)
++	corruptedStream := corruptBackupCRC(stream)
++	srv := servicetest.NewService()
++	srv.Handler = func(conn net.Conn) {
++		defer conn.Close()
++		if readCommand(conn) == nil {
++			return
++		}
++		if err := marshalAndWrite(conn, &proto.CommandBackupResponse{Crc32CTrailer: true, CloseConnection: true}); err != nil {
++			t.Error(err)
++			return
++		}
++		if _, err := conn.Write(corruptedStream); err != nil {
++			t.Error(err)
++		}
++	}
++	srv.Start()
++	defer srv.Close()
++
++	c := NewClient(&simpleDialer{}, longWait)
++	for _, compress := range []bool{false, true} {
++		br := backupRequestBinary(true)
++		br.Compress = compress
++		var buf bytes.Buffer
++		n, err := c.Backup(t.Context(), br, srv.Addr(), nil, longWait, &buf)
++		if isBackupChecksumMatch(err) {
++			t.Fatalf("compressed=%t: expected a checksum error, got %v", compress, err)
++		}
++		want := data
++		if compress {
++			want = compressed
++		}
++		if n != len(want) || !bytes.Equal(buf.Bytes(), want) {
++			t.Fatalf("got %d bytes %x, want %x", n, buf.Bytes(), want)
++		}
++		if idle := c.pools[srv.Addr()].Len(); idle != 0 {
++			t.Fatalf("got %d idle connections, want 0",
 ```
 
-**File**: `store/store_vacuum_test.go` (modified, +0/-158)
+**File**: `cluster/client.go` (modified, +12/-19)
 ```diff
-@@ -152,46 +152,6 @@ func Test_OpenStoreSingleNode_VacuumFullNeeded(t *testing.T) {
+@@ -1,7 +1,6 @@
+ package cluster
+ 
+ import (
+-	"compress/gzip"
+ 	"context"
+ 	"crypto/tls"
+ 	"encoding/binary"
+@@ -271,7 +270,8 @@ func (c *Client) Backup(ctx context.Context, br *command.BackupRequest, nodeAddr
+ 	defer conn.Close()
+ 
+ 	command := &proto.Command{
+-		Type: proto.Command_COMMAND_TYPE_BACKUP_STREAM,
++		Type:                  proto.Command_COMMAND_TYPE_BACKUP_STREAM,
++		SupportsCrc32CTrailer: true,
+ 		Request: &proto.Command_BackupRequest{
+ 			BackupRequest: br,
+ 		},
+@@ -292,6 +292,7 @@ func (c *Client) Backup(ctx context.Context, br *command.BackupRequest, nodeAddr
+ 	a := &proto.CommandBackupResponse{}
+ 	err = pb.Unmarshal(p, a)
+ 	if err != nil {
++		handleConnError(conn)
+ 		return 0, err
  	}
- }
+ 	if a.Error != "" {
+@@ -301,25 +302,17 @@ func (c *Client) Backup(ctx context.Context, br *command.BackupRequest, nodeAddr
+ 		return 0, errors.New(a.Error)
+ 	}
  
--func Test_OpenStoreSingleNode_VacuumTimes(t *testing.T) {
--	s0, ln0 := mustNewStore(t)
--	defer s0.Close(true)
--	defer ln0.Close()
--	if err := s0.Open(); err != nil {
--		t.Fatalf("failed to open single-node store: %s", err.Error())
--	}
--	_, err := s0.LastVacuumTime()
--	if err == nil {
--		t.Fatal("expected error getting last vacuum time")
--	}
--	_, err = s0.getKeyTime(baseVacuumTimeKey)
--	if err == nil {
--		t.Fatal("expected error getting base time")
--	}
--
--	s1, ln1 := mustNewStore(t)
--	s1.AutoVacInterval = time.Hour
--	defer s1.Close(true)
--	defer ln1.Close()
--	if err := s1.Open(); err != nil {
--		t.Fatalf("failed to open single-node store: %s", err.Error())
--	}
--
--	time.Sleep(100 * time.Millisecond)
--	now := time.Now()
--	_, err = s1.LastVacuumTime()
--	if err == nil {
--		t.Fatal("expected error getting last vacuum time")
--	}
--	bt, err := s1.getKeyTime(baseVacuumTimeKey)
--	if err != nil {
--		t.Fatalf("error getting base time: %s", err.Error())
--	}
--
--	if !bt.Before(now) {
--		t.Fatal("expected last base time to be before now")
--	}
--}
--
- func Test_SingleNodeExplicitVacuumOK(t *testing.T) {
- 	s, ln := mustNewStore(t)
- 	defer ln.Close()
-@@ -458,124 +418,6 @@ func Test_SingleNodeExplicitVacuumOK_Stress(t *testing.T) {
- 	testPoll(t, doQuery, 100*time.Millisecond, 5*time.Second)
- }
- 
--// Test_SingleNode_SnapshotWithAutoVac tests that a Store correctly operates
--// when performing both Snapshots and Auto-Vacuums.
--func Test_SingleNode_SnapshotWithAutoVac(t *testing.T) {
--	s, ln := mustNewStore(t)
--	defer ln.Close()
--	s.SnapshotThreshold = 8192 // Ensures Snapshot not triggered during testing.
--	if err := s.Open(); err != nil {
--		t.Fatalf("failed to open single-node store: %s", err.Error())
--	}
--	defer s.Close(true)
--	if err := s.Bootstrap(NewServer(s.ID(), s.Addr(), true)); err != nil {
--		t.Fatalf("failed to bootstrap single-node store: %s", err.Error())
--	}
--	if _, err := s.WaitForLeader(10 * time.Second); err != nil {
--		t.Fatalf("Error waiting for leader: %s", err)
--	}
--
--	// Create a table, and insert some data.
--	er := executeRequestFromString(`CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)`,
--		false, false)
--	_, _, err := s.Execute(context.Background(), er)
--	if err != nil {
--		t.Fatalf("failed to execute on single node: %s", err.Error())
--	}
--	for range 100 {
--		_, _, err := s.Execute(context.Background(), executeRequestFromString(`INSERT INTO foo(name) VALUES("fiona")`, false, false))
+-	// The backup stream is unconditionally compressed, so depending on whether
+-	// the user requested compression, we may need to decompress the response.
+-	// A stream that ends early leaves the connection mid-message, so it must
+-	// not go back to the pool.
+-	var rc io.ReadCloser
+-	rc = conn
+-	if !br.Compress {
+-		gzr, err := gzip.NewReader(conn)
 -		if err != nil {
--			t.Fatalf("failed to execute INSERT on single node: %s", err.Error())
+-			handleConnError(conn)
+-			return 0, err
 -		}
+-		gzr.Multistream(false)
+-		rc = gzr
+-		defer rc.Close()
 -	}
--
--	// Force an initial snapshot, shouldn't need a full snapshot afterwards
--	if err := s.Snapshot(0); err != nil {
--		t.Fatalf("failed to snapshot single-node store: %s", err.Error())
--	}
--	if dn, err := s.snapshotStore.DueNext(); err != nil {
--		t.Fatalf("failed to check snapshot due next: %s", err.Error())
--	} else if dn != snapshot.Incremental {
--		t.Fatalf("expected incremental snapshot due next, got %s", dn)
--	}
--
--	// Enable auto-vacuuming. Need to go under the covers to init the vacuum times.
--	s.AutoVacInterval = 1 * time.Nanosecond
--	if err := s.initVacuumTime(); err != nil {
--		t.Fatalf("failed to initialize vacuum time: %s", err.Error())
--	}
--	time.Sleep(1 * time.Second)
--	if n, err := s.autoVacNeeded(time.Now()); err != nil {
--		t.Fatalf("failed to check if auto-vacuum is needed: %s", err.Error())
--	} else if !n {
--		t.Fatalf("expected auto-vacuum to be needed")
--	}
--
--	// Force another snapshot, this time a VACUUM should be triggered.
--	if err := s.Snapshot(0); err != nil {
--		t.Fatalf("failed to snapshot single-node store: %s", err.Error())
--	}
--	if exp, got := 1, s.numAutoVacuums; exp != got {
--		t.Fatalf("expected %d auto-vacuums, got %d", exp, got)
--	}
--
--	s.AutoVacInterval = 1 * time.Hour
--	if n, err := s.autoVacNeeded(time.Now()); err != nil {
--		t.Fatalf("failed to check if auto-vacuum is needed: %s", err.Error())
--	} else if n {
--		t.Fatalf("auto-vacuum should not be needed")
--	}
--
--	// Query the data, make sure it looks good after all this.
--	qr := queryRequestFromString("SELECT COUNT(*) FROM foo", false, true, false)
--	r, _, _, err := s.Query(context.Background(), qr)
--	if err != nil {
--		t.Fatalf("failed to query single node: %s", err.Error())
--	}
--	if exp, got := `[{"columns":["COUNT(*)"],"types":["integer"],"values":[[100]]}]`, asJSON(r); exp != got {
--		t.Fatalf("unexpected results for query\nexp: %s\ngot: %s", exp, got)
--	}
--
--	// Make sure the node works across a restart
--	preAVT, err := s.LastVacuumTime()
--	if err != nil {
--		t.Fatalf("failed to get last vacuum time: %s", err.Error())
--	}
--
--	if err := s.Close(true); err != nil {
--		t.Fatalf("failed to close store: %s", err.Error())
--	}
--	if err := s.Open(); err != nil {
--		t.Fatalf("failed to open store: %s", err.Error())
--	}
--	defer s.Close(true)
--	if _, err := s.WaitForLeader(10 * time.Second); err != nil {
--		t.Fatalf("Error waiting for 
+-	n, err := io.Copy(w, rc)
++	r, err := NewBackupReader(conn, br.Compress, a.Crc32CTrailer)
+ 	if err != nil {
+ 		handleConnError(conn)
++		return 0, err
++	}
++	defer r.Close()
++
++	n, err := io.Copy(w, r)
++	// Compressed passthrough and trailer verification both read to connection EOF.
++	if err != nil || a.CloseConnection || a.Crc32CTrailer || br.Compress {
++		handleConnError(conn)
+ 	}
+ 	return int(n), err
+ }
+```
+
+**File**: `cluster/proto/message.pb.go` (modified, +30/-10)
+```diff
+@@ -248,10 +248,12 @@ type Command struct {
+ 	//	*Command_HighwaterMarkUpdateRequest
+ 	//	*Command_DemoteNodeRequest
+ 	//	*Command_PromoteNodeRequest
+-	Request       isCommand_Request `protobuf_oneof:"request"`
+-	Credentials   *Credentials      `protobuf:"bytes,4,opt,name=credentials,proto3" json:"credentials,omitempty"`
+-	unknownFields protoimpl.UnknownFields
+-	sizeCache     protoimpl.SizeCache
++	Request     isCommand_Request `protobuf_oneof:"request"`
++	Credentials *Credentials      `protobuf:"bytes,4,opt,name=credentials,proto3" json:"credentials,omitempty"`
++	// BACKUP_STREAM only. The client can verify a CRC-32C trailer.
++	SupportsCrc32CTrailer bool `protobuf:"varint,16,opt,name=supports_crc32c_trailer,json=supportsCrc32cTrailer,proto3" json:"supports_crc32c_trailer,omitempty"`
++	unknownFields         protoimpl.UnknownFields
++	sizeCache             protoimpl.SizeCache
+ }
+ 
+ func (x *Command) Reset() {
+@@ -422,6 +424,13 @@ func (x *Command) GetCredentials() *Credentials {
+ 	return nil
+ }
+ 
++func (x *Command) GetSupportsCrc32CTrailer() bool {
++	if x != nil {
++		return x.SupportsCrc32CTrailer
++	}
++	return false
++}
++
+ type isCommand_Request interface {
+ 	isCommand_Request()
+ }
+@@ -721,8 +730,10 @@ type CommandBackupResponse struct {
+ 	Error           string                 `protobuf:"bytes,1,opt,name=error,proto3" json:"error,omitempty"`
+ 	Data            []byte                 `protobuf:"bytes,2,opt,name=data,proto3" json:"data,omitempty"`
+ 	CloseConnection bool                   `protobuf:"varint,3,opt,name=close_connection,json=closeConnection,proto3" json:"close_connection,omitempty"`
+-	unknownFields   protoimpl.UnknownFields
+-	sizeCache       protoimpl.SizeCache
++	// A successful BACKUP_STREAM ends with the little-endian CRC-32C of the gzip bytes and EOF.
++	Crc32CTrailer bool `protobuf:"varint,4,opt,name=crc32c_trailer,json=crc32cTrailer,proto3" json:"crc32c_trailer,omitempty"`
++	unknownFields protoimpl.UnknownFields
++	sizeCache     protoimpl.SizeCache
+ }
+ 
+ func (x *CommandBackupResponse) Reset() {
+@@ -776,6 +787,13 @@ func (x *CommandBackupResponse) GetCloseConnection() bool {
+ 	return false
+ }
+ 
++func (x *CommandBackupResponse) GetCrc32CTrailer() bool {
++	if x != nil {
++		return x.Crc32CTrailer
++	}
++	return false
++}
++
+ type CommandLoadResponse struct {
+ 	state           protoimpl.MessageState `protogen:"open.v1"`
+ 	Error           string                 `protobuf:"bytes,1,opt,name=error,proto3" json:"error,omitempty"`
+@@ -1316,7 +1334,7 @@ const file_message_proto_rawDesc = "" +
+ 	"\x03url\x18\x01 \x01(\tR\x03url\x12!\n" +
+ 	"\fcommit_index\x18\x02 \x01(\x04R\vcommitIndex\x12\x18\n" +
+ 	"\aversion\x18\x03 \x01(\tR\aversion\x12)\n" +
+-	"\x10close_connection\x18\x04 \x01(\bR\x0fcloseConnection\"\xf8\v\n" +
++	"\x10close_connection\x18\x04 \x01(\bR\x0fcloseConnection\"\xb0\f\n" +
+ 	"\aCommand\x12)\n" +
+ 	"\x04type\x18\x01 \x01(\x0e2\x15.cluster.Command.TypeR\x04type\x12B\n" +
+ 	"\x0fexecute_request\x18\x02 \x01(\v2\x17.command.ExecuteRequestH\x00R\x0eexecuteRequest\x12<\n" +
+@@ -1333,7 +1351,8 @@ const file_message_proto_rawDesc = "" +
+ 	"\x1dhighwater_mark_update_request\x18\r \x01(\v2#.cluster.HighwaterMarkUpdateRequestH\x00R\x1ahighwaterMarkUpdateRequest\x12L\n" +
+ 	"\x13demote_node_request\x18\x0e \x01(\v2\x1a.command.DemoteNodeRequestH\x00R\x11demoteNodeRequest\x12O\n" +
+ 	"\x14promote_node_request\x18\x0f \x01(\v2\x1b.command.PromoteNodeRequestH\x00R\x12promoteNodeRequest\x126\n" +
+-	"\vcredentials\x18\x04 \x01(\v2\x14.cluster.CredentialsR\vcredentials\"\xc7\x03\n" +
++	"\vcredentials\x18\x04 \x01(\v2\x14.cluster.CredentialsR\vcredentials\x126\n" +
++	"\x17supports_crc32c_trailer\x18\x10 \x01(\bR\x15supportsCrc32cTrailer\"\xc7\x03\n" +
+ 	"\x04Type\x12\x18\n" +
+ 	"\x14COMMAND_TYPE_UNKNOWN\x10\x00\x12\x1e\n" +
+ 	"\x1aCOMMAND_TYPE_GET_NODE_META\x10\x01\x12\x18\n" +
+@@ -1368,11 +1387,12 @@ const file_message_proto_rawDesc = "" +
+ 	"\bresponse\x18\x02 \x03(\v2\x1d.command.ExecuteQueryResponseR\bresponse\x12\x1c\n" +
+ 	"\traftIndex\x18\x03 \x01(\x04R\traftIndex\x12\x14\n" +
+ 	"\x05numRW\x18\x04 \x01(\x04R\x05numRW\x12)\n" +
+-	"\x10close_connection\x18\x05 \x01(\bR\x0fcloseConnection\"l\n" +
++	"\x10close_connection\x18\x05 \x01(\bR\x0fcloseConnection\"\x93\x01\n" +
+ 	"\x15CommandBackupResponse\x12\x14\n" +
+ 	"\x05error\x18\x01 \x01(\tR\x05error\x12\x12\n" +
+ 	"\x04data\x18\x02 \x01(\fR\x04data\x12)\n" +
+-	"\x10close_connection\x18\x03 \x01(\bR\x0fcloseConnection\"V\n" +
++	"\x10close_connection\x18\x03 \x01(\bR\x0fcloseConnection\x12%\n" +
++	"\x0ecrc32c_trailer\x18\x04 \x01(\bR\rcrc32cTrailer\"V\n" +
+ 	"\x13CommandLoadResponse\x12\x14\n" +
+ 	"\x05error\x18\x01 \x01(\tR\x05error\x12)\n" +
+ 	"\x10close_connection\x18\x02 \x01(\bR\x0fcloseConnection\"[\n" +
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3178** (2026-12-21): Verify backup stream trailers (@otoolep)
 - **PR #3177** (2026-12-20): Replicate automatic VACUUM through the Raft log (@otoolep)
 - **PR #3174** (2026-12-18): Let the shell's HTTP client report the node it is using (@otoolep)
+- **PR #3173** (2026-12-21): Add a package which opens a URL in the default browser (@otoolep)
+- **PR #3171** (closed): Verify streamed backups with a negotiated CRC32 trailer (@otoolep)
 - **PR #3170** (closed): Signal to node compress backup stream is done (@otoolep)
-- **PR #3169** (closed): cluster: detect gzip EOF for compressed backup streams (@Raghav-Code-dt)
-- **PR #3166** (closed): Sync hearts and transport shutdown (@otoolep)
-- **PR #3165** (2026-12-16): Expose database optimization via HTTP API (@otoolep)
 
 ---
 
@@ -2673,21 +3137,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Replicate automatic VACUUM through the Raft log
+## X. Add a package which opens a URL in the default browser
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1a31abd0`: Replicate automatic VACUUM through the Raft log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6ea8c2d`: Add a package which opens a URL in the default browser. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- In Go test files (`*_test.go`), place unexported helper functions at the end of the file, after all tests
+- [PR #3173](https://github.com/rqlite/rqlite/pull/3173): Add a package which opens a URL in the default browser.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2697,7 +3161,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1a31abd0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6ea8c2d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b5fd051d",
+    "sourceVersion": "b0be220c",
     "license": "Apache-2.0",
-    "contentHash": "9b7fca5d859acfa0a9730bef7c4743eebf351d65aa08ef88cd563a3678726bfa",
-    "lastHarvestedAt": "2026-12-21T13:58:35.409Z",
+    "contentHash": "80550a596821740885371b89cddda2bd5f45827c3f69b8ac011b07dc5097c5e4",
+    "lastHarvestedAt": "2026-12-21T15:03:26.813Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "e981fe43",
+    "sourceVersion": "a9a9e969",
     "license": "MIT",
-    "contentHash": "7bd55215f11051801d5cfdbca4efbacac9f9569d0ee9a013ef5d9bef2db381bc",
-    "lastHarvestedAt": "2026-12-19T21:59:08.124Z",
+    "contentHash": "effcd40ef6ea75a5af438d64f0f6e4e33851e667ac045c3b9dad1569a8f0b3ed",
+    "lastHarvestedAt": "2026-12-21T15:03:11.078Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "fe334a3f",
+    "sourceVersion": "f09f5c19",
     "license": "MIT",
-    "contentHash": "3d1bbc86fed277cf6e4165aaf9dfaa42a81554eabf7ee0279cfcb4438a957bfa",
-    "lastHarvestedAt": "2026-12-21T06:07:19.022Z",
+    "contentHash": "ed43e19916f5daf67aa9f33d58fec2ded3d9f122cd0376dd146c9e42d1335bf9",
+    "lastHarvestedAt": "2026-12-21T15:03:19.846Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "1a31abd0",
+    "sourceVersion": "f6ea8c2d",
     "license": "MIT",
-    "contentHash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
-    "lastHarvestedAt": "2026-12-20T06:09:41.350Z",
+    "contentHash": "7faa66db59af66501405716dada8f4f942690e2cf13229c54606b9911da1047b",
+    "lastHarvestedAt": "2026-12-21T15:03:22.570Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {

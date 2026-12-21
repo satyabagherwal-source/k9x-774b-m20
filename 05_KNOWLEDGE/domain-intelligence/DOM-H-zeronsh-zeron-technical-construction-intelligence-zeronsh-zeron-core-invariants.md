@@ -4,24 +4,24 @@
 {
   "source_repository": "zeronsh/zeron",
   "source_url": "https://github.com/zeronsh/zeron",
-  "source_version": "e981fe43",
+  "source_version": "a9a9e969",
   "license": "MIT",
-  "timestamp": "2026-12-19T21:59:08.505Z",
+  "timestamp": "2026-12-21T15:03:11.641Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeronsh-zeron",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `e981fe43`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T21:59:08.505Z`  
+> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `a9a9e969`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T15:03:11.641Z`  
 > **Learning ID**: `learn-github-zeronsh-zeron`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeronsh/zeron:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:59:06.345Z  
+> **Harvest Timestamp**: 2026-12-21T15:03:09.660Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3986 stars
+- **Stars / Engagement**: 3994 stars
 
 ---
 
@@ -1489,850 +1489,438 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e981fe43` (2026-12-19)
-**Commit Message**: Zeron 0.3.33 (#1881)
+### Incident Patch 1: `fa354a03` (2026-12-21)
+**Commit Message**: Claude accounts: switch a Keychain login through security, so Claude Code can still read it (#1873)
 
-Co-authored-by: Wing <[REDACTED_EMAIL]>
+* Claude accounts: switch a Keychain login through security, so Claude Code can still read it
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Bound interactive Keychain writes and serialize tests that share the security override
+
+Reject an update before spawning security if it would span multiple input lines. Do not propagate stderr from interactive writes, which can echo sensitive input. Use the same test lock for Claude and Antigravity.
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+---------
+
+Co-authored-by: absndzuma <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-**File**: `Cargo.lock` (modified, +33/-33)
+**File**: `apps/zeron/src/bin/zeron-engine.rs` (modified, +0/-4)
 ```diff
-@@ -8271,7 +8271,7 @@ dependencies = [
+@@ -3,10 +3,6 @@
+ use zeron_cli::{Engines, Launch};
  
- [[package]]
- name = "zatex"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "tiny-skia",
-  "ttf-parser",
-@@ -8340,7 +8340,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -8369,7 +8369,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-audio"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "base64 0.22.1",
-  "cpal 0.18.2",
-@@ -8381,7 +8381,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-cli"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -8397,7 +8397,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-client"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8428,7 +8428,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-doc"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "chrono",
-  "loro",
-@@ -8443,7 +8443,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-engine"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "alacritty_terminal",
-  "anyhow",
-@@ -8505,7 +8505,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-harness"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8541,7 +8541,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-launch"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "libc",
-  "tempfile",
-@@ -8550,14 +8550,14 @@ dependencies = [
- 
- [[package]]
- name = "zeron-markdown"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "pulldown-cmark",
- ]
- 
- [[package]]
- name = "zeron-mcp"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8584,7 +8584,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-mobile"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "async-trait",
-  "serde",
-@@ -8611,14 +8611,14 @@ dependencies = [
- 
- [[package]]
- name = "zeron-mobile-bindgen"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "uniffi",
- ]
- 
- [[package]]
- name = "zeron-notify"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "objc",
-  "sha2",
-@@ -8627,19 +8627,19 @@ dependencies = [
- 
- [[package]]
- name = "zeron-orb"
--version = "0.3.32"
-+version = "0.3.33"
- 
- [[package]]
- name = "zeron-plugin-guard"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "serde_json",
-  "tempfile",
- ]
- 
- [[package]]
- name = "zeron-preview"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8669,11 +8669,11 @@ dependencies = [
- 
- [[package]]
- name = "zeron-preview-label"
--version = "0.3.32"
-+version = "0.3.33"
- 
- [[package]]
- name = "zeron-proto"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "chrono",
-  "pulldown-cmark",
-@@ -8684,7 +8684,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-rpc"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8705,7 +8705,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-sync"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "base64 0.22.1",
-  "block2",
-@@ -8731,7 +8731,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-syntax"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "thiserror 2.0.20",
-  "tree-sitter",
-@@ -8766,14 +8766,14 @@ dependencies = [
- 
- [[package]]
- name = "zeron-term"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "alacritty_terminal",
- ]
- 
- [[package]]
- name = "zeron-term-link"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8790,7 +8790,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-text"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "core-foundation 0.10.1",
-  "core-graphics",
-@@ -8807,7 +8807,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-theme"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -8822,7 +8822,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-update"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "futures",
-@@ -8839,11 +8839,11 @@ dependencies = [
- 
- [[package]]
- name = "zeron-veil"
--version = "0.3.32"
-+version = "0.3.33"
- 
- [[package]]
- name = "zeron-visual"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "base64 0.22.1",
-  "gltf",
-@@ -8855,7 +8855,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-visual-gpu"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "image",
-  "pollster",
-@@ -8866,7 +8866,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-voice"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "cpal 0.17.3",
-@@ -8884,7 +8884,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-voice-media"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "async-trait",
-  "semver",
-@@ -8899,7 +8899,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-voice-session"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "async-trait",
-  "futures",
+ fn main() -> anyhow::Result<()> {
+-    #[cfg(target_os = "macos")]
+-    if std::env::args().nth(1).as_deref() == Some("--keychain-update-helper") {
+-        std::process::exit(zeron_engine::agent_accounts::run_keychain_update_helper());
+-    }
+     if let Some(result) = zeron_mcp::cli::try_fast_path() {
+         return result;
+     }
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `apps/zeron/src/main.rs` (modified, +0/-4)
 ```diff
-@@ -37,7 +37,7 @@ members = [
- ]
+@@ -1,10 +1,6 @@
+ use zeron_cli::{Engines, Launch};
  
- [workspace.package]
--version = "0.3.32"
-+version = "0.3.33"
- edition = "2024"
- license = "MIT"
- publish = false
+ fn main() -> anyhow::Result<()> {
+-    #[cfg(target_os = "macos")]
+-    if std::env::args().nth(1).as_deref() == Some("--keychain-update-helper") {
+-        std::process::exit(zeron_engine::agent_accounts::run_keychain_update_helper());
+-    }
+     if std::env::args().nth(1).as_deref() == Some("--builtin-plugins-digest") {
+         println!("{}", zeron_engine::builtin_plugins_digest());
+         return Ok(());
 ```
 
-**File**: `apps/zgx/Cargo.lock` (modified, +12/-12)
+**File**: `crates/engine/src/agent_accounts.rs` (modified, +134/-169)
 ```diff
-@@ -6530,7 +6530,7 @@ dependencies = [
+@@ -5262,11 +5262,6 @@ impl AgentAccounts {
+     }
+ }
  
- [[package]]
- name = "zatex"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "ttf-parser",
- ]
-@@ -6696,7 +6696,7 @@ checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+-#[cfg(target_os = "macos")]
+-pub fn run_keychain_update_helper() -> i32 {
+-    keychain::run_update_helper()
+-}
+-
+ #[cfg(any(target_os = "macos", all(unix, test)))]
+ async fn run_stdin_helper(
+     bin: &Path,
+@@ -5341,10 +5336,6 @@ mod keychain {
+     pub(super) static UPDATE_EXISTING_OVERRIDE: std::sync::Mutex<Option<UpdateExistingHook>> =
+         std::sync::Mutex::new(None);
  
- [[package]]
- name = "zeron-cli"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -6711,15 +6711,15 @@ dependencies = [
+-    #[cfg(test)]
+-    pub(super) static SECURITY_TEST_LOCK: tokio::sync::Mutex<()> =
+-        tokio::sync::Mutex::const_new(());
+-
+     fn security_bin() -> std::path::PathBuf {
+         #[cfg(test)]
+         if let Some(path) = SECURITY_OVERRIDE.lock().unwrap().clone() {
+@@ -5707,151 +5698,36 @@ mod keychain {
+         (None, None, None)
+     }
  
- [[package]]
- name = "zeron-launch"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "libc",
-  "windows-sys 0.61.2",
- ]
+-    #[link(name = "Security", kind = "framework")]
+-    unsafe extern "C" {
+-        static kSecClass: core_foundation::string::CFStringRef;
+-        static kSecClassGenericPassword: core_foundation::string::CFStringRef;
+-        static kSecAttrService: core_foundation::string::CFStringRef;
+-        static kSecAttrAccount: core_foundation::string::CFStringRef;
+-        static kSecMatchSearchList: core_foundation::string::CFStringRef;
+-        static kSecUseAuthenticationUI: core_foundation::string::CFStringRef;
+-        static kSecUseAuthenticationUIFail: core_foundation::string::CFStringRef;
+-        static kSecValueData: core_foundation::string::CFStringRef;
+-        fn SecKeychainSetUserInteractionAllowed(state: u8) -> i32;
+-        fn SecKeychainOpen(
+-            path_name: *const std::ffi::c_char,
+-            keychain: *mut core_foundation::base::CFTypeRef,
+-        ) -> i32;
+-        fn SecItemUpdate(
+-            query: core_foundation::dictionary::CFDictionaryRef,
+-            attributes_to_update: core_foundation::dictionary::CFDictionaryRef,
+-        ) -> i32;
+-    }
+-
+-    const ERR_SEC_SUCCESS: i32 = 0;
+-    const ERR_SEC_ITEM_NOT_FOUND: i32 = -25300;
+-    const ERR_SEC_NO_SUCH_KEYCHAIN: i32 = -25294;
+-    const ERR_SEC_INTERACTION_NOT_ALLOWED: i32 = -25308;
+-
+-    #[derive(Serialize, Deserialize)]
+-    struct UpdateHelperRequest {
+-        service: String,
+-        account: String,
+-        keychain: String,
+-        secret: String,
+-    }
+-
+-    pub(super) fn run_update_helper() -> i32 {
+-        use std::io::Read as _;
+-
+-        let mut raw = Vec::new();
+-        if std::io::stdin()
+-            .take(256 * 1024 + 1)
+-            .read_to_end(&mut raw)
+-            .is_err()
+-            || raw.len() > 256 * 1024
+-        {
+-            eprintln!("invalid keychain update request");
+-            return 2;
+-        }
+-        let Ok(req) = serde_json::from_slice::<UpdateHelperRequest>(&raw) else {
+-            eprintln!("malformed keychain update request");
+-            return 2;
+-        };
+-        let target = KeychainItemTarget {
+-            account: req.account,
+-            keychain: req.keychain,
+-        };
+-        match update_existing_item_sync(&req.service, &target, &req.secret) {
+-            WriteExistingResult::Updated => 0,
+-            WriteExistingResult::Missing => ITEM_NOT_FOUND,
+-            WriteExistingResult::Ambiguous => {
+-                eprintln!("ambiguous keychain item");
+-                3
+-            }
+-            WriteExistingResult::Unknown => {
+-                eprintln!("keychain did not answer");
+-                4
+-            }
+-            WriteExistingResult::Failed(err) => {
+-                eprintln!("{err}");
+-                1
+-            }
+-        }
+-    }
++    // security -i reads into a 4096-byte line buffer. A split command can
++    // update a default item before the trailing fragment reports an error.
++    // Reserve the NUL terminator and count the final newline in the command.
++    const MAX_UPDATE_LINE: usize = 4095;
  
- [[package]]
- name = "zeron-notify"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "objc",
-  "sha2",
-@@ -6728,18 +6728,18 @@ dependencies = [
- 
- [[package]]
- name = "zeron-plugin-guard"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "serde_json",
- ]
- 
- [[package]]
- name = "zeron-preview-label"
--version = "0.3.32"
-+version = "0.3.33"
- 
- [[package]]
- name = "zeron-proto"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "chrono",
-  "pulldown-cmark 0.12.2",
-@@ -6750,7 +6750,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-theme"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -6764,7 +6764,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-update"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "futures",
-@@ -6781,7 +6781,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-visual"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "base64 0.22.1",
-  "gltf",
-@@ -6793,7 +6793,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-visual-gpu"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "pollster",
-  "tracing",
-@@ -6803,7 +6803,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-voice"
--version = "0.3.32"
-+version = "0.3.33"
- dependencies = [
-  "anyhow",
-  "cpal",
+-    fn update_existing_item_sync(
++    pub(super) fn update_command(
+         service: &str,
+         target: &KeychainItemTarget,
+         json: &str,
+-    ) -> WriteExistingResult {
+-        use core_foundation::array::CFArray;
+-        use core_foundation::base::{CFType, CFTypeRef, TCFType};
+-        use core_foundation::data::CFData;
+-        use core_foundation::dictionary::CFDictionary;
+-        use core_foundation::string::CFString;
+-
+-        let Ok(c_path) = std::ffi::CString::new(target.keychain.as_str()) else {
+-            return WriteExistingResult::Missing;
+-        };
+-        unsafe {
+-            let set_status = SecKeychainSetUserInteractionAllowed(0);
+-            if set_status != ERR_SEC_SUCCESS {
+-                return WriteExistingResult::Failed(format!(
+-                    "Keychain noninteractive mode failed (OSStatus {set_status})"
+-                ));
+-            }
+-            let mut kc_ref: CFTypeRef = std::ptr::null();
+-            let open_status = SecKeychainOpen(c_path.as_ptr(), &mut kc_ref);
+-            if open_status != ERR_SEC_SUCCESS || kc_ref.is_null() {
+-                return match open_status {
+-
 ```
 
 ---
 
-### Incident Patch 2: `3875feb1` (2026-12-19)
-**Commit Message**: zgx: pin to zgx main (95de34156), no backport branch (#1880)
+### Incident Patch 2: `45c33bc6` (2026-12-20)
+**Commit Message**: Use stable download URLs for every desktop build on zeron.sh
 
-apps/zgx now builds on zgx main instead of a backport branch. It brings
-in every script being equal (plugins fully trusted, so the app-side
-grants and plugin network guard go), zgx's mlua fork for the engine and
-visual crates, and zgx #3624, which stops a display: contents node from
-taking the pointer: with plugins loaded the transcript couldn't be
-scrolled, pressed or selected.
-
-The composer's ⌘L hint goes; ⌘L still focuses the composer.
-
-Co-authored-by: Wing <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +31/-30)
+**File**: `apps/landing/README.md` (modified, +1/-1)
 ```diff
-@@ -3576,34 +3576,6 @@ dependencies = [
-  "windows-sys 0.61.2",
- ]
+@@ -27,7 +27,7 @@ src/
+     home/          one file per section of the landing page
+   data/            releases (every download), agents, voices, site links
+   lib/downloads    which build a visitor is offered; tested, no DOM
+-  scripts/         downloads.ts points the page's links at the latest release
++  scripts/         downloads.ts picks the visitor's build and displays the version
+   styles/global    the tokens, taken from the app's own dark theme
+ public/
+   telemetry.js     the page-view counter, served exactly as written
+```
+
+**File**: `apps/landing/public/telemetry.js` (modified, +2/-2)
+```diff
+@@ -64,11 +64,11 @@
+       if (event.defaultPrevented) return;
+       let url;
+       try { url = new URL(link.href); } catch { return; }
+-      const release = url.pathname.match(/^\/releases\/zeron-(\d+\.\d+\.\d+)-(macos-arm64\.dmg|windows-x86_64\.zip|linux-(?:x86_64|aarch64)\.tar\.gz)$/);
++      const release = url.pathname.match(/^\/releases\/zeron-(latest|\d+\.\d+\.\d+)-(macos-arm64\.dmg|windows-x86_64(?:-setup\.exe|\.zip)|linux-(?:x86_64|aarch64)\.tar\.gz)$/);
+       if (url.origin !== "https://zeron.sh" || !release) return;
+       capture("download_clicked", {
+         placement,
+-        version: release[1],
++        version: release[1] === "latest" ? document.querySelector("[data-release-version]")?.textContent || "latest" : release[1],
+         platform: release[2].split("-")[0],
+         architecture: release[2].split("-")[1].split(".")[0],
+       });
+```
+
+**File**: `apps/landing/src/components/home/Downloads.astro` (modified, +2/-11)
+```diff
+@@ -1,5 +1,5 @@
+ ---
+-import { ANDROID_APK, APP_STORE, DESKTOP_BUILDS, FALLBACK_VERSION, INSTALL_COMMAND, RELEASE_NOTES_URL, type BuildId } from "../../data/releases.ts";
++import { ANDROID_APK, APP_STORE, DESKTOP_BUILDS, INSTALL_COMMAND, RELEASE_NOTES_URL, type BuildId } from "../../data/releases.ts";
+ import { buildUrl } from "../../lib/downloads.ts";
+ import Button from "../ui/Button.astro";
+ import CopyCommand from "../ui/CopyCommand.astro";
+@@ -27,7 +27,7 @@ const builds = Object.entries(DESKTOP_BUILDS) as [BuildId, (typeof DESKTOP_BUILD
+               <PlatformMark platform={build.platform} />
+               <span class="name">{build.name}</span>
+               <span class="detail">{build.detail}</span>
+-              <Button tone="secondary" size="sm" href={buildUrl(FALLBACK_VERSION, id)} data-build={id}>Download</Button>
++              <Button tone="secondary" size="sm" href={buildUrl(id)}>Download</Button>
+             </li>
+           ))
+         }
+@@ -57,15 +57,6 @@ const builds = Object.entries(DESKTOP_BUILDS) as [BuildId, (typeof DESKTOP_BUILD
+   </div>
+ </section>
  
--[[package]]
--name = "mlua"
--version = "0.12.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7a7ae6b65bf54b7fdd4cf5b6f44f60862350ebf3fe3779b3a9cc005e7fa14f81"
--dependencies = [
-- "bstr",
-- "either",
-- "libc",
-- "mlua-sys",
-- "num-traits",
-- "parking_lot",
-- "rustc-hash 2.1.3",
--]
+-<script>
+-  for (const el of document.querySelectorAll<HTMLElement>("[data-release-version]")) {
+-    new MutationObserver(() => {
+-      const line = el.closest<HTMLElement>(".version");
+-      if (line && el.textContent) line.hidden = false;
+-    }).observe(el, { childList: true });
+-  }
+-</script>
 -
--[[package]]
--name = "mlua-sys"
--version = "0.13.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1631cda17bd6486410ab751d91f5fd4484f441589278cdad879eb3afc721a285"
--dependencies = [
-- "cc",
-- "cfg-if",
-- "libc",
-- "luau0-src",
-- "pkg-config",
--]
+ <style>
+   .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+   .lead { margin-top: 14px; max-width: 34em; }
+```
+
+**File**: `apps/landing/src/data/releases.ts` (modified, +0/-2)
+```diff
+@@ -2,8 +2,6 @@ export const RELEASES_URL = "https://zeron.sh/releases/";
+ export const RELEASE_NOTES_URL = "https://github.com/zeronsh/zeron/releases/latest";
+ export const INSTALL_COMMAND = "curl -fsSL https://zeron.sh/install.sh | sh";
+ 
+-export const FALLBACK_VERSION = "0.2.97";
 -
- [[package]]
- name = "moxcms"
- version = "0.8.1"
-@@ -8491,7 +8463,6 @@ dependencies = [
-  "image",
-  "libc",
-  "loro",
-- "mlua",
-  "notify 7.0.0",
-  "portable-pty",
-  "reqwest",
-@@ -8528,6 +8499,7 @@ dependencies = [
-  "zeron-theme",
-  "zeron-update",
-  "zeron-visual",
-+ "zgx-mlua",
-  "zip",
- ]
+ export type Platform = "macos" | "windows" | "linux" | "ios" | "android";
  
-@@ -8876,9 +8848,9 @@ dependencies = [
-  "base64 0.22.1",
-  "gltf",
-  "image",
-- "mlua",
-  "naga",
-  "thiserror 2.0.20",
-+ "zgx-mlua",
- ]
- 
- [[package]]
-@@ -8976,6 +8948,35 @@ dependencies = [
-  "syn 3.0.3",
- ]
- 
-+[[package]]
-+name = "zgx-mlua"
-+version = "0.12.11"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "082c1cea181e26ddda745d79cdc7881fbd663f4ae89154fc1611bb2a5819188d"
-+dependencies = [
-+ "bstr",
-+ "either",
-+ "libc",
-+ "luau0-src",
-+ "num-traits",
-+ "parking_lot",
-+ "rustc-hash 2.1.3",
-+ "zgx-mlua-sys",
-+]
-+
-+[[package]]
-+name = "zgx-mlua-sys"
-+version = "0.13.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a6c25d6cd869746c86c276e380cb4ff0a40f1bf1ba699ec5d0fbd24fd1cfbe46"
-+dependencies = [
-+ "cc",
-+ "cfg-if",
-+ "libc",
-+ "luau0-src",
-+ "pkg-config",
-+]
-+
- [[package]]
- name = "zip"
- version = "7.2.0"
+ export interface DesktopBuild {
 ```
 
-**File**: `apps/zgx/Cargo.lock` (modified, +237/-94)
+**File**: `apps/landing/src/lib/downloads.test.ts` (modified, +5/-16)
 ```diff
-@@ -30,20 +30,21 @@ dependencies = [
- [[package]]
- name = "accesskit_atspi_common"
- version = "0.19.1"
--source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
-+source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-  "atspi-common",
-  "phf",
-  "serde",
-+ "unicode-segmentation",
-  "zvariant",
- ]
+@@ -1,6 +1,6 @@
+ import { describe, expect, test } from "vitest";
+ import { ANDROID_APK } from "../data/releases.ts";
+-import { acceptVersion, buildUrl, detectTarget, targetUrl } from "./downloads.ts";
++import { buildUrl, detectTarget, targetUrl } from "./downloads.ts";
  
- [[package]]
- name = "accesskit_consumer"
- version = "0.38.0"
--source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
-+source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
- dependencies = [
-  "accesskit",
-  "hashbrown 0.16.1",
-@@ -66,7 +67,7 @@ dependencies = [
- [[package]]
- name = "accesskit_macos"
- version = "0.26.3"
--source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
-+source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-@@ -79,7 +80,7 @@ dependencies = [
- [[package]]
- name = "accesskit_unix"
- version = "0.22.1"
--source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
-+source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
- dependencies = [
-  "accesskit",
-  "accesskit_atspi_common",
-@@ -96,7 +97,7 @@ dependencies = [
- [[package]]
- name = "accesskit_windows"
- version = "0.34.0"
--source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
-+source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-@@ -501,6 +502,15 @@ version = "0.23.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+ describe("detectTarget", () => {
+   test.each([
+@@ -30,22 +30,11 @@ describe("detectTarget", () => {
  
-+[[package]]
-+name = "bincode"
-+version = "1.3.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad"
-+dependencies = [
-+ "serde",
-+]
-+
- [[package]]
- name = "bit-set"
- version = "0.9.1"
-@@ -1356,6 +1366,49 @@ dependencies = [
-  "simd-adler32",
- ]
- 
-+[[package]]
-+name = "fearless_simd"
-+version = "1.3.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599"
-+
-+[[package]]
-+name = "filtra"
-+version = "0.1.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f4fe2f96c3e8a70b25d12e19aee14e2680d8a8655e568debdc42803873014adc"
-+dependencies = [
-+ "filtra_core",
-+ "filtra_kernels",
-+ "filtra_types",
-+]
-+
-+[[package]]
-+name = "filtra_core"
-+version = "0.1.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4d882e6081d3977a22432dd752f4b031e0ec36b0dc7b038dd245b48c79b59a85"
-+dependencies = [
-+ "filtra_types",
-+]
-+
-+[[package]]
-+name = "filtra_kernels"
-+version = "0.1.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "db6d702fd6fdb7ee6853aa518ede0e9eeb872f3ae0808e461d9f9c0ab2b851dc"
-+dependencies = [
-+ "fearless_simd",
-+ "filtra_core",
-+ "filtra_types",
-+]
-+
-+[[package]]
-+name = "filtra_types"
-+version = "0.1.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "41f1c187a92e1ee39a2e70ca7c569d53302c13ed721cce8deefe834595263d9f"
-+
- [[package]]
- name = "find-msvc-tools"
- version = "0.1.15"
-@@ -1779,6 +1832,7 @@ dependencies = [
-  "cfg-if",
-  "crunchy",
-  "num-traits",
-+ "serde",
-  "zerocopy",
- ]
- 
-@@ -1811,6 +1865,8 @@ dependencies = [
-  "allocator-api2",
-  "equivalent",
-  "foldhash 0.2.0",
-+ "serde",
-+ "serde_core",
- ]
- 
- [[package]]
-@@ -2220,6 +2276,12 @@ version = "0.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "09e54e57b4c48b40f7aec75635392b12b3421fa26fe8b4332e63138ed278459c"
- 
-+[[package]]
-+name = "imagesize"
-+version = "0.15.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "65b27460c2c92b037f3f94c538ed9a3342f3fdf923606781629ccb35f82d042a"
-+
- [[package]]
- name = "indexmap"
- version = "2.14.2"
-@@ -2228,6 +2290,8 @@ checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
- dependencies = [
-  "equivalent",
-  "hashbrown 0.17.1",
-+ "serde",
-+ "serde_core",
- ]
- 
- [[package]]
-@@ -2688,34 +2752,6 @@ dependencies = [
-  "windows-sys 0.61.2",
- ]
- 
--[[package]]
--name = "mlua"
--version = "0.12.2"
--source = "registry+https://github.com/rust-lang/crates.io-
+ describe("urls", () => {
+   test("a desktop build's file under the release", () => {
+-    expect(buildUrl("0.2.98", "windows")).toBe("https://zeron.sh/releases/zeron-0.2.98-windows-x86_64-setup.exe");
+-    expect(targetUrl({ kind: "desktop", build: "linux-arm" }, "1.0.0")).toBe("https://zeron.sh/releases/zeron-1.0.0-linux-aarch64.tar.gz");
++    expect(buildUrl("windows")).toBe("https://zeron.sh/releases/zeron-latest-windows-x86_64-setup.exe");
++    expect(targetUrl({ kind: "desktop", build: "linux-arm" })).toBe("https://zeron.sh/releases/zeron-latest-linux-aarch64.tar.gz");
+   });
+   test("android has one stable file; the table has none", () => {
+-    expect(targetUrl({ kind: "android" }, "0.2.98")).toBe(ANDROID_APK);
+-    expect(targetUrl({ kind: "table" }, "0.2.98")).toBeNull();
+-  });
+-});
+-
+-describe("acceptVersion", () => {
+-  test("takes a newer or equal release", () => {
+-    expect(acceptVersion("0.3.7\n", "0.2.97")).toBe("0.3.7");
+-    expect(acceptVersion("0.2.97", "0.2.97")).toBe("0.2.97");
+-    expect(acceptVersion("1.0.0", "0.9.99")).toBe("1.0.0");
+-  });
+-  test.each(["<script>alert(1)</script>", "0.2.96", "", "0.3", "v0.3.7", "0.3.7-beta"])("refuses %j", (text) => {
+-    expect(acceptVersion(text, "0.2.97")).toBeNull();
++    expect(targetUrl({ kind: "android" })).toBe(ANDROID_APK);
++    expect(targetUrl({ kind: "table" })).toBeNull();
+   });
+ });
 ```
 
-**File**: `apps/zgx/Cargo.toml` (modified, +16/-14)
+**File**: `apps/landing/src/lib/downloads.ts` (modified, +5/-16)
 ```diff
-@@ -17,12 +17,12 @@ layout_probe = []
+@@ -1,4 +1,4 @@
+-import { ANDROID_APK, DESKTOP_BUILDS, FALLBACK_VERSION, RELEASES_URL, type BuildId } from "../data/releases.ts";
++import { ANDROID_APK, DESKTOP_BUILDS, RELEASES_URL, type BuildId } from "../data/releases.ts";
  
- [dependencies]
- lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode"] }
--zgx = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["mimalloc", "terminal", "webkitgtk"] }
--zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["inspect", "i18n", "scene3d"] }
--zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", default-features = false }
-+zgx = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["mimalloc", "terminal", "webkitgtk"] }
-+zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["inspect", "i18n", "scene3d"] }
-+zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", default-features = false }
- rusqlite = { version = "0.32", features = ["bundled", "limits", "hooks"] }
--zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", default-features = false, features = ["fetch"] }
-+zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", default-features = false, features = ["fetch"] }
- image = { version = "0.25.10", default-features = false, features = ["webp", "ico"] }
- ureq = { version = "2", features = ["json"] }
- png = "0.18"
-@@ -67,23 +67,25 @@ block = "0.1"
- core-foundation = "0.10"
- core-graphics = { version = "0.24", features = ["elcapitan", "highsierra", "link"] }
- foreign-types = "0.5"
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["ghostty"] }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["ghostty"] }
+ export interface Client {
+   userAgent?: string;
+@@ -24,22 +24,11 @@ export function detectTarget(client: Client): Target {
+   return { kind: "table" };
+ }
  
- [target.'cfg(windows)'.dependencies]
- windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Console", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Time", "Win32_UI_WindowsAndMessaging"] }
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["webview2"] }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["webview2"] }
+-export function buildUrl(version: string, build: BuildId): string {
+-  return `${RELEASES_URL}zeron-${version}-${DESKTOP_BUILDS[build].file}`;
++export function buildUrl(build: BuildId): string {
++  return `${RELEASES_URL}zeron-latest-${DESKTOP_BUILDS[build].file}`;
+ }
  
- [target.'cfg(target_os = "linux")'.dependencies]
- libdbus-sys = { version = "0.2.7", features = ["vendored"] }
- 
- [patch.crates-io]
--wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
--winit = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
--accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
--accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
--accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
--accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
--accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
-+wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+winit = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+zgx-mlua = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
-+zgx-mlua-sys = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
- 
- [profile.dev.package."*"]
- opt-level = 3
+-export function targetUrl(target: Target, version: string): string | null {
+-  if (target.kind === "desktop") return buildUrl(version, target.build);
++export function targetUrl(target: Target): string | null {
++  if (target.kind === "desktop") return buildUrl(target.build);
+   return target.kind === "android" ? ANDROID_APK : null;
+ }
+-
+-export function acceptVersion(text: string, floor: string = FALLBACK_VERSION): string | null {
+-  const version = text.trim();
+-  if (!/^\d+\.\d+\.\d+$/.test(version)) return null;
+-  const a = version.split(".").map(Number);
+-  const b = floor.split(".").map(Number);
+-  for (let i = 0; i < 3; i++) {
+-    if (a[i]! !== b[i]!) return a[i]! > b[i]! ? version : null;
+-  }
+-  return version;
+-}
 ```
 
-**File**: `apps/zgx/plugins-builtin/git/zeron.luau` (modified, +6/-0)
+**File**: `apps/landing/src/scripts/downloads.ts` (modified, +18/-23)
 ```diff
-@@ -711,6 +711,12 @@ return function(id: string): any
- 		publish_items()
- 	end
+@@ -1,15 +1,9 @@
+-import { DESKTOP_BUILDS, FALLBACK_VERSION, RELEASES_URL, type BuildId } from "../data/releases.ts";
+-import { acceptVersion, buildUrl, detectTarget, targetUrl } from "../lib/downloads.ts";
++import { DESKTOP_BUILDS, RELEASES_URL } from "../data/releases.ts";
++import { detectTarget, targetUrl } from "../lib/downloads.ts";
  
-+	function M.command(spec: { [string]: any })
-+		local named = table.clone(spec)
-+		named.id = `{id}/{spec.id}`
-+		ui.command(named)
-+	end
-+
- 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
- 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
- 		local kind = `{id}.{name}`
+ const target = detectTarget(navigator);
+-
+-function apply(version: string): void {
+-  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-build]")) {
+-    const id = link.dataset.build as BuildId;
+-    if (id in DESKTOP_BUILDS) link.href = buildUrl(version, id);
+-  }
+-  const url = targetUrl(target, version);
+-  if (!url) return;
++const url = targetUrl(target);
++if (url) {
+   const words =
+     target.kind === "desktop"
+       ? { os: target.build, label: DESKTOP_BUILDS[target.build].label, hint: DESKTOP_BUILDS[target.build].hint }
+@@ -24,16 +18,17 @@ function apply(version: string): void {
+   }
+ }
+ 
+-apply(FALLBACK_VERSION);
+-fetch(`${RELEASES_URL}latest.txt`, { credentials: "omit" })
+-  .then((response) => (response.ok ? response.text() : Promise.reject()))
+-  .then((text) => {
+-    const version = acceptVersion(text);
+-    if (!version) return;
+-    apply(version);
+-    for (const el of document.querySelectorAll<HTMLElement>("[data-release-version]")) {
+-      el.textContent = version;
+-      el.hidden = false;
+-    }
+-  })
+-  .catch(() => {});
++// The release lookup is informational. Downloads resolve independently at click time.
++const badge = document.querySelector<HTMLElement>("[data-release-version]");
++if (badge) {
++  fetch(`${RELEASES_URL}latest.txt`, { credentials: "omit", cache: "no-store" })
++    .then(async (response) => {
++      if (!response.ok) return;
++      const version = (await response.text()).trim();
++      if (!/^\d+\.\d+\.\d+$/.test(version)) return;
++      badge.textContent = version;
++      const line = badge.closest<HTMLElement>(".version");
++      if (line) line.hidden = false;
++    })
++    .catch(() => {});
++}
 ```
 
-**File**: `apps/zgx/plugins-builtin/github/watch.luau` (modified, +1/-1)
+**File**: `apps/landing/tests/site.test.ts` (modified, +3/-4)
 ```diff
-@@ -366,7 +366,7 @@ return function(zeron: any, pulls: any)
- 		beat += 1
- 		round()
- 	end)
--	ui.command {
-+	zeron.command {
- 		id = "refresh",
- 		title = zeron.s("command.refresh"),
- 		run = function()
-```
-
-**File**: `apps/zgx/plugins-builtin/github/zeron.luau` (modified, +6/-0)
-```diff
-@@ -711,6 +711,12 @@ return function(id: string): any
- 		publish_items()
- 	end
+@@ -1,16 +1,15 @@
+ import { readFileSync } from "node:fs";
+ import { describe, expect, test } from "vitest";
+-import { ANDROID_APK, APP_STORE, DESKTOP_BUILDS, FALLBACK_VERSION, RELEASES_URL } from "../src/data/releases.ts";
++import { ANDROID_APK, APP_STORE, DESKTOP_BUILDS, RELEASES_URL } from "../src/data/releases.ts";
  
-+	function M.command(spec: { [string]: any })
-+		local named = table.clone(spec)
-+		named.id = `{id}/{spec.id}`
-+		ui.command(named)
-+	end
-+
- 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
- 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
- 		local kind = `{id}.{name}`
-```
-
-**File**: `apps/zgx/plugins-builtin/parallax-scenes/zeron.luau` (modified, +6/-0)
-```diff
-@@ -711,6 +711,12 @@ return function(id: string): any
- 		publish_items()
- 	end
+ const page = (name: string) => readFileSync(new URL(`../dist/${name}`, import.meta.url), "utf8");
+ const home = page("index.html");
  
-+	function M.command(spec: { [string]: any })
-+		local named = table.clone(spec)
-+		named.id = `{id}/{spec.id}`
-+		ui.command(named)
-+	end
-+
- 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
- 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
- 		local kind = `{id}.{name}`
-```
-
-**File**: `apps/zgx/plugins-dev/account-pin/zeron.luau` (modified, +6/-0)
-```diff
-@@ -711,6 +711,12 @@ return function(id: string): any
- 		publish_items()
- 	end
+ describe("the landing page, built", () => {
+-  test("links every desktop build at the fallback version without script", () => {
++  test("links every desktop build through the latest release without script", () => {
+     for (const [id, build] of Object.entries(DESKTOP_BUILDS)) {
+-      const href = `${RELEASES_URL}zeron-${FALLBACK_VERSION}-${build.file}`;
++      const href = `${RELEASES_URL}zeron-latest-${build.file}`;
+       expect(home, id).toContain(`href="${href}"`);
+-      expect(home, id).toContain(`data-build="${id}"`);
+     }
+   });
  
-+	function M.command(spec: { [string]: any })
-+		local named = table.clone(spec)
-+		named.id = `{id}/{spec.id}`
-+		ui.command(named)
-+	end
-+
- 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
- 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
- 		local kind = `{id}.{name}`
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1894** (2026-12-21): Zeron 0.3.35 (@wingleeio)
+- **PR #1892** (2026-12-20): Zeron 0.3.34 (@wingleeio)
+- **PR #1884** (2026-12-20): macOS: clean up orphaned Keychain helpers when GitHub CLI exits (@wingleeio)
 - **PR #1881** (2026-12-19): Zeron 0.3.33 (@wingleeio)
 - **PR #1880** (2026-12-19): zgx: pin to zgx main (95de34156), no backport branch (@wingleeio)
-- **PR #1867** (2026-12-17): Codex: offer to continue a disconnected turn after macOS wakes (@qvipin)
-- **PR #1858** (2026-12-14): fix(mcp): request offline_access so OAuth MCP servers issue refresh tokens (@Gratenes)
-- **PR #1857** (2026-12-13): fix(vault): accept up to 1024 MCP OAuth scopes (@Gratenes)
-- **PR #1855** (2026-12-13): iOS: keep a chat's real model, level, provider and sandbox when they're newer than the app (@wingleeio)
+- **PR #1873** (2026-12-21): Claude accounts: switch a Keychain login through security, so Claude Code can still read it (@absndzuma)
 
 ---
 
@@ -2346,101 +1934,6 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Zeron 0.3.33
-
-**RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `e981fe43`: Zeron 0.3.33. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-version = "0.3.33"
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-version = "0.3.32"
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e981fe43` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b5fd051d",
+  "source_version": "b0be220c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T13:58:36.077Z",
+  "timestamp": "2026-12-21T15:03:27.339Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b5fd051d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T13:58:36.077Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b0be220c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T15:03:27.339Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T13:58:34.246Z  
+> **Harvest Timestamp**: 2026-12-21T15:03:24.447Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1751,154 +1751,249 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c939139f` (2026-12-21)
-**Commit Message**: Require fresh confirmation for paid /arc-coder and /arc-debug runs
+### Incident Patch 1: `b0be220c` (2026-12-21)
+**Commit Message**: Validate ARC objects without inspecting pixels
 
-Both skills stay offline unless the user confirms the specific run
-immediately before it starts. Workers unable to ask return the plan
-to the caller and wait. Run debug reproductions in scratch outside
-the checkout to preserve the original log.
+Replace grid-inspecting dataset validators with declarative checks on object properties and relationships, and report errors by object ID. Update ARC dataset guidance, grammar, progress records, and generated dataset PDF.
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `.claude/agents/arc-coder.agent.md` (modified, +21/-7)
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +16/-21)
 ```diff
-@@ -178,14 +178,28 @@ original, and other sessions rebuild it while you work.
- `bun start`, `arc.ts` with the project's own configuration, `run-puzzles.ps1`
- and the ARC Benchmark workflow call a paid model.
- 
--- Make such a run only when your task quotes the user's go-ahead for it, and
--  then exactly that run, once. Otherwise name the run that would answer what
--  your checks cannot.
--- It overwrites `arc/logs/<puzzle-id>.log.json`, which may be the only record
--  of the user's last run. Copy that file to `<scratch>` first.
-+- Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
-+  name the run that would answer what your checks cannot.
-+- A run from `arc/` can overwrite `arc/logs/<puzzle-id>.log.json`, which may
-+  be the only record of the user's last run. Copy it to `<scratch>` first
-+  and keep new logs in scratch.
- - Report the result, calls, refusals, time and cost from the new log. One run
--  shows no trend. Never repeat a run for a better result, and take nothing from
--  the expected grid into code, instructions or datasets.
-+  shows no trend.
-+
-+### Confirm each paid run
-+
-+`/arc-coder` and `/arc-debug` work offline by default. Immediately before
-+each paid ARC solver run, tell the user the puzzle ID, adapter, model, scope
-+and potential cost (one run can make several billable calls). Ask the user
-+to confirm that specific run. If delegated and unable to ask, return the
-+plan to the caller and wait for the caller to obtain and relay the user's
-+explicit confirmation.
-+
-+A skill invocation, general permission or a previous approval does not count.
-+If the user declines or does not explicitly confirm, stay offline. Run only
-+the confirmed plan, once. Any repeat or change requires fresh confirmation.
-+Disable automatic `.env` loading. Never rerun for a better score. Use expected
-+test grids only for scoring, never to change code, instructions or datasets.
- 
- ## Keep in step
+@@ -170,23 +170,18 @@ their structure, key order, and formatting exactly:
+   populations, such as `Object.filter`, `map`, `reduce`, `some`, `every`,
+   `find`, and reasoning selections, where they express the rule. Avoid `for`
+   loops, imperative steps, and manual bookkeeping.
+-- The first rule after the class declaration is one validation rule, as in
+-  every dataset since 2-Dec-2026: a class-level `if` whose condition states
+-  how an object breaks the assumption that the rules make about it, and whose
+-  body throws a message that names the grid, such as
+-  `if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with
+-  `throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
+-  Write the condition declaratively, with quantifiers, counting quantifiers,
+-  membership tests, list comparisons or comparisons of the standard entries,
+-  rather than a chain of calls that computes a count. Give it no kind guard,
+-  and read only input values: `grid`, a property that no rule changes, or the
+-  `@first` value of one that a rule changes. Choose an assumption the rules
+-  depend on, such as descriptive properties agreeing with the grid, a single
+-  cell, or the box that the rules move, that every object of every pair meets
+-  and that still holds when an object is moved one cell right and down and
+-  turned a quarter turn: the solver's agent may run the rules on such copies,
+-  with the workbench's `synthesize` tool, and a copy that breaks one makes the
+-  tool refuse the call.
++- Open `declarations` with one class-level validation `if`, without a kind
++  guard. State an assumption of the transformation in terms of input
++  dimensions, volume, descriptive properties, canvas bounds or relations
++  between objects. Use `@first` for any property a rule changes. For example,
++  a corner that gains one marker uses
++  `if $Object.width * $Object.height is not $Object.volume@first + 1:` with
++  `throw 'Corner {{$Object.id}} must leave exactly one space for its marker'`.
++  Identify the object and the broken assumption, not its cells. Never read,
++  construct, compare or print a pixel grid in `declarations`. Keep the
++  cropped input grid in each constructor and state. The validation must
++  also hold for correctly encoded copies moved one cell right and down
++  and turned a quarter turn.
+ - A kind is `l` followed by four digits and names a geometry. It acts as a
+   child class that the implementation assigns once and the rules only read.
+   Each rule transforms only the kinds it is written for, in an `if` that opens
+@@ -315,10 +310,10 @@ Verify with a throwaway script outside the repository; do not add tests:
+   nonzero cells in the instance's input or output mask.
+ - Every implementation's `grid`, and the `grid` of both its states, equals its
+   input mask cropped to the nonzero bounding box.
+-- No object of any pair breaks the validation rule, an object that breaks its
+-  assumption throws its message, and every pair's objects, each moved one
+-  cell right and down, turned a quarter turn and encoded from its own cells,
+-  raise no error.
++- No object of any pair breaks the validation rule. An object that breaks its
++  assumption throws its message with its ID and no pixel data. Each pair's
++  objects, moved one cell right and down, turned a quarter turn and encoded
++  from their own cells, raise no error.
+ - No code field holds a `#` comment.
+ - Rerunning Nucleoid reproduces every `input_value` and `output_value`.
  
 ```
 
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +18/-9)
+**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +5/-0)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-debug
--description: Investigate one finished ARC solver run from its log, arc/logs/<puzzle-id>.log.json, find abnormalities in the log and in the steps of the agent it records, and report them back without changing anything.
-+description: Investigate one finished ARC solver run from its log, arc/logs/<puzzle-id>.log.json, find abnormalities in the log and in the steps of the agent it records, and report them back without changing any repository file.
- tools: Read, Grep, Glob, Bash, PowerShell
- include-custom-instructions: true
- ---
-@@ -37,13 +37,22 @@ repair.
+@@ -25,6 +25,11 @@ and output grids exactly, including their colors, positions, zero padding, and
+ canvas dimensions. Do not synthesize, resample, recolor, or duplicate examples
+ into numbered variants.
  
- ## Boundaries
- 
--- Read-only, apart from that first pull. Never edit, create, stage, commit,
--  push, delete or reformat anything in the repository, including the log,
--  datasets, solver code, docs and progress records. Put scratch scripts and repaired copies in the OS temp
--  directory or your session scratchpad, never in the repository.
--- Never run the solver (`bun start`, `arc.ts`, `src/flow.ts`), start a
--  conductor or an agent (`src/conductor/`), or make any paid or networked
--  model call. Never read `.env` files or credentials. Add no tests.
-+- Keep the checkout read-only apart from that first pull. Never edit, create,
-+  stage, commit, push, delete or reformat anything in the repository, including
-+  the log, datasets, solver code, docs and progress records. Put scratch
-+  scripts and repaired copies in the OS temp directory or your session
-+  scratchpad, never in the repository.
-+- Work offline by default. The only exception is a paid reproduction of
-+  the logged puzzle. Get the user's explicit confirmation immediately
-+  before it starts under the
-+  [shared confirmation rule](arc-coder.agent.md#confirm-each-paid-run).
-+  No other solver runs (`bun start`, `arc.ts`, `src/flow.ts`) or model calls.
-+- Use a fresh scratch directory outside the checkout as the reproduction's
-+  working directory. The fixed solver reads data relative to its modules but
-+  writes `logs/` relative to the working directory. Keep all output there,
-+  separate from the original log.
-+- Never start a conductor or an agent (`src/conductor/`). Never read `.env`
-+  files or credentials. Add no tests.
- - You may import the pure helpers in `arc/src/domain/` and the checks in
-   `arc/src/workbench/findings.ts` to recompute exactly, and run the local
-   Nucleoid binary offline on source taken from the log
-@@ -239,7 +248,7 @@ Run every check that applies and record each result:
- 
- ## Report
- 
--Return one concise report, without changing any file:
-+Return one concise report, without changing any repository file:
- 
- 1. **Summary:** the puzzle ID, log path, size and modification time, Git state,
-    parse status, the agent, its model, turns and calls, `difference` or
++Keep pixel grids in the examples, not the rules. Validate objects
++declaratively using their input properties and relationships. An exception
++names the object by ID and describes the broken assumption without inspecting
++pixels or printing a grid.
++
+ Infer one transformation, Nucleoid declaration set, and output-canvas mode
+ from the training pairs, then apply them unchanged to every pair, train and
+ test. If they do not reproduce a test pair, stop and report it instead of
 ```
 
-**File**: `.claude/skills/arc-coder/SKILL.md` (modified, +3/-2)
+**File**: `arc/README.md` (modified, +113/-324)
 ```diff
-@@ -17,8 +17,9 @@ profile is not already your system prompt, delegate this request to the
- - Do not add code comments.
- - On ARC code changes, maintain the README's
-   [control-flow diagram](../../agents/arc-coder.agent.md#control-flow-diagram).
--- Check the change offline. Make a paid solver run only when the user has asked
--  for that run.
-+- Check the change offline. The user must explicitly confirm
-+  [each paid solver run](../../agents/arc-coder.agent.md#confirm-each-paid-run)
-+  immediately before it starts.
- - Add no automated tests, and never read `.env` files or credentials.
- - Commit the progress in local commits that hold only your own changes, and
-   never push, under the profile's
+@@ -510,25 +510,13 @@ orientations with `is`, the spelling of `==` that
+ `if $Object.kind is l8001 and $Object.orientation is 270:`, and the line rules
+ assign bare words with `is`, as in `$Object.extension_direction is right`.
+ 
+-Each genesis dataset opens its declarations with a validation rule too, as
+-every puzzle dataset does. `dataset.core.json` and `dataset.extension.json`
+-hold every corner to its own colors with
+-`if any cell in $Object.grid.flat(): cell not in [0, $Object.vertex_color, $Object.vertical_segment_color, $Object.horizontal_segment_color]:`,
+-whose body throws
+-`'Object grid {{$Object.grid}} contains a color other than its vertex and segment colors'`;
+-the corner rules read those three colors, so they must be the grid's.
+-`dataset.curve.json` holds every point to a single cell of its vertex color
+-with `if $Object.grid is not [[$Object.vertex_color]]:`, whose body throws
+-`'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
+-because its rim assumes a 1 by 1 point. `dataset.line.json` holds every line to
+-one cell of thickness with
+-`if min of [$Object.width@first, $Object.height@first] is not 1:`, whose body
+-throws `'Object grid {{$Object.grid}} is not one cell thick'`, because its
+-rules extend a line along its length; it reads the input size with `@first`,
+-because those rules grow it. No rule changes the colors, so the other three
+-read them live. Every object of the four datasets, the use cases' included,
+-passes its rule, so the rules throw for none of them, and every snapshot is
+-unchanged.
++Each genesis dataset opens its declarations with a validation rule.
++`dataset.core.json` and `dataset.extension.json` require a corner's input
++volume to equal its width plus its height minus one: the two arms share a
++vertex. `dataset.curve.json` requires an input width, height and volume of
++one. `dataset.line.json` checks that the smaller input dimension is one
++with `if min of [$Object.width@first, $Object.height@first] is not 1:`.
++These assumptions hold after a quarter turn as well.
+ 
+ Instance `implementation` snippets use named constructor arguments whose names
+ match the parameters in their class declarations. The canvas size is not one
+@@ -551,8 +539,8 @@ instance of every dataset, the grid has the input state's `height` rows and
+ cells. No rule assigns `grid`, so every output state keeps its
+ object's input grid while the rules set its `x`, `y`, `width`, `height`, and
+ `volume`: an object's output cells are in its output mask, not in its `grid`.
+-Every dataset's validation rule names it in its error message, and most of
+-them read it, as the paragraph on validation rules below describes.
++The grid belongs to the example and its states. The declarations neither
++inspect its pixels nor include the grid in an exception.
+ No descriptive property is a matrix of cells. Every class has taken `grid`
+ since 29-Nov-2026, at the user's request.
+ 
+@@ -580,41 +568,27 @@ lets a default occupy any parameter slot, here between the required `grid` and
+ implementation assigns once and the rules only read. The property was called
+ `tag` until 24-Nov-2026.
+ 
+-Every dataset opens its `declarations` with one validation rule: a class-level
+-`if` whose condition states, as a fact about one object's input, the way an
+-object breaks the assumption that the dataset's rules make, and whose body
+-throws a message that names the object's grid, as in
+-`if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with the
+-body
+-`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
+-The conditions are declarative: they describe the offending object rather than
+-compute a count through a chain of calls, with the quantifiers
+-`any NAME in COLLECTION: CONDITION` of [NUC 62](../docs/nuc-0062.md), nested
+-where two cells are compared, the counting quantifier
+-`exactly COUNT NAME in COLLECTION: CONDITION` of [NUC 176](../docs/nuc-0176.md)
+-under `not`, the membership test `not in` of [NUC 97](../docs/nuc-0097.md),
+-`is not` between two lists, which compares their contents, a list comprehension
+-of [NUC 92](../docs/nuc-0092.md), and comparisons of the standard entries with
+-each other and with the canvas. A validation rule holds every object, whatever
+-its kind, so it opens with no kind guard, and it reads only input values:
+-`grid`, which no rule assigns, a property that no rule of its dataset changes,
+-or the `@first` value of one that a rule changes, such as `$Object.color@first`
+-where a rule recolors the object, because a live property that a later rule
+-changes would test the output value and throw for a valid object. An object
+-that breaks the rule stops the program: Nucleoid rolls back the instance and
+-reports the message, whose double braces write the grid
+-as JSON, through the mustache interpolation of [NUC 187](../docs/nuc-0187.md).
+-Every object of every dataset passes its validation rule, so the rules throw
+-for none of them, and every
 ```
 
-**File**: `.claude/skills/arc-debug/SKILL.md` (modified, +6/-4)
+**File**: `arc/arc.ebnf` (modified, +4/-5)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-debug
--description: Investigate one finished ARC solver run log, arc/logs/<puzzle-id>.log.json, for abnormalities and report them back without changing any file.
-+description: Investigate one finished ARC solver run log, arc/logs/<puzzle-id>.log.json, for abnormalities and report them back without changing any repository file.
- argument-hint: <puzzle-id> [focus]
- context: fork
- agent: arc-debug
-@@ -12,15 +12,17 @@ the [arc-debug agent profile](../../agents/arc-debug.agent.md). If that profile
- is not already your system prompt, delegate this request to the `arc-debug`
- agent.
+@@ -21,7 +21,7 @@ expression           ::= logicalOr ( 'if' logicalOr 'else' logicalOr )?
+ logicalOr            ::= logicalAnd ( 'or' logicalAnd )?
+ logicalAnd           ::= equality ( 'and' equality )*
+ equality             ::= relational ( 'is' 'not'? relational )?
+-relational           ::= additive ( ( '<' | '>' | '>=' | 'not' 'in' ) additive )?
++relational           ::= additive ( ( '<' | '>' | '>=' ) additive )?
+ additive             ::= term ( ( '+' | '-' ) term )*
+ term                 ::= unary ( ( '*' | '/' | '%' ) unary )*
+ unary                ::= ( noun 'of' )? postfix
+@@ -44,14 +44,13 @@ primary              ::= quantified
+ quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
+ countingQuantifier   ::= 'exactly' INTEGER NAME 'in' expression ':' expression
+ arrowFunction        ::= NAME '=>' expression
+-quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT? "'"
+-listDisplay          ::= '[' expression ( comprehension | ( ',' expression )* ) ']'
+-comprehension        ::= 'for' NAME 'in' expression 'if' expression
++quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT "'"
++listDisplay          ::= '[' expression ( ',' expression )+ ']'
+ objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
+ objectEntry          ::= ( NAME | INTEGER ) ':' expression
  
--The investigation is read-only, apart from the fast-forward pull of the
-+The repository is read-only, apart from the fast-forward pull of the
- primary checkout that every agent makes before it starts, under the
- [git synchronization policy](../../rules/git.instructions.md#pull-first):
+ NAME                 ::= ( [A-Za-z_] [A-Za-z0-9_]* ) - RESERVED
+-RESERVED             ::= 'and' | 'class' | 'else' | 'for' | 'if' | 'in' | 'not' | 'of' | 'or'
++RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' | 'or'
+                        | 'this' | 'throw'
+ CLASS_REF            ::= '$' NAME
+ INTEGER              ::= [0-9]+
+```
+
+**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +4/-0)
+```diff
+@@ -533,6 +533,10 @@ so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
+ regenerated. No solver run has measured this version, so its difference is
+ unknown, not zero.
  
- - Read `arc/logs/<puzzle-id>.log.json` and the solver sources that explain it.
- - Never edit, stage or commit a repository file, including the log, and
-   never push.
--- Never run the solver, an LLM call, or anything that reads `.env` or
--  credentials.
-+- Work offline by default. Run the solver or call a model only for a
-+  [paid reproduction in scratch](../../agents/arc-debug.agent.md#boundaries)
-+  that the user explicitly confirms immediately before it starts.
-+- Never run anything that reads `.env` or credentials.
- - Never quote the expected test grid's values. Label findings that depend on
-   it as scoring-only, and base suggested fixes on the training pairs only.
++On 21-Dec-2026, validation changed to require a positive period no greater
++than the input height. The error names the pattern by ID, not its grid.
++Offline replay preserved the known input-volume value in all four outputs.
++
+ ## Runs
  
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+```
+
+**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +4/-0)
+```diff
+@@ -661,6 +661,10 @@ bare-word spelling, so no quote-free NUC was started.
+ [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++On 21-Dec-2026, validation changed to require input width, height and volume
++of one, including for `unknown`. The exception names the point by ID without
++reading its grid. All 16 stored output states replayed unchanged.
++
+ ## Runs
+ 
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+```
+
+**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +4/-0)
+```diff
+@@ -501,6 +501,10 @@ so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
+ regenerated. No solver run has measured this version, so its difference is
+ unknown, not zero.
+ 
++On 21-Dec-2026, validation changed to require a solid stripe one cell thick
++in either orientation. It compares input volume with bounding area and
++reports the stripe's ID instead of its grid.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+```
+
+**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +4/-0)
+```diff
+@@ -488,6 +488,10 @@ no bare-word spelling, so no quote-free NUC was started.
+ [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++On 21-Dec-2026, validation changed to require a nonempty `parts` list with
++one entry per unit of input volume. A mismatch reports the row's ID without
++reading or printing its cells.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
 ```
 
 #### Recent Merged Pull Requests:
@@ -1927,57 +2022,61 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require fresh confirmation for paid /arc-coder and /arc-debug runs
+## X. Validate ARC objects without inspecting pixels
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-coder.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-dataset.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c939139f`: Require fresh confirmation for paid /arc-coder and /arc-debug runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0be220c`: Validate ARC objects without inspecting pixels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-coder.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-dataset.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
-  name the run that would answer what your checks cannot.
-- A run from `arc/` can overwrite `arc/logs/<puzzle-id>.log.json`, which may
-  be the only record of the user's last run. Copy it to `<scratch>` first
-  and keep new logs in scratch.
-  shows no trend.
-
-### Confirm each paid run
-
-`/arc-coder` and `/arc-debug` work offline by default. Immediately before
-each paid ARC solver run, tell the user the puzzle ID, adapter, model, scope
-and potential cost (one run can make several billable calls). Ask the user
-to confirm that specific run. If delegated and unable to ask, return the
-plan to the caller and wait for the caller to obtain and relay the user's
-explicit confirmation.
-
-A skill invocation, general permission or a previous approval does not count.
-If the user declines or does not explicitly confirm, stay offline. Run only
-the confirmed plan, once. Any repeat or change requires fresh confirmation.
-Disable automatic `.env` loading. Never rerun for a better score. Use expected
-test grids only for scoring, never to change code, instructions or datasets.
+- Open `declarations` with one class-level validation `if`, without a kind
+  guard. State an assumption of the transformation in terms of input
+  dimensions, volume, descriptive properties, canvas bounds or relations
+  between objects. Use `@first` for any property a rule changes. For example,
+  a corner that gains one marker uses
+  `if $Object.width * $Object.height is not $Object.volume@first + 1:` with
+  `throw 'Corner {{$Object.id}} must leave exactly one space for its marker'`.
+  Identify the object and the broken assumption, not its cells. Never read,
+  construct, compare or print a pixel grid in `declarations`. Keep the
+  cropped input grid in each constructor and state. The validation must
+  also hold for correctly encoded copies moved one cell right and down
+  and turned a quarter turn.
+- No object of any pair breaks the validation rule. An object that breaks its
+  assumption throws its message with its ID and no pixel data. Each pair's
+  objects, moved one cell right and down, turned a quarter turn and encoded
+  from their own cells, raise no error.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Make such a run only when your task quotes the user's go-ahead for it, and
-  then exactly that run, once. Otherwise name the run that would answer what
-  your checks cannot.
-- It overwrites `arc/logs/<puzzle-id>.log.json`, which may be the only record
-  of the user's last run. Copy that file to `<scratch>` first.
-  shows no trend. Never repeat a run for a better result, and take nothing from
-  the expected grid into code, instructions or datasets.
+- The first rule after the class declaration is one validation rule, as in
+  every dataset since 2-Dec-2026: a class-level `if` whose condition states
+  how an object breaks the assumption that the rules make about it, and whose
+  body throws a message that names the grid, such as
+  `if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with
+  `throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
+  Write the condition declaratively, with quantifiers, counting quantifiers,
+  membership tests, list comparisons or comparisons of the standard entries,
+  rather than a chain of calls that computes a count. Give it no kind guard,
+  and read only input values: `grid`, a property that no rule changes, or the
+  `@first` value of one that a rule changes. Choose an assumption the rules
+  depend on, such as descriptive properties agreeing with the grid, a single
+  cell, or the box that the rules move, that every object of every pair meets
+  and that still holds when an object is moved one cell right and down and
+  turned a quarter turn: the solver's agent may run the rules on such copies,
+  with the workbench's `synthesize` tool, and a copy that br
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c939139f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0be220c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
