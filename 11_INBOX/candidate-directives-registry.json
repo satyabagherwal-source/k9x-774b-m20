@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T19:16:20.190Z",
+  "last_updated": "2026-12-21T19:32:12.076Z",
   "directives": [
     {
       "id": "CD-001",
@@ -22293,14 +22293,14 @@
       "staged_date": "2026-11-17"
     },
     {
-      "id": "CD-02BS",
+      "id": "CD-8HSJ",
       "directive_title": "Empirical Invariant Guard in go.mod",
-      "source_repo": "smallstep-cli-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-02BS-empirical-invariant-guard-in-go-mod.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-15",
+      "source_repo": "vespa-engine/vespa",
+      "source_commit": "150a6143",
+      "staged_file": "11_INBOX/candidate-directives/CD-8HSJ-empirical-invariant-guard-in-go-mod.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
       "domain_letter": "D"
     },
     {
@@ -147735,13 +147735,13 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-33XZ",
+      "id": "CD-8SKR",
       "directive_title": "build(deps): bump the github-actions group with 2 updates",
-      "source_repo": "aleo-labs-protocol/snarkOS",
-      "source_commit": "6333e041",
-      "staged_file": "11_INBOX/candidate-directives/CD-33XZ-build-deps-bump-the-github-actions-group-with-2-updates.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "source_repo": "provablehq-snarkos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8SKR-build-deps-bump-the-github-actions-group-with-2-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
       "domain_letter": "G"
     },
@@ -176713,6 +176713,68 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B369FF-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-8MZK",
+      "directive_title": "docs(blog): name the DevTools versions the replay post describes",
+      "source_repo": "webdriverio-webdriverio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8MZK-docs-blog-name-the-devtools-versions-the-replay-post-describes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-8C4O",
+      "directive_title": "lose no webhook events while the receiver is down, and redrive t",
+      "source_repo": "Agent-Field/agentfield",
+      "source_commit": "dc2e68d9",
+      "staged_file": "11_INBOX/candidate-directives/CD-8C4O-lose-no-webhook-events-while-the-receiver-is-down-and-redrive-t.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8IOO",
+      "directive_title": "bump polars to fb0949a (11 commits past 4d5208a)",
+      "source_repo": "dathere/qsv",
+      "source_commit": "61ce953e",
+      "staged_file": "11_INBOX/candidate-directives/CD-8IOO-bump-polars-to-fb0949a-11-commits-past-4d5208a.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4ADFAE",
+      "directive_title": "docs(blog): name the DevTools versions the replay post describes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "webdriverio-webdriverio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4ADFAE-docs-blog-name-the-devtools-versions-the.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-8PXD",
+      "directive_title": "observability): lose no webhook events while the receiver is down, and redrive t",
+      "source_repo": "agent-field-agentfield-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8PXD-observability-lose-no-webhook-events-while-the-receiver-is-down-and-redrive-t.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6A5A25",
+      "directive_title": "build(deps): bump the github-actions group with 2 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6A5A25-build-deps-bump-the-github-actions-group.md",
       "staged_date": "2026-12-21"
     }
   ]

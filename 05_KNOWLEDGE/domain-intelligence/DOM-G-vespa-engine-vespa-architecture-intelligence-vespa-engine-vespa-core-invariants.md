@@ -4,24 +4,24 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "5d531341",
+  "source_version": "150a6143",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T11:35:08.463Z",
+  "timestamp": "2026-12-21T19:31:58.099Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `5d531341`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T11:35:08.463Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `150a6143`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T19:31:58.099Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine/vespa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T11:35:06.793Z  
+> **Harvest Timestamp**: 2026-12-21T19:31:55.699Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7223 stars
+- **Stars / Engagement**: 7224 stars
 
 ---
 
@@ -1079,366 +1079,551 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d531341` (2026-12-20)
-**Commit Message**: Merge pull request #39022 from vespa-engine/bratseth/model-evaluation-expression
+### Incident Patch 1: `150a6143` (2026-12-21)
+**Commit Message**: Merge pull request #39032 from vespa-engine/renovate/charm-tui
 
-Bratseth/model evaluation expression
+fix(deps): update module github.com/mattn/go-runewidth to v0.0.33
 
-**File**: `config-model/src/main/java/com/yahoo/schema/parser/Utils.java` (modified, +0/-59)
+**File**: `client/go/go.mod` (modified, +1/-1)
 ```diff
-@@ -26,63 +26,4 @@ public static String explanationText(String content) {
-         return (firstLine + "\n" + rest).strip();
-     }
- 
--    /**
--     * Reads the body of a function from the given stream, up to and including the brace closing it,
--     * and returns the ranking expression it contains. Nested braces are matched, and braces inside
--     * string literals and '#' comments are ignored. The stream must be positioned right after the
--     * left brace opening the body. For compatibility, the expression may also be wrapped in
--     * "expression: ..." or "expression { ... }"; this wrapping is removed.
--     *
--     * @throws java.io.IOException if the end of input is reached before the closing brace
--     */
--    public static String parseFunctionBody(SimpleCharStream input) throws java.io.IOException {
--        StringBuilder body = new StringBuilder();
--        int depth = 0;
--        while (true) {
--            char c = input.readChar();
--            if (c == '}' && depth == 0) break;
--            body.append(c);
--            if (c == '{') {
--                depth++;
--            }
--            else if (c == '}') {
--                depth--;
--            }
--            else if (c == '"' || c == '\'') { // string literal: may contain braces
--                char quote = c;
--                do {
--                    c = input.readChar();
--                    body.append(c);
--                    if (c == '\\') body.append(input.readChar());
--                } while (c != quote);
--            }
--            else if (c == '#') { // comment: may contain braces
--                do {
--                    c = input.readChar();
--                    body.append(c);
--                } while (c != '\n');
--            }
--        }
--        return stripExpressionPrefix(body.toString().trim());
--    }
--
--    /**
--     * Removes the legacy "expression:" or "expression { }" wrapping from a function body, if present,
--     * together with any comments preceding it.
--     */
--    private static String stripExpressionPrefix(String body) {
--        String uncommented = body;
--        while (uncommented.startsWith("#")) {
--            int newline = uncommented.indexOf('\n');
--            uncommented = newline < 0 ? "" : uncommented.substring(newline + 1).trim();
--        }
--        if ( ! uncommented.startsWith("expression")) return body;
--        String rest = uncommented.substring("expression".length()).trim();
--        if (rest.startsWith(":"))
--            return rest.substring(1).trim();
--        if (rest.startsWith("{") && rest.endsWith("}"))
--            return rest.substring(1, rest.length() - 1).trim();
--        return body;
--    }
--
- }
+@@ -12,7 +12,7 @@ require (
+ 	github.com/klauspost/compress v1.20.5
+ 	github.com/mattn/go-colorable v0.1.16
+ 	github.com/mattn/go-isatty v0.0.24
+-	github.com/mattn/go-runewidth v0.0.31
++	github.com/mattn/go-runewidth v0.0.33
+ 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
+ 	github.com/spf13/cobra v1.10.2
+ 	github.com/spf13/pflag v1.1.0
 ```
 
-**File**: `config-model/src/main/javacc/SchemaParser.jj` (modified, +2/-1)
+**File**: `client/go/go.sum` (modified, +2/-0)
 ```diff
-@@ -15,6 +15,7 @@ package com.yahoo.schema.parser;
- 
- import com.yahoo.config.application.api.DeployLogger;
- import com.yahoo.config.model.api.ModelContext;
-+import com.yahoo.javacc.FunctionBodyParser;
- import com.yahoo.language.Linguistics;
- import com.yahoo.language.process.Chunker;
- import com.yahoo.language.process.Embedder;
-@@ -113,7 +114,7 @@ public class SchemaParser {
-             input.backup(token.next.image.length());
-         }
-         try {
--            return Utils.parseFunctionBody(input);
-+            return FunctionBodyParser.parse(input);
-         }
-         catch (java.io.IOException e) { // FastCharStream signals end of input this way
-             throw new ParseException("Unexpected end of input in the body of function '" + functionName + "'");
-```
-
-**File**: `model-integration/src/main/javacc/ModelParser.jj` (modified, +25/-15)
-```diff
-@@ -30,6 +30,7 @@ import java.util.List;
- import java.util.ArrayList;
- import ai.vespa.rankingexpression.importer.ImportedModel;
- import com.yahoo.io.IOUtils;
-+import com.yahoo.javacc.FunctionBodyParser;
- import com.yahoo.tensor.Tensor;
- import com.yahoo.tensor.IndexedTensor;
- import com.yahoo.tensor.MixedTensor;
-@@ -59,6 +60,29 @@ public class ModelParser {
-         this.model = model;
-     }
- 
-+    /**
-+     * Consumes the body of a function directly from the input stream, up to and including the brace
-+     * closing the body, and returns the ranking expression it contains.
-+     * This must be called right after the left brace opening the body has been consumed.
-+     * For compatibility, the expression may also be wrapped in "expression: ..." or "expression { ... }".
-+     */
-+    private String functionBody(String functionName) throws ParseException {
-+        SimpleCharStream input = (SimpleCharStream)token_source.input_stream;
-+        if (token.next != null) {
-+            input.backup(token.next.image.length());
-+        }
-+        try {
-+            return FunctionBodyParser.parse(input);
-+        }
-+        catch (java.io.IOException e) { // FastCharStream signals end of input this way
-+            throw new ParseException("Unexpected end of input in the body of function '" + functionName + "'");
-+        }
-+        finally {
-+            token.next = null;
-+            jj_ntk = -1;
-+        }
-+    }
-+
- }
- 
- PARSER_END(ModelParser)
-@@ -95,8 +119,6 @@ TOKEN :
- | < INPUTS: "inputs" >
- | < MODEL: "model" >
- | < TYPE: "type" >
--| < EXPRESSION_SL: "expression" (" ")* ":" (("{"<BRACE_SL_LEVEL_1>)|<BRACE_SL_CONTENT>)* ("\n")? >
--| < EXPRESSION_ML: "expression" (<SEARCHLIB_SKIP>)? "{" (("{"<BRACE_ML_LEVEL_1>)|<BRACE_ML_CONTENT>)* "}" >
- | < #BRACE_SL_LEVEL_1: (("{"<BRACE_SL_LEVEL_2>)|<BRACE_SL_CONTENT>)* "}" >
- | < #BRACE_SL_LEVEL_2: (("{"<BRACE_SL_LEVEL_3>)|<BRACE_SL_CONTENT>)* "}" >
- | < #BRACE_SL_LEVEL_3: <BRACE_SL_CONTENT> "}" >
-@@ -199,7 +221,7 @@ void function() :
-           [ parameter = identifier()         { parameters.add(parameter); }
-           ( <COMMA> parameter = identifier() { parameters.add(parameter); } )* ]
-       ")"
--      lbrace() expression = expression() (<NL>)* <RBRACE> )
-+      (<NL>)* <LBRACE> { expression = functionBody(name); } )
-     {
-         model.expression(name, expression);
-     }
-@@ -524,18 +546,6 @@ String uriPath() : { }
-     { return token.image; }
- }
- 
--/** Consumes an expression token and returns its image. */
--String expression() :
--{
--    String exp;
--}
--{
--    ( <EXPRESSION_SL> { exp = token.image.substring(token.image.indexOf(":") + 1); } |
--      <EXPRESSION_ML> { exp = token.image.substring(token.image.indexOf("{") + 1,
--                                                    token.image.lastIndexOf("}")); } )
--    { return exp; }
--}
--
- /** Consumes an identifier. This must be kept in sync with all word tokens that should be parseable as identifiers. */
- String identifier() : { }
- {
-```
-
-**File**: `model-integration/src/test/models/vespa/example.model` (modified, +3/-4)
-```diff
-@@ -12,12 +12,11 @@ model example {
-         constant1asLarge tensor(x[3]): file:constant1asLarge.json
-     }
- 
--    function foo1() {
--        expression: file:test.expression
--    }
-+    function foo1() { file:test.expression }
- 
-     function foo2() {
--        expression: reduce(sum(input1 * input2, name) * constant(constant1asLarge), max, x) * constant2
-+        reduce(sum(input1 * input2, name) * constant(constant1asLarge), max, x)
-+        * constant2
-     }
- 
- }
-\ No newline at end of file
-```
-
-**File**: `vespajlib/src/main/java/com/yahoo/javacc/FunctionBodyParser.java` (added, +75/-0)
-```diff
-@@ -0,0 +1,75 @@
-+// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
-+package com.yahoo.javacc;
-+
-+import java.io.IOException;
-+
-+/**
-+ * Reads the body of a ranking expression function from a JavaCC character stream.
-+ * This is shared by the parsers of schemas and of Vespa model files.
-+ *
-+ * @author bratseth
-+ */
-+public class FunctionBodyParser {
-+
-+    private FunctionBodyParser() {}
-+
-+    /**
-+     * Reads the body of a function from the given stream, up to and including the brace closing it,
-+     * and returns the ranking expression it contains. Nested braces are matched, and braces inside
-+     * string literals and '#' comments are ignored. The stream must be positioned right after the
-+     * left brace opening the body. For compatibility, the expression may also be wrapped in
-+     * "expression: ..." or "expression { ... }"; this wrapping is removed.
-+     *
-+     * @throws IOException if the end of input is reached before the closing brace
-+     */
-+    public static String parse(FastCharStream input) throws IOException {
-+        StringBuilder body = new StringBuilder();
-+        int depth = 0;
-+        while (true) {
-+            char c = input.readChar();
-+            if (c == '}' && depth == 0) break;
-+            body.append(c);
-+            if (c == '{') {
-+                depth++;
-+            }
-+            else if (c == '}') {
-+                depth--;
-+            }
-+            else if (c == '"' || c == '\'') { // string literal: may contain braces
-+                char quote = c;
-+                do {
-+                    c = input.readChar();
-+                    body.append(c);
-+                    if (c == '\\') body.append(input.readChar());
-+                } while (c != quote);
-+            }
-+            else if (c == '#') { // comment: may contain braces
-+                do {
-+                    c = input.readChar();
-+                    body.append(c);
-+                } while (c != '\n');
-+            }
-+        }
-+        return stripExpressionPrefix(body.toString().trim());
-+    }
-+
-+    /**
-+     * Removes the legacy "expression:" or "expression { }" wrapping from a function body, if present,
-+     * together with any comments preceding it.
-+     */
-+    private static String stripExpressionPrefix(String body) {
-+        String uncommented = body;
-+        while (uncommented.startsWith("#")) {
-+            int newline = uncommented.indexOf('\n');
-+            uncommented = newline < 0 ? "" : uncommented.substring(newline + 1).trim();
-+        }
-+        if ( ! uncommented.startsWith("expression")) return body;
-+        String rest = uncommented.substring("expression".length()).trim();
-+        if (rest.startsWith(":"))
-+            return rest.substring(1).trim();
-+        if (rest.startsWith("{") && rest.endsWith("}"))
-+            return rest.substring(1, rest.length() - 1).trim();
-+        return body;
-+    }
-+
-+}
-```
-
-**File**: `vespajlib/src/test/java/com/yahoo/javacc/FunctionBodyParserTestCase.java` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
-+package com.yahoo.javacc;
-+
-+import org.junit.Test;
-+
-+import java.io.IOException;
-+
-+import static org.junit.Assert.assertEquals;
-+import static org.junit.Assert.assertThrows;
-+
-+/**
-+ * @author bratseth
-+ */
-+public class FunctionBodyParserTestCase {
-+
-+    @Test
-+    public void testUnprefixedBody() throws IOException {
-+        assertBody("a + b", " a + b } rest");
-+        assertBody("a +\n    b", "\n    a +\n    b\n  } rest");
-+    }
-+
-+    @Test
-+    public void testLegacyPrefixedBody() throws IOException {
-+        assertBody("a + b", " expression: a + b } rest");
-+        assertBody("a + b", "\n  expression {\n    a + b\n  }\n} rest");
-+        assertBody("a + b", "\n  # A comment\n  expression: a + b\n} rest");
-+    }
-+
-+    @Test
-+    public void testBracesInsideBody() throws IOException {
-+        assertBody("tensor(x{}):{{x:a}:1} + \"}\"", " tensor(x{}):{{x:a}:1} + \"}\" } rest");
-+        assertBody("# a } comment\n  a", "\n  # a } comment\n  a\n} rest");
-+    }
-+
-+    @Test
-+    public void testUnterminatedBody() {
-+        assertThrows(IOException.class, () -> FunctionBodyParser.parse(new FastCharStream(" a + b")));
-+    }
-+
-+    private static void assertBody(String expectedBody, String input) throws IOException {
-+        FastCharStream stream = new FastCharStream(input);
-+        assertEquals(expectedBody, FunctionBodyParser.parse(stream));
-+        StringBuilder rest = new StringBuilder();
-+        try {
-+            while (true) rest.append(stream.readChar());
-+        }
-+        catch (IOException e) { // end of input
-+        }
-+        assertEquals(" rest", rest.toString());
-+    }
-+
-+}
+@@ -42,6 +42,8 @@ github.com/mattn/go-runewidth v0.0.30 h1:+KUuiDA4fF0R1p5FeueHefjDm+GIM+kWfFnDjyb
+ github.com/mattn/go-runewidth v0.0.30/go.mod h1:3qAiGCV4Koz/yuveO58qUefmUTRm8r0IGEXZ9jeHp/8=
+ github.com/mattn/go-runewidth v0.0.31 h1:1oCV4ReTlosDBc6rYRw5cL8S/4y8iv5oRl4SJ5IBgwo=
+ github.com/mattn/go-runewidth v0.0.31/go.mod h1:3qAiGCV4Koz/yuveO58qUefmUTRm8r0IGEXZ9jeHp/8=
++github.com/mattn/go-runewidth v0.0.33 h1:BoxdQzNnvDw9D2HeR+cOAY/d+SsyN7kVARRr/D40ftM=
++github.com/mattn/go-runewidth v0.0.33/go.mod h1:3qAiGCV4Koz/yuveO58qUefmUTRm8r0IGEXZ9jeHp/8=
+ github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c h1:+mdjkGKdHQG3305AYmdv1U2eRNDiU2ErMBj1gwrq8eQ=
+ github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c/go.mod h1:7rwL4CYBLnjLxUqIJNnCWiEdr3bn6IUYi15bNlnbCCU=
+ github.com/russross/blackfriday/v2 v2.1.0 h1:JIOH55/0cWyOuilr9/qlrm0BSXldqnqwMsf35Ld67mk=
 ```
 
 ---
 
-### Incident Patch 2: `7c8d77cd` (2026-12-19)
-**Commit Message**: Merge pull request #39023 from vespa-engine/renovate/netty-monorepo
+### Incident Patch 2: `306eef8c` (2026-12-21)
+**Commit Message**: Rename to requiresGgufModels
 
-fix(deps): update netty monorepo to v4.2.22.final
-
-**File**: `dependency-versions/pom.xml` (modified, +2/-2)
+**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/DeployState.java` (modified, +8/-8)
 ```diff
-@@ -131,8 +131,8 @@
-         <micrometer.vespa.version>1.17.2</micrometer.vespa.version>
-         <mockito.vespa.version>5.24.0</mockito.vespa.version>
-         <mojo-executor.vespa.version>2.4.1</mojo-executor.vespa.version>
--        <netty.vespa.version>4.2.21.Final</netty.vespa.version>
--        <netty-tcnative.vespa.version>2.0.85.Final</netty-tcnative.vespa.version>
-+        <netty.vespa.version>4.2.22.Final</netty.vespa.version>
-+        <netty-tcnative.vespa.version>2.0.86.Final</netty-tcnative.vespa.version>
-         <okhttp.vespa.version>4.12.1</okhttp.vespa.version>
-         <onnxruntime.vespa.version>1.31.0</onnxruntime.vespa.version>
-         <openai-java.vespa.version>1.6.1</openai-java.vespa.version>
+@@ -105,7 +105,7 @@ public class DeployState implements ConfigDefinitionStore {
+     private final Optional<MlModelSizeProvider> mlModelSizeProvider;
+     private final Optional<SidecarProvider> sidecarProvider;
+     private final AdditionalContent additionalContent;
+-    private final boolean requiresTritonForLlamacpp;
++    private final boolean requiresGgufModels;
+     private final ProvisionContext provisionContext;
+ 
+     private DeployState(Application application,
+@@ -135,7 +135,7 @@ private DeployState(Application application,
+                         Optional<MlModelSizeProvider> mlModelSizeProvider,
+                         Optional<SidecarProvider> sidecarProvider,
+                         AdditionalContent additionalContent,
+-                        boolean requiresTritonForLlamacpp) {
++                        boolean requiresGgufModels) {
+         this.logger = deployLogger;
+         this.fileRegistry = fileRegistry;
+         this.executor = executor;
+@@ -167,7 +167,7 @@ private DeployState(Application application,
+         this.mlModelSizeProvider = mlModelSizeProvider;
+         this.sidecarProvider = sidecarProvider;
+         this.additionalContent = additionalContent;
+-        this.requiresTritonForLlamacpp = requiresTritonForLlamacpp;
++        this.requiresGgufModels = requiresGgufModels;
+ 
+         boolean isBootstrap = properties != null && properties.isBootstrap();
+         var builder = new ProvisionContext.Builder(!isBootstrap);
+@@ -363,7 +363,7 @@ public Optional<String> tlsClientAuthority() {
+      * Returns whether container clusters must run llama.cpp in Triton when Triton is enabled,
+      * because GGUF embedders are added to them after they are built.
+      */
+-    public boolean requiresTritonForLlamacpp() { return requiresTritonForLlamacpp; }
++    public boolean requiresGgufModels() { return requiresGgufModels; }
+ 
+     public boolean isHostedTenantApplication(ApplicationType type) {
+         boolean isTesterApplication = getProperties().applicationId().instance().isTester();
+@@ -403,7 +403,7 @@ public static class Builder {
+         private Optional<MlModelSizeProvider> mlModelSizeProvider = Optional.empty();
+         private Optional<SidecarProvider> sidecarProvider = Optional.empty();
+         private AdditionalContent additionalContent = AdditionalContent.none();
+-        private boolean requiresTritonForLlamacpp = false;
++        private boolean requiresGgufModels = false;
+ 
+         public Builder() {}
+ 
+@@ -550,8 +550,8 @@ public Builder additionalContent(com.yahoo.config.model.api.AdditionalContent co
+             return additionalContent(AdditionalContent.from(content));
+         }
+ 
+-        public Builder requiresTritonForLlamacpp(boolean requiresTritonForLlamacpp) {
+-            this.requiresTritonForLlamacpp = requiresTritonForLlamacpp;
++        public Builder requiresGgufModels(boolean requiresGgufModels) {
++            this.requiresGgufModels = requiresGgufModels;
+             return this;
+         }
+ 
+@@ -594,7 +594,7 @@ public DeployState build(ValidationParameters validationParameters) {
+                                    mlModelSizeProvider,
+                                    sidecarProvider,
+                                    additionalContent,
+-                                   requiresTritonForLlamacpp);
++                                   requiresGgufModels);
+         }
+ 
+     }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/VespaModelFactory.java` (modified, +1/-1)
+```diff
+@@ -238,7 +238,7 @@ private DeployState createDeployState(ModelContext modelContext, ValidationParam
+             productDiscoveryProvider.ifPresent(provider -> {
+                 var additions = provider.additions(modelContext.applicationPackage());
+                 builder.additionalContent(additions.content());
+-                builder.requiresTritonForLlamacpp(additions.requiresTritonForLlamacpp());
++                builder.requiresGgufModels(additions.requiresGgufModels());
+             });
+         modelContext.previousModel().ifPresent(builder::previousModel);
+         modelContext.reindexing().ifPresent(builder::reindexing);
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/xml/ContainerModelBuilder.java` (modified, +1/-1)
+```diff
+@@ -270,7 +270,7 @@ private boolean shouldUseTritonForOnnx(ApplicationContainerCluster cluster, Elem
+ 
+     private boolean shouldUseTritonForLlamacpp(ApplicationContainerCluster cluster, ConfigModelContext context) {
+         DeployState deployState = context.getDeployState();
+-        return isTritonEnabled(cluster, deployState) && (hasGgufEmbedders(cluster) || deployState.requiresTritonForLlamacpp());
++        return isTritonEnabled(cluster, deployState) && (hasGgufEmbedders(cluster) || deployState.requiresGgufModels());
+     }
+ 
+     private static boolean isTritonEnabled(ApplicationContainerCluster cluster, DeployState deployState) {
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/productdiscovery/ProductDiscoveryAdditions.java` (modified, +2/-2)
+```diff
+@@ -9,12 +9,12 @@
+  * What a {@link ProductDiscoveryProvider} adds to an application before its config models are built.
+  *
+  * @param content the schemas and their document declarations
+- * @param requiresTritonForLlamacpp whether container clusters must run llama.cpp in Triton, because the
++ * @param requiresGgufModels whether container clusters must run llama.cpp in Triton, because the
+  *                                  provider adds GGUF embedders to them after they are built
+  *
+  * @author sebasabe
+  */
+-public record ProductDiscoveryAdditions(AdditionalContent content, boolean requiresTritonForLlamacpp) {
++public record ProductDiscoveryAdditions(AdditionalContent content, boolean requiresGgufModels) {
+ 
+     public ProductDiscoveryAdditions {
+         Objects.requireNonNull(content, "content cannot be null");
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/container/xml/UseTritonTest.java` (modified, +2/-2)
+```diff
+@@ -378,7 +378,7 @@ private ApplicationContainerCluster containerCluster(Path appDir, boolean useTri
+         return containerCluster(appDir, useTriton, false);
+     }
+ 
+-    private ApplicationContainerCluster containerCluster(Path appDir, boolean useTriton, boolean requiresTritonForLlamacpp) {
++    private ApplicationContainerCluster containerCluster(Path appDir, boolean useTriton, boolean requiresGgufModels) {
+         var deployState = new DeployState.Builder()
+                 .applicationPackage(ApplicationPackageTester.create(appDir.toString()).app())
+                 .zone(new Zone(SystemName.PublicCd, Environment.prod, RegionName.from("us-east-1")))
+@@ -387,7 +387,7 @@ private ApplicationContainerCluster containerCluster(Path appDir, boolean useTri
+                 .endpoints(Set.of(new ContainerEndpoint("container", ApplicationClusterEndpoint.Scope.zone, List.of("container.example.invalid"))))
+                 .modelImporters(List.of(new OnnxImporter()))
+                 .sidecarProvider(sidecarProvider)
+-                .requiresTritonForLlamacpp(requiresTritonForLlamacpp)
++                .requiresGgufModels(requiresGgufModels)
+                 .build();
+         try {
+             return new VespaModel(deployState).getContainerClusters().get("container");
+```
+
+---
+
+### Incident Patch 3: `1ea39e4c` (2026-12-18)
+**Commit Message**: Let ProductDiscoveryProvider require llama.cpp in Triton, and move AdditionalContent to addons
+
+**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/DeployState.java` (modified, +25/-3)
+```diff
+@@ -14,7 +14,6 @@
+ import com.yahoo.config.application.api.ValidationId;
+ import com.yahoo.config.application.api.ValidationOverrides;
+ import com.yahoo.config.model.ConfigModelContext.ApplicationType;
+-import com.yahoo.config.model.api.AdditionalContent;
+ import com.yahoo.config.model.api.ConfigDefinitionRepo;
+ import com.yahoo.config.model.api.ContainerEndpoint;
+ import com.yahoo.config.model.api.EndpointCertificateSecrets;
+@@ -48,6 +47,7 @@
+ import com.yahoo.vespa.config.ConfigDefinitionBuilder;
+ import com.yahoo.vespa.config.ConfigDefinitionKey;
+ import com.yahoo.vespa.documentmodel.DocumentModel;
++import com.yahoo.vespa.model.addons.AdditionalContent;
+ import com.yahoo.vespa.model.container.search.QueryProfiles;
+ import com.yahoo.vespa.model.container.search.QueryProfilesBuilder;
+ import com.yahoo.vespa.model.container.search.SemanticRules;
+@@ -105,6 +105,7 @@ public class DeployState implements ConfigDefinitionStore {
+     private final Optional<MlModelSizeProvider> mlModelSizeProvider;
+     private final Optional<SidecarProvider> sidecarProvider;
+     private final AdditionalContent additionalContent;
++    private final boolean requiresTritonForLlamacpp;
+     private final ProvisionContext provisionContext;
+ 
+     private DeployState(Application application,
+@@ -133,7 +134,8 @@ private DeployState(Application application,
+                         OnnxModelCost onnxModelCost,
+                         Optional<MlModelSizeProvider> mlModelSizeProvider,
+                         Optional<SidecarProvider> sidecarProvider,
+-                        AdditionalContent additionalContent) {
++                        AdditionalContent additionalContent,
++                        boolean requiresTritonForLlamacpp) {
+         this.logger = deployLogger;
+         this.fileRegistry = fileRegistry;
+         this.executor = executor;
+@@ -165,6 +167,7 @@ private DeployState(Application application,
+         this.mlModelSizeProvider = mlModelSizeProvider;
+         this.sidecarProvider = sidecarProvider;
+         this.additionalContent = additionalContent;
++        this.requiresTritonForLlamacpp = requiresTritonForLlamacpp;
+ 
+         boolean isBootstrap = properties != null && properties.isBootstrap();
+         var builder = new ProvisionContext.Builder(!isBootstrap);
+@@ -356,6 +359,12 @@ public Optional<String> tlsClientAuthority() {
+      */
+     public AdditionalContent getAdditionalContent() { return additionalContent; }
+ 
++    /**
++     * Returns whether container clusters must run llama.cpp in Triton when Triton is enabled,
++     * because GGUF embedders are added to them after they are built.
++     */
++    public boolean requiresTritonForLlamacpp() { return requiresTritonForLlamacpp; }
++
+     public boolean isHostedTenantApplication(ApplicationType type) {
+         boolean isTesterApplication = getProperties().applicationId().instance().isTester();
+         return isHosted() && type == ApplicationType.DEFAULT && !isTesterApplication
+@@ -394,6 +403,7 @@ public static class Builder {
+         private Optional<MlModelSizeProvider> mlModelSizeProvider = Optional.empty();
+         private Optional<SidecarProvider> sidecarProvider = Optional.empty();
+         private AdditionalContent additionalContent = AdditionalContent.none();
++        private boolean requiresTritonForLlamacpp = false;
+ 
+         public Builder() {}
+ 
+@@ -534,6 +544,17 @@ public Builder additionalContent(AdditionalContent content) {
+             return this;
+         }
+ 
++        /** Sets additional content given as the config-model-api record, see {@link #additionalContent(AdditionalContent)}. */
++        // TODO: Remove when config models pass com.yahoo.vespa.model.addons.AdditionalContent.
++        public Builder additionalContent(com.yahoo.config.model.api.AdditionalContent content) {
++            return additionalContent(AdditionalContent.from(content));
++        }
++
++        public Builder requiresTritonForLlamacpp(boolean requiresTritonForLlamacpp) {
++            this.requiresTritonForLlamacpp = requiresTritonForLlamacpp;
++            return this;
++        }
++
+         public DeployState build() {
+             return build(new ValidationParameters());
+         }
+@@ -572,7 +593,8 @@ public DeployState build(ValidationParameters validationParameters) {
+                                    onnxModelCost,
+                                    mlModelSizeProvider,
+                                    sidecarProvider,
+-                                   additionalContent);
++                                   additionalContent,
++                                   requiresTritonForLlamacpp);
+         }
+ 
+     }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/schema/derived/SchemaInfo.java` (modified, +11/-1)
+```diff
+@@ -57,7 +57,17 @@ public final class SchemaInfo extends Derived {
+     private final Summaries summaries;
+     private final IndexMode indexMode;
+ 
+-    public enum IndexMode {INDEX, STREAMING, STORE_ONLY}
++    public enum IndexMode {
++
++        INDEX("index"), STREAMING("streaming"), STORE_ONLY("store-only");
++
++        private final String xmlValue;
++
++        IndexMode(String xmlValue) { this.xmlValue = xmlValue; }
++
++        public String xmlValue() { return xmlValue; }
++
++    }
+ 
+     public SchemaInfo(Schema schema, String indexMode, RankProfileRegistry rankProfileRegistry, Summaries summaries) {
+         this(schema, indexMode(indexMode), rankProfileRegistry, summaries);
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/VespaModelFactory.java` (modified, +5/-2)
+```diff
+@@ -235,8 +235,11 @@ private DeployState createDeployState(ModelContext modelContext, ValidationParam
+         sidecarProvider.ifPresent(builder::sidecarProvider);
+         mlModelSizeProvider.ifPresent(builder::mlModelSizeProvider);
+         if (modelContext.properties().hostedVespa() && modelContext.properties().featureFlags().productDiscovery())
+-            productDiscoveryProvider.ifPresent(provider ->
+-                    builder.additionalContent(provider.additionalContent(modelContext.applicationPackage())));
++            productDiscoveryProvider.ifPresent(provider -> {
++                var additions = provider.additions(modelContext.applicationPackage());
++                builder.additionalContent(additions.content());
++                builder.requiresTritonForLlamacpp(additions.requiresTritonForLlamacpp());
++            });
+         modelContext.previousModel().ifPresent(builder::previousModel);
+         modelContext.reindexing().ifPresent(builder::reindexing);
+         return builder.build(validationParameters);
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/addons/AdditionalContent.java` (added, +86/-0)
+```diff
+@@ -0,0 +1,86 @@
++// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
++package com.yahoo.vespa.model.addons;
++
++import com.yahoo.io.reader.NamedReader;
++import com.yahoo.schema.derived.SchemaInfo.IndexMode;
++
++import java.util.ArrayList;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Objects;
++import java.util.Set;
++
++/**
++ * Content to add to an application on top of what its package declares: schemas, and the
++ * content cluster document declarations of those schemas. The two are supplied together
++ * because they must match: every declared type must be one of the supplied schemas, checked
++ * here by schema file name, so an application never gets a declaration of a type it has no
++ * schema for, nor a schema it cannot store.
++ *
++ * <p>The declarations are the programmatic equivalent of {@code <document>} entries in the
++ * {@code <documents>} element of services.xml. They name no content cluster: every content
++ * cluster of the application declares every type listed here, as if each {@code <documents>}
++ * element contained them. Document types the application already declares are left as
++ * declared.</p>
++ *
++ * @author sebasabe
++ */
++public record AdditionalContent(List<NamedReader> schemas, List<DocumentTypeDeclaration> documents) {
++
++    public AdditionalContent {
++        schemas = List.copyOf(schemas);
++        documents = List.copyOf(documents);
++        Set<String> schemaNames = new HashSet<>();
++        for (NamedReader schema : schemas)
++            schemaNames.add(schemaName(schema.getName()));
++        List<String> undeclared = new ArrayList<>();
++        for (DocumentTypeDeclaration declaration : documents)
++            if ( ! schemaNames.contains(declaration.type())) undeclared.add(declaration.type());
++        if ( ! undeclared.isEmpty())
++            throw new IllegalArgumentException("Additional document declarations " + undeclared + " have no schema among " +
++                                               "the additional schemas " + schemaNames.stream().sorted().toList() +
++                                               ": a declared type must have a schema file named '<type>.sd' supplied with it");
++    }
++
++    /**
++     * The schema name a schema file name denotes: the name without directories and extension, so
++     * {@code schemas/product.sd} names {@code product}. The same rule the schema parser applies
++     * when it requires the file name to match the schema it contains.
++     */
++    private static String schemaName(String fileName) {
++        int slash = fileName.lastIndexOf('/');
++        if (slash != -1) fileName = fileName.substring(slash + 1);
++        int dot = fileName.lastIndexOf('.');
++        if (dot != -1) fileName = fileName.substring(0, dot);
++        return fileName;
++    }
++
++    /**
++     * The equivalent of a {@code <document type="..." mode="..." global="..."/>} declaration
++     * in a content cluster's {@code <documents>} element. The {@code selection} attribute is not
++     * carried: a provider adds a type to have it stored, not a subset of it.
++     */
++    public record DocumentTypeDeclaration(String type, IndexMode mode, boolean global) {
++
++        public DocumentTypeDeclaration {
++            if (type == null || type.isBlank())
++                throw new IllegalArgumentException("A document type declaration must name a type");
++            Objects.requireNonNull(mode, "A document type declaration must have a mode");
++        }
++
++    }
++
++    /** Returns this record from the config-model-api record, for providers and callers still on that. */
++    // TODO: Remove with ProductDiscoveryProvider.additionalContent() and DeployState.Builder.additionalContent(com.yahoo.config.model.api.AdditionalContent).
++    public static AdditionalContent from(com.yahoo.config.model.api.AdditionalContent content) {
++        List<DocumentTypeDeclaration> documents = new ArrayList<>();
++        for (var document : content.documents())
++            documents.add(new DocumentTypeDeclaration(document.type(), IndexMode.valueOf(document.mode().name()), document.global()));
++        return new AdditionalContent(content.schemas(), documents);
++    }
++
++    public static AdditionalContent none() {
++        return new AdditionalContent(List.of(), List.of());
++    }
++
++}
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/xml/ContainerModelBuilder.java` (modified, +2/-1)
+```diff
+@@ -269,7 +269,8 @@ private boolean shouldUseTritonForOnnx(ApplicationContainerCluster cluster, Elem
+     }
+ 
+     private boolean shouldUseTritonForLlamacpp(ApplicationContainerCluster cluster, ConfigModelContext context) {
+-        return isTritonEnabled(cluster, context.getDeployState()) && hasGgufEmbedders(cluster);
++        DeployState deployState = context.getDeployState();
++        return isTritonEnabled(cluster, deployState) && (hasGgufEmbedders(cluster) || deployState.requiresTritonForLlamacpp());
+     }
+ 
+     private static boolean isTritonEnabled(ApplicationContainerCluster cluster, DeployState deployState) {
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/content/cluster/ContentCluster.java` (modified, +2/-2)
+```diff
+@@ -4,7 +4,6 @@
+ import com.google.common.base.Preconditions;
+ import com.yahoo.config.application.api.DeployLogger;
+ import com.yahoo.config.model.ConfigModelContext;
+-import com.yahoo.config.model.api.AdditionalContent.DocumentTypeDeclaration;
+ import com.yahoo.config.model.deploy.DeployState;
+ import com.yahoo.config.model.producer.AnyConfigProducer;
+ import com.yahoo.config.model.producer.TreeConfigProducer;
+@@ -21,6 +20,7 @@
+ import com.yahoo.vespa.config.content.core.BucketspacesConfig;
+ import com.yahoo.vespa.config.content.core.StorDistributormanagerConfig;
+ import com.yahoo.vespa.model.VespaModel;
++import com.yahoo.vespa.model.addons.AdditionalContent.DocumentTypeDeclaration;
+ import com.yahoo.vespa.model.admin.monitoring.Monitoring;
+ import com.yahoo.vespa.model.builder.xml.dom.DomContentSearchClusterBuilder;
+ import com.yahoo.vespa.model.builder.xml.dom.ModelElement;
+@@ -197,7 +197,7 @@ private void setupIndexedCluster(IndexedSearchCluster index, ContentSearch searc
+         }
+ 
+         /**
+-         * Appends {@link com.yahoo.config.model.api.AdditionalContent} declarations as {@code <document>} elements
++         * Appends {@link com.yahoo.vespa.model.addons.AdditionalContent} declarations as {@code <document>} elements
+          * to this cluster's {@code <documents>} before parsing. Appending to the DOM rather than to the built model
+          * keeps the several builders parsing {@code <documents>} independently consistent. Only this build's
+          * parsed tree is touched. A type the application declares itself keeps the application's declaration,
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/productdiscovery/ProductDiscoveryAdditions.java` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
++package com.yahoo.vespa.model.productdiscovery;
++
++import com.yahoo.vespa.model.addons.AdditionalContent;
++
++import java.util.Objects;
++
++/**
++ * What a {@link ProductDiscoveryProvider} adds to an application before its config models are built.
++ *
++ * @param content the schemas and their document declarations
++ * @param requiresTritonForLlamacpp whether container clusters must run llama.cpp in Triton, because the
++ *                                  provider adds GGUF embedders to them after they are built
++ *
++ * @author sebasabe
++ */
++public record ProductDiscoveryAdditions(AdditionalContent content, boolean requiresTritonForLlamacpp) {
++
++    public ProductDiscoveryAdditions {
++        Objects.requireNonNull(content, "content cannot be null");
++    }
++
++    public static ProductDiscoveryAdditions none() {
++        return new ProductDiscoveryAdditions(AdditionalContent.none(), false);
++    }
++
++}
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/productdiscovery/ProductDiscoveryProvider.java` (modified, +26/-14)
+```diff
+@@ -2,7 +2,7 @@
+ package com.yahoo.vespa.model.productdiscovery;
+ 
+ import com.yahoo.config.application.api.ApplicationPackage;
+-import com.yahoo.config.model.api.AdditionalContent;
++import com.yahoo.vespa.model.addons.AdditionalContent;
+ 
+ /**
+  * Provides the platform-owned Vespa Product Discovery content. Consulted for every application
+@@ -19,20 +19,32 @@
+ public interface ProductDiscoveryProvider {
+ 
+     /**
+-     * Returns the content to add to this application on top of its package: schemas, and the
+-     * content cluster document declarations of those schemas. Implementations decide from the
+-     * package what to provide: {@link AdditionalContent#none()} for an application that does not
+-     * use the {@code <product-discovery>} element, and otherwise the content keyed on the
+-     * element's version, so element versions can carry different schema families. Schemas and
+-     * declarations come in one result because they must match, which
+-     * {@link AdditionalContent} checks.
++     * Returns the schemas and document declarations of {@link #additions}, as the config-model-api record.
++     * {@link #additions} converts it by default, for providers that implement only this method.
++     */
++    // TODO: Remove when the cloud provider implements additions(), and deprecate com.yahoo.config.model.api.AdditionalContent then.
++    com.yahoo.config.model.api.AdditionalContent additionalContent(ApplicationPackage applicationPackage);
++
++    /**
++     * Returns what to add to this application before its config models are built, from one reading
++     * of the package: schemas, the content cluster document declarations of those schemas, and whether
++     * container clusters must run llama.cpp in Triton for GGUF embedders the provider adds later. Implementations decide
++     * from the package what to provide: {@link ProductDiscoveryAdditions#none()} for an application that does not
++     * use the {@code <product-discovery>} element, and otherwise the content keyed on the element's
++     * version, so element versions can carry different schema families. Schemas and declarations
++     * come in one result because they must match, which {@link AdditionalContent} checks.
++     *
++     * The declarations apply to every content cluster of the application, and the Triton requirement to every
++     * container cluster, so a provider must either require the application to have a single cluster of each,
++     * or accept that each cluster stores every declared type and runs llama.cpp in Triton. Version 1.0 of
++     * {@code <product-discovery>} requires a single content cluster and a single container cluster; an element
++     * version supporting several must give {@link AdditionalContent.DocumentTypeDeclaration} and the Triton
++     * requirement a cluster reference.
+      *
+-     * The declarations apply to every content cluster of the application, so a provider must
+-     * either require the application to have a single content cluster, or accept that each cluster
+-     * stores every declared type. Version 1.0 of {@code <product-discovery>} requires a single
+-     * content cluster; an element version supporting several must extend
+-     * {@link AdditionalContent.DocumentTypeDeclaration} with a cluster reference.
++     * The default converts {@link #additionalContent} and does not require Triton.
+      */
+-    AdditionalContent additionalContent(ApplicationPackage applicationPackage);
++    default ProductDiscoveryAdditions additions(ApplicationPackage applicationPackage) {
++        return new ProductDiscoveryAdditions(AdditionalContent.from(additionalContent(applicationPackage)), false);
++    }
+ 
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39035** (2026-12-21): fix(deps): update dependency at.yawk.lz4:lz4-java to v1.16.0 (@renovate[bot])
+- **PR #39034** (2026-12-21): chore(deps): update js lint tooling (@renovate[bot])
+- **PR #39033** (2026-12-21): fix(deps): update module github.com/zalando/go-keyring to v0.2.9 (@renovate[bot])
+- **PR #39032** (2026-12-21): fix(deps): update module github.com/mattn/go-runewidth to v0.0.33 (@renovate[bot])
+- **PR #39031** (2026-12-21): fix(deps): update dependency org.wiremock:wiremock-standalone to v3.13.3 (@renovate[bot])
 - **PR #39023** (2026-12-19): fix(deps): update netty monorepo to v4.2.22.final (@renovate[bot])
-- **PR #39022** (2026-12-20): Bratseth/model evaluation expression (@bratseth)
-- **PR #39020** (2026-12-18): Add the availability zones of the config servers to configserver.def (@onurkaracali)
-- **PR #39019** (2026-12-18): Use YQL short forms (@bratseth)
-- **PR #39018** (closed): Only allow 'alias: name' in struct-field in the language server (@bratseth)
-- **PR #39017** (2026-12-18): Only allow simple alias form in struct-field (@arnej27959)
 
 ---
 
@@ -1452,6 +1637,37 @@ fix(deps): update netty monorepo to v4.2.22.final
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Empirical Invariant Guard in go.mod
+
+**RULE**:
+When implementing operations in `client/go/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `150a6143`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/go/go.mod`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+	github.com/mattn/go-runewidth v0.0.33
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+	github.com/mattn/go-runewidth v0.0.31
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `150a6143` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

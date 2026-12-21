@@ -4,24 +4,24 @@
 {
   "source_repository": "Agent-Field/agentfield",
   "source_url": "https://github.com/Agent-Field/agentfield",
-  "source_version": "b71a1d6e",
+  "source_version": "dc2e68d9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T05:52:59.244Z",
+  "timestamp": "2026-12-21T19:31:50.760Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-agent-field-agentfield",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Agent-Field/agentfield](https://github.com/Agent-Field/agentfield) (Revision: `b71a1d6e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T05:52:59.244Z`  
+> **Provenance**: Harvested from [Agent-Field/agentfield](https://github.com/Agent-Field/agentfield) (Revision: `dc2e68d9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T19:31:50.760Z`  
 > **Learning ID**: `learn-github-agent-field-agentfield`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Agent-Field/agentfield:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:52:57.419Z  
+> **Harvest Timestamp**: 2026-12-21T19:31:48.181Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Build, run and scale AI agents like API and microservices
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2717 stars
+- **Stars / Engagement**: 2722 stars
 
 ---
 
@@ -1432,713 +1432,439 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0e5dd61` (2026-12-17)
-**Commit Message**: Receipt issuer follow-ups: one index build across replicas, a resumable sweep, legacy duplicates skipped, pending receipts say so (#1327)
+### Incident Patch 1: `07a2a9f1` (2026-12-21)
+**Commit Message**: fix(observability): lose no webhook events while the receiver is down, and redrive them automatically (#1341)
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `control-plane/internal/handlers/approval_hold_round2_test.go` (modified, +15/-0)
+**File**: `control-plane/cmd/af/main.go` (modified, +3/-0)
 ```diff
-@@ -490,6 +490,12 @@ func TestH3_AbandonedReleasingClaim_ReclaimedAndNeverFailedBySweep(t *testing.T)
- 	require.Equal(t, types.ExecutionStatusWaiting, cur.Status, "SweepExpired must not fail approved agent's abandoned releasing call")
+@@ -304,6 +304,9 @@ func loadConfig(configFile string) (*config.Config, error) {
+ 	_ = viper.BindEnv("observability.webhook.url", "AGENTFIELD_OBSERVABILITY_WEBHOOK_URL")
+ 	_ = viper.BindEnv("observability.webhook.secret", "AGENTFIELD_OBSERVABILITY_WEBHOOK_SECRET")
+ 	_ = viper.BindEnv("observability.webhook.enabled", "AGENTFIELD_OBSERVABILITY_WEBHOOK_ENABLED")
++	_ = viper.BindEnv("observability.webhook.auto_redrive", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE")
++	_ = viper.BindEnv("observability.webhook.auto_redrive_interval", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL")
++	_ = viper.BindEnv("observability.webhook.auto_redrive_max_retries", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES")
  
- 	// Recover must reclaim the expired releasing claim and run the call exactly once.
-+	// Subscribe first: the global completion worker publishes the terminal event
-+	// (through the package-level logger) after the status write, so waiting for
-+	// the event joins that worker before this test returns and a later test
-+	// swaps the logger.
-+	eventsCh := events.GlobalExecutionEventBus.Subscribe("h3-abandoned-releasing")
-+	defer events.GlobalExecutionEventBus.Unsubscribe("h3-abandoned-releasing")
- 	mgr.Recover(ctx)
- 	defer mgr.Stop()
- 
-@@ -498,6 +504,15 @@ func TestH3_AbandonedReleasingClaim_ReclaimedAndNeverFailedBySweep(t *testing.T)
- 		return c != nil && c.Status == types.ExecutionStatusSucceeded
- 	}, 5*time.Second, 20*time.Millisecond)
- 	require.Equal(t, int32(1), agentHits.Load(), "reclaimed call must run exactly once")
-+	timeout := time.After(5 * time.Second)
-+	for done := false; !done; {
-+		select {
-+		case ev := <-eventsCh:
-+			done = ev.ExecutionID == resp.ExecutionID && ev.Status == string(types.ExecutionStatusSucceeded)
-+		case <-timeout:
-+			t.Fatalf("terminal event for %s was not published", resp.ExecutionID)
-+		}
-+	}
- 
- 	holdRow, err := store.GetPendingApprovalCall(ctx, resp.ExecutionID)
- 	require.NoError(t, err)
+ 	// Get the directory where the binary is located for UI paths
+ 	execPath, err := os.Executable()
 ```
 
-**File**: `control-plane/internal/handlers/did_handlers.go` (modified, +30/-17)
+**File**: `control-plane/cmd/agentfield-server/main.go` (modified, +3/-0)
 ```diff
-@@ -431,21 +431,21 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
- 			// response matching the SDK shape without persisting the body.
- 			if !types.IsTerminalExecutionStatus(execRec.Status) {
- 				if _, aware := h.vcService.(interface{ IsExecutionVCEnabled() bool }); !aware {
--					c.JSON(http.StatusOK, gin.H{
--						"vc_id":        "",
--						"execution_id": execRec.ExecutionID,
--						"workflow_id":  execRec.RunID,
--						"session_id":   sessionID,
--						"issuer_did":   "",
--						"target_did":   "",
--						"caller_did":   recordedCaller,
--						"vc_document":  json.RawMessage(`{}`),
--						"signature":    "",
--						"input_hash":   "",
--						"output_hash":  "",
--						"status":       types.NormalizeExecutionStatus(execRec.Status),
--						"created_at":   time.Now().UTC().Format(time.RFC3339),
--					})
-+					c.JSON(http.StatusOK, executionVCResponse(&types.ExecutionVC{
-+						VCID:        "",
-+						ExecutionID: execRec.ExecutionID,
-+						WorkflowID:  execRec.RunID,
-+						SessionID:   sessionID,
-+						IssuerDID:   "",
-+						TargetDID:   "",
-+						CallerDID:   recordedCaller,
-+						VCDocument:  json.RawMessage(`{}`),
-+						Signature:   "",
-+						Status:      types.NormalizeExecutionStatus(execRec.Status),
-+						CreatedAt:   time.Now().UTC(),
-+						Pending:     true,
-+						IssuedBy:    "control_plane",
-+					}))
- 					return
- 				}
- 			}
-@@ -505,7 +505,15 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
- 	}
+@@ -307,6 +307,9 @@ func loadConfig(configFile string) (*config.Config, error) {
+ 	_ = viper.BindEnv("observability.webhook.url", "AGENTFIELD_OBSERVABILITY_WEBHOOK_URL")
+ 	_ = viper.BindEnv("observability.webhook.secret", "AGENTFIELD_OBSERVABILITY_WEBHOOK_SECRET")
+ 	_ = viper.BindEnv("observability.webhook.enabled", "AGENTFIELD_OBSERVABILITY_WEBHOOK_ENABLED")
++	_ = viper.BindEnv("observability.webhook.auto_redrive", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE")
++	_ = viper.BindEnv("observability.webhook.auto_redrive_interval", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL")
++	_ = viper.BindEnv("observability.webhook.auto_redrive_max_retries", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES")
  
- 	// Return the VC data
--	c.JSON(http.StatusOK, gin.H{
-+	c.JSON(http.StatusOK, executionVCResponse(executionVC))
-+}
-+
-+// executionVCResponse is the SDK-facing shape of POST /api/v1/execution/vc.
-+// A run that has not ended carries "pending": true and "issued_by":
-+// "control_plane" on top of the existing keys; a receipt that was signed and
-+// persisted carries neither marker.
-+func executionVCResponse(executionVC *types.ExecutionVC) gin.H {
-+	resp := gin.H{
- 		"vc_id":        executionVC.VCID,
- 		"execution_id": executionVC.ExecutionID,
- 		"workflow_id":  executionVC.WorkflowID,
-@@ -519,7 +527,12 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
- 		"output_hash":  executionVC.OutputHash,
- 		"status":       executionVC.Status,
- 		"created_at":   executionVC.CreatedAt.Format(time.RFC3339),
--	})
-+	}
-+	if executionVC.Pending {
-+		resp["pending"] = true
-+		resp["issued_by"] = executionVC.IssuedBy
-+	}
-+	return resp
- }
- 
- // ExportVCs handles VC export requests for external verification.
+ 	// Skip config file reading if explicitly set to /dev/null or empty
+ 	if configFile == "" {
 ```
 
-**File**: `control-plane/internal/handlers/execution_receipt_PendingReceipt_response_test.go` (added, +168/-0)
+**File**: `control-plane/cmd/agentfield-server/observability_webhook_config_test.go` (modified, +49/-0)
 ```diff
-@@ -0,0 +1,168 @@
-+package handlers
-+
-+import (
-+	"bytes"
-+	"context"
-+	"encoding/json"
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
+@@ -2,6 +2,7 @@ package main
+ 
+ import (
+ 	"testing"
 +	"time"
+ 
+ 	"github.com/spf13/viper"
+ 	"github.com/stretchr/testify/require"
+@@ -61,4 +62,52 @@ func TestLoadConfig_ObservabilityWebhookInvalidEnvErrors(t *testing.T) {
+ 		require.Error(t, err)
+ 		require.Contains(t, err.Error(), "AGENTFIELD_OBSERVABILITY_WEBHOOK_HEADERS")
+ 	})
 +
-+	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/require"
-+)
++	t.Run("auto_redrive env var parsed and invalid value rejected", func(t *testing.T) {
++		viper.Reset()
++		t.Cleanup(viper.Reset)
 +
-+// pendingResponseExistingKeys are the keys the SDK endpoint has always
-+// returned for a run that has not ended; the pending markers are additive.
-+var pendingResponseExistingKeys = []string{
-+	"vc_id", "execution_id", "workflow_id", "session_id", "issuer_did",
-+	"target_did", "caller_did", "vc_document", "signature", "input_hash",
-+	"output_hash", "status", "created_at",
-+}
++		t.Setenv("AGENTFIELD_HOME", t.TempDir())
++		t.Setenv("AGENTFIELD_CONFIG_FILE", "/dev/null")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_URL", "https://events.example.test/ingest")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_ENABLED", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_HEADERS", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE", "false")
 +
-+func postExecutionVC(t *testing.T, h *DIDHandlers, execID, callerDID string, ts time.Time) map[string]any {
-+	t.Helper()
-+	router := gin.New()
-+	router.POST("/api/v1/execution/vc", h.CreateExecutionVC)
++		cfg, err := loadConfig("")
++		require.NoError(t, err)
++		require.False(t, cfg.Observability.Webhook.IsAutoRedriveEnabled())
 +
-+	body, err := json.Marshal(map[string]any{
-+		"execution_context": map[string]any{
-+			"execution_id": execID,
-+			"workflow_id":  "wf-pending",
-+			"session_id":   "sess-pending",
-+			"caller_did":   callerDID,
-+			"timestamp":    ts.Format(time.RFC3339),
-+		},
-+		"input_data":  "eyJpbiI6MX0=",
-+		"output_data": "eyJvdXQiOjJ9",
-+		"status":      "running",
-+		"duration_ms": 0,
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE", "invalid")
++		_, err = loadConfig("")
++		require.Error(t, err)
 +	})
-+	require.NoError(t, err)
 +
-+	req := httptest.NewRequest(http.MethodPost, "/api/v1/execution/vc", bytes.NewReader(body))
-+	req.Header.Set("Content-Type", "application/json")
-+	rec := httptest.NewRecorder()
-+	router.ServeHTTP(rec, req)
-+	require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
++	t.Run("auto_redrive_interval and auto_redrive_max_retries env vars parsed and validated", func(t *testing.T) {
++		viper.Reset()
++		t.Cleanup(viper.Reset)
 +
-+	var resp map[string]any
-+	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
-+	return resp
-+}
++		t.Setenv("AGENTFIELD_HOME", t.TempDir())
++		t.Setenv("AGENTFIELD_CONFIG_FILE", "/dev/null")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_URL", "https://events.example.test/ingest")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_ENABLED", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_HEADERS", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE", "true")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL", "30s")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES", "5")
 +
-+func requirePendingResponse(t *testing.T, resp map[string]any, execID string) {
-+	t.Helper()
-+	require.Equal(t, true, resp["pending"], "a run that has not ended must be marked pending")
-+	require.Equal(t, "control_plane", resp["issued_by"], "the receipt is issued by the control plane")
-+	for _, key := range pendingResponseExistingKeys {
-+		require.Contains(t, resp, key, "existing response key %q must be kept", key)
-+	}
-+	require.Equal(t, "", resp["vc_id"], "nothing is signed or persisted while the run is pending")
-+	require.Equal(t, execID, resp["execution_id"])
-+}
++		cfg, err := loadConfig("")
++		require.NoError(t, err)
++		require.Equal(t, 30*time.Second, cfg.Observability.Webhook.GetAutoRedriveInterval())
++		require.Equal(t, 5, cfg.Observability.Webhook.GetAutoRedriveMaxRetries())
 +
-+// TestExecutionReceipt_PendingReceipt_FromPlaceholder verifies the response the
-+// real VCService builds from the control plane's record for a non-terminal run.
-+func TestExecutionReceipt_PendingReceipt_FromPlaceholder(t *testing.T) {
-+	gin.SetMode(gin.TestMode)
-+	ls, didSvc, vcSvc, _ := setupHandlerReceiptEnv(t)
-+	ctx := context.Background()
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL", "not-a-duration")
++		_, err = loadConfig("")
++		require.Error(t, err)
 +
-+	reg, err := didSvc.RegisterAgent(&types.DIDRegistrationRequest{
-+		AgentNodeID: "node-pending",
-+		Reasoners:   []types.ReasonerDefinition{{ID: "work"}},
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL", "30s")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES", "0")
++		_, err = loadConfig("")
++		require.Error(t, err)
 +	})
-+	require.NoError(t, err)
-+	require.NoError(t, ls.RegisterAgent(ctx, &types.AgentNode{
-+		ID:        "node-pending",
-+		BaseURL:   "http://127.0.0.1:9202",
-+		Reasoners: []types.ReasonerDefinition{{ID: "work"}},
-+	}))
-+
-+	now := time.Now().UTC()
-+	execID := "exec-pending-response"
-+	require.NoError(t, ls.CreateExecutionRecord(ctx, &types.Execution{
-+		ExecutionID:  execID,
-+		RunID:        "wf-pending",
-+		AgentNodeID:  "node-pending",
-+		ReasonerID:   "work",
-+		NodeID:       "node-pending",
-+		CallerDID:    reg.IdentityPackage.AgentDID.DID,
-+		Status:       types.ExecutionStatusRunning,
-+		InputPayload: json.RawMessage(`{"in":1}`),
-+		StartedAt:    now,
-+	}))
-+
-+	h := NewDIDHandlers(didSvc, vcSvc)
-+	h.SetExecutionStore(ls)
-+
-+	resp := postExecutionVC(t, h, execID, reg.IdentityPackage.AgentDID.DID, now)
-+	requirePendingResponse(t, resp, execID)
-+	require.Equal(t, reg.IdentityPackage.AgentDID.DID, resp["caller_did"])
-+
-+	// Nothing may be persisted for a pending run.
-+	vcs, err := ls.ListExecutionVCs(ctx, types.VCFilters{ExecutionID: &execID})
-+	require.NoError(t, err)
-+	require.Empty(t, vcs)
-+}
-+
-+// thinVCService is a VCService without the control-plane record enforcement
-+// (no IsExecutionVCEnabled), so the handler answers from its own placeholder.
-+type thinVCService struct{}
-+
-+func (thinVCService) VerifyVC(json.RawMessage) (*types.VCVerificationResponse, error) {
-+	return nil, nil
-+}
-+func (thinVCService) GetWorkflowVCChain(string) (*types.WorkflowVCChainResponse, error) {
-+	return nil, nil
-+}
-+func (thinVCService) CreateWorkflowVC(string, string, []string) (*types.WorkflowVC, error) {
-+	return nil, nil
-+}
-+func (thinVCService) GenerateExecutionVC(*types.ExecutionContext, []byte, []byte, string, *string, int) (*types.ExecutionVC, error) {
-+	return nil, nil
-+}
-+func (thinVCService) QueryExecutionVCs(*types.VCFilters) ([]types.ExecutionVC, error) {
-+	return nil, nil
-+}
-+func (thinVCService) ListWorkflowVCs() ([]*types.WorkflowVC, error) {
-+	return nil, nil
-+}
-+func (thinVCService) GetExecutionVCByExecutionID(string) (*types.ExecutionVC, error) {
-+	return nil, nil
-+}
-+func (thinVCService) ListAgentTagVCs() ([]*types.AgentTagVCRecord, error) {
-+	return nil, nil
-+}
-+
-+// TestExecutionReceipt_PendingReceipt_Th
+ }
 ```
 
-**File**: `control-plane/internal/server/execution_receipt_test.go` (modified, +6/-3)
+**File**: `control-plane/config/agentfield.yaml` (modified, +3/-0)
 ```diff
-@@ -538,14 +538,17 @@ func TestExecutionReceipt_IssuingFailure_CompletesWarnsAndRetries(t *testing.T)
- 	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
- 	require.NotEmpty(t, resp.ExecutionID)
+@@ -87,6 +87,9 @@ logging:
+ #     url: ""                             # When set, webhook is managed by config (API POST/DELETE return 409)
+ #     secret: ""                          # Optional HMAC-SHA256 signing secret (X-AgentField-Signature: sha256=<hex>)
+ #     headers: {}                         # Optional map of custom HTTP headers
++#     auto_redrive: true                  # Automatically redrive DLQ on startup, recovery, config change, and sweep (default: true)
++#     auto_redrive_interval: "1m"         # Interval between periodic background DLQ sweeps while healthy (default: 1m)
++#     auto_redrive_max_retries: 10        # Max auto-redrive attempts beyond initial delivery attempts before parking rejected rows (default: 10, min: 1)
  
--	// Wait for the first issuing failure Warn log.
-+	// Wait for the first issuing failure. Attempts before the last one log
-+	// at Debug (only giving up logs a Warn), so a failure the retry will
-+	// overcome must leave no Warn behind.
- 	deadline := time.Now().Add(2 * time.Second)
--	for !strings.Contains(logBuf.String(), `"level":"warn"`) {
-+	for !strings.Contains(logBuf.String(), `"gave_up":false`) {
- 		if time.Now().After(deadline) {
--			t.Fatalf("expected Warn log on receipt signing failure; logs=%s", logBuf.String())
-+			t.Fatalf("expected a failure log on receipt signing failure; logs=%s", logBuf.String())
+ storage:
+   mode: "local"
+```
+
+**File**: `control-plane/internal/config/config.go` (modified, +73/-6)
+```diff
+@@ -39,17 +39,29 @@ type ObservabilityConfig struct {
+ // from YAML or environment variables. When URL is set, the webhook is managed by
+ // server configuration and API mutations are rejected with 409 Conflict.
+ type ObservabilityWebhookConfig struct {
+-	Enabled *bool             `yaml:"enabled" mapstructure:"enabled"`
+-	URL     string            `yaml:"url" mapstructure:"url"`
+-	Secret  string            `yaml:"secret" mapstructure:"secret"`
+-	Headers map[string]string `yaml:"headers" mapstructure:"headers"`
+-	envErr  error             `yaml:"-" mapstructure:"-"`
++	Enabled               *bool             `yaml:"enabled" mapstructure:"enabled"`
++	URL                   string            `yaml:"url" mapstructure:"url"`
++	Secret                string            `yaml:"secret" mapstructure:"secret"`
++	Headers               map[string]string `yaml:"headers" mapstructure:"headers"`
++	AutoRedrive           *bool             `yaml:"auto_redrive" mapstructure:"auto_redrive"`
++	AutoRedriveInterval   time.Duration     `yaml:"auto_redrive_interval" mapstructure:"auto_redrive_interval"`
++	AutoRedriveMaxRetries *int              `yaml:"auto_redrive_max_retries" mapstructure:"auto_redrive_max_retries"`
++	envErr                error             `yaml:"-" mapstructure:"-"`
+ }
+ 
+ // Validate returns any configuration error recorded while parsing observability
+ // webhook settings (such as malformed headers JSON or invalid enabled value).
+ func (c ObservabilityWebhookConfig) Validate() error {
+-	return c.envErr
++	if c.envErr != nil {
++		return c.envErr
++	}
++	if c.AutoRedriveInterval < 0 {
++		return fmt.Errorf("observability.webhook.auto_redrive_interval must be positive, got %v", c.AutoRedriveInterval)
++	}
++	if c.AutoRedriveMaxRetries != nil && *c.AutoRedriveMaxRetries < 1 {
++		return fmt.Errorf("observability.webhook.auto_redrive_max_retries must be >= 1, got %d", *c.AutoRedriveMaxRetries)
++	}
++	return nil
+ }
+ 
+ // IsConfigured reports whether the observability webhook is configured via YAML/env.
+@@ -66,6 +78,31 @@ func (c ObservabilityWebhookConfig) IsEnabled() bool {
+ 	return c.Enabled == nil || *c.Enabled
+ }
+ 
++// IsAutoRedriveEnabled reports whether dead-lettered events are automatically
++// redriven when the webhook receiver recovers. Defaults to true.
++func (c ObservabilityWebhookConfig) IsAutoRedriveEnabled() bool {
++	return c.AutoRedrive == nil || *c.AutoRedrive
++}
++
++// GetAutoRedriveInterval returns the periodic DLQ sweep interval for automatic
++// redrive. Defaults to 1 minute when unset or zero.
++func (c ObservabilityWebhookConfig) GetAutoRedriveInterval() time.Duration {
++	if c.AutoRedriveInterval > 0 {
++		return c.AutoRedriveInterval
++	}
++	return time.Minute
++}
++
++// GetAutoRedriveMaxRetries returns the maximum automatic redrive attempts
++// (beyond initial delivery attempts) before automatic redrive parks a rejected
++// row. Defaults to 10 when unset.
++func (c ObservabilityWebhookConfig) GetAutoRedriveMaxRetries() int {
++	if c.AutoRedriveMaxRetries != nil && *c.AutoRedriveMaxRetries >= 1 {
++		return *c.AutoRedriveMaxRetries
++	}
++	return 10
++}
++
+ // ToTypesConfig converts a config-managed webhook into the runtime webhook config.
+ // Returns nil when no URL is configured.
+ func (c ObservabilityWebhookConfig) ToTypesConfig() *types.ObservabilityWebhookConfig {
+@@ -1646,6 +1683,36 @@ func ApplyEnvOverrides(cfg *Config) {
+ 			cfg.Observability.Webhook.Enabled = &b
  		}
- 		time.Sleep(15 * time.Millisecond)
  	}
-+	require.NotContains(t, logBuf.String(), `"level":"warn"`, "a retryable issuing failure must log at Debug, not Warn")
- 
- 	// Restore the signing registry so the bounded retry succeeds and issues the receipt.
- 	require.NoError(t, srv.didRegistry.StoreRegistry(origReg))
-```
-
-**File**: `control-plane/internal/services/execution_receipt_issuer.go` (modified, +172/-20)
-```diff
-@@ -21,8 +21,28 @@ const (
- 	defaultReceiptIssuerSweepInterval  = 5 * time.Minute
- 	defaultReceiptIssuerSweepLookback  = 7 * 24 * time.Hour
- 	defaultReceiptIssuerSweepBatchSize = 500
-+	// defaultReceiptIssuerStopJoinTimeout bounds the final wait for workers to
-+	// exit after StopTimeout has already cancelled their context.
-+	defaultReceiptIssuerStopJoinTimeout = 2 * time.Second
-+	// maxReceiptSweepGivenUpIDs bounds the in-memory negative cache of
-+	// execution ids that used up their attempts; the oldest are dropped first.
-+	maxReceiptSweepGivenUpIDs = 10000
-+	// receiptSweepGivenUpTTL is how long the sweep skips an execution id that
-+	// used up its attempts. It is short on purpose: attempts can be used up by
-+	// a passing outage (DID or database down for a few minutes), and those
-+	// receipts must still be issued without waiting for a restart. A
-+	// permanently unissuable id costs one round of attempts per TTL.
-+	receiptSweepGivenUpTTL = time.Hour
- )
- 
-+// receiptGivenUp is one negative-cache entry: an execution id the issuer
-+// stopped retrying, and when it did, so later sweeps skip it until
-+// receiptSweepGivenUpTTL has passed since then.
-+type receiptGivenUp struct {
-+	executionID string
-+	givenUpAt   time.Time
-+}
-+
- // executionTerminalHookRegistrar is implemented by storage backends that emit
- // callbacks whenever an execution record commits a transition to terminal status.
- type executionTerminalHookRegistrar interface {
-@@ -35,18 +55,26 @@ type executionReceiptSweepStore interface {
- 	ListTerminalExecutionsWithoutReceipts(ctx context.Context, since time.Time, limit int) ([]string, error)
- }
- 
-+// executionReceiptSweepPager is implemented by storage backends whose sweep
-+// query can resume after a keyset cursor, so the issuer can page past
-+// executions it has given up on instead of re-reading the newest rows.
-+type executionReceiptSweepPager interface {
-+	ListTerminalExecutionsWithoutReceiptsPage(ctx context.Context, since time.Time, limit int, cursor *storage.ReceiptSweepCursor) ([]string, *storage.ReceiptSweepCursor, error)
-+}
-+
- // ExecutionReceiptIssuerConfig tunes the asynchronous execution receipt issuer.
- type ExecutionReceiptIssuerConfig struct {
--	Workers        int
--	MaxAttempts    int
--	RetryBaseDelay time.Duration
--	RetryMaxDelay  time.Duration
--	MaxQueueSize   int
--	StopTimeout    time.Duration
--	SweepInterval  time.Duration
--	SweepLookback  time.Duration
--	SweepBatchSize int
--	DisableSweep   bool
-+	Workers         int
-+	MaxAttempts     int
-+	RetryBaseDelay  time.Duration
-+	RetryMaxDelay   time.Duration
-+	MaxQueueSize    int
-+	StopTimeout     time.Duration
-+	StopJoinTimeout time.Duration
-+	SweepInterval   time.Duration
-+	SweepLookback   time.Duration
-+	SweepBatchSize  int
-+	DisableSweep    bool
- 	// IssueFn overrides VCService.IssueExecutionReceipt when non-nil (for tests).
- 	IssueFn func(ctx context.Context, executionID string) (*types.ExecutionVC, error)
- }
-@@ -69,6 +97,7 @@ type ExecutionReceiptIssuer struct {
- 	retryMaxDelay  time.Duration
- 	maxQueueSize   int
- 	stopTimeout    time.Duration
-+	stopJoinWait   time.Duration
- 	sweepInterval  time.Duration
- 	sweepLookback  time.Duration
- 	sweepBatchSize int
-@@ -82,6 +111,14 @@ type ExecutionReceiptIssuer struct {
- 	queue       []receiptTask
- 	pending     map[string]struct{}
- 	retryTimers map[string]*time.Timer
-+	// givenUp is the bounded negative cache of execution ids that used up
-+	// their attempts (oldest first); givenUpAt indexes it by id. Sweeps skip
-+	// these ids until receiptSweepGivenUpTTL has passed since they were given up.
-+	givenUp   []receiptGivenUp
-+	givenUpAt map[string]time.Time
-+	// sweepCursor is the keyset position of the last row the previous sweep
-+	// page returned; nil means the next sweep starts from the newest row.
-+	sweepCursor *storage.ReceiptSweepCursor
- 	wakeCh      chan struct{}
- 	drainCh     chan struct{}
- 	unregister  func()
-@@ -119,6 +156,10 @@ func NewExecutionReceiptIssuer(vcService *VCService, store storage.StorageProvid
- 	if stopTimeout <= 0 {
- 		stopTimeout = defaultReceiptIssuerStopTimeout
- 	}
-+	stopJoinWait := cfg.StopJoinTimeout
-+	if stopJoinWait <= 0 {
-+		stopJoinWait = defaultReceiptIssuerStopJoinTimeout
-+	}
- 	sweepInterval := cfg.SweepInterval
- 	if sweepInterval <= 0 {
- 		sweepInterval = defaultReceiptIssuerSweepInterval
-@@ -145,13 +186,15 @@ func NewExecutionReceiptIssuer(vcService *VCService, store storage.StorageProvid
- 		retryMaxDelay:  retryMax,
- 		maxQueueSize:   maxQueue,
- 		stopTimeout:    stopTimeout,
-+		stopJoinWait:   stopJoinWait,
- 		sweepInterval:  sweepInterval,
- 		sweepLookback:  sweepLookback,
- 		sweepBatchSize: sweepBatchSize,
- 		disableSweep:   cfg.DisableSweep,
- 		issueFn:        issueFn,
- 		pending:        make(map[string]struct{}),
- 		retryTimers:    make(map[string]*time.Timer),
-+		givenUpAt:      make(map[string]time.Time),
- 		wakeCh:         make(chan struct{}, 1),
- 	}
- }
-@@ -260,8 +303,10 @@ func (i *ExecutionReceiptIssuer) enqueue(executionID string) bool {
-```
-
-**File**: `control-plane/internal/services/execution_receipt_service_test.go` (modified, +4/-1)
-```diff
-@@ -306,8 +306,11 @@ func TestExecutionReceipt_Issuer_RetryWarnAndLifecycle(t *testing.T) {
- 		}
- 
- 		require.GreaterOrEqual(t, attempts.Load(), int32(2))
--		require.Contains(t, logBuf.String(), `"level":"warn"`)
-+		// Attempts before the last log at Debug (only giving up logs a Warn),
-+		// so a transient error that the retry overcomes leaves no Warn behind.
-+		require.Contains(t, logBuf.String(), `"level":"debug"`)
- 		require.Contains(t, logBuf.String(), "simulated signing error")
-+		require.NotContains(t, logBuf.String(), `"level":"warn"`)
- 
- 		issuer.Stop()
- 		issuer.Stop() // idempotent Stop
-```
-
-**File**: `control-plane/internal/services/execution_receipt_sweep_test.go` (added, +267/-0)
-```diff
-@@ -0,0 +1,267 @@
-+package services
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"strings"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
-+	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
-+	"github.com/rs/zerolog"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// TestReceiptSweepStarvation covers the review's L2 probe: the newest 500
-+// terminal executions belong to an agent whose receipts can never be issued
-+// (a quarantined identity makes EnsureAgentDID fail on every attempt), while
-+// older executions of a healthy agent sit behind them. Before the cursor and
-+// the negative cache every sweep re-enqueued the same newest 500 ids, the
-+// healthy ones never got a receipt, and each attempt logged a Warn.
-+func TestReceiptSweepStarvation(t *testing.T) {
-+	vcService, _, provider, ctx := setupVCTestEnvironment(t)
-+
-+	const (
-+		failingCount  = 600
-+		healthyCount  = 5
-+		sweepBatch    = 100
-+		maxAttempts   = 3
-+		sweepInterval = 40 * time.Millisecond
-+	)
-+	quarantinedAgent := "node-sweep-quarantined"
-+	healthyAgent := "node-sweep-healthy"
-+	require.NoError(t, provider.RegisterAgent(ctx, &types.AgentNode{
-+		ID:        healthyAgent,
-+		BaseURL:   "http://127.0.0.1:9413",
-+		Reasoners: []types.ReasonerDefinition{{ID: "work"}},
-+	}))
-+
-+	// Newest: failing executions. Oldest: healthy ones the sweep must still reach.
-+	now := time.Now().UTC()
-+	for n := 0; n < failingCount; n++ {
-+		at := now.Add(-time.Duration(n) * time.Millisecond)
-+		require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
-+			ExecutionID: fmt.Sprintf("exec-fail-%04d", n),
-+			RunID:       "wf-sweep-starve",
-+			AgentNodeID: quarantinedAgent,
-+			ReasonerID:  "work",
-+			NodeID:      quarantinedAgent,
-+			Status:      types.ExecutionStatusSucceeded,
-+			StartedAt:   at,
-+			CompletedAt: &at,
-+		}))
-+	}
-+	for n := 0; n < healthyCount; n++ {
-+		at := now.Add(-time.Hour - time.Duration(n)*time.Millisecond)
-+		require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
-+			ExecutionID: fmt.Sprintf("exec-healthy-%d", n),
-+			RunID:       "wf-sweep-starve",
-+			AgentNodeID: healthyAgent,
-+			ReasonerID:  "work",
-+			NodeID:      healthyAgent,
-+			Status:      types.ExecutionStatusSucceeded,
-+			StartedAt:   at,
-+			CompletedAt: &at,
-+		}))
-+	}
-+
-+	logBuf := &syncSafeBuffer{}
-+	prevLogger := logger.Logger
-+	logger.Logger = zerolog.New(logBuf)
-+	defer func() { logger.Logger = prevLogger }()
-+
-+	// The quarantined agent fails every time, as EnsureAgentDID does for a
-+	// quarantined identity; the healthy agent issues through the real service.
-+	var failingAttempts atomic.Int64
-+	var (
-+		mu                 sync.Mutex
-+		attemptsPerID      = map[string]int{}
-+		firstHealthyIssued = make(chan struct{})
-+	)
-+	var healthyOnce sync.Once
-+	issueFn := func(issueCtx context.Context, execID string) (*types.ExecutionVC, error) {
-+		mu.Lock()
-+		attemptsPerID[execID]++
-+		mu.Unlock()
-+		if strings.HasPrefix(execID, "exec-fail-") {
-+			failingAttempts.Add(1)
-+			return nil, errors.New("ensure agent DID: refusing to issue keys for quarantined identity")
-+		}
-+		vc, err := vcService.IssueExecutionReceipt(issueCtx, execID)
-+		if err == nil {
-+			healthyOnce.Do(func() { close(firstHealthyIssued) })
-+		}
-+		return vc, err
-+	}
-+
-+	issuer := NewExecutionReceiptIssuer(vcService, provider, ExecutionReceiptIssuerConfig{
-+		Workers:        2,
-+		MaxAttempts:    maxAttempts,
-+		RetryBaseDelay: 2 * time.Millisecond,
-+		RetryMaxDelay:  5 * time.Millisecond,
-+		SweepInterval:  sweepInterval,
-+		SweepBatchSize: sweepBatch,
-+		StopTimeout:    time.Second,
-+		IssueFn:        issueFn,
-+	})
-+	issuer.Start(ctx)
-+	defer issuer.Stop()
-+
-+	// The five healthy executions must receive receipts within a few sweeps.
-+	deadline := time.Now().Add(6 * time.Second)
-+	for {
-+		allPresent := true
-+		for n := 0; n < healthyCount; n++ {
-+			id := fmt.Sprintf("exec-healthy-%d", n)
-+			vcs, err := provider.ListExecutionVCs(ctx, types.VCFilters{ExecutionID: &id})
-+			require.NoError(t, err)
-+			if len(vcs) == 0 {
-+				allPresent = false
-+				break
++	if val := os.Getenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE"); val != "" {
++		b, err := parseStrictBoolEnv(val)
++		if err != nil {
++			if cfg.Observability.Webhook.envErr == nil {
++				cfg.Observability.Webhook.envErr = fmt.Errorf("invalid AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE=%q: %w", val, err)
 +			}
++		} else {
++			cfg.Observability.Webhook.AutoRedrive = &b
 +		}
-+		if allPresent {
-+			break
-+		}
-+		if time.Now().After(deadline) {
-+			t.Fatalf("healthy executions starved: receipts missing after %s", time.Since(deadline.Add(-6*time.Second)))
-+		}
-+		time.Sleep(20 * time.Millisecond)
 +	}
-+	// Let the sweep wrap several times. Before the negative cache every wrap
-+	// re-enqueued the newest failing ids (the cursor comes back to the top),
-+	// so attempts kept growing with each sweep.
-+	attemptsAtSuccess := failingAttempts.Load()
-+	time.Sleep(1500 * time.Millisecond)
-+	issuer.Stop()
-+
-+	// Every failing id is attempted at most maxAttempts times in total, so
-+	// the count stays flat once the cursor wraps and nothing is re-attempted
-+	// after it was given up.
-+	total := failingAttempts.Load()
-+	require.Equal(t, attemptsAtSuccess, total, "failing executions were re-attempted by later sweeps after exha
++	if val := strings.TrimSpace(os.Getenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL")); val != "" {
++		d, err := time.ParseDuration(val)
++		if err != nil || d <= 0 {
++			if cfg.Observability.Webhook.envErr == nil {
++				cfg.Observability.Webhook.envErr = fmt.Errorf("invalid AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL=%q: must be a positive duration", val)
++			}
++		} else {
++			cfg.Observability.Webhook.AutoRedriveInterval = d
++		}
++	}
++	if val := strings.TrimSpace(os.Getenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES")); val != "" {
++		n, err := strconv.Atoi(val)
++		if err != nil || n < 1 {
++			if cfg.Observability.Webhook.envErr == nil {
++				cfg.Observability.Webhook.envErr = fmt.Errorf("invalid AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES=%q: must be an integer >= 1", val)
++			}
++		} else {
++			cfg.Observability.Webhook.AutoRedriveMaxRetries = &n
++		}
++	}
+ }
+ 
+ func parseStrictBoolEnv(value string) (bool, error) {
 ```
 
-**File**: `control-plane/internal/services/legacy_duplicate_receipt_lookup_test.go` (added, +151/-0)
+**File**: `control-plane/internal/config/observability_webhook_config_test.go` (modified, +161/-0)
 ```diff
-@@ -0,0 +1,151 @@
-+package services
-+
-+import (
-+	"context"
-+	"database/sql"
-+	"path/filepath"
-+	"testing"
+@@ -4,6 +4,7 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"testing"
 +	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+ )
+@@ -147,4 +148,164 @@ observability:
+ 			require.Contains(t, err.Error(), "AGENTFIELD_OBSERVABILITY_WEBHOOK_HEADERS")
+ 		}
+ 	})
 +
-+	"github.com/Agent-Field/agentfield/control-plane/internal/config"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
-+	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	t.Run("auto_redrive defaults to true and supports YAML and env overrides", func(t *testing.T) {
++		var defaultCfg Config
++		require.True(t, defaultCfg.Observability.Webhook.IsAutoRedriveEnabled())
 +
-+	"github.com/stretchr/testify/require"
-+)
++		dir := t.TempDir()
++		yamlPath := filepath.Join(dir, "agentfield.yaml")
++		yamlContent := `
++observability:
++  webhook:
++    url: "https://yaml.example.test/hook"
++    auto_redrive: false
++`
++		require.NoError(t, os.WriteFile(yamlPath, []byte(yamlContent), 0o600))
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_URL", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_SECRET", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_HEADERS", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_ENABLED", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE", "")
 +
-+// TestLegacyDuplicateReceiptLookupReturnsIndexedRow covers .review/LOWS.md L4:
-+// the existing-receipt lookup behind GenerateExecutionVC's existing-receipt
-+// fast path and IssueExecutionReceipt must return the row that holds the
-+// unique index slot (legacy_duplicate = FALSE), never a legacy_duplicate = TRUE
-+// row, even when the legacy duplicate is the newer row.
-+func TestLegacyDuplicateReceiptLookupReturnsIndexedRow(t *testing.T) {
-+	stateDir := t.TempDir()
-+	dbPath := filepath.Join(stateDir, "agentfield.db")
-+	provider := openLegacyDuplicateLookupStorage(t, stateDir)
-+	t.Cleanup(func() { _ = provider.Close(context.Background()) })
++		cfg, err := LoadConfig(yamlPath)
++		require.NoError(t, err)
++		require.False(t, cfg.Observability.Webhook.IsAutoRedriveEnabled())
 +
-+	ctx := context.Background()
-+	didService := openLegacyDuplicateLookupDIDService(t, provider, stateDir)
-+	vcService := NewVCService(didService.config, didService, provider)
++		// Env overrides YAML
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE", "true")
++		cfg, err = LoadConfig(yamlPath)
++		require.NoError(t, err)
++		require.True(t, cfg.Observability.Webhook.IsAutoRedriveEnabled())
 +
-+	nodeID := "legacy-dup-node"
-+	register(t, didService, nodeID, []string{"reason"}, nil)
++		// Env false works even without static webhook URL
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE", "0")
++		var envOnly Config
++		ApplyEnvOverrides(&envOnly)
++		require.NoError(t, envOnly.Observability.Webhook.Validate())
++		require.False(t, envOnly.Observability.Webhook.IsAutoRedriveEnabled())
 +
-+	execID := "exec-legacy-dup-1"
-+	completedAt := time.Now().UTC()
-+	require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
-+		ExecutionID:   execID,
-+		AgentNodeID:   nodeID,
-+		ReasonerID:    "reason",
-+		Status:        types.ExecutionStatusSucceeded,
-+		InputPayload:  []byte(`{"a":1}`),
-+		ResultPayload: []byte(`{"b":2}`),
-+		CompletedAt:   &completedAt,
-+	}))
++		// Invalid value rejected
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE", "sometimes")
++		var badCfg Config
++		ApplyEnvOverrides(&badCfg)
++		err = badCfg.Observability.Webhook.Validate()
++		require.Error(t, err)
++		require.Contains(t, err.Error(), "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE")
++	})
 +
-+	// Normal receipt: issued by the control plane, holds the unique index slot.
-+	normal, err := vcService.IssueExecutionReceipt(ctx, execID)
-+	require.NoError(t, err)
-+	require.NotNil(t, normal)
-+	require.NotEmpty(t, normal.VCID)
++	t.Run("auto_redrive_interval and auto_redrive_max_retries defaults, YAML, env, and validation", func(t *testing.T) {
++		var defaultCfg Config
++		require.Equal(t, time.Minute, defaultCfg.Observability.Webhook.GetAutoRedriveInterval())
++		require.Equal(t, 10, defaultCfg.Observability.Webhook.GetAutoRedriveMaxRetries())
++		require.NoError(t, defaultCfg.Observability.Webhook.Validate())
 +
-+	// A later legacy duplicate for the same execution. The partial unique index
-+	// (execution_id, kind) WHERE legacy_duplicate = FALSE lets it exist, and
-+	// its later created_at makes it the first row under ORDER BY created_at DESC.
-+	insertLegacyDuplicateReceiptRow(t, dbPath, normal, completedAt.Add(time.Hour))
++		dir := t.TempDir()
++		yamlPath := filepath.Join(dir, "agentfield.yaml")
++		yamlContent := `
++observability:
++  webhook:
++    url: "https://yaml.example.test/hook"
++    auto_redrive_interval: "45s"
++    auto_redrive_max_retries: 7
++`
++		require.NoError(t, os.WriteFile(yamlPath, []byte(yamlContent), 0o600))
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_URL", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_SECRET", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_HEADERS", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_ENABLED", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES", "")
 +
-+	// Direct lookup.
-+	got, err := vcService.vcStorage.GetExecutionReceiptByExecutionID(execID)
-+	require.NoError(t, err)
-+	require.NotNil(t, got, "expected the normal receipt to be found")
-+	require.Equal(t, normal.VCID, got.VCID, "lookup must return the indexed row, not the legacy duplicate")
++		cfg, err := LoadConfig(yamlPath)
++		require.NoError(t, err)
++		require.Equal(t, 45*time.Second, cfg.Observability.Webhook.GetAutoRedriveInterval())
++		require.Equal(t, 7, cfg.Observability.Webhook.GetAutoRedriveMaxRetries())
 +
-+	// IssueExecutionReceipt must reuse the indexed row rather than re-issue.
-+	again, err := vcService.IssueExecutionReceipt(ctx, execID)
-+	require.NoError(t, err)
-+	require.NotNil(t, again)
-+	require.Equal(t, normal.VCID, again.VCID, "IssueExecutionReceipt must return the indexed row, not the legacy duplicate")
++		// Env overrides YAML
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL", "2m")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES", "15")
++		cfg, err = LoadConfig(yamlPath)
++		require.NoError(t, err)
++		require.Equal(t, 2*time.Minute, cfg.Observability.Webhook.GetAutoRedriveInterval())
++		require.Equal(t, 15, cfg.Observability.Webhook.GetAutoRedriveMaxRetries())
 +
-+	// GenerateExecutionVC's existing-receipt fast path must surface the same row.
-+	regenerated, err := vcService.GenerateExecutionVC(&types.ExecutionContext{
-+		ExecutionID:  execID,
-+		WorkflowID:   normal.WorkflowID,
-+		SessionID:    normal.SessionID,
-+		AgentNodeDID: nodeID,
-+	}, []byte(`{"a":1}`), []byte(`{"b":2}`), types.ExecutionStatusSucceeded, nil, 45)
-+	require.NoError(t, err)
-+	require.NotNil(t, regenerated)
-+	require.Equal(t, normal.VCID, regenerated.VCID, "GenerateExecutionVC fast path must return the indexed row, not the legacy duplicate")
++		// Invalid interval rejected
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL", "-5s")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES", "")
++		var badInterval Config
++		ApplyEnvOverrides(&badInterval)
++		err = badInterval.Observability.Webhook.Validate()
++		require.Error(t, err)
++		require.Contains(t, err.Error(), "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL")
 +
-+	// The duplicate is still listed by the unfiltered list: only the receipt
-+	// lookup skips it.
-+	vcs, err := vcService.QueryExecutionVCs(&types.VCFilters{ExecutionID: &execID})
-+	require.NoError(t, err)
-+	require.Len(t, vcs, 2, "ListExecutionVCs must still list every row")
++		// Invalid max retries rejected via env
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL", "")
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES", "0")
++		var badRetries Config
++		ApplyEnvOverrides(&badRetries)
++		err = badRetries.Observability.Webhook.Validate()
++		require.Error(t, err)
++		require.Contains(t, err.Error(), "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES")
++
++		// Values below 1 rejected via YAML as well
++		t.Setenv("AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES", "")
++		for _, badVal := range []string{"0", "-1"} {
++			badYAMLPath := filepath.Join(dir, "bad_max_retries_"+badVal+".yaml")
++			require.NoError(t, os.WriteFile(badYAMLPath, []byte("observability:\n  webhook:\n    url: \"ht
+```
+
+**File**: `control-plane/internal/events/event_bus.go` (modified, +10/-1)
+```diff
+@@ -23,10 +23,19 @@ func NewEventBus[T any]() *EventBus[T] {
+ 
+ // Subscribe registers a subscriber and returns a channel to receive events.
+ func (bus *EventBus[T]) Subscribe(subscriberID string) chan T {
++	return bus.SubscribeWithBuffer(subscriberID, bus.bufferSize)
 +}
 +
-+func openLegacyDuplicateLookupStorage(t *testing.T, dir string) storage.StorageProvider {
-+	t.Helper()
-+	cfg := storage.StorageConfig{
-+		Mode: "local",
-+		Local: storage.LocalStorageConfig{
-+			DatabasePath: filepath.Join(dir, "agentfield.db"),
-+			KVStorePath:  filepath.Join(dir, "agentfield.bolt"),
-+		},
++// SubscribeWithBuffer registers a subscriber with a custom channel buffer size.
++// Falls back to the bus default buffer size when bufferSize <= 0.
++func (bus *EventBus[T]) SubscribeWithBuffer(subscriberID string, bufferSize int) chan T {
++	if bufferSize <= 0 {
++		bufferSize = bus.bufferSize
 +	}
-+	provider := storage.NewLocalStorage(storage.LocalStorageConfig{})
-+	if err := provider.Initialize(context.Background(), cfg); err != nil {
-+		t.Fatalf("initialize storage: %v", err)
-+	}
-+	return provider
+ 	bus.mutex.Lock()
+ 	defer bus.mutex.Unlock()
+ 
+-	ch := make(chan T, bus.bufferSize)
++	ch := make(chan T, bufferSize)
+ 	bus.subscribers[subscriberID] = ch
+ 	return ch
+ }
+```
+
+**File**: `control-plane/internal/events/execution_events.go` (modified, +17/-1)
+```diff
+@@ -3,6 +3,7 @@ package events
+ import (
+ 	"encoding/json"
+ 	"sync"
++	"sync/atomic"
+ 	"time"
+ 
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
+@@ -42,6 +43,7 @@ type ExecutionEvent struct {
+ type ExecutionEventBus struct {
+ 	subscribers map[string]chan ExecutionEvent
+ 	mutex       sync.RWMutex
++	dropped     atomic.Int64
+ }
+ 
+ // NewExecutionEventBus creates a new execution event bus
+@@ -53,10 +55,18 @@ func NewExecutionEventBus() *ExecutionEventBus {
+ 
+ // Subscribe adds a new subscriber to the event bus
+ func (bus *ExecutionEventBus) Subscribe(subscriberID string) chan ExecutionEvent {
++	return bus.SubscribeWithBuffer(subscriberID, 100)
 +}
 +
-+func openLegacyDuplicateLookupDIDService(t *testing.T, provider storage.StorageProvider, stateDir string) *DIDService {
-+	t.Helper()
-+	registry := NewDIDRegistryWithStorage(provider)
-+	if err := registry.Initialize(); err != nil {
-+		t.Fatalf("initialize registry: %v", err)
++// SubscribeWithBuffer adds a new subscriber with a custom channel buffer size.
++func (bus *ExecutionEventBus) SubscribeWithBuffer(subscriberID string, bufferSize int) chan ExecutionEvent {
++	if bufferSize <= 0 {
++		bufferSize = 100
 +	}
-+	keyDir := filepath.Join(stateDir, "keys")
-+	ks, err := NewKeystoreService(&config.KeystoreConfig{Path: keyDir, Type: "local"})
-+	if err != nil {
-+		t.Fatalf("initialize keystore: %v", err)
-+	}
-+	cfg := &config.DIDConfig{
-+		Enabled:  true,
-+		Keystore: config.KeystoreConfig{Path: keyDir, Type: "local"},
-+		VCRequirements: config.VCRequirements{
-+			RequireVCForExecution: true,
-+			PersistExecutionVC:    true,
-+			HashSensitiveData:     true,
-+		},
-+	}
-+	service := NewDIDService(cfg, ks, registry)
-+	if err := servi
+ 	bus.mutex.Lock()
+ 	defer bus.mutex.Unlock()
+ 
+-	ch := make(chan ExecutionEvent, 100) // Buffer to prevent blocking
++	ch := make(chan ExecutionEvent, bufferSize) // Buffer to prevent blocking
+ 	bus.subscribers[subscriberID] = ch
+ 
+ 	logger.Logger.Debug().Msgf("[ExecutionEventBus] Subscriber %s added, total subscribers: %d", subscriberID, len(bus.subscribers))
+@@ -89,11 +99,17 @@ func (bus *ExecutionEventBus) Publish(event ExecutionEvent) {
+ 			// Event sent successfully
+ 		default:
+ 			// Channel is full, skip this subscriber to prevent blocking
++			bus.dropped.Add(1)
+ 			logger.Logger.Warn().Msgf("[ExecutionEventBus] Warning: Channel full for subscriber %s, skipping event", subscriberID)
+ 		}
+ 	}
+ }
+ 
++// DroppedCount returns the total number of execution events dropped due to full subscriber channels.
++func (bus *ExecutionEventBus) DroppedCount() int64 {
++	return bus.dropped.Load()
++}
++
+ // GetSubscriberCount returns the number of active subscribers
+ func (bus *ExecutionEventBus) GetSubscriberCount() int {
+ 	bus.mutex.RLock()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1341** (2026-12-21): fix(observability): lose no webhook events while the receiver is down, and redrive them automatically (@AbirAbbas)
 - **PR #1338** (2026-12-17): docs: older exports with mixed signers and the server-side check (@AbirAbbas)
 - **PR #1337** (2026-12-17): factory rules: test and prove a documentation-only change by checking its claims (@AbirAbbas)
 - **PR #1334** (2026-12-17): examples/go_agent_nodes: go test ./... passes on main again (@AbirAbbas)
 - **PR #1333** (2026-12-17): The control plane signs every run receipt, and verification reports whether the signer is trusted (@AbirAbbas)
 - **PR #1331** (2026-12-17): Factory rules: the testability check is the manager's to pass (@AbirAbbas)
-- **PR #1330** (2026-12-17): Webhook events keep their time below the second (@AbirAbbas)
 
 ---
 
@@ -2158,35 +1884,23 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Receipt issuer follow-ups: one index build across replicas, a resumable sweep, l
+## X. observability): lose no webhook events while the receiver is down, and redrive t
 
 **RULE**:
-When implementing operations in `control-plane/internal/handlers/approval_hold_round2_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `control-plane/cmd/af/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0e5dd61`: Receipt issuer follow-ups: one index build across replicas, a resumable sweep, legacy duplicates skipped, pending receipts say so. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `07a2a9f1`: observability): lose no webhook events while the receiver is down, and redrive them automatically. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control-plane/internal/handlers/approval_hold_round2_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control-plane/cmd/af/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Subscribe first: the global completion worker publishes the terminal event
-	// (through the package-level logger) after the status write, so waiting for
-	// the event joins that worker before this test returns and a later test
-	// swaps the logger.
-	eventsCh := events.GlobalExecutionEventBus.Subscribe("h3-abandoned-releasing")
-	defer events.GlobalExecutionEventBus.Unsubscribe("h3-abandoned-releasing")
-	timeout := time.After(5 * time.Second)
-	for done := false; !done; {
-		select {
-		case ev := <-eventsCh:
-			done = ev.ExecutionID == resp.ExecutionID && ev.Status == string(types.ExecutionStatusSucceeded)
-		case <-timeout:
-			t.Fatalf("terminal event for %s was not published", resp.ExecutionID)
-		}
-	}
+	_ = viper.BindEnv("observability.webhook.auto_redrive", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE")
+	_ = viper.BindEnv("observability.webhook.auto_redrive_interval", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_INTERVAL")
+	_ = viper.BindEnv("observability.webhook.auto_redrive_max_retries", "AGENTFIELD_OBSERVABILITY_WEBHOOK_AUTO_REDRIVE_MAX_RETRIES")
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2196,7 +1910,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0e5dd61` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `07a2a9f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

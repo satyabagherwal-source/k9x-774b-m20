@@ -20852,3 +20852,8 @@ Every entry in this ledger must capture:
 | `learn-github-cypress-io-cypress` | `https://github.com/cypress-io/cypress` | `ff0bba51` | Multi-dimensional audit evidence | 2026-12-21T19:15:17.239Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `d38f9793` | Multi-dimensional audit evidence | 2026-12-21T19:15:27.301Z |
 | `learn-dom-l-969d98a4` | `project://mariadb-server` | `d38f9793` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md` | 2026-12-21T19:16:14.968Z |
+| `learn-github-webdriverio-webdriverio` | `https://github.com/webdriverio/webdriverio` | `e6f19623` | Multi-dimensional audit evidence | 2026-12-21T19:31:46.870Z |
+| `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `dc2e68d9` | Multi-dimensional audit evidence | 2026-12-21T19:31:50.303Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `6333e041` | Multi-dimensional audit evidence | 2026-12-21T19:31:54.141Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `150a6143` | Multi-dimensional audit evidence | 2026-12-21T19:31:57.625Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `61ce953e` | Multi-dimensional audit evidence | 2026-12-21T19:31:58.775Z |

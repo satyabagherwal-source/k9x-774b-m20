@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T19:16:20.680Z",
+  "last_updated": "2026-12-21T19:32:12.510Z",
   "total_records": 4573,
   "domains": {
     "A": {
@@ -10677,10 +10677,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "98fbba9e1860095ff0d58d576d4c9dfa315fd3ac9a41f637f796c11bbf4f6814",
-      "created_at": "2026-12-21T16:11:49.904Z"
+      "content_hash": "f41e41573a5e668777cbba131dcc86747b7f27581cc457af9f20182d62d68ac8",
+      "created_at": "2026-12-21T19:31:55.304Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11912,8 +11912,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "f5880a174c07eda612b9df8852b26c7e39b3946a3eaf5464765e33f57d0b8419",
-      "created_at": "2026-12-18T08:02:54.592Z"
+      "content_hash": "17fef372a3a72ad30794b7749ea082c46cf95981ba5723484c6f2a6da0335764",
+      "created_at": "2026-12-21T19:32:12.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -14630,8 +14630,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "23c258e4eac7060fb07c50a49348d432b16c1115cc766a76367682a35497502f",
-      "created_at": "2026-12-21T16:37:51.182Z"
+      "content_hash": "78e04750d42c1ff8b76689c3ea6482d9fcdb6d1fb301c8adff91e9a9726cf4a2",
+      "created_at": "2026-12-21T19:31:59.806Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -20259,8 +20259,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "24c81bb3ee88d92140924a80ae532a8a74920dede4d972be42c50fd73e847add",
-      "created_at": "2026-12-20T11:35:08.465Z"
+      "content_hash": "4b3b327fbee2bbb40a4a8e02e6a0e9f157409c5796c3fade306695a644c4dc5e",
+      "created_at": "2026-12-21T19:31:58.878Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -34353,8 +34353,8 @@
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "repository": "Agent-Field/agentfield",
-      "content_hash": "6743aa48eb91e365730ffa7e27b6c6a3c612e00d64675a02e97f9a920723c2ee",
-      "created_at": "2026-12-18T05:52:59.615Z"
+      "content_hash": "fb22070af257e3cb65d02bddfb80bcf7885f0bb275057d02a5669f19eb8a3191",
+      "created_at": "2026-12-21T19:31:51.292Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants",
@@ -34362,8 +34362,8 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-learnings-architecture-intelligence-agent-field-agentfiel.md",
       "repository": "agent-field-agentfield-learnings",
-      "content_hash": "d7fe53235a5aba59b69f4017087b6c6cade8f01de15f5db578f45cd722b6c34d",
-      "created_at": "2026-12-18T05:53:13.033Z"
+      "content_hash": "ad92edd80b83fc4659a9d292b54104e447d787e3d18aab801d2e78b8eab80c4d",
+      "created_at": "2026-12-21T19:32:09.262Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -39433,8 +39433,8 @@
       "title": "Quality & Verification Intelligence: webdriverio/webdriverio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-quality-verification-intelligence-webdriverio-webdriveri.md",
       "repository": "webdriverio/webdriverio",
-      "content_hash": "ecf4f4ff4dc5b642bfd700ca8d8cd5c04d1754d29ed6fbbe30193bf678945269",
-      "created_at": "2026-12-15T23:47:49.109Z"
+      "content_hash": "d568af50b8d825ce9c4c3c0e88f4cead5c56b8b997a4ef2111970cf92b4ed570",
+      "created_at": "2026-12-21T19:31:48.271Z"
     },
     "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria",
@@ -39442,8 +39442,8 @@
       "title": "Quality & Verification Intelligence: webdriverio-webdriverio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-learnings-quality-verification-intelligence-webdriverio-.md",
       "repository": "webdriverio-webdriverio-learnings",
-      "content_hash": "4079f235974abb81f597466f5f27a82a67a2c114ec2c1f301a056a10b5ad574a",
-      "created_at": "2026-12-15T23:48:34.822Z"
+      "content_hash": "230c800432025ad4438694fb927aa98a7bc0f4f2ed1ef164cf288a0980f572af",
+      "created_at": "2026-12-21T19:32:05.639Z"
     },
     "domain_intelligence-architecture-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mswjs-msw-core-invariants",

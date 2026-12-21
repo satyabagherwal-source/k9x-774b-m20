@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-GXE3",
-    "timestamp": "2026-12-19T06:31:21.868Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "d27c75237ebc7dae69edbd756090199b173e5e53d1615d2c8d8583a82278bd3b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-H3D1",
-    "timestamp": "2026-12-19T06:31:29.605Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "bbd60f6119622032244be7b4f7240920f3d3f7a611ac67f3eeeac71b0dde0e4a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-WHQZ",
-    "timestamp": "2026-12-19T06:43:28.091Z",
-    "repository": "google-t5/t5-small",
-    "learningId": "learn-huggingface-google-t5-t5-small",
-    "contentHash": "3c483c030fe9e892bdde47ea22d22e2a32c22fef2debd693e0a5bd84f509114e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-WIXV",
-    "timestamp": "2026-12-19T06:43:29.635Z",
-    "repository": "astral-sh/uv",
-    "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "71b3d598d1dc94f89a8be3140e753fad58ed0955d37c05eccf7e371b79e0d875",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-WNM1",
-    "timestamp": "2026-12-19T06:43:35.689Z",
-    "repository": "rafsoh/dimeApp",
-    "learningId": "learn-github-rafsoh-dimeapp",
-    "contentHash": "959ba70bc04d14be831cb0517bee97686e9559c42625181b51f8a7314d56dfbf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-WQQJ",
     "timestamp": "2026-12-19T06:43:39.739Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7415,81 @@
     "repository": "MariaDB/server",
     "learningId": "learn-github-mariadb-server",
     "contentHash": "75d2b15cfd2b6ae71209987df03fe5344ac0a411aecd7d9345dee02ed0f51253",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-894G",
+    "timestamp": "2026-12-21T19:31:46.864Z",
+    "repository": "webdriverio/webdriverio",
+    "learningId": "learn-github-webdriverio-webdriverio",
+    "contentHash": "752e9ba31bf5d15a2795f38a1bb9f4a67b32a268c2ccae3d2813a33c409b9318",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-8BRT",
+    "timestamp": "2026-12-21T19:31:50.297Z",
+    "repository": "Agent-Field/agentfield",
+    "learningId": "learn-github-agent-field-agentfield",
+    "contentHash": "bf80d3f0965980cdaf2e007439213c232a60c1267f6f46995fdb933135e43155",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-8EQF",
+    "timestamp": "2026-12-21T19:31:54.135Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "fc691b4dc574ac781c9132b550f62332ddbcbc3a81497cf8730c36a2a7b64458",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-8HF7",
+    "timestamp": "2026-12-21T19:31:57.619Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "17d0fb6fe9687e59578e86071620bb276ee109cda2b51a95bab11b1699e40b0f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-8I3L",
+    "timestamp": "2026-12-21T19:31:58.497Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "24e0edd8325199bfb86bd726c4bd9d1d569965703ba3f70344ccab1a47fd64d7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

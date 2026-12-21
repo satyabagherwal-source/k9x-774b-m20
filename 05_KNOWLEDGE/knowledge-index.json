@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T19:16:21.115Z",
+  "last_updated": "2026-12-21T19:32:12.982Z",
   "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39291,
+  "total_items": 39297,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "3f7f8622",
-      "content_hash": "4b5383c36eeaa9cd516a998a4702fe7f60e5a94bb2bc6f3e518dd3f778ea2f68",
+      "source_version": "61ce953e",
+      "content_hash": "20dbcdf11f8a90042eca732ac2fa5c15fdf611cd88a919838eea8961bfbd037b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:37:51.544Z"
+      "persisted_at": "2026-12-21T19:32:00.264Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "7c97739d",
-      "content_hash": "fc7ef1c317837ca2468148411b6742f673c3eaddbfdf5fa0fd4a40643a8fa3bf",
+      "source_version": "6333e041",
+      "content_hash": "f41e41573a5e668777cbba131dcc86747b7f27581cc457af9f20182d62d68ac8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T20:48:16.505Z"
+      "persisted_at": "2026-12-21T19:31:55.304Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "6333e041",
-      "content_hash": "09da1131132c481217ac29c163442b5d43d9e1fb5d330cd2bbc0280bf2cf974c",
+      "content_hash": "1fedf5952dbd8041f3479a13aa9e4f8eaad4963dea1808c1cedec04a76c5a542",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:11:50.212Z"
+      "persisted_at": "2026-12-21T19:31:55.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5880a174c07eda612b9df8852b26c7e39b3946a3eaf5464765e33f57d0b8419",
+      "content_hash": "17fef372a3a72ad30794b7749ea082c46cf95981ba5723484c6f2a6da0335764",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T08:02:54.592Z"
+      "persisted_at": "2026-12-21T19:32:12.510Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -218220,13 +218220,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "6333e041",
-      "content_hash": "027a507cab7d54d19e0e412701576380078a0c3da5f02e69ebb46f990541c04e",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "content_hash": "fc691b4dc574ac781c9132b550f62332ddbcbc3a81497cf8730c36a2a7b64458",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218474,7 +218474,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T16:11:48.749Z",
+      "verified_at": "2026-12-21T19:31:53.283Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224911,9 +224911,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6633086158adeee488a61fe051b485ee5cdce406a53004f464612a7c1ae4293",
+      "content_hash": "5a3bc90124b169004a02016918751ad6a48b96d0c323b9b01fc84022a131b7b5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T08:02:55.180Z"
+      "persisted_at": "2026-12-21T19:32:12.982Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -226557,10 +226557,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "3f7f8622",
-      "content_hash": "23c258e4eac7060fb07c50a49348d432b16c1115cc766a76367682a35497502f",
+      "source_version": "61ce953e",
+      "content_hash": "78e04750d42c1ff8b76689c3ea6482d9fcdb6d1fb301c8adff91e9a9726cf4a2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T16:37:51.182Z"
+      "persisted_at": "2026-12-21T19:31:59.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -243883,8 +243883,8 @@
       "slug": "agent-field-agentfield",
       "platform": "github",
       "source_url": "https://github.com/Agent-Field/agentfield",
-      "source_version": "b71a1d6e",
-      "content_hash": "fef07ad52d4a61acc72b331f0d5ef9ca5379a28e4f148cd12c99017ab3bbf931",
+      "source_version": "dc2e68d9",
+      "content_hash": "bf80d3f0965980cdaf2e007439213c232a60c1267f6f46995fdb933135e43155",
       "dossier_path": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "promoted_rules": [
@@ -243962,6 +243962,11 @@
           "number": 14738,
           "title": "Receipt issuer follow-ups: one index build across replicas, a resumable sweep, l",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15323,
+          "title": "lose no webhook events while the receiver is down, and redrive t",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243969,7 +243974,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:52:58.600Z",
+      "verified_at": "2026-12-21T19:31:49.740Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244023,10 +244028,10 @@
       "relative_path": "08_VERIFICATION/agent-field-agentfield-verification-protocol-empirical-defect-shield-for-agent-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for Agent-Field/agentfield",
       "repository": "Agent-Field/agentfield",
-      "source_version": "b71a1d6e",
-      "content_hash": "6a8365bf936a427f99698087cd19b2a841ee07dea8f87b6543aa6909cc1be58e",
+      "source_version": "dc2e68d9",
+      "content_hash": "b552aef5308de490683a65718d5d8f344d13e78fea06dff0140a04446f85e552",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:52:59.952Z"
+      "persisted_at": "2026-12-21T19:31:51.768Z"
     },
     "learn-github-trinodb-trino": {
       "learning_id": "learn-github-trinodb-trino",
@@ -244356,9 +244361,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-field-agentfield-learnings",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf9dd9e19dc5ba7e6e64bb81a0b88f366e175bc2e6b66afe912e61eef55e312e",
+      "content_hash": "7fbafcadd83b5067269b4595120e0731d7daf0b3216ddb1603302efefde8916c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:53:13.280Z"
+      "persisted_at": "2026-12-21T19:32:09.713Z"
     },
     "learn-huggingface-mudler-locate-anything-cpp-gguf": {
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
@@ -250751,14 +250756,19 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "5d531341",
-      "content_hash": "42e1ebf3a53f4d8d96597336fa178d7aa2d3826169570285db50d5053b7e7ef9",
+      "source_version": "150a6143",
+      "content_hash": "17d0fb6fe9687e59578e86071620bb276ee109cda2b51a95bab11b1699e40b0f",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
         {
           "number": 8529,
           "title": "Empirical Invariant Guard in Gemfile.lock",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 8879,
+          "title": "Empirical Invariant Guard in go.mod",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -250897,7 +250907,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T11:35:07.424Z",
+      "verified_at": "2026-12-21T19:31:56.787Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290117,26 +290127,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
-      "source_url": "https://github.com/smallstep/cli",
-      "source_version": "b685c866",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "150a6143",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-15T14:07:22.377Z"
+      "verified_at": "2026-12-21T19:31:56.787Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-02BS-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8HSJ-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
-      "repository": "smallstep-cli-learnings",
-      "source_version": "HEAD",
-      "content_hash": "59f4ae2f06501e502a3a7fe37b899eb35aaba3ee95ec94109bfc5141edd981b2",
+      "repository": "vespa-engine/vespa",
+      "source_version": "150a6143",
+      "content_hash": "c451c91dd4cd01f17e74462f8e2c94c6b54a4c1cdc8afe79fd00e31e8024cd0d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T14:07:27.689Z"
+      "persisted_at": "2026-12-21T19:31:58.100Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -291221,8 +291231,8 @@
       "slug": "webdriverio-webdriverio",
       "platform": "github",
       "source_url": "https://github.com/webdriverio/webdriverio",
-      "source_version": "53126ea3",
-      "content_hash": "4c5c818050b5346d5a2038acd60685233367c8a2ed9588a9496c73ac28874e8e",
+      "source_version": "e6f19623",
+      "content_hash": "752e9ba31bf5d15a2795f38a1bb9f4a67b32a268c2ccae3d2813a33c409b9318",
       "dossier_path": "07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
       "promoted_rules": [
@@ -291250,6 +291260,11 @@
           "number": 14255,
           "title": "docs(devtools): jest expect and chai assertions are rows in Selenium traces",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15322,
+          "title": "docs(blog): name the DevTools versions the replay post describes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -291257,7 +291272,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T23:47:48.079Z",
+      "verified_at": "2026-12-21T19:31:45.860Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291311,10 +291326,10 @@
       "relative_path": "08_VERIFICATION/webdriverio-webdriverio-verification-protocol-empirical-defect-shield-for-webdri.md",
       "title": "Verification Protocol: Empirical Defect Shield for webdriverio/webdriverio",
       "repository": "webdriverio/webdriverio",
-      "source_version": "53126ea3",
-      "content_hash": "a0cc82ab095885ca99a4afdf2f9887ec19d33eb637f35be289dc81f499b2c376",
+      "source_version": "e6f19623",
+      "content_hash": "327cba69c0638bf55dc45aacc523938e37112e3bc3a2dec84acfffb24558c3ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:47:49.448Z"
+      "persisted_at": "2026-12-21T19:31:49.114Z"
     },
     "learn-github-kirillzyusko-react-native-keyboard-controller": {
       "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
@@ -291442,9 +291457,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webdriverio-webdriverio-learnings",
       "repository": "webdriverio-webdriverio-learnings",
       "source_version": "HEAD",
-      "content_hash": "59d589772737845f2f3842eaee56a5cd0ca2e31921290ed81ab68733adf8a7b0",
+      "content_hash": "b03ae11914f527ca8682c44f3d89543e6d19402c577a26b07b1f63c24d8e7922",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:48:35.187Z"
+      "persisted_at": "2026-12-21T19:32:06.240Z"
     },
     "learn-github-mdiri-ai-soduwork": {
       "learning_id": "learn-github-mdiri-ai-soduwork",
@@ -315695,10 +315710,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "repository": "Agent-Field/agentfield",
-      "source_version": "b71a1d6e",
-      "content_hash": "6743aa48eb91e365730ffa7e27b6c6a3c612e00d64675a02e97f9a920723c2ee",
+      "source_version": "dc2e68d9",
+      "content_hash": "fb22070af257e3cb65d02bddfb80bcf7885f0bb275057d02a5669f19eb8a3191",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:52:59.615Z"
+      "persisted_at": "2026-12-21T19:31:51.292Z"
     },
     "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation": {
       "item_id": "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation",
@@ -315720,9 +315735,9 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7fe53235a5aba59b69f4017087b6c6cade8f01de15f5db578f45cd722b6c34d",
+      "content_hash": "ad92edd80b83fc4659a9d292b54104e447d787e3d18aab801d2e78b8eab80c4d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:53:13.033Z"
+      "persisted_at": "2026-12-21T19:32:09.262Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -335142,10 +335157,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-quality-verification-intelligence-webdriverio-webdriveri.md",
       "title": "Quality & Verification Intelligence: webdriverio/webdriverio Core Invariants",
       "repository": "webdriverio/webdriverio",
-      "source_version": "53126ea3",
-      "content_hash": "ecf4f4ff4dc5b642bfd700ca8d8cd5c04d1754d29ed6fbbe30193bf678945269",
+      "source_version": "e6f19623",
+      "content_hash": "d568af50b8d825ce9c4c3c0e88f4cead5c56b8b997a4ef2111970cf92b4ed570",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:47:49.109Z"
+      "persisted_at": "2026-12-21T19:31:48.271Z"
     },
     "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria": {
       "item_id": "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria",
@@ -335155,9 +335170,9 @@
       "title": "Quality & Verification Intelligence: webdriverio-webdriverio-learnings Core Invariants",
       "repository": "webdriverio-webdriverio-learnings",
       "source_version": "HEAD",
-      "content_hash": "4079f235974abb81f597466f5f27a82a67a2c114ec2c1f301a056a10b5ad574a",
+      "content_hash": "230c800432025ad4438694fb927aa98a7bc0f4f2ed1ef164cf288a0980f572af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:48:34.822Z"
+      "persisted_at": "2026-12-21T19:32:05.639Z"
     },
     "rule-9690": {
       "learning_id": "rule-9690",
@@ -504403,26 +504418,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14036,
       "title": "build(deps): bump the github-actions group with 2 updates",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "6333e041",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-21T16:11:48.749Z"
+      "verified_at": "2026-12-21T19:31:53.283Z"
     },
     "candidate_directive-build-deps-bump-the-github-actions-group-with-2-updates": {
       "item_id": "candidate_directive-build-deps-bump-the-github-actions-group-with-2-updates",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F3JP-build-deps-bump-the-github-actions-group-with-2-updates.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8SKR-build-deps-bump-the-github-actions-group-with-2-updates.md",
       "title": "build(deps): bump the github-actions group with 2 updates",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "8599146ccaf13d255fbf6f336d033cc7541404ee30efe070bf9ac49736c25bf5",
+      "content_hash": "02a81434a2b54dd7d1491f25e025325ddc86b0f03bfe791cefc088ac929960f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T19:39:24.470Z"
+      "persisted_at": "2026-12-21T19:32:12.076Z"
     },
     "rule-14037": {
       "learning_id": "rule-14037",
@@ -552075,6 +552090,82 @@
       "content_hash": "094a34088cd6b4c1d9d107b010d7cd79467b06d8f34de499a835dcca8acb8a6c",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T19:16:15.690Z"
+    },
+    "rule-15322": {
+      "learning_id": "rule-15322",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15322,
+      "title": "docs(blog): name the DevTools versions the replay post describes",
+      "source_url": "https://github.com/webdriverio/webdriverio",
+      "source_version": "e6f19623",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T19:31:45.860Z"
+    },
+    "candidate_directive-docs-blog-name-the-devtools-versions-the-replay-post-describes": {
+      "item_id": "candidate_directive-docs-blog-name-the-devtools-versions-the-replay-post-describes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8MZK-docs-blog-name-the-devtools-versions-the-replay-post-describes.md",
+      "title": "docs(blog): name the DevTools versions the replay post describes",
+      "repository": "webdriverio-webdriverio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0802be7aa466da744d40b26ec3320e8d2e2dcd25c7ee511b619f7ed85ed1ad25",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T19:32:04.834Z"
+    },
+    "rule-15323": {
+      "learning_id": "rule-15323",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15323,
+      "title": "lose no webhook events while the receiver is down, and redrive t",
+      "source_url": "https://github.com/Agent-Field/agentfield",
+      "source_version": "dc2e68d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T19:31:49.740Z"
+    },
+    "candidate_directive-lose-no-webhook-events-while-the-receiver-is-down-and-redrive-t": {
+      "item_id": "candidate_directive-lose-no-webhook-events-while-the-receiver-is-down-and-redrive-t",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8C4O-lose-no-webhook-events-while-the-receiver-is-down-and-redrive-t.md",
+      "title": "lose no webhook events while the receiver is down, and redrive t",
+      "repository": "Agent-Field/agentfield",
+      "source_version": "dc2e68d9",
+      "content_hash": "a78694eabb8107a65d020bb23a159e1381446ac6ce2890e632dadc4a89ef7e9c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T19:31:50.761Z"
+    },
+    "candidate_directive-bump-polars-to-fb0949a-11-commits-past-4d5208a": {
+      "item_id": "candidate_directive-bump-polars-to-fb0949a-11-commits-past-4d5208a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8IOO-bump-polars-to-fb0949a-11-commits-past-4d5208a.md",
+      "title": "bump polars to fb0949a (11 commits past 4d5208a)",
+      "repository": "dathere/qsv",
+      "source_version": "61ce953e",
+      "content_hash": "0e16fdb015545da52244eb32c1b00c9b52a50f146f358b1d06e2fd32fbf9aaa8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T19:31:59.258Z"
+    },
+    "candidate_directive-observability-lose-no-webhook-events-while-the-receiver-is-down-and-redrive-t": {
+      "item_id": "candidate_directive-observability-lose-no-webhook-events-while-the-receiver-is-down-and-redrive-t",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8PXD-observability-lose-no-webhook-events-while-the-receiver-is-down-and-redrive-t.md",
+      "title": "observability): lose no webhook events while the receiver is down, and redrive t",
+      "repository": "agent-field-agentfield-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f5980eb37e0ce0cb86036f1a0eb4b47a7c9ed6eb0108b9ec25b604563221a54",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T19:32:08.642Z"
     }
   },
   "ai-builder-brain": {

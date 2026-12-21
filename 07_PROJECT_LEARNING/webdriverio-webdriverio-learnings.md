@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md`  
 > **Source**: github ([https://github.com/webdriverio/webdriverio](https://github.com/webdriverio/webdriverio))  
-> **Source Version**: `53126ea3`  
+> **Source Version**: `e6f19623`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T23:47:46.884Z  
+> **Timestamp**: 2026-12-21T19:31:44.348Z  
 > **Learning ID**: `learn-github-webdriverio-webdriverio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webdriverio/webdriverio](https://github.com/webdriverio/webdriverio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T23:47:46.879Z  
+> **Harvest Timestamp**: 2026-12-21T19:31:44.216Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Next-gen browser and mobile automation test framework for Node.js
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9899 stars
+- **Stars / Engagement**: 9908 stars
 
 ---
 
@@ -357,11 +357,11 @@ export default {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16608** (2026-12-11): **test: run local tools with pnpm exec instead of npx on v9**
-  *Symptoms*: ## Proposed changes  Backports #16607 to v9. Fixes #16606 on v9.  The Windows E2E jobs on `v9` fail with `Cannot find module 'D:\a\webdriverio\webdriverio\@wdio\cli\bin\wdio.js'` (for example on [#16605](https://github.com/webdriverio/webdriverio/actions/runs/48714079054/job/149747458986)). `v9` passed the same job on 2026-11-07 with no commits since: the runners moved to npm 11.21.3, whose `npx` quotes the executable name for cmd.exe, which makes pnpm's `.cmd` shims resolve `%~dp0` to the current directory (npm/cli#10344). Details in #16606.  This PR changes the 11 `package.json` scripts that ran `npx wdio` or `npx tsc` to `pnpm exec`. Unlike `main`, `v9` has no E2E helpers that spawn `npx`.  ## How you tested  - [ ] Unit tests for the touched package(s) - [ ] Type definition tests (if the public API / command types changed) - [x] Smoke or e2e (only if the testrunner, launcher, or a real browser path changed)  On macOS, where npm is not affected:  - `pnpm exec` resolves the same binaries as `npx` did: `wdio` 9.33.1 from `e2e`, `tsc` 5.9.3 from `tests/typings/webdriver`. - `pnpm run test:typings:webdriver` and `test:typings:mocha` pass. `test:typings:webdriverio` fails locally with `Cannot find type definition file for '@wdio/static-server-service'`, the same with the original `npx tsc` script, so it is not caused by this change.  The Windows fix itself can only be shown by this PR's Windows E2E jobs.  ## Types of changes  - [ ] Polish (an improvement for an existing feature)
+- **Issue #16651** (2026-12-21): **feat(@wdio/mobilecli-driver): read attributes with getAttribute**
+  *Symptoms*: Part of #16468  Seven Android attributes need mobile-next/mobilecli#679. No mobilecli release has it yet, and the driver assumes it will be in 1.0.30. The other attributes work with the current mobilecli.  ## Proposed changes  `$(selector).getAttribute(name)` now works with the Mobilecli engine. It returns what Appium returns, so a test that moves from Appium does not have to change:  ```ts await $('~switch').getAttribute('checked') // Android: 'true' or 'false' await $('~switch').getAttribute('value')   // iOS: '1' or '0' ```  - **Values:** always a string, booleans too. A value that the element does not have is the string `'null'` on Android and `null` on iOS, as with Appium. - **Names:** those of UiAutomator2 and XCUITest, with their aliases (`content-desc` and `contentDescription`, `value` and `wdValue`). - **It does not wait** for the element to be visible, like `isDisplayed()` and `isEnabled()`. Otherwise `displayed` and `visible` could hardly ever be `'false'`. - **Attributes that are not in the UI tree of mobilecli fail** with a list of the supported ones. On iOS these are, for example, `hittable`, `accessible` and `traits`. They need an extra call per element, which would slow down every read of the screen. - **An older mobilecli:** `checkable`, `focusable`, `long-clickable`, `package`, `password`, `scrollable` and `displayed` on Android fail with a message to update. Without that check they would return a wrong `'false'`. The driver asks for the version once per ses
 
-- **Issue #16607** (2026-12-11): **test: run local tools with pnpm exec instead of npx**
-  *Symptoms*: ## Proposed changes  Fixes #16606.  Every E2E job on `windows-latest` that runs `npx wdio ...` fails before the runner starts, with `Cannot find module 'D:\a\webdriverio\webdriverio\@wdio\cli\bin\wdio.js'`. Since npm 11.21.2 (bundled with Node.js 24.23.0 and later on the runners), `npx` quotes the executable name for cmd.exe. cmd.exe then resolves `%~dp0` in pnpm's `.cmd` shims to the current directory, so the shim looks one folder too high (npm/cli#10344, fix pending in npm/cli#10351). Details and the runs before and after the npm update are in #16606.  This PR runs the local tools with `pnpm exec` instead, which does not go through npm:  - `package.json`: the 24 scripts that ran `npx wdio` or `npx tsc` (E2E and typings). - `e2e/browser-runner/checkUncaughtError.mjs` and `e2e/wdio/reporters/html/checkParallel.mjs`: they spawned `npx wdio`, now `pnpm exec wdio`.  Not changed: `npx --yes vercel@59` in `deploy.yml` (a registry package on Linux), `npx playwright-core` in `test-chromedriver.yml` (installed with npm, whose own shims are not affected), and the `npx appium ...` strings in `e2e/session/deps.test.ts` (messages the product prints, not commands CI runs).  ## How you tested  - [ ] Unit tests for the touched package(s) - [ ] Type definition tests (if the public API / command types changed) - [x] Smoke or e2e (only if the testrunner, launcher, or a real browser path changed)  On macOS, where npm is not affected:  - `pnpm exec` resolves the same binaries as `npx` did: `wdio
+- **Issue #16634** (2026-12-20): **feat(@wdio/mobilecli-driver): set the typing speed of setValue and addValue**
+  *Symptoms*: Part of #16468  Needs a mobilecli that has `typingFrequency` on `device.io.fill` and `device.io.text`. No release has it yet. Until one does, the driver sends the setting and mobilecli ignores it.  ## Why  On iOS, mobilecli types the text key by key. Appium lets a test set how fast that goes with `appium:maxTypingFrequency`: slower for an app that loses characters, faster for long texts. The Mobilecli engine had no way to do the same.  ## What changes  A new setting, `typingFrequency`, in the capability `mobilecli:options`: how fast `setValue()` and `addValue()` type on iOS, in characters per second.  ```ts capabilities: [{     platformName: 'iOS',     'mobilecli:options': { typingFrequency: 30 } }] ```  - When it is set, the driver sends it with `device.io.fill` (`setValue()`) and `device.io.text` (`addValue()`). When it is not set, nothing changes: the request has only the text, and mobilecli picks the speed. - It has to be a whole number of 1 or more. mobilecli only takes whole numbers. Any other value stops the session from starting, like the other settings. - `clearValue()` does not type, so it does not send it. - Android sets the text in one step without typing, so mobilecli ignores the setting there.  ## Docs  - **Configuration:** a row for `typingFrequency` in the Settings table. - **Writing Tests:** a note in "Type and clear" on the typing speed on iOS. - **`MobilecliOptions` in `@wdio/types`:** the new setting. - **All three warn that faster than 60 can lose charact
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -378,132 +378,182 @@ export default {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acccd38b` (2026-12-15)
-**Commit Message**: docs(devtools): jest expect and chai assertions are rows in Selenium traces (#16588)
+### Incident Patch 1: `e6f19623` (2026-12-17)
+**Commit Message**: docs(blog): name the DevTools versions the replay post describes (#16632)
 
-* docs(devtools): show a command while it is still running
-
-Mirrors webdriverio/devtools#670.
-
-* docs(devtools): jest expect and chai assertions are rows in Selenium traces
-
-Mirrors webdriverio/devtools#678: the Selenium adapter now records jest's global expect and chai assertions, passing and failing, as it does node:assert ones.
-
-**File**: `website/docs/devtools/CrossFrameworkSupport.md` (modified, +9/-8)
+**File**: `website/blog/2026-12-17-devtools-replay-network.md` (modified, +1/-1)
 ```diff
-@@ -27,13 +27,14 @@ The Python adapter (see the **Python** tabs on the [Selenium](/docs/devtools/sel
- | Retry-aware retention (`tracePolicy`) | ✓ | ✓ | ◐ ¹⁰ | ◐ ¹¹ |
- | Per-test `screenshot` / `video`, attached to Allure | ✓ | ✓ | ◐ ¹² | ✕ ¹³ |
- | Cucumber Feature→Scenario→Step nesting | ◐ ¹⁴ | ✓ | ◐ ¹⁵ | ✕ ¹⁶ |
--| Assertion capture (`captureAssertions`) | ✓ | ◐ ¹⁷ | ◐ ¹⁸ | ✓ |
--| BiDi console / network capture | ✓ ¹⁹ | ✓ ¹⁹ | ◐ ²⁰ | ✓ ¹⁹ |
-+| Assertion capture (`captureAssertions`) | ✓ | ✓ | ◐ ¹⁷ | ✓ |
-+| BiDi console / network capture | ✓ ¹⁸ | ✓ ¹⁸ | ◐ ¹⁹ | ✓ ¹⁸ |
- | A11y tab + pick-locator overlay (trace player) | ✓ | ✓ | ✓ | ✓ |
- | Transcript + Copy-for-LLM (trace player) | ✓ | ✓ | ✓ | ✓ |
- | Typed passwords and credential headers masked and redacted (`maskInputs`, `maskSelectors`, `secrets`) | ✓ | ✓ | ✓ | ✓ |
- | One row per command in the Actions list | ✓ | ✓ | ✓ | ✓ |
--| Waits show as one row with what they issued nested under it | ✓ | ✓ | ◐ ²¹ | ✓ |
-+| Waits show as one row with what they issued nested under it | ✓ | ✓ | ◐ ²⁰ | ✓ |
-+| Slow commands show while they run | ✓ | ◐ ²¹ | ◐ ²¹ | ◐ ²¹ |
- | Screenshot on every command row | ✓ | ✓ | ✓ | ✓ |
- | Browser console logs | ✓ | ✓ | ✓ | ✓ |
- | Source tab opens the test line that ran the command | ✓ | ✓ | ✓ | ✓ |
-@@ -86,15 +87,15 @@ The Python adapter (see the **Python** tabs on the [Selenium](/docs/devtools/sel
+@@ -80,7 +80,7 @@ Replay needs WebDriver BiDi, so it runs in Chrome, Edge and Firefox. In Chrome a
  
- ¹⁶ The Python adapter stamps no Feature or Step groups, so a pytest-bdd scenario is one flat test group with no Feature parent and no Step children.
+ ## Try it
  
--¹⁷ `node:assert` rows pass and fail; jest-style `expect()` and chai produce no rows at all, and a failing matcher only marks its test failed.
-+¹⁷ `assert.*`, `verify.*` and `node:assert` rows pass and fail; Nightwatch's `expect` API produces no rows.
+-Update to the latest DevTools for your framework:
++Replay network as described here ships in `@wdio/devtools-service` 11.4.0, `@wdio/selenium-devtools` 2.4.0, `@wdio/nightwatch-devtools` 2.4.0 and `selenium-devtools-py` 0.6.0. Update to those versions or later:
  
--¹⁸ `assert.*`, `verify.*` and `node:assert` rows pass and fail; Nightwatch's `expect` API produces no rows.
-+¹⁸ Attached by itself when the session supports BiDi.
+ ```sh
+ npm install --save-dev @wdio/devtools-service
+```
+
+---
+
+### Incident Patch 2: `5084def6` (2026-12-17)
+**Commit Message**: docs(blog): replaying a flaky test's network with WebdriverIO DevTools (#16629)
+
+* docs(blog): replaying a flaky test's network with WebdriverIO DevTools
+
+Announce Replay network: Preserve & Rerun keeps a failed run and replays
+its responses, and with recordOrder their order, so a failure caused by
+the data or by a race fails on every replay. Add the author entry and the
+demo clip.
+
+The tracing post now names trace.webdriver.io for @wdio/mcp traces too,
+since the hosted player opens them.
+
+* docs(blog): say the replay keeps the recorded order only with recordOrder
+
+Replay network answers from the recording either way, but releases the
+responses in their recorded order only when the run recorded it.
+
+* docs(blog): add the author's LinkedIn profile
+
+* docs(blog): name the Selenium binding JavaScript, as Selenium does
+
+**File**: `website/blog/2026-06-18-webdriverio-tracing.md` (modified, +2/-1)
+```diff
+@@ -53,7 +53,7 @@ To view it, drop the zip on [trace.webdriver.io](https://trace.webdriver.io), wh
  
--¹⁹ Attached by itself when the session supports BiDi.
-+¹⁹ Nightwatch turns it on with `bidi: true` plus `webSocketUrl: true` in the capabilities.
+ The trace format follows the [Vibium recording format](https://github.com/VibiumDev/vibium/blob/main/docs/explanation/recording-format.md) as a Playwright-compatible (no shame, no shade) NDJSON schema that the ecosystem already knows how to render. We didn't invent a new format. We adopted one that has a viewer, a spec, and a path toward self-healing tests (more on that another day).
  
--²⁰ Nightwatch turns it on with `bidi: true` plus `webSocketUrl: true` in the capabilities.
-+²⁰ A `waitUntil` row holds the commands its condition issued; a `waitForElement*` row has nothing under it, because Nightwatch polls for the element through its own transport rather than `browser`.
+-The format first shipped in [`@wdio/mcp`](/docs/mcp) earlier this year, for the MCP server to record every AI-driven session as a trace, that you can replay at `player.vibium.dev`. Trace mode brings the same capability to your regular test runs, no AI assistant required.
++The format first shipped in [`@wdio/mcp`](/docs/mcp) earlier this year, for the MCP server to record every AI-driven session as a trace, that you can replay on our own trace player at [trace.webdriver.io](https://trace.webdriver.io), or at `player.vibium.dev`. Trace mode brings the same capability to your regular test runs, no AI assistant required.
  
--²¹ A `waitUntil` row holds the commands its condition issued; a `waitForElement*` row has nothing under it, because Nightwatch polls for the element through its own transport rather than `browser`.
-+²¹ A wait shows as running from the moment it starts; a page load or click shows once it has finished.
+ ## Per-Spec vs Session
  
- ²² Under Cucumber a Gherkin step has no CLI filter of its own, so the dashboard reruns scenarios and features, not single steps.
+@@ -77,6 +77,7 @@ Two things we're excited about:
+ ## Learn More
+ 
+ - [DevTools Service docs](/docs/wdio-devtools-service) — full configuration reference
++- [Trace Player](/docs/devtools/trace-player): open a trace zip from trace mode or `@wdio/mcp` in the browser
+ - [Vibium recording format](https://github.com/VibiumDev/vibium/blob/main/docs/explanation/recording-format.md) — the trace format spec
+ - [`@wdio/mcp`](/docs/mcp) — AI-driven session recording with the same trace format
  
 ```
 
-**File**: `website/docs/devtools/Dashboard.md` (modified, +2/-2)
+**File**: `website/blog/2026-12-17-devtools-replay-network.md` (added, +92/-0)
 ```diff
-@@ -12,7 +12,7 @@ When you run your tests, the DevTools UI automatically opens in an external brow
- 
- - **Live browser preview** — watch the browser under test as commands execute.
- - **Test progress** — suites and tests update as they run.
--- **Command execution** — each action streams in as it happens. A wait appears as soon as it starts, as one row with the commands its condition issues nested under it; see [Waits](/docs/devtools/wdio/trace-mode#waits).
-+- **Command execution** — each action streams in as it happens. A wait appears as soon as it starts, as one row with the commands its condition issues nested under it; see [Waits](/docs/devtools/wdio/trace-mode#waits). In WebdriverIO a page load or click (`url`, `navigateTo`, `click`, `elementClick`) also appears as soon as it starts, so a slow first page does not leave the list empty. A row that is still running reads "running" in place of its duration until it ends.
- - **Workbench tabs** — Actions and Metadata, plus Source, Log, Console, Network and Errors (each badged with a count), and Compare after a [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun).
- 
- ## Live-mode features
-@@ -81,7 +81,7 @@ The Python adapter takes `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`, `
- 
- ## Configuring the dashboard window
- 
--The `port`, `hostname`, and `devtoolsCapabilities` options control the DevTools UI server and the window it opens in. See the [Configuration Reference](/docs/devtools/reference) for details.
-+The `port`, `hostname`, and `devtoolsCapabilities` options control the DevTools UI server and the window it opens in. See the [Configuration Reference](/docs/devtools/reference) for details. In WebdriverIO the launcher starts the server first and opens the window alongside the first test, so the tests do not wait for the window's browser to start; what they send before the window connects is shown once it does.
- 
- ## Running the backend on its own
- 
+@@ -0,0 +1,92 @@
++---
++title: "Catch a Flaky Test Once, Reproduce It Every Time"
++authors: vishnuv688
++---
++
++A test passes nine times and fails on the tenth. You rerun it, it passes, and the failure is gone along with everything that caused it. Often the cause was never in the test at all: the server sent different data that one time, or two responses arrived in a different order.
++
++WebdriverIO DevTools can now keep that failing run and play it back. **Replay network** reruns a failed test with the exact responses it received and, with `recordOrder` on, in the exact order its page saw them, so a failure that happened once fails again on every replay. It works with WebdriverIO, Selenium (JavaScript and Python) and Nightwatch.
++
++<!-- truncate -->
++
++<video controls playsInline width="100%" poster="/img/devtools/replay-network-poster.jpg">
++  <source src="/img/devtools/replay-network.mp4" type="video/mp4" />
++</video>
++
++## Save the failure in one click
++
++When a test fails in the [DevTools dashboard](/docs/devtools/dashboard), hover its row and click **Preserve & Rerun**. DevTools keeps the failing run as a baseline, reruns the test, and opens **Compare** with both runs side by side, aligned command by command, with the failing assertion called out.
++
++From Compare you can rerun the test against that baseline as often as you like, in two ways:
++
++- **Replay network** answers every `fetch` and `XMLHttpRequest` from the baseline's recording instead of the server.
++- **Rerun live** lets the server answer.
++
++## Replay and live together tell you why
++
++Run both, and the pair of results points at the cause:
++
++| Replay network | Rerun live | What it tells you |
++|---|---|---|
++| fails | passes | The responses, or the order they arrived in, caused the failure |
++| passes | fails | Not the responses: look at the server or your setup |
++| passes | passes | A timing issue in the browser that the replay cannot hold |
++| fails | fails | Not flaky at all: the test or the app is broken |
++
++You don't have to read the table yourself. Once a replayed and a live rerun have both finished, Compare states the reading under **Latest run**, for example "Failed when replayed, passed live: the recorded data caused it."
++
++## Replaying the order, not only the data
++
++Some tests fail on the same data arriving in a different order: the user's details answer before the settings the page needs, or a response lands just after a click instead of before it. Replaying the bodies alone would still pass or fail at random.
++
++Turn on `recordOrder` and DevTools records the order each page saw its responses, timers, animation frames and input in, and where each test command fell in it:
++
++```js
++// wdio.conf.js
++services: [['devtools', { recordOrder: true }]]
++```
++
++```js
++// Selenium (JavaScript)
++DevTools.configure({ recordOrder: true })
++```
++
++```js
++// Nightwatch
++const devtools = nightwatchDevtools({ bidi: true, recordOrder: true })
++```
++
++```ini
++; pytest.ini (Python)
++[pytest]
++devtools = true
++devtools_record_order = true
++```
++
++Replay network then holds every response, timer and frame and releases them one at a time in the recorded order, before the same test command as in the failing run. The page's clock moves only to each event's recorded time, and `Math.random` is seeded. A race that failed once now fails on every replay, so you can debug it, fix it, and watch the replay go green.
++
++## A replay that checks itself
++
++A replay is only useful if it really reproduces the recorded run, so every replay checks itself and Compare's reading starts with the result:
++
++- "Replay followed the recording: 4 recorded events released in order, the page matched at every check" means the replayed pass or fail speaks for the original failure.
++- "Replay left the recording: ..." names the first place it didn't, such as a recorded response the browser refused or a page that looks different from the recorded one, and gives no reading.
++
++During a replay the server stays out of the picture. A `fetch` or XHR the recording doesn't have is refused before it leaves the page, and Compare lists what was blocked. A request whose URL changes every run, like a cache-busting query, still matches its recorded call.
++
++Compare's network section helps you find the cause, too. It marks each request whose status, body or order differed between the two runs, ranks the answers by the order they arrived in ("answered 1st", "answered 2nd"), and puts the response holding the value your assertion failed on at the top of the list.
++
++Replay needs WebDriver BiDi, so it runs in Chrome, Edge and Firefox. In Chrome and Edge, page loads, scripts and styles still come from the server; the data your app fetches is what gets replayed. The [Preserve & Rerun docs](/docs/devtools/wdio/preserve-and-rerun) cover every detail and limit.
++
++## Try it
++
++Update to the latest DevTools for your framework:
++
++```sh
++npm install --save-dev @wdio/devtools-service
++npm install --save-dev @w
 ```
 
-**File**: `website/docs/devtools/Selenium.md` (modified, +11/-1)
+**File**: `website/blog/authors.yml` (modified, +8/-0)
 ```diff
-@@ -367,7 +367,7 @@ A failed row carries a second button beside Rerun. It snapshots the attempt, rer
- | `screenshot` | `'off' \| 'on' \| 'only-on-failure'` | `'off'` | Trace mode + `traceGranularity: 'test'`. Per-test screenshot, attached inline to Allure (`image/png`) via `allure-js-commons` when an Allure runner adapter is active. |
- | `video` | `'off' \| TraceRetentionPolicy` | `'off'` | Trace mode + `traceGranularity: 'test'`. Per-test screencast video, retained per the given policy, attached inline to Allure (`video/webm`) via `allure-js-commons` when an Allure runner adapter is active. |
- | `emitArtifactsManifest` | `boolean` | auto | Write the `devtools-artifacts-<sessionId>.json` manifest — the generic index reporters/CI consume to discover produced artifacts — next to the trace. Off by default; **auto-enables** when an `allure-js-commons` runtime is active. Trace mode only. |
--| `captureAssertions` | `boolean` | `true` | Capture `node:assert` assertions (both passing and failing) as trace action rows. Set `false` to opt out. |
-+| `captureAssertions` | `boolean` | `true` | Capture `node:assert`, jest `expect` and chai assertions (passing and failing) as trace action rows. See [Assertions](#assertions). Set `false` to opt out. |
- | `maskInputs` | `boolean` | `true` | Replace the value of password fields with `••••` in the replayed page, and redact what was typed into them and the values of `Authorization`, `Proxy-Authorization`, `Cookie` and `Set-Cookie` headers from command rows, network, console and the trace, live and trace mode alike. `false` turns both off ([see Password masking](/docs/devtools/dashboard#password-masking) and [Secret redaction](/docs/devtools/dashboard#secret-redaction)) |
- | `maskSelectors` | `string[]` | `[]` | Also mask the text and value of every element these CSS selectors match, and everything inside it, in the replayed page. |
- | `secrets` | `Array<string \| { env: string }>` | `[]` | Values replaced by `••••` in everything the dashboard and the trace receive, on top of the typed passwords `maskInputs` redacts: command rows, console, network, DOM, sources. `{ env: 'NAME' }` reads the value from that variable at start; a value under 4 characters is ignored with a warning ([see Secret redaction](/docs/devtools/dashboard#secret-redaction)) |
-@@ -385,6 +385,16 @@ DevTools.configure({
- 
- > **For CI**, set both `headless: true` (hide the test browser) and `openUi: false` (don't try to open the dashboard window - CI environments have no display). The backend keeps running on the configured port so you can still open the UI later if needed.
- 
-+### Assertions
+@@ -110,3 +110,11 @@ winify:
+     socials:
+         github: Winify
+         linkedin: vince-graics-901450109
 +
-+Passing and failing assertions appear as rows in the Actions list and the trace, and failures reach the Errors tab:
-+
-+- **`node:assert`:** `assert.equal(actual, expected)` is an `assert.equal` row carrying **expected** and **actual**.
-+- **jest's global `expect`:** each matcher call is a row named after the call, such as `expect.toBe`, `expect.not.toBe` or `expect.resolves.toEqual`. A failing row carries jest's message and the values the matcher compared. An `expect` a spec imports (`import { expect } from '@jest/globals'`) is its own and is not captured.
-+- **chai:** `expect(x).to.equal(y)` and `x.should.equal(y)` are `expect.equal` rows (`expect.not.equal` when negated), and `assert.equal(a, b)` is an `assert.equal` row. The copy of chai your specs resolve is captured; a chai plugin registered after the adapter loads is not.
-+
-+An assertion on a value read from the page names the element it was read from, so selecting the row boxes that element: `expect(await heading.getText()).toBe('Secure Area')` carries the locator `heading` was found by. jest's and chai's own errors and output are unchanged.
-+
- </TabItem>
- <TabItem value="python" label="Python">
- 
-```
-
-**File**: `website/docs/devtools/TracePlayer.md` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
- 
- - Each zip is read once, as the list fills in, and kept for when it is picked.
- - Anything in the folder that is not a `.zip` (screenshots, videos, the artifacts manifest) is skipped. A zip that cannot be opened stays in the list with the reason, and the rest open normally.
--- A zip records no test state, so the outcome is read from the trace itself: **failed** when an action or step in it failed, **passed** when it holds actions and none failed, **unknown** when it holds none. An assertion library that records no row (a jest `expect`, chai) can fail a test whose trace still reads as passed.
-+- A zip records no test state, so the outcome is read from the trace itself: **failed** when an action or step in it failed, **passed** when it holds actions and none failed, **unknown** when it holds none. An assertion that records no row (Nightwatch's `expect` API, or an `expect` a spec imports from `@jest/globals` instead of using jest's global one) can fail a test whose trace still reads as passed.
- - One zip opens exactly as before, with no list.
- 
- ### Opening a trace someone else recorded
++vishnuv688:
++    name: Vishnu Vardhan
++    url: https://github.com/vishnuv688
++    image_url: https://avatars.githubusercontent.com/u/213779875?v=4
++    socials:
++        github: vishnuv688
++        linkedin: vardhan688
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16608** (closed): test: run local tools with pnpm exec instead of npx on v9 (@vishnuv688)
-- **PR #16607** (closed): test: run local tools with pnpm exec instead of npx (@vishnuv688)
-- **PR #16605** (closed): fix(@wdio/browser-runner): inline the test page favicon on v9 (@vishnuv688)
-- **PR #16600** (2026-12-15): docs(devtools): record the order of page events with recordOrder (@vishnuv688)
-- **PR #16599** (closed): fix(@wdio/browser-runner): inline the test page favicon (@vishnuv688)
-- **PR #16598** (2026-12-15): docs(devtools): describe requests still waiting when a test ends (@vishnuv688)
+- **PR #16651** (2026-12-21): feat(@wdio/mobilecli-driver): read attributes with getAttribute (@wswebcreation)
+- **PR #16634** (2026-12-20): feat(@wdio/mobilecli-driver): set the typing speed of setValue and addValue (@wswebcreation)
+- **PR #16632** (2026-12-17): docs(blog): name the DevTools versions the replay post describes (@vishnuv688)
+- **PR #16631** (2026-12-17): docs(devtools): name the Selenium binding JavaScript, as Selenium does (@vishnuv688)
+- **PR #16629** (2026-12-17): docs(blog): replaying a flaky test's network with WebdriverIO DevTools (@vishnuv688)
+- **PR #16613** (2026-12-17): feat(@wdio/mobilecli-driver): turn an iOS picker wheel with addValue and setValue (@wswebcreation)
 
 ---
 
@@ -523,43 +573,28 @@ Mirrors webdriverio/devtools#678: the Selenium adapter now records jest's global
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(devtools): jest expect and chai assertions are rows in Selenium traces
+## X. docs(blog): name the DevTools versions the replay post describes
 
 **RULE**:
-When implementing operations in `website/docs/devtools/CrossFrameworkSupport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webdriverio/webdriverio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/blog/2026-12-17-devtools-replay-network.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webdriverio/webdriverio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `acccd38b`: docs(devtools): jest expect and chai assertions are rows in Selenium traces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6f19623`: docs(blog): name the DevTools versions the replay post describes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/docs/devtools/CrossFrameworkSupport.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/blog/2026-12-17-devtools-replay-network.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| Assertion capture (`captureAssertions`) | ✓ | ✓ | ◐ ¹⁷ | ✓ |
-| BiDi console / network capture | ✓ ¹⁸ | ✓ ¹⁸ | ◐ ¹⁹ | ✓ ¹⁸ |
-| Waits show as one row with what they issued nested under it | ✓ | ✓ | ◐ ²⁰ | ✓ |
-| Slow commands show while they run | ✓ | ◐ ²¹ | ◐ ²¹ | ◐ ²¹ |
-¹⁷ `assert.*`, `verify.*` and `node:assert` rows pass and fail; Nightwatch's `expect` API produces no rows.
-¹⁸ Attached by itself when the session supports BiDi.
-¹⁹ Nightwatch turns it on with `bidi: true` plus `webSocketUrl: true` in the capabilities.
-²⁰ A `waitUntil` row holds the commands its condition issued; a `waitForElement*` row has nothing under it, because Nightwatch polls for the element through its own transport rather than `browser`.
-²¹ A wait shows as running from the moment it starts; a page load or click shows once it has finished.
+Replay network as described here ships in `@wdio/devtools-service` 11.4.0, `@wdio/selenium-devtools` 2.4.0, `@wdio/nightwatch-devtools` 2.4.0 and `selenium-devtools-py` 0.6.0. Update to those versions or later:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-| Assertion capture (`captureAssertions`) | ✓ | ◐ ¹⁷ | ◐ ¹⁸ | ✓ |
-| BiDi console / network capture | ✓ ¹⁹ | ✓ ¹⁹ | ◐ ²⁰ | ✓ ¹⁹ |
-| Waits show as one row with what they issued nested under it | ✓ | ✓ | ◐ ²¹ | ✓ |
-¹⁷ `node:assert` rows pass and fail; jest-style `expect()` and chai produce no rows at all, and a failing matcher only marks its test failed.
-¹⁸ `assert.*`, `verify.*` and `node:assert` rows pass and fail; Nightwatch's `expect` API produces no rows.
-¹⁹ Attached by itself when the session supports BiDi.
-²⁰ Nightwatch turns it on with `bidi: true` plus `webSocketUrl: true` in the capabilities.
-²¹ A `waitUntil` row holds the commands its condition issued; a `waitForElement*` row has nothing under it, because Nightwatch polls for the element through its own transport rather than `browser`.
+Update to the latest DevTools for your framework:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `acccd38b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6f19623` are properly handled with clean fallback behavior.

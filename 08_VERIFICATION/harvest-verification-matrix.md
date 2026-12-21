@@ -20819,3 +20819,8 @@
 | `CYCLE-20261221-N1IN` | `2026-12-21T19:15:17.231Z` | `cypress-io/cypress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15320` | Yes (`1f36cb2c...`) |
 | `CYCLE-20261221-N9A7` | `2026-12-21T19:15:27.295Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15321` | Yes (`75d2b15c...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T19:16:14.968Z` | `mariadb-server` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-969D98A4` [Domain L] | Yes (`09e5d83d...`) |
+| `CYCLE-20261221-894G` | `2026-12-21T19:31:46.864Z` | `webdriverio/webdriverio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15322` | Yes (`752e9ba3...`) |
+| `CYCLE-20261221-8BRT` | `2026-12-21T19:31:50.297Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15323` | Yes (`bf80d3f0...`) |
+| `CYCLE-20261221-8EQF` | `2026-12-21T19:31:54.135Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14036` | Yes (`fc691b4d...`) |
+| `CYCLE-20261221-8HF7` | `2026-12-21T19:31:57.619Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`17d0fb6f...`) |
+| `CYCLE-20261221-8I3L` | `2026-12-21T19:31:58.497Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15324` | Yes (`24e0edd8...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T19:15:27.313Z",
+  "last_updated": "2026-12-21T19:31:58.788Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "027a507cab7d54d19e0e412701576380078a0c3da5f02e69ebb46f990541c04e",
-      "verified_at": "2026-12-21T16:11:49.177Z",
+      "content_hash": "fc691b4dc574ac781c9132b550f62332ddbcbc3a81497cf8730c36a2a7b64458",
+      "verified_at": "2026-12-21T19:31:54.153Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:11:49.177Z"
+      "last_updated": "2026-12-21T19:31:54.153Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3066,14 +3066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webdriverio-webdriverio",
-      "content_hash": "4c5c818050b5346d5a2038acd60685233367c8a2ed9588a9496c73ac28874e8e",
-      "verified_at": "2026-12-15T23:47:48.505Z",
+      "content_hash": "752e9ba31bf5d15a2795f38a1bb9f4a67b32a268c2ccae3d2813a33c409b9318",
+      "verified_at": "2026-12-21T19:31:46.881Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T23:47:48.505Z"
+      "last_updated": "2026-12-21T19:31:46.881Z"
     },
     "RubenVerborgh/SPARQL.js": {
       "repository": "RubenVerborgh/SPARQL.js",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "637d8b6e4335c002f1efa216c621b43924b15909c8565ffb2ce2d98fe38e6019",
-      "verified_at": "2026-12-21T16:37:50.468Z",
+      "content_hash": "24e0edd8325199bfb86bd726c4bd9d1d569965703ba3f70344ccab1a47fd64d7",
+      "verified_at": "2026-12-21T19:31:58.787Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:37:50.468Z"
+      "last_updated": "2026-12-21T19:31:58.788Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -6591,14 +6591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-field-agentfield",
-      "content_hash": "fef07ad52d4a61acc72b331f0d5ef9ca5379a28e4f148cd12c99017ab3bbf931",
-      "verified_at": "2026-12-18T05:52:58.915Z",
+      "content_hash": "bf80d3f0965980cdaf2e007439213c232a60c1267f6f46995fdb933135e43155",
+      "verified_at": "2026-12-21T19:31:50.315Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T05:52:58.915Z"
+      "last_updated": "2026-12-21T19:31:50.315Z"
     },
     "typedb/typedb": {
       "repository": "typedb/typedb",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "42e1ebf3a53f4d8d96597336fa178d7aa2d3826169570285db50d5053b7e7ef9",
-      "verified_at": "2026-12-20T11:35:07.938Z",
+      "content_hash": "17d0fb6fe9687e59578e86071620bb276ee109cda2b51a95bab11b1699e40b0f",
+      "verified_at": "2026-12-21T19:31:57.639Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T11:35:07.938Z"
+      "last_updated": "2026-12-21T19:31:57.639Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
