@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-ZKDJ",
-    "timestamp": "2026-12-19T00:13:56.839Z",
-    "repository": "goharbor/harbor",
-    "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "21e014ae9fc3b9793fafb7aab569a330b84b379a6ed4d3df21aa499f1f1cb953",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-ZNZ3",
     "timestamp": "2026-12-19T00:14:01.503Z",
     "repository": "rqlite/rqlite",
@@ -7492,6 +7477,21 @@
     "contentHash": "23f84b2cab2fc230b89aedba7ae316954998b1eb6a19ea58380f6162bd2ff628",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-DMCI",
+    "timestamp": "2026-12-21T08:24:06.498Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "392b4bd15379ed846cada8c8e267fa56038c1b0fca9311e3ac5fff4fb7284047",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

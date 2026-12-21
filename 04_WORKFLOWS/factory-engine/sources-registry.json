@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T07:59:16.221Z",
-    "lastVerified": "2026-12-21T07:59:16.221Z",
+    "lastChecked": "2026-12-21T08:24:11.298Z",
+    "lastVerified": "2026-12-21T08:24:11.298Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -334,12 +334,12 @@
     "lastVerified": "2026-12-20T18:00:06.664Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T07:16:32.061Z",
-    "lastVerified": "2026-12-21T07:16:32.061Z",
+    "lastChecked": "2026-12-21T08:21:22.023Z",
+    "lastVerified": "2026-12-21T08:21:22.023Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -348,7 +348,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7cac1397"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -414,8 +415,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T00:53:17.228Z",
-    "lastVerified": "2026-12-21T00:53:17.228Z",
+    "lastChecked": "2026-12-21T08:21:17.037Z",
+    "lastVerified": "2026-12-21T08:21:17.037Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -718,12 +719,12 @@
     "revisionIdentifier": "f3b7a4fb"
   },
   "automattic-harper": {
-    "name": "Automattic/harper",
+    "name": "harper",
     "officialUrl": "https://github.com/Automattic/harper",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T16:58:45.348Z",
-    "lastVerified": "2026-12-19T16:58:45.348Z",
+    "lastChecked": "2026-12-21T08:21:07.102Z",
+    "lastVerified": "2026-12-21T08:21:07.102Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-automattic-harper",
@@ -732,7 +733,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2d242eb1"
   },
   "hf-black-forest-labs-flux.1-dev": {
     "name": "black-forest-labs/FLUX.1-dev",
@@ -1629,8 +1631,8 @@
     "officialUrl": "https://github.com/nats-io/nats-server",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T03:56:19.095Z",
-    "lastVerified": "2026-12-20T03:56:19.095Z",
+    "lastChecked": "2026-12-21T08:21:14.598Z",
+    "lastVerified": "2026-12-21T08:21:14.598Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-server",
@@ -4441,14 +4443,14 @@
     "officialUrl": "https://github.com/MaterializeInc/materialize",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T01:22:46.854Z",
-    "lastVerified": "2026-12-20T01:22:46.854Z",
+    "lastChecked": "2026-12-21T08:21:26.403Z",
+    "lastVerified": "2026-12-21T08:21:26.403Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "2c6d2d0090f520b969dc0bcd7b292bfbac9ad9672b6ad25e77e21c17590673a1",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "392b4bd15379ed846cada8c8e267fa56038c1b0fca9311e3ac5fff4fb7284047",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9032,9 +9034,9 @@
   "xcodesorg-xcodesapp": {
     "name": "XcodesApp",
     "officialUrl": "https://github.com/XcodesOrg/XcodesApp",
-    "lastChecked": "2026-12-17T21:46:59.469Z",
+    "lastChecked": "2026-12-21T08:21:12.084Z",
     "revisionIdentifier": "3231e33a",
-    "lastVerified": "2026-12-17T21:46:59.469Z"
+    "lastVerified": "2026-12-21T08:21:12.084Z"
   },
   "matthart1983-netwatch": {
     "name": "netwatch",
@@ -11149,9 +11151,9 @@
   "remarkjs-remark": {
     "name": "remark",
     "officialUrl": "https://github.com/remarkjs/remark",
-    "lastChecked": "2026-12-15T15:06:58.319Z",
+    "lastChecked": "2026-12-21T08:21:09.552Z",
     "revisionIdentifier": "1146b3a2",
-    "lastVerified": "2026-12-15T15:06:58.319Z"
+    "lastVerified": "2026-12-21T08:21:09.552Z"
   },
   "sindresorhus-keyboardshortcuts": {
     "name": "KeyboardShortcuts",

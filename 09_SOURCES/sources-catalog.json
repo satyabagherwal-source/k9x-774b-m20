@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "b9d735e3",
+    "sourceVersion": "b60d5c5e",
     "license": "NOASSERTION",
-    "contentHash": "2c6d2d0090f520b969dc0bcd7b292bfbac9ad9672b6ad25e77e21c17590673a1",
-    "lastHarvestedAt": "2026-12-20T01:22:48.622Z",
+    "contentHash": "392b4bd15379ed846cada8c8e267fa56038c1b0fca9311e3ac5fff4fb7284047",
+    "lastHarvestedAt": "2026-12-21T08:24:06.504Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {

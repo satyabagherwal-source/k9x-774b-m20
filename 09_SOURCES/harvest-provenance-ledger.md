@@ -20758,3 +20758,4 @@ Every entry in this ledger must capture:
 | `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `9d4ad910` | Multi-dimensional audit evidence | 2026-12-21T07:59:11.796Z |
 | `learn-dom-d-41463284` | `project://hf-systran-faster-whisper-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md` | 2026-12-21T07:59:55.412Z |
 | `learn-dom-d-2007c062` | `project://darrylmorley-whatcable` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md` | 2026-12-21T08:00:45.594Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `b60d5c5e` | Multi-dimensional audit evidence | 2026-12-21T08:24:06.504Z |

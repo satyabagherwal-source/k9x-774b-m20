@@ -20725,3 +20725,4 @@
 | `CYCLE-20261221-HL0U` | `2026-12-21T07:59:11.790Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md` | Yes (`23f84b2c...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T07:59:55.412Z` | `hf-systran-faster-whisper-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41463284` [Domain D] | Yes (`278cc476...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T08:00:45.594Z` | `darrylmorley-whatcable` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2007C062` [Domain D] | Yes (`c71cdb40...`) |
+| `CYCLE-20261221-DMCI` | `2026-12-21T08:24:06.498Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15246, Rule 15247, Rule 15248` | Yes (`392b4bd1...`) |

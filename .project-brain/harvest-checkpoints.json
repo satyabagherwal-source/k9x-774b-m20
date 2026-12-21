@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T07:59:11.815Z",
+  "last_updated": "2026-12-21T08:24:06.514Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "2c6d2d0090f520b969dc0bcd7b292bfbac9ad9672b6ad25e77e21c17590673a1",
-      "verified_at": "2026-12-20T01:22:48.631Z",
+      "content_hash": "392b4bd15379ed846cada8c8e267fa56038c1b0fca9311e3ac5fff4fb7284047",
+      "verified_at": "2026-12-21T08:24:06.513Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T01:22:48.631Z"
+      "last_updated": "2026-12-21T08:24:06.513Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",

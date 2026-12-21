@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T07:59:11.811Z",
-  "total_cycles_completed": 19462,
-  "total_learnings_persisted": 19462,
-  "total_rules_promoted": 16483,
+  "last_updated": "2026-12-21T08:24:06.511Z",
+  "total_cycles_completed": 19463,
+  "total_learnings_persisted": 19463,
+  "total_rules_promoted": 16486,
   "history": [
-    {
-      "timestamp": "2026-12-20T01:51:02.239Z",
-      "repository": "FrancisRing/Prism",
-      "learningId": "learn-huggingface-francisring-prism",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T01:51:11.000Z",
       "repository": "gardener/gardener",
@@ -1403,6 +1396,13 @@
       "repository": "darrylmorley/whatcable",
       "learningId": "learn-github-darrylmorley-whatcable",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T08:24:06.511Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

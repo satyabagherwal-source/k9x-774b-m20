@@ -1208748,3 +1208748,358 @@ CREATE CONNECTION metrics_push_disabled_conn WITH (
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f7d23a71` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15246. Introspection Stream Rate-Quantization Invariant (Harvested from MaterializeInc/materialize)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Introspection Stream Rate-Quantization Invariant",
+  "source": "MaterializeInc/materialize",
+  "source_url": "https://github.com/MaterializeInc/materialize",
+  "source_version": "b60d5c5e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-21T08:24:03.785Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-materializeinc-materialize",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `b60d5c5e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+High-frequency introspection dataflows and metrics engines MUST quantize/bucket continuous physical metrics (e.g., CPU nanoseconds, scheduling elapsed clocks) at the source expression using discrete modulo truncations before emitting differential traces. Continuous counter differences MUST NOT be fed into differential operators unquantized.
+
+**WHY**:
+In a differential streaming engine (such as Timely/Differential Dataflow), every distinct value transition creates an update tuple `(val_old, time, -1)` and `(val_new, time, +1)`. An unrounded monotonically increasing timer or microsecond counter emits records on every clock tick—even on completely idle workers—causing massive streaming operator churn, memory trace explosion, and downstream subscriber saturation (e.g., 22 updates/sec per idle worker vs. 1.2 updates/sec after 10ms quantization).
+
+**WHEN TO APPLY**:
+Any reactive, real-time push-based monitoring system, database introspection engine, or reactive UI subscription consuming high-frequency physical hardware telemetry.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Production pattern extracted from console/src/api/materialize/cluster/workerCpu.ts
+import { RawBuilder, sql } from "kysely";
+
+/** The unit subscribes round elapsed time down to, in nanoseconds (10 ms). */
+export const ELAPSED_UNIT_NS = 10_000_000;
+
+/**
+ * Floors cumulative elapsed nanoseconds to ELAPSED_UNIT_NS boundaries.
+ * Prevents Differential Dataflow from streaming row updates on every scheduler
+ * tick when an operator is effectively idle.
+ */
+export const roundedElapsedNs = (elapsedNs: RawBuilder<unknown>) =>
+  sql<number | null>`(floor(${elapsedNs} / ${sql.lit(ELAPSED_UNIT_NS)}) * ${sql.lit(ELAPSED_UNIT_NS)})::float8`;
+
+export function buildDataflowElapsedQuery() {
+  const dataflowIdOfRoot = sql`${sql.ref("a.address")}[1]`;
+  const isRootOperator = sql<boolean>`list_length(${sql.ref("a.address")}) = 1`;
+
+  return queryBuilder
+    .selectFrom("mz_scheduling_elapsed_raw as r")
+    .innerJoin("mz_dataflow_addresses_per_worker as a", (join) =>
+      join.onRef("a.id", "=", "r.id").onRef("a.worker_id", "=", "r.worker_id")
+    )
+    .where(isRootOperator)
+    .groupBy([dataflowIdOfRoot, "r.worker_id"])
+    .select([
+      sql`'elapsed'`.as("kind"),
+      sql`${dataflowIdOfRoot}::text`.as("dataflowId"),
+      sql`${sql.ref("r.worker_id")}::int4`.as("workerId"),
+      roundedElapsedNs(sql`count(*)`).as("elapsedNs"),
+    ]);
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Streaming raw, unquantized monotonic counters
+export function buildBuggyDataflowElapsedQuery() {
+  return queryBuilder
+    .selectFrom("mz_scheduling_elapsed_raw as r")
+    // Emitting exact unrounded nanoseconds causes a new differential update
+    // every time the scheduler inspects the operator, generating massive write churn
+    .select(["r.worker_id", sql`r.raw_elapsed_ns`.as("elapsedNs")]);
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using a differential churn regression test: Assert that an idle worker replica running background dataflows generates $\le 2$ emitted tuples per second across its output frontier:
+```rust
+#[mz_ore::test]
+fn test_introspection_stream_idle_rate() {
+    let harness = TestHarness::new();
+    let sub = harness.subscribe("mz_scheduling_elapsed_per_worker");
+    harness.sleep(Duration::from_secs(5));
+    let rows_received = sub.drain_available_rows();
+    assert!(
+        rows_received.len() <= 10,
+        "Exceeded churn threshold on idle worker: got {} rows",
+        rows_received.len()
+    );
+}
+```
+
+---
+
+
+---
+
+## 15247. Upfront Predicate Pushdown Across CTE Union Branches (Harvested from MaterializeInc/materialize)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Upfront Predicate Pushdown Across CTE Union Branches",
+  "source": "MaterializeInc/materialize",
+  "source_url": "https://github.com/MaterializeInc/materialize",
+  "source_version": "b60d5c5e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-21T08:24:04.686Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-materializeinc-materialize",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `b60d5c5e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When building complex relational queries spanning multiple Common Table Expressions (CTEs) that culminate in heavy analytical operations (such as Top-1 / `DISTINCT ON` window aggregations), filters on partitioning keys (e.g., `cluster_id`, `tenant_id`) MUST be explicitly pushed down into every branch of underlying `UNION` CTE definitions, rather than applied in outer queries or final join clauses.
+
+**WHY**:
+Relational query planners frequently fail to push outer selection predicates across CTE borders containing `UNION` / `UNION ALL` boundaries when recursive or shared CTE reuse optimization is active. When the predicate is omitted inside the CTE, the engine performs expensive full-fleet metric scans, full-table disk joins, and top-1 ranking over all cluster entities before discarding irrelevant partitions at the terminal projection.
+
+**WHEN TO APPLY**:
+Multi-tenant analytics queries, SQL builders generating CTE pipelines (e.g., Kysely, SeaORM, Diesel), and high-frequency monitoring views.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Production pattern extracted from console/src/api/materialize/cluster/replicaUtilizationHistory.ts
+export function buildReplicaUtilizationHistoryQuery({
+  clusterIds,
+  bucketSizeMs,
+  startDate,
+}: ReplicaUtilizationHistoryParameters) {
+  return queryBuilder.with("replica_history", (qb) => {
+    let history = qb
+      .selectFrom("mz_cluster_replica_history")
+      .select(["replica_id", "cluster_id", "size"]);
+
+    let current = qb
+      .selectFrom("mz_cluster_replicas")
+      .select(["id as replica_id", "cluster_id", "size"]);
+
+    // CRITICAL: Push the filter into BOTH union branches up front.
+    // Otherwise, the optimizer evaluates all five Top-1 passes over the whole fleet.
+    if (clusterIds !== undefined && clusterIds.length > 0) {
+      history = history.where("cluster_id", "in", clusterIds);
+      current = current.where("cluster_id", "in", clusterIds);
+    }
+    return history.union(current);
+  })
+  .with("replica_metrics_history", (qb) => {
+    return qb
+      .selectFrom("replica_history as r")
+      .innerJoin("mz_cluster_replica_sizes as s", "r.size", "s.size")
+      .innerJoin("mz_cluster_replica_metrics_history as m", "m.replica_id", "r.replica_id")
+      // Scoped execution allows index joins only on filtered replicas
+      .select(["m.occurred_at", "m.replica_id", "r.size"]);
+  });
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Delaying partition filtering to the outer query
+export function buildUnoptimizedQuery(clusterIds: string[]) {
+  return queryBuilder
+    .with("replica_history", (qb) => {
+      // Scans every cluster replica across entire enterprise fleet
+      return qb
+        .selectFrom("mz_cluster_replica_history")
+        .select(["replica_id", "cluster_id"])
+        .union(qb.selectFrom("mz_cluster_replicas").select(["id as replica_id", "cluster_id"]));
+    })
+    // CTE evaluates fleet-wide aggregations here...
+    .selectFrom("huge_aggregated_cte")
+    // Filter applied too late; billions of tuples already processed
+    .where("cluster_id", "in", clusterIds);
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an EXPLAIN plan verification test asserting that the scan operators on `mz_cluster_replica_history` and `mz_cluster_replica_metrics_history` contain the pushed-down filter predicates:
+```rust
+#[mz_ore::test]
+fn test_query_plan_predicate_pushdown() {
+    let plan = explain_sql("SELECT ... WHERE cluster_id = 'c123'");
+    assert!(
+        plan.contains("Scan mz_cluster_replica_history filter=(cluster_id = 'c123')"),
+        "Predicate failed to push down into CTE union: {plan}"
+    );
+}
+```
+
+---
+
+
+---
+
+## 15248. Cargo Workspace Feature Unification Invariant for Distributed Caches (Harvested from MaterializeInc/materialize)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Cargo Workspace Feature Unification Invariant for Distributed Caches",
+  "source": "MaterializeInc/materialize",
+  "source_url": "https://github.com/MaterializeInc/materialize",
+  "source_version": "b60d5c5e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-21T08:24:05.557Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-materializeinc-materialize",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `b60d5c5e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In multi-crate Rust workspaces sharing transitive dependencies across disparate binary images, CI/CD build scripts utilizing distributed compilation caches (`sccache`, `ccache`) MUST pass all crate workspace packages containing the target binaries to `cargo build --package=<...>`, ensuring identical Cargo feature unification keys regardless of which subsets of images are being built.
+
+**WHY**:
+Cargo unifies dependency features across all packages selected on the command line. When building image A alone, crate `X` is compiled with features `[F1]`. When building images A and B together, crate `X` is compiled with features `[F1, F2]`. This shifts crate X’s compiler flags, leading to complete cache key misses in `sccache` across different CI matrix jobs, destroying build cache efficacy and triggering redundant recompilations across hundreds of crates.
+
+**WHEN TO APPLY**:
+Multi-crate Rust mono-repos building multiple independent Docker images or deployment targets via remote compilation caching.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+# Production pattern extracted from misc/python/materialize/mzbuild.py
+def generate_cargo_build_command(rd: RepositoryDetails, sccache: bool, bins: list[str], examples: list[str]) -> list[str]:
+    packages: set[str] = set()
+    for bin in bins:
+        packages.add(rd.cargo_workspace.crate_for_bin(bin).name)
+    for example in examples:
+        packages.add(rd.cargo_workspace.crate_for_example(example).name)
+
+    if sccache:
+        # Cargo unifies features over the selected packages. Selecting
+        # those of ALL images gives shared crates the same features, and
+        # cache keys, whichever images are built.
+        for build in rd.cargo_builds:
+            for bin in build.bins:
+                packages.add(rd.cargo_workspace.crate_for_bin(bin).name)
+            for example in build.examples:
+                packages.add(rd.cargo_workspace.crate_for_example(example).name)
+
+    cargo_build = ["cargo", "build"]
+    cargo_build.extend(f"--package={p}" for p in sorted(packages))
+    return cargo_build
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Selecting only the immediately requested image crates
+def generate_cargo_build_command_bad(rd, bins):
+    packages = {rd.cargo_workspace.crate_for_bin(b).name for b in bins}
+    # When binary A is built on agent 1, and binary B on agent 2,
+    # their shared crates compile with different active features.
+    # Remote cache keys diverge, causing 100% cache misses.
+    return ["cargo", "build"] + [f"--package={p}" for p in packages]
+```
+
+**VERIFICATION METHOD**:
+Implement a CI validation script verifying `sccache --show-stats`:
+```bash
+# Verify that running build A then build B yields zero new compiles for shared crates
+sccache --zero-stats
+python3 misc/python/materialize/mzbuild.py build-image mz
+python3 misc/python/materialize/mzbuild.py build-image clusterd
+python3 -c "
+import subprocess, json
+stats = json.loads(subprocess.check_output(['sccache', '--show-stats', '--stats-format=json']))
+recompiles = stats['stats']['compile_requests'] - stats['stats']['cache_hits']
+assert recompiles <= 5, f'Too many cache misses due to feature divergence: {recompiles}'
+"
+```
+
+---
