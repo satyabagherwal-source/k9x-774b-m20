@@ -20751,3 +20751,4 @@
 | `CYCLE-20261221-8J4X` | `2026-12-21T13:00:05.217Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15267` | Yes (`542f887e...`) |
 | `CYCLE-20261221-8KPC` | `2026-12-21T13:00:07.248Z` | `RDFLib/rdflib` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15268` | Yes (`b6948126...`) |
 | `CYCLE-20261221-8NCD` | `2026-12-21T13:00:10.669Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15269` | Yes (`0a564b55...`) |
+| `CYCLE-20261221-TJQZ` | `2026-12-21T13:16:25.787Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15270` | Yes (`46265301...`) |

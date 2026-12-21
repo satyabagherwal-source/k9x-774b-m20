@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-IJS3",
-    "timestamp": "2026-12-19T01:52:41.379Z",
-    "repository": "akhilaaa3/Jev-Omni",
-    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
-    "contentHash": "cc0ca9bcd34e81fe86154cbba97b87bfd97e54fd671b9133527c9c1a0b9efb18",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-IVUP",
     "timestamp": "2026-12-19T01:52:57.025Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7490,6 +7475,21 @@
     "repository": "TableProApp/TablePro",
     "learningId": "learn-github-tableproapp-tablepro",
     "contentHash": "0a564b5561b8f1e8a77e5bb3c479cc083d06819065882a685bd1d81cac68856c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-TJQZ",
+    "timestamp": "2026-12-21T13:16:25.787Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "46265301a2afcea89592ba8010a6292a2105910c6f1b06feb396435028c3f265",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

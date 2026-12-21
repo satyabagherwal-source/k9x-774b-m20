@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T13:00:10.681Z",
-  "total_cycles_completed": 19484,
-  "total_learnings_persisted": 19484,
-  "total_rules_promoted": 16509,
+  "last_updated": "2026-12-21T13:16:25.798Z",
+  "total_cycles_completed": 19485,
+  "total_learnings_persisted": 19485,
+  "total_rules_promoted": 16510,
   "history": [
-    {
-      "timestamp": "2026-12-20T04:43:48.075Z",
-      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T04:56:54.219Z",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T13:00:10.681Z",
       "repository": "TableProApp/TablePro",
       "learningId": "learn-github-tableproapp-tablepro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T13:16:25.798Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

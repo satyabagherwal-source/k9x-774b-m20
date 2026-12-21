@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T13:00:23.320Z",
+  "updated_at": "2026-12-21T13:16:31.006Z",
   "stats": {
-    "total_discovered": 21179,
-    "approved_pending_harvest": 20153,
+    "total_discovered": 21180,
+    "approved_pending_harvest": 20154,
     "harvested_count": 0,
     "rejected_count": 1026,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20120,
+      "COMMUNITY_AND_EXPERT": 20121,
       "OFFICIAL_DOCUMENTATION": 612,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -458787,6 +458787,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
         "fileName": "rdflib-rdflib-learnings.md"
+      }
+    },
+    "SRC-49F395CDAE6F": {
+      "id": "SRC-49F395CDAE6F",
+      "url": "https://github.com/msys2/setup-msys2/compare/3c51bf698df1e37b2261f53cb67797b97761185c...44f5200f40cc9c28b5d3fdc83540783f92d61f5e",
+      "title": "https://github.com/msys2/setup-msys2/compare/3c51bf698df1e37b2261f53cb67797b97761185c...44f5200f40cc9c28b5d3fdc83540783f92d61f5e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:16:31.006Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

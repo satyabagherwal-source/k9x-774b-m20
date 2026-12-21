@@ -20784,3 +20784,4 @@ Every entry in this ledger must capture:
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `dd62fe75` | Multi-dimensional audit evidence | 2026-12-21T13:00:05.224Z |
 | `learn-github-rdflib-rdflib` | `https://github.com/RDFLib/rdflib` | `6786578f` | Multi-dimensional audit evidence | 2026-12-21T13:00:07.255Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `9929fc96` | Multi-dimensional audit evidence | 2026-12-21T13:00:10.675Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2028d90c` | Multi-dimensional audit evidence | 2026-12-21T13:16:25.792Z |

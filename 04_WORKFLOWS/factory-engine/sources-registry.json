@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T13:00:14.770Z",
-    "lastVerified": "2026-12-21T13:00:14.770Z",
+    "lastChecked": "2026-12-21T13:16:29.637Z",
+    "lastVerified": "2026-12-21T13:16:29.637Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -140,22 +140,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T12:00:40.473Z",
-    "lastVerified": "2026-12-21T12:00:40.473Z",
+    "lastChecked": "2026-12-21T13:16:23.972Z",
+    "lastVerified": "2026-12-21T13:16:23.972Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "1f9b2e53fa7afd37fbf0c7ad0f03581ca15b9b97e37f4d1b9aa15399ae74315b",
+    "contentHash": "46265301a2afcea89592ba8010a6292a2105910c6f1b06feb396435028c3f265",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "58b1db93"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1561,9 +1560,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-21T04:45:27.626Z",
+    "lastChecked": "2026-12-21T13:16:14.355Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-21T04:45:27.626Z"
+    "lastVerified": "2026-12-21T13:16:14.355Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1932,8 +1931,8 @@
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T20:42:28.839Z",
-    "lastVerified": "2026-12-19T20:42:28.839Z",
+    "lastChecked": "2026-12-21T13:16:04.284Z",
+    "lastVerified": "2026-12-21T13:16:04.284Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-unhappychoice-gitlogue",
@@ -2778,8 +2777,8 @@
     "officialUrl": "https://github.com/easegress-io/easegress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T07:18:41.633Z",
-    "lastVerified": "2026-12-20T07:18:41.633Z",
+    "lastChecked": "2026-12-21T13:16:11.831Z",
+    "lastVerified": "2026-12-21T13:16:11.831Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-easegress-io-easegress",
@@ -5331,9 +5330,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-20T04:43:56.563Z",
+    "lastChecked": "2026-12-21T13:16:16.802Z",
     "revisionIdentifier": "b5e93bbc",
-    "lastVerified": "2026-12-20T04:43:56.563Z"
+    "lastVerified": "2026-12-21T13:16:16.802Z"
   },
   "nvidia-cuda-rust": {
     "name": "cuda-rust",
@@ -9534,9 +9533,9 @@
   "twostraws-controlroom": {
     "name": "ControlRoom",
     "officialUrl": "https://github.com/twostraws/ControlRoom",
-    "lastChecked": "2026-12-18T01:19:54.249Z",
+    "lastChecked": "2026-12-21T13:16:09.271Z",
     "revisionIdentifier": "9f063621",
-    "lastVerified": "2026-12-18T01:19:54.249Z"
+    "lastVerified": "2026-12-21T13:16:09.271Z"
   },
   "hartemyaakoub-seo-toolkit": {
     "name": "seo-toolkit",
@@ -11433,9 +11432,9 @@
   "rdflib-pyshacl": {
     "name": "pySHACL",
     "officialUrl": "https://github.com/RDFLib/pySHACL",
-    "lastChecked": "2026-12-15T18:29:06.389Z",
+    "lastChecked": "2026-12-21T13:16:06.786Z",
     "revisionIdentifier": "df57bd43",
-    "lastVerified": "2026-12-15T18:29:06.389Z"
+    "lastVerified": "2026-12-21T13:16:06.786Z"
   },
   "williewangwei-swiftui-tutorials": {
     "name": "SwiftUI-Tutorials",

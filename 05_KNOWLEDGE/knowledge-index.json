@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T13:00:26.590Z",
+  "last_updated": "2026-12-21T13:16:35.324Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39154,
+  "total_items": 39156,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "58b1db93",
-      "content_hash": "4bf415387b329b695abba1f9da8c76139a49e5b54f39c9850b2b5aea1edf6083",
+      "source_version": "2028d90c",
+      "content_hash": "28bcb703e0bef9d49082ac7be9e77edc18acb426f163e2f2e1f9fed1782eea40",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T16:30:58.206Z"
+      "persisted_at": "2026-12-21T13:16:26.836Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "be528ddbfd64b132a3744a0a5045f959a17cfa6826433a87ad3709d25ee2a595",
+      "content_hash": "078f17f1dfad9b3d6e012809d32c34f96452e4a30a299b12cab2dd23a333d127",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T16:31:43.531Z"
+      "persisted_at": "2026-12-21T13:16:32.167Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -222885,9 +222885,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b503212501219a9dc6bfa3539b7c051a8e2af39732e8f6c2d3af8d84d0685dc",
+      "content_hash": "e37369113642c152bac4f3165a28a60ce1ffc583f3379fa1227cd02aa7333ff9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T12:47:43.103Z"
+      "persisted_at": "2026-12-21T13:16:35.068Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222897,9 +222897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "07cc5dd44fde624721c4c362b98d8bcfa906e2ed19b00addf796aadac2f24cd5",
+      "content_hash": "85a41841c42ddddb248249728c968a3f360346ebe08d5e89bb99ed638c1186c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T12:47:43.603Z"
+      "persisted_at": "2026-12-21T13:16:35.324Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -224243,8 +224243,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "58b1db93",
-      "content_hash": "1f9b2e53fa7afd37fbf0c7ad0f03581ca15b9b97e37f4d1b9aa15399ae74315b",
+      "source_version": "2028d90c",
+      "content_hash": "46265301a2afcea89592ba8010a6292a2105910c6f1b06feb396435028c3f265",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224812,6 +224812,11 @@
           "number": 15153,
           "title": "don't fail when the stats cache can't be written to a read-only director",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15270,
+          "title": "build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224819,7 +224824,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T16:30:56.139Z",
+      "verified_at": "2026-12-21T13:16:25.318Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226532,10 +226537,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "58b1db93",
-      "content_hash": "ed14f7b972c9c88c3b0fa123bb4cd56133da3792d913361b3da04a6a717bc617",
+      "source_version": "2028d90c",
+      "content_hash": "c6a3abbdf32164c138dec8461b75ea3747a6b91a56bdbb28d888972d9e449754",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T16:30:57.731Z"
+      "persisted_at": "2026-12-21T13:16:26.548Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -226605,9 +226610,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2a98883e67140cf7b71826f4a6759c925e01a7ff9610e666579aefbbb8898aa",
+      "content_hash": "2257f09cc7e6c7ee7f12441fa71fa5318eee9a55c75cf8ef4a90bba781857919",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T16:31:43.034Z"
+      "persisted_at": "2026-12-21T13:16:31.908Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -237155,9 +237160,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d17a30b7e2ef13aa9ec9618f65b0a9e7aa8aee10b4a75a5c3979a30ba7ecbbe7",
+      "content_hash": "030197bc5f8ae3cb9f42da2767aaa2cc3fbd0da9b6121616bd4f04e92585880f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T12:47:40.513Z"
+      "persisted_at": "2026-12-21T13:16:33.564Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237167,9 +237172,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "da293d83aeb4b4d6234bde559b51e7c5acd0e6df47eaf864e8aeae32112d9e2a",
+      "content_hash": "c06690522fd4584311de67191cbd44b545f8f381c8e61f66497bb0bc05ac9feb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T12:47:41.017Z"
+      "persisted_at": "2026-12-21T13:16:33.826Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -461089,13 +461094,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SK35-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TPHV-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f195fbc1c22c9f93a2e206f1f18507d93474daac85e552a85bf3388c76caa28e",
+      "content_hash": "8b808007943ef201bca2bf34a77b405716aed7beb3a7085da1cf4168bd006e2a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T12:47:39.954Z"
+      "persisted_at": "2026-12-21T13:16:33.236Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -482745,13 +482750,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SM2H-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TQO2-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd3c31714d5653a0374dafd2b0622956b4f27a6b80fa313be2d56ca984a7c538",
+      "content_hash": "e21f9be386bdb710b4b446a24c6286eb6ca8a10b0d07415f14ad50c4d9b9a5af",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T12:47:42.521Z"
+      "persisted_at": "2026-12-21T13:16:34.759Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -550058,6 +550063,32 @@
       "content_hash": "f135fd3116f7a149e31ccca124b684fc0f880fdc06076dde9d2e97c5ebc94302",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T13:00:15.894Z"
+    },
+    "rule-15270": {
+      "learning_id": "rule-15270",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15270,
+      "title": "build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "2028d90c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T13:16:25.318Z"
+    },
+    "candidate_directive-build-deps-bump-msys2-setup-msys2-from-2-34-0-to-2-35-0": {
+      "item_id": "candidate_directive-build-deps-bump-msys2-setup-msys2-from-2-34-0-to-2-35-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TO5Q-build-deps-bump-msys2-setup-msys2-from-2-34-0-to-2-35-0.md",
+      "title": "build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4aaf09728af41291499096f6428a41b320b0437582843e43947c527495e3a5c9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T13:16:31.503Z"
     }
   },
   "ai-builder-brain": {
