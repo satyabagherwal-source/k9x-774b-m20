@@ -20759,3 +20759,8 @@ Every entry in this ledger must capture:
 | `learn-dom-d-41463284` | `project://hf-systran-faster-whisper-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md` | 2026-12-21T07:59:55.412Z |
 | `learn-dom-d-2007c062` | `project://darrylmorley-whatcable` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md` | 2026-12-21T08:00:45.594Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `b60d5c5e` | Multi-dimensional audit evidence | 2026-12-21T08:24:06.504Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `254f2ab1` | Multi-dimensional audit evidence | 2026-12-21T08:42:48.720Z |
+| `learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-21T08:42:57.768Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `5a716d72` | Multi-dimensional audit evidence | 2026-12-21T08:47:15.369Z |
+| `learn-dom-d-655b1296` | `project://max-sixty-worktrunk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-21T08:47:48.540Z |
+| `learn-dom-l-11b38345` | `project://helixdb-helix-db` | `5a716d72` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md` | 2026-12-21T08:48:31.577Z |

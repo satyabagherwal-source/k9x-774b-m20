@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T08:00:47.279Z",
+  "updated_at": "2026-12-21T08:47:49.137Z",
   "stats": {
-    "total_discovered": 21117,
-    "approved_pending_harvest": 20094,
+    "total_discovered": 21118,
+    "approved_pending_harvest": 20095,
     "harvested_count": 0,
     "rejected_count": 1023,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20065,
+      "COMMUNITY_AND_EXPERT": 20066,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -457444,6 +457444,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
         "fileName": "darrylmorley-whatcable-learnings.md"
+      }
+    },
+    "SRC-98B860ABE57E": {
+      "id": "SRC-98B860ABE57E",
+      "url": "https://github.com/max-sixty/worktrunk/actions/runs/50722221988/job/156516870748",
+      "title": "https://github.com/max-sixty/worktrunk/actions/runs/50722221988/job/156516870748",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T08:47:49.137Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
       }
     }
   }

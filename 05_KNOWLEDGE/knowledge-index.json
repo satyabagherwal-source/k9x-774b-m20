@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T08:24:17.698Z",
+  "last_updated": "2026-12-21T08:48:33.039Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39102,
+  "total_items": 39105,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235390,8 +235390,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "ec0ebb85",
-      "content_hash": "cf5c4f9e0a047923cf451df954add83bbe1d7ae64821cf147aae4a3c7956312e",
+      "source_version": "5a716d72",
+      "content_hash": "19b805fe8349281892fa39c707746413ab610b22300b1e9485313c1a61f96090",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -235499,6 +235499,11 @@
           "number": 14838,
           "title": "Correct the cypher_scaling guards that edge-pair point gets outgrew",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15249,
+          "title": "keep the legacy text manifest scan prefix backups read",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235506,7 +235511,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T19:41:39.505Z",
+      "verified_at": "2026-12-21T08:47:14.890Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235560,10 +235565,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "ec0ebb85",
-      "content_hash": "75d78a66b168985f3b0d902c774dc7ed8304fe20302e8b6b3cd9c757616bf68d",
+      "source_version": "5a716d72",
+      "content_hash": "3f9ecf911f638bbceb8a078ef83b5dd383f62fd3feec10b171e0b19207c56ffd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:41:41.584Z"
+      "persisted_at": "2026-12-21T08:47:16.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -235609,9 +235614,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "514dddc812d77ba16cc511acbe11077ff8c98c0427db69a7bc806e3359819eb8",
+      "content_hash": "5e3e192c35c639769e5e726ac7e475cc9632d804f5a265a7195ed57f13943cbe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T12:17:41.453Z"
+      "persisted_at": "2026-12-21T08:48:33.039Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -252416,8 +252421,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "5da51b07",
-      "content_hash": "15b4096e25738f6c21a858d64aaa31663ac6e002d8621d26e1b26f3db1e67bdd",
+      "source_version": "254f2ab1",
+      "content_hash": "80d8b5e914b41d84b512c924a2100e1738aa3a01843607e28dae3ed66a8668e9",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -252582,7 +252587,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T17:27:22.825Z",
+      "verified_at": "2026-12-21T08:42:48.226Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252624,10 +252629,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "5da51b07",
-      "content_hash": "082133433651ebdbdc78b09a236e58401bed2f257039f6f18c5a97a5e7581de4",
+      "source_version": "254f2ab1",
+      "content_hash": "4f4d6ed1454195539a7b61413073d111d13e87460fa96ddc331f1419d8b60153",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T17:27:24.231Z"
+      "persisted_at": "2026-12-21T08:42:49.089Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -252661,9 +252666,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "f014168bcf2abc4fee81f0c1c5a2100756e0112bb9078c1096302918d00f0712",
+      "content_hash": "09f1dd6394068f0b0332fe0fc92cc7995ee1389ed9b678324f632dbe6a049361",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T17:27:34.349Z"
+      "persisted_at": "2026-12-21T08:47:49.762Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -419094,10 +419099,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "ec0ebb85",
-      "content_hash": "bba310c9c8a335e63376d6005dcf42166ee767605af0cc0010f30cde3ec9b9bb",
+      "source_version": "5a716d72",
+      "content_hash": "3be419ec1fea3411e7b5f67d107bd11b49fc345eb75b6436a4c810f59c5c298a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T19:41:40.976Z"
+      "persisted_at": "2026-12-21T08:47:16.084Z"
     },
     "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations": {
       "item_id": "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations",
@@ -419119,9 +419124,9 @@
       "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c1301b93e3401927dda0c2b83aa2b1ee0368f56b7604b5220fd3a7ef10fe3f9",
+      "content_hash": "049d29b75106826b65e1db1b2b287f63fd167923fae3bd3cb356a126ffc3a5a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T16:11:07.881Z"
+      "persisted_at": "2026-12-21T08:48:32.653Z"
     },
     "candidate_directive-accept-a-same-origin-helper-with-a-try-block-or-an-href-fallback": {
       "item_id": "candidate_directive-accept-a-same-origin-helper-with-a-try-block-or-an-href-fallback",
@@ -509388,7 +509393,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "91ae6a14f1acd522ed6ed33ed93fe8e1656e14eef099fd1d5c67eebf1b023627",
+      "content_hash": "901d79742251646f49d7c6941269601561db19b35b7c488bc74d26a193c1c76c",
       "dossier_path": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -509397,7 +509402,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:20:35.848Z",
+      "verified_at": "2026-12-21T08:42:57.293Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -509414,9 +509419,9 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
       "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "a44ccd59ed8ecbb41a54700d1c7ca595aa2585ab5b3c30dcf8eaf53395268c56",
+      "content_hash": "9ac83ab0f1ead3bce0f47d5653e7fffa4b8de9011180c62fea182331be59c61a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T15:20:36.812Z"
+      "persisted_at": "2026-12-21T08:42:58.136Z"
     },
     "rule-14183": {
       "learning_id": "rule-14183",
@@ -509478,9 +509483,9 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "99399fd588eb3255a2a142ed9aaa25820ad8a098ae5765505c67769900f5f401",
+      "content_hash": "b4d1de6274ae4053894e785ef14e200bdee0e8b082365fd96014f60dcc615c84",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T15:21:00.016Z"
+      "persisted_at": "2026-12-21T08:47:52.078Z"
     },
     "rule-14185": {
       "learning_id": "rule-14185",
@@ -549287,6 +549292,44 @@
       "content_hash": "277758118c29ec9246e20a96bba91e35806d480268ce772a1bc881bf1ea089c0",
       "domain_letter": "B",
       "persisted_at": "2026-12-21T08:24:12.722Z"
+    },
+    "rule-15249": {
+      "learning_id": "rule-15249",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15249,
+      "title": "keep the legacy text manifest scan prefix backups read",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "5a716d72",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T08:47:14.890Z"
+    },
+    "candidate_directive-keep-the-legacy-text-manifest-scan-prefix-backups-read": {
+      "item_id": "candidate_directive-keep-the-legacy-text-manifest-scan-prefix-backups-read",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7EAF-keep-the-legacy-text-manifest-scan-prefix-backups-read.md",
+      "title": "keep the legacy text manifest scan prefix backups read",
+      "repository": "HelixDB/helix-db",
+      "source_version": "5a716d72",
+      "content_hash": "e9536558002f34a4e4055bd56d08f443a2bfe0780158eb9768a887c46a49832f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T08:47:15.736Z"
+    },
+    "candidate_directive-db-keep-the-legacy-text-manifest-scan-prefix-backups-read": {
+      "item_id": "candidate_directive-db-keep-the-legacy-text-manifest-scan-prefix-backups-read",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-919Z-db-keep-the-legacy-text-manifest-scan-prefix-backups-read.md",
+      "title": "db: keep the legacy text manifest scan prefix backups read",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "85893ab5225ed63b8f1b72318762bf876ba4e25066160c40833d301df18c7787",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T08:48:32.184Z"
     }
   },
   "ai-builder-brain": {

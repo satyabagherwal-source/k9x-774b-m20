@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T08:24:06.511Z",
-  "total_cycles_completed": 19463,
-  "total_learnings_persisted": 19463,
-  "total_rules_promoted": 16486,
+  "last_updated": "2026-12-21T08:47:15.375Z",
+  "total_cycles_completed": 19466,
+  "total_learnings_persisted": 19466,
+  "total_rules_promoted": 16487,
   "history": [
-    {
-      "timestamp": "2026-12-20T01:51:11.000Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T02:05:18.334Z",
-      "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-      "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T02:05:20.306Z",
-      "repository": "ZSeven-W/op-studio",
-      "learningId": "learn-github-zseven-w-op-studio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T02:05:25.522Z",
       "repository": "feathersjs/feathers",
@@ -1403,6 +1382,27 @@
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T08:42:48.726Z",
+      "repository": "max-sixty/worktrunk",
+      "learningId": "learn-github-max-sixty-worktrunk",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T08:42:57.778Z",
+      "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T08:47:15.375Z",
+      "repository": "HelixDB/helix-db",
+      "learningId": "learn-github-helixdb-helix-db",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

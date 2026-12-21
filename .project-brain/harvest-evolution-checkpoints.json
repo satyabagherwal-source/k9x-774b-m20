@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T08:24:17.962Z",
+  "last_updated": "2026-12-21T08:48:33.342Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T07:43:15.933Z",
@@ -293,9 +293,9 @@
       "staged_for_review": 1
     },
     "max-sixty-worktrunk-learnings.md": {
-      "processed_at": "2026-12-19T17:27:32.981Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-21T08:47:48.540Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-baidu-ernie-5.5-flash-base-learnings.md": {
       "processed_at": "2026-12-17T01:37:01.440Z",
@@ -2473,9 +2473,9 @@
       "staged_for_review": 0
     },
     "helixdb-helix-db-learnings.md": {
-      "processed_at": "2026-12-17T12:17:40.236Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-21T08:48:31.577Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "lingyired-status-trio-learnings.md": {
       "processed_at": "2026-12-19T16:26:01.658Z",
@@ -4908,7 +4908,7 @@
       "staged_for_review": 1
     },
     "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md": {
-      "processed_at": "2026-12-15T15:20:59.346Z",
+      "processed_at": "2026-12-21T08:47:51.558Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5163,7 +5163,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12624,
-  "total_canonical_promoted": 1127,
-  "total_staged_for_review": 9341
+  "total_dossiers_evaluated": 12627,
+  "total_canonical_promoted": 1129,
+  "total_staged_for_review": 9342
 }

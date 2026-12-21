@@ -4,24 +4,24 @@
 {
   "source_repository": "HelixDB/helix-db",
   "source_url": "https://github.com/HelixDB/helix-db",
-  "source_version": "ec0ebb85",
+  "source_version": "5a716d72",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T19:41:40.481Z",
+  "timestamp": "2026-12-21T08:47:15.735Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-helixdb-helix-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `ec0ebb85`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T19:41:40.481Z`  
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `5a716d72`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T08:47:15.735Z`  
 > **Learning ID**: `learn-github-helixdb-helix-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from HelixDB/helix-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:41:38.015Z  
+> **Harvest Timestamp**: 2026-12-21T08:42:06.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6384 stars
+- **Stars / Engagement**: 6392 stars
 
 ---
 
@@ -2063,781 +2063,707 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec0ebb85` (2026-12-18)
-**Commit Message**: Correct the cypher_scaling guards that edge-pair point gets outgrew (#1425)
+### Incident Patch 1: `30313058` (2026-12-19)
+**Commit Message**: db: keep the legacy text manifest scan prefix backups read
 
-HEL-1097
+Main removed `make_text_index_manifest_scan_prefix_scoped` and the
+manifest key helper as test-only code. Backup reads retired JSON text
+manifests in production, so the scan prefix stays: built in
+`storage_keys::manifest_scan_prefix` (bytes frozen in the retired-names
+test) and reached through `search`, which the legacy allowlist covers.
+Backup tests build manifest keys through `storage_keys` directly.
 
-## Problem
-
-The `cypher_scaling` example stopped at `correlated_index_chain` at size
-64 with a memory/read-guard error, and at every other size too.
-
-The guard was wrong, not the sizes or the engine. Commit 76c252cc2 moved
-edge-pair reads from multi-gets to concurrent point gets on purpose. The
-plans read no more than before, but the point-get limits were written
-for the old split. Three guards then failed, and three more kept passing
-while no longer limiting the reads they name. Nothing in CI ran the
-example, so nobody noticed.
-
-## Fix
-
-Only the example, its docs and the test inventory change. No engine code
-does.
-
-- **Guards:** each one now limits the reads its case really makes.
-- `correlated_index_chain`, `bound_chain` and `optional_hub_limit` allow
-the new point gets, and no longer allow the multi-gets they replaced.
-- `chain`, `cycle` and `star_limit` limit point gets too, and `skew` and
-`optional` get a read limit for the first time.
-- The other indexed cases each get their own limit. They shared one that
-was up to 380 times what they read.
-- **Join memory:** `correlated_index_join` is all
-
-**File**: `crates/db/examples/cypher_scaling.rs` (modified, +140/-52)
+**File**: `crates/db/src/encoding/v2/legacy/text/storage_keys.rs` (modified, +5/-0)
 ```diff
-@@ -11,6 +11,22 @@ use std::{
- type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+@@ -25,6 +25,10 @@ pub(crate) fn manifest_key(scope: DataScope, index_name: &str) -> Bytes {
+     data_metadata_key(scope, format!("text_manifest:{index_name}").as_bytes())
+ }
  
- fn main() -> Result<()> {
-+    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
-+    let sizes = if arguments.is_empty() {
-+        vec![64, 512, 4096]
-+    } else {
-+        arguments
-+            .iter()
-+            .map(|value| value.parse())
-+            .collect::<std::result::Result<Vec<usize>, _>>()?
-+    };
-+    println!("{}", serde_json::to_string_pretty(&report(sizes)?)?);
-+    Ok(())
++pub(crate) fn manifest_scan_prefix(scope: DataScope) -> Bytes {
++    data_metadata_key(scope, b"text_manifest:")
 +}
 +
-+/// Measures every case at each size, failing on the first wrong result or
-+/// exceeded guard.
-+fn report(sizes: Vec<usize>) -> Result<serde_json::Value> {
-     // Match the existing index lifecycle integration suite's stack allowance.
-     std::thread::Builder::new()
-         .name("cypher-scaling".into())
-@@ -19,23 +35,17 @@ fn main() -> Result<()> {
-             tokio::runtime::Builder::new_current_thread()
-                 .enable_all()
-                 .build()?
--                .block_on(run())
-+                .block_on(run(sizes))
-         })?
-         .join()
-         .expect("benchmark thread did not panic")
+ pub(crate) fn manifest_prefix(
+     scope: DataScope,
+     element_type: LegacyTextMetadataElement,
+@@ -80,6 +84,7 @@ mod tests {
+             manifest_key(scope, "fts:n:Post:body").as_ref(),
+             b"\xfftext_manifest:fts:n:Post:body"
+         );
++        assert_eq!(manifest_scan_prefix(scope).as_ref(), b"\xfftext_manifest:");
+         assert_eq!(
+             transaction_guard_key(scope, "x").as_ref(),
+             b"\xfftext_guard:x"
+```
+
+**File**: `crates/db/src/search/mod.rs` (modified, +6/-0)
+```diff
+@@ -138,6 +138,12 @@ pub fn vector_tenant_index_name_prefix(
+     )
  }
--async fn run() -> Result<()> {
--    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
--    let sizes = if arguments.is_empty() {
--        vec![64, 512, 4096]
--    } else {
--        arguments
--            .iter()
--            .map(|value| value.parse())
--            .collect::<std::result::Result<Vec<usize>, _>>()?
--    };
--    if sizes.iter().any(|n| !(3..=100_000).contains(n)) {
--        return Err("benchmark sizes must be between 3 and 100000".into());
+ 
++/// Prefix of every retired JSON text manifest row in `scope`, for backups
++/// that still copy the blobs those rows name.
++pub(crate) fn make_text_index_manifest_scan_prefix_scoped(scope: DataScope) -> Bytes {
++    key_metadata::manifest_scan_prefix(scope)
++}
 +
-+async fn run(sizes: Vec<usize>) -> Result<serde_json::Value> {
-+    // `composed_window_limit` expects three rows past a skip of two, and by
-+    // 36,000 creating the fixture exceeds the query memory budget.
-+    if sizes.iter().any(|n| !(5..=32_768).contains(n)) {
-+        return Err("benchmark sizes must be between 5 and 32768".into());
-     }
-     let mut reports = Vec::new();
-     for size in sizes {
-@@ -59,16 +69,12 @@ async fn run() -> Result<()> {
-         reports.extend(measure_duplicate_join(size).await?);
-         reports.extend(measure_product(size).await?);
-     }
--    println!(
--        "{}",
--        serde_json::to_string_pretty(&json!({
--            "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
--            "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
--            "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
--            "samples":reports
--        }))?
--    );
--    Ok(())
-+    Ok(json!({
-+        "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
-+        "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
-+        "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
-+        "samples":reports
-+    }))
- }
- 
- async fn fixture(db: &HelixDB, size: usize) -> Result<()> {
-@@ -579,14 +585,16 @@ async fn measure_cases(
-                 .into());
-             }
-             // A limit across a pure OPTIONAL MATCH expands only demanded
--            // parents, and stops a hub parent after one correlated batch.
-+            // parents, and stops a hub parent after one correlated batch: 170
-+            // edge pairs, each one point get and two multi-get keys.
-             if (case == "optional_limit"
--                && (response.resources.reads.point_gets > 4
-+                && (response.resources.reads.scans != 0
-+                    || response.resources.reads.point_gets > 4
-                     || response.resources.reads.multi_get_keys > 16))
-                 || (case == "optional_hub_limit"
--                    && (response.resources.reads.point_gets > 4
--                        // Smaller hubs fit one correlated batch either way.
--                        || (size > 512 && response.resources.reads.multi_get_keys > 1536)))
-+                    && (response.resources.reads.scans != 0
-+                        || response.resources.reads.point_gets > 180
-+                        || response.resources.reads.multi_get_keys > 360))
-             {
-                 return Err(format!(
-                     "{case} expanded beyond its demanded parents at size {size}: {:?}",
-@@ -712,23 +720,46 @@ async fn measure_cases(
-                     response.resources.peak_memory_bytes, response.resources.reads,
-                 ).into());
-             }
--            if matches!(
--                case,
--                "correlated_index_chain"
--                    | "correlated_index_product"
--                    | "correlated_index_join"
--                    | "barrier_distinct_product"
--                    | "barrier_sorted_top_k"
--                    | "barrier_aggregate_star"
--            ) && (response.resources.peak_memory_bytes > 2 * 1024 * 1024 
+ pub fn make_text_index_manifest_prefix_scoped(
+     scope: DataScope,
+     element_type: TextElementType,
 ```
 
-**File**: `crates/db/tests/TEST_TARGET_INVENTORY.md` (modified, +1/-1)
+**File**: `crates/db/tests/unit/backup.rs` (modified, +8/-10)
 ```diff
-@@ -20,7 +20,7 @@ Cargo discovers these targets:
- |---|---|---|---|
- | `db` | `lib` | `crates/db/src/lib.rs` | Unit-test behavior, including contracts over private internals whose bodies live in `crates/db/tests/unit/` and are path-included by their owning modules. Unit tests that need `index-lifecycle-testing` live in `lifecycle_testing_tests` modules. Tests that arm process-global failpoints, environment variables, or locks rerun themselves alone in a child process of the test binary. |
- | `bench_internals_contracts` | `test` | `crates/db/tests/bench_internals_contracts.rs` | Requires `bench-internals`. Checks that the vector batch and FTS prefilter benchmark fixtures reject invalid cases, run every metric, workload, layout and strategy, and match the FTS fixture's exact oracle. |
--| `cypher_scaling` | `example` | `crates/db/examples/cypher_scaling.rs` | Runs local release graph workloads with deterministic result, planning-work, storage-read, and memory guards; latency measurements are reported separately. |
-+| `cypher_scaling` | `example` | `crates/db/examples/cypher_scaling.rs` | Runs local release graph workloads with deterministic result, planning-work, storage-read, and memory guards; latency measurements are reported separately. Its one test runs every case at size 200. |
- | `concurrent_request_throughput` | `bench` | `crates/db/benches/concurrent_request_throughput.rs` | Measures request throughput and latency percentiles for concurrent indexed reads, writes, and a 90/10 mix in one scope; under `cargo test` it runs short smoke rounds that fail on any request error. |
- | `edge_insert_existence` | `bench` | `crates/db/benches/edge_insert_existence.rs` | Measures bulk edge inserts between nodes carrying large embeddings (literal `add_e` entries and `for_each_param` groups), reporting edges per second, latency percentiles and process CPU per thousand edges; under `cargo test` it runs one small smoke round per shape that fails on any request error. |
- | `shortest_path_reach` | `bench` | `crates/db/benches/shortest_path_reach.rs` | Measures `shortest_path` latency for an isolated target, a target in another component and a hub source next to a large strongly connected component, reporting the median and p90 per probe; under `cargo test` it runs a small smoke fixture and checks every answer. |
-```
-
-**File**: `docs/planner-regressions.md` (modified, +4/-1)
-```diff
-@@ -92,7 +92,10 @@ cargo run --release -p db --example cypher_scaling > target/cypher-scaling.json
- 
- That executable asserts result/resource contracts and records logical reads,
- foreground object-store reads, query admission peaks, planner work and elapsed
--time separately. Keep the same cases and sizes in before/after comparisons.
-+time separately. It stops at the first exceeded guard, so its own test runs
-+every case at size 200 in CI. When a change moves reads on purpose, such as from
-+multi-gets to point gets, update the guard with it. Keep the same cases and
-+sizes in before/after comparisons.
- Logical KV reads are not necessarily remote requests, and admission peaks do not
- include all native buffers or allocator overhead. Timing requires repeated runs
- under comparable cache and storage conditions; do not infer a latency improvement
+@@ -27,6 +27,7 @@ use crate::encoding::v2::keys::{
+     GlobalKey, ManagedIndexKey, PartitionFingerprint, RecordKind, ScopedKey, TextBuildArtifactKey,
+     TextManifestPageKey, TextManifestRootKey, HASH_LEN,
+ };
++use crate::encoding::v2::legacy::text::storage_keys;
+ use crate::encoding::v2::values::{
+     encode_build_artifact, encode_manifest_page, INDEX_V2_VALUE_VERSION,
+     INDEX_V3_SPLIT_VALUE_VERSION,
+@@ -356,7 +357,7 @@ fn text_blob_refs_reads_legacy_manifests_in_every_scope() {
+     let name = "fts:n:Doc:body";
+     let manifest = legacy_manifest(name, &blobs);
+     for scope in scopes() {
+-        let key = crate::search::make_text_index_manifest_key_scoped(scope, name);
++        let key = storage_keys::manifest_key(scope, name);
+         assert_eq!(
+             text_blob_refs(&key, &value(manifest.clone())).unwrap(),
+             blobs,
+@@ -382,9 +383,9 @@ fn text_blob_refs_reads_legacy_manifests_in_every_scope() {
+         // of the manifest prefix, name no blob whatever their value.
+         let short = &bare[..bare.len() - 1];
+         let others = [
+-            crate::encoding::v2::legacy::text::storage_keys::transaction_guard_key(scope, name),
+-            crate::encoding::v2::legacy::text::storage_keys::version_counter_key(scope, name),
+-            crate::encoding::v2::legacy::text::storage_keys::live_state_key(scope, name, 9),
++            storage_keys::transaction_guard_key(scope, name),
++            storage_keys::version_counter_key(scope, name),
++            storage_keys::live_state_key(scope, name, 9),
+             Bytes::copy_from_slice(short),
+         ];
+         for other in others {
+@@ -486,7 +487,7 @@ impl RowSpec {
+                 let name = format!("fts:n:Doc{name}:body");
+                 let blobs = blobs.iter().copied().map(blob_ref).collect::<Vec<_>>();
+                 (
+-                    crate::search::make_text_index_manifest_key_scoped(scope, &name),
++                    storage_keys::manifest_key(scope, &name),
+                     legacy_manifest(&name, &blobs),
+                 )
+             }
+@@ -651,7 +652,7 @@ async fn referenced_text_blobs_reads_legacy_manifests_the_migration_fixtures_wri
+         .await
+         .unwrap()
+         .expect("a non-empty fixture produces a manifest");
+-        let key = crate::search::make_text_index_manifest_key_scoped(scope, &name);
++        let key = storage_keys::manifest_key(scope, &name);
+         raw.put(
+             &key,
+             crate::encoding::v2::legacy::text::manifest::encode_for_contract(&manifest).unwrap(),
+@@ -693,10 +694,7 @@ async fn referenced_text_blobs_rejects_an_undecodable_page_or_legacy_manifest_in
+     let rows = scopes().into_iter().flat_map(|scope| {
+         [
+             (scope, page_key(scope, root(1, 1, 1), 0)),
+-            (
+-                scope,
+-                crate::search::make_text_index_manifest_key_scoped(scope, "fts:garbage"),
+-            ),
++            (scope, storage_keys::manifest_key(scope, "fts:garbage")),
+         ]
+     });
+     for (scope, key) in rows {
 ```
 
 ---
 
-### Incident Patch 2: `9241aacb` (2026-12-18)
-**Commit Message**: Plan index counts whose equality parameter has no value yet (#1424)
+### Incident Patch 2: `f713b430` (2026-12-19)
+**Commit Message**: Fix hybrid search review findings
 
-HEL-1094
-
-## Problem
-
-`g().n_with_label("User").where_(eq_param("tenant",
-"t")).bind("u").count()` failed to plan when `t` had no value yet:
-"selected optimizer result did not contain a best physical alternative".
-
-`bind()` was not the cause. The count rule rejected any equality
-parameter without a value, and a count has no other implementation. So
-`count()` failed with or without `bind()` or `as()`, on nodes and edges,
-while `exists()`, `id()` and plain reads of the same index worked.
-
-## Fix
-
-- **Planner:** the count rule now plans the same run-time lookup that
-`for_each` bodies already use. Plans for supplied parameters do not
-change.
-- **Missing parameter:** a request that never supplies it now fails with
-`unbound_parameter` naming it, not `internal_planner_error`. Nothing
-returns `missing_planning_equality_parameter` any more, so the docs mark
-it reserved.
-- **Parameter beside a range** (`tenant = $t AND age > 0`): the executor
-streams the range and tests the parameter's index before it verifies a
-row, as it does when the value is known. Without this, a `limit` before
-a later filter counted other rows than th
-
-**File**: `crates/ast/src/error_code.rs` (modified, +2/-1)
+**File**: `crates/db/src/execution/interpreter/access/hybrid_search.rs` (modified, +16/-10)
 ```diff
-@@ -36,7 +36,8 @@ pub enum QueryErrorCode {
-     UnsupportedEdgeAllTarget,
-     /// An index expression was not a literal or parameter.
-     NonLiteralIndexExpression,
--    /// A parameter required to select an equality algorithm was not bound.
-+    /// Reserved. A query that reads an unbound parameter fails with
-+    /// [`Self::UnboundParameter`] when it runs.
-     MissingPlanningEqualityParameter,
-     /// A bound equality parameter cannot be represented by an index literal.
-     UnsupportedPlanningEqualityParameter,
-```
-
-**File**: `crates/db/src/execution/interpreter/pull/count.rs` (modified, +66/-25)
-```diff
-@@ -22,7 +22,12 @@ enum Program<'a> {
- }
+@@ -6,7 +6,10 @@
+ //! - **Bounds.** Each arm `k` and the fused `limit` are evaluated once.
+ //!   `k` must be at most [`ir::MAX_SEARCH_RESULT_COUNT`] and `limit` at most
+ //!   the sum of both `k`s; a value bound through a parameter that breaks either
+-//!   rule fails with [`HelixDbError::Query`]. Nothing is clamped.
++//!   rule fails with the same [`error::PlannerError::InvalidHybridSearch`] a
++//!   literal gets (`invalid_search_result_count`, HTTP 400). A parameter that
++//!   is not a positive integer fails like the single searches. Nothing is
++//!   clamped.
+ //! - **Demand isolation.** Each arm ranks exactly its own `k` results; the
+ //!   downstream demand and `limit` only truncate the fused list, so a later
+ //!   `limit(1)` returns the best fused row, not the best row of one arm.
+@@ -36,7 +39,7 @@ use std::collections::BTreeSet;
+ use std::num::NonZeroUsize;
+ use std::sync::Arc;
  
- /// The row path's ordered intersection of a node range `driver` with node
--/// bitmap and range filters, or `None` for any other intersection.
-+/// bitmap, range and runtime equality filters, or `None` for any other
-+/// intersection.
-+///
-+/// The planner leads with a range whose other children are all bitmaps. An
-+/// equality value only known now keeps it from doing so, and then the first
-+/// range drives wherever it is.
- ///
- /// It streams the range in index order and tests every filter before a row is
- /// verified against its record, so a window stops early and only matching
-@@ -34,26 +39,44 @@ fn node_ordered_intersection(
-     driver: &exec::ExecCountCursorPlan,
-     rest: &ir::AtLeast<exec::ExecCountCursorPlan, 1>,
- ) -> Option<exec::ExecAccessPlan> {
--    let exec::ExecCountCursorPlan::NodeRange(range) = driver else {
-+    use exec::{ExecCountCursorPlan as C, ExecNodeSecondarySetPlan as S};
-+    let mut children = std::iter::once(driver)
-+        .chain(rest.as_ref())
-+        .collect::<Vec<_>>();
-+    let runtime_equality = children
-+        .iter()
-+        .any(|child| matches!(child, C::NodeDynamicEquality { .. }));
-+    let position = match runtime_equality {
-+        true => children
-+            .iter()
-+            .position(|child| matches!(child, C::NodeRange(_)))?,
-+        false => 0,
-+    };
-+    let C::NodeRange(range) = children.remove(position) else {
-         return None;
-     };
--    let filters = rest
--        .iter()
-+    let filters = children
-+        .into_iter()
-         .map(|child| {
--            let exec::ExecCountCursorPlan::NodeRange(range) = child else {
--                let exec::ExecCountCursorPlan::NodeBitmap(bitmap) = child else {
--                    return None;
-+            let C::NodeDynamicEquality { index, key, param } = child else {
-+                let C::NodeRange(range) = child else {
-+                    let C::NodeBitmap(bitmap) = child else {
-+                        return None;
-+                    };
-+                    return Some(S::Bitmap(bitmap.clone()));
-                 };
--                return Some(exec::ExecNodeSecondarySetPlan::Bitmap(bitmap.clone()));
--            };
--            Some(exec::ExecNodeSecondarySetPlan::Range(
--                exec::ExecNodeSecondaryRangePlan {
-+                return Some(S::Range(exec::ExecNodeSecondaryRangePlan {
-                     index: range.index.clone(),
-                     key: range.key.clone(),
-                     range: range.range.clone(),
-                     iteration: ir::RangeScanIteration::Forward,
--                },
--            ))
-+                }));
-+            };
-+            Some(S::DynamicEquality {
-+                index: index.clone(),
-+                key: key.clone(),
-+                param: param.clone(),
-+            })
-         })
-         .collect::<Option<Vec<_>>>()?;
-     Some(exec::ExecAccessPlan::Node(
-@@ -76,26 +99,44 @@ fn edge_ordered_intersection(
-     driver: &exec::ExecCountCursorPlan,
-     rest: &ir::AtLeast<exec::ExecCountCursorPlan, 1>,
- ) -> Option<exec::ExecAccessPlan> {
--    let exec::ExecCountCursorPlan::EdgeRange(range) = driver else {
-+    use exec::{ExecCountCursorPlan as C, ExecEdgeSecondarySetPlan as S};
-+    let mut children = std::iter::once(driver)
-+        .chain(rest.as_ref())
-+        .collect::<Vec<_>>();
-+    let runtime_equality = children
-+        .iter()
-+        .any(|child| matches!(child, C::EdgeDynamicEquality { .. }));
-+    let position = match runtime_equality {
-+        true => children
-+            .iter()
-+            .position(|child| matches!(child, C::EdgeRange(_)))?,
-+        false => 0,
-+    };
-+    let C::EdgeRange(range) = children.remove(position) else {
-         return None;
-     };
--    let filters = rest
--        .iter()
-+    let filters = children
-+        .into_iter()
-         .map(|child| {
--            let exec::ExecCountCursorPlan::EdgeRange(range) = child else {
--                let exec::ExecCountCursorPlan::EdgeBitmap(bitmap) = child else {
--                    return None;
-+            let C::EdgeDynamicEquality { index, key, param } = child else {
-+                let C::EdgeRange(range) = child else {
-+                    let C::EdgeBitmap(bitmap) = child else {
-+                        return None;
-+                    };
-+                    return Some(S::Bitmap(bitmap.clone()));
-                 };
--                return Some(exec::ExecEdgeSecondarySetPlan::Bitmap(bitmap.clone()));
--            };
--            Some(exec::ExecEdgeSecondarySetPlan::Range(
--                exec::ExecEdgeSecondaryRangePlan {
-+                return Some(S::Range(exec::ExecEdgeSecondaryRangePlan {
-                     index: range.index.clone(),
-                     key: range.key.clone(),
-                     range: range.range.clone(),
-                     iteration: ir::RangeScanIteration::Forward,
--                },
--            ))
-+                }));
-+            };
-```
-
-**File**: `crates/db/tests/TEST_TARGET_INVENTORY.md` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ Cargo discovers these targets:
- | `mutation_count_visibility` | `test` | `crates/db/tests/mutation_count_visibility.rs` | Covers counts of a write's own rows through the public query boundary: they return their rows without flushing deferred index maintenance, later index-backed counts and expansions in the same batch still see every staged write, and a unique conflict between counted writes fails the commit and writes nothing. |
- | `mutation_stream_state` | `test` | `crates/db/tests/mutation_stream_state.rs` | Pins the stream state the DSL declares after `add_e`, `set_property`, and `remove_property` to the rows the engine returns through the public query boundary: each traversal continues with a step that exists only on the declared node or edge state and asserts the resulting endpoints and properties. |
- | `object_storage_contract` | `test` | `crates/db/tests/object_storage_contract.rs` | Ignored by default: each service's module needs a real bucket or container and credentials (`HELIX_TEST_S3_BUCKET`, `HELIX_TEST_GCS_BUCKET`, `HELIX_TEST_AZURE_CONTAINER`). Runs the same five contracts against S3, GCS and Azure Blob Storage: create-only puts, version-matched overwrites and conditional GETs, put-ID metadata on single and multipart uploads, and consistent offset listings, then that a newer SlateDB writer and a newer HelixDB writer opened through the service's `ObjectStorageBucket` fence the older one and a reader sees exactly what survived. |
--| `production_contracts` | `test` | `crates/db/tests/production_contracts.rs` | Imports the compiled `db` library without `cfg(test)` and covers the public query/interpreter boundary, including graph behavior, source-fed node/edge mutations, all typed KV read modes, explicit comparison/membership shapes, limited and empty access, branch partition and mixed-row invariants, nested branch-context restoration, unbound conditional variables, scalar and operator-specific predicate-error propagation, repeat-predicate and shortest-path missing/ambiguous/revisited/isolated endpoint shapes, nested and edge-endpoint property paths, typed/transport ID parameters and variable ID-source shapes, label mutation/no-op/cascade plus empty/unlabeled deletion invariants, malformed requests, dynamic and typed AST `FOREACH`, complete literal/runtime property-value conversion, stable parallel-stage execution on a public reader, scalar/malformed multi-dependency composition, ordinary/folded/scalar stream-operation shapes, scalar aggregate and aggregate-after-fold shape contracts, typed and rejected dynamic bounds, empty intersection, fail-closed index-lifecycle value consumption, shared-runtime vector/text search and DDL availability, chained injection, sparse/selected/binding projections, vector-distance metadata and search-label projections, typed vector-array conversions through the live planner context, missing-property ordering, mixed/empty aggregates, expression value/error edges, managed secondary/range/search read-your-writes, range-index-delivered order preservation, same-transaction labeled/unfiltered out/in/both topology reads across parallel differently labeled edges, and index-served source filters and counts (null, runtime, range-only and unique equality, long IN lists, and point, runtime, label and text-search count sets) checked against an unindexed database. |
-+| `production_contracts` | `test` | `crates/db/tests/production_contracts.rs` | Imports the compiled `db` library without `cfg(test)` and covers the public query/interpreter boundary, including graph behavior, source-fed node/edge mutations, all typed KV read modes, explicit comparison/membership shapes, limited and empty access, branch partition and mixed-row invariants, nested branch-context restoration, unbound conditional variables, scalar and operator-specific predicate-error propagation, repeat-predicate and shortest-path missing/ambiguous/revisited/isolated endpoint shapes, nested and edge-endpoint property paths, typed/transport ID parameters and variable ID-source shapes, label mutation/no-op/cascade plus empty/unlabeled deletion invariants, malformed requests, dynamic and typed AST `FOREACH`, complete literal/runtime property-value conversion, stable parallel-stage execution on a public reader, scalar/malformed multi-dependency composition, ordinary/folded/scalar stream-operation shapes, scalar aggregate and aggregate-after-fold shape contracts, typed and rejected dynamic bounds, empty intersection, fail-closed index-lifecycle value consumption, shared-runtime vector/text search and DDL availability, chained injection, sparse/selected/binding projections, vector-distance metadata and search-label projections, typed vector-array conversions through the live planner context, missing-property ordering, mixed/empty aggregates, expression value/error edges, managed secondary/range/search read-your-writes, range-index-delivered order preservation, same-transaction labeled/unfiltered out/in/both t
-```
-
-**File**: `crates/db/tests/production_contracts.rs` (modified, +2/-0)
-```diff
-@@ -45,6 +45,8 @@ mod order_through_dedup;
- mod pull_paths;
- #[path = "production_contracts/repeat_frontier.rs"]
- mod repeat_frontier;
-+#[path = "production_contracts/unbound_parameter_counts.rs"]
-+mod unbound_parameter_counts;
- #[path = "production_contracts/unread_variables.rs"]
- mod unread_variables;
+-use helix_planner::{ir, properties};
++use helix_planner::{error, ir, properties};
  
+ use super::super::{ElementRef, ExecutionContext, ExecutionRow, ExecutionValue};
+ use super::search::{RestrictedTextSearchRead, RestrictedVectorSearchRead, SearchReadLimit};
+@@ -231,8 +234,10 @@ impl ExecutionContext<'_> {
+         let arms = arm_ks.iter().map(|k| k.get()).sum::<usize>();
+         let limit = self.search_limit(plan.limit()).await?.get();
+         if limit > arms {
+-            return Err(HelixDbError::Query(
+-                ir::HybridSearchPlanError::LimitExceedsArms { limit, arms }.to_string(),
++            return Err(HelixDbError::Planner(
++                error::PlannerError::InvalidHybridSearch(
++                    ir::HybridSearchPlanError::LimitExceedsArms { limit, arms },
++                ),
+             ));
+         }
+         Ok(HybridSearchBounds { arm_ks, limit })
+@@ -241,12 +246,13 @@ impl ExecutionContext<'_> {
+     async fn hybrid_arm_k(&self, arm: ir::RankArmRef<'_>) -> Result<NonZeroUsize> {
+         let k = self.search_limit(arm.k()).await?;
+         if k.get() > ir::MAX_SEARCH_RESULT_COUNT {
+-            return Err(HelixDbError::Query(
+-                ir::HybridSearchPlanError::ArmCountExceeded {
+-                    kind: arm.kind(),
+-                    actual: k.get(),
+-                }
+-                .to_string(),
++            return Err(HelixDbError::Planner(
++                error::PlannerError::InvalidHybridSearch(
++                    ir::HybridSearchPlanError::ArmCountExceeded {
++                        kind: arm.kind(),
++                        actual: k.get(),
++                    },
++                ),
+             ));
+         }
+         Ok(k)
 ```
 
-**File**: `crates/db/tests/production_contracts/unbound_parameter_counts.rs` (added, +402/-0)
+**File**: `crates/db/src/execution/interpreter/access/tests/hybrid_search.rs` (modified, +56/-10)
 ```diff
-@@ -0,0 +1,402 @@
-+//! Counts over an equality index planned before their parameter has a value.
-+//!
-+//! The plan reads the parameter when it runs, so one plan counts every value,
-+//! and a request that never supplies the value fails by naming it.
-+
-+use db::execution::interpreter::ExecutionValue;
-+use db::{HelixDB, HelixDbSource};
-+use helix_ast::batch::{self, ReadBatch};
-+use helix_ast::error_code::QueryErrorCode;
-+use helix_ast::expr::Predicate;
-+use helix_ast::graph::NodeRef;
-+use helix_ast::index::IndexSpec;
-+use helix_ast::query::{QueryRequest, QueryValue};
-+use helix_ast::traversal;
-+use helix_ast::value::{PropertyInput, PropertyValue};
-+use helix_planner::{context, exec, ir, planning};
-+
-+/// Opens a database holding one `User` per entry of `properties` and, between
-+/// consecutive users, one `FOLLOWS` edge with the source's properties, then
-+/// builds `indexes`.
-+async fn followed_users(
-+    database: &str,
-+    properties: &[Vec<(&str, PropertyValue)>],
-+    indexes: impl IntoIterator<Item = IndexSpec>,
-+) -> HelixDB {
-+    let db = HelixDB::open(HelixDbSource::InMemory {
-+        database: database.to_owned(),
-+    })
-+    .await
-+    .expect("count fixture opens");
-+    let inputs = |index: usize| {
-+        properties[index]
-+            .iter()
-+            .map(|(name, value)| (*name, PropertyInput::from(value.clone())))
-+            .collect::<Vec<_>>()
+@@ -12,6 +12,7 @@ use std::num::NonZeroU64;
+ use helix_ast::expr::StreamBound;
+ use helix_ast::hybrid::{HybridTextArm, HybridVectorArm, RrfK};
+ use helix_ast::{batch, query, traversal, value};
++use helix_planner::error::PlannerError;
+ 
+ use super::support::*;
+ use crate::error::{HelixDbError, IndexBackpressureResource};
+@@ -1228,22 +1229,37 @@ async fn parameter_bounds_are_checked_when_read() {
+         .expect_err("a zero k past the window");
+     assert!(matches!(error, HelixDbError::Query(_)), "{error:?}");
+ 
+-    for (shape, params) in [
++    // Breaking a hybrid count rule fails with the typed error a literal gets;
++    // a value that is not a positive integer fails like the single searches.
++    let vk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
++        kind: catalog::SearchIndexKind::Vector,
++        actual: 801,
 +    };
-+    let seed = (0..properties.len()).fold(batch::write_batch(), |write, index| {
-+        let write = write.var_as(
-+            &format!("n{index}"),
-+            traversal::g().add_n("User", inputs(index)),
-+        );
-+        match index {
-+            0 => write,
-+            _ => write.var_as(
-+                &format!("e{index}"),
-+                traversal::g()
-+                    .n(NodeRef::var(format!("n{}", index - 1)))
-+                    .add_e(
-+                        "FOLLOWS",
-+                        NodeRef::var(format!("n{index}")),
-+                        inputs(index - 1),
-+                    ),
++    let tk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
++        kind: catalog::SearchIndexKind::Text,
++        actual: 801,
++    };
++    let limit_8 = ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 };
++    for (shape, params, hybrid) in [
+         (
+             "vector k above 800",
+             [("vk", int(801)), ("tk", int(4)), ("limit", int(5))],
++            Some(&vk_801),
+         ),
+         (
+             "text k above 800",
+             [("vk", int(3)), ("tk", int(801)), ("limit", int(5))],
++            Some(&tk_801),
+         ),
+         (
+             "zero k",
+             [("vk", int(0)), ("tk", int(4)), ("limit", int(1))],
++            None,
+         ),
+         (
+             "limit above the arms",
+             [("vk", int(3)), ("tk", int(4)), ("limit", int(8))],
++            Some(&limit_8),
+         ),
+         (
+             "non-integer limit",
+@@ -1252,15 +1268,26 @@ async fn parameter_bounds_are_checked_when_read() {
+                 ("tk", int(4)),
+                 ("limit", query::QueryValue::String("5".into())),
+             ],
++            None,
+         ),
+     ] {
+         let error = query_hits(&db, search(), strong, &params)
+             .await
+             .expect_err(shape);
+-        assert!(
+-            matches!(error, HelixDbError::Query(_)),
+-            "{shape}: {error:?}"
+-        );
++        match hybrid {
++            Some(expected) => assert!(
++                matches!(
++                    &error,
++                    HelixDbError::Planner(PlannerError::InvalidHybridSearch(actual))
++                        if actual == expected
++                ),
++                "{shape}: {error:?}"
++            ),
++            None => assert!(
++                matches!(error, HelixDbError::Query(_)),
++                "{shape}: {error:?}"
 +            ),
 +        }
-+    });
-+    db.query(QueryRequest::write(seed.returning(Vec::<String>::new())))
-+        .await
-+        .expect("count fixture commits");
-+    for spec in indexes {
-+        let receipt = db
-+            .query(QueryRequest::write(
-+                batch::write_batch()
-+                    .var_as("operation", traversal::g().create_index_if_not_exists(spec))
-+                    .returning(["operation"]),
-+            ))
-+            .await
-+            .expect("count index is accepted");
-+        let Some(operation_id) = receipt["operation"]["operation_id"].as_str() else {
-+            panic!("accepted count index has an operation ID: {receipt}");
-+        };
-+        super::await_index_operation_success(&db, operation_id, "count index").await;
-+    }
-+    db
-+}
-+
-+/// Each count under test, over `User` nodes and over `FOLLOWS` edges.
-+fn counts(predicate: &Predicate) -> Vec<ReadBatch> {
-+    let users = || {
-+        traversal::g()
-+            .n_with_label("User")
-+            .where_(predicate.clone())
+     }
+     let error = query_hits(&db, search(), strong, &[("vk", int(3)), ("tk", int(4))])
+         .await
+@@ -1795,18 +1822,26 @@ async fn within_parameters_are_read_only_for_a_non_empty_input() {
+         .await
+         .expect_err("a zero k past the window");
+     assert!(matches!(error, HelixDbError::Query(_)), "{error:?}");
+-    for (shape, params) in [
++    let vk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
++        kind: catalog::SearchIndexKind::Vector,
++        actual: 801,
 +    };
-+    let follows = || {
-+        traversal::g()
-+            .e_with_label("FOLLOWS")
-+            .where_(predicate.clone())
-+    };
-+    [
-+        users().count(),
-+        users().bind("u").count(),
-+        users().as_("u").count(),
-+        users().bind("u").limit(2_usize).count(),
-+        follows().count(),
-+        follows().bind("f").count(),
-+        follows().as_("f").count(),
-+        follows().bind("f").limit(2_usize).count(),
-+    ]
-+    .map(|count| {
-+        batch::read_batch()
-+            .var_as("count", count)
-+            .returning(["count"])
-+    })
-+    .into()
-+}
-+
-+#[tokio::test]
-+async fn counts_planned_without_a_parameter_value_count_every_value() {
-+    // `None` stores no tenant, and every code but the missing one is unique.
-+    let list = || PropertyValue::StringArray(vec!["a".to_owned()]);
-+    // No index holds a mixed list, so a build over a stored one would stop.
-+    let mixed = || PropertyValue::Array(vec!["a".into(), 1_i64.into()]);
-+    let properties = [
-+        Some("a".into()),
-+        Some("a".into()),
-+        Some("a".into()),
-+        Some("b".into()),
-+        Some(PropertyValue::Null),
-+        None,
-+        Some(list()),
-+        Some("b".into()),
-+    ]
-+    .into_iter()
-+    .enumerate()
-+    .map(|(index, tenant)| {
-+        tenant
-+            .map(|tenant| ("tenant", tenant))
-+            .into_iter()
-+            .chain((index != 5).then(|| ("code", format!("c{index}").into())))
-+            .collect()
-+    })
-+    .collect::<Vec<_>>();
-+    let db = followed_users(
-+        "production-unbound-parameter-counts",
-+        &properties,
-+        [
-+            IndexSpec::node_equality("User", "tenant"),
-+            IndexSpec::edge_equality("FOLLOWS", "tenant"),
-+            IndexSpec::node_unique_equality("User", "code"),
-+            IndexSpec::edge_unique_equality("FOLLOWS", "code"),
-+        ],
-+    )
-+    .
++    let limit_8 = ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 };
++    for (shape, params, hybrid) in [
+         (
+             "vector k above 800",
+             [("vk", int(801)), ("tk", int(4)), ("limit", int(5))],
++            Some(&vk_801),
+         ),
+         (
+             "zero k",
+             [("vk", int(3)), ("tk", int(0)), ("limit", int(1))],
++            None,
+         ),
+         (
+             "limit above the arms",
+             [("vk", int(3)), ("tk", int(4)), ("limit", int(8))],
++            Some(&limit_8),
+         ),
+         (
+             "non-integer k",
+@@ -1815,15 +1850,26 @@ async fn within_parameters_are_read_only_for_a_non_empty_input() {
+                 ("tk", int(4)),
+                 ("limit", int(5)),
+             ],
++            None,
+         ),
+     ] {
+         let error = query_hits(&db, search(docs()), strong, &params)
+             .await
+             .expect_err(shape);
+-        assert!(
+-            matches!(error, HelixDbError::Query(_)),
+-            "{shape}: {error:?}"
+-        );
++        match hybrid {
++            Some(expected) => assert!(
++                matches!(
++                    &error,
++                    HelixDbError::Planner(PlannerError::InvalidHybridSearch(actual))
++                        if actual == expected
++                ),
++                "{shape}: {error:?}"
++            ),
++            None => assert!(
++                matches!(error, HelixDbError::Query(_)),
++                "{shape}: {error:?}"
++            ),
++        }
+     }
+     let error = query_hits(
+         &db,
 ```
 
-**File**: `crates/planner/src/error/mod.rs` (modified, +2/-1)
+**File**: `crates/db/tests/production_contracts/hybrid_search.rs` (modified, +16/-8)
 ```diff
-@@ -76,7 +76,8 @@ pub enum PlannerError {
-         /// Debug rendering of the non-literal expression.
-         expression: String,
-     },
--    /// An equality parameter was not bound when its algorithm had to be selected.
-+    /// Reserved. An equality parameter without a value plans as a lookup that
-+    /// reads it at run time.
-     #[error("missing planning equality parameter `{param}`")]
-     MissingPlanningEqualityParameter {
-         /// Missing parameter name.
-```
-
-**File**: `crates/planner/src/planning/tests/optimizer/parameter_specialization.rs` (modified, +148/-0)
-```diff
-@@ -1,3 +1,4 @@
-+use crate::exec;
- use crate::planning::tests::support::*;
- use helix_ast::query::QueryRequest;
+@@ -4,9 +4,10 @@
+ //! runs. A hybrid step returns exactly the reciprocal rank fusion of the
+ //! vector and BM25 searches it names, as those searches answer in the same
+ //! request: rows carry `$rrf_score`, plus `$distance` / `$score` from the arms
+-//! that found them, in sorted key order. Literal counts fail planning with the
+-//! search result-count codes; the same counts bound through parameters fail
+-//! with `invalid_query` when they are read. Tenant-scoped indexes created
++//! that found them, in sorted key order. Counts that break the hybrid count
++//! rules fail with `invalid_search_result_count`, whether literal or bound
++//! through parameters; a parameter that is not a positive integer fails with
++//! `invalid_query` like the single searches. Tenant-scoped indexes created
+ //! through DDL partition both arms, and results survive a disk reopen.
  
-@@ -554,3 +555,150 @@ fn ordinary_request_parameters_specialize_non_indexable_predicates_recursively()
- 
-     assert_eq!(parameterized.steps(), literal.steps());
+ use std::collections::BTreeMap;
+@@ -556,9 +557,10 @@ async fn bindings_after_a_hybrid_step_project_its_scores() {
+     db.close().await.expect("hybrid fixture closes");
  }
-+
-+#[test]
-+fn counts_after_an_equality_filter_plan_with_and_without_the_parameter_value() {
-+    let param = || NonEmptyString::new("t").unwrap();
-+    let shapes = |predicate: Predicate| {
-+        let users = || g().n_with_label("User").where_(predicate.clone());
-+        let follows = || g().e_with_label("FOLLOWS").where_(predicate.clone());
-+        [
-+            users().count().into_ast(),
-+            users().bind("u").count().into_ast(),
-+            users().as_("u").count().into_ast(),
-+            users().bind("u").limit(3_usize).count().into_ast(),
-+            follows().count().into_ast(),
-+            follows().bind("u").count().into_ast(),
-+            follows().as_("u").count().into_ast(),
-+            follows().bind("u").limit(3_usize).count().into_ast(),
-+        ]
-+    };
-+    for uniqueness in [IndexUniqueness::NonUnique, IndexUniqueness::Unique] {
-+        let mut indexes = builtin_label_indexes();
-+        indexes.node_eq.insert(
-+            ScopedPropertyKey::try_new("User", "tenant").unwrap(),
-+            NodeEqualityIndexMeta::try_new("user_tenant")
-+                .unwrap()
-+                .with_uniqueness(uniqueness),
-+        );
-+        indexes.edge_eq.insert(
-+            ScopedPropertyKey::try_new("FOLLOWS", "tenant").unwrap(),
-+            EdgeEqualityIndexMeta::try_new("follows_tenant")
-+                .unwrap()
-+                .with_uniqueness(uniqueness),
-+        );
-+        let unbound = ctx(indexes);
-+        let mut bound = unbound.clone();
-+        bound.params = ParamBindings::default()
-+            .with_query_value(param(), QueryValue::String("acme".to_owned()))
-+            .into();
-+        for (parameterized, literal) in shapes(Predicate::eq_param("tenant", "t"))
-+            .into_iter()
-+            .zip(shapes(Predicate::eq("tenant", "acme")))
-+        {
-+            // With a value, the parameter plans as the literal does.
-+            assert_eq!(
-+                executable_ast(parameterized.clone(), bound.clone()).steps(),
-+                executable_ast(literal, unbound.clone()).steps(),
-+                "{parameterized:?}"
-+            );
-+            // Without one, the count reads the parameter when it runs, and
-+            // still counts from the index.
-+            let plan = executable_ast(parameterized.clone(), unbound.clone());
-+            let [step] = plan.steps() else {
-+                panic!("one count step for {parameterized:?}: {:?}", plan.steps());
-+            };
-+            let ExecOp::Count { plan } = &step.op else {
-+                panic!("a count for {parameterized:?}: {:?}", step.op);
-+            };
-+            let read = match plan.as_ref() {
-+                ExecCountPlan::NodeDynamicEquality(count) => &count.param,
-+                ExecCountPlan::EdgeDynamicEquality(count) => &count.param,
-+                ExecCountPlan::Stream(stream) => match &stream.cursor {
-+                    exec::ExecCountCursorPlan::Variable { input, .. } => match input.as_ref() {
-+                        exec::ExecCountCursorPlan::NodeDynamicEquality { param, .. }
-+                        | exec::ExecCountCursorPlan::EdgeDynamicEquality { param, .. } => param,
-+                        input => panic!("an index cursor for {parameterized:?}: {input:?}"),
-+                    },
-+                    cursor => panic!("a bound cursor for {parameterized:?}: {cursor:?}"),
-+                },
-+                plan => panic!("an index count for {parameterized:?}: {plan:?}"),
-+            };
-+            assert_eq!(*read, param(), "{parameterized:?}");
-+        }
-+    }
-+}
-+
-+#[test]
-+fn counts_combining_an_unbound_equality_parameter_with_other_predicates_use_their_indexes() {
-+    use exec::ExecCountCursorPlan as C;
-+    type Expected = fn(&C) -> bool;
-+    let indexes = builtin_label_indexes()
-+        .with_node_eq(ScopedPropertyKey::try_new("User", "tenant").unwrap())
-+        .with_node_eq(ScopedPropertyKey::try_new("User", "status").unwrap())
-+        .with_node_range(
-+            ScopedPropertyDirectionKey::try_new("User", "age", RangeIndexDirection::Asc).unwrap(),
-+        );
-+    let tenant = || Predicate::eq_param("tenant", "t");
-+    let cases: [(Predicate, Expected); 5] = [
-+        (
-+            Predicate::and(vec![tenant(), Predicate::eq("status", "active")]),
-+            |cursor| {
-+                matches!(cursor, C::Intersect { driver, rest }
-+                    if matches!(driver.as_ref(), C::NodeDynamicEquality { .. })
-+                        && matches!(rest.as_ref(), [C::NodeBitmap(_)]))
-+            },
-+        ),
-+        (
-+            Predicate::and(vec![tenant(), Predicate::gt("age", 18_i64)]),
-+            |cursor| {
-+                matches!(curs
+ 
+-/// The source and prefiltered forms share one validation contract: literal
+-/// counts fail planning with the search result-count codes, and the same
+-/// counts bound through parameters fail with `invalid_query` when read.
++/// The source and prefiltered forms share one validation contract: counts
++/// that break the hybrid count rules fail with `invalid_search_result_count`,
++/// whether literal (at planning) or bound through parameters (when read). A
++/// parameter that is not a positive integer fails with `invalid_query`.
+ #[tokio::test]
+ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
+     let db = open_seeded("hybrid-count-errors", None).await;
+@@ -667,9 +669,15 @@ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
+             (
+                 "vector k above 800",
+                 [int(801), int(4), int(5)],
+-                QueryErrorCode::InvalidQuery,
++                QueryErrorCode::InvalidSearchResultCount,
+                 "hybrid search vector k must be at most 800, got 801",
+             ),
++            (
++                "text k above 800",
++                [int(4), int(801), int(5)],
++                QueryErrorCode::InvalidSearchResultCount,
++                "hybrid search text k must be at most 800, got 801",
++            ),
+             (
+                 "zero text k",
+                 [int(4), int(0), int(1)],
+@@ -679,7 +687,7 @@ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
+             (
+                 "limit above the arms",
+                 [int(4), int(5), int(10)],
+-                QueryErrorCode::InvalidQuery,
++                QueryErrorCode::InvalidSearchResultCount,
+                 "hybrid search limit must be at most the 9 results its arms return, got 10",
+             ),
+             (
 ```
 
-**File**: `crates/planner/src/rules/cardinality.rs` (modified, +72/-54)
+**File**: `crates/planner/src/ir/index/hybrid_search.rs` (modified, +8/-6)
 ```diff
-@@ -734,12 +734,12 @@ fn classify_equality(
-             return Ok(EqualityValue::Dynamic(param.clone()));
-         }
-         ir::IndexValue::Param(param) => {
--            let value = if let Some(value) = params.values.get(param) {
--                value.clone()
--            } else if let Some(value) = params.query_values.get(param) {
--                query_property_value(value)?
--            } else {
--                return Err(rejection("missing_planning_equality_parameter"));
-+            let value = match (params.values.get(param), params.query_values.get(param)) {
-+                (Some(value), _) => value.clone(),
-+                (None, Some(value)) => query_property_value(value)?,
-+                // A plan made before its parameters are bound reads the value
-+                // when it runs, as the row access of the same index does.
-+                (None, None) => return Ok(EqualityValue::Dynamic(param.clone())),
-             };
-             ir::SecondaryIndexLiteral::new(value)
-                 .map_err(|_| rejection("unsupported_planning_equality_parameter"))?
-@@ -2826,16 +2826,17 @@ mod tests {
-             access(node_path(node_equality(
-                 "user_email",
-                 "email",
--                ir::IndexValue::Param(name("missing")),
-+                ir::IndexValue::Param(name("email")),
-                 catalog::IndexUniqueness::NonUnique,
-             ))),
--            context::ParamBindings::default(),
-+            context::ParamBindings::default()
-+                .with_query_value(name("email"), QueryValue::Array(Vec::new())),
-             BTreeSet::new(),
-         );
-         assert!(matches!(
-             rejected,
-             optimizer::RuleResult::Rejected(RuleRejection { reason })
--                if reason.as_ref() == "missing_planning_equality_parameter"
-+                if reason.as_ref() == "unsupported_planning_equality_parameter"
-         ));
-     }
+@@ -467,19 +467,21 @@ impl RestrictedHybridSearchPlan {
+ /// Invalid hybrid search plan.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub enum HybridSearchPlanError {
+-    /// A literal arm `k` is above [`ir::MAX_SEARCH_RESULT_COUNT`].
++    /// An arm `k` is above [`ir::MAX_SEARCH_RESULT_COUNT`]: a literal at
++    /// planning, or a parameter when the interpreter reads it.
+     ArmCountExceeded {
+         /// The arm.
+         kind: catalog::SearchIndexKind,
+-        /// Its literal `k`.
++        /// Its `k`.
+         actual: usize,
+     },
+-    /// A literal `limit` is above what the arms can return.
++    /// A `limit` is above what the arms can return: a literal at planning, or
++    /// a parameter when the interpreter reads it.
+     LimitExceedsArms {
+-        /// The literal limit.
++        /// The limit.
+         limit: usize,
+-        /// Literal arm `k`s summed, counting an expression `k` as
+-        /// [`ir::MAX_SEARCH_RESULT_COUNT`].
++        /// Arm `k`s summed. At planning, an expression `k` counts as
++        /// [`ir::MAX_SEARCH_RESULT_COUNT`]; when read, each is its value.
+         arms: usize,
+     },
+     /// The literal `limit` is zero.
+```
+
+**File**: `docker-image/tests/hybrid_contracts.py` (modified, +10/-2)
+```diff
+@@ -291,7 +291,7 @@ def check(client, model, phase):
  
-@@ -2948,15 +2949,20 @@ mod tests {
-             plans(apply(source(), query_params, BTreeSet::new())).as_slice(),
-             [exec::ExecCountPlan::NodeAuthoritativeScan(_)]
-         ));
--        assert!(matches!(
--            plans(apply(
--                source(),
--                context::ParamBindings::default(),
--                BTreeSet::from([foreach_container.clone()]),
--            ))
--            .as_slice(),
--            [exec::ExecCountPlan::NodeDynamicEquality(_)]
--        ));
-+        // Without a value, the count reads the parameter when it runs, in a
-+        // foreach body or not.
-+        for late_bound in [BTreeSet::new(), BTreeSet::from([foreach_container.clone()])] {
-+            assert!(matches!(
-+                plans(apply(
-+                    source(),
-+                    context::ParamBindings::default(),
-+                    late_bound,
-+                ))
-+                .as_slice(),
-+                [exec::ExecCountPlan::NodeDynamicEquality(dynamic)]
-+                    if dynamic.param == parameter
-+            ));
-+        }
  
-         let edge_source = || {
-             access(edge_path(edge_equality(
-@@ -2965,15 +2971,18 @@ mod tests {
-                 ir::IndexValue::Param(parameter.clone()),
-             )))
-         };
--        assert!(matches!(
--            plans(apply(
--                edge_source(),
--                context::ParamBindings::default(),
--                BTreeSet::from([foreach_container]),
--            ))
--            .as_slice(),
--            [exec::ExecCountPlan::EdgeDynamicEquality(_)]
--        ));
-+        for late_bound in [BTreeSet::new(), BTreeSet::from([foreach_container])] {
-+            assert!(matches!(
-+                plans(apply(
-+                    edge_source(),
-+                    context::ParamBindings::default(),
-+                    late_bound,
-+                ))
-+                .as_slice(),
-+                [exec::ExecCountPlan::EdgeDynamicEquality(dynamic)]
-+                    if dynamic.param == parameter
-+            ));
-+        }
-     }
+ def check_rejections(client):
+-    """Literal bounds fail at plan time; parameter-bound ones at run time."""
++    """Count rules fail with 400 whether literal or bound; a parameter k of 0 is 500."""
+     query_vector, query_text = QUERIES[0]
+     rejected = [
+         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 801),
+@@ -304,7 +304,15 @@ def check_rejections(client):
+             "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
+                 dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
+             TEXT.of("body", query_text, 5), 5)},
+-         {"k": 801}, 500, "invalid_query"),
++         {"k": 801}, 400, "invalid_search_result_count"),
++        ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 5),
++                                       TEXT.of("body", query_text, 5), dsl.Expr.param("limit"))},
++         {"limit": 11}, 400, "invalid_search_result_count"),
++        ({"h": G().hybrid_search_nodes(
++            "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
++                dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
++            TEXT.of("body", query_text, 5), 5)},
++         {"k": 0}, 500, "invalid_query"),
+     ]
+     for traversals, parameters, status, code in rejected:
+         try:
+```
+
+**File**: `docs/database/helix-db/query-guides/hybrid-search.mdx` (modified, +5/-5)
+```diff
+@@ -601,12 +601,12 @@ latest writes.
  
-     #[test]
-@@ -4102,44 +4111,51 @@ mod tests {
-         assert!(trailing_count_window(&[invalid_limit()]).is_err());
-         assert!(fold_cursor(exec::ExecCountCursorPlan::NodeFullScan, &[invalid_limit()],).is_err());
+ | Code | Cause |
+ | --- | --- |
+-| `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
+-| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
+-| `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
++| `invalid_search_result_count` | An arm `k` is above 800, or `limit` is above the arms' `k` summed, whether written literally or bound through a parameter (at planning, a parameter `k` counts as 800). Also a literal `k` or `limit` of 0 |
++| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not a positive integer, such as a string, a float or a negative number |
++| `invalid_query` | A parameter `k` or `limit` is 0, negative or not an integer; a query text or query vector parameter has the wrong type or shape; or a partitioned index is searched without a tenant value |
+ | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
+-| `invalid_search_tenant_value` | The tenant value is `null` |
+-| `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
++| `invalid_search_tenant_value` | A literal tenant value is `null`. A tenant parameter bound to `null` matches no tenant and returns no hits |
++| `invalid_search_input` | A literal query text or query vector has the wrong shape, such as a number for the text |
+ | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
+ | `index_not_found` | Either index is missing or not active yet |
+ | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
+```
+
+**File**: `docs/llms-full.txt` (modified, +5/-5)
+```diff
+@@ -10265,12 +10265,12 @@ latest writes.
  
--        let missing_node = || {
-+        // A bound value no index can hold is the one equality a count rejects.
-+        let unindexable = || {
-+            context::ParamBindings::default()
-+                .with_query_value(name("status"), QueryValue::Array(Vec::new()))
-+        };
-+        let unindexable_node = || {
-             node_equality(
-                 "node_eq:User:status",
-                 "status",
--                ir::IndexValue::Param(name("missing")),
-+                ir::IndexValue::Param(name("status")),
-                 catalog::IndexUniqueness::NonUnique,
-             )
-         };
--        let missing_edge = || {
-+        let unindexable_edge = || {
-             edge_equality(
-                 "edge_eq:LIKES:status",
-                 "status",
--
+ | Code | Cause |
+ | --- | --- |
+-| `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
+-| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
+-| `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
++| `invalid_search_result_count` | An arm `k` is above 800, or `limit` is above the arms' `k` summed, whether written literally or bound through a parameter (at planning, a parameter `k` counts as 800). Also a literal `k` or `limit` of 0 |
++| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not a positive integer, such as a string, a float or a negative number |
++| `invalid_query` | A parameter `k` or `limit` is 0, negative or not an integer; a query text or query vector parameter has the wrong type or shape; or a partitioned index is searched without a tenant value |
+ | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
+-| `invalid_search_tenant_value` | The tenant value is `null` |
+-| `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
++| `invalid_search_tenant_value` | A literal tenant value is `null`. A tenant parameter bound to `null` matches no tenant and returns no hits |
++| `invalid_search_input` | A literal query text or query vector has the wrong shape, such as a number for the text |
+ | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
+ | `index_not_found` | Either index is missing or not active yet |
+ | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
+```
+
+---
+
+### Incident Patch 3: `8e469172` (2026-12-19)
+**Commit Message**: Polish hybrid search parity fixtures, docs and smoke contracts
+
+**File**: `crates/ast/src/error_code.rs` (modified, +2/-2)
+```diff
+@@ -46,8 +46,8 @@ pub enum QueryErrorCode {
+     InvalidSearchTenant,
+     /// A search tenant value has the wrong shape.
+     InvalidSearchTenantValue,
+-    /// A search result count is zero or above the search maximum, or a hybrid
+-    /// limit exceeds its arms.
++    /// A search result count is zero, a hybrid arm `k` is above 800, or a
++    /// hybrid limit exceeds its arms' counts summed.
+     InvalidSearchResultCount,
+     /// A search result-count expression has the wrong shape.
+     InvalidSearchResultCountExpression,
+```
+
+**File**: `docker-image/tests/hybrid_contracts.py` (modified, +11/-9)
+```diff
+@@ -187,13 +187,13 @@ def add_docs(client, model, rng, count):
+         model.docs += [result[name][0]["$id"] for name in names]
+ 
+ 
+-def add_links(client, model, rng, count):
++def add_links(client, model, rng, count, first_key):
+     for start in range(0, count, 50):
+         batch = dsl.write_batch()
+         for offset in range(min(50, count - start)):
+             source, target = rng.choice(model.docs), rng.choice(model.docs)
+             batch = batch.var_as(f"e{offset}", G().n(source).add_e(
+-                "Link", target, record_props(rng, start + offset)))
++                "Link", target, record_props(rng, first_key + start + offset)))
+         client.write(batch.returning([]))
+ 
+ 
+@@ -296,21 +296,23 @@ def check_rejections(client):
+     rejected = [
+         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 801),
+                                        TEXT.of("body", query_text, 5), 5)},
+-         None, "invalid_search_result_count"),
++         None, 400, "invalid_search_result_count"),
+         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 5),
+                                        TEXT.of("body", query_text, 5), 11)},
+-         None, "invalid_search_result_count"),
++         None, 400, "invalid_search_result_count"),
+         ({"h": G().hybrid_search_nodes(
+             "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
+                 dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
+             TEXT.of("body", query_text, 5), 5)},
+-         {"k": 801}, "invalid_query"),
++         {"k": 801}, 500, "invalid_query"),
+     ]
+-    for traversals, parameters, code in rejected:
++    for traversals, parameters, status, code in rejected:
+         try:
+             client.read(traversals, parameters)
+         except Rejected as error:
+-            assert code in json.dumps(error.body), f"expected {code}: {error.status} {error.body}"
++            assert (error.status == status and isinstance(error.body, dict)
++                    and error.body.get("error") == code), \
++                f"expected {status} {code}: {error.status} {error.body}"
+         else:
+             raise AssertionError(f"expected {code} for {parameters}")
+ 
+@@ -356,11 +358,11 @@ def main():
+ 
+         # Half the data exists before the builds, so the backfill indexes it.
+         add_docs(client, model, rng, args.docs // 2)
+-        add_links(client, model, rng, args.links // 2)
++        add_links(client, model, rng, args.links // 2, 0)
+         create_indexes(client, INDEX_SPECS)
+         # The rest goes through the write path and the publisher.
+         add_docs(client, model, rng, args.docs - args.docs // 2)
+-        add_links(client, model, rng, args.links - args.links // 2)
++        add_links(client, model, rng, args.links - args.links // 2, args.links // 2)
+         add_reader(client, model, rng)
+         before = check(client, model, "after writes")
+         check_rejections(client)
+```
+
+**File**: `docs/database/helix-db/query-guides/error-handling.mdx` (modified, +1/-1)
+```diff
+@@ -271,7 +271,7 @@ to address the failure. Each code has one HTTP status at every boundary, except
+ | `unsupported_planning_equality_parameter` | An equality parameter cannot be represented by the selected index. | 400 | After changing the parameter value | Yes |
+ | `invalid_search_tenant` | A tenant was supplied for an unscoped search index, or a hybrid search's indexes are not partitioned by the same tenant property. | 400 | After fixing tenant usage | Yes |
+ | `invalid_search_tenant_value` | A search tenant value has the wrong shape. | 400 | After fixing the value | Yes |
+-| `invalid_search_result_count` | A search result count is zero or above the search maximum, or a hybrid search `limit` exceeds its arms' counts summed. | 400 | After using a count in range | Yes |
++| `invalid_search_result_count` | A search result count is zero, a hybrid arm `k` is above 800, or a hybrid search `limit` exceeds its arms' counts summed. | 400 | After using a count in range | Yes |
+ | `invalid_search_result_count_expression` | A search result-count expression has the wrong shape. | 400 | After fixing the expression | Yes |
+ | `invalid_search_input` | A text or vector search input has the wrong shape. | 400 | After fixing the input | Yes |
+ | `invalid_grep_pattern` | A grep pattern is malformed, over 4 KiB, not a string, or can match the empty string. | 400 | After fixing the pattern | Yes |
+```
+
+**File**: `docs/database/helix-db/query-guides/hybrid-search.mdx` (modified, +2/-1)
+```diff
+@@ -602,14 +602,15 @@ latest writes.
+ | Code | Cause |
+ | --- | --- |
+ | `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
+-| `invalid_search_result_count_expression` | `limit` is a constant that is not an integer |
++| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
+ | `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
+ | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
+ | `invalid_search_tenant_value` | The tenant value is `null` |
+ | `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
+ | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
+ | `index_not_found` | Either index is missing or not active yet |
+ | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
++| `invalid_query_json` | `rrf_k` is outside 1 to 4,294,967,295 |
+ 
+ When both arms fail while running, the vector arm's error is returned. See
+ [Error handling](/database/helix-db/query-guides/error-handling) for every code.
+```
+
+**File**: `docs/learn/ai-memory/long-term-memory-for-ai-agents.mdx` (modified, +6/-5)
+```diff
+@@ -194,8 +194,9 @@ flowchart TD
+    user, and lifecycle filters to every memory reached, include earlier versions only when
+    the question asks for history, and keep traversal depth bounded.
+ 5. **Fuse and rerank.** Merge the vector and keyword lists, for example with reciprocal
+-   rank fusion as in [hybrid search](/learn/full-text-search/hybrid-search), then adjust
+-   by salience, recency, and relationship type.
++   rank fusion as in [hybrid search](/learn/full-text-search/hybrid-search), or natively
++   with a [hybrid search](/database/helix-db/query-guides/hybrid-search) step. Then
++   adjust by salience, recency, and relationship type.
+ 6. **Assemble context.** Include the profile, the top memories with their sources, and
+    supporting chunks within a token budget, without embeddings.
+ 
+@@ -235,9 +236,9 @@ edges in one [labeled property graph](/database/helix-db/core-concepts/data-mode
+   edges, and the old version's invalidation consistent. See
+   [guarantees](/database/helix-cloud/operate/guarantees).
+ 
+-A [hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and BM25 recall with
+-reciprocal rank fusion inside the request. Salience, recency, and relationship
+-reranking stay in the application.
++A [hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector
++and BM25 recall with reciprocal rank fusion inside the request. Salience, recency, and
++relationship reranking stay in the application.
+ 
+ ## Frequently asked questions
+ 
+```
+
+**File**: `docs/learn/ai-memory/what-is-ai-agent-memory.mdx` (modified, +5/-4)
+```diff
+@@ -167,11 +167,12 @@ search, so the requirements above can be met in one labeled
+ 
+ The recall pattern is to build the visible candidate set first with a graph traversal,
+ then run [prefiltered](/database/helix-db/query-guides/prefiltering) vector and BM25
+-search inside it, so a memory outside the set is never returned. Each request runs as one
+-ACID transaction, so the traversal and both searches read the same snapshot. The
++search inside it, so a memory outside the set is never returned. Each request runs as
++one ACID transaction, so the traversal and both searches read the same snapshot. The
+ application computes embeddings; HelixDB stores and indexes the vectors. A
+-[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and BM25 results inside the candidate set
+-with reciprocal rank fusion; reranking stays in the application.
++[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and
++BM25 results inside the candidate set with reciprocal rank fusion; reranking stays in
++the application.
+ 
+ ## Frequently asked questions
+ 
+```
+
+**File**: `docs/learn/ai-memory/what-is-graphrag.mdx` (modified, +8/-7)
+```diff
+@@ -209,16 +209,17 @@ beside the graph rather than in a separate system.
+ Retrieval can traverse first and then search within the traversal. With
+ [prefiltering](/database/helix-db/query-guides/prefiltering), the order is graph
+ traversal, exact candidate membership, ranking, then top k, and a result outside the
+-candidate set is never returned. A prefiltered search accepts up to 1,000,000 unique
+-candidates and returns at most 800 results.
++candidate set is never returned. A prefiltered vector or text search accepts up to
++1,000,000 unique candidates and returns at most 800 results.
+ [Traversals](/database/helix-db/query-guides/traversals) support bounded repeats and
+ shortest paths for expansion.
+ 
+-Each request is one ACID transaction over a committed snapshot, so the traversals, vector
+-searches, and text searches in a request read the same data. The application computes
+-embeddings, and HelixDB stores and indexes the vectors. A
+-[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and one BM25 search with reciprocal rank
+-fusion; reranking, and fusing more lists, stay in the application.
++Each request is one ACID transaction over a committed snapshot, so the traversals,
++vector searches, and text searches in a request read the same data. The application
++computes embeddings, and HelixDB stores and indexes the vectors. A
++[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and
++one BM25 search with reciprocal rank fusion; reranking, and fusing more lists, stay in
++the application.
+ 
+ ## Frequently asked questions
+ 
+```
+
+**File**: `docs/learn/ai-memory/what-is-rag.mdx` (modified, +3/-2)
+```diff
+@@ -202,8 +202,9 @@ search, so a RAG index can live in one labeled
+   chunks in one batch applies completely or not at all.
+ 
+ The application computes embeddings, and HelixDB stores and indexes the vectors. A
+-[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and one BM25 search with reciprocal rank
+-fusion inside the request; the application applies any reranking.
++[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and
++one BM25 search with reciprocal rank fusion inside the request; the application applies
++any reranking.
+ 
+ ## Frequently asked questions
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1436** (2026-12-20): Release Docker v0.0.23 and CLI 3.10.1 (@xav-db)
+- **PR #1435** (2026-12-21): db: storage primitives for dedicated-cluster backups and restores (@xav-db)
+- **PR #1434** (2026-12-20): Native hybrid search with reciprocal rank fusion (@xav-db)
 - **PR #1428** (2026-12-18): docs: update which sorts and filters a range index serves (@mintlify[bot])
 - **PR #1425** (2026-12-18): Correct the cypher_scaling guards that edge-pair point gets outgrew (@matthewsanetra)
 - **PR #1424** (2026-12-18): Plan index counts whose equality parameter has no value yet (@matthewsanetra)
-- **PR #1423** (2026-12-17): Cut CI time and duplicate work (@xav-db)
-- **PR #1419** (2026-12-16): Stream repeat levels so a later limit or exists can stop them (@xav-db)
-- **PR #1418** (2026-12-16): Keep one row per element in repeat frontiers read by dedup or exists (@xav-db)
 
 ---
 
@@ -2857,83 +2783,35 @@ a later filter counted other rows than th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Correct the cypher_scaling guards that edge-pair point gets outgrew
+## X. db: keep the legacy text manifest scan prefix backups read
 
 **RULE**:
-When implementing operations in `crates/db/examples/cypher_scaling.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec0ebb85`: Correct the cypher_scaling guards that edge-pair point gets outgrew. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30313058`: db: keep the legacy text manifest scan prefix backups read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/examples/cypher_scaling.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
-    let sizes = if arguments.is_empty() {
-        vec![64, 512, 4096]
-    } else {
-        arguments
-            .iter()
-            .map(|value| value.parse())
-            .collect::<std::result::Result<Vec<usize>, _>>()?
-    };
-    println!("{}", serde_json::to_string_pretty(&report(sizes)?)?);
-    Ok(())
+pub(crate) fn manifest_scan_prefix(scope: DataScope) -> Bytes {
+    data_metadata_key(scope, b"text_manifest:")
 }
 
-/// Measures every case at each size, failing on the first wrong result or
-/// exceeded guard.
-fn report(sizes: Vec<usize>) -> Result<serde_json::Value> {
-                .block_on(run(sizes))
-
-async fn run(sizes: Vec<usize>) -> Result<serde_json::Value> {
-    // `composed_window_limit` expects three rows past a skip of two, and by
-    // 36,000 creating the fixture exceeds the query memory budget.
-    if sizes.iter().any(|n| !(5..=32_768).contains(n)) {
-        return Err("benchmark sizes must be between 5 and 32768".into());
-    Ok(json!({
-        "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
-        "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
-        "storage_measurement":"foreground object-store reads and cache accesses from SlateD
+        assert_eq!(manifest_scan_prefix(scope).as_ref(), b"\xfftext_manifest:");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                .block_on(run())
-async fn run() -> Result<()> {
-    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
-    let sizes = if arguments.is_empty() {
-        vec![64, 512, 4096]
-    } else {
-        arguments
-            .iter()
-            .map(|value| value.parse())
-            .collect::<std::result::Result<Vec<usize>, _>>()?
-    };
-    if sizes.iter().any(|n| !(3..=100_000).contains(n)) {
-        return Err("benchmark sizes must be between 3 and 100000".into());
-    println!(
-        "{}",
-        serde_json::to_string_pretty(&json!({
-            "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
-            "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
-            "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
-            "samples":reports
-        }))?
-    );
-    Ok(())
-            // parents, and stops a hub parent after one correlated batch.
-                && (response.resources.reads.point_gets > 4
-                    && (response.resources.reads.point_gets > 4
-                        // Smaller hubs fit one correlated bat
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec0ebb85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30313058` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

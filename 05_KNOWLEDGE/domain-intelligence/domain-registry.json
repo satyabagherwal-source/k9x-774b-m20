@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T08:24:17.400Z",
-  "total_records": 4559,
+  "last_updated": "2026-12-21T08:48:32.653Z",
+  "total_records": 4561,
   "domains": {
     "A": {
       "total": 55,
@@ -137,7 +137,7 @@
       ]
     },
     "D": {
-      "total": 1473,
+      "total": 1474,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1611,7 +1611,8 @@
         "domain_intelligence-research-knowledge-intelligence-systran-faster-whisper-small-core-invariants",
         "DOM-D-41463284",
         "domain_intelligence-research-knowledge-intelligence-hf-systran-faster-whisper-small-learnings-core-i",
-        "DOM-D-2007C062"
+        "DOM-D-2007C062",
+        "DOM-D-655B1296"
       ]
     },
     "E": {
@@ -4541,7 +4542,7 @@
       ]
     },
     "L": {
-      "total": 77,
+      "total": 78,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4619,7 +4620,8 @@
         "DOM-L-FE3E60C6",
         "DOM-L-2E1648BD",
         "DOM-L-B784F369",
-        "DOM-L-5596FB09"
+        "DOM-L-5596FB09",
+        "DOM-L-11B38345"
       ]
     },
     "M": {
@@ -20516,8 +20518,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "082133433651ebdbdc78b09a236e58401bed2f257039f6f18c5a97a5e7581de4",
-      "created_at": "2026-12-19T17:27:24.231Z"
+      "content_hash": "4f4d6ed1454195539a7b61413073d111d13e87460fa96ddc331f1419d8b60153",
+      "created_at": "2026-12-21T08:42:49.089Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -20525,8 +20527,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "f014168bcf2abc4fee81f0c1c5a2100756e0112bb9078c1096302918d00f0712",
-      "created_at": "2026-12-19T17:27:34.349Z"
+      "content_hash": "09f1dd6394068f0b0332fe0fc92cc7995ee1389ed9b678324f632dbe6a049361",
+      "created_at": "2026-12-21T08:47:49.762Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -55835,8 +55837,8 @@
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "bba310c9c8a335e63376d6005dcf42166ee767605af0cc0010f30cde3ec9b9bb",
-      "created_at": "2026-12-18T19:41:40.976Z"
+      "content_hash": "3be419ec1fea3411e7b5f67d107bd11b49fc345eb75b6436a4c810f59c5c298a",
+      "created_at": "2026-12-21T08:47:16.084Z"
     },
     "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -55844,8 +55846,8 @@
       "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-learnings-technical-construction-intelligence-helixdb-helix-db-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "1c1301b93e3401927dda0c2b83aa2b1ee0368f56b7604b5220fd3a7ef10fe3f9",
-      "created_at": "2026-12-07T16:11:07.881Z"
+      "content_hash": "049d29b75106826b65e1db1b2b287f63fd167923fae3bd3cb356a126ffc3a5a3",
+      "created_at": "2026-12-21T08:48:32.653Z"
     },
     "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants",
@@ -73779,8 +73781,8 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-research-knowledge-intelligen.md",
       "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
-      "content_hash": "a44ccd59ed8ecbb41a54700d1c7ca595aa2585ab5b3c30dcf8eaf53395268c56",
-      "created_at": "2026-12-15T15:20:36.812Z"
+      "content_hash": "9ac83ab0f1ead3bce0f47d5653e7fffa4b8de9011180c62fea182331be59c61a",
+      "created_at": "2026-12-21T08:42:58.136Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg",
@@ -73788,8 +73790,8 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings-research-knowledge-.md",
       "repository": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings",
-      "content_hash": "99399fd588eb3255a2a142ed9aaa25820ad8a098ae5765505c67769900f5f401",
-      "created_at": "2026-12-15T15:21:00.016Z"
+      "content_hash": "b4d1de6274ae4053894e785ef14e200bdee0e8b082365fd96014f60dcc615c84",
+      "created_at": "2026-12-21T08:47:52.078Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor",
@@ -82180,6 +82182,90 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T08:00:45.506Z"
+    },
+    "DOM-D-655B1296": {
+      "record_id": "DOM-D-655B1296",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): max-sixty/worktrunk",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  \n> **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  \n> **Source Version**: `254f2ab1`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "25269ffd2ad4a243ca485daf48547572c24da277fc590afb1cacd0545742e755",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  \n> **Source**: github ([https://github.com/max-si -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  \n> **Source**: github ([https://github.com/max-si",
+      "provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T08:47:19.476Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of max-sixty-worktrunk"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T08:47:48.479Z"
+    },
+    "DOM-L-11B38345": {
+      "record_id": "DOM-L-11B38345",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "db: keep the legacy text manifest scan prefix backups read",
+      "content": "When implementing operations in `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d0e26b6a7eb0838726c972b4d96f57b1d0814e6d63a4d32cf2a01fdd652ad292",
+      "summary": "Prevents defects observed in production commit `30313058`: db: keep the legacy text manifest scan prefix backups read. Unvalidated execution -> When implementing operations in `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`, engineers MUST enforce rigorous boundary validation",
+      "provenance": {
+        "source_uri": "project://helixdb-helix-db/helixdb-helix-db-learnings.md",
+        "source_version": "5a716d72",
+        "observed_at": "2026-12-21T08:47:13.632Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (helixdb-helix-db)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of helixdb-helix-db"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T08:48:31.511Z"
     }
   }
 }

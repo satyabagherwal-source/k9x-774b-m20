@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `5da51b07`  
+> **Source Version**: `254f2ab1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T17:27:21.077Z  
+> **Timestamp**: 2026-12-21T08:42:47.803Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:27:21.069Z  
+> **Harvest Timestamp**: 2026-12-21T08:41:53.643Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13083 stars
+- **Stars / Engagement**: 13091 stars
 
 ---
 
@@ -2014,129 +2014,483 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a846ce9a` (2026-12-18)
-**Commit Message**: fix(copy): retry a directory read interrupted by EINTR (#5186)
+### Incident Patch 1: `254f2ab1` (2026-12-21)
+**Commit Message**: Pin the agent plugins' copied worktrunkBin() with a test, and drop a dead pkill from the demo build (#5211)
 
-`copy_dir_recursive_with_mode` read each source directory with
-`fs::read_dir(..).collect()`, and std retries neither the open nor the
-iterator's reads on `EINTR`. In #5185 one of three concurrent `wt step
-copy-ignored` post-start hooks on macOS got `Interrupted system call (os
-error 4)` reading `.venv/.../__pycache__`, so the walk aborted and left
-an empty `.venv`. The directory read now runs through a small
-`retry_interrupted` helper that re-reads the directory while it fails
-with `EINTR`, and stops retrying once wt itself has received a
-cancelling signal, so Ctrl-C still ends the copy.
+Two small cleanups from tonight's survey of `dev/` and `docs/demos/`.
+Neither changes `wt`'s behavior.
 
-Verification: `test_retry_interrupted_retries_eintr_only` covers the
-helper (retries `Interrupted`, returns any other error on the first
-call). The macOS `EINTR` itself can't be produced on the Linux CI
-runner, so the fix rests on the error kind in the reporter's log rather
-than on a reproduction.
+- **Pin the copies of `worktrunkBin()` together.** The Pi, oh-my-pi and
+OpenCode plugins each install as a standalone file, so #4698 copied the
+same Windows-aware binary lookup into `dev/pi-extension.ts`,
+`dev/omp-hook.ts` and `dev/opencode-plugin.ts`. Nothing kept the three
+copies identical. A new unit test in `src/commands/config/mod.rs`
+compares each copy, from its leading comment to the closing brace, and
+fails when one changes without the others. I checked that it fails after
+a one-character edit to the oh-my-pi copy.
+- **Remove a `pkill` in `docs/demos/build` that matched nothing.**
+`pkill -f "zellij.*wt-demos"` targeted `/private/tmp/wt-demos`, the old
+Zellij demo output directory (e0c41ca8e). Each recording now runs in its
+own `wt-demo-*` temporary directory, and nothing in `docs/demos/` uses
+`wt-demos`, so the call killed nothing. Stale Zellij sessions are still
+cleaned up by the omnibus tape's own exit keystrokes. I couldn't run a
+recording here, so the build scr
 
-What this leaves from #5185: the report also asks that a failed
-background hook be visible to `wt switch`/`wt list`. #3859 implemented a
-next-command warning for that and was closed unmerged, so it remains a
-maintainer decision. The third a
-
-**File**: `src/copy.rs` (modified, +47/-2)
+**File**: `docs/demos/build` (modified, +0/-4)
 ```diff
-@@ -674,8 +674,9 @@ pub fn copy_dir_recursive_with_mode(
+@@ -703,10 +703,6 @@ Examples:
+         check_dependencies(["delta"])
+         check_ffmpeg_libass()
  
-         // Read the source before creating the destination directory, so a
-         // subtree that vanished leaves no empty directory behind.
--        let entries = match fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
--        {
-+        let entries = match retry_interrupted(|| {
-+            fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
-+        }) {
-             Ok(entries) => entries,
-             Err(e) if e.kind() == ErrorKind::NotFound && !is_root => {
-                 tracing::debug!(path = %src_dir.display(), "skipping vanished directory: {}", src_dir.display());
-@@ -817,10 +818,54 @@ fn create_symlink(target: &Path, src_path: &Path, dest_path: &Path) -> anyhow::R
-     Ok(())
- }
+-    # Kill stale Zellij processes from previous demo runs (they interfere
+-    # with new recordings by holding locks or sockets)
+-    subprocess.run(["pkill", "-f", "zellij.*wt-demos"], capture_output=True)
+-
+     # Ensure VHS is built (requires Go)
+     vhs_binary = str(ensure_vhs_binary())
  
-+/// Runs `op` again while it fails with `EINTR`, as std's own read and write
-+/// loops do.
-+///
-+/// A directory read on macOS has failed with `EINTR` while several
-+/// background copies ran at once (#5185); reading the directory again from
-+/// the start is safe. A signal that cancels the command stops the retries, so
-+/// Ctrl-C still ends the copy.
-+pub(crate) fn retry_interrupted<T>(mut op: impl FnMut() -> io::Result<T>) -> io::Result<T> {
-+    loop {
-+        match op() {
-+            Err(e) if e.kind() == ErrorKind::Interrupted => {
-+                #[cfg(unix)]
-+                if crate::signal_forwarder::operation_interrupt_signal().is_some() {
-+                    return Err(e);
-+                }
-+                tracing::debug!("retrying interrupted read: {e}");
-+            }
-+            result => return result,
-+        }
-+    }
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn test_retry_interrupted_retries_eintr_only() {
-+        let mut calls = 0;
-+        let result = retry_interrupted(|| {
-+            calls += 1;
-+            if calls < 3 {
-+                Err(io::Error::from(ErrorKind::Interrupted))
-+            } else {
-+                Ok(calls)
-+            }
-+        });
-+        assert_eq!(result.unwrap(), 3);
-+
-+        let mut calls = 0;
-+        let result: io::Result<()> = retry_interrupted(|| {
-+            calls += 1;
-+            Err(io::Error::from(ErrorKind::PermissionDenied))
-+        });
-+        assert_eq!(result.unwrap_err().kind(), ErrorKind::PermissionDenied);
-+        assert_eq!(calls, 1);
-+    }
-+
-     #[test]
-     fn test_remove_if_exists_nonexistent() {
-         // NotFound is silently ignored, and reported as "nothing removed"
 ```
 
-**File**: `src/signal_forwarder.rs` (modified, +10/-0)
+**File**: `src/commands/config/mod.rs` (modified, +31/-0)
 ```diff
-@@ -768,6 +768,16 @@ mod tests {
-         drop(foreground);
-         assert_eq!(operation.interrupt_signal(), Some(SIGINT));
+@@ -227,6 +227,37 @@ mod tests {
+     use super::create::comment_out_config;
+     use super::show::{render_ci_tool_status, warn_unknown_keys};
  
-+        // A copy stops retrying an interrupted directory read.
-+        let mut reads = 0;
-+        let error = crate::copy::retry_interrupted(|| -> std::io::Result<()> {
-+            reads += 1;
-+            Err(std::io::ErrorKind::Interrupted.into())
-+        })
-+        .unwrap_err();
-+        assert_eq!(error.kind(), std::io::ErrorKind::Interrupted);
-+        assert_eq!(reads, 1);
++    // ==================== agent plugin sources ====================
 +
-         // The scope that received the signal has retired. A new scope must
-         // still refuse work from the same cancelled operation.
-         let error = Cmd::new("sh")
++    /// The `worktrunkBin()` block, from its leading comment to the function's
++    /// closing brace. The end is found without its trailing newline, since a
++    /// Windows checkout gives the sources CRLF line endings.
++    fn worktrunk_bin_block(source: &str) -> &str {
++        let start = source
++            .find("// The worktrunk binary, chosen as")
++            .expect("worktrunkBin comment");
++        let len = source[start..].find("\n}").expect("worktrunkBin end") + 2;
++        &source[start..start + len]
++    }
++
++    /// Each plugin installs as a standalone file, so `worktrunkBin()` is copied
++    /// into all three rather than shared (#4698). A fix to one copy has to
++    /// reach the others.
++    #[test]
++    fn test_plugin_worktrunk_bin_copies_match() {
++        let pi = worktrunk_bin_block(include_str!("../../../dev/pi-extension.ts"));
++        assert_eq!(
++            worktrunk_bin_block(include_str!("../../../dev/omp-hook.ts")),
++            pi,
++            "dev/omp-hook.ts and dev/pi-extension.ts differ in worktrunkBin()"
++        );
++        assert_eq!(
++            worktrunk_bin_block(include_str!("../../../dev/opencode-plugin.ts")),
++            pi,
++            "dev/opencode-plugin.ts and dev/pi-extension.ts differ in worktrunkBin()"
++        );
++    }
++
+     // ==================== comment_out_config tests ====================
+ 
+     #[test]
+```
+
+---
+
+### Incident Patch 2: `12dc1b56` (2026-12-20)
+**Commit Message**: fix(shell): apply the cd directive and remove the cd file when wt's failure throws in PowerShell (#5196)
+
+With `$PSNativeCommandUseErrorActionPreference = $true` and
+`$ErrorActionPreference = 'Stop'` (PowerShell 7.3+), a failing `wt`
+throws out of the PowerShell wrapper before it reads the cd directive or
+removes its temp file. The shell stays where it was, unlike the same
+failure without that preference, and every failing call leaves a
+`tmp*.tmp` file in the temp directory. This moves the directive handling
+and the file removal into the `finally` around `wt`, so both run whether
+or not the failure throws. The error and `$LASTEXITCODE` still reach the
+caller unchanged.
+
+`test_powershell_wrapper_cleans_up_when_native_failure_throws` runs the
+wrapper over a native mock that writes a directive and exits 3. On the
+old template the shell doesn't move and the cd file stays. With this
+change the shell moves, the file is gone, the call still throws and
+`$LASTEXITCODE` is 3. The other PowerShell wrapper tests and the init
+snapshots pass locally, and clippy is clean.
+
+Found in the weekly sweep of recent failure mechanisms: #5117 and #5159
+each fixed a wrapper's cleanup on an error path in on
+
+**File**: `src/shell/snapshots/worktrunk__shell__tests__init_powershell.snap` (modified, +19/-17)
+```diff
+@@ -50,30 +50,32 @@ if ((Get-Command wt -ErrorAction SilentlyContinue) -or $env:WORKTRUNK_BIN) {
+             # Run wt with the parent-shell cd directive
+             $env:WORKTRUNK_DIRECTIVE_CD_FILE = $cdFile
+             & $wtBin @args
+-            $exitCode = $LASTEXITCODE
+         }
+         finally {
++            # With $PSNativeCommandUseErrorActionPreference, wt's nonzero exit
++            # throws, so the directive and cleanup run here, where the throw
++            # still reaches them.
++            $exitCode = $LASTEXITCODE
+             Remove-Item Env:\WORKTRUNK_DIRECTIVE_CD_FILE -ErrorAction SilentlyContinue
+-        }
+ 
+-        # Process the directive and clean it up even if cd throws.
+-        try {
+-            # cd file holds a raw path (no shell escaping needed)
+-            if ((Test-Path -LiteralPath $cdFile) -and (Get-Item -LiteralPath $cdFile).Length -gt 0) {
+-                $target = Get-Content -LiteralPath $cdFile -Raw
+-                if ($target) {
+-                    Set-Location -LiteralPath $target
+-                    # Set-Location is a cmdlet: a failure clears $? but leaves
+-                    # $LASTEXITCODE at wt's own status.
+-                    if (-not $? -and $exitCode -eq 0) {
+-                        $exitCode = 1
++            # Process the directive and clean it up even if cd throws.
++            try {
++                # cd file holds a raw path (no shell escaping needed)
++                if ((Test-Path -LiteralPath $cdFile) -and (Get-Item -LiteralPath $cdFile).Length -gt 0) {
++                    $target = Get-Content -LiteralPath $cdFile -Raw
++                    if ($target) {
++                        Set-Location -LiteralPath $target
++                        # Set-Location is a cmdlet: a failure clears $? but leaves
++                        # $LASTEXITCODE at wt's own status.
++                        if (-not $? -and $exitCode -eq 0) {
++                            $exitCode = 1
++                        }
+                     }
+                 }
+             }
+-
+-        }
+-        finally {
+-            Remove-Item -LiteralPath $cdFile -ErrorAction SilentlyContinue
++            finally {
++                Remove-Item -LiteralPath $cdFile -ErrorAction SilentlyContinue
++            }
+         }
+ 
+         # Propagate the exit code so scripts/CI can read $LASTEXITCODE.
+```
+
+**File**: `templates/powershell.ps1` (modified, +19/-17)
+```diff
+@@ -46,30 +46,32 @@ if ((Get-Command {{ cmd }} -ErrorAction SilentlyContinue) -or $env:WORKTRUNK_BIN
+             # Run wt with the parent-shell cd directive
+             $env:WORKTRUNK_DIRECTIVE_CD_FILE = $cdFile
+             & $wtBin @args
+-            $exitCode = $LASTEXITCODE
+         }
+         finally {
++            # With $PSNativeCommandUseErrorActionPreference, wt's nonzero exit
++            # throws, so the directive and cleanup run here, where the throw
++            # still reaches them.
++            $exitCode = $LASTEXITCODE
+             Remove-Item Env:\WORKTRUNK_DIRECTIVE_CD_FILE -ErrorAction SilentlyContinue
+-        }
+ 
+-        # Process the directive and clean it up even if cd throws.
+-        try {
+-            # cd file holds a raw path (no shell escaping needed)
+-            if ((Test-Path -LiteralPath $cdFile) -and (Get-Item -LiteralPath $cdFile).Length -gt 0) {
+-                $target = Get-Content -LiteralPath $cdFile -Raw
+-                if ($target) {
+-                    Set-Location -LiteralPath $target
+-                    # Set-Location is a cmdlet: a failure clears $? but leaves
+-                    # $LASTEXITCODE at wt's own status.
+-                    if (-not $? -and $exitCode -eq 0) {
+-                        $exitCode = 1
++            # Process the directive and clean it up even if cd throws.
++            try {
++                # cd file holds a raw path (no shell escaping needed)
++                if ((Test-Path -LiteralPath $cdFile) -and (Get-Item -LiteralPath $cdFile).Length -gt 0) {
++                    $target = Get-Content -LiteralPath $cdFile -Raw
++                    if ($target) {
++                        Set-Location -LiteralPath $target
++                        # Set-Location is a cmdlet: a failure clears $? but leaves
++                        # $LASTEXITCODE at wt's own status.
++                        if (-not $? -and $exitCode -eq 0) {
++                            $exitCode = 1
++                        }
+                     }
+                 }
+             }
+-
+-        }
+-        finally {
+-            Remove-Item -LiteralPath $cdFile -ErrorAction SilentlyContinue
++            finally {
++                Remove-Item -LiteralPath $cdFile -ErrorAction SilentlyContinue
++            }
+         }
+ 
+         # Propagate the exit code so scripts/CI can read $LASTEXITCODE.
+```
+
+**File**: `tests/integration_tests/shell_powershell.rs` (modified, +78/-0)
+```diff
+@@ -352,6 +352,84 @@ Write-Output "moved=$((Get-Location).Path -ne $before)"
+     );
+ }
+ 
++/// With `$PSNativeCommandUseErrorActionPreference` and `Stop`, a failing `wt`
++/// throws out of the wrapper. The wrapper still follows the cd directive and
++/// removes its cd file, as it does when the failure doesn't throw, and the
++/// caller still sees the error and `$LASTEXITCODE`.
++#[test]
++fn test_powershell_wrapper_cleans_up_when_native_failure_throws() {
++    let temp_dir = worktrunk::testing::test_tempdir();
++    let cd_temp = temp_dir.path().join("temp");
++    std::fs::create_dir(&cd_temp).unwrap();
++    let target = temp_dir.path().join("target");
++    std::fs::create_dir(&target).unwrap();
++    let target = dunce::canonicalize(&target).unwrap();
++
++    // `$PSNativeCommandUseErrorActionPreference` covers native commands only,
++    // so the mock is a native executable rather than a `.ps1`.
++    #[cfg(unix)]
++    let mock_bin = {
++        use std::os::unix::fs::PermissionsExt;
++        let path = temp_dir.path().join("mock-wt");
++        std::fs::write(
++            &path,
++            "#!/bin/sh\n[ -n \"$COMPLETE\" ] && exit 0\nprintf '%s' \"$WORKTRUNK_TEST_TARGET\" > \"$WORKTRUNK_DIRECTIVE_CD_FILE\"\nexit 3\n",
++        )
++        .unwrap();
++        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
++        path
++    };
++    #[cfg(windows)]
++    let mock_bin = {
++        let path = temp_dir.path().join("mock-wt.cmd");
++        std::fs::write(
++            &path,
++            "@echo off\r\nif defined COMPLETE exit /b 0\r\n<nul set /p=\"%WORKTRUNK_TEST_TARGET%\">\"%WORKTRUNK_DIRECTIVE_CD_FILE%\"\r\nexit /b 3\r\n",
++        )
++        .unwrap();
++        path
++    };
++
++    let wrapper = ShellInit::with_prefix(Shell::PowerShell, "wt".to_string())
++        .generate()
++        .unwrap();
++    let mock_bin_escaped = mock_bin.display().to_string().replace('\'', "''");
++    let script = format!(
++        r#"
++$env:WORKTRUNK_BIN = '{mock_bin_escaped}'
++{wrapper}
++$PSNativeCommandUseErrorActionPreference = $true
++$ErrorActionPreference = 'Stop'
++try {{ wt switch feature; Write-Output "threw=False" }} catch {{ Write-Output "threw=True" }}
++Write-Output "code=$LASTEXITCODE"
++Write-Output "pwd=$((Get-Location).Path)"
++"#
++    );
++
++    let output = crate::common::command_with_wt_env("pwsh")
++        .args(["-NoProfile", "-NonInteractive", "-Command", &script])
++        .env("TMP", &cd_temp)
++        .env("TEMP", &cd_temp)
++        .env("TMPDIR", &cd_temp)
++        .env("WORKTRUNK_TEST_TARGET", &target)
++        .output()
++        .expect("Failed to run pwsh");
++    let stdout = String::from_utf8_lossy(&output.stdout);
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    let context = format!("stdout: {stdout}\nstderr: {stderr}");
++    assert!(stdout.contains("threw=True"), "{context}");
++    assert!(stdout.contains("code=3"), "{context}");
++    assert!(
++        stdout.contains(&format!("pwd={}", target.display())),
++        "the directive must still apply.\n{context}"
++    );
++    let left: Vec<_> = std::fs::read_dir(&cd_temp)
++        .unwrap()
++        .map(|entry| entry.unwrap().file_name())
++        .collect();
++    assert!(left.is_empty(), "cd file left behind: {left:?}\n{context}");
++}
++
+ /// Write a `wt` into `dir` that appends `<label> <args>` to the file named by
+ /// `WORKTRUNK_TEST_CALL_LOG`, so the log shows which `wt` each call reached.
+ fn write_logging_wt(dir: &std::path::Path, label: &str) {
+```
+
+---
+
+### Incident Patch 3: `e3095a04` (2026-12-21)
+**Commit Message**: fix(git): keep other commands' temporary directories out of untracked-file listings (#5209)
+
+When `TMPDIR` is inside a worktree, a diff preview or `@±` count could
+include another command's temporary index directory as an untracked
+file. Both untracked-file listings now exclude Worktrunk's temporary
+directories by name, with `:(exclude,glob)**/worktrunk-temp-index-*/**`
+and `:(exclude,glob)**/worktrunk-list-objects-*/**` pathspecs alongside
+`.`, so the result no longer depends on whether a directory's
+`.gitignore` exists yet. Requested in #5205 after `test (linux)` failed
+there.
+
+**Cause.** Each `OwnedTempDir` hides itself from Git with a `.gitignore`
+inside it. That file doesn't exist until after the directory is created,
+and `remove_dir_all` can delete it before `owner`. The picker builds
+previews in parallel, so one preview's `git add --intent-to-add -- .`
+could see another preview's directory with `owner` but no `.gitignore`.
+That matches the [failed
+run](https://github.com/max-sixty/worktrunk/actions/runs/50722221988/job/156516870748),
+which listed `local-tmp/worktrunk-temp-index-QIDqKX/owner`.
+
+**Change.**
+- `TempIndex::register_untracked` (picker previews, `wt step diff`)
+st
+
+**File**: `src/git/repository/temp_dir.rs` (modified, +13/-0)
+```diff
+@@ -61,6 +61,19 @@ impl TempDirKind {
+     }
+ }
+ 
++/// Pathspecs for every file under the current directory except those in
++/// Worktrunk's temporary directories.
++///
++/// The `.gitignore` inside each directory is absent while the directory is
++/// being created or removed, so a listing that runs alongside another
++/// command's temporary index, when the system temp directory is inside a
++/// worktree, depends on these names instead. A caller removes an inherited
++/// `GIT_LITERAL_PATHSPECS`, which would disable the exclusions.
++pub(super) fn pathspecs_without_temp_dirs() -> impl Iterator<Item = String> {
++    std::iter::once(".".to_string())
++        .chain(TempDirKind::iter().map(|kind| format!(":(exclude,glob)**/{}*/**", kind.prefix())))
++}
++
+ /// A private temporary directory and the locked owner file that marks it in
+ /// use. Dropping it removes the directory.
+ #[derive(Debug)]
+```
+
+**File**: `src/git/repository/working_tree.rs` (modified, +75/-6)
+```diff
+@@ -13,7 +13,7 @@ use crate::styling::{eprintln, hint_message, suggest_command};
+ use color_print::cformat;
+ use dunce::canonicalize;
+ 
+-use super::temp_dir::{OwnedTempDir, TempDirKind};
++use super::temp_dir::{OwnedTempDir, TempDirKind, pathspecs_without_temp_dirs};
+ use super::{GitError, LineDiff, Repository};
+ use crate::git::{CommandError, PlumbingDiff};
+ 
+@@ -1019,8 +1019,18 @@ impl<'a> WorkingTree<'a> {
+     /// their contents as blobs. The real-index diff fills any tracked entry the
+     /// copied index misses because of racy stat data.
+     pub fn working_tree_diff_stats_with_untracked(&self) -> anyhow::Result<LineDiff> {
+-        let args = ["ls-files", "--others", "--exclude-standard", "-z"];
+-        let untracked_output = self.run_command_output(&args)?;
++        let args: Vec<String> = ["ls-files", "--others", "--exclude-standard", "-z", "--"]
++            .map(String::from)
++            .into_iter()
++            .chain(pathspecs_without_temp_dirs())
++            .collect();
++        let arg_refs: Vec<&str> = args.iter().map(String::as_str).collect();
++        // A user's exported literal setting would disable the exclusions.
++        let untracked_output = self
++            .git_command(&arg_refs)
++            .env_remove("GIT_LITERAL_PATHSPECS")
++            .run()
++            .with_context(|| format!("Failed to execute: git {}", args.join(" ")))?;
+         if !untracked_output.status.success() {
+             return Err(CommandError::from_failed_output("git", &args, &untracked_output).into());
+         }
+@@ -1363,17 +1373,28 @@ impl TempIndex {
+     /// Register untracked files in the temporary index without adding their
+     /// contents. A following `git diff <base>` can then include those files as
+     /// new while preserving the user's real index and staging state.
++    ///
++    /// [`pathspecs_without_temp_dirs`] leaves out other commands' temporary
++    /// directories when the system temp directory is inside the worktree.
+     pub(super) fn register_untracked(&self) -> anyhow::Result<()> {
+-        self.run_command([
++        let args: Vec<String> = [
+             "add",
+             "--intent-to-add",
+             // An untracked file may sit outside a sparse-checkout definition.
+             // Without --sparse git refuses the entire add, hiding both that
+             // file and otherwise-valid worktree changes from the preview.
+             "--sparse",
+             "--",
+-            ".",
+-        ])?;
++        ]
++        .map(String::from)
++        .into_iter()
++        .chain(pathspecs_without_temp_dirs())
++        .collect();
++        // A user's exported literal setting would disable the exclusions.
++        let command = self
++            .command(args.iter().cloned())
++            .env_remove("GIT_LITERAL_PATHSPECS");
++        run_checked(command, &args)?;
+         Ok(())
+     }
+ 
+@@ -1467,6 +1488,7 @@ mod tests {
+     use crate::git::{LineDiff, Repository};
+     use crate::shell_exec::Cmd;
+     use crate::testing::TestRepo;
++    use std::path::Path;
+ 
+     #[test]
+     fn lock_reason_errors_when_locked_is_unreadable() {
+@@ -1908,6 +1930,53 @@ mod tests {
+         );
+     }
+ 
++    /// Another command's temporary directory mid-creation or mid-removal, in a
++    /// system temp directory inside the worktree: its `.gitignore` is gone but
++    /// `owner` remains.
++    fn write_unprotected_temp_dirs(root: &Path) {
++        for name in [
++            "local-tmp/worktrunk-temp-index-QIDqKX",
++            "local-tmp/worktrunk-list-objects-QIDqKX",
++        ] {
++            std::fs::create_dir_all(root.join(name)).unwrap();
++            std::fs::write(root.join(name).join("owner"), "").unwrap();
++        }
++        std::fs::write(root.join("loose.txt"), "a\nb\n").unwrap();
++    }
++
++    #[test]
++    fn untracked_registration_skips_worktrunk_temp_dirs_without_gitignore() {
++        let test = TestRepo::with_initial_commit();
++        write_unprotected_temp_dirs(test.root_path());
++        let repo = Repository::at(test.root_path()).unwrap();
++        let wt = repo.worktree_at(test.root_path());
++
++        let index = wt.temp_index_with_untracked().unwrap();
++        let listed = index.run_command(["ls-files"]).unwrap();
++        assert!(listed.contains("loose.txt"), "{listed:?}");
++        assert!(!listed.contains("local-tmp"), "{listed:?}");
++
++        let stats = wt.working_tree_diff_stats_with_untracked().unwrap();
++        assert_eq!(stats.added, 2, "only loose.txt's lines");
++    }
++
++    #[test]
++    fn untracked_registration_with_only_worktrunk_temp_dirs_registers_nothing() {
++        let test = TestRepo::with_initial_commit();
++        write_unprotected_temp_dirs(test.root_path());
++        std::fs::remove_file(test.root_path().join("loose.txt")).unwrap();
++        let repo = Repository::at(test.root_path()).unwrap();
++        let wt = repo.worktree_at(test.root_path());
++
++        let index = wt.temp_index_with_untracked().unwrap();
++        let listed = index.run_command([
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5189** (2026-12-19): ci: set the Windows D: temp directory in test-setup instead of each job (@worktrunk-bot)
-- **PR #5188** (closed): Offer Throng for commit generation when detected on PATH (@Mattbusel)
-- **PR #5186** (2026-12-18): fix(copy): retry a directory read interrupted by EINTR (@worktrunk-bot)
-- **PR #5184** (2026-12-18): chore: remove .config/insta.yaml, whose only setting insta never reads (@worktrunk-bot)
-- **PR #5183** (2026-12-17): docs: fix stale references in repo skills, clawpatch specs and cloud.sh (@worktrunk-bot)
-- **PR #5182** (2026-12-17): test: fix the PowerShell completion check and reuse shared PTY env and SignalJob helpers (@worktrunk-bot)
+- **PR #5211** (2026-12-21): Pin the agent plugins' copied worktrunkBin() with a test, and drop a dead pkill from the demo build (@worktrunk-bot)
+- **PR #5209** (2026-12-21): fix(git): keep other commands' temporary directories out of untracked-file listings (@worktrunk-bot)
+- **PR #5208** (2026-12-21): chore: bump the flake-inputs group with 3 updates (@dependabot[bot])
+- **PR #5207** (2026-12-21): chore: bump taiki-e/install-action from 2.91.1 to 2.91.3 (@dependabot[bot])
+- **PR #5206** (2026-12-21): chore: bump jdx/packslip from 1.12.0 to 1.12.1 (@dependabot[bot])
+- **PR #5205** (2026-12-21): chore: bump the docs-site group across 1 directory with 4 updates (@dependabot[bot])
 
 ---
 
@@ -2150,66 +2504,3 @@ maintainer decision. The third a
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. copy): retry a directory read interrupted by EINTR
-
-**RULE**:
-When implementing operations in `src/copy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `a846ce9a`: copy): retry a directory read interrupted by EINTR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/copy.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-        let entries = match retry_interrupted(|| {
-            fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
-        }) {
-/// Runs `op` again while it fails with `EINTR`, as std's own read and write
-/// loops do.
-///
-/// A directory read on macOS has failed with `EINTR` while several
-/// background copies ran at once (#5185); reading the directory again from
-/// the start is safe. A signal that cancels the command stops the retries, so
-/// Ctrl-C still ends the copy.
-pub(crate) fn retry_interrupted<T>(mut op: impl FnMut() -> io::Result<T>) -> io::Result<T> {
-    loop {
-        match op() {
-            Err(e) if e.kind() == ErrorKind::Interrupted => {
-                #[cfg(unix)]
-                if crate::signal_forwarder::operation_interrupt_signal().is_some() {
-                    return Err(e);
-                }
-                tracing::debug!("retrying interrupted read: {e}");
-            }
-            result => return result,
-        }
-    }
-}
-
-    #[test]
-    fn test_retry_interrupted_retries_eintr_only() {
-        let mut calls = 0;
-        let result = retry_interrupted(|| {
-            calls += 1;
-            if calls < 3 {
-                Err(io::
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-        let entries = match fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
-        {
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a846ce9a` are properly handled with clean fallback behavior.

@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "5da51b07",
+    "sourceVersion": "254f2ab1",
     "license": "Apache-2.0",
-    "contentHash": "15b4096e25738f6c21a858d64aaa31663ac6e002d8621d26e1b26f3db1e67bdd",
-    "lastHarvestedAt": "2026-12-19T17:27:23.294Z",
+    "contentHash": "80d8b5e914b41d84b512c924a2100e1738aa3a01843607e28dae3ed66a8668e9",
+    "lastHarvestedAt": "2026-12-21T08:42:48.720Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "ec0ebb85",
+    "sourceVersion": "5a716d72",
     "license": "Apache-2.0",
-    "contentHash": "cf5c4f9e0a047923cf451df954add83bbe1d7ae64821cf147aae4a3c7956312e",
-    "lastHarvestedAt": "2026-12-18T19:41:40.019Z",
+    "contentHash": "19b805fe8349281892fa39c707746413ab610b22300b1e9485313c1a61f96090",
+    "lastHarvestedAt": "2026-12-21T08:47:15.369Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -14905,8 +14905,8 @@
     "sourceUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
     "sourceVersion": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "91ae6a14f1acd522ed6ed33ed93fe8e1656e14eef099fd1d5c67eebf1b023627",
-    "lastHarvestedAt": "2026-12-15T15:20:36.311Z",
+    "contentHash": "901d79742251646f49d7c6941269601561db19b35b7c488bc74d26a193c1c76c",
+    "lastHarvestedAt": "2026-12-21T08:42:57.768Z",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf"
   },
   "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored": {

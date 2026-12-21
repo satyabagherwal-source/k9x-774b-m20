@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T08:00:45.588Z",
+  "updated_at": "2026-12-21T08:48:31.573Z",
   "statistics": {
-    "total_nodes": 1143,
-    "total_edges": 396,
+    "total_nodes": 1145,
+    "total_edges": 397,
     "domain_distribution": {
-      "D": 547,
+      "D": 548,
       "M": 1,
       "H": 303,
       "J": 41,
       "K": 101,
-      "L": 32,
+      "L": 33,
       "G": 1,
       "F": 73,
       "B": 15,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 383,
+      "CONSTRAINED_BY_ARCHITECTURE": 384,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -25470,6 +25470,51 @@
       ],
       "created_at": "2026-12-21T08:00:45.588Z",
       "updated_at": "2026-12-21T08:00:45.588Z"
+    },
+    "DOM-D-655B1296": {
+      "id": "DOM-D-655B1296",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): max-sixty/worktrunk",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  \n> **Source**: github ([https://github.com/max-si -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  \n> **Source**: github ([https://github.com/max-si",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T08:47:19.476Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-21T08:47:48.536Z",
+      "updated_at": "2026-12-21T08:47:48.536Z"
+    },
+    "DOM-L-11B38345": {
+      "id": "DOM-L-11B38345",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "db: keep the legacy text manifest scan prefix backups read",
+      "summary": "Prevents defects observed in production commit `30313058`: db: keep the legacy text manifest scan prefix backups read. Unvalidated execution -> When implementing operations in `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`, engineers MUST enforce rigorous boundary validation",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://helixdb-helix-db/helixdb-helix-db-learnings.md",
+        "source_version": "5a716d72",
+        "observed_at": "2026-12-21T08:47:13.632Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (helixdb-helix-db)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-21T08:48:31.572Z",
+      "updated_at": "2026-12-21T08:48:31.572Z"
     }
   },
   "edges": [
@@ -29432,6 +29477,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-1FDCF823 [F] with Domain D",
       "created_at": "2026-12-21T06:43:27.958Z"
+    },
+    {
+      "id": "EDGE-EF53ACAFC603",
+      "sourceId": "DOM-L-11B38345",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-11B38345 [L] with Domain G",
+      "created_at": "2026-12-21T08:48:31.573Z"
     }
   ]
 }

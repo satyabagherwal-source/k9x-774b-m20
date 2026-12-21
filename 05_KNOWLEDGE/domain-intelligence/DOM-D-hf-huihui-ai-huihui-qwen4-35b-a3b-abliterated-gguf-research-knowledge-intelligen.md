@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
   "source_version": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T15:20:36.811Z",
+  "timestamp": "2026-12-21T08:42:58.135Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF) (Revision: `hf-huihui-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T15:20:36.811Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T08:42:58.135Z`  
 > **Learning ID**: `learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:20:35.143Z  
+> **Harvest Timestamp**: 2026-12-21T08:41:52.161Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1655161 downloads | 433 likes
+- **Stars / Engagement**: 3138748 downloads | 720 likes
 
 ---
 

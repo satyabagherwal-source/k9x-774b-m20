@@ -20726,3 +20726,8 @@
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T07:59:55.412Z` | `hf-systran-faster-whisper-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41463284` [Domain D] | Yes (`278cc476...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T08:00:45.594Z` | `darrylmorley-whatcable` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2007C062` [Domain D] | Yes (`c71cdb40...`) |
 | `CYCLE-20261221-DMCI` | `2026-12-21T08:24:06.498Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15246, Rule 15247, Rule 15248` | Yes (`392b4bd1...`) |
+| `CYCLE-20261221-1O97` | `2026-12-21T08:42:48.715Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | Yes (`80d8b5e9...`) |
+| `CYCLE-20261221-1V8K` | `2026-12-21T08:42:57.764Z` | `huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md` | Yes (`901d7974...`) |
+| `CYCLE-20261221-7E04` | `2026-12-21T08:47:15.364Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15249` | Yes (`19b805fe...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T08:47:48.540Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-655B1296` [Domain D] | Yes (`25269ffd...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T08:48:31.577Z` | `helixdb-helix-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-11B38345` [Domain L] | Yes (`d0e26b6a...`) |
