@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "61ce953e",
+    "sourceVersion": "e5601f4f",
     "license": "NOASSERTION",
-    "contentHash": "24e0edd8325199bfb86bd726c4bd9d1d569965703ba3f70344ccab1a47fd64d7",
-    "lastHarvestedAt": "2026-12-21T19:31:58.775Z",
+    "contentHash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
+    "lastHarvestedAt": "2026-12-21T20:30:39.734Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "36773a14",
+    "sourceVersion": "b2d19d8d",
     "license": "NOASSERTION",
-    "contentHash": "294e932de352c888b726d9ab20940ee55aa647f22509e28a0b9f4d8069889461",
-    "lastHarvestedAt": "2026-12-17T22:57:41.228Z",
+    "contentHash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
+    "lastHarvestedAt": "2026-12-21T20:30:36.535Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {

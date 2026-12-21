@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T20:17:44.665Z",
-    "lastVerified": "2026-12-21T20:17:44.665Z",
+    "lastChecked": "2026-12-21T20:30:43.529Z",
+    "lastVerified": "2026-12-21T20:30:43.529Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,12 +144,12 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T19:31:56.076Z",
-    "lastVerified": "2026-12-21T19:31:56.076Z",
+    "lastChecked": "2026-12-21T20:30:37.990Z",
+    "lastVerified": "2026-12-21T20:30:37.990Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "24e0edd8325199bfb86bd726c4bd9d1d569965703ba3f70344ccab1a47fd64d7",
+    "contentHash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1568,9 +1568,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-21T13:16:14.355Z",
+    "lastChecked": "2026-12-21T20:30:27.445Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-21T13:16:14.355Z"
+    "lastVerified": "2026-12-21T20:30:27.445Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3859,9 +3859,9 @@
   "svenstaro-miniserve": {
     "name": "miniserve",
     "officialUrl": "https://github.com/svenstaro/miniserve",
-    "lastChecked": "2026-12-20T03:26:43.925Z",
+    "lastChecked": "2026-12-21T20:30:17.565Z",
     "revisionIdentifier": "e62a928e",
-    "lastVerified": "2026-12-20T03:26:43.925Z"
+    "lastVerified": "2026-12-21T20:30:17.565Z"
   },
   "hf-baai-bge-m3": {
     "name": "BAAI/bge-m3",
@@ -4555,8 +4555,8 @@
     "officialUrl": "https://github.com/zarf-dev/zarf",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T15:59:21.682Z",
-    "lastVerified": "2026-12-20T15:59:21.682Z",
+    "lastChecked": "2026-12-21T20:30:24.925Z",
+    "lastVerified": "2026-12-21T20:30:24.925Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zarf-dev-zarf",
@@ -7192,22 +7192,21 @@
     "revisionIdentifier": "498fe258"
   },
   "dragonflydb-dragonfly": {
-    "name": "dragonfly",
+    "name": "dragonflydb/dragonfly",
     "officialUrl": "https://github.com/dragonflydb/dragonfly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-20T12:37:26.908Z",
-    "lastVerified": "2026-12-20T12:37:26.908Z",
+    "lastChecked": "2026-12-21T20:30:34.610Z",
+    "lastVerified": "2026-12-21T20:30:34.610Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "294e932de352c888b726d9ab20940ee55aa647f22509e28a0b9f4d8069889461",
+    "contentHash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "36773a14"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "crate-ci-typos": {
     "name": "typos",
@@ -10051,9 +10050,9 @@
   "sergdort-moderncleanarchitectureswiftui": {
     "name": "ModernCleanArchitectureSwiftUI",
     "officialUrl": "https://github.com/sergdort/ModernCleanArchitectureSwiftUI",
-    "lastChecked": "2026-12-18T07:34:12.517Z",
+    "lastChecked": "2026-12-21T20:30:22.370Z",
     "revisionIdentifier": "4fd07daa",
-    "lastVerified": "2026-12-18T07:34:12.517Z"
+    "lastVerified": "2026-12-21T20:30:22.370Z"
   },
   "exyte-popupview": {
     "name": "PopupView",
@@ -12119,9 +12118,9 @@
   "testing-library-dom-testing-library": {
     "name": "dom-testing-library",
     "officialUrl": "https://github.com/testing-library/dom-testing-library",
-    "lastChecked": "2026-12-16T00:38:44.930Z",
+    "lastChecked": "2026-12-21T20:30:19.894Z",
     "revisionIdentifier": "6049cc0b",
-    "lastVerified": "2026-12-16T00:38:44.930Z"
+    "lastVerified": "2026-12-21T20:30:19.894Z"
   },
   "sweetpad-dev-sweetpad": {
     "name": "sweetpad",

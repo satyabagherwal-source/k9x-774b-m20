@@ -20830,3 +20830,5 @@
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T19:58:54.072Z` | `genkit-ai-genkit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41FD5AC3` [Domain D] | Yes (`57f7a5be...`) |
 | `CYCLE-20261221-V2VP` | `2026-12-21T20:17:31.477Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`1a4db8c3...`) |
 | `CYCLE-20261221-V9XK` | `2026-12-21T20:17:40.616Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15327` | Yes (`711b25d0...`) |
+| `CYCLE-20261221-BWMP` | `2026-12-21T20:30:36.529Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15328` | Yes (`b5115129...`) |
+| `CYCLE-20261221-BZ3K` | `2026-12-21T20:30:39.728Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15329` | Yes (`280eacef...`) |

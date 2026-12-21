@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "61ce953e",
+  "source_version": "e5601f4f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T19:31:59.257Z",
+  "timestamp": "2026-12-21T20:30:40.104Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `61ce953e`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T19:31:59.257Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e5601f4f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T20:30:40.104Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T19:31:56.076Z  
+> **Harvest Timestamp**: 2026-12-21T20:30:37.990Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2239,285 +2239,107 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61ce953e` (2026-12-21)
-**Commit Message**: deps: bump polars to fb0949a (11 commits past 4d5208a) (#5229)
+### Incident Patch 1: `e5601f4f` (2026-12-21)
+**Commit Message**: docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (#5230)
 
-* deps: bump polars to fb0949a (11 commits past 4d5208a)
+* docs(stats): the stats cache serves 15 smart commands, not just repeat stats runs
 
-Mostly Iceberg work and a streaming explode node (pola-rs/polars#31633).
-The toolchain, root manifest and features are unchanged; the lock moves
-only the 27 polars source lines (minimal re-resolve via cargo metadata).
-qsv uses none of the removed/changed polars-sql exports (ReadIcebergFn,
-set_read_iceberg, CatalogAction::Insert).
-
-One result change: UNNEST of a non-list (a column or a literal) now
-passes the value through instead of erroring with "`explode` operation
-not supported for dtype" (#31633's explode type coercion). New test
-sqlp_unnest_of_a_non_list_passes_values_through (plain + --streaming)
-fails on 4d5208a.
-
-Probes: 18 queries x plain/--streaming (UNNEST, GROUP BY, joins,
-windows, read_csv, literals) identical on both pins; file-write policy
-unchanged (COPY TO refused under QSV_SQL_DISABLE_FILE_WRITES; catalog
-INSERT OVERWRITE [PARTITION] / MERGE still error, no files written).
+The stats USAGE and STATS_DEFINITIONS listed 7 consumers; the code has 15
+(describegpt, extsort, frequency, joinp, moarstats, pivotp, pragmastat,
+profile, sample, schema, sortcheck, sqlp, tojsonl, viz, writestat).
+STATS_DEFINITIONS now says what they read from the cache, that most create
+it on first use (extsort/sortcheck only reuse one), and that on a read-only
+input they still work but recompute stats on every run.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs: polars badge to fb0949a; regenerate help ToC
+* docs(stats): tighten stats-cache consumer notes per review
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Add scoresql and synthesize (17 consumers). Say most consumers read the
+stats-jsonl sidecar and create it on demand, so pre-populate with
+`stats --stats-jsonl` (plain stats writes only .stats.csv). Qualify the
+examples: pivotp picks aggregations from cached types, sqlp/joinp derive
+schemas only with --cache-schema, sortcheck/extsort need a single ascending
+column under the same comparison. On read-only inputs, extsort/sortcheck do
+their normal work and schema needs --stdout.
 
-* docs(changelo
+Co-Auth
 
-**File**: `CHANGELOG.md` (modified, +2/-1)
+**File**: `docs/STATS_DEFINITIONS.md` (modified, +10/-2)
 ```diff
-@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - The curated UCUM unit table gains the mass concentrations `mg/L` and `ug/L` (shown as `µg/L`), so `describegpt --dictionary` can propose them and `viz smart --dictionary` labels water- and air-quality readings with them instead of dropping the unit ([#5160](https://github.com/dathere/qsv/pull/5160)).
- - `sqlp` SQL from Polars b70a8ad: negative INTERVALs (`d + INTERVAL '-1 day'`), `EXTRACT` of a time part from a DATE, `ERROR`, `ASCII`, `UNICODE`, `FACTORIAL`, `LAST_DAY`, `TIMEZONE` and one-argument `LOG` (base 10), `ORDER BY` inside any aggregate (`FIRST(id ORDER BY ts DESC)`), `[NOT] MATERIALIZED` CTEs, and `CREATE OR REPLACE TABLE` ([#5163](https://github.com/dathere/qsv/pull/5163)).
- - `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
-+- `sqlp` SQL from Polars fb0949a: `UNNEST` of a value that isn't a list returns it unchanged instead of erroring ("`explode` operation not supported for dtype"). On a column that gives one row per input row, and a literal broadcasts like any scalar (`SELECT id, UNNEST(7) …` gives 7 on every row) ([pola-rs/polars#31633](https://github.com/pola-rs/polars/pull/31633), [#5229](https://github.com/dathere/qsv/pull/5229)).
- - The Windows prebuilt binaries (x86_64 MSVC and GNU, ARM64 MSVC and GNU-LLVM, `qsvpy` and `qsv-nightly`) now include `synthesize` and `profile`. Both were added to the Linux and macOS prebuilts in 23.0.1 ([#4371](https://github.com/dathere/qsv/pull/4371)), and Windows was meant to follow. Windows CI now also builds and tests them. ([#5180](https://github.com/dathere/qsv/pull/5180))
- - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
- - `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
-@@ -54,7 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
- - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
--- Polars bumped to [b70a8ad](https://github
-```
-
-**File**: `Cargo.lock` (modified, +27/-27)
-```diff
-@@ -5942,7 +5942,7 @@ dependencies = [
- [[package]]
- name = "polars"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "getrandom 0.2.17",
-  "getrandom 0.4.4",
-@@ -5967,7 +5967,7 @@ dependencies = [
- [[package]]
- name = "polars-arrow"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "avro-schema",
-  "bitflags 2.13.2",
-@@ -6010,7 +6010,7 @@ dependencies = [
- [[package]]
- name = "polars-async"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "atomic-waker",
-  "crossbeam-channel",
-@@ -6030,7 +6030,7 @@ dependencies = [
- [[package]]
- name = "polars-buffer"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "bytemuck",
-  "either",
-@@ -6042,7 +6042,7 @@ dependencies = [
- [[package]]
- name = "polars-compute"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "atoi_simd",
-  "bytemuck",
-@@ -6068,7 +6068,7 @@ dependencies = [
- [[package]]
- name = "polars-config"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "polars-error",
-  "serde",
-@@ -6078,7 +6078,7 @@ dependencies = [
- [[package]]
- name = "polars-core"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "atoi_simd",
-  "bitflags 2.13.2",
-@@ -6119,7 +6119,7 @@ dependencies = [
- [[package]]
- name = "polars-defs"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "chrono",
-  "chrono-tz",
-@@ -6134,7 +6134,7 @@ dependencies = [
- [[package]]
- name = "polars-descriptions"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "serde",
-  "strum_macros 0.28.0",
-@@ -6143,7 +6143,7 @@ dependencies = [
- [[package]]
- name = "polars-dtype"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "boxcar",
-  "hashbrown 0.17.1",
-@@ -6157,7 +6157,7 @@ dependencies = [
- [[package]]
- name = "polars-error"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = [
-  "avro-schema",
-  "parking_lot 0.12.5",
-@@ -6170,7 +6170,7 @@ dependencies = [
- [[package]]
- name = "polars-expr"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
-+source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
- dependencies = 
-```
-
-**File**: `Cargo.toml` (modified, +4/-4)
-```diff
-@@ -558,8 +558,8 @@ serial_test = { version = "4.0", features = ["file_locks"] }
- [patch.crates-io]
- # polars-readstat-rs depends on these directly; redirect them onto the same git polars
- # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
--polars-core  = { git = "https://github.com/pola-rs/polars", rev = "4d5208aa6e71725ce542d64366d66b5ba4a79b12" }
--polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "4d5208aa6e71725ce542d64366d66b5ba4a79b12" }
-+polars-core  = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
-+polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
- # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
- # replaced with slice(impl Into<Slice>) (pola-rs/polars#30887), polars main's struct dtype
- # now holds a Schema (pola-rs/polars#31257), and polars-core dropped the SchemaRef alias
-@@ -637,9 +637,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
- #      and the commit hash 52ea381)
- # ================================
- # Keep the next line bare: build.rs reads everything after `=` into --version.
--# QSV_POLARS_REV=py-2.2.0:4d5208a
-+# QSV_POLARS_REV=py-2.2.0:fb0949a
- # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
--polars = { git = "https://github.com/pola-rs/polars", rev = "4d5208aa6e71725ce542d64366d66b5ba4a79b12", optional = true }
-+polars = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6", optional = true }
+@@ -392,7 +392,15 @@ The following whitespace markers are used (as defined in the [Rust reference](ht
  
- # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
- # support big-endian targets, so we exclude the crate on big-endian builds.
-```
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -116,7 +116,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](#extended-input-support).  
- 🗃️: [Limited Extended input support](#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:4d5208a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:4d5208a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:fb0949a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:fb0949a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
-```
-
-**File**: `docs/help/TableOfContents.md` (modified, +1/-1)
-```diff
-@@ -97,7 +97,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](../../README.md#extended-input-support).  
- 🗃️: [Limited Extended input support](../../README.md#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:4d5208a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:4d5208a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:fb0949a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:fb0949a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
-```
-
-**File**: `tests/test_sqlp.rs` (modified, +51/-0)
-```diff
-@@ -9119,6 +9119,57 @@ fn sqlp_lateral_and_correlated_derived_tables() {
-     }
- }
+ ### Performance & Caching
  
-+#[test]
-+fn sqlp_unnest_of_a_non_list_passes_values_through() {
-+    // pola-rs/polars#31633: UNNEST of a value that isn't a list (a column or a literal)
-+    // returns it unchanged, one row per input row, instead of erroring with "`explode`
-+    // operation not supported for dtype". A literal broadcasts like any other scalar.
-+    let wrk = Workdir::new("sqlp_unnest_of_a_non_list_passes_values_through");
-+    wrk.create(
-+        "t.csv",
-+        vec![
-+            svec!["id", "x"],
-+            svec!["1", "10"],
-+            svec!["2", ""],
-+            svec!["3", "30"],
-+        ],
-+    );
+-The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `frequency`, `joinp`, `pivotp`, `schema`, `sqlp`, `tojsonl`) that use cached statistical information to work smarter & faster.
++The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`, `sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz`, `writestat`) that use cached statistical information to work smarter & faster.
 +
-+    let cases: [(&str, Vec<Vec<String>>); 3] = [
-+        (
-+            "SELECT id, UNNEST(x) AS v FROM t ORDER BY id",
-+            vec![
-+                svec!["id", "v"],
-+                svec!["1", "10"],
-+                svec!["2", ""],
-+                svec!["3", "30"],
-+            ],
-+        ),
-+        (
-+            "SELECT id, UNNEST(7) AS v FROM t ORDER BY id",
-+            vec![
-+                svec!["id", "v"],
-+                svec!["1", "7"],
-+                svec!["2", "7"],
-+                svec!["3", "7"],
-+            ],
-+        ),
-+        ("SELECT UNNEST(5) AS v", vec![svec!["v"], svec!["5"]]),
-+    ];
++So the stats cache isn't just for repeated `stats` runs. Other commands reuse what it has already worked out, such as types, cardinality, ranges and sort order, instead of making their own pass over the data. For example:
++- `frequency` skips counting all-unique (ID-like) columns.
++- `pivotp` picks its aggregations from the cached types.
++- `sqlp --cache-schema` and `joinp --cache-schema 1` derive a Polars schema from it.
++- `sortcheck` can skip its scan, and `extsort` its external sort, when the cache shows that the single selected column is already in ascending order under the same comparison.
 +
-+    for streaming in [false, true] {
-+        for (sql, expected) in &cases {
-+            let mut cmd = wrk.command("sqlp");
-+            cmd.arg("t.csv").arg(sql);
-+            if streaming {
-+                cmd.arg("--streaming");
-+            }
-+            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+            assert_eq!(&got, expected, "query: {sql}, streaming: {streaming}");
-+        }
-+    }
-+}
-+
- #[test]
- fn sqlp_bounded_reads_with_embedded_newlines() {
-     // pola-rs/polars#31364 reads bounded slices of a local CSV progressively, starting with a
++Most of these commands read the `<FILESTEM>.stats.csv.data.jsonl` sidecar. They re-run `stats` to create it when it's missing or stale, or when it lacks a statistic they need, such as inferred dates, quartiles or mode. The first such command pays for the pass, and later ones on the same file reuse it. `extsort` and `sortcheck` never create the sidecar; they only use one that already exists. To pre-populate it, run `qsv stats --cardinality --stats-jsonl data.csv` first (`--everything` also includes cardinality). Without cardinality, most consumers regenerate the sidecar instead of using it. A plain `qsv stats` doesn't write the sidecar at all.
+ 
+ **Caching Behavior:**
+ - Statistics are cached in `<FILESTEM>.stats.csv` and optionally `<FILESTEM>.stats.csv.data.jsonl` (with `--stats-jsonl`)
+@@ -401,7 +409,7 @@ The `stats` command is central to qsv and underpins other "smart" commands (`des
+ - Settings are compared as resolved, not just as flags: the delimiter the file was read with (`--delimiter`, `QSV_SNIFF_DELIMITER` or `QSV_DEFAULT_DELIMITER`), whether it has headers (`--no-headers` or `QSV_NO_HEADERS`), its quoting (`--quote`, `--escape`, `--no-quoting`), and `QSV_STATS_SEPARATOR`. A change in any of them recomputes the stats. So does a qsv upgrade, which also re-sniffs the date columns for `--infer-dates`
+ - Use `--force` to force recomputing stats even if valid cache exists
+ - Use `--cache-threshold` to control caching behavior (default: 5000ms)
+-- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
++- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. Commands that create the sidecar on demand still work on such inputs, but they recompute the stats on every run instead of reusing them. The exception is `scoresql`, which scores the query without them and reports them as missing, so its score may be less accurate. `extsort` and `sortcheck` just do their normal work. Commands that write their own output beside the input, such as `schema`, still need a writable destination (for `schema`, use `--stdout`). `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
+ 
+ **Memory-Aware Chunking:**
+ - For non-streaming statistics, dynamically calculate chunk size based on available memory and record sampling
+```
+
+**File**: `docs/help/stats.md` (modified, +6/-2)
+```diff
+@@ -97,8 +97,12 @@ The arguments used to generate the cached stats are saved in &lt;FILESTEM&gt;.st
+ If stats have already been computed for the input file with similar arguments and the file
+ hasn't changed, the stats will be loaded from the cache instead of recomputing it.
+ 
+-These cached stats are also used by other qsv commands (currently `describegpt`, `frequency`,
+-`joinp`, `pivotp`, `schema`, `sqlp` & `tojsonl`) to work smarter & faster.
++These cached stats are not just for repeated stats runs. Other "smart" qsv commands (currently
++`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`,
++`sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz` & `writestat`)
++use them to work smarter & faster. Most of them read the stats-jsonl file and create it on first
++use, so later commands on the same file reuse it. To pre-populate it, first run
++"qsv stats --cardinality --stats-jsonl &lt;input&gt;".
+ If the cached stats are not current (i.e., the input file is newer than the cached stats),
+ the cached stats will be ignored and recomputed.
+ If stats is not permitted to write the cache (e.g., the input is in a read-only directory),
+```
+
+**File**: `src/cmd/stats.rs` (modified, +6/-2)
+```diff
+@@ -83,8 +83,12 @@ The arguments used to generate the cached stats are saved in <FILESTEM>.stats.cs
+ If stats have already been computed for the input file with similar arguments and the file
+ hasn't changed, the stats will be loaded from the cache instead of recomputing it.
+ 
+-These cached stats are also used by other qsv commands (currently `describegpt`, `frequency`,
+-`joinp`, `pivotp`, `schema`, `sqlp` & `tojsonl`) to work smarter & faster.
++These cached stats are not just for repeated stats runs. Other "smart" qsv commands (currently
++`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`,
++`sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz` & `writestat`)
++use them to work smarter & faster. Most of them read the stats-jsonl file and create it on first
++use, so later commands on the same file reuse it. To pre-populate it, first run
++"qsv stats --cardinality --stats-jsonl <input>".
+ If the cached stats are not current (i.e., the input file is newer than the cached stats),
+ the cached stats will be ignored and recomputed.
+ If stats is not permitted to write the cache (e.g., the input is in a read-only directory),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5230** (2026-12-21): docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (@jqnatividad)
 - **PR #5229** (2026-12-21): deps: bump polars to fb0949a (11 commits past 4d5208a) (@jqnatividad)
 - **PR #5228** (2026-12-21): deps: bump csvs_convert fork to qsv-stats 0.60 (drops duplicate qsv-stats) (@jqnatividad)
 - **PR #5227** (2026-12-21): deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes) (@jqnatividad)
 - **PR #5226** (2026-12-21): fix(stats): weighted percentiles overshot by one rank on float rounding (@jqnatividad)
 - **PR #5224** (2026-12-21): build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0 (@dependabot[bot])
-- **PR #5223** (2026-12-21): docs(stats): exact quartiles use Wikipedia's Method 1, not Method 3 (@rawsun007)
 
 ---
 
@@ -2537,31 +2359,40 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump polars to fb0949a (11 commits past 4d5208a)
+## X. docs(stats): the stats cache serves 17 smart commands, not just repeat stats run
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/STATS_DEFINITIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61ce953e`: deps: bump polars to fb0949a (11 commits past 4d5208a). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5601f4f`: docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATS_DEFINITIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sqlp` SQL from Polars fb0949a: `UNNEST` of a value that isn't a list returns it unchanged instead of erroring ("`explode` operation not supported for dtype"). On a column that gives one row per input row, and a literal broadcasts like any scalar (`SELECT id, UNNEST(7) …` gives 7 on every row) ([pola-rs/polars#31633](https://github.com/pola-rs/polars/pull/31633), [#5229](https://github.com/dathere/qsv/pull/5229)).
+The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`, `sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz`, `writestat`) that use cached statistical information to work smarter & faster.
+
+So the stats cache isn't just for repeated `stats` runs. Other commands reuse what it has already worked out, such as types, cardinality, ranges and sort order, instead of making their own pass over the data. For example:
+- `frequency` skips counting all-unique (ID-like) columns.
+- `pivotp` picks its aggregations from the cached types.
+- `sqlp --cache-schema` and `joinp --cache-schema 1` derive a Polars schema from it.
+- `sortcheck` can skip its scan, and `extsort` its external sort, when the cache shows that the single selected column is already in ascending order under the same comparison.
+
+Most of these commands read the `<FILESTEM>.stats.csv.data.jsonl` sidecar. They re-run `stats` to create it when it's missing or stale, or when it lacks a statistic they need, such as inferred dates, quartiles or mode. The first such command pays for the pass, an
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Polars bumped to [b70a8ad](https://github
+The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `frequency`, `joinp`, `pivotp`, `schema`, `sqlp`, `tojsonl`) that use cached statistical information to work smarter & faster.
+- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61ce953e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5601f4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

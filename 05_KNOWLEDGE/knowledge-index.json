@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T20:17:50.470Z",
+  "last_updated": "2026-12-21T20:30:49.173Z",
   "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39306,
+  "total_items": 39311,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "61ce953e",
-      "content_hash": "20dbcdf11f8a90042eca732ac2fa5c15fdf611cd88a919838eea8961bfbd037b",
+      "source_version": "e5601f4f",
+      "content_hash": "d94e136c86b63e844b5c00d3b9aced629259eb69764f47a499f5b146dbbaf193",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T19:32:00.264Z"
+      "persisted_at": "2026-12-21T20:30:40.736Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1d95fccbd5c8ca9ea95df9e696ada02ff5e7035dbc5bf239c335342c45f7273",
+      "content_hash": "569bad7146f6a20fa79ba89410cd693b2de240e687df389f6af8b91766284a93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:38:33.576Z"
+      "persisted_at": "2026-12-21T20:30:47.220Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -112250,10 +112250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "17e7cfaa",
-      "content_hash": "fa1ecd74c784bd5a5ffa9ad654fc26adb6c28bda1795b66161421fe639211809",
+      "source_version": "b2d19d8d",
+      "content_hash": "3c8992147f365bbca6b3b36f605d3cdef79c33013619ae6420c6ded02a83fdfb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T17:43:35.973Z"
+      "persisted_at": "2026-12-21T20:30:37.208Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112262,10 +112262,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "36773a14",
-      "content_hash": "5753ec3e594862b8aa98234398cc8234f0d687e851a3c8ddf283f4b10ea22927",
+      "source_version": "b2d19d8d",
+      "content_hash": "8431cc3b62f2d22418f469de1ea28e62a0cadd2eed71c39a37828f83fc67db06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:57:42.234Z"
+      "persisted_at": "2026-12-21T20:30:37.560Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -112287,9 +112287,9 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4ed7e39b66047dc039a2cd65982d1ce2b853c8896c6bc23af65982034bb0ea9",
+      "content_hash": "c2193d42aa5ef2d317271ea368e82b92e8aa1d102ecf6865560b8ebe9cbb6454",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T09:56:41.566Z"
+      "persisted_at": "2026-12-21T20:30:44.803Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning",
@@ -112299,9 +112299,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb-dragonfly-learnings",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "c90724f87d0212911bbc3d865ff2c11463d7f84067e172e1cf2b0210391450aa",
+      "content_hash": "12adba93b33c33c06a999ba5958cc4cdc8c8eef8922f262fa915f3ae0ac77084",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:56:41.865Z"
+      "persisted_at": "2026-12-21T20:30:45.084Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -224248,8 +224248,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "3f7f8622",
-      "content_hash": "637d8b6e4335c002f1efa216c621b43924b15909c8565ffb2ce2d98fe38e6019",
+      "source_version": "e5601f4f",
+      "content_hash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224837,6 +224837,11 @@
           "number": 15296,
           "title": "bump qsv-stats to 0.60 (exact percentile order and rank fixes)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15329,
+          "title": "docs(stats): the stats cache serves 17 smart commands, not just repeat stats run",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224844,7 +224849,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T16:37:50.090Z",
+      "verified_at": "2026-12-21T20:30:39.324Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226562,10 +226567,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "61ce953e",
-      "content_hash": "78e04750d42c1ff8b76689c3ea6482d9fcdb6d1fb301c8adff91e9a9726cf4a2",
+      "source_version": "e5601f4f",
+      "content_hash": "a53431f9c07b1c37569445f620a896fa8042c90dd1be8d7ec6d517dd83fe025f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T19:31:59.806Z"
+      "persisted_at": "2026-12-21T20:30:40.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -226635,9 +226640,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "8416ce5423c1e9edf2f3e5dd76fbb884af0411d35c7f8c022e211bc68eafefa4",
+      "content_hash": "e38160730cb857d4dcaca240ecf2b6fee1755cac6275c93605b742b287a99b42",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T16:38:33.214Z"
+      "persisted_at": "2026-12-21T20:30:46.936Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -253126,8 +253131,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "36773a14",
-      "content_hash": "294e932de352c888b726d9ab20940ee55aa647f22509e28a0b9f4d8069889461",
+      "source_version": "b2d19d8d",
+      "content_hash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -253255,6 +253260,11 @@
           "number": 14687,
           "title": "bound negative COUNT in HRANDFIELD/ZRANDMEMBER/SRANDMEMBER",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15328,
+          "title": "configure the minimum TCP retransmission timeout on Linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253262,7 +253272,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T22:57:40.868Z",
+      "verified_at": "2026-12-21T20:30:36.170Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -543215,13 +543225,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VGWX-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C5WH-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cda9eeeb215211d54d1bc2e06fcaf8b4b1fbaa83a2796e64b1df9c61c51a473",
+      "content_hash": "ef5d8d3702f5b43f459e3bae7edef526aae1ce4bca1ac382836359c022597baa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T20:17:49.665Z"
+      "persisted_at": "2026-12-21T20:30:48.545Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -543231,9 +543241,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b3b67d971c57a44bd29af3a4340d6c31ff309312d04440ce29440b677855330",
+      "content_hash": "c7011fbb757d963b51521bd5d35b850145c74d4ff36f9f8f6d301bb14b7368fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T20:17:50.145Z"
+      "persisted_at": "2026-12-21T20:30:48.888Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -543243,9 +543253,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3795c6df3e0ba4cb85e9448668297a56c089a9c29ef3e75736531fad64ee03a7",
+      "content_hash": "37ba0fb419e01a1e6aa283f2af1f54e7a296d04899e23d45a98f3d298653f91e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T20:17:50.470Z"
+      "persisted_at": "2026-12-21T20:30:49.173Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -552295,6 +552305,70 @@
       "content_hash": "75eb363fb5bc9957005534b55bb550df770b602ba3f5c85bfe5ccacef94ef121",
       "domain_letter": "I",
       "persisted_at": "2026-12-21T20:17:47.244Z"
+    },
+    "rule-15328": {
+      "learning_id": "rule-15328",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15328,
+      "title": "configure the minimum TCP retransmission timeout on Linux",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "b2d19d8d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T20:30:36.170Z"
+    },
+    "candidate_directive-configure-the-minimum-tcp-retransmission-timeout-on-linux": {
+      "item_id": "candidate_directive-configure-the-minimum-tcp-retransmission-timeout-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BWWL-configure-the-minimum-tcp-retransmission-timeout-on-linux.md",
+      "title": "configure the minimum TCP retransmission timeout on Linux",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "b2d19d8d",
+      "content_hash": "ed875b110baadc1be94aa554701804ef5cd034a0cecae665cccb77a1a5bee58f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T20:30:36.886Z"
+    },
+    "rule-15329": {
+      "learning_id": "rule-15329",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15329,
+      "title": "docs(stats): the stats cache serves 17 smart commands, not just repeat stats run",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "e5601f4f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T20:30:39.324Z"
+    },
+    "candidate_directive-docs-stats-the-stats-cache-serves-17-smart-commands-not-just-repeat-stats-run": {
+      "item_id": "candidate_directive-docs-stats-the-stats-cache-serves-17-smart-commands-not-just-repeat-stats-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C4F0-docs-stats-the-stats-cache-serves-17-smart-commands-not-just-repeat-stats-run.md",
+      "title": "docs(stats): the stats cache serves 17 smart commands, not just repeat stats run",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b7df137a7c48d00c411dd51c07e6a69d5c1ab0d68cab470bad3ba8b4c509e831",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T20:30:46.620Z"
+    },
+    "candidate_directive-facade-configure-the-minimum-tcp-retransmission-timeout-on-linux": {
+      "item_id": "candidate_directive-facade-configure-the-minimum-tcp-retransmission-timeout-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C2RH-facade-configure-the-minimum-tcp-retransmission-timeout-on-linux.md",
+      "title": "facade): configure the minimum TCP retransmission timeout on Linux",
+      "repository": "dragonflydb-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b1974fe8111ae75cfd471a7567e78babc6e309b4d775e545f4f7b6cb1513beba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T20:30:44.479Z"
     }
   },
   "ai-builder-brain": {

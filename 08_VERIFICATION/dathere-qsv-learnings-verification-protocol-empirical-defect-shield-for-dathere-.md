@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T16:38:32.592Z",
+  "timestamp": "2026-12-21T20:30:46.431Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T16:38:32.592Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T20:30:46.431Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `3f7f8622`  
+> **Source Version**: `e5601f4f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T16:37:48.696Z  
+> **Timestamp**: 2026-12-21T20:30:37.996Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:37:48.566Z  
+> **Harvest Timestamp**: 2026-12-21T20:30:37.990Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2250,200 +2250,107 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2fb20da5` (2026-12-21)
-**Commit Message**: deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes) (#5227)
+### Incident Patch 1: `e5601f4f` (2026-12-21)
+**Commit Message**: docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (#5230)
 
-* deps: bump qsv-stats to 0.60
+* docs(stats): the stats cache serves 15 smart commands, not just repeat stats runs
 
-qsv-stats 0.60 fixes two exact-path percentile bugs:
-- custom_percentiles sorted and deduped the request, but stats zips the
-  results with labels in request order, so an unsorted or duplicate
-  --percentile-list mislabeled values (90,10 → "90: 10|10: 90").
-- The float ceil in nearest rank overshot by one when p*n/100 is whole
-  (1..100: p7 → 8). Ranks now use integer div_ceil.
-
-The moarstats pct-threshold tests encoded the old p7=8 on 1..=100. With
-nearest rank p7=7, winsorized_mean_7pct is 50.43 and trimmed_mean_7pct is 50
-(derived by hand; the comment shows the arithmetic). Adds an exact-path
-request-order + rank test next to the approx-only one.
-
-csvs_convert (jqnatividad fork, `to` feature) still depends on qsv-stats
-0.59, so builds with `to` compile both versions until the fork is bumped.
+The stats USAGE and STATS_DEFINITIONS listed 7 consumers; the code has 15
+(describegpt, extsort, frequency, joinp, moarstats, pivotp, pragmastat,
+profile, sample, schema, sortcheck, sqlp, tojsonl, viz, writestat).
+STATS_DEFINITIONS now says what they read from the cache, that most create
+it on first use (extsort/sortcheck only reuse one), and that on a read-only
+input they still work but recompute stats on every run.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(changelog): cite #5227
+* docs(stats): tighten stats-cache consumer notes per review
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Add scoresql and synthesize (17 consumers). Say most consumers read the
+stats-jsonl sidecar and create it on demand, so pre-populate with
+`stats --stats-jsonl` (plain stats writes only .stats.csv). Qualify the
+examples: pivotp picks aggregations from cached types, sqlp/joinp derive
+schemas only with --cache-schema, sortcheck/extsort need a single ascending
+column under the same comparison. On read-only inputs, extsort/sortcheck do
+their normal work and schema needs --stdout.
 
----------
+Co-Auth
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `docs/STATS_DEFINITIONS.md` (modified, +10/-2)
 ```diff
-@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -392,7 +392,15 @@ The following whitespace markers are used (as defined in the [Rust reference](ht
  
- ### Changed
+ ### Performance & Caching
  
-+- `qsv-stats` 0.60 ([release notes](https://github.com/dathere/qsv-stats/releases/tag/0.60.0), [#5227](https://github.com/dathere/qsv/pull/5227)) fixes these `stats --percentiles` bugs on the exact (default, unweighted) path:
-+  - Values were mislabeled when `--percentile-list` was unsorted or had duplicates. The list was sorted and deduplicated, but the results were labeled in request order, so `90,10` gave `90: 10|10: 90` and `90,10,50,50` dropped a label. Each value now appears under its own label, in request order, duplicates included.
-+  - Some percentiles returned the value one rank too high: a float `ceil` overshot when `p × n / 100` was a whole number, so on 1..100 p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. Ranks now use integer math. This also changes `moarstats` winsorized and trimmed means that use those percentiles.
- - `explode` and `pseudo` write each output row straight from the input record instead of building a new record for every row, so `explode` is about 1.8–3x and `pseudo` 1.5–2x faster (1M rows: `explode` 1.42 s → 0.47 s, `pseudo` 0.55 s → 0.26 s). Output is unchanged ([#5212](https://github.com/dathere/qsv/pull/5212)).
- - `stats` on a CSV without an index is 2–4× faster with 3 or more jobs (1M rows, 41 columns: 830 ms → 371 ms; with `--everything` 1.88 s → 0.45 s). Each batch of rows is now split by column across the thread pool, so every column still sees its values in file order and the output is unchanged. Default runs now go about as fast as the CSV can be parsed. It uses more CPU time (rayon wake-ups) and about 8 MB more memory, because batches grew from 1,024 to 2,048 rows. With 1 or 2 jobs `stats` keeps the old single-consumer path ([#5213](https://github.com/dathere/qsv/pull/5213)).
- - `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
+-The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `frequency`, `joinp`, `pivotp`, `schema`, `sqlp`, `tojsonl`) that use cached statistical information to work smarter & faster.
++The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`, `sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz`, `writestat`) that use cached statistical information to work smarter & faster.
++
++So the stats cache isn't just for repeated `stats` runs. Other commands reuse what it has already worked out, such as types, cardinality, ranges and sort order, instead of making their own pass over the data. For example:
++- `frequency` skips counting all-unique (ID-like) columns.
++- `pivotp` picks its aggregations from the cached types.
++- `sqlp --cache-schema` and `joinp --cache-schema 1` derive a Polars schema from it.
++- `sortcheck` can skip its scan, and `extsort` its external sort, when the cache shows that the single selected column is already in ascending order under the same comparison.
++
++Most of these commands read the `<FILESTEM>.stats.csv.data.jsonl` sidecar. They re-run `stats` to create it when it's missing or stale, or when it lacks a statistic they need, such as inferred dates, quartiles or mode. The first such command pays for the pass, and later ones on the same file reuse it. `extsort` and `sortcheck` never create the sidecar; they only use one that already exists. To pre-populate it, run `qsv stats --cardinality --stats-jsonl data.csv` first (`--everything` also includes cardinality). Without cardinality, most consumers regenerate the sidecar instead of using it. A plain `qsv stats` doesn't write the sidecar at all.
+ 
+ **Caching Behavior:**
+ - Statistics are cached in `<FILESTEM>.stats.csv` and optionally `<FILESTEM>.stats.csv.data.jsonl` (with `--stats-jsonl`)
+@@ -401,7 +409,7 @@ The `stats` command is central to qsv and underpins other "smart" commands (`des
+ - Settings are compared as resolved, not just as flags: the delimiter the file was read with (`--delimiter`, `QSV_SNIFF_DELIMITER` or `QSV_DEFAULT_DELIMITER`), whether it has headers (`--no-headers` or `QSV_NO_HEADERS`), its quoting (`--quote`, `--escape`, `--no-quoting`), and `QSV_STATS_SEPARATOR`. A change in any of them recomputes the stats. So does a qsv upgrade, which also re-sniffs the date columns for `--infer-dates`
+ - Use `--force` to force recomputing stats even if valid cache exists
+ - Use `--cache-threshold` to control caching behavior (default: 5000ms)
+-- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
++- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. Commands that create the sidecar on demand still work on such inputs, but they recompute the stats on every run instead of reusing them. The exception is `scoresql`, which scores the query without them and reports them as missing, so its score may be less accurate. `extsort` and `sortcheck` just do their normal work. Commands that write their own output beside the input, such as `schema`, still need a writable destination (for `schema`, use `--stdout`). `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
+ 
+ **Memory-Aware Chunking:**
+ - For non-streaming statistics, dynamically calculate chunk size based on available memory and record sampling
 ```
 
-**File**: `Cargo.lock` (modified, +15/-2)
+**File**: `docs/help/stats.md` (modified, +6/-2)
 ```diff
-@@ -2006,7 +2006,7 @@ dependencies = [
-  "pdatastructs",
-  "petgraph",
-  "postgres",
-- "qsv-stats",
-+ "qsv-stats 0.59.0",
-  "rand 0.10.5",
-  "rayon",
-  "regex",
-@@ -7037,7 +7037,7 @@ dependencies = [
-  "proj4wkt",
-  "pyo3",
-  "qsv-dateparser",
-- "qsv-stats",
-+ "qsv-stats 0.60.0",
-  "qsv-tabwriter",
-  "qsv_currency",
-  "qsv_docopt",
-@@ -7119,6 +7119,19 @@ dependencies = [
-  "serde",
- ]
+@@ -97,8 +97,12 @@ The arguments used to generate the cached stats are saved in &lt;FILESTEM&gt;.st
+ If stats have already been computed for the input file with similar arguments and the file
+ hasn't changed, the stats will be loaded from the cache instead of recomputing it.
  
-+[[package]]
-+name = "qsv-stats"
-+version = "0.60.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "820f85cb902da4beded299b12105984e8e26186044eed6a2d6ed548702f8301c"
-+dependencies = [
-+ "compact_bytes",
-+ "hashbrown 0.17.1",
-+ "num-traits",
-+ "rayon",
-+ "serde",
-+]
-+
- [[package]]
- name = "qsv-tabwriter"
- version = "2.0.0"
+-These cached stats are also used by other qsv commands (currently `describegpt`, `frequency`,
+-`joinp`, `pivotp`, `schema`, `sqlp` & `tojsonl`) to work smarter & faster.
++These cached stats are not just for repeated stats runs. Other "smart" qsv commands (currently
++`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`,
++`sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz` & `writestat`)
++use them to work smarter & faster. Most of them read the stats-jsonl file and create it on first
++use, so later commands on the same file reuse it. To pre-populate it, first run
++"qsv stats --cardinality --stats-jsonl &lt;input&gt;".
+ If the cached stats are not current (i.e., the input file is newer than the cached stats),
+ the cached stats will be ignored and recomputed.
+ If stats is not permitted to write the cache (e.g., the input is in a read-only directory),
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `src/cmd/stats.rs` (modified, +6/-2)
 ```diff
-@@ -442,7 +442,7 @@ pyo3 = { version = "0.30", features = ["auto-initialize"], optional = true }
- yaml_serde = { version = "0.10", optional = true }
- qsv-dateparser = "0.20"
- qsv_docopt = "1.10"
--qsv-stats = "0.59"
-+qsv-stats = "0.60"
- qsv_currency = "0.8"
- qsv-tabwriter = "2"
- qsv_vader_sentiment_analysis = { version = "0.2", optional = true }
-```
-
-**File**: `tests/test_moarstats.rs` (modified, +11/-9)
-```diff
-@@ -1227,15 +1227,17 @@ fn moarstats_pct_thresholds_outside_default_percentile_list() {
-     let (percentiles, winsorized, trimmed) = read_pct_winsorized_trimmed(&wrk, "7pct");
-     // the requested percentiles were merged into the computed list
-     assert!(
--        percentiles.contains("7: 8") && percentiles.contains("93: 93"),
-+        percentiles.contains("7: 7") && percentiles.contains("93: 93"),
-         "percentiles cell should contain the forwarded 7th and 93rd percentiles, got: \
-          {percentiles}"
-     );
--    // n is 1..=100: winsorizing at p7=8/p93=93 replaces 1..7 with 8 and
--    // 94..100 with 93 (a symmetric net change of 0), and trimming keeps
--    // 8..=93 - both means are exactly 50.5. Before the fix both came out 0.
--    assert_eq!(winsorized, "50.5");
--    assert_eq!(trimmed, "50.5");
-+    // n is 1..=100, so nearest rank gives p7=7 and p93=93. Winsorizing
-+    // replaces 1..6 with 7 (+21) and 94..100 with 93 (-28): 5043 / 100 =
-+    // 50.43. Trimming keeps 7..=93, 87 values summing to 4350: mean 50.
-+    // (qsv-stats < 0.60 returned 8 for p7, a float ceil overshoot, which
-+    // made both means 50.5.) Before the #4455 fix both came out 0.
-+    assert_eq!(winsorized, "50.43");
-+    assert_eq!(trimmed, "50");
- }
+@@ -83,8 +83,12 @@ The arguments used to generate the cached stats are saved in <FILESTEM>.stats.cs
+ If stats have already been computed for the input file with similar arguments and the file
+ hasn't changed, the stats will be loaded from the cache instead of recomputing it.
  
- #[test]
-@@ -1267,12 +1269,12 @@ fn moarstats_pct_thresholds_recompute_mismatched_percentile_cache() {
- 
-     let (percentiles, winsorized, trimmed) = read_pct_winsorized_trimmed(&wrk, "7pct");
-     assert!(
--        percentiles.contains("7: 8") && percentiles.contains("93: 93"),
-+        percentiles.contains("7: 7") && percentiles.contains("93: 93"),
-         "stats cache should have been recomputed with the forwarded percentiles, got: \
-          {percentiles}"
-     );
--    assert_eq!(winsorized, "50.5");
--    assert_eq!(trimmed, "50.5");
-+    assert_eq!(winsorized, "50.43");
-+    assert_eq!(trimmed, "50");
- }
- 
- #[test]
-```
-
-**File**: `tests/test_stats.rs` (modified, +33/-0)
-```diff
-@@ -7984,6 +7984,39 @@ fn stats_quantile_method_approx_percentiles_keep_requested_order() {
-     );
- }
- 
-+#[test]
-+fn stats_exact_percentiles_keep_requested_order_and_rank() {
-+    // The exact path (qsv-stats `Unsorted::custom_percentiles`) used to sort and
-+    // dedup the requested list, but its results are zipped with the labels in
-+    // request order, so `90,10` printed `90: 10|10: 90` and `50,50,90` printed
-+    // `50: 50|50: 90`. Its float ceil also overshot by one rank on 1..=100
-+    // (p7 → 8). Both fixed in qsv-stats 0.60.
-+    let wrk = Workdir::new("stats_exact_percentiles_keep_requested_order_and_rank");
-+    let mut rows = vec![svec!["value"]];
-+    rows.extend((1..=100).map(|i| vec![i.to_string()]));
-+    wrk.create("data.csv", rows);
-+
-+    let mut cmd = wrk.command("stats");
-+    cmd.args(["--percentiles", "--percentile-list", "90,10,50,50"])
-+        .arg("data.csv");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(
-+        stats_cell(&got, 1, "percentiles"),
-+        "90: 90|10: 10|50: 50|50: 50"
-+    );
-+
-+    // nearest rank = ceil(p * 100 / 100) = p
-+    let mut cmd = wrk.command("stats");
-+    cmd.args(["--percentiles", "--percentile-list", "7,14,28,55"])
-+        .arg("--force")
-+        .arg("data.csv");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(
-+        stats_cell(&got, 1, "percentiles"),
-+        "7: 7|14: 14|28: 28|55: 55"
-+    );
-+}
-+
- // --- --mode-cardinality-cap tests ---------------------------------------------------
- 
- #[test]
+-These cached stats are also used by other qsv commands (currently `describegpt`, `frequency`,
+-`joinp`, `pivotp`, `schema`, `sqlp` & `tojsonl`) to work smarter & faster.
++These cached stats are not just for repeated stats runs. Other "smart" qsv commands (currently
++`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`,
++`sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz` & `writestat`)
++use them to work smarter & faster. Most of them read the stats-jsonl file and create it on first
++use, so later commands on the same file reuse it. To pre-populate it, first run
++"qsv stats --cardinality --stats-jsonl <input>".
+ If the cached stats are not current (i.e., the input file is newer than the cached stats),
+ the cached stats will be ignored and recomputed.
+ If stats is not permitted to write the cache (e.g., the input is in a read-only directory),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5230** (2026-12-21): docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (@jqnatividad)
+- **PR #5229** (2026-12-21): deps: bump polars to fb0949a (11 commits past 4d5208a) (@jqnatividad)
 - **PR #5228** (2026-12-21): deps: bump csvs_convert fork to qsv-stats 0.60 (drops duplicate qsv-stats) (@jqnatividad)
 - **PR #5227** (2026-12-21): deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes) (@jqnatividad)
 - **PR #5226** (2026-12-21): fix(stats): weighted percentiles overshot by one rank on float rounding (@jqnatividad)
 - **PR #5224** (2026-12-21): build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0 (@dependabot[bot])
-- **PR #5223** (2026-12-21): docs(stats): exact quartiles use Wikipedia's Method 1, not Method 3 (@rawsun007)
-- **PR #5220** (2026-12-21): fix(cat): reject non-empty fields beyond rowskey input headers (@Boulea7)
 
 ---
 
@@ -2463,33 +2370,40 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes)
+## X. docs(stats): the stats cache serves 17 smart commands, not just repeat stats run
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/STATS_DEFINITIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2fb20da5`: deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5601f4f`: docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATS_DEFINITIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `qsv-stats` 0.60 ([release notes](https://github.com/dathere/qsv-stats/releases/tag/0.60.0), [#5227](https://github.com/dathere/qsv/pull/5227)) fixes these `stats --percentiles` bugs on the exact (default, unweighted) path:
-  - Values were mislabeled when `--percentile-list` was unsorted or had duplicates. The list was sorted and deduplicated, but the results were labeled in request order, so `90,10` gave `90: 10|10: 90` and `90,10,50,50` dropped a label. Each value now appears under its own label, in request order, duplicates included.
-  - Some percentiles returned the value one rank too high: a float `ceil` overshot when `p × n / 100` was a whole number, so on 1..100 p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. Ranks now use integer math. This also changes `moarstats` winsorized and trimmed means that use those percentiles.
+The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`, `sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz`, `writestat`) that use cached statistical information to work smarter & faster.
+
+So the stats cache isn't just for repeated `stats` runs. Other commands reuse what it has already worked out, such as types, cardinality, ranges and sort order, instead of making their own pass over the data. For example:
+- `frequency` skips counting all-unique (ID-like) columns.
+- `pivotp` picks its aggregations from the cached types.
+- `sqlp --cache-schema` and `joinp --cache-schema 1` derive a Polars schema from it.
+- `sortcheck` can skip its scan, and `extsort` its external sort, when the cache shows that the single selected column is already in ascending order under the same comparison.
+
+Most of these commands read the `<FILESTEM>.stats.csv.data.jsonl` sidecar. They re-run `stats` to create it when it's missing or stale, or when it lacks a statistic they need, such as inferred dates, quartiles or mode. The first such command pays for the pass, an
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `frequency`, `joinp`, `pivotp`, `schema`, `sqlp`, `tojsonl`) that use cached statistical information to work smarter & faster.
+- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2fb20da5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5601f4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

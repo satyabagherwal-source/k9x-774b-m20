@@ -20863,3 +20863,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-41fd5ac3` | `project://genkit-ai-genkit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md` | 2026-12-21T19:58:54.072Z |
 | `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `282be8aa` | Multi-dimensional audit evidence | 2026-12-21T20:17:31.485Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `02971700` | Multi-dimensional audit evidence | 2026-12-21T20:17:40.623Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `b2d19d8d` | Multi-dimensional audit evidence | 2026-12-21T20:30:36.535Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e5601f4f` | Multi-dimensional audit evidence | 2026-12-21T20:30:39.734Z |

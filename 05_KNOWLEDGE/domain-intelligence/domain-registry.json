@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T20:17:50.145Z",
+  "last_updated": "2026-12-21T20:30:48.888Z",
   "total_records": 4575,
   "domains": {
     "A": {
@@ -10408,8 +10408,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "fa1ecd74c784bd5a5ffa9ad654fc26adb6c28bda1795b66161421fe639211809",
-      "created_at": "2026-12-16T17:43:35.973Z"
+      "content_hash": "3c8992147f365bbca6b3b36f605d3cdef79c33013619ae6420c6ded02a83fdfb",
+      "created_at": "2026-12-21T20:30:37.208Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -10426,8 +10426,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "b4ed7e39b66047dc039a2cd65982d1ce2b853c8896c6bc23af65982034bb0ea9",
-      "created_at": "2026-12-15T09:56:41.566Z"
+      "content_hash": "c2193d42aa5ef2d317271ea368e82b92e8aa1d102ecf6865560b8ebe9cbb6454",
+      "created_at": "2026-12-21T20:30:44.803Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -14632,8 +14632,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "78e04750d42c1ff8b76689c3ea6482d9fcdb6d1fb301c8adff91e9a9726cf4a2",
-      "created_at": "2026-12-21T19:31:59.806Z"
+      "content_hash": "a53431f9c07b1c37569445f620a896fa8042c90dd1be8d7ec6d517dd83fe025f",
+      "created_at": "2026-12-21T20:30:40.428Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14701,8 +14701,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "8416ce5423c1e9edf2f3e5dd76fbb884af0411d35c7f8c022e211bc68eafefa4",
-      "created_at": "2026-12-21T16:38:33.214Z"
+      "content_hash": "e38160730cb857d4dcaca240ecf2b6fee1755cac6275c93605b742b287a99b42",
+      "created_at": "2026-12-21T20:30:46.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -80982,8 +80982,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "0b3b67d971c57a44bd29af3a4340d6c31ff309312d04440ce29440b677855330",
-      "created_at": "2026-12-21T20:17:50.145Z"
+      "content_hash": "c7011fbb757d963b51521bd5d35b850145c74d4ff36f9f8f6d301bb14b7368fc",
+      "created_at": "2026-12-21T20:30:48.888Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

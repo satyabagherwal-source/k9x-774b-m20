@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T20:17:40.634Z",
+  "last_updated": "2026-12-21T20:30:39.743Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "24e0edd8325199bfb86bd726c4bd9d1d569965703ba3f70344ccab1a47fd64d7",
-      "verified_at": "2026-12-21T19:31:58.787Z",
+      "content_hash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
+      "verified_at": "2026-12-21T20:30:39.743Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T19:31:58.788Z"
+      "last_updated": "2026-12-21T20:30:39.743Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "294e932de352c888b726d9ab20940ee55aa647f22509e28a0b9f4d8069889461",
-      "verified_at": "2026-12-17T22:57:41.238Z",
+      "content_hash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
+      "verified_at": "2026-12-21T20:30:36.544Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:57:41.238Z"
+      "last_updated": "2026-12-21T20:30:36.544Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",

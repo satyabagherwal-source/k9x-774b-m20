@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "36773a14",
+  "source_version": "b2d19d8d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T22:57:41.593Z",
+  "timestamp": "2026-12-21T20:30:36.885Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `36773a14`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T22:57:41.593Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `b2d19d8d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T20:30:36.885Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `36773a14`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `b2d19d8d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T22:57:39.523Z  
+> **Harvest Timestamp**: 2026-12-21T20:30:34.610Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32047 stars
+- **Stars / Engagement**: 32056 stars
 
 ---
 
@@ -2334,1030 +2334,210 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e56ec2f5` (2026-12-17)
-**Commit Message**: fix(server): bound negative COUNT in HRANDFIELD/ZRANDMEMBER/SRANDMEMBER (#8653)
+### Incident Patch 1: `d5530cfc` (2026-12-20)
+**Commit Message**: feat(facade): configure the minimum TCP retransmission timeout on Linux (#9001)
 
-A negative COUNT (with-duplicates mode) sized an allocation/result directly from
-its magnitude with no upper bound, so a tiny command against a one-element
-collection could force a multi-GB allocation and OOM the instance. The MPOP
-COUNT bound from #8130 was never applied to the RAND family.
+Set TCP_RTO_MIN_US on Linux listeners so accepted sockets inherit the configured floor.
+Zero keeps the OS default. Linux 6.15+ supports the option; use the libc define when
+present and fall back to the UAPI value otherwise.
 
-- Reject COUNT below -kMaxRandCount (64K) in all three commands; the
-  positive/unique path stays clamped to the collection size. This also rejects
-  INT_MIN before abs()/std::abs() can overflow on it.
-- Add a regression test per family: over-limit negative -> error, INT_MIN ->
-  error (not crash), at-limit allowed, positive still clamped to size.
+Also clean up listener socket configuration:
+- Check the socket family once and skip all TCP options on Unix sockets. This drops the
+  SO_DOMAIN probe that hid keep-alive errors on UDS, and with it the macOS special case
+  that hid them everywhere.
+- Stop setting TCP_USER_TIMEOUT on Unix sockets, which logged a spurious warning.
+- Log keep-alive failures immediately so errno is not clobbered by later calls.
+- Warn when tcp_rto_min_us is set on a non-Linux build or rejected by the kernel.
 
-Signed-off-by: Josip Stanesic <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
-**File**: `src/server/family_utils.h` (modified, +6/-0)
+**File**: `src/facade/dragonfly_listener.cc` (modified, +32/-37)
 ```diff
-@@ -30,6 +30,12 @@ typedef struct streamCG streamCG;
+@@ -42,6 +42,9 @@ ABSL_DECLARE_FLAG(std::string, tls_ca_cert_dir);
+ ABSL_FLAG(uint32_t, tcp_keepalive, 300,
+           "the period in seconds of inactivity after which keep-alives are triggerred,"
+           "the duration until an inactive connection is terminated is twice the specified time");
++ABSL_FLAG(
++    uint32_t, tcp_rto_min_us, 0,
++    "Minimum TCP retransmission timeout in microseconds on Linux. Zero keeps the OS default.");
+ ABSL_FLAG(uint32_t, tcp_user_timeout, 0,
+           "the maximum period in milliseconds that transimitted data may stay unacknowledged "
+           "before TCP aborts the connection. 0 means OS default timeout");
+@@ -177,54 +180,46 @@ error_code Listener::ConfigureServerSocket(int fd) {
+     LOG(WARNING) << "Could not set reuse addr on socket " << SafeErrorMessage(errno);
+   }
  
- namespace dfly {
- 
-+// Upper bound on a negative COUNT (with-duplicates mode) for the RAND-family commands
-+// (HRANDFIELD/ZRANDMEMBER/SRANDMEMBER). The magnitude otherwise sizes an allocation directly, so
-+// an unbounded value is a memory-amplification DoS; 64K selections is well beyond any reasonable
-+// use. Larger magnitudes are rejected with an error.
-+inline constexpr int kMaxRandCount = 1 << 16;
-+
- struct ExpiryOption {
-   ExpT type = ExpT::EX;
-   std::optional<int64_t> value;
-```
-
-**File**: `src/server/hset_family.cc` (modified, +4/-0)
-```diff
-@@ -1614,6 +1614,10 @@ void CmdHRandField(CmdArgParser parser, CommandContext* cmd_cntx) {
-   if (!parser.Finalize())
-     return rb->SendError(parser.TakeError().MakeReply());
- 
-+  if (count < -kMaxRandCount) {
-+    return rb->SendError(absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
+-#ifdef TCP_DEFER_ACCEPT  // TCP_DEFER_ACCEPT is only for Linux, and defined by Linux OS-Kernel
+-  if (GetFlag(FLAGS_enable_tcp_defer_accept)) {
+-    sockaddr_storage addr;
+-    socklen_t len = sizeof(addr);
+-    // TCP_DEFER_ACCEPT is only applicable to TCP (IPv4/IPv6) sockets, not Unix domain sockets
+-    // (UDS).
+-    if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0 &&
+-        (addr.ss_family == AF_INET || addr.ss_family == AF_INET6)) {
+-      // Instruct the kernel to defer waking up accept() until actual payload data arrives,
+-      // with a timeout of 1 second.
+-      // This provides a kernel-level shield against "Pure Zombie" storms - where malicious or
+-      // misconfigured clients complete the TCP 3-way handshake but never send data (or immediately
+-      // send FIN/RST). The kernel will silently clean up these empty connections without
+-      // consuming Dragonfly fibers or OpenSSL memory.
+-      // This imposes zero latency penalty on well-behaved clients, as the kernel instantly
+-      // yields the connection to user-space the moment their first byte (e.g., TLS ClientHello
+-      // or RESP command) arrives.
+-      static constexpr int kDeferAcceptTimeoutSec = 1;
+-      if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
+-                     sizeof(kDeferAcceptTimeoutSec)) < 0) {
+-        LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
+-      }
++  sockaddr_storage addr;
++  socklen_t len = sizeof(addr);
++  if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) < 0) {
++    return error_code(errno, system_category());
++  }
++  if (addr.ss_family != AF_INET && addr.ss_family != AF_INET6) {
++    return {};
 +  }
 +
-   auto cb = [&](Transaction* t, EngineShard* shard) -> OpResult<StringVec> {
-     auto& db_slice = t->GetDbSlice(shard->shard_id());
-     DbContext db_context = t->GetDbContext();
-```
-
-**File**: `src/server/hset_family_test.cc` (modified, +24/-0)
-```diff
-@@ -21,6 +21,7 @@ extern "C" {
- #include "core/oah_map.h"
- #include "facade/facade_test.h"
- #include "server/dflycmd.h"
-+#include "server/family_utils.h"
- #include "server/journal/journal.h"
- #include "server/journal/serializer.h"
- #include "server/test_utils.h"
-@@ -1216,6 +1217,29 @@ TEST_F(HSetFamilyTest, HGetExErrors) {
-   EXPECT_THAT(Run({"HGETEX", "strkey", "FIELDS", "1", "f"}), ErrArg("WRONGTYPE"));
- }
- 
-+TEST_F(HSetFamilyTest, HRandFieldNegativeCountBound) {
-+  // Regression: a negative COUNT (with-duplicates) must not size an allocation by its unbounded
-+  // magnitude. Magnitudes above kMaxRandCount are rejected at parse time, before any allocation;
-+  // valid magnitudes and positive counts are unaffected.
-+  Run({"HSET", "k", "a", "0"});
-+
-+  // Over the bound -> rejected (no allocation, no OOM).
-+  EXPECT_THAT(Run({"hrandfield", "k", "-200000000"}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  EXPECT_THAT(Run({"hrandfield", "k", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  // INT32_MIN previously hit abs() signed-overflow UB; now rejected, never a crash.
-+  EXPECT_THAT(Run({"hrandfield", "k", "-2147483648"}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  // At the bound -> allowed (duplicates).
-+  EXPECT_THAT(Run({"hrandfield", "k", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
-+              SizeIs(dfly::kMaxRandCount));
-+  // A small negative COUNT still returns duplicates.
-+  EXPECT_THAT(Run({"hrandfield", "k", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
-+  // Positive COUNT stays clamped to the hash size and is never rejected.
-+  EXPECT_THAT(Run({"hrandfield", "k", "1000000"}).GetVec(), ElementsAre("a"));
-+}
-+
- TEST_F(HSetFamilyTest, RandomFieldAllExpired) {
-   TEST_current_time_ms = kMemberExpiryBase * 1000;
-   for (int i = 0; i < 10; ++i) {
-```
-
-**File**: `src/server/set_family.cc` (modified, +5/-0)
-```diff
-@@ -1382,6 +1382,11 @@ void CmdSRandMember(CmdArgParser parser, CommandContext* cmd_cntx) {
-   if (!parser.Finalize())
-     return cmd_cntx->SendError(parser.TakeError().MakeReply());
- 
-+  if (count < -kMaxRandCount) {
-+    return cmd_cntx->SendError(
-+        absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
++#ifdef TCP_DEFER_ACCEPT
++  if (absl::GetFlag(FLAGS_enable_tcp_defer_accept)) {
++    // Avoid allocating a connection fiber for clients that disconnect without sending data.
++    static constexpr int kDeferAcceptTimeoutSec = 1;
++    if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
++                   sizeof(kDeferAcceptTimeoutSec)) < 0) {
++      LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
+     }
+   }
+ #endif
+-  bool success = ConfigureKeepAlive(fd);
++  if (!ConfigureKeepAlive(fd)) {
++    LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(errno);
 +  }
-+
-   cmn::BackedArguments vals;
-   auto cb = [&](Transaction* t, EngineShard* shard) {
-     return OpRandMember(t->GetOpArgs(shard), key, count, &vals);
-```
-
-**File**: `src/server/set_family_test.cc` (modified, +18/-0)
-```diff
-@@ -9,6 +9,7 @@
- #include "base/logging.h"
- #include "core/oah_set.h"
- #include "facade/facade_test.h"
-+#include "server/family_utils.h"
- #include "server/test_utils.h"
  
- extern "C" {
-@@ -260,6 +261,23 @@ TEST_F(SetFamilyTest, SRandMemberRestoredEmptySet) {
-   EXPECT_THAT(Run({"srandmember", "es"}), ArgType(RespExpr::NIL));
- }
- 
-+TEST_F(SetFamilyTest, SRandMemberNegativeCountBound) {
-+  // Regression: an unbounded negative COUNT must not drive the result allocation.
-+  Run({"SADD", "s", "a"});
-+
-+  EXPECT_THAT(Run({"srandmember", "s", "-200000000"}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  EXPECT_THAT(Run({"srandmember", "s", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  EXPECT_THAT(Run({"srandmember", "s", "-2147483648"}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  EXPECT_THAT(Run({"srandmember", "s", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
-+              SizeIs(dfly::kMaxRandCount));
-+  EXPECT_THAT(Run({"srandmember", "s", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
-+  // Positive COUNT stays clamped to the set size.
-+  EXPECT_THAT(Run({"srandmember", "s", "1000000"}).GetVec(), ElementsAre("a"));
-+}
-+
- TEST_F(SetFamilyTest, SRandMember) {
-   // Test IntSet
-   Run({"sadd", "x", "1", "2", "3"});
-```
-
-**File**: `src/server/zset_family.cc` (modified, +4/-0)
-```diff
-@@ -2733,6 +2733,10 @@ void CmdZRandMember(CmdArgParser parser, CommandContext* cmd_cntx) {
- 
-   RETURN_ON_PARSE_ERROR(parser, cmd_cntx);
- 
-+  if (count < -kMaxRandCount) {
-+    return rb->SendError(absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
-+  }
-+
-   const auto cb = [&](Transaction* t, EngineShard* shard) {
-     return OpRandMember(count, params, t->GetOpArgs(shard), key);
-   };
-```
-
-**File**: `src/server/zset_family_test.cc` (modified, +19/-0)
-```diff
-@@ -9,6 +9,7 @@
- #include "base/gtest.h"
- #include "base/logging.h"
- #include "facade/facade_test.h"
-+#include "server/family_utils.h"
- #include "server/test_utils.h"
- 
- using namespace testing;
-@@ -241,6 +242,24 @@ TEST_F(ZSetFamilyTest, ZRem) {
-   EXPECT_THAT(Run({"zrange", "x", "(-inf", "(+inf", "byscore"}), RespElementsAre("a"));
- }
- 
-+TEST_F(ZSetFamilyTest, ZRandMemberNegativeCountBound) {
-+  // Regression: an unbounded negative COUNT must not drive the result allocation.
-+  Run({"ZADD", "z", "1", "a"});
-+
-+  EXPECT_THAT(Run({"zrandmember", "z", "-200000000"}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  EXPECT_THAT(Run({"zrandmember", "z", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  // INT_MIN previously hit std::abs() signed-overflow UB; now rejected, never a crash.
-+  EXPECT_THAT(Run({"zrandmember", "z", "-2147483648"}),
-+              ErrArg("COUNT magnitude exceeds the maximum"));
-+  EXPECT_THAT(Run({"zrandmember", "z", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
-+              SizeIs(dfly::kMaxRandCount));
-+  EXPECT_THAT(Run({"zrandmember", "z", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
-+  // Positive COUNT stays clamped to the set size.
-+  EXPECT_THAT(Run({"zrandmember", "z", "1000000"}).GetVec(), ElementsAre("a"));
-+}
-+
- TEST_F(ZSetFamilyTest, ZRandMember) {
-   auto resp = Run({"ZAdd", "x", "1", "a", "2", "b", "3", "c"});
-   EXPECT_THAT(resp, IntArg(3));
-```
-
----
-
-### Incident Patch 2: `96a505f3` (2026-12-16)
-**Commit Message**: test(fakeredis): sync the fakeredis test suite with fakeredis-py v2.41.0 (#8961)
-
-Copy the tests from fakeredis-py v2.41.0 and bump fakeredis to ^2.41.0, redis-py to >=8.1 and
-jsonpath-ng to 1.8.0 (fakeredis 2.41 reads Index.indices, which jsonpath-ng 1.7.0 lacks). Move
-the dragonfly-only tests to test_dragonfly_local/ and document how to update the suite.
-
-Add a dragonfly_skips.py pytest plugin next to test/, where CI can import it, that skips the
-listed real-server variants, each with its reason, only once the server turns out to be
-dragonfly. It fails the run on an entry whose test no longer exists and matches the listed ids
-against each part of a parametrized id. It skips:
-- tests where dragonfly main already differs from what fakeredis emulates, including the SORT
-  divergence tests that #8900 made obsolete;
-- test_dragonfly/ tests that pin the last release, where main now keeps shard channels apart
-  (#8906), flattens ZPOPMIN/ZPOPMAX without COUNT and pairs ZUNION/ZINTER WITHSCORES under
-  RESP3 (#8841, #8861), replies to INCRBYFLOAT/HINCRBYFLOAT with a bulk string (#8861) and no
-  longer checks the SMOVE destination of a missing source (#8875), all as Redis does;
-- the RESP3
-
-**File**: `.github/workflows/test-fakeredis.yml` (modified, +2/-3)
-```diff
-@@ -55,16 +55,15 @@ jobs:
- 
-           # The order of redirect is important
-           ./dragonfly --proactor_threads=4  --noversion_check --port=6380  \
--           --lua_resp2_legacy_float 1> /tmp/dragonfly.log 2>&1 &
-+           1> /tmp/dragonfly.log 2>&1 &
- 
-       - name: Run tests
-         working-directory: tests/fakeredis
-         run: |
-           # Some tests are pending on #5383
-           poetry run pytest test/ \
-           --ignore test/test_hypothesis/test_transaction.py \
--          --ignore test/test_hypothesis/test_zset.py \
--          --ignore test/test_hypotesis_joint/test_joint.py \
-+          --ignore test/test_hypothesis/test_joint.py \
-           --junit-xml=results-tests.xml  --html=report-tests.html -v
-         continue-on-error: false  # Fail the job if tests fail
- 
-```
-
-**File**: `tests/fakeredis/README.md` (modified, +38/-9)
-```diff
-@@ -24,20 +24,49 @@ The results are then compared to ensure that the two implementations are consist
- 
- ## Tests
- 
--- `test_connection.py`: Tests for the connection parameters to the Dragonfly server.
--- `test_zadd.py`: Considering the various options for the ZADD command, it has its own set of tests.
--- `test_json/*.py`: Tests for the JSON commands.
--- `test_stack/*.py`: Tests for the stack commands, bloom filter, cuckoo filter, CMS, TDigest, time-series, top-k.
--- `test_mixins/*.py`: Tests for various generic commands: bitmap, geospacial, hash, list, pubsub, scripting, streams,
--  string, etc.
--- `test_hypothesis.py`: Hypothesis tests for the mixins commands. These tests are using [hypothesis][1] and generate
-+The tests under `test/` are copied from the [fakeredis-py][2] repository at the tag matching the `fakeredis` version
-+pinned in `pyproject.toml` (currently `v2.41.0`). Every test runs against both fakeredis and dragonfly, with RESP2 and
-+RESP3 connections.
-+
-+- `test_mixins/*.py`: Tests for generic commands: bitmap, geo, hash, list, pubsub, scripting, streams, string, etc.
-+  `test_mixins/test_specific_redis_versions/` holds tests for commands added in specific Redis versions.
-+- `test_stack/*.py`: Tests for the stack commands: JSON, bloom filter, cuckoo filter, CMS, TDigest, time-series, top-k.
-+- `test_dragonfly/*.py`: Tests for dragonfly-specific commands and behaviors (`CL.THROTTLE`, `SADDEX`, ...).
-+- `test_async/*.py`: Tests using the asyncio clients.
-+- `test_hypothesis/*.py`: Hypothesis tests for the mixins commands. These tests are using [hypothesis][1] and generate
-   random tests with edge cases. Note these tests take significantly more time to run.
-+- `test_dragonfly_local/*.py`: Tests that exist only in dragonfly and are not part of fakeredis-py. Some keep
-+  fakeredis-py tests running against dragonfly where a whole test or module is excluded from it: `test_cms.py` runs the
-+  CMS tests with one assertion adapted, `test_hypothesis_hash.py` the hash machine without the HPERSIST dragonfly
-+  lacks, and `test_hypothesis_zset.py` the zset machine with a COUNT on every ZPOPMIN/ZPOPMAX.
-+
-+`dragonfly_skips.py`, next to `test/`, is a pytest plugin skipping, when the real server is dragonfly, the real-server
-+variants of tests where dragonfly main already behaves differently than fakeredis, which emulates the latest dragonfly
-+release. Each entry gives the reason. The run fails if an entry names a test that no longer exists.
-+
-+### Updating to a newer fakeredis version
-+
-+1. Bump `fakeredis` in `pyproject.toml` and run `poetry lock`.
-+2. Replace `test/` (except `test_dragonfly_local/`) with the `test/` directory of fakeredis-py at the matching tag,
-+   leaving out `test_internals/`, `test_kividb/`, `test_valkey/` and `test_tcp_server/`, which do not run against a
-+   real server, and `CLAUDE.md`, which holds notes for fakeredis-py contributors.
-+3. Change the real server port from `6390` to `6380`: `grep -rl 6390 test | xargs sed -i 's/\b6390\b/6380/g'`.
-+4. Reapply the local fixes, unless fakeredis-py already has them: `conftest.py` must accept the `df-dev` version a
-+   dragonfly built from source reports, and `testtools.py` must not import `lupa` just to probe for it (pyflakes).
-+5. Format the files with black, from the repository root:
-+   `pre-commit run --files $(git ls-files -co --exclude-standard tests/fakeredis/test)`.
-+6. Run the tests against a dragonfly built from main with the skips turned off,
-+   `poetry run pytest -p no:dragonfly_skips test/`, and remove the entries of `dragonfly_skips.py` whose variants
-+   pass. Then run the tests again as usual: they must all pass or be skipped.
- 
- ## General info
- 
- - `@pytest.mark.unsupported_server_types("dragonfly")` decorator indicates to pytest that the test should not run on
-   dragonfly.
--  - Some tests are skipped the commands are CURRENTLY not supported (e.g., `GEORARIUS`).
--  - Others are skipped because they cause an expected behavior, and usually marked with TODO comment as well.
-+  - Some tests are skipped because the commands are CURRENTLY not supported (e.g., `GEORADIUS`).
-+  - Others are skipped because dragonfly intentionally behaves differently, usually with a comment explaining why.
-+- `@pytest.mark.supported_server_versions(min_redis_ver=..., max_redis_ver=...)` skips tests for Redis versions other
-+  than the `redis_version` dragonfly reports.
- 
- [1]: https://hypothesis.readthedocs.io/en/latest/
-+[2]: https://github.com/cunla/fakeredis-py
-```
-
-**File**: `tests/fakeredis/dragonfly_skips.py` (added, +217/-0)
-```diff
-@@ -0,0 +1,217 @@
-+"""Skips for fakeredis-py tests that dragonfly main no longer agrees with.
-+
-+The tests under `test/` are copied verbatim from fakeredis-py, which emulates the behavior of the
-+latest dragonfly *release*. When dragonfly main changes a behavior (usually to match Redis) before
-+fakeredis catches up, the real-server variant of the test fails while the fakeredis variant still
-+passes. Such variants are listed here instead of being edited in the copied files, so that the
-+next fakeredis update can drop the entries it fixes.
-+
-+Only the listed real-server parameter ids are skipped, and only when the real server is dragonfly;
-+the fakeredis variants keep running. An entry without parameter ids skips a differential
-+hypothesis machine, which has no fakeredis variant, as a whole.
-+
-+Run with `-p no:dragonfly_skips` to run the listed variants too, e.g. to find the entries a
-+fakeredis update made obsolete. An entry whose test no longer exists fails the run.
-+"""
-+
-+import pytest
-+
-+_RESP3_NULL = (
-+    "dragonfly now replies with RESP3 nil for a null array and with a map for XREAD (#8085); "
-+    "fakeredis still emulates the RESP2-style replies under RESP3"
-+)
-+_MULTI = (
-+    "dragonfly now keeps a transaction open after a refused command and aborts its EXEC, as Redis "
-+    "does; fakeredis still emulates ending the transaction"
-+)
-+_EXPIRY = "dragonfly now caps absolute expiry times beyond its horizon and words option conflicts as Redis does"
-+_MPOP_COUNT = "dragonfly now rejects a non-positive LMPOP/ZMPOP COUNT, as Redis does"
-+_GEOSEARCH = "dragonfly now sorts GEOSEARCH ... COUNT results ascending, as Redis does"
-+_HPERSIST = "dragonfly does not implement HPERSIST, which fakeredis accepts in dragonfly mode"
-+_SORT = (
-+    "dragonfly now returns nil for a SORT GET pattern without '*' and reads a hash field for "
-+    "'->field' (#8900), as Redis does"
-+)
-+_SHARD_CHANNELS = (
-+    "dragonfly now keeps shard channels apart from regular channels and serves PUBSUB "
-+    "SHARDCHANNELS and SHARDNUMSUB outside cluster mode (#8906), as Redis does"
-+)
-+_ZSET_REPLIES = (
-+    "dragonfly now replies to ZPOPMIN/ZPOPMAX without COUNT with a flat pair in both protocols, "
-+    "and to ZUNION/ZINTER WITHSCORES with pairs under RESP3 (#8841, #8861), as Redis does"
-+)
-+_FLOAT_INCR = (
-+    "dragonfly now replies to INCRBYFLOAT/HINCRBYFLOAT with a bulk string, also to Lua (#8861), "
-+    "as Redis does"
-+)
-+_SMOVE = (
-+    "dragonfly now replies 0 to SMOVE from a missing source without checking the destination "
-+    "(#8875), as Redis does"
-+)
-+
-+_JSON_RESP3 = (
-+    "dragonfly now answers a JSON legacy path with the bare value and wraps the whole JSON.TYPE "
-+    "reply in one array under RESP3 (#8845), as Redis does"
-+)
-+
-+_RESP2 = ("Strict2",)
-+_RESP3 = ("Strict3",)
-+_BOTH = ("Strict2", "Strict3")
-+_ASYNC_RESP3 = ("real_resp3",)
-+
-+# test node id (without parameters) -> (real-server parameter ids to skip, reason).
-+# Parameter ids of None skip an unparametrized test (a hypothesis machine) altogether.
-+DIVERGENCES: dict[str, tuple[tuple[str, ...] | None, str]] = {
-+    "test/test_async/test_asyncredis.py::test_async_xread": (_ASYNC_RESP3, _RESP3_NULL),
-+    "test/test_async/test_blocking.py::test_blocking_timeout": (_ASYNC_RESP3, _RESP3_NULL),
-+    "test/test_dragonfly/test_dragonfly_divergences.py::"
-+    "test_xinfo_stream_reports_the_entries_of_an_empty_stream_as_a_null_array": (
-+        _RESP3,
-+        _RESP3_NULL,
-+    ),
-+    "test/test_mixins/test_list_commands.py::test_blocking_operations_when_empty": (
-+        _RESP3,
-+        _RESP3_NULL,
-+    ),
-+    "test/test_mixins/test_list_commands.py::test_blpop_transaction": (_RESP3, _RESP3_NULL),
-+    "test/test_mixins/test_streams_commands.py::test_xinfo_stream_redis7": (_RESP3, _RESP3_NULL),
-+    "test/test_mixins/test_streams_commands.py::test_xread": (_RESP3, _RESP3_NULL),
-+    "test/test_mixins/test_streams_commands.py::test_xread_blocking": (_RESP3, _RESP3_NULL),
-+    "test/test_mixins/test_streams_commands.py::test_xreadgroup": (_RESP3, _RESP3_NULL),
-+    "test/test_mixins/test_streams_commands.py::test_xreadgroup_pel_read": (_RESP3, _RESP3_NULL),
-+    "test/test_dragonfly/test_dragonfly_divergences.py::test_watch_inside_multi_ends_the_transaction": (
-+        _BOTH,
-+        _MULTI,
-+    ),
-+    "test/test_dragonfly/test_dragonfly_divergences.py::test_a_command_that_cannot_be_queued_ends_the_transaction": (
-+        _BOTH,
-+        _MULTI,
-+    ),
-+    "test/test_dragonfly/test_dragonfly_divergences.py::test_an_unknown_command_leaves_the_transaction_alone": (
-+        _BOTH,
-+        _MULTI,
-+    ),
-+    "test/test_dragonfly/test_dragonfly_divergences.py::test_a_stopped_transaction_keeps_its_queue_for_the_next_multi": (
-+        _BOTH,
-+        _MULTI,
-+    ),
-+    "test/test_dragonfly/test_dragonfly_divergences.py::test_discard_throws_the_kept_queue_away": (
-+        _BOTH,
-+        _MULTI,
-+    ),
-+    "test/test_dragonfly/test_dragonfly_di
-```
-
-**File**: `tests/fakeredis/poetry.lock` (modified, +56/-45)
-```diff
-@@ -1,4 +1,4 @@
--# This file is automatically @generated by Poetry 2.1.1 and should not be changed by hand.
-+# This file is automatically @generated by Poetry 2.5.1 and should not be changed by hand.
- 
- [[package]]
- name = "async-timeout"
-@@ -40,7 +40,7 @@ description = "Backport of asyncio.Runner, a context manager that controls event
- optional = false
- python-versions = "<3.11,>=3.8"
- groups = ["main"]
--markers = "python_version < \"3.11\""
-+markers = "python_version == \"3.10\""
- files = [
-     {file = "backports_asyncio_runner-1.2.0-py3-none-any.whl", hash = "sha256:0da0a936a8aeb554eccb426dc55af3ba63bcdc69fa1a600b5bb305413a4477b5"},
-     {file = "backports_asyncio_runner-1.2.0.tar.gz", hash = "sha256:a5aa7b2b7d8f8bfcaa2b57313f70792df84e32a2a746f585213373f900b42162"},
-@@ -145,7 +145,7 @@ description = "Backport of PEP 654 (exception groups)"
- optional = false
- python-versions = ">=3.7"
- groups = ["main"]
--markers = "python_version < \"3.11\""
-+markers = "python_version == \"3.10\""
- files = [
-     {file = "exceptiongroup-1.2.2-py3-none-any.whl", hash = "sha256:3111b9d131c238bec2f8f516e123e14ba243563fb135d3fe885990585aa7795b"},
-     {file = "exceptiongroup-1.2.2.tar.gz", hash = "sha256:47c2edf7c6738fafb49fd34290706d1a1a2f4d1c6df275526b62cbb4aa5393cc"},
-@@ -156,30 +156,34 @@ test = ["pytest (>=6)"]
- 
- [[package]]
- name = "fakeredis"
--version = "2.28.1"
-+version = "2.41.0"
- description = "Python implementation of redis API, can be used for testing purposes."
- optional = false
--python-versions = "<4.0,>=3.7"
-+python-versions = ">=3.8"
- groups = ["main"]
- files = [
--    {file = "fakeredis-2.28.1-py3-none-any.whl", hash = "sha256:38c7c17fba5d5522af9d980a8f74a4da9900a3441e8f25c0fe93ea4205d695d1"},
--    {file = "fakeredis-2.28.1.tar.gz", hash = "sha256:5e542200b945aa0a7afdc0396efefe3cdabab61bc0f41736cc45f68960255964"},
-+    {file = "fakeredis-2.41.0-py3-none-any.whl", hash = "sha256:9a2bb58889e8bf646b991324ac4d226a3ae74a3bdde7b6e533c7072c853f236e"},
-+    {file = "fakeredis-2.41.0.tar.gz", hash = "sha256:a10d97197e6c6e9e98affc10abba9fb0efa9bc5671bbc425dca7f47063c2c577"},
- ]
- 
- [package.dependencies]
--jsonpath-ng = {version = ">=1.6,<2.0", optional = true, markers = "extra == \"json\""}
--lupa = {version = ">=2.1,<3.0", optional = true, markers = "extra == \"lua\""}
--pyprobables = {version = ">=0.6,<0.7", optional = true, markers = "extra == \"bf\" or extra == \"cf\" or extra == \"probabilistic\""}
--redis = {version = ">=4.3", markers = "python_full_version > \"3.8.0\""}
--sortedcontainers = ">=2,<3"
--typing-extensions = {version = ">=4.7,<5.0", markers = "python_version < \"3.11\""}
-+jsonpath-ng = {version = ">=1.6", optional = true, markers = "extra == \"json\""}
-+lupa = {version = ">=2.1", optional = true, markers = "extra == \"lua\""}
-+pyprobables = {version = ">=0.6", optional = true, markers = "extra == \"bf\" or extra == \"cf\" or extra == \"probabilistic\""}
-+redis = ">=4.3"
-+sortedcontainers = ">=2"
-+typing-extensions = {version = ">=4.7", markers = "python_version < \"3.11\""}
-+valkey = {version = ">=6", optional = true, markers = "extra == \"valkey\""}
- 
- [package.extras]
--bf = ["pyprobables (>=0.6,<0.7)"]
--cf = ["pyprobables (>=0.6,<0.7)"]
--json = ["jsonpath-ng (>=1.6,<2.0)"]
--lua = ["lupa (>=2.1,<3.0)"]
--probabilistic = ["pyprobables (>=0.6,<0.7)"]
-+bf = ["pyprobables (>=0.6)"]
-+cf = ["pyprobables (>=0.6)"]
-+digest = ["xxhash (>=3)"]
-+json = ["jsonpath-ng (>=1.6)"]
-+lua = ["lupa (>=2.1)"]
-+probabilistic = ["pyprobables (>=0.6)"]
-+valkey = ["valkey (>=6)"]
-+vectorset = ["jsonpath-ng (>=1.6) ; python_version >= \"3.11\"", "numpy (>=2.4.0) ; python_version >= \"3.11\""]
- 
- [[package]]
- name = "hypothesis"
-@@ -248,20 +252,16 @@ i18n = ["Babel (>=2.7)"]
- 
- [[package]]
- name = "jsonpath-ng"
--version = "1.7.0"
-+version = "1.8.0"
- description = "A final implementation of JSONPath for Python that aims to be standard compliant, including arithmetic and binary comparison operators and providing clear AST for metaprogramming."
- optional = false
- python-versions = "*"
- groups = ["main"]
- files = [
--    {file = "jsonpath-ng-1.7.0.tar.gz", hash = "sha256:f6f5f7fd4e5ff79c785f1573b394043b39849fb2bb47bcead935d12b00beab3c"},
--    {file = "jsonpath_ng-1.7.0-py2-none-any.whl", hash = "sha256:898c93fc173f0c336784a3fa63d7434297544b7198124a68f9a3ef9597b0ae6e"},
--    {file = "jsonpath_ng-1.7.0-py3-none-any.whl", hash = "sha256:f3d7f9e848cba1b6da28c55b1c26ff915dc9e0b1ba7e752a53d6da8d5cbd00b6"},
-+    {file = "jsonpath_ng-1.8.0-py3-none-any.whl", hash = "sha256:b8dde192f8af58d646fc031fac9c99fe4d00326afc4148f1f043c601a8cfe138"},
-+    {file = "jsonpath_ng-1.8.0.tar.gz", hash = "sha256:54252968134b5e549ea5b872f1df1168bd7defe1a52fed5a358c194e1943ddc3"},
- ]
- 
--[package.dependencies]
--ply = "*"
+ #ifdef __linux__
+   int user_timeout = absl::GetFlag(FLAGS_tcp_user_timeout);
+   if (setsockopt(fd, IPPROTO_TCP, TCP_USER_TIMEOUT, &user_timeout, sizeof(int)) < 0) {
+     LOG(WARNING) << "Could not set user timeout on socket " << SafeErrorMessage(errno);
+   }
+-#endif
 -
- [[package]]
- name = "lupa"
- version = "2.4"
-@@ -466,18 +466,6 @@ files = [
- dev = ["pre-commit", "tox"]
- testing = ["pytest", "pytest-benchmark"]
+-  if (!success) {
+-#ifndef __APPLE__
+-    int myerr = errno;
  
--[[package]]
--name = "ply"
--version = "3.11"
--description = "Python Lex & Yacc"
--optional = fal
+-    int socket_type;
+-    socklen_t length = sizeof(socket_type);
+-
+-    // Ignore the error on UDS.
+-    if (getsockopt(fd, SOL_SOCKET, SO_DOMAIN, &socket_type, &length) != 0 ||
+-        socket_type != AF_UNIX) {
+-      LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(myerr);
+-    }
+-#endif
++  const uint32_t rto_min_us = absl::GetFlag(FLAGS_tcp_rto_min_us);
++  if (rto_min_us != 0 &&
++      setsockopt(fd, IPPROTO_TCP, kTcpRtoMinUs, &rto_min_us, sizeof(rto_min_us)) < 0) {
++    LOG(WARNING) << "Could not set TCP_RTO_MIN_US=" << rto_min_us << ": " << SafeErrorMessage(errno)
++                 << ". It requires Linux 6.15+ and at most 200 ms";
+   }
++#else
++  if (absl::GetFlag(FLAGS_tcp_rto_min_us) != 0) {
++    LOG(WARNING) << "tcp_rto_min_us requires Linux";
++  }
++#endif
+ 
+   return error_code{};
+ }
 ```
 
-**File**: `tests/fakeredis/pyproject.toml` (modified, +13/-6)
+**File**: `src/facade/dragonfly_listener.h` (modified, +12/-0)
 ```diff
-@@ -18,8 +18,8 @@ maintainers = [
+@@ -6,6 +6,7 @@
  
- [tool.poetry.dependencies]
- python = "^3.10"
--redis = ">=5"
--fakeredis = { version = "^2.26.1", extras = ["json", "bf", "cf", "lua"] }
-+redis = ">=8.1"
-+fakeredis = { version = "^2.41.0", extras = ["json", "bf", "cf", "lua", "probabilistic", "valkey"] }
- hypothesis = "^6.111"
- pytest = "^9.0.3"
- pytest-timeout = "^2.3.1"
-@@ -32,18 +32,25 @@ pytest-html = "^4.1"
- asyncio_default_fixture_loop_scope = "function"
- markers = [
-     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
--    "fake: run tests only with fake redis",
--    "real: run tests with a locally running real Redis server",
-+    "fake: select the fakeredis fixture variants",
-+    "fake_only: restrict a single test to the fakeredis fixture variants, skipping its real-server params",
-+    "real: select the real-server fixture variants (requires a server on localhost:6380)",
-     "disconnected",
--    "min_server",
--    "max_server",
-+    "supported_server_versions",
-     "decode_responses",
-     "unsupported_server_types",
-+    "resp2_only: run tests only with RESP2",
-+    "resp3_only: run tests only with RESP3",
-+    "load_lua_modules: run tests that load Lua modules",
-+    "tcp_server: run tests against a TCP server",
- ]
- asyncio_mode = "strict"
- generate_report_on_test = true
- render_collapsed = "failed,error"
- addopts = [
-     "--self-contained-html",
-     "--import-mode=importlib",
-+    # Not under test/: Ubuntu's Python ships a stdlib `test` package, which hides ours when pytest
-+    # loads a -p plugin, before it collects anything.
-+    "-p", "dragonfly_skips",
- ]
+ #include <absl/base/internal/spinlock.h>
+ #include <absl/time/time.h>
++#include <netinet/tcp.h>
+ 
+ #include <atomic>
+ #include <memory>
+@@ -24,6 +25,17 @@ typedef struct ssl_ctx_st SSL_CTX;
+ 
+ namespace facade {
+ 
++#ifdef __linux__
++
++// TCP_RTO_MIN_US is supported since Linux 6.15; older kernels reject it with ENOPROTOOPT.
++// Older libc headers do not define it, so fall back to its Linux UAPI value.
++#ifdef TCP_RTO_MIN_US
++inline constexpr int kTcpRtoMinUs = TCP_RTO_MIN_US;
++#else
++inline constexpr int kTcpRtoMinUs = 45;
++#endif
++#endif
++
+ class ServiceInterface;
+ class Connection;
+ 
 ```
 
-**File**: `tests/fakeredis/test/conftest.py` (modified, +224/-66)
+**File**: `src/server/dragonfly_connection_test.cc` (modified, +34/-0)
 ```diff
-@@ -1,10 +1,38 @@
--from typing import Callable, Tuple, Union, Optional
-+import time
-+from collections.abc import Generator
-+from dataclasses import dataclass
-+from threading import Thread
-+from typing import Any, Callable
+@@ -28,6 +28,8 @@
+ #include "server/test_utils.h"
+ #include "util/accept_server.h"
  
--import fakeredis
- import pytest
- import pytest_asyncio
- import redis
--from fakeredis._server import _create_version
-+import valkey
-+
-+import fakeredis
-+from fakeredis._clients._tcp_server import TCP_SERVER_TEST_PORT, TcpFakeServer
-+from fakeredis._core._server import _create_version
-+from fakeredis._typing import AsyncClientType, ClientType, ServerType, VersionType
-+from test.testtools import REDIS_PY_VERSION
-+
-+
-+@dataclass
-+class ServerDetails:
-+    server_type: ServerType
-+    redis_version: VersionType
-+    valkey_version: VersionType | None
-+    dragonfly_version: VersionType | None
-+    kividb_version: VersionType | None
-+
-+    @property
-+    def server_version(self) -> VersionType:
-+        if self.server_type in ("dragonfly", "kividb"):
-+            # Dragonfly and KiviDB number their own releases (1.x) unrelated to the Redis version they emulate, so
-+            # FakeServer must be built with the Redis-compatible version they report rather than their own.
-+            return self.redis_version
-+        elif self.server_type == "valkey":
-+            return self.valkey_version or self.redis_version
-+        return self.redis_version
++ABSL_DECLARE_FLAG(uint32_t, tcp_rto_min_us);
++ABSL_DECLARE_FLAG(bool, enable_tcp_defer_accept);
+ ABSL_DECLARE_FLAG(bool, enable_resp_io_loop_v2);
+ ABSL_DECLARE_FLAG(bool, enable_shared_read_buffer);
+ ABSL_DECLARE_FLAG(bool, enable_pipeline_squashing_v2);
+@@ -217,6 +219,38 @@ class DragonflyConnectionTest : public BaseFamilyTest {
+   absl::FlagSaver flag_saver_;
+ };
  
- 
- def _check_lua_module_supported() -> bool:
-@@ -17,36 +45,84 @@ def _check_lua_module_supported() -> bool:
- 
- 
- @pytest.fixture(scope="session")
--def real_redis_version() -> Tuple[str, Union[None, Tuple[int, ...]]]:
--    """Returns server's version or None if server is not running"""
-+def real_server_address() -> tuple[str, int]:
-+    """Returns real server address"""
-+    return "localhost", 6380
++#ifdef __linux__
++class TcpTimeoutTest : public DragonflyConnectionTest {
++ protected:
++  void SetUp() override {
++    absl::SetFlag(&FLAGS_tcp_rto_min_us, 20000);
++    absl::SetFlag(&FLAGS_enable_tcp_defer_accept, false);
++    DragonflyConnectionTest::SetUp();
++  }
++};
 +
++TEST_F(TcpTimeoutTest, InheritsMinimumRetransmissionTimeout) {
++  RawRespClient client{port_};
++  ASSERT_TRUE(client.SendAll("PING\r\n"));
++  ASSERT_EQ(client.ReadLine(), "+PONG\r\n");
 +
-+@pytest.fixture(scope="session")
-+def real_server_details(real_server_address: tuple[str, int]) -> ServerDetails:
-+    """Returns server's version or exit if server is not running"""
-     client = None
-     try:
--        client = redis.StrictRedis("localhost", port=6380, db=2)
-+        client = redis.Redis(real_server_address[0], port=real_server_address[1], db=2)
-         client_info = client.info()
--        server_type = "dragonfly" if "dragonfly_version" in client_info else "redis"
--        server_version = client_info["redis_version"] if server_type != "dragonfly" else (7, 0)
--        server_version = _create_version(server_version) or (7,)
--        return server_type, server_version
--    except redis.ConnectionError:
--        pytest.exit("Redis is not running")
-+        server_type: ServerType = "redis"
-+        if "dragonfly_version" in client_info:
-+            server_type = "dragonfly"
-+        elif "kividb_version" in client_info:
-+            # KiviDB reports both redis_version and its own kividb_version, and no server_name.
-+            server_type = "kividb"
-+        if "server_name" in client_info:
-+            server_type = client_info["server_name"]
-+        redis_version = _create_version(client_info["redis_version"]) or (7,)
-+        valkey_version = (
-+            _create_version(client_info["valkey_version"])
-+            if "valkey_version" in client_info
-+            else None
-+        )
-+        # A dragonfly built from source reports `df-dev` rather than a release such as `df-v1.40.2`.
-+        df_version = client_info.get("dragonfly_version", "")[4:]
-+        dragonfly_version = _create_version(df_version) if df_version[:1].isdigit() else None
-+        kividb_version = (
-+            _create_version(client_info["kividb_version"])
-+            if "kividb_version" in client_info
-+            else None
-+        )
-+        return ServerDetails(
-+            server_type, redis_version, valkey_version, dragonfly_version, kividb_version
-+        )
-+    except redis.ConnectionError as e:
-+        pytest.exit(f"Real server is not running {e}")
-         return "redis", (6,)
-     finally:
-         if hasattr(client, "close"):
-             client.close()  # Absent in older versions of redis-py
- 
- 
- @pytest_asyncio.fixture(name="fake_server")
--def _fake_server(request) -> fakeredis.FakeServer:
--    min_server_marker = request.node.get_closest_marker("min_server")
--    server_version = min_server_marker.args[0] if min_server_marker else "7"
--    server = fakeredis.FakeServer(version=server_version)
-+def _fake_server(
-+    request: pytest.FixtureRequest, real_server_details: ServerDetails
-+) -> fakeredis.FakeServer:
-+    server = fakeredis.FakeServer(
-+        server_type=real_server_details.server_type, version=real_server_details.server_version
-+    )
-     server.connected = request.node.get_closest_marker("disconnected") is None
-     return server
- 
- 
-+@pytest_asyncio.fixture(name="tcp_server_address")
-+def _tcp_fake_server(real_server_details: ServerDetails) -> Generator[tuple[str, int], Any, None]:
-+    server_address = ("127.0.0.1", TCP_SERVER_TEST_PORT)
-+    server = TcpFakeServer(
-+        server_address,
-+        server_type=real
-```
-
-**File**: `tests/fakeredis/test/test_async/test_asyncredis.py` (added, +348/-0)
-```diff
-@@ -0,0 +1,348 @@
-+import asyncio
-+import sys
-+import threading
-+import time
-+from unittest import mock
++  int rto_us = 0;
++  int error = 0;
++  pp_->at(0)->Await([&] {
++    listener_->TraverseConnections([&](unsigned, util::Connection* conn) {
++      socklen_t len = sizeof(rto_us);
++      if (getsockopt(conn->socket()->native_handle(), IPPROTO_TCP, facade::kTcpRtoMinUs, &rto_us,
++                     &len) < 0)
++        error = errno;
++    });
++  });
++  if (error == ENOPROTOOPT)
++    GTEST_SKIP() << "Kernel does not support TCP_RTO_MIN_US";
++  ASSERT_EQ(error, 0);
++  EXPECT_EQ(rto_us, 20000);
++}
++#endif
 +
-+import pytest
-+import redis
-+import redis.asyncio
-+import redis.asyncio.client
-+import valkey
-+
-+import fakeredis
-+from fakeredis import FakeServer, aioredis
-+from fakeredis._typing import AsyncClientType, async_timeout
-+from test import testtools
-+from test.conftest import ServerDetails
-+from test.testtools import resp_conversion
-+
-+pytestmark = []
-+pytestmark.extend(
-+    [
-+        pytest.mark.asyncio,
-+    ]
-+)
-+
-+
-+async def test_ping(async_redis: AsyncClientType):
-+    pong = await async_redis.ping()
-+    assert pong is True
-+
-+
-+async def test_types(async_redis: AsyncClientType):
-+    await async_redis.hset("hash", mapping={"key1": "value1", "key2": "value2", "key3": 123})
-+    result = await async_redis.hgetall("hash")
-+    assert result == {b"key1": b"value1", b"key2": b"value2", b"key3": b"123"}
-+
-+
-+async def test_transaction(async_redis: AsyncClientType):
-+    async with async_redis.pipeline(transaction=True) as tr:
-+        tr.set("key1", "value1")
-+        tr.set("key2", "value2")
-+        ok1, ok2 = await tr.execute()
-+    assert ok1
-+    assert ok2
-+    result = await async_redis.get("key1")
-+    assert result == b"value1"
-+
-+
-+async def test_transaction_fail(async_redis: AsyncClientType):
-+    await async_redis.set("foo", "1")
-+    async with async_redis.pipeline(transaction=True) as tr:
-+        await tr.watch("foo")
-+        await async_redis.set("foo", "2")  # Different connection
-+        tr.multi()
-+        tr.get("foo")
-+        with pytest.raises(Exception) as exc_info:
-+            await tr.execute()
-+        assert isinstance(exc_info.value, (redis.asyncio.WatchError, valkey.asyncio.WatchError))
-+
-+
-+async def test_pubsub(async_redis: AsyncClientType):
-+    queue = asyncio.Queue()
-+
-+    async def reader(ps: redis.asyncio.client.PubSub):
-+        while True:
-+            message = await ps.get_message(ignore_subscribe_messages=True, timeout=5)
-+            if message is not None:
-+                if message.get("data") == b"stop":
-+                    break
-+                queue.put_nowait(message)
-+
-+    async with async_timeout(5), async_redis.pubsub() as ps:
-+        await ps.subscribe("channel")
-+        task = asyncio.get_running_loop().create_task(reader(ps))
-+        await async_redis.publish("channel", "message1")
-+        await async_redis.publish("channel", "message2")
-+        result1 = await queue.get()
-+        result2 = await queue.get()
-+        assert result1 == {
-+            "channel": b"channel",
-+            "pattern": None,
-+            "type": "message",
-+            "data": b"message1",
-+        }
-+        assert result2 == {
-+            "channel": b"channel",
-+            "pattern": None,
-+            "type": "message",
-+            "data": b"message2",
-+        }
-+        await async_redis.publish("channel", "stop")
-+        await task
-+
-+
-+@pytest.mark.slow
-+async def test_pubsub_timeout(async_redis: AsyncClientType):
-+    async with async_redis.pubsub() as ps:
-+        await ps.subscribe("channel")
-+        await ps.get_message(timeout=0.5)  # Subscription message
-+        message = await ps.get_message(timeout=0.5)
-+        assert message is None
-+
-+
-+@pytest.mark.slow
-+async def test_pubsub_disconnect(async_redis: AsyncClientType):
-+    async with async_redis.pubsub() as ps:
-+        await ps.subscribe("channel")
-+        await ps.connection.disconnect()
-+        message = await ps.get_message(timeout=0.5)  # Subscription message
-+        assert message is not None
-+        message = await ps.get_message(timeout=0.5)
-+        assert message is None
-+
-+
-+async def test_get_message_timeout_does_not_busy_poll(async_redis: AsyncClientType):
-+    """Waiting for a response must be event-driven, not a poll loop.
-+
-+    ``can_read`` used to wait for the response queue to become non-empty by
-+    looping over ``asyncio.sleep(0.01)``, waking the event loop 100 times a
-+    second for every idle reader. Waiting out a ``get_message`` timeout must
-+    not call ``asyncio.sleep`` at all.
-+    """
-+    async with async_redis.pubsub() as ps:
-+        await ps.subscribe("channel")
-+        message = await ps.get_message(timeout=5)
-+        assert message["type"] == "subscribe"
-+
-+        with mock.patch("asyncio.sleep", wraps=asyncio.sleep) as sleep_spy:
-+            message = await ps.get_message(timeout=0.3)
-+        assert message is None
-+        assert sleep_spy.call_count == 0
-+
-+
-+async def test_pubsub_publish_from_another_thread(
-+    async_redis: AsyncClientType, request: pytest.FixtureRequest, real_server_details: ServerDetails
-+):
-+    """Regression: a sync client publishing from another thread must wake an
-+    async subscriber promptly. ``can_read`` waits on an ``asyncio.Event`` set
-+    by ``put_response``, which runs on the publisher's thread here, so the
-+    wakeup must go through ``call_soon_threadsafe`` -- otherwise the
-+    subscriber's event 
-```
-
-**File**: `tests/fakeredis/test/test_async/test_blocking.py` (added, +116/-0)
-```diff
-@@ -0,0 +1,116 @@
-+import asyncio
-+
-+import pytest
-+import pytest_asyncio
-+import redis
-+import valkey
-+
-+from fakeredis._typing import AsyncClientType
-+from test.conftest import ServerDetails
-+from test.testtools import empty_blocking_reply, resp_conversion
-+
-+pytestmark = []
-+pytestmark.extend(
-+    [
-+        pytest.mark.asyncio,
-+    ]
-+)
-+
-+
-+@pytest_asyncio.fixture
-+async def conn(async_redis: AsyncClientType):
-+    """A single connection, rather than a pool."""
-+    async with async_redis.client() as conn:
-+        yield conn
-+
-+
-+async def test_blocking_ready(async_redis: AsyncClientType, conn: AsyncClientType):
-+    """Blocking command which does not need to block."""
-+    await async_redis.rpush("list", "x")
-+    result = await conn.blpop("list", timeout=1)
-+    assert result == resp_conversion(async_redis, [b"list", b"x"], (b"list", b"x"))
-+
-+
-+@pytest.mark.slow
-+async def test_blocking_timeout(conn: AsyncClientType, real_server_details: ServerDetails):
-+    """Blocking command that times out without completing."""
-+    result = await conn.blpop("missing", timeout=1)
-+    assert result == empty_blocking_reply(conn, real_server_details.server_type)
-+
-+
-+@pytest.mark.slow
-+async def test_blocking_unblock(async_redis: AsyncClientType, conn: AsyncClientType):
-+    """Blocking command that gets unblocked after some time."""
-+
-+    async def unblock():
-+        await asyncio.sleep(0.1)
-+        await async_redis.rpush("list", "y")
-+
-+    task = asyncio.get_running_loop().create_task(unblock())
-+    result = await conn.blpop("list", timeout=1)
-+    assert result == resp_conversion(async_redis, [b"list", b"y"], (b"list", b"y"))
-+    await task
-+
-+
-+async def _block_on_blpop(conn: AsyncClientType) -> asyncio.Task:
-+    task = asyncio.get_running_loop().create_task(conn.blpop("missing", timeout=5))
-+    # Give the client time to actually park in the blocking command.
-+    await asyncio.sleep(0.3)
-+    return task
-+
-+
-+@pytest.mark.slow
-+@pytest.mark.unsupported_server_types("dragonfly")
-+@pytest.mark.supported_server_versions(min_redis_ver="6")
-+async def test_blocking_client_unblock_timeout(async_redis: AsyncClientType, conn: AsyncClientType):
-+    """CLIENT UNBLOCK wakes a blocked client as though the command had timed out."""
-+    client_id = await conn.client_id()
-+    task = await _block_on_blpop(conn)
-+    try:
-+        assert await async_redis.execute_command("CLIENT", "UNBLOCK", str(client_id)) == 1
-+        assert await asyncio.wait_for(task, timeout=3) is None
-+    finally:
-+        if not task.done():
-+            task.cancel()
-+
-+
-+@pytest.mark.slow
-+@pytest.mark.unsupported_server_types("dragonfly")
-+@pytest.mark.supported_server_versions(min_redis_ver="6")
-+async def test_blocking_client_unblock_error(async_redis: AsyncClientType, conn: AsyncClientType):
-+    """CLIENT UNBLOCK ... ERROR makes the blocked command fail instead."""
-+    client_id = await conn.client_id()
-+    task = await _block_on_blpop(conn)
-+    try:
-+        assert await async_redis.execute_command("CLIENT", "UNBLOCK", str(client_id), "ERROR") == 1
-+        with pytest.raises((redis.ResponseError, valkey.ResponseError), match="UNBLOCKED"):
-+            await asyncio.wait_for(task, timeout=3)
-+    finally:
-+        if not task.done():
-+            task.cancel()
-+
-+
-+@pytest.mark.unsupported_server_types("dragonfly")
-+@pytest.mark.supported_server_versions(min_redis_ver="6")
-+async def test_client_unblock_not_blocked(async_redis: AsyncClientType, conn: AsyncClientType):
-+    assert await async_redis.execute_command("CLIENT", "UNBLOCK", str(await conn.client_id())) == 0
-+
-+
-+@pytest.mark.slow
-+@pytest.mark.unsupported_server_types("dragonfly", "valkey", "kividb")
-+@pytest.mark.supported_server_versions(min_redis_ver="8.10")
-+async def test_ts_read_timeout_returns_samples_added_while_blocked(
-+    async_redis: AsyncClientType, conn: AsyncClientType
-+):
-+    """A TS.READ that times out short of min_count answers with the samples there are by then."""
-+    pytest.importorskip("probables")
-+    await async_redis.execute_command("TS.CREATE", "ts")
-+
-+    async def add():
-+        await asyncio.sleep(0.1)
-+        await async_redis.execute_command("TS.ADD", "ts", 1000, 1)
-+
-+    task = asyncio.get_running_loop().create_task(add())
-+    result = await conn.execute_command("TS.READ", "ts", 0, "BLOCK", 500, 5)
-+    await task
-+    assert [[t, float(v)] for t, v in result] == [[1000, 1.0]]
-```
-
----
-
-### Incident Patch 3: `76a0677b` (2026-12-17)
-**Commit Message**: chore(CI): Fix issues with OS repo workflow (#8990)
-
-- Add retry config to apt system
-- apt update in a 5 count loop to handle mirror sync issues
-- extract step to do apt update,install which is unconditional
-- use token to fetch releases, used to fetch un-authenticated
-- after setting up repos for dragonfly, only update our own repos
-
-fixes intermittent issues due to mirror sync which broke apt-update
-
-Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/package-install.yml` (modified, +14/-4)
-```diff
-@@ -18,6 +18,8 @@ jobs:
-       - uses: actions/checkout@v7
-       - name: Wait for repo version
-         if: github.event_name == 'workflow_run'
-+        env:
-+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-         run: python3 tools/packaging/osrepos/scripts/wait_for_repo_version.py
-       - name: Install on fedora
-         run: |
-@@ -41,18 +43,26 @@ jobs:
-       image: ghcr.io/romange/ubuntu:noble
-     steps:
-       - uses: actions/checkout@v7
-+      - name: Install prerequisites
-+        run: |
-+          printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries
-+          for i in 1 2 3 4 5; do
-+            apt-get update && break
-+            [ "$i" = 5 ] && exit 1
-+            sleep $((i * 20))
-+          done
-+          apt-get install -y python3 curl
-       - name: Wait for repo version
-         if: github.event_name == 'workflow_run'
-+        env:
-+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-         run: |
--          apt update && apt install -y python3
-           python3 tools/packaging/osrepos/scripts/wait_for_repo_version.py
-       - name: Install on ubuntu
-         run: |
--          apt update
--          apt install -y curl
-           curl -Lo /usr/share/keyrings/dragonfly-keyring.public https://packages.dragonflydb.io/pgp-key.public
-           curl -Lo /etc/apt/sources.list.d/dragonfly.sources https://packages.dragonflydb.io/dragonfly.sources
--          apt update
-+          apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/dragonfly.sources -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0
- 
-           echo "=== Packages index ==="
-           curl -s https://packages.dragonflydb.io/deb/dists/noble/main/binary-amd64/Packages
+ // Run V2 connection tests with private and shared read buffers.
+ class DragonflyV2ConnectionTest : public DragonflyConnectionTest,
+                                   public testing::WithParamInterface<bool> {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9003** (2026-12-21): perf(facade): retain and batch pinned Redis and Memcached replies (@romange)
+- **PR #9002** (2026-12-21): feat(core): allow raw ASCII string values for large blob workloads (@romange)
+- **PR #9001** (2026-12-20): feat(facade): configure the minimum TCP retransmission timeout on Linux (@romange)
+- **PR #8996** (2026-12-21): Implement slot migration pause (@BorysTheDev)
+- **PR #8995** (2026-12-21): feat: add PAUSE into slot migration config (@BorysTheDev)
 - **PR #8991** (closed): chore(helm-chart): update to v2.0.9 (@github-actions[bot])
-- **PR #8990** (2026-12-17): chore(CI): Fix issues with OS repo workflow (@abhijat)
-- **PR #8989** (2026-12-17): chore(helm-chart): update to v2.2.1 (@github-actions[bot])
-- **PR #8988** (2026-12-16): chore(helm-chart): update to v2.0.9 (@github-actions[bot])
-- **PR #8987** (2026-12-17): perf(server): Run the known Lua unlock script as DELEX IFEQ (@romange)
-- **PR #8984** (2026-12-16): fix(server): preserve runnable hops and yield during buffered serialization (@romange)
 
 ---
 
@@ -3377,36 +2557,73 @@ Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): bound negative COUNT in HRANDFIELD/ZRANDMEMBER/SRANDMEMBER
+## X. facade): configure the minimum TCP retransmission timeout on Linux
 
 **RULE**:
-When implementing operations in `src/server/family_utils.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/facade/dragonfly_listener.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e56ec2f5`: server): bound negative COUNT in HRANDFIELD/ZRANDMEMBER/SRANDMEMBER. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5530cfc`: facade): configure the minimum TCP retransmission timeout on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/family_utils.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/facade/dragonfly_listener.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-// Upper bound on a negative COUNT (with-duplicates mode) for the RAND-family commands
-// (HRANDFIELD/ZRANDMEMBER/SRANDMEMBER). The magnitude otherwise sizes an allocation directly, so
-// an unbounded value is a memory-amplification DoS; 64K selections is well beyond any reasonable
-// use. Larger magnitudes are rejected with an error.
-inline constexpr int kMaxRandCount = 1 << 16;
+ABSL_FLAG(
+    uint32_t, tcp_rto_min_us, 0,
+    "Minimum TCP retransmission timeout in microseconds on Linux. Zero keeps the OS default.");
+  sockaddr_storage addr;
+  socklen_t len = sizeof(addr);
+  if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) < 0) {
+    return error_code(errno, system_category());
+  }
+  if (addr.ss_family != AF_INET && addr.ss_family != AF_INET6) {
+    return {};
+  }
 
+#ifdef TCP_DEFER_ACCEPT
+  if (absl::GetFlag(FLAGS_enable_tcp_defer_accept)) {
+    // Avoid allocating a connection fiber for clients that disconnect without sending data.
+    static constexpr int kDeferAcceptTimeoutSec = 1;
+    if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
+                   sizeof(kDeferAcceptTimeoutSec)) < 0) {
+      LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
+  if (!ConfigureKeepAlive(fd)) {
+    LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(errno);
+  }
+  const uint32_t rto_min_us = absl::GetFlag(FLAGS_tcp_rto_min_us);
+  if (rto_min_us != 0 &&
+      setsockopt(fd, IPPROTO_TCP, kTcpRtoMinUs, &rto_min_us, sizeof(rto_min_us)) < 0) {
+    LOG(WARNING) << "Could not set TCP_RTO_MIN_US=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#ifdef TCP_DEFER_ACCEPT  // TCP_DEFER_ACCEPT is only for Linux, and defined by Linux OS-Kernel
+  if (GetFlag(FLAGS_enable_tcp_defer_accept)) {
+    sockaddr_storage addr;
+    socklen_t len = sizeof(addr);
+    // TCP_DEFER_ACCEPT is only applicable to TCP (IPv4/IPv6) sockets, not Unix domain sockets
+    // (UDS).
+    if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0 &&
+        (addr.ss_family == AF_INET || addr.ss_family == AF_INET6)) {
+      // Instruct the kernel to defer waking up accept() until actual payload data arrives,
+      // with a timeout of 1 second.
+      // This provides a kernel-level shield against "Pure Zombie" storms - where malicious or
+      // misconfigured clients complete the TCP 3-way handshake but never send data (or immediately
+      // send FIN/RST). The kernel will silently clean up these empty connections without
+      // consuming Dragonfly fibers or OpenSSL memory.
+      // This imposes zero latency penalty on well-behaved clients, as the kernel instantly
+      // yields the connection to user-space the moment their first byte (e.g., TLS ClientHello
+      // or RESP command) arrives.
+      static constexpr int kDeferAcceptTimeoutSec = 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e56ec2f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5530cfc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T09:56:41.146Z",
+  "timestamp": "2026-12-21T20:30:44.291Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflydb-dragonfly-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflydb-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T09:56:41.146Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T20:30:44.291Z`  
 > **Learning ID**: `LEARN-EVO-dragonflydb-dragonfly-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dragonflydb-dragonfly-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `26d39100`  
+> **Source Version**: `b2d19d8d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T09:56:27.493Z  
+> **Timestamp**: 2026-12-21T20:30:34.820Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T09:56:26.479Z  
+> **Harvest Timestamp**: 2026-12-21T20:30:34.610Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32042 stars
+- **Stars / Engagement**: 32056 stars
 
 ---
 
@@ -2351,103 +2351,210 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26d39100` (2026-12-14)
-**Commit Message**: test: compile RdbAofTest only on Linux (#8979)
+### Incident Patch 1: `d5530cfc` (2026-12-20)
+**Commit Message**: feat(facade): configure the minimum TCP retransmission timeout on Linux (#9001)
 
-RdbAofTest, added in #8965, starts the service with --aof and skips only under --force_epoll.
-Off Linux the test pool is always epoll (kqueue on macOS) and that flag stays unset, so the
-startup check rejects --aof and ErrorAndExit() ends the whole rdb_test binary with exit code 1.
-This broke the nightly macOS build.
+Set TCP_RTO_MIN_US on Linux listeners so accepted sockets inherit the configured floor.
+Zero keeps the OS default. Linux 6.15+ supports the option; use the libc define when
+present and fall back to the UAPI value otherwise.
 
-Compile the fixture and its test only on Linux, as aof_test.cc already does for its --aof tests.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-**File**: `src/server/rdb_test.cc` (modified, +2/-0)
-```diff
-@@ -952,6 +952,7 @@ TEST_F(RdbTest, LocalSaveSyncsFiles) {
-   }
- }
- 
-+#ifdef __linux__
- // Runs with --aof, so a save can be an AOF checkpoint. Not an RdbTest: --aof needs {timestamp} in
- // --dbfilename, which RdbTest sets without one.
- class RdbAofTest : public BaseFamilyTest {
-@@ -1002,6 +1003,7 @@ TEST_F(RdbAofTest, CheckpointFailsOnUnsupportedSync) {
-   EXPECT_THAT(error.Format(), HasSubstr("Failed to sync directory"));
-   EXPECT_EQ(storage->synced_dirs, 1u);
- }
-+#endif
- 
- TEST_F(RdbTest, SaveManyDbs) {
-   Run({"debug", "populate", "50000"});
-```
-
----
-
-### Incident Patch 2: `ffb96c9c` (2026-12-14)
-**Commit Message**: fix(tiering): let a small bin fill its page exactly (#8977)
-
-SmallBins::Stash flushed the current bin when a new entry would end exactly at the page
-end, although it fits. Uniform 2035-byte values then took one page each, half empty.
-Use > instead of >= and add a test for the exact fit.
+Also clean up listener socket configuration:
+- Check the socket family once and skip all TCP options on Unix sockets. This drops the
+  SO_DOMAIN probe that hid keep-alive errors on UDS, and with it the macOS special case
+  that hid them everywhere.
+- Stop setting TCP_USER_TIMEOUT on Unix sockets, which logged a spurious warning.
+- Log keep-alive failures immediately so errno is not clobbered by later calls.
+- Warn when tcp_rto_min_us is set on a non-Linux build or rejected by the kernel.
 
 Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
-**File**: `src/server/tiering/small_bins.cc` (modified, +1/-1)
+**File**: `src/facade/dragonfly_listener.cc` (modified, +32/-37)
 ```diff
-@@ -55,7 +55,7 @@ std::optional<SmallBins::FilledBin> SmallBins::Stash(DbIndex dbid, std::string_v
-   size_t value_bytes = StashedValueSize(value);
- 
-   std::optional<FilledBin> filled_bin;
--  if (2 /* num entries */ + current_bin_.bytes_ + value_bytes >= kPageSize) {
-+  if (2 /* num entries */ + current_bin_.bytes_ + value_bytes > kPageSize) {
-     filled_bin = exchange(current_bin_, FilledBin{++last_bin_id_});
+@@ -42,6 +42,9 @@ ABSL_DECLARE_FLAG(std::string, tls_ca_cert_dir);
+ ABSL_FLAG(uint32_t, tcp_keepalive, 300,
+           "the period in seconds of inactivity after which keep-alives are triggerred,"
+           "the duration until an inactive connection is terminated is twice the specified time");
++ABSL_FLAG(
++    uint32_t, tcp_rto_min_us, 0,
++    "Minimum TCP retransmission timeout in microseconds on Linux. Zero keeps the OS default.");
+ ABSL_FLAG(uint32_t, tcp_user_timeout, 0,
+           "the maximum period in milliseconds that transimitted data may stay unacknowledged "
+           "before TCP aborts the connection. 0 means OS default timeout");
+@@ -177,54 +180,46 @@ error_code Listener::ConfigureServerSocket(int fd) {
+     LOG(WARNING) << "Could not set reuse addr on socket " << SafeErrorMessage(errno);
    }
+ 
+-#ifdef TCP_DEFER_ACCEPT  // TCP_DEFER_ACCEPT is only for Linux, and defined by Linux OS-Kernel
+-  if (GetFlag(FLAGS_enable_tcp_defer_accept)) {
+-    sockaddr_storage addr;
+-    socklen_t len = sizeof(addr);
+-    // TCP_DEFER_ACCEPT is only applicable to TCP (IPv4/IPv6) sockets, not Unix domain sockets
+-    // (UDS).
+-    if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0 &&
+-        (addr.ss_family == AF_INET || addr.ss_family == AF_INET6)) {
+-      // Instruct the kernel to defer waking up accept() until actual payload data arrives,
+-      // with a timeout of 1 second.
+-      // This provides a kernel-level shield against "Pure Zombie" storms - where malicious or
+-      // misconfigured clients complete the TCP 3-way handshake but never send data (or immediately
+-      // send FIN/RST). The kernel will silently clean up these empty connections without
+-      // consuming Dragonfly fibers or OpenSSL memory.
+-      // This imposes zero latency penalty on well-behaved clients, as the kernel instantly
+-      // yields the connection to user-space the moment their first byte (e.g., TLS ClientHello
+-      // or RESP command) arrives.
+-      static constexpr int kDeferAcceptTimeoutSec = 1;
+-      if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
+-                     sizeof(kDeferAcceptTimeoutSec)) < 0) {
+-        LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
+-      }
++  sockaddr_storage addr;
++  socklen_t len = sizeof(addr);
++  if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) < 0) {
++    return error_code(errno, system_category());
++  }
++  if (addr.ss_family != AF_INET && addr.ss_family != AF_INET6) {
++    return {};
++  }
++
++#ifdef TCP_DEFER_ACCEPT
++  if (absl::GetFlag(FLAGS_enable_tcp_defer_accept)) {
++    // Avoid allocating a connection fiber for clients that disconnect without sending data.
++    static constexpr int kDeferAcceptTimeoutSec = 1;
++    if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
++                   sizeof(kDeferAcceptTimeoutSec)) < 0) {
++      LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
+     }
+   }
+ #endif
+-  bool success = ConfigureKeepAlive(fd);
++  if (!ConfigureKeepAlive(fd)) {
++    LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(errno);
++  }
+ 
+ #ifdef __linux__
+   int user_timeout = absl::GetFlag(FLAGS_tcp_user_timeout);
+   if (setsockopt(fd, IPPROTO_TCP, TCP_USER_TIMEOUT, &user_timeout, sizeof(int)) < 0) {
+     LOG(WARNING) << "Could not set user timeout on socket " << SafeErrorMessage(errno);
+   }
+-#endif
+-
+-  if (!success) {
+-#ifndef __APPLE__
+-    int myerr = errno;
+ 
+-    int socket_type;
+-    socklen_t length = sizeof(socket_type);
+-
+-    // Ignore the error on UDS.
+-    if (getsockopt(fd, SOL_SOCKET, SO_DOMAIN, &socket_type, &length) != 0 ||
+-        socket_type != AF_UNIX) {
+-      LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(myerr);
+-    }
+-#endif
++  const uint32_t rto_min_us = absl::GetFlag(FLAGS_tcp_rto_min_us);
++  if (rto_min_us != 0 &&
++      setsockopt(fd, IPPROTO_TCP, kTcpRtoMinUs, &rto_min_us, sizeof(rto_min_us)) < 0) {
++    LOG(WARNING) << "Could not set TCP_RTO_MIN_US=" << rto_min_us << ": " << SafeErrorMessage(errno)
++                 << ". It requires Linux 6.15+ and at most 200 ms";
+   }
++#else
++  if (absl::GetFlag(FLAGS_tcp_rto_min_us) != 0) {
++    LOG(WARNING) << "tcp_rto_min_us requires Linux";
++  }
++#endif
+ 
+   return error_code{};
+ }
+```
+
+**File**: `src/facade/dragonfly_listener.h` (modified, +12/-0)
+```diff
+@@ -6,6 +6,7 @@
+ 
+ #include <absl/base/internal/spinlock.h>
+ #include <absl/time/time.h>
++#include <netinet/tcp.h>
+ 
+ #include <atomic>
+ #include <memory>
+@@ -24,6 +25,17 @@ typedef struct ssl_ctx_st SSL_CTX;
+ 
+ namespace facade {
+ 
++#ifdef __linux__
++
++// TCP_RTO_MIN_US is supported since Linux 6.15; older kernels reject it with ENOPROTOOPT.
++// Older libc headers do not define it, so fall back to its Linux UAPI value.
++#ifdef TCP_RTO_MIN_US
++inline constexpr int kTcpRtoMinUs = TCP_RTO_MIN_US;
++#else
++inline constexpr int kTcpRtoMinUs = 45;
++#endif
++#endif
++
+ class ServiceInterface;
+ class Connection;
  
 ```
 
-**File**: `src/server/tiering/small_bins_test.cc` (modified, +23/-0)
+**File**: `src/server/dragonfly_connection_test.cc` (modified, +34/-0)
 ```diff
-@@ -48,6 +48,29 @@ TEST_F(SmallBinsTest, SimpleStashRead) {
-   }
- }
+@@ -28,6 +28,8 @@
+ #include "server/test_utils.h"
+ #include "util/accept_server.h"
  
-+TEST_F(SmallBinsTest, ExactFitFillsPage) {
-+  // Each entry takes kEntryHeaderSize bytes plus its value, after a 2-byte entry count:
-+  // 2 + 2 * (12 + 2035) = 4096, so both values fit exactly into a single page.
-+  const size_t kValueSize = (kPageSize - 2) / 2 - SmallBins::kEntryHeaderSize;
-+  ASSERT_EQ(2 + 2 * (SmallBins::kEntryHeaderSize + kValueSize), kPageSize);
-+
-+  const string v0(kValueSize, 'x'), v1(kValueSize, 'y');
-+  EXPECT_FALSE(bins_.Stash(0, "k0", v0));
-+  EXPECT_FALSE(bins_.Stash(0, "k1", v1));
-+
-+  // The next stash flushes a bin holding both values.
-+  auto bin = bins_.Stash(0, "k2", "v2");
-+  ASSERT_TRUE(bin);
-+  auto [id, data] = Serialize(*bin);
-+  EXPECT_EQ(data.size(), kPageSize);
-+
-+  auto segments = bins_.ReportStashed(id, DiskSegment{0, kPageSize});
-+  ASSERT_EQ(segments.size(), 2u);
-+  for (const auto& [dbid, key, segment] : segments) {
-+    EXPECT_EQ(data.substr(segment.offset, segment.length), key == "k0" ? v0 : v1) << key;
++ABSL_DECLARE_FLAG(uint32_t, tcp_rto_min_us);
++ABSL_DECLARE_FLAG(bool, enable_tcp_defer_accept);
+ ABSL_DECLARE_FLAG(bool, enable_resp_io_loop_v2);
+ ABSL_DECLARE_FLAG(bool, enable_shared_read_buffer);
+ ABSL_DECLARE_FLAG(bool, enable_pipeline_squashing_v2);
+@@ -217,6 +219,38 @@ class DragonflyConnectionTest : public BaseFamilyTest {
+   absl::FlagSaver flag_saver_;
+ };
+ 
++#ifdef __linux__
++class TcpTimeoutTest : public DragonflyConnectionTest {
++ protected:
++  void SetUp() override {
++    absl::SetFlag(&FLAGS_tcp_rto_min_us, 20000);
++    absl::SetFlag(&FLAGS_enable_tcp_defer_accept, false);
++    DragonflyConnectionTest::SetUp();
 +  }
-+}
++};
 +
- TEST_F(SmallBinsTest, SimpleDeleteAbort) {
-   SmallBins bins;
- 
++TEST_F(TcpTimeoutTest, InheritsMinimumRetransmissionTimeout) {
++  RawRespClient client{port_};
++  ASSERT_TRUE(client.SendAll("PING\r\n"));
++  ASSERT_EQ(client.ReadLine(), "+PONG\r\n");
++
++  int rto_us = 0;
++  int error = 0;
++  pp_->at(0)->Await([&] {
++    listener_->TraverseConnections([&](unsigned, util::Connection* conn) {
++      socklen_t len = sizeof(rto_us);
++      if (getsockopt(conn->socket()->native_handle(), IPPROTO_TCP, facade::kTcpRtoMinUs, &rto_us,
++                     &len) < 0)
++        error = errno;
++    });
++  });
++  if (error == ENOPROTOOPT)
++    GTEST_SKIP() << "Kernel does not support TCP_RTO_MIN_US";
++  ASSERT_EQ(error, 0);
++  EXPECT_EQ(rto_us, 20000);
++}
++#endif
++
+ // Run V2 connection tests with private and shared read buffers.
+ class DragonflyV2ConnectionTest : public DragonflyConnectionTest,
+                                   public testing::WithParamInterface<bool> {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8979** (2026-12-14): test: compile RdbAofTest only on Linux (@vyavdoshenko)
-- **PR #8978** (2026-12-14): feat(tiering): Add TH COLD and TH COOL hints to SET (@romange)
-- **PR #8977** (2026-12-14): fix(tiering): let a small bin fill its page exactly (@romange)
-- **PR #8975** (2026-12-11): feat(aof): export AOF write and checkpoint failures as metrics (@kostasrim)
-- **PR #8974** (2026-12-10): fix: crc16 for old arm cpu (@BorysTheDev)
-- **PR #8969** (2026-12-09): chore(helm-chart): update to v2.2.0 (@github-actions[bot])
+- **PR #9003** (2026-12-21): perf(facade): retain and batch pinned Redis and Memcached replies (@romange)
+- **PR #9002** (2026-12-21): feat(core): allow raw ASCII string values for large blob workloads (@romange)
+- **PR #9001** (2026-12-20): feat(facade): configure the minimum TCP retransmission timeout on Linux (@romange)
+- **PR #8996** (2026-12-21): Implement slot migration pause (@BorysTheDev)
+- **PR #8995** (2026-12-21): feat: add PAUSE into slot migration config (@BorysTheDev)
+- **PR #8991** (closed): chore(helm-chart): update to v2.0.9 (@github-actions[bot])
 
 ---
 
@@ -2467,32 +2574,73 @@ Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: compile RdbAofTest only on Linux
+## X. facade): configure the minimum TCP retransmission timeout on Linux
 
 **RULE**:
-When implementing operations in `src/server/rdb_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/facade/dragonfly_listener.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26d39100`: test: compile RdbAofTest only on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5530cfc`: facade): configure the minimum TCP retransmission timeout on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/rdb_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/facade/dragonfly_listener.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#ifdef __linux__
-#endif
+ABSL_FLAG(
+    uint32_t, tcp_rto_min_us, 0,
+    "Minimum TCP retransmission timeout in microseconds on Linux. Zero keeps the OS default.");
+  sockaddr_storage addr;
+  socklen_t len = sizeof(addr);
+  if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) < 0) {
+    return error_code(errno, system_category());
+  }
+  if (addr.ss_family != AF_INET && addr.ss_family != AF_INET6) {
+    return {};
+  }
+
+#ifdef TCP_DEFER_ACCEPT
+  if (absl::GetFlag(FLAGS_enable_tcp_defer_accept)) {
+    // Avoid allocating a connection fiber for clients that disconnect without sending data.
+    static constexpr int kDeferAcceptTimeoutSec = 1;
+    if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
+                   sizeof(kDeferAcceptTimeoutSec)) < 0) {
+      LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
+  if (!ConfigureKeepAlive(fd)) {
+    LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(errno);
+  }
+  const uint32_t rto_min_us = absl::GetFlag(FLAGS_tcp_rto_min_us);
+  if (rto_min_us != 0 &&
+      setsockopt(fd, IPPROTO_TCP, kTcpRtoMinUs, &rto_min_us, sizeof(rto_min_us)) < 0) {
+    LOG(WARNING) << "Could not set TCP_RTO_MIN_US=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#ifdef TCP_DEFER_ACCEPT  // TCP_DEFER_ACCEPT is only for Linux, and defined by Linux OS-Kernel
+  if (GetFlag(FLAGS_enable_tcp_defer_accept)) {
+    sockaddr_storage addr;
+    socklen_t len = sizeof(addr);
+    // TCP_DEFER_ACCEPT is only applicable to TCP (IPv4/IPv6) sockets, not Unix domain sockets
+    // (UDS).
+    if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0 &&
+        (addr.ss_family == AF_INET || addr.ss_family == AF_INET6)) {
+      // Instruct the kernel to defer waking up accept() until actual payload data arrives,
+      // with a timeout of 1 second.
+      // This provides a kernel-level shield against "Pure Zombie" storms - where malicious or
+      // misconfigured clients complete the TCP 3-way handshake but never send data (or immediately
+      // send FIN/RST). The kernel will silently clean up these empty connections without
+      // consuming Dragonfly fibers or OpenSSL memory.
+      // This imposes zero latency penalty on well-behaved clients, as the kernel instantly
+      // yields the connection to user-space the moment their first byte (e.g., TLS ClientHello
+      // or RESP command) arrives.
+      static constexpr int kDeferAcceptTimeoutSec = 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26d39100` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5530cfc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

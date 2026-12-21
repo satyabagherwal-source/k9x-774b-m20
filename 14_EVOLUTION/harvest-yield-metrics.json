@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T20:17:40.631Z",
-  "total_cycles_completed": 19559,
-  "total_learnings_persisted": 19559,
-  "total_rules_promoted": 16574,
+  "last_updated": "2026-12-21T20:30:39.740Z",
+  "total_cycles_completed": 19561,
+  "total_learnings_persisted": 19561,
+  "total_rules_promoted": 16576,
   "history": [
-    {
-      "timestamp": "2026-12-20T17:34:01.103Z",
-      "repository": "domcyrus/rustnet",
-      "learningId": "learn-github-domcyrus-rustnet",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T17:34:13.446Z",
-      "repository": "Mintplex-Labs/anything-llm",
-      "learningId": "learn-github-mintplex-labs-anything-llm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T17:47:10.285Z",
       "repository": "topgrade-rs/topgrade",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T20:17:40.631Z",
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T20:30:36.541Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T20:30:39.740Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
