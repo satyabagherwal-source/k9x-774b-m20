@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T03:23:03.165Z",
+  "updated_at": "2026-12-21T04:34:29.840Z",
   "statistics": {
-    "total_nodes": 1138,
+    "total_nodes": 1139,
     "total_edges": 394,
     "domain_distribution": {
       "D": 544,
       "M": 1,
       "H": 303,
       "J": 41,
-      "K": 100,
+      "K": 101,
       "L": 32,
       "G": 1,
       "F": 72,
@@ -25358,6 +25358,28 @@
       ],
       "created_at": "2026-12-21T03:23:03.164Z",
       "updated_at": "2026-12-21T03:23:03.164Z"
+    },
+    "DOM-K-B1F6D4CF": {
+      "id": "DOM-K-B1F6D4CF",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Accept numbers beyond 64 bits in the self-test sample and the clock test, sync t",
+      "summary": "Prevents defects observed in production commit `24533bec`: Accept numbers beyond 64 bits in the self-test sample and the clock test, sync th -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://erkamyaman-rust-anything/erkamyaman-rust-anything-learnings.md",
+        "source_version": "8b704046",
+        "observed_at": "2026-12-21T04:33:42.939Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-rust-anything)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-21T04:34:29.840Z",
+      "updated_at": "2026-12-21T04:34:29.840Z"
     }
   },
   "edges": [

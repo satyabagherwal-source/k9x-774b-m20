@@ -20718,3 +20718,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `fd4591dd` | Multi-dimensional audit evidence | 2026-12-21T04:02:53.259Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `46080161` | Multi-dimensional audit evidence | 2026-12-21T04:07:44.724Z |
 | `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `70d811de` | Multi-dimensional audit evidence | 2026-12-21T04:20:51.005Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `8b704046` | Multi-dimensional audit evidence | 2026-12-21T04:33:44.934Z |
+| `learn-dom-k-b1f6d4cf` | `project://erkamyaman-rust-anything` | `8b704046` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md` | 2026-12-21T04:34:29.846Z |

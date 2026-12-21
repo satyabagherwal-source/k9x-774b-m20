@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `533b1888`  
+> **Source Version**: `8b704046`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T11:08:02.526Z  
+> **Timestamp**: 2026-12-21T04:33:42.939Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T11:08:02.522Z  
+> **Harvest Timestamp**: 2026-12-21T04:33:42.797Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17516 stars
+- **Stars / Engagement**: 17766 stars
 
 ---
 
@@ -1940,185 +1940,232 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ea50394` (2026-12-19)
-**Commit Message**: fix(website): keep sitemap dates on shallow builds and submit changed pages to IndexNow
+### Incident Patch 1: `24533bec` (2026-12-20)
+**Commit Message**: Accept numbers beyond 64 bits in the self-test sample and the clock test, sync the guide copies (#2754)
 
-GitHub Actions and Cloudflare build from a shallow clone, where the sitemap
-lost its dates and its test failed. The build now fetches the history first.
-After a build of main, Cloudflare submits the pages of that day's commit to
-IndexNow. `npm run indexnow` submits every page in the sitemap.
+Co-authored-by: iQuantum <[REDACTED_EMAIL]>
 
-**File**: `website/package.json` (modified, +2/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -9,7 +9,8 @@
-     "dev": "vp dev",
-     "test": "node --test scripts/downloads.test.mjs && playwright test",
-     "build": "vp build",
--    "postbuild": "node scripts/asset-bypass.mjs",
-+    "postbuild": "node scripts/asset-bypass.mjs && node scripts/indexnow.mjs --after-build",
-+    "indexnow": "node scripts/indexnow.mjs",
-     "preview": "vp preview",
-     "deploy": "void deploy",
-     "cli-help": "node scripts/cli-help.mjs"
+@@ -69,6 +69,7 @@
+ - Go `diff` treats nil and empty string-keyed maps as equal while reports keep the recorded values. A struct field whose JSON tag name is invalid falls back to the Go field name, and a field tagged `omitzero` keeps its type in Go. Test capture records a nil map as `null` again instead of dropping the call. (#2681)
+ - Python: `record` leaves out an input whose recorded line would be over 64 MiB (`RUST_ANYTHING_CASE_MAX_BYTES`) and lists it as dropped, so `record` fails unless `--allow-dropped` accepts it. Before this, a width or precision argument of `2147483647` wrote a 2 GB case into `cases.jsonl` (`humanize`'s `intcomma`; 671 inputs gave a 12.9 GB recording), and every `diff` and `gate` replayed it (#2751).
+ - Python: a type alias inside a module-level block (`if TYPE_CHECKING:`, `try:`) is read like one at the top level. Before this, a parameter annotated with it got values of any type: `humanize`'s `ordinal`, typed with `NumberOrString` under `if TYPE_CHECKING:`, recorded 79 `None` arguments in 140 cases, and 13 calls reached its suffixes. Now 131 of its 140 arguments are a `str` or a `float`, and 47 calls reach them (#2756).
++- A call that was cancelled while it waited for another `app wire` or `app lift` stops waiting, and does not go on once the lock is free (#2759).
+ - The MCP server refuses a request line over 32 MiB with `-32600` instead of holding it whole, and refuses a `tools/call` with `-32000` while 32 calls are already running. Before this, a client could make the server buffer a line of any length and start one thread per call without limit. A line that is not UTF-8 is a parse error, not the end of the server.
+ - The HTTP effect sink reads at most 256 KiB of request line and headers together, and the same for the trailers after a chunked body. A longer head is answered `431 Request Header Fields Too Large`, and a chunk size line or trailer section past the limit is answered `400`. Before this, a client could grow the sink's memory without bound through headers alone, while the body was already capped at 16 MiB. The number of chunks is not limited.
+ - `diff`, `fuzz` and `gate` no longer tell a TypeScript/JavaScript or Python port where the recorded answers or the result file are, and refuse a result their own driver did not write. Before this, a port written to cheat could read the answers, or write its own passing result, and pass `gate` without computing anything. The other languages still hand the port's process a file with the answers, and `canary` catches a port that returns them.
 ```
 
-**File**: `website/public/5eee689eddaed67a974d765e1249cb21.txt` (added, +1/-0)
+**File**: `directory/skills/rust-anything/SKILL.md` (modified, +2/-1)
 ```diff
-@@ -0,0 +1 @@
-+5eee689eddaed67a974d765e1249cb21
-\ No newline at end of file
+@@ -343,7 +343,8 @@ needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl
+ `{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
+ and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
+ `int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
+-whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
++whose original result is an int beyond `i64`, or whose int argument the port refuses with an
++`OverflowError`, so `record`'s wide inputs and `gate`'s held-out draws do not keep failing on it.
+ If `gate` says "the original changed since it was recorded", do not change the port to make it pass.
+ Run `rust-anything drift <crate>`: it lists each input with its old and new answer and says which one
+ the port gives. Show the user the list and ask whether the port should follow. If yes, `record`,
 ```
 
-**File**: `website/scripts/asset-bypass.mjs` (modified, +1/-0)
+**File**: `directory/skills/rust-anything/languages/python.md` (modified, +4/-3)
 ```diff
-@@ -25,6 +25,7 @@ const STATIC = [
-   '/logo-mark-96.webp',
-   '/og-home.png',
-   '/llms-full.txt',
-+  '/5eee689eddaed67a974d765e1249cb21.txt',
-   '/reports/checkout-migration-v6.pdf',
- ]
+@@ -29,9 +29,10 @@ a string. Only a plain parameter name as an operand or call argument counts: `(x
+   `crate::pynum::Num` (`true_div`, `modulo`, `max`, `min`), not `f64` or `serde_json::Value`.
+   When the user decides `i64` is enough for the real inputs, one line in `known-diffs.jsonl` says
+   so for the whole function: `{"fn": "add", "when": "int-beyond-i64", "reason": "..."}`, with no
+-  `args` or `actual`. It explains every mismatch of that function whose original result holds an
+-  int outside `i64` (a `{"$int": "..."}` that does not fit), including the ones `gate`'s `held-out`
+-  draws; a mismatch whose result fits in `i64` still fails.
++  `args` or `actual`. It explains mismatches of that function when the original result holds an
++  int outside `i64` (a `{"$int": "..."}` that does not fit), or when an argument does and the port
++  refuses it with an `OverflowError`. `record` adds these argument values for typed `int`
++  parameters, so a port that takes `i64` reports the difference until this line accepts it.
+ - **Strings**: `len`, indexes and slices count code points: use `chars()`, never byte offsets.
+ - **Collections**: `dict` keeps insertion order (`indexmap` where order reaches output). Tuples,
+   sets, bytes and dicts with non-string keys cross as `$tuple`, `$set`, `$bytes` and `$dict`
+```
+
+**File**: `plugin/skills/rust-anything/SKILL.md` (modified, +2/-1)
+```diff
+@@ -357,7 +357,8 @@ needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl
+ `{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
+ and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
+ `int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
+-whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
++whose original result is an int beyond `i64`, or whose int argument the port refuses with an
++`OverflowError`, so `record`'s wide inputs and `gate`'s held-out draws do not keep failing on it.
+ If `gate` says "the original changed since it was recorded", do not change the port to make it pass.
+ Run `rust-anything drift <crate>`: it lists each input with its old and new answer and says which one
+ the port gives. Show the user the list and ask whether the port should follow. If yes, `record`,
+```
+
+**File**: `plugin/skills/rust-anything/languages/python.md` (modified, +4/-3)
+```diff
+@@ -29,9 +29,10 @@ a string. Only a plain parameter name as an operand or call argument counts: `(x
+   `crate::pynum::Num` (`true_div`, `modulo`, `max`, `min`), not `f64` or `serde_json::Value`.
+   When the user decides `i64` is enough for the real inputs, one line in `known-diffs.jsonl` says
+   so for the whole function: `{"fn": "add", "when": "int-beyond-i64", "reason": "..."}`, with no
+-  `args` or `actual`. It explains every mismatch of that function whose original result holds an
+-  int outside `i64` (a `{"$int": "..."}` that does not fit), including the ones `gate`'s `held-out`
+-  draws; a mismatch whose result fits in `i64` still fails.
++  `args` or `actual`. It explains mismatches of that function when the original result holds an
++  int outside `i64` (a `{"$int": "..."}` that does not fit), or when an argument does and the port
++  refuses it with an `OverflowError`. `record` adds these argument values for typed `int`
++  parameters, so a port that takes `i64` reports the difference until this line accepts it.
+ - **Strings**: `len`, indexes and slices count code points: use `chars()`, never byte offsets.
+ - **Collections**: `dict` keeps insertion order (`indexmap` where order reaches output). Tuples,
+   sets, bytes and dicts with non-string keys cross as `$tuple`, `$set`, `$bytes` and `$dict`
+```
+
+**File**: `src/selftest.rs` (modified, +2/-0)
+```diff
+@@ -292,6 +292,8 @@ const PY_ORIGINAL: &str = r#"def shout(text: str) -> str:
  
-```
-
-**File**: `website/scripts/indexnow.mjs` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+import { execFileSync } from 'node:child_process'
-+import { lastModified } from './last-modified.mjs'
-+
-+const HOST = 'rustanything.ai'
-+const KEY = '5eee689eddaed67a974d765e1249cb21'
-+
-+async function submit(urls) {
-+  if (!urls.length) return console.log('indexnow: no pages to submit')
-+  const response = await fetch('https://api.indexnow.org/indexnow', {
-+    method: 'POST',
-+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-+    body: JSON.stringify({ host: HOST, key: KEY, urlList: urls }),
-+    signal: AbortSignal.timeout(20_000),
-+  })
-+  console.log(`indexnow: ${urls.length} pages, HTTP ${response.status} ${await response.text()}`.trim())
-+  if (!response.ok) throw new Error('IndexNow refused the request')
-+}
-+
-+async function live() {
-+  const sitemap = await (await fetch(`https://${HOST}/sitemap.xml`)).text()
-+  return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-+}
-+
-+function changedByLastCommit() {
-+  const date = execFileSync('git', ['log', '-1', '--format=%cs'], { encoding: 'utf8' }).trim()
-+  return Object.entries(lastModified())
-+    .filter(([path, modified]) => modified === date && path !== '/pro/setup')
-+    .map(([path]) => `https://${HOST}${path}`)
-+}
-+
-+if (process.argv.includes('--after-build')) {
-+  if (process.env.WORKERS_CI_BRANCH === 'main') {
-+    await submit(changedByLastCommit()).catch((error) => console.warn(`indexnow: ${error.message}`))
-+  }
-+} else {
-+  await submit(await live())
-+}
-```
-
-**File**: `website/scripts/last-modified.mjs` (modified, +6/-2)
-```diff
-@@ -17,7 +17,10 @@ function routeOf(locale, page) {
  
- export function lastModified() {
-   try {
--    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') return {}
-+    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') {
-+      if (!process.env.CI) return {}
-+      git('fetch', '--quiet', '--unshallow', '--filter=blob:none')
-+    }
-     const dates = new Map()
-     let date = ''
-     for (const line of git('log', '--format=%cs', '--name-only', '--no-renames').split('\n')) {
-@@ -35,7 +38,8 @@ export function lastModified() {
-       pages[routeOf(match[1], match[2])] = [file, ...included].map((f) => dates.get(f) ?? '').sort().at(-1)
+ def grade(score: int) -> str:
++    if not -(2**63) <= score < 2**63:
++        raise OverflowError("score must fit in 64 bits")
+     if score < 0:
+         raise ValueError("score must not be negative")
+     if score > 300000 and score % 9973 == 7608:
+```
+
+**File**: `tests/fuzz.rs` (modified, +2/-5)
+```diff
+@@ -796,6 +796,8 @@ fn pinned_clock_and_random_numbers_are_recorded_and_matched_by_a_python_port() {
+          today = date.today().isoformat()\n    \
+          return f\"{utc}@{t1}/{t2}|{dt_utc}|{dt_naive}|{today}#{n}\"\n\n\n\
+          def roll(low: int, high: int) -> int:\n    \
++         if not all(-(2**63) <= n < 2**63 for n in (low, high)):\n        \
++         raise OverflowError('a range fits in 64 bits')\n    \
+          if low < 0 or high < low or high > 1_000_000:\n        \
+          return 0\n    \
+          span = high - low + 1\n    \
+@@ -836,11 +838,6 @@ fn pinned_clock_and_random_numbers_are_recorded_and_matched_by_a_python_port() {
+     );
+     let helper = rust_anything::pin::set(&dir, true).unwrap();
+     assert_eq!(helper, Some(dir.join(rust_anything::pin::HELPER)));
+-    std::fs::write(
+-        dir.join(rust_anything::recording::KNOWN_DIFFS),
+-        "{\"fn\":\"roll\",\"when\":\"int-beyond-i64\",\"reason\":\"i64 is enough for a range\"}\n",
+-    )
+-    .unwrap();
+     let first = record(&dir, 20);
+     assert_eq!(first.pinned, Some(rust_anything::pin::Pin::default()));
+     let cases = std::fs::read_to_string(dir.join(harness::CASES)).unwrap();
+```
+
+---
+
+### Incident Patch 2: `0e1c1aa5` (2026-12-20)
+**Commit Message**: Merge pull request #2759 from rjaysolamo/fix/cancel-wire-lock-wait
+
+**File**: `src/front_door.rs` (modified, +49/-2)
+```diff
+@@ -197,8 +197,24 @@ impl WireLock {
+             .write(true)
+             .open(&path)
+             .with_context(|| format!("opening {}", path.display()))?;
+-        file.lock()
+-            .with_context(|| format!("locking {}", path.display()))?;
++        loop {
++            if crate::mcp::cancelled() {
++                bail!("the wait for the wire lock was stopped: the call was cancelled");
++            }
++            match file.try_lock() {
++                Ok(()) => {
++                    if crate::mcp::cancelled() {
++                        let _ = file.unlock();
++                        bail!("the wait for the wire lock was stopped: the call was cancelled");
++                    }
++                    break;
++                }
++                Err(std::fs::TryLockError::WouldBlock) => {
++                    std::thread::sleep(std::time::Duration::from_millis(50));
++                }
++                Err(std::fs::TryLockError::Error(error)) => return Err(error.into()),
++            }
++        }
+         Ok(Self(file))
      }
-     return pages
--  } catch {
-+  } catch (error) {
-+    console.warn(`last-modified: the sitemap has no dates: ${error.message.split('\n')[0]}`)
-     return {}
-   }
  }
+@@ -2079,6 +2095,37 @@ mod tests {
+         assert!(blocked, "the lift did not wait");
+     }
+ 
++    #[test]
++    fn a_cancelled_call_stops_waiting_for_the_wire_lock() {
++        let repo = crate::app::temp_dir("wire-lock-cancel").unwrap();
++        let first = WireLock::take(&repo).unwrap();
++        let waiter = {
++            let repo = repo.clone();
++            std::thread::spawn(move || {
++                let call = crate::mcp::as_call();
++                let cancel = call.canceller();
++                std::thread::spawn(move || {
++                    std::thread::sleep(std::time::Duration::from_millis(200));
++                    cancel();
++                });
++                let taken = WireLock::take(&repo).map(|_| ());
++                drop(call);
++                taken
++            })
++        };
++        let (done_tx, done_rx) = std::sync::mpsc::channel();
++        std::thread::spawn(move || done_tx.send(waiter.join().unwrap()).unwrap());
++        let taken = done_rx
++            .recv_timeout(std::time::Duration::from_secs(5))
++            .expect("the cancelled call still waits for the wire lock");
++        assert!(
++            taken.unwrap_err().to_string().contains("cancelled"),
++            "a cancelled call does not go on with the wire lock"
++        );
++        drop(first);
++        std::fs::remove_dir_all(&repo).unwrap();
++    }
++
+     #[test]
+     fn wires_running_at_once_all_land() {
+         let units = ["u0-rs", "u1-rs", "u2-rs", "u3-rs", "u4-rs", "u5-rs"];
 ```
 
 ---
 
-### Incident Patch 2: `533b1888` (2026-12-19)
-**Commit Message**: fix(website): use a new IndexNow key
+### Incident Patch 3: `231df19d` (2026-12-20)
+**Commit Message**: website: link the comparison and migration guides from the home page
 
-**File**: `website/public/5eee689eddaed67a974d765e1249cb21.txt` (removed, +0/-1)
+**File**: `website/components/landing/Home.tsx` (modified, +10/-0)
 ```diff
-@@ -1 +0,0 @@
--5eee689eddaed67a974d765e1249cb21
-\ No newline at end of file
-```
-
-**File**: `website/public/cba74ff0bb9ad2ae1b566d0e3979f47b.txt` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+cba74ff0bb9ad2ae1b566d0e3979f47b
-\ No newline at end of file
-```
-
-**File**: `website/scripts/asset-bypass.mjs` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ const STATIC = [
-   '/logo-mark-96.webp',
-   '/og-home.png',
-   '/llms-full.txt',
--  '/5eee689eddaed67a974d765e1249cb21.txt',
-+  '/cba74ff0bb9ad2ae1b566d0e3979f47b.txt',
-   '/reports/checkout-migration-v6.pdf',
- ]
+@@ -288,6 +288,16 @@ export default function Home({ hero, install, locale = 'en' }: { hero: React.Rea
+           <p className="vs-more">
+             <a href={L('/verify')}>{m.vsLink}</a>
+           </p>
++          {locale === 'en' && (
++            <p className="vs-more">
++              Coming from <a href="/docs/compare/pyo3">PyO3</a>, <a href="/docs/compare/napi-rs">napi-rs</a>,{' '}
++              <a href="/docs/compare/trycmd-snapbox">trycmd</a>, <a href="/docs/compare/hurl">Hurl</a> or{' '}
++              <a href="/docs/compare/goreplay">GoReplay</a>? See <a href="/docs/compare/overview">how they compare</a>, or
++              start a migration from <a href="/docs/migrate/python-to-rust">Python</a>,{' '}
++              <a href="/docs/migrate/typescript-to-rust">TypeScript</a> or <a href="/docs/migrate/go-to-rust">Go</a>,{' '}
++              <a href="/docs/migrate/incremental-rewrite">one piece at a time</a>.
++            </p>
++          )}
+         </div>
+       </section>
  
-```
-
-**File**: `website/scripts/indexnow.mjs` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
- import { lastModified } from './last-modified.mjs'
- 
- const HOST = 'rustanything.ai'
--const KEY = '5eee689eddaed67a974d765e1249cb21'
-+const KEY = 'cba74ff0bb9ad2ae1b566d0e3979f47b'
- 
- async function submit(urls) {
-   if (!urls.length) return console.log('indexnow: no pages to submit')
-```
-
----
-
-### Incident Patch 3: `895ab0ec` (2026-12-19)
-**Commit Message**: fix(website): submit to IndexNow only when the key file is live
-
-**File**: `website/scripts/indexnow.mjs` (modified, +2/-0)
-```diff
-@@ -6,6 +6,8 @@ const KEY = '5eee689eddaed67a974d765e1249cb21'
- 
- async function submit(urls) {
-   if (!urls.length) return console.log('indexnow: no pages to submit')
-+  const key = await fetch(`https://${HOST}/${KEY}.txt`)
-+  if (!key.ok || (await key.text()).trim() !== KEY) throw new Error('the key file is not live yet')
-   const response = await fetch('https://api.indexnow.org/indexnow', {
-     method: 'POST',
-     headers: { 'Content-Type': 'application/json; charset=utf-8' },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2694** (2026-12-19): Catch ports that copy recorded answers or miss a threshold, and compare a port with an earlier one (@erkamyaman)
-- **PR #2687** (2026-12-19): Make gate refuse ports that cheat, and say what it did not check (@erkamyaman)
-- **PR #2684** (2026-12-19): fix(spec): stop the case hash from following symlink loops (@erkamyaman)
-- **PR #2679** (2026-12-18): fix(gate): say one recorded case, not 1 recorded cases, in the behavior line (@XiaoBinGan)
-- **PR #2678** (2026-12-18): fix(go): say one case, not 1 cases, in the go diff messages (@XiaoBinGan)
-- **PR #2677** (2026-12-18): fix(known-failures): an unreadable progress.jsonl is an error, not an empty history (@XiaoBinGan)
+- **PR #2784** (2026-12-20): Add migration and comparison guides, and explain Pro better (@erkamyaman)
+- **PR #2767** (closed): fix(python): keep a member of a container enum as the member (@AyhamJo7)
+- **PR #2766** (2026-12-20): fix(python): record container enum members as members, not bare containers (@XiaoBinGan)
+- **PR #2765** (2026-12-20): Fix the review findings on drift, app handoff, dumped files and the status commands (@erkamyaman)
+- **PR #2764** (2026-12-20): fix(python): read every store form when binding module functions (@AyhamJo7)
+- **PR #2761** (2026-12-20): fix(http): validate response transfer encodings (@rjaysolamo)
 
 ---
 
@@ -2138,29 +2185,28 @@ IndexNow. `npm run indexnow` submits every page in the sitemap.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. website): keep sitemap dates on shallow builds and submit changed pages to Index
+## X. Accept numbers beyond 64 bits in the self-test sample and the clock test, sync t
 
 **RULE**:
-When implementing operations in `website/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ea50394`: website): keep sitemap dates on shallow builds and submit changed pages to IndexNow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `24533bec`: Accept numbers beyond 64 bits in the self-test sample and the clock test, sync the guide copies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/package.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "postbuild": "node scripts/asset-bypass.mjs && node scripts/indexnow.mjs --after-build",
-    "indexnow": "node scripts/indexnow.mjs",
+- A call that was cancelled while it waited for another `app wire` or `app lift` stops waiting, and does not go on once the lock is free (#2759).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "postbuild": "node scripts/asset-bypass.mjs",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ea50394` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `24533bec` are properly handled with clean fallback behavior.

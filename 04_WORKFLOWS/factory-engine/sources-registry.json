@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-21T03:38:48.958Z",
-    "lastVerified": "2026-12-21T03:38:48.958Z",
+    "lastChecked": "2026-12-21T04:33:52.621Z",
+    "lastVerified": "2026-12-21T04:33:52.621Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T04:20:55.359Z",
-    "lastVerified": "2026-12-21T04:20:55.359Z",
+    "lastChecked": "2026-12-21T04:33:52.634Z",
+    "lastVerified": "2026-12-21T04:33:52.634Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -295,8 +295,8 @@
     "officialUrl": "https://github.com/actions/actions-runner-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T00:26:37.048Z",
-    "lastVerified": "2026-12-20T00:26:37.048Z",
+    "lastChecked": "2026-12-21T04:33:45.260Z",
+    "lastVerified": "2026-12-21T04:33:45.260Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actions-actions-runner-controller",
@@ -1470,8 +1470,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T21:01:04.865Z",
-    "lastVerified": "2026-12-20T21:01:04.865Z",
+    "lastChecked": "2026-12-21T04:33:47.819Z",
+    "lastVerified": "2026-12-21T04:33:47.819Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -3488,9 +3488,9 @@
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
     "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
-    "lastChecked": "2026-12-19T21:46:14.329Z",
+    "lastChecked": "2026-12-21T04:33:50.125Z",
     "revisionIdentifier": "2b290b34",
-    "lastVerified": "2026-12-19T21:46:14.329Z"
+    "lastVerified": "2026-12-21T04:33:50.125Z"
   },
   "nasiko-labs-nasiko": {
     "name": "nasiko",
@@ -8381,12 +8381,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "touchlab-kampkit": {
-    "name": "touchlab/KaMPKit",
+    "name": "KaMPKit",
     "officialUrl": "https://github.com/touchlab/KaMPKit",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-17T18:30:10.093Z",
-    "lastVerified": "2026-12-17T18:30:10.093Z",
+    "lastChecked": "2026-12-21T04:33:42.604Z",
+    "lastVerified": "2026-12-21T04:33:42.604Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-touchlab-kampkit",
@@ -8395,7 +8395,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "168982d9"
   },
   "zed-industries-zed": {
     "name": "zed-industries/zed",
@@ -9184,14 +9185,14 @@
     "officialUrl": "https://github.com/erkamyaman/rust-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T11:08:02.522Z",
-    "lastVerified": "2026-12-19T11:08:02.522Z",
+    "lastChecked": "2026-12-21T04:33:42.797Z",
+    "lastVerified": "2026-12-21T04:33:42.797Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "17316fbae58a37a00cb4772a1f049931d6ecec22c357841a1f8ffffe1eee44f6",
+    "contentHash": "d9801b7f81d27601ce63fcf5a59b14fe4c4e4fb97be9fba3f528489d5eb0a278",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10780,9 +10781,9 @@
   "jina-ai-reader": {
     "name": "reader",
     "officialUrl": "https://github.com/jina-ai/reader",
-    "lastChecked": "2026-12-15T09:56:10.691Z",
+    "lastChecked": "2026-12-21T04:33:40.076Z",
     "revisionIdentifier": "a9c8d46c",
-    "lastVerified": "2026-12-15T09:56:10.691Z"
+    "lastVerified": "2026-12-21T04:33:40.076Z"
   },
   "krzysztofzablocki-inject": {
     "name": "Inject",

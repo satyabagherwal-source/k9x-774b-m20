@@ -20685,3 +20685,5 @@
 | `CYCLE-20261221-1OSL` | `2026-12-21T04:02:53.253Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15215` | Yes (`d16f90b1...`) |
 | `CYCLE-20261221-7XOU` | `2026-12-21T04:07:44.718Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15216` | Yes (`c2b97b4c...`) |
 | `CYCLE-20261221-OSDZ` | `2026-12-21T04:20:50.999Z` | `vasu-devs/JustHireMe` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15217` | Yes (`c486dd82...`) |
+| `CYCLE-20261221-5DK0` | `2026-12-21T04:33:44.928Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15218` | Yes (`d9801b7f...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T04:34:29.846Z` | `erkamyaman-rust-anything` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B1F6D4CF` [Domain K] | Yes (`10847b64...`) |
