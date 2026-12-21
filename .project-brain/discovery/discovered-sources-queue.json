@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T18:59:27.394Z",
+  "updated_at": "2026-12-21T19:15:34.039Z",
   "stats": {
-    "total_discovered": 21345,
-    "approved_pending_harvest": 20304,
+    "total_discovered": 21353,
+    "approved_pending_harvest": 20309,
     "harvested_count": 0,
-    "rejected_count": 1041,
+    "rejected_count": 1044,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20280,
+      "COMMUNITY_AND_EXPERT": 20288,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -462334,6 +462334,161 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
         "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-743725ED08F9": {
+      "id": "SRC-743725ED08F9",
+      "url": "https://github.com/cypress-io/cypress-internal/issues/881",
+      "title": "https://github.com/cypress-io/cypress-internal/issues/881",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T19:15:32.233Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-C7BBB37E7166": {
+      "id": "SRC-C7BBB37E7166",
+      "url": "https://claude.ai/code/session_01WUv8r1pHnjEu1R3SDWD9i6",
+      "title": "https://claude.ai/code/session_01WUv8r1pHnjEu1R3SDWD9i6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T19:15:32.483Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-87BD4CC40C56": {
+      "id": "SRC-87BD4CC40C56",
+      "url": "https://claude.ai/code/session_01WUv8qzyGWfHBGp3PV2b6ec",
+      "title": "https://claude.ai/code/session_01WUv8qzyGWfHBGp3PV2b6ec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T19:15:32.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-D2A60184FADE": {
+      "id": "SRC-D2A60184FADE",
+      "url": "https://claude.ai/code/session_01WUv8r1kqB12zryY6qdGLE6",
+      "title": "https://claude.ai/code/session_01WUv8r1kqB12zryY6qdGLE6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T19:15:32.988Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-F277A296CB57": {
+      "id": "SRC-F277A296CB57",
+      "url": "https://on.cypress.io/renderer-process-crashed%60",
+      "title": "https://on.cypress.io/renderer-process-crashed%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T19:15:33.276Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-8FEE4F286535": {
+      "id": "SRC-8FEE4F286535",
+      "url": "http://localhost:${cyPort",
+      "title": "http://localhost:${cyPort",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T19:15:33.540Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-63645EFE0C53": {
+      "id": "SRC-63645EFE0C53",
+      "url": "http://localhost:${otherPort",
+      "title": "http://localhost:${otherPort",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T19:15:33.789Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-D4D02780DF05": {
+      "id": "SRC-D4D02780DF05",
+      "url": "http://localhost:${wsPort",
+      "title": "http://localhost:${wsPort",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T19:15:34.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
       }
     }
   }

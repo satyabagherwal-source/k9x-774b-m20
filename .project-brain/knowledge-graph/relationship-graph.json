@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T16:38:27.082Z",
+  "updated_at": "2026-12-21T19:16:14.961Z",
   "statistics": {
-    "total_nodes": 1149,
-    "total_edges": 397,
+    "total_nodes": 1150,
+    "total_edges": 399,
     "domain_distribution": {
       "D": 549,
       "M": 1,
       "H": 303,
       "J": 41,
       "K": 104,
-      "L": 33,
+      "L": 34,
       "G": 1,
       "F": 73,
       "B": 15,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 384,
+      "CONSTRAINED_BY_ARCHITECTURE": 386,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -25603,6 +25603,30 @@
       ],
       "created_at": "2026-12-21T16:38:27.081Z",
       "updated_at": "2026-12-21T16:38:27.081Z"
+    },
+    "DOM-L-969D98A4": {
+      "id": "DOM-L-969D98A4",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Disabled backup_aria_symlink for valgrind builds as it fails on these",
+      "summary": "Prevents defects observed in production commit `b7577792`: Disabled backup_aria_symlink for valgrind builds as it fails on these. Unvalidate -> When implementing operations in `mysql-test/suite/backup/backup_aria_symlink.test`, engineers MUST enforce rigorous boundary validation, saf",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mariadb-server/mariadb-server-learnings.md",
+        "source_version": "d38f9793",
+        "observed_at": "2026-12-21T19:15:25.151Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mariadb-server)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G",
+        "K"
+      ],
+      "created_at": "2026-12-21T19:16:14.961Z",
+      "updated_at": "2026-12-21T19:16:14.961Z"
     }
   },
   "edges": [
@@ -29575,6 +29599,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-11B38345 [L] with Domain G",
       "created_at": "2026-12-21T08:48:31.573Z"
+    },
+    {
+      "id": "EDGE-4B8C7EEC346B",
+      "sourceId": "DOM-L-969D98A4",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-969D98A4 [L] with Domain G",
+      "created_at": "2026-12-21T19:16:14.961Z"
+    },
+    {
+      "id": "EDGE-2B9C5BB5F7C8",
+      "sourceId": "DOM-L-969D98A4",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-969D98A4 [L] with Domain K",
+      "created_at": "2026-12-21T19:16:14.961Z"
     }
   ]
 }

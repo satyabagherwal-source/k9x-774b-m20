@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-0Y6I",
-    "timestamp": "2026-12-19T06:18:56.394Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "f560ec0520167157fd5ff5510738aaad02c4cf682b813d7d4540261f05058066",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-GVFS",
-    "timestamp": "2026-12-19T06:31:19.336Z",
-    "repository": "Qwen/Qwen3-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
-    "contentHash": "9e3ee42f5bd838de21cdcc6ce5dbf992f9e5f19dc68102aceb63bb8a88031066",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-GXE3",
     "timestamp": "2026-12-19T06:31:21.868Z",
     "repository": "oven-sh/bun",
@@ -7490,6 +7460,36 @@
     "repository": "vitest-dev/vitest",
     "learningId": "learn-github-vitest-dev-vitest",
     "contentHash": "2b7d14e73810aaea3679d69c205fd92c6312b6de149000709ca892e59d31e52f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-N1IN",
+    "timestamp": "2026-12-21T19:15:17.231Z",
+    "repository": "cypress-io/cypress",
+    "learningId": "learn-github-cypress-io-cypress",
+    "contentHash": "1f36cb2cca4fbe2734306cd9749d928b19245c4b05dfd58f77bae3d729d7b01f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-N9A7",
+    "timestamp": "2026-12-21T19:15:27.295Z",
+    "repository": "MariaDB/server",
+    "learningId": "learn-github-mariadb-server",
+    "contentHash": "75d2b15cfd2b6ae71209987df03fe5344ac0a411aecd7d9345dee02ed0f51253",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

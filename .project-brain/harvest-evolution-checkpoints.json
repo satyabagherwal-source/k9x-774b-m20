@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T18:59:34.663Z",
+  "last_updated": "2026-12-21T19:16:21.497Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T11:13:57.818Z",
@@ -1193,7 +1193,7 @@
       "staged_for_review": 1
     },
     "cypress-io-cypress-learnings.md": {
-      "processed_at": "2026-12-15T23:35:45.321Z",
+      "processed_at": "2026-12-21T19:15:31.967Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1848,9 +1848,9 @@
       "staged_for_review": 0
     },
     "mariadb-server-learnings.md": {
-      "processed_at": "2026-12-19T04:02:44.117Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-21T19:16:14.968Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "tuist-tuist-learnings.md": {
       "processed_at": "2026-12-21T04:07:48.785Z",
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-21T18:59:29.321Z",
+      "processed_at": "2026-12-21T19:16:17.290Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5173,7 +5173,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12732,
-  "total_canonical_promoted": 1133,
-  "total_staged_for_review": 9441
+  "total_dossiers_evaluated": 12735,
+  "total_canonical_promoted": 1134,
+  "total_staged_for_review": 9443
 }

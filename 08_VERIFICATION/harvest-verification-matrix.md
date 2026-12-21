@@ -20816,3 +20816,6 @@
 | `CYCLE-20261221-DND2` | `2026-12-21T18:39:59.366Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15317` | Yes (`79ea8766...`) |
 | `CYCLE-20261221-DPWC` | `2026-12-21T18:40:02.652Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15318` | Yes (`7c7eac22...`) |
 | `CYCLE-20261221-2GAV` | `2026-12-21T18:59:16.615Z` | `vitest-dev/vitest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15319` | Yes (`2b7d14e7...`) |
+| `CYCLE-20261221-N1IN` | `2026-12-21T19:15:17.231Z` | `cypress-io/cypress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15320` | Yes (`1f36cb2c...`) |
+| `CYCLE-20261221-N9A7` | `2026-12-21T19:15:27.295Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15321` | Yes (`75d2b15c...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T19:16:14.968Z` | `mariadb-server` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-969D98A4` [Domain L] | Yes (`09e5d83d...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T08:05:43.138Z",
+  "timestamp": "2026-12-21T19:16:15.465Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mariadb-server-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mariadb-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T08:05:43.138Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T19:16:15.465Z`  
 > **Learning ID**: `LEARN-EVO-mariadb-server-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mariadb-server-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `3527e3bc`  
+> **Source Version**: `d38f9793`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T08:05:05.448Z  
+> **Timestamp**: 2026-12-21T19:15:25.151Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T08:00:58.770Z  
+> **Harvest Timestamp**: 2026-12-21T19:15:25.144Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8768 stars
+- **Stars / Engagement**: 8799 stars
 
 ---
 
@@ -1642,11 +1642,11 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6428** (2026-12-14): **MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES**
-  *Symptoms*: ## Description  On a debug build, if `set_version_buf` or `set_skip_name_resolve` is listed in `debug_dbug` (for example through `--debug-dbug` at startup), every SET statement runs the fault injection added for MDEV-40341. It writes to read-only memory, so a plain `SET NAMES utf8mb4` from a client crashes the server. This moves the two injection points from `sql_set_variables()` to an `ON_UPDATE` handler of `@@debug_dbug`, so they run only when that variable is SET. It is not confirmed that the reporter's server had the keyword enabled. This is the way I could reproduce the reported crash.  ## Release Notes  None. This only affects debug builds.  ## How can this PR be tested?  1. Start a debug server with `--debug-dbug=d,set_version_buf`. 2. Run `SET NAMES utf8mb4;`. It crashes without this patch and succeeds with it. 3. Run `./mtr sys_vars.sysvars_readonly_debug`.  I tested this on revision 5b2ca26d9d5 (13.3), where the test passes. The patch applies cleanly to 10.11.  ## Basing the PR against the correct MariaDB version  - [x] This is a bug fix, and the PR is based against 10.11.
+- **Issue #6502** (2026-12-19): **MDEV-43873 galera.galera_nonPK_and_PA fails after many earlier tests**
+  *Symptoms*: Test-only change, no change in server behavior. The test galera.galera_nonPK_and_PA can print "distance 0" instead of "distance 1" when many earlier tests have run on the same cluster.  The test checks that wsrep_cert_deps_distance on node_2 drops after a write set that changes a table without a primary key. It never resets the Galera provider statistics, so the value is the average over all write sets since the cluster started. After about 10000 earlier write sets with distance 1, the average is close to 1. One more write set then changes it by less than the precision of the status value, and the test sees no drop.  The test now runs FLUSH STATUS on node_2 before its first write. In 10.11, FLUSH STATUS also resets the Galera provider statistics.  Assisted-by: Claude:claude-4.6-sonnet
 
-- **Issue #6421** (2026-12-13): **MDEV-43289 Online ALTER TABLE loses rows, also of later transactions, or applies a broken event, after a write to the online ALTER cache fails at the end of a statement**
-  *Symptoms*: Jira: [MDEV-43289](https://jira.mariadb.org/browse/MDEV-43289), found by Sanja in the review of #6190.  This is built upon the fix applied by #6190 (MDEV-42344).  ## The problem  While an online `ALTER TABLE` runs (`ALGORITHM=COPY, LOCK=NONE`), every change to the table is also written to a cache of the connection. At `COMMIT` the cache is copied to the log of the ALTER, and the ALTER replays that log on the new table.  The last rows event of a statement was written to the cache only during the commit, next to the commit of InnoDB. If that write failed, for example because the cache was full or tmpdir was full:  - the client got an error, but InnoDB had committed the rows anyway; - half of the event stayed in the cache, and at `COMMIT` it was copied to the log of the ALTER; - the ALTER took the half event for the end of the log. The new table missed the rows of the failed statement, of the later statements of the transaction, and of later transactions of other connections; - if more data followed, the ALTER applied the broken event, and failed with a wrong error (`Duplicate entry '51'`, a NULL error) or crashed (`rpl_record.cc:526`).  Autocommit statements and XA transactions had the same problem.  The review also found a related crash (point 5): with #6190, a statement rollback that has to move back into the temporary file of the cache first wrote the cache buffer to disk. On a full disk that write fails too, and the server hit the assertion in `binlog_cache_data::truncate()
+- **Issue #6501** (2026-12-19): **MDEV-43873 Galera test failure on galera_sr.galera_sr_nonPK_and_PA**
+  *Symptoms*: Test-only change, no change in server behavior. Three Galera tests check provider status values that FLUSH STATUS no longer resets. They can fail, or pass without checking anything, depending on the tests that ran before them on the same cluster.  Since MDEV-33145, FLUSH STATUS resets only the session status. Only FLUSH GLOBAL STATUS resets the Galera provider statistics.  galera_sr.galera_sr_nonPK_and_PA and galera.galera_nonPK_and_PA check that wsrep_cert_deps_distance on node_2 drops after a write set that changes a table without a primary key. Without a reset, the value is the average over all write sets since the cluster started. After about 10000 earlier write sets with distance 1, the average is close to 1. One more write set then changes it by less than the precision of the status value, and the test prints "distance 0". galera_sr_nonPK_and_PA ran FLUSH STATUS, and galera_nonPK_and_PA had no reset. Both now run FLUSH GLOBAL STATUS on node_2 before their first write.  galera.galera_gcs_fc_limit waits for wsrep_flow_control_paused > 0 as proof that flow control stopped node_1. After FLUSH STATUS, a flow control pause from an earlier test still counts, so the wait can pass at once. The test now runs FLUSH GLOBAL STATUS.  The three tests now end with include/galera_end.inc.  Assisted-by: Claude:claude-4.6-sonnet
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1663,62 +1663,63 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3527e3bc` (2026-12-11)
-**Commit Message**: Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations
+### Incident Patch 1: `b7577792` (2026-12-20)
+**Commit Message**: Disabled backup_aria_symlink for valgrind builds as it fails on these
 
-Added expectations for contributors and code contributors to the community contributions document, based on a discussion with Monty and Anna.
+This is because valgrind builds disables symlink checks.
 
-**File**: `COMMUNITY_CONTRIBUTIONS.md` (modified, +33/-0)
+**File**: `mysql-test/suite/backup/backup_aria_symlink.test` (modified, +1/-0)
 ```diff
-@@ -18,6 +18,39 @@ good place to familiarize yourself with the process.
- All community contribution pull requests will eventually get the
- "External Contribution" label at some point.
+@@ -2,6 +2,7 @@
+ --source include/have_aria.inc
+ --source include/have_symlink.inc
+ --source include/have_sequence.inc
++--source include/not_valgrind_build.inc
+ # An MSAN build defines HAVE_valgrind, and then mysqld does not install
+ # path_starts_from_data_home_dir(): every symbolic link is accepted.
+ if (`SELECT COUNT(*) FROM information_schema.system_variables WHERE variable_name='have_sanitizer' AND global_value LIKE 'MSAN%'`)
+```
+
+---
+
+### Incident Patch 2: `a0bcae12` (2026-12-20)
+**Commit Message**: Removed warnings from encryption.doublewrite_debug
+
+**File**: `mysql-test/suite/encryption/r/doublewrite_debug.result` (modified, +3/-0)
+```diff
+@@ -3,6 +3,9 @@ call mtr.add_suppression("InnoDB: Unable to apply log to corrupted page ");
+ call mtr.add_suppression("InnoDB: Plugin initialization aborted");
+ call mtr.add_suppression("Plugin 'InnoDB' init function returned error");
+ call mtr.add_suppression("Plugin 'InnoDB' registration as a STORAGE ENGINE failed");
++call mtr.add_suppression("Failed to read page");
++call mtr.add_suppression("File.*t1.*corrupted");
++call mtr.add_suppression("Table.*t1.*corrupted");
+ create table t1 (f1 int primary key, f2 blob)page_compressed=1 engine=innodb encrypted=yes stats_persistent=0;
+ create table t2(f1 int primary key, f2 blob)engine=innodb encrypted=yes stats_persistent=0;
+ create table t3(f1 int primary key, f2 blob)page_compressed=1 engine=innodb encrypted=no stats_persistent=0;
+```
+
+**File**: `mysql-test/suite/encryption/t/doublewrite_debug.test` (modified, +3/-0)
+```diff
+@@ -10,6 +10,9 @@ call mtr.add_suppression("InnoDB: Unable to apply log to corrupted page ");
+ call mtr.add_suppression("InnoDB: Plugin initialization aborted");
+ call mtr.add_suppression("Plugin 'InnoDB' init function returned error");
+ call mtr.add_suppression("Plugin 'InnoDB' registration as a STORAGE ENGINE failed");
++call mtr.add_suppression("Failed to read page");
++call mtr.add_suppression("File.*t1.*corrupted");
++call mtr.add_suppression("Table.*t1.*corrupted");
  
-+## Expectations for contributors
-+
-+We expect you to:
-+ * Follow the [MariaDB Code of Conduct](https://mariadb.org/about/code-of-conduct/)
-+ * Participate in e-mail discussions via our public channels (whichever is most appropriate):
-+   * [maria-developers](http://launchpad.net/%7Emaria-developers)
-+   * [maria-discuss](http://launchpad.net/%7Emaria-discuss)
-+   * [maria-docs](http://launchpad.net/%7Emaria-docs)
-+   * [Zulip](https://mariadb.zulipchat.com)
-+ * Maintain a positive, productive, light-hearted attitude.
-+ * When stepping away, do so gracefully. Developers temporarily stepping away gracefully to ensure real productivity is always understood in our community.
-+  
-+
-+### Specific Expectations For Code Contributors
-+
-+Not just any bit of code can be accepted into MariaDB. In general, we expect any code you contribute to:
-+ * Be nice, modular, performant, easy to read, and believed to be bug-free.
-+ * Follow the MariaDB coding standards.
-+ * Not contain duplicated code / features that we already have.
-+ * Provide a new valuable addition to MariaDB that benefits a large number of users.
-+ * Not break anything for old MySQL / MariaDB users.
-+ * Not prevent anyone from implementing another important feature.
-+
-+We expect you to:   
-+ * Take ownership of the code that you submit, and interact as a cohesive whole with other code-owners. This means you should:
-+   * Fix bugs in your code
-+   * Review, approve or apply your own version of code that people submit to you that touches your code.
-+   * Be available for people that want to discuss your code.
-+   * Help upgrade your code from one MariaDB version to the next.
-+
-+If you feel comfortable with all of the above and believe that your code complies with it, chances of your contribution being accepted into the product and welcomed by our users increase significantly.
-+Note also that delivering your feature as a plugin (especially when distributed separately) does put you in the driver's seat for it. This does increase your freedoms. But also your responsibilities.  
-+
- ## The two sides of a contribution
- 
- A contribution should have **BOTH** a design document
+ let INNODB_PAGE_SIZE=`select @@innodb_page_size`;
+ let MYSQLD_DATADIR=`select @@datadir`;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6428** (closed): MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES (@Diyan4444)
-- **PR #6421** (closed): MDEV-43289 Online ALTER TABLE loses rows, also of later transactions, or applies a broken event, after a write to the online ALTER cache fails at the end of a statement (@mehul-raj5)
-- **PR #6412** (2026-12-13): Fix potential race condition between sending DBUG signal and resetting it (@ayurchen)
-- **PR #6398** (2026-12-13): MDEV-43086 ALTER TABLE ... ADD FOREIGN KEY refused on first node but applied on secondaries (@plampio)
-- **PR #6397** (2026-12-14): Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations (@gkodinov)
-- **PR #6394** (2026-12-11): MDEV-43176 Fix my_time_compare() for negative TIME values (@valbok)
+- **PR #6502** (2026-12-19): MDEV-43873 galera.galera_nonPK_and_PA fails after many earlier tests (@janlindstrom)
+- **PR #6501** (2026-12-19): MDEV-43873 Galera test failure on galera_sr.galera_sr_nonPK_and_PA (@janlindstrom)
+- **PR #6500** (2026-12-19): MDEV-42678: galera_dml_toi_myisam_paths removes the LOAD DATA file too early (@hemantdangi-gc)
+- **PR #6499** (2026-12-21): MDEV-41614 galera.galera_wsrep_schema_detached fails: Server did not … (@janlindstrom)
+- **PR #6485** (2026-12-18): MDEV-43739 gcol.innodb_virtual_debug fails with rows in a different o… (@rishipadalwar)
+- **PR #6483** (2026-12-17): MDEV-43640 galera.galera_gtid_two_phase_alter fails sporadically (@janlindstrom)
 
 ---
 
@@ -1738,42 +1739,21 @@ Added expectations for contributors and code contributors to the community contr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations
+## X. Disabled backup_aria_symlink for valgrind builds as it fails on these
 
 **RULE**:
-When implementing operations in `COMMUNITY_CONTRIBUTIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mysql-test/suite/backup/backup_aria_symlink.test`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3527e3bc`: Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b7577792`: Disabled backup_aria_symlink for valgrind builds as it fails on these. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `COMMUNITY_CONTRIBUTIONS.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/backup/backup_aria_symlink.test`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-## Expectations for contributors
-
-We expect you to:
- * Follow the [MariaDB Code of Conduct](https://mariadb.org/about/code-of-conduct/)
- * Participate in e-mail discussions via our public channels (whichever is most appropriate):
-   * [maria-developers](http://launchpad.net/%7Emaria-developers)
-   * [maria-discuss](http://launchpad.net/%7Emaria-discuss)
-   * [maria-docs](http://launchpad.net/%7Emaria-docs)
-   * [Zulip](https://mariadb.zulipchat.com)
- * Maintain a positive, productive, light-hearted attitude.
- * When stepping away, do so gracefully. Developers temporarily stepping away gracefully to ensure real productivity is always understood in our community.
-  
-
-### Specific Expectations For Code Contributors
-
-Not just any bit of code can be accepted into MariaDB. In general, we expect any code you contribute to:
- * Be nice, modular, performant, easy to read, and believed to be bug-free.
- * Follow the MariaDB coding standards.
- * Not contain duplicated code / features that we already have.
- * Provide a new valuable addition to MariaDB that benefits a large number of users.
- * Not break anything for old MySQL / MariaDB users.
- * Not prevent anyone from implementing another import
+--source include/not_valgrind_build.inc
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1783,7 +1763,7 @@ Not just any bit of code can be accepted into MariaDB. In general, we expect any
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3527e3bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b7577792` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

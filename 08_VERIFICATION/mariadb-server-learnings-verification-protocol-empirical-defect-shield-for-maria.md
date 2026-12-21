@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T04:02:44.331Z",
+  "timestamp": "2026-12-21T19:16:15.465Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mariadb-server-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mariadb-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T04:02:44.331Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T19:16:15.465Z`  
 > **Learning ID**: `LEARN-EVO-mariadb-server-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `852f8fbf`  
+> **Source Version**: `d38f9793`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T04:02:35.535Z  
+> **Timestamp**: 2026-12-21T19:15:25.151Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:02:35.530Z  
+> **Harvest Timestamp**: 2026-12-21T19:15:25.144Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8790 stars
+- **Stars / Engagement**: 8799 stars
 
 ---
 
@@ -1639,11 +1639,11 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6485** (2026-12-18): **MDEV-43739 gcol.innodb_virtual_debug fails with rows in a different o…**
-  *Symptoms*:  gcol.innodb_virtual_debug failed on amd64-ubuntu-2204-debug-ps in #6458 and passed on retry same rows different order.  Two queries do SELECT c FROM t with no ORDER BY, so the result depends on the optimzer choosing the index on c the test sets innodb_stats_persistent=0, so with transient statistics a table scan can win and then the rows come back in clustered index order.  added ORDER BY c to both queries the .result only changes in the query text.  repilcate this bug - ./mtr gcol.innodb_virtual_debug --ps-protocol --repeat=20  Basing the PR against the correct MariaDB version - [ ] *This is a new feature and the PR is based against the latest MariaDB development branch* - [x] *This is a bug fix and the PR is based against the earliest branch in which the bug can be reproduced* 
+- **Issue #6502** (2026-12-19): **MDEV-43873 galera.galera_nonPK_and_PA fails after many earlier tests**
+  *Symptoms*: Test-only change, no change in server behavior. The test galera.galera_nonPK_and_PA can print "distance 0" instead of "distance 1" when many earlier tests have run on the same cluster.  The test checks that wsrep_cert_deps_distance on node_2 drops after a write set that changes a table without a primary key. It never resets the Galera provider statistics, so the value is the average over all write sets since the cluster started. After about 10000 earlier write sets with distance 1, the average is close to 1. One more write set then changes it by less than the precision of the status value, and the test sees no drop.  The test now runs FLUSH STATUS on node_2 before its first write. In 10.11, FLUSH STATUS also resets the Galera provider statistics.  Assisted-by: Claude:claude-4.6-sonnet
 
-- **Issue #6483** (2026-12-17): **MDEV-43640 galera.galera_gtid_two_phase_alter fails sporadically**
-  *Symptoms*: Test change only.  The test sent the second INSERT with --send and waited for it to leave the processlist. --send returns before the server reads the statement, so the wait could pass before the INSERT ran: node 1 counted 1 row and node 2 counted 2.  Both INSERTs now run without --send. Node 2 uses wsrep_sync_wait=0 and waits until t1 has both columns and both rows before it selects them. The first INSERT no longer accepts error 1950, which the MDEV-42891 fix makes impossible. The auto_increment_offset save and restore are removed, because galera_cluster.inc and galera_end.inc do them.  Assisted-by: Claude:claude-opus-5-5
+- **Issue #6501** (2026-12-19): **MDEV-43873 Galera test failure on galera_sr.galera_sr_nonPK_and_PA**
+  *Symptoms*: Test-only change, no change in server behavior. Three Galera tests check provider status values that FLUSH STATUS no longer resets. They can fail, or pass without checking anything, depending on the tests that ran before them on the same cluster.  Since MDEV-33145, FLUSH STATUS resets only the session status. Only FLUSH GLOBAL STATUS resets the Galera provider statistics.  galera_sr.galera_sr_nonPK_and_PA and galera.galera_nonPK_and_PA check that wsrep_cert_deps_distance on node_2 drops after a write set that changes a table without a primary key. Without a reset, the value is the average over all write sets since the cluster started. After about 10000 earlier write sets with distance 1, the average is close to 1. One more write set then changes it by less than the precision of the status value, and the test prints "distance 0". galera_sr_nonPK_and_PA ran FLUSH STATUS, and galera_nonPK_and_PA had no reset. Both now run FLUSH GLOBAL STATUS on node_2 before their first write.  galera.galera_gcs_fc_limit waits for wsrep_flow_control_paused > 0 as proof that flow control stopped node_1. After FLUSH STATUS, a flow control pause from an earlier test still counts, so the wait can pass at once. The test now runs FLUSH GLOBAL STATUS.  The three tests now end with include/galera_end.inc.  Assisted-by: Claude:claude-4.6-sonnet
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1660,122 +1660,63 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `852f8fbf` (2026-12-16)
-**Commit Message**: Server audit: Included ALTER USER statements in event class QUERY_DCL
+### Incident Patch 1: `b7577792` (2026-12-20)
+**Commit Message**: Disabled backup_aria_symlink for valgrind builds as it fails on these
 
-QUERY_DCL already includes CREATE USER and DROP USER, but ALTER USER statements
-require the generic event class QUERY. This extends the event class QUERY_DCL
-to include ALTER USER statements.
+This is because valgrind builds disables symlink checks.
 
-Includes changes to mariadb code, extends the test case.
-
-**File**: `mysql-test/suite/plugins/r/server_audit.result` (modified, +14/-2)
+**File**: `mysql-test/suite/backup/backup_aria_symlink.test` (modified, +1/-0)
 ```diff
-@@ -310,6 +310,12 @@ set global server_audit_logging= on;
- disconnect cn1;
- Line count in file: 169
- drop user user1@localhost;
-+set global server_audit_events='query_dcl';
-+set global server_audit_incl_users='root';
-+create user u identified by 'pw-213';
-+alter user u account lock;
-+alter user u identified by 'pw-2134' account unlock;
-+drop user u;
- set global server_audit_events='';
- set global server_audit_incl_users='root, plug_dest, ssl_user1';
- CREATE USER plug IDENTIFIED WITH 'test_plugin_server' AS 'plug_dest';
-@@ -324,7 +330,7 @@ USER()	CURRENT_USER()
- plug@localhost	plug_dest@%
- connection default;
- disconnect plug_con;
--Line count in file: 203
-+Line count in file: 209
- DROP USER plug;
- DROP USER plug_dest;
- CREATE USER ssl_user1@localhost require SSL;
-@@ -334,7 +340,7 @@ select variable_value > '' as 'have_ssl' from information_schema.session_status
- have_ssl
- 1
- disconnect conssl1;
--Line count in file: 234
-+Line count in file: 240
- connection default;
- DROP USER ssl_user1@localhost;
- set global server_audit_query_log_limit= 15;
-@@ -573,6 +579,12 @@ TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,procs_priv,
- TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,proxies_priv,
- TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,roles_mapping,
- TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,global_priv,
-+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_events=\'query_dcl\'',0
-+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_incl_users=\'root\'',0
-+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'create user u identified by *****',0
-+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'alter user u account lock',0
-+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'alter user u identified by ***** account unlock',0
-+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'drop user u',0
- TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_events=\'\'',0
- TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_incl_users=\'root, plug_dest, ssl_user1\'',0
- TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,db,
+@@ -2,6 +2,7 @@
+ --source include/have_aria.inc
+ --source include/have_symlink.inc
+ --source include/have_sequence.inc
++--source include/not_valgrind_build.inc
+ # An MSAN build defines HAVE_valgrind, and then mysqld does not install
+ # path_starts_from_data_home_dir(): every symbolic link is accepted.
+ if (`SELECT COUNT(*) FROM information_schema.system_variables WHERE variable_name='have_sanitizer' AND global_value LIKE 'MSAN%'`)
 ```
 
-**File**: `mysql-test/suite/plugins/t/server_audit.test` (modified, +13/-2)
+---
+
+### Incident Patch 2: `a0bcae12` (2026-12-20)
+**Commit Message**: Removed warnings from encryption.doublewrite_debug
+
+**File**: `mysql-test/suite/encryption/r/doublewrite_debug.result` (modified, +3/-0)
 ```diff
-@@ -241,6 +241,17 @@ source include/wait_for_line_count_in_file.inc;
- 
- drop user user1@localhost;
- 
-+
-+# MDEV-43496 Server audit: QUERY_DCL events for Alter User
-+set global server_audit_events='query_dcl';
-+set global server_audit_incl_users='root';
-+
-+create user u identified by 'pw-213';
-+alter user u account lock;
-+alter user u identified by 'pw-2134' account unlock;
-+drop user u;
-+
-+
- set global server_audit_events='';
- set global server_audit_incl_users='root, plug_dest, ssl_user1';
- 
-@@ -257,7 +268,7 @@ connect(plug_con,localhost,plug,plug_dest,"*NO-ONE*");
- select USER(),CURRENT_USER();
- connection default;
- disconnect plug_con;
--let SEARCH_COUNT= 203;
-+let SEARCH_COUNT= 209;
- source include/wait_for_line_count_in_file.inc;
- DROP USER plug;
- DROP USER plug_dest;
-@@ -268,7 +279,7 @@ connect (conssl1,localhost,ssl_user1,,sa_db,,,SSL);
- --let $ssl_version = query_get_value(SHOW STATUS LIKE 'Ssl_version', Value, 1)
- select variable_value > '' as 'have_ssl' from information_schema.session_status where variable_name='ssl_cipher';
- disconnect conssl1;
--let SEARCH_COUNT= 234;
-+let SEARCH_COUNT= 240;
- source include/wait_for_line_count_in_file.inc;
- connection default;
- DROP USER ssl_user1@localhost;
+@@ -3,6 +3,9 @@ call mtr.add_suppression("InnoDB: Unable to apply log to corrupted page ");
+ call mtr.add_suppression("InnoDB: Plugin initialization aborted");
+ call mtr.add_suppression("Plugin 'InnoDB' init function returned error");
+ call mtr.add_suppression("Plugin 'InnoDB' registration as a STORAGE ENGINE failed");
++call mtr.add_suppression("Failed to read page");
++call mtr.add_suppression("File.*t1.*corrupted");
++call mtr.add_suppression("Table.*t1.*corrupted");
+ create table t1 (f1 int primary key, f2 blob)page_compressed=1 engine=innodb encrypted=yes stats_persistent=0;
+ create table t2(f1 int primary key, f2 blob)engine=innodb encrypted=yes stats_persistent=0;
+ create table t3(f1 int primary key, f2 blob)page_compressed=1 engine=innodb encrypted=no stats_persistent=0;
 ```
 
-**File**: `plugin/server_audit/server_audit.cc` (modified, +1/-0)
+**File**: `mysql-test/suite/encryption/t/doublewrite_debug.test` (modified, +3/-0)
 ```diff
-@@ -785,6 +785,7 @@ static int sql_command_to_cmdtype(int sql_command)
-     case SQLCOM_SELECT:
-       return EVENT_QUERY_DML;
+@@ -10,6 +10,9 @@ call mtr.add_suppression("InnoDB: Unable to apply log to corrupted page ");
+ call mtr.add_suppression("InnoDB: Plugin initialization aborted");
+ call mtr.add_suppression("Plugin 'InnoDB' init function returned error");
+ call mtr.add_suppression("Plugin 'InnoDB' registration as a STORAGE ENGINE failed");
++call mtr.add_suppression("Failed to read page");
++call mtr.add_suppression("File.*t1.*corrupted");
++call mtr.add_suppression("Table.*t1.*corrupted");
  
-+    case SQLCOM_ALTER_USER:
-     case SQLCOM_CREATE_USER:
-     case SQLCOM_CREATE_ROLE:
-     case SQLCOM_DROP_ROLE:
+ let INNODB_PAGE_SIZE=`select @@innodb_page_size`;
+ let MYSQLD_DATADIR=`select @@datadir`;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6502** (2026-12-19): MDEV-43873 galera.galera_nonPK_and_PA fails after many earlier tests (@janlindstrom)
+- **PR #6501** (2026-12-19): MDEV-43873 Galera test failure on galera_sr.galera_sr_nonPK_and_PA (@janlindstrom)
+- **PR #6500** (2026-12-19): MDEV-42678: galera_dml_toi_myisam_paths removes the LOAD DATA file too early (@hemantdangi-gc)
+- **PR #6499** (2026-12-21): MDEV-41614 galera.galera_wsrep_schema_detached fails: Server did not … (@janlindstrom)
 - **PR #6485** (2026-12-18): MDEV-43739 gcol.innodb_virtual_debug fails with rows in a different o… (@rishipadalwar)
 - **PR #6483** (2026-12-17): MDEV-43640 galera.galera_gtid_two_phase_alter fails sporadically (@janlindstrom)
-- **PR #6481** (2026-12-18): MDEV-42667 ST_Distance() returns NULL for all rows after a NULL row (@Rabari9999)
-- **PR #6480** (2026-12-18): MDEV-43679 main.log_crash fails due to leftover entries in mysql.general_log (@aquilamacedo)
-- **PR #6478** (2026-12-18): MDEV-43496: The Audit Plugin's QUERY_DCL option should audit 'ALTER USER' statements (@schneidersimcologne)
-- **PR #6467** (2026-12-17): MDEV-41016 Assertion `!block->n_pointers' failed (@iMineLink)
 
 ---
 
@@ -1795,45 +1736,31 @@ Includes changes to mariadb code, extends the test case.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Server audit: Included ALTER USER statements in event class QUERY_DCL
+## X. Disabled backup_aria_symlink for valgrind builds as it fails on these
 
 **RULE**:
-When implementing operations in `mysql-test/suite/plugins/r/server_audit.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mysql-test/suite/backup/backup_aria_symlink.test`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `852f8fbf`: Server audit: Included ALTER USER statements in event class QUERY_DCL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b7577792`: Disabled backup_aria_symlink for valgrind builds as it fails on these. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/plugins/r/server_audit.result`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/backup/backup_aria_symlink.test`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-set global server_audit_events='query_dcl';
-set global server_audit_incl_users='root';
-create user u identified by 'pw-213';
-alter user u account lock;
-alter user u identified by 'pw-2134' account unlock;
-drop user u;
-Line count in file: 209
-Line count in file: 240
-TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_events=\'query_dcl\'',0
-TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_incl_users=\'root\'',0
-TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'create user u identified by *****',0
-TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'alter user u account lock',0
-TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'alter user u identified by ***** account unlock',0
-TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'drop user u',0
+--source include/not_valgrind_build.inc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-Line count in file: 203
-Line count in file: 234
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `852f8fbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b7577792` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

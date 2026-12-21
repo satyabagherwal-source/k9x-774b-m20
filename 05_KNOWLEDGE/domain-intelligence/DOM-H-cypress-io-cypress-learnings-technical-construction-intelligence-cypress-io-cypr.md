@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T17:29:21.552Z",
+  "timestamp": "2026-12-21T19:15:34.483Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cypress-io-cypress-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cypress-io-cypress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T17:29:21.552Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T19:15:34.483Z`  
 > **Learning ID**: `LEARN-EVO-cypress-io-cypress-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cypress-io-cypress-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source**: github ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
-> **Source Version**: `ece46a3d`  
+> **Source Version**: `ff0bba51`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T17:29:05.407Z  
+> **Timestamp**: 2026-12-21T19:15:15.056Z  
 > **Learning ID**: `learn-github-cypress-io-cypress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T17:29:05.236Z  
+> **Harvest Timestamp**: 2026-12-21T19:15:14.908Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, easy and reliable testing for anything that runs in a browser.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 51086 stars
+- **Stars / Engagement**: 51084 stars
 
 ---
 
@@ -792,10 +792,11 @@ export const titleLine = (icon: string, text: string, suffix?: string): string =
   return `${icon} ${chalk.bold(text)}${suffix ? `  ${suffix}` : ''}`
 }
 
-// The clock time a run started, trailing a spec title. Local time reads against
-// the terminal's own clock; the ISO instant stays in --json for machines.
-export const startedAtLabel = (startedAt: string): string => {
-  return color.muted(`(started at ${new Date(startedAt).toLocaleTimeString('en-US')})`)
+// The clock time a run started, or a build failed, trailing a spec title. Local
+// time reads against the terminal's own clock; the ISO instant stays in --json
+// for machines.
+export const startedAtLabel = (startedAt: string, event: 'started' | 'failed' = 'started'): string => {
+  return color.muted(`(${event} at ${new Date(startedAt).toLocaleTimeString('en-US')})`)
 }
 
 // A dim note standing in for an absent panel, e.g. `No specs to run.`
@@ -1009,11 +1010,11 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35700** (2026-12-07): **docs: fix Vite function-syntax config example**
-  *Symptoms*: ### Additional details  The function-syntax example resolves `vite.config.mjs` as a package specifier and passes the resulting path string as `viteConfig`. The adapter accepts an object or a function for `viteConfig`, and supplying a string skips its config discovery. Omitting the override follows the existing React function-syntax fixture and lets the adapter discover the project config.  This is a mechanical correction to the package README.  ### Steps to test  Compare the example with `system-tests/project-fixtures/react/cypress-vite-dev-server-function.config.ts`. Omitting `viteConfig` takes the discovery branch of `npm/vite-dev-server/src/resolveConfig.ts`.  ### How has the user experience changed?  The README's function-syntax example now shows how to use the project's Vite configuration. No runtime change.  ### PR Tasks  - [na] Is there an associated issue with maintainer approval for PR submission? - [na] Have tests been added/updated? - [na] Has a PR for user-facing changes been opened in `cypress-documentation`? - [na] Have API changes been updated in the type definitions? 
+- **Issue #35885** (2026-12-21): **internal: document refusing confirms and removing cy.origin under the experimental driver**
+  *Symptoms*: - Closes https://github.com/cypress-io/cypress-internal/issues/881  ### Additional details  Docs only, in `guides/experimental-driver.md`. Two intentional breaking changes in the experimental driver get migration guidance:  - **Dialogs:** a `window:confirm` handler that returns `false` can't refuse the confirm, since the server has already accepted it. Adds a before-and-after that stubs `window.confirm` to return `false` and asserts on the stub's calls. The stub works with both drivers when it's created after `cy.visit`. - **New `cy.origin` section:** `cy.origin()` throws under the experimental driver, and the fix is to remove the wrapper and run its commands in place. It covers what changes when the commands run in the spec: test variables instead of `args`, normal subjects instead of a serialized one, `cy.on` / `Cypress.on` handlers no longer scoped to the origin, relative URLs resolving against `baseUrl`, and imports instead of `Cypress.require`. The commands table's "Not available" row links to it.  The issue left one point unverified: how the legacy spec bridge resolves a relative `cy.visit`. In the spec bridge, `cy.visit` and `cy.request` qualify a relative URL with `originCommandBaseUrl`, which `cy.origin` sets to the URL it was given (`packages/driver/src/cy/commands/origin/index.ts`). Outside it they use `baseUrl`, so a visit to the other origin needs its full URL once the wrapper is removed.  ### Steps to test  Read the new "Dialogs" example and the `cy.origin` sect
 
-- **Issue #35696** (2026-12-07): **fix: bracket IPv6 addresses in the CONNECT request sent to an upstream proxy**
-  *Symptoms*: - Closes N/A. I searched for an existing issue or earlier PR for this bug and didn't find one.  ### Additional details  `buildConnectReqHead` in `@packages/network` wrote the host into the CONNECT request line and `Host` header as-is. `HttpsAgent.createUpstreamProxyConnection` gets that host from `url.parse`, which strips the brackets from an IPv6 literal, so a request to `https://[::1]:8443/` through `HTTPS_PROXY` sent:  ``` CONNECT ::1:8443 HTTP/1.1 Host: ::1:8443 ```  RFC 9110 requires an IPv6 literal in an authority to be bracketed (`[::1]:8443`), and proxies reject the bare form, so the tunnel failed.  **Fix:** `buildConnectReqHead` now brackets the host when `net.isIP(hostname) === 6`. Brackets are added only where the authority is written. `createUpstreamProxyConnection` still passes the bare address to `net.isIP` and keeps it out of the TLS `servername`, and both need it unbracketed.  **The other caller:** `packages/server/lib/mtls/upstream-connection.ts` takes its host from the URL host, which keeps the brackets, so it already passed `[::1]` and its CONNECT request was correct. `net.isIP('[::1]')` returns `0`, so the new check leaves that form untouched instead of producing `[[::1]]`. A unit test covers this case.  ### Steps to test  Unit tests: `yarn workspace @packages/network test -- test/unit/agent.spec.ts -t buildConnectReqHead`. The IPv6 case fails on `develop` and passes here.  End to end, through the built agent and a stand-in proxy that logs what it receives
+- **Issue #35881** (2026-12-21): **chore: fix type errors in cdp and bidi_automation specs**
+  *Symptoms*: - Closes N/A. This is a mechanical, test-only cleanup that works through the `TODO` exclude list in `packages/server/test/tsconfig.json`, so there’s no linked issue.  ### Additional details  `@packages/server`’s `check-ts` runs `tsc -p test/tsconfig.json`, but specs that still had type errors were excluded from it. This PR fixes two of them and removes each one from the exclude list, so they’re type-checked from now on:  - **`unit/automation/cookie/converters/cdp.spec.ts`** (1 error): Chrome removed `sameParty` from `Protocol.Network.Cookie`, so the fixture drops it. The converter never read it. - **`unit/browsers/bidi_automation.spec.ts`** (112 errors):   - **`onRequest` (104 errors):** `automationMiddleware` is typed as the shared `AutomationMiddleware` interface, where every hook is optional and nullable. A small `onRequest(instance)` helper narrows the hook with a guard that throws if it’s missing, in place of an `as` assertion. It’s used at all 63 call sites.   - **`timings` fixtures:** the three `timings: null` fixtures now use timing info captured from a real Firefox 149 session over WebDriver BiDi (`beforeRequestSent`, `responseCompleted` and a refused `fetchError`). The response and fetchError fixtures also get the `destination` and `initiatorType` that Firefox sent for the same requests. Neither handler reads those fields, so behavior is unchanged. Firefox also sends `tlsEnd`, which webdriver’s `NetworkFetchTimingInfo` leaves out, so the captures live in a constant 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1030,901 +1031,662 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b646e5d` (2026-12-07)
-**Commit Message**: refactor: add ReactIsland to render React components inside Vue (#35694)
+### Incident Patch 1: `a2ef3858` (2026-12-20)
+**Commit Message**: fix: dispose the proxy runtime when a project’s server fails to open (#35857)
 
-* refactor: add ReactIsland to render React components inside Vue
+* fix: dispose the proxy runtime when the server closes after a failed open
 
-ReactIsland generalizes what StudioPanel.vue does by hand. It renders a
-React component into its own root, which lives outside Vue's reactivity,
-and unwraps every Vue proxy in its props with toRawDeep before React sees
-them. A post-flush watchEffect re-renders React whenever the props change,
-including a nested reactive property that was copied into them, and the
-root unmounts in onBeforeUnmount.
+ServerBase.open builds the MITM proxy runtime before it listens, so when
+_listen rejects (for example a port already in use) or createServer fails
+later, isListening stays false and _close() returned early without
+disposing it. The PreRequests sweep interval and the Http graph behind it
+then leaked for every failed project open.
 
-defineReactIsland(Component) wraps a React component as a typed Vue
-component, so a template reads <SettingsPageIsland :gql="data" />.
-Attributes become React props (kebab-case camelized, data-* and aria-*
-kept), Vue listeners arrive as on* function props, and class and style go
-to the island's container. Islands are leaves: Vue slots can't render
-inside them.
+_close() now disposes the runtime on that early-return path too. The
+listening path keeps its existing order, since the CDP Fetch swap still
+publishes the MITM runtime before it is disposed.
 
-React comes from the same hoisted react and react-dom 18.3.1 that app and
-launchpad already bundle, so nothing new is installed and yarn.lock is
-unchanged. StudioPanel.vue is left as it is; task 5.5 moves it.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r1pHnjEu1R3SDWD9i6
 
-Bundle size: nothing in app or launchpad imports the island yet, so every
-dist is by
+* fix: close the server when ProjectBase.open fails to open it
 
-**File**: `packages/frontend-shared/AGENTS.md` (modified, +2/-0)
+ProjectBase.close() skips the server until _isServerOpen is set, which
+only happens after ServerBase.open() resolves. After a failed open, such
+as a port already in use, ServerBase.close() was never called, so the
+_close() disposal from the previous commit never ran in the app and the
+proxy runtime, file server and https proxy tha
+
+**File**: `packages/server/lib/project-base.ts` (modified, +11/-1)
 ```diff
-@@ -45,6 +45,8 @@ src/
- - The file name picks the JSX compiler in `app`, `launchpad` and `frontend-shared`: `*.vue.tsx`, `*.vue.cy.tsx`, `*.vue.spec.tsx` and `<script lang="tsx">` in a `.vue` file are Vue JSX, and every other `.tsx` is React. `.jsx` files aren't compiled at all, so write JSX in TypeScript. A Vue JSX file without the `.vue` infix compiles as React and fails at runtime with `Objects are not valid as a React child (found: object with keys {__v_isVNode, ...})`. `makeConfig` in `vite.config.mjs` sets this up.
- - Type-checking follows the same split, in two programs per package that `check-ts` runs one after the other. `tsconfig.json` is the Vue program: `vue-tsc` with `jsxImportSource: vue`, over `.vue`, `.ts` and the Vue JSX files. `tsconfig.react.json` is the React program: plain `tsc` with `jsx: react-jsx`, over every other `.tsx`. It types a `.vue` import through [`vue-sfc.react.d.ts`](./vue-sfc.react.d.ts) as a plain `DefineComponent`, because `vue-tsc` would check the SFC's template as React JSX. Leave that file out of the Vue programs, where it would hide a mistyped `.vue` import.
- - Start every React `.tsx` file with `/** @jsxImportSource react */`. A Vue file that imports a React component pulls the React file into the Vue program, which would otherwise check its JSX as Vue JSX and fail with errors such as `'MyComponent' cannot be used as a JSX component`.
-+- Render a React component inside a Vue tree with [`src/react-island/ReactIsland.ts`](./src/react-island/ReactIsland.ts). `defineReactIsland(Component)` returns a typed Vue component (`<SettingsPageIsland :gql="data" @select="onSelect" />`) whose attributes, `data-cy` included, become React props, except `class` and `style`, which go to the container. An island is a leaf: Vue slots can't render inside it, so pass callbacks as function props, and `v-model` isn't supported. Bind boolean props explicitly (`:compact="true"`): a bare `compact` reaches React as `''`, because the island declares no runtime props for Vue to cast. Pass replaced objects to React rather than changing them in place: an in-place change re-renders the top-level component, but a `React.memo` child or a hook that depends on the object sees the same object and keeps the old value. Don't hold a React root or element in a Vue `ref`, or hand React a reactive object yourself: React breaks in production builds on Vue proxies, which is why the island unwraps its props with `toRawDeep`.
-+- Tailwind in `launchpad` scans every file under `src/` here, specs and comments included, so any token that reads as a class name ends up in launchpad's CSS. `if (!container.value)` once added an `!important` `.container` rule. Check launchpad's built CSS when a change adds words that are also Tailwind classes.
- - There are **no E2E tests** in this package — only component tests. E2E coverage comes from `app` and `launchpad` which consume these components.
- - The `build` target depends on `generate-shiki-theme` (declared in `nx.targets`) — run that first if the generated theme file is missing.
- - `patch-package` is applied via `postinstall` to patch a local dependency; it is nohoisted to prevent conflicts.
-```
-
-**File**: `packages/frontend-shared/package.json` (modified, +2/-0)
-```diff
-@@ -101,6 +101,8 @@
-     "nock": "13.2.9",
-     "patch-package": "8.0.1",
-     "postcss": "^8.4.22",
-+    "react": "18.3.1",
-+    "react-dom": "18.3.1",
-     "shiki": "^0.9.12",
-     "sinon": "13.0.2",
-     "tailwindcss": "^3.3.1",
-```
-
-**File**: `packages/frontend-shared/src/react-island/ReactIsland.ts` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+import { defineComponent, h, onBeforeUnmount, shallowRef, toRaw, watchEffect } from 'vue'
-+import type { PropType } from 'vue'
-+import { createElement } from 'react'
-+import type { ComponentType } from 'react'
-+import { createRoot } from 'react-dom/client'
-+import type { Root } from 'react-dom/client'
-+import { toRawDeep } from './toRawDeep'
-+
-+/**
-+ * Renders a React component inside a Vue tree. The island is a leaf: Vue slots
-+ * can't render inside it, so pass callbacks as function props instead.
-+ *
-+ * React re-renders whenever `props` changes, including a change inside a
-+ * reactive object reached through its plain objects and arrays. A reactive
-+ * object changed in place reaches React as the same object, so a `React.memo`
-+ * child or a hook that depends on it won't see the change: replace the object,
-+ * or pass the values React needs as props.
-+ *
-+ * Attributes other than `component` and `props`, such as `class` or `data-cy`,
-+ * go to the island's container element, not to React.
-+ */
-+export const ReactIsland = defineComponent({
-+  name: 'ReactIsland',
-+  props: {
-+    component: {
-+      type: [Function, Object] as PropType<ComponentType<any>>,
-+      required: true,
-+    },
-+    props: {
-+      type: Object as PropType<Record<string, unknown>>,
-+      default: () => ({}),
-+    },
-+  },
-+  setup (props) {
-+    const hostElement = shallowRef<HTMLElement | null>(null)
-+    // Kept out of Vue's reactivity: a ref would wrap the root in a proxy, and
-+    // React breaks in production builds when it's handed Vue proxies.
-+    let root: Root | null = null
-+
-+    // `post` runs the first render once the host element is in the DOM
-+    const stop = watchEffect(() => {
-+      const element = createElement(toRaw(props.component), toRawDeep(props.props))
-+
-+      if (!hostElement.value) {
-+        return
-+      }
-+
-+      root ??= createRoot(hostElement.value)
-+      root.render(element)
-+    }, { flush: 'post' })
-+
-+    onBeforeUnmount(() => {
-+      stop()
-+      root?.unmount()
-+      root = null
-+    })
-+
-+    return () => h('div', { ref: hostElement })
-+  },
-+})
-```
-
-**File**: `packages/frontend-shared/src/react-island/ReactIsland.vue.cy.tsx` (added, +189/-0)
-```diff
-@@ -0,0 +1,189 @@
-+import { h, isProxy, reactive, ref, shallowRef } from 'vue'
-+import { ReactIsland } from './ReactIsland'
-+import { defineReactIsland } from './defineReactIsland'
-+import { Counter, Summary } from './__fixtures__/components'
-+import type { CounterProps } from './__fixtures__/components'
-+
-+const CounterIsland = defineReactIsland(Counter)
-+
-+describe('ReactIsland', () => {
-+  it('renders a React component inside a Vue parent', () => {
-+    cy.mount(() => (
-+      <main data-cy="vue-parent">
-+        <h1>Project settings</h1>
-+        <CounterIsland label="Specs run" count={3} />
-+      </main>
-+    ))
-+
-+    cy.get('[data-cy="vue-parent"] [data-cy="react-label"]').should('have.text', 'Specs run: 3')
-+  })
-+
-+  it('re-renders React when Vue props change and keeps React state', () => {
-+    const count = ref(0)
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={count.value} />)
-+
-+    cy.contains('button', 'Click in React').click()
-+    cy.get('[data-cy="react-clicks"]').should('have.text', 'React clicks: 1')
-+
-+    cy.then(() => {
-+      count.value = 5
-+    })
-+
-+    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 5')
-+    cy.get('[data-cy="react-clicks"]').should('have.text', 'React clicks: 1')
-+  })
-+
-+  it('calls Vue callbacks passed as function props', () => {
-+    const count = ref(0)
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={count.value} onIncrement={() => count.value++} />)
-+
-+    cy.contains('button', 'Increment from React').click().click()
-+    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 2')
-+  })
-+
-+  it('camelizes kebab-case attributes the way a Vue template writes them', () => {
-+    const onIncrement = cy.stub().as('onIncrement')
-+
-+    cy.mount(() => h(CounterIsland, { label: 'Specs run', count: 1, 'on-increment': onIncrement }))
-+
-+    cy.contains('button', 'Increment from React').click()
-+    cy.get('@onIncrement').should('have.been.calledOnce')
-+  })
-+
-+  it('re-renders on nested reactive changes and passes no Vue proxies to React', () => {
-+    const owner = reactive({ name: 'Priya Raman' })
-+    const onPropsReceived = cy.stub().as('onPropsReceived')
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner} onPropsReceived={onPropsReceived} />)
-+
-+    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Priya Raman')
-+
-+    cy.then(() => {
-+      owner.name = 'Marcus Chen'
-+    })
-+
-+    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Marcus Chen')
-+
-+    cy.get('@onPropsReceived').should(() => {
-+      const calls = onPropsReceived.getCalls()
-+
-+      expect(calls).to.have.length.greaterThan(1)
-+
-+      for (const call of calls) {
-+        const props: CounterProps = call.args[0]
-+
-+        expect(isProxy(props), 'props').to.equal(false)
-+        expect(isProxy(props.owner), 'props.owner').to.equal(false)
-+      }
-+    })
-+  })
-+
-+  it('passes no Vue proxies to React through a cycle in the props', () => {
-+    const team = reactive({ name: 'Test Platform' })
-+    const owner: { name: string, team: typeof team, manager?: unknown } = { name: 'Priya Raman', team }
-+    const onPropsReceived = cy.stub().as('onPropsReceived')
-+
-+    owner.manager = owner
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner} onPropsReceived={onPropsReceived} />)
-+
-+    cy.get('@onPropsReceived').should(() => {
-+      const props = onPropsReceived.lastCall.args[0]
-+
-+      expect(isProxy(props.owner.team), 'props.owner.team').to.equal(false)
-+      expect(props.owner.manager, 'props.owner.manager').to.equal(props.owner)
-+      expect(isProxy(props.owner.manager.team), 'props.owner.manager.team').to.equal(false)
-+    })
-+  })
-+
-+  it('passes an object changed in place as the same object, so memoized children need replaced data', () => {
-+    const owner = ref({ name: 'Priya Raman' })
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner.value} />)
-+
-+    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Priya Raman')
-+
-+    cy.then(() => {
-+      owner.value.name = 'Marcus Chen'
-+    })
-+
-+    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Marcus Chen')
-+    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Priya Raman')
-+
-+    cy.then(() => {
-+      owner.value = { name: 'Dana Okafor' }
-+    })
-+
-+    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Dana Okafor')
-+  })
-+
-+  it('swaps the React tree when the component changes', () => {
-+    const component = shallowRef<typeof Counter | typeof Summary>(Counter)
-+
-+    cy.mount(() => <ReactIsland component={component.value} props={{ label: 'Specs run', count: 4 }} />)
-+
-+    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 4')
-+
-+    cy.then(() => {
-+      component.value = Summary
-+    })
-+
-+    cy.get('[data-cy="react-summary"]').should('have.text', 'Summary of Specs run')
-+ 
-```
-
-**File**: `packages/frontend-shared/src/react-island/__fixtures__/components.tsx` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+/** @jsxImportSource react */
-+import { memo, useEffect, useState } from 'react'
-+
-+interface Owner {
-+  name: string
-+}
-+
-+export interface CounterProps {
-+  label: string
-+  count: number
-+  owner?: Owner
-+  onIncrement?: () => void
-+  onPropsReceived?: (props: CounterProps) => void
-+  onUnmount?: () => void
-+}
-+
-+const MemoizedOwner = memo(function MemoizedOwner ({ owner }: { owner: Owner }) {
-+  return <p data-cy="react-memo-owner">Memoized owner: {owner.name}</p>
-+})
-+
-+export function Counter (props: CounterProps) {
-+  const { label, count, owner, onIncrement, onPropsReceived, onUnmount } = props
-+  const [clicks, setClicks] = useState(0)
-+
-+  useEffect(() => {
-+    onPropsReceived?.(props)
-+  })
-+
-+  useEffect(() => onUnmount, [onUnmount])
-+
-+  return (
-+    <section data-cy="react-counter">
-+      <p data-cy="react-label">{label}: {count}</p>
-+      {owner && <p data-cy="react-owner">Owner: {owner.name}</p>}
-+      {owner && <MemoizedOwner owner={owner} />}
-+      <p data-cy="react-clicks">React clicks: {clicks}</p>
-+      <button type="button" onClick={() => setClicks((value) => value + 1)}>Click in React</button>
-+      <button type="button" onClick={onIncrement}>Increment from React</button>
-+    </section>
-+  )
-+}
-+
-+export function Summary ({ label }: { label: string }) {
-+  return <p data-cy="react-summary">Summary of {label}</p>
-+}
-```
-
-**File**: `packages/frontend-shared/src/react-island/defineReactIsland.ts` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import { camelize, defineComponent, h } from 'vue'
-+import type { ComponentType } from 'react'
-+import { ReactIsland } from './ReactIsland'
-+
-+// `on-select` becomes `onSelect`, as Vue does for declared props. `data-*` and
-+// `aria-*` keep their names, which is how React expects them.
-+function toReactProps (attrs: Record<string, unknown>) {
-+  const reactProps: Record<string, unknown> = {}
-+
-+  for (const [key, value] of Object.entries(attrs)) {
-+    const keepsName = key.startsWith('data-') || key.startsWith('aria-')
-+
-+    reactProps[keepsName ? key : camelize(key)] = value
-+  }
-+
-+  return reactProps
-+}
-+
-+/**
-+ * Wraps a React component as a typed Vue component, so a Vue template can render
-+ * it like any other: `<SettingsPageIsland :gql="data" @select="onSelect" />`.
-+ *
-+ * Every attribute, `data-cy` included, becomes a React prop, except `class` and
-+ * `style`, which go to the island's container element. A Vue listener such as
-+ * `@select` arrives as the `onSelect` function prop. `v-model` isn't supported:
-+ * it arrives as an `onUpdate:modelValue` prop, so pass the value and an
-+ * `onChange`-style callback instead.
-+ *
-+ * Bind boolean props explicitly, as `:compact="true"`. A bare `compact`
-+ * compiles to an empty string, and only a declared Boolean prop turns that into
-+ * `true`, so React would receive `''`, which is falsy.
-+ */
-+export function defineReactIsland<P extends object> (component: ComponentType<P>) {
-+  return defineComponent((_props: P, { attrs }) => {
-+    return () => {
-+      const { class: className, style, ...rest } = attrs
-+
-+      return h(ReactIsland, {
-+        class: className,
-+        style,
-+        component,
-+        props: toReactProps(rest),
+@@ -199,14 +199,24 @@ export class ProjectBase extends EE {
+       })
+     }
+ 
+-    const [port, warning] = await this._server.open(cfg, {
++    const server = this._server
++    const [port, warning] = await server.open(cfg, {
+       getCurrentBrowser: () => this.browser,
+       getSpec: () => this.spec,
+       onError: this.options.onError,
+       onWarning: this.options.onWarning,
+       shouldCorrelatePreRequests: this.shouldCorrelatePreRequests,
+       testingType: this.testingType,
+       SocketCtor: this.testingType === 'e2e' ? SocketE2E : SocketCt,
++    }).catch(async (err) => {
++      // close() skips the server until it has opened, so a failed open (for
++      // example a port already in use) would leak what open() had already
++      // started, such as the proxy runtime and its PreRequests sweep timer.
++      await server.close().catch((closeErr) => {
++        debug('closing server after failed open failed: %s', closeErr?.stack || closeErr)
 +      })
-+    }
-+  }, {
-+    name: `${component.displayName || component.name || 'Anonymous'}Island`,
-+    inheritAttrs: false,
-+  })
-+}
++
++      throw err
+     })
+ 
+     this.ctx.actions.servers.setAppServerPort(port)
 ```
 
-**File**: `packages/frontend-shared/src/react-island/toRawDeep.ts` (added, +102/-0)
+**File**: `packages/server/lib/server-base.ts` (modified, +4/-2)
 ```diff
-@@ -0,0 +1,102 @@
-+import { toRaw } from 'vue'
+@@ -1184,9 +1184,11 @@ export class ServerBase<TSocket extends SocketE2E | SocketCt> {
+   }
+ 
+   _close () {
+-    // bail early we dont have a server or we're not
+-    // currently listening
++    // open() builds the proxy runtime before it listens, so a failed open (for
++    // example a port already in use) still leaves one to dispose.
+     if (!this._server || !this.isListening) {
++      this.disposeProxyRuntime()
 +
-+// Arrays count too: Object.keys lists their indexes, so one loop walks both
-+function isPlainContainer (value: object): value is Record<PropertyKey, unknown> {
-+  if (Array.isArray(value)) {
-+    return true
+       return Promise.resolve(true)
+     }
+ 
+```
+
+**File**: `packages/server/test/unit/project-base.spec.ts` (modified, +46/-0)
+```diff
+@@ -8,6 +8,7 @@ import chokidar from 'chokidar'
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+ import pkg from '@packages/root'
+ import Fixtures from '@tooling/system-tests'
++import { NetworkProxy } from '@packages/proxy'
+ import { ServerBase } from '../../lib/server-base'
+ import { ProjectBase } from '../../lib/project-base'
+ import { Automation } from '../../lib/automation'
+@@ -31,6 +32,16 @@ vi.mock('@packages/data-context/graphql', () => {
+   return { remoteSchemaWrapped: {} }
+ })
+ 
++// A real ServerBase.open calls graphqlWS, and its `ws` server import does not
++// load as a constructor in this worker. Nothing here asserts on the graphql-ws
++// handle, and `close()` skips it when nothing was returned.
++vi.mock('@packages/data-context/graphql/makeGraphQLServer', () => {
++  return {
++    graphqlWS: vi.fn(),
++    tapGraphQLHTTP: vi.fn(),
 +  }
++})
 +
-+  const prototype = Object.getPrototypeOf(value)
+ type CallRecorder = { mock: { calls: unknown[][] } }
+ 
+ const callsMatching = (mock: CallRecorder, expected: unknown[]) => {
+@@ -477,6 +488,41 @@ describe('lib/project-base', () => {
+       })
+     })
+ 
++    it('closes the server when it fails to open', async () => {
++      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
 +
-+  return prototype === Object.prototype || prototype === null
-+}
++      vi.mocked(ServerBase.prototype.open).mockRejectedValue(portInUse)
++      const close = vi.spyOn(ServerBase.prototype, 'close').mockResolvedValue([])
 +
-+// Keeps a null prototype, which `{ ...raw }` would replace with Object.prototype
-+function cloneContainer (raw: Record<PropertyKey, unknown>): Record<PropertyKey, unknown> {
-+  return Array.isArray(raw) ? raw.slice() : Object.assign(Object.create(Object.getPrototypeOf(raw)), raw)
-+}
++      await expect(project.open()).rejects.toBe(portInUse)
 +
-+const IN_PROGRESS = Symbol('in progress')
++      expect(close).toHaveBeenCalledOnce()
++      expect(project._isServerOpen).toBe(false)
++    })
 +
-+interface Walk {
-+  // Copy each container before walking its children
-+  eager: boolean
-+  seen: Map<object, unknown>
-+  foundCycle: boolean
-+}
++    it('rethrows the open error when closing the server also fails', async () => {
++      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
 +
-+function unwrap<T> (value: T, walk: Walk): T {
-+  if (typeof value !== 'object' || value === null) {
-+    return value
-+  }
++      vi.mocked(ServerBase.prototype.open).mockRejectedValue(portInUse)
++      vi.spyOn(ServerBase.prototype, 'close').mockRejectedValue(new Error('The server is not running'))
 +
-+  const raw = toRaw(value)
++      await expect(project.open()).rejects.toBe(portInUse)
++    })
 +
-+  if (!isPlainContainer(raw)) {
-+    return raw
-+  }
++    it('disposes the proxy runtime of a real ServerBase when the port is already in use', async () => {
++      vi.mocked(ServerBase.prototype.open).mockRestore()
 +
-+  if (walk.seen.has(raw)) {
-+    const known = walk.seen.get(raw)
++      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
 +
-+    if (known === IN_PROGRESS) {
-+      walk.foundCycle = true
++      vi.spyOn(ServerBase.prototype, '_listen').mockRejectedValue(portInUse)
++      const disposeNetworkProxy = vi.spyOn(NetworkProxy.prototype, 'dispose')
 +
-+      return raw
-+    }
++      await expect(project.open()).rejects.toBe(portInUse)
 +
-+    // Safe because `seen` maps each raw container to its own unwrapped result
-+    return known as T
-+  }
++      expect(disposeNetworkProxy).toHaveBeenCalledOnce()
++      expect(project._isServerOpen).toBe(false)
++    })
 +
-+  // Safe because `value` is either `raw` or a Vue proxy of it, so it has the same shape
-+  const source = value as unknown as Record<PropertyKey, unknown>
-+  let copy = walk.eager ? cloneContainer(raw) : undefined
+     it('executes before:run if in interactive mode', () => {
+       const sysInfo = {
+         osName: 'darwin',
+```
+
+**File**: `packages/server/test/unit/server-base.spec.ts` (modified, +19/-0)
+```diff
+@@ -1576,6 +1576,25 @@ describe('lib/server-base', () => {
+       expect(server._networkProxy).toBeUndefined()
+       expect(server._proxyRuntime).toBeUndefined()
+     })
 +
-+  walk.seen.set(raw, copy ?? IN_PROGRESS)
++    it('disposes the standing MITM NetworkProxy when open failed to listen', async () => {
++      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
 +
-+  for (const key of Object.keys(source)) {
-+    const child = unwrap(source[key], walk)
++      vi.spyOn(server, '_listen').mockRejectedValue(portInUse)
 +
-+    if (copy) {
-+      copy[key] = child
-+    } else if (child !== raw[key]) {
-+      copy = cloneContainer(raw)
-+      copy[key] = child
-+    }
-+  }
++      await expect(server.open(config, getOpenOptions())).rejects.toBe(portInUse)
 +
-+  const result = copy ?? raw
++      expect(server.isListening).toBe(false)
 +
-+  walk.seen.set(raw, result)
++      const runtime = server._proxyRuntime
++      const dispose = vi.spyOn(runtime.networkProxy, 'dispose')
 +
-+  // Safe because the result has the same shape as `value`, with proxies replaced by their targets
-+  return result as T
-+}
++      await server.close()
 +
-+/**
-+ * Swaps every Vue proxy in `value` for its raw object: `{ user: reactive({ name }) }`
-+ * becomes `{ user: { name } }`. A container is copied only when one of its
-+ * children changed, so unchanged objects keep their identity for React's
-+ * comparisons. When `value` holds a cycle, every container is copied instead,
-+ * because a back-reference to an original could still lead to a proxy.
-+ *
-+ * Only arrays and plain objects are walked. Anything else, such as a store, the
-+ * event manager, a Map or a Set, passes through as its raw self, so changing one
-+ * in place doesn't re-render React. That includes a Vue ref stored in a reactive
-+ * array, where Vue doesn't unwrap it: React receives the ref, not its value.
-+ *
-+ * Children are read through `value`, not through its raw object, so when this
-+ * runs inside a Vue effect, every reactive property it reads becomes a
-+ * dependency of that effect.
-+ */
-+export function toRawDeep<T> (value: T): T {
-+  const lazy: Walk = { eager: false, seen: new Map(), foundCycle: false }
-+  const result = unwrap(value, lazy)
-+
-+  if (!lazy.foundCycle) {
-+    return result
-+  }
-+
-+  return unwrap(value, { eager: true, seen: new Map(), foundCycle: false })
-+}
++      expect(dispose).toHaveBeenCalledTimes(1)
++      expect(server._networkProxy).toBeUndefined()
++      expect(server._proxyRuntime).toBeUndefined()
++    })
+   })
+ 
+   describe('#proxyWebsockets', () => {
 ```
 
 ---
 
-### Incident Patch 2: `54ee54c4` (2026-12-05)
-**Commit Message**: fix(webpack-dev-server): only watch public/ in open mode when it exists (#35658)
+### Incident Patch 2: `3476c879` (2026-12-20)
+**Commit Message**: fix: show the "Can't find a project" error when --project isn't a directory (#35870)
 
-webpack-dev-server watches <cwd>/public by default, even in run mode where
-nothing listens to the watcher. With no public/ it watches the project root
-instead, and it attaches no 'error' listener, so a failed fs.watch (EMFILE at
-the inotify instance limit) became an unhandled error that crashed the config
-process with CONFIG_FILE_UNEXPECTED_ERROR.
+* chore: drop the sync stat in ProjectLifecycleManager's project root check
 
-Serving from public/ is unchanged; the watcher only drives the live-reload
-page refresh, which is kept in open mode when public/ exists.
+_setCurrentProject calls process.chdir(projectRoot) before
+verifyProjectRoot, and chdir already throws ENOENT for a missing path
+and ENOTDIR for a file. The statSync could never fail, and a bad root
+surfaced as the raw chdir error instead of
+NO_PROJECT_FOUND_AT_PROJECT_ROOT, whose message also read the previous
+project root. Translate the chdir failure into that error, with the new
+root, and remove verifyProjectRoot along with its
+no-restricted-syntax disable.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+refreshMetaState's readJsonSync stays sync: the ProjectLifecycleManager
+constructor reaches it through _setCurrentProject and cannot await. Its
+TODO becomes a disable with that reason. Converting it needs project
+setup moved out of the constructor, which is a separate change.
 
-**File**: `npm/webpack-dev-server/src/createWebpackDevServer.ts` (modified, +5/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8qzyGWfHBGp3PV2b6ec
+
+* chore: cover project root and package.json handling in ProjectLifecycleManager specs
+
+Test the paths around the project root check: a bad root leaves the
+working direc
+
+**File**: `packages/data-context/src/data/ProjectLifecycleManager.ts` (modified, +6/-17)
 ```diff
-@@ -1,4 +1,6 @@
- import debugLib from 'debug'
-+import fs from 'fs'
-+import path from 'path'
- import type { Configuration as WebpackDevServer5Configuration } from 'webpack-dev-server'
- import type { WebpackDevServerConfig } from './devServer'
- import type { SourceRelativeWebpackResult } from './helpers/sourceRelativeWebpackModules'
-@@ -65,6 +67,9 @@ function webpackDevServer5 (
-   const webpackDevServerConfig: WebpackDevServer5Configuration = {
-     host: '127.0.0.1',
-     port: 'auto',
-+    // The watcher only drives live reload, and with no `public/` it watches the project
-+    // root with no error listener, so a failed fs.watch (e.g. EMFILE) crashes the config process
-+    static: { watch: isOpenMode && fs.existsSync(path.join(process.cwd(), 'public')) },
-     ...finalWebpackConfig.devServer,
-     devMiddleware: {
-       publicPath: devServerPublicPathRoute,
+@@ -587,7 +587,11 @@ export class ProjectLifecycleManager {
+   }
+ 
+   private _setCurrentProject (projectRoot: string) {
+-    process.chdir(projectRoot)
++    try {
++      process.chdir(projectRoot)
++    } catch {
++      throw getError('NO_PROJECT_FOUND_AT_PROJECT_ROOT', projectRoot)
++    }
+ 
+     this._projectRoot = projectRoot
+     this._initializedProject = undefined
+@@ -629,8 +633,6 @@ export class ProjectLifecycleManager {
+ 
+     this.ctx.clearLoadError()
+ 
+-    this.verifyProjectRoot(projectRoot)
+-
+     if (this.readyToInitialize(this._projectRoot)) {
+       this._configManager.initializeConfig().catch(this.onLoadError)
+     }
+@@ -800,8 +802,7 @@ export class ProjectLifecycleManager {
+     }
+ 
+     try {
+-      // TODO: convert to async FS method
+-      // eslint-disable-next-line no-restricted-syntax
++      // eslint-disable-next-line no-restricted-syntax -- the constructor reaches this through _setCurrentProject and can't await
+       const pkgJson = this.ctx.fs.readJsonSync(this._pathToFile('package.json'))
+ 
+       if (pkgJson.type === 'module') {
+@@ -868,18 +869,6 @@ export class ProjectLifecycleManager {
+     return path.isAbsolute(file) ? file : path.join(this.projectRoot, file)
+   }
+ 
+-  private verifyProjectRoot (root: string) {
+-    try {
+-      // TODO: convert to async fs call
+-      // eslint-disable-next-line no-restricted-syntax
+-      if (!fs.statSync(root).isDirectory()) {
+-        throw new Error('NOT DIRECTORY')
+-      }
+-    } catch (err) {
+-      throw getError('NO_PROJECT_FOUND_AT_PROJECT_ROOT', this.projectRoot)
+-    }
+-  }
+-
+   async destroy () {
+     await this.resetInternalState()
+   }
 ```
 
-**File**: `npm/webpack-dev-server/test/devServer-unit.spec.ts` (modified, +62/-0)
+**File**: `packages/data-context/test/unit/data/ProjectLifecycleManager.spec.ts` (modified, +95/-0)
 ```diff
-@@ -1,4 +1,6 @@
- import { expect, it, describe, beforeEach, afterEach, vi } from 'vitest'
-+import fs from 'fs'
-+import os from 'os'
- import path from 'path'
- import { createModuleMatrixResult } from './test-helpers/createModuleMatrixResult'
- import EventEmitter from 'events'
-@@ -66,6 +68,66 @@ describe('devServer', { timeout: 10000 }, function () {
-     expect(result.version).toEqual(6)
+@@ -996,6 +996,70 @@ describe('ProjectLifecycleManager', () => {
+     })
    })
  
-+  describe('static files', () => {
-+    const WEBPACK_DEV_SERVER_VERSIONS: (5 | 6)[] = [5, 6]
-+    let projectDir: string
++  describe('#setCurrentProject', () => {
++    let tmpDir: string
 +
 +    beforeEach(async () => {
-+      projectDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'cy-wds-static-'))
-+      vi.spyOn(process, 'cwd').mockReturnValue(projectDir)
++      tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cy-plm-root-'))
 +    })
 +
 +    afterEach(async () => {
-+      vi.mocked(process.cwd).mockRestore()
-+      await fs.promises.rm(projectDir, { recursive: true, force: true })
++      await fs.remove(tmpDir).catch(() => {})
 +    })
 +
-+    const createServer = async (version: 5 | 6, options: { isTextTerminal?: boolean, webpackConfig?: Record<string, any> } = {}) => {
-+      const sourceRelativeWebpackModules = await import('../src/helpers/sourceRelativeWebpackModules')
++    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT for a path that does not exist', async () => {
++      const projectRoot = path.join(tmpDir, 'missing-project')
 +
-+      vi.mocked(sourceRelativeWebpackModules.sourceDefaultWebpackDependencies).mockReturnValue(createModuleMatrixResult({
-+        webpack: 5,
-+        webpackDevServer: version,
++      await expect(ctx.lifecycleManager.setCurrentProject(projectRoot)).rejects.toMatchObject({
++        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
++        messageMarkdown: expect.stringContaining(projectRoot),
++      })
++    })
++
++    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT for a path that is a file', async () => {
++      const projectRoot = path.join(tmpDir, 'package.json')
++
++      await fs.writeFile(projectRoot, '{}\n')
++
++      await expect(ctx.lifecycleManager.setCurrentProject(projectRoot)).rejects.toMatchObject({
++        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
++        messageMarkdown: expect.stringContaining(projectRoot),
++      })
++    })
++
++    it('leaves the working directory and current project unchanged for a bad root', async () => {
++      const cwdBefore = process.cwd()
++      const currentProjectBefore = ctx.coreData.currentProject
++
++      await expect(ctx.lifecycleManager.setCurrentProject(path.join(tmpDir, 'missing-project'))).rejects.toMatchObject({
++        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
++      })
++
++      expect(process.cwd()).toBe(cwdBefore)
++      expect(ctx.coreData.currentProject).toBe(currentProjectBefore)
++      expect(ctx.lifecycleManager.projectRoot).toBe('foo')
++    })
++
++    it('changes into a project root that is a directory', async () => {
++      ctx = createDataContext(undefined, 'run')
++
++      await ctx.lifecycleManager.setCurrentProject(tmpDir)
++
++      expect(await fs.realpath(process.cwd())).toBe(await fs.realpath(tmpDir))
++      expect(ctx.lifecycleManager.projectRoot).toBe(tmpDir)
++      expect(ctx.coreData.currentProject).toBe(tmpDir)
++    })
++
++    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT from the constructor for a --project that does not exist', () => {
++      const projectRoot = path.join(tmpDir, 'missing-project')
++
++      expect(() => createTestDataContext('run', { projectRoot })).toThrow(expect.objectContaining({
++        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
++        messageMarkdown: expect.stringContaining(projectRoot),
 +      }))
-+
-+      const { devServer } = await import('../src/devServer')
-+
-+      const result = await devServer.create({
-+        specs: [],
-+        cypressConfig: { ...cypressConfig, isTextTerminal: options.isTextTerminal ?? false },
-+        webpackConfig: options.webpackConfig ?? {},
-+        devServerEvents: new EventEmitter(),
-+      })
-+
-+      // @ts-expect-error - options isn't typed
-+      return result.server.options.static
-+    }
-+
-+    WEBPACK_DEV_SERVER_VERSIONS.forEach((version) => {
-+      it(`watches public/ in open mode when it exists for webpack-dev-server v${version}`, async () => {
-+        await fs.promises.mkdir(path.join(projectDir, 'public'))
-+
-+        expect(await createServer(version)).toEqual({ watch: true })
-+      })
-+
-+      it(`does not watch in open mode without public/ for webpack-dev-server v${version}`, async () => {
-+        expect(await createServer(version)).toEqual({ watch: false })
-+      })
-+
-+      it(`does not watch public/ in run mode for webpack-dev-server v${version}`, async () => {
-+        await fs.promises.mkdir(path.join(projectDir, 'public'))
-+
-+        expect(await createServer(version, { isTextTerminal: true })).toEqual({ watch: false })
-+      })
-+
-+      it(`keeps the user's static option for webpack-dev-server v${version}`, async () => {
-+        const userStatic = { directory: path.join(__dirname, 'fixtures', 'assets'), watch: true }
-+
-+        expect(await createServer(version, { webpackConfig: { devServer: { static: userStatic } } })).toEqual(userStatic)
-+      })
 +    })
 +  })
 +
-   // Writing to disk includes the correct source map size, where the difference will be made up from stat size vs parsed size
-   // This is critical if a user is trying to debug to determine if they have large source maps or other large files in their dev-server under test
-   describe('writes to disk if DEBUG=cypress-verbose:webpack-dev-server:bundle-analyzer is set', async () => {
+   describe('#refreshMetaState', () => {
+     let tmpDir: string
+ 
+@@ -1015,6 +1079,37 @@ describe('ProjectLifecycleManager', () => {
+       await fs.remove(tmpDir).catch(() => {})
+     })
+ 
++    it('detects ES modules from "type": "module" in package.json', async () => {
++      await fs.writeJson(path.join(tmpDir, 'package.json'), { name: 'storefront-web', version: '1.4.0', type: 'module' })
++
++      const metaState = ctx.lifecycleManager.refreshMetaState()
++
++      expect(metaState.isProjectUsingESModules).toBe(true)
++    })
++
++    it('does not detect ES modules from a package.json without "type": "module"', async () => {
++      await fs.writeJson(path.join(tmpDir, 'package.json'), { name: 'storefront-web', version: '1.4.0', type: 'commonjs' })
++
++      const metaState = ctx.lifecycleManager.refreshMetaState()
++
++      expect(metaState.isProjectUsingESModules).toBe(false)
++    })
++
++    it.each([
++      ['missing', null],
++      ['malformed', '{ "name": "storefront-web",\n'],
++    ])('falls back to the defaults when package.json is %s', async (_description, contents) => {
++      if (contents !== null) {
++        await fs.writeFile(path.join(tmpDir, 'package.json'), contents)
++      }
++
++      const metaState = ctx.lifecycleManager.refreshMetaState()
++
++      expect(metaState.isProjectUsingESModules).toBe(false)
++      expect(metaState.isUsingTypeScript).toBe(false)
++      expect(ctx.lifecycleManager.configFilePath).toEqual(path.join(tmpDir, 'cypress.config.js'))
++    })
++
+     it.each(['ts', 'mts', 'cts', 'js', 'mjs', 'cjs'])('detects cypress.config.%s without --config-file', async (extension) => {
+       const fileName = `cypress.config.${extension}`
+ 
+```
+
+**File**: `packages/server/test/unit/config.spec.ts` (modified, +0/-1)
+```diff
+@@ -68,7 +68,6 @@ describe('lib/config', () => {
+       projectRoot = '/_test-output/path/to/project'
+ 
+       vi.spyOn(process, 'chdir').mockImplementation(() => {})
+-      vi.spyOn(ctx.lifecycleManager, 'verifyProjectRoot').mockReturnValue(undefined)
+ 
+       await ctx.lifecycleManager.setCurrentProject(projectRoot)
+       ctx.lifecycleManager.setCurrentTestingType('e2e')
 ```
 
 ---
 
-### Incident Patch 3: `ece46a3d` (2026-12-07)
-**Commit Message**: fix: fail the test with the error a fail handler rethrows for errors raised outside the command queue (#35656)
+### Incident Patch 3: `442e374b` (2026-12-20)
+**Commit Message**: chore: fix type errors in the run, server and websockets integration specs (#35863)
 
-* fix: fail the test with the error a fail handler rethrows from a cy.intercept route handler
+* chore: fix type errors in run.spec.ts
+
+Remove integration/run.spec.ts from the server spec type-check exclude
+list and fix its errors:
+
+- Return undefined from the ServerBase#reset mock to match its
+  RemoteState | undefined return type.
+- Set experimentalSingleTabRunMode via Object.assign, since the field
+  is not on Cfg (run.ts reads it the same way, with a ts-expect-error).
+- Widen BROWSER_CRASHED's `code` to string | number | null. The browser
+  exit handler only reports a SIGTRAP/SIGABRT crash when `code === null`,
+  so null is what production passes; the old type rejected it.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r1kqB12zryY6qdGLE6
 
-* update changelog
+* chore: fix type errors in server.spec.ts
 
----------
+Remove integration/server.spec.ts from the server spec type-check
+exclude list and fix its errors:
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+- Drop the `createRoutes` import and option. lib/routes has no such
+  export, so it was undefined, and ServerBase#open never reads it.
+- Return undefined from the ServerBase#reset mock to match its
+  RemoteState | undefined return type.
+- Default `req.url
 
-**File**: `packages/driver/src/cypress/cy.ts` (modified, +37/-29)
+**File**: `packages/errors/src/errors.ts` (modified, +1/-1)
 ```diff
-@@ -396,19 +396,49 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
-       return this.state('onFail')(err)
-     }
+@@ -814,7 +814,7 @@ export const AllCypressErrors = {
  
-+    options = _.defaults(options, {
-+      async: false,
-+    })
-+
-+    const finish = (err) => {
-+      // if the test has a (done) callback, we fail the test with that
-+      const d = this.state('done')
-+
-+      if (d) {
-+        return d(err)
-+      }
-+
-+      // if this failure was asynchronously called (outside the promise chain)
-+      // but the promise chain is still active, reject it. if we're inside
-+      // the promise chain, this isn't necessary and will actually mess it up
-+      const r = this.state('reject')
-+
-+      if (options.async && r) {
-+        return r(err)
-+      }
-+
-+      // we're in the promise chain, so throw the error and it will
-+      // get caught by mocha and fail the test
-+      throw err
-+    }
-+
-     // this means the error has already been through this handler and caught
--    // again. but we don't need to run it through again, so we can re-throw
--    // it and it will fail the test as-is
-+    // again, so we don't need to run it through again
-     if (err && err.hasFailed) {
-+      // A 'fail' handler rethrew an error raised outside the promise chain.
-+      // Throwing would reach that caller, which has no way to fail the test.
-+      // Keep hasFailed so the queue's own cy.fail call rethrows the error
-+      // without running the 'fail' handlers again.
-+      if (options.async) {
-+        return finish(err)
-+      }
-+
-+      // re-throw it and it will fail the test as-is
-       delete err.hasFailed
+         https://on.cypress.io/renderer-process-crashed`
+   },
+-  BROWSER_CRASHED: (browserName: string, code: string | number, signal: string) => {
++  BROWSER_CRASHED: (browserName: string, code: string | number | null, signal: string) => {
+     return errTemplate`\
+         We detected that the ${fmt.highlight(browserName)} process just crashed with code '${fmt.highlight(code)}' and signal '${fmt.highlight(signal)}'.
  
-       throw err
-     }
- 
--    options = _.defaults(options, {
--      async: false,
--    })
--
-     let rets
- 
-     this.queue.stop()
-@@ -438,28 +468,6 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
-     // store the error on state now
-     this.state('error', err)
- 
--    const finish = (err) => {
--      // if the test has a (done) callback, we fail the test with that
--      const d = this.state('done')
--
--      if (d) {
--        return d(err)
--      }
--
--      // if this failure was asynchronously called (outside the promise chain)
--      // but the promise chain is still active, reject it. if we're inside
--      // the promise chain, this isn't necessary and will actually mess it up
--      const r = this.state('reject')
--
--      if (options.async && r) {
--        return r(err)
--      }
--
--      // we're in the promise chain, so throw the error and it will
--      // get caught by mocha and fail the test
--      throw err
--    }
--
-     // this means the error came from a 'fail' handler, so don't send
-     // 'cy:fail' action again, just finish up
-     if (err.isCyFailErr) {
-@@ -487,7 +495,7 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
-       // and if any of these throw synchronously immediately error
-       cyFailErr.isCyFailErr = true
- 
--      return this.fail(cyFailErr)
-+      return this.fail(cyFailErr, options)
-     }
- 
-     // bail if we had callbacks attached
 ```
 
-**File**: `system-tests/__snapshots__/fail_handler_spec.ts.js` (modified, +70/-5)
+**File**: `packages/server/test/integration/run.spec.ts` (modified, +3/-3)
 ```diff
-@@ -22,12 +22,18 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
-     ✓ skips the commands after a failure a handler swallowed
-     1) fails when a cy.on handler rethrows the error
-     2) fails when a test with a done callback never calls it
-+    with an error raised outside the command queue
-+      3) fails with the error a cy.on handler throws in its place
-+      4) fails with the error a cy.on handler rethrows from a route handler assertion
-+      with a Cypress.on handler
-+        5) fails with the error the handler rethrows
-+        6) fails with the error the handler rethrows in a test with a done callback
-     with a Cypress.on handler
-       ✓ passes when the handler returns without throwing
+@@ -388,9 +388,7 @@ describe('lib/modes/run', () => {
+       vi.spyOn(ProjectBase.prototype, 'getConfig').mockImplementation(function (this: ProjectBase) {
+         const config = realGetConfig.call(this)
  
+-        config.experimentalSingleTabRunMode = true
+-
+-        return config
++        return Object.assign(config, { experimentalSingleTabRunMode: true })
+       })
  
-   3 passing
--  2 failing
-+  6 failing
+       // component testing starts a dev server to derive config.baseUrl; stub it so the
+@@ -427,6 +425,8 @@ describe('lib/modes/run', () => {
  
-   1) fail handlers
-        fails when a cy.on handler rethrows the error:
-@@ -39,15 +45,74 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
-      CypressError: Timed out after \`100ms\`. The \`done()\` callback was never invoked!
-       [stack trace lines]
+       vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => {
+         teardownOrder.push('reset')
++
++        return undefined
+       })
  
-+  3) fail handlers
-+       with an error raised outside the command queue
-+         fails with the error a cy.on handler throws in its place:
-+     Error: Reported by the fail handler: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
-+
-+    > cypress/fixtures/does-not-exist.json
-+    > cypress/fixtures/does-not-exist.json.[ext]
-+
-+Cypress looked for these file extensions at the provided path:
-+
-+    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
-+
-+Provide a path to an existing fixture file.
-+      [stack trace lines]
-+
-+  4) fail handlers
-+       with an error raised outside the command queue
-+         fails with the error a cy.on handler rethrows from a route handler assertion:
-+
-+      AssertionError: expected 'GET' to equal 'POST'
-+      + expected - actual
-+
-+      -'GET'
-+      +'POST'
-+      
-+      [stack trace lines]
-+
-+  5) fail handlers
-+       with an error raised outside the command queue
-+         with a Cypress.on handler
-+           fails with the error the handler rethrows:
-+     Error: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
-+
-+    > cypress/fixtures/does-not-exist.json
-+    > cypress/fixtures/does-not-exist.json.[ext]
-+
-+Cypress looked for these file extensions at the provided path:
-+
-+    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
-+
-+Provide a path to an existing fixture file.
-+      [stack trace lines]
-+
-+  6) fail handlers
-+       with an error raised outside the command queue
-+         with a Cypress.on handler
-+           fails with the error the handler rethrows in a test with a done callback:
-+     Error: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
-+
-+    > cypress/fixtures/does-not-exist.json
-+    > cypress/fixtures/does-not-exist.json.[ext]
-+
-+Cypress looked for these file extensions at the provided path:
-+
-+    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
-+
-+Provide a path to an existing fixture file.
-+      [stack trace lines]
-+
- 
- 
- 
-   (Results)
- 
-   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
--  │ Tests:        5                                                                                │
-+  │ Tests:        9                                                                                │
-   │ Passing:      3                                                                                │
--  │ Failing:      2                                                                                │
-+  │ Failing:      6                                                                                │
-   │ Pending:      0                                                                                │
-   │ Skipped:      0                                                                                │
-   │ Screenshots:  0                                                                                │
-@@ -64,9 +129,9 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
- 
-        Spec                                              Tests  Passing  Failing  Pending  Skipped  
-   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
--  │ ✖  fail_handler.cy.ts                       XX:XX        5        3        2        -        - │
-+  │ ✖  fail_handler.cy.ts                       XX:XX        9        3        6        -        - │
-   └────────────────────────────────────────────────────────────────────────────────────────────────┘
--    ✖  1 of 1 failed (100%)                     XX:XX        5        3        2        -        -  
-+    ✖  1 of 1 failed (100%)                     XX:
+       options = { ...options, testingType: 'component' }
 ```
 
-**File**: `system-tests/projects/e2e/cypress/e2e/fail_handler.cy.ts` (modified, +59/-0)
+**File**: `packages/server/test/integration/server.spec.ts` (modified, +7/-5)
 ```diff
-@@ -35,6 +35,65 @@ describe('fail handlers', () => {
-     cy.get('#does-not-exist')
+@@ -9,8 +9,8 @@ import * as httpsServer from '@packages/https-proxy/test/helpers/https_server'
+ import Fixtures from '@tooling/system-tests'
+ import * as config from '../../lib/config'
+ import { ServerBase } from '../../lib/server-base'
++import type { Cfg } from '../../lib/project-base'
+ import { SocketE2E } from '../../lib/socket-e2e'
+-import { createRoutes } from '../../lib/routes'
+ import { clearCtx, getCtx, makeDataContext, setCtx } from '../../lib/makeDataContext'
+ import { GracefulExit } from '../../lib/util/graceful-exit'
+ import { configureLongStackTraces } from '../../lib/environment'
+@@ -70,7 +70,7 @@ describe('Server', () => {
    })
  
-+  describe('with an error raised outside the command queue', () => {
-+    // The route handler runs, and any error it causes is reported, from a
-+    // socket message while cy.wait runs, so cy.fail is called from that
-+    // message, not from a command.
-+    const fetchUsers = (routeHandler) => {
-+      cy.intercept('/users', routeHandler)
-+
-+      cy.visit('/index.html')
-+      cy.window().then((win) => {
-+        win.fetch('/users').catch(() => {})
-+      })
-+
-+      cy.wait(1000)
-+    }
-+
-+    // The server reports the missing fixture after the route handler returns
-+    const replyWithMissingFixture = (req) => {
-+      req.reply({ fixture: 'does-not-exist.json' })
-+    }
-+
-+    const rethrow = (err) => {
-+      throw err
-+    }
-+
-+    describe('with a Cypress.on handler', () => {
-+      before(() => {
-+        Cypress.on('fail', rethrow)
-+      })
-+
-+      after(() => {
-+        Cypress.off('fail', rethrow)
-+      })
-+
-+      it('fails with the error the handler rethrows', () => {
-+        fetchUsers(replyWithMissingFixture)
-+      })
-+
-+      it('fails with the error the handler rethrows in a test with a done callback', (done) => {
-+        fetchUsers(replyWithMissingFixture)
-+      })
-+    })
-+
-+    it('fails with the error a cy.on handler throws in its place', () => {
-+      cy.on('fail', (err) => {
-+        throw new Error(`Reported by the fail handler: ${err.message}`)
-+      })
-+
-+      fetchUsers(replyWithMissingFixture)
-+    })
-+
-+    it('fails with the error a cy.on handler rethrows from a route handler assertion', () => {
-+      cy.on('fail', rethrow)
-+
-+      fetchUsers((req) => {
-+        expect(req.method).to.eq('POST')
-+      })
-+    })
-+  })
-+
-   describe('with a Cypress.on handler', () => {
-     const swallow = () => {}
+   beforeEach(() => {
+-    vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => {})
++    vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => undefined)
+   })
+ 
+   describe('resolving url', () => {
+@@ -144,11 +144,12 @@ describe('Server', () => {
+             httpsServer.start(8443),
+ 
+             // and open our cypress server
+-            (server = new ServerBase(cfg)),
++            // Safe because ProjectBase#initializeConfig builds its Cfg the same way:
++            // the full resolved config plus testingType, cast to Cfg.
++            (server = new ServerBase({ ...cfg, testingType: 'e2e' } as Cfg)),
+ 
+             server.open(cfg, {
+               SocketCtor: SocketE2E,
+-              createRoutes,
+               testingType: 'e2e',
+               getCurrentBrowser: () => null,
+             })
+@@ -412,7 +413,7 @@ describe('Server', () => {
+ 
+         beforeEach(async () => {
+           httpServer = http.createServer((req, res) => {
+-            const [path, ms] = req.url.split('/').slice(1)
++            const [path, ms] = (req.url ?? '').split('/').slice(1)
+ 
+             switch (path) {
+               case 'pause-before-body':
+@@ -433,6 +434,7 @@ describe('Server', () => {
+                 },
+                  Number(ms))
+               default:
++                return undefined
+             }
+           })
  
 ```
 
-**File**: `system-tests/test/fail_handler_spec.ts` (modified, +1/-1)
+**File**: `packages/server/test/integration/websockets.spec.ts` (modified, +19/-11)
 ```diff
-@@ -6,7 +6,7 @@ describe('e2e fail handlers', () => {
-   systemTests.it('passes or fails each test according to its fail handler', {
-     spec: 'fail_handler.cy.ts',
-     snapshot: true,
--    expectedExitCode: 2,
-+    expectedExitCode: 6,
-     config: { screenshotOnRunFailure: false },
-   })
- })
+@@ -1,3 +1,4 @@
++import type { Agent } from 'http'
+ import ws from 'ws'
+ import HttpsProxyAgent from 'https-proxy-agent'
+ import evilDns from 'evil-dns'
+@@ -12,7 +13,6 @@ import * as config from '../../lib/config'
+ import { ServerBase } from '../../lib/server-base'
+ import { SocketE2E } from '../../lib/socket-e2e'
+ import { Automation } from '../../lib/automation'
+-import { createRoutes } from '../../lib/routes'
+ import { clearCtx, getCtx, makeDataContext, setCtx } from '../../lib/makeDataContext'
+ import { GracefulExit } from '../../lib/util/graceful-exit'
+ 
+@@ -30,6 +30,12 @@ const wssPort = 8443
+ 
+ const originalEnv = { ...process.env }
+ 
++// Safe because ws and engine.io-client only hand the agent to http(s).request,
++// which agent-base agents like this one are built for. https-proxy-agent's own
++// typings declare an https.Agent, which @types/node rejects where ws expects an
++// http.Agent.
++const createProxyAgent = (opts: ConstructorParameters<typeof HttpsProxyAgent>[0]) => new HttpsProxyAgent(opts) as Agent
++
+ let ctx
+ 
+ describe('Web Sockets', () => {
+@@ -79,7 +85,6 @@ describe('Web Sockets', () => {
+ 
+     await server.open(cfg, {
+       SocketCtor: SocketE2E,
+-      createRoutes,
+       testingType: 'e2e',
+       getCurrentBrowser: () => null,
+     })
+@@ -116,7 +121,7 @@ describe('Web Sockets', () => {
+ 
+   describe('proxying external websocket requests', () => {
+     it('sends back ECONNRESET when error upgrading', async () => {
+-      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
++      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+ 
+       server.remoteStates.set(`http://localhost:${otherPort}`)
+ 
+@@ -133,8 +138,7 @@ describe('Web Sockets', () => {
+     })
+ 
+     it('proxies https messages', async () => {
+-      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`, {
+-      })
++      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+ 
+       wss.on('connection', (c) => {
+         return c.on('message', (msg) => {
+@@ -160,7 +164,7 @@ describe('Web Sockets', () => {
+ 
+     it('proxies http messages through http proxy', async () => {
+       // force node into legit proxy mode like a browser
+-      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
++      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+ 
+       server.remoteStates.set(`http://localhost:${wsPort}`)
+ 
+@@ -187,7 +191,7 @@ describe('Web Sockets', () => {
+ 
+     it('proxies https messages through http', async () => {
+       // force node into legit proxy mode like a browser
+-      const agent = new HttpsProxyAgent({
++      const agent = createProxyAgent({
+         host: 'localhost',
+         port: cyPort,
+         rejectUnauthorized: false,
+@@ -227,7 +231,7 @@ describe('Web Sockets', () => {
+       evilDns.add('ws.foobar.com', '127.0.0.1')
+ 
+       // force node into legit proxy mode like a browser
+-      const agent = new HttpsProxyAgent({
++      const agent = createProxyAgent({
+         host: 'localhost',
+         port: cyPort,
+         rejectUnauthorized: false,
+@@ -266,6 +270,7 @@ describe('Web Sockets', () => {
+         cyNamespace: cfg.namespace,
+         cookieNamespace: cfg.socketIoCookie,
+         screenshotsFolder: cfg.screenshotsFolder,
++        onServiceWorkerClientEvent: vi.fn(),
+       })
+ 
+       return server.startWebsockets(automation, cfg, {})
+@@ -275,14 +280,16 @@ describe('Web Sockets', () => {
+       describe('behind Cy proxy', () => {
+         beforeEach(async () => {
+           // force node into legit proxy mode like a browser
+-          const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
++          const agent = createProxyAgent(`http://localhost:${cyPort}`)
+ 
+           if (beforeFn != null) {
+             beforeFn()
+           }
+ 
+           wsClient = socketIo.client(wsUrl || cfg.proxyUrl, {
+-            agent,
++            // Safe because engine.io-client hands `agent` to ws in Node. It types the
++            // option as string | boolean only so browser-only builds keep compiling.
++            agent: agent as unknown as boolean,
+             path: cfg.socketIoRoute,
+             transports: ['websocket'],
+             rejectUnauthorized: false,
+@@ -381,13 +388,14 @@ describe('Web Sockets', () => {
+         cyNamespace: cfg.namespace,
+         cookieNamespace: cfg.socketIoCookie,
+         screenshotsFolder: cfg.screenshotsFolder,
++        onServiceWorkerClientEvent: vi.fn(),
+       })
+ 
+       return server.startWebsockets(automation, cfg, {})
+     })
+ 
+     const openGraphqlWs = (origin?: string): Promise<{ opened: boolean, statusCode?: number }> => {
+-      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
++      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+       const headers: Record<string, string> = {}
+ 
+       if (origin !== undefined) {
+```
+
+**File**: `packages/server/test/tsconfig.json` (modified, +0/-3)
+```diff
+@@ -6,9 +6,6 @@
+     "**/__snapshots__/**",
+     // TODO: fix the type errors in these files, removing each one from this
+     // list once it passes. Every file not listed here is type-checked.
+-    "integration/run.spec.ts",
+-    "integration/server.spec.ts",
+-    "integration/websockets.spec.ts",
+     "unit/adapters/serve-internal-routes.spec.ts",
+     "unit/automation/commands/remote_aut_script.spec.ts",
+     "unit/automation/commands/remote_snapshot.spec.ts",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35700** (2026-12-07): docs: fix Vite function-syntax config example (@PohpeDJH)
-- **PR #35696** (2026-12-07): fix: bracket IPv6 addresses in the CONNECT request sent to an upstream proxy (@jennifer-shehane)
-- **PR #35695** (2026-12-07): perf: serve the runner bundles precompressed and preload cypress_runner.js (@jennifer-shehane)
-- **PR #35694** (2026-12-07): refactor: add ReactIsland to render React components inside Vue (@jennifer-shehane)
-- **PR #35690** (2026-12-06): chore: remove the 16.5.1 (unreleased) section from cli/CHANGELOG.md (@mschile)
-- **PR #35689** (2026-12-06): perf: bundle nise from source so the runner drops a duplicate lolex and an unused polyfill (@jennifer-shehane)
+- **PR #35885** (2026-12-21): internal: document refusing confirms and removing cy.origin under the experimental driver (@chrisbreiding)
+- **PR #35881** (2026-12-21): chore: fix type errors in cdp and bidi_automation specs (@jennifer-shehane)
+- **PR #35880** (2026-12-21): chore: upgrade ESLint to 10.17.0 (@jennifer-shehane)
+- **PR #35879** (2026-12-21): docs: point agent instructions to the code instead of copying its lists (@jennifer-shehane)
+- **PR #35878** (2026-12-21): chore: give each remaining no-restricted-syntax disable a reason (@jennifer-shehane)
+- **PR #35877** (2026-12-21): chore: add noTypeAssertionsConfig and ban type assertions in @packages/types (@jennifer-shehane)
 
 ---
 
@@ -1944,32 +1706,41 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add ReactIsland to render React components inside Vue
+## X. dispose the proxy runtime when a project’s server fails to open
 
 **RULE**:
-When implementing operations in `packages/frontend-shared/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/server/lib/project-base.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b646e5d`: add ReactIsland to render React components inside Vue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a2ef3858`: dispose the proxy runtime when a project’s server fails to open. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/frontend-shared/AGENTS.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/server/lib/project-base.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- Render a React component inside a Vue tree with [`src/react-island/ReactIsland.ts`](./src/react-island/ReactIsland.ts). `defineReactIsland(Component)` returns a typed Vue component (`<SettingsPageIsland :gql="data" @select="onSelect" />`) whose attributes, `data-cy` included, become React props, except `class` and `style`, which go to the container. An island is a leaf: Vue slots can't render inside it, so pass callbacks as function props, and `v-model` isn't supported. Bind boolean props explicitly (`:compact="true"`): a bare `compact` reaches React as `''`, because the island declares no runtime props for Vue to cast. Pass replaced objects to React rather than changing them in place: an in-place change re-renders the top-level component, but a `React.memo` child or a hook that depends on the object sees the same object and keeps the old value. Don't hold a React root or element in a Vue `ref`, or hand React a reactive object yourself: React breaks in production builds on Vue proxies, which is why the island unwraps its props with `toRawDeep`.
-- Tailwind in `launchpad` scans every file under `src/` here, specs and comments included, so any token that reads as a class name ends u
+    const server = this._server
+    const [port, warning] = await server.open(cfg, {
+    }).catch(async (err) => {
+      // close() skips the server until it has opened, so a failed open (for
+      // example a port already in use) would leak what open() had already
+      // started, such as the proxy runtime and its PreRequests sweep timer.
+      await server.close().catch((closeErr) => {
+        debug('closing server after failed open failed: %s', closeErr?.stack || closeErr)
+      })
+
+      throw err
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    const [port, warning] = await this._server.open(cfg, {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b646e5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a2ef3858` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

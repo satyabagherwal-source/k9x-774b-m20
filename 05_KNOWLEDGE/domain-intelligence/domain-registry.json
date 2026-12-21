@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T18:59:33.911Z",
-  "total_records": 4572,
+  "last_updated": "2026-12-21T19:16:20.680Z",
+  "total_records": 4573,
   "domains": {
     "A": {
       "total": 55,
@@ -4553,7 +4553,7 @@
       ]
     },
     "L": {
-      "total": 78,
+      "total": 79,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4632,7 +4632,8 @@
         "DOM-L-2E1648BD",
         "DOM-L-B784F369",
         "DOM-L-5596FB09",
-        "DOM-L-11B38345"
+        "DOM-L-11B38345",
+        "DOM-L-969D98A4"
       ]
     },
     "M": {
@@ -26049,8 +26050,8 @@
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "repository": "MariaDB/server",
-      "content_hash": "a3e773bfe82c5908d7235d7de6f834e76606e3e37375edd45a8865ac4b3f0bc3",
-      "created_at": "2026-12-15T08:05:06.993Z"
+      "content_hash": "7b2e6e5a566884508ccb4a7dfd6749027d3139e9d6ddfa5aa119635556245a76",
+      "created_at": "2026-12-21T19:15:28.252Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -26067,8 +26068,8 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-learnings-architecture-intelligence-mariadb-server-learnings-core.md",
       "repository": "mariadb-server-learnings",
-      "content_hash": "3857c19df8e05f8d48d3e2863e7c3a7fa8549460a9e25c75f7bf7fb287f2757b",
-      "created_at": "2026-12-15T08:05:43.625Z"
+      "content_hash": "799bac302d8b28022bb79941dd386cfd00a2a0a54e06d38aa1d9803ffa5898c7",
+      "created_at": "2026-12-21T19:16:16.183Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i",
@@ -45726,8 +45727,8 @@
       "title": "Technical Construction Intelligence: cypress-io/cypress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cypress-io-cypress-technical-construction-intelligence-cypress-io-cypress-core-i.md",
       "repository": "cypress-io/cypress",
-      "content_hash": "fbad26bec07223cb7237949c89888725dedbf31334d0d83f51f24a060e51c452",
-      "created_at": "2026-12-07T17:29:07.780Z"
+      "content_hash": "b9da4742239e431ef244f7b64057c64d99ed4183ef181e4a3622e20309753885",
+      "created_at": "2026-12-21T19:15:18.218Z"
     },
     "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-learnings-core-invariants",
@@ -45735,8 +45736,8 @@
       "title": "Technical Construction Intelligence: cypress-io-cypress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cypress-io-cypress-learnings-technical-construction-intelligence-cypress-io-cypr.md",
       "repository": "cypress-io-cypress-learnings",
-      "content_hash": "b6163998355e801ef232567e513728c8953550bc00c2b00a09437ffb6479556d",
-      "created_at": "2026-12-07T17:29:22.068Z"
+      "content_hash": "091c13ed343608985fa734c12a63a80a655300b823302c66ff47d543700a2b78",
+      "created_at": "2026-12-21T19:15:35.158Z"
     },
     "DOM-K-23B0EC10": {
       "record_id": "DOM-K-23B0EC10",
@@ -80979,8 +80980,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "3910ad75b451e57d091f35c75e34bcf2e09d1aa7192cec54002fd13c7cb7c02e",
-      "created_at": "2026-12-21T18:59:31.191Z"
+      "content_hash": "5cc2d9d78bc9b127cdd26ab240728c35bf059315502f5fda02cb29eb3e3a5235",
+      "created_at": "2026-12-21T19:16:20.680Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -82484,6 +82485,54 @@
       "repository": "bee-san-ciphey-learnings",
       "content_hash": "e8b505e4c34ec481128c7eb9c042d3b0208b394d0cbe25ccd73606ac08fc7587",
       "created_at": "2026-12-21T18:40:13.688Z"
+    },
+    "DOM-L-969D98A4": {
+      "record_id": "DOM-L-969D98A4",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "Disabled backup_aria_symlink for valgrind builds as it fails on these",
+      "content": "When implementing operations in `mysql-test/suite/backup/backup_aria_symlink.test`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "09e5d83d96d03a5220293e5f41d137135dc6538c023285b82669f52942f51f70",
+      "summary": "Prevents defects observed in production commit `b7577792`: Disabled backup_aria_symlink for valgrind builds as it fails on these. Unvalidate -> When implementing operations in `mysql-test/suite/backup/backup_aria_symlink.test`, engineers MUST enforce rigorous boundary validation, saf",
+      "provenance": {
+        "source_uri": "project://mariadb-server/mariadb-server-learnings.md",
+        "source_version": "d38f9793",
+        "observed_at": "2026-12-21T19:15:25.151Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mariadb-server)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of mariadb-server"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T19:16:14.891Z"
     }
   }
 }

@@ -20849,3 +20849,6 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `2081d04d` | Multi-dimensional audit evidence | 2026-12-21T18:39:59.370Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `01e3b252` | Multi-dimensional audit evidence | 2026-12-21T18:40:02.656Z |
 | `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `75932fb5` | Multi-dimensional audit evidence | 2026-12-21T18:59:16.621Z |
+| `learn-github-cypress-io-cypress` | `https://github.com/cypress-io/cypress` | `ff0bba51` | Multi-dimensional audit evidence | 2026-12-21T19:15:17.239Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `d38f9793` | Multi-dimensional audit evidence | 2026-12-21T19:15:27.301Z |
+| `learn-dom-l-969d98a4` | `project://mariadb-server` | `d38f9793` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md` | 2026-12-21T19:16:14.968Z |

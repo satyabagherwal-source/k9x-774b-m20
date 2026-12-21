@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source**: github ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
-> **Source Version**: `25e537f0`  
+> **Source Version**: `ff0bba51`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T23:35:37.597Z  
+> **Timestamp**: 2026-12-21T19:15:15.056Z  
 > **Learning ID**: `learn-github-cypress-io-cypress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T23:35:37.453Z  
+> **Harvest Timestamp**: 2026-12-21T19:15:14.908Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, easy and reliable testing for anything that runs in a browser.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 51065 stars
+- **Stars / Engagement**: 51084 stars
 
 ---
 
@@ -764,10 +764,11 @@ export const titleLine = (icon: string, text: string, suffix?: string): string =
   return `${icon} ${chalk.bold(text)}${suffix ? `  ${suffix}` : ''}`
 }
 
-// The clock time a run started, trailing a spec title. Local time reads against
-// the terminal's own clock; the ISO instant stays in --json for machines.
-export const startedAtLabel = (startedAt: string): string => {
-  return color.muted(`(started at ${new Date(startedAt).toLocaleTimeString('en-US')})`)
+// The clock time a run started, or a build failed, trailing a spec title. Local
+// time reads against the terminal's own clock; the ISO instant stays in --json
+// for machines.
+export const startedAtLabel = (startedAt: string, event: 'started' | 'failed' = 'started'): string => {
+  return color.muted(`(${event} at ${new Date(startedAt).toLocaleTimeString('en-US')})`)
 }
 
 // A dim note standing in for an absent panel, e.g. `No specs to run.`
@@ -981,11 +982,11 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35794** (2026-12-15): **chore: enable @stylistic/no-mixed-operators**
-  *Symptoms*: - Closes N/A (part of #35250, which tracks the shared ESLint rules that are still off)  ### Additional details  How often have you had to stop and work out whether `a && b || c` means what it looks like? This turns on `@stylistic/no-mixed-operators` as an error in the shared flat config, so mixing operators of different precedence now needs parentheses.  - **Config:** I removed the `'off'` entry from the stylistic overrides in `packages/eslint-config/src/baseConfig.ts`. The rule now uses the options `stylistic.configs.customize` already passes: comparison operators, `&&`/`||`, and `in`/`instanceof` can't be mixed without parentheses, and operators of equal precedence are fine. No new options. - **Fixes:** I added parentheses to all 52 existing hits in 22 files. Every one matches the grouping JavaScript already applies, so nothing behaves differently. No `eslint-disable` comments were needed. - **system-tests fixtures:** the rule stays off for `projects/**` and `project-fixtures/**` without any config change. The plugin types it as a `layout` rule, so `layoutRulesOff(baseConfig)` in `system-tests/eslint.config.ts` already turns it off there. I checked the effective config with `--print-config`: off for fixture files, error for the harness in `lib/`.  I wanted real confidence that this is purely cosmetic, so I parsed all 22 changed source files on `develop` and on this branch with `@typescript-eslint/typescript-estree`. The syntax trees are identical, because parentheses that k
+- **Issue #35885** (2026-12-21): **internal: document refusing confirms and removing cy.origin under the experimental driver**
+  *Symptoms*: - Closes https://github.com/cypress-io/cypress-internal/issues/881  ### Additional details  Docs only, in `guides/experimental-driver.md`. Two intentional breaking changes in the experimental driver get migration guidance:  - **Dialogs:** a `window:confirm` handler that returns `false` can't refuse the confirm, since the server has already accepted it. Adds a before-and-after that stubs `window.confirm` to return `false` and asserts on the stub's calls. The stub works with both drivers when it's created after `cy.visit`. - **New `cy.origin` section:** `cy.origin()` throws under the experimental driver, and the fix is to remove the wrapper and run its commands in place. It covers what changes when the commands run in the spec: test variables instead of `args`, normal subjects instead of a serialized one, `cy.on` / `Cypress.on` handlers no longer scoped to the origin, relative URLs resolving against `baseUrl`, and imports instead of `Cypress.require`. The commands table's "Not available" row links to it.  The issue left one point unverified: how the legacy spec bridge resolves a relative `cy.visit`. In the spec bridge, `cy.visit` and `cy.request` qualify a relative URL with `originCommandBaseUrl`, which `cy.origin` sets to the URL it was given (`packages/driver/src/cy/commands/origin/index.ts`). Outside it they use `baseUrl`, so a visit to the other origin needs its full URL once the wrapper is removed.  ### Steps to test  Read the new "Dialogs" example and the `cy.origin` sect
 
-- **Issue #35793** (2026-12-15): **chore: fix no-async-promise-executor in server's cdp integration spec**
-  *Symptoms*: - Part of #35250 (this fixes one file's `no-async-promise-executor` hits; the rule stays `'off'` until the last file lands)  ### Additional details  Four reconnect tests in `packages/server/test/integration/cdp.spec.ts` awaited `CriClient.create()` and the WebSocket server teardown inside `new Promise(async (resolve, reject) => { ... })`. When anything awaited in an async executor throws, the error is swallowed. The promise never rejects, so a broken setup made the test hang until it timed out instead of failing with the real error.  Each test now awaits its setup directly, then waits on a `Promise.withResolvers()` deferred whose `resolve`/`reject` are passed to the client as callbacks. That's the same pattern the file already uses in its other tests. Which callback resolves and which rejects is unchanged in every test:  - **retries to connect:** `onReconnect` resolves, `onAsynchronousError` rejects - **retries up to 20 times and then throws an error:** `onAsynchronousError` resolves, `onReconnect` rejects - **stops trying to reconnect if .close() is called…:** `onCriConnectionClosed` resolves, the other two reject - **stops reconnecting after close is called:** the third reconnect attempt calls `close()`, which resolves; the other two reject  The trailing `.then(...)` chains became plain `await`s. The ESLint config is untouched; turning the rule on is tracked separately in #35250.  `no-async-promise-executor` hits in this file: 4 before, 0 after.  ### Steps to test  ```bash 
+- **Issue #35881** (2026-12-21): **chore: fix type errors in cdp and bidi_automation specs**
+  *Symptoms*: - Closes N/A. This is a mechanical, test-only cleanup that works through the `TODO` exclude list in `packages/server/test/tsconfig.json`, so there’s no linked issue.  ### Additional details  `@packages/server`’s `check-ts` runs `tsc -p test/tsconfig.json`, but specs that still had type errors were excluded from it. This PR fixes two of them and removes each one from the exclude list, so they’re type-checked from now on:  - **`unit/automation/cookie/converters/cdp.spec.ts`** (1 error): Chrome removed `sameParty` from `Protocol.Network.Cookie`, so the fixture drops it. The converter never read it. - **`unit/browsers/bidi_automation.spec.ts`** (112 errors):   - **`onRequest` (104 errors):** `automationMiddleware` is typed as the shared `AutomationMiddleware` interface, where every hook is optional and nullable. A small `onRequest(instance)` helper narrows the hook with a guard that throws if it’s missing, in place of an `as` assertion. It’s used at all 63 call sites.   - **`timings` fixtures:** the three `timings: null` fixtures now use timing info captured from a real Firefox 149 session over WebDriver BiDi (`beforeRequestSent`, `responseCompleted` and a refused `fetchError`). The response and fetchError fixtures also get the `destination` and `initiatorType` that Firefox sent for the same requests. Neither handler reads those fields, so behavior is unchanged. Firefox also sends `tlsEnd`, which webdriver’s `NetworkFetchTimingInfo` leaves out, so the captures live in a constant 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1002,311 +1003,662 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77e2b415` (2026-12-14)
-**Commit Message**: fix: fail the test instead of hanging when a page load times out after the last command in cy.origin (#35717)
+### Incident Patch 1: `a2ef3858` (2026-12-20)
+**Commit Message**: fix: dispose the proxy runtime when a project’s server fails to open (#35857)
 
-The spec bridge's fail handler read the user invocation stack from the
-current command, which is null once the block's last command has run. The
-handler threw, the bridge never reported the failure to the primary origin,
-and the run hung with no timeout.
+* fix: dispose the proxy runtime when the server closes after a failed open
 
-Fixes part of #35666.
+ServerBase.open builds the MITM proxy runtime before it listens, so when
+_listen rejects (for example a port already in use) or createServer fails
+later, isListening stays false and _close() returned early without
+disposing it. The PreRequests sweep interval and the Http graph behind it
+then leaked for every failed project open.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+_close() now disposes the runtime on that early-return path too. The
+listening path keeps its existing order, since the CDP Fetch swap still
+publishes the MITM runtime before it is disposed.
 
-**File**: `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts` (modified, +16/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r1pHnjEu1R3SDWD9i6
+
+* fix: close the server when ProjectBase.open fails to open it
+
+ProjectBase.close() skips the server until _isServerOpen is set, which
+only happens after ServerBase.open() resolves. After a failed open, such
+as a port already in use, ServerBase.close() was never called, so the
+_close() disposal from the previous commit never ran in the app and the
+proxy runtime, file server and https proxy tha
+
+**File**: `packages/server/lib/project-base.ts` (modified, +11/-1)
 ```diff
-@@ -395,6 +395,22 @@ describe('errors', { browser: '!webkit' }, () => {
-     .should('equal', 'Welcome BJohnson')
-   })
+@@ -199,14 +199,24 @@ export class ProjectBase extends EE {
+       })
+     }
  
-+  // https://github.com/cypress-io/cypress/issues/35666
-+  it('fails with the page load timeout when the last command in cy.origin starts a page that never loads', { pageLoadTimeout: 1000 }, (done) => {
-+    cy.on('fail', (err) => {
-+      expect(err.message).to.include('Timed out after waiting `1000ms` for your remote page to load.')
-+      done()
+-    const [port, warning] = await this._server.open(cfg, {
++    const server = this._server
++    const [port, warning] = await server.open(cfg, {
+       getCurrentBrowser: () => this.browser,
+       getSpec: () => this.spec,
+       onError: this.options.onError,
+       onWarning: this.options.onWarning,
+       shouldCorrelatePreRequests: this.shouldCorrelatePreRequests,
+       testingType: this.testingType,
+       SocketCtor: this.testingType === 'e2e' ? SocketE2E : SocketCt,
++    }).catch(async (err) => {
++      // close() skips the server until it has opened, so a failed open (for
++      // example a port already in use) would leak what open() had already
++      // started, such as the proxy runtime and its PreRequests sweep timer.
++      await server.close().catch((closeErr) => {
++        debug('closing server after failed open failed: %s', closeErr?.stack || closeErr)
++      })
++
++      throw err
+     })
+ 
+     this.ctx.actions.servers.setAppServerPort(port)
+```
+
+**File**: `packages/server/lib/server-base.ts` (modified, +4/-2)
+```diff
+@@ -1184,9 +1184,11 @@ export class ServerBase<TSocket extends SocketE2E | SocketCt> {
+   }
+ 
+   _close () {
+-    // bail early we dont have a server or we're not
+-    // currently listening
++    // open() builds the proxy runtime before it listens, so a failed open (for
++    // example a port already in use) still leaves one to dispose.
+     if (!this._server || !this.isListening) {
++      this.disposeProxyRuntime()
++
+       return Promise.resolve(true)
+     }
+ 
+```
+
+**File**: `packages/server/test/unit/project-base.spec.ts` (modified, +46/-0)
+```diff
+@@ -8,6 +8,7 @@ import chokidar from 'chokidar'
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+ import pkg from '@packages/root'
+ import Fixtures from '@tooling/system-tests'
++import { NetworkProxy } from '@packages/proxy'
+ import { ServerBase } from '../../lib/server-base'
+ import { ProjectBase } from '../../lib/project-base'
+ import { Automation } from '../../lib/automation'
+@@ -31,6 +32,16 @@ vi.mock('@packages/data-context/graphql', () => {
+   return { remoteSchemaWrapped: {} }
+ })
+ 
++// A real ServerBase.open calls graphqlWS, and its `ws` server import does not
++// load as a constructor in this worker. Nothing here asserts on the graphql-ws
++// handle, and `close()` skips it when nothing was returned.
++vi.mock('@packages/data-context/graphql/makeGraphQLServer', () => {
++  return {
++    graphqlWS: vi.fn(),
++    tapGraphQLHTTP: vi.fn(),
++  }
++})
++
+ type CallRecorder = { mock: { calls: unknown[][] } }
+ 
+ const callsMatching = (mock: CallRecorder, expected: unknown[]) => {
+@@ -477,6 +488,41 @@ describe('lib/project-base', () => {
+       })
+     })
+ 
++    it('closes the server when it fails to open', async () => {
++      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
++
++      vi.mocked(ServerBase.prototype.open).mockRejectedValue(portInUse)
++      const close = vi.spyOn(ServerBase.prototype, 'close').mockResolvedValue([])
++
++      await expect(project.open()).rejects.toBe(portInUse)
++
++      expect(close).toHaveBeenCalledOnce()
++      expect(project._isServerOpen).toBe(false)
 +    })
 +
-+    cy.visit('/fixtures/auth/index.html')
-+    cy.get('[data-cy="login-idp"]').click()
-+    cy.origin('http://www.idp.com:3500', () => {
-+      cy.window().then((win) => {
-+        win.location.href = 'http://localhost:3500/slow-load?ms=5000'
++    it('rethrows the open error when closing the server also fails', async () => {
++      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
++
++      vi.mocked(ServerBase.prototype.open).mockRejectedValue(portInUse)
++      vi.spyOn(ServerBase.prototype, 'close').mockRejectedValue(new Error('The server is not running'))
++
++      await expect(project.open()).rejects.toBe(portInUse)
++    })
++
++    it('disposes the proxy runtime of a real ServerBase when the port is already in use', async () => {
++      vi.mocked(ServerBase.prototype.open).mockRestore()
++
++      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
++
++      vi.spyOn(ServerBase.prototype, '_listen').mockRejectedValue(portInUse)
++      const disposeNetworkProxy = vi.spyOn(NetworkProxy.prototype, 'dispose')
++
++      await expect(project.open()).rejects.toBe(portInUse)
++
++      expect(disposeNetworkProxy).toHaveBeenCalledOnce()
++      expect(project._isServerOpen).toBe(false)
++    })
++
+     it('executes before:run if in interactive mode', () => {
+       const sysInfo = {
+         osName: 'darwin',
+```
+
+**File**: `packages/server/test/unit/server-base.spec.ts` (modified, +19/-0)
+```diff
+@@ -1576,6 +1576,25 @@ describe('lib/server-base', () => {
+       expect(server._networkProxy).toBeUndefined()
+       expect(server._proxyRuntime).toBeUndefined()
+     })
++
++    it('disposes the standing MITM NetworkProxy when open failed to listen', async () => {
++      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
++
++      vi.spyOn(server, '_listen').mockRejectedValue(portInUse)
++
++      await expect(server.open(config, getOpenOptions())).rejects.toBe(portInUse)
++
++      expect(server.isListening).toBe(false)
++
++      const runtime = server._proxyRuntime
++      const dispose = vi.spyOn(runtime.networkProxy, 'dispose')
++
++      await server.close()
++
++      expect(dispose).toHaveBeenCalledTimes(1)
++      expect(server._networkProxy).toBeUndefined()
++      expect(server._proxyRuntime).toBeUndefined()
++    })
+   })
+ 
+   describe('#proxyWebsockets', () => {
+```
+
+---
+
+### Incident Patch 2: `3476c879` (2026-12-20)
+**Commit Message**: fix: show the "Can't find a project" error when --project isn't a directory (#35870)
+
+* chore: drop the sync stat in ProjectLifecycleManager's project root check
+
+_setCurrentProject calls process.chdir(projectRoot) before
+verifyProjectRoot, and chdir already throws ENOENT for a missing path
+and ENOTDIR for a file. The statSync could never fail, and a bad root
+surfaced as the raw chdir error instead of
+NO_PROJECT_FOUND_AT_PROJECT_ROOT, whose message also read the previous
+project root. Translate the chdir failure into that error, with the new
+root, and remove verifyProjectRoot along with its
+no-restricted-syntax disable.
+
+refreshMetaState's readJsonSync stays sync: the ProjectLifecycleManager
+constructor reaches it through _setCurrentProject and cannot await. Its
+TODO becomes a disable with that reason. Converting it needs project
+setup moved out of the constructor, which is a separate change.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8qzyGWfHBGp3PV2b6ec
+
+* chore: cover project root and package.json handling in ProjectLifecycleManager specs
+
+Test the paths around the project root check: a bad root leaves the
+working direc
+
+**File**: `packages/data-context/src/data/ProjectLifecycleManager.ts` (modified, +6/-17)
+```diff
+@@ -587,7 +587,11 @@ export class ProjectLifecycleManager {
+   }
+ 
+   private _setCurrentProject (projectRoot: string) {
+-    process.chdir(projectRoot)
++    try {
++      process.chdir(projectRoot)
++    } catch {
++      throw getError('NO_PROJECT_FOUND_AT_PROJECT_ROOT', projectRoot)
++    }
+ 
+     this._projectRoot = projectRoot
+     this._initializedProject = undefined
+@@ -629,8 +633,6 @@ export class ProjectLifecycleManager {
+ 
+     this.ctx.clearLoadError()
+ 
+-    this.verifyProjectRoot(projectRoot)
+-
+     if (this.readyToInitialize(this._projectRoot)) {
+       this._configManager.initializeConfig().catch(this.onLoadError)
+     }
+@@ -800,8 +802,7 @@ export class ProjectLifecycleManager {
+     }
+ 
+     try {
+-      // TODO: convert to async FS method
+-      // eslint-disable-next-line no-restricted-syntax
++      // eslint-disable-next-line no-restricted-syntax -- the constructor reaches this through _setCurrentProject and can't await
+       const pkgJson = this.ctx.fs.readJsonSync(this._pathToFile('package.json'))
+ 
+       if (pkgJson.type === 'module') {
+@@ -868,18 +869,6 @@ export class ProjectLifecycleManager {
+     return path.isAbsolute(file) ? file : path.join(this.projectRoot, file)
+   }
+ 
+-  private verifyProjectRoot (root: string) {
+-    try {
+-      // TODO: convert to async fs call
+-      // eslint-disable-next-line no-restricted-syntax
+-      if (!fs.statSync(root).isDirectory()) {
+-        throw new Error('NOT DIRECTORY')
+-      }
+-    } catch (err) {
+-      throw getError('NO_PROJECT_FOUND_AT_PROJECT_ROOT', this.projectRoot)
+-    }
+-  }
+-
+   async destroy () {
+     await this.resetInternalState()
+   }
+```
+
+**File**: `packages/data-context/test/unit/data/ProjectLifecycleManager.spec.ts` (modified, +95/-0)
+```diff
+@@ -996,6 +996,70 @@ describe('ProjectLifecycleManager', () => {
+     })
+   })
+ 
++  describe('#setCurrentProject', () => {
++    let tmpDir: string
++
++    beforeEach(async () => {
++      tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cy-plm-root-'))
++    })
++
++    afterEach(async () => {
++      await fs.remove(tmpDir).catch(() => {})
++    })
++
++    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT for a path that does not exist', async () => {
++      const projectRoot = path.join(tmpDir, 'missing-project')
++
++      await expect(ctx.lifecycleManager.setCurrentProject(projectRoot)).rejects.toMatchObject({
++        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
++        messageMarkdown: expect.stringContaining(projectRoot),
 +      })
++    })
++
++    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT for a path that is a file', async () => {
++      const projectRoot = path.join(tmpDir, 'package.json')
++
++      await fs.writeFile(projectRoot, '{}\n')
++
++      await expect(ctx.lifecycleManager.setCurrentProject(projectRoot)).rejects.toMatchObject({
++        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
++        messageMarkdown: expect.stringContaining(projectRoot),
++      })
++    })
++
++    it('leaves the working directory and current project unchanged for a bad root', async () => {
++      const cwdBefore = process.cwd()
++      const currentProjectBefore = ctx.coreData.currentProject
++
++      await expect(ctx.lifecycleManager.setCurrentProject(path.join(tmpDir, 'missing-project'))).rejects.toMatchObject({
++        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
++      })
++
++      expect(process.cwd()).toBe(cwdBefore)
++      expect(ctx.coreData.currentProject).toBe(currentProjectBefore)
++      expect(ctx.lifecycleManager.projectRoot).toBe('foo')
++    })
++
++    it('changes into a project root that is a directory', async () => {
++      ctx = createDataContext(undefined, 'run')
++
++      await ctx.lifecycleManager.setCurrentProject(tmpDir)
++
++      expect(await fs.realpath(process.cwd())).toBe(await fs.realpath(tmpDir))
++      expect(ctx.lifecycleManager.projectRoot).toBe(tmpDir)
++      expect(ctx.coreData.currentProject).toBe(tmpDir)
++    })
++
++    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT from the constructor for a --project that does not exist', () => {
++      const projectRoot = path.join(tmpDir, 'missing-project')
++
++      expect(() => createTestDataContext('run', { projectRoot })).toThrow(expect.objectContaining({
++        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
++        messageMarkdown: expect.stringContaining(projectRoot),
++      }))
 +    })
 +  })
 +
-   // TODO: fix flaky test https://github.com/cypress-io/cypress/issues/23481
-   it('fails in cy.origin when a command is run after we return to localhost', { defaultCommandTimeout: 50, retries: 15 }, (done) => {
-     cy.on('fail', (err) => {
+   describe('#refreshMetaState', () => {
+     let tmpDir: string
+ 
+@@ -1015,6 +1079,37 @@ describe('ProjectLifecycleManager', () => {
+       await fs.remove(tmpDir).catch(() => {})
+     })
+ 
++    it('detects ES modules from "type": "module" in package.json', async () => {
++      await fs.writeJson(path.join(tmpDir, 'package.json'), { name: 'storefront-web', version: '1.4.0', type: 'module' })
++
++      const metaState = ctx.lifecycleManager.refreshMetaState()
++
++      expect(metaState.isProjectUsingESModules).toBe(true)
++    })
++
++    it('does not detect ES modules from a package.json without "type": "module"', async () => {
++      await fs.writeJson(path.join(tmpDir, 'package.json'), { name: 'storefront-web', version: '1.4.0', type: 'commonjs' })
++
++      const metaState = ctx.lifecycleManager.refreshMetaState()
++
++      expect(metaState.isProjectUsingESModules).toBe(false)
++    })
++
++    it.each([
++      ['missing', null],
++      ['malformed', '{ "name": "storefront-web",\n'],
++    ])('falls back to the defaults when package.json is %s', async (_description, contents) => {
++      if (contents !== null) {
++        await fs.writeFile(path.join(tmpDir, 'package.json'), contents)
++      }
++
++      const metaState = ctx.lifecycleManager.refreshMetaState()
++
++      expect(metaState.isProjectUsingESModules).toBe(false)
++      expect(metaState.isUsingTypeScript).toBe(false)
++      expect(ctx.lifecycleManager.configFilePath).toEqual(path.join(tmpDir, 'cypress.config.js'))
++    })
++
+     it.each(['ts', 'mts', 'cts', 'js', 'mjs', 'cjs'])('detects cypress.config.%s without --config-file', async (extension) => {
+       const fileName = `cypress.config.${extension}`
+ 
 ```
 
-**File**: `packages/driver/src/cross-origin/origin_fn.ts` (modified, +2/-2)
+**File**: `packages/server/test/unit/config.spec.ts` (modified, +0/-1)
 ```diff
-@@ -183,8 +183,8 @@ export const handleOriginFn = (Cypress: Cypress.Cypress, cy: $Cy) => {
-         return
-       }
+@@ -68,7 +68,6 @@ describe('lib/config', () => {
+       projectRoot = '/_test-output/path/to/project'
  
--      const currentAssertionUserInvocationStack = cy.state('current').get('currentAssertionCommand')?.get('userInvocationStack')
--      const userInvocationStack = cy.state('current').get('userInvocationStack')
-+      const currentAssertionUserInvocationStack = cy.state('current')?.get('currentAssertionCommand')?.get('userInvocationStack')
-+      const userInvocationStack = cy.state('current')?.get('userInvocationStack')
+       vi.spyOn(process, 'chdir').mockImplementation(() => {})
+-      vi.spyOn(ctx.lifecycleManager, 'verifyProjectRoot').mockReturnValue(undefined)
  
-       cy.stop()
-       Cypress.specBridgeCommunicator.toPrimary('queue:finished', { err, crossOriginUserInvocationStack: currentAssertionUserInvocationStack || userInvocationStack }, { syncGlobals: true })
+       await ctx.lifecycleManager.setCurrentProject(projectRoot)
+       ctx.lifecycleManager.setCurrentTestingType('e2e')
 ```
 
 ---
 
-### Incident Patch 2: `3416be40` (2026-12-15)
-**Commit Message**: chore: fix no-async-promise-executor in server's cdp integration spec (#35793)
+### Incident Patch 3: `442e374b` (2026-12-20)
+**Commit Message**: chore: fix type errors in the run, server and websockets integration specs (#35863)
 
-The reconnect tests in cdp.spec.ts awaited CriClient.create() and the
-WebSocket server teardown inside an async Promise executor, so a failure
-in that setup was swallowed and the test hung until it timed out.
+* chore: fix type errors in run.spec.ts
 
-Each test now awaits its setup directly and waits on a
-Promise.withResolvers() deferred whose resolve/reject are passed to the
-client as callbacks, keeping which callback resolves and which rejects
-unchanged per test.
+Remove integration/run.spec.ts from the server spec type-check exclude
+list and fix its errors:
 
-Part of #35250.
+- Return undefined from the ServerBase#reset mock to match its
+  RemoteState | undefined return type.
+- Set experimentalSingleTabRunMode via Object.assign, since the field
+  is not on Cfg (run.ts reads it the same way, with a ts-expect-error).
+- Widen BROWSER_CRASHED's `code` to string | number | null. The browser
+  exit handler only reports a SIGTRAP/SIGABRT crash when `code === null`,
+  so null is what production passes; the old type rejected it.
 
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r1kqB12zryY6qdGLE6
 
-Claude-Session: https://claude.ai/code/session_01WUv8r2bojdyYjUfntGCGEQ
+* chore: fix type errors in server.spec.ts
 
-Co-authored-by: Claude <[REDACTED_EMAIL]>
+Remove integration/server.spec.ts from the server spec type-check
+exclude list and fix its errors:
 
-**File**: `packages/server/test/integration/cdp.spec.ts` (modified, +73/-82)
+- Drop the `createRoutes` import and option. lib/routes has no such
+  export, so it was undefined, and ServerBase#open never reads it.
+- Return undefined from the ServerBase#reset mock to match its
+  RemoteState | undefined return type.
+- Default `req.url
+
+**File**: `packages/errors/src/errors.ts` (modified, +1/-1)
 ```diff
-@@ -174,83 +174,76 @@ describe('CDP Clients', () => {
-   describe('reconnect after disconnect', () => {
-     it('retries to connect', async () => {
-       const stub = vi.fn()
-+      const reconnected = Promise.withResolvers<CriClient>()
+@@ -814,7 +814,7 @@ export const AllCypressErrors = {
  
--      return new Promise(async (resolve, reject) => {
--        const onAsynchronousError = reject
--        const onReconnect = resolve
-+      criClient = await CriClient.create({
-+        target: `ws://127.0.0.1:${wsServerPort}`,
-+        onAsynchronousError: reconnected.reject,
-+        onReconnect: reconnected.resolve,
-+        onReconnectAttempt: stub,
-+      })
+         https://on.cypress.io/renderer-process-crashed`
+   },
+-  BROWSER_CRASHED: (browserName: string, code: string | number, signal: string) => {
++  BROWSER_CRASHED: (browserName: string, code: string | number | null, signal: string) => {
+     return errTemplate`\
+         We detected that the ${fmt.highlight(browserName)} process just crashed with code '${fmt.highlight(code)}' and signal '${fmt.highlight(signal)}'.
  
--        criClient = await CriClient.create({
--          target: `ws://127.0.0.1:${wsServerPort}`,
--          onAsynchronousError,
--          onReconnect,
--          onReconnectAttempt: stub,
--        })
-+      await Promise.all([
-+        clientDisconnected(),
-+        closeWsServer(),
-+      ])
+```
+
+**File**: `packages/server/test/integration/run.spec.ts` (modified, +3/-3)
+```diff
+@@ -388,9 +388,7 @@ describe('lib/modes/run', () => {
+       vi.spyOn(ProjectBase.prototype, 'getConfig').mockImplementation(function (this: ProjectBase) {
+         const config = realGetConfig.call(this)
  
--        await Promise.all([
--          clientDisconnected(),
--          closeWsServer(),
--        ])
-+      wsSrv = await startWsServer()
- 
--        wsSrv = await startWsServer()
--      })
--      .then((client) => {
--        expect(client).toBe(criClient)
-+      const client = await reconnected.promise
- 
--        expect(stub).toHaveBeenCalledWith(1)
--        expect(stub.mock.calls.length).toBeGreaterThanOrEqual(1)
--      })
-+      expect(client).toBe(criClient)
-+
-+      expect(stub).toHaveBeenCalledWith(1)
-+      expect(stub.mock.calls.length).toBeGreaterThanOrEqual(1)
-     })
- 
--    it('retries up to 20 times and then throws an error', () => {
-+    it('retries up to 20 times and then throws an error', async () => {
-       const stub = vi.fn()
-+      const gaveUp = Promise.withResolvers<unknown>()
-+
-+      criClient = await CriClient.create({
-+        target: `ws://127.0.0.1:${wsServerPort}`,
-+        onAsynchronousError: gaveUp.resolve,
-+        onReconnect: gaveUp.reject,
-+        onReconnectAttempt: stub,
-+      })
- 
--      return new Promise(async (resolve, reject) => {
--        const onAsynchronousError = resolve
--        const onReconnect = reject
-+      await Promise.all([
-+        clientDisconnected(),
-+        closeWsServer(),
-+      ])
- 
--        criClient = await CriClient.create({
--          target: `ws://127.0.0.1:${wsServerPort}`,
--          onAsynchronousError,
--          onReconnect,
--          onReconnectAttempt: stub,
--        })
-+      const err = await gaveUp.promise
- 
--        await Promise.all([
--          clientDisconnected(),
--          closeWsServer(),
--        ])
--      })
--      .then((err) => {
--        expect(err).toHaveProperty('type', 'CDP_COULD_NOT_RECONNECT')
--        expect(err).toHaveProperty('isFatalApiErr', true)
-+      expect(err).toHaveProperty('type', 'CDP_COULD_NOT_RECONNECT')
-+      expect(err).toHaveProperty('isFatalApiErr', true)
- 
--        expect(stub).toHaveBeenCalledWith(20)
--        expect(stub).toHaveBeenCalledTimes(20)
--      })
-+      expect(stub).toHaveBeenCalledWith(20)
-+      expect(stub).toHaveBeenCalledTimes(20)
-     })
- 
-     it('stops trying to reconnect if .close() is called, and does not trigger an async error', async () => {
-       const stub = vi.fn()
--      const onCriConnectionClosed = vi.fn()
--      const haltedReconnection = new Promise<void>(async (resolve, reject) => {
--        onCriConnectionClosed.mockImplementation(resolve)
--        criClient = await CriClient.create({
--          target: `ws://127.0.0.1:${wsServerPort}`,
--          onAsynchronousError: reject,
--          onReconnect: reject,
--          onReconnectAttempt: stub,
--          onCriConnectionClosed,
--        })
+-        config.experimentalSingleTabRunMode = true
 -
--        await Promise.all([
--          clientDisconnected(),
--          closeWsServer(),
--        ])
-+      const haltedReconnection = Promise.withResolvers<void>()
-+      const onCriConnectionClosed = vi.fn(haltedReconnection.resolve)
- 
--        criClient.close()
-+      criClient = await CriClient.create({
-+        target: `ws://127.0.0.1:${wsServerPort}`,
-+        onAsynchronousError: haltedReconnection.reject,
-+        onReconnect: haltedReconnection.reject,
-+        onReconnectAttempt: stub,
-+        onCriConnectionClosed,
+-        return config
++        return Object.assign(config, { experimentalSingleTabRunMode: true })
        })
  
--      await haltedReconnection
-+      await Promise.all([
-+        clientDisconnected(),
-+        closeWsServer(),
-+      ])
-+
-+      criClient.close()
-+
-+      await haltedReconnection.promise
-       // Macrotask queue needs to flush for the event to trigger
-       await (new Promise((resolve) => setImmediate(resolve)))
-       expect(onCriConnectionClosed).toHaveBeenCalled()
-@@ -450,34 +443,32 @@ describe('CDP Clients', () => {
-       }
-     })
+       // component testing starts a dev server to derive config.baseUrl; stub it so the
+@@ -427,6 +425,8 @@ describe('lib/modes/run', () => {
  
--    it('stops reconnecting after close is called', () => {
--      return new Promise<Mock>(async (resolve, reject) => {
--        const onAsynchronousError = reject
--        const onReconnect = reject
--
--        const stub = mockOnThirdCall(async () => {
--          criClient.close()
--          .finally(() => {
--            resolve(stub)
--          })
--        })
-+    it('stops reconnecting aft
+       vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => {
+         teardownOrder.push('reset')
++
++        return undefined
+       })
+ 
+       options = { ...options, testingType: 'component' }
 ```
 
----
-
-### Incident Patch 3: `c1c08ab9` (2026-12-15)
-**Commit Message**: chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec (#35791)
-
-* chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec
-
-The timeout test wrapped its body in an async Promise executor, so a failed
-assertion or a thrown await inside it was swallowed and the test hung instead
-of failing. It also replaced page.evaluate with a mock that caught the
-activation rejection, so activateMainTab's own rejection was never asserted.
-
-Assert the rejection directly with expect().rejects, attached before the fake
-timers advance, and check that the message listener is removed.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3fj9WEbopaAuAi5tY
-
-* chore: check the activation request and listener removal in activateMainTab's timeout test
-
-The timeout test is named for sending the activation request but never
-asserted it, and it matched the removed listener with expect.any(Function),
-so removing the wrong handler would still pass. Assert the postMessage call
-and that the listener removed is the one that was registered.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https:
-
-**File**: `npm/puppeteer/test/unit/activateMainTab.spec.ts` (modified, +13/-16)
+**File**: `packages/server/test/integration/server.spec.ts` (modified, +7/-5)
 ```diff
-@@ -76,22 +76,19 @@ describe('activateMainTab', () => {
-   it('sends a tab activation request to the plugin, and rejects if it times out', async () => {
-     vi.mocked(mockBrowser.pages).mockResolvedValue([mockPage] as Page[])
- 
--    return new Promise<void>(async (resolve) => {
--      mockPage.evaluate = vi.fn().mockImplementation(async (fn, ...args) => {
--        try {
--          await fn(...args)
--        } catch (error) {
--          expect(window.removeEventListener).toHaveBeenCalledExactlyOnceWith('message', expect.any(Function))
--          expect(error).toBeUndefined()
--          resolve()
--        }
--      })
--
--        const activationPromise = activateMainTab(mockBrowser as Browser)
--
--        await vi.advanceTimersByTimeAsync(ACTIVATION_TIMEOUT + 1)
--        await activationPromise
--    })
-+    // The rejection assertion has to be attached before the timers advance, or
-+    // the timeout's rejection goes unhandled.
-+    await Promise.all([
-+      expect(activateMainTab(mockBrowser as Browser)).rejects.toBeUndefined(),
-+      vi.advanceTimersByTimeAsync(ACTIVATION_TIMEOUT + 1),
-+    ])
-+
-+    expect(window.postMessage).toHaveBeenCalledExactlyOnceWith({ message: 'cypress:extension:activate:main:tab' })
-+    expect(window.addEventListener).toHaveBeenCalledExactlyOnceWith('message', expect.any(Function))
-+
-+    const [, onMessage] = vi.mocked(window.addEventListener).mock.calls[0]
-+
-+    expect(window.removeEventListener).toHaveBeenCalledExactlyOnceWith('message', onMessage)
+@@ -9,8 +9,8 @@ import * as httpsServer from '@packages/https-proxy/test/helpers/https_server'
+ import Fixtures from '@tooling/system-tests'
+ import * as config from '../../lib/config'
+ import { ServerBase } from '../../lib/server-base'
++import type { Cfg } from '../../lib/project-base'
+ import { SocketE2E } from '../../lib/socket-e2e'
+-import { createRoutes } from '../../lib/routes'
+ import { clearCtx, getCtx, makeDataContext, setCtx } from '../../lib/makeDataContext'
+ import { GracefulExit } from '../../lib/util/graceful-exit'
+ import { configureLongStackTraces } from '../../lib/environment'
+@@ -70,7 +70,7 @@ describe('Server', () => {
    })
  
-   describe('when cy in cy', () => {
+   beforeEach(() => {
+-    vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => {})
++    vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => undefined)
+   })
+ 
+   describe('resolving url', () => {
+@@ -144,11 +144,12 @@ describe('Server', () => {
+             httpsServer.start(8443),
+ 
+             // and open our cypress server
+-            (server = new ServerBase(cfg)),
++            // Safe because ProjectBase#initializeConfig builds its Cfg the same way:
++            // the full resolved config plus testingType, cast to Cfg.
++            (server = new ServerBase({ ...cfg, testingType: 'e2e' } as Cfg)),
+ 
+             server.open(cfg, {
+               SocketCtor: SocketE2E,
+-              createRoutes,
+               testingType: 'e2e',
+               getCurrentBrowser: () => null,
+             })
+@@ -412,7 +413,7 @@ describe('Server', () => {
+ 
+         beforeEach(async () => {
+           httpServer = http.createServer((req, res) => {
+-            const [path, ms] = req.url.split('/').slice(1)
++            const [path, ms] = (req.url ?? '').split('/').slice(1)
+ 
+             switch (path) {
+               case 'pause-before-body':
+@@ -433,6 +434,7 @@ describe('Server', () => {
+                 },
+                  Number(ms))
+               default:
++                return undefined
+             }
+           })
+ 
+```
+
+**File**: `packages/server/test/integration/websockets.spec.ts` (modified, +19/-11)
+```diff
+@@ -1,3 +1,4 @@
++import type { Agent } from 'http'
+ import ws from 'ws'
+ import HttpsProxyAgent from 'https-proxy-agent'
+ import evilDns from 'evil-dns'
+@@ -12,7 +13,6 @@ import * as config from '../../lib/config'
+ import { ServerBase } from '../../lib/server-base'
+ import { SocketE2E } from '../../lib/socket-e2e'
+ import { Automation } from '../../lib/automation'
+-import { createRoutes } from '../../lib/routes'
+ import { clearCtx, getCtx, makeDataContext, setCtx } from '../../lib/makeDataContext'
+ import { GracefulExit } from '../../lib/util/graceful-exit'
+ 
+@@ -30,6 +30,12 @@ const wssPort = 8443
+ 
+ const originalEnv = { ...process.env }
+ 
++// Safe because ws and engine.io-client only hand the agent to http(s).request,
++// which agent-base agents like this one are built for. https-proxy-agent's own
++// typings declare an https.Agent, which @types/node rejects where ws expects an
++// http.Agent.
++const createProxyAgent = (opts: ConstructorParameters<typeof HttpsProxyAgent>[0]) => new HttpsProxyAgent(opts) as Agent
++
+ let ctx
+ 
+ describe('Web Sockets', () => {
+@@ -79,7 +85,6 @@ describe('Web Sockets', () => {
+ 
+     await server.open(cfg, {
+       SocketCtor: SocketE2E,
+-      createRoutes,
+       testingType: 'e2e',
+       getCurrentBrowser: () => null,
+     })
+@@ -116,7 +121,7 @@ describe('Web Sockets', () => {
+ 
+   describe('proxying external websocket requests', () => {
+     it('sends back ECONNRESET when error upgrading', async () => {
+-      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
++      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+ 
+       server.remoteStates.set(`http://localhost:${otherPort}`)
+ 
+@@ -133,8 +138,7 @@ describe('Web Sockets', () => {
+     })
+ 
+     it('proxies https messages', async () => {
+-      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`, {
+-      })
++      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+ 
+       wss.on('connection', (c) => {
+         return c.on('message', (msg) => {
+@@ -160,7 +164,7 @@ describe('Web Sockets', () => {
+ 
+     it('proxies http messages through http proxy', async () => {
+       // force node into legit proxy mode like a browser
+-      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
++      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+ 
+       server.remoteStates.set(`http://localhost:${wsPort}`)
+ 
+@@ -187,7 +191,7 @@ describe('Web Sockets', () => {
+ 
+     it('proxies https messages through http', async () => {
+       // force node into legit proxy mode like a browser
+-      const agent = new HttpsProxyAgent({
++      const agent = createProxyAgent({
+         host: 'localhost',
+         port: cyPort,
+         rejectUnauthorized: false,
+@@ -227,7 +231,7 @@ describe('Web Sockets', () => {
+       evilDns.add('ws.foobar.com', '127.0.0.1')
+ 
+       // force node into legit proxy mode like a browser
+-      const agent = new HttpsProxyAgent({
++      const agent = createProxyAgent({
+         host: 'localhost',
+         port: cyPort,
+         rejectUnauthorized: false,
+@@ -266,6 +270,7 @@ describe('Web Sockets', () => {
+         cyNamespace: cfg.namespace,
+         cookieNamespace: cfg.socketIoCookie,
+         screenshotsFolder: cfg.screenshotsFolder,
++        onServiceWorkerClientEvent: vi.fn(),
+       })
+ 
+       return server.startWebsockets(automation, cfg, {})
+@@ -275,14 +280,16 @@ describe('Web Sockets', () => {
+       describe('behind Cy proxy', () => {
+         beforeEach(async () => {
+           // force node into legit proxy mode like a browser
+-          const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
++          const agent = createProxyAgent(`http://localhost:${cyPort}`)
+ 
+           if (beforeFn != null) {
+             beforeFn()
+           }
+ 
+           wsClient = socketIo.client(wsUrl || cfg.proxyUrl, {
+-            agent,
++            // Safe because engine.io-client hands `agent` to ws in Node. It types the
++            // option as string | boolean only so browser-only builds keep compiling.
++            agent: agent as unknown as boolean,
+             path: cfg.socketIoRoute,
+             transports: ['websocket'],
+             rejectUnauthorized: false,
+@@ -381,13 +388,14 @@ describe('Web Sockets', () => {
+         cyNamespace: cfg.namespace,
+         cookieNamespace: cfg.socketIoCookie,
+         screenshotsFolder: cfg.screenshotsFolder,
++        onServiceWorkerClientEvent: vi.fn(),
+       })
+ 
+       return server.startWebsockets(automation, cfg, {})
+     })
+ 
+     const openGraphqlWs = (origin?: string): Promise<{ opened: boolean, statusCode?: number }> => {
+-      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
++      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+       const headers: Record<string, string> = {}
+ 
+       if (origin !== undefined) {
+```
+
+**File**: `packages/server/test/tsconfig.json` (modified, +0/-3)
+```diff
+@@ -6,9 +6,6 @@
+     "**/__snapshots__/**",
+     // TODO: fix the type errors in these files, removing each one from this
+     // list once it passes. Every file not listed here is type-checked.
+-    "integration/run.spec.ts",
+-    "integration/server.spec.ts",
+-    "integration/websockets.spec.ts",
+     "unit/adapters/serve-internal-routes.spec.ts",
+     "unit/automation/commands/remote_aut_script.spec.ts",
+     "unit/automation/commands/remote_snapshot.spec.ts",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35794** (2026-12-15): chore: enable @stylistic/no-mixed-operators (@jennifer-shehane)
-- **PR #35793** (2026-12-15): chore: fix no-async-promise-executor in server's cdp integration spec (@jennifer-shehane)
-- **PR #35792** (2026-12-15): chore: fix no-async-promise-executor in https-proxy server spec (@jennifer-shehane)
-- **PR #35791** (2026-12-15): chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec (@jennifer-shehane)
-- **PR #35790** (2026-12-15): chore: drop unneeded async from promise executor in session errors fixture (@jennifer-shehane)
-- **PR #35789** (2026-12-15): chore: turn on mocha/handle-done-callback (@jennifer-shehane)
+- **PR #35885** (2026-12-21): internal: document refusing confirms and removing cy.origin under the experimental driver (@chrisbreiding)
+- **PR #35881** (2026-12-21): chore: fix type errors in cdp and bidi_automation specs (@jennifer-shehane)
+- **PR #35880** (2026-12-21): chore: upgrade ESLint to 10.17.0 (@jennifer-shehane)
+- **PR #35879** (2026-12-21): docs: point agent instructions to the code instead of copying its lists (@jennifer-shehane)
+- **PR #35878** (2026-12-21): chore: give each remaining no-restricted-syntax disable a reason (@jennifer-shehane)
+- **PR #35877** (2026-12-21): chore: add noTypeAssertionsConfig and ban type assertions in @packages/types (@jennifer-shehane)
 
 ---
 
@@ -1326,43 +1678,38 @@ Claude-Session: https:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fail the test instead of hanging when a page load times out after the last comma
+## X. dispose the proxy runtime when a project’s server fails to open
 
 **RULE**:
-When implementing operations in `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/server/lib/project-base.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77e2b415`: fail the test instead of hanging when a page load times out after the last command in cy.origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a2ef3858`: dispose the proxy runtime when a project’s server fails to open. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/server/lib/project-base.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  // https://github.com/cypress-io/cypress/issues/35666
-  it('fails with the page load timeout when the last command in cy.origin starts a page that never loads', { pageLoadTimeout: 1000 }, (done) => {
-    cy.on('fail', (err) => {
-      expect(err.message).to.include('Timed out after waiting `1000ms` for your remote page to load.')
-      done()
-    })
-
-    cy.visit('/fixtures/auth/index.html')
-    cy.get('[data-cy="login-idp"]').click()
-    cy.origin('http://www.idp.com:3500', () => {
-      cy.window().then((win) => {
-        win.location.href = 'http://localhost:3500/slow-load?ms=5000'
+    const server = this._server
+    const [port, warning] = await server.open(cfg, {
+    }).catch(async (err) => {
+      // close() skips the server until it has opened, so a failed open (for
+      // example a port already in use) would leak what open() had already
+      // started, such as the proxy runtime and its PreRequests sweep timer.
+      await server.close().catch((closeErr) => {
+        debug('closing server after failed open failed: %s', closeErr?.stack || closeErr)
       })
-    })
-  })
 
+      throw err
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    const [port, warning] = await this._server.open(cfg, {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77e2b415` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a2ef3858` are properly handled with clean fallback behavior.

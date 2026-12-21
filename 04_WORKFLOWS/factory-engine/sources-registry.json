@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-21T18:15:31.881Z",
-    "lastVerified": "2026-12-21T18:15:31.881Z",
+    "lastChecked": "2026-12-21T19:15:22.407Z",
+    "lastVerified": "2026-12-21T19:15:22.407Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T18:59:22.272Z",
-    "lastVerified": "2026-12-21T18:59:22.272Z",
+    "lastChecked": "2026-12-21T19:15:31.632Z",
+    "lastVerified": "2026-12-21T19:15:31.632Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1133,9 +1133,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-21T11:36:54.130Z",
+    "lastChecked": "2026-12-21T19:15:17.659Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-21T11:36:54.130Z"
+    "lastVerified": "2026-12-21T19:15:17.659Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -3566,9 +3566,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-20T02:20:07.923Z",
+    "lastChecked": "2026-12-21T19:15:07.436Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-20T02:20:07.923Z"
+    "lastVerified": "2026-12-21T19:15:07.436Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -4237,9 +4237,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-20T14:17:34.784Z",
+    "lastChecked": "2026-12-21T19:15:14.929Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-20T14:17:34.784Z"
+    "lastVerified": "2026-12-21T19:15:14.929Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -6815,22 +6815,21 @@
     "lastVerified": "2026-12-21T00:40:45.286Z"
   },
   "mariadb-server": {
-    "name": "server",
+    "name": "MariaDB/server",
     "officialUrl": "https://github.com/MariaDB/server",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-20T11:12:37.386Z",
-    "lastVerified": "2026-12-20T11:12:37.386Z",
+    "lastChecked": "2026-12-21T19:15:25.144Z",
+    "lastVerified": "2026-12-21T19:15:25.144Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mariadb-server",
-    "contentHash": "57dc007b4f0f48a631348c42ab842d9fab523f7bc77258bfc4d5da068fbed7ae",
+    "contentHash": "75d2b15cfd2b6ae71209987df03fe5344ac0a411aecd7d9345dee02ed0f51253",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "852f8fbf"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "domcyrus-rustnet": {
     "name": "domcyrus/rustnet",
@@ -9975,9 +9974,9 @@
   "kudoleh-ios-clean-architecture-mvvm": {
     "name": "iOS-Clean-Architecture-MVVM",
     "officialUrl": "https://github.com/kudoleh/iOS-Clean-Architecture-MVVM",
-    "lastChecked": "2026-12-18T06:32:53.418Z",
+    "lastChecked": "2026-12-21T19:15:12.407Z",
     "revisionIdentifier": "a68da3e3",
-    "lastVerified": "2026-12-18T06:32:53.418Z"
+    "lastVerified": "2026-12-21T19:15:12.407Z"
   },
   "codetot-web-schema-test": {
     "name": "schema-test",
@@ -12004,14 +12003,14 @@
     "officialUrl": "https://github.com/cypress-io/cypress",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T23:35:37.453Z",
-    "lastVerified": "2026-12-15T23:35:37.453Z",
+    "lastChecked": "2026-12-21T19:15:14.908Z",
+    "lastVerified": "2026-12-21T19:15:14.908Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cypress-io-cypress",
-    "contentHash": "55f0017de9ad558da78806e07aa33645aaa15dac7e51073c3963bfbb273402b9",
+    "contentHash": "1f36cb2cca4fbe2734306cd9749d928b19245c4b05dfd58f77bae3d729d7b01f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T18:59:16.629Z",
-  "total_cycles_completed": 19547,
-  "total_learnings_persisted": 19547,
-  "total_rules_promoted": 16564,
+  "last_updated": "2026-12-21T19:15:27.308Z",
+  "total_cycles_completed": 19549,
+  "total_learnings_persisted": 19549,
+  "total_rules_promoted": 16566,
   "history": [
-    {
-      "timestamp": "2026-12-20T14:17:39.006Z",
-      "repository": "czy0729/Bangumi",
-      "learningId": "learn-github-czy0729-bangumi",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T14:32:47.483Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T14:59:41.003Z",
       "repository": "crazycodeboy/react-native-splash-screen",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T18:59:16.629Z",
       "repository": "vitest-dev/vitest",
       "learningId": "learn-github-vitest-dev-vitest",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T19:15:17.247Z",
+      "repository": "cypress-io/cypress",
+      "learningId": "learn-github-cypress-io-cypress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T19:15:27.308Z",
+      "repository": "MariaDB/server",
+      "learningId": "learn-github-mariadb-server",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
