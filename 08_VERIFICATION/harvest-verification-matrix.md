@@ -20802,3 +20802,5 @@
 | `CYCLE-20261221-ZA2V` | `2026-12-21T17:32:49.735Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15305` | Yes (`d1a1068b...`) |
 | `CYCLE-20261221-ZHEH` | `2026-12-21T17:32:59.225Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15306` | Yes (`d9729328...`) |
 | `CYCLE-20261221-ZIH0` | `2026-12-21T17:33:00.612Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15307` | Yes (`036636b8...`) |
+| `CYCLE-20261221-ILAI` | `2026-12-21T17:47:50.730Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15308` | Yes (`38f37744...`) |
+| `CYCLE-20261221-IUUB` | `2026-12-21T17:48:03.107Z` | `olric-data/olric` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15309` | Yes (`a0137581...`) |

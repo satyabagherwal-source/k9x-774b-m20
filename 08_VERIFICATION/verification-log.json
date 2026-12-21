@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-9ASR",
-    "timestamp": "2026-12-19T05:29:26.763Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "cf8a487b536745e58377ecb97e5714dde151b986b9e208a25a1cb416575783f1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-9D2N",
-    "timestamp": "2026-12-19T05:29:29.711Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "5f171b00ac97d51521dbe35cbad342cb383d2259010eea5a989b8ff10e553607",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-MQ20",
     "timestamp": "2026-12-19T05:39:53.064Z",
     "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -7490,6 +7460,36 @@
     "repository": "nolabs-ai/nono",
     "learningId": "learn-github-nolabs-ai-nono",
     "contentHash": "036636b858366e85d30f1f3bf0d99d322e1dd4cb78dbdad1dd47c24cf72e1db0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ILAI",
+    "timestamp": "2026-12-21T17:47:50.730Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "38f37744bbc016165a987847146124fdc52875e7b55dd5e9dc4d21a78100d042",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-IUUB",
+    "timestamp": "2026-12-21T17:48:03.107Z",
+    "repository": "olric-data/olric",
+    "learningId": "learn-github-olric-data-olric",
+    "contentHash": "a01375817cb9050abe386e30eca17d9185f76ebe0547b771c840f34ab1dfa360",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

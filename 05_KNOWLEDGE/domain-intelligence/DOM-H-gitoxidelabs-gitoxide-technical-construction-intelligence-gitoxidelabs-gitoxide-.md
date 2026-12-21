@@ -4,24 +4,24 @@
 {
   "source_repository": "GitoxideLabs/gitoxide",
   "source_url": "https://github.com/GitoxideLabs/gitoxide",
-  "source_version": "3c55237a",
+  "source_version": "cb7fb5c2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T10:08:54.567Z",
+  "timestamp": "2026-12-21T17:47:51.301Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gitoxidelabs-gitoxide",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `3c55237a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T10:08:54.567Z`  
+> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `cb7fb5c2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T17:47:51.301Z`  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GitoxideLabs/gitoxide:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T10:08:52.394Z  
+> **Harvest Timestamp**: 2026-12-21T17:47:48.439Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12183 stars
+- **Stars / Engagement**: 12273 stars
 
 ---
 
@@ -1183,10 +1183,11 @@ use crate::hours::{
 const MINUTES_PER_HOUR: f32 = 60.0;
 pub const HOURS_PER_WORKDAY: f32 = 8.0;
 
-pub fn estimate_hours(
-    commits: &[(u32, super::SignatureRef<'static>)],
+pub fn estimate_hours<'a>(
+    email: &'a BStr,
+    commits: &[(u32, super::SignatureRef<'a>)],
     stats: &[(u32, FileStats, LineStats)],
-) -> WorkByEmail {
+) -> WorkByEmail<'a> {
     assert!(!commits.is_empty());
     const MAX_COMMIT_DIFFERENCE_IN_MINUTES: f32 = 2.0 * MINUTES_PER_HOUR;
     const FIRST_COMMIT_ADDITION_IN_MINUTES: f32 = 2.0 * MINUTES_PER_HOUR;
@@ -1198,7 +1199,7 @@ pub fn estimate_hours(
         let mut cur = commits.next().expect("at least one commit if we are here");
 
         for next in commits {
-            let change_in_minutes = (next.seconds().saturating_sub(cur.seconds())) as f32 / MINUTES_PER_HOUR;
+            let change_in_minutes = next.seconds.saturating_sub(cur.seconds) as f32 / MINUTES_PER_HOUR;
             if change_in_minutes < MAX_COMMIT_DIFFERENCE_IN_MINUTES {
                 hours += change_in_minutes / MINUTES_PER_HOUR;
             } else {
@@ -1233,7 +1234,7 @@ pub fn estimate_hours(
     };
     WorkByEmail {
         name: author.name,
-        email: author.email,
+        email,
         hours: FIRST_COMMIT_ADDITION_IN_MINUTES / 60.0 + hours_for_commits,
         num_commits: commits.len() as u32,
         files,
@@ -1360,9 +1361,9 @@ pub fn spawn_tree_delta_threads<'scope>(
     (tx, stat_workers)
 }
 
-pub fn deduplicate_identities(persons: &[WorkByEmail]) -> Vec<WorkByPerson> {
-    let mut email_to_index = HashMap::<&'static BStr, usize>::with_capacity(persons.len());
-    let mut name_to_index = HashMap::<&'static BStr, usize>::with_capacity(persons.len());
+pub fn deduplicate_identities<'a>(persons: &[WorkByEmail<'a>]) -> Vec<WorkByPerson<'a>> {
+    let mut email_to_index = HashMap::<&BStr, usize>::with_capacity(persons.len());
+    let mut name_to_index = HashMap::<&BStr, usize>::with_capacity(persons.len());
     let mut out = Vec::<WorkByPerson>::with_capacity(persons.len());
     for person_by_email in persons {
         match email_to_index.entry(person_by_email.email) {
@@ -1381,12 +1382,18 @@ pub fn deduplicate_identities(persons: &[WorkByEmail]) -> Vec<WorkByPerson> {
 
 ### Core Architecture Module: `gitoxide-core/src/hours/mod.rs`
 ```
-use std::{collections::BTreeSet, io, path::Path, time::Instant};
+use std::{
+    cmp::Reverse,
+    collections::{BTreeMap, HashMap},
+    io,
+    path::Path,
+    time::Instant,
+};
 
 use gix::{
     Count, NestedProgress, Progress, Result,
     actor::{Identity, IdentityRef},
-    bstr::{BStr, ByteSlice},
+    bstr::{BStr, BString, ByteSlice},
     error::{ResultExt, ThreadResultExt, bail, message},
     prelude::*,
     progress,
@@ -1403,7 +1410,8 @@ pub struct Context<W> {
     pub file_stats: bool,
     /// Collect how many lines in files have been added, removed and modified (without rename tracking).
     pub line_stats: bool,
-    /// The number of threads to use. If unset, use all cores, if 0 use all physical cores.
+    /// The number of workers for diff statistics and for commit-graph-backed signature extraction.
+    /// If unset or 0, use the available logical cores.
     pub threads: Option<usize>,
     /// Omit unifying identities by name and email which can lead to the same author appear multiple times
     /// due to using different names or email addresses.
@@ -1414,14 +1422,7 @@ pub struct Context<W> {
 
 pub struct SignatureRef<'a> {
     name: &'a BStr,
-    email: &'a BStr,
-    time: gix::date::Time,
-}
-
-impl SignatureRef<'_> {
-    fn seconds(&self) -> gix::date::SecondsSinceUnixEpoch {
-        self.time.seconds
-    }
+    seconds: gix::date::SecondsSinceUnixEpoch,
 }
 
 /// A parsed author identity that can either borrow from commit data or own its
@@ -1477,14 +1478,113 @@ fn commit_author_identities(
     Ok((author, authors))
 }
 
+enum SignatureSource {
+    Object(gix::ObjectId),
+    Decoded(Vec<u8>),
+}
+
+struct CommitSignature {
+    commit_idx: u32,
+    name_idx: usize,
+    seconds: gix::date::SecondsSinceUnixEpoch,
+}
+
+#[derive(Default)]
+struct Signatures {
+    names: Vec<BString>,
+    by_email: HashMap<BString, Vec<CommitSignature>>,
+}
+
+impl Signatures {
+    fn extract(
+        repo: &gix::Repository,
+        mailmap: &gix::mailmap::Snapshot,
+        commits: impl Iterator<Item = (u32, SignatureSource)>,
+    ) -> Result<Self> {
+        let mut signatures = Self::default();
+        let mut name_indices = HashMap::<BString, usize>::new();
+        let mut buf = Vec::new();
+        let object_hash = repo.object_hash();
+        for (commit_idx, source) in commits {
+            if gix::interrupt::is_triggered() {
+                bail!(gix::error::cancelled("Cancelled by user"));
+            }
+            let data = match &source {
+                SignatureSource::Object(commit_id) => {
+                    repo.objects.find_commit_iter(commit_id, &mut buf)?;
+                    &buf
+                }
+                SignatureSource::Decoded(data) => data,
+            };
+            let Ok((commit_author, authors)) = commit_author_identities(data, object_hash) else {
+                continue;
+            };
+            for identity in authors {
+                let author = mailmap.resolve_cow(gix::actor::SignatureRef {
+                    name: identity
+                        .name()
+                        .trim_end_with(|c| c.is_ascii() && gix::utils::git_is_space(c as u8))
+                        .as_bstr(),
+                    email: identity.email(),
+                    time: commit_author.time,
+                });
+                let name = author.name.as_ref();
+                let name_idx = match name_indices.get(name) {
+                    Some(&idx) => idx,
+                    None => {
+                        let idx = name_indices.len();
+                        name_indices.insert(name.into(), idx);
+                        idx
+                    }
+                };
+                let email = author.email.as_ref();
+                let commits = match signatures.by_email.get_mut(email) {
+                    Some(commits) => commits,
+                    None => signatures.by_email.entry(email.into()).or_default(),
+                };
+                if commits
+                    .iter()
+                    .rev()
+                    .take_while(|sig| sig.commit_idx == commit_idx)
+                    .any(|sig| sig.name_idx == name_idx)
+                {
+                    continue;
+                }
+                commits.push(CommitSignature {
+                    commit_idx,
+                    name_idx,
+                    seconds: author.time.seconds,
+                });
+            }
+        }
+        signatures.names.resize(name_indices.len(), BString::default());
+        for (name, idx) in name_indices {
+            signatures.names[idx] = name;
+        }
+        Ok(signatures)
+    }
+}
+
 /// Estimate the hours it takes to produce the content of the repository in `_working_dir_`, with `_refname_` for
 /// the start of the commit graph traversal.
+///
+/// With multiple workers and a compatible commit-graph, workers read commit objects while the graph walk
+/// enumerates ancestors. Otherwise, one signature worker reuses the objects read during the walk.
 ///
 /// * `_working_dir_` - The directory containing a '.git/' folder.
 /// * `_refname_` - The name of the ref like 'main' or 'master' at which to start iterating the commit graph.
 /// * `_progress_` - A way to provide progress and performance information
-pub fn estimate<W, P>(
-    working_dir: &Path,
+pub fn estimate<W, P>(working_dir: &Path, rev_spec: &BStr, progress: P, ctx: Context<W>) -> Result<()>
+where
+    W: io::Write,
+    P: NestedProgress,
+{
+    estimate_with_repository(gix::discover(working_dir)?, rev_spec, progress, ctx)
+}
+
+/// Estimate hours in a repository that the caller already opened, using its resolved configuration.
+pub fn estimate_with_repository<W, P>(
+    repo: gix::Repository,
     rev_spec: &BStr,
     mut progress: P,
     Context {
@@ -1501,68 +1601,34 @@ where
     W: io::Write,
     P: NestedProgress,
 {
-    let repo = gix::discover(working_dir)?;
     let commit_id = repo.rev_parse_single(rev_spec)?.detach();
-    let mut string_heap = BTreeSet::<&'static [u8]>::new();
     let needs_stats = file_stats || line_stats;
     let threads = gix::parallel::num_threads(threads);
+    // One worker can reuse the object reads the walk would have to do without a commit-graph.
+    let commit_graph = if threads > 1 {
+        repo.commit_graph_if_enabled().ok().flatten()
+    } else {
+        None
+    };
+    let mailmap = repo.open_mailmap();
 
-    let (commit_authors, stats, is_shallow, skipped_merge_commits, num_commits) = {
+    let mut collect = |commit_graph: Option<gix::commitgraph::Graph>| {
         std::thread::scope(|scope| -> Result<_> {
+            const SIGNATURE_BATCH_SIZE: usize = 4096;
             let start = Instant::now();
-            let (tx, rx) = std::sync::mpsc::channel::<(u32, Vec<u8>)>();
-            let mailmap = repo.open_mailmap();
-
-            let extract_signatures = scope.spawn(gix::trace::in_thread(move || -> Result<Vec<_>> {
-                let mut out = Vec::new();
-                for (commit_idx, commit_data) in rx {
-                    if let Ok((commit_author, authors)) = commit_author_identities(&commit_data, commit_id.kind()) {
-                        let mut string_ref = |s: &[u8]| -> &'static BStr {
-                            match string_heap.get(s) {
-                                Some(n) => n.as_bstr(),
-                                None => {
-                                    let sv: Vec<u8> = s.to_owned();
-                                    string_heap.insert(Box::leak(sv.into_boxed_slice()));
-                                    (*string_heap.get(s).expect("present")).as_ref()
-                                }
-                            }
-                        };
-                        let mut authors_for_commit = SmallVec::<[SignatureRef<'static>; 2]>::new();
-                        for identity in authors {
-                            let author = mailmap.resolve_cow(gix::actor::SignatureRef {
-                                name: identity
-                                    .name()
-                                    .trim_end_with(|c| c.is_ascii() && gix::utils::git_is_space(c as u8))
-                                    .as_bstr(),
-                                email: identity.email(),
-                                time: commit_author.time,
-                            });
-                            let name = string_ref(author.name.as_ref());
-                            let email = string_ref(author.email.as_ref());
-                            if authors_for_commit
-                                .iter()
-                                .any(|existing| existing.name == name && existing.email == email)
-                            {
-                                continue;
-                            }
-                            authors_for_commit.push(SignatureRef {
-                                name,
-                                email,
-                                time: author.time,
-                            });
-                        }
-                        out.extend(authors_for_commit.into_iter().map(|author| (commit_idx, author)));
-                    }
-                }
-                out.shrink_to_fit();
-                out.sort_by(|a, b| {
-                    a.1.email
-                        .cmp(b.1.email)
-                        .then(a.1.seconds().cmp(&b.1.seconds()).reverse())
-                        .then(a.0.cmp(&b.0))
-                });
-                Ok(out)
-            }));
+            // Each worker owns its queue and results. Only the walker sends to it, once per batch.
+            let workers = if commit_graph.is_some() { threads } else { 1 };
+            let (signature_senders, signature_workers): (Vec<_>, Vec<_>) = (0..workers)
+                .map(|_| {
+                    let (tx, rx) = std::sync::mpsc::channel::<Vec<_>>();
+                    let repo = repo.clone();
+                    let mailmap = &mailmap;
+                    let worker = scope.spawn(gix::trace::in_thread(move || {
+                        Signatures::extract(&repo, mailmap, rx.into_iter().flatten())
+                    }));
+                    (tx, worker)
+                })
+                .unzip();
 
             let (mut stats_progresses, stats_counters) = if needs_stats {
                 {
@@ -1575,49 +1641,7 @@ where
                     let cc = cp.counter();
 
                     let mut lp = progress.add_child("find changes");
-                    lp.init(None, progress::count("diff lines"));
-                    let lc = lp.counter();
-
-                    (Some((sp, cp, lp)), Some((sc, cc, lc)))
-                }
-            } else {
-                Default::default()
-            };
-
-            let mut progress = progress.add_child("traverse commit graph");
-            progress.init(None, progress::count("commits"));
-
-            let (tx_tree_id, stat_threads) = if needs_stats {
-                {
-                    let (tx, threads) = spawn_tree_delta_threads(
-                        scope,
-                        threads,
-                        line_stats,
-                        repo.clone(),
-                        stats_counters.clone().expect("counters are set"),
-                    );
-                    (Some(tx), threads)
-                }
-            } else {
-                Default::default()
-            };
-
-            let mut commit_idx = 0_u32;
-            let mut skipped_merge_commits = 0;
-            const CHUNK_SIZE: usize = 50;
-            let mut chunk = Vec::with_capacity(CHUNK_SIZE);
-            let mut commit_iter = commit_id.ancestors(&repo.objects);
-            let mut is_shallow = false;
-            let traversal_result = (|| -> Result<()> {
-                while let Some(c) = commit_iter.next() {
-                    progress.inc();
-                    if gix::interrupt::is_triggered() {
-                        bail!(gix::error::cancelled("Cancelled by user"));
-                    }
-                    match c {
-                        Ok(c) => {
-                            tx.send((commit_idx, commit_iter.commit_data().to_owned())).ok();
-                            let tree_delta_info = tx_tree_id.as
+  
 ```
 
 
@@ -1626,11 +1650,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3278** (2026-12-01): **bump the github-actions group with 5 updates**
-  *Symptoms*: Bumps the github-actions group with 5 updates:  | Package | From | To | | --- | --- | --- | | [taiki-e/install-action](https://github.com/taiki-e/install-action) | `2.87.31` | `2.90.8` | | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.4` | | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.4` | | [msys2/setup-msys2](https://github.com/msys2/setup-msys2) | `2.33.0` | `2.34.0` | | [zizmorcore/zizmor-action](https://github.com/zizmorcore/zizmor-action) | `0.8.0` | `0.9.2` |  Updates `taiki-e/install-action` from 2.87.31 to 2.90.8 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/taiki-e/install-action/releases">taiki-e/install-action's releases</a>.</em></p> <blockquote> <h2>2.90.8</h2> <ul> <li> <p>Update <code>wasmtime@latest</code> to 51.0.0.</p> </li> <li> <p>Update <code>mise@latest</code> to 2026.11.11.</p> </li> <li> <p>Update <code>cargo-llvm-cov@latest</code> to 0.9.2.</p> </li> </ul> <h2>2.90.7</h2> <ul> <li> <p>Update <code>wasmtime@latest</code> to 50.0.3.</p> </li> <li> <p>Update <code>vacuum@latest</code> to 0.42.1.</p> </li> <li> <p>Update <code>trunk@latest</code> to 0.22.2.</p> </li> <li> <p>Update <code>mise@latest</code> to 2026.11.10.</p> </li> <li> <p>Update <code>kache@latest</code> to 2.2.0.</p> </li> <li> <p>Update <code>jaq@latest</code> to 3.2.0.</p> </li> <li> <p>Update <code>cargo-sort@latest</code> to 2.1.5.</p> </li> <li> <p>U
+- **Issue #3382** (2026-12-21): **Watch multiple repositories with `gix watch status`**
+  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [ ] refackiew  ----  Everything below this line was generated by Codex GPT-6.  Created by Codex on behalf of Byron. Byron will review before this is ready to merge.  ## Reported issue  Implement `gix watch status [additional-repos]`, which allows for multi-repository watches, following the normal worktree rules. This is like interleaving the streams of multiple `gix watch status` calls in multiple repositories. Make it so that the output stays as is, but if input from a different repository arrives, make that obvious in that event.  ## Changes  Watching several projects currently requires separate processes and logs. Additional positional paths select repositories for the same stream, with linked worktree and nested repository discovery for each. Events from other repositories carry a `[repo PATH]` label. Git's `get_worktrees()` in `worktree.c` enumerates linked registrations under the common Git directory, as the existing watch does for each repository.  Each explicit path keeps the behavior of a separate `gix watch status` invocation and shares the default filesystem watcher pool. Overlapping selections can repeat events.  The `gitoxide_core::repository::watch::status()` API takes an iterable of repository openers. For a single watch, pass an array containing one opener.  ## Validation  - CLI regression reproduced the argument reje
 
-- **Issue #3274** (2026-12-01): **fix(gix-pack): grow decoded buffers from produced bytes**
-  *Symptoms*: ## Motivation  Applications that process untrusted Git packs can be terminated by a tiny malformed input that makes `gix_pack::data::File::decode_entry()` request a multi-gigabyte allocation. This was discovered through the supplied ClusterFuzz `gix-pack` artifact: a 33-byte pack declares 3,456,061,439 decompressed bytes despite having only 11 bytes of remaining input. The allocation is attempted before zlib can establish that the declared output is impossible.  The initial 1032:1 structural bound is superseded by defensive, production-based allocation throughout pack decoding. This avoids an expansion-ratio policy while still preventing impossible speculative reservations.  ## Summary  - Add reusable `gix-zlib` decoding through a fixed scratch buffer, growing an existing output vector only for emitted bytes while retaining trailer, `StreamEnd`, consumed-input, and exact output-length validation. - Apply growing output to plain pack objects, recursive ofs/ref deltas, and delta instructions. Keep all delta consistency and bounds checks. - Propagate `DecodeMode` through delta-tree workers and direct-index decoding. Worker buffer estimates use actual average output rather than sum-derived declared work allocations. - Default newly opened packs, delta trees, and standalone ODBs to `DecodeMode::Defensive`. `DecodeMode::Eager` retains declared-size reservations for trusted inputs, without changing the existing `decode_entry*()` signatures. - Pass the mode through lazy ordinary- and
+- **Issue #3380** (2026-12-21): **Stabilize gix-reqwest connection timeout tests**
+  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [ ] refackiew  ----  Everything below this line was generated by `Codex GPT-6`.  Created by Codex on behalf of Byron. Byron will review before this is ready to merge.  ## Motivation  The macOS coverage job failed when `connect_many_timeout_succeeds` used a documentation IP for the first connection attempt and gave both attempts a combined 100 ms. A 200 ms pause after starting the connector reproduced the timeout locally.  ## Changes  - Keep failed TCP attempts on reserved loopback ports. Give the successful fallback test time for both attempts and check that the response came from the second address. - Use a pending resolver to exercise the async, blocking, and layered connection timeouts without relying on how the runner routes a documentation IP. Accept a timeout or a refusal when neither resolved loopback port is listening.  ## Validation  - All 283 tests in the isolated `gix-reqwest` nextest selection passed locally on macOS. - The fallback test passed ten runs with the same 200 ms pause. Both focused test suites and formatting checks passed. - On macOS, removing Hyper’s per-address timer made the updated fallback test fail. The restored timer made it pass.  ## Reported issue  ```text Let's see if this test can be made more robust:    stdout ───      running 1 test     test connect_many_timeout_succeeds ... FAILED      failures: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1647,524 +1671,492 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9d68bdc` (2026-11-25)
-**Commit Message**: fix(gix-protocol): send all V1 `want` lines before `shallow` and `deepen` lines. (#3247)
+### Incident Patch 1: `f4eb59b3` (2026-11-21)
+**Commit Message**: Accept macOS peer-close errors in the fsmonitor timeout test
 
-`fetch()` adds `shallow` and `deepen*` arguments before the wants, and
-`Arguments::send()` then only swapped the *first* `want` to the front for
-protocol V0/V1. With more than one want, which a clone always has
-(`HEAD` and the branch it points to), the request became
+The `tests@macos-aarch64` job failed while joining the fragmented reply
+server in `blocking_daemon_bounds_stalled_and_fragmented_reads_and_blocked_writes`.
+After the client closes at its deadline, writing another reply fragment can
+return ENOTCONN on macOS. Treat it like a broken pipe or connection reset
+in the mock. Keep asserting that the real client returns a timeout within
+the expected bound.
 
-```
-want <id> <capabilities>
-deepen 1
-want <id>
-0000
-done
-```
+All 90 `gix-fsmonitor` tests passed locally on macOS with all features.
 
-The V1 grammar is `want-list *shallow-line *1depth-request [filter-request] flush-pkt`
-(see `gitprotocol-pack`), which is also the order `git` uses.
-`git upload-pack` accepts lines in any order, so this went unnoticed with
-GitHub and `git http-backend`, but Azure DevOps Services rejects such a request
-with HTTP 400, which made every shallow clone from it fail.
-
-Now the arguments are sorted stably before sending, in grammar order:
-all wants (the first one still carrying the capabilities), `shallow` lines,
-the `deepen*` lines in the order they were added, and `filter` last.
-As stateless transports resend the retained arguments in each round,
-every round uses this order.
-
-`haves_and_wants_for_clone` and `haves_and_wants_for_fetch_stateless` now add
-`deepen` (and `filter`
-
-**File**: `gix-protocol/src/fetch/arguments/mod.rs` (modified, +13/-4)
+**File**: `gix-fsmonitor/tests/fsmonitor/client.rs` (modified, +1/-1)
 ```diff
-@@ -274,15 +274,24 @@ mod shared {
-             } else {
-                 client::MessageKind::Flush
-             };
-+            // Follow the V1 grammar `want-list *shallow-line *1depth-request [filter-request]` as strict servers
-+            // reject anything else. The sort is stable, so the first `want` keeps the capabilities.
-+            self.args.sort_by_key(|arg| {
-+                if arg.starts_with_str("want ") {
-+                    0
-+                } else if arg.starts_with_str("shallow ") {
-+                    1
-+                } else if arg.starts_with_str("filter ") {
-+                    3
-+                } else {
-+                    2
-+                }
-+            });
-             let retained_state = if transport_is_stateful {
-                 None
-             } else {
-                 Some(self.args.clone())
-             };
--
--            if let Some(first_arg_position) = self.args.iter().position(|l| l.starts_with_str("want ")) {
--                self.args.swap(first_arg_position, 0);
--            }
-             Ok((on_into_read, retained_state))
-         }
-     }
-```
-
-**File**: `gix-protocol/tests/protocol/fetch/arguments.rs` (modified, +21/-7)
-```diff
-@@ -209,22 +209,25 @@ mod v1 {
-     async fn haves_and_wants_for_clone() {
-         let mut out = Vec::new();
-         let mut t = transport(&mut out, true);
--        let mut arguments = arguments_v1(["feature-a", "feature-b"].iter().copied());
-+        let mut arguments = arguments_v1(["feature-a", "feature-b", "shallow"].iter().copied());
-         assert!(
-             !arguments.can_use_include_tag(),
-             "needs to be enabled by features in V1"
-         );
- 
-+        arguments.deepen(1);
-         arguments.want(id("7b333369de1221f9bfbbe03a3a13e9a09bc1c907"));
-         arguments.want(id("ff333369de1221f9bfbbe03a3a13e9a09bc1ffff"));
-         arguments.send(&mut t, true).await.expect("sending to buffer to work");
-         assert_eq!(
-             out.as_bstr(),
--            b"0046want 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a feature-b
-+            b"004ewant 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a feature-b shallow
- 0032want ff333369de1221f9bfbbe03a3a13e9a09bc1ffff
-+000ddeepen 1
- 00000009done
- "
--            .as_bstr()
-+            .as_bstr(),
-+            "all wants come first even if `deepen` was added before them"
-         );
-     }
- 
-@@ -234,11 +237,17 @@ mod v1 {
-     async fn haves_and_wants_for_fetch_stateless() {
-         let mut out = Vec::new();
-         let mut t = transport(&mut out, false);
--        let mut arguments = arguments_v1(["feature-a", "shallow", "deepen-since", "deepen-not"].iter().copied());
-+        let mut arguments = arguments_v1(
-+            ["feature-a", "shallow", "deepen-since", "deepen-not", "filter"]
-+                .iter()
-+                .copied(),
-+        );
- 
-+        arguments.filter("blob:none");
-         arguments.deepen(1);
-         arguments.shallow(id("7b333369de1221f9bfbbe03a3a13e9a09bc1c9ff"));
-         arguments.want(id("7b333369de1221f9bfbbe03a3a13e9a09bc1c907"));
-+        arguments.want(id("ff333369de1221f9bfbbe03a3a13e9a09bc1ffff"));
-         arguments.deepen_since(12345);
-         arguments.deepen_not("refs/heads/main".into());
-         arguments.have(id("0000000000000000000000000000000000000000"));
-@@ -248,21 +257,26 @@ mod v1 {
-         arguments.send(&mut t, true).await.expect("sending to buffer to work");
-         assert_eq!(
-             out.as_bstr(),
--            b"005cwant 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a shallow deepen-since deepen-not
-+            b"0063want 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a shallow deepen-since deepen-not filter
-+0032want ff333369de1221f9bfbbe03a3a13e9a09bc1ffff
- 0035shallow 7b333369de1221f9bfbbe03a3a13e9a09bc1c9ff
- 000ddeepen 1
- 0017deepen-since 12345
- 001fdeepen-not refs/heads/main
-+0015filter blob:none
- 00000032have 0000000000000000000000000000000000000000
--0000005cwant 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a shallow deepen-since deepen-not
-+00000063want 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a shallow deepen-since deepen-not filter
-+0032want ff333369de1221f9bfbbe03a3a13e9a09bc1ffff
- 0035shallow 7b333369de1221f9bfbbe03a3a13e9a09bc1c9ff
- 000ddeepen 1
- 0017deepen-since 12345
- 001fdeepen-not refs/heads/main
-+0015filter blob:none
- 00000032have 1111111111111111111111111111111111111111
- 0009done
- "
--            .as_bstr()
-+            .as_bstr(),
-+            "each stateless round sends wants, `shallow`, `deepen*` and `filter` lines in the order of the V1 grammar"
-         );
-     }
- 
-```
-
-**File**: `gix-protocol/tests/protocol/fetch/response.rs` (modified, +2/-1)
-```diff
-@@ -374,7 +374,8 @@ mod v1 {
-             drop(_response);
-             assert_eq!(
-                 out.as_slice().as_bstr(),
--                "009ewant aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa thin-pack side-band-64k ofs-delta shallow deepen-since deepen-not deepen-relative multi_ack_detailed filter\n000ddeepen 1\n0014deepen-relative\n0018deepen-since 123456\n0013deepen-not tag\n0035shallow 97c5a932b3940a09683e924ef6a92b31a6f7c6de\n00000032have bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n0009done\n"
-+                "009ewant aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa thin-pack side-band-64k ofs-delta shallow deepen-since deepen-not deepen-relative multi_ack_detailed filter\n0035shallow 97c5a932b3940a09683e924ef6a92b31a6f7c6de\n000ddeepen 1\n0014deepen-relative\n0018deepen-since 123456\n0013deepen-not tag\n00000032have bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n0009done\n",
-+                "`shallow` lines come right after the wants and before any `deepen*` line"
-             );
-             Ok(())
-         }
+@@ -124,7 +124,7 @@ fn query_with_delayed_io(
+                 }
+                 if let Err(error) = stream.write_all(&[*byte]) {
+                     return match error.kind() {
+-                        // A late write can see a disconnected peer after the client deadline on macOS.
++                        // macOS can report ENOTCONN after the client closes at its deadline.
+                         io::ErrorKind::BrokenPipe | io::ErrorKind::ConnectionReset | io::ErrorKind::NotConnected => {
+                             Ok(())
+                         }
 ```
 
 ---
 
-### Incident Patch 2: `e789d5e3` (2026-11-30)
-**Commit Message**: change(gix-zlib)!: require an explicit limit argument for stream measurement
+### Incident Patch 2: `bf4fc72e` (2026-12-20)
+**Commit Message**: fix(gix-pack): gate `bundle::write` on `not(target_arch = "wasm32")`
+
+`gix-pack/Cargo.toml` already omits `gix-tempfile` and `gix-fs` on Wasm
+using `[target.'cfg(not(target_arch = "wasm32"))'.dependencies]`, but
+`bundle::write`, `BytesToEntriesIter::new_for_indexing`, and four test
+blocks were gated on `not(feature = "wasm")` instead. That made `wasm`
+a subtractive feature: enabling `--all-features` (as `docs.rs` does) on
+non-Wasm targets removed `pub mod write` and
+`Bundle::write_to_directory()`, breaking intra-doc links and omitting
+`bundle::write` from `docs.rs`, while `wasm32` builds with
+`streaming-input` and without `wasm` failed to compile.
+
+Switch those six `not(feature = "wasm")` gates to
+`not(target_arch = "wasm32")`, keep `all-features = true` in
+`[package.metadata.docs.rs]` without the redundant `features` array,
+gate the `BytesToEntriesIter` doc link to `Bundle::write_to_directory()`
+on `not(target_arch = "wasm32")`, and fix `iter_from_counts::ProgressId`
+to link to `iter_from_counts()` instead of
+`Bundle::write_to_directory()`.
+
+Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+
+**File**: `gix-pack/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -95,7 +95,6 @@ serde_json = "1.0.150"
+ 
+ [package.metadata.docs.rs]
+ all-features = true
+-features = ["sha1", "sha256", "document-features", "pack-cache-lru-dynamic", "object-cache-dynamic", "serde"]
+ 
+ [package.metadata.qa]
+ checks = [
+```
+
+**File**: `gix-pack/src/bundle/mod.rs` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ pub mod init;
+ 
+ mod find;
+ ///
+-#[cfg(all(not(feature = "wasm"), feature = "streaming-input"))]
++#[cfg(all(not(target_arch = "wasm32"), feature = "streaming-input"))]
+ pub mod write;
+ 
+ ///
+```
+
+**File**: `gix-pack/src/data/input/bytes_to_entries.rs` (modified, +5/-3)
+```diff
+@@ -8,8 +8,10 @@ use gix_zlib::stream::inflate;
+ use crate::data::{DecodeLimits, input};
+ 
+ /// An iterator over [`Entries`][input::Entry] in a byte stream.
+-///
+-/// The iterator used as part of [`Bundle::write_to_directory(…)`][crate::Bundle::write_to_directory()].
++#[cfg_attr(
++    not(target_arch = "wasm32"),
++    doc = "\nThe iterator used as part of [`Bundle::write_to_directory(…)`][crate::Bundle::write_to_directory()]."
++)]
+ pub struct BytesToEntriesIter<BR> {
+     read: BR,
+     measure: inflate::Measure,
+@@ -64,7 +66,7 @@ where
+     }
+ 
+     /// Pack indexing validates checksums during decoding. Recovery must still stop at the first damaged entry.
+-    #[cfg(not(feature = "wasm"))]
++    #[cfg(not(target_arch = "wasm32"))]
+     pub(crate) fn new_for_indexing(
+         read: BR,
+         mode: input::Mode,
+```
+
+**File**: `gix-pack/src/data/output/entry/iter_from_counts.rs` (modified, +1/-1)
+```diff
+@@ -418,7 +418,7 @@ mod types {
+         }
+     }
+ 
+-    /// The progress ids used in [`write_to_directory()`][crate::Bundle::write_to_directory()].
++    /// The progress ids used in [`iter_from_counts()`][crate::data::output::entry::iter_from_counts()].
+     ///
+     /// Use this information to selectively extract the progress of interest in case the parent application has custom visualization.
+     #[derive(Debug, Copy, Clone)]
+```
+
+**File**: `gix-pack/tests/pack/bundle.rs` (modified, +1/-1)
+```diff
+@@ -86,7 +86,7 @@ mod locate {
+     }
+ }
+ 
+-#[cfg(all(not(feature = "wasm"), feature = "streaming-input"))]
++#[cfg(all(not(target_arch = "wasm32"), feature = "streaming-input"))]
+ mod write_to_directory {
+     use crate::Result;
+     use std::{
+```
+
+**File**: `gix-pack/tests/pack/data/output/count_and_entries.rs` (modified, +2/-2)
+```diff
+@@ -627,7 +627,7 @@ fn entry_sizes_depend_on_compression_level() -> gix_testtools::TestResult {
+ }
+ 
+ #[test]
+-#[cfg(all(not(feature = "wasm"), feature = "streaming-input"))]
++#[cfg(all(not(target_arch = "wasm32"), feature = "streaming-input"))]
+ fn empty_pack_is_allowed() {
+     insta::assert_debug_snapshot!(gix_testtools::redact_debug_snapshot(&(write_and_verify(
+             db(DbKind::DeterministicGeneratedContent, object_hash()).unwrap(),
+@@ -689,7 +689,7 @@ fn write_and_verify(
+     // TODO: figure out why these hashes change, also depending on the machine, even though they are indeed stable.
+     // assert_eq!(hash, expected_pack_hash, "pack hashes are stable if the input is");
+ 
+-    #[cfg(all(not(feature = "wasm"), feature = "streaming-input"))]
++    #[cfg(all(not(target_arch = "wasm32"), feature = "streaming-input"))]
+     {
+         // Re-generate the index from the pack for validation.
+         let bundle = pack::Bundle::at(
+```
+
+**File**: `gix-pack/tests/pack/iter.rs` (modified, +1/-1)
+```diff
+@@ -218,7 +218,7 @@ mod new_from_header {
+             .expect_err("a valid pack hash cannot make an entry with a bad checksum valid");
+         assert!(err.is_corrupted(), "an invalid member checksum counts as corruption");
+ 
+-        #[cfg(not(feature = "wasm"))]
++        #[cfg(not(target_arch = "wasm32"))]
+         {
+             let err = pack::Bundle::write_to_directory(
+                 &mut pack.as_slice(),
+```
+
+---
+
+### Incident Patch 3: `cbecb4da` (2026-12-21)
+**Commit Message**: Keep `gix-reqwest` connection timeout tests on loopback
 
 <!-- agent -->
-`Measure::read()` takes `Option<u64>` and replaces `read_with_limit()`.
-A caller passes `None` for an unbounded measurement. Sirocco's scanner
-retains its limit across resets, so set it for each stream.
+The macOS coverage job reported `Connect, TimedOut` while trying to
+fall back from a documentation IP to a local HTTP server. Hyper
+divides the 100 ms connection budget between the two addresses. A
+200 ms pause at connector startup reproduces the failure locally.
 
-Use the inflated size from the pack entry header as the scanner's cap.
-Both backends reject excess output before consuming the full stream and
-report it as corruption. Tests cover reusing a measurer after rejection,
-lifting a previous limit, and accepting a stream that fits exactly.
+Reserve non-listening loopback ports for unsuccessful connection
+attempts and budget enough time for a second attempt if the first
+stalls. Verify that the response comes from the second address. Use
+a pending DNS resolver for timeout assertions so route and proxy
+settings cannot cause those tests to fail before the timer expires.
+
+The isolated `gix-reqwest` nextest selection passed all 283 tests.
+The fallback test also passed ten runs with the same 200 ms pause.
+
+https://github.com/GitoxideLabs/gitoxide/actions/runs/50732982260/job/156551321967
 
 Assisted-by: GPT 6.2 Sol
 Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `gix-reqwest/tests/connector_layers.rs` (modified, +31/-24)
 ```diff
-@@ -4,9 +4,9 @@ version = 4
+@@ -2,14 +2,15 @@
+ #![cfg(not(feature = "rustls-no-provider"))]
+ mod support;
  
- [[package]]
- name = "adler32furious"
--version = "0.1.1"
-+version = "0.1.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67753fa0e5e56fa79255f125be5bb94b2f3570537bd1c66e9b146858f53cd298"
-+checksum = "5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc"
+-use std::time::Duration;
++use std::{sync::Arc, time::Duration};
  
- [[package]]
- name = "aho-corasick"
-@@ -5146,9 +5146,9 @@ checksum = "bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa"
+ use futures_util::future::join_all;
++use gix_error::TestResult;
+ use tower::layer::util::Identity;
+ use tower::limit::ConcurrencyLimitLayer;
+ use tower::timeout::TimeoutLayer;
  
- [[package]]
- name = "sirocco"
--version = "0.4.0"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d21a94efed58efe64d20dd378f068fad0019f3604507f98c3e9b76b93b965331"
-+checksum = "444375b554f6d8b8ab1cdd0df013dc5840b74027c33247e5b89e5c2fb3a0c7b2"
- dependencies = [
-  "adler32furious",
-  "crc32fast",
-```
-
-**File**: `gix-pack/src/data/input/bytes_to_entries.rs` (modified, +4/-1)
-```diff
-@@ -114,7 +114,10 @@ where
-             },
-         );
+-use support::{delay_layer::DelayLayer, server};
++use support::{delay_layer::DelayLayer, server, PendingResolver};
  
--        let (bytes_copied, compressed_size) = self.measure.read(&mut compressed_reader).map_err(io_error)?;
-+        let (bytes_copied, compressed_size) = self
-+            .measure
-+            .read(&mut compressed_reader, Some(entry.decompressed_size))
-+            .map_err(io_error)?;
-         if bytes_copied != entry.decompressed_size {
-             bail!(gix_error::corruption(format!(
-                 "pack is incomplete: it was decompressed into {bytes_copied} bytes but {} bytes where expected.",
-```
-
-**File**: `gix-zlib/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ sirocco = ["dep:sirocco"]
- [dependencies]
- gix-error = { version = "^0.5.3", path = "../gix-error" }
- zlib-rs = "0.6.2"
--sirocco = { version = "0.4.0", optional = true }
-+sirocco = { version = "0.4.2", optional = true }
- serde = { version = "1.0.114", optional = true, default-features = false, features = ["derive"] }
+ #[cfg(not(target_arch = "wasm32"))]
+ #[tokio::test]
+@@ -33,45 +34,51 @@ async fn non_op_layer() {
  
- [dev-dependencies]
-```
-
-**File**: `gix-zlib/src/stream/inflate.rs` (modified, +34/-15)
-```diff
-@@ -53,10 +53,6 @@ pub fn read(rd: &mut impl BufRead, state: &mut Decompress, mut dst: &mut [u8]) -
+ #[cfg(not(target_arch = "wasm32"))]
+ #[tokio::test]
+-async fn non_op_layer_with_timeout() {
++async fn non_op_layer_with_timeout() -> TestResult {
+     let _ = env_logger::try_init();
  
- /// Reads zlib streams from a [`BufRead`] to learn their compressed and decompressed sizes,
- /// without keeping the decompressed bytes.
--///
--/// With the `sirocco` feature, the decompressed bytes aren't produced at all. Every symbol is still decoded,
--/// so corrupt streams are rejected, but the Adler-32 checksum covers the decompressed bytes and isn't checked.
--/// Without it, `zlib-rs` decompresses into a scratch buffer and checks the checksum.
- #[cfg_attr(not(feature = "sirocco"), derive(Default))]
- pub struct Measure {
-     #[cfg(feature = "sirocco")]
-@@ -78,34 +74,57 @@ impl Measure {
-     /// Read one zlib stream from `rd`, leaving whatever follows it unread, and return
-     /// `(decompressed_size, compressed_size)`.
-     ///
-+    /// Pass `None` for an unbounded measurement. With `Some(max_len)`, exceeding `max_len` yields an
-+    /// [`InvalidInput`](io::ErrorKind::InvalidInput) error.
-+    ///
-     /// If `rd` ends before the stream does, the decompressed size is what could be decompressed until then,
-     /// or with the `sirocco` feature, an [`UnexpectedEof`](io::ErrorKind::UnexpectedEof) error.
--    pub fn read(&mut self, rd: &mut impl BufRead) -> io::Result<(u64, u64)> {
-+    ///
-+    /// With `sirocco`, this counts decoded symbols without producing output or checking Adler-32.
-+    pub fn read(&mut self, rd: &mut impl BufRead, max_len: Option<u64>) -> io::Result<(u64, u64)> {
-         #[cfg(feature = "sirocco")]
-         {
-+            self.state.set_max_len(max_len);
-             let lengths = self.state.scan_reader(rd).map_err(|err| {
--                if err.kind() == io::ErrorKind::InvalidData
--                    && matches!(err.get_ref(), Some(inner) if inner.is::<sirocco::inflate::Error>())
--                {
--                    let err = err.and_raise(gix_error::message("corrupt deflate stream").corrupted());
--                    io::Error::new(io::ErrorKind::InvalidInput, err)
--                } else {
--                    err
-+                if err.kind() != io::ErrorKind::InvalidData {
-+                    return err;
-                 }
-+                let cause = err.get_ref().and_then(|source| source.downcast_ref());
-+                let message = match (max_len, cause) {
-+                    (Some(limit), Some(sirocco::inflate::Error::InsufficientSpace)) => excess_output(limit),
-+                    (_, Some(_)) => gix_error::message("corrupt deflate stream"),
-+                    (_, None) => return err,
-+                };
-+                io::Error::new(io::ErrorKind::InvalidInput, err.and_raise(message.corrupted()))
-             })?;
-             Ok((lengths.decompressed, lengths.compressed))
-         }
-         #[cfg(not(feature = "sirocco"))]
-         {
-             self.state.reset();
-+            let limit = max_len.unwrap_or(u64::MAX);
-             let mut buf = [0; 8 * 1024];
-             let mut decompressed = 0;
-             loop {
--                match read(rd, &mut self.state, &mut buf)? {
--                    0 => return Ok((decompressed, self.state.total_in())),
--                    n => decompressed += n as u64,
-+                let remaining = limit - decompressed;
-+                // One extra byte distinguishes an exact fit from a stream that exceeds the limit.
-+                let len = remaining.saturating_add(1).min(buf.len() as u64) as usize;
-+                let n = read(rd, &mut self.state, &mut buf[..len])? as u64;
-+                if n == 0 {
-+                    return Ok((decompressed, self.state.total_in()));
-+                }
-+                if n > remaining {
-+                    return Err(io::Error::new(
-+                        io::ErrorKind::InvalidInput,
-+                        excess_output(limit).corrupted_error(),
-+                    ));
-                 }
-+                decompressed += n;
-             }
-         }
-     }
+     let client = gix_reqwest::Client::builder()
+         .connector_layer(Identity::new())
+         .connect_timeout(Duration::from_millis(200))
++        .dns_resolver(Arc::new(PendingResolver))
+         .no_proxy()
+-        .build()
+-        .unwrap();
+-
+-    // never returns
+-    let url = "http://192.0.2.1:81/slow";
+-
+-    let res = client.get(url).send().await;
+-
+-    let err = res.unwrap_err();
++        .build()?;
+ 
+-    assert!(err.is_connect() && err.is_timeout());
++    let err = client
++        .get("http://pending.invalid/")
++        .timeout(Duration::from_secs(5))
++        .send()
++        .await
++        .expect_err("DNS resolution remains pending");
++    assert!(
++        err.is_connect() && err.is_timeout(),
++        "expected a connect timeout, got {err:?}"
++    );
++    Ok(())
  }
+ 
+ #[cfg(not(target_arch = "wasm32"))]
+ #[tokio::test]
+-async fn with_connect_timeout_layer_never_returning() {
++async fn with_connect_timeout_layer_never_returning() -> TestResult {
+     let _ = env_logger::try_init();
+ 
+     let client = gix_reqwest::Client::builder()
+         .connector_layer(TimeoutLayer::new(Duration::from_millis(100)))
++        .dns_resolver(Arc::new(PendingResolver))
+         .no_proxy()
+-        .build()
+-        .unwrap();
+-
+-    // never returns
+-    let url = "http://192.0.2.1:81/slow";
+-
+-    let res = client.get(url).send().await;
+-
+-    let err = res.unwrap_err();
++        .build()?;
+ 
+-    assert!(err.is_connect() && err.is_timeout());
++    let err = client
++        .get("http://pending.invalid/")
++        .timeout(Duration::from_secs(5))
++        .send()
++        .await
++        .expect_err("DNS resolution remains pending");
++    assert!(
++        err.is_connect() && err.is_timeout(),
++        "expected a connect timeout, got {err:?}"
++    );
++    Ok(())
+ }
+ 
+ #[cfg(not(target_arch = "wasm32"))]
+```
+
+**File**: `gix-reqwest/tests/support/mod.rs` (modified, +10/-0)
+```diff
+@@ -6,6 +6,16 @@ pub mod error;
+ pub mod not_tcp;
+ pub mod server;
+ 
++#[cfg(not(target_arch = "wasm32"))]
++pub struct PendingResolver;
 +
-+fn excess_output(limit: u64) -> gix_error::Message {
-+    gix_error::message("zlib stream exceeds the allowed decompressed size").with("limit", limit)
++#[cfg(not(target_arch = "wasm32"))]
++impl gix_reqwest::dns::Resolve for PendingResolver {
++    fn resolve(&self, _name: gix_reqwest::dns::Name) -> gix_reqwest::dns::Resolving {
++        Box::pin(std::future::pending())
++    }
 +}
++
+ // TODO: remove once done converting to new support server?
+ #[allow(unused)]
+ pub static DEFAULT_USER_AGENT: &str =
 ```
 
-**File**: `gix-zlib/tests/zlib/stream/inflate.rs` (modified, +40/-4)
+**File**: `gix-reqwest/tests/timeouts.rs` (modified, +71/-55)
 ```diff
-@@ -45,12 +45,48 @@ fn measure_reports_sizes_and_leaves_what_follows_unread() -> io::Result<()> {
+@@ -1,10 +1,13 @@
+ #![cfg(not(target_arch = "wasm32"))]
+ #![cfg(not(feature = "rustls-no-provider"))]
+ mod support;
+-use support::server;
+-
++use std::sync::Arc;
+ use std::time::Duration;
  
-     let mut measure = inflate::Measure::default();
-     let mut rd = input.as_slice();
--    assert_eq!(measure.read(&mut rd)?, (35, first_len as u64));
--    assert_eq!(measure.read(&mut rd)?, (6, (input.len() - first_len - 7) as u64));
-+    assert_eq!(measure.read(&mut rd, None)?, (35, first_len as u64));
-+    assert_eq!(measure.read(&mut rd, None)?, (6, (input.len() - first_len - 7) as u64));
-     assert_eq!(rd, b"trailer");
-     Ok(())
++use gix_error::TestResult;
++use support::{server, PendingResolver};
++use tokio::net::TcpSocket;
++
+ #[tokio::test]
+ async fn client_timeout() {
+     let _ = env_logger::try_init();
+@@ -66,85 +69,93 @@ async fn request_timeout() {
  }
  
-+#[test]
-+fn bounded_measurement_stops_before_consuming_the_stream() -> gix_error::TestResult {
-+    use std::io::Read as _;
-+
-+    let body = vec![b'a'; 128 * 1024];
-+    let mut input = crate::stream::deflate::compressed(&body, gix_zlib::Compression::NONE);
-+    let stream_len = input.len();
-+    input.extend_from_slice(b"next stream");
-+    let mut measure = inflate::Measure::default();
-+
-+    for limit in [0, 7, 64 * 1024 + 7] {
-+        let mut rd = io::BufReader::with_capacity(32, input.as_slice());
-+        let err = measure
-+            .read(&mut rd, Some(limit))
-+            .expect_err("the declared size is smaller than the body");
-+        assert_eq!(err.kind(), io::ErrorKind::InvalidInput, "excess output is invalid");
-+        assert!(
-+            input.len() - rd.get_ref().len() <= limit as usize + 64,
-+            "measurement stops near the limit even with stored-block framing and read-ahead at limit {limit}"
-+        );
-+    }
-+
-+    for (capacity, limit) in [(4096, None), (input.len(), Some(body.len() as u64))] {
-+        let mut rd = io::BufReader::with_capacity(capacity, input.as_slice());
-+        assert_eq!(
-+            measure.read(&mut rd, limit)?,
-+            (body.len() as u64, stream_len as u64),
-+            "each call uses its own limit and an exact fit finishes"
-+        );
-+        let mut remaining = Vec::new();
-+        rd.read_to_end(&mut remaining)?;
-+        assert_eq!(remaining, b"next stream", "the next stream is left unread");
-+    }
+ #[tokio::test]
+-async fn connect_timeout() {
++async fn connect_timeout() -> TestResult {
+     let _ = env_logger::try_init();
+ 
+     let client = gix_reqwest::Client::builder()
+         .connect_timeout(Duration::from_millis(100))
++        .dns_resolver(Arc::new(PendingResolver))
+         .no_proxy()
+-        .build()
+-        .unwrap();
+-
+-    let url = "http://192.0.2.1:81/slow";
++        .build()?;
+ 
+-    let res = client
+-        .get(url)
+-        .timeout(Duration::from_millis(1000))
++    let err = client
++        .get("http://pending.invalid/")
++        .timeout(Duration::from_secs(5))
+         .send()
+-        .await;
++        .await
++        .expect_err("DNS resolution remains pending");
+ 
+-    let err = res.unwrap_err();
++    assert!(
++        err.is_connect() && err.is_timeout(),
++        "expected a connect timeout, got {err:?}"
++    );
 +    Ok(())
 +}
-+
+ 
+-    assert!(err.is_connect() && err.is_timeout());
++fn non_listening_socket() -> std::io::Result<TcpSocket> {
++    let socket = TcpSocket::new_v4()?;
++    // Keep the port reserved throughout the test so another listener cannot claim it.
++    socket.bind(([127, 0, 0, 1], 0).into())?;
++    Ok(socket)
+ }
+ 
+ #[cfg(not(target_arch = "wasm32"))]
+ #[tokio::test]
+-async fn connect_many_timeout_succeeds() {
++async fn connect_many_timeout_succeeds() -> TestResult {
+     let _ = env_logger::try_init();
+ 
++    let first = non_listening_socket()?;
+     let server = server::http(move |_req| async { http::Response::default() });
+-    let port = server.addr().port();
+ 
+     let client = gix_reqwest::Client::builder()
+-        .resolve_to_addrs(
+-            "many_addrs",
+-            &["192.0.2.1:81".parse().unwrap(), server.addr()],
+-        )
+-        .connect_timeout(Duration::from_millis(100))
++        .resolve_to_addrs("many-addrs.invalid", &[first.local_addr()?, server.addr()])
++        // Some systems wait for the first attempt to time out before trying the next address.
++        .connect_timeout(Duration::from_secs(2))
+         .no_proxy()
+-        .build()
+-        .unwrap();
+-
+-    let url = format!("http://many_addrs:{port}/eventual");
++        .build()?;
+ 
+-    let _res = client
+-        .get(url)
+-        .timeout(Duration::from_millis(1000))
++    // Without an explicit URL port, the connector uses each address's own port.
++    let res = client
++        .get("http://many-addrs.invalid/eventual")
++        .timeout(Duration::from_secs(5))
+         .send()
+-        .await
+-        .unwrap();
++        .await?;
++    assert_eq!(
++        res.remote_addr(),
++        Some(server.addr()),
++        "the connector should fall back to the second resolved address"
++    );
++    Ok(())
+ }
+ 
+ #[cfg(not(target_arch = "wasm32"))]
+ #[tokio::test]
+-async fn connect_many_timeout() {
++async fn connect_many_unreachable() -> TestResult {
+     let _ = env_logger::try_init();
+ 
++    let first = non_listening_socket()?;
++    let second = non_listening_socket()?;
+     let client = gix_reqwest::Client::builder()
+         .resolve_to_addrs(
+-            "many_addrs",
+-            &[
+-                "192.0.2.1:81".parse().unwrap(),
+-                "192.0.2.2:81".parse().unwrap(),
+-            ],
++            "many-addrs.invalid",
++            &[first.local_addr()?, second.local_addr()?],
+         )
+         .connect_timeout(Duration::from_millis(100))
+         .no_proxy()
+-        .build()
+-        .unwrap();
++        .build()?;
+ 
+-    let url = "http://many_addrs:81/slow".to_string();
+-
+-    let res = client
+-        .get(url)
+-        .timeout(Duration::from_millis(1000))
++    let err = client
++        .get("http://many-addrs.invalid/")
++        .timeout(Duration::from_secs(5))
+         .send()
+-        .await;
+-
+-    let err = res.unwrap_err();
++        .await
++        .expect_err("neither resolved socket is listening");
+ 
+-    assert!(err.is_connect() && err.is_timeout());
++    assert!(
++        err.is_connect() && !err.is_dns(),
++        "expected a connection failure from the non-listening sockets, got {err:?}"
++    );
++    Ok(())
+ }
+ 
+ #[cfg(feature = "stream")]
+@@ -378,20 +389,25 @@ fn timeout_blocking_request() {
+ 
+ #[cfg(feature = "blocking")]
  #[test]
- fn measure_handles_every_truncation_boundary() -> gix_error::TestResult {
-     let data = b"truncation can interrupt the header, body, or checksum";
-@@ -72,7 +108,7 @@ fn measure_handles_every_truncation_boundary() -> gix_error::TestResult {
-         let mut measure = inflate::Measure::default();
-         for end in 0..=input.len() {
-             let mut rd = io::BufReader::with_capacity(capacity, &input[..end]);
--            let result = measure.read(&mut rd);
-+            let result = measure.read(&mut rd, None);
-             #[cfg(feature = "sirocco")]
-             if end < input.len() {
-                 let err = result.expect_err("every incomplete stream must be rejected by the scanner");
-@@ -98,7 +134,7 @@ fn measure_rejects_corrupt_streams() {
-     let mut corrupt_header = deflated(b"the header check protects this data");
-     corrupt_header[0] = 0xff;
-     let err = inflate::Measure::default()
--        .read(&mut corrupt_header.as_slice())
-+        .read(&mut corrupt_header.as_slice(), None)
-         .expect_err("a corrupt stream must fail");
-     assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
- }
-```
-
----
-
-### Incident Patch 3: `373e9b03` (2026-11-30)
-**Commit Message**: fix(gix-zlib): continue inflating across backend call limits
-
-<!-- agent -->
-`zlib-rs` clamps the available input and output to `u32::MAX` per call.
-A valid entry can fill one capped window and return before the end of
-its stream. Pack verification checks for `StreamEnd` and needs the full
-stream even when the output already has enough space.
-
-Resume oversized inflates with the remaining input and output. Keep the
-single-call path when both buffers fit, and stop an incomplete stream
-when its decoder can no longer make progress.
-
-Run the regression with small simulated limits to check exact output,
-consumed input, and incomplete trailers without allocating large buffers.
-
-Assisted-by: GPT 6.2 Sol
-Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
-
-**File**: `gix-zlib/Cargo.toml` (modified, +0/-1)
-```diff
-@@ -13,7 +13,6 @@ include = ["/src/**/*", "/LICENSE-*"]
+-fn connect_timeout_blocking_request() {
++fn connect_timeout_blocking_request() -> TestResult {
+     let _ = env_logger::try_init();
  
- [lib]
- doctest = false
--test = false
- 
- [features]
- serde = ["dep:serde"]
-```
-
-**File**: `gix-zlib/src/inflate.rs` (modified, +65/-1)
-```diff
-@@ -19,12 +19,37 @@ impl Inflate {
-     /// Decompress the zlib stream at the start of `input` into `out`, returning `(status, consumed_in, written_out)`.
-     ///
-     /// If `out` can hold the whole decompressed stream, the status is [`Status::StreamEnd`]. Otherwise this behaves
--    /// like [`Self::prefix()`].
-+    /// like [`Self::prefix()`]. This may take multiple backend calls if the input or output exceeds the backend's limit.
-     /// Cannot be run multiple times without [resetting](Self::reset()) in between.
-     pub fn once(&mut self, input: &[u8], out: &mut [u8]) -> Result<(Status, usize, usize)> {
-+        #[cfg(not(feature = "sirocco"))]
-+        {
-+            // zlib-rs uses u32-sized input and output windows for each call.
-+            self.once_with_limit(input, out, u32::MAX as usize)
-+        }
-+        #[cfg(feature = "sirocco")]
-         self.prefix(input, out)
-     }
- 
-+    #[cfg(not(feature = "sirocco"))]
-+    fn once_with_limit(&mut self, input: &[u8], out: &mut [u8], limit: usize) -> Result<(Status, usize, usize)> {
-+        if input.len().max(out.len()) <= limit {
-+            return self.prefix(input, out);
-+        }
-+
-+        let (mut consumed, mut written) = (0usize, 0usize);
-+        loop {
-+            let input_end = consumed.saturating_add(limit).min(input.len());
-+            let output_end = written.saturating_add(limit).min(out.len());
-+            let (status, read, produced) = self.prefix(&input[consumed..input_end], &mut out[written..output_end])?;
-+            consumed += read;
-+            written += produced;
-+            if status == Status::StreamEnd || (read == 0 && produced == 0) {
-+                return Ok((status, consumed, written));
-+            }
-+        }
-+    }
-+
-     /// Decompress as much of the zlib stream at the start of `input` as fits into `out` in a single step,
-     /// returning `(status, consumed_in, written_out)`.
-     ///
-@@ -125,3 +150,42 @@ fn sirocco_error(err: sirocco::inflate::Error) -> gix_error::Error {
-         _ => message("stream error").into(),
-     }
- }
-+
-+#[cfg(all(test, not(feature = "sirocco")))]
-+mod tests {
-+    use std::io::Write as _;
-+
-+    use super::{Inflate, Status};
-+
-+    #[test]
-+    fn once_continues_across_backend_limits() -> gix_error::TestResult {
-+        let payload = [b'a'; 128];
-+        for expected in [payload.as_slice(), b""] {
-+            let mut writer = crate::stream::deflate::Write::new(Vec::new(), crate::Compression::DEFAULT);
-+            writer.write_all(expected)?;
-+            writer.flush()?;
-+            let mut input = writer.into_inner();
-+            let stream_len = input.len();
-+            input.extend_from_slice(b"trailing bytes");
-+            for limit in [1, 7, 64] {
-+                let mut inflate = Inflate::default();
-+                let mut out = vec![0; expected.len()];
-+                assert_eq!(
-+                    inflate.once_with_limit(&input, &mut out, limit)?,
-+                    (Status::StreamEnd, stream_len, expected.len()),
-+                    "the decoder finishes the first stream across capped calls"
-+                );
-+                assert_eq!(out, expected, "all output bytes are retained across calls");
-+
-+                inflate.reset();
-+                let (status, _, _) = inflate.once_with_limit(&input[..stream_len - 1], &mut out, limit)?;
-+                assert_ne!(
-+                    status,
-+                    Status::StreamEnd,
-+                    "an incomplete trailer cannot finish the stream"
-+                );
-+            }
-+        }
-+        Ok(())
-+    }
-+}
+     let client = gix_reqwest::blocking::Client::builder()
+         .connect_timeout(Duration::from_millis(100))
+-        .build()
+-        .unwrap();
+-
+-    // never returns
+-    let url = "http://192.0.2.1:81/slow";
+-
+-    let err = client.get(url).send().unwrap_err(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3278** (2026-12-01): bump the github-actions group with 5 updates (@dependabot[bot])
-- **PR #3274** (2026-12-01): fix(gix-pack): grow decoded buffers from produced bytes (@Byron)
-- **PR #3272** (2026-11-30): Upgrade `faster-hex` to 2.1 and use `Hex::leading_digits` in `gix-hash` (@zhangsoledad)
-- **PR #3260** (2026-11-29): fix(gix-odb): reserve the full loose object path (@compiler-segfault)
-- **PR #3259** (2026-11-29): fix(gix-config-value): look up `~user` homes with `getpwnam_r` (@DerekMarshall)
-- **PR #3258** (2026-11-28): perf(gix-object): faster commit trailer and hex id parsing (@g4lb)
+- **PR #3382** (2026-12-21): Watch multiple repositories with `gix watch status` (@Byron)
+- **PR #3380** (2026-12-21): Stabilize gix-reqwest connection timeout tests (@Byron)
+- **PR #3378** (2026-12-20): Add blocking nightly `docs-rs` QA/CI checks and fix workspace doc builds (@EliahKagan)
+- **PR #3375** (2026-12-21): Support Zed blame for unsaved edits and previous revisions (@Byron)
+- **PR #3374** (2026-12-20): fix(gix-object): read headers without a message separator (@Byron)
+- **PR #3373** (2026-12-20): Clarify post-quantum key exchange and TLS behavior in feature docs (@EliahKagan)
 
 ---
 
@@ -2184,46 +2176,31 @@ Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-protocol): send all V1 `want` lines before `shallow` and `deepen` lines.
+## X. Accept macOS peer-close errors in the fsmonitor timeout test
 
 **RULE**:
-When implementing operations in `gix-protocol/src/fetch/arguments/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-fsmonitor/tests/fsmonitor/client.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9d68bdc`: gix-protocol): send all V1 `want` lines before `shallow` and `deepen` lines.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4eb59b3`: Accept macOS peer-close errors in the fsmonitor timeout test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-protocol/src/fetch/arguments/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-fsmonitor/tests/fsmonitor/client.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // Follow the V1 grammar `want-list *shallow-line *1depth-request [filter-request]` as strict servers
-            // reject anything else. The sort is stable, so the first `want` keeps the capabilities.
-            self.args.sort_by_key(|arg| {
-                if arg.starts_with_str("want ") {
-                    0
-                } else if arg.starts_with_str("shallow ") {
-                    1
-                } else if arg.starts_with_str("filter ") {
-                    3
-                } else {
-                    2
-                }
-            });
+                        // macOS can report ENOTCONN after the client closes at its deadline.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-
-            if let Some(first_arg_position) = self.args.iter().position(|l| l.starts_with_str("want ")) {
-                self.args.swap(first_arg_position, 0);
-            }
+                        // A late write can see a disconnected peer after the client deadline on macOS.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9d68bdc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4eb59b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

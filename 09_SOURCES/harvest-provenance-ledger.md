@@ -20835,3 +20835,5 @@ Every entry in this ledger must capture:
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `3f093a5a` | Multi-dimensional audit evidence | 2026-12-21T17:32:49.742Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `597c9c32` | Multi-dimensional audit evidence | 2026-12-21T17:32:59.233Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `8b96bddb` | Multi-dimensional audit evidence | 2026-12-21T17:33:00.619Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `cb7fb5c2` | Multi-dimensional audit evidence | 2026-12-21T17:47:50.737Z |
+| `learn-github-olric-data-olric` | `https://github.com/olric-data/olric` | `12e0d17e` | Multi-dimensional audit evidence | 2026-12-21T17:48:03.113Z |

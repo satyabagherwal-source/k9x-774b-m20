@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T17:33:11.490Z",
+  "last_updated": "2026-12-21T17:48:16.694Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39254,
+  "total_items": 39261,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "525113ecb8417777700d851322736fc2a1b0317238ca9b09b87c395c9463b417",
+      "content_hash": "0a1ce5de54adba283847f550cc4095ea00b328fb573bdfc90c3bcd241d9ae72b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T11:13:56.951Z"
+      "persisted_at": "2026-12-21T17:48:16.297Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c0c2ea17a700400eb8d48a23a9485eff5eab94d0add3d783b278ddb9325da4b",
+      "content_hash": "a9198c9e160d8114b2542c4b85499cee1c0f5d08d0852d64441cae6642510841",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T11:13:57.363Z"
+      "persisted_at": "2026-12-21T17:48:16.694Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -262812,8 +262812,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "3a268c29",
-      "content_hash": "cffd68c6374417ee44c0c64d3087b536d993d0b4ac2db5a2374908c6f0a927ed",
+      "source_version": "cb7fb5c2",
+      "content_hash": "38f37744bbc016165a987847146124fdc52875e7b55dd5e9dc4d21a78100d042",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -262971,6 +262971,11 @@
           "number": 15066,
           "title": "show worktree changes alongside status warnings",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15308,
+          "title": "Accept macOS peer-close errors in the fsmonitor timeout test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262978,7 +262983,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T00:41:05.171Z",
+      "verified_at": "2026-12-21T17:47:50.257Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263032,10 +263037,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "3a268c29",
-      "content_hash": "39967601f9a2e492bb58d3ea23724ab906913be6c779d6b53ce6527f568ca451",
+      "source_version": "cb7fb5c2",
+      "content_hash": "856312f87a4edf81cb6a7573bcaed7a2ec6ced7f41cf2c3aecfbd2b106445607",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:41:07.161Z"
+      "persisted_at": "2026-12-21T17:47:52.235Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -263229,9 +263234,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffb5cded985de440bce2dfe2bf3f0c1dcdf0167472a843c21d280afc34b7c161",
+      "content_hash": "4d5a4d713e8535bbc01401613a014a081b14504fb429c0c6e2c2c3471a9a47d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:41:24.368Z"
+      "persisted_at": "2026-12-21T17:48:11.081Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -286882,10 +286887,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gitoxidelabs-gitoxide-technical-construction-intelligence-gitoxidelabs-gitoxide-.md",
       "title": "Technical Construction Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "3c55237a",
-      "content_hash": "537a8e2eeaf1a53c17f3e5ea1c2bebe87d6faea2b79004ef9cb1e80e33803c48",
+      "source_version": "cb7fb5c2",
+      "content_hash": "5601648d45a94797b9c308e3ac34d5383cc24c2d122987f84bfd72c9378eeaf0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T10:08:54.905Z"
+      "persisted_at": "2026-12-21T17:47:51.753Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-learnings-core-invaria",
@@ -286895,9 +286900,9 @@
       "title": "Technical Construction Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbab8fb7d7b014dcbb1c768b80a8d70113f0e351e4e783409ec7cf13c9b5b577",
+      "content_hash": "a26c940ee965ce2537be83f6fc9fa366502da18c54c69f6cdaaf1a6aa47c5bf5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T10:09:11.332Z"
+      "persisted_at": "2026-12-21T17:48:10.690Z"
     },
     "rule-8842": {
       "learning_id": "rule-8842",
@@ -437273,8 +437278,8 @@
       "slug": "olric-data-olric",
       "platform": "github",
       "source_url": "https://github.com/olric-data/olric",
-      "source_version": "f70c1572",
-      "content_hash": "532d1bb57369605edc4335881d77fc73ca44f00130bded581454dd36abc9fc27",
+      "source_version": "12e0d17e",
+      "content_hash": "a01375817cb9050abe386e30eca17d9185f76ebe0547b771c840f34ab1dfa360",
       "dossier_path": "07_PROJECT_LEARNING/olric-data-olric-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/olric-data-olric-learnings.md",
       "promoted_rules": [
@@ -437287,6 +437292,11 @@
           "number": 12291,
           "title": "#292): read the routing table only while holding its lock in the cluster iterato",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15309,
+          "title": "consolidate busy fragment regression tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -437294,7 +437304,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:30:08.450Z",
+      "verified_at": "2026-12-21T17:48:02.563Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -437336,10 +437346,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-olric-data-olric-architecture-intelligence-olric-data-olric-core-invariants.md",
       "title": "Architecture Intelligence: olric-data/olric Core Invariants",
       "repository": "olric-data/olric",
-      "source_version": "f70c1572",
-      "content_hash": "23ee4193fbb5164eda063faa861751b28f03d68b82ec5ea280fd249bfdc98ab5",
+      "source_version": "12e0d17e",
+      "content_hash": "54d84757e73244ff2586a36bdcc59eac8f66b89289a9df01084b8d429bb354f7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:30:09.401Z"
+      "persisted_at": "2026-12-21T17:48:04.086Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric",
@@ -437348,10 +437358,10 @@
       "relative_path": "08_VERIFICATION/olric-data-olric-verification-protocol-empirical-defect-shield-for-olric-data-ol.md",
       "title": "Verification Protocol: Empirical Defect Shield for olric-data/olric",
       "repository": "olric-data/olric",
-      "source_version": "f70c1572",
-      "content_hash": "5c556b1cf75655e8e7571cfa133ee8dc0ce7101ee5039e12821309fe7a7eb743",
+      "source_version": "12e0d17e",
+      "content_hash": "2b708943b735778eb53f1e87fcefe2280d9599cda5000f528207fe60330ef3e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:30:09.667Z"
+      "persisted_at": "2026-12-21T17:48:04.483Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear",
@@ -543125,13 +543135,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1IX3-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J4O0-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce79e21645461d274d8d142452ccad2fb54e80fa62b6feb611c50ac6a3abe05b",
+      "content_hash": "f5ec8f19e8d7481fd0798dde9b4ab64fe1644dda67d3c4fd3bf77be9d30938ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T16:38:35.272Z"
+      "persisted_at": "2026-12-21T17:48:15.841Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -551524,6 +551534,94 @@
       "content_hash": "8393a3066e8cb29cbae2b7ed559cf213df8d884003963aaf85b2cfd6167504e6",
       "domain_letter": "F",
       "persisted_at": "2026-12-21T17:33:10.585Z"
+    },
+    "rule-15308": {
+      "learning_id": "rule-15308",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15308,
+      "title": "Accept macOS peer-close errors in the fsmonitor timeout test",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "cb7fb5c2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T17:47:50.257Z"
+    },
+    "candidate_directive-accept-macos-peer-close-errors-in-the-fsmonitor-timeout-test": {
+      "item_id": "candidate_directive-accept-macos-peer-close-errors-in-the-fsmonitor-timeout-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J0C8-accept-macos-peer-close-errors-in-the-fsmonitor-timeout-test.md",
+      "title": "Accept macOS peer-close errors in the fsmonitor timeout test",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2fb2eb7dbea0e84203a133e122d9fb4129db75ec46e11524c5aeef029f627cb1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T17:48:10.234Z"
+    },
+    "rule-15309": {
+      "learning_id": "rule-15309",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15309,
+      "title": "consolidate busy fragment regression tests",
+      "source_url": "https://github.com/olric-data/olric",
+      "source_version": "12e0d17e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T17:48:02.563Z"
+    },
+    "candidate_directive-consolidate-busy-fragment-regression-tests": {
+      "item_id": "candidate_directive-consolidate-busy-fragment-regression-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IV95-consolidate-busy-fragment-regression-tests.md",
+      "title": "consolidate busy fragment regression tests",
+      "repository": "olric-data/olric",
+      "source_version": "12e0d17e",
+      "content_hash": "4a9c8b4578f415cabb1a31c4d95b1d1d652478b0434e01e65753e8e2f5a57653",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T17:48:03.643Z"
+    },
+    "candidate_directive-routingtable-consolidate-busy-fragment-regression-tests": {
+      "item_id": "candidate_directive-routingtable-consolidate-busy-fragment-regression-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J2LX-routingtable-consolidate-busy-fragment-regression-tests.md",
+      "title": "routingtable: consolidate busy fragment regression tests",
+      "repository": "olric-data-olric-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7202fdd68d9123c6d92b1dd814421c3601179f0900180214241c5ed3c26c616f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T17:48:13.174Z"
+    },
+    "domain_intelligence-architecture-intelligence-olric-data-olric-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-olric-data-olric-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-olric-data-olric-learnings-architecture-intelligence-olric-data-olric-learnings-.md",
+      "title": "Architecture Intelligence: olric-data-olric-learnings Core Invariants",
+      "repository": "olric-data-olric-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4e0e66cbe036b6e18c3b5bcf12cb5b7a51d62d6fe3d9e22d2eeac67fd3cea37a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T17:48:13.613Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/olric-data-olric-learnings-verification-protocol-empirical-defect-shield-for-olr.md",
+      "title": "Verification Protocol: Empirical Defect Shield for olric-data-olric-learnings",
+      "repository": "olric-data-olric-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94cd0e761f4663e7bbdc7acd0557246d3389e7829d4f3ae422620bfd58e22713",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T17:48:13.994Z"
     }
   },
   "ai-builder-brain": {

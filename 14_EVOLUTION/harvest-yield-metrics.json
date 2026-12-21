@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T17:33:00.626Z",
-  "total_cycles_completed": 19533,
-  "total_learnings_persisted": 19533,
-  "total_rules_promoted": 16550,
+  "last_updated": "2026-12-21T17:48:03.121Z",
+  "total_cycles_completed": 19535,
+  "total_learnings_persisted": 19535,
+  "total_rules_promoted": 16552,
   "history": [
-    {
-      "timestamp": "2026-12-20T12:16:48.606Z",
-      "repository": "rustls/rustls",
-      "learningId": "learn-github-rustls-rustls",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T12:16:50.659Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T12:16:53.111Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T17:33:00.626Z",
       "repository": "nolabs-ai/nono",
       "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T17:47:50.745Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T17:48:03.121Z",
+      "repository": "olric-data/olric",
+      "learningId": "learn-github-olric-data-olric",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

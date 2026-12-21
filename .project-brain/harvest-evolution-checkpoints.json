@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T17:33:11.751Z",
+  "last_updated": "2026-12-21T17:48:17.038Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T11:13:57.818Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-21T11:13:55.280Z",
+      "processed_at": "2026-12-21T17:48:14.429Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -643,7 +643,7 @@
       "staged_for_review": 1
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-20T00:41:22.458Z",
+      "processed_at": "2026-12-21T17:48:07.782Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5161,9 +5161,14 @@
       "processed_at": "2026-12-21T07:59:55.412Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "olric-data-olric-learnings.md": {
+      "processed_at": "2026-12-21T17:48:11.536Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12714,
+  "total_dossiers_evaluated": 12717,
   "total_canonical_promoted": 1133,
-  "total_staged_for_review": 9424
+  "total_staged_for_review": 9427
 }

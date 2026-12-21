@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "3a268c29",
+    "sourceVersion": "cb7fb5c2",
     "license": "Apache-2.0",
-    "contentHash": "cffd68c6374417ee44c0c64d3087b536d993d0b4ac2db5a2374908c6f0a927ed",
-    "lastHarvestedAt": "2026-12-20T00:41:05.659Z",
+    "contentHash": "38f37744bbc016165a987847146124fdc52875e7b55dd5e9dc4d21a78100d042",
+    "lastHarvestedAt": "2026-12-21T17:47:50.737Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -5513,10 +5513,10 @@
     "repository": "olric-data/olric",
     "platform": "github",
     "sourceUrl": "https://github.com/olric-data/olric",
-    "sourceVersion": "f70c1572",
+    "sourceVersion": "12e0d17e",
     "license": "Apache-2.0",
-    "contentHash": "532d1bb57369605edc4335881d77fc73ca44f00130bded581454dd36abc9fc27",
-    "lastHarvestedAt": "2026-12-09T03:30:08.790Z",
+    "contentHash": "a01375817cb9050abe386e30eca17d9185f76ebe0547b771c840f34ab1dfa360",
+    "lastHarvestedAt": "2026-12-21T17:48:03.113Z",
     "learningId": "learn-github-olric-data-olric"
   },
   "carbon-design-system-carbon-components-svelte": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T17:33:00.629Z",
+  "last_updated": "2026-12-21T17:48:03.126Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "cffd68c6374417ee44c0c64d3087b536d993d0b4ac2db5a2374908c6f0a927ed",
-      "verified_at": "2026-12-20T00:41:05.671Z",
+      "content_hash": "38f37744bbc016165a987847146124fdc52875e7b55dd5e9dc4d21a78100d042",
+      "verified_at": "2026-12-21T17:47:50.748Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:41:05.671Z"
+      "last_updated": "2026-12-21T17:47:50.748Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -8391,14 +8391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-olric-data-olric",
-      "content_hash": "532d1bb57369605edc4335881d77fc73ca44f00130bded581454dd36abc9fc27",
-      "verified_at": "2026-12-09T03:30:08.799Z",
+      "content_hash": "a01375817cb9050abe386e30eca17d9185f76ebe0547b771c840f34ab1dfa360",
+      "verified_at": "2026-12-21T17:48:03.125Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:30:08.799Z"
+      "last_updated": "2026-12-21T17:48:03.125Z"
     },
     "carbon-design-system/carbon-components-svelte": {
       "repository": "carbon-design-system/carbon-components-svelte",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T17:33:06.841Z",
+  "updated_at": "2026-12-21T17:48:12.541Z",
   "stats": {
-    "total_discovered": 21291,
-    "approved_pending_harvest": 20256,
+    "total_discovered": 21302,
+    "approved_pending_harvest": 20261,
     "harvested_count": 0,
-    "rejected_count": 1035,
+    "rejected_count": 1041,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20228,
+      "COMMUNITY_AND_EXPERT": 20239,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -461188,6 +461188,206 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
         "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-E6926E366301": {
+      "id": "SRC-E6926E366301",
+      "url": "https://github.com/GitoxideLabs/gitoxide/actions/runs/50732982260/job/156551321967",
+      "title": "https://github.com/GitoxideLabs/gitoxide/actions/runs/50732982260/job/156551321967",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:48:08.012Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-68F9AFA5F5B1": {
+      "id": "SRC-68F9AFA5F5B1",
+      "url": "http://192.0.2.1:81/slow",
+      "title": "http://192.0.2.1:81/slow",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T17:48:08.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-328B5688C84A": {
+      "id": "SRC-328B5688C84A",
+      "url": "http://pending.invalid/",
+      "title": "http://pending.invalid/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T17:48:08.520Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-95A7E671547B": {
+      "id": "SRC-95A7E671547B",
+      "url": "http://many_addrs:{port",
+      "title": "http://many_addrs:{port",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T17:48:08.809Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-98ECB5612230": {
+      "id": "SRC-98ECB5612230",
+      "url": "http://many-addrs.invalid/eventual",
+      "title": "http://many-addrs.invalid/eventual",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T17:48:09.056Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-9C8DD7B083FB": {
+      "id": "SRC-9C8DD7B083FB",
+      "url": "http://many_addrs:81/slow",
+      "title": "http://many_addrs:81/slow",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T17:48:09.310Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-3B8E58499B9B": {
+      "id": "SRC-3B8E58499B9B",
+      "url": "http://many-addrs.invalid/",
+      "title": "http://many-addrs.invalid/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T17:48:09.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-DF9DD6F08DB0": {
+      "id": "SRC-DF9DD6F08DB0",
+      "url": "https://github.com/olric-data/olric",
+      "title": "https://github.com/olric-data/olric",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:48:11.644Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/olric-data-olric-learnings.md",
+        "fileName": "olric-data-olric-learnings.md"
+      }
+    },
+    "SRC-F015BC5D8DB3": {
+      "id": "SRC-F015BC5D8DB3",
+      "url": "https://pkg.go.dev/regexp",
+      "title": "https://pkg.go.dev/regexp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:48:12.031Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/olric-data-olric-learnings.md",
+        "fileName": "olric-data-olric-learnings.md"
+      }
+    },
+    "SRC-4B05877F4521": {
+      "id": "SRC-4B05877F4521",
+      "url": "https://redis.io/topics/pipelining",
+      "title": "https://redis.io/topics/pipelining",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:48:12.297Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/olric-data-olric-learnings.md",
+        "fileName": "olric-data-olric-learnings.md"
+      }
+    },
+    "SRC-A2DCA6BD9DDA": {
+      "id": "SRC-A2DCA6BD9DDA",
+      "url": "https://github.com/olric-data/olric/blob/23297a60229b70fa5188ec5c4cc61668573e03ea/config/config.go",
+      "title": "https://github.com/olric-data/olric/blob/23297a60229b70fa5188ec5c4cc61668573e03ea/config/config.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:48:12.541Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/olric-data-olric-learnings.md",
+        "fileName": "olric-data-olric-learnings.md"
       }
     }
   }
