@@ -20777,3 +20777,5 @@ Every entry in this ledger must capture:
 | `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `631569bf` | Multi-dimensional audit evidence | 2026-12-21T11:36:54.639Z |
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `16e9fae1` | Multi-dimensional audit evidence | 2026-12-21T11:40:25.962Z |
 | `learn-dom-k-fca7e28c` | `project://cachix-devenv` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md` | 2026-12-21T11:41:12.635Z |
+| `learn-github-aio-libs-aiohttp` | `https://github.com/aio-libs/aiohttp` | `511f6675` | Multi-dimensional audit evidence | 2026-12-21T12:02:04.670Z |
+| `learn-dom-k-a00a6ccc` | `project://aio-libs-aiohttp` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md` | 2026-12-21T12:02:43.335Z |

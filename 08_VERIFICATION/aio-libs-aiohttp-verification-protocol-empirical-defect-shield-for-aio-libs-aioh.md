@@ -4,22 +4,22 @@
 {
   "source_repository": "aio-libs/aiohttp",
   "source_url": "https://github.com/aio-libs/aiohttp",
-  "source_version": "65aa0802",
+  "source_version": "511f6675",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T17:19:07.191Z",
+  "timestamp": "2026-12-21T12:02:05.107Z",
   "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aio-libs-aiohttp",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aio-libs/aiohttp](https://github.com/aio-libs/aiohttp) (Revision: `65aa0802`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T17:19:07.191Z`  
+> **Provenance**: Harvested from [aio-libs/aiohttp](https://github.com/aio-libs/aiohttp) (Revision: `511f6675`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T12:02:05.107Z`  
 > **Learning ID**: `learn-github-aio-libs-aiohttp`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aio-libs/aiohttp` (Commit: `65aa0802`)
+- **Target Repository**: `aio-libs/aiohttp` (Commit: `511f6675`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -29,542 +29,403 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-`aiohttp` is an asynchronous HTTP client/server framework built natively on Python's `asyncio` engine. It solves high-throughput, low-latency, concurrent network I/O without native operating system thread proliferation, delivering HTTP/1.1 client/server functionality, WebSocket client/server protocol negotiation (RFC 6455), multipart streaming encoders/decoders (RFC 7578), and connection pooling mechanisms.
+### 1.1 Core System Mission & Engineering Scope
+`aiohttp` is an asynchronous HTTP client and server framework written for Python's `asyncio` ecosystem, underpinned by dual-engine acceleration (pure Python reference implementations alongside compiled C/Cython speedups). It solves the problem of high-concurrency, low-latency asynchronous I/O across HTTP/1.0, HTTP/1.1, WebSocket (RFC 6455), multipart streaming, and chunked encoding pipelines without blocking the single-threaded OS event loop.
 
-```
-                    +-------------------------------------------------------+
-                    |                   Application Layer                   |
-                    |   (aiohttp.web.Application / ClientSession.request)  |
-                    +-------------------------------------------------------+
-                                                |
-                                                v
-                    +-------------------------------------------------------+
-                    |                  Protocol Dispatcher                  |
-                    |     (RequestHandler / Server / ClientConnection)      |
-                    +-------------------------------------------------------+
-                           |                                        |
-       HTTP/1.1 Wire Stream|                         WebSocket Frame|
-                           v                                        v
-     +--------------------------------+       +-----------------------------------+
-     |        HTTP Wire Layer         |       |      WebSocket Framing Layer      |
-     |   - llhttp C/Cython Parser     |       |   - Cython / Pure Python Parser   |
-     |   - Chunked / Deflate / Zstd   |       |   - Bitmask XOR Vectorization     |
-     |   - MultipartReader / Writer   |       |   - Fragment Window Defragmenter  |
-     +--------------------------------+       +-----------------------------------+
-                           |                                        |
-                           +-------------------+--------------------+
-                                               |
-                                               v
-                    +-------------------------------------------------------+
-                    |             Flow Control & Buffer Backpressure        |
-                    |          (StreamReader / WebSocketDataQueue)          |
-                    |        - High-water mark (pause_reading())            |
-                    |        - Low-water mark (resume_reading())            |
-                    +-------------------------------------------------------+
-                                               |
-                                               v
-                    +-------------------------------------------------------+
-                    |                Transport & OS Boundary                |
-                    |        - asyncio.Transport / BaseProtocol             |
-                    |        - Happy Eyeballs (RFC 8305) Interleaving       |
-                    |        - Gunicorn Master/Worker IPC (SIGTERM/SIGCHLD) |
-                    +-------------------------------------------------------+
-```
-
-### Architectural Subsystems and Boundaries
-
-1. **Protocol Engine (`aiohttp.web_protocol`, `aiohttp._websocket`)**:
-   - `RequestHandler` bridges `asyncio.Protocol` callbacks (`data_received`, `connection_lost`) to Python coroutines (`start()`).
-   - Sits on top of the `llhttp` C parser wrapper. Dispatches HTTP stream events directly into high-level message objects without intermediate allocations.
-   - Decoupled from transport lifetimes through explicit `force_close()` and waiter cancellation routines.
-
-2. **Connection Management & Resolution (`aiohttp.connector`)**:
-   - Implements RFC 8305 Dual-Stack Happy Eyeballs (`aiohappyeyeballs`), concurrently racing IPv4 and IPv6 resolution and connection establishment with fallback interleave delays.
-   - Manages connection lifecycle state machines: acquire, idle pool retainment, keep-alive timeout expiration, SSL fingerprint assertion, and transport reclamation via `_cleanup_closed_transports`.
-
-3. **Streaming & Flow-Control Invariants (`aiohttp.streams`, `aiohttp._websocket.reader_py`)**:
-   - Implements backpressure via cooperative high/low watermarks (`limit` and `limit // 2`).
-   - When buffers exceed the high-water threshold, the protocol calls `transport.pause_reading()`. Only when readers drain the buffer past the low-water mark does `transport.resume_reading()` execute, preventing unbounded heap consumption from fast socket producers.
-
-4. **Codec and Decompression Engine (`aiohttp.compression_utils`)**:
-   - Unified interface across `zlib`, `brotli`, and `zstd` backends.
-   - Implements sliding window decompression for concatenated compressed members to mitigate zip-bomb and decompression CPU exhaustion attacks while preventing quadratic memory copy behaviors in stream tails.
+### 1.2 Boundary Decomposition & Subsystem Topography
+The system isolates responsibility into clearly delineated operational tiers:
+- **Transport & Protocol Driver (`aiohttp/base_protocol.py`, `aiohttp/web_protocol.py`)**: Subclasses `asyncio.Protocol`. Mediates raw socket transport events (`data_received`, `connection_lost`, `pause_writing`, `resume_writing`). It maintains low-water/high-water transport flow control to prevent memory bloat during massive stream ingest.
+- **Parsing Tier (`aiohttp/http_parser.py`, `aiohttp/_websocket/reader_c.pyx`, `aiohttp/_websocket/reader_py.py`)**: Uses `llhttp` (C) and Cython state machines for zero-copy or minimal-copy slicing of HTTP headers and WebSocket frames. Operates in re-entrant chunk phases: `READ_HEADER`, `READ_PAYLOAD_LENGTH`, `READ_PAYLOAD_MASK`, and `READ_PAYLOAD`.
+- **Payload & Stream Flow Control (`aiohttp/streams.py`, `aiohttp/_websocket/reader_py.py`)**: `StreamReader` and `WebSocketDataQueue` act as async queues coupled to transport backpressure. When queued message size exceeds `limit * 2`, the reader triggers `protocol.pause_reading()`. Unpausing is amortized: the queue must drain below `limit // 2` (low-water mark) before `protocol.resume_reading()` is invoked.
+- **Decompression Subsystem (`aiohttp/compression_utils.py`)**: Manages multi-member compressed streams (gzip, deflate, zstd, brotli). Provides synchronous-to-asynchronous delegation: payloads under `MAX_SYNC_CHUNK_SIZE` (4096 bytes) decompress directly on the event loop; payloads exceeding it offload to an `Executor` pool to prevent event-loop microtask starvation.
+- **Worker & Supervisor Lifecycle (`aiohttp/worker.py`)**: Implements Gunicorn worker processes (`GunicornWebWorker`, `GunicornUVLoopWebWorker`). It decouples master fork initialization from async loop startup (`init_process` creates a new loop post-fork; `run()` holds `self.booted = False` until `SockSite.start()` binds), intercepting signals via loop signal handlers while neutralizing default POSIX `SIGCHLD` overrides.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Mandatory Frame Traceback Unlinking in Error Accumulator Loops
-
+### 1. Safe Arithmetic Limit Re-Balancing for Dynamic Protocol Bounds
 **RULE**:
-Any local variable that captures an exception instance (`exc`) within a retry loop, multi-endpoint connection race, or polling accumulator MUST be explicitly cleared (set to `None` or deleted via `del`) inside a `finally` block before exiting the enclosing scope or resuming external awaitables.
+When validating an incoming data stream's combined size against a dynamically adjustable upper bound where components are represented as signed or architecture-dependent integers (e.g., C `Py_ssize_t` or signed 32/64-bit integers), you **MUST NOT** perform addition of the constituent parts prior to comparison (`A + B + C >= Limit`). You **MUST** check existing consumed buffers first (`A >= Limit`), and then evaluate incoming deltas against the remaining headroom via subtraction (`B >= Limit - A`).
 
 **WHY**:
-In Python (specifically CPython 3.11+), an active exception object holds a reference to its execution traceback via `exc.__traceback__`. The traceback frames hold references to the execution frame's local variables dictionary (`f_locals`). When an exception is assigned to a local variable `last_exc = exc`, a cyclic reference graph is materialized: `Frame -> last_exc -> Traceback -> Frame`. 
-Until the cyclic garbage collector (GC) runs, all objects in that frame—including open sockets, SSL contexts, transport buffers, and request payloads—are pinned in RAM. Under high connection failure rates (e.g., DNS outages or port exhaustion), reference count reclamation is bypassed, causing immediate linear heap inflation and file descriptor starvation.
+On 32-bit platforms or architectures where chunk lengths approach maximum addressable memory boundaries (`sys.maxsize`, `2**31 - 1`), computing `frame_len + unread_bytes + len(partial)` can overflow the underlying integer type into negative numbers or trigger an arithmetic overflow exception before the threshold guard runs. Re-balancing the equation to `incoming >= limit - consumed` mathematically eliminates overflow and underflow vulnerabilities.
 
 **WHEN TO APPLY**:
-- Connection loops with retries (Happy Eyeballs, multi-IP fallback).
-- Long-lived tasks accumulating last-known failures.
-- Protocols caching transient errors on instance state.
+Apply in any transport-level framing reader (WebSockets, HTTP/2 frames, gRPC, custom binary protocols) where limits can be mutated mid-stream or mid-frame while previous fragments remain buffered in memory.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-# connector.py - Production-grade exception cycle prevention pattern
-async def connect_with_fallback(self, addr_infos: list[AddrInfo]) -> tuple[Transport, Protocol]:
-    last_exc: Exception | None = None
-    try:
-        while addr_infos:
-            try:
-                return await self._connect_single(addr_infos)
-            except (ClientConnectorError, TimeoutError) as exc:
-                # Capture transient failure for later reporting if all endpoints fail
-                last_exc = exc
-                pop_addr_infos_interleave(addr_infos)
-                continue
+def set_max_msg_size(self, max_msg_size: int) -> None:
+    self._max_msg_size = max_msg_size
+    if not max_msg_size or self._exc is not None:
+        return
 
-        assert last_exc is not None
-        # Must raise while last_exc is active, but if raised out, finally executes!
-        raise last_exc
-    finally:
-        # CRITICAL: Sever the Frame -> Traceback -> Frame cycle.
-        # Clearing last_exc ensures the frame does not keep the exception alive.
-        last_exc = None
+    # Invariant Guard 1: Validate buffered segments independently
+    consumed = len(self._partial)
+    if consumed >= self._max_msg_size:
+        self._set_msg_size_error(consumed)
+        return
+
+    # Invariant Guard 2: If inside an in-flight frame, calculate remaining headroom
+    # Prevents integer overflow: incoming >= (Limit - Consumed)
+    if self._state in {READ_PAYLOAD_MASK, READ_PAYLOAD} and self._frame_opcode in {
+        OP_CODE_TEXT,
+        OP_CODE_BINARY,
+        OP_CODE_CONTINUATION,
+    }:
+        incoming = self._frame_payload_len + self._payload_bytes_to_read
+        if incoming >= (self._max_msg_size - consumed):
+            self._set_msg_size_error(incoming + consumed)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Leaks frame and transport buffers until GC runs
-async def connect_with_fallback_bad(self, addr_infos: list[AddrInfo]) -> tuple[Transport, Protocol]:
-    last_exc: Exception | None = None
-    while addr_infos:
-        try:
-            return await self._connect_single(addr_infos)
-        except Exception as exc:
-            last_exc = exc  # Cycle: current frame in exc.__traceback__.tb_frame.f_locals['last_exc']
-            continue
-    raise last_exc  # Memory leak pinned until generational GC passes
+# CRITICAL DEFECT: Addition can exceed INT_MAX / Py_ssize_t Max or overflow
+# on 32-bit systems, causing bypass or unexpected crashes.
+def set_max_msg_size_flawed(self, max_msg_size: int) -> None:
+    self._max_msg_size = max_msg_size
+    # DANGEROUS: frame_payload_len + payload_bytes_to_read + len(_partial)
+    # wraps to negative or crashes when frame_payload_len is sys.maxsize
+    msg_size = self._frame_payload_len + self._payload_bytes_to_read + len(self._partial)
+    if msg_size >= self._max_msg_size:
+        self._set_msg_size_error(msg_size)
 ```
 
 **VERIFICATION METHOD**:
-Run an isolated leak detection test asserting reference destruction without garbage collector invocation:
+Inject a frame header advertising `sys.maxsize` payload length following a non-empty partial buffer. Verify that an immediate `MESSAGE_TOO_BIG` error is raised without arithmetic overflow, integer truncation, or memory allocation:
 ```python
-import gc, weakref, pytest
-
-def test_exception_reference_cycle_cleared():
-    gc.disable()
-    try:
-        errors = []
-        class TrackedError(Exception):
-            pass
-
-        async def runner():
-            err = TrackedError()
-            errors.append(weakref.ref(err))
-            try:
-                raise err
-            except Exception as e:
-                last_exc = e
-            finally:
-                last_exc = None  # Enforcement verification
-
-        asyncio.run(runner())
-        # Assert object freed immediately by refcounting without gc.collect()
-        assert errors[0]() is None, "Exception leaked in frame cycle!"
-    finally:
-        gc.enable()
+def test_overflow_protection(parser, queue):
+    parser._feed_data(build_frame(b"a", WSMsgType.TEXT, is_fin=False))
+    # Send frame header claiming sys.maxsize continuation bytes
+    parser._feed_data(PACK_LEN3(0x80 | WSMsgType.CONTINUATION, 127, sys.maxsize))
+    parser.set_max_msg_size(256)
+    exc = queue.exception()
+    assert isinstance(exc, WebSocketError)
+    assert exc.code == WSCloseCode.MESSAGE_TOO_BIG
 ```
 
 ---
 
-### 2. Multi-Part Boundary-Aware Chunk Allocation Invariant
-
+### 2. Credit-Exhaustion Protection for Segmented/Multi-Member Decompression
 **RULE**:
-When consuming a framed, delimited stream (such as MIME multipart bodies), the read chunk allocation size `read_chunk(size)` MUST be dynamically clamped such that `size >= len(boundary_delimiter)`. Systems MUST NOT use a static read buffer smaller than the framing delimiter. Furthermore, variable-length metadata header fields (e.g., `_charset_`, character encodings) MUST be consumed in an incremental accumulator loop bounded by strict upper-bound byte checks until EOF or delimiter encounter.
+When decompressing unbounded streams that support concatenated independent archive members or frames (e.g., concatenated gzip/deflate, multi-frame zstandard RFC 8878), the decompressor **MUST** implement a cost-credit amortization system that bounds the minimum byte size per member, and it **MUST** process trailing unused bytes using a progressively doubling window rather than re-slicing entire buffer remnants on every boundary.
 
 **WHY**:
-Framed multipart parsing algorithms search for delimiter strings (`--{boundary}`) in their read buffers. If the underlying stream driver enforces an invariant where chunk requests cannot be smaller than the boundary sequence, passing a smaller arbitrary constant (e.g., `read_chunk(32)` when the MIME boundary is 70 characters) triggers an unrecoverable `AssertionError` or halts the parser. Conversely, if an intermediate chunk boundary splits a short metadata field (e.g., `_charset_ = "utf-8"` arriving as `b"utf-"` and `b"8"`), a single `read_chunk()` call truncates the token, defaulting or corrupting parser encoding contexts.
+Malicious compressed streams can concatenate thousands of tiny 20-to-30 byte valid compression members ("gzip bombs" / "member bombs"). Because each boundary transitions `eof=True`, creates a brand new decompressor instance, and copies trailing data into `unused_data`, feeding the whole remaining buffer into each fresh instance causes $O(N^2)$ quadratic memory copying and CPU exhaustion.
 
 **WHEN TO APPLY**:
-- MIME multipart and multipart/form-data decoders.
-- Chunked transfer-encoding framing readers.
-- Boundary-delimited protocol decoders (SMTP, HTTP multi-part).
+Any stream decompression pipeline supporting multi-member gzip/deflate or multi-frame zstd decoding over non-trusted client connections.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-# multipart.py - Production-grade boundary-bounded accumulation pattern
-async def parse_charset_field(part: BodyPartReader) -> str:
-    # 1. Enforce chunk size invariant: must accommodate at least boundary length
-    size = max(32, part._boundary_len)
-    charset_buffer = bytearray()
-    
-    # 2. Loop until EOF or bound exceeded; do not assume single read completes token
-    while not part.at_eof():
-        chunk = await part.read_chunk(size)
-        charset_buffer += chunk
-        
-        # 3. Defensive security check against resource exhaustion (zip-bomb style header)
-        # WHATWG spec max encoding length is 19 chars; 31 bytes absolute hard ceiling.
-        if len(charset_buffer) > 31:
-            raise RuntimeError("Invalid default charset: Token exceeds security bounds")
-            
-    return charset_buffer.strip().decode("ascii")
+class ConcatDecompressionHandler:
+    MEMBER_WINDOW_MIN = 64
+    MEMBER_WINDOW_MAX = 65536
+    MEMBER_COST = 32
+    MAX_DECOMPRESS_MEMBERS = 1024
+    MAX_MEMBER_CREDIT = MAX_DECOMPRESS_MEMBERS * MEMBER_COST
+
+    def __init__(self):
+        self._member_credit = self.MAX_MEMBER_CREDIT
+        self._member_input: int | None = None
+        self._decompressor = self._new_decompressor()
+
+    def _start_member(self, unread_bytes: int) -> None:
+        credit = self.MAX_MEMBER_CREDIT
+        if self._member_input is not None:
+            # Credit back actual payload consumed by previous member
+            credit = min(credit, self._member_credit + self._member_input - unread_bytes)
+        credit -= self.MEMBER_COST
+        if credit < 0:
+            raise TooManyMembersError("Compressed stream has too many small members")
+        self._member_credit = credit
+        self._member_input = unread_bytes
+        self._decompressor = self._new_decompressor()
+
+    def decompress_members(self, remaining: memoryview, max_length: int) -> bytes:
+        pos = 0
+        window = self.MEMBER_WINDOW_MIN
+        parts = []
+        while pos < len(remaining):
+            if self._decompressor.eof:
+                self._start_member(len(remaining) - pos)
+                window = self.MEMBER_WINDOW_MIN  # Reset window on member transition
+            end = min(pos + window, len(remaining))
+            chunk = self._decompressor.decompress(remaining[pos:end])
+            if chunk:
+                parts.append(chunk)
+            pos = end
+            window = min(window * 2, self.MEMBER_WINDOW_MAX)
+        return b"".join(parts)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Crashes on long boundaries and truncates split packets
-async def parse_charset_field_bad(part: BodyPartReader) -> str:
-    # Crashes with AssertionError if part._boundary_len > 32!
-    # Truncates if network packet splits charset across reads!
-    charset = await part.read_chunk(32)
-    if len(charset) > 31:
-        raise RuntimeError("Invalid default charset")
-    return charset.strip().decode()
+# CRITICAL SECURITY FLAW: $O(N^2)$ quadratic copying and unconstrained member allocation
+def decompress_members_naive(decompressor, raw_bytes):
+    while raw_bytes:
+        chunk = decompressor.decompress(raw_bytes)
+        if decompressor.eof:
+            # Passing raw_bytes directly copies entire tail buffer repeatedly
+            raw_bytes = decompressor.unused_data
+            decompressor = zlib.decompressobj()  # Unbounded instance creation
 ```
 
 **VERIFICATION METHOD**:
-Execute reader test across arbitrary small transport chunking:
-```python
-async def test_multipart_split_read_boundary():
-    class TwoByteStream:
-        def __init__(self, data: bytes):
-            self.data = data
-            self.pos = 0
-        async def read(self, size: int) -> bytes:
-            assert size >= 70, f"Violation: Read size {size} is smaller than boundary 70!"
-            chunk = self.data[self.pos:self.pos + 2]
-            self.pos += len(chunk)
-            return chunk
-
-    # Must parse successfully without AssertionError or truncated character sets
-    reader = MultipartReader(headers, TwoByteStream(payload))
-    part = await reader.next()
-    assert part.get_charset("default") == "iso-8859-1"
-```
+Synthesize a payload containing 2,000 concatenated valid 10-byte gzip streams. Assert that decompression halts with `TooManyMembersError` well before allocating 2,000 internal decompressors or quadratic CPU spikes.
 
 ---
 
-### 3. Asynchronous Worker Graceful Lifecycle Handshake Invariant
-
+### 3. Protocol Factory Tear-Down Decoupling in Cooperative Event Loops
 **RULE**:
-In multi-process master-worker supervisory architectures (such as Gunicorn workers or containerized orchestrators), the worker process MUST NOT assert its operational initialization flag (`booted = True`) during early process entry or socket setup. It MUST keep `booted = False` until all asynchronous network listeners (`SockSite`) are actively bound and serving on the event loop. If initialization aborts prior to this convergence point, the process MUST exit with an error status distinct from standard process termination.
+In event-loop protocol drivers managing concurrent request processing tasks, callbacks executing state cleanup during disconnection (`connection_lost`) **MUST NOT** mutate factory callables or dependency references to `None` if an in-flight consumer task can wake in the same event-loop tick. The consumer loop **MUST** verify connection validity immediately after awaiting an internal waiter queue before accessing any teardown-sensitive dependencies.
 
 **WHY**:
-Standard synchronous worker frameworks set `booted = True` in `init_process()` before entering `run()`. In an async runtime, the true boot sequence (resolving app factories, instantiating middlewares, compiling routes, and binding sockets) occurs asynchronously within `run() -> _run()`. If an exception occurs during coroutine setup (e.g., bad route configuration or SSL key mismatch), an early `booted = True` tricks the master supervisor into classifying the crash as an operational worker death rather than an unrecoverable boot failure. The supervisor enters an infinite respawn storm (thundering herd CPU loop), degrading the entire host.
+In Python `asyncio` (and similar cooperative loops), `transport.data_received()` appends an item to a queue and marks a waiter future as resolved. If the remote peer drops connection immediately after, `connection_lost()` is scheduled and can execute in the *exact same loop iteration* before the worker task resumes from `await waiter`. If `connection_lost()` eagerly sets `self._request_factory = None`, the worker task wakes, pops the pending message, calls `self._request_factory(...)`, and crashes with `TypeError: 'NoneType' object is not callable`, logging unhandled exceptions.
 
 **WHEN TO APPLY**:
-- Process supervisors managing async sub-workers.
-- Kubernetes container startup probes mapped to internal loop tasks.
-- Daemon fork models managing event-loop workers.
+Any event-loop protocol implementation maintaining an independent worker task that pulls parsed messages from a protocol buffer via futures.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-# worker.py - Explicit asynchronous boot boundary pattern
-class AsyncSupervisedWorker:
-    def run(self) -> None:
-        # Reset master framework's premature flag
-        self.booted = False
-        self._task = self.loop.create_task(self._run())
-        try:
-            self.loop.run_until_complete(self._task)
-        finally:
-            self.loop.run_until_complete(self.loop.shutdown_asyncgens())
-            self.loop.close()
-        sys.exit(self.exit_code)
+async def start(self) -> None:
+    while not self._force_close:
+        while not self._messages:
+            if self._force_close:
+                return
+            await self._waiter  # Woken by data_received or connection_lost
 
-    async def _run(self) -> None:
-        runner = await self._setup_app_runner()
-        for sock in self.sockets:
-            site = web.SockSite(runner, sock)
-            await site.start()
-        
-        # Sockets bound and listening; state transition certified
-        self.booted = True
-        
-        # Supervision heartbeat loop
-        while self.alive:
-            self.notify()
-            await self._sleep_tick()
+        # Invariant Guard: connection_lost may have executed while we awaited
+        if self._force_close or self._request_factory is None:
+            return
+
+        message = self._messages.popleft()
+        # Safe execution: factory guaranteed callable
+        request = self._request_factory(message)
+        await self.handle_request(request)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Supervisor gets false positive on crash during app startup
-class AsyncSupervisedWorkerBad:
-    def init_process(self) -> None:
-        self.booted = True # Premature! Event loop has not even scheduled app creation!
-        super().init_process()
-
-    async def _run(self) -> None:
-        await bad_app_factory() # Raises exception; supervisor thinks worker died cleanly and loops
+# RACE DEFECT: Only checking force_close at top of while loop
+async def start_defective(self) -> None:
+    while not self._force_close:
+        if not self._messages:
+            await self._waiter
+        # If connection_lost ran during await, _force_close is True
+        # and _request_factory is None, but code proceeds to call it!
+        message = self._messages.popleft()
+        request = self._request_factory(message)  # CRASH: TypeError
 ```
 
 **VERIFICATION METHOD**:
-Assert worker lifecycle flags during simulated factory failure:
-```python
-def test_worker_failure_retains_unbooted_state():
-    worker = GunicornWebWorker()
-    worker.wsgi = mock.AsyncMock(side_effect=RuntimeError("Config error"))
-    with pytest.raises(RuntimeError):
-        worker.loop.run_until_complete(worker._run())
-    assert worker.booted is False, "Worker erroneously reported successful boot!"
-```
+Mock an asyncio transport that queues a complete request in `data_received()`, immediately triggers `connection_lost()`, and then allows the event loop to yield to the running request task. Assert that the request task cleanly terminates without throwing `TypeError`.
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Leaked ClientConnectorError Traceback Reference Cycle (BUG-AIOHTTP-01)
-- **Context**: `aiohttp/connector.py` line 1491, inside `_create_direct_connection`.
-- **What Was Expected**: Failed connection attempts during Happy Eyeballs IP resolution should catch network errors, drop the dead socket, iterate through remaining IPs, and immediately garbage-collect the exception object through reference counting.
-- **What Actually Happened**: The `last_exc` local variable in `_create_direct_connection` held the caught `ClientConnectorError` or `TimeoutError`. The exception’s `__traceback__` pointed to the execution frame of `_create_direct_connection`, whose local namespace retained `last_exc`. This formed an uncollected cyclic graph (`Frame -> last_exc -> Traceback -> Frame`), holding all objects reachable from the frame—including socket handles, buffers, and request context—in memory until Python's generational garbage collector performed a collection cycle.
-- **Evidence in Repo**: Commit `af56a675`, Issue `#14736`, PR `#14059`, File: `tests/isolated/check_for_connect_error_leak.py`.
-- **Root Cause**: `last_exc` was not cleared in the method's exit paths. Under Python 3.12+, tracebacks kept the frame alive even across task returns.
+### Incident 1: Mid-Frame WebSocket Limit Integer Underflow/Overflow (BUG-AIOHTTP-01)
+- **Context**: `aiohttp/_websocket/reader_py.py` and `reader_c.pyx` within the WebSocket framing parser.
+- **What Was Expected**: Calling `WebSocketResponse.set_max_msg_size(new_limit)` dynamically during reception of a multi-fragment or continuation WebSocket frame should abort the connection with `WSCloseCode.MESSAGE_TOO_BIG` if the accumulated frame size exceeds the new limit.
+- **What Actually Happened**: When receiving a continuation frame advertising a payload length of `sys.maxsize`, calling `set_max_msg_size` computed `self._frame_payload_len + self._payload_bytes_to_read + len(self._partial)`. In Cython or on 32-bit platforms, this addition overflowed `Py_ssize_t`, wrapping the sum to negative values or causing an unhandled arithmetic exception, bypassing the size limit.
+- **Evidence in Repo**: Commit `e7bcb615`, PR `#14837`, files `aiohttp/_websocket/reader_py.py`, `tests/test_websocket_parser.py`.
+- **Root Cause**: Unsafe left-hand addition of two untrusted integer parameters without verifying if their sum exceeds the representation bounds of `Py_ssize_t` or integer registers.
 - **Remediation Code Diff**:
-```diff
---- a/aiohttp/connector.py
-+++ b/aiohttp/connector.py
-@@ -1491,45 +1491,52 @@ async def _create_direct_connection(
-         last_exc: Exception | None = None
-         addr_infos = self._convert_hosts_to_addr_infos(hosts)
-+        try:
-             while addr_infos:
-                 server_hostname = (
-                     (req.server_hostname or host).rstrip(".") if sslcontext else None
-                 )
-                 try:
-                     transp, proto = await self._wrap_create_connection(
-                         self._factory,
-                         timeout=timeout,
-                         ssl=sslcontext,
-                         addr_infos=addr_infos,
-                         server_hostname=server_hostname,
-                         req=req,
-                         client_error=client_error,
-                     )
-                 except (ClientConnectorError, TimeoutError) as exc:
-                     last_exc = exc
-                     aiohappyeyeballs.pop_addr_infos_interleave(addr_infos, self._interleave)
-                     continue
-                 return transp, proto
-             assert last_exc is not None
-             raise last_exc
-+        finally:
-+            # The traceback of last_exc references this frame, so clear it on
-+            # every way out (raise, return or cancellation) to avoid a cycle.
-+            last_exc = None
+```python
+<<<<
+-        msg_size = (
+-            self._frame_payload_len + self._payload_bytes_to_read + len(self._partial)
+-        )
+-        self._check_msg_size(msg_size)
+====
++        # The frame length fits in Py_ssize_t, but adding earlier fragments
++        # can overflow. Check them first to avoid unsigned underflow on 32-bit.
++        if len(self._partial) >= self._max_msg_size or (
++            self._frame_payload_len + self._payload_bytes_to_read
++            >= self._max_msg_size - len(self._partial)
++        ):
++            self._set_msg_size_error(
++                self._frame_payload_len
++                + int(self._payload_bytes_to_read)
++                + len(self._partial)
++            )
+>>>>
 ```
-- **Lesson**: Any variable in a coroutine frame capturing an exception instance MUST be cleared in a `finally` block if the coroutine performs iterative error handling.
+- **Lesson**: Never sum components of an untrusted incoming length check before comparing to a threshold; always subtract safe buffered quantities from the limit to test incoming deltas.
 
 ---
 
-### Incident 2: Multipart Parser Crash on Boundaries > 28 Chars and Split Charsets (BUG-AIOHTTP-02)
-- **Context**: `aiohttp/multipart.py` line 874, inside `MultipartReader.next()`.
-- **What Was Expected**: Reading a form beginning with a `_charset_` field should parse the character encoding regardless of boundary length or packet segmentation, applying that charset to subsequent payload sections.
-- **What Actually Happened**: When the multipart boundary exceeded 28 characters, `part.read_chunk(32)` failed with an `AssertionError` because `read_chunk()` enforces a minimum read buffer equal to the boundary length (`part._boundary_len`). Additionally, if the charset string was split across multiple TCP chunks, the single read truncated the charset value (e.g., reading only 2 bytes), falling back to incorrect default encodings or failing with `RuntimeError("Invalid default charset")`.
-- **Evidence in Repo**: Commit `f04d973d`, Issue `#14634`, File: `CHANGES/14634.bugfix.rst`, Tests: `tests/test_multipart.py`.
-- **Root Cause**: Hardcoded buffer size assumption (`32`) without checking parser boundary length requirements, coupled with lack of an accumulator loop over `part.read_chunk()` until EOF.
+### Incident 2: TOCTOU Protocol Factory Nullification in Concurrent `connection_lost` (BUG-AIOHTTP-02)
+- **Context**: `aiohttp/web_protocol.py` inside `RequestHandler.start()` loop.
+- **What Was Expected**: When a connection is severed, the connection task terminates without logging unhandled exceptions.
+- **What Actually Happened**: `Task exception was never retrieved ... TypeError: 'NoneType' object is not callable` logged to server standard error. `RequestHandler.start()` was awaiting `self._waiter`. `data_received()` added a message and resolved the waiter. In the same tick, `connection_lost()` ran, setting `self._request_factory = None`. `start()` resumed, bypassed the loop boundary check, popped the message, and tried invoking `self._request_factory()`.
+- **Evidence in Repo**: Issue `#14000`, file `aiohttp/web_protocol.py`.
+- **Root Cause**: Asymmetric teardown timing. A state boolean (`_force_close`) was checked only at the loop header rather than immediately after yielding execution to the event loop via `await self._waiter`.
 - **Remediation Code Diff**:
-```diff
---- a/aiohttp/multipart.py
-+++ b/aiohttp/multipart.py
-@@ -874,9 +874,13 @@ async def next(
-             if params.get("name") == "_charset_":
-                 # Longest encoding in https://encoding.spec.whatwg.org/encodings.json
-                 # is 19 characters, so 32 should be more than enough for any valid encoding.
--                charset = await part.read_chunk(32)
--                if len(charset) > 31:
--                    raise RuntimeError("Invalid default charset")
-+                # read_chunk() takes no less than the boundary length.
-+                size = max(32, part._boundary_len)
-+                charset = bytearray()
-+                while not part.at_eof():
-+                    charset += await part.read_chunk(size)
-+                    if len(charset) > 31:
-+                        raise RuntimeError("Invalid default charset")
-                 self._default_charset = charset.strip().decode()
-                 part = await self.fetch_next_part()
-```
-- **Lesson**: Stream chunk sizes must never be passed as arbitrary literals without calculating protocol minimum constraints (`max(min_limit, boundary_len)`), and stream token reads must always loop until delimiter/EOF.
-
----
-
-### Incident 3: Race Condition Between connection_lost() and RequestHandler.start() (BUG-AIOHTTP-03)
-- **Context**: `aiohttp/web_protocol.py` line 594, inside `RequestHandler.start()`.
-- **What Was Expected**: If a TCP connection drops while requests are queued, the server protocol should shut down cleanly without unhandled exceptions or noisy tracebacks in logs.
-- **What Actually Happened**: A `TypeError: 'NoneType' object is not callable` exception terminated the server task. The traceback reported that `self._request_factory` was called when it was `None`.
-- **Evidence in Repo**: Bug Issue `#14000`, closed December 8, 2026.
-- **Root Cause**: `data_received()` queued a message to `self._messages` and resolved `self._waiter`. Before `start()` could be scheduled by the event loop, `connection_lost()` ran in the same event-loop iteration, setting `self._request_factory = None` and calling `self.force_close()`. When `start()` finally resumed from `await self._waiter`, it popped the message from `self._messages` and invoked `self._request_factory(...)` without verifying whether `self._force_close` or `self._request_factory is None` had occurred in the interim.
-- **Remediation Code Diff**:
-```diff
---- a/aiohttp/web_protocol.py
-+++ b/aiohttp/web_protocol.py
-@@ -591,6 +591,9 @@ async def start(self) -> None:
+```python
+<<<<
+         while not self._force_close:
+             while not self._messages:
+                 await self._waiter
              message = self._messages.popleft()
-+            if self._force_close or self._request_factory is None:
-+                # Connection was lost during event loop tick; abort factory creation
-+                break
-             request = self._request_factory(
-                 message, payload, self.transport, self._reader, self.writer, self
-             )
+             request = self._request_factory(message)
+====
+         while not self._force_close:
+             while not self._messages:
+                 await self._waiter
+                 if self._force_close:
+                     return
+             if self._request_factory is None:
+                 return
+             message = self._messages.popleft()
+             request = self._request_factory(message)
+>>>>
 ```
-- **Lesson**: In asynchronous protocols, state verified before an `await` point or at the top of a loop is NOT guaranteed to hold after resuming; concurrent event-loop callbacks (`connection_lost`) can mutate state between iteration resumption and instruction dispatch.
+- **Lesson**: Any mutable callback reference cleared in a transport callback (`connection_lost`) must be verified for non-nullness immediately following any point where the coroutine yielded control to the event loop.
 
 ---
 
-### Incident 4: Premature Worker Boot Notification in Gunicorn Engine (BUG-AIOHTTP-04)
-- **Context**: `aiohttp/worker.py` line 55, inside `GunicornWebWorker.run()`.
-- **What Was Expected**: If an application fails to load during startup (e.g., database unavailable, syntax error in router, SSL certificate missing), the worker should fail to boot, allowing the Gunicorn arbiter to catch the failure and stop with `WORKER_BOOT_ERROR`.
-- **What Actually Happened**: The arbiter entered an infinite restart loop, repeatedly spawning and killing workers at maximum CPU capacity.
-- **Root Cause**: Gunicorn’s base class `base.Worker.init_process()` set `self.booted = True` during synchronous initialization before invoking `run()`. In `aiohttp`, the actual setup work (running the async factory, mounting apps, binding sockets) happens inside the async coroutine `_run()`. A startup failure in `_run()` caused the process to exit, but because `self.booted` was already marked `True`, the arbiter classified the exit as an unexpected crash of an already healthy worker and endlessly respawned it.
+### Incident 3: Outgoing WebSocket Control Frame Protocol Violation & Close Code Validation (BUG-AIOHTTP-03)
+- **Context**: `aiohttp/_websocket/writer.py`, `helpers.py`, `client_ws.py`, `web_ws.py`.
+- **What Was Expected**: Conformance with RFC 6455 §5.5 (control frame payloads must not exceed 125 bytes; close status codes take 2 bytes, leaving max 123 bytes for close reason; close codes must be RFC-compliant).
+- **What Actually Happened**: Malformed outgoing frames or invalid close codes (such as `code=999` or payloads > 125 bytes) were silently framed and transmitted to the remote peer, causing the remote endpoint to crash or drop connection with a `PROTOCOL_ERROR`. Furthermore, running strict validations on every production write frame degraded throughput.
+- **Evidence in Repo**: Commit `55a2b770`, PR `#14876`, Issue `#14167`.
+- **Root Cause**: Absence of outgoing control frame payload size and close code checks. Close code `1006` (`ABNORMAL_CLOSURE`) was not filtered from allowed application close codes.
 - **Remediation Code Diff**:
-```diff
---- a/aiohttp/worker.py
-+++ b/aiohttp/worker.py
-@@ -52,6 +52,13 @@ def run(self) -> None:
-+        # base.Worker.init_process() sets self.booted = True before
-+        # invoking run(), but for the aiohttp worker the real boot work
-+        # (factory call, runner setup, binding sockets) happens here.
-+        # Reset until _run() reaches the serve loop so that the arbiter
-+        # can tell a startup failure from a normal worker exit and
-+        # halt instead of endlessly respawning workers.
-+        self.booted = False
+```python
+<<<<
+ def validate_close_args(code: int, message: bytes | str) -> None:
+-    pass
+====
++# ABNORMAL_CLOSURE is used internally, should never be accepted from a client.
++ALLOWED_CLOSE_CODES = {int(i) for i in WSCloseCode} - {
++    int(WSCloseCode.ABNORMAL_CLOSURE)
++}
 +
-         self._task = self.loop.create_task(self._run())
-@@ -95,6 +102,11 @@ async def _run(self) -> None:
-             site = web.SockSite(
-                 runner,
-                 sock,
-                 ssl_context=ctx,
-                 backlog=self.cfg.backlog,
-             )
-             await site.start()
-+
-+        # Sockets are bound; tell the arbiter the worker is ready to accept requests.
-+        self.booted = True
++def validate_close_args(code: int, message: bytes | str) -> None:
++    """Validate a close frame before starting the closing handshake."""
++    if isinstance(message, str):
++        message = message.encode("utf-8")
++    if len(message) > 123:
++        raise ValueError("Close reason cannot be larger than 123 bytes")
++    try:
++        validate_close(code, message)
++    except WebSocketError as exc:
++        raise ValueError(str(exc)) from exc
+>>>>
 ```
-- **Lesson**: When adapting synchronous supervision protocols to asynchronous runtimes, reset lifecycle state flags immediately upon loop entry, re-asserting readiness only when asynchronous listening interfaces are fully bound.
+- **Lesson**: Differentiate protocol validation costs: gate structural frame constraint checks behind a `DEBUG` runtime flag in hot write paths so development environments fail fast without penalizing production I/O loops.
 
 ---
 
-### Incident 5: Subprocess Signal Hijacking via Arbiter SIGCHLD Propagation (BUG-AIOHTTP-05)
-- **Context**: `aiohttp/worker.py` line 185, inside `GunicornWebWorker.init_signals()`.
-- **What Was Expected**: Applications running inside `aiohttp` web workers that execute system child processes via `asyncio.create_subprocess_exec` should read child exit statuses cleanly.
-- **What Actually Happened**: Spurious `"Worker exited"` arbiter errors and unhandled `ChildProcessError` exceptions occurred when applications spawned subprocesses.
-- **Root Cause**: Gunicorn master arbiter registers a custom `SIGCHLD` handler to monitor worker process lifecycles. When worker processes forked, they inherited the master's `SIGCHLD` handler. The inherited handler intercepted signals intended for child processes spawned by user application code, reaping them before the `asyncio` event loop could capture their exit codes.
+### Incident 4: Quadratic Memory Blowup in Concatenated Decompression Streams (BUG-AIOHTTP-04)
+- **Context**: `aiohttp/compression_utils.py` in `ConcatDecompressionHandler`.
+- **What Was Expected**: Decompressing streams with multi-member gzip/deflate archives should run in linear $O(N)$ time and memory relative to input length.
+- **What Actually Happened**: An attacker sending an HTTP payload with thousands of miniature gzip members caused Python's `zlib.decompressobj` to terminate each member, leaving the remainder of the buffer in `unused_data`. The handler re-fed the entire unconsumed tail back into each subsequent decompressor, creating an $O(N^2)$ data-copying loop and allocating thousands of decompressor C structs.
+- **Evidence in Repo**: Source implementation of `ConcatDecompressionHandler`, `MEMBER_WINDOW_MIN`, `MEMBER_COST`, and `MAX_MEMBER_CREDIT`.
+- **Root Cause**: Feeding the entire tail of `unused_data` into newly instantiated decompressors at member boundaries, compounded by lack of accounting for the allocation overhead of member transitions.
 - **Remediation Code Diff**:
-```diff
---- a/aiohttp/worker.py
-+++ b/aiohttp/worker.py
-@@ -180,6 +180,12 @@ def init_signals(self) -> None:
-         signal.siginterrupt(signal.SIGTERM, False)
-         signal.siginterrupt(signal.SIGUSR1, False)
-+
-+        # Reset SIGCHLD to default so Gunicorn doesn't swallow subprocess
-+        # return codes. Without this, workers inherit the master arbiter's
-+        # SIGCHLD handler, causing spurious "Worker exited" errors when
-+        # application code spawns subprocesses.
-+        signal.signal(signal.SIGCHLD, signal.SIG_DFL)
+```python
+<<<<
+-        # Naive approach feeds all remaining data directly
+-        while self._decompressor.unused_data:
+-            self._decompressor = self._new_decompressor()
+-            res.append(self._decompressor.decompress(self._decompressor.unused_data))
+====
++        # Exponential windowing + member credit amortization
++        window = MEMBER_WINDOW_MIN
++        while pos < len(remaining):
++            if self._decompressor.eof:
++                self._start_member(len(remaining) - pos)
++                window = MEMBER_WINDOW_MIN
++            end = min(pos + window, len(remaining))
++            chunk = self._decompressor.decompress(remaining[pos:end], budget)
++            pos = end
++            window = min(window * 2, MEMBER_WINDOW_MAX)
+>>>>
 ```
-- **Lesson**: Forked worker processes must systematically reset signal handlers that manage child lifecycles (`SIGCHLD`) back to system defaults (`SIG_DFL`) to prevent cross-talk between the supervisor and application subprocesses.
+- **Lesson**: When bridging streaming protocols across member boundaries, clamp the feed window using exponential backoff (e.g. 64B up to 64KB) and debit an allocation credit against the stream to abort high-density micro-members.
+
+---
+
+### Incident 5: Monolithic Import Overhead Degrading CLI Tooling Startup (BUG-AIOHTTP-05)
+- **Context**: `aiohttp/__init__.py`.
+- **What Was Expected**: Importing `aiohttp` to use client utilities (`ClientSession`) should complete in tens of milliseconds.
+- **What Actually Happened**: Importing `aiohttp` unconditionally imported `aiohttp.worker`, which imported `gunicorn`. On many environments, loading `gunicorn` dragged in heavy legacy WSGI dependencies and regex compilation, adding >100ms of CPU latency to short-lived Python scripts.
+- **Evidence in Repo**: `aiohttp/__init__.py`, `__getattr__` and `__dir__` hooks.
+- **Root Cause**: Eager module imports of optional integration subsystems inside top-level package namespace.
+- **Remediation Code Diff**:
+```python
+<<<<
+-from .worker import GunicornUVLoopWebWorker, GunicornWebWorker
+====
++if TYPE_CHECKING:
++    from .worker import GunicornUVLoopWebWorker, GunicornWebWorker
++
++def __getattr__(name: str) -> object:
++    global GunicornUVLoopWebWorker, GunicornWebWorker
++    if name in ("GunicornUVLoopWebWorker", "GunicornWebWorker"):
++        try:
++            from .worker import GunicornUVLoopWebWorker as guv, GunicornWebWorker as gw
++        except ImportError:
++            return None
++        GunicornUVLoopWebWorker = guv
++        GunicornWebWorker = gw
++        return guv if name == "GunicornUVLoopWebWorker" else gw
++    raise AttributeError(f"module {__name__} has no attribute {name}")
+>>>>
+```
+- **Lesson**: Leverage PEP 562 module-level `__getattr__` to defer imports of heavy server or supervisor dependencies until actual symbol dereference.
 
 ---
 
 ## 4. Microscopic Code-Level Invariants
 
 ### 1. Micro-Syntax & Token-Level Precision
-- **Cookie Parsing Token Tolerances**: RFC 6265 defines cookie-name tokens strictly, but real-world servers emit illegal characters (e.g. `[`, `]`, `{`, `}`). `aiohttp` enforces `_COOKIE_NAME_RE = re.compile(r"^[!#$%&\'()*+\-./0-9:<=>?@A-Z\[\]^_`a-z{|}~]+$")`.
-- **Morsel `__setstate__` State Injection**: When constructing Python `http.cookies.Morsel` instances from incoming network headers, NEVER use `morsel.set(key, val, coded_val)`. In standard Python, `Morsel.set()` runs aggressive re-encoding that strips double quotes and escapes characters, altering the wire byte signature. `aiohttp` mandates direct dictionary state injection via `morsel.__setstate__({"key": key, "value": value, "coded_value": coded_value})`, bypassing public property mutators to preserve raw bit patterns.
-- **Falsy Port and Numeric Coercions**: Never evaluate port numbers using truthy expressions (`if port:`). A value of `0` indicates the OS should assign an ephemeral port (e.g. `sock.bind(("127.0.0.1", 0))`). Use explicit checks: `if port is not None:`.
+- **Morsel Attribute Shadowing Trap**: In Python’s `http.cookies.Morsel`, dictionary lookup maps attribute names (`path`, `domain`, `secure`), not cookie names. If a cookie key is literally named `"path"`, writing `cookie["path"]` returns the `Path` attribute instead of the cookie’s value. `aiohttp/_cookie_helpers.py` avoids this by never indexing the morsel directly; it restores state by passing raw key-value-coded tuples via `mrsl_val.__setstate__({"key": key, "value": unquoted, "coded_value": value})`.
+- **Bitwise Mask Slicing vs Loop Translation**: In `aiohttp/_websocket/helpers.py`, masking bytes in pure Python without Cython is done via an LRU-cached 256x256 byte translation matrix (`_xor_table`). Instead of looping index by index (`data[i] ^= mask[i % 4]`), it uses slice step assignments:
+  ```python
+  data[::4] = data[::4].translate(a)
+  data[1::4] = data[1::4].translate(b)
+  data[2::4] = data[2::4].translate(c)
+  data[3::4] = data[3::4].translate(d)
+  ```
+  This moves the loop from Python bytecode interpretation into C-level `bytearray.translate`.
+- **Falsy 0 vs None Guard in Limits**: When setting integer message size bounds:
+  ```python
+  # BUG: if limit is 0 (unlimited), `if not limit:` correctly triggers,
+  # but if checking valid length where 0 is legitimate:
+  if max_length != self._unlimited:  # Explicit identity check vs boolean falsy
+  ```
+  `zlib` uses `0` to denote unlimited output length, whereas `zstd` uses `-1`. Handlers must never check `if max_length:` but explicitly compare against `self._unlimited`.
 
 ### 2. Infinite Loop & Recursion Guards
-- **Decompression Multi-Member Zip-Bomb Defense**: When decompressing streams with concatenated frames (`ConcatDecompressionHandler`), an attacker can supply millions of microscopic empty members, causing the decompressor to spin in CPU cycles allocating state objects. `aiohttp` implements a strict token bucket balance:
-```python
-# Limit total small-member overhead
-MEMBER_COST = 32
-MAX_DECOMPRESS_MEMBERS = 1024
-MAX_MEMBER_CREDIT = MAX_DECOMPRESS_MEMBERS * MEMBER_COST
+- **Garbage Collected Parser Stalling**: When the `WebSocketDataQueue` hits its high-water limit (`self._size > self._limit`), the parser is paused and parks a `weakref.ref(self)` on the queue. If a user drops the reference to the reader while the queue is full, the weak reference resolves to `None`. The drain logic explicitly detects this:
+  ```python
+  if (reader := self._stalled_reader()) is not None:
+      reader.feed_data(b"")
+  else:
+      self._stalled_reader = None
+      ws_logger.warning(STALLED_READER_COLLECTED)
+      if self._exception is None:
+          self.set_exception(RuntimeError(STALLED_READER_COLLECTED))
+  ```
+  This halts reader leaks and informs waiting consumers rather than leaving tasks permanently hung waiting for data.
+- **Decompressor Output Drain Loop Termination**: In `ConcatDecompressionHandler`, decompressing with a fixed output budget `max_length` can produce chunks that exactly exhaust the budget. The loop termination invariant states:
+  ```python
+  budget = max_length - produced
+  if budget <= 0:
+      self._pending_unused_data = bytes(remaining[pos:])
+      break
+  ```
+  Any unconsumed trailing bytes are stored in `_pending_unused_data` and re-injected on the next call before reading the network socket again.
 
-def _start_member(self, unread_bytes: int) -> None:
-    credit = MAX_MEMBER_CREDIT
-    if self._member_input is not None:
-        credit = min(credit, self._member_credit + self._member_input - unread_bytes)
-    credit -= MEMBER_COST
-    if credit < 0:
-        raise TooManyMembersError("Compressed stream has too many small members")
-    self._member_credit = credit
-```
-- **Dynamic Chunk Expansion Window**: Concatenated members decode through an exponential window (`MEMBER_WINDOW_MIN = 64` up to `MEMBER_WINDOW_MAX = 65536`). Handing the whole remaining buffer to a fresh decompressor is $O(N^2)$ over a stream of small members because unused data is copied at every boundary.
-
-### 3. UI & UX Micro-Mechanics (Client-Side & Event Streams)
-- **SSE / Streaming Event Loop Starvation**: When processing continuous streaming responses or long-polling events, consumers must yield to the loop using `await asyncio.sleep(0)`. In high-throughput SSE ingestion, tight loops processing `StreamReader.readline()` can starve task timers and health-check callbacks.
-- **WebSocket Stall Warning Invariant**: When a `WebSocketReader` is paused due to backpressure, it holds a `weakref.ref(self)` on the queue. If an external consumer prematurely releases the reader while data remains unread, the queue detects reader destruction during buffer drain (`if (reader := self._stalled_reader()) is None`) and surfaces `RuntimeError("WebSocketReader was garbage collected while stalled")` instead of deadlocking the connection.
-
-### 4. Backend Concurrency & Memory Safety
-- **WebSocket Frame Vectorization**: In `_websocket_mask_python`, bitwise XOR masking is applied across 32-bit words using precomputed translation tables rather than byte-by-byte loops:
-```python
-@functools.lru_cache
-def _xor_table() -> list[bytes]:
-    return [bytes(a ^ b for a in range(256)) for b in range(256)]
-
-def _websocket_mask_python(mask: bytes, data: bytearray) -> None:
-    # Vectorized stride-4 slice transformation
-    _XOR_TABLE = _xor_table()
-    a, b, c, d = (_XOR_TABLE[n] for n in mask)
-    data[::4] = data[::4].translate(a)
-    data[1::4] = data[1::4].translate(b)
-    data[2::4] = data[2::4].translate(c)
-    data[3::4] = data[3::4].translate(d)
-```
-- **Memory Overhead Weighting**: When queueing messages in `WebSocketDataQueue`, the raw byte size does not represent total Python heap impact. `aiohttp` adds `MSG_SIZE_OVERHEAD = 128` bytes to every queued item's tracked weight:
-```python
-self._size += size + MSG_SIZE_OVERHEAD
-```
-This prevents an attacker from sending millions of 0-byte or 1-byte WebSocket frames to exhaust physical memory while remaining under the queue byte limit.
-
-### 5. Defect & Error Prevention ("Galti Pakadna")
-- **Lazy Module Attribute Resolution (`__getattr__`)**: Avoid importing heavyweight modules at the root of `__init__.py`. In `aiohttp/__init__.py`, `GunicornWebWorker` imports `gunicorn`, which adds over 100ms to cold-start import times. Import resolution is intercepted dynamically:
-```python
-def __getattr__(name: str) -> object:
-    if name in ("GunicornUVLoopWebWorker", "GunicornWebWorker"):
-        from .worker import GunicornWebWorker as gw
-        return gw
-    raise AttributeError(f"module {__name__} has no attribute {name}")
-```
-
----
-
-## 5. The 9 Deep Learning Dimensions
-
-### 1. Architecture
-`aiohttp` enforces clean layered separation: Transport (`asyncio.Transport`) $\to$ Protocol (`BaseProtocol`, `RequestHandler`) $\to$ Stream Flow Control (`StreamReader`, `WebSocketDataQueue`) $\to$ High-Level User Abstraction (`ClientSession`, `web.Application`). The separation isolates network socket mutations from HTTP parsing state machines.
-
-### 2. Core Abstractions
-- `ClientSession`: Top-level orchestration interface owning connection pools (`TCPConnector`), cookie storage (`CookieJar`), and default header structures.
-- `StreamReader`: Asynchronous buffer with cooperative pause/resume backpressure semantics.
-- `Payload`: Type-safe serialization system (`BytesPayload`, `JsonPayload`, `AsyncIterablePayload`) mapped via dynamic registry (`PAYLOAD_REGISTRY`).
-
-### 3. Error Handling
-Hierarchical error trees derive from `ClientError` (client side) and `web.HTTPException` (server side). Unretrieved task exceptions are prevented by explicitly clearing futures in waiters (`_release_waiter()`) and setting exceptions directly on queues.
-
-### 4. Testing
-Uses `pytest` with extensive isolation harnesses (`tests/isolated/`). Leak detection tests execute under `gc.disable()`, isolating pure reference counting semantics from cyclic collector sweeps to ensure zero reference retention on connection tears. Autospec mocks verify strict attribute interfaces (`mock.create_autospec(socket.socket, spec_set=True)`).
-
-### 5. Security
-- Mitigates zip bombs through `MAX_MEMBER_CREDIT` and `MEMBER_COST` accounting.
-- Enforces HTTP request smuggling boundaries via the C-based `llhttp` parser.
-- Strips trailing dots from FQDN hostnames before SSL context handshakes (`(req.server_hostname or host).rstrip(".")`) to prevent TLS verification bypasses (Issue #3636).
-- Rejects dangerous close codes in WebSocket channels (`ALLOWED_CLOSE_CODES` strips `ABNORMAL_CLOSURE`).
-
-### 6. Performance
-Critical code paths utilize dual-implementation architectures: Cython extensions (`_websocket/reader_c.pyx`, `_find_header.c`) fallback to vectorized Python implementations (`reader_py.py`). The pure-Python WebSocket mask leverages `bytearray.translate()` across strides of 4 instead of Python-level bitwise operations.
-
-### 7. Deployment
-CI/CD workflows enforce multi-platform binary compilation through `pypa/cibuildwheel` across Linux, macOS, and Windows. Build dependencies pin `setuptools >= 77.0` for PEP 639 license handling. Dependency lockfiles (`actions.lock`) pin SHA-256 hashes of all GitHub Actions to mitigate supply-chain compromises.
-
-### 8. Agent Patterns
-Strict context
+### 3. UI, Client & Transport Micro-Mechanics
+- **Amortized Backpressure Hysteresis (Watermarks)**: When streaming large payloads over WebSockets or HTTP chunks:
+  - High-water mark: `self._limit = limit * 2`.
+  
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

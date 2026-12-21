@@ -1210164,3 +1210164,318 @@ fn test_toctou_mutation_rejection() {
 ```
 
 ---
+
+
+---
+
+## 15260. Safe Arithmetic Limit Re-Balancing for Dynamic Protocol Bounds (Harvested from aio-libs/aiohttp)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Safe Arithmetic Limit Re-Balancing for Dynamic Protocol Bounds",
+  "source": "aio-libs/aiohttp",
+  "source_url": "https://github.com/aio-libs/aiohttp",
+  "source_version": "511f6675",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T12:02:01.765Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aio-libs-aiohttp",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aio-libs/aiohttp](https://github.com/aio-libs/aiohttp) (Revision: `511f6675`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When validating an incoming data stream's combined size against a dynamically adjustable upper bound where components are represented as signed or architecture-dependent integers (e.g., C `Py_ssize_t` or signed 32/64-bit integers), you **MUST NOT** perform addition of the constituent parts prior to comparison (`A + B + C >= Limit`). You **MUST** check existing consumed buffers first (`A >= Limit`), and then evaluate incoming deltas against the remaining headroom via subtraction (`B >= Limit - A`).
+
+**WHY**:
+On 32-bit platforms or architectures where chunk lengths approach maximum addressable memory boundaries (`sys.maxsize`, `2**31 - 1`), computing `frame_len + unread_bytes + len(partial)` can overflow the underlying integer type into negative numbers or trigger an arithmetic overflow exception before the threshold guard runs. Re-balancing the equation to `incoming >= limit - consumed` mathematically eliminates overflow and underflow vulnerabilities.
+
+**WHEN TO APPLY**:
+Apply in any transport-level framing reader (WebSockets, HTTP/2 frames, gRPC, custom binary protocols) where limits can be mutated mid-stream or mid-frame while previous fragments remain buffered in memory.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+def set_max_msg_size(self, max_msg_size: int) -> None:
+    self._max_msg_size = max_msg_size
+    if not max_msg_size or self._exc is not None:
+        return
+
+    # Invariant Guard 1: Validate buffered segments independently
+    consumed = len(self._partial)
+    if consumed >= self._max_msg_size:
+        self._set_msg_size_error(consumed)
+        return
+
+    # Invariant Guard 2: If inside an in-flight frame, calculate remaining headroom
+    # Prevents integer overflow: incoming >= (Limit - Consumed)
+    if self._state in {READ_PAYLOAD_MASK, READ_PAYLOAD} and self._frame_opcode in {
+        OP_CODE_TEXT,
+        OP_CODE_BINARY,
+        OP_CODE_CONTINUATION,
+    }:
+        incoming = self._frame_payload_len + self._payload_bytes_to_read
+        if incoming >= (self._max_msg_size - consumed):
+            self._set_msg_size_error(incoming + consumed)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# CRITICAL DEFECT: Addition can exceed INT_MAX / Py_ssize_t Max or overflow
+# on 32-bit systems, causing bypass or unexpected crashes.
+def set_max_msg_size_flawed(self, max_msg_size: int) -> None:
+    self._max_msg_size = max_msg_size
+    # DANGEROUS: frame_payload_len + payload_bytes_to_read + len(_partial)
+    # wraps to negative or crashes when frame_payload_len is sys.maxsize
+    msg_size = self._frame_payload_len + self._payload_bytes_to_read + len(self._partial)
+    if msg_size >= self._max_msg_size:
+        self._set_msg_size_error(msg_size)
+```
+
+**VERIFICATION METHOD**:
+Inject a frame header advertising `sys.maxsize` payload length following a non-empty partial buffer. Verify that an immediate `MESSAGE_TOO_BIG` error is raised without arithmetic overflow, integer truncation, or memory allocation:
+```python
+def test_overflow_protection(parser, queue):
+    parser._feed_data(build_frame(b"a", WSMsgType.TEXT, is_fin=False))
+    # Send frame header claiming sys.maxsize continuation bytes
+    parser._feed_data(PACK_LEN3(0x80 | WSMsgType.CONTINUATION, 127, sys.maxsize))
+    parser.set_max_msg_size(256)
+    exc = queue.exception()
+    assert isinstance(exc, WebSocketError)
+    assert exc.code == WSCloseCode.MESSAGE_TOO_BIG
+```
+
+---
+
+
+---
+
+## 15261. Credit-Exhaustion Protection for Segmented/Multi-Member Decompression (Harvested from aio-libs/aiohttp)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Credit-Exhaustion Protection for Segmented/Multi-Member Decompression",
+  "source": "aio-libs/aiohttp",
+  "source_url": "https://github.com/aio-libs/aiohttp",
+  "source_version": "511f6675",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T12:02:02.690Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aio-libs-aiohttp",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aio-libs/aiohttp](https://github.com/aio-libs/aiohttp) (Revision: `511f6675`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When decompressing unbounded streams that support concatenated independent archive members or frames (e.g., concatenated gzip/deflate, multi-frame zstandard RFC 8878), the decompressor **MUST** implement a cost-credit amortization system that bounds the minimum byte size per member, and it **MUST** process trailing unused bytes using a progressively doubling window rather than re-slicing entire buffer remnants on every boundary.
+
+**WHY**:
+Malicious compressed streams can concatenate thousands of tiny 20-to-30 byte valid compression members ("gzip bombs" / "member bombs"). Because each boundary transitions `eof=True`, creates a brand new decompressor instance, and copies trailing data into `unused_data`, feeding the whole remaining buffer into each fresh instance causes $O(N^2)$ quadratic memory copying and CPU exhaustion.
+
+**WHEN TO APPLY**:
+Any stream decompression pipeline supporting multi-member gzip/deflate or multi-frame zstd decoding over non-trusted client connections.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+class ConcatDecompressionHandler:
+    MEMBER_WINDOW_MIN = 64
+    MEMBER_WINDOW_MAX = 65536
+    MEMBER_COST = 32
+    MAX_DECOMPRESS_MEMBERS = 1024
+    MAX_MEMBER_CREDIT = MAX_DECOMPRESS_MEMBERS * MEMBER_COST
+
+    def __init__(self):
+        self._member_credit = self.MAX_MEMBER_CREDIT
+        self._member_input: int | None = None
+        self._decompressor = self._new_decompressor()
+
+    def _start_member(self, unread_bytes: int) -> None:
+        credit = self.MAX_MEMBER_CREDIT
+        if self._member_input is not None:
+            # Credit back actual payload consumed by previous member
+            credit = min(credit, self._member_credit + self._member_input - unread_bytes)
+        credit -= self.MEMBER_COST
+        if credit < 0:
+            raise TooManyMembersError("Compressed stream has too many small members")
+        self._member_credit = credit
+        self._member_input = unread_bytes
+        self._decompressor = self._new_decompressor()
+
+    def decompress_members(self, remaining: memoryview, max_length: int) -> bytes:
+        pos = 0
+        window = self.MEMBER_WINDOW_MIN
+        parts = []
+        while pos < len(remaining):
+            if self._decompressor.eof:
+                self._start_member(len(remaining) - pos)
+                window = self.MEMBER_WINDOW_MIN  # Reset window on member transition
+            end = min(pos + window, len(remaining))
+            chunk = self._decompressor.decompress(remaining[pos:end])
+            if chunk:
+                parts.append(chunk)
+            pos = end
+            window = min(window * 2, self.MEMBER_WINDOW_MAX)
+        return b"".join(parts)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# CRITICAL SECURITY FLAW: $O(N^2)$ quadratic copying and unconstrained member allocation
+def decompress_members_naive(decompressor, raw_bytes):
+    while raw_bytes:
+        chunk = decompressor.decompress(raw_bytes)
+        if decompressor.eof:
+            # Passing raw_bytes directly copies entire tail buffer repeatedly
+            raw_bytes = decompressor.unused_data
+            decompressor = zlib.decompressobj()  # Unbounded instance creation
+```
+
+**VERIFICATION METHOD**:
+Synthesize a payload containing 2,000 concatenated valid 10-byte gzip streams. Assert that decompression halts with `TooManyMembersError` well before allocating 2,000 internal decompressors or quadratic CPU spikes.
+
+---
+
+
+---
+
+## 15262. Protocol Factory Tear-Down Decoupling in Cooperative Event Loops (Harvested from aio-libs/aiohttp)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Protocol Factory Tear-Down Decoupling in Cooperative Event Loops",
+  "source": "aio-libs/aiohttp",
+  "source_url": "https://github.com/aio-libs/aiohttp",
+  "source_version": "511f6675",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T12:02:03.572Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aio-libs-aiohttp",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aio-libs/aiohttp](https://github.com/aio-libs/aiohttp) (Revision: `511f6675`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In event-loop protocol drivers managing concurrent request processing tasks, callbacks executing state cleanup during disconnection (`connection_lost`) **MUST NOT** mutate factory callables or dependency references to `None` if an in-flight consumer task can wake in the same event-loop tick. The consumer loop **MUST** verify connection validity immediately after awaiting an internal waiter queue before accessing any teardown-sensitive dependencies.
+
+**WHY**:
+In Python `asyncio` (and similar cooperative loops), `transport.data_received()` appends an item to a queue and marks a waiter future as resolved. If the remote peer drops connection immediately after, `connection_lost()` is scheduled and can execute in the *exact same loop iteration* before the worker task resumes from `await waiter`. If `connection_lost()` eagerly sets `self._request_factory = None`, the worker task wakes, pops the pending message, calls `self._request_factory(...)`, and crashes with `TypeError: 'NoneType' object is not callable`, logging unhandled exceptions.
+
+**WHEN TO APPLY**:
+Any event-loop protocol implementation maintaining an independent worker task that pulls parsed messages from a protocol buffer via futures.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+async def start(self) -> None:
+    while not self._force_close:
+        while not self._messages:
+            if self._force_close:
+                return
+            await self._waiter  # Woken by data_received or connection_lost
+
+        # Invariant Guard: connection_lost may have executed while we awaited
+        if self._force_close or self._request_factory is None:
+            return
+
+        message = self._messages.popleft()
+        # Safe execution: factory guaranteed callable
+        request = self._request_factory(message)
+        await self.handle_request(request)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# RACE DEFECT: Only checking force_close at top of while loop
+async def start_defective(self) -> None:
+    while not self._force_close:
+        if not self._messages:
+            await self._waiter
+        # If connection_lost ran during await, _force_close is True
+        # and _request_factory is None, but code proceeds to call it!
+        message = self._messages.popleft()
+        request = self._request_factory(message)  # CRASH: TypeError
+```
+
+**VERIFICATION METHOD**:
+Mock an asyncio transport that queues a complete request in `data_received()`, immediately triggers `connection_lost()`, and then allows the event loop to yield to the running request task. Assert that the request task cleanly terminates without throwing `TypeError`.
+
+---

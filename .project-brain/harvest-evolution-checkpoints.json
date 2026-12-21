@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T11:41:22.517Z",
+  "last_updated": "2026-12-21T12:02:52.225Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T11:13:57.818Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-21T06:25:00.857Z",
+      "processed_at": "2026-12-21T12:02:50.153Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-21T11:41:19.828Z",
+      "processed_at": "2026-12-21T12:02:47.718Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -873,9 +873,9 @@
       "staged_for_review": 1
     },
     "aio-libs-aiohttp-learnings.md": {
-      "processed_at": "2026-12-15T17:19:53.408Z",
+      "processed_at": "2026-12-21T12:02:43.435Z",
       "promoted_canonical": 1,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "agent-field-agentfield-learnings.md": {
       "processed_at": "2026-12-18T05:53:11.824Z",
@@ -5163,7 +5163,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12651,
-  "total_canonical_promoted": 1130,
-  "total_staged_for_review": 9365
+  "total_dossiers_evaluated": 12654,
+  "total_canonical_promoted": 1131,
+  "total_staged_for_review": 9368
 }

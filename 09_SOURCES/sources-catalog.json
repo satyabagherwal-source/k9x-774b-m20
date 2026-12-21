@@ -9673,10 +9673,10 @@
     "repository": "aio-libs/aiohttp",
     "platform": "github",
     "sourceUrl": "https://github.com/aio-libs/aiohttp",
-    "sourceVersion": "65aa0802",
+    "sourceVersion": "511f6675",
     "license": "Apache-2.0",
-    "contentHash": "13041b45fe1327077b8ac3cbc6f86091aeccc843526908dd9033cc2b72fae347",
-    "lastHarvestedAt": "2026-12-15T17:19:06.726Z",
+    "contentHash": "762642437162809a27d1cea43597d19106197bc652d9e635fd2de1012ba2ca15",
+    "lastHarvestedAt": "2026-12-21T12:02:04.670Z",
     "learningId": "learn-github-aio-libs-aiohttp"
   },
   "iplug2-iplug2": {

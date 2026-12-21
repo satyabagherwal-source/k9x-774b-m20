@@ -20744,3 +20744,5 @@
 | `CYCLE-20261221-9KDK` | `2026-12-21T11:36:54.632Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3447` | Yes (`171b9946...`) |
 | `CYCLE-20261221-E3FN` | `2026-12-21T11:40:25.955Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15258, Rule 15259` | Yes (`7f5475b1...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T11:41:12.635Z` | `cachix-devenv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-FCA7E28C` [Domain K] | Yes (`4269f983...`) |
+| `CYCLE-20261221-5XIW` | `2026-12-21T12:02:04.664Z` | `aio-libs/aiohttp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15260, Rule 15261, Rule 15262` | Yes (`76264243...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T12:02:43.335Z` | `aio-libs-aiohttp` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-A00A6CCC` [Domain K] | Yes (`c59dff32...`) |

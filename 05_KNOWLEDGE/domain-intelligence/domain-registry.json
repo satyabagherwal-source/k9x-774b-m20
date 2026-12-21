@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T11:41:21.659Z",
-  "total_records": 4564,
+  "last_updated": "2026-12-21T12:02:51.532Z",
+  "total_records": 4565,
   "domains": {
     "A": {
       "total": 55,
@@ -4163,7 +4163,7 @@
       ]
     },
     "K": {
-      "total": 377,
+      "total": 378,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4541,7 +4541,8 @@
         "DOM-K-B1F6D4CF",
         "domain_intelligence-quality-verification-intelligence-sharkdp-bat-core-invariants",
         "domain_intelligence-quality-verification-intelligence-sharkdp-bat-learnings-core-invariants",
-        "DOM-K-FCA7E28C"
+        "DOM-K-FCA7E28C",
+        "DOM-K-A00A6CCC"
       ]
     },
     "L": {
@@ -13955,8 +13956,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "6a4996bc8ef2b6a934d1833b42e871e6b9126ac8bb87a219109433acc4e334aa",
-      "created_at": "2026-12-21T06:25:02.241Z"
+      "content_hash": "f1440855e720cb5d81215233a17a5829dd11fa8fe62e52ca5a57abf5bf73ee96",
+      "created_at": "2026-12-21T12:02:51.532Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17355,8 +17356,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "0c82709555643cf1fc3abf13cc3e9e6264db9d8c4378a1fe19d3a7b02a5a2f74",
-      "created_at": "2026-12-21T11:41:21.659Z"
+      "content_hash": "4103679b9c8655fb080739085f4ca3634f2188045ec30771890e993d622dd2f9",
+      "created_at": "2026-12-21T12:02:49.361Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -27413,8 +27414,8 @@
       "title": "Technical Construction Intelligence: aio-libs/aiohttp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aio-libs-aiohttp-technical-construction-intelligence-aio-libs-aiohttp-core-invar.md",
       "repository": "aio-libs/aiohttp",
-      "content_hash": "1bff7626a7df4b82cc205436ffe99e127c488d1ff3b2d2b56fc145cc4fb00334",
-      "created_at": "2026-12-07T12:27:41.533Z"
+      "content_hash": "6623a40b3155fc80a70e5c16660c5e6cc8cb855d100603837766e57fbe376f19",
+      "created_at": "2026-12-21T12:02:06.324Z"
     },
     "domain_intelligence-architecture-intelligence-wzh4869-appports-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wzh4869-appports-core-invariants",
@@ -27440,8 +27441,8 @@
       "title": "Technical Construction Intelligence: aio-libs-aiohttp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aio-libs-aiohttp-learnings-technical-construction-intelligence-aio-libs-aiohttp-.md",
       "repository": "aio-libs-aiohttp-learnings",
-      "content_hash": "7e881f0e1a0b8e8b09018579da3b0680d04dbef5a0e92b7d913f5a6baa2145d2",
-      "created_at": "2026-12-07T12:27:59.568Z"
+      "content_hash": "b2190caa16ce8ca8b996e2980b8454c0126680a6c5495a505a1e136119dadb76",
+      "created_at": "2026-12-21T12:02:46.877Z"
     },
     "domain_intelligence-architecture-intelligence-wzh4869-appports-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wzh4869-appports-learnings-core-invariants",
@@ -82321,6 +82322,40 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T11:41:12.543Z"
+    },
+    "DOM-K-A00A6CCC": {
+      "record_id": "DOM-K-A00A6CCC",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Mid-Frame WebSocket Limit Integer Underflow/Overflow (BUG-AIOHTTP-01)",
+      "content": "Never sum components of an untrusted incoming length check before comparing to a threshold; always subtract safe buffered quantities from the limit to test incoming deltas.",
+      "content_hash": "c59dff32a5ee201d584e6389471d962d73606785bf52776d70735af4b5008610",
+      "summary": "Unsafe left-hand addition of two untrusted integer parameters without verifying if their sum exceeds the representation bounds of `Py_ssize_ -> Never sum components of an untrusted incoming length check before comparing to a threshold; always subtract safe buffered quantities from th",
+      "provenance": {
+        "source_uri": "project://aio-libs-aiohttp/aio-libs-aiohttp-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T12:02:09.760Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aio-libs-aiohttp)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `e7bcb615`, PR `#14837`, files `aiohttp/_websocket/reader_py.py`, `tests/test_websocket_parser.py`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T12:02:43.243Z"
     }
   }
 }
