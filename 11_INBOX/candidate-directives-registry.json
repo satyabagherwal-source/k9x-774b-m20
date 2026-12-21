@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T00:28:41.014Z",
+  "last_updated": "2026-12-21T00:41:05.037Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,14 +17601,14 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-SRAS",
+      "id": "CD-U619",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SRAS-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-U619-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-20",
+      "date_staged": "2026-12-21",
       "domain_letter": "D"
     },
     {
@@ -173441,6 +173441,57 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B2FD7E-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-U1M6",
+      "directive_title": "regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check`",
+      "source_repo": "oven-sh-bun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-U1M6-regressions-from-1-4-in-module-resolution-node-http-bun-build-bun-check.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TXT7",
+      "directive_title": "screen the embedded IPv4 in NAT64 translations in WebhookApprover",
+      "source_repo": "microsoft/agent-governance-toolkit",
+      "source_commit": "c2e5be62",
+      "staged_file": "11_INBOX/candidate-directives/CD-TXT7-screen-the-embedded-ipv4-in-nat64-translations-in-webhookapprover.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F3E235",
+      "directive_title": "regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oven-sh-bun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F3E235-regressions-from-1-4-in-module-resolutio.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-U4HF",
+      "directive_title": "dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover",
+      "source_repo": "microsoft-agent-governance-toolkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-U4HF-dotnet-screen-the-embedded-ipv4-in-nat64-translations-in-webhookapprover.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F99C04",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F99C04-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-21"
     }
   ]

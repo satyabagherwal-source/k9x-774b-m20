@@ -4,17 +4,17 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "cca3b523",
+  "source_version": "bf196100",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-19T06:31:22.324Z",
+  "timestamp": "2026-12-21T00:40:46.676Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `cca3b523`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-19T06:31:22.324Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `bf196100`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T00:40:46.676Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
@@ -30,7 +30,7 @@ During deep inspection of oven-sh/bun, modular boundaries, performance character
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:31:19.904Z  
+> **Harvest Timestamp**: 2026-12-21T00:40:44.334Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of oven-sh/bun, modular boundaries, performance character
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97384 stars
+- **Stars / Engagement**: 97467 stars
 
 ---
 
@@ -986,11 +986,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #51209** (2026-12-19): **Bun 1.5.0: hyperid counter-based ID generation is 1.6x slower than Node**
-  *Symptoms*: ### What version of Bun is running?  1.5.0+9749a871a  ### What platform is your computer?  Linux 7.2.12 x86_64 (native, no VM)  ### What steps can reproduce the bug?  Install `hyperid@3.3.0`.  `hyperid-gen.mjs`:  ```js // hyperid@3.3.0 counter-based IDs, default or { urlSafe: true }. // Usage: node hyperid-gen.mjs default|urlsafe [count] import hyperid from 'hyperid'; const generate = hyperid({ urlSafe: process.argv[2] === 'urlsafe' }), count = Number(process.argv[3] ?? 50_000_000); let check = 0; for (let i = 0; i < count; i++) { const id = generate(); check = (check + id.length + id.charCodeAt(0)) >>> 0; } console.log(check); ```  ```sh node hyperid-gen.mjs default bun hyperid-gen.mjs default node hyperid-gen.mjs urlsafe bun hyperid-gen.mjs urlsafe ```  ### What is the expected behavior?  About the same time as Node.  ### What do you see instead?  | Command | Metric | Node v26.15.1 | Bun 1.4.5 | Bun 1.5.0 | 1.5.0 / Node | 1.4.5 → 1.5.0 | |---|---|---:|---:|---:|---:|---| | `hyperid-gen.mjs default` | wall s | 1.375 [1.356–1.495] | 2.131 [2.076–2.223] | 2.244 [2.164–2.301] | 1.63x | +5.3%, no clear change | | `hyperid-gen.mjs urlsafe` | wall s | 1.376 [1.355–1.518] | 2.150 [2.069–2.172] | 2.219 [2.159–2.275] | 1.61x | +3.2%, no clear change |  50,000,000 IDs per process. No clear change from 1.4.5: the 1.5.0 medians are 3% to 5% higher, but the ranges overlap.  ### Additional information  Measured with Hyperfine 2.0.0 (`hyperfine -N --runs 4 --warmup 1 --metrics memory_peak_
+- **Issue #51230** (2026-12-19): **aws4 S3 part-upload signing: calls 2,001 to 12,000 use 10.25 µs of CPU each on Bun 1.5.0, 7.75 µs on Bun 1.4.5 (1.32 times) and 9.01 µs on Node 26.15.1**
+  *Symptoms*: ### What version of Bun is running?  1.5.0+9749a871a  ### What platform is your computer?  Linux 7.2.12 x86_64  ### What steps can reproduce the bug?  1. `mkdir repro && cd repro && bun add aws4@1.13.2` 2. Save this as `repro-put.mjs`:  ```js // usage: <node|bun> repro-put.mjs // aws4@1.13.2 signs 12,000 GET requests, then 12,000 multipart-upload PUT requests (a query string and a 1 KiB body hash). // Prints CPU per call (user + system, whole process) in calls 2,001 to 12,000 of each phase, and the share outside the main thread. import { createHash } from 'node:crypto'; import { appendFileSync, readFileSync } from 'node:fs'; import { createRequire } from 'node:module';  const aws4 = createRequire(import.meta.url)('aws4'); const CREDS = { accessKeyId: 'AKIAIOSFODNN7EXAMPLE', secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY' }; const sha = (s) => createHash('sha256').update(s).digest('hex'); const host = 'examplebucket.s3.amazonaws.com'; const body = 'x'.repeat(1024); const get = () =>   aws4.sign(     { host, path: '/2022/05/media/upload/photo-131.webp', method: 'GET', headers: { 'X-Amz-Content-Sha256': sha('') }, service: 's3', region: 'us-east-1' },     CREDS,   ).headers.Authorization; const put = () =>   aws4.sign(     {       host,       path: '/big/file.bin?partNumber=7&uploadId=VXBsb2FkIElEIGZvciA2aWWpbmcncyBteS1tb3ZpZS5tMnRzIHVwbG9hZA',       method: 'PUT',       headers: { 'Content-Type': 'application/octet-stream', 'X-Amz-Content-Sha256': sha(body) },      
 
-- **Issue #51208** (2026-12-19): **Bun 1.5.0: nanoid customAlphabet is 1.3x to 1.6x slower than Node**
-  *Symptoms*: ### What version of Bun is running?  1.5.0+9749a871a  ### What platform is your computer?  Linux 7.2.12 x86_64 (native, no VM)  ### What steps can reproduce the bug?  Install `nanoid@5.0.7`.  `nanoid-alphabet.mjs`:  ```js // nanoid@5.0.7 customAlphabet over 62 characters; generate IDs of the given length. // Usage: node nanoid-alphabet.mjs <length> [count] import { customAlphabet } from 'nanoid'; const size = Number(process.argv[2] ?? 8), count = Number(process.argv[3] ?? 10_000_000); const generate = customAlphabet('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', size); let check = 0; for (let i = 0; i < count; i++) { const id = generate(); check = (check + id.length + id.charCodeAt(0)) >>> 0; } console.log(check); ```  ```sh node nanoid-alphabet.mjs 8 bun nanoid-alphabet.mjs 8 node nanoid-alphabet.mjs 21 bun nanoid-alphabet.mjs 21 ```  ### What is the expected behavior?  About the same time as Node.  ### What do you see instead?  | Command | Metric | Node v26.15.1 | Bun 1.4.5 | Bun 1.5.0 | 1.5.0 / Node | 1.4.5 → 1.5.0 | |---|---|---:|---:|---:|---:|---| | `nanoid-alphabet.mjs 8` | wall s | 0.579 [0.569–0.607] | 0.995 [0.949–1.025] | 0.932 [0.905–0.960] | 1.61x | -6.3%, no clear change | | `nanoid-alphabet.mjs 21` | wall s | 1.356 [1.340–1.379] | 1.780 [1.745–1.858] | 1.755 [1.717–1.785] | 1.29x | -1.4%, no clear change |  10,000,000 IDs per process. The 8-character case is the furthest behind Node (1.61x). No clear change from 1.4.5.  ### Additional informa
+- **Issue #51217** (2026-12-19): **aws4 request signing: calls 2,001 to 12,000 use 9.19 µs of CPU each on Bun 1.5.0, 6.83 µs on Node 26.15.1 (1.35 times)**
+  *Symptoms*: ### What version of Bun is running?  1.5.0+9749a871a  ### What platform is your computer?  Linux 7.2.12 x86_64  ### What steps can reproduce the bug?  1. `mkdir repro && cd repro && bun add aws4@1.13.2` 2. Save this as `repro.mjs`:  ```js // usage: <node|bun> repro.mjs import { createHash } from 'node:crypto'; import { appendFileSync, readFileSync } from 'node:fs'; import { createRequire } from 'node:module';  const aws4 = createRequire(import.meta.url)('aws4'); const CREDS = { accessKeyId: 'AKIAIOSFODNN7EXAMPLE', secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY' }; const sha = (s) => createHash('sha256').update(s).digest('hex'); const url = new URL('https://examplebucket.s3.amazonaws.com/2022/05/media/upload/facebook-131__m4qhsQzwMdHCoc6UnBOYv.webp'); const sign = () =>   aws4.sign(     { host: url.host, path: url.pathname + url.search, method: 'GET', headers: { 'X-Amz-Content-Sha256': sha('') }, service: 's3', region: 'us-east-1' },     CREDS,   ).headers.Authorization;  const mainNs = () => Number(readFileSync('/proc/thread-self/schedstat', 'utf8').split(' ')[0]); const t0 = process.hrtime.bigint(), c0 = process.cpuUsage(), m0 = mainNs(); const at = []; let done = 0; for (const target of [2000, 12000, 25000, 50000, 100000, 200000, 210000]) {   for (; done < target; done++) sign();   const c = process.cpuUsage(c0);   at.push({ calls: done, wallMs: Number(process.hrtime.bigint() - t0) / 1e6, cpuMs: (c.user + c.system) / 1e3, mainMs: (mainNs() - m0) / 1e6 }); } // µ
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1007,1179 +1007,620 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b153f21` (2026-12-18)
-**Commit Message**: Stop failed require() calls from leaking memory until Bun panics (#51100)
-
-A failed require() dropped the cached listing of a folder and never freed it, so programs that probe for optional files grew until Bun panicked. A folder is now read again in place, and a package is read again only if its folders changed. The name stores no longer have a limit of 8.4 million names.
-
-**File**: `src/bun_alloc/lib.rs` (modified, +63/-43)
-```diff
-@@ -852,14 +852,6 @@ impl IndexType {
-     const fn is_overflow(self) -> bool {
-         (self.0 >> 31) != 0
-     }
--    #[inline]
--    pub(crate) fn set_index(&mut self, index: u32) {
--        self.0 = (self.0 & 0x8000_0000) | (index & 0x7FFF_FFFF);
--    }
--    #[inline]
--    pub(crate) fn set_is_overflow(&mut self, v: bool) {
--        self.0 = (self.0 & 0x7FFF_FFFF) | ((v as u32) << 31);
--    }
- }
- 
- const NOT_FOUND: IndexType = IndexType::new(u32::MAX >> 1, false); // maxInt(u31)
-@@ -1230,7 +1222,7 @@ pub type IndexMap = HashMap<HashKeyType, IndexType, IndexMapHasher>;
- 
- #[derive(Clone, Copy)]
- pub struct Result {
--    hash: HashKeyType,
-+    pub hash: HashKeyType,
-     pub index: IndexType,
-     pub status: ItemStatus,
- }
-@@ -1397,8 +1389,8 @@ pub struct BSSStringList<
- 
- struct BSSStringListUnused {
-     backing_buf: &'static mut [MaybeUninit<u8>],
--    /// One slot per string: limits the string count, and LSan finds heap strings through it.
--    slice_buf: BSSSlots<&'static [u8], BSS_OVERFLOW_BLOCK_SIZE, OVERFLOW_MAX_BLOCKS>,
-+    /// One slot per string: LSan finds heap strings through it.
-+    slice_buf: BSSSlots<&'static [u8], BSS_OVERFLOW_BLOCK_SIZE, { usize::MAX }>,
- }
- 
- mod sealed {
-@@ -1628,44 +1620,38 @@ impl<ValueType, const COUNT: usize, const REMOVE_TRAILING_SLASHES: bool>
-         }
-     }
- 
-+    /// Gives the key a new slot. Slots are never freed, and one that it had keeps its value.
-     pub fn put(
-         &mut self,
-         result: &mut Result,
-         value: ValueType,
-     ) -> core::result::Result<&mut ValueType, AllocError> {
-         let _guard = self.mutex.lock();
- 
--        if result.index.index() == NOT_FOUND.index() || result.index.index() == UNASSIGNED.index() {
--            result
--                .index
--                .set_is_overflow(self.backing_buf_used as usize > Self::MAX_INDEX);
--            if result.index.is_overflow() {
--                result.index.set_index(self.overflow_list.len());
--            } else {
--                result.index.set_index(self.backing_buf_used as u32);
--                self.backing_buf_used += 1;
--            }
--        }
--
--        // Insert into `index` only after the slot is materialized below, so a
-+        // Insert into `index` only after the slot is materialized, so a
-         // failed (fallible) `append` can't leave a dangling hash -> index entry.
--        let ret = if result.index.is_overflow() {
--            if self.overflow_list.len() == result.index.index() {
--                self.overflow_list.append(value)?
--            } else {
--                let ptr = self.overflow_list.at_index_mut(result.index);
--                *ptr = value;
--                ptr
--            }
-+        let (index, ret) = if self.backing_buf_used as usize > Self::MAX_INDEX {
-+            let index = IndexType::new(self.overflow_list.len(), true);
-+            (index, self.overflow_list.append(value)?)
-         } else {
--            let idx = result.index.index() as usize;
--            // Raw write — fresh slots are uninit; no drop glue runs.
--            self.backing_buf[idx].write(value)
-+            let index = self.backing_buf_used;
-+            self.backing_buf_used += 1;
-+            let slot = self.backing_buf[index as usize].write(value);
-+            (IndexType::new(index.into(), false), slot)
-         };
--        self.index.insert(result.hash, result.index);
-+        result.index = index;
-+        self.index.insert(result.hash, index);
-         Ok(ret)
-     }
- 
-+    /// Gives the key a slot that `put` has made, for this key or for another.
-+    pub fn link(&mut self, result: &mut Result, index: IndexType) -> &mut ValueType {
-+        let _guard = self.mutex.lock();
-+        result.index = index;
-+        self.index.insert(result.hash, index);
-+        Self::slot_at(&mut self.overflow_list, &mut self.backing_buf, index).expect("made by put")
-+    }
-+
-     /// Returns true if the entry was removed.
-     pub fn remove(&mut self, denormalized_key: &[u8]) -> bool {
-         let _guard = self.mutex.lock();
-@@ -1682,6 +1668,8 @@ pub struct BSSOnceMap<ValueType: 'static, const COUNT: usize>(Mutex<BSSOnceMapIn
- 
- struct BSSOnceMapInner<ValueType: 'static> {
-     index: HashMap<HashKeyType, OnceSlot<ValueType>, IndexMapHasher>,
-+    /// The slot that a key has lost, for the `put` of an equal value.
-+    removed: HashMap<HashKeyType, &'static Option<ValueType>, IndexMapHasher>,
-     slots: BSSSlots<Option<ValueType>, BSS_OVERFLOW_BLOCK_SIZE, OVERFLOW_MAX_BLOCKS>,
- }
- 
-@@ -1706,6 +1694,7 @@ impl<ValueType, const COUNT: usize> BSSOnceMap<ValueType, COUNT> {
-         let (this, backing_buf) = bss_lazy_slice(COUNT);
-         this.write(Self(Mutex::new(BSSOnceMapInner {
-             index: HashMap::default(),
-+            removed: HashMap::default(),
-             slots: BSSSlots::new(backing_buf),
-         })))
-     }
-@@ -1720,29 +1709,60 @@ impl<ValueType, const COUNT: usize> BSSOnceMap<ValueType, COUNT> {
-         self.0.lock().index.insert(result.has
-```
-
-**File**: `src/collections/array_hash_map.rs` (modified, +4/-5)
-```diff
-@@ -1794,20 +1794,19 @@ impl<V, A: MapAllocator> StringHashMap<V, A> {
-     /// [`put_static_key`] with a caller-supplied hash. `hash` MUST equal
-     /// `self.hash_key(key)` (see [`hash_key`]); the insert trusts it without
-     /// recomputing. Same zero-copy / `'static`-key contract as [`put_static_key`]:
--    /// overwrites the value if the key is already present.
-+    /// overwrites the value if the key is already present, and returns it.
-     #[inline]
--    pub fn put_static_key_hashed(&mut self, hash: u64, key: &'static [u8], value: V) {
-+    pub fn put_static_key_hashed(&mut self, hash: u64, key: &'static [u8], value: V) -> Option<V> {
-         use hashbrown::hash_map::RawEntryMut;
-         match self
-             .inner
-             .raw_entry_mut()
-             .from_key_hashed_nocheck(hash, key)
-         {
--            RawEntryMut::Occupied(mut e) => {
--                e.insert(value);
--            }
-+            RawEntryMut::Occupied(mut e) => Some(e.insert(value)),
-             RawEntryMut::Vacant(e) => {
-                 e.insert_hashed_nocheck(hash, StringHashMapKey::borrowed(key), value);
-+                None
-             }
-         }
-     }
-```
-
-**File**: `src/jsc/hot_reloader.rs` (modified, +4/-3)
-```diff
-@@ -518,8 +518,6 @@ impl bun_watcher::WatcherContext for HotReloader {
-                             }
-                         }
- 
--                        let _ = Resolver::bust_dir_cache_in(rfs, file_path);
--
-                         // The watched entrypoint has a per-file inotify watch on its inode.
-                         // An atomic rename (`rename(tmp, entrypoint)`) or a rm+recreate over
-                         // the entrypoint replaces that inode, so the kernel drops the
-@@ -597,7 +595,7 @@ impl bun_watcher::WatcherContext for HotReloader {
-                                                     core::sync::atomic::Ordering::Release,
-                                                 );
-                                             }
--                                            path_string = ent.abs_path();
-+                                            path_string = ent.last_abs_path();
-                                             file_hash = Watcher::get_hash(path_string.as_bytes());
-                                             for (entry_id, hash) in hashes.iter().enumerate() {
-                                                 if *hash == file_hash {
-@@ -654,6 +652,9 @@ impl bun_watcher::WatcherContext for HotReloader {
-                             }
-                         }
- 
-+                        // Last: the next listing takes the place of the one that has the deleted names.
-+                        let _ = Resolver::bust_dir_cache_in(rfs, file_path);
-+
-                         if self.verbose {
-                             Self::debug(format_args!(
-                                 "Dir change: {} (affecting {})",
-```
-
-**File**: `src/options_types/jsx.rs` (modified, +8/-2)
-```diff
-@@ -77,6 +77,12 @@ impl From<Box<[Box<[u8]>]>> for MemberList {
-     }
- }
- 
-+impl PartialEq for MemberList {
-+    fn eq(&self, other: &Self) -> bool {
-+        self.iter().eq(other.iter())
-+    }
-+}
-+
- impl MemberList {
-     #[inline]
-     pub(crate) fn len(&self) -> usize {
-@@ -125,7 +131,7 @@ impl<'a> ExactSizeIterator for MemberListIter<'a> {}
- /// `Cow::Borrowed` keeps the default/clone path zero-alloc (borrowing
- /// `defaults::IMPORT_SOURCE_DEV`/`IMPORT_SOURCE`); `Cow::Owned` covers
- /// the `set_import_source()` override path.
--#[derive(Debug, Clone)]
-+#[derive(Debug, Clone, PartialEq, Eq)]
- pub struct ImportSource {
-     pub development: Cow<'static, [u8]>,
-     pub production: Cow<'static, [u8]>,
-@@ -146,7 +152,7 @@ impl Default for ImportSource {
- /// `Clone` perform **zero** heap allocations in the common case. Hot callers
- /// — `RuntimeTranspilerStore` (per transpiled module) and `Resolver`
- /// (per resolve) — clone this struct on every operation.
--#[derive(Debug, Clone)]
-+#[derive(Debug, Clone, PartialEq)]
- pub struct Pragma {
-     // these need to be arrays
-     pub factory: MemberList,
-```
-
-**File**: `src/resolver/dir_info.rs` (modified, +128/-0)
-```diff
-@@ -74,6 +74,47 @@ impl Default for DirInfo {
-     }
- }
- 
-+/// What it points to is compared by address.
-+impl PartialEq for DirInfo {
-+    fn eq(&self, other: &Self) -> bool {
-+        fn same<T>(a: Option<&T>, b: Option<&T>) -> bool {
-+            a.map(core::ptr::from_ref) == b.map(core::ptr::from_ref)
-+        }
-+        let Self {
-+            parent,
-+            parent_browser_scope,
-+            enclosing_tsconfig_json,
-+            enclosing_package_json,
-+            package_json_for_module_type,
-+            package_json_for_dependencies,
-+            abs_path,
-+            entries,
-+            package_json,
-+            tsconfig_json,
-+            abs_real_path,
-+            flags,
-+        } = *self;
-+        same(parent, other.parent)
-+            && same(parent_browser_scope, other.parent_browser_scope)
-+            && same(enclosing_tsconfig_json, other.enclosing_tsconfig_json)
-+            && same(enclosing_package_json, other.enclosing_package_json)
-+            && same(
-+                package_json_for_module_type,
-+                other.package_json_for_module_type,
-+            )
-+            && same(
-+                package_json_for_dependencies,
-+                other.package_json_for_dependencies,
-+            )
-+            && abs_path == other.abs_path
-+            && entries == other.entries
-+            && same(package_json, other.package_json)
-+            && same(tsconfig_json, other.tsconfig_json)
-+            && abs_real_path == other.abs_real_path
-+            && flags == other.flags
-+    }
-+}
-+
- impl DirInfo {
-     /// Is there a "node_modules" subdirectory?
-     #[inline]
-@@ -216,6 +257,72 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn string_list_has_no_last_block() {
-+        let list = BSSStringList::<4, 8>::init();
-+        assert!((0..=4 + 4096 * 2048).all(|_| list.append(&&b""[..]).is_ok()));
-+    }
-+
-+    #[test]
-+    fn dir_info_equals_only_one_that_points_to_the_same() {
-+        use super::{DirInfo, Flags};
-+        fn leak<T: Default>() -> Option<&'static T> {
-+            Some(Box::leak(Box::default()))
-+        }
-+        let changes: [fn(&mut DirInfo); 12] = [
-+            |it| it.parent = leak(),
-+            |it| it.parent_browser_scope = leak(),
-+            |it| it.enclosing_tsconfig_json = leak(),
-+            |it| it.enclosing_package_json = leak(),
-+            |it| it.package_json_for_module_type = leak(),
-+            |it| it.package_json_for_dependencies = leak(),
-+            |it| it.package_json = leak(),
-+            |it| it.tsconfig_json = leak(),
-+            |it| it.abs_path = Vec::leak([it.abs_path, b"a"].concat()),
-+            |it| it.abs_real_path = Vec::leak([it.abs_real_path, b"a"].concat()),
-+            // SAFETY: only this test thread reads the index of a key, which nothing has put.
-+            |it| it.entries = unsafe { &mut *unused_map() }.get_or_put(b"a").index,
-+            |it| it.flags.toggle(Flags::HasNodeModules),
-+        ];
-+        for (i, change) in changes.into_iter().enumerate() {
-+            let (mut a, mut b) = (DirInfo::default(), DirInfo::default());
-+            assert!(a == b);
-+            change(&mut a);
-+            assert!(a != b);
-+            change(&mut b);
-+            assert_eq!(a == b, i >= 8);
-+        }
-+    }
-+
-+    bun_alloc::bss_map_inner! { unused_map : usize, 4, true }
-+
-+    #[test]
-+    fn once_map_takes_back_an_equal_value() {
-+        let map = BSSOnceMap::<usize, 4>::init();
-+        let first = map.put(&map.get_or_put(b"a"), 1, false).unwrap();
-+        for is_missing_meanwhile in [false, true] {
-+            assert!(map.remove(b"a"));
-+            if is_missing_meanwhile {
-+                map.mark_not_found(&map.get_or_put(b"a"));
-+                assert!(map.remove(b"a"));
-+            }
-+            let result = map.get_or_put(b"a");
-+            assert!(!result.has_checked_if_exists());
-+            assert_eq!(map.removed_value(&result), Some(&1));
-+            assert!(core::ptr::eq(map.put(&result, 1, false).unwrap(), first));
-+            assert_eq!(map.removed_value(&result), None);
-+            assert_eq!(map.get_or_put(b"a").value(), Some(&1));
-+        }
-+
-+        assert!(map.remove(b"a"));
-+        let result = map.get_or_put(b"a");
-+        assert!(map.remove(b"a"));
-+        let second = map.put(&result, 2, false).unwrap();
-+        assert_eq!((first, second), (&1, &2));
-+        let again = map.put(&map.get_or_put(b"a"), 2, false).unwrap();
-+        assert!(core::ptr::eq(again, second));
-+    }
-+
-     #[test]
-     fn once_map_values_outlive_their_keys() {
-         let map = BSSOnceMap::<usize, 4>::init();
-@@ -262,6 +369,27 @@ mod tests {
-         assert_eq!(count, 4 + 4096 * 2048);
-     }
- 
-+    bun_alloc::bss_map_inner! { linking_map : usize, 4, true }
-+
-+    #[test]
-+    fn map_links_a_key_to_a_slot_that_it_has_lost() {
-+        // SAFETY: no other code uses this singleton.
-+        let map = unsafe { &mut *linking_map() };
-+        for i in 0..8 {
-+           
-```
-
-**File**: `src/resolver/fs.rs` (modified, +161/-57)
-```diff
-@@ -1,6 +1,6 @@
- use core::mem::MaybeUninit;
-+use core::ops::Deref;
- use core::sync::atomic::{AtomicBool, AtomicU8, Ordering};
--use std::sync::OnceLock;
- 
- use bun_alloc::{AllocError, allocators};
- use bun_core::strings;
-@@ -30,6 +30,14 @@ pub fn join_dir_entry(dir: &[u8], name: &[u8]) -> Option<bun_paths::Path> {
-     (path.len() <= MAX_PATH_BYTES).then_some(path)
- }
- 
-+/// `last` if it is a copy of `real_path`, or else a new one.
-+pub(crate) fn store_symlink(real_path: &[u8], last: Interned) -> Result<Interned, AllocError> {
-+    match last.as_bytes() == real_path {
-+        true => Ok(last),
-+        false => (filename_store_backing().append(&real_path)).map(Interned::from_static),
-+    }
-+}
-+
- mod preallocate {
-     pub(crate) mod counts {
-         pub(crate) const FILES: usize = 4096;
-@@ -99,6 +107,7 @@ pub trait EntryKindResolver {
-         base: &[u8],
-         existing_fd: Fd,
-         store_fd: bool,
-+        last_symlink: Interned,
-     ) -> crate::CrateResult<EntryStat>;
- }
- 
-@@ -118,6 +127,16 @@ pub struct EntryStat {
-     pub(crate) kind: EntryKind,
- }
- 
-+/// A bust makes the entry forget them. The copies stay, for the case that they turn out to be the same.
-+#[derive(Default)]
-+pub struct EntryPaths {
-+    /// The real path.
-+    symlink: Interned,
-+    abs_path: Interned,
-+    has_symlink: bool,
-+    has_abs_path: bool,
-+}
-+
- pub struct Entry {
-     pub dir: &'static [u8],
- 
-@@ -126,19 +145,17 @@ pub struct Entry {
-     // Necessary because the hash table uses it as a key
-     pub(crate) base_lowercase_: strings::StringOrTinyString,
- 
--    /// The real path. Its mutex also serializes the writes to the fields below.
--    symlink: Guarded<Interned>,
-+    /// Its mutex also serializes the writes to the fields below.
-+    paths: Guarded<EntryPaths>,
-     kind: AtomicU8,
-     fd: AtomicFd,
-     pub need_stat: AtomicBool,
--
--    abs_path: OnceLock<Interned>,
- }
- 
- impl Entry {
-     #[inline]
--    pub fn lock(&self) -> GuardedLock<'_, Interned, Mutex> {
--        self.symlink.lock()
-+    pub fn lock(&self) -> GuardedLock<'_, EntryPaths, Mutex> {
-+        self.paths.lock()
-     }
- 
-     #[inline(always)]
-@@ -148,13 +165,25 @@ impl Entry {
- 
-     #[inline(always)]
-     pub fn set_fd_locked(&self, fd: Fd) {
--        debug_assert!(self.symlink.is_held_by_current_thread());
-+        debug_assert!(self.paths.is_held_by_current_thread());
-         self.fd.store(fd.0, Ordering::SeqCst);
-     }
- 
--    #[inline]
--    pub(crate) fn set_symlink(&self, symlink: Interned) {
--        *self.lock() = symlink;
-+    pub(crate) fn set_symlink(&self, real_path: &[u8]) -> crate::CrateResult<&'static [u8]> {
-+        let mut paths = self.lock();
-+        paths.symlink = store_symlink(real_path, paths.symlink)?;
-+        paths.has_symlink = true;
-+        Ok(paths.symlink.as_bytes())
-+    }
-+
-+    fn forget_paths(&self) {
-+        let mut paths = self.lock();
-+        if paths.has_symlink {
-+            // A thread that holds the entry already must not take a link for a file.
-+            self.need_stat.store(true, Ordering::Release);
-+        }
-+        (paths.has_symlink, paths.has_abs_path) = (false, false);
-+        self.set_fd_locked(Fd::INVALID);
-     }
- 
-     #[inline(always)]
-@@ -190,32 +219,39 @@ impl Entry {
-         join_dir_entry(self.dir, self.base())
-     }
- 
--    /// Returns `Interned::EMPTY` until a fill has been published. Lock-free.
--    #[inline]
--    pub fn abs_path(&self) -> Interned {
--        self.abs_path.get().copied().unwrap_or(Interned::EMPTY)
-+    pub fn has_abs_path(&self) -> bool {
-+        self.lock().has_abs_path
-+    }
-+
-+    /// What was filled last, also if it was forgotten since. Empty if nothing was.
-+    pub fn last_abs_path(&self) -> Interned {
-+        self.lock().abs_path
-     }
- 
-     /// Returns `abs_path`, calling `fill` under the lock to compute it the first time.
-     /// Nothing else writes `abs_path`, and a failed `fill` doesn't publish anything.
--    pub fn abs_path_or_try_fill<E>(
-+    pub fn abs_path_or_try_fill<P: Deref<Target: AsRef<[u8]>>>(
-         &self,
--        fill: impl FnOnce() -> Result<Interned, E>,
--    ) -> Result<Interned, E> {
--        if let Some(p) = self.abs_path.get() {
--            return Ok(*p);
--        }
--        let _guard = self.lock();
--        if let Some(p) = self.abs_path.get() {
--            return Ok(*p);
-+        fill: impl FnOnce() -> Option<P>,
-+    ) -> Option<Interned> {
-+        let mut paths = self.lock();
-+        if !paths.has_abs_path {
-+            let filled = fill()?;
-+            let path = (*filled).as_ref();
-+            if paths.abs_path.as_bytes() != path {
-+                let stored = crate::fs::DirnameStore::instance().append(path);
-+                paths.abs_path = Interned::from_static(bun_core::handle_oom(stored));
-+            }
-+            paths.has_abs_path = true;
-         }
--        let p = fill()?;
--        Ok(*self.abs_path.get_or_init(|| p))
-+        Some(paths.abs_path)
-     }
- 
--    pub fn abs_path_or_fill(&
-```
-
-**File**: `src/resolver/lib.rs` (modified, +180/-95)
-```diff
-@@ -164,7 +164,7 @@ pub mod fs {
- 
-     static INSTANCE: FileSystem = FileSystem {
-         fs: RealFS {
--            entries: Guarded::new(EntriesMap(())),
-+            entries: Guarded::new(EntriesMap::new()),
-             #[cfg(not(windows))]
-             file_limit: core::sync::atomic::AtomicUsize::new(0),
-         },
-@@ -672,13 +672,24 @@ pub mod fs {
-     bun_alloc::bss_map_inner! { entries_option_map : EntriesOption, 2048, true }
- 
-     /// Resolver-side wrapper over `EntriesOptionMap` exposing the BSSMap surface
--    /// (`get`, `get_or_put`, `at_index`, `put`, `mark_not_found`). ZST handle —
--    /// every call resolves to the `entries_option_map()` singleton; this keeps
-+    /// (`get`, `get_or_put`, `at_index`, `mark_not_found`). Every call resolves to
-+    /// the `entries_option_map()` singleton; this keeps
-     /// `RealFS` small without inlining the (large) backing array.
-     ///
-     /// The only instance is in `RealFS::entries`.
--    pub struct EntriesMap(());
-+    pub struct EntriesMap {
-+        /// The slot of each directory that was ever listed. Slots are never freed, so its next listing goes there.
-+        listings: bun_alloc::IndexMap,
-+        /// One slot for each error, which the directories share.
-+        errors: Vec<(crate::Error, bun_alloc::IndexType)>,
-+    }
-     impl EntriesMap {
-+        const fn new() -> Self {
-+            Self {
-+                listings: bun_alloc::IndexMap::with_hasher(core::hash::BuildHasherDefault::new()),
-+                errors: Vec::new(),
-+            }
-+        }
-         #[inline]
-         fn inner(&mut self) -> &mut EntriesOptionMap {
-             // SAFETY: the singleton is never freed, and `&mut self` proves that `entries` is locked.
-@@ -696,25 +707,94 @@ pub mod fs {
-         ) -> Option<&mut EntriesOption> {
-             self.inner().at_index(index)
-         }
--        pub(crate) fn put(
--            &mut self,
--            result: &mut bun_alloc::Result,
--            value: EntriesOption,
--        ) -> crate::CrateResult<*mut EntriesOption> {
--            // `BSSMapInner::put` mutates `result.index` to record placement; callers
--            // (e.g. `dir_info_cached_maybe_log`) re-read `result.index` post-`put`, so the
--            // mutation must be visible — pass through directly.
--            self.inner()
--                .put(result, value)
--                .map(std::ptr::from_mut::<EntriesOption>)
--                .map_err(|_| crate::Error::Alloc(bun_alloc::AllocError))
--        }
-         pub(crate) fn mark_not_found(&mut self, result: bun_alloc::Result) {
-             self.inner().mark_not_found(result)
-         }
-         pub(crate) fn remove(&mut self, key: &[u8]) -> bool {
-             self.inner().remove(key)
-         }
-+
-+        /// The listing that the directory has, or had before it was busted. The next one takes over its name, its entries and its slot.
-+        fn listing_to_replace(&mut self, result: &bun_alloc::Result) -> Option<&mut DirEntry> {
-+            let index = *self.listings.get(&result.hash)?;
-+            let listing = self.at_index(index)?.entries_mut();
-+            if index != result.index {
-+                listing.forget_paths();
-+            }
-+            Some(listing)
-+        }
-+
-+        fn put_listing(
-+            &mut self,
-+            result: &mut bun_alloc::Result,
-+            listing: DirEntry,
-+        ) -> crate::CrateResult<*mut EntriesOption> {
-+            if let Some(&index) = self.listings.get(&result.hash) {
-+                let slot = self.inner().link(result, index);
-+                slot.entries_mut().replace_with(listing);
-+                return Ok(std::ptr::from_mut(slot));
-+            }
-+            // Leaked: it lives as long as the `entries_option_map()` singleton.
-+            let listing = EntriesOption::Entries(Box::leak(Box::new(listing)));
-+            let slot = std::ptr::from_mut(self.inner().put(result, listing)?);
-+            self.listings.insert(result.hash, result.index);
-+            Ok(slot)
-+        }
-+
-+        /// The slot of `result`, if its listing serves `generation`.
-+        pub(crate) fn fresh_listing(
-+            &mut self,
-+            result: &bun_alloc::Result,
-+            generation: Generation,
-+        ) -> Option<*mut EntriesOption> {
-+            let slot = self.at_index(result.index)?;
-+            let is_fresh = !slot.as_entries()?.is_stale_for(generation);
-+            is_fresh.then_some(std::ptr::from_mut(slot))
-+        }
-+
-+        /// Caches the entries of `handle` up to the first that cannot be read. An invalid one has none.
-+        pub(crate) fn read_listing(
-+            &mut self,
-+            result: &mut bun_alloc::Result,
-+            dir: &[u8],
-+            generation: Generation,
-+            handle: Fd,
-+            store_fd: bool,
-+        ) -> crate::CrateResult<*mut EntriesOption> {
-+            let last = self.listing_to_replace(result).map(|last| &*last);
-+            let dir = match last {
-+                Some(l
-```
-
-**File**: `src/resolver/package_json.rs` (modified, +105/-18)
-```diff
-@@ -365,13 +365,51 @@ impl PackageJSON {
-         macro_map
-     }
- 
-+    /// The text decides the fields that are not compared. The others also depend on who has parsed it.
-+    pub(crate) fn is_same_as(&self, other: &Self) -> bool {
-+        let same_map =
-+            |a: &StringMap, b: &StringMap| a.keys() == b.keys() && a.values() == b.values();
-+        let is_cut_off = |map: &Option<ExportsMap>| map.as_ref().is_some_and(|it| it.is_cut_off);
-+        let Self {
-+            name: _,
-+            source,
-+            source_contents,
-+            json_tape: _,
-+            main_fields,
-+            module_type: _,
-+            version: _,
-+            scripts,
-+            config,
-+            package_manager_package_id,
-+            dependencies,
-+            installed_dependency_rows,
-+            side_effects: _,
-+            browser_map,
-+            exports,
-+            imports,
-+        } = self;
-+        source.path.text == other.source.path.text
-+            && *source_contents == other.source_contents
-+            && same_map(main_fields, &other.main_fields)
-+            && scripts.is_some() == other.scripts.is_some()
-+            && config.is_some() == other.config.is_some()
-+            && *package_manager_package_id == other.package_manager_package_id
-+            && dependencies.map.count() == other.dependencies.map.count()
-+            && *installed_dependency_rows == other.installed_dependency_rows
-+            && same_map(browser_map, &other.browser_map)
-+            && is_cut_off(exports) == is_cut_off(&other.exports)
-+            && is_cut_off(imports) == is_cut_off(&other.imports)
-+    }
-+
-+    /// `known_path` saves a copy if it is the path of the file.
-     #[inline(never)]
-     pub fn parse<const INCLUDE_DEPENDENCIES: IncludeDependencies>(
-         r: &mut resolver::Resolver<'_>,
-         input_path: &[u8],
-         dirname_fd: Fd,
-         package_id: Option<PackageID>,
-         include_scripts_: IncludeScripts,
-+        known_path: Option<&'static [u8]>,
-     ) -> Option<PackageJSON> {
-         bun_removable_features::removable_definition!(
-             PackageFiles,
-@@ -395,10 +433,7 @@ impl PackageJSON {
-             );
-             return None;
-         }
--        let package_json_path = r_fs
--            .dirname_store
--            .append_slice(&package_json_path_)
--            .expect("unreachable");
-+        let package_json_path = package_json_path_.as_bytes();
- 
-         // DirInfo cache is reused globally
-         // So we cannot free these
-@@ -431,10 +466,6 @@ impl PackageJSON {
-             ));
-         }
- 
--        // `bun_ast::Source.path` is the lightweight `bun_paths::fs::Path<'static>` (no
--        // `pretty`/`is_node_module`); `key_path` is only used for `text`, so init the
--        // source directly from the interned path.
--        //
-         // `PackageJSON.source` is a `Source<'static>`, so `json_source`
-         // re-borrows `entry_contents` (lifetime-erased) instead of owning it.
-         //
-@@ -447,6 +478,8 @@ impl PackageJSON {
-         // across the move.
-         let contents_static: &'static [u8] = unsafe { bun_ptr::detach_lifetime(&entry_contents) };
-         let json_source = bun_ast::Source::init_path_string(package_json_path, contents_static);
-+        // It tells sources apart by their addresses, which the next one can have.
-+        scopeguard::defer! { r_log.line_column_tracker.set(None) }
- 
-         let parsed_json = r.caches.json.parse_package_json(r_log, &json_source)?;
-         let json: js_ast::Expr = parsed_json.root;
-@@ -479,8 +512,7 @@ impl PackageJSON {
-             exports: None,
-             imports: None,
-         };
--        // shadow as `&Source`; the owned value is reconstructed at the bottom
--        // (Source isn't `Clone`).
-+        // shadow as `&Source`; the owned value is reconstructed at the bottom.
-         let json_source = &json_source;
- 
-         // Note: we tried rewriting this to be fewer loops over all the properties (asProperty loops over each)
-@@ -856,14 +888,11 @@ impl PackageJSON {
-         }
-         let _ = (include_scripts, package_id);
- 
--        // Reshaped for borrowck — assign source last (see struct init above).
--        // `bun_ast::Source` isn't `Clone`; reconstruct from its (all-Copy/Clone) fields.
--        package_json.source = bun_ast::Source {
--            path: json_source.path,
--            contents: std::borrow::Cow::Borrowed(contents_static),
--            identifier_name: json_source.identifier_name.clone(),
--            index: json_source.index,
-+        let path = match known_path.filter(|known| *known == package_json_path) {
-+            Some(known) => known,
-+            None => bun_core::handle_oom(r_fs.dirname_store.append_slice(package_json_path)),
-         };
-+        package_json.source = bun_ast::Source::init_path_string(path, contents_static);
-         // See SAFETY note on `contents_static` above — move ownership of the
-         // backing buffer into the returned struct (repl
-```
-
----
-
-### Incident Patch 2: `e9d6c096` (2026-12-19)
-**Commit Message**: Bun.write: fix three copies that still lose or add data (#50984)
-
-<!-- claude-projects-attribution: {"github_login":"sosukesuzuki"} -->
+### Incident Patch 1: `74abad88` (2026-12-19)
+**Commit Message**: Fix regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check` and `bun:sqlite` (#51246)
 
 ### What does this PR do?
 
-#51088 fixed most of what this PR was about: slices, files copied onto
-themselves, and sizes that were read before. This is what is left,
-rebuilt on top of it. Each case is a `Bun.write(destination,
-Bun.file(source))`:
+Fixes regressions from Bun 1.4.
 
-- **A file copied onto itself is emptied if `Bun.write` has to create a
-directory in the path**, as in `Bun.write("new/../a.txt",
-Bun.file("a.txt"))` where `new` is missing. The check for the same file
-ran only before the directory was created, when the path led nowhere. It
-now runs again before the second attempt. (Linux, macOS)
-- **A FIFO as the source empties the destination** before the copy fails
-with "Non-regular files aren't supported yet". It is now rejected first.
-(Linux)
-- **A descriptor that is past its start leaves zeros at the end of the
-destination** if more than 2 MB were allocated for the copy. The
-destination is now cut to what was copied. (Linux) On macOS the copy was
-right, but the promise resolved to the size of the whole source. It now
-resolves to the number of bytes copied.
+This branch also contains #51159, #51157 and #51143, so that CI runs on
+all four together. Those three are merged first, one by one. After that,
+only the changes below are left here.
 
-### How 
+**Module resolution: a file that was just written**
 
-**File**: `src/runtime/webcore/blob/copy_file.rs` (modified, +57/-31)
+A program that wrote a file and loaded it with `import()` or `require()`
+right away could get "Cannot find module". It happened with `bun --hot`
+and `bun --watch`, and when several Workers wrote and loaded files in
+the same folder. A second try found the file. Bun 1.4 had this too, but
+it was rare.
+
+Bun keeps a list of the files in each folder. When a lookup fails, Bun
+throws the list of that folder away and looks again, but only if there
+was a list to throw away. If another thread had just done the same, for
+example the one that watches files for `--hot`, the lookup failed for
+good. Now a failed lookup is also repeated if any thread has thrown a
+list away since it began. The entry points of `Bun.build()` and the
+bundler's lookups with a file watcher get the same fix. Lookups cost
+
+**File**: `packages/bun-uws/src/AsyncSocket.h` (modified, +2/-1)
 ```diff
-@@ -138,37 +138,43 @@ impl CopyFile {
-         if bun_sys::S::ISDIR(stat.st_mode as u32) {
-             return Err(unsupported_directory_error());
-         }
-+        // Before the destination is truncated.
-+        #[cfg(any(target_os = "linux", target_os = "android"))]
-+        if self.max_length > 0 {
-+            self.syscall_for(stat.st_mode as Mode)?;
-+        }
-         let is_source = |other: Stat| {
-             bun_sys::S::ISREG(stat.st_mode as u32)
-                 && (other.st_dev, other.st_ino) == (stat.st_dev, stat.st_ino)
-         };
--        let mut is_same_file = false;
-+        let is_same_file;
-         let destination = match destination_file {
-             PathOrFileDescriptor::Fd(fd) => {
-                 is_same_file = bun_sys::fstat(*fd).is_ok_and(is_source);
-                 MaybeOwnedFile::Borrowed(*fd)
+@@ -435,7 +435,8 @@ struct AsyncSocket {
              }
-             PathOrFileDescriptor::Path(path) => {
-                 let path = &Path::from(path.slice());
--                let mut opened = None;
--                // The source is not to be truncated before it is read.
--                if bun_sys::stat(path).is_ok_and(is_source) {
--                    let file = File::open(path, bun_sys::O::CLOEXEC | bun_sys::O::WRONLY, 0)?;
--                    // The path may lead to another file by now.
--                    is_same_file = bun_sys::fstat(file.fd()).is_ok_and(is_source);
--                    opened = is_same_file.then_some(file);
--                }
-                 let mode = self.new_mode.unwrap_or(node_fs::DEFAULT_PERMISSION);
--                let open = || File::open(path, OPEN_DESTINATION_FLAGS, mode);
--                let file = match opened {
--                    Some(file) => file,
--                    None => creating_parents(&mut self.mkdirp, path.as_bytes(), open)?,
-+                // `new/../source` leads to the source once `new` has been made, so each attempt looks again.
-+                let open = || {
-+                    // The source is not to be truncated before it is read.
-+                    if bun_sys::stat(path).is_ok_and(is_source) {
-+                        let file = File::open(path, bun_sys::O::CLOEXEC | bun_sys::O::WRONLY, 0)?;
-+                        // The path may lead to another file by now.
-+                        if bun_sys::fstat(file.fd()).is_ok_and(is_source) {
-+                            return Ok((file, true));
-+                        }
-+                    }
-+                    Ok((File::open(path, OPEN_DESTINATION_FLAGS, mode)?, false))
-                 };
-+                let (file, is_source_file) =
-+                    creating_parents(&mut self.mkdirp, path.as_bytes(), open)?;
-                 // Opening /dev/stdout gives the descriptor of the program, and stat() of that path has another st_dev.
-                 #[cfg(any(target_os = "macos", target_os = "freebsd"))]
--                {
--                    is_same_file = is_same_file || bun_sys::fstat(file.fd()).is_ok_and(is_source);
--                }
-+                let is_source_file =
-+                    is_source_file || bun_sys::fstat(file.fd()).is_ok_and(is_source);
-+                is_same_file = is_source_file;
-                 file.into()
+             ASSERT(optionally || result.first == length);
+             if (tail.length() && result.first == length) {
+-                result.second |= write(tail.data(), tail.length()).second;
++                /* This write flushes what src left buffered, so it alone says whether the socket still has to drain. */
++                result.second = write(tail.data(), tail.length()).second;
              }
-         };
-@@ -264,6 +270,8 @@ impl CopyFile {
-         if max_length == 0 {
-             return Ok(0);
+             return result;
          }
-+        #[cfg(any(target_os = "linux", target_os = "android"))]
-+        let mut is_preallocated = false;
-         // BSD fstat on a pipe reports bytes currently buffered in st_size;
-         // only a regular-file st_size is a length.
-         if stat.st_size > 0 && bun_sys::S::ISREG(mode) {
-@@ -276,25 +284,20 @@ impl CopyFile {
-             if self.opens_destination() && max_length > PREALLOCATE_LENGTH && max_length != MAX_SIZE
-             {
-                 let _ = bun_sys::preallocate_file(dest.native(), 0, max_length as i64);
-+                is_preallocated = true;
-             }
-         }
-         #[cfg(any(target_os = "linux", target_os = "android"))]
-         {
--            use bun_sys::S::{ISCHR, ISFIFO, ISREG, ISSOCK};
--            let dest_mode = self.destination_cached_mode;
--            let syscall = if ISREG(mode) && (ISREG(dest_mode) || dest_mode == 0) {
--                // Bun.write(Bun.file("a"), Bun.file("b"))
--                TryWith::CopyFileRange
--            } else if ISFIFO(mode) && ISFIFO(dest_mode) {
--                // $ bun run foo.js | bun run bar.js
--                TryWith::Splice
--            } else if ISREG(mode) || ISCHR(mode) || ISSOCK(mode) {
--                TryWith::Sendfile
--            } else {
--                return Err(unsupported_non_regular_file_error());
--            };
-+            let syscall = self.syscall_for(mode)?;
-             seek_or_skip(src, self.offset)?;
--            Ok(self.copy_in_kernel(syscall, src, dest, max_length)?)
-+            let copied = self.copy_in_kernel(syscall, src, dest, max_length)?;
-+            // A descriptor that is not at its start, or a file that shrinks, has
 ```
 
-**File**: `test/js/bun/io/bun-write.test.js` (modified, +38/-0)
+**File**: `packages/bun-uws/src/HttpResponse.h` (modified, +7/-14)
 ```diff
-@@ -487,6 +487,13 @@ const IS_UV_FS_COPYFILE_DISABLED =
-       }
-     });
+@@ -819,32 +819,25 @@ struct HttpResponse : public AsyncSocket<SSL> {
+         // Special handling for extremely large data (greater than UINT_MAX bytes)
+         // most clients expect a max of UINT_MAX, so we need to split the write into multiple writes
+         if (length > UINT_MAX) {
+-            bool has_failed = false;
+             size_t total_written = 0;
+             // Process full-sized chunks until remaining data is less than UINT_MAX
+             while (length > UINT_MAX) {
+                 size_t written = 0;
+-                // Write a UINT_MAX-sized chunk and check for failure
++                // Write a UINT_MAX-sized chunk
+                 // even after failure we continue writing because the data will be buffered
+-                if(!this->write(data.substr(0, UINT_MAX), &written)) {
+-                    has_failed = true;
+-                }
++                this->write(data.substr(0, UINT_MAX), &written);
+                 total_written += written;
+                 length -= UINT_MAX;
+                 data = data.substr(UINT_MAX);
+             }
+-            // Handle the final chunk (less than UINT_MAX bytes)
+-            if (length > 0) {
+-                size_t written = 0;
+-                if(!this->write(data, &written, isLast)) {
+-                    has_failed = true;
+-                }
+-                total_written += written;
+-            }
++            // Handle the final chunk (1 to UINT_MAX bytes). It flushes what the others left buffered, so it alone says whether the socket still has to drain.
++            size_t written = 0;
++            const bool ok = this->write(data, &written, isLast);
++            total_written += written;
+             if (writtenPtr) {
+                 *writtenPtr = total_written;
+             }
+-            return !has_failed;
++            return ok;
+         }
  
-+    it("by a path through a directory that Bun.write() makes", async () => {
-+      using dir = tempDir("bun-write-onto-itself-mkdirp", { "source": "important data" });
-+      const source = join(String(dir), "source");
-+      expect(await Bun.write(`${dir}/new/../source`, Bun.file(source))).toBe(14);
-+      expect(fs.readFileSync(source, "utf8")).toBe("important data");
-+    });
-+
-     // The slice and where it's written overlap in the first two.
-     it.each([
-       ["behind the slice", "r+", 10, 1_000],
-@@ -523,6 +530,24 @@ const IS_UV_FS_COPYFILE_DISABLED =
-     });
-   });
  
-+  it("a descriptor that is not at the start of a large file", async () => {
-+    const size = 3 * 1024 * 1024;
-+    using dir = tempDir("bun-write-from-descriptor", { "src.bin": Buffer.alloc(size, "x") });
-+    const target = join(String(dir), "target");
-+    // Windows reads a descriptor from its start.
-+    const expected = isWindows ? size : 10;
-+    for (const to of isWindows ? [target] : [target, "/dev/null"]) {
-+      const fd = fs.openSync(join(String(dir), "src.bin"), "r");
-+      try {
-+        fs.readSync(fd, Buffer.alloc(size - 10));
-+        expect(await Bun.write(to, Bun.file(fd))).toBe(expected);
-+      } finally {
-+        fs.closeSync(fd);
-+      }
-+    }
-+    expect(fs.statSync(target).size).toBe(expected);
-+  });
-+
-   describe.skipIf(isWindows)("a file to a path that is no file on disk", () => {
-     const contents = Buffer.alloc(1000, "S").toString();
-     const script = `
-@@ -587,6 +612,19 @@ const IS_UV_FS_COPYFILE_DISABLED =
-       }
-     });
+```
+
+**File**: `src/bundler/bundle_v2.rs` (modified, +6/-1)
+```diff
+@@ -6327,6 +6327,7 @@ pub mod bv2_impl {
+                 }
  
-+    it.skipIf(!isLinux)("a FIFO that cannot be copied leaves the target as it is", async () => {
-+      using dir = tempDir("bun-write-unsupported-source", { "target": "important data" });
-+      const [fifo, target] = ["fifo", "target"].map(name => join(String(dir), name));
-+      mkfifo(fifo);
-+      const fd = fs.openSync(fifo, "r+");
-+      try {
-+        await expect(Bun.write(target, Bun.file(fifo))).rejects.toThrow("Non-regular files aren't supported yet");
-+        expect(fs.readFileSync(target, "utf8")).toBe("important data");
-+      } finally {
-+        fs.closeSync(fd);
-+      }
-+    });
-+
-     // Linux: "Non-regular files aren't supported yet".
-     it.skipIf(!isMacOS)("a part of a FIFO to a file", async () => {
-       using dir = tempDir("bun-write-from-fifo", {});
+                 let mut had_busted_dir_cache = false;
++                let bust_count = _resolver::Resolver::dir_cache_bust_count();
+                 let resolve_result: _resolver::Result<'a> = 'inner: loop {
+                     // The module that an onResolve callback named stands in for the resolver's answer.
+                     let resolved = match &mut ctx.plugin_answer {
+@@ -6381,7 +6382,11 @@ pub mod bv2_impl {
+                                                 import_record.kind,
+                                             );
+                                         // Only re-query if we previously had something cached.
+-                                        if busted || has_new_package {
++                                        if busted
++                                            || has_new_package
++                                            || _resolver::Resolver::dir_cache_bust_count()
++                                                != bust_count
++                                        {
+                                             had_busted_dir_cache = true;
+                                             continue 'inner;
+                                         }
+```
+
+**File**: `src/bundler/resolve_for_plugin.rs` (modified, +4/-1)
+```diff
+@@ -42,11 +42,14 @@ impl BundleV2<'_> {
+         };
+         let resolve_dir = bun_paths::Path::resolve(&[top_level_dir, resolve_dir]);
+         let mut resolve = |path: &[u8]| {
++            let bust_count = Resolver::dir_cache_bust_count();
+             let mut result = resolver.resolve_with_framework(&resolve_dir, path, kind);
+             // As in `resolve_import_records`: the file can be newer than the cached listing of its directory.
+             if result.is_err() && self.bun_watcher.is_some() {
+                 let importer = bun_paths::Path::from_parts(&[&resolve_dir, b"importer"]);
+-                if resolver.bust_dir_cache_from_specifier(&importer, path, kind) {
++                if resolver.bust_dir_cache_from_specifier(&importer, path, kind)
++                    || Resolver::dir_cache_bust_count() != bust_count
++                {
+                     result = resolver.resolve_with_framework(&resolve_dir, path, kind);
+                 }
+             }
+```
+
+**File**: `src/bundler/transpiler.rs` (modified, +2/-1)
+```diff
+@@ -320,6 +320,7 @@ impl<'a> Transpiler<'a> {
+         entry_point: &'e [u8],
+         dot_slash: &'e OnceCell<Vec<u8>>,
+     ) -> crate::Result<resolver::Result<'e>> {
++        let bust_count = Resolver::dir_cache_bust_count();
+         match self._resolve_entry_point(entry_point, dot_slash) {
+             Ok(r) => self.reject_unbundleable_entry_point(r, entry_point),
+             Err(err) => {
+@@ -338,7 +339,7 @@ impl<'a> Transpiler<'a> {
+                 }
+ 
+                 // Only re-query if we previously had something cached.
+-                if busted {
++                if busted || Resolver::dir_cache_bust_count() != bust_count {
+                     if let Ok(result) = self._resolve_entry_point(entry_point, dot_slash) {
+                         return self.reject_unbundleable_entry_point(result, entry_point);
+                     }
+```
+
+**File**: `src/codegen/builtins/host/features-bun.builtins.ts` (modified, +1/-0)
+```diff
+@@ -278,6 +278,7 @@ export default b.declarations(
+     ...nativeBindings("Cpp", "JSSQLStatement.cpp", "createJSSQLStatementConstructor"),
+   ),
+   extendAll(["Sqlite"], "bun:sqlite"),
++  extendAll(["Sqlite", "Buffer"], ...nativeBindings("Bindgen", "node_fs_binding.bind.ts", "findEmbeddedFile")),
+ 
+   extendAll(
+     ["Sql", "X509", ...tlsSocketFeatures, "Int32Array", "Float32Array"],
+```
+
+**File**: `src/js/bun/sqlite.ts` (modified, +10/-19)
+```diff
+@@ -346,22 +346,10 @@ class Statement<ReturnType = unknown, ParamsType extends SQLQueryBindings[] = an
+ 
+ const cachedCount = Symbol.for("Bun.Database.cache.count");
+ 
+-// SQLite opens paths of the disk alone. The binding of node:fs reads what an executable holds.
+-function readEmbeddedDatabase(filename: string) {
+-  if (!Bun.isStandaloneExecutable) return;
+-  let bytes: Buffer;
+-  try {
+-    bytes = require("internal/fs/binding").readFileSync(filename);
+-  } catch {
+-    return;
+-  }
+-  // A database in write-ahead mode needs a file beside it. Its last checkpoint is a database of the older mode.
+-  if (bytes.length > 19) {
+-    if (bytes[18] === 2) bytes[18] = 1;
+-    if (bytes[19] === 2) bytes[19] = 1;
+-  }
+-  return bytes;
+-}
++const findEmbeddedFile: (path: string) => Buffer | string | undefined = $bindgen(
++  "node_fs_binding.bind.ts",
++  "findEmbeddedFile",
++);
+ 
+ class Database implements SqliteTypes.Database {
+   declare exec: Database["run"];
+@@ -434,9 +422,12 @@ class Database implements SqliteTypes.Database {
+     try {
+       this.#handle = SQL.open(anonymous ? ":memory:" : filename, flags);
+     } catch (error) {
+-      const bytes = (flags & constants.SQLITE_OPEN_READONLY) !== 0 ? readEmbeddedDatabase(filename) : undefined;
+-      if (bytes === undefined) throw error;
+-      this.#handle = SQL.deserialize(bytes, constants.SQLITE_DESERIALIZE_READONLY);
++      const isReadOnly = (flags & constants.SQLITE_OPEN_READONLY) !== 0;
++      // SQLite opens paths of the disk alone.
++      const file = isReadOnly ? findEmbeddedFile(filename) : undefined;
++      if (file === undefined) throw error;
++      this.#handle =
++        typeof file === "string" ? SQL.open(file, flags) : SQL.deserialize(file, constants.SQLITE_DESERIALIZE_READONLY);
+     }
+     this.filename = filename;
+   }
+```
+
+**File**: `src/jsc/VirtualMachine.rs` (modified, +5/-1)
+```diff
+@@ -4536,6 +4536,7 @@ impl VirtualMachine {
+                     false => t.resolver.bust_dir_cache(dir),
+                 })
+         };
++        let bust_count = bun_resolver::Resolver::dir_cache_bust_count();
+         let result: bun_resolver::Result = loop {
+             let import_kind = match system {
+                 ModuleSystem::Esm => bun_ast::ImportKind::Stmt,
+@@ -4638,7 +4639,10 @@ impl VirtualMachine {
+                         (self.transpiler).with_mut(|t| t.resolver.bust_dir_cache_of_new_target());
+ 
+                     // Only re-query if we previously had something cached.
+-                    if busted || busted_target {
++                    let was_busted = busted
++                        || busted_target
++                        || bun_resolver::Resolver::dir_cache_bust_count() != bust_count;
++                    if was_busted {
+                         continue;
+                     }
+                     return Err(crate::CrateError::ModuleNotFound);
 ```
 
 ---
 
-### Incident Patch 3: `086e1593` (2026-12-18)
-**Commit Message**: Fix --aot parsing, streams of growing files and the exit code of abort() on Windows (#51152)
+### Incident Patch 2: `acb5cf57` (2026-12-19)
+**Commit Message**: bun check and bun lint: load the whole project when files are named, and fixes for --aot and files that are rewritten in place (#51157)
 
-* --aot: a part of a file that the parser reads more than once is read in the same context each time.
-* --aot doesn't accept await or yield as a name.
-* --aot stops at type arguments behind a type that is already complete, as in a as any<T>(b). Put a as any in parentheses.
-* --aot reads a JSX attribute's value the same way with a comment in front of it.
-* bun check saves and reuses results only with -i (--incremental) on the command line. incremental or composite in tsconfig.json, or -b, don't turn that on.
-* The stream of a Bun.file() ends at the size that the program asked for, as in 1.4. If the file was empty then, the stream ends at the size that the file has when the stream is made. Rewriting a file in place with HTMLRewriter ends again, and a request with file.size as its Content-Length sends that many bytes.
-* Bun.write() copies all of a file that has grown since its size was asked for, also from file.stream() and to S3. Bun.Archive takes all of it too.
-* Bun.serve() sends the stream of such a file with status 200, not 206.
-* A file in /proc is read also after file.size or file.exis
+* With file names, `bun check` and `bun lint` load all files of the project, as `bun check` did in Bun 1.4.5. They could report a name, a property or a module as missing, and `bun lint --fix` could take away a type assertion or an `await` that is needed. The check of one file takes 94 MB more memory in a project of 1,927 files that mostly don't import each other, and 11 MB less for TypeScript's sources. For one file in each of ten projects, one of them with 5,000 files, `bun lint --type-aware` takes 0.35 s instead of 0.05 s.
+* bun check: lists that are filled by many calls in a loop, and nested `infer` types, no longer take twice as long for each call or level. The types are the same with several threads, and with --incremental in more cases.
+* bun lint: `--fix` skips six kinds of fixes where they would change what the program does, and every fix that would leave a type error. `no-useless-rename` keeps the `type` of `export { type A as A }`. `--infer-globals` finds the globals behind a `/// <reference` with a tab or in capitals. `--type-aware` no 
 
-**File**: `docs/lint/index.mdx` (modified, +3/-1)
+**File**: `docs/bundler/fullstack.mdx` (modified, +7/-4)
 ```diff
-@@ -62,7 +62,9 @@ Many rules can fix what they report. `--fix` applies those fixes and writes the
+@@ -559,7 +559,7 @@ Bun lazily resolves and loads each plugin and uses them to bundle your routes.
+ 
+ ## Inline Environment Variables
+ 
+-Bun can replace `process.env.*` references in your frontend JavaScript and TypeScript with their values at build time. Configure the `env` option in your `bunfig.toml`:
++Bun can replace `process.env.*` and `import.meta.env.*` references in your frontend JavaScript and TypeScript with their values at build time. Configure the `env` option in your `bunfig.toml`:
+ 
+ ```toml title="bunfig.toml" icon="settings"
+ [serve.static]
+@@ -569,11 +569,14 @@ env = "PUBLIC_*"  # only inline env vars starting with PUBLIC_ (recommended)
+ ```
+ 
+ <Note>
+-  Bun only replaces literal `process.env.FOO` references, not `import.meta.env` or indirect access like `const env =
++  Bun only replaces literal `process.env.FOO` and `import.meta.env.FOO` references, not indirect access like `const env =
+   process.env; env.FOO`.
+ 
+-If an environment variable is not set, you may see runtime errors like `ReferenceError: process
+-  is not defined` in the browser.
++If an environment variable is not set, `import.meta.env.FOO` is `undefined`, and `process.env.FOO` can throw an error like
++`ReferenceError: process is not defined` in the browser.
++
++A `define` for `import.meta.env` wins over `env`. A `define` for `process.env.FOO` also keeps the variable out of
++`import.meta.env.FOO`, and one for all of `process.env` keeps every variable out of `import.meta.env`.
+ 
+ </Note>
+ 
+```
+
+**File**: `docs/bundler/html-static.mdx` (modified, +6/-3)
+```diff
+@@ -276,11 +276,14 @@ env = "PUBLIC_*"  # only inline env vars starting with PUBLIC_ (recommended)
+ ```
+ 
+ <Note>
+-  Inlining only works with literal `process.env.FOO` references, not `import.meta.env` or indirect access like `const env =
+-  process.env; env.FOO`.
++  Inlining only works with literal `process.env.FOO` references, not indirect access like `const env = process.env;
++  env.FOO`. The dev server also inlines `import.meta.env.FOO`, but `bun build` doesn't.
+ 
+ If an environment variable is not set, you may see runtime errors like `ReferenceError: process
+-  is not defined` in the browser.
++  is not defined` in the browser. In the dev server, `import.meta.env.FOO` is `undefined` then.
++
++A `define` for `import.meta.env` wins over `env`. A `define` for `process.env.FOO` also keeps the variable out of
++`import.meta.env.FOO`, and one for all of `process.env` keeps every variable out of `import.meta.env`.
+ 
+ </Note>
+ 
+```
+
+**File**: `docs/compiler/compatibility.mdx` (modified, +2/-1)
+```diff
+@@ -433,6 +433,7 @@ These differences are rare, and most of them come without a warning.
+ | `?raw` and `?url` imports                                       | Use `with { type: "text" }` or `with { type: "file" }`                                     |
+ | `console.*` diagnostics channels for the global `console`       | Replace the methods of `console`, or log through `new console.Console()`                   |
+ | More than 32 GB of objects in one thread                        | Build with `--aot-huge-heap`                                                               |
++| An expression that `bun run` reads differently (`TS100310`)     | Put the expression in parentheses, or write it differently                                 |
+ | A program past a compiler limit (`TS100057`, `TS100202`)        | Pass `--no-aot`                                                                            |
+ 
+ ## Build warnings
+@@ -445,7 +446,7 @@ A warning doesn't stop the build, but the line it points at may fail at runtime.
+ | `TS100064`                         | An import path isn't a constant                                                                      | [Check that the file is included](#dynamic-imports)                                                                                          |
+ | `TS100080`                         | Code hooks the module loader                                                                         | [Remove the hook](#loader-hooks-and-the-module-cache)                                                                                        |
+ | `TS100082`                         | The build can't tell which file a Worker starts from                                                 | Pass the file as another entry point                                                                                                         |
+-| `TS100087`                         | A path from `import.meta` goes too far above the root                                                | Start the path from `__dirname`                                                                                                              |
++| `TS100087`                         | A path from `import.meta` goes too far above the root                                                | Pass the `--root` that the warning names                                                                                                     |
+ | `TS100089`                         | A dynamic path may name data files that aren't included                                              | Add the folder or the extension to the path                                                                                                  |
+ | `TS100091`, `TS100092`, `TS100093` | Code changes `require.cache`, or passes it along                                                     | [Remove the change](#loader-hooks-and-the-module-cache)                                                                                      |
+ | `TS100098`, `TS100172`             | Code reads a file that isn't embedded, or passes its path along                                      | Embed it with `--asset`                                                                                                                      |
+```
+
+**File**: `docs/lint/index.mdx` (modified, +1/-3)
+```diff
+@@ -62,9 +62,7 @@ Many rules can fix what they report. `--fix` applies those fixes and writes the
  bun lint --fix
  ```
  
--`--fix` is for changes that keep what your program does and keep your comments. Where a rule's fix is known to alter behavior or drop a comment, the problem is still reported, but only `--fix-suggestions` or `--fix-dangerously` applies the fix, even if ESLint or oxlint apply it with `--fix`. Each rule's page says which flag it needs.
-+As with ESLint, a few of these fixes can change what your program does, so review the changes. For example, `no-var` turns `var` into `let` even if a callback assigns the variable before the line that declares it, and then that assignment throws.
-+
-+Some other fixes that can alter behavior or drop a comment aren't applied by `--fix`, even if ESLint or oxlint do so. The problem is still reported, but only `--fix-suggestions` or `--fix-dangerously` applies the fix. Each rule's page says which flag it needs.
+-As with ESLint, a few of these fixes can change what your program does, so review the changes. For example, `no-var` turns `var` into `let` even if a callback assigns the variable before the line that declares it, and then that assignment throws.
+-
+-Some other fixes that can alter behavior or drop a comment aren't applied by `--fix`, even if ESLint or oxlint do so. The problem is still reported, but only `--fix-suggestions` or `--fix-dangerously` applies the fix. Each rule's page says which flag it needs.
++`--fix` is for changes that keep what your program does and keep your comments. Where a rule's fix is known to alter behavior or drop a comment, the problem is still reported, but only `--fix-suggestions` or `--fix-dangerously` applies the fix, even if ESLint or oxlint apply it with `--fix`. Each rule's page says which flag it needs.
  
  ## Default rules
  
 ```
 
-**File**: `docs/runtime/check.mdx` (modified, +4/-3)
+**File**: `docs/lint/rules/eslint/no-extra-boolean-cast.mdx` (modified, +1/-1)
 ```diff
-@@ -284,7 +284,7 @@ With `--incremental`, `bun check` saves its results. The next run checks only th
- bun check --incremental
- ```
+@@ -14,7 +14,7 @@ deprecated: false
  
--As in `tsc`, a check is also incremental if `tsconfig.json` sets `incremental` or `composite`, or if you pass `-b`.
-+Only this flag, or `-i`, makes a check incremental. Without it, Bun checks every file, even if `tsconfig.json` sets `incremental` or `composite`, or if you pass `-b`.
+ The test of an `if`, a loop or a `? :`, the operand of `!`, and the argument of `Boolean()` are already converted to a boolean. Writing `!!value` or `Boolean(value)` there converts twice and gives the same result.
  
- | What changed                                                             | What Bun checks again                              |
- | ------------------------------------------------------------------------ | -------------------------------------------------- |
-@@ -296,9 +296,9 @@ As in `tsc`, a check is also incremental if `tsconfig.json` sets `incremental` o
+-`--fix` removes the cast. In a TypeScript file, it leaves the test of an `if` or a `? :` alone if the file shows that the value is a function, a promise or an enum member. TypeScript rejects `if (callback)` when `callback` is always defined, and `if (!!callback)` is how people tell it they mean it. `--fix-dangerously` removes those casts too.
++`--fix` removes the cast. In a TypeScript file, it leaves the test of an `if` or a `? :` alone if the file shows that the value is a function, a promise or an enum member. A global that the file calls somewhere counts as a function. TypeScript rejects `if (callback)` when `callback` is always defined, and `if (!!callback)` is how people tell it they mean it. `--fix-dangerously` removes those casts too.
  
- Pass `--timing` to see how many files Bun checked. Pass `--force` to check all of them.
+ This rule is on by default.
  
--TypeScript's result for some recursive types depends on which file uses them first. For those, an incremental check can report different errors than a full check, as `tsc --incremental` can. Pass `--force` to get the errors of a full check.
-+TypeScript's result for some recursive types depends on which file uses them first. So can the type of an array without a type annotation, such as `const list = []`. For those, an incremental check can report different errors than a full check, as `tsc --incremental` can. Pass `--force` to get the errors of a full check.
- 
--Bun saves the results in `tsconfig.bun-check.tsbuildinfo`, next to where `tsc` writes `tsconfig.tsbuildinfo`. `outDir` and `tsBuildInfoFile` move both files. If Bun cannot write the file, it reports TS5033, like `tsc`. With `-b` alone, and no `incremental` or `composite`, it goes on without the file. `bun check -b --incremental false` saves nothing. The file contains absolute paths, so add `*.tsbuildinfo` to `.gitignore` and leave it out of packages that you publish.
-+Bun saves the results in `tsconfig.bun-check.tsbuildinfo`, next to where `tsc` writes `tsconfig.tsbuildinfo`. `outDir` and `tsBuildInfoFile` move both files. If Bun cannot write the file, it reports TS5033, like `tsc`. The file contains absolute paths, so add `*.tsbuildinfo` to `.gitignore` and leave it out of packages that you publish.
- 
- A check is not incremental if you name files or directories, pass `--runExternalCode` or `--aot`, use `--check` with another command, or have `contentMappers` in the project or in one it references. Bun ignores `assumeChangesOnlyAffectDirectDependencies`, and reports the errors that this option makes `tsc` miss.
- 
-@@ -783,6 +783,7 @@ bun -p process.versions.typescript
- These differences are intentional:
- 
- - **`bun check` only checks.** It does not write JavaScript, `.d.ts`, or source map files, even if `declaration` is on. An [incremental check](#incremental-checks) writes its own `.tsbuildinfo` file, and does not read or write the one of `tsc`. Use [`bun build`](/bundler) to produce JavaScript and `tsc` to produce declaration files. As with `tsc --noEmit`, errors about declaration files, such as TS4025 or the TS90xx errors of `isolatedDeclarations`, are reported once there are no other errors. `bun check -b` reports them next to other errors, like `tsc -b`, unless the project has `noEmit`.
-+- **Only `--incremental` makes a check incremental.** `tsc` also [saves its results](#incremental-checks) if `tsconfig.json` sets `incremental` or `composite`, and with `-b`.
- - **Referenced projects don't have to be built.** `tsc` without `-b` reads the `.d.ts` files that an earlier build wrote, and reports TS6305 if there are none. `bun check` reads the source files, so it can also report that a referenced project's [content mapper](#vue-svelte-astro-and-other-file-types) cannot run.
- - **Compiler options work with `-b`.** `tsc -b --strict` reports TS5094. `bun check -b --strict` applies the option to every project.
- - **A `tsconfig.json` with nothing but `references` is followed.** `tsc` without `-b` [checks nothing](#a-tsconfigjson-with-nothing-but-references) there.
 ```
 
-**File**: `docs/snippets/cli/build.mdx` (modified, +0/-8)
+**File**: `docs/lint/rules/eslint/no-useless-rename.mdx` (modified, +1/-1)
 ```diff
-@@ -452,11 +452,3 @@ Builds [a package to publish](/compiler/libraries#publish-a-package-with-its-typ
- <ParamField path="--app" type="boolean">
-   <b>(EXPERIMENTAL)</b> Build a web app for production using Bun Bake
- </ParamField>
--
--<ParamField path="--debug-dump-server-files" type="boolean">
--  When <code>--app</code> is set, dump all server files to disk even for static builds
--</ParamField>
--
--<ParamField path="--debug-no-minify" type="boolean">
--  When <code>--app</code> is set, disable all minification
--</ParamField>
-```
-
-**File**: `src/crash_handler/lib.rs` (modified, +8/-0)
-```diff
-@@ -455,6 +455,10 @@ mod draft {
-     /// `AtomicBool` static. Re-exported here for shorter call sites.
-     use bun_core::output::enable_ansi_colors_stderr;
+@@ -14,7 +14,7 @@ deprecated: false
  
-+    /// After an `abort()` of the C runtime the process ends with the exit code that it has when nobody handles it, 0xC0000409.
-+    #[cfg(windows)]
-+    static HAS_ABORTED: AtomicBool = AtomicBool::new(false);
-+
-     /// On POSIX this is `libc::abort()` (async-signal-safe).
-     /// On Windows this is *not* MSVCRT `abort()` — it is
-     /// `if (Debug) breakpoint(); kernel32.ExitProcess(3);`. UCRT `abort()` would
-@@ -464,6 +468,9 @@ mod draft {
-     fn abort() -> ! {
-         #[cfg(windows)]
-         {
-+            if HAS_ABORTED.load(Ordering::Relaxed) {
-+                std::process::abort()
-+            }
-             #[cfg(debug_assertions)]
-             core::intrinsics::breakpoint();
-             bun_sys::windows::kernel32::ExitProcess(3)
-@@ -2256,6 +2263,7 @@ mod draft {
-     /// first statement of `handle_abort_windows` the `abort()` of a second thread ends the process.
-     #[cfg(windows)]
-     extern "C" fn report_abort_windows() {
-+        HAS_ABORTED.store(true, Ordering::Relaxed);
-         bun_core::debug::with_current_context(|pc, context| {
-             let context = Some(context);
-             crash_handler(CrashReason::Abort, TraceSeed::Fault { pc, context })
-```
-
-**File**: `src/js/ahead-of-time/node/_http_outgoing.ts` (modified, +9/-7)
-```diff
-@@ -1,5 +1,5 @@
- // What the compiler reads in place of src/js/node/_http_outgoing.ts, which `bun run` evaluates. The two do the same.
--// Written against that file with the SHA-256 5b0c2f37290edfd282dfdb14b8ca7c54ae21abd98783d3f9125009d2cc37a228.
-+// Written against that file with the SHA-256 35e300e5859c0b6399bf1c5c917b4635c9b236a725a3ea6e23a4110758f06458.
- // When that file changes, bring the change here and write the new hash: test/internal/second-texts-of-modules.test.ts.
+ `import { user as user }` and `const { id: id } = user` rename something to the name it already has. The short form means the same thing.
  
- // Hardcoded module "node:_http_outgoing"
-@@ -2213,17 +2213,19 @@ function queueEndCallback(msg: $Node.OutgoingMessage, callback: () => void) {
-   (msg[kEndCallbacks] ??= []).push(callback);
- }
+-`--fix` removes the rename.
++`--fix` removes the rename. It keeps the `type` in `import { type User as User }`, which ESLint's fix drops.
  
--// When the last write fails there's no 'finish', and end() callbacks get the error like a Writable's.
-+// When the last write of a response fails there's no 'finish', and end() callbacks get the error like a Writable's.
-+// A request does what it does in Node 26.3 and Bun 1.4: it emits 'finish' unless its socket has reported an error, and
-+// end() callbacks never get one. HTTP clients like got end a request from a stream's final(callback), where an error
-+// would end that stream, and they couldn't try again.
- function onFinish(outmsg, err?) {
-   const callbacks = outmsg[kEndCallbacks];
-   if (callbacks) outmsg[kEndCallbacks] = undefined;
--  if (
--    (outmsg[kFinishesWithoutLastWrite] && outmsg[kSocket] && !outmsg._closed) ||
--    (!err && !outmsg.socket?._hadError)
--  ) {
-+  const finishes = outmsg[kFinishesWithoutLastWrite];
-+  const isRequest = finishes === undefined;
-+  if ((finishes && outmsg[kSocket] && !outmsg._closed) || ((isRequest || !err) && !outmsg.socket?._hadError)) {
-     return void outmsg.emit("finish");
-   }
--  if (!callbacks) return;
-+  if (!callbacks || isRequest) return;
-   err ??= outmsg[kErrored] ?? outmsg[kSocket]?.errored ?? $ERR_STREAM_DESTROYED("end");
-   for (let i = 0; i < callbacks.length; i++) callbacks[i](err);
- }
-```
-
-**File**: `src/js/node/_http_outgoing.ts` (modified, +8/-6)
-```diff
-@@ -1114,17 +1114,19 @@ function queueEndCallback(msg, callback) {
-   (msg[kEndCallbacks] ??= []).push(callback);
- }
+ {/* Generated by src/codegen/lint-rule-docs.ts. Do not edit this section. */}
  
--// When the last write fails there's no 'finish', and end() callbacks get the error like a Writable's.
-+// When the last write of a response fails there's no 'finish', and end() callbacks get the error like a Writable's.
-+// A request does what it does in Node 26.3 and Bun 1.4: it emits 'finish' unless its socket has reported an error, and
-+// end() callbacks never get one. HTTP clients like got end a request from a stream's final(callback), where an error
-+// would end that stream, and they couldn't try again.
- function onFinish(outmsg, err?) {
-   const callbacks = outmsg[kEndCallbacks];
-   if (callbacks) outmsg[kEndCallbacks] = undefined;
--  if (
--    (outmsg[kFinishesWithoutLastWrite] && outmsg[kSocket] && !outmsg._closed) ||
--    (!err && !outmsg.socket?._hadError)
--  ) {
-+  const finishes = outmsg[kFinishesWithoutLastWrite];
-+  const isRequest = finishes === undefined;
-+  if ((finishes && outmsg[kSocket] && !outmsg._closed) || ((isRequest || !err) && !outmsg.socket?._hadError)) {
-     return void outmsg.emit("finish");
-   }
--  if (!callbacks) return;
-+  if (!callbacks || isRequest) return;
-   err ??= outmsg[kErrored] ?? outmsg[kSocket]?.errored ?? $ERR_STREAM_DESTROYED("end");
-   for (let i = 0; i < callbacks.length; i++) callbacks[i](err);
- }
 ```
 
-**File**: `src/jsc/bindings/webcore/streams/WebStreamsInternals.h` (modified, +1/-1)
+**File**: `docs/lint/rules/eslint/no-var.mdx` (modified, +1/-1)
 ```diff
-@@ -117,7 +117,7 @@ JSC::JSObject* extractSizeAlgorithm(const QueuingStrategyDict&); // userJS: no 
- // spec IsNonNegativeNumber(v) — pure type + range test, NO coercion.
- bool isNonNegativeNumber(JSC::JSValue); // userJS: no — WebStreamsMisc.cpp
- // spec TransferArrayBuffer(O). Throws TypeError on a non-transferable buffer.
--// (Runs no JS, but DETACHES `buffer`: callers must re-read any cached view length/vector()
-+// (Runs no JS, but DETACHES `buffer`, or copies it if it is pinned: callers must re-read any cached view length/vector()
- // of the SOURCE buffer afterward.)
- RefPtr<JSC::ArrayBuffer> transferArrayBufferImpl(JSC::JSGlobalObject*, JSC::ArrayBuffer&); // userJS: no — WebStreamsMisc.cpp
- bool canTransferArrayBuffer(JSC::ArrayBuffer&); // userJS: no — WebStreamsMisc.cpp
+@@ -14,7 +14,7 @@ deprecated: false
+ 
+ A `var` belongs to the whole function, not to the block it's written in, and you can read it before the line that declares it. `let` and `const` are scoped to their block and can't be used before they're declared, which turns a class of silent bugs into errors.
+ 
+-`--fix` rewrites `var` to `let` where that can't change what the code does.
++`--fix` rewrites `var` to `let` where that can't change what the code does. It leaves a `var` alone if something can use the variable before the line that declares it, where a `var` is `undefined` and a `let` throws. That includes a function that uses the variable and is called, or passed on as a callback, before that line.
+ 
+ This rule is on by default in TypeScript files.
+ 
 ```
 
-**File**: `src/jsc/bindings/webcore/streams/WebStreamsMisc.cpp` (modified, +10/-6)
+**File**: `docs/lint/rules/node/no-exports-assign.mdx` (modified, +1/-1)
 ```diff
-@@ -197,21 +197,25 @@ RefPtr<JSC::ArrayBuffer> transferArrayBufferImpl(JSGlobalObject* globalObject, J
-     auto& vm = getVM(globalObject);
-     auto scope = DECLARE_THROW_SCOPE(vm);
-     ASSERT(!buffer.isDetached());
--    if (!buffer.isDetachable()) [[unlikely]] {
-+    const bool isDetachable = buffer.isDetachable();
-+    if (!isDetachable && (buffer.isShared() || buffer.isWasmMemory())) [[unlikely]] {
-         throwTypeError(globalObject, scope, "Cannot transfer an ArrayBuffer that is not detachable"_s);
-         return nullptr;
+@@ -16,7 +16,7 @@ In a CommonJS file, `exports` is a local variable that starts out as `module.exp
+ 
+ An assignment that sets `module.exports` in the same statement is allowed, because both then hold the same value.
+ 
+-`--fix` rewrites `exports = ..` to `module.exports = ..`.
++`--fix-dangerously` rewrites `exports = ..` to `module.exports = ..`. That changes what the module exports, so `--fix` leaves it alone.
+ 
+ {/* Generated by src/codegen/lint-rule-docs.ts. Do not edit this section. */}
+ 
+```
+
+---
+
+### Incident Patch 3: `bf196100` (2026-12-20)
+**Commit Message**: Fix regressions since Bun 1.5.0 in module.require(), bundled CommonJS files, mocks, test coverage and file slices (#51352)
+
+### What does this PR do?
+
+Fixes seven regressions that came to main after Bun 1.5.0. None of them is in a release:
+
+1. `bun run` and `bun test` ignored a `module.require` that a file sets itself.
+2. `require()` of a mocked module returned only what the mock's factory names, even if the factory passes the original's exports on as `default`.
+3. `bun test --coverage` reported lines of a CommonJS file as not run if the file ran a second time.
+4. `module.exports.default` was the exports object itself in some bundles.
+5. `Bun.file(path).slice(-n).size` was wrong after the file had changed.
+6. The stream of a `Bun.file()` ended too early if the program had called `exists()`, the file then grew, and the program asked for `size` before it made the stream.
+7. On Linux, `Bun.write()` of a slice of a file wrote every byte on file systems such as XFS, where Bun 1.5.0 lets both files share the blocks. A slice of 190 MB took 0.3 to 0.6 seconds, and takes 0.03 seconds again.
+
+For 3, a part of #51157 is taken back.
+
+It also fixes three things that Bun 1.5.0 has too:
+
+- `bun i
+
+**File**: `src/js_parser/commonjs_variables.rs` (modified, +26/-23)
+```diff
+@@ -97,37 +97,40 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+             harmless > linked
+         };
+         let is_hidden = !has_only_harmless(false);
+-        let require_hidden_from =
+-            if !is_hidden || !self.options.bundle || self.reassignments.assigns_module_require {
+-                Loc::EMPTY
+-            } else if has_only_harmless(true) {
+-                Loc { start: i32::MAX }
+-            } else {
+-                let keeps_module = |stmt: &&Stmt| match stmt.data {
+-                    StmtData::SLocal(local) => local.decls.iter().all(|it| match it.binding.data {
+-                        BData::BIdentifier(id) if is_module(id.r#ref) => {
+-                            (it.value).is_none_or(|value| self.evaluates_to_module(value, true))
+-                        }
+-                        BData::BIdentifier(_) => true,
+-                        _ => false,
+-                    }),
+-                    StmtData::SExpr(_)
+-                    | StmtData::SFunction(_)
+-                    | StmtData::SClass(_)
+-                    | StmtData::SComment(_)
+-                    | StmtData::SDirective(_)
+-                    | StmtData::SEmpty(_) => true,
++        let require_hidden_from = if !is_hidden || self.reassignments.assigns_module_require {
++            Loc::EMPTY
++        } else if has_only_harmless(true) {
++            Loc { start: i32::MAX }
++        } else {
++            let keeps_module = |stmt: &&Stmt| match stmt.data {
++                StmtData::SLocal(local) => local.decls.iter().all(|it| match it.binding.data {
++                    BData::BIdentifier(id) if is_module(id.r#ref) => {
++                        (it.value).is_none_or(|value| self.evaluates_to_module(value, true))
++                    }
++                    BData::BIdentifier(_) => true,
+                     _ => false,
+-                };
+-                let end = stmts.iter().take_while(keeps_module).count();
+-                stmts.get(end).map_or(Loc::EMPTY, |it| it.loc)
++                }),
++                StmtData::SExpr(_)
++                | StmtData::SFunction(_)
++                | StmtData::SClass(_)
++                | StmtData::SComment(_)
++                | StmtData::SDirective(_)
++                | StmtData::SEmpty(_) => true,
++                _ => false,
+             };
++            let end = stmts.iter().take_while(keeps_module).count();
++            stmts.get(end).map_or(Loc::EMPTY, |it| it.loc)
++        };
+         self.is_module_hidden = is_hidden;
+         self.module_require_hidden_from = require_hidden_from;
      }
--    if (buffer.isResizableNonShared()) [[unlikely]] {
-+    if (!isDetachable || buffer.isResizableNonShared()) [[unlikely]] {
-         // Same shape as JSC's arrayBufferCopyAndDetach FixedLength slow path: copy into a
--        // fixed-length block, then detach the original.
-+        // fixed-length block, then detach the original. One that is pinned, for example while
-+        // fs.write() reads it, stays attached, as in ArrayBuffer::transferTo().
-         RefPtr<JSC::ArrayBuffer> copy = JSC::ArrayBuffer::tryCreate(buffer.span());
-         if (!copy) [[unlikely]] {
-             throwOutOfMemoryError(globalObject, scope);
-             return nullptr;
-         }
--        JSC::ArrayBufferContents droppedContents;
--        bool detached = buffer.transferTo(vm, droppedContents);
--        ASSERT_UNUSED(detached, detached);
-+        if (isDetachable) {
-+            JSC::ArrayBufferContents droppedContents;
-+            bool detached = buffer.transferTo(vm, droppedContents);
-+            ASSERT_UNUSED(detached, detached);
+ 
+     /// Whether the `module.require` at this place is not that of the CommonJS wrapper, or may not be.
+     pub(crate) fn is_module_require_hidden(&self, loc: Loc) -> bool {
++        // Where the file runs, `module` has a `require`, and the file can have set another one.
++        if !self.options.bundle {
++            return self.is_module_initialized;
 +        }
-         return copy;
+         let end = self.module_require_hidden_from.start;
+         // "module.require('x'); var module = {}"
+         let runs_before = loc.start < end
+```
+
+**File**: `src/jsc/RuntimeTranspilerCache.rs` (modified, +2/-1)
+```diff
+@@ -110,7 +110,8 @@ bun_core::declare_scope!(cache, visible);
+ /// `var arguments` is printed in a function with a block function of that name beside parameters that are not simple.
+ /// Version 70: A block-level function stays in its block next to an enum or an unreachable `let` of its name.
+ /// Version 71: Of an unreachable `let` that stays for that, only the name is printed.
+-const EXPECTED_VERSION: u32 = 71;
++/// Version 72: `module.require()` is printed as it is written in a file that gives its own `module` a value.
++const EXPECTED_VERSION: u32 = 72;
+ 
+ /// Source files smaller than this are not written to / read from the on-disk
+ /// transpiler cache. Originally 50 KiB, which excluded almost every file in a
+```
+
+**File**: `src/jsc/bindings/BunPlugin.cpp` (modified, +14/-1)
+```diff
+@@ -3344,7 +3344,8 @@ bool JSModuleMock::defineOwnProperty(JSObject* object, JSC::JSGlobalObject* glob
+ }
+ 
+ // Whether `defaultValue`, from the factory's object, is the `default` of the module itself, as in `{ ...require("./module"), name: mock }`. Loads nothing:
+-// a factory that has the original's `default` has loaded it. False if `module.exports` is a function, as its callers need a function and the object isn't one.
++// a factory that has the original's `default` has loaded it. False if `module.exports` is a function, as its callers need a function and the object isn't one,
++// and if the object lacks something that `default` has, as in `{ __esModule: true, default: fs, existsSync: mock }`.
+ __attribute__((minsize)) static bool hasDefaultOfOriginal(Zig::GlobalObject* globalObject, JSModuleMock* mock, JSValue defaultValue)
+ {
+     auto& vm = JSC::getVM(globalObject);
+@@ -3367,6 +3368,18 @@ __attribute__((minsize)) static bool hasDefaultOfOriginal(Zig::GlobalObject* glo
+     if (!hasOtherExport)
+         return false;
+ 
++    if (JSObject* defaultObject = defaultValue.getObject(); defaultObject && !defaultObject->isCallable()) {
++        JSC::PropertyNameArrayBuilder namesOfDefault(vm, PropertyNameMode::Strings, PrivateSymbolMode::Exclude);
++        defaultObject->getPropertyNames(globalObject, namesOfDefault, DontEnumPropertiesMode::Include);
++        RETURN_IF_EXCEPTION(scope, false);
++        for (auto& name : namesOfDefault) {
++            bool isInResult = name == vm.propertyNames->__esModule || result->hasProperty(globalObject, name);
++            RETURN_IF_EXCEPTION(scope, false);
++            if (!isInResult)
++                return false;
++        }
++    }
++
+     String specifier = mock->specifier->value(globalObject);
+     RETURN_IF_EXCEPTION(scope, false);
+ 
+```
+
+**File**: `src/jsc/bindings/JSCommonJSModule.cpp` (modified, +0/-10)
+```diff
+@@ -456,15 +456,6 @@ bool hasRunAsCommonJS(Zig::GlobalObject* globalObject, JSModuleLoader* loader, c
+     return module && module->hasBegunToRun;
+ }
+ 
+-bool hasFileRunAsCommonJS(Zig::GlobalObject* globalObject, const WTF::String& path)
+-{
+-    auto& vm = JSC::getVM(globalObject);
+-    auto scope = DECLARE_TOP_EXCEPTION_SCOPE(vm);
+-    auto* module = findInRequireMap(globalObject, globalObject->moduleLoader(), Identifier::fromString(vm, path));
+-    scope.assertNoExceptionExceptTermination();
+-    return module && module->hasBegunToRun;
+-}
+-
+ bool isRunningAsCommonJS(Zig::GlobalObject* globalObject, JSModuleLoader* loader, const Identifier& key)
+ {
+     auto scope = DECLARE_THROW_SCOPE(JSC::getVM(globalObject));
+@@ -2026,7 +2017,6 @@ static JSC::SourceCode commonJSModuleSyntheticSourceCode(const SourceOrigin& sou
+                 if (runsAnew) [[unlikely]] {
+                     JSString* filename = keyValue.toString(globalObject);
+                     RETURN_IF_EXCEPTION(scope, nullptr);
+-                    Zig::addCodeCoverageSourceID(vm, *provider);
+                     auto* moduleObject = createModuleObjectForImport(globalObject, graph.get(), entry, filename, filename, provider.releaseNonNull());
+                     RETURN_IF_EXCEPTION(scope, nullptr);
+                     moduleObject->ignoreESModuleAnnotation = ignoreESModuleAnnotation;
+```
+
+**File**: `src/jsc/bindings/JSCommonJSModule.h` (modified, +0/-2)
+```diff
+@@ -259,8 +259,6 @@ inline bool hasCommonJSExtension(WTF::StringView path)
+ // A .cjs or .cts file without exports is an ES module where it is imported, because its text decides. This says whether a require() has
+ // run the file before: then the import has nothing to run again.
+ bool hasRunAsCommonJS(Zig::GlobalObject*, JSC::JSModuleLoader*, const JSC::Identifier& key);
+-// The same for a file with any extension, in the require cache of the global object.
+-bool hasFileRunAsCommonJS(Zig::GlobalObject*, const WTF::String& path);
+ bool isRunningAsCommonJS(Zig::GlobalObject*, JSC::JSModuleLoader*, const JSC::Identifier& key);
+ 
+ class RequireResolveFunctionPrototype final : public JSC::JSNonFinalObject {
+```
+
+**File**: `src/jsc/bindings/ModuleLoader.cpp` (modified, +7/-0)
+```diff
+@@ -746,6 +746,13 @@ JSValue loadedBuiltinModule(Zig::GlobalObject* globalObject, const BunString& sp
+     if (!Bun__resolveAndFetchBuiltinModule(&specifier, &res))
+         return {};
+     auto tag = res.result.value.tag;
++    // As in resolveAndFetchBuiltinModule(): the registry doesn't have these.
++    if (tag == SyntheticModuleType::BunObject)
++        return globalObject->bunObject();
++    if (tag == SyntheticModuleType::NodeModule)
++        return globalObject->m_nodeModuleConstructor.getInitializedOnMainThread(globalObject);
++    if (tag == SyntheticModuleType::NodeProcess)
++        return globalObject->processObject();
+     if (!(tag & SyntheticModuleType::InternalModuleRegistryFlag))
+         return {};
+     constexpr auto mask = (SyntheticModuleType::InternalModuleRegistryFlag - 1);
+```
+
+**File**: `src/jsc/bindings/ZigSourceProvider.cpp` (modified, +0/-4)
+```diff
+@@ -129,10 +129,6 @@ Ref<SourceProvider> SourceProvider::create(
+     if (isCodeCoverageEnabled && !isBuiltin) {
+         BunString sourceURLBunString = Bun::toString(sourceURLString);
+         shouldGenerateCodeCoverage = BunTest__shouldGenerateCodeCoverage(&sourceURLBunString);
+-        // An import() of a CommonJS file that has run makes a text that never runs. It isn't always the same text, and then it would
+-        // take the place of the one that ran.
+-        if (shouldGenerateCodeCoverage && sourceType == JSC::SourceProviderSourceType::Program && Bun::hasFileRunAsCommonJS(globalObject, sourceURLString))
+-            shouldGenerateCodeCoverage = false;
      }
-     JSC::ArrayBufferContents contents;
+ 
+     const auto getSourceOrigin = [&]() -> SourceOrigin {
+```
+
+**File**: `src/runtime.js` (modified, +0/-2)
+```diff
+@@ -419,6 +419,4 @@ export var __exportCjs = /* @__PURE__ */ (target, getters, setters) => {
+       enumerable: true,
+       configurable: true,
+     });
+-  // The linker binds `ns.default` to `module.exports`. Code that gets the namespace as a value reads it here.
+-  if (!getters.default) __defProp(target, "default", { value: target, writable: true, configurable: true });
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #51155** (closed): test: dial the 200 sockets of node-http-connection-lifecycle.test.ts in two halves (@robobun)
-- **PR #51152** (2026-12-18): Fix --aot parsing, streams of growing files and the exit code of abort() on Windows (@Jarred-Sumner)
-- **PR #51148** (closed): Bun.file: don't read /proc files as empty after exists() (@sosukesuzuki)
-- **PR #51117** (closed): test: Fix a flaky terminal hangup test (@alii)
-- **PR #51115** (2026-12-18): test: fix a race with the pty hangup in bun-file-fd-read.test.ts (@robobun)
-- **PR #51112** (2026-12-18): Use slice patterns instead of length checks in the parser and install (@alii)
+- **PR #51408** (closed): Fix loose primitive comparison in deep equality (@mydd7)
+- **PR #51405** (closed): image: keep the requested width when only one side is given (@mydd7)
+- **PR #51352** (2026-12-20): Fix regressions since Bun 1.5.0 in module.require(), bundled CommonJS files, mocks, test coverage and file slices (@Jarred-Sumner)
+- **PR #51323** (closed): bundler: assign class fields when tsconfig target is below ES2022 (@sosukesuzuki)
+- **PR #51322** (closed): js_parser: drop static fields without a value where tsc does (@sosukesuzuki)
+- **PR #51314** (closed): js_parser: let a class refer to the class its decorator returns (@sosukesuzuki)
 
 ---
 
@@ -2199,76 +1640,32 @@ resolves to the number of bytes copied.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop failed require() calls from leaking memory until Bun panics
+## X. regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check`
 
 **RULE**:
-When implementing operations in `src/bun_alloc/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/bun-uws/src/AsyncSocket.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b153f21`: Stop failed require() calls from leaking memory until Bun panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `74abad88`: regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check` and `bun:sqlite`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/bun_alloc/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/bun-uws/src/AsyncSocket.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    pub hash: HashKeyType,
-    /// One slot per string: LSan finds heap strings through it.
-    slice_buf: BSSSlots<&'static [u8], BSS_OVERFLOW_BLOCK_SIZE, { usize::MAX }>,
-    /// Gives the key a new slot. Slots are never freed, and one that it had keeps its value.
-        // Insert into `index` only after the slot is materialized, so a
-        let (index, ret) = if self.backing_buf_used as usize > Self::MAX_INDEX {
-            let index = IndexType::new(self.overflow_list.len(), true);
-            (index, self.overflow_list.append(value)?)
-            let index = self.backing_buf_used;
-            self.backing_buf_used += 1;
-            let slot = self.backing_buf[index as usize].write(value);
-            (IndexType::new(index.into(), false), slot)
-        result.index = index;
-        self.index.insert(result.hash, index);
-    /// Gives the key a slot that `put` has made, for this key or for another.
-    pub fn link(&mut self, result: &mut Result, index: IndexType) -> &mut ValueType {
-        let _guard = self.mutex.lock();
-        result.index = index;
-        self.index.insert(result.hash, index);
-        Self::slot_at(&mut self.overflow_list, &mut self.backing_buf, index).exp
+                /* This write flushes what src left buffered, so it alone says whether the socket still has to drain. */
+                result.second = write(tail.data(), tail.length()).second;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    #[inline]
-    pub(crate) fn set_index(&mut self, index: u32) {
-        self.0 = (self.0 & 0x8000_0000) | (index & 0x7FFF_FFFF);
-    }
-    #[inline]
-    pub(crate) fn set_is_overflow(&mut self, v: bool) {
-        self.0 = (self.0 & 0x7FFF_FFFF) | ((v as u32) << 31);
-    }
-    hash: HashKeyType,
-    /// One slot per string: limits the string count, and LSan finds heap strings through it.
-    slice_buf: BSSSlots<&'static [u8], BSS_OVERFLOW_BLOCK_SIZE, OVERFLOW_MAX_BLOCKS>,
-        if result.index.index() == NOT_FOUND.index() || result.index.index() == UNASSIGNED.index() {
-            result
-                .index
-                .set_is_overflow(self.backing_buf_used as usize > Self::MAX_INDEX);
-            if result.index.is_overflow() {
-                result.index.set_index(self.overflow_list.len());
-            } else {
-                result.index.set_index(self.backing_buf_used as u32);
-                self.backing_buf_used += 1;
-            }
-        }
-
-        // Insert into `index` only after the slot is materialized below, so a
-        let ret = if result.index.is_overflow() {
-            if self.overflow_list.len() == result.index.index() {
-                self.overflow
+                result.second |= write(tail.data(), tail.length()).second;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b153f21` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `74abad88` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T00:28:29.968Z",
+  "last_updated": "2026-12-21T00:40:54.026Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "72956ed5bb4106a5643e0eab8e71777100382c40138aa877a4618bd00c7a04da",
-      "verified_at": "2026-12-17T01:09:00.626Z",
+      "content_hash": "eb457eb8f66e20ca94915c156b7e44364fae5d45b723768424b78c388fb34c19",
+      "verified_at": "2026-12-21T00:40:54.025Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T01:09:00.626Z"
+      "last_updated": "2026-12-21T00:40:54.025Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "d27c75237ebc7dae69edbd756090199b173e5e53d1615d2c8d8583a82278bd3b",
-      "verified_at": "2026-12-19T06:31:21.882Z",
+      "content_hash": "b0b22f6fa4e0dd180169fd71b8798ecb73e58c777ff08cd3dacd8c3c574444c1",
+      "verified_at": "2026-12-21T00:40:46.311Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:31:21.882Z"
+      "last_updated": "2026-12-21T00:40:46.311Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",

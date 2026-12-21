@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T00:28:41.491Z",
+  "last_updated": "2026-12-21T00:41:05.360Z",
   "total_records": 4541,
   "domains": {
     "A": {
@@ -11031,8 +11031,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "83bb0634f6233e5118f84266260e4b7812e4b24d2458926158fa7182489a2c40",
-      "created_at": "2026-12-17T01:09:01.625Z"
+      "content_hash": "8bfa973090a93a028f212c4e6dfd11d68477b251ed7d436efde20244520e07eb",
+      "created_at": "2026-12-21T00:40:54.695Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -11091,8 +11091,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "1505aa9a878e3df9ed264de7ba8f05e0dbdc026661e4c4ee15bdf79909d67250",
-      "created_at": "2026-12-17T01:09:16.189Z"
+      "content_hash": "42a969ea055c84e026ae04d4609c6ab2716fc7a5ac4f30f18c09a1ad0c76f834",
+      "created_at": "2026-12-21T00:41:03.350Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -17332,8 +17332,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e5b89c64f1708f71cbcc25b5afccf223522b1edd4dfd65cff6827a871df6d44d",
-      "created_at": "2026-12-20T23:16:00.759Z"
+      "content_hash": "659ab614d7978694d61b3850a2fac0b9106fdda8be2c76f592a33578922c9ba0",
+      "created_at": "2026-12-21T00:41:05.360Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19189,8 +19189,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "3f9b5d1e9988f2bd5bcc578c7bf8e9e2f342d69b632d3b4499a42c94b42f4140",
-      "created_at": "2026-12-19T06:31:22.742Z"
+      "content_hash": "4e340cae8f12f4d652b9841fe53449670ffb9057f020a31396df9db674aa1116",
+      "created_at": "2026-12-21T00:40:46.997Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -19249,8 +19249,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "8bc80fc290012345e8e309b0c94e57a05bdc8f648702ccddd2b56d3df8357694",
-      "created_at": "2026-12-19T06:31:35.386Z"
+      "content_hash": "92c7dcf0f41fe64c915522247c50f256de2f6ea88022c842f64825a417859551",
+      "created_at": "2026-12-21T00:40:59.658Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",

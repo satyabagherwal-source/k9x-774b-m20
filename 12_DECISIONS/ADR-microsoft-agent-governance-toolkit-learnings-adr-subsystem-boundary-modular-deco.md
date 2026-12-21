@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T01:09:15.507Z",
+  "timestamp": "2026-12-21T00:41:02.834Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-agent-governance-toolkit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-agent-governance-toolkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T01:09:15.507Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T00:41:02.834Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-agent-governance-toolkit-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `f6b9a921`  
+> **Source Version**: `c2e5be62`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T01:08:58.984Z  
+> **Timestamp**: 2026-12-21T00:40:52.285Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T01:08:58.978Z  
+> **Harvest Timestamp**: 2026-12-21T00:40:52.280Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6669 stars
+- **Stars / Engagement**: 6765 stars
 
 ---
 
@@ -432,126 +432,128 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6b9a921` (2026-12-17)
-**Commit Message**: chore(deps-dev): Bump vite (#4760)
+### Incident Patch 1: `c2e5be62` (2026-12-20)
+**Commit Message**: fix(dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover (#4618)
 
-Bumps [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) from 8.3.5 to 8.4.4.
-- [Release notes](https://github.com/vitejs/vite/releases)
-- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite/commits/v8.4.4/packages/vite)
+The webhook SSRF guard normalises IPv4-mapped and IPv4-compatible IPv6
+forms before screening, but ignores NAT64. On an IPv6-only network running
+NAT64, 64:ff9b::a9fe:a9fe is the RFC 6052 well-known prefix embedding
+169.254.169.254, and none of the IPv6 checks matched it, so the endpoint
+was accepted and the approval request was sent to the metadata address.
 
----
-updated-dependencies:
-- dependency-name: vite
-  dependency-version: 8.4.4
-  dependency-type: indirect
-...
+Screen the IPv4 embedded in 64:ff9b::/96 through the existing IPv4 rules,
+and block the local-use 64:ff9b:1::/48 (RFC 8215) as a prefix. Public
+translations under the well-known prefix stay reachable. Adds constructor
+and DNS-resolved regression tests.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Signed-off-by: AlgoVoi <[REDACTED_EMAIL]>
 
-**File**: `agent-governance-python/agentmesh-integrations/mastra-agentmesh/package-lock.json` (modified, +122/-85)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -835,9 +835,9 @@
-       }
-     },
-     "node_modules/@oxc-project/types": {
--      "version": "0.155.0",
--      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.155.0.tgz",
--      "integrity": "sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==",
-+      "version": "0.163.0",
-+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz",
-+      "integrity": "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==",
-       "dev": true,
-       "license": "MIT",
-       "funding": {
-@@ -862,9 +862,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@rolldown/binding-android-arm-eabi": {
--      "version": "1.2.15",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.15.tgz",
--      "integrity": "sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw==",
-+      "version": "1.5.1",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.1.tgz",
-+      "integrity": "sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==",
-       "cpu": [
-         "arm"
-       ],
-@@ -879,9 +879,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-android-arm64": {
--      "version": "1.2.15",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.2.15.tgz",
--      "integrity": "sha512-xD7DdZCrbThKuxNg7ooQmvp07ys4J/pnSEMTG3/OdOWl6daC67m/Q4fL78sRHMxTH/N4fGUbYhcPM0MF5WFHkg==",
-+      "version": "1.5.1",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.1.tgz",
-+      "integrity": "sha512-ZGDeOW5VTJjqNGBccaRLQ2xCU8FmeZ/7uKLGt8ud2CrhCtOf77ejZvVqifZPfKDtVd3DLC+zRYuRj3VDpFcGbw==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -896,9 +896,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-darwin-arm64": {
--      "version": "1.2.15",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.15.tgz",
--      "integrity": "sha512-m2WuQ6r0B4OTYxyPpNLtXaMRbRDUbG8YQV2Q3KTdSSK8Th6KHCnC8jVCJt8bvYeSB5WivkkNbc85mKadaSdOxA==",
-+      "version": "1.5.1",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz",
-+      "integrity": "sha512-rLXMSLD/YiQp+rvjB8lQZXILCLvt1fXTUkHF72tkCo0YaKA4zHD/L3KltDIWybiiFCixlfFeZxcC/wNnTNRzuA==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -913,9 +913,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-darwin-x64": {
--      "version": "1.2.15",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.2.15.tgz",
--      "integrity": "sha512-5RtnsHM36nodM9WbMy+zip0LGS/G+y5wro5RHrpOlr4ac24+1zSi9kiV2MP1myZeZ/ifEHfulQcWjnAXzc2C2A==",
-+      "version": "1.5.1",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.1.tgz",
-+      "integrity": "sha512-0jj1HVC0M+ofl/6/URm/LtD3YvOhyUsVjBtVvJyaNE4OAY8xLTz7M0+25YxHTPV/ryiAyEvGOSv1HTnUNd2DXQ==",
-       "cpu": [
-         "x64"
-       ],
-@@ -930,9 +930,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-freebsd-x64": {
--      "version": "1.2.15",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.2.15.tgz",
--      "integrity": "sha512-g3l09pyFqhu+135JKkbkwiKGQmwU5hUMUPJ4VdBADvuqR8d33L6H578rh8m7rtxbdp+VmX/+nzI7nvhSZlzpUQ==",
-+      "version": "1.5.1",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.5.1.tgz",
-+      "integrity": "sha512-pkyga8EVQe6g6JlPm8Qsx1UQSPKKV56b3FsZi7Gwm6ojrZYgsuxiqLsFlFmTT3yy3IqIJKgG+NHfUwocCtODxg==",
-       "cpu": [
-         "x64"
-       ],
-@@ -947,9 +947,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-linux-arm-gnueabihf": {
--      "version": "1.2.15",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.2.15.tgz",
--      "integrity": "sha512-nIe3VugI97nGQtspPxDqA4sXMUpeiocKIP/CqpY/u/vgbT+alX+cVxu1C/oVBPKg4feNTmYovE91v4DgXvXNwQ==",
-+      "version": "1.5.1",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.5.1.tgz",
-+      "integrity": "sha512-rZmS50ekyXBRBIiVCIV1PJT/JBnaON/5wTHJprgz1vXGo8c+MsFviaR0BV9oveelE+uc1pg3cW/nPBrTAk7lgQ==",
-       "cpu": [
-         "arm"
-       ],
-@@ -964,9 +964,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-linux-arm64-gnu": {
--      "version": "1.2.15",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.2.15.tgz",
--      "integrity": "sha512-iTBjXx+B5QSvgI89lJfmqh4wTh8NabR1YZIIN3hNx4zSG0EVfVqkOvLulNpG4251pbd6/IAmZ/LefVk1Y4rPhw==",
-+      "version": "1.5.1",
-+      "resolved": "
+@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - **`agent-os`: `agentos check --staged` now checks staged files with non-ASCII names.** `cmd_check` and `PolicyChecker.check_staged_files` read the staged file list from `git diff --cached --name-only` in text mode. With git's default `core.quotepath=true` a name such as `設定.py` came back as `"\350\250\255\345\256\232.py"`, which does not exist on disk, so the file was reported as "File not found" and not checked. With `core.quotepath=false` set, the UTF-8 output was decoded with the ANSI code page, which raised `UnicodeDecodeError` on Windows with a CJK code page. Both git calls now run with `-c core.quotepath=false` and decode the output as UTF-8.
+ - **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
+ - **`agent-sre` runbook executor no longer reports a step as rolled back when its rollback action was never run.** `RunbookExecutor._rollback` does not execute string rollback actions, which is the shape `load_runbooks_from_yaml` produces and every bundled runbook uses, yet after a mid-runbook failure it marked such steps `rolled_back` and reported the execution as `rolled_back` although no compensating command ran. A string rollback action is now treated like a failed rollback: the step keeps `success` with the reason recorded in `error`, a `rollback_skipped` event is emitted, a warning names the step and the action that was not run, and the execution stays `failed`. Callable rollbacks still mark the step `rolled_back`, and steps without a rollback action are still skipped. String rollback actions are still not executed (#4583).
++- **agent-governance-dotnet: `WebhookApprover` now screens the IPv4 address embedded in NAT64 translations (#4618).** `IsBlockedAddress` treated `64:ff9b::/96` as an ordinary IPv6 address, so endpoints such as `http://[64:ff9b::a9fe:a9fe]/` (169.254.169.254) and `http://[64:ff9b::7f00:1]/` (127.0.0.1) passed the constructor's block check, and RFC 8215's local-use `64:ff9b:1::/48` had no handling at all. The `/96` prefix now recurses into the IPv4 rules with the embedded address and the local-use `/48` is blocked wholesale, while public translations such as `64:ff9b::808:808` stay reachable.
+ - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
+ - **`ACASandboxProvider.create_session` no longer returns a session when the egress policy could not be applied.** A failing `SandboxClient.set_egress_policy` call was only logged as a warning, and the sandbox, which Azure creates with default-allow egress, was registered and returned as `READY`. A session configured for deny-all or allowlisted egress could therefore run code with unrestricted outbound network access. The provider now deletes that sandbox and raises `RuntimeError`; if the delete fails as well, the sandbox ID is logged at error level for manual cleanup. Sessions created with `network_default="allow"` make no egress API call and behave as before.
+ - **Python `AgentControl.run_tool` no longer runs the tool when the manifest does not bind `post_tool_call`.** With `pre_tool_call` bound and `post_tool_call` not, `run_tool` (and so `protect_tool` and the MCP, LangChain, Semantic Kernel and Foundry adapters) executed the tool and only then raised `AgentControlBlocked` for `post_tool_call` with `runtime_error:intervention_point_unknown`, so the side effect happened while the caller was told the call was blocked, and a retry could repeat it. In enforce mode `run_tool` now checks, once the pre-check permits the call, that `post_tool_call` is bound in the merged manifest (a parent of an `extends` chain counts) and raises the same block with the same verdict and reason before calling the tool; a reserved tool-call budget slot is released. The fail-closed rule for an unbound point is unchanged. A custom runtime client that does not expose `policy_labels` keeps the previous order. The `run_tool` and `protect_tool` docstrings, the Python SDK README, the quickstart and the tutorial now say both points must be bound (#4424).
+```
+
+**File**: `agent-governance-dotnet/src/AgentGovernance/Approvals/WebhookApprover.cs` (modified, +23/-0)
+```diff
+@@ -315,6 +315,29 @@ private static bool IsBlockedAddress(IPAddress address)
+         }
+ 
+         var ipv6 = address.GetAddressBytes();
++
++        // NAT64 well-known prefix 64:ff9b::/96 (RFC 6052) carries an embedded
++        // IPv4 address in its final 32 bits. Screen that IPv4 through the IPv4
++        // rules so private, loopback and link-local (e.g. cloud metadata)
++        // translations are blocked while genuinely public destinations under the
++        // prefix stay reachable.
++        if (ipv6[0] == 0x00 && ipv6[1] == 0x64 && ipv6[2] == 0xff && ipv6[3] == 0x9b &&
++            ipv6[4] == 0 && ipv6[5] == 0 && ipv6[6] == 0 && ipv6[7] == 0 &&
++            ipv6[8] == 0 && ipv6[9] == 0 && ipv6[10] == 0 && ipv6[11] == 0)
++        {
++            return IsBlockedAddress(new IPAddress(ipv6[12..16]));
++        }
++
++        // NAT64 local-use prefix 64:ff9b:1::/48 (RFC 8215) is reserved for local
++        // translator deployments and does not use the well-known /96 embedded-
++        // address layout, so block the whole prefix rather than parsing an IPv4
++        // out of it.
++        if (ipv6[0] == 0x00 && ipv6[1] == 0x64 && ipv6[2] == 0xff && ipv6[3] == 0x9b &&
++            ipv6[4] == 0x00 && ipv6[5] == 0x01)
++        {
++            return true;
++        }
++
+         return IPAddress.IsLoopback(address) ||
+             address.Equals(IPAddress.IPv6Any) ||
+             address.IsIPv6LinkLocal ||
+```
+
+**File**: `agent-governance-dotnet/tests/AgentGovernance.Tests/ApprovalProtocolTests.cs` (modified, +51/-0)
+```diff
+@@ -717,6 +717,57 @@ public void Constructor_BlocksLocalPrivateAndMetadataEndpoints()
+             new Uri("http://[fd00:ec2::254]/latest/meta-data")));
+         Assert.Throws<ArgumentException>(() => new WebhookApprover(
+             new Uri("http://[::ffff:127.0.0.1]/approval")));
++        Assert.Throws<ArgumentException>(() => new WebhookApprover(
++            new Uri("http://[64:ff9b::a9fe:a9fe]/latest/meta-data")));
++        Assert.Throws<ArgumentException>(() => new WebhookApprover(
++            new Uri("http://[64:ff9b::a00:1]/approval")));
++        Assert.Throws<ArgumentException>(() => new WebhookApprover(
++            new Uri("http://[64:ff9b::7f00:1]/approval")));
++        Assert.Throws<ArgumentException>(() => new WebhookApprover(
++            new Uri("http://[64:ff9b:1::a9fe:a9fe]/latest/meta-data")));
++        Assert.Throws<ArgumentException>(() => new WebhookApprover(
++            new Uri("http://[64:ff9b:1::808:808]/approval")));
++    }
++
++    [Fact]
++    public void Constructor_AllowsPublicNat64TranslatedEndpoints()
++    {
++        // The NAT64 well-known prefix 64:ff9b::/96 embedding a PUBLIC IPv4
++        // (93.184.216.34, 8.8.8.8) must stay reachable: the guard screens the
++        // embedded IPv4 rather than blocking the whole 64:ff9b::/32 prefix.
++        using var a = new WebhookApprover(new Uri("http://[64:ff9b::5db8:d822]/approval"));
++        using var b = new WebhookApprover(new Uri("http://[64:ff9b::808:808]/approval"));
++        // Inside 64:ff9b::/32 but outside the well-known /96 and local-use /48:
++        // only the defined NAT64 prefixes are special-cased, so this follows the
++        // ordinary rules and is not blocked as NAT64.
++        using var c = new WebhookApprover(new Uri("http://[64:ff9b:2::1]/approval"));
++        Assert.NotNull(a);
++        Assert.NotNull(b);
++        Assert.NotNull(c);
++    }
++
++    [Fact]
++    public async Task RequestApprovalAsync_BlocksDnsResolvedNat64MetadataAddress()
++    {
++        var request = OpenRequest();
++        using var client = new HttpClient(new StubHandler((_, _) =>
++            JsonResponse(new
++            {
++                approval_request_id = request.ApprovalRequestId,
++                action_digest = request.ActionDigest,
++                approved = true
++            })));
++        // Host resolves to a NAT64 well-known translation of 169.254.169.254.
++        using var approver = new WebhookApprover(
++            new Uri("https://approvals.example/v1"),
++            client,
++            addressResolver: (_, _) => Task.FromResult(
++                new[] { IPAddress.Parse("64:ff9b::a9fe:a9fe") }));
++
++        var error = await Assert.ThrowsAsync<ApprovalTransportProtocolException>(
++            () => approver.RequestApprovalAsync(request));
++
++        Assert.Equal("blocked_webhook_endpoint", error.ReasonCode);
+     }
+ 
+     private static ApprovalRequest OpenRequest()
 ```
 
 #### Recent Merged Pull Requests:
@@ -580,59 +582,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): Bump vite
+## X. dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover
 
 **RULE**:
-When implementing operations in `agent-governance-python/agentmesh-integrations/mastra-agentmesh/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6b9a921`: deps-dev): Bump vite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c2e5be62`: dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agentmesh-integrations/mastra-agentmesh/package-lock.json`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      "version": "0.163.0",
-      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz",
-      "integrity": "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==",
-      "version": "1.5.1",
-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.1.tgz",
-      "integrity": "sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==",
-      "version": "1.5.1",
-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.1.tgz",
-      "integrity": "sha512-ZGDeOW5VTJjqNGBccaRLQ2xCU8FmeZ/7uKLGt8ud2CrhCtOf77ejZvVqifZPfKDtVd3DLC+zRYuRj3VDpFcGbw==",
-      "version": "1.5.1",
-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz",
-      "integrity": "sha512-rLXMSLD/YiQp+rvjB8lQZXILCLvt1fXTUkHF72tkCo0YaKA4zHD/L3KltDIWybiiFCixlfFeZxcC/wNnTNRzuA==",
-      "version": "1.5.1",
-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.1.tgz",
-      "integrity": "sha512-0jj1HVC0M+ofl/6/URm/LtD3YvOh
+- **agent-governance-dotnet: `WebhookApprover` now screens the IPv4 address embedded in NAT64 translations (#4618).** `IsBlockedAddress` treated `64:ff9b::/96` as an ordinary IPv6 address, so endpoints such as `http://[64:ff9b::a9fe:a9fe]/` (169.254.169.254) and `http://[64:ff9b::7f00:1]/` (127.0.0.1) passed the constructor's block check, and RFC 8215's local-use `64:ff9b:1::/48` had no handling at all. The `/96` prefix now recurses into the IPv4 rules with the embedded address and the local-use `/48` is blocked wholesale, while public translations such as `64:ff9b::808:808` stay reachable.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-      "version": "0.155.0",
-      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.155.0.tgz",
-      "integrity": "sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==",
-      "version": "1.2.15",
-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.15.tgz",
-      "integrity": "sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw==",
-      "version": "1.2.15",
-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.2.15.tgz",
-      "integrity": "sha512-xD7DdZCrbThKuxNg7ooQmvp07ys4J/pnSEMTG3/OdOWl6daC67m/Q4fL78sRHMxTH/N4fGUbYhcPM0MF5WFHkg==",
-      "version": "1.2.15",
-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.15.tgz",
-      "integrity": "sha512-m2WuQ6r0B4OTYxyPpNLtXaMRbRDUbG8YQV2Q3KTdSSK8Th6KHCnC8jVCJt8bvYeSB5WivkkNbc85mKadaSdOxA==",
-      "version": "1.2.15",
-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.2.15.tgz",
-      "integrity": "sha512-5RtnsHM36nodM9WbMy+z
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6b9a921` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c2e5be62` are properly handled with clean fallback behavior.
 
 
 ## Consequences

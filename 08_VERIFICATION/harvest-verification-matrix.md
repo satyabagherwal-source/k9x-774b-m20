@@ -20655,3 +20655,5 @@
 | `CYCLE-20261221-TVAW` | `2026-12-21T00:12:51.512Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15189` | Yes (`d9ad9eed...`) |
 | `CYCLE-20261221-DN17` | `2026-12-21T00:28:13.915Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15190` | Yes (`4623df27...`) |
 | `CYCLE-20261221-DZEJ` | `2026-12-21T00:28:29.947Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15191` | Yes (`aabe0e2b...`) |
+| `CYCLE-20261221-TRKN` | `2026-12-21T00:40:46.295Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15192` | Yes (`b0b22f6f...`) |
+| `CYCLE-20261221-TXIY` | `2026-12-21T00:40:54.010Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15193` | Yes (`eb457eb8...`) |

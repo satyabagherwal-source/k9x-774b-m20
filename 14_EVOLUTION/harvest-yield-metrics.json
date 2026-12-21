@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T00:28:29.964Z",
-  "total_cycles_completed": 19400,
-  "total_learnings_persisted": 19400,
-  "total_rules_promoted": 16427,
+  "last_updated": "2026-12-21T00:40:54.022Z",
+  "total_cycles_completed": 19402,
+  "total_learnings_persisted": 19402,
+  "total_rules_promoted": 16429,
   "history": [
-    {
-      "timestamp": "2026-12-19T20:53:50.958Z",
-      "repository": "BAAI/bge-large-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T20:53:53.534Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T20:53:58.324Z",
       "repository": "anshpay/simbox",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T00:28:29.964Z",
       "repository": "react/react-native-web",
       "learningId": "learn-github-react-react-native-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T00:40:46.308Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T00:40:54.022Z",
+      "repository": "microsoft/agent-governance-toolkit",
+      "learningId": "learn-github-microsoft-agent-governance-toolkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -20688,3 +20688,5 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `8701b90d` | Multi-dimensional audit evidence | 2026-12-21T00:12:51.518Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `5fb19a83` | Multi-dimensional audit evidence | 2026-12-21T00:28:13.922Z |
 | `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `ee8c7073` | Multi-dimensional audit evidence | 2026-12-21T00:28:29.955Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `bf196100` | Multi-dimensional audit evidence | 2026-12-21T00:40:46.301Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `c2e5be62` | Multi-dimensional audit evidence | 2026-12-21T00:40:54.016Z |

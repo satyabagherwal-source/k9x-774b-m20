@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T00:28:41.941Z",
+  "last_updated": "2026-12-21T00:41:05.650Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38941,
+  "total_items": 38946,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113414,10 +113414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "f6b9a921",
-      "content_hash": "83bb0634f6233e5118f84266260e4b7812e4b24d2458926158fa7182489a2c40",
+      "source_version": "c2e5be62",
+      "content_hash": "8bfa973090a93a028f212c4e6dfd11d68477b251ed7d436efde20244520e07eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T01:09:01.625Z"
+      "persisted_at": "2026-12-21T00:40:54.695Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113426,10 +113426,10 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "f6b9a921",
-      "content_hash": "074f382ba874a7c612979a48ec5595d91024f29cbca1045090a138b91d66cabb",
+      "source_version": "c2e5be62",
+      "content_hash": "59df5d3bb47030a1ea641657e0b16c5cffc3bc85ae0493030cd34877eeb7f901",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T01:09:02.069Z"
+      "persisted_at": "2026-12-21T00:40:55.029Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
@@ -113439,9 +113439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "61d9c9614f7beeaeca1bb3dcae61780cadbf6c4fd9ef6e67a66f15424c1e88e3",
+      "content_hash": "78393bbe54868aa4d68988007dfd81d14898d85ea1b397056911afea3b0b417c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T01:09:17.040Z"
+      "persisted_at": "2026-12-21T00:41:03.894Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113463,9 +113463,9 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "1505aa9a878e3df9ed264de7ba8f05e0dbdc026661e4c4ee15bdf79909d67250",
+      "content_hash": "42a969ea055c84e026ae04d4609c6ab2716fc7a5ac4f30f18c09a1ad0c76f834",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T01:09:16.189Z"
+      "persisted_at": "2026-12-21T00:41:03.350Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-",
@@ -113475,9 +113475,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "af5d2ec023452e23dd416a779279741761d17536045f5bbd1536558185ba3171",
+      "content_hash": "c5e9eb353abd86c2649f18dfde12022822d4b660052b3537bb8ebe099ee52b4a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T01:09:16.662Z"
+      "persisted_at": "2026-12-21T00:41:03.640Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -220311,8 +220311,8 @@
       "slug": "microsoft-agent-governance-toolkit",
       "platform": "github",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "f6b9a921",
-      "content_hash": "72956ed5bb4106a5643e0eab8e71777100382c40138aa877a4618bd00c7a04da",
+      "source_version": "c2e5be62",
+      "content_hash": "eb457eb8f66e20ca94915c156b7e44364fae5d45b723768424b78c388fb34c19",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "promoted_rules": [
@@ -220375,6 +220375,11 @@
           "number": 14067,
           "title": "do not report a skipped string rollback as rolled_back",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15193,
+          "title": "screen the embedded IPv4 in NAT64 translations in WebhookApprover",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220382,7 +220387,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T01:09:00.047Z",
+      "verified_at": "2026-12-21T00:40:53.653Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237050,9 +237055,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5b89c64f1708f71cbcc25b5afccf223522b1edd4dfd65cff6827a871df6d44d",
+      "content_hash": "659ab614d7978694d61b3850a2fac0b9106fdda8be2c76f592a33578922c9ba0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T23:16:00.759Z"
+      "persisted_at": "2026-12-21T00:41:05.360Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237062,9 +237067,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8335046befa2eaaa7f64932b1607ad644782156399c137b8e11b14939971e53b",
+      "content_hash": "fc5bff654c5f96808fbf7d102cd3bc1cfbfd69d9d82371935addb2dab816eb4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:16:01.056Z"
+      "persisted_at": "2026-12-21T00:41:05.650Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -245442,8 +245447,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "cca3b523",
-      "content_hash": "d27c75237ebc7dae69edbd756090199b173e5e53d1615d2c8d8583a82278bd3b",
+      "source_version": "bf196100",
+      "content_hash": "b0b22f6fa4e0dd180169fd71b8798ecb73e58c777ff08cd3dacd8c3c574444c1",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -245566,6 +245571,11 @@
           "number": 14912,
           "title": "Stop failed require() calls from leaking memory until Bun panics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15192,
+          "title": "regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245573,7 +245583,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:31:21.355Z",
+      "verified_at": "2026-12-21T00:40:45.918Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245589,10 +245599,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "cca3b523",
-      "content_hash": "3f9b5d1e9988f2bd5bcc578c7bf8e9e2f342d69b632d3b4499a42c94b42f4140",
+      "source_version": "bf196100",
+      "content_hash": "4e340cae8f12f4d652b9841fe53449670ffb9057f020a31396df9db674aa1116",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:31:22.742Z"
+      "persisted_at": "2026-12-21T00:40:46.997Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -245601,10 +245611,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "cca3b523",
-      "content_hash": "481850eae76f26fa1303f275f297bcb6421dd21fd6bab566f3413be6d1ff4560",
+      "source_version": "bf196100",
+      "content_hash": "6c564d79f9847dfb69c245d7238d7c0a363b1e82721cfc0a8e306b0f826e4cfc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:31:23.404Z"
+      "persisted_at": "2026-12-21T00:40:47.328Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -245669,9 +245679,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bc80fc290012345e8e309b0c94e57a05bdc8f648702ccddd2b56d3df8357694",
+      "content_hash": "92c7dcf0f41fe64c915522247c50f256de2f6ea88022c842f64825a417859551",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:31:35.386Z"
+      "persisted_at": "2026-12-21T00:40:59.658Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -245681,9 +245691,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c12e543a1df2b4e0992dadd5a66c9025cc45a1e1dddfb6c53457297d298bad2",
+      "content_hash": "8b69c28815a329a32b6475b3aac2177a683a0d5ae8c4e75abe5d01b42c19fa03",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:31:35.757Z"
+      "persisted_at": "2026-12-21T00:40:59.953Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -276492,10 +276502,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "cca3b523",
-      "content_hash": "760c354af0fed782463747a1e11ddb88cca50aa190ebde12bb451e64e6d318bd",
+      "source_version": "bf196100",
+      "content_hash": "e755a1c2bc3eed71dafd3c0b7bc4aa16d9c0e7555892d3784121bd4354f5ca43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:31:23.843Z"
+      "persisted_at": "2026-12-21T00:40:47.594Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -276517,9 +276527,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "a54608344b83d77d1174b5e338bfc979d42fa8e2fbdb192e2df7b5779a87dbba",
+      "content_hash": "2d47353fc60e598651f51882519ed46ac5b93d4a7b8e162cfb57b7d4744966b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:31:36.133Z"
+      "persisted_at": "2026-12-21T00:41:00.205Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -460724,13 +460734,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SRAS-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U619-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "23ecaf9df2b8e60714cbfb668b730c26c756fe2e184066b51b40673ed0c48f3a",
+      "content_hash": "173c8163b01908586b163028672a64c0445668c118f91b1407f0ac7ef9df0899",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T23:16:00.437Z"
+      "persisted_at": "2026-12-21T00:41:05.037Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -546914,6 +546924,70 @@
       "content_hash": "5f92d39b8dbdd4c1509ece1c4a3712fb2546aaf2b63db52d5d20b33869e8bc37",
       "domain_letter": "K",
       "persisted_at": "2026-12-21T00:28:36.090Z"
+    },
+    "rule-15192": {
+      "learning_id": "rule-15192",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15192,
+      "title": "regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check`",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "bf196100",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:40:45.918Z"
+    },
+    "candidate_directive-regressions-from-1-4-in-module-resolution-node-http-bun-build-bun-check": {
+      "item_id": "candidate_directive-regressions-from-1-4-in-module-resolution-node-http-bun-build-bun-check",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U1M6-regressions-from-1-4-in-module-resolution-node-http-bun-build-bun-check.md",
+      "title": "regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check`",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a7fc9646b0385e945c5ab88d498154a7a5182721801ce2f6fe36e243b42c9bac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T00:40:59.311Z"
+    },
+    "rule-15193": {
+      "learning_id": "rule-15193",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15193,
+      "title": "screen the embedded IPv4 in NAT64 translations in WebhookApprover",
+      "source_url": "https://github.com/microsoft/agent-governance-toolkit",
+      "source_version": "c2e5be62",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:40:53.653Z"
+    },
+    "candidate_directive-screen-the-embedded-ipv4-in-nat64-translations-in-webhookapprover": {
+      "item_id": "candidate_directive-screen-the-embedded-ipv4-in-nat64-translations-in-webhookapprover",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TXT7-screen-the-embedded-ipv4-in-nat64-translations-in-webhookapprover.md",
+      "title": "screen the embedded IPv4 in NAT64 translations in WebhookApprover",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "c2e5be62",
+      "content_hash": "1777baf5960992ee9cfc7361d9f6cd4f03677e5658c513ac0a525de8d6c114dd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T00:40:54.380Z"
+    },
+    "candidate_directive-dotnet-screen-the-embedded-ipv4-in-nat64-translations-in-webhookapprover": {
+      "item_id": "candidate_directive-dotnet-screen-the-embedded-ipv4-in-nat64-translations-in-webhookapprover",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U4HF-dotnet-screen-the-embedded-ipv4-in-nat64-translations-in-webhookapprover.md",
+      "title": "dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d65c6d66cd800c10f52cbf51d344c39c81daad48602f994ed590192f75f57e68",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T00:41:03.027Z"
     }
   },
   "ai-builder-brain": {

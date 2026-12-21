@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-SVQ5",
-    "timestamp": "2026-12-18T19:28:48.797Z",
-    "repository": "k3s-io/k3s",
-    "learningId": "learn-github-k3s-io-k3s",
-    "contentHash": "ab1b4b824aef694dd840e4cedf6d6b9d0986af8f7e9aca0c28cbfa4e3b4c2463",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-SW49",
-    "timestamp": "2026-12-18T19:28:49.305Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "e24216c619830bd592cc1a97fa4d458b66bd6c027945ad8bc1e7afdf47283359",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-SZZQ",
     "timestamp": "2026-12-18T19:28:54.326Z",
     "repository": "MaterializeInc/materialize",
@@ -7490,6 +7460,36 @@
     "repository": "react/react-native-web",
     "learningId": "learn-github-react-react-native-web",
     "contentHash": "aabe0e2b3d32b6b3942f7fba5eebb840d6653cce7c9840f36ffa10f06466c040",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-TRKN",
+    "timestamp": "2026-12-21T00:40:46.295Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "b0b22f6fa4e0dd180169fd71b8798ecb73e58c777ff08cd3dacd8c3c574444c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-TXIY",
+    "timestamp": "2026-12-21T00:40:54.010Z",
+    "repository": "microsoft/agent-governance-toolkit",
+    "learningId": "learn-github-microsoft-agent-governance-toolkit",
+    "contentHash": "eb457eb8f66e20ca94915c156b7e44364fae5d45b723768424b78c388fb34c19",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

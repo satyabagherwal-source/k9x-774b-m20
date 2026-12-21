@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "f6b9a921",
+    "sourceVersion": "c2e5be62",
     "license": "MIT",
-    "contentHash": "72956ed5bb4106a5643e0eab8e71777100382c40138aa877a4618bd00c7a04da",
-    "lastHarvestedAt": "2026-12-17T01:09:00.614Z",
+    "contentHash": "eb457eb8f66e20ca94915c156b7e44364fae5d45b723768424b78c388fb34c19",
+    "lastHarvestedAt": "2026-12-21T00:40:54.016Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "cca3b523",
+    "sourceVersion": "bf196100",
     "license": "NOASSERTION",
-    "contentHash": "d27c75237ebc7dae69edbd756090199b173e5e53d1615d2c8d8583a82278bd3b",
-    "lastHarvestedAt": "2026-12-19T06:31:21.873Z",
+    "contentHash": "b0b22f6fa4e0dd180169fd71b8798ecb73e58c777ff08cd3dacd8c3c574444c1",
+    "lastHarvestedAt": "2026-12-21T00:40:46.301Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

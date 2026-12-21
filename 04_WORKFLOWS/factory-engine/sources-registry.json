@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T00:28:34.426Z",
-    "lastVerified": "2026-12-21T00:28:34.426Z",
+    "lastChecked": "2026-12-21T00:40:58.063Z",
+    "lastVerified": "2026-12-21T00:40:58.063Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T23:15:56.082Z",
+    "lastChecked": "2026-12-21T00:40:52.793Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T23:15:56.082Z"
+    "lastVerified": "2026-12-21T00:40:52.793Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -309,22 +309,21 @@
     "revisionIdentifier": "98a91128"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "agent-governance-toolkit",
+    "name": "microsoft/agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-20T17:47:13.573Z",
-    "lastVerified": "2026-12-20T17:47:13.573Z",
+    "lastChecked": "2026-12-21T00:40:52.280Z",
+    "lastVerified": "2026-12-21T00:40:52.280Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "72956ed5bb4106a5643e0eab8e71777100382c40138aa877a4618bd00c7a04da",
+    "contentHash": "eb457eb8f66e20ca94915c156b7e44364fae5d45b723768424b78c388fb34c19",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f6b9a921"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -2571,12 +2570,12 @@
     "revisionIdentifier": "c1987b6b"
   },
   "infiniflow-infinity": {
-    "name": "infiniflow/infinity",
+    "name": "infinity",
     "officialUrl": "https://github.com/infiniflow/infinity",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-19T18:39:41.469Z",
-    "lastVerified": "2026-12-19T18:39:41.469Z",
+    "lastChecked": "2026-12-21T00:40:50.470Z",
+    "lastVerified": "2026-12-21T00:40:50.470Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-infiniflow-infinity",
@@ -2585,7 +2584,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "73851134"
   },
   "ratatui-ratatui": {
     "name": "ratatui",
@@ -6789,9 +6789,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-19T21:08:58.544Z",
+    "lastChecked": "2026-12-21T00:40:45.286Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-19T21:08:58.544Z"
+    "lastVerified": "2026-12-21T00:40:45.286Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -7600,9 +7600,9 @@
   "jetbrains-kotlinconf-app": {
     "name": "kotlinconf-app",
     "officialUrl": "https://github.com/JetBrains/kotlinconf-app",
-    "lastChecked": "2026-12-17T14:47:08.192Z",
+    "lastChecked": "2026-12-21T00:40:42.769Z",
     "revisionIdentifier": "2e543d69",
-    "lastVerified": "2026-12-17T14:47:08.192Z"
+    "lastVerified": "2026-12-21T00:40:42.769Z"
   },
   "dosco-deeporg": {
     "name": "dosco/deeporg",
@@ -8512,14 +8512,14 @@
     "officialUrl": "https://github.com/oven-sh/bun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T06:31:19.904Z",
-    "lastVerified": "2026-12-19T06:31:19.904Z",
+    "lastChecked": "2026-12-21T00:40:44.334Z",
+    "lastVerified": "2026-12-21T00:40:44.334Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "d27c75237ebc7dae69edbd756090199b173e5e53d1615d2c8d8583a82278bd3b",
+    "contentHash": "b0b22f6fa4e0dd180169fd71b8798ecb73e58c777ff08cd3dacd8c3c574444c1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10474,9 +10474,9 @@
   "gatenlp-ultimate-sitemap-parser": {
     "name": "ultimate-sitemap-parser",
     "officialUrl": "https://github.com/GateNLP/ultimate-sitemap-parser",
-    "lastChecked": "2026-12-15T06:11:16.288Z",
+    "lastChecked": "2026-12-21T00:40:40.232Z",
     "revisionIdentifier": "6f532e9d",
-    "lastVerified": "2026-12-15T06:11:16.288Z"
+    "lastVerified": "2026-12-21T00:40:40.232Z"
   },
   "mikepenz-multiplatform-markdown-renderer": {
     "name": "multiplatform-markdown-renderer",
