@@ -20774,3 +20774,6 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `db09d0d9` | Multi-dimensional audit evidence | 2026-12-21T10:29:43.312Z |
 | `learn-github-axios-axios` | `https://github.com/axios/axios` | `ff6f6289` | Multi-dimensional audit evidence | 2026-12-21T10:34:41.770Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `99ce135c` | Multi-dimensional audit evidence | 2026-12-21T11:13:47.639Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `631569bf` | Multi-dimensional audit evidence | 2026-12-21T11:36:54.639Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `16e9fae1` | Multi-dimensional audit evidence | 2026-12-21T11:40:25.962Z |
+| `learn-dom-k-fca7e28c` | `project://cachix-devenv` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md` | 2026-12-21T11:41:12.635Z |

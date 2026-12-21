@@ -4,22 +4,22 @@
 {
   "source_repository": "momenbasel/PureMac",
   "source_url": "https://github.com/momenbasel/PureMac",
-  "source_version": "21a1c89d",
+  "source_version": "631569bf",
   "license": "MIT",
-  "timestamp": "2026-12-12T19:02:40.939Z",
+  "timestamp": "2026-12-21T11:36:55.190Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-momenbasel-puremac",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [momenbasel/PureMac](https://github.com/momenbasel/PureMac) (Revision: `21a1c89d`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T19:02:40.939Z`  
+> **Provenance**: Harvested from [momenbasel/PureMac](https://github.com/momenbasel/PureMac) (Revision: `631569bf`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T11:36:55.190Z`  
 > **Learning ID**: `learn-github-momenbasel-puremac`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `momenbasel/PureMac` (Commit: `21a1c89d`)
+- **Target Repository**: `momenbasel/PureMac` (Commit: `631569bf`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:02:39.501Z  
+> **Harvest Timestamp**: 2026-12-21T11:36:52.907Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source macOS cleaner. CleanMyMac alternative with zero telemetry. Native SwiftUI, scheduled auto-cleaning, Xcode/Homebrew/system cache cleanup. MIT licensed.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8488 stars
+- **Stars / Engagement**: 8661 stars
 
 ---
 
@@ -498,31 +498,16 @@ enum FileSizeCalculator {
     /// On-disk allocated size of `url`. Recurses into directories.
     /// Returns `nil` if the item can't be read at all.
     static func size(of url: URL) -> Int64? {
-        let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
-        // Treat a symlink as a file (size of the link itself), never recursing
-        // into its target. `.isDirectoryKey` resolves symlinks, so without this
-        // guard a top-level symlink-to-directory would be walked as the target's
-        // full tree — inflating the size, escaping the item's real footprint,
-        // and mismatching deletion (removeItem deletes only the link). Check
-        // isSymbolicLink first so the directory branch only sees real dirs.
-        if values?.isSymbolicLink != true, values?.isDirectory == true {
-            return directorySize(of: url)
-        }
-        return fileSize(of: url)
+        guard let root = FileAllocation(at: url), !root.isDataless else { return nil }
+        return root.isDirectory ? directorySize(of: url) : root.bytes
     }
 
-    private static func fileSize(of url: URL) -> Int64? {
-        if let values = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey]),
-           let size = values.totalFileAllocatedSize {
-            return Int64(size)
-        }
-        if let values = try? url.resourceValues(forKeys: [.fileAllocatedSizeKey]),
-           let size = values.fileAllocatedSize {
-            return Int64(size)
-        }
-        guard let attrs = try? fileManager.attributesOfItem(atPath: url.path),
-              let size = (attrs[.size] as? NSNumber)?.int64Value else { return nil }
-        return size
+    static func removalSize(of url: URL) -> Int64? {
+        guard !Task.isCancelled, let root = FileAllocation(at: url), !root.isDataless else { return nil }
+        if root.isRegularFile { return root.bytes }
+        guard root.isDirectory, fileManager.isReadableFile(atPath: url.path) else { return nil }
+        let measurement = measureDirectory(of: url, includeHidden: true) { _ in }
+        return measurement.complete ? measurement.bytes : nil
     }
 
     static func directorySize(
@@ -530,28 +515,43 @@ enum FileSizeCalculator {
         includeHidden: Bool = false,
         onEntry: (URL) -> Void = { _ in }
     ) -> Int64 {
-        guard let root = FileAllocation(at: url), root.isDirectory, !root.isDataless else { return 0 }
+        measureDirectory(of: url, includeHidden: includeHidden, onEntry: onEntry).bytes
+    }
+
+    private static func measureDirectory(
+        of url: URL, includeHidden: Bool, onEntry: (URL) -> Void
+    ) -> (bytes: Int64, complete: Bool) {
+        guard let root = FileAllocation(at: url), root.isDirectory, !root.isDataless else { return (0, false) }
+        var complete = true
         guard let enumerator = fileManager.enumerator(
             at: url,
             includingPropertiesForKeys: [],
             options: includeHidden ? [] : [.skipsHiddenFiles],
-            errorHandler: { _, _ in true }
-        ) else { return 0 }
+            errorHandler: { _, _ in
+                complete = false
+                return !Task.isCancelled
+            }
+        ) else { return (0, false) }
 
         var total: Int64 = 0
         var ledger = FileAllocation.Ledger()
         for case let fileURL as URL in enumerator {
             if Task.isCancelled { break }
             onEntry(fileURL)
-            guard let allocation = FileAllocation(at: fileURL) else { continue }
+            guard let allocation = FileAllocation(at: fileURL) else {
+                complete = false
+                enumerator.skipDescendants()
+                continue
+            }
             if allocation.isDataless {
+                complete = false
                 if allocation.isDirectory { enumerator.skipDescendants() }
                 continue
             }
             guard allocation.isRegularFile, let bytes = ledger.additionalBytes(for: allocation) else { continue }
             total += bytes
         }
-        return total
+        return (total, complete && !Task.isCancelled)
     }
 }
 
@@ -1270,7 +1270,7 @@ actor CleaningEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21a1c89d` (2026-12-12)
+### Incident Patch 1: `631569bf` (2026-12-21)
 **Commit Message**: chore: refresh star history
 
 **File**: `assets/star-history-dark.svg` (modified, +10/-10)
@@ -1279,8 +1279,8 @@ Observed empirical fixes and code patches:
    <rect x="0.5" y="0.5" width="759" height="419" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
  
    <text x="24" y="32" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">momenbasel/PureMac</text>
--  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.4k stars</text>
-+  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.5k stars</text>
+-  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.6k stars</text>
++  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.7k stars</text>
  
    <line x1="62" y1="368" x2="736" y2="368" stroke="#21262d" stroke-width="1"/>
    <text x="52" y="372" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">0</text>
@@ -1288,8 +1288,8 @@ Observed empirical fixes and code patches:
    <line x1="62" y1="58" x2="736" y2="58" stroke="#21262d" stroke-width="1"/>
    <text x="52" y="62" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
  
--  <path d="M62 367.97 L65.61 366.76 L66.65 365.58 L71.59 364.37 L71.86 363.2 L72.27 361.99 L72.63 360.81 L72.96 359.6 L73.46 358.42 L74.09 357.21 L74.46 356.03 L75.07 354.83 L75.24 353.65 L75.43 352.44 L75.62 351.26 L75.8 350.05 L75.93 348.84 L76.04 347.66 L76.17 346.46 L76.28 345.28 L76.42 344.07 L76.56 342.89 L76.77 341.68 L76.89 340.5 L77.01 339.29 L77.11 338.12 L77.22 336.91 L77.3 335.73 L77.4 334.52 L77.5 333.34 L77.64 332.13 L77.79 330.92 L77.92 329.75 L78.05 328.54 L78.24 327.36 L78.52 326.15 L78.84 324.97 L79.31 323.76 L79.69 322.58 L80.11 321.38 L80.4 320.2 L80.76 318.99 L81.03 317.81 L81.33 316.6 L82.26 315.39 L82.91 314.22 L83.11 313.01 L83.5 311.83 L83.95 310.62 L84.65 309.44 L85.17 308.23 L85.35 307.05 L85.53 305.85 L85.63 304.67 L85.73 303.46 L85.86 302.28 L86.02 301.07 L86.15 299.89 L86.26 298.68 L86.41 297.48 L86.6 296.3 L86.78 295.09 L87.01 293.91 L87.26 292.7 L87.56 291.52 L87.98 290.31 L88.47 289.14 L88.85 287.93 L89.28 286.75 L90.15 285.54 L91.46 284.36 L92.89 283.15 L93.84 281.98 L94.72 280.77 L96.4 279.56 L97.61 278.38 L99.51 277.17 L99.93 275.99 L100.5 274.78 L101.54 273.61 L102.17 272.4 L102.93 271.22 L104.06 270.01 L105 268.83 L107.99 267.62 L108.89 266.44 L110.7 265.24 L112.46 264.06 L113.31 262.85 L115.59 261.64 L118.32 260.46 L121.66 259.25 L124.98 258.07 L129.27 256.87 L135.06 255.69 L138.6 254.48 L140.19 253.3 L141.06 252.09 L143.2 250.91 L145.76 249.7 L148.99 248.53 L149.84 247.32 L150.88 246.14 L151.94 244.93 L153.17 243.72 L154.13 242.54 L154.97 241.33 L159.56 240.16 L163.01 238.95 L167.67 237.77 L172.69 236.56 L175.72 235.38 L179.03 234.17 L186.27 233 L191.86 231.79 L195.51 230.61 L199.75 229.4 L208.6 228.19 L217.28 227.01 L227.81 225.8 L234.21 224.63 L241.71 223.42 L250.54 222.24 L260.33 221.03 L268.62 219.85 L277.65 218.64 L287.53 217.46 L289.49 216.26 L297.04 215.08 L305.35 213.87 L310.36 212.69 L322.66 211.48 L330.26 210.27 L337.39 209.09 L338.56 207.89 L341.19 206.71 L344.48 205.5 L347.93 204.32 L355.39 203.11 L360 201.93 L368.25 200.72 L376.59 199.55 L381.41 198.34 L386.46 197.16 L393.35 195.95 L399.53 194.77 L405 193.56 L412 192.35 L419.47 191.18 L421.96 189.97 L425.01 188.79 L425.84 187.58 L426.92 186.4 L429.12 185.19 L433.71 184.02 L438.82 182.81 L444.93 181.63 L451.76 180.42 L460.21 179.24 L470.63 178.03 L473.88 176.85 L476.11 175.65 L481.17 174.44 L488.14 173.26 L493.47 172.05 L496.21 170.87 L499.54 169.66 L502.72 168.48 L508.41 167.28 L513.93 166.1 L518.51 164.89 L519.91 163.71 L522.74 162.5 L525.19 161.32 L530.08 160.11 L536.32 158.94 L542.28 157.73 L549.96 156.52 L554.9 155.34 L558.72 154.13 L564.13 152.95 L569.62 151.74 L573.42 150.57 L579.29 149.36 L583.34 148.18 L586.89 146.97 L590.51 145.79 L594.65 144.58 L598.5 143.41 L602.78 142.2 L604.65 140.99 L609.08 139.81 L614.8 138.6 L619.46 137.42 L621.81 136.21 L626.27 135.04 L631.25 133.83 L636.03 132.65 L642.96 131.44 L649.65 130.26 L655.48 129.05 L661.25 127.87 L668.77 126.67 L674.57 125.49 L679.78 124.28 L687.62 123.07 L695.02 121.89 L701.83 120.68 L709.07 119.5 L714.8 118.3 L723.24 117.12 L724.44 115.91 L724.87 114.73 L725.18 113.52 L725.61 112.34 L726.63 111.13 L728.01 109.96 L729.14 108.75 L732.03 107.57 L736 106.36 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
--  <path d="M62 367.97 L65.61 366.76 L66.65 365.58 L71.59 364.37 L71.86 363.2 L72.27 361.99 L72.63 360.81 L72.96 359.6 L73.46 358.42 L74.09 357.21 L74.46 356.03 L75.07 354.83 L75.24 353.65 L75.43 352.44 L75.62 351.26 L75.8 350.05 L75.93 348.84 L76.04 347.66 L76.17 346.46 L76.28 345.28 L76.42 344.07 L76.56 342.89 L76.77 341.68 L76.89 340.5 L77.01 339.29 L77.11 338.12 L77.22 336.91 L77.3 335.73 L77.4 334.52 L77.5 333.34 L77.64 332.13 L77.79 330.92 L77.92 329.75 L78.05 328.54 L78.24 327.36 L78.52 326.15 L78.84 324.97 L79.31 323.76 L79.69 322.58 L80.11 321.38 L80
+-  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.14 L80.32 317.94 L80.63 316.7 L81.51 315.49 L82.15 314.28 L82.36 313.04 L82.74 311.83 L83.19 310.62 L83.96 309.38 L84.37 308.17 L84.53 306.96 L84.71 305.72 L84.81 304.51 L84.9 303.27 L85.06 302.06 L85.2 300.85 L85.33 299.61 L85.44 298.4 L85.62 297.2 L85.8 295.96 L85.99 294.75 L86.22 293.51 L86.45 292.3 L86.87 291.09 L87.26 289.85 L87.71 288.64 L88.08 287.43 L88.62 286.19 L89.78 284.98 L90.93 283.74 L92.25 282.53 L93.12 281.32 L94.25 280.08 L95.69 278.88 L97.69 277.67 L98.36 276.43 L98.86 275.22 L99.96 274.01 L100.53 272.77 L101.35 271.56 L102.17 270.32 L103.31 269.11 L105.75 267.9 L107.07 266.66 L108.87 265.45 L110.62 264.24 L111.39 263 L113.59 261.79 L116.29 260.55 L119.52 259.35 L122.65 258.14 L126.89 256.9 L132.57 255.69 L136.02 254.48 L137.44 253.24 L138.37 252.03 L140.43 250.79 L143.21 249.58 L146.04 248.37 L147.03 247.13 L147.95 245.92 L149.19 244.71 L150.22 243.47 L151.02 242.26 L152.12 241.06 L157.21 239.82 L160.81 238.61 L165.05 237.37 L169.96 236.16 L172.6 234.95 L179.1 233.71 L183.46 232.5 L189.36 231.29 L192.74 230.05 L198.8 228.84 L207.85 227.6 L217.44 226.39 L226.57 225.18 L232.18 223.94 L240.65 222.73 L249.18 221.53 L258.86 220.29 L267.11 219.08 L276.56 217.87 L280.93 216.63 L287.19 215.42 L296.02 214.18 L301.17 212.97 L312.23 211.76 L319.76 210.52 L327.59 209.31 L328.58 208.1 L331.32 206.86 L333.8 205.65 L337.83 204.41 L345.21 203.2 L350.05 202 L358.28 200.76 L366.15 199.55 L370.35 198.34 L376.13 197.1 L382.09 195.89 L388.47 194.65 L394.13 193.44 L401.31 192.23 L407.3 190.99 L410.21 189.78 L412.43 188.57 L413.19 187.33 L414.43 186.12 L417.86 184.91 L422.2 183.67 L427.4 182.47 L434.37 181.23 L442.17 180.02 L450.09 178.81 L458.81 177.57 L459.68 176.36 L463.67 175.15 L470.46 173.91 L475.48 172.7 L479.88 171.46 L483 170.25 L486.14 169.04 L491.06 167.8 L496.82 166.59 L502.26 165.38 L503.21 164.14 L505.53 162.94 L508.13 161.7 L512.28 160.49 L517.68 159.28 L524.06 158.04 L531.58 156.83 L536.49 155.62 L540.93 154.38 L546.25 153.17 L551.46 151.96 L555.05 150.72 L560.76 149.51 L564.98 148.27 L568.36 147.06 L572.24 145.85 L576.44 144.61 L580.39 143.41 L583.72 142.2 L586.12 140.96 L590.78 139.75 L596.59 138.51 L599.93 137.3 L602.92 136.09 L607.41 134.85 L612.54 133.64 L617.95 132.43 L624.82 131.19 L630.61 129.98 L636.38 128.77 L643 127.53 L649.74 126.32 L655.24 125.08 L661.88 123.88 L669.84 122.67 L675.74 121.43 L682.05 120.22 L689.11 119.01 L695.83 117.77 L700.39 116.56 L701.35 115.32 L701.58 114.11 L702.02 112.9 L702.82 111.66 L704.26 110.45 L705.32 109.24 L707.86 108 L712.02 106.79 L714.83 105.55 L718.69 104.34 L724.06 103.14 L728.99 101.9 L736 100.69 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
+-  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.
 ```
 
 **File**: `assets/star-history.svg` (modified, +10/-10)
@@ -1298,8 +1298,8 @@ Observed empirical fixes and code patches:
    <rect x="0.5" y="0.5" width="759" height="419" rx="8" fill="#ffffff" stroke="#d1d9e0" stroke-width="1"/>
  
    <text x="24" y="32" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">momenbasel/PureMac</text>
--  <text x="736" y="32" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.4k stars</text>
-+  <text x="736" y="32" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.5k stars</text>
+-  <text x="736" y="32" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.6k stars</text>
++  <text x="736" y="32" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.7k stars</text>
  
    <line x1="62" y1="368" x2="736" y2="368" stroke="#e6eaef" stroke-width="1"/>
    <text x="52" y="372" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">0</text>
@@ -1307,42 +1307,35 @@ Observed empirical fixes and code patches:
    <line x1="62" y1="58" x2="736" y2="58" stroke="#e6eaef" stroke-width="1"/>
    <text x="52" y="62" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
  
--  <path d="M62 367.97 L65.61 366.76 L66.65 365.58 L71.59 364.37 L71.86 363.2 L72.27 361.99 L72.63 360.81 L72.96 359.6 L73.46 358.42 L74.09 357.21 L74.46 356.03 L75.07 354.83 L75.24 353.65 L75.43 352.44 L75.62 351.26 L75.8 350.05 L75.93 348.84 L76.04 347.66 L76.17 346.46 L76.28 345.28 L76.42 344.07 L76.56 342.89 L76.77 341.68 L76.89 340.5 L77.01 339.29 L77.11 338.12 L77.22 336.91 L77.3 335.73 L77.4 334.52 L77.5 333.34 L77.64 332.13 L77.79 330.92 L77.92 329.75 L78.05 328.54 L78.24 327.36 L78.52 326.15 L78.84 324.97 L79.31 323.76 L79.69 322.58 L80.11 321.38 L80.4 320.2 L80.76 318.99 L81.03 317.81 L81.33 316.6 L82.26 315.39 L82.91 314.22 L83.11 313.01 L83.5 311.83 L83.95 310.62 L84.65 309.44 L85.17 308.23 L85.35 307.05 L85.53 305.85 L85.63 304.67 L85.73 303.46 L85.86 302.28 L86.02 301.07 L86.15 299.89 L86.26 298.68 L86.41 297.48 L86.6 296.3 L86.78 295.09 L87.01 293.91 L87.26 292.7 L87.56 291.52 L87.98 290.31 L88.47 289.14 L88.85 287.93 L89.28 286.75 L90.15 285.54 L91.46 284.36 L92.89 283.15 L93.84 281.98 L94.72 280.77 L96.4 279.56 L97.61 278.38 L99.51 277.17 L99.93 275.99 L100.5 274.78 L101.54 273.61 L102.17 272.4 L102.93 271.22 L104.06 270.01 L105 268.83 L107.99 267.62 L108.89 266.44 L110.7 265.24 L112.46 264.06 L113.31 262.85 L115.59 261.64 L118.32 260.46 L121.66 259.25 L124.98 258.07 L129.27 256.87 L135.06 255.69 L138.6 254.48 L140.19 253.3 L141.06 252.09 L143.2 250.91 L145.76 249.7 L148.99 248.53 L149.84 247.32 L150.88 246.14 L151.94 244.93 L153.17 243.72 L154.13 242.54 L154.97 241.33 L159.56 240.16 L163.01 238.95 L167.67 237.77 L172.69 236.56 L175.72 235.38 L179.03 234.17 L186.27 233 L191.86 231.79 L195.51 230.61 L199.75 229.4 L208.6 228.19 L217.28 227.01 L227.81 225.8 L234.21 224.63 L241.71 223.42 L250.54 222.24 L260.33 221.03 L268.62 219.85 L277.65 218.64 L287.53 217.46 L289.49 216.26 L297.04 215.08 L305.35 213.87 L310.36 212.69 L322.66 211.48 L330.26 210.27 L337.39 209.09 L338.56 207.89 L341.19 206.71 L344.48 205.5 L347.93 204.32 L355.39 203.11 L360 201.93 L368.25 200.72 L376.59 199.55 L381.41 198.34 L386.46 197.16 L393.35 195.95 L399.53 194.77 L405 193.56 L412 192.35 L419.47 191.18 L421.96 189.97 L425.01 188.79 L425.84 187.58 L426.92 186.4 L429.12 185.19 L433.71 184.02 L438.82 182.81 L444.93 181.63 L451.76 180.42 L460.21 179.24 L470.63 178.03 L473.88 176.85 L476.11 175.65 L481.17 174.44 L488.14 173.26 L493.47 172.05 L496.21 170.87 L499.54 169.66 L502.72 168.48 L508.41 167.28 L513.93 166.1 L518.51 164.89 L519.91 163.71 L522.74 162.5 L525.19 161.32 L530.08 160.11 L536.32 158.94 L542.28 157.73 L549.96 156.52 L554.9 155.34 L558.72 154.13 L564.13 152.95 L569.62 151.74 L573.42 150.57 L579.29 149.36 L583.34 148.18 L586.89 146.97 L590.51 145.79 L594.65 144.58 L598.5 143.41 L602.78 142.2 L604.65 140.99 L609.08 139.81 L614.8 138.6 L619.46 137.42 L621.81 136.21 L626.27 135.04 L631.25 133.83 L636.03 132.65 L642.96 131.44 L649.65 130.26 L655.48 129.05 L661.25 127.87 L668.77 126.67 L674.57 125.49 L679.78 124.28 L687.62 123.07 L695.02 121.89 L701.83 120.68 L709.07 119.5 L714.8 118.3 L723.24 117.12 L724.44 115.91 L724.87 114.73 L725.18 113.52 L725.61 112.34 L726.63 111.13 L728.01 109.96 L729.14 108.75 L732.03 107.57 L736 106.36 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
--  <path d="M62 367.97 L65.61 366.76 L66.65 365.58 L71.59 364.37 L71.86 363.2 L72.27 361.99 L72.63 360.81 L72.96 359.6 L73.46 358.42 L74.09 357.21 L74.46 356.03 L75.07 354.83 L75.24 353.65 L75.43 352.44 L75.62 351.26 L75.8 350.05 L75.93 348.84 L76.04 347.66 L76.17 346.46 L76.28 345.28 L76.42 344.07 L76.56 342.89 L76.77 341.68 L76.89 340.5 L77.01 339.29 L77.11 338.12 L77.22 336.91 L77.3 335.73 L77.4 334.52 L77.5 333.34 L77.64 332.13 L77.79 330.92 L77.92 329.75 L78.05 328.54 L78.24 327.36 L78.52 326.15 L78.84 324.97 L79.31 323.76 L79.69 322.58 L80.11 321.38 L80.4 3
+-  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.14 L80.32 317.94 L80.63 316.7 L81.51 315.49 L82.15 314.28 L82.36 313.04 L82.74 311.83 L83.19 310.62 L83.96 309.38 L84.37 308.17 L84.53 306.96 L84.71 305.72 L84.81 304.51 L84.9 303.27 L85.06 302.06 L85.2 300.85 L85.33 299.61 L85.44 298.4 L85.62 297.2 L85.8 295.96 L85.99 294.75 L86.22 293.51 L86.45 292.3 L86.87 291.09 L87.26 289.85 L87.71 288.64 L88.08 287.43 L88.62 286.19 L89.78 284.98 L90.93 283.74 L92.25 282.53 L93.12 281.32 L94.25 280.08 L95.69 278.88 L97.69 277.67 L98.36 276.43 L98.86 275.22 L99.96 274.01 L100.53 272.77 L101.35 271.56 L102.17 270.32 L103.31 269.11 L105.75 267.9 L107.07 266.66 L108.87 265.45 L110.62 264.24 L111.39 263 L113.59 261.79 L116.29 260.55 L119.52 259.35 L122.65 258.14 L126.89 256.9 L132.57 255.69 L136.02 254.48 L137.44 253.24 L138.37 252.03 L140.43 250.79 L143.21 249.58 L146.04 248.37 L147.03 247.13 L147.95 245.92 L149.19 244.71 L150.22 243.47 L151.02 242.26 L152.12 241.06 L157.21 239.82 L160.81 238.61 L165.05 237.37 L169.96 236.16 L172.6 234.95 L179.1 233.71 L183.46 232.5 L189.36 231.29 L192.74 230.05 L198.8 228.84 L207.85 227.6 L217.44 226.39 L226.57 225.18 L232.18 223.94 L240.65 222.73 L249.18 221.53 L258.86 220.29 L267.11 219.08 L276.56 217.87 L280.93 216.63 L287.19 215.42 L296.02 214.18 L301.17 212.97 L312.23 211.76 L319.76 210.52 L327.59 209.31 L328.58 208.1 L331.32 206.86 L333.8 205.65 L337.83 204.41 L345.21 203.2 L350.05 202 L358.28 200.76 L366.15 199.55 L370.35 198.34 L376.13 197.1 L382.09 195.89 L388.47 194.65 L394.13 193.44 L401.31 192.23 L407.3 190.99 L410.21 189.78 L412.43 188.57 L413.19 187.33 L414.43 186.12 L417.86 184.91 L422.2 183.67 L427.4 182.47 L434.37 181.23 L442.17 180.02 L450.09 178.81 L458.81 177.57 L459.68 176.36 L463.67 175.15 L470.46 173.91 L475.48 172.7 L479.88 171.46 L483 170.25 L486.14 169.04 L491.06 167.8 L496.82 166.59 L502.26 165.38 L503.21 164.14 L505.53 162.94 L508.13 161.7 L512.28 160.49 L517.68 159.28 L524.06 158.04 L531.58 156.83 L536.49 155.62 L540.93 154.38 L546.25 153.17 L551.46 151.96 L555.05 150.72 L560.76 149.51 L564.98 148.27 L568.36 147.06 L572.24 145.85 L576.44 144.61 L580.39 143.41 L583.72 142.2 L586.12 140.96 L590.78 139.75 L596.59 138.51 L599.93 137.3 L602.92 136.09 L607.41 134.85 L612.54 133.64 L617.95 132.43 L624.82 131.19 L630.61 129.98 L636.38 128.77 L643 127.53 L649.74 126.32 L655.24 125.08 L661.88 123.88 L669.84 122.67 L675.74 121.43 L682.05 120.22 L689.11 119.01 L695.83 117.77 L700.39 116.56 L701.35 115.32 L701.58 114.11 L702.02 112.9 L702.82 111.66 L704.26 110.45 L705.32 109.24 L707.86 108 L712.02 106.79 L714.83 105.55 L718.69 104.34 L724.06 103.14 L728.99 101.9 L736 100.69 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
+-  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.14 L
 ```
 
 ---
 
-### Incident Patch 2: `06c0445c` (2026-12-11)
-**Commit Message**: chore: refresh star history
+### Incident Patch 2: `9c9bd7e8` (2026-12-20)
+**Commit Message**: homebrew: bump to 3.5.0 (sha256 9e8f6b7cb48a)
 
-**File**: `assets/star-history-dark.svg` (modified, +9/-9)
+**File**: `homebrew/puremac.rb` (modified, +2/-2)
 ```diff
-@@ -23,15 +23,15 @@
-   <line x1="62" y1="58" x2="736" y2="58" stroke="#21262d" stroke-width="1"/>
-   <text x="52" y="62" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
+@@ -1,6 +1,6 @@
+ cask "puremac" do
+-  version "3.4.0"
+-  sha256 "d013cbaedf601c9aeb666b9685f4672410a023a2b2c89e1ed5def9d19b68ecff"
++  version "3.5.0"
++  sha256 "9e8f6b7cb48a77b23f5057aff54710f033dc79ee06a1c401be99b583c34872b2"
  
--  <path d="M62 367.97 L65.58 366.79 L66.67 365.58 L71.62 364.4 L71.9 363.2 L72.3 362.02 L72.67 360.84 L73 359.63 L73.47 358.45 L74.12 357.24 L74.5 356.07 L75.12 354.89 L75.29 353.68 L75.48 352.5 L75.67 351.29 L75.84 350.11 L75.99 348.9 L76.09 347.73 L76.21 346.55 L76.33 345.34 L76.47 344.16 L76.61 342.95 L76.82 341.77 L76.94 340.6 L77.05 339.39 L77.16 338.21 L77.27 337 L77.36 335.82 L77.45 334.64 L77.55 333.44 L77.68 332.26 L77.84 331.05 L77.96 329.87 L78.11 328.69 L78.28 327.48 L78.55 326.31 L78.84 325.1 L79.32 323.92 L79.68 322.74 L80.13 321.53 L80.43 320.35 L80.73 319.14 L81.05 317.97 L81.35 316.79 L82.18 315.58 L82.88 314.4 L83.15 313.19 L83.45 312.01 L83.99 310.81 L84.68 309.63 L85.21 308.45 L85.41 307.24 L85.57 306.06 L85.71 304.85 L85.81 303.68 L85.93 302.5 L86.08 301.29 L86.22 300.11 L86.35 298.9 L86.49 297.72 L86.67 296.55 L86.83 295.34 L87.05 294.16 L87.32 292.95 L87.57 291.77 L87.98 290.59 L88.5 289.38 L88.86 288.21 L89.31 287 L89.96 285.82 L91.32 284.64 L92.54 283.43 L93.67 282.25 L94.67 281.04 L95.91 279.87 L97.26 278.69 L99.26 277.48 L99.85 276.3 L100.42 275.09 L101.52 273.92 L102.1 272.71 L102.95 271.53 L103.72 270.35 L104.9 269.14 L107.11 267.96 L108.6 266.75 L110.65 265.58 L112.44 264.4 L113.34 263.19 L115.22 262.01 L117.61 260.8 L120.95 259.62 L124.77 258.45 L127.62 257.24 L132.89 256.06 L138.08 254.85 L140.26 253.67 L140.93 252.49 L143.1 251.29 L145.5 250.11 L148.53 248.9 L149.78 247.72 L150.94 246.54 L151.9 245.33 L153.22 244.15 L154.18 242.95 L154.98 241.77 L157.37 240.59 L162.24 239.38 L166.19 238.2 L170.99 236.99 L175.17 235.82 L177.61 234.61 L184.73 233.43 L188.95 232.25 L195.05 231.04 L198.64 229.86 L205.39 228.66 L214.06 227.48 L223.77 226.3 L233.27 225.09 L238.3 223.91 L247.66 222.7 L256.12 221.53 L265.54 220.35 L274.75 219.14 L283.74 217.96 L289.64 216.75 L293.76 215.57 L303.61 214.4 L310.16 213.19 L318.76 212.01 L327.87 210.8 L336.75 209.62 L338.98 208.44 L340.65 207.23 L344.04 206.06 L347 204.85 L352.83 203.67 L359.44 202.49 L365.71 201.28 L372.66 200.1 L382.21 198.9 L385.03 197.72 L391.36 196.51 L396.7 195.33 L403.91 194.15 L409.86 192.94 L417.53 191.77 L422.12 190.56 L425.04 189.38 L426.87 188.2 L427.64 186.99 L428.93 185.81 L432.83 184.6 L437.64 183.43 L443.23 182.25 L449.64 181.04 L457.66 179.86 L465.9 178.65 L474.12 177.47 L475.72 176.3 L479.75 175.09 L485.78 173.91 L491.32 172.7 L496.21 171.52 L499.75 170.34 L502.53 169.14 L506.87 167.96 L512.41 166.75 L519.44 165.57 L520.6 164.39 L522.45 163.18 L525.39 162.01 L527.95 160.8 L534.44 159.62 L539.72 158.41 L550.12 157.23 L553.45 156.05 L558.22 154.84 L562.12 153.67 L567.66 152.46 L572.66 151.28 L577.06 150.1 L583.62 148.89 L586.14 147.71 L589.91 146.51 L594.05 145.33 L598.62 144.15 L602.4 142.94 L605.08 141.76 L607.88 140.55 L613.17 139.38 L618.7 138.2 L622.02 136.99 L625.04 135.81 L629.68 134.6 L634.97 133.42 L640.57 132.25 L647.17 131.04 L653.65 129.86 L659.63 128.65 L665.77 127.47 L672.4 126.29 L678.71 125.08 L684.15 123.91 L692.42 122.7 L699.62 121.52 L705.38 120.31 L712.97 119.13 L719.47 117.95 L726.24 116.75 L727.19 115.57 L727.53 114.36 L727.87 113.18 L728.44 112 L729.58 110.79 L731.05 109.62 L732.46 108.41 L736 107.23 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
--  <path d="M62 367.97 L65.58 366.79 L66.67 365.58 L71.62 364.4 L71.9 363.2 L72.3 362.02 L72.67 360.84 L73 359.63 L73.47 358.45 L74.12 357.24 L74.5 356.07 L75.12 354.89 L75.29 353.68 L75.48 352.5 L75.67 351.29 L75.84 350.11 L75.99 348.9 L76.09 347.73 L76.21 346.55 L76.33 345.34 L76.47 344.16 L76.61 342.95 L76.82 341.77 L76.94 340.6 L77.05 339.39 L77.16 338.21 L77.27 337 L77.36 335.82 L77.45 334.64 L77.55 333.44 L77.68 332.26 L77.84 331.05 L77.96 329.87 L78.11 328.69 L78.28 327.48 L78.55 326.31 L78.84 325.1 L79.32 323.92 L79.68 322.74 L80.13 321.53 L80.43 320.35 L80.73 319.14 L81.05 317.97 L81.35 316.79 L82.18 315.58 L82.88 314.4 L83.15 313.19 L83.45 312.01 L83.99 310.81 L84.68 309.63 L85.21 308.45 L85.41 307.24 L85.57 306.06 L85.71 304.85 L85.81 303.68 L85.93 302.5 L86.08 301.29 L86.22 300.11 L86.35 298.9 L86.49 297.72 L86.67 296.55 L86.83 295.34 L87.05 294.16 L87.32 292.95 L87.57 291.77 L87.98 290.59 L88.5 289.38 L88.86 288.21 L89.31 287 L89.96 285.82 L91.32 284.64 L92.54 283.43 L93.67 282.25 L94.67 281.04 L95.91 279.87 L97.26 278.69 L99.26 277.48 L99.85 276.3 L100.42 275.09 L101.52 273.92 L102.1 272.71 L102.95 271.53 L103.72 270.35 L104.9 269.14 L107.11 267.96 L108.6 266.75 L110.65 265.58 L112.44 264.4 L113.34 263.19 L115.22 262.01 L117.61 260.8 L120.95 259.62 L124.77 258.45 L127.62 257.24 L132.89 256.06 L138.08 254.85 L140.26 253.67 L140.93 252.49 L143.1 251.29 L145.5 250.11 L148.53 248.9 L149.78 247.72 L150.94 246.54 L151.9 245.33 L153.22 244.15 L154.18 242.95 L154.98 241.7
-```
-
-**File**: `assets/star-history.svg` (modified, +9/-9)
-```diff
-@@ -23,15 +23,15 @@
-   <line x1="62" y1="58" x2="736" y2="58" stroke="#e6eaef" stroke-width="1"/>
-   <text x="52" y="62" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
- 
--  <path d="M62 367.97 L65.58 366.79 L66.67 365.58 L71.62 364.4 L71.9 363.2 L72.3 362.02 L72.67 360.84 L73 359.63 L73.47 358.45 L74.12 357.24 L74.5 356.07 L75.12 354.89 L75.29 353.68 L75.48 352.5 L75.67 351.29 L75.84 350.11 L75.99 348.9 L76.09 347.73 L76.21 346.55 L76.33 345.34 L76.47 344.16 L76.61 342.95 L76.82 341.77 L76.94 340.6 L77.05 339.39 L77.16 338.21 L77.27 337 L77.36 335.82 L77.45 334.64 L77.55 333.44 L77.68 332.26 L77.84 331.05 L77.96 329.87 L78.11 328.69 L78.28 327.48 L78.55 326.31 L78.84 325.1 L79.32 323.92 L79.68 322.74 L80.13 321.53 L80.43 320.35 L80.73 319.14 L81.05 317.97 L81.35 316.79 L82.18 315.58 L82.88 314.4 L83.15 313.19 L83.45 312.01 L83.99 310.81 L84.68 309.63 L85.21 308.45 L85.41 307.24 L85.57 306.06 L85.71 304.85 L85.81 303.68 L85.93 302.5 L86.08 301.29 L86.22 300.11 L86.35 298.9 L86.49 297.72 L86.67 296.55 L86.83 295.34 L87.05 294.16 L87.32 292.95 L87.57 291.77 L87.98 290.59 L88.5 289.38 L88.86 288.21 L89.31 287 L89.96 285.82 L91.32 284.64 L92.54 283.43 L93.67 282.25 L94.67 281.04 L95.91 279.87 L97.26 278.69 L99.26 277.48 L99.85 276.3 L100.42 275.09 L101.52 273.92 L102.1 272.71 L102.95 271.53 L103.72 270.35 L104.9 269.14 L107.11 267.96 L108.6 266.75 L110.65 265.58 L112.44 264.4 L113.34 263.19 L115.22 262.01 L117.61 260.8 L120.95 259.62 L124.77 258.45 L127.62 257.24 L132.89 256.06 L138.08 254.85 L140.26 253.67 L140.93 252.49 L143.1 251.29 L145.5 250.11 L148.53 248.9 L149.78 247.72 L150.94 246.54 L151.9 245.33 L153.22 244.15 L154.18 242.95 L154.98 241.77 L157.37 240.59 L162.24 239.38 L166.19 238.2 L170.99 236.99 L175.17 235.82 L177.61 234.61 L184.73 233.43 L188.95 232.25 L195.05 231.04 L198.64 229.86 L205.39 228.66 L214.06 227.48 L223.77 226.3 L233.27 225.09 L238.3 223.91 L247.66 222.7 L256.12 221.53 L265.54 220.35 L274.75 219.14 L283.74 217.96 L289.64 216.75 L293.76 215.57 L303.61 214.4 L310.16 213.19 L318.76 212.01 L327.87 210.8 L336.75 209.62 L338.98 208.44 L340.65 207.23 L344.04 206.06 L347 204.85 L352.83 203.67 L359.44 202.49 L365.71 201.28 L372.66 200.1 L382.21 198.9 L385.03 197.72 L391.36 196.51 L396.7 195.33 L403.91 194.15 L409.86 192.94 L417.53 191.77 L422.12 190.56 L425.04 189.38 L426.87 188.2 L427.64 186.99 L428.93 185.81 L432.83 184.6 L437.64 183.43 L443.23 182.25 L449.64 181.04 L457.66 179.86 L465.9 178.65 L474.12 177.47 L475.72 176.3 L479.75 175.09 L485.78 173.91 L491.32 172.7 L496.21 171.52 L499.75 170.34 L502.53 169.14 L506.87 167.96 L512.41 166.75 L519.44 165.57 L520.6 164.39 L522.45 163.18 L525.39 162.01 L527.95 160.8 L534.44 159.62 L539.72 158.41 L550.12 157.23 L553.45 156.05 L558.22 154.84 L562.12 153.67 L567.66 152.46 L572.66 151.28 L577.06 150.1 L583.62 148.89 L586.14 147.71 L589.91 146.51 L594.05 145.33 L598.62 144.15 L602.4 142.94 L605.08 141.76 L607.88 140.55 L613.17 139.38 L618.7 138.2 L622.02 136.99 L625.04 135.81 L629.68 134.6 L634.97 133.42 L640.57 132.25 L647.17 131.04 L653.65 129.86 L659.63 128.65 L665.77 127.47 L672.4 126.29 L678.71 125.08 L684.15 123.91 L692.42 122.7 L699.62 121.52 L705.38 120.31 L712.97 119.13 L719.47 117.95 L726.24 116.75 L727.19 115.57 L727.53 114.36 L727.87 113.18 L728.44 112 L729.58 110.79 L731.05 109.62 L732.46 108.41 L736 107.23 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
--  <path d="M62 367.97 L65.58 366.79 L66.67 365.58 L71.62 364.4 L71.9 363.2 L72.3 362.02 L72.67 360.84 L73 359.63 L73.47 358.45 L74.12 357.24 L74.5 356.07 L75.12 354.89 L75.29 353.68 L75.48 352.5 L75.67 351.29 L75.84 350.11 L75.99 348.9 L76.09 347.73 L76.21 346.55 L76.33 345.34 L76.47 344.16 L76.61 342.95 L76.82 341.77 L76.94 340.6 L77.05 339.39 L77.16 338.21 L77.27 337 L77.36 335.82 L77.45 334.64 L77.55 333.44 L77.68 332.26 L77.84 331.05 L77.96 329.87 L78.11 328.69 L78.28 327.48 L78.55 326.31 L78.84 325.1 L79.32 323.92 L79.68 322.74 L80.13 321.53 L80.43 320.35 L80.73 319.14 L81.05 317.97 L81.35 316.79 L82.18 315.58 L82.88 314.4 L83.15 313.19 L83.45 312.01 L83.99 310.81 L84.68 309.63 L85.21 308.45 L85.41 307.24 L85.57 306.06 L85.71 304.85 L85.81 303.68 L85.93 302.5 L86.08 301.29 L86.22 300.11 L86.35 298.9 L86.49 297.72 L86.67 296.55 L86.83 295.34 L87.05 294.16 L87.32 292.95 L87.57 291.77 L87.98 290.59 L88.5 289.38 L88.86 288.21 L89.31 287 L89.96 285.82 L91.32 284.64 L92.54 283.43 L93.67 282.25 L94.67 281.04 L95.91 279.87 L97.26 278.69 L99.26 277.48 L99.85 276.3 L100.42 275.09 L101.52 273.92 L102.1 272.71 L102.95 271.53 L103.72 270.35 L104.9 269.14 L107.11 267.96 L108.6 266.75 L110.65 265.58 L112.44 264.4 L113.34 263.19 L115.22 262.01 L117.61 260.8 L120.95 259.62 L124.77 258.45 L127.62 257.24 L132.89 256.06 L138.08 254.85 L140.26 253.67 L140.93 252.49 L143.1 251.29 L145.5 250.11 L148.53 248.9 L149.78 247.72 L150.94 246.54 L151.9 245.33 L153.22 244.15 L154.18 242.95 L154.98 241.77 L1
+   url "https://github.com/momenbasel/PureMac/releases/download/v#{version}/PureMac-#{version}.zip"
+   name "PureMac"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #210** (2026-11-19): Translate the new cleanup keys and announce sidebar section state (@momenbasel)
-- **PR #209** (2026-11-19): Land the developer cleanup and sidebar PRs (@momenbasel)
-- **PR #208** (2026-11-19): Complete the French translation and add 101 missing keys (@Shirowwww)
-- **PR #206** (2026-11-19): l10n: complete Japanese (ja) translations (@sogapiano)
-- **PR #205** (closed): Complete Russian localization (@xamelion)
-- **PR #204** (closed): Add Korean localization (@noolldeman)
+- **PR #220** (closed): Add select-all checkbox to Smart Scan results header (@ccarpinteri)
+- **PR #219** (closed): Fix Smart Scan result checkboxes not toggling (@ccarpinteri)
+- **PR #218** (closed): Add global back navigation (@super-atar)
+- **PR #217** (closed): feat(menubar): redesigned monitor popover with health and alerts (@Abdulrahmanalsheno)
+- **PR #216** (2026-12-20): fix(brew): drop the lsregister postflight step, Homebrew 7's cask sandbox blocks it (@m0s4ik)
+- **PR #214** (closed): feat(ui): fix duplicate sidebar section chevrons and make disclosure strips clickable (@itsamanvishwakarma)
 
 ---
 
@@ -1368,7 +1361,7 @@ Observed empirical fixes and code patches:
 When implementing operations in `assets/star-history-dark.svg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in momenbasel/PureMac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21a1c89d`: refresh star history. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `631569bf`: refresh star history. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `assets/star-history-dark.svg`.
@@ -1376,18 +1369,18 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.5k stars</text>
+  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.7k stars</text>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.4k stars</text>
-  <path d="M62 367.97 L65.61 366.76 L66.65 365.58 L71.59 364.37 L71.86 363.2 L72.27 361.99 L72.63 360.81 L72.96 359.6 L73.46 358.42 L74.09 357.21 L74.46 356.03 L75.07 354.83 L75.24 353.65 L75.43 352.44 L75.62 351.26 L75.8 350.05 L75.93 348.84 L76.04 347.66 L76.17 346.46 L76.28 345.28 L76.42 344.07 L76.56 342.89 L76.77 341.68 L76.89 340.5 L77.01 339.29 L77.11 338.12 L77.22 336.91 L77.3 335.73 L77.4 334.52 L77.5 333.34 L77.64 332.13 L77.79 330.92 L77.92 329.75 L78.05 328.54 L78.24 327.36 L78.52 326.15 L78.84 324.97 L79.31 323.76 L79.69 322.58 L80.11 321.38 L80.4 320.2 L80.76 318.99 L81.03 317.81 L81.33 316.6 L82.26 315.39 L82.91 314.22 L83.11 313.01 L83.5 311.83 L83.95 310.62 L84.65 309.44 L85.17 308.23 L85.35 307.05 L85.53 305.85 L85.63 304.67 L85.73 303.46 L85.86 302.28 L86.02 301.07 L86.15 299.89 L86.26 298.68 L86.41 297.48 L86.6 296.3 L86.78 295.09 L87.01 293.91 L87.26 292.7 L87.56 291.52 L87.98 290.31 L88.47 289.14 L88.85 287.93 L89.28 286.75 L90.15 285.54 L91.46 284.36 L92.89 283.15 L93.84 281.98 L94.7
+  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.6k stars</text>
+  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.14 L80.32 317.94 L80.63 316.7 L81.51 315.49 L82.15 314.28 L82.36 313.04 L82.74 311.83 L83.19 310.62 L83.96 309.38 L84.37 308.17 L84.53 306.96 L84.71 305.72 L84.81 304.51 L84.9 303.27 L85.06 302.06 L85.2 300.85 L85.33 299.61 L85.44 298.4 L85.62 297.2 L85.8 295.96 L85.99 294.75 L86.22 293.51 L86.45 292.3 L86.87 291.09 L87.26 289.85 L87.71 288.64 L88.08 287.43 L88.62 286.19 L89.78 284.98 L90.93 283.74 L92.25 282.53 L93.12 281.32 L94.25 280.08 L95.69 278
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21a1c89d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `631569bf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

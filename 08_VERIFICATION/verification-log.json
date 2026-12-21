@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-ZN8A",
-    "timestamp": "2026-12-19T01:09:59.770Z",
-    "repository": "StikDebug/StikDebug",
-    "learningId": "learn-github-stikdebug-stikdebug",
-    "contentHash": "8d8a1ade6a5b567ea4ef17ebf70f1bdc82db1ceff2e7026483b30dca3cd7054e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-ZONS",
-    "timestamp": "2026-12-19T01:10:01.624Z",
-    "repository": "loft-sh/vcluster",
-    "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "93ea30468f97d7064af0b2d01d7621044875efb304bd03b2d195aa5fd132e789",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-ZUEP",
     "timestamp": "2026-12-19T01:10:09.073Z",
     "repository": "dathere/qsv",
@@ -7492,6 +7462,36 @@
     "contentHash": "3c7e09386f4f1bf3db70112df6eb029d843302a5dd127576308ab5312cb54d95",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9KDK",
+    "timestamp": "2026-12-21T11:36:54.632Z",
+    "repository": "momenbasel/PureMac",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "171b9946c20d16c8c7c66696bc8d09bfce54ecea6a45e54b49e9ace0147fdc52",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-E3FN",
+    "timestamp": "2026-12-21T11:40:25.955Z",
+    "repository": "cachix/devenv",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "7f5475b1df1a22752a1dc65674beb3143b1288dddd5136eba705cb4fc849cb57",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

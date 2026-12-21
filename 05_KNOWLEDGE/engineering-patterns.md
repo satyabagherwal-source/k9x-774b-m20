@@ -1209782,3 +1209782,385 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `99ce135c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15258. Dedicated-Thread Sibling-File Locking Invariant for Multi-Process Database Initialization (Harvested from cachix/devenv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dedicated-Thread Sibling-File Locking Invariant for Multi-Process Database Initialization",
+  "source": "cachix/devenv",
+  "source_url": "https://github.com/cachix/devenv",
+  "source_version": "16e9fae1",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T11:40:23.734Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-cachix-devenv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `16e9fae1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When initializing and migrating an embedded SQLite database shared across concurrent processes, an application MUST NOT acquire an OS file lock directly on the SQLite database file (`.db`), and MUST NOT execute blocking file locks directly within an asynchronous runtime worker thread. The application MUST acquire an exclusive flock on an isolated sibling lockfile (e.g., `<dbname>.init.lock`) executed inside an isolated, dedicated OS thread (`std::thread::spawn`), communicating state back to the async runtime via oneshot/mpsc channels. Furthermore, if database migration encounters `SQLITE_BUSY`, `SQLITE_LOCKED`, or `SQLITE_IOERR_DELETE_NOENT`, the application MUST NOT delete or recreate database files on disk.
+
+**WHY**:
+1. SQLite internally manages its own complex POSIX record locks and WAL shared-memory (`-shm`) mappings on the primary database file. Acquiring an application-level `flock` or `fcntl` lock on the same inode conflicts with SQLite's internal locking mechanisms, triggering undefined locking states or immediate failure on network filesystems.
+2. Invoking blocking `flock` on a Tokio async worker thread starves the runtime executor thread pool. If an async task holding an I/O resource awaits lock acquisition on a saturated worker thread, deadlocks occur.
+3. During concurrent cold process starts, if process A creates the database and process B hits `SQLITE_BUSY` while attempting migration, deleting the database out of desperation drops the files from underneath process A, leading to unrecoverable `SQLITE_IOERR_DELETE_NOENT` and corrupted WAL state.
+
+**WHEN TO APPLY**:
+Apply to all multi-process, multi-threaded CLI tools, language runtimes, and local developer daemons embedding SQLite/DuckDB on Linux, macOS, and containerized mount environments (VirtioFS, 9p, NFS).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::fs::OpenOptions;
+use std::path::{Path, PathBuf};
+use std::time::Duration;
+use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqlitePoolOptions, SqliteSynchronous};
+use sqlx::migrate::Migrator;
+use libsqlite3_sys::{SQLITE_BUSY, SQLITE_IOERR_DELETE_NOENT, SQLITE_IOERR_SHMMAP, SQLITE_LOCKED};
+
+pub struct InitLock {
+    _release: std::sync::mpsc::Sender<()>,
+}
+
+fn init_lock_path(db_path: &Path) -> PathBuf {
+    let mut path = db_path.as_os_str().to_owned();
+    path.push(".init.lock");
+    PathBuf::from(path)
+}
+
+pub async fn acquire_init_lock(db_path: &Path) -> Result<InitLock, String> {
+    let lock_path = init_lock_path(db_path);
+    let (acquired_tx, acquired_rx) = tokio::sync::oneshot::channel();
+    let (release_tx, release_rx) = std::sync::mpsc::channel();
+
+    // Spawn on OS thread to guarantee Tokio workers are NEVER blocked
+    std::thread::spawn(move || {
+        let file = match OpenOptions::new()
+            .create(true)
+            .read(true)
+            .write(true)
+            .truncate(false)
+            .open(&lock_path) {
+                Ok(f) => f,
+                Err(e) => {
+                    let _ = acquired_tx.send(Err(e.to_string()));
+                    return;
+                }
+            };
+
+        let mut lock = fd_lock::RwLock::new(file);
+        let _guard = match lock.write() {
+            Ok(g) => g,
+            Err(e) => {
+                let _ = acquired_tx.send(Err(e.to_string()));
+                return;
+            }
+        };
+
+        if acquired_tx.send(Ok(())).is_err() {
+            return;
+        }
+
+        // Keep lock held until receiver drops release_tx
+        let _ = release_rx.recv();
+    });
+
+    match acquired_rx.await {
+        Ok(Ok(())) => Ok(InitLock { _release: release_tx }),
+        Ok(Err(e)) => Err(format!("Lock failure: {e}")),
+        Err(_) => Err("Lock sender dropped prematurely".to_string()),
+    }
+}
+
+pub async fn initialize_database(path: &Path, migrator: &Migrator) -> Result<SqlitePool, String> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
+
+    // Step 1: Hold the OS flock across initialization and migration
+    let _init_lock = acquire_init_lock(path).await?;
+
+    // Step 2: Attempt WAL mode, fallback to DELETE if shared-memory mapping fails (e.g., VirtioFS)
+    let pool = match open_pool(path, SqliteJournalMode::Wal).await {
+        Ok(p) => p,
+        Err(e) if is_shmmap_error(&e) => fall_back_to_delete_mode(path, &e).await?,
+        Err(e) => return Err(e.to_string()),
+    };
+
+    // Step 3: Handle migration collisions safely without clobbering active DBs
+    if let Err(err) = migrator.run(&pool).await {
+        if migrate_error_is_busy(&err) {
+            // NEVER DELETE ON BUSY: Re-attempt migration once under active lock
+            migrator.run(&pool).await.map_err(|e| e.to_string())?;
+            return Ok(pool);
+        }
+        return Err(err.to_string());
+    }
+
+    Ok(pool)
+}
+
+fn is_shmmap_error(error: &sqlx::Error) -> bool {
+    match error {
+        sqlx::Error::Database(db_err) => db_err.code().and_then(|c| c.parse::<i32>().ok()) == Some(SQLITE_IOERR_SHMMAP),
+        _ => false,
+    }
+}
+
+fn migrate_error_is_busy(err: &sqlx::migrate::MigrateError) -> bool {
+    match err {
+        sqlx::migrate::MigrateError::Execute(e) | sqlx::migrate::MigrateError::ExecuteMigration(e, _) => {
+            match e {
+                sqlx::Error::PoolTimedOut => true,
+                sqlx::Error::Database(db_err) => {
+                    db_err.code().and_then(|c| c.parse::<i32>().ok()).is_some_and(|code| {
+                        matches!(code & 0xff, SQLITE_BUSY | SQLITE_LOCKED) || code == SQLITE_IOERR_DELETE_NOENT
+                    })
+                }
+                _ => false,
+            }
+        }
+        _ => false,
+    }
+}
+
+async fn open_pool(path: &Path, journal_mode: SqliteJournalMode) -> Result<SqlitePool, sqlx::Error> {
+    let options = SqliteConnectOptions::new()
+        .filename(path)
+        .journal_mode(journal_mode)
+        .synchronous(SqliteSynchronous::Normal)
+        .busy_timeout(Duration::from_secs(10))
+        .create_if_missing(true)
+        .foreign_keys(true);
+
+    SqlitePoolOptions::new()
+        .max_connections(5)
+        .connect_with(options)
+        .await
+}
+
+async fn fall_back_to_delete_mode(path: &Path, _err: &sqlx::Error) -> Result<SqlitePool, String> {
+    remove_sqlite_files(path);
+    open_pool(path, SqliteJournalMode::Delete).await.map_err(|e| e.to_string())
+}
+
+fn remove_sqlite_files(path: &Path) {
+    for suffix in ["", "-wal", "-shm"] {
+        let mut file = path.as_os_str().to_owned();
+        file.push(suffix);
+        let _ = std::fs::remove_file(Path::new(&file));
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Locking primary DB inode inside an async worker thread and deleting on SQLITE_BUSY
+pub async fn bad_database_init(path: &Path) {
+    // VIOLATION 1: Direct lock on DB file conflicts with SQLite WAL POSIX locks
+    let file = std::fs::File::open(path).unwrap();
+    // VIOLATION 2: Synchronous blocking lock in Tokio worker thread blocks executor threads!
+    nix::fcntl::flock(file.as_raw_fd(), nix::fcntl::FlockArg::LockExclusive).unwrap();
+
+    let pool = SqlitePool::connect(&path.to_string_lossy()).await.unwrap();
+    if let Err(e) = migrator.run(&pool).await {
+        // VIOLATION 3: Deleting the database on BUSY destroys other processes' data and creates NOENT crashes!
+        std::fs::remove_file(path).unwrap(); 
+        let fresh_pool = SqlitePool::connect(&path.to_string_lossy()).await.unwrap();
+        migrator.run(&fresh_pool).await.unwrap();
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Implement an automated stress test spawning 16 concurrent processes targeting an uninitialized database on a tmpfs path:
+```bash
+cargo test --package devenv-cache-core -- test_concurrent_cold_init --exact --nocapture
+```
+Validate that no `SQLITE_IOERR_DELETE_NOENT`, `SQLITE_BUSY`, or panic traces appear in the trace log.
+
+---
+
+
+---
+
+## 15259. Guarded TOCTOU Environment Configuration Ingestion & Secret-Preserving Hashing (Harvested from cachix/devenv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guarded TOCTOU Environment Configuration Ingestion & Secret-Preserving Hashing",
+  "source": "cachix/devenv",
+  "source_url": "https://github.com/cachix/devenv",
+  "source_version": "16e9fae1",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T11:40:24.857Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-cachix-devenv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `16e9fae1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing declarative key-value environment configuration (`.env` files) that influence build outputs or evaluation caching:
+1. The ingestion engine MUST compute a pre-read cryptographic digest and a post-read cryptographic digest of all candidate paths. If `before_hash != after_hash`, the operation MUST abort with a transient concurrency error to prevent Time-Of-Check to Time-Of-Use (TOCTOU) corruption.
+2. The caching engine MUST record file existence states (explicitly distinguishing `Missing` vs `Present { sha256 }`).
+3. If environment variable substitution occurs (e.g., expanding `$HOME` or `$API_KEY`), the tracker MUST record the SHA256 digest of the secret value or merely the variable *name* and its hashed resolution—NEVER recording raw environment variable values into an observation store, logs, or cache keys.
+
+**WHY**:
+Dynamic evaluation engines like Nix or build tools assume determinism. If an editor or git checkout modifies a `.env` file midway through multi-file evaluation, variables become partially loaded across boundaries, poisoning build artifacts. Furthermore, tracking plaintext environment variables in build cache metadata risks leaking production credentials or local private tokens into shared cache databases.
+
+**WHEN TO APPLY**:
+Configuration parsers, dotenv readers, evaluation cache collectors, and Nix/Bazel primop wrappers across any programming stack.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
+use sha2::{Digest, Sha256};
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum DotenvFileState {
+    Missing,
+    Present { sha256: String },
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DotenvFileSpec {
+    pub path: PathBuf,
+    pub state: DotenvFileState,
+}
+
+pub fn capture_file_states(paths: &[PathBuf]) -> Result<Vec<DotenvFileSpec>, std::io::Error> {
+    paths.iter().map(|path| {
+        let state = match std::fs::read(path) {
+            Ok(bytes) => DotenvFileState::Present {
+                sha256: hex::encode(Sha256::digest(&bytes)),
+            },
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => DotenvFileState::Missing,
+            Err(e) => return Err(e),
+        };
+        Ok(DotenvFileSpec { path: path.clone(), state })
+    }).collect()
+}
+
+pub fn ingest_dotenv_strictly<F>(
+    paths: &[PathBuf],
+    parse_and_substitute: F,
+    record_env_observation: impl Fn(&str, &str), // records (var_name, value_sha256)
+) -> Result<BTreeMap<String, String>, String>
+where
+    F: Fn(&[PathBuf]) -> Result<(BTreeMap<String, String>, Vec<String>), String>,
+{
+    // Step 1: Pre-capture snapshot
+    let before = capture_file_states(paths).map_err(|e| e.to_string())?;
+
+    // Step 2: Execute parsing and substitution extraction
+    let (variables, substitution_deps) = parse_and_substitute(paths)?;
+
+    // Step 3: Post-capture snapshot to guarantee file invariance
+    let after = capture_file_states(paths).map_err(|e| e.to_string())?;
+
+    if before != after {
+        return Err("TOCTOU Error: Dotenv file mutated during parse sequence; aborting evaluation.".into());
+    }
+
+    // Step 4: Record cryptographic hash of values, NEVER raw secrets
+    for var_name in substitution_deps {
+        if let Ok(raw_val) = std::env::var(&var_name) {
+            let digest = hex::encode(Sha256::digest(raw_val.as_bytes()));
+            record_env_observation(&var_name, &digest);
+        }
+    }
+
+    Ok(variables)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Reading file without verification and logging raw substituted values
+pub fn bad_dotenv_loader(paths: &[PathBuf]) -> std::collections::HashMap<String, String> {
+    let mut map = std::collections::HashMap::new();
+    for p in paths {
+        // VIOLATION: Unchecked read; if another process mutates this file mid-run, state is corrupted
+        let text = std::fs::read_to_string(p).unwrap_or_default();
+        for line in text.lines() {
+            if let Some((k, v)) = line.split_once('=') {
+                // VIOLATION: Directly leaking raw secrets into evaluation cache records
+                println!("CACHE_KEY: {}={}", k, v); 
+                map.insert(k.to_string(), v.to_string());
+            }
+        }
+    }
+    map
+}
+```
+
+**VERIFICATION METHOD**:
+Run property-based mutation tests that write random bytes to a mocked `.env` file asynchronously while the ingestion routine runs:
+```rust
+#[test]
+fn test_toctou_mutation_rejection() {
+    // Assert that if the file is modified concurrently, ingest_dotenv_strictly returns Err
+}
+```
+
+---

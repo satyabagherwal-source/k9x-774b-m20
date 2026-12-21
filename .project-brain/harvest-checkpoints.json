@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T11:13:47.650Z",
+  "last_updated": "2026-12-21T11:40:25.975Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "e1a29270c81420987b2735014fc4126fc022f4f05a03b8c5c61579eb01e3b8f7",
-      "verified_at": "2026-12-16T10:14:58.601Z",
+      "content_hash": "7f5475b1df1a22752a1dc65674beb3143b1288dddd5136eba705cb4fc849cb57",
+      "verified_at": "2026-12-21T11:40:25.974Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:14:58.601Z"
+      "last_updated": "2026-12-21T11:40:25.974Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -12036,14 +12036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-momenbasel-puremac",
-      "content_hash": "f410dfb192f468eda44c2df04b28fb74c5b9611726ba490005c3a24e6d2140bf",
-      "verified_at": "2026-12-17T23:59:05.904Z",
+      "content_hash": "171b9946c20d16c8c7c66696bc8d09bfce54ecea6a45e54b49e9ace0147fdc52",
+      "verified_at": "2026-12-21T11:36:54.652Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T23:59:05.904Z"
+      "last_updated": "2026-12-21T11:36:54.652Z"
     },
     "nalexn/clean-architecture-swiftui": {
       "repository": "nalexn/clean-architecture-swiftui",

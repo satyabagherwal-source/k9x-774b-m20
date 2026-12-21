@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T11:13:59.557Z",
-  "total_records": 4563,
+  "last_updated": "2026-12-21T11:41:21.659Z",
+  "total_records": 4564,
   "domains": {
     "A": {
       "total": 55,
@@ -4163,7 +4163,7 @@
       ]
     },
     "K": {
-      "total": 376,
+      "total": 377,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4540,7 +4540,8 @@
         "DOM-K-43C38D58",
         "DOM-K-B1F6D4CF",
         "domain_intelligence-quality-verification-intelligence-sharkdp-bat-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-sharkdp-bat-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-sharkdp-bat-learnings-core-invariants",
+        "DOM-K-FCA7E28C"
       ]
     },
     "L": {
@@ -17354,8 +17355,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "daa0c4d8018b2ec2510eac5d90901c09eab860a681cadc40194865699cdf70e2",
-      "created_at": "2026-12-21T09:20:53.014Z"
+      "content_hash": "0c82709555643cf1fc3abf13cc3e9e6264db9d8c4378a1fe19d3a7b02a5a2f74",
+      "created_at": "2026-12-21T11:41:21.659Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -27160,8 +27161,8 @@
       "title": "Technical Construction Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cachix-devenv-technical-construction-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "71d0b58014db9a6394829d2a576ee6323c05a5f9fe327d397b52be1d49a23433",
-      "created_at": "2026-12-07T18:35:37.699Z"
+      "content_hash": "4496c558df4a5d93d83410bea5697f0e5b5b6b019ebddfb33a13741c63af0000",
+      "created_at": "2026-12-21T11:40:27.492Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-learnings-core-invariants",
@@ -27169,8 +27170,8 @@
       "title": "Technical Construction Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cachix-devenv-learnings-technical-construction-intelligence-cachix-devenv-learni.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "bd770af6e465f16dc1a6394bd1fd4183186ce8f354927cba784671df089b7201",
-      "created_at": "2026-12-07T18:35:48.916Z"
+      "content_hash": "0ea876c1727c8f0ccc77667e8b3728b03718f18c99044147f1731a607ae459ed",
+      "created_at": "2026-12-21T11:41:15.986Z"
     },
     "domain_intelligence-architecture-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nats-io-nats-server-core-invariants",
@@ -53730,8 +53731,8 @@
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "repository": "momenbasel/PureMac",
-      "content_hash": "285380d7e754c194dfe92fc6ee4740848d121fca595f7b67a99c84466a8e4959",
-      "created_at": "2026-12-17T23:59:06.481Z"
+      "content_hash": "03506b6cb45ce7f76335b8f3f7d089fd221f52bd78714c65b6f07f79744673ed",
+      "created_at": "2026-12-21T11:36:55.664Z"
     },
     "DOM-D-C3063963": {
       "record_id": "DOM-D-C3063963",
@@ -53781,8 +53782,8 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-learnings-technical-construction-intelligence-momenbasel-pure.md",
       "repository": "momenbasel-puremac-learnings",
-      "content_hash": "91871f61f94cab2b3b016fa05cbac25b76b8434b0dd5d3afb5fe3626f9fe55ae",
-      "created_at": "2026-12-18T00:00:03.023Z"
+      "content_hash": "10bd50dcc981556adb67c5ce7139063b1edf1c3dadd7e41ea1342de164c74ddb",
+      "created_at": "2026-12-21T11:41:18.861Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",
@@ -82286,6 +82287,40 @@
       "repository": "sharkdp-bat-learnings",
       "content_hash": "ed3459bd606b903dfb7d3ec843a8feef9e28f5d4c3221d1a3bfa0819e1b83270",
       "created_at": "2026-12-21T09:54:29.647Z"
+    },
+    "DOM-K-FCA7E28C": {
+      "record_id": "DOM-K-FCA7E28C",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Flake Lock coq-lsp Deletion Crash in Nixpkgs 9.3 (BUG-ROCQ-01)",
+      "content": "Optional companion tooling (LSPs, debuggers) must never have hard dependency defaults. Use fallback operator chains (`or (fallback or null)`) paired with conditional activation (`&& package != null`) and explicit Nix assertion guards.",
+      "content_hash": "4269f9831451a34a52b7ad8fab268269615542f6d9e060d7a47785c2a40c2ded",
+      "summary": "The module tightly coupled `languages.rocq.lsp.package` default to `pkgs.rocqPackages.coq-lsp` without conditional attribute existence verif -> Optional companion tooling (LSPs, debuggers) must never have hard dependency defaults. Use fallback operator chains (`or (fallback or null)`",
+      "provenance": {
+        "source_uri": "project://cachix-devenv/cachix-devenv-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T11:40:31.461Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cachix-devenv)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `16e9fae1` merging PR #3460: `\"fix(rocq): use VsRocq by default to support Rocq 9.3\"`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T11:41:12.543Z"
     }
   }
 }

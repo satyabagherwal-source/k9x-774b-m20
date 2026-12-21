@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-21T10:12:33.972Z",
-    "lastVerified": "2026-12-21T10:12:33.972Z",
+    "lastChecked": "2026-12-21T11:36:59.084Z",
+    "lastVerified": "2026-12-21T11:36:59.084Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T11:13:51.912Z",
-    "lastVerified": "2026-12-21T11:13:51.912Z",
+    "lastChecked": "2026-12-21T11:40:31.201Z",
+    "lastVerified": "2026-12-21T11:40:31.201Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1123,9 +1123,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-21T03:38:44.023Z",
+    "lastChecked": "2026-12-21T11:36:54.130Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-21T03:38:44.023Z"
+    "lastVerified": "2026-12-21T11:36:54.130Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1500,22 +1500,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "cachix-devenv": {
-    "name": "devenv",
+    "name": "cachix/devenv",
     "officialUrl": "https://github.com/cachix/devenv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T19:34:56.377Z",
-    "lastVerified": "2026-12-19T19:34:56.377Z",
+    "lastChecked": "2026-12-21T11:36:47.736Z",
+    "lastVerified": "2026-12-21T11:36:47.736Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cachix-devenv",
-    "contentHash": "e1a29270c81420987b2735014fc4126fc022f4f05a03b8c5c61579eb01e3b8f7",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "contentHash": "7f5475b1df1a22752a1dc65674beb3143b1288dddd5136eba705cb4fc849cb57",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e3f2634a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -2390,8 +2389,8 @@
     "officialUrl": "https://github.com/alexellis/k3sup",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T06:09:29.704Z",
-    "lastVerified": "2026-12-20T06:09:29.704Z",
+    "lastChecked": "2026-12-21T11:36:51.573Z",
+    "lastVerified": "2026-12-21T11:36:51.573Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alexellis-k3sup",
@@ -5023,9 +5022,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-20T03:26:56.362Z",
+    "lastChecked": "2026-12-21T11:36:57.063Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-20T03:26:56.362Z"
+    "lastVerified": "2026-12-21T11:36:57.063Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -9394,13 +9393,13 @@
     "officialUrl": "https://github.com/momenbasel/PureMac",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-17T23:59:04.647Z",
-    "lastVerified": "2026-12-17T23:59:04.647Z",
+    "lastChecked": "2026-12-21T11:36:52.907Z",
+    "lastVerified": "2026-12-21T11:36:52.907Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-momenbasel-puremac",
-    "contentHash": "f410dfb192f468eda44c2df04b28fb74c5b9611726ba490005c3a24e6d2140bf",
-    "promotedRulesCount": 0,
+    "contentHash": "171b9946c20d16c8c7c66696bc8d09bfce54ecea6a45e54b49e9ace0147fdc52",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -11343,9 +11342,9 @@
   "encode-httpx": {
     "name": "httpx",
     "officialUrl": "https://github.com/encode/httpx",
-    "lastChecked": "2026-12-15T16:53:43.619Z",
+    "lastChecked": "2026-12-21T11:36:46.560Z",
     "revisionIdentifier": "e347fb5e",
-    "lastVerified": "2026-12-15T16:53:43.619Z"
+    "lastVerified": "2026-12-21T11:36:46.560Z"
   },
   "ming1016-swiftpamphletapp": {
     "name": "SwiftPamphletApp",

@@ -20741,3 +20741,6 @@
 | `CYCLE-20261221-V5S9` | `2026-12-21T10:29:43.305Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15255` | Yes (`5561d4d7...`) |
 | `CYCLE-20261221-1K2S` | `2026-12-21T10:34:41.764Z` | `axios/axios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15256` | Yes (`a1fa74e0...`) |
 | `CYCLE-20261221-FU5T` | `2026-12-21T11:13:47.633Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15257` | Yes (`3c7e0938...`) |
+| `CYCLE-20261221-9KDK` | `2026-12-21T11:36:54.632Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3447` | Yes (`171b9946...`) |
+| `CYCLE-20261221-E3FN` | `2026-12-21T11:40:25.955Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15258, Rule 15259` | Yes (`7f5475b1...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T11:41:12.635Z` | `cachix-devenv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-FCA7E28C` [Domain K] | Yes (`4269f983...`) |

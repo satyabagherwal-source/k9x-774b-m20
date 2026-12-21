@@ -2783,10 +2783,10 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "e3f2634a",
+    "sourceVersion": "16e9fae1",
     "license": "Apache-2.0",
-    "contentHash": "e1a29270c81420987b2735014fc4126fc022f4f05a03b8c5c61579eb01e3b8f7",
-    "lastHarvestedAt": "2026-12-16T10:14:58.589Z",
+    "contentHash": "7f5475b1df1a22752a1dc65674beb3143b1288dddd5136eba705cb4fc849cb57",
+    "lastHarvestedAt": "2026-12-21T11:40:25.962Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "86ff47d2",
+    "sourceVersion": "631569bf",
     "license": "MIT",
-    "contentHash": "f410dfb192f468eda44c2df04b28fb74c5b9611726ba490005c3a24e6d2140bf",
-    "lastHarvestedAt": "2026-12-17T23:59:05.874Z",
+    "contentHash": "171b9946c20d16c8c7c66696bc8d09bfce54ecea6a45e54b49e9ace0147fdc52",
+    "lastHarvestedAt": "2026-12-21T11:36:54.639Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {

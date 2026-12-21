@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T11:13:59.970Z",
+  "last_updated": "2026-12-21T11:41:22.112Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39126,
+  "total_items": 39132,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -58577,13 +58577,13 @@
       "rule_number": 3447,
       "title": "refresh star history",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "21a1c89d",
+      "source_version": "631569bf",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T19:02:40.275Z"
+      "verified_at": "2026-12-21T11:36:54.132Z"
     },
     "rule-3448": {
       "learning_id": "rule-3448",
@@ -237150,9 +237150,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "daa0c4d8018b2ec2510eac5d90901c09eab860a681cadc40194865699cdf70e2",
+      "content_hash": "0c82709555643cf1fc3abf13cc3e9e6264db9d8c4378a1fe19d3a7b02a5a2f74",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T09:20:53.014Z"
+      "persisted_at": "2026-12-21T11:41:21.659Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237162,9 +237162,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b884b179bbdb4a43d5b2c16e33fc5e230656167c9bd45e4350eb6f50f625507",
+      "content_hash": "57f503cff3fc0ff2650d3929d7dbb672387c64e331234af661615dcdda06401e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T09:20:53.318Z"
+      "persisted_at": "2026-12-21T11:41:22.112Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -255445,8 +255445,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "e3f2634a",
-      "content_hash": "e1a29270c81420987b2735014fc4126fc022f4f05a03b8c5c61579eb01e3b8f7",
+      "source_version": "16e9fae1",
+      "content_hash": "7f5475b1df1a22752a1dc65674beb3143b1288dddd5136eba705cb4fc849cb57",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -255529,6 +255529,16 @@
           "number": 14389,
           "title": "honor pg_isready in the readiness probe",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15258,
+          "title": "Dedicated-Thread Sibling-File Locking Invariant for Multi-Process Database Initialization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15259,
+          "title": "Guarded TOCTOU Environment Configuration Ingestion & Secret-Preserving Hashing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255536,7 +255546,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:14:58.077Z",
+      "verified_at": "2026-12-21T11:40:25.465Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255590,10 +255600,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "e3f2634a",
-      "content_hash": "e32867835849c5672be447dceb1503361bed77d791cd30720348a61682d85b44",
+      "source_version": "16e9fae1",
+      "content_hash": "8f32d16701fbbc7512b891ddf3225a93a4fa1d17adda982c24be7bd301c7787d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:14:59.848Z"
+      "persisted_at": "2026-12-21T11:40:28.293Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -255941,9 +255951,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "676007e6b42462959c1184ac7f8f90a507a1644c6ff4ecc15fc6f00d939ac8e3",
+      "content_hash": "4ca18649c5a213faf5634ea84acac619e076e3570dc16aecf5ad176ca5f10d9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:22:05.224Z"
+      "persisted_at": "2026-12-21T11:41:16.845Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -265242,8 +265252,8 @@
       "slug": "momenbasel-puremac",
       "platform": "github",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "86ff47d2",
-      "content_hash": "f410dfb192f468eda44c2df04b28fb74c5b9611726ba490005c3a24e6d2140bf",
+      "source_version": "631569bf",
+      "content_hash": "171b9946c20d16c8c7c66696bc8d09bfce54ecea6a45e54b49e9ace0147fdc52",
       "dossier_path": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "promoted_rules": [
@@ -265263,7 +265273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T23:59:05.286Z",
+      "verified_at": "2026-12-21T11:36:54.132Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282359,10 +282369,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cachix-devenv-technical-construction-intelligence-cachix-devenv-core-invariants.md",
       "title": "Technical Construction Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "10658d8a",
-      "content_hash": "71d0b58014db9a6394829d2a576ee6323c05a5f9fe327d397b52be1d49a23433",
+      "source_version": "16e9fae1",
+      "content_hash": "4496c558df4a5d93d83410bea5697f0e5b5b6b019ebddfb33a13741c63af0000",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T18:35:37.699Z"
+      "persisted_at": "2026-12-21T11:40:27.492Z"
     },
     "rule-8795": {
       "learning_id": "rule-8795",
@@ -282436,9 +282446,9 @@
       "title": "Technical Construction Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd770af6e465f16dc1a6394bd1fd4183186ce8f354927cba784671df089b7201",
+      "content_hash": "0ea876c1727c8f0ccc77667e8b3728b03718f18c99044147f1731a607ae459ed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T18:35:48.916Z"
+      "persisted_at": "2026-12-21T11:41:15.986Z"
     },
     "rule-8797": {
       "learning_id": "rule-8797",
@@ -322316,10 +322326,10 @@
       "relative_path": "08_VERIFICATION/momenbasel-puremac-verification-protocol-empirical-defect-shield-for-momenbasel-.md",
       "title": "Verification Protocol: Empirical Defect Shield for momenbasel/PureMac",
       "repository": "momenbasel/PureMac",
-      "source_version": "21a1c89d",
-      "content_hash": "b9eaea3dfb0ae1385c0532b67b742218e7fa4794ed5c917987f400813479aaaf",
+      "source_version": "631569bf",
+      "content_hash": "8d613bdab6e9a0591d3c278cb9e23c25f8e7db213ce714b7dd5374a75fa52f5f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:02:41.504Z"
+      "persisted_at": "2026-12-21T11:36:56.092Z"
     },
     "candidate_directive-release-netwatch-v1-0-0-diagnose-with-rule-maturity-and-earned-verdicts-dns": {
       "item_id": "candidate_directive-release-netwatch-v1-0-0-diagnose-with-rule-maturity-and-earned-verdicts-dns",
@@ -322353,9 +322363,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for momenbasel-puremac-learnings",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "1391c8fefe7fee261fafb829e3089e3360642c7e5f33d7b7f7b53b5ab1712b06",
+      "content_hash": "11e47f5efc0edc2d22ca9ab3191e0338f92f52b5c746822d3a2356c53e2bd946",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:03:02.466Z"
+      "persisted_at": "2026-12-21T11:41:19.324Z"
     },
     "rule-9433": {
       "learning_id": "rule-9433",
@@ -406851,10 +406861,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "repository": "momenbasel/PureMac",
-      "source_version": "86ff47d2",
-      "content_hash": "285380d7e754c194dfe92fc6ee4740848d121fca595f7b67a99c84466a8e4959",
+      "source_version": "631569bf",
+      "content_hash": "03506b6cb45ce7f76335b8f3f7d089fd221f52bd78714c65b6f07f79744673ed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T23:59:06.481Z"
+      "persisted_at": "2026-12-21T11:36:55.664Z"
     },
     "rule-11489": {
       "learning_id": "rule-11489",
@@ -406890,9 +406900,9 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "91871f61f94cab2b3b016fa05cbac25b76b8434b0dd5d3afb5fe3626f9fe55ae",
+      "content_hash": "10bd50dcc981556adb67c5ce7139063b1edf1c3dadd7e41ea1342de164c74ddb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T00:00:03.023Z"
+      "persisted_at": "2026-12-21T11:41:18.861Z"
     },
     "rule-11490": {
       "learning_id": "rule-11490",
@@ -457591,13 +457601,13 @@
       "item_id": "candidate_directive-refresh-star-history",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8M3W-refresh-star-history.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F7UR-refresh-star-history.md",
       "title": "refresh star history",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "979e803e1b44af3714298b53120883452e39ac9bc6905ec1d0fd06ed64bf687d",
+      "content_hash": "b8abc8b0739b2e1f8b58f5cbb06068e38a726eda8b5646f3d243aa348e7a0cfd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T19:03:01.876Z"
+      "persisted_at": "2026-12-21T11:41:18.339Z"
     },
     "rule-12813": {
       "learning_id": "rule-12813",
@@ -461029,13 +461039,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EMK5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FA10-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c41eb1c3999758a7aa862d79e96eb941e7cfe5172120bc4d7567a6942352c9eb",
+      "content_hash": "0d39c77f05b1654f53f74fa1affd32f23a41644f4f4767de697959d941a0c502",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T09:20:52.661Z"
+      "persisted_at": "2026-12-21T11:41:21.156Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -549638,6 +549648,82 @@
       "content_hash": "bb8d64ccefffa793969405a7c5dff4535b8a7de5af66e56fa84a3d30f81618af",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T11:13:53.838Z"
+    },
+    "rule-15258": {
+      "learning_id": "rule-15258",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15258,
+      "title": "Dedicated-Thread Sibling-File Locking Invariant for Multi-Process Database Initialization",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "16e9fae1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T11:40:25.465Z"
+    },
+    "rule-15259": {
+      "learning_id": "rule-15259",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15259,
+      "title": "Guarded TOCTOU Environment Configuration Ingestion & Secret-Preserving Hashing",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "16e9fae1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T11:40:25.465Z"
+    },
+    "candidate_directive-dedicated-thread-sibling-file-locking-invariant-for-multi-process-database-initi": {
+      "item_id": "candidate_directive-dedicated-thread-sibling-file-locking-invariant-for-multi-process-database-initi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F42P-dedicated-thread-sibling-file-locking-invariant-for-multi-process-database-initi.md",
+      "title": "Dedicated-Thread Sibling-File Locking Invariant for Multi-Process Database Initialization",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bfe6fcaa083818af9f0d9eea0367f29a924b75e6daa82a431d6f8526093c2e8d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T11:41:13.443Z"
+    },
+    "candidate_directive-guarded-toctou-environment-configuration-ingestion-secret-preserving-hashing": {
+      "item_id": "candidate_directive-guarded-toctou-environment-configuration-ingestion-secret-preserving-hashing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F42Q-guarded-toctou-environment-configuration-ingestion-secret-preserving-hashing.md",
+      "title": "Guarded TOCTOU Environment Configuration Ingestion & Secret-Preserving Hashing",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3c89b9065785bb0825b71c17574b07a343b40208d54799d6aa09a5b3320494b2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T11:41:13.959Z"
+    },
+    "agent_contract-agent-contract-cachix-devenv-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-cachix-devenv-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/cachix-devenv-agent-contract-cachix-devenv-autonomous-specialist-persona.md",
+      "title": "Agent Contract: cachix/devenv Autonomous Specialist Persona",
+      "repository": "cachix/devenv",
+      "source_version": "16e9fae1",
+      "content_hash": "b5b5d392120641d5b2d643b8840d04348532635af9fb042317ac7d69aba3b7b1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T11:40:27.905Z"
+    },
+    "agent_contract-agent-contract-cachix-devenv-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-cachix-devenv-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/cachix-devenv-learnings-agent-contract-cachix-devenv-learnings-autonomous-specia.md",
+      "title": "Agent Contract: cachix-devenv-learnings Autonomous Specialist Persona",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "689dd74942b639c49ca9a960a3e37d98798d96313d417a1848e78e18267516a8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T11:41:16.436Z"
     }
   },
   "ai-builder-brain": {

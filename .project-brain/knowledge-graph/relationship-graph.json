@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T08:48:31.573Z",
+  "updated_at": "2026-12-21T11:41:12.628Z",
   "statistics": {
-    "total_nodes": 1145,
+    "total_nodes": 1146,
     "total_edges": 397,
     "domain_distribution": {
       "D": 548,
       "M": 1,
       "H": 303,
       "J": 41,
-      "K": 101,
+      "K": 102,
       "L": 33,
       "G": 1,
       "F": 73,
@@ -25515,6 +25515,28 @@
       ],
       "created_at": "2026-12-21T08:48:31.572Z",
       "updated_at": "2026-12-21T08:48:31.572Z"
+    },
+    "DOM-K-FCA7E28C": {
+      "id": "DOM-K-FCA7E28C",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Flake Lock coq-lsp Deletion Crash in Nixpkgs 9.3 (BUG-ROCQ-01)",
+      "summary": "The module tightly coupled `languages.rocq.lsp.package` default to `pkgs.rocqPackages.coq-lsp` without conditional attribute existence verif -> Optional companion tooling (LSPs, debuggers) must never have hard dependency defaults. Use fallback operator chains (`or (fallback or null)`",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://cachix-devenv/cachix-devenv-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T11:40:31.461Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cachix-devenv)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-21T11:41:12.628Z",
+      "updated_at": "2026-12-21T11:41:12.628Z"
     }
   },
   "edges": [
