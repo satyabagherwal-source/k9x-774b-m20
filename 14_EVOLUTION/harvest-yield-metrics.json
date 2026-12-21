@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T21:52:24.989Z",
-  "total_cycles_completed": 19574,
-  "total_learnings_persisted": 19574,
-  "total_rules_promoted": 16588,
+  "last_updated": "2026-12-21T22:05:31.834Z",
+  "total_cycles_completed": 19576,
+  "total_learnings_persisted": 19576,
+  "total_rules_promoted": 16589,
   "history": [
-    {
-      "timestamp": "2026-12-20T20:35:26.988Z",
-      "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-      "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T20:35:36.744Z",
-      "repository": "goss-org/goss",
-      "learningId": "learn-github-goss-org-goss",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T20:35:39.825Z",
       "repository": "freenet/freenet-core",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T21:52:24.989Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T22:05:28.631Z",
+      "repository": "aquasecurity/trivy",
+      "learningId": "learn-github-aquasecurity-trivy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T22:05:31.834Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

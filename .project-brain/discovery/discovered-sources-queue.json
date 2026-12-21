@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T21:52:30.971Z",
+  "updated_at": "2026-12-21T22:06:12.653Z",
   "stats": {
-    "total_discovered": 21429,
+    "total_discovered": 21430,
     "approved_pending_harvest": 20383,
     "harvested_count": 0,
-    "rejected_count": 1046,
+    "rejected_count": 1047,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20364,
+      "COMMUNITY_AND_EXPERT": 20365,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -464147,6 +464147,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
         "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-94470F537738": {
+      "id": "SRC-94470F537738",
+      "url": "http://trivy.dev/platform/k8s.io/kubernetes-3ff14136-e09f-4df9-80ea-000000000001",
+      "title": "http://trivy.dev/platform/k8s.io/kubernetes-3ff14136-e09f-4df9-80ea-000000000001",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T22:06:12.653Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
       }
     }
   }

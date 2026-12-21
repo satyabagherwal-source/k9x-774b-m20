@@ -20846,3 +20846,6 @@
 | `CYCLE-20261221-RJFO` | `2026-12-21T21:38:45.156Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15339` | Yes (`1badcee2...`) |
 | `CYCLE-20261221-70FQ` | `2026-12-21T21:50:47.030Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`2a190214...`) |
 | `CYCLE-20261221-940J` | `2026-12-21T21:52:24.979Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15340` | Yes (`e6beb06d...`) |
+| `CYCLE-20261221-PWO3` | `2026-12-21T22:05:28.611Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | Yes (`67dd894a...`) |
+| `CYCLE-20261221-PZ5A` | `2026-12-21T22:05:31.822Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15341` | Yes (`18be77da...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T22:06:11.686Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3526EDA1` [Domain D] | Yes (`02500ef5...`) |

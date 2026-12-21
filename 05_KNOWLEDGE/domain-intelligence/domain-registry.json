@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T21:52:33.642Z",
-  "total_records": 4578,
+  "last_updated": "2026-12-21T22:06:22.416Z",
+  "total_records": 4579,
   "domains": {
     "A": {
       "total": 55,
@@ -137,7 +137,7 @@
       ]
     },
     "D": {
-      "total": 1477,
+      "total": 1478,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1615,7 +1615,8 @@
         "DOM-D-655B1296",
         "DOM-D-8169595B",
         "DOM-D-41FD5AC3",
-        "DOM-D-48E56E8B"
+        "DOM-D-48E56E8B",
+        "DOM-D-3526EDA1"
       ]
     },
     "E": {
@@ -15292,8 +15293,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "0349d2d4085e827d2ac71bd7c7e60695fea02ca8f2922fedf0c843bf55b50ca0",
-      "created_at": "2026-12-19T02:42:52.323Z"
+      "content_hash": "47c0f4539ca0c6fc51c22dd2764ae8a49c802ef0fd27bd0c07e3e47dc994c1ef",
+      "created_at": "2026-12-21T22:05:32.744Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -19940,8 +19941,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "de85d1cf426e568736d53010643a1aa0f319c340c985d86346acebc3c133691a",
-      "created_at": "2026-12-19T13:38:06.012Z"
+      "content_hash": "c6c5844e2dfe058c2046d9f953cfecb27debbba2b450fde71a7db5b9649e811a",
+      "created_at": "2026-12-21T22:05:29.100Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -19967,8 +19968,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "5c978f3d24361faee01260b99d4c029ea93f770d1cceffdcb123e7e7d98a8c14",
-      "created_at": "2026-12-19T13:41:55.329Z"
+      "content_hash": "529afbcf7f60baba86c382875e5fedd95d767ded720cc2c341358931ffe06499",
+      "created_at": "2026-12-21T22:06:13.368Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -25036,8 +25037,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "84bbe160ce7f7e6660eec58a6dd7ef3070f04e99b874a630db12f2f286d66e0b",
-      "created_at": "2026-12-19T02:43:37.503Z"
+      "content_hash": "7c05b018dc7fefd11c2e7c0b60d198f67da9396b034582caaebc535a388066a0",
+      "created_at": "2026-12-21T22:06:18.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -55367,8 +55368,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6dc1af1f1d6d82d075295970e3b95e6769be1f8be5d0402634f16b3e56c25915",
-      "created_at": "2026-12-21T19:44:59.694Z"
+      "content_hash": "76d60602f7e324d7b642efc8859bf3213470c98331ee28bb045c88d7e7600948",
+      "created_at": "2026-12-21T22:06:22.416Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
@@ -82649,6 +82650,48 @@
       "repository": "faker-js-faker-learnings",
       "content_hash": "50c45e269038839a41440ed803c9e793b38dfc4eae7bb4c5be180090174798f0",
       "created_at": "2026-12-21T21:38:52.870Z"
+    },
+    "DOM-D-3526EDA1": {
+      "record_id": "DOM-D-3526EDA1",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): aquasecurity/trivy",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  \n> **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  \n> **Source Version**: `86cdabee`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structura",
+      "content_hash": "02500ef50b4b3eb47eaf7dbda2bbaff7759844c974eb643fb757db7608248a6e",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  \n> **Source**: github ([https://github.com/aquasec -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  \n> **Source**: github ([https://github.com/aquasec",
+      "provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T22:05:36.370Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aquasecurity-trivy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T22:06:11.586Z"
     }
   }
 }

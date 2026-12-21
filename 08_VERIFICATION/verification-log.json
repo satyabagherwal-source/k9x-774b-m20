@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-U0Y8",
-    "timestamp": "2026-12-19T08:33:31.472Z",
-    "repository": "rerun-io/rerun",
-    "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "9774f7aa6433be9c4c6d0b504c433322352c49488dcbd8c708baa45c2c60ae91",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-UPAK",
-    "timestamp": "2026-12-19T08:34:03.020Z",
-    "repository": "openai/whisper-large-v3",
-    "learningId": "learn-huggingface-openai-whisper-large-v3",
-    "contentHash": "0718617a4e076251adb1734669b56000fc4cb6144cced3b5fa30920ff9bede55",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-NXL8",
     "timestamp": "2026-12-19T08:56:46.796Z",
     "repository": "ShayanAbbas1/dbdelve",
@@ -7490,6 +7460,36 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "e6beb06d44d398b0028f425195c4ca5e57327239b6b305a74fc14ca12d0fddc5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-PWO3",
+    "timestamp": "2026-12-21T22:05:28.611Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "67dd894ab4b38b23d48051a7a5c8c8558e10639c54843e2d4beba97c405af470",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-PZ5A",
+    "timestamp": "2026-12-21T22:05:31.822Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "18be77da29f45630af441f3d9ad0888db2d723b08bd404b8f7651264b755b5f0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

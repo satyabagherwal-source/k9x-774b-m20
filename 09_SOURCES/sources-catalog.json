@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "bb97c3e2",
+    "sourceVersion": "c2a96548",
     "license": "AGPL-3.0",
-    "contentHash": "efbe907cfeb3ed8e1733b8a2c39ba31d0b8e4adc97e96256c8d70e7fe50b9aa8",
-    "lastHarvestedAt": "2026-12-19T02:42:51.480Z",
+    "contentHash": "18be77da29f45630af441f3d9ad0888db2d723b08bd404b8f7651264b755b5f0",
+    "lastHarvestedAt": "2026-12-21T22:05:31.827Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "d44b6ba4",
+    "sourceVersion": "86cdabee",
     "license": "Apache-2.0",
-    "contentHash": "5bef3c7e6a72ecbda84e8437822981b1cc774566918070652723aea72df9bef4",
-    "lastHarvestedAt": "2026-12-19T13:38:05.047Z",
+    "contentHash": "67dd894ab4b38b23d48051a7a5c8c8558e10639c54843e2d4beba97c405af470",
+    "lastHarvestedAt": "2026-12-21T22:05:28.624Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {

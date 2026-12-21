@@ -20879,3 +20879,6 @@ Every entry in this ledger must capture:
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `3bf42447` | Multi-dimensional audit evidence | 2026-12-21T21:38:45.163Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `9555e5ab` | Multi-dimensional audit evidence | 2026-12-21T21:50:47.035Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `81dc1125` | Multi-dimensional audit evidence | 2026-12-21T21:52:24.984Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `86cdabee` | Multi-dimensional audit evidence | 2026-12-21T22:05:28.624Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `c2a96548` | Multi-dimensional audit evidence | 2026-12-21T22:05:31.827Z |
+| `learn-dom-d-3526eda1` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-21T22:06:11.686Z |

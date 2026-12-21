@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T21:52:24.992Z",
+  "last_updated": "2026-12-21T22:05:31.839Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "efbe907cfeb3ed8e1733b8a2c39ba31d0b8e4adc97e96256c8d70e7fe50b9aa8",
-      "verified_at": "2026-12-19T02:42:51.499Z",
+      "content_hash": "18be77da29f45630af441f3d9ad0888db2d723b08bd404b8f7651264b755b5f0",
+      "verified_at": "2026-12-21T22:05:31.838Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:42:51.499Z"
+      "last_updated": "2026-12-21T22:05:31.838Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "5bef3c7e6a72ecbda84e8437822981b1cc774566918070652723aea72df9bef4",
-      "verified_at": "2026-12-19T13:38:05.059Z",
+      "content_hash": "67dd894ab4b38b23d48051a7a5c8c8558e10639c54843e2d4beba97c405af470",
+      "verified_at": "2026-12-21T22:05:28.634Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T13:38:05.059Z"
+      "last_updated": "2026-12-21T22:05:28.634Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
