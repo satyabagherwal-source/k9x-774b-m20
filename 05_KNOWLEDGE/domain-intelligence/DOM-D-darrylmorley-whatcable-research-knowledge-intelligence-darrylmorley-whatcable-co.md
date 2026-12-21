@@ -4,24 +4,24 @@
 {
   "source_repository": "darrylmorley/whatcable",
   "source_url": "https://github.com/darrylmorley/whatcable",
-  "source_version": "02b42083",
+  "source_version": "9d4ad910",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T21:35:34.906Z",
+  "timestamp": "2026-12-21T07:59:12.270Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-darrylmorley-whatcable",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [darrylmorley/whatcable](https://github.com/darrylmorley/whatcable) (Revision: `02b42083`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T21:35:34.906Z`  
+> **Provenance**: Harvested from [darrylmorley/whatcable](https://github.com/darrylmorley/whatcable) (Revision: `9d4ad910`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T07:59:12.270Z`  
 > **Learning ID**: `learn-github-darrylmorley-whatcable`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), E (Creative Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), F (Design Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from darrylmorley/whatcable:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:35:32.158Z  
+> **Harvest Timestamp**: 2026-12-21T07:59:10.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,15 +40,15 @@ The following architectural invariants have been empirically discovered and reco
 - **Repository / Resource**: `darrylmorley/whatcable`
 - **Description**: macOS menu bar app that tells you, in plain English, what each USB-C cable plugged into your Mac can actually do
 - **Primary Language / Ecosystem**: Swift
-- **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9547 stars
+- **Discovered Manifests / Configurations**: README.md
+- **Stars / Engagement**: 9557 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, README.md.
+- Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `Sources/WhatCableCore/Automation/DeviceEvent.swift`
@@ -1710,475 +1710,717 @@ public enum EmarkerSilicon {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `02b42083` (2026-12-17)
-**Commit Message**: Mirror from private (324ec11a)
+### Incident Patch 1: `9d4ad910` (2026-12-18)
+**Commit Message**: Mirror from private (55be6185)
 
-**File**: `Sources/WhatCable/Services/NotificationManager.swift` (modified, +1/-0)
+**File**: `.github/workflows/pages.yml` (removed, +0/-44)
 ```diff
-@@ -213,6 +213,7 @@ final class NotificationManager {
-             log: { message in
-                 NotificationManager.log.info("\(message, privacy: .public)")
-             },
-+            plugInGlance: { groups in PlugInGlanceSource.notificationLookup(groups) },
-             launchToken: Self.launchToken,
-             onSettle: { input in
-                 NotificationManager.shared.handleSettle(input)
+@@ -1,44 +0,0 @@
+-name: Deploy Pages
+-
+-on:
+-  push:
+-    branches: [main]
+-  workflow_dispatch:
+-
+-permissions:
+-  pages: write
+-  id-token: write
+-
+-concurrency:
+-  group: pages
+-  cancel-in-progress: false
+-
+-jobs:
+-  deploy:
+-    name: Build and deploy to GitHub Pages
+-    runs-on: ubuntu-latest
+-    environment:
+-      name: github-pages
+-      url: ${{ steps.deployment.outputs.page_url }}
+-
+-    steps:
+-      - uses: actions/checkout@v4
+-        with:
+-          submodules: false
+-
+-      - uses: oven-sh/setup-bun@v2
+-
+-      - name: Install dependencies
+-        run: bun install --frozen-lockfile
+-
+-      - name: Build site
+-        run: bun run site:build
+-
+-      - uses: actions/configure-pages@v5
+-
+-      - uses: actions/upload-pages-artifact@v3
+-        with:
+-          path: docs
+-
+-      - id: deployment
+-        uses: actions/deploy-pages@v4
 ```
 
-**File**: `Sources/WhatCable/Services/PlugInGlanceSource.swift` (added, +46/-0)
+**File**: `.gitignore` (modified, +0/-4)
 ```diff
-@@ -0,0 +1,46 @@
-+import AppKit
-+import Combine
-+import Foundation
-+import SwiftUI
-+import WhatCableAppKit
-+import WhatCableCore
-+import WhatCableNotifications
-+import WhatCableDarwinBackend
-+
-+/// The app side of the plug-in glance. Joins live devices to Mac ports
-+/// and supplies settled verdicts; the decisions themselves are the pure
-+/// `PlugInGlance` functions.
-+@MainActor
-+enum PlugInGlanceSource {
-+    /// A port's identity for the glance: its canonical key, or its entry id.
-+    static func portIdentity(_ port: AppleHPMInterface) -> String {
-+        port.portKey ?? "id:\(port.id)"
-+    }
-+
-+    /// The Mac port a device sits on, using the same attribution the port
-+    /// cards use (`matchingDevices`). Nil when no port claims it.
-+    static func portIdentity(ofDevice id: UInt64, ports: [AppleHPMInterface], devices: [USBDevice]) -> String? {
-+        let claiming = ports.filter { port in port.matchingDevices(from: devices).contains { $0.id == id } }
-+        guard claiming.count == 1, let port = claiming.first else { return nil }
-+        return portIdentity(port)
-+    }
-+
-+    /// The notification sequencer's lookup for one batch's added groups.
-+    static func notificationLookup(_ groups: [USBDeviceChangeGrouper.ChangeGroup]) -> PlugInGlance.Lookup {
-+        let hub = WatcherHub.shared
-+        let ports = hub.portWatcher.ports
-+        let devices = hub.deviceWatcher.devices
-+        let key = PlugInGlance.portForBatch(groups) { portIdentity(ofDevice: $0, ports: ports, devices: devices) }
-+        let port = key.flatMap { k in ports.first { portIdentity($0) == k } }
-+        return PlugInGlance.lookup(
-+            portKey: key,
-+            connectionAge: port.flatMap { hub.portWatcher.connectionAge(for: $0.id) },
-+            occupied: port?.connectionActive == true
-+        ) {
-+            guard let port, let summary = WidgetDataWriter.shared.liveSummary(forPortID: port.id),
-+                  summary.status != .empty else { return nil }
-+            return PlugInGlance.verdict(headline: summary.headline, linkSpeed: summary.linkSpeed)
-+        }
-+    }
-+}
-+
-```
-
-**File**: `Sources/WhatCable/Services/WidgetDataWriter.swift` (modified, +122/-69)
-```diff
-@@ -441,6 +441,117 @@ final class WidgetDataWriter {
-     }
+@@ -41,10 +41,6 @@ node_modules/
+ # Local author crib sheet for the blog (gitignored by convention)
+ BLOG.md
  
+-# Decap CMS fallback media folder. The /admin uploader sends images to R2 via
+-# the custom media library, but Decap still requires media_folder set. This
+-# folder should never receive real files; ignore it just in case.
+-src/blog/uploads/
+ AGENTS.md
  
-+    /// The system-wide inputs every port's `PortSummary` shares, read once per
-+    /// build. Split out of `buildSnapshot` so the plug-in glance builds its
-+    /// verdict from exactly the same inputs as the widget (and the card).
-+    struct SummaryContext {
-+        let batteryResult: AppleSmartBatteryReader.Result
-+        let chargeState: BatteryChargeState?
-+        let batteryFull: Bool?
-+        let batteryCharging: Bool?
-+        let adapter: AdapterInfo?
-+        let chargerAttached: Bool
-+        let activePortCount: Int
-+        let chargerSourceCount: Int
-+        let liveContractKeys: Set<String>
-+        let macPublishesUSBCNodes: Bool
-+    }
-+
-+    /// One port's summary plus the by-products the widget entry also needs.
-+    struct LivePortSummary {
-+        let summary: PortSummary
-+        let attributed: [USBDevice]
-+        let wattageSource: ChargerWattageSource
-+        let connectionAge: TimeInterval?
-+    }
-+
-+    func makeSummaryContext() -> SummaryContext {
-+        let batteryResult = AppleSmartBatteryReader.read()
-+        let chargeState = powerWatcher.batteryChargeState
-+        let batteryFlags = BatteryChargeState.resolvedFlags(
-+            state: chargeState,
-+            isCharging: batteryResult.battery?.isCharging,
-+            fullyCharged: batteryResult.battery?.fullyCharged)
-+        let adapter = SystemPower.currentAdapter()
-+        return SummaryContext(
-+            batteryResult: batteryResult,
-+            chargeState: chargeState,
-+            batteryFull: batteryFlags.fullyCharged,
-+            batteryCharging: batteryFlags.isCharging,
-+            adapter: adapter,
-+            chargerAttached: (adapter?.watts ?? 0) > 0,
-+            activePortCount: portWatcher.ports.filter { $0.connectionActive == true }.count,
-+            chargerSourceCount: ChargerWattageSource.chargerSourceCount(
-+                ports: portWatcher.ports, sources: powerWatcher.sources),
-+            liveContractKeys: PowerSource.portKeysWithLiveContract(
-+                ports: portWatcher.ports, sources: powerWatcher.sources),
-+            macPublishesUSBCNodes: PowerSource.macPublishesUSBCNodes(in: powerWatcher.sources)
-+        )
-+    }
-+
-+    /// The live `PortSummary` for one port id, built exactly as the widget
-+    /// entry is. `nil` when no such port is currently known.
-+    func liveSummary(forPortID id: UInt64) -> PortSummary? {
-+        guard let port = portWatcher.ports.first(where: { $0.id == id }) else { return nil }
-+        return liveSummary(for: port, context: makeSummaryContext()).summary
-+    }
-+
-+    func liveSummary(for port: AppleHPMInterface, context ctx: SummaryContext) -> LivePortSummary {
-+        let (attributed, devices) = Self.deviceInputs(
-+            for: port, devices: deviceWatcher.devices, thunderboltSwitches: tbWatcher.switches
-+        )
-+        let sources = powerWatcher.sources(for: port)
-+        let identities = pdWatcher.identities(for: port)
-+        // Live age from the same session tracker the menu bar card uses,
-+        // so the widget cache never freezes a premature no-e-marker
-+        // verdict for a connection still inside the read window (spec
-+        // section 4). `WidgetDataWriter` runs in the host app with
-+        // `WatcherHub` access, unlike the widget extension's own
-+        // one-shot live read, which stays nil.
-+        let connectionAge = portWatcher.connectionAge(for: port.id)
-+
-+        let isLive = WhatCableCore.isPortLive(
-+            port: port,
-+            powerSources: sources,
-+            identities: identities,
-+            matchingDevices: attributed,
-+            chargerAttached: ctx.chargerAttached
-+        )
-+
-+        let wattageSource = ChargerWattageSource.resolve(
-+            portSources: sources,
-+            portIsActive: port.connectionActive == true,
-+            activePortCount: ctx.activePortCount,
-+            chargerSourceCount: ctx.chargerSourceCount,
-+            adapter: ctx.adapter
-+        )
-+
-+        let summary = PortSummary(
-+            port: port,
-+            sources: sources,
-+            identities: identities,
-+            devices: devices,
-+            thunderboltSwitches: tbWatcher.switches,
-+            federatedIdentities: ctx.batteryResult.federatedIdentities,
-+            usb3Transports: usb3Watcher.transports(for: port),
-+            trmTransports: trmWatcher.transports.filter { $0.canonicallyMatches(port: port) },
-+            cioCapability: trmWatcher.cioCapabilities.first { $0.canonicallyMatches(port: port) },
-+            accessoryIdentity: uvdmWatcher.identities.first { $0.canonicallyMatches(port: port) },
-+            isConnectedOverride: isLive,
-+            chargerWattageSource: wattageSource,
-+            batteryFullyCharged: ctx.batteryFull,
-+            batteryIsCharging: ctx.batteryCharging,
-+            batteryChargeState: ctx.chargeState,
-+            adapter: ctx.adapter,
-+            
+ # Wrangler / Miniflare local state (geolocates the developer)
 ```
 
-**File**: `Sources/WhatCable/Views/ContentView.swift` (modified, +61/-26)
+**File**: `bun.lock` (removed, +0/-281)
 ```diff
-@@ -1563,32 +1563,17 @@ struct PortCard: View {
-     var body: some View {
-         let summary = self.summary
-         return VStack(alignment: .leading, spacing: 10) {
--            HStack(alignment: .top, spacing: 12) {
--                WXIconTile(tint: summary.iconColor, fill: summary.iconFill) {
--                    Image(systemName: summary.icon)
--                        .scaledFont(.title3)
--                }
--                // Split into three rows instead of one HStack (issue #584):
--                // trailing labels (the Diagnostics button, cable-tracking
--                // control) used to share a row with the headline/subtitle,
--                // so a long trailing label (worst case, the no-e-marker
--                // tracking message) squeezed the title into a mid-phrase
--                // wrap. Putting the port name + trailing controls on their
--                // own row means they can never constrain the headline or
--                // subtitle width, which now each get the full card width.
--                VStack(alignment: .leading, spacing: 2) {
--                    Text(verbatim: portName ?? port.portDescription ?? port.serviceName)
--                        .wxFont(.detail)
--                        .foregroundStyle(Color.wxText2)
--                    Text(summary.headline)
--                        .wxFont(.title)
--                    if !summary.subtitle.isEmpty {
--                        Text(summary.subtitle)
--                            .wxFont(.detail)
--                            .foregroundStyle(Color.wxText2)
--                    }
--                }
--            }
-+            // Plugin controls (Pro: eject) go on the port-name row, so they
-+            // never take width from the headline or subtitle (issue #584).
-+            let portDevices = devices + structuralTunnelledDevices
-+            let headerTrailing = PluginRegistry.shared.portCardHeaderTrailingBuilders.compactMap { $0(portDevices) }
-+            PortVerdictHeader(
-+                portName: portName ?? port.portDescription ?? port.serviceName,
-+                summary: summary,
-+                trailing: headerTrailing.isEmpty ? nil : AnyView(HStack(spacing: 6) {
-+                    ForEach(Array(headerTrailing.enumerated()), id: \.offset) { _, view in view }
-+                })
-+            )
+@@ -1,281 +0,0 @@
+-{
+-  "lockfileVersion": 1,
+-  "configVersion": 1,
+-  "workspaces": {
+-    "": {
+-      "name": "whatcable-site",
+-      "devDependencies": {
+-        "@11ty/eleventy": "^3.0.0",
+-        "@11ty/eleventy-plugin-rss": "^2.0.2",
+-        "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+-      },
+-    },
+-  },
+-  "packages": {
+-    "@11ty/dependency-tree": ["@11ty/dependency-tree@4.0.2", "", { "dependencies": { "@11ty/eleventy-utils": "^2.0.1" } }, "sha512-RTF6VTZHatYf7fSZBUN3RKwiUeJh5dhWV61gDPrHhQF2/gzruAkYz8yXuvGLx3w3ZBKreGrR+MfYpSVkdbdbLA=="],
+-
+-    "@11ty/dependency-tree-esm": ["@11ty/dependency-tree-esm@2.0.4", "", { "dependencies": { "@11ty/eleventy-utils": "^2.0.7", "acorn": "^8.15.0", "dependency-graph": "^1.0.0", "normalize-path": "^3.0.0" } }, "sha512-MYKC0Ac77ILr1HnRJalzKDlb9Z8To3kXQCltx299pUXXUFtJ1RIONtULlknknqW8cLe19DLVgmxVCtjEFm7h0A=="],
+-
+-    "@11ty/eleventy": ["@11ty/eleventy@3.1.5", "", { "dependencies": { "@11ty/dependency-tree": "^4.0.2", "@11ty/dependency-tree-esm": "^2.0.4", "@11ty/eleventy-dev-server": "^2.0.8", "@11ty/eleventy-plugin-bundle": "^3.0.7", "@11ty/eleventy-utils": "^2.0.7", "@11ty/lodash-custom": "^4.17.21", "@11ty/posthtml-urls": "^1.0.2", "@11ty/recursive-copy": "^4.0.4", "@sindresorhus/slugify": "^2.2.1", "bcp-47-normalize": "^2.3.0", "chokidar": "^3.6.0", "debug": "^4.4.3", "dependency-graph": "^1.0.0", "entities": "^6.0.1", "filesize": "^10.1.6", "gray-matter": "^4.0.3", "iso-639-1": "^3.1.5", "js-yaml": "^4.1.1", "kleur": "^4.1.5", "liquidjs": "^10.25.0", "luxon": "^3.7.2", "markdown-it": "^14.1.1", "minimist": "^1.2.8", "moo": "0.5.2", "node-retrieve-globals": "^6.0.1", "nunjucks": "^3.2.4", "picomatch": "^4.0.3", "please-upgrade-node": "^3.2.0", "posthtml": "^0.16.7", "posthtml-match-helper": "^2.0.3", "semver": "^7.7.4", "slugify": "^1.6.8", "tinyglobby": "^0.2.15" }, "bin": { "eleventy": "cmd.cjs" } }, "sha512-hZ0g6MwZyRxCqXsPm82gIM304LraKbUz3ZmezOSjsqxttZG6cHTib3Qq8QkESJoKwnr+yX1eyfOkPC5/mEgZnQ=="],
+-
+-    "@11ty/eleventy-dev-server": ["@11ty/eleventy-dev-server@2.0.8", "", { "dependencies": { "@11ty/eleventy-utils": "^2.0.1", "chokidar": "^3.6.0", "debug": "^4.4.0", "finalhandler": "^1.3.1", "mime": "^3.0.0", "minimist": "^1.2.8", "morphdom": "^2.7.4", "please-upgrade-node": "^3.2.0", "send": "^1.1.0", "ssri": "^11.0.0", "urlpattern-polyfill": "^10.0.0", "ws": "^8.18.1" }, "bin": { "eleventy-dev-server": "cmd.js" } }, "sha512-15oC5M1DQlCaOMUq4limKRYmWiGecDaGwryr7fTE/oM9Ix8siqMvWi+I8VjsfrGr+iViDvWcH/TVI6D12d93mA=="],
+-
+-    "@11ty/eleventy-plugin-bundle": ["@11ty/eleventy-plugin-bundle@3.0.7", "", { "dependencies": { "@11ty/eleventy-utils": "^2.0.2", "debug": "^4.4.0", "posthtml-match-helper": "^2.0.3" } }, "sha512-QK1tRFBhQdZASnYU8GMzpTdsMMFLVAkuU0gVVILqNyp09xJJZb81kAS3AFrNrwBCsgLxTdWHJ8N64+OTTsoKkA=="],
+-
+-    "@11ty/eleventy-plugin-rss": ["@11ty/eleventy-plugin-rss@2.0.4", "", { "dependencies": { "@11ty/eleventy-utils": "^2.0.0", "@11ty/posthtml-urls": "^1.0.1", "debug": "^4.4.0", "posthtml": "^0.16.6" } }, "sha512-LF60sGVlxGTryQe3hTifuzrwF8R7XbrNsM2xfcDcNMSliLN4kmB+7zvoLRySRx0AQDjqhPTAeeeT0ra6/9zHUQ=="],
+-
+-    "@11ty/eleventy-plugin-syntaxhighlight": ["@11ty/eleventy-plugin-syntaxhighlight@5.0.2", "", { "dependencies": { "prismjs": "^1.30.0" } }, "sha512-T6xVVRDJuHlrFMHbUiZkHjj5o1IlLzZW+1IL9eUsyXFU7rY2ztcYhZew/64vmceFFpQwzuSfxQOXxTJYmKkQ+A=="],
+-
+-    "@11ty/eleventy-utils": ["@11ty/eleventy-utils@2.0.7", "", {}, "sha512-6QE+duqSQ0GY9rENXYb4iPR4AYGdrFpqnmi59tFp9VrleOl0QSh8VlBr2yd6dlhkdtj7904poZW5PvGr9cMiJQ=="],
+-
+-    "@11ty/lodash-custom": ["@11ty/lodash-custom@4.17.21", "", {}, "sha512-Mqt6im1xpb1Ykn3nbcCovWXK3ggywRJa+IXIdoz4wIIK+cvozADH63lexcuPpGS/gJ6/m2JxyyXDyupkMr5DHw=="],
+-
+-    "@11ty/posthtml-urls": ["@11ty/posthtml-urls@1.0.3", "", { "dependencies": { "evaluate-value": "^2.0.0", "http-equiv-refresh": "^2.0.1", "list-to-array": "^1.1.0", "parse-srcset": "^1.0.2" } }, "sha512-1YvhnkaNlFnnJic1rBMWmTC2adbuy+JQiBfl1Hecr1Wjjik1pQZmGyk/eC9zKX/FQv52s2Nht1Gi/UwhYqrBeg=="],
+-
+-    "@11ty/recursive-copy": ["@11ty/recursive-copy@4.0.4", "", { "dependencies": { "errno": "^1.0.0", "junk": "^3.1.0", "minimatch": "^3.1.5", "slash": "^3.0.0" } }, "sha512-oI7m8pa7/IAU/3lqRU9vjBbs20iKFo7x+1K9kT3aVira6scc1X9MjBdgLCHzLJeJ7iB6wydioA+kr9/qPnvmlQ=="],
+-
+-    "@sindresorhus/slugify": ["@sindresorhus/slugify@2.2.1", "", { "dependencies": { "@sindresorhus/transliterate": "^1.0.0", "escape-string-regexp": "^5.0.0" } }, "sha512-MkngSCRZ8JdSOCHRaYd+D01XhvU3Hjy6MGl06zhOk614hp9EOAp5gIkBeQg7wtmxpitU6eAL4kdiRMcJa2dlrw=="],
+-
+-    "@sindresorhus/transliterate": ["@sindresorhus/transliterate@1.6.0", "", { "dependencies": { "escape-string-regexp": "^5.0.0" } }, "sha512-doH1gimEu3A46VX6aVxpHTeHrytJAG6HgdxntYnCFiIFHEM/ZGpG8KiZGBChchjQmG0XFIBL552kBTjVcMZXwQ=="],
+-
+-    "a-sync-waterfall": ["a-sync-waterfall@1.0.1", "", {}, "sha512-RYTOHHdWipFUliRFMCS4X2Yn2X8M87V/OpSqWzKKOGhzqyUxzyVmhHDH9sAvG+ZuQf/TAOFsLCpMw09I1ufUnA=="],
+-
+-    "acorn": ["acorn@8.16.0", "", { "bin": { 
+```
+
+**File**: `data/known-cables.md` (modified, +3/-3)
+```diff
+@@ -274,7 +274,7 @@ the workflow is:
  
-             // A mid-session fault (overcurrent trip, repeated drops) is the
-             // most urgent thing on the card, so it leads the callout group.
-@@ -2473,3 +2458,53 @@ private struct TrustFlagsCard: View {
-         .calloutChrome(role: role)
-     }
- }
-+
-+/// The port card's verdict header: icon tile, port name, headline and
-+/// subtitle.
-+struct PortVerdictHeader: View {
-+    let portName: String
-+    let summary: PortSummary
-+    /// Controls on the port-name row's trailing edge (Pro: eject). The
-+    /// port name truncates before they do; the headline is never squeezed.
-+    var trailing: AnyView? = nil
-+
-+    var body: some View {
-+        HStack(alignment: .top, spacing: 12) {
-+            WXIconTile(tint: summary.iconColor, fill: summary.iconFill) {
-+                Image(systemName: summary.icon)
-+                    .scaledFont(.title3)
-+            }
-+            // Split into three rows instead of one HStack (issue #584):
-+            // trailing labels (the Diagnostics button, cable-tracking
-+            // control) used to share a row with the headline/subtitle,
-+            // so a long trailing label (worst case, the no-e-marker
-+            // tracking message) squeezed the title into a mid-phrase
-+            // wrap. Putting the port name + trailing controls on their
-+            // own row means they can never constrain the headline or
-+            // subtitle width, which now each get the full card width.
-+            VStack(alignment: .leading, spacing: 2) {
-+                HStack(alignment: .center, spacing: 6) {
-+                    Text(verbatim: portName)
-+                        .wxFont(.detail)
-+                        .foregroundStyle(Color.wxText2)
-+                        .lineLimit(1)
-+                    if let trailing {
-+                        Spacer(minLength: 8)
-+                        // Wins width over the port name; fixed height so
-+                        // the row doesn't grow when ⏏ or the spinner shows.
-+                        trailing
-+                            .layoutPriority(1)
-+                            .frame(height: 16)
-+                    }
-+                }
-+                Text(summary.headline)
-+                    .wxFont(.title)
-+                if !summary.subtitle.isEmpty {
-+                    Text(summary.subtitle)
-+                        .wxFont(.detail)
-+                        .foregroundStyle(Color.wxText2)
-+                }
-+            }
-+        }
-+    }
-+}
-```
-
-**File**: `Sources/WhatCableAppKit/PluginRegistry.swift` (modified, +12/-0)
-```diff
-@@ -145,6 +145,17 @@ public final class PluginRegistry {
-         deviceEventHandlers.append(deviceEvent)
-     }
+ ```bash
+ swift scripts/sync-cable-reports.swift     # pulls rows from gh
+-swift scripts/render-known-cables.swift    # rebuilds docs/cables.html
++swift scripts/build-cable-db.swift         # rebuilds the db and data/web/ for the site
+ ```
  
-+    // MARK: Plug-in glance
-+
-+    /// Controls at the top-right of a port card's header, given the USB
-+    /// devices on that port. Return nil for nothing.
-+    /// (`portCardTrailing` is the card's bottom action row; this is the header.)
-+    public typealias PortCardHeaderTrailingBuilder = ([USBDevice]) -> AnyView?
-+    public private(set) var portCardHeaderTrailingBuilders: [PortCardHeaderTrailingBuilder] = []
-+    public func register(portCardHeaderTrailing: @escaping PortCardHeaderTrailingBuilder) {
-+        portCardHeaderTrailingBuilders.append(portCardHeaderTrailing)
-+    }
-+
-     public private(set) var settingsProSectionBuilders: [() -> AnyView] = []
-     public func register(settingsProSection: @escaping () -> AnyView) {
-         settingsProSectionBuilders.append(settingsProSection)
-@@ -205,3 +216,4 @@ public final class ProStatus: ObservableObject {
-     @Published public var isUnlocked: Bool = false
-     public init() {}
- }
-+
+ The sync script reads every closed `cable-report` issue via `gh`, parses
+@@ -293,8 +293,8 @@ After running the sync:
+ 2. If the report shows a trust-signal pattern (marketing / e-marker
+    mismatch, unregistered VID + no cert, zeroed fields, impossible PDOs),
+    add a bullet to the Patterns section above.
+-3. Re-run the renderer if you edited the markdown again.
+-4. Commit `data/known-cables.md` and `docs/cables.html` together.
++3. Re-run `swift scripts/build-cable-db.swift` if you edited the markdown again.
++4. Commit `data/known-cables.md`, the bundled db and `data/web/` together.
+ 
+ If you need to fix a row by hand (say a vendor name TSV entry was wrong
+ upstream), edit `data/known-cables.md` directly. The sync script will
 ```
 
-**File**: `Sources/WhatCableCore/Port/CopyTime.swift` (added, +54/-0)
+**File**: `docs/CNAME` (removed, +0/-1)
 ```diff
-@@ -0,0 +1,54 @@
-+import Foundation
-+
-+/// How long 100 GB (decimal, 8×10^11 bits) takes at a link tier's nominal
-+/// rate. A translation of the badge for non-experts, not a measurement: no
-+/// efficiency factor, and the wording always says "at this link speed".
-+public enum CopyTime {
-+    static let bits100GB: Double = 8e11
-+
-+    public static func bitsPerSecond(_ tier: LinkSpeed.Tier) -> Double {
-+        switch tier {
-+        case .usb2: 480e6
-+        case .usb5g: 5e9
-+        case .usb10g: 10e9
-+        case .usb20g: 20e9
-+        case .tb40: 40e9
-+        case .tb80: 80e9
-+        }
-+    }
-+
-+    public static func seconds(per100GBAt tier: LinkSpeed.Tier) -> Double {
-+        bits100GB / bitsPerSecond(tier)
-+    }
-+
-+    /// "≈28 min", "≈2.7 min", "≈40 s" ...
-+    public static func per100GB(_ tier: LinkSpeed.Tier, locale: Locale = .current) -> String {
-+        format(seconds: seconds(per100GBAt: tier), locale: locale)
-+    }
-+
-+    /// Spec rules, rounding half-up: under 59.5 s whole seconds; otherwise
-+    /// minutes, one decimal while the 1-dp value is under 10.0, else whole.
-+    public static func format(seconds t: Double, locale: Locale = .current) -> String {
-+        if t < 59.5 {
-+            let s = Int(halfUp(t))
-+            return String(localized: "≈\(s) s", bundle: _coreLocalizedBundle, comment: "Copy time in whole seconds, e.g. ≈40 s")
-+        }
-+        let m = t / 60
-+        let m1 = halfUp(m * 10) / 10
-+        if m1 < 10 {
-+            let text = m1.formatted(.number.precision(.fractionLength(1)).locale(locale))
-+            return String(localized: "≈\(text) min", bundle: _coreLocalizedBundle, comment: "Copy time in minutes, e.g. ≈1.3 min or ≈28 min")
-+        }
-+        let whole = halfUp(m).formatted(.number.precision(.fractionLength(0)).locale(locale))
-+        return String(localized: "≈\(whole) min", bundle: _coreLocalizedBundle, comment: "Copy time in minutes, e.g. ≈1.3 min or ≈28 min")
-+    }
-+
-+    /// "≈1.3 min per 100 GB at this link speed"
-+    public static func line(_ tier: LinkSpeed.Tier, locale: Locale = .current) -> String {
-+        let time = per100GB(tier, locale: locale)
-+        return String(localized: "\(time) per 100 GB at this link speed", bundle: _coreLocalizedBundle, comment: "Plug-in glance copy-time line. %@ is a copy time like ≈1.3 min")
-+    }
-+
-+    /// Half-up with a small epsilon so 9.95 × 10 (99.49999…) still rounds up.
-+    static func halfUp(_ x: Double) -> Double { (x + 1e-9).rounded(.toNearestOrAwayFromZero) }
-+}
+@@ -1 +0,0 @@
+-www.whatcable.uk
+\ No newline at end of file
 ```
 
-**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.strings` (modified, +18/-0)
+**File**: `docs/admin/config.yml` (removed, +0/-77)
 ```diff
-@@ -992,3 +992,21 @@
- "Automation failed" = "Ha fallat l’automatització";
- "“%@” timed out after 30 s. See the automations log." = "«%@» ha superat el límit de 30 s. Consulta el registre d’automatitzacions.";
- "“%@” failed. See the automations log." = "«%@» ha fallat. Consulta el registre d’automatitzacions.";
-+
-+/* Plug-in glance and eject. */
-+/* Plug-in glance: copy time in whole seconds, e.g. ≈40 s. */
-+"≈%lld s" = "≈%lld s";
-+/* Plug-in glance: copy time in minutes, e.g. ≈1.3 min or ≈28 min. %@ is the number. */
-+"≈%@ min" = "≈%@ min";
-+/* Plug-in glance: copy-time line. %@ is a copy time such as ≈1.3 min. Keep the hedge 'at this link speed'. */
-+"%@ per 100 GB at this link speed" = "%@ per cada 100 GB a aquesta velocitat d'enllaç";
-+/* Eject error when a disk is busy. */
-+"Couldn't eject: a volume is in use" = "No s'ha pogut expulsar: hi ha un volum en ús";
-+/* Eject error for any other failure. */
-+"Couldn't eject this drive" = "No s'ha pogut expulsar aquesta unitat";
-+/* Plug-in glance: shown on a port card once its drive was ejected. */
-+"Safe to unplug" = "Ja es pot desconnectar";
-+/* Plug-in glance: VoiceOver label for the eject spinner. */
-+"Ejecting" = "S'està expulsant";
-+/* Eject button tooltip and VoiceOver action for a USB drive. */
-+"Eject" = "Expulsa";
+@@ -1,77 +0,0 @@
+-# Decap CMS configuration for the WhatCable blog.
+-# Auth happens client-side via the shim in index.html.
+-
+-backend:
+-  name: github
+-  repo: darrylmorley/whatcable-app
+-  branch: main
+-
+-publish_mode: editorial_workflow
+-
+-# Required by Decap even when a custom media_library is in use. If the custom
+-# media library ever fails to load, Decap will commit images to this folder
+-# via the GitHub API on a branch (so the local .gitignore won't help). If you
+-# ever see files appear in src/blog/uploads/ on a `cms/posts/*` branch, the
+-# custom uploader has broken and needs investigating.
+-media_folder: "src/blog/uploads"
+-public_folder: "/blog/uploads"
+-
+-# Custom media library: every image upload goes through the Cloudflare Worker
+-# to the R2 `images` bucket. See src/admin/index.html for the plugin.
+-media_library:
+-  name: r2-uploader
+-
+-site_url: https://whatcable.uk
+-display_url: https://whatcable.uk
+-logo_url: https://whatcable.uk/icon.png
+-
+-collections:
+-  - name: posts
+-    label: Blog posts
+-    label_singular: Post
+-    description: WhatCable blog posts. Drafts open a PR; merging publishes via the mirror.
+-    folder: "src/blog/posts"
+-    create: true
+-    slug: "{{year}}-{{month}}-{{day}}-{{fields.slug}}"
+-    extension: md
+-    format: yaml-frontmatter
+-    summary: "{{title}} ({{commit_date | date('YYYY-MM-DD')}})"
+-    fields:
+-      - { label: "Title", name: "title", widget: "string" }
+-      - { label: "Slug", name: "slug", widget: "string", hint: "Lowercase, hyphen-separated. Used in the URL and filename." }
+-      - label: "Publish date"
+-        name: "date"
+-        widget: "datetime"
+-        default: "{{now}}"
+-        date_format: "YYYY-MM-DD"
+-        time_format: false
+-        format: "YYYY-MM-DD"
+-        hint: "Date the post goes live. Used in the URL and shown on the post page."
+-      - { label: "Summary", name: "summary", widget: "string", hint: "One sentence shown in post lists and the RSS feed." }
+-      - label: "Category"
+-        name: "category"
+-        widget: "select"
+-        default: "Notes"
+-        options:
+-          - "Releases"
+-          - "Deep dives"
+-          - "Investigations"
+-          - "Guides"
+-          - "Notes"
+-      - label: "Tags"
+-        name: "tags"
+-        widget: "list"
+-        required: false
+-        default: []
+-        hint: "Lowercase, one per line."
+-      - { label: "Body", name: "body", widget: "markdown" }
+-      - label: "FAQs"
+-        name: "faqs"
+-        widget: "list"
+-        required: false
+-        collapsed: true
+-        summary: "{{fields.q}}"
+-        hint: "Optional Q&A pairs. Shown as a section below the post and exposed as FAQPage JSON-LD schema for search engines and AI assistants."
+-        fields:
+-          - { label: "Question", name: "q", widget: "string" }
+-          - { label: "Answer", name: "a", widget: "markdown" }
 ```
 
-**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.strings` (modified, +18/-0)
+**File**: `docs/admin/index.html` (removed, +0/-249)
 ```diff
-@@ -988,3 +988,21 @@
- "Automation failed" = "Automation fehlgeschlagen";
- "“%@” timed out after 30 s. See the automations log." = "„%@“ hat nach 30 s das Zeitlimit überschritten. Siehe Automationsprotokoll.";
- "“%@” failed. See the automations log." = "„%@“ ist fehlgeschlagen. Siehe Automationsprotokoll.";
-+
-+/* Plug-in glance and eject. */
-+/* Plug-in glance: copy time in whole seconds, e.g. ≈40 s. */
-+"≈%lld s" = "≈%lld s";
-+/* Plug-in glance: copy time in minutes, e.g. ≈1.3 min or ≈28 min. %@ is the number. */
-+"≈%@ min" = "≈%@ min";
-+/* Plug-in glance: copy-time line. %@ is a copy time such as ≈1.3 min. Keep the hedge 'at this link speed'. */
-+"%@ per 100 GB at this link speed" = "%@ pro 100 GB bei dieser Verbindungsgeschwindigkeit";
-+/* Eject error when a disk is busy. */
-+"Couldn't eject: a volume is in use" = "Auswerfen nicht möglich: Ein Volume wird verwendet";
-+/* Eject error for any other failure. */
-+"Couldn't eject this drive" = "Dieses Laufwerk konnte nicht ausgeworfen werden";
-+/* Plug-in glance: shown on a port card once its drive was ejected. */
-+"Safe to unplug" = "Kann getrennt werden";
-+/* Plug-in glance: VoiceOver label for the eject spinner. */
-+"Ejecting" = "Wird ausgeworfen";
-+/* Eject button tooltip and VoiceOver action for a USB drive. */
-+"Eject" = "Auswerfen";
+@@ -1,249 +0,0 @@
+-<!DOCTYPE html>
+-<html lang="en">
+-<head>
+-  <meta charset="utf-8" />
+-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+-  <meta name="robots" content="noindex, nofollow" />
+-  <title>WhatCable Admin</title>
+-</head>
+-<body>
+-<script>
+-// WhatCable admin: Decap CMS loader + PAT shim + R2 media uploader.
+-//
+-// Decap doesn't natively support fine-grained GitHub PATs as its auth mode.
+-// The shim below prompts on first visit for a PAT, validates it against the
+-// GitHub user endpoint, and stores the user object under the localStorage key
+-// Decap reads from (`decap-cms-user`). Decap's GitHub backend then uses that
+-// token for all subsequent API calls (commit, branch, PR).
+-//
+-// Image uploads use the custom media library registered below, which POSTs
+-// the file to /api/media/upload (Cloudflare Worker) and inserts the returned
+-// public R2 URL into the markdown body.
+-
+-(function () {
+-  const STORAGE_KEY = 'decap-cms-user';
+-  const DECAP_SRC = 'https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js';
+-  const DECAP_SRI = 'sha384-Vwwn7nyPZTJRhuncX5Dci57xwjBjzTzQLSJefKuvOaT3x952fh4vT96UuHDi34zb';
+-  // Relative URL: same origin as /admin (whatcable.uk), so no CORS preflight.
+-  const UPLOAD_ENDPOINT = '/api/media/upload';
+-  const ALLOWED_TYPES = 'image/png,image/jpeg,image/gif,image/webp,image/avif,image/svg+xml';
+-
+-  function showMessage(text) {
+-    // Plain-text DOM construction (no innerHTML) to keep this XSS-free.
+-    while (document.body.firstChild) document.body.removeChild(document.body.firstChild);
+-
+-    const wrap = document.createElement('div');
+-    wrap.style.fontFamily = 'system-ui, sans-serif';
+-    wrap.style.padding = '2rem';
+-    wrap.style.maxWidth = '42rem';
+-    wrap.style.lineHeight = '1.5';
+-
+-    const h1 = document.createElement('h1');
+-    h1.style.fontSize = '1.25rem';
+-    h1.style.margin = '0 0 1rem';
+-    h1.textContent = 'WhatCable admin';
+-
+-    const p1 = document.createElement('p');
+-    p1.textContent = text;
+-
+-    const p2 = document.createElement('p');
+-    const link = document.createElement('a');
+-    link.href = '';
+-    link.textContent = 'Reload';
+-    p2.appendChild(link);
+-    p2.appendChild(document.createTextNode(' to try again.'));
+-
+-    wrap.appendChild(h1);
+-    wrap.appendChild(p1);
+-    wrap.appendChild(p2);
+-    document.body.appendChild(wrap);
+-  }
+-
+-  async function promptAndStore() {
+-    const pat = window.prompt(
+-      'Paste your GitHub fine-grained personal access token.\n\n' +
+-      'It must be scoped to the configured repository and have Contents: R/W and Pull requests: R/W.'
+-    );
+-    if (!pat) {
+-      showMessage('Sign-in cancelled.');
+-      return false;
+-    }
+-
+-    let user;
+-    try {
+-      const res = await fetch('https://api.github.com/user', {
+-        headers: {
+-          Authorization: 'token ' + pat,
+-          Accept: 'application/vnd.github+json',
+-        },
+-      });
+-      if (!res.ok) {
+-        throw new Error('GitHub rejected the token (HTTP ' + res.status + ').');
+-      }
+-      user = await res.json();
+-    } catch (err) {
+-      showMessage('Sign-in failed: ' + (err && err.message ? err.message : err) + '.');
+-      return false;
+-    }
+-
+-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+-      token: pat,
+-      backendName: 'github',
+-      login: user.login,
+-      name: user.name || user.login,
+-      avatar_url: user.avatar_url,
+-    }));
+-    // Reload so Decap initialises with a populated user object.
+-    location.reload();
+-    return true;
+-  }
+-
+-  function loadDecap() {
+-    // Manual init lets us register the custom media library before Decap starts.
+-    window.CMS_MANUAL_INIT = true;
+-
+-    const s = document.createElement('script');
+-    s.src = DECAP_SRC;
+-    s.integrity = DECAP_SRI;
+-    s.crossOrigin = 'anonymous';
+-    s.onload = function () {
+-      try {
+-        registerMediaLibrary();
+-        registerPreviewStyle();
+-        registerPreviewTemplate();
+-      } catch (err) {
+-        console.error('Failed to register Decap plugins', err);
+-      }
+-      window.CMS.init();
+-    };
+-    s.onerror = function () {
+-      showMessage('Could not load the Decap CMS script. Check your network and try again.');
+-    };
+-    document.body.appendChild(s);
+-  }
+-
+-  function registerPreviewStyle() {
+-    // Loads /admin/preview.css into the preview iframe so the right-hand
+-    // pane shows the post in the live site's typography and FAQ styling.
+-    window.CMS.registerPreviewStyle('/admin/preview.css');
+-  }
+-
+-  function registerPreviewTemplate() {
+-    // Custom preview for the `posts` collection. Renders the title, summary,
+-    // the body field (Markdown rendered to HTML by Decap), and any FAQs as
+-    // expanded <details> cards so the author can see all answer text at once.
+-    //
+-    // `h` is preact's createElement, exposed on window by the Decap bundle.
+-    const h = window.h;
+-
+-    function PostPreview(props) {
+-      cons
+```
+
+**File**: `docs/admin/preview.css` (removed, +0/-153)
+```diff
+@@ -1,153 +0,0 @@
+-/* Styles for the Decap CMS preview iframe.
+- *
+- * Mirrors the live site's typography, palette, and FAQ layout closely
+- * enough to give the author a realistic sense of how the post will look.
+- * Deliberately skips the site nav and footer to keep the preview focused
+- * on the post body. Not a pixel-perfect mockup.
+- */
+-
+-:root {
+-  color-scheme: light;
+-  --ink: #0e1620;
+-  --ink-soft: #364152;
+-  --muted: #6a7585;
+-  --line: #e3e8ef;
+-  --line-soft: #eef2f7;
+-  --bg: #fafbfc;
+-  --panel: #ffffff;
+-  --accent: #0c8ca6;
+-  --accent-strong: #0a7188;
+-  --accent-soft: #e6f4f7;
+-}
+-
+-body {
+-  margin: 0;
+-  background: var(--bg);
+-  color: var(--ink);
+-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+-  font-size: 16px;
+-  line-height: 1.6;
+-  -webkit-font-smoothing: antialiased;
+-}
+-
+-.preview-wrap {
+-  padding: 24px 32px 48px;
+-  max-width: 720px;
+-  margin: 0 auto;
+-}
+-
+-h1 {
+-  font-size: 32px;
+-  font-weight: 800;
+-  letter-spacing: -0.01em;
+-  margin: 0 0 12px;
+-  color: var(--ink);
+-}
+-h2 {
+-  font-size: 20px;
+-  font-weight: 700;
+-  margin: 32px 0 12px;
+-  color: var(--ink);
+-}
+-h3 {
+-  font-size: 17px;
+-  font-weight: 700;
+-  margin: 24px 0 10px;
+-  color: var(--ink);
+-}
+-
+-p {
+-  margin: 0 0 14px;
+-  color: var(--ink-soft);
+-}
+-
+-.subtitle {
+-  color: var(--muted);
+-  font-size: 14px;
+-  margin: 0 0 24px;
+-}
+-
+-ul, ol {
+-  margin: 0 0 14px;
+-  padding-left: 20px;
+-  color: var(--ink-soft);
+-}
+-li { margin-bottom: 6px; }
+-
+-a {
+-  color: var(--accent);
+-  text-decoration: none;
+-}
+-a:hover { text-decoration: underline; }
+-
+-code, pre {
+-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+-  font-size: 0.9em;
+-}
+-pre {
+-  background: var(--line-soft);
+-  border: 1px solid var(--line);
+-  border-radius: 10px;
+-  padding: 14px 16px;
+-  overflow-x: auto;
+-}
+-code {
+-  background: var(--line-soft);
+-  padding: 1px 6px;
+-  border-radius: 5px;
+-}
+-pre code {
+-  background: none;
+-  padding: 0;
+-}
+-
+-blockquote {
+-  margin: 18px 0;
+-  padding: 12px 18px;
+-  border-left: 3px solid var(--accent);
+-  background: var(--accent-soft);
+-  color: var(--ink-soft);
+-  border-radius: 0 8px 8px 0;
+-}
+-blockquote p:last-child { margin-bottom: 0; }
+-
+-hr {
+-  border: none;
+-  border-top: 1px solid var(--line);
+-  margin: 32px 0;
+-}
+-
+-img {
+-  display: block;
+-  max-width: 100%;
+-  border-radius: 10px;
+-  border: 1px solid var(--line);
+-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+-  margin: 20px 0;
+-}
+-
+-/* FAQ section — mirrors the live site's collapsible cards. The preview
+- * forces them to render open by default so the author can see all the
+- * answer text without clicking each one. */
+-.faq-section { margin-top: 40px; }
+-.faq-section h2 { margin-bottom: 16px; }
+-.faq-item {
+-  border: 1px solid var(--line);
+-  border-radius: 8px;
+-  background: var(--panel);
+-  margin-bottom: 8px;
+-  padding: 14px 18px;
+-}
+-.faq-item > summary {
+-  list-style: none;
+-  cursor: pointer;
+-  padding: 0;
+-  font-weight: 600;
+-  color: var(--ink);
+-  margin-bottom: 8px;
+-}
+-.faq-item > summary::-webkit-details-marker { display: none; }
+-.faq-answer {
+-  color: var(--ink-soft);
+-}
+-.faq-answer > :last-child { margin-bottom: 0; }
 ```
 
 ---
 
-### Incident Patch 2: `2c41adc1` (2026-12-17)
-**Commit Message**: Mirror from private (52178d3a)
+### Incident Patch 2: `b391f811` (2026-12-18)
+**Commit Message**: Mirror from private (9c142d42)
 
-**File**: `Tests/WhatCableDarwinTests/NetworkAdapterReaderTests.swift` (modified, +10/-10)
+**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.strings` (modified, +8/-0)
 ```diff
-@@ -74,7 +74,7 @@ struct NetworkAdapterReaderTests {
-     }
- }
- 
--@MainActor @Suite("Network adapter watcher", .serialized)
-+@MainActor @Suite("Network adapter watcher", .serialized, .timeLimit(.minutes(1)))
- struct NetworkAdapterWatcherTests {
- 
-     final class FakeRead: @unchecked Sendable {
-@@ -86,17 +86,17 @@ struct NetworkAdapterWatcherTests {
-         var count: Int { lock.lock(); defer { lock.unlock() }; return calls }
-     }
- 
--    /// Returns as soon as `condition` holds. The 10 s limit is for the full
--    /// parallel suite, where the main actor can be busy for seconds; 2 s
--    /// once timed out there (pre-push run, 2026-12-07).
--    func waitFor(_ timeout: Duration = .seconds(10), _ condition: () -> Bool) async -> Bool {
--        let clock = ContinuousClock()
--        let end = clock.now + timeout
--        while clock.now < end {
--            if condition() { return true }
-+    /// Returns once `condition` holds. No stopwatch of its own: the watcher
-+    /// and this loop both run on the main actor, which the full parallel
-+    /// suite can keep busy for well over 10 s, so any fixed limit here
-+    /// fails a correct watcher (2 s failed on 2026-12-07, 10 s on
-+    /// 2026-12-17). A watcher that never gets there is caught by the
-+    /// suite's `.timeLimit`.
-+    func waitFor(_ condition: () -> Bool) async -> Bool {
-+        while !condition() {
-             try? await Task.sleep(for: .milliseconds(5))
-         }
--        return condition()
-+        return true
-     }
- 
-     func watcher(_ fake: FakeRead, interval: Duration = .seconds(60)) -> NetworkAdapterWatcher {
+@@ -1010,3 +1010,11 @@
+ "Ejecting" = "S'està expulsant";
+ /* Eject button tooltip and VoiceOver action for a USB drive. */
+ "Eject" = "Expulsa";
++
++/* Licence: activation refused because the key is on its device limit. */
++"Remove one to use Pro on this Mac:" = "Elimina'n un per fer servir Pro en aquest Mac:";
++"Or buy another licence:" = "O compra una altra llicència:";
++"Buy" = "Compra";
++"Remove %@ from this licence?" = "Vols eliminar %@ d'aquesta llicència?";
++"It will lose Pro the next time it opens WhatCable online." = "Perdrà Pro la propera vegada que obri WhatCable amb connexió.";
++"Could not remove that Mac. Check your internet connection and try again." = "No s'ha pogut eliminar aquest Mac. Comprova la connexió a internet i torna-ho a provar.";
+```
+
+**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.stringsdict` (modified, +16/-0)
+```diff
+@@ -99,5 +99,21 @@
+ 			<string>L’enllaç s’ha tallat almenys %lld vegades mentre aquesta finestra era oberta.</string>
+ 		</dict>
+ 	</dict>
++	<key>This key is already used on %lld Macs.</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>Aquesta clau ja s'utilitza en %lld Mac.</string>
++			<key>other</key>
++			<string>Aquesta clau ja s'utilitza en %lld Macs.</string>
++		</dict>
++	</dict>
+ </dict>
+ </plist>
+```
+
+**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.strings` (modified, +8/-0)
+```diff
+@@ -1006,3 +1006,11 @@
+ "Ejecting" = "Wird ausgeworfen";
+ /* Eject button tooltip and VoiceOver action for a USB drive. */
+ "Eject" = "Auswerfen";
++
++/* Licence: activation refused because the key is on its device limit. */
++"Remove one to use Pro on this Mac:" = "Entferne einen, um Pro auf diesem Mac zu nutzen:";
++"Or buy another licence:" = "Oder kaufe eine weitere Lizenz:";
++"Buy" = "Kaufen";
++"Remove %@ from this licence?" = "%@ von dieser Lizenz entfernen?";
++"It will lose Pro the next time it opens WhatCable online." = "Er verliert Pro, sobald er WhatCable das nächste Mal online öffnet.";
++"Could not remove that Mac. Check your internet connection and try again." = "Dieser Mac konnte nicht entfernt werden. Prüfe deine Internetverbindung und versuche es erneut.";
+```
+
+**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.stringsdict` (modified, +16/-0)
+```diff
+@@ -99,5 +99,21 @@
+ 			<string>Die Verbindung ist mindestens %lld-mal abgebrochen, während dieses Fenster offen war.</string>
+ 		</dict>
+ 	</dict>
++	<key>This key is already used on %lld Macs.</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>Dieser Schlüssel wird bereits auf %lld Mac verwendet.</string>
++			<key>other</key>
++			<string>Dieser Schlüssel wird bereits auf %lld Macs verwendet.</string>
++		</dict>
++	</dict>
+ </dict>
+ </plist>
+```
+
+**File**: `Sources/WhatCableCore/Resources/en.lproj/Localizable.strings` (modified, +8/-0)
+```diff
+@@ -1012,3 +1012,11 @@
+ "Ejecting" = "Ejecting";
+ /* Eject button tooltip and VoiceOver action for a USB drive. */
+ "Eject" = "Eject";
++
++/* Licence: activation refused because the key is on its device limit. */
++"Remove one to use Pro on this Mac:" = "Remove one to use Pro on this Mac:";
++"Or buy another licence:" = "Or buy another licence:";
++"Buy" = "Buy";
++"Remove %@ from this licence?" = "Remove %@ from this licence?";
++"It will lose Pro the next time it opens WhatCable online." = "It will lose Pro the next time it opens WhatCable online.";
++"Could not remove that Mac. Check your internet connection and try again." = "Could not remove that Mac. Check your internet connection and try again.";
+```
+
+**File**: `Sources/WhatCableCore/Resources/en.lproj/Localizable.stringsdict` (modified, +16/-0)
+```diff
+@@ -99,5 +99,21 @@
+ 			<string>The link dropped at least %lld times while this screen was open.</string>
+ 		</dict>
+ 	</dict>
++	<key>This key is already used on %lld Macs.</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>This key is already used on %lld Mac.</string>
++			<key>other</key>
++			<string>This key is already used on %lld Macs.</string>
++		</dict>
++	</dict>
+ </dict>
+ </plist>
+```
+
+**File**: `Sources/WhatCableCore/Resources/es.lproj/Localizable.strings` (modified, +8/-0)
+```diff
+@@ -1006,3 +1006,11 @@
+ "Ejecting" = "Expulsando";
+ /* Eject button tooltip and VoiceOver action for a USB drive. */
+ "Eject" = "Expulsar";
++
++/* Licence: activation refused because the key is on its device limit. */
++"Remove one to use Pro on this Mac:" = "Elimina uno para usar Pro en este Mac:";
++"Or buy another licence:" = "O compra otra licencia:";
++"Buy" = "Comprar";
++"Remove %@ from this licence?" = "¿Eliminar %@ de esta licencia?";
++"It will lose Pro the next time it opens WhatCable online." = "Perderá Pro la próxima vez que abra WhatCable con conexión.";
++"Could not remove that Mac. Check your internet connection and try again." = "No se pudo eliminar ese Mac. Comprueba tu conexión a internet e inténtalo de nuevo.";
+```
+
+**File**: `Sources/WhatCableCore/Resources/es.lproj/Localizable.stringsdict` (modified, +16/-0)
+```diff
+@@ -99,5 +99,21 @@
+ 			<string>El enlace se cortó al menos %lld veces mientras esta ventana estaba abierta.</string>
+ 		</dict>
+ 	</dict>
++	<key>This key is already used on %lld Macs.</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>Esta clave ya se usa en %lld Mac.</string>
++			<key>other</key>
++			<string>Esta clave ya se usa en %lld Macs.</string>
++		</dict>
++	</dict>
+ </dict>
+ </plist>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #687** (2026-12-18): Italian language update (@bovirus)
+- **PR #686** (2026-12-18): Traditional Chinese language update (@jimmyorz)
 - **PR #684** (2026-12-08): Add Catalan (ca) translation (@rgrvlsk)
 - **PR #680** (2026-12-01): Traditional Chinese language update (@jimmyorz)
 - **PR #679** (2026-12-01): Update Localizable.strings (@bovirus)
 - **PR #678** (2026-11-24): Traditional Chinese language update (@jimmyorz)
-- **PR #675** (2026-11-21): Italian language update (@bovirus)
-- **PR #668** (2026-11-12): Remove markdown rendering from cable report template (@salt-lick)
 
 ---
 
@@ -2192,37 +2434,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Mirror from private (324ec11a)
-
-**RULE**:
-When implementing operations in `Sources/WhatCable/Services/NotificationManager.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `02b42083`: Mirror from private (324ec11a). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/WhatCable/Services/NotificationManager.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-            plugInGlance: { groups in PlugInGlanceSource.notificationLookup(groups) },
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `02b42083` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

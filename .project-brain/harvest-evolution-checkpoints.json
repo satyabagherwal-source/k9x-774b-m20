@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T07:43:18.619Z",
+  "last_updated": "2026-12-21T08:00:51.470Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T07:43:15.933Z",
@@ -623,9 +623,9 @@
       "staged_for_review": 1
     },
     "darrylmorley-whatcable-learnings.md": {
-      "processed_at": "2026-12-17T21:36:26.065Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-21T08:00:45.594Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-liquidai-lfm3-audio-2b-learnings.md": {
       "processed_at": "2026-12-16T18:29:14.248Z",
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-21T07:43:10.637Z",
+      "processed_at": "2026-12-21T08:00:48.582Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5156,9 +5156,14 @@
       "processed_at": "2026-12-21T05:29:58.801Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-systran-faster-whisper-small-learnings.md": {
+      "processed_at": "2026-12-21T07:59:55.412Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12618,
-  "total_canonical_promoted": 1125,
-  "total_staged_for_review": 9337
+  "total_dossiers_evaluated": 12621,
+  "total_canonical_promoted": 1127,
+  "total_staged_for_review": 9338
 }

@@ -20721,3 +20721,7 @@
 | `CYCLE-20261221-YRCJ` | `2026-12-21T07:16:33.907Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15243` | Yes (`8dbc77c1...`) |
 | `CYCLE-20261221-DJ1W` | `2026-12-21T07:28:02.996Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15244` | Yes (`c0473722...`) |
 | `CYCLE-20261221-DMJP` | `2026-12-21T07:28:07.525Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15245` | Yes (`b17189c7...`) |
+| `CYCLE-20261221-HDTE` | `2026-12-21T07:59:02.450Z` | `Systran/faster-whisper-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md` | Yes (`b72e4b34...`) |
+| `CYCLE-20261221-HL0U` | `2026-12-21T07:59:11.790Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md` | Yes (`23f84b2c...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T07:59:55.412Z` | `hf-systran-faster-whisper-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41463284` [Domain D] | Yes (`278cc476...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T08:00:45.594Z` | `darrylmorley-whatcable` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2007C062` [Domain D] | Yes (`c71cdb40...`) |

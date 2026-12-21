@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T06:43:27.958Z",
+  "updated_at": "2026-12-21T08:00:45.588Z",
   "statistics": {
-    "total_nodes": 1141,
+    "total_nodes": 1143,
     "total_edges": 396,
     "domain_distribution": {
-      "D": 545,
+      "D": 547,
       "M": 1,
       "H": 303,
       "J": 41,
@@ -25426,6 +25426,50 @@
       ],
       "created_at": "2026-12-21T06:43:27.958Z",
       "updated_at": "2026-12-21T06:43:27.958Z"
+    },
+    "DOM-D-41463284": {
+      "id": "DOM-D-41463284",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Systran/faster-whisper-small",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md`  \n> **Source**: huggingface ([https://",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-systran-faster-whisper-small/hf-systran-faster-whisper-small-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T07:59:16.413Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-systran-faster-whisper-small)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-21T07:59:55.406Z",
+      "updated_at": "2026-12-21T07:59:55.406Z"
+    },
+    "DOM-D-2007C062": {
+      "id": "DOM-D-2007C062",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): darrylmorley/whatcable",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  \n> **Source**: github ([https://github.com/dar -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  \n> **Source**: github ([https://github.com/dar",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://darrylmorley-whatcable/darrylmorley-whatcable-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T07:59:56.703Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (darrylmorley-whatcable)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-21T08:00:45.588Z",
+      "updated_at": "2026-12-21T08:00:45.588Z"
     }
   },
   "edges": [

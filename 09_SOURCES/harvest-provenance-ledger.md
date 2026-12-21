@@ -20754,3 +20754,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7cac1397` | Multi-dimensional audit evidence | 2026-12-21T07:16:33.914Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `8eca9df7` | Multi-dimensional audit evidence | 2026-12-21T07:28:03.002Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `80c74a8a` | Multi-dimensional audit evidence | 2026-12-21T07:28:07.529Z |
+| `learn-huggingface-systran-faster-whisper-small` | `https://huggingface.co/Systran/faster-whisper-small` | `hf-systran` | Multi-dimensional audit evidence | 2026-12-21T07:59:02.456Z |
+| `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `9d4ad910` | Multi-dimensional audit evidence | 2026-12-21T07:59:11.796Z |
+| `learn-dom-d-41463284` | `project://hf-systran-faster-whisper-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md` | 2026-12-21T07:59:55.412Z |
+| `learn-dom-d-2007c062` | `project://darrylmorley-whatcable` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md` | 2026-12-21T08:00:45.594Z |

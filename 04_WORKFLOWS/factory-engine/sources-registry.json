@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T07:43:10.373Z",
-    "lastVerified": "2026-12-21T07:43:10.373Z",
+    "lastChecked": "2026-12-21T07:59:16.221Z",
+    "lastVerified": "2026-12-21T07:59:16.221Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T06:56:45.673Z",
+    "lastChecked": "2026-12-21T07:59:16.209Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T06:56:45.673Z"
+    "lastVerified": "2026-12-21T07:59:16.209Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -309,12 +309,12 @@
     "revisionIdentifier": "98a91128"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "microsoft/agent-governance-toolkit",
+    "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T00:40:52.280Z",
-    "lastVerified": "2026-12-21T00:40:52.280Z",
+    "lastChecked": "2026-12-21T07:59:11.251Z",
+    "lastVerified": "2026-12-21T07:59:11.251Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -323,7 +323,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c2e5be62"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -1553,9 +1554,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-20T03:43:21.664Z",
+    "lastChecked": "2026-12-21T07:59:08.702Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-20T03:43:21.664Z"
+    "lastVerified": "2026-12-21T07:59:08.702Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -4382,9 +4383,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-20T01:09:25.505Z",
+    "lastChecked": "2026-12-21T07:59:13.874Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-20T01:09:25.505Z"
+    "lastVerified": "2026-12-21T07:59:13.874Z"
   },
   "kucherenko-jscpd": {
     "name": "jscpd",
@@ -8982,13 +8983,13 @@
     "officialUrl": "https://github.com/darrylmorley/whatcable",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-17T21:35:32.158Z",
-    "lastVerified": "2026-12-17T21:35:32.158Z",
+    "lastChecked": "2026-12-21T07:59:10.691Z",
+    "lastVerified": "2026-12-21T07:59:10.691Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-darrylmorley-whatcable",
-    "contentHash": "4834998facdaa7b69173845e55997b9c45162b25ad0b6fb0ef8bdd66a9be1eac",
-    "promotedRulesCount": 1,
+    "contentHash": "23f84b2cab2fc230b89aedba7ae316954998b1eb6a19ea58380f6162bd2ff628",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -11134,9 +11135,9 @@
   "syntax-tree-hast-util-to-html": {
     "name": "hast-util-to-html",
     "officialUrl": "https://github.com/syntax-tree/hast-util-to-html",
-    "lastChecked": "2026-12-15T14:52:51.706Z",
+    "lastChecked": "2026-12-21T07:59:03.895Z",
     "revisionIdentifier": "a28501a8",
-    "lastVerified": "2026-12-15T14:52:51.706Z"
+    "lastVerified": "2026-12-21T07:59:03.895Z"
   },
   "kitlangton-hex": {
     "name": "Hex",
@@ -17418,6 +17419,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
     "contentHash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-systran-faster-whisper-small": {
+    "name": "Systran/faster-whisper-small",
+    "officialUrl": "https://huggingface.co/Systran/faster-whisper-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-21T07:59:01.306Z",
+    "lastVerified": "2026-12-21T07:59:01.306Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-systran-faster-whisper-small",
+    "contentHash": "b72e4b34404d93046cdd16f845e6044ad342c3be950ac2a26ffaa16ca57b6ae9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

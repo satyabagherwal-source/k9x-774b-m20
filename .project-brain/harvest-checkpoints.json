@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T07:28:07.538Z",
+  "last_updated": "2026-12-21T07:59:11.815Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11871,14 +11871,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-darrylmorley-whatcable",
-      "content_hash": "4834998facdaa7b69173845e55997b9c45162b25ad0b6fb0ef8bdd66a9be1eac",
-      "verified_at": "2026-12-17T21:35:34.371Z",
+      "content_hash": "23f84b2cab2fc230b89aedba7ae316954998b1eb6a19ea58380f6162bd2ff628",
+      "verified_at": "2026-12-21T07:59:11.814Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:35:34.371Z"
+      "last_updated": "2026-12-21T07:59:11.815Z"
     },
     "XcodesOrg/XcodesApp": {
       "repository": "XcodesOrg/XcodesApp",
@@ -23084,6 +23084,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-20T20:03:35.557Z"
+    },
+    "Systran/faster-whisper-small": {
+      "repository": "Systran/faster-whisper-small",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-systran-faster-whisper-small",
+      "content_hash": "b72e4b34404d93046cdd16f845e6044ad342c3be950ac2a26ffaa16ca57b6ae9",
+      "verified_at": "2026-12-21T07:59:02.476Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-21T07:59:02.476Z"
     }
   },
   "repos": {

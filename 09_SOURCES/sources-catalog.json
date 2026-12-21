@@ -7893,10 +7893,10 @@
     "repository": "darrylmorley/whatcable",
     "platform": "github",
     "sourceUrl": "https://github.com/darrylmorley/whatcable",
-    "sourceVersion": "02b42083",
+    "sourceVersion": "9d4ad910",
     "license": "NOASSERTION",
-    "contentHash": "4834998facdaa7b69173845e55997b9c45162b25ad0b6fb0ef8bdd66a9be1eac",
-    "lastHarvestedAt": "2026-12-17T21:35:34.358Z",
+    "contentHash": "23f84b2cab2fc230b89aedba7ae316954998b1eb6a19ea58380f6162bd2ff628",
+    "lastHarvestedAt": "2026-12-21T07:59:11.796Z",
     "learningId": "learn-github-darrylmorley-whatcable"
   },
   "xcodesorg-xcodesapp": {
@@ -15248,5 +15248,15 @@
     "contentHash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
     "lastHarvestedAt": "2026-12-20T20:03:35.541Z",
     "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt"
+  },
+  "hf-systran-faster-whisper-small": {
+    "repository": "Systran/faster-whisper-small",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Systran/faster-whisper-small",
+    "sourceVersion": "hf-systran-faster-whisper-small",
+    "license": "Open-Source",
+    "contentHash": "b72e4b34404d93046cdd16f845e6044ad342c3be950ac2a26ffaa16ca57b6ae9",
+    "lastHarvestedAt": "2026-12-21T07:59:02.456Z",
+    "learningId": "learn-huggingface-systran-faster-whisper-small"
   }
 }

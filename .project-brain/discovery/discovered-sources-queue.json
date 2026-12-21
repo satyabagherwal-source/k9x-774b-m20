@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T07:16:40.191Z",
+  "updated_at": "2026-12-21T08:00:47.279Z",
   "stats": {
-    "total_discovered": 21112,
-    "approved_pending_harvest": 20089,
+    "total_discovered": 21117,
+    "approved_pending_harvest": 20094,
     "harvested_count": 0,
     "rejected_count": 1023,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20060,
+      "COMMUNITY_AND_EXPERT": 20065,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -457334,6 +457334,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
         "fileName": "thaw-app-thaw-learnings.md"
+      }
+    },
+    "SRC-7DF6F3F15C36": {
+      "id": "SRC-7DF6F3F15C36",
+      "url": "https://huggingface.co/Systran/faster-whisper-small",
+      "title": "https://huggingface.co/Systran/faster-whisper-small",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T07:59:55.543Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md",
+        "fileName": "hf-systran-faster-whisper-small-learnings.md"
+      }
+    },
+    "SRC-B24A5FA02CD0": {
+      "id": "SRC-B24A5FA02CD0",
+      "url": "https://whatcable.uk/",
+      "title": "https://whatcable.uk/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T08:00:46.378Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
+        "fileName": "darrylmorley-whatcable-learnings.md"
+      }
+    },
+    "SRC-491D92438AE3": {
+      "id": "SRC-491D92438AE3",
+      "url": "https://whatcable.uk/icon.png",
+      "title": "https://whatcable.uk/icon.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T08:00:46.669Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
+        "fileName": "darrylmorley-whatcable-learnings.md"
+      }
+    },
+    "SRC-167D9643A634": {
+      "id": "SRC-167D9643A634",
+      "url": "https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js",
+      "title": "https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T08:00:47.026Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
+        "fileName": "darrylmorley-whatcable-learnings.md"
+      }
+    },
+    "SRC-357C646886B8": {
+      "id": "SRC-357C646886B8",
+      "url": "https://api.github.com/user",
+      "title": "https://api.github.com/user",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T08:00:47.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
+        "fileName": "darrylmorley-whatcable-learnings.md"
       }
     }
   }

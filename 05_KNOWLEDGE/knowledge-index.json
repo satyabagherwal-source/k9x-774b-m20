@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T07:43:18.232Z",
-  "total_verified_learnings": 9377,
+  "last_updated": "2026-12-21T08:00:51.110Z",
+  "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39093,
+  "total_items": 39096,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -264081,8 +264081,8 @@
       "slug": "darrylmorley-whatcable",
       "platform": "github",
       "source_url": "https://github.com/darrylmorley/whatcable",
-      "source_version": "02b42083",
-      "content_hash": "4834998facdaa7b69173845e55997b9c45162b25ad0b6fb0ef8bdd66a9be1eac",
+      "source_version": "9d4ad910",
+      "content_hash": "23f84b2cab2fc230b89aedba7ae316954998b1eb6a19ea58380f6162bd2ff628",
       "dossier_path": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "promoted_rules": [
@@ -264137,7 +264137,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T21:35:33.817Z",
+      "verified_at": "2026-12-21T07:59:11.293Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264153,10 +264153,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "repository": "darrylmorley/whatcable",
-      "source_version": "02b42083",
-      "content_hash": "5cdd69d40fb688544ef1282e5b23d49eab20b070052fbfd41d19501a61e2aae1",
+      "source_version": "9d4ad910",
+      "content_hash": "d8a7e5660cb5869ca110072def91a2d01c5c9567a4c3e491fc7b63d9a1f8d960",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T21:35:35.436Z"
+      "persisted_at": "2026-12-21T07:59:12.272Z"
     },
     "rule-8609": {
       "learning_id": "rule-8609",
@@ -264254,9 +264254,9 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "089d82f7870a56d108ff925844225a3cd908805fedcc115c76b5e7bf254d39b4",
+      "content_hash": "c850a98707128c61de8ea2e0ef374e9ec5fa04d75ce1f5249eae74684a4365dc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T21:36:27.553Z"
+      "persisted_at": "2026-12-21T08:00:48.004Z"
     },
     "learn-github-nasiko-labs-nasiko": {
       "learning_id": "learn-github-nasiko-labs-nasiko",
@@ -542815,13 +542815,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X2EO-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JOY8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "0381125d59375ebc5174eee71cf3cf26875e6ba2765c939e6d0d3a5f285ea506",
+      "content_hash": "fa2e093d99318efdd15f905e986fdcf48bf915eee683da6fbf7bc07bd05d66f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T07:43:14.545Z"
+      "persisted_at": "2026-12-21T08:00:50.193Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542831,9 +542831,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "14dc4bbfcfd4c4bd54c9f529cbed87048a99ca5433f0e588d3fe6ff810f64603",
+      "content_hash": "cf78957cd104986dcee18bcf76afe4559c2b022a9d4806531582e8fb578094a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T07:43:12.396Z"
+      "persisted_at": "2026-12-21T08:00:50.709Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542843,9 +542843,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "765fcf276bcff711ea3593a98644132787ebe2fd003814966bb0641d3107067d",
+      "content_hash": "a71e17426faebc70c3e51c1084421dcb447a174b40f3fa0f00f1cf49e314b966",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T07:43:12.813Z"
+      "persisted_at": "2026-12-21T08:00:51.110Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -549143,6 +549143,57 @@
       "content_hash": "f2b4108b3e8bc07656694cf61d8d5eaae1b236082e59a26994c434411205d887",
       "domain_letter": "D",
       "persisted_at": "2026-12-21T07:28:14.652Z"
+    },
+    "learn-huggingface-systran-faster-whisper-small": {
+      "learning_id": "learn-huggingface-systran-faster-whisper-small",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Systran/faster-whisper-small",
+      "repository": "Systran/faster-whisper-small",
+      "slug": "hf-systran-faster-whisper-small",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/Systran/faster-whisper-small",
+      "source_version": "hf-systran-faster-whisper-small",
+      "content_hash": "b72e4b34404d93046cdd16f845e6044ad342c3be950ac2a26ffaa16ca57b6ae9",
+      "dossier_path": "07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-21T07:59:01.978Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-systran-faster-whisper-small-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-systran-faster-whisper-small-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-systran-faster-whisper-small-research-knowledge-intelligence-systran-faster-w.md",
+      "title": "Research & Knowledge Intelligence: Systran/faster-whisper-small Core Invariants",
+      "repository": "Systran/faster-whisper-small",
+      "source_version": "hf-systran-faster-whisper-small",
+      "content_hash": "96ac006dec07cd9fcba5cd943b7cd361bf7c52549f52a8f3fd83b8aa75ff45cf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T07:59:02.937Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-systran-faster-whisper-small-learnings-core-i": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-systran-faster-whisper-small-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-systran-faster-whisper-small-learnings-research-knowledge-intelligence-hf-sys.md",
+      "title": "Research & Knowledge Intelligence: hf-systran-faster-whisper-small-learnings Core Invariants",
+      "repository": "hf-systran-faster-whisper-small-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac8a4b274626af056296b597af207ac7b1330a567d3d26d521e59136e7ae5bb5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T07:59:56.227Z"
     }
   },
   "ai-builder-brain": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T07:28:07.535Z",
-  "total_cycles_completed": 19460,
-  "total_learnings_persisted": 19460,
+  "last_updated": "2026-12-21T07:59:11.811Z",
+  "total_cycles_completed": 19462,
+  "total_learnings_persisted": 19462,
   "total_rules_promoted": 16483,
   "history": [
-    {
-      "timestamp": "2026-12-20T01:36:26.174Z",
-      "repository": "pubkey/rxdb",
-      "learningId": "learn-github-pubkey-rxdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T01:36:34.489Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T01:51:02.239Z",
       "repository": "FrancisRing/Prism",
@@ -1403,6 +1389,20 @@
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T07:59:02.472Z",
+      "repository": "Systran/faster-whisper-small",
+      "learningId": "learn-huggingface-systran-faster-whisper-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T07:59:11.811Z",
+      "repository": "darrylmorley/whatcable",
+      "learningId": "learn-github-darrylmorley-whatcable",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

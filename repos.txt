@@ -6112,3 +6112,7 @@ https://github.com/patrickdevivo/askgit
 # --- Automatically Discovered by AI Scout Engine [2026-12-20T20:03:28.886Z] ---
 # [HUGGINGFACE-AI-MODELS] jesdga/Mistral-5-Nano-Basalt (4450 score) - Verified Hugging Face Model: jesdga/Mistral-5-Nano-Basalt (245 likes, 437163 dow
 https://huggingface.co/jesdga/Mistral-5-Nano-Basalt
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-21T07:58:55.608Z] ---
+# [HUGGINGFACE-AI-MODELS] Systran/faster-whisper-small (3010 score) - Verified Hugging Face Model: Systran/faster-whisper-small (101 likes, 10951486 d
+https://huggingface.co/Systran/faster-whisper-small
