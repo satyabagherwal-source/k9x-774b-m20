@@ -20848,3 +20848,4 @@ Every entry in this ledger must capture:
 | `learn-github-qwikdev-qwik` | `https://github.com/QwikDev/qwik` | `ec8a2d35` | Multi-dimensional audit evidence | 2026-12-21T18:39:54.572Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `2081d04d` | Multi-dimensional audit evidence | 2026-12-21T18:39:59.370Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `01e3b252` | Multi-dimensional audit evidence | 2026-12-21T18:40:02.656Z |
+| `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `75932fb5` | Multi-dimensional audit evidence | 2026-12-21T18:59:16.621Z |

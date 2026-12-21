@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T18:40:13.688Z",
+  "last_updated": "2026-12-21T18:59:33.911Z",
   "total_records": 4572,
   "domains": {
     "A": {
@@ -11305,8 +11305,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0a1ce5de54adba283847f550cc4095ea00b328fb573bdfc90c3bcd241d9ae72b",
-      "created_at": "2026-12-21T17:48:16.297Z"
+      "content_hash": "a6852d5dc692b597bcbcb630d7be6f4449854f1070778e27d1fe004438decabd",
+      "created_at": "2026-12-21T18:59:33.911Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -56793,8 +56793,8 @@
       "title": "Architecture Intelligence: vitest-dev/vitest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-architecture-intelligence-vitest-dev-vitest-core-invariants.md",
       "repository": "vitest-dev/vitest",
-      "content_hash": "48634885bfc93d883cefacf8adebd4fb80464cd7d161da60b9e40fc022f0ccf4",
-      "created_at": "2026-12-15T23:23:51.930Z"
+      "content_hash": "c80a221e89063f6fd2a1dfcda6c2ea8d9d22833efca1505a8406cff7a4396ffe",
+      "created_at": "2026-12-21T18:59:17.617Z"
     },
     "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants",
@@ -56802,8 +56802,8 @@
       "title": "Architecture Intelligence: vitest-dev-vitest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-learnings-architecture-intelligence-vitest-dev-vitest-learning.md",
       "repository": "vitest-dev-vitest-learnings",
-      "content_hash": "e319bd600f35e6b746abe644e131a9004e84e346a3a49042444e8d2740afd2b9",
-      "created_at": "2026-12-15T23:24:05.025Z"
+      "content_hash": "abc6975f566dd64b63585a9bbc9a1ee4b78b09f4249290849b9b996c8ca606ff",
+      "created_at": "2026-12-21T18:59:28.495Z"
     },
     "DOM-K-879496B6": {
       "record_id": "DOM-K-879496B6",
@@ -80979,8 +80979,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "2c08e761414d2eb04cb526c1179cbbb1cc31e0a1d0455a9d002488b4d0d64884",
-      "created_at": "2026-12-21T16:38:35.670Z"
+      "content_hash": "3910ad75b451e57d091f35c75e34bcf2e09d1aa7192cec54002fd13c7cb7c02e",
+      "created_at": "2026-12-21T18:59:31.191Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

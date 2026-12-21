@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T18:40:13.956Z",
+  "last_updated": "2026-12-21T18:59:34.314Z",
   "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39284,
+  "total_items": 39287,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a1ce5de54adba283847f550cc4095ea00b328fb573bdfc90c3bcd241d9ae72b",
+      "content_hash": "a6852d5dc692b597bcbcb630d7be6f4449854f1070778e27d1fe004438decabd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T17:48:16.297Z"
+      "persisted_at": "2026-12-21T18:59:33.911Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9198c9e160d8114b2542c4b85499cee1c0f5d08d0852d64441cae6642510841",
+      "content_hash": "6c861260a5d40a9217f2069e29a9735f0a49ba7293a805d59ec4dc41d2b327f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:48:16.694Z"
+      "persisted_at": "2026-12-21T18:59:34.314Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -290663,8 +290663,8 @@
       "slug": "vitest-dev-vitest",
       "platform": "github",
       "source_url": "https://github.com/vitest-dev/vitest",
-      "source_version": "be0108d8",
-      "content_hash": "db7de9876efb5a956f7d22929bc9140194bd940c366b4b2556d3ef92a7458ae3",
+      "source_version": "75932fb5",
+      "content_hash": "2b7d14e73810aaea3679d69c205fd92c6312b6de149000709ca892e59d31e52f",
       "dossier_path": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "promoted_rules": [
@@ -290712,6 +290712,11 @@
           "number": 14249,
           "title": "don't fail on events after environment is torn down",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15319,
+          "title": "support Blob on jsdom 31.3 (fix #12288)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290719,7 +290724,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T23:23:50.475Z",
+      "verified_at": "2026-12-21T18:59:16.142Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290837,10 +290842,10 @@
       "relative_path": "08_VERIFICATION/vitest-dev-vitest-verification-protocol-empirical-defect-shield-for-vitest-dev-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev/vitest",
       "repository": "vitest-dev/vitest",
-      "source_version": "be0108d8",
-      "content_hash": "62990e6ce3b9b5ffb826e467e00f7589b1f3d130985313f558947a0d3505e2e8",
+      "source_version": "75932fb5",
+      "content_hash": "222ba189e6a85deb1e331d198fa8ee30c1a0d3c7094609b95f70a9d5ba1551e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:23:52.312Z"
+      "persisted_at": "2026-12-21T18:59:18.100Z"
     },
     "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants",
@@ -290874,9 +290879,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev-vitest-learnings",
       "repository": "vitest-dev-vitest-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b7408354f9ea4900eb188bb093eab2ca6588acfd48ecf55cde20bcdeaca1225",
+      "content_hash": "f57744450ab1d5503b81a811075071e846abd0e077d4fe37d9dfd91d03d8ea1b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:24:05.385Z"
+      "persisted_at": "2026-12-21T18:59:28.880Z"
     },
     "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona",
@@ -425328,10 +425333,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-architecture-intelligence-vitest-dev-vitest-core-invariants.md",
       "title": "Architecture Intelligence: vitest-dev/vitest Core Invariants",
       "repository": "vitest-dev/vitest",
-      "source_version": "be0108d8",
-      "content_hash": "48634885bfc93d883cefacf8adebd4fb80464cd7d161da60b9e40fc022f0ccf4",
+      "source_version": "75932fb5",
+      "content_hash": "c80a221e89063f6fd2a1dfcda6c2ea8d9d22833efca1505a8406cff7a4396ffe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:23:51.930Z"
+      "persisted_at": "2026-12-21T18:59:17.617Z"
     },
     "rule-11969": {
       "learning_id": "rule-11969",
@@ -425431,9 +425436,9 @@
       "title": "Architecture Intelligence: vitest-dev-vitest-learnings Core Invariants",
       "repository": "vitest-dev-vitest-learnings",
       "source_version": "HEAD",
-      "content_hash": "e319bd600f35e6b746abe644e131a9004e84e346a3a49042444e8d2740afd2b9",
+      "content_hash": "abc6975f566dd64b63585a9bbc9a1ee4b78b09f4249290849b9b996c8ca606ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:24:05.025Z"
+      "persisted_at": "2026-12-21T18:59:28.495Z"
     },
     "candidate_directive-readme-new-product-film": {
       "item_id": "candidate_directive-readme-new-product-film",
@@ -543170,13 +543175,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J4O0-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2TA8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5ec8f19e8d7481fd0798dde9b4ab64fe1644dda67d3c4fd3bf77be9d30938ae",
+      "content_hash": "d2d7ba3333616668949ed1cf9ea2a49d285de3ad934efab2ea77107068b191cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T17:48:15.841Z"
+      "persisted_at": "2026-12-21T18:59:33.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -543186,9 +543191,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c08e761414d2eb04cb526c1179cbbb1cc31e0a1d0455a9d002488b4d0d64884",
+      "content_hash": "3910ad75b451e57d091f35c75e34bcf2e09d1aa7192cec54002fd13c7cb7c02e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T16:38:35.670Z"
+      "persisted_at": "2026-12-21T18:59:31.191Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -543198,9 +543203,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "c37abf9ab28bfd7fbd501a522a6478f6367b7d3f25367648f1e99a0bcc283969",
+      "content_hash": "e56c3d36d94a0072181e6505ac9d6cfd4572a749e5529e03c0185faec8f3f02a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:38:36.027Z"
+      "persisted_at": "2026-12-21T18:59:31.576Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -551970,6 +551975,44 @@
       "content_hash": "1e0bd80a79666f9af2ccf6f6695560e5f79f9be41f22f8e735a53a671e33715f",
       "domain_letter": "K",
       "persisted_at": "2026-12-21T18:40:13.956Z"
+    },
+    "rule-15319": {
+      "learning_id": "rule-15319",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15319,
+      "title": "support Blob on jsdom 31.3 (fix #12288)",
+      "source_url": "https://github.com/vitest-dev/vitest",
+      "source_version": "75932fb5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T18:59:16.142Z"
+    },
+    "candidate_directive-support-blob-on-jsdom-31-3-fix-12288": {
+      "item_id": "candidate_directive-support-blob-on-jsdom-31-3-fix-12288",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2GPW-support-blob-on-jsdom-31-3-fix-12288.md",
+      "title": "support Blob on jsdom 31.3 (fix #12288)",
+      "repository": "vitest-dev/vitest",
+      "source_version": "75932fb5",
+      "content_hash": "a4fb6b4dc4ff0923fa484730a87eec81eaa392a603a7535c7ffd71f92efdde6b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T18:59:17.157Z"
+    },
+    "candidate_directive-jsdom-support-blob-on-jsdom-31-3-fix-12288": {
+      "item_id": "candidate_directive-jsdom-support-blob-on-jsdom-31-3-fix-12288",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2P4G-jsdom-support-blob-on-jsdom-31-3-fix-12288.md",
+      "title": "jsdom): support Blob on jsdom 31.3 (fix #12288)",
+      "repository": "vitest-dev-vitest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7190bc2dc9c79d76fbb0caaac837f8892ac9345059cbf921bb6498b40257c78f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T18:59:28.050Z"
     }
   },
   "ai-builder-brain": {

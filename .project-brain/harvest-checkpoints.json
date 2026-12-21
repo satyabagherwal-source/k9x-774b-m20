@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T18:40:02.665Z",
+  "last_updated": "2026-12-21T18:59:16.634Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15216,14 +15216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vitest-dev-vitest",
-      "content_hash": "db7de9876efb5a956f7d22929bc9140194bd940c366b4b2556d3ef92a7458ae3",
-      "verified_at": "2026-12-15T23:23:51.035Z",
+      "content_hash": "2b7d14e73810aaea3679d69c205fd92c6312b6de149000709ca892e59d31e52f",
+      "verified_at": "2026-12-21T18:59:16.633Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T23:23:51.035Z"
+      "last_updated": "2026-12-21T18:59:16.633Z"
     },
     "Mijick/Popups": {
       "repository": "Mijick/Popups",

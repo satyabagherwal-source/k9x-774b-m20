@@ -10113,10 +10113,10 @@
     "repository": "vitest-dev/vitest",
     "platform": "github",
     "sourceUrl": "https://github.com/vitest-dev/vitest",
-    "sourceVersion": "be0108d8",
+    "sourceVersion": "75932fb5",
     "license": "MIT",
-    "contentHash": "db7de9876efb5a956f7d22929bc9140194bd940c366b4b2556d3ef92a7458ae3",
-    "lastHarvestedAt": "2026-12-15T23:23:51.023Z",
+    "contentHash": "2b7d14e73810aaea3679d69c205fd92c6312b6de149000709ca892e59d31e52f",
+    "lastHarvestedAt": "2026-12-21T18:59:16.621Z",
     "learningId": "learn-github-vitest-dev-vitest"
   },
   "mijick-popups": {

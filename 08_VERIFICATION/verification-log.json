@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-0S41",
-    "timestamp": "2026-12-19T06:18:48.529Z",
-    "repository": "tokio-rs/tokio",
-    "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "cd76ebfc84d83c06ec060c2d4822910c7f7101b89d6e40af574cde5f276b8f26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-0Y6I",
     "timestamp": "2026-12-19T06:18:56.394Z",
     "repository": "skyhook-io/radar",
@@ -7490,6 +7475,21 @@
     "repository": "StarTrail-org/LEANN",
     "learningId": "learn-github-startrail-org-leann",
     "contentHash": "7c7eac2247564319fdf9d756f0d42e4e553a16832eb0c20da75a710bd87024aa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-2GAV",
+    "timestamp": "2026-12-21T18:59:16.615Z",
+    "repository": "vitest-dev/vitest",
+    "learningId": "learn-github-vitest-dev-vitest",
+    "contentHash": "2b7d14e73810aaea3679d69c205fd92c6312b6de149000709ca892e59d31e52f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
