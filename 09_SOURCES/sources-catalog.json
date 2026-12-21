@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "1dc46315",
+    "sourceVersion": "a854b29a",
     "license": "Apache-2.0",
-    "contentHash": "2c23c9eb37046839a2f9e7e35f1b34016c86a7a38b546e76b5c9d2daf377c014",
-    "lastHarvestedAt": "2026-12-19T22:45:09.258Z",
+    "contentHash": "4883be1f9705dffd409a6f888b825ef3320b5029afefd7dadfbfc31a9794e7f4",
+    "lastHarvestedAt": "2026-12-21T05:29:51.904Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "e2c5e78d",
+    "sourceVersion": "db4647a8",
     "license": "Apache-2.0",
-    "contentHash": "48e0052de8b2e24794e8d4964e0cd3c1ea39b7544534dd7bd01a7fb5bd734f41",
-    "lastHarvestedAt": "2026-12-18T22:02:59.714Z",
+    "contentHash": "45cc30af94c6974d4e1014ecb7e3662f4c83478c4ecc325632ae953ace16b809",
+    "lastHarvestedAt": "2026-12-21T05:29:48.639Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {
@@ -9293,10 +9293,10 @@
     "repository": "buriy/python-readability",
     "platform": "github",
     "sourceUrl": "https://github.com/buriy/python-readability",
-    "sourceVersion": "3e7a8321",
+    "sourceVersion": "2a2f5d20",
     "license": "Apache-2.0",
-    "contentHash": "a49a298e87b06503e27752dcc71158a1da746526f15f0b32c28fdee6bbaf9876",
-    "lastHarvestedAt": "2026-10-19T22:26:44.849Z",
+    "contentHash": "9f926780fff2858e56202d367f86528ef916d6eb2a57783581639016adc0ca90",
+    "lastHarvestedAt": "2026-12-21T05:29:42.063Z",
     "learningId": "learn-github-buriy-python-readability"
   },
   "louis-cfm-coucou": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "feca6104",
+    "sourceVersion": "8dfdb200",
     "license": "Apache-2.0",
-    "contentHash": "047df0abb939775229d1eb469058107b34e2eac63713ad5cbe042d6a9591fccd",
-    "lastHarvestedAt": "2026-12-19T12:32:10.481Z",
+    "contentHash": "f096d78cc2f05877284365f2851123ce120946c0581974df88051c0e1cb22ece",
+    "lastHarvestedAt": "2026-12-21T05:29:40.215Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {

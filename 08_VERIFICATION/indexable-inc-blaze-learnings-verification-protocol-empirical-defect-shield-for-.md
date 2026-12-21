@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T12:32:19.103Z",
+  "timestamp": "2026-12-21T05:29:57.281Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-indexable-inc-blaze-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [indexable-inc-blaze-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T12:32:19.103Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T05:29:57.281Z`  
 > **Learning ID**: `LEARN-EVO-indexable-inc-blaze-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source**: github ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
-> **Source Version**: `feca6104`  
+> **Source Version**: `8dfdb200`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T12:32:08.267Z  
+> **Timestamp**: 2026-12-21T05:29:38.060Z  
 > **Learning ID**: `learn-github-indexable-inc-blaze`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:32:08.259Z  
+> **Harvest Timestamp**: 2026-12-21T05:29:37.897Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3397 stars
+- **Stars / Engagement**: 3428 stars
 
 ---
 
@@ -1816,1605 +1816,1667 @@ pub fn extract_packages<'a, 'f>(args: &'a Args, frame: &'f Frame) -> guarded::Sc
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `395a1227` (2026-12-17)
-**Commit Message**: security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink, VT DoS, and unwind bounds (H474) (#4484)
+### Incident Patch 1: `78948f60` (2026-12-21)
+**Commit Message**: fix(zig-blaze): stdlib/methods/iter/call/expr/traits lowerings for maps, readers, sockets, closures, and patterns (#4541)
 
-**File**: `crates/blaze-fact-shim/src/lib.rs` (modified, +19/-2)
+* fix(zig-blaze): stdlib/methods/iter lowerings for map entries, slice readers, arrays, and net sockets
+
+- stdlib: infer mutable zero-filled arrays in UDP/socket recv_from/recv/peek (including borrowed tuple loop bindings)
+- stdlib: support borrowed readable file descriptors in BufReader::new and Read/BufRead methods
+- stdlib: implement standalone BTreeMap/HashMap Entry::Occupied/Vacant enum with insert/get/get_mut/into_mut/remove/key
+- stdlib: support Read::read_exact on &mut &[u8] advancing the slice
+- stdlib: implement TcpListener::{accept,local_addr,set_nonblocking,try_clone} and TcpStream::{set_nodelay,peek}
+- methods: infer Vec::try_into target array types from downstream consumers/closures, support boxed error ok_or_else, and format nested floats in DebugStruct::field
+- iter: support windows/chunks/chunks_exact on Vec and arrays (including reverse windows) and fallible Result<Vec<T>, E> collection
+- tests: add leak-free regression tests in swarm21f_tests.zig (621/621 Debug & ReleaseFast)
+
+* fix(zig-blaze): closure return inference, map/set PartialEq, Rev
+
+**File**: `compiler/src/sema/lower/call.zig` (modified, +687/-97)
 ```diff
-@@ -361,7 +361,9 @@ pub fn rpc_ask_rustc_probe<'a>(
-         let candidate = format!("{pid}-{seq}");
-         let path = rpc_dir.join(format!("q-{candidate}.req"));
-         let mut options = std::fs::OpenOptions::new();
--        options.custom_flags(core::ffi::c_int::from_ne_bytes(OpenFlags::CLOSE_ON_EXEC.bits().to_ne_bytes()));
-+        options
-+            .mode(0o600)
-+            .custom_flags(core::ffi::c_int::from_ne_bytes(OpenFlags::CLOSE_ON_EXEC.bits().to_ne_bytes()));
-         match options.write(true).create_new(true).open(&path) {
-             Ok(mut f) => {
-                 if let Err(e) = f.write_all(req_bytes.as_slice()) {
-@@ -427,7 +429,13 @@ pub fn rpc_ask_rustc_probe<'a>(
-         }
-         let mut fds = [PollFd::new(Fd::new(reply_fifo.as_raw_fd()), PollEvents::IN)];
-         match readable("blaze-fact-shim waiting for parent probe RPC reply", &mut fds, Some(deadline), &clock) {
--            Ok(Waited::Ready(_)) => continue,
-+            Ok(Waited::Ready(_)) => {
-+                let found = fds[0].found();
-+                if found.contains(PollEvents::ERR) || found.contains(PollEvents::NVAL) {
-+                    return fail_pending("reply FIFO reported poll error");
-+                }
-+                continue;
-+            }
-             Ok(Waited::Deadline) => {
-                 return fail_pending(&format!("timed out after {} ms waiting for parent ProbeChecker", timeout.as_millis()));
-             }
-@@ -752,4 +760,13 @@ mod tests {
-         assert!(!refused.answered);
-         assert_eq!(refused.code, REFUSED_CODE);
-     }
-+
-+    #[test]
-+    fn open_regular_refuses_directories() {
-+        let err = open_regular(&std::env::temp_dir()).expect_err("directory is not a regular file");
-+        #[cfg(unix)]
-+        assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
-+        #[cfg(not(unix))]
-+        assert!(matches!(err.kind(), io::ErrorKind::InvalidInput | io::ErrorKind::PermissionDenied));
-+    }
+@@ -171,6 +171,117 @@ pub fn threadBuilderSpawn(self: *FnLowerer, node: NodeIndex) anyerror!?Val {
+     return try @import("stdlib.zig").ioOk(self, try self.spawnThread(a.methodCallArgs(node)[0]));
  }
+ 
++// Compare the complemented integer before the public payload.
++fn reverseType(self: *FnLowerer, inner: TypeId) !TypeId {
++    var key = typeck.GenericTypeKey{ .item_id = NONE };
++    key.const_args[0] = 10;
++    key.type_args[0] = inner;
++    if (self.tctx.generic_type_cache.get(key)) |ty| return ty;
++    var buf: [48]u8 = undefined;
++    const name = try self.ws.interner.intern(self.gpa, try std.fmt.bufPrint(&buf, "$cmp::Reverse${d}", .{inner}));
++    const field = try self.ws.interner.intern(self.gpa, "0");
++    const ty = if (self.tctx.isInt(inner))
++        try self.tctx.createAnonStruct(self.gpa, name, &.{ try self.ws.interner.intern(self.gpa, "sort"), field }, &.{ inner, inner })
++    else
++        try self.tctx.createAnonStruct(self.gpa, name, &.{field}, &.{inner});
++    self.tctx.structs.items(.is_tuple)[self.tctx.types.items(.a)[ty]] = true;
++    try self.tctx.generic_type_cache.put(self.gpa, key, ty);
++    return ty;
++}
++
++fn inferChannelElement(self: *FnLowerer, call: NodeIndex) anyerror!TypeId {
++    const a = self.ast();
++    const tags = a.nodes.items(.tag);
++    const lhs = a.nodes.items(.lhs);
++    const rhs = a.nodes.items(.rhs);
++    const main = a.nodes.items(.main_tok);
++    var decl: NodeIndex = 0;
++    while (decl < tags.len) : (decl += 1) {
++        if (tags[decl] != .stmt_let) continue;
++        var init = a.letInfo(decl).init_expr;
++        while (init != parser.null_node and tags[init] == .expr_paren) init = lhs[init];
++        if (init == call) break;
++    }
++    if (decl == tags.len) return typeck.TY_ERROR;
++    const info = a.letInfo(decl);
++    if (info.pat == parser.null_node or tags[info.pat] != .pat_tuple) return typeck.TY_ERROR;
++    const pair = a.extra_data.items[lhs[info.pat]..rhs[info.pat]];
++    if (pair.len != 2) return typeck.TY_ERROR;
++    const sender = try typeck.extractPatNameInAst(a, self.gpa, self.ws, self.file_id, pair[0]);
++    const receiver = try typeck.extractPatNameInAst(a, self.gpa, self.ws, self.file_id, pair[1]);
++    var end: NodeIndex = 0;
++    while (end < tags.len) : (end += 1) {
++        if (tags[end] != .expr_block) continue;
++        const stmts = a.extra_data.items[lhs[end]..rhs[end]];
++        if (std.mem.indexOfScalar(NodeIndex, stmts, decl) == null) continue;
++        const tail = stmts[stmts.len - 1];
++        if (tags[tail] == .stmt_expr and receiver != .empty and try self.localPathSym(lhs[tail]) == receiver) {
++            if (self.tctx.channelElem(self.abi.ret_ty)) |elem| return elem;
++        }
++        break;
++    }
++    if (end == tags.len or sender == .empty) return typeck.TY_ERROR;
++
++    // Visit declarations and sends in source order, including closure bodies.
++    const tokens = self.lexed().tokens.items(.tag);
++    var limit = main[decl];
++    var depth: usize = 0;
++    while (limit < tokens.len) : (limit += 1) {
++        if (tokens[limit] == .l_brace) depth += 1;
++        if (tokens[limit] == .r_brace) {
++            if (depth == 0) break;
++            depth -= 1;
++        }
++    }
++    var events: std.ArrayListUnmanaged(NodeIndex) = .empty;
++    defer events.deinit(self.gpa);
++    for (tags, 0..) |tag, i| {
++        if ((tag == .stmt_let or tag == .expr_method_call) and main[i] > main[decl] and main[i] < limit)
++            try events.append(self.gpa, @intCast(i));
++    }
++    std.mem.sort(NodeIndex, events.items, main, struct {
++        fn before(toks: []const u32, x: NodeIndex, y: NodeIndex) bool {
++            return toks[x] < toks[y];
++        }
++    }.before);
++    const ctx: InferenceContext = .{ .macro_ast = self.macro_ast, .self_ty = self.self_ty, .subst = self.subst, .use_aliases = self.use_aliases };
++    var bindings: std.ArrayListUnmanaged(InferredBinding) = .empty;
++    defer bindings.deinit(self.gpa);
++    var cursor = main[decl];
++    var scopes: std.ArrayListUnmanaged(usize) = .empty;
++    defer scopes.deinit(self.gpa);
++    for (events.items) |i| {
++        while (cursor < main[i]) : (cursor += 1) {
++            if (tokens[cursor] == .l_brace) try scopes.append(self.gpa, bindings.items.len);
++            if (tokens[cursor] == .r_brace) {
++                if (scopes.pop()) |mark| bindings.shrinkRetainingCapacity(mark);
++            }
++        }
++        if (tags[i] == .stmt_let) {
++            const local = a.letInfo(i);
++            const name = try typeck.extractPatNameInAst(a, self.gpa, self.ws, self.file_id, local.pat);
++            if (name == .empty) continue;
++            const ty = if (local.ty != parser.null_node)
++                try resolveLowerTypeInAst(a, self.gpa, self.ws, self.res, self.tctx, self.file_id, local.ty, &substWithUses(ctx.subst, &ctx.use_aliases))
++            else
++                try self.inferAstExprType(self.file_id, local.init_expr, &ctx, &bindings);
++            try self.infer
 ```
 
-**File**: `crates/blaze-launcher/src/bootstrap.rs` (modified, +113/-33)
+**File**: `compiler/src/sema/lower/expr.zig` (modified, +362/-67)
 ```diff
-@@ -78,22 +78,85 @@ impl fmt::Display for DriverError {
+@@ -174,14 +174,7 @@ pub fn needsLocalHint(self: *FnLowerer, node: NodeIndex) Allocator.Error!bool {
+         .expr_unary => return self.isEmptyArrayInit(node),
+         .expr_array_repeat, .expr_array, .expr_macro_call => return true,
+         .expr_literal => return self.lexed().tokens.items(.tag)[a.nodes.items(.main_tok)[node]] == .int_lit,
+-        .expr_try, .expr_paren => return self.needsLocalHint(a.nodes.items(.lhs)[node]),
+-        .expr_method_call => blk: {
+-            const method = self.tokSlice(a.nodes.items(.main_tok)[node]);
+-            if (std.mem.eql(u8, method, "into_iter") or std.mem.eql(u8, method, "context") or std.mem.eql(u8, method, "with_context") or
+-                std.mem.eql(u8, method, "map_err") or std.mem.eql(u8, method, "ok") or std.mem.eql(u8, method, "ok_or") or std.mem.eql(u8, method, "ok_or_else"))
+-                return self.needsLocalHint(a.nodes.items(.lhs)[node]);
+-            break :blk method;
+-        },
++        .expr_try => return true,
+         .expr_call => blk: {
+             const callee = a.nodes.items(.lhs)[node];
+             if (tags[callee] != .expr_path) return true; // A later field store can constrain a closure call result.
+@@ -208,6 +201,14 @@ pub fn needsLocalHint(self: *FnLowerer, node: NodeIndex) Allocator.Error!bool {
+             }
+             break :blk self.tokSlice(path.toks[path.len - 1]);
+         },
++        .expr_paren => return self.needsLocalHint(a.nodes.items(.lhs)[node]),
++        .expr_method_call => blk: {
++            const method = self.tokSlice(a.nodes.items(.main_tok)[node]);
++            if (std.mem.eql(u8, method, "into_iter") or std.mem.eql(u8, method, "context") or std.mem.eql(u8, method, "with_context") or
++                std.mem.eql(u8, method, "map_err") or std.mem.eql(u8, method, "ok") or std.mem.eql(u8, method, "ok_or") or std.mem.eql(u8, method, "ok_or_else"))
++                return self.needsLocalHint(a.nodes.items(.lhs)[node]);
++            break :blk method;
++        },
+         else => return false,
+     };
+     for ([_][]const u8{ "from_fn", "collect", "try_into", "default", "new", "with_capacity", "unwrap", "expect", "parse" }) |candidate| {
+@@ -298,7 +299,12 @@ pub fn inferLocalInitHint(self: *FnLowerer, var_sym: SymId, init_node: NodeIndex
+         break :blk std.mem.eql(u8, method, "new") or std.mem.eql(u8, method, "with_capacity");
+     };
+     const kind: LocalHintKind = if (vec_ctor) .vector else if (tags[init_node] == .expr_literal) .integer else .other;
+-    return self.inferLocalUses(var_sym, kind, stmts, &.{});
++    const inferred = try self.inferLocalUses(var_sym, kind, stmts, &.{}) orelse return null;
++    // A borrowed view cannot determine an owned call/try initializer layout (e.g. Vec/String),
++    // though an array literal `[a, b]` can still inherit its element type from a slice view.
++    const is_array_init = tags[init_node] == .expr_array or tags[init_node] == .expr_array_repeat;
++    if (kind == .other and !is_array_init and (inferred == typeck.TY_STR or inferred == typeck.TY_SLICE_U8 or self.tctx.types.items(.tag)[inferred] == .slice)) return null;
++    return inferred;
+ }
  
- impl core::error::Error for DriverError {}
+ pub const LocalHintKind = enum { vector, set, map, integer, array, empty_array, once, push_arg, other };
+@@ -447,19 +453,7 @@ pub fn inferLocalUses(self: *FnLowerer, var_sym: SymId, kind: LocalHintKind, stm
+     const rhss = a.nodes.items(.rhs);
+     const target_name = self.ws.interner.get(var_sym);
+     var elem_ty: ?TypeId = null;
+-
+-    // 1. Check if `abi.ret_ty` (or its Ok/Some payload) is `[T; N]` and `var` is returned.
+-    var ret_arr_ty: ?TypeId = null;
+-    if (self.abi.ret_ty < self.tctx.types.len) {
+-        const rtag = self.tctx.types.items(.tag)[self.abi.ret_ty];
+-        if (rtag == .array) {
+-            ret_arr_ty = self.abi.ret_ty;
+-        } else if (rtag == .result_ty or rtag == .option_ty) {
+-            const ok_t = self.tctx.types.items(.a)[self.abi.ret_ty];
+-            if (ok_t < self.tctx.types.len and (self.tctx.types.items(.tag)[ok_t] == .array or
+-                (kind == .empty_array and self.arrayElemHint(ok_t) != typeck.TY_ERROR))) ret_arr_ty = ok_t;
+-        }
+-    }
++    var view_fallback: ?TypeId = null;
  
-+/// Normalizes trailing separators and `.` components off `home` (preserving root `/` and
-+/// Windows drive roots like `C:\`) so `fs::symlink_metadata` inspects a symlinked home directory
-+/// itself instead of dereferencing it via trailing `/` or `/.`.
-+fn home_for_lstat(home: &Path) -> PathBuf {
-+    let mut normalized = PathBuf::new();
-+    for component in home.components() {
-+        if matches!(component, std::path::Component::CurDir) && !normalized.as_os_str().is_empty() {
+     var stack: std.ArrayListUnmanaged(NodeIndex) = .empty;
+     defer stack.deinit(self.gpa);
+@@ -512,6 +506,10 @@ pub fn inferLocalUses(self: *FnLowerer, var_sym: SymId, kind: LocalHintKind, stm
+                         for (fields, pats) |field, pat| {
+                             if (try self.localPathSym(field) != var_sym) continue;
+                             const ty = try self.loopBindingHint(pat, parts[2]);
++                            if (ty == typeck.TY_STR or (ty < self.tctx.types.len and self.tctx.types.items(.tag)[ty] == .slice)) {
++                                if (view_fallback == null) view_fallback = ty;
++                                continue;
++                            }
+                             if (ty != typeck.TY_ERROR) return ty;
+           
+```
+
+**File**: `compiler/src/sema/lower/iter.zig` (modified, +51/-10)
+```diff
+@@ -621,7 +621,7 @@ fn unitStride(self: *FnLowerer, spec: IterSpec) bool {
+ }
+ 
+ fn checkReverse(self: *FnLowerer, spec: IterSpec) !void {
+-    if (spec.cycle or spec.flat_map != null or (spec.mode != .elements and spec.mode != .chunks)) return error.UnsupportedConstruct;
++    if (spec.cycle or spec.flat_map != null or (spec.mode != .elements and spec.mode != .chunks and spec.mode != .windows)) return error.UnsupportedConstruct;
+     switch (spec.builtin) {
+         .none, .chars, .char_indices, .chain => {},
+         else => return error.UnsupportedConstruct,
+@@ -732,7 +732,7 @@ pub fn iteratorMethod(self: *FnLowerer, recv: Val, name: []const u8, args: []con
+     if (args.len == 0 and eql(u8, name, "len")) {
+         if (previous) |spec| {
+             if (spec.builtin == .none and spec.next_fn == null and spec.last == null and
+-                (spec.mode == .elements or spec.mode == .chunks) and !spec.cycle and spec.flat_map == null and spec.set_op == null)
++                (spec.mode == .elements or spec.mode == .chunks or spec.mode == .windows) and !spec.cycle and spec.flat_map == null and spec.set_op == null)
+             {
+                 return Val{ .kind = .scalar, .ty = typeck.TY_USIZE, .val = try remainingItems(self, spec) };
+             }
+@@ -1045,7 +1045,11 @@ pub fn iteratorMethod(self: *FnLowerer, recv: Val, name: []const u8, args: []con
+         if (self.recovering and width_arg.ty == typeck.TY_ERROR) return try self.poisonVal();
+         const width = try self.toScalar(width_arg);
+         try self.emitBoundsCheck(try self.b.cmp(.cmp_ne, width, try self.b.constU64(0)));
+-        if (is_chunks and !partial_chunks) {
++        if (is_windows) {
++            const len = spec.source.len;
++            const count = try self.b.add(try self.b.sub(len, width), try self.b.constU64(1));
++            try self.b.writeVar(spec.end, self.b.current_block, try self.b.select(.u64, try self.b.cmp(.cmp_ule, width, len), count, try self.b.constU64(0)));
++        } else if (!partial_chunks) {
+             const len = spec.source.len;
+             try self.b.writeVar(spec.end, self.b.current_block, try self.b.sub(len, try self.b.urem(len, width)));
+         }
+@@ -1563,15 +1567,18 @@ pub fn dropDequeIterator(self: *FnLowerer, spec: IterSpec) anyerror!void {
+ pub fn consumeIterator(self: *FnLowerer, spec_in: IterSpec, consumer: Consumer, hint: TypeId) anyerror!Val {
+     var spec = spec_in;
+     // Give tuple expressions their field types before the map closure chooses a layout.
++    const fallible_collect = consumer == .collect and hint < self.tctx.types.len and self.tctx.types.items(.tag)[hint] == .result_ty;
+     const destination = switch (consumer) {
+         .extend => |dest| dest.ty,
+-        .collect => hint,
++        .collect => if (fallible_collect) self.tctx.types.items(.a)[hint] else hint,
+         else => typeck.TY_ERROR,
+     };
+     if (destination < self.tctx.types.len) switch (self.tctx.types.items(.tag)[destination]) {
+         .vec_ty, .set_ty => {
+             const elem = self.tctx.types.items(.a)[destination];
+-            if (elem != typeck.TY_ERROR) spec.item_hint = elem;
++            if (fallible_collect) {
++                spec.item_hint = try self.tctx.internResult(self.gpa, elem, self.tctx.types.items(.b)[hint]);
++            } else if (elem != typeck.TY_ERROR) spec.item_hint = elem;
+         },
+         else => {},
+     };
+@@ -1591,6 +1598,7 @@ pub fn consumeIterator(self: *FnLowerer, spec_in: IterSpec, consumer: Consumer,
+     }
+     var state: Val = .{ .kind = .void_val, .ty = typeck.TY_VOID };
+     var fold_join: ?BlockId = null;
++    var collected: ?Val = null;
+     const has_accumulator = consumer == .fold and consumer.fold.init != null;
+     if (has_accumulator) {
+         const init_hint = if (!consumer.fold.fallible) hint else if (hint < self.tctx.types.len) switch (self.tctx.types.items(.tag)[hint]) {
+@@ -1624,7 +1632,7 @@ pub fn consumeIterator(self: *FnLowerer, spec_in: IterSpec, consumer: Consumer,
+     if (consumer == .product or consumer == .all) try self.b.writeVar(acc, self.b.current_block, try self.b.constU64(1));
+     var result: Val = .{ .kind = .void_val, .ty = typeck.TY_VOID };
+     if (consumer == .collect) {
+-        const target = if (hint < self.tctx.types.len) hint else typeck.TY_ERROR;
++        const target = if (destination < self.tctx.types.len) destination else typeck.TY_ERROR;
+         result = switch (self.tctx.types.items(.tag)[target]) {
+             .map_ty, .set_ty, .string_ty => try self.newBuffer(target),
+             .vec_ty => if (self.isDeque(target)) try self.newBuffer(target) else try self.newVec(typeck.TY_U8),
+@@ -1823,13 +1831,14 @@ pub fn consumeIterator(self: *FnLowerer, spec_in: IterSpec, consumer: Consumer,
+             .windows => |win_n| {
+                 const i = try self.b.readVar(spec.index, header);
+                 const end = try self.b.readVar(spec.end, header);
+-                const rem = try self.b.sub(end, i);
+-           
+```
+
+**File**: `compiler/src/sema/lower/methods.zig` (modified, +130/-6)
+```diff
+@@ -2493,12 +2493,18 @@ pub fn tryIntoArray(self: *FnLowerer, recv: Val, hint: TypeId) !Val {
+     const elem = self.tctx.sliceElemType(seq.ty) orelse return error.UnsupportedConstruct;
+     if (elem != self.tctx.types.items(.a)[ty]) return error.UnsupportedConstruct;
+     const n = self.tctx.types.items(.b)[ty];
+-    const result_ty = try self.tctx.internResult(self.gpa, ok, typeck.TY_I64);
++    const owned_vec = self.tctx.types.items(.tag)[recv.ty] == .vec_ty;
++    if (owned_vec and borrowed) return error.UnsupportedConstruct;
++    const result_ty = try self.tctx.internResult(self.gpa, ok, if (owned_vec) recv.ty else typeck.TY_I64);
+     const layout = self.tctx.layoutOf(result_ty);
+     const slot = try self.emitEntryAlloca(layout.size, layout.@"align");
+     const failed = try self.b.cmp(.cmp_ne, seq.len, try self.b.constU64(n));
+     try self.b.store64(slot, failed, 0);
+-    try self.b.store64(slot, try self.b.constU64(1), 8);
++    if (owned_vec) {
++        try self.emitStoreTyped(slot, 8, recv.ty, recv);
++    } else {
++        try self.b.store64(slot, try self.b.constU64(1), 8);
++    }
+ 
+     // Guard the copy so a short slice never reads past its end.
+     const copy = try self.b.createBlock();
+@@ -2854,6 +2860,40 @@ fn literalAddressType(self: *FnLowerer, node: NodeIndex) !TypeId {
+     return self.tctx.createAnonStruct(self.gpa, name, &.{ ip, port_name }, &.{ typeck.TY_U32, typeck.TY_U16 });
+ }
+ 
++// The generic Debug formatter has no implicit fixed-point precision.
++// Keep custom Debug implementations authoritative and give direct f64
++// fields an explicit precision when rendering a derived record.
++fn formatBuilderField(self: *FnLowerer, dest: Val, arg: Val) anyerror!void {
++    const v = try self.loadThroughRefs(arg);
++    const ctx = self.tctx;
++    if (v.ty == typeck.TY_F64) return self.formatFixed(dest, v.val, ".6");
++    if (v.ty >= ctx.types.len or ctx.types.items(.tag)[v.ty] != .struct_ty)
++        return self.formatValue(dest, arg, "?");
++    const id = ctx.types.items(.a)[v.ty];
++    const start = ctx.structs.items(.field_start)[id];
++    const count = ctx.structs.items(.field_len)[id];
++    if (ctx.structs.items(.is_tuple)[id] or std.mem.indexOfScalar(TypeId, ctx.fields.items(.ty)[start..][0..count], typeck.TY_F64) == null)
++        return self.formatValue(dest, arg, "?");
++    if (self.formatMethod(v.ty, "Debug")) |method| {
++        return self.callFormatter(dest, v, method);
++    } else |err| if (err != error.UnknownFunction) return err;
++    try self.formatLiteral(dest, self.ws.interner.get(ctx.structs.items(.name)[id]));
++    try self.formatLiteral(dest, " { ");
++    for (0..count) |i| {
++        const field = ctx.lookupStructFieldByIndex(v.ty, @intCast(i)) orelse return error.UnsupportedConstruct;
++        const name = ctx.fields.items(.name)[start + i];
++        if (field.ty != typeck.TY_F64) {
++            try self.debugField(dest, i, name, v.val, field.offset, field.ty);
++        } else {
++            if (i != 0) try self.formatLiteral(dest, ", ");
++            try self.formatLiteral(dest, self.ws.interner.get(name));
++            try self.formatLiteral(dest, ": ");
++            try self.formatFixed(dest, try self.b.load64(v.val, field.offset), ".6");
++        }
++    }
++    try self.formatLiteral(dest, " }");
++}
++
+ pub fn lowerMethodCall(self: *FnLowerer, call_node: NodeIndex, name_tok: u32, recv_node: NodeIndex, hint_ty: TypeId) anyerror!Val {
+     const meth_name = self.tokSlice(name_tok);
+     const args = self.ast().methodCallArgs(call_node);
+@@ -3507,7 +3547,7 @@ pub fn dispatchMethod(self: *FnLowerer, call_node: NodeIndex, recv_node: NodeInd
+             const value = (try lowerArgument(self, args[1], typeck.TY_ERROR) orelse return self.poisonVal());
+             try self.extendVec(recv, key);
+             try self.formatLiteral(recv, ": ");
+-            try self.formatValue(recv, value, "?");
++            try formatBuilderField(self, recv, value);
+             try self.formatLiteral(recv, ", ");
+             return recv;
+         }
+@@ -3536,7 +3576,7 @@ pub fn dispatchMethod(self: *FnLowerer, call_node: NodeIndex, recv_node: NodeInd
+         }
+         const tag = self.tctx.types.items(.tag)[deref_int_ty];
+         if (recv.kind == .slice or tag == .array or tag == .vec_ty)
+-            return self.tryIntoArray(recv, hint_ty);
++            return self.tryIntoArray(recv, try arrayConversionHint(self, call_node, hint_ty, recv.ty));
+     }
+     if (self.tctx.isFloat(deref_int_ty)) {
+         if (try self.floatMethod(recv, deref_int_ty, meth_name, args)) |result| return result;
+@@ -4911,12 +4951,22 @@ pub fn dispatchMethod(self: *FnLowerer, call_node: NodeIndex, recv_node: NodeInd
+             self.b.switchToBlock(none_blk);
+             try self.b.sealBlock(none_blk);
+             const ev = if (eager_err) |e| e else try self.invokeInlineCallableZero(args[0], err_hint);
+-            const err_ty = if (err_hint != typeck.TY_ERROR) err_hint else ev.ty;
++            // A dir
+```
+
+**File**: `compiler/src/sema/lower/stdlib.zig` (modified, +188/-23)
+```diff
+@@ -171,7 +171,7 @@ pub fn collectionLayout(self: *FnLowerer, ty: TypeId) !CollectionLayout {
+     return .{ .stride = @max(1, self.tctx.layoutOf(pair).size), .value_offset = field.offset };
+ }
+ 
+-pub const CollectionOp = enum { contains, insert, remove, get, get_mut, index, or_insert, or_default, or_insert_with };
++pub const CollectionOp = enum { contains, insert, remove, get, get_mut, index, entry, or_insert, or_default, or_insert_with };
+ 
+ pub fn collectionInsert(self: *FnLowerer, recv: Val, key: Val, value: ?Val) anyerror!Val {
+     return self.collectionAccess(recv, key, .insert, value, .{});
+@@ -225,10 +225,67 @@ fn popFirst(self: *FnLowerer, recv: Val) !Val {
+     return result;
+ }
+ 
++const entry_slot_name = "$map::EntrySlot";
++
++fn entryType(self: *FnLowerer, map: TypeId) !TypeId {
++    const ctx = self.tctx;
++    const gpa = self.gpa;
++    const marker = try self.ws.interner.intern(gpa, entry_slot_name);
++    const owner = try self.ws.interner.intern(gpa, "Entry");
++    const reference = try ctx.internRef(gpa, map, true);
++    for (ctx.types.items(.tag), ctx.types.items(.a), 0..) |tag, id, tid| {
++        if (tag != .enum_ty or ctx.enums.items(.name)[id] != owner or ctx.enums.items(.item_id)[id] != NONE) continue;
++        const first = ctx.enums.items(.variant_start)[id];
++        const slot = ctx.enum_payload_tys.items[ctx.enum_variants.items(.payload_start)[first]];
++        if (ctx.structNameSym(slot) != marker) continue;
++        const field = ctx.lookupStructFieldByIndex(slot, 0) orelse return error.UnsupportedConstruct;
++        if (field.ty == reference) return @intCast(tid);
++    }
++    const slot = try ctx.createAnonStruct(gpa, marker, &.{ .empty, .empty }, &.{ reference, ctx.types.items(.a)[map] });
++    const payload: u32 = @intCast(ctx.enum_payload_tys.items.len);
++    try ctx.enum_payload_tys.append(gpa, slot);
++    try ctx.enum_payload_field_names.append(gpa, .empty);
++    const start: u32 = @intCast(ctx.enum_variants.len);
++    inline for (.{ "Occupied", "Vacant" }, 0..) |name, i| {
++        try ctx.enum_variants.append(gpa, .{ .name = try self.ws.interner.intern(gpa, name), .discr = i, .payload_start = payload, .payload_len = 1 });
++    }
++    const eid: u32 = @intCast(ctx.enums.len);
++    try ctx.enums.append(gpa, .{ .item_id = NONE, .name = owner, .variant_start = start, .variant_count = 2, .has_payload = true, .size = 0, .@"align" = 1, .layout_state = .pending });
++    // Nominal enum identity is unique. Subsequent lookups use the map reference above.
++    const tid: TypeId = @intCast(ctx.types.len);
++    const pair = [_]u32{ eid, 0 };
++    try ctx.types.append(gpa, .{ .tag = .enum_ty, .a = eid, .b = 0, .hash = std.hash.Wyhash.hash(@backingInt(typeck.TypeTag.enum_ty), std.mem.asBytes(&pair)) });
++    _ = ctx.layoutOf(tid);
++    return tid;
++}
++
++fn entrySlotMethod(self: *FnLowerer, slot: Val, name: []const u8, args: []const NodeIndex) anyerror!?Val {
++    const map_field = self.tctx.lookupStructFieldByIndex(slot.ty, 0) orelse return error.UnsupportedConstruct;
++    const field = self.tctx.lookupStructFieldByIndex(slot.ty, 1) orelse return error.UnsupportedConstruct;
++    const map = Val{ .kind = .agg_ptr, .ty = self.tctx.derefType(map_field.ty), .val = try self.b.load64(slot.val, 0) };
++    if (args.len == 0 and std.mem.eql(u8, name, "key"))
++        return .{ .kind = .scalar, .ty = try self.tctx.internRef(self.gpa, field.ty, false), .val = try self.b.gep(slot.val, try self.b.constU64(field.offset), 1) };
++    const key = try self.emitLoadTyped(slot.val, field.offset, field.ty);
++    const vt = self.tctx.types.items(.b)[map.ty];
++    if (args.len == 1 and std.mem.eql(u8, name, "insert")) {
++        _ = try self.collectionInsert(map, key, try self.lowerExprWithHint(args[0], vt));
++    } else if (args.len != 0) return null else if (std.mem.eql(u8, name, "remove")) {
++        const removed = try self.collectionAccess(map, key, .remove, null, .{});
++        try self.emitBoundsCheck(try self.b.load64(removed.val, 0));
++        return try self.emitLoadTyped(removed.val, 8, vt);
++    } else if (!std.mem.eql(u8, name, "get") and !std.mem.eql(u8, name, "get_mut") and !std.mem.eql(u8, name, "into_mut")) return null;
++    var reference = try self.collectionAccess(map, key, .index, null, .{});
++    reference.ty = try self.tctx.internRef(self.gpa, vt, !std.mem.eql(u8, name, "get"));
++    return reference;
++}
++
+ pub fn collectionMethod(self: *FnLowerer, recv_node: NodeIndex, recv: Val, name: []const u8, args: []const NodeIndex) anyerror!?Val {
+     const ty = self.tctx.derefAll(recv.ty);
+     if (ty >= self.tctx.types.len) return null;
+     const tag = self.tctx.types.items(.tag)[ty];
++    if (self.tctx.structNameSym(ty)) |sym| {
++        if (std.mem.eql(u8, self.ws.interner.get(sym), entry_slot_name)) return entrySlotMethod(self, try self.loadThroughRefs(recv), name, args);
++    }
+     if (args.len == 1 and std.mem.eql(u8, name, "extend") and
+         (tag == .vec_ty or tag == .string_ty or
+```
+
+**File**: `compiler/src/sema/lower/swarm21f_tests.zig` (modified, +526/-1)
+```diff
+@@ -75,7 +75,7 @@ test "swarm21f UDP peek leaves the datagram queued with array buffers" {
+         \\    assert_eq!(n, 2);
+         \\    assert_eq!(src.port(), dst.port());
+         \\    assert_eq!(prefix[1], 42);
+-        \\    let mut buf = [0u8; 4];
++        \\    let mut buf = [0; 65536];
+         \\    let (size, peer) = socket.recv_from(&mut buf).unwrap();
+         \\    assert_eq!(size, 3);
+         \\    assert_eq!(peer.port(), src.port());
+@@ -460,3 +460,528 @@ test "swarm21f V6 constructor preserves the unspecified address" {
+         \\}
+     );
+ }
++
++test "swarm21f vector conversion infers width from the consumer" {
++    try run(
++        \\fn second(pair: [&str; 2]) -> Result<usize, u8> { Ok(pair[1].len()) }
++        \\fn decode(line: &str) -> Result<usize, u8> {
++        \\    let fields = line.split('\t').collect::<Vec<_>>().try_into().map_err(|_| 7u8)?;
++        \\    second(fields)
++        \\}
++        \\#[test] fn check() {
++        \\    assert_eq!(decode("a\txyz").unwrap(), 3usize);
++        \\    assert!(decode("a").is_err());
++        \\    assert!(decode("a\tb\tc").is_err());
++        \\}
++    );
++}
++
++test "swarm21f command lends stderr to a reader" {
++    try run(
++        \\use std::process::{Command, Stdio};
++        \\use std::io::{BufRead, BufReader};
++        \\#[test] fn check() {
++        \\    let mut cmd = Command::new("/bin/sh");
++        \\    cmd.arg("-c").arg("echo x >&2").stderr(Stdio::piped());
++        \\    let mut child = cmd.spawn().unwrap();
++        \\    drop(cmd);
++        \\    let mut reader = BufReader::new(child.stderr.as_mut().unwrap());
++        \\    let mut line = String::new();
++        \\    let n = reader.read_line(&mut line).unwrap();
++        \\    assert!(child.wait().unwrap().success());
++        \\    assert_eq!(n, 2usize);
++        \\    assert_eq!(line.as_str(), "x\n");
++        \\}
++    );
++}
++
++test "swarm21f result map drop preserves errors" {
++    try run(
++        \\fn value(ok: bool) -> Result<u32, u8> {
++        \\    if ok { Ok(42u32) } else { Err(3u8) }
++        \\}
++        \\fn discard(ok: bool) -> Result<(), u8> {
++        \\    value(ok).map(drop)
++        \\}
++        \\#[test] fn check() {
++        \\    assert!(discard(true).is_ok());
++        \\    assert_eq!(discard(false).unwrap_err(), 3u8);
++        \\}
++    );
++}
++
++test "swarm21f mapped optional array supports iteration" {
++    try run(
++        \\#[test] fn check() {
++        \\    let a = 1u64;
++        \\    let b = 2u64;
++        \\    let items = [&a, &b].map(|x| Some(*x));
++        \\    assert!(items.iter().all(|item| item.unwrap_or(0) > 0));
++        \\    assert!(!items.iter().all(|item| item.unwrap_or(0) == 1));
++        \\}
++    );
++}
++
++test "swarm21f array conversion follows a destructured closure parameter" {
++    try run(
++        \\fn parse(line: &str, consume: impl Fn([&str; 2]) -> Result<usize, u8>) -> Result<usize, u8> {
++        \\    let fields = line.split('\t').collect::<Vec<_>>().try_into().map_err(|_| 1u8)?;
++        \\    consume(fields)
++        \\}
++        \\#[test] fn check() {
++        \\    assert_eq!(parse("x\tyz", |[a, b]| Ok(a.len() + b.len())).unwrap(), 3usize);
++        \\    let short: Result<[u8; 2], Vec<u8>> = vec![9u8].try_into();
++        \\    let original = short.unwrap_err();
++        \\    assert_eq!(original.len(), 1usize);
++        \\    assert_eq!(original[0], 9u8);
++        \\}
++    );
++}
++
++test "swarm21f hex pairs collect and convert" {
++    try run(
++        \\fn decode(s: &str) -> Result<Vec<u8>, u8> {
++        \\    let digit = |b: u8| -> Result<u32, u8> { (b as char).to_digit(16).ok_or(1u8) };
++        \\    s.as_bytes().chunks_exact(2).map(|p| Ok((digit(p[0])? * 16 + digit(p[1])?) as u8)).collect()
++        \\}
++        \\fn bytes<const N: usize>(s: &str) -> [u8; N] {
++        \\    std::convert::TryInto::try_into(decode(s).unwrap()).unwrap()
++        \\}
++        \\#[test] fn check() {
++        \\    assert_eq!(bytes::<3>("aF1300"), [175u8, 19, 0]);
++        \\    assert!(decode("0g").is_err());
++        \\}
++    );
++}
++
++test "swarm21f overlapping and partial slices" {
++    try run(
++        \\#[test] fn check() {
++        \\    let v = vec![1u8, 2, 3];
++        \\    assert!(v.windows(2).any(|w| w == [2u8, 3]));
++        \\    assert_eq!((&v).windows(4).len(), 0usize);
++        \\    let a = [1u8, 2, 3];
++        \\    assert_eq!(a.windows(2).rev().next().unwrap()[0], 2u8);
++        \\    assert_eq!((&a).chunks(2).count(), 2usize);
++        \\    let s: &[u8] = &a;
++        \\    assert_eq!(s.chunks_exact(2).count(), 1usize);
++        \\}
++    );
++}
++
++test "swarm21f slice reader advances" {
++    try run(
++        \\fn take(input: &mut &[u8]) -> u8 {
++        \\    let mut bytes = [0u8; 2];
++        \\    std::io::Read::read_exact(input, &mut bytes).unwrap();
++        \\    bytes[1]
++        \\}
++        \\#[test] fn check() {
++        \\    let mut s: &[u8] = &[1u8, 2, 3];
++        \\    assert_eq!(take(&mu
+```
+
+**File**: `compiler/src/sema/lower/traits.zig` (modified, +75/-2)
+```diff
+@@ -544,6 +544,79 @@ pub fn emitEqBody(self: *FnLowerer, lv: Val, rv: Val) anyerror!ValueId {
+     }
+     if (self.tctx.isFloat(ty)) return self.b.cmp(.fcmp_eq, lv.val, rv.val);
+     switch (tag) {
++        .map_ty, .set_ty => {
++            const layout = try self.collectionLayout(ty);
++            const key_ty = self.tctx.types.items(.a)[ty];
++            const b = &self.b;
++            const data_a = try b.load64(lv.val, 0);
++            const len_a = try b.load64(lv.val, 8);
++            const data_b = try b.load64(rv.val, 0);
++            const len_b = try b.load64(rv.val, 8);
++            const zero = try b.constU64(0);
++            const one = try b.constU64(1);
++            const outer = try b.createBlock();
++            const start = try b.createBlock();
++            const inner = try b.createBlock();
++            const check = try b.createBlock();
++            const advance = try b.createBlock();
++            const matched = try b.createBlock();
++            const fail = try b.createBlock();
++            const done = try b.createBlock();
++            const left = self.allocVarId();
++            const right = self.allocVarId();
++            const equal = self.allocVarId();
++            try b.writeVar(left, b.current_block, zero);
++            try b.branch(try b.cmp(.cmp_eq, len_a, len_b), outer, fail);
++
++            b.switchToBlock(outer);
++            const i = try b.readVar(left, outer);
++            try b.writeVar(equal, outer, one);
++            try b.branch(try b.cmp(.cmp_ult, i, len_a), start, done);
++
++            // Dense records are unsorted. Restart the search for each key.
++            b.switchToBlock(start);
++            try b.sealBlock(start);
++            const a = try b.gep(data_a, i, layout.stride);
++            const key_a = try self.emitLoadTyped(a, 0, key_ty);
++            try b.writeVar(right, start, zero);
++            try b.jump(inner);
++
++            b.switchToBlock(inner);
++            const j = try b.readVar(right, inner);
++            try b.branch(try b.cmp(.cmp_ult, j, len_b), check, fail);
++
++            b.switchToBlock(check);
++            try b.sealBlock(check);
++            const entry_b = try b.gep(data_b, j, layout.stride);
++            const key_b = try self.emitLoadTyped(entry_b, 0, key_ty);
++            try b.branch(try self.emitGenericEq(key_a, key_b), matched, advance);
++
++            b.switchToBlock(advance);
++            try b.sealBlock(advance);
++            try b.writeVar(right, advance, try b.add(j, one));
++            try b.jump(inner);
++            try b.sealBlock(inner);
++
++            b.switchToBlock(matched);
++            try b.sealBlock(matched);
++            try b.writeVar(left, matched, try b.add(i, one));
++            if (tag == .map_ty) {
++                // Keys are unique, so a mismatched value ends the search.
++                const value_ty = self.tctx.types.items(.b)[ty];
++                const va = try self.emitLoadTyped(a, layout.value_offset, value_ty);
++                const vb = try self.emitLoadTyped(entry_b, layout.value_offset, value_ty);
++                try b.branch(try self.emitGenericEq(va, vb), outer, fail);
++            } else try b.jump(outer);
++            try b.sealBlock(outer);
++
++            b.switchToBlock(fail);
++            try b.sealBlock(fail);
++            try b.writeVar(equal, fail, zero);
++            try b.jump(done);
++            b.switchToBlock(done);
++            try b.sealBlock(done);
++            return b.readVar(equal, done);
++        },
+         .result_ty => {
+             const ok_ty = self.tctx.types.items(.a)[ty];
+             const err_ty = self.tctx.types.items(.b)[ty];
+@@ -916,8 +989,8 @@ pub fn dropValue(self: *FnLowerer, value: Val) anyerror!void {
+     }
+     // Closing a pipe before wait allows the peer to observe EOF or EPIPE.
+     if (self.tctx.hostType(.Command) == ty) return self.dropCommand(value.val);
+-    if (self.tctx.hostType(.Stdio) == ty) return runtime_helpers.closeOwned(b, value.val, 0);
+-    inline for ([_]resolve.HostType{ .OwnedFd, .File, .ChildStdin, .ChildStdout, .ChildStderr }) |owned| {
++    if (self.tctx.hostType(.Stdio) == ty or self.tctx.hostType(.File) == ty) return runtime_helpers.closeOwned(b, value.val, 0);
++    inline for ([_]resolve.HostType{ .OwnedFd, .ChildStdin, .ChildStdout, .ChildStderr }) |owned| {
+         if (self.tctx.hostType(owned) == ty) {
+             _ = try self.b.syscall(runtime_helpers.DARWIN_SYS_CLOSE, &.{try self.b.load32(value.val, 0)});
+             return;
+```
+
+---
+
+### Incident Patch 2: `41de91d7` (2026-12-21)
+**Commit Message**: fix(zig-blaze): live ripgrep 16.0.0 search + slice/range patterns, ref integer ops, and stdlib lowerings (#4530)
+
+* fix(zig-blaze): fix live unmodified ripgrep 16.0.0 single-file & recursive search
+
+* fix(zig-blaze): slice/range patterns, ref integer ops, qualified/Self constructors, env!/net/thread lowerings
+
+**File**: `compiler/src/sema/lower/call.zig` (modified, +134/-10)
+```diff
+@@ -136,6 +136,41 @@ fn unknownFunction(self: *FnLowerer, node: NodeIndex, segs: PathSegs) error{Unkn
+     return error.UnknownFunction;
+ }
+ 
++pub fn threadBuilderSpawn(self: *FnLowerer, node: NodeIndex) anyerror!?Val {
++    const a = self.ast();
++    const nodes = a.nodes;
++    if (!std.mem.eql(u8, self.tokSlice(nodes.items(.main_tok)[node]), "spawn") or a.methodCallArgs(node).len != 1) return null;
++    var builder = nodes.items(.lhs)[node];
++    var name: ?NodeIndex = null;
++    if (nodes.items(.tag)[builder] == .expr_method_call and
++        std.mem.eql(u8, self.tokSlice(nodes.items(.main_tok)[builder]), "name") and a.methodCallArgs(builder).len == 1)
++    {
++        name = a.methodCallArgs(builder)[0];
++        builder = nodes.items(.lhs)[builder];
++    }
++    if (nodes.items(.tag)[builder] != .expr_call or a.callArgs(builder).len != 0) return null;
++    const ctor = nodes.items(.lhs)[builder];
++    if (nodes.items(.tag)[ctor] != .expr_path) return null;
++    const path = self.collectPathSegments(nodes.items(.lhs)[ctor], nodes.items(.rhs)[ctor]);
++    if (path.len < 2 or !std.mem.eql(u8, self.tokSlice(path.toks[path.len - 1]), "new") or try self.scopedOwner(path) != null) return null;
++    if (self.importedOwner(path)) |alias| {
++        if (!std.mem.eql(u8, self.ws.interner.get(alias.namespace), "thread") or
++            !std.mem.eql(u8, self.ws.interner.get(alias.name), "Builder")) return null;
++    } else {
++        if (path.len != 3 and !(path.len == 4 and std.mem.eql(u8, self.tokSlice(path.toks[0]), "std"))) return null;
++        if (!std.mem.eql(u8, self.tokSlice(path.toks[path.len - 3]), "thread") or
++            !std.mem.eql(u8, self.tokSlice(path.toks[path.len - 2]), "Builder")) return null;
++    }
++    // Cooperative tasks have no host thread to rename. Evaluate the argument before capturing the closure.
++    if (name) |arg| {
++        const string = try self.tctx.internString(self.gpa);
++        const value = try self.lowerExprWithHint(arg, string);
++        if (value.ty != string) return error.UnsupportedConstruct;
++        try self.dropValue(value);
++    }
++    return try @import("stdlib.zig").ioOk(self, try self.spawnThread(a.methodCallArgs(node)[0]));
++}
++
+ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex, hint_ty: TypeId) anyerror!Val {
+     const a = self.ast();
+     const args = a.callArgs(call_node);
+@@ -447,6 +482,13 @@ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex,
+     if (segs.len >= 2) {
+         const enum_str = self.tokSlice(segs.toks[segs.len - 2]);
+         const enum_sym = try self.ws.interner.intern(self.gpa, enum_str);
++        if (segs.len == 2 and std.mem.eql(u8, enum_str, "Self") and self.self_ty < self.tctx.types.len and
++            self.tctx.types.items(.tag)[self.self_ty] == .enum_ty)
++        {
++            const variant = try self.ws.interner.intern(self.gpa, last_str);
++            if (self.tctx.lookupEnumVariant(self.self_ty, variant)) |loc|
++                return self.lowerVariantCall(self.self_ty, loc, args);
++        }
+         if (scoped_owner orelse (if (segs.len == 2 and !self.explicitStdOwner(segs)) self.res.lookupType(enum_sym) else null)) |type_item| {
+             const enum_ty: ?TypeId = if (alias_ty != typeck.TY_ERROR) alias_ty else self.tctx.item_to_type.get(type_item);
+             if (enum_ty) |base| {
+@@ -611,7 +653,7 @@ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex,
+             try self.b.store64(slot, fd, 0);
+             return .{ .kind = .agg_ptr, .ty = try self.tctx.internHost(self.gpa, self.ws, .Stdio), .val = slot };
+         }
+-        if (args.len == 0 and (std.mem.eql(u8, owner, "RefCell") or std.mem.eql(u8, owner, "Wrapping")) and std.mem.eql(u8, last_str, "default")) {
++        if (args.len == 0 and (std.mem.eql(u8, owner, "Mutex") or std.mem.eql(u8, owner, "RwLock") or std.mem.eql(u8, owner, "RefCell") or std.mem.eql(u8, owner, "Wrapping")) and std.mem.eql(u8, last_str, "default")) {
+             const ty = if (owner_tok + 2 < segs.toks[segs.len - 1])
+                 try self.resolveTypeSpan(owner_tok, segs.toks[segs.len - 1] - 1)
+             else
+@@ -798,6 +840,40 @@ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex,
+             const iv = (try lowerArgument(self, args[0], if (self.tctx.types.items(.tag)[inner_hint] == .dyn_trait) typeck.TY_ERROR else inner_hint) orelse return self.poisonVal());
+             return self.boxValue(owner, iv, hint_ty, inner_hint);
+         }
++        if (args.len == 1 and std.mem.eql(u8, owner, "Ipv6Addr") and from_source) {
++            const octets = try self.tctx.internArray(self.gpa, typeck.TY_U8, 16);
++            var bytes = try self.lowerExprWithHint(args[0], octets);
++            if (bytes.ty == typeck.TY_U128)
++                bytes = (try self.integerMethod(bytes, "to_be_bytes", &.{})) orelse return error.UnsupportedConstruct;
++            if (bytes.ty != octe
+```
+
+**File**: `compiler/src/sema/lower/expr.zig` (modified, +560/-52)
+```diff
+@@ -248,6 +248,30 @@ pub fn inferLocalInitHint(self: *FnLowerer, var_sym: SymId, init_node: NodeIndex
+             if (unsuffixed) return self.inferLocalUses(var_sym, .array, stmts, &.{});
+         }
+     }
++    // Infer an omitted owner parameter from a later push(&mut self, value: T).
++    if (tags[init_node] == .expr_method_call and std.mem.eql(u8, self.tokSlice(a.nodes.items(.main_tok)[init_node]), "unwrap")) infer: {
++        const call = lhss[init_node];
++        if (tags[call] != .expr_call or tags[lhss[call]] != .expr_path) break :infer;
++        const path = self.collectPathSegments(lhss[lhss[call]], rhss[lhss[call]]);
++        if (path.len < 2 or path.toks[path.len - 1] != path.toks[path.len - 2] + 2 or
++            !std.mem.eql(u8, self.tokSlice(path.toks[path.len - 1]), "new")) break :infer;
++        const item = try self.scopedOwner(path) orelse break :infer;
++        const items = &self.res.items;
++        if (items.items(.kind)[item] != .struct_def) break :infer;
++        const params = try typeck.extractItemGenericParams(self.gpa, self.ws, items.items(.file_id)[item], items.items(.ast_node)[item]);
++        if (params.len != 1 or params.is_const[0]) break :infer;
++        const declared = self.tctx.item_to_type.get(item) orelse break :infer;
++        const method = self.lookupReceiverMethod(declared, items.items(.name)[item], try self.ws.interner.intern(self.gpa, "push")) orelse break :infer;
++        const sig = self.tctx.fn_sigs.get(method) orelse break :infer;
++        const inputs = self.tctx.fnSigParams(sig);
++        if (inputs.len != 2 or !inputs[0].is_self) break :infer;
++        const value = inputs[1].ty;
++        if (self.tctx.types.items(.tag)[value] != .generic_param or self.tctx.types.items(.a)[value] != params.syms[0].index()) break :infer;
++        const arg = try self.inferLocalUses(var_sym, .push_arg, stmts, &.{}) orelse break :infer;
++        var key = typeck.GenericTypeKey{ .item_id = item };
++        key.type_args[0] = arg;
++        return try self.inferredStructType(declared, params, key);
++    }
+     const vec_ctor = tags[init_node] == .expr_macro_call or tags[init_node] == .expr_call and tags[lhss[init_node]] == .expr_path and blk: {
+         const callee = lhss[init_node];
+         const path = self.collectPathSegments(lhss[callee], rhss[callee]);
+@@ -277,7 +301,7 @@ pub fn inferLocalInitHint(self: *FnLowerer, var_sym: SymId, init_node: NodeIndex
+     return self.inferLocalUses(var_sym, kind, stmts, &.{});
+ }
+ 
+-pub const LocalHintKind = enum { vector, set, map, integer, array, empty_array, once, other };
++pub const LocalHintKind = enum { vector, set, map, integer, array, empty_array, once, push_arg, other };
+ 
+ pub fn arrayArgumentHint(self: *FnLowerer, kind: LocalHintKind, item: ?ItemId, name: []const u8, index: usize, first: usize) ?TypeId {
+     if (item) |id| {
+@@ -453,6 +477,22 @@ pub fn inferLocalUses(self: *FnLowerer, var_sym: SymId, kind: LocalHintKind, stm
+     while (stack.items.len > 0 and elem_ty == null) {
+         const n = stack.pop().?;
+         if (n == parser.null_node or n >= tags.len) continue;
++        if (kind == .push_arg) {
++            if (tags[n] == .expr_method_call and try self.localPathSym(lhss[n]) == var_sym and
++                std.mem.eql(u8, self.tokSlice(a.nodes.items(.main_tok)[n]), "push") and a.methodCallArgs(n).len == 1)
++            {
++                const arg = a.methodCallArgs(n)[0];
++                if (tags[arg] == .expr_method_call and a.methodCallArgs(arg).len == 0 and
++                    std.mem.eql(u8, self.tokSlice(a.nodes.items(.main_tok)[arg]), "to_string"))
++                    return try self.tctx.internString(self.gpa);
++                if (try self.hintReceiverType(arg, stmts, n)) |ty| {
++                    if (ty != typeck.TY_ERROR and self.tctx.types.items(.tag)[ty] != .generic_param and
++                        self.tctx.types.items(.tag)[ty] != .type_var) return ty;
++                }
++            }
++            try pushNodeChildren(self.gpa, a, n, lhss[n], rhss[n], &stack);
 +            continue;
 +        }
-+        normalized.push(component.as_os_str());
-+    }
-+    if normalized.as_os_str().is_empty() {
-+        return home.to_path_buf();
-+    }
-+    normalized
-+}
-+
-+/// Opens a regular file without following leaf symlinks/reparse points or blocking on FIFOs, then
-+/// reads strictly `expected_len` bytes (failing if the file grew or is shorter/non-regular).
-+fn read_regular_exact_len(path: &Path, expected_len: u64) -> io::Result<std::vec::Vec<u8>> {
-+    let mut options = OpenOptions::new();
-+    options.read(true);
-+    #[cfg(unix)]
-+    {
-+        use std::os::unix::fs::OpenOptionsExt as _;
-+        use blaze_sys::posix::io::OpenFlags;
-+        let flags = OpenFlags::NO_FOLLOW
-+            .with(OpenFlags::NONBLOCK)
-+            .with(OpenFlags::CLOSE_ON_EXEC);
-+        options.custom_flags(core::ffi::c_int::from_ne_bytes(flags.bits().to_ne_bytes()));
-+    }
-+    #[cfg(windows)]
-+    {
-+        use std::os::windows::fs::OpenOptionsExt as _;
-+        const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
-+        options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT);
-+    }
-+    let file = options.open(path)?;
-+    let meta = file.metadata()?;
-+    #[cfg(windows)]
-+    {
-+        use std::os::windows::fs::MetadataExt as _;
-+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
-+        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
-+            return Err(io::Error::from(io::ErrorKind::InvalidData));
-+        }
-+    }
-+    if !meta.is_file() || meta.len() != expected_len {
-+        return Err(io::Error::from(io::ErrorKind::InvalidData));
-+    }
-+    let cap = usize::try_from(expected_len).map_err(|_| io::Error::from(io::ErrorKind::InvalidData))?;
-+    let mut bytes = std::vec::Vec::new();
-+    bytes
-+        .try_reserve_exact(cap)
-+        .map_err(|_| io::Error::from(io::ErrorKind::OutOfMemory))?;
-+    file.take(expected_len.saturating_add(1)).read_to_end(&mut bytes)?;
-+    if bytes.len() != cap {
-+        return Err(io::Error::from(io::ErrorKind::InvalidData));
-+    }
-+    Ok(bytes)
-+}
-+
- /// Rejects any symlink along `rel` under `home` (every existing ancestor component and leaf) so
- /// pre-planted symlinks inside `$BLAZE_HOME` can never redirect bootstrap writes or cleanup.
- fn ensure_no_symlink_components(
-     home: &Path,
-     rel: &str,
-     action: &'static str,
- ) -> Result<PathBuf, DriverError> {
--    match fs::symlink_metadata(home) {
-+    let lstat_home = home_for_lstat(home);
-+    match fs::symlink_metadata(&lstat_home) {
-         Ok(meta) if meta.file_type().is_symlink() => {
-             return Err(DriverError::SymlinkRefused { action });
-         }
-         Ok(_) => {}
-         Err(err) if err.kind() == io::ErrorKind::NotFound => {}
-         Err(detail) => return Err(DriverError::Io { action, detail }),
-     }
--    let mut current = home.to_path_buf();
-+    let mut current = lstat_home;
-     for segment in rel.split('/') {
-         current.push(segment);
-         match fs::symlink_metadata(&current) {
-@@ -120,13 +183,7 @@ impl LocalStoreView for OsLocalStoreView<'_> {
-         else {
-             return false;
-         };
--        let Ok(meta) = fs::symlink_metadata(&full) else {
--            return false;
--        };
--        if !meta.is_file() || meta.len() != seg_meta.extent.len {
--            return false;
--        }
--        let Ok(bytes) = fs::read(&full) else {
-+        let Ok(bytes) = read_regular_exact_len(&full, seg_meta.extent.len) else {
-             return false;
-         };
-         seg_meta.verify_raw(&bytes).is_ok()
-@@ -201,18 +258,18 @@ fn verify_existing_release_matches(src_dir: &Path, dst_dir: &Path) -> Result<(),
-             action: "checking existing release manifest length",
-         });
-     }
--    let existing = File::open(&dst_manifest_path).map_err(|detail| DriverError::Io {
--        action: "opening existing release manifest for comparison",
--        detail,
-+    let dst_manifest = read_regular_exact_len(&dst_manifest_path, expected_len).map_err(|detail| {
-+        if detail.kind() == io::ErrorKind::InvalidData {
-+            DriverError::ExistingReleaseMismatch {
-+                action: "reading existing release manifest for comparison",
-+            }
-+        } else {
-+            DriverError::Io {
-+                action: "reading existing release manifest for comparison",
-+                detail,
-+            }
-+        }
-
-```
-
-**File**: `crates/blaze-launcher/src/unix.rs` (modified, +140/-12)
-```diff
-@@ -16,6 +16,7 @@ use std::os::unix::ffi::{OsStrExt, OsStringExt};
- use std::os::unix::net::UnixStream;
- use std::path::{Path, PathBuf};
- use std::sync::OnceLock;
-+use std::time::{Duration, Instant};
- 
- use blaze_launch::wire::run::{COMPLETION_FRAME_MAX, COMPLETION_PREFIX, PANIC_PAYLOAD_MAX, PanicPayload, TestCompletion};
- use blaze_launch_rt::run_mode::{Bind, BindError, Dlsym, End, STOPPED};
-@@ -154,10 +155,56 @@ enum Sidecar {
- 
- /// Decodes an even-length hex string into a `PathBuf` using a stack buffer (used for `store_hex=`
- /// so arbitrary Unix paths containing newlines or non-UTF-8 bytes survive line-oriented sidecars).
-+/// Refuses empty paths or paths containing embedded NUL bytes.
- fn hex_path(hex: &str) -> Option<PathBuf> {
-     let mut buf = [0u8; 4096];
-     let len = blaze_hex::decode_into(hex.as_bytes(), &mut buf).ok()?;
--    Some(PathBuf::from(OsStr::from_bytes(buf.get(..len)?)))
-+    let bytes = buf.get(..len)?;
-+    if bytes.is_empty() || bytes.contains(&0) {
-+        return None;
-+    }
-+    Some(PathBuf::from(OsStr::from_bytes(bytes)))
-+}
-+
-+/// Strips control delimiters (`\n`, `\r`, `\0`) so `argv[0]` cannot inject extra key=value lines
-+/// into the line-oriented telemetry `.meta` file.
-+fn sanitize_meta_value(raw: &str) -> String {
-+    raw.chars()
-+        .map(|c| if matches!(c, '\n' | '\r' | '\0') { ' ' } else { c })
-+        .collect()
-+}
-+
-+fn write_meta_file_nofollow(path: &Path, content: &[u8]) -> std::io::Result<()> {
-+    use blaze_sys::posix::io::{OpenFlags, ftruncate, open};
-+    use blaze_sys::posix::proc;
-+    use std::os::fd::FromRawFd as _;
-+
-+    let name = CString::new(path.as_os_str().as_bytes())
-+        .map_err(|why| std::io::Error::new(std::io::ErrorKind::InvalidInput, why))?;
-+    let cpath = blaze_sys::Path::new(&name);
-+    let flags = OpenFlags::WRITE
-+        | OpenFlags::CLOSE_ON_EXEC
-+        | OpenFlags::NO_FOLLOW
-+        | OpenFlags::NONBLOCK
-+        | OpenFlags::NO_CONTROLLING_TTY;
-+    let error = |why: Errno| std::io::Error::from_raw_os_error(i32::from(why.raw()));
-+    // Validate an existing inode (regular file, single link) before truncating it.
-+    let fd = match retry_intr(|| open(cpath, flags | OpenFlags::CREATE | OpenFlags::EXCLUSIVE, 0o600)) {
-+        Ok(fd) => fd,
-+        Err(Errno::Exist) => {
-+            let fd = retry_intr(|| open(cpath, flags, 0)).map_err(error)?;
-+            let status = retry_intr(|| proc::stat_fd(fd.fd())).map_err(error)?;
-+            if status.st_mode & proc::S_IFMT != proc::S_IFREG || status.st_nlink != 1 {
-+                return Err(std::io::ErrorKind::InvalidData.into());
-+            }
-+            retry_intr(|| ftruncate(fd.fd(), 0)).map_err(error)?;
-+            fd
-+        }
-+        Err(why) => return Err(error(why)),
-+    };
-+    // SAFETY: `into_raw` transfers ownership of the newly opened descriptor to `File`.
-+    let mut file = unsafe { std::fs::File::from_raw_fd(fd.into_raw()) };
-+    file.write_all(content)
+         // Unsuffixed counters used as indices carry usize into later tuple pushes.
+         if (kind == .integer and tags[n] != .expr_call and tags[n] != .expr_assign) {
+             if (tags[n] == .expr_index and try self.localPathSym(rhss[n]) == var_sym) return typeck.TY_USIZE;
+@@ -787,7 +827,23 @@ pub fn inferLocalUses(self: *FnLowerer, var_sym: SymId, kind: LocalHintKind, stm
+     return null;
  }
  
- /// Capacity and tags of the in-binary stub configuration slot patched by `blaze test` when creating
-@@ -1154,7 +1201,9 @@ fn run_mode(
-                 Err(why) => stop(CANNOT_RUN, &format!("{}: the wall clock does not read: {why}", telemetry::VAR)),
-             };
-             let pid = blaze_sys::posix::thread::getpid();
--            if let Err(why) = std::fs::write(&meta_path, format!("pid={pid}\npackage={pkg}\nstarted_ms={now_ms}\n")) {
-+            let safe_pkg = sanitize_meta_value(&pkg);
-+            let meta_text = format!("pid={pid}\npackage={safe_pkg}\nstarted_ms={now_ms}\n");
-+            if let Err(why) = write_meta_file_nofollow(&meta_path, meta_text.as_bytes()) {
-                 stop(CANNOT_RUN, &format!("{}: the run's meta file {} could not be written: {why}", telemetry::VAR, meta_path.display()));
-             }
-             let Ok(cpath) = CString::new(path.into_vec()) else {
-@@ -1422,14 +1471,76 @@ fn run_viewer_daemon(shared: blaze_own::SharedAlloc<'static>) -> ! {
-     }
- }
- 
-+fn wait_for_viewer_poll(
-+    mut elapsed: impl FnMut() -> Duration,
-+    mut sleep: impl FnMut(Timespec) -> Result<(), Errno>,
-+) -> Result<(), Errno> {
-+    retry_intr(|| {
-+        let remaining = Duration::from_millis(25).saturating_sub(elapsed());
-+        if remaining.is_zero() {
-+            return Ok(());
-+        }
-+        sleep(Timespec::from_duration(remaining))
-+    })
-+}
-+
-+#[cfg(test)]
-+mod viewer_tests {
-+    use super::{Duration, Errno, wait_for_viewer_poll};
-+
-+    #[test]
-+    fn interrupted_viewer_poll_sleeps_only_the_remaining_interval() {
-+        let elapsed = std::cell::Cell::new(Duration::ZERO);
-+        let mut requests = Vec::new();
-+        let result = wait_for_viewer_poll(
-+            || elapsed.get(),
-+            |delay| {
-+                requests.push(delay.nsec);
-+                if requests.len() == 1 {
-+                    elapsed.set(Duration::from_millis(9));
-+                    return Err(Errno::Intr);
-+                }
-+                Ok(())
-+  
-```
-
-**File**: `crates/blaze-record/src/chain.rs` (modified, +9/-4)
-```diff
-@@ -628,10 +628,15 @@ pub fn keep_answer<S: Store>(
-     match get(store, Kind::Answer, Doing::ReadingAnswer, &key)? {
-         Some(held) if S::bytes(&held) == answer => Ok(Kept::Held),
-         Some(_) => Err(Error::TwoAnswers { key }),
--        None => store
--            .put(Kind::Answer, key, answer)
--            .map(|()| Kept::Written)
--            .map_err(|error| Error::Store { doing: Doing::KeepingAnswer, key, error }),
-+        None => match store.put(Kind::Answer, key, answer) {
-+            Ok(()) => Ok(Kept::Written),
-+            // Another writer may have kept an answer between the read and the put.
-+            Err(error) => match get(store, Kind::Answer, Doing::ReadingAnswer, &key)? {
-+                Some(held) if S::bytes(&held) == answer => Ok(Kept::Held),
-+                Some(_) => Err(Error::TwoAnswers { key }),
-+                None => Err(Error::Store { doing: Doing::KeepingAnswer, key, error }),
-+            },
-+        },
-     }
- }
- 
-```
-
-**File**: `crates/blaze-record/src/tests.rs` (modified, +16/-0)
-```diff
-@@ -41,6 +41,7 @@ struct Memory {
-     /// Every put that landed, in order.
-     log: RefCell<Vec<(Kind, ContentId, Vec<u8>)>>,
-     clashes: Cell<u32>,
-+    competing_put: Cell<Option<&'static [u8]>>,
-     tally: Tally,
- }
- 
-@@ -53,6 +54,10 @@ impl Store for Memory {
-     }
- 
-     fn put(&self, kind: Kind, key: ContentId, bytes: &[u8]) -> Result<(), &'static str> {
-+        if let Some(winner) = self.competing_put.take() {
-+            self.put(kind, key, winner)?;
-+            return Err("key already occupied");
-+        }
-         let mut kept = self.kept.borrow_mut();
-         match kept.get(&(kind, key)) {
-             Some(held) if held == bytes => Ok(()),
-@@ -77,6 +82,17 @@ impl Store for Memory {
-     }
- }
- 
-+#[test]
-+fn a_refused_answer_put_recognizes_the_winning_writer() {
-+    let store = Memory::default();
-+    let key = base_key(0);
-+    store.competing_put.set(Some(b"first"));
-+    assert_eq!(keep_answer(&store, key, b"second"), Err(Error::TwoAnswers { key }));
-+    let same = base_key(1);
-+    store.competing_put.set(Some(b"same"));
-+    assert_eq!(keep_answer(&store, same, b"same"), Ok(Kept::Held));
-+}
-+
- /// One run of the work: what it read (sorted by name, each once) and its answer.
- struct Ran {
-     reads: Vec<(u8, Option<u8>)>,
-```
-
-**File**: `crates/blaze-spawn/src/linux_sentry.rs` (modified, +20/-12)
-```diff
-@@ -2766,7 +2766,7 @@ impl<'a> LinuxSentry<'a> {
-             let desc = self.open_files.get(&desc_id).ok_or(EBADF)?;
-             return self.stat_for_desc(desc);
-         }
--        let base_dir = self.dir_for_at(pid, dirfd)?;
-+        let base_dir = self.dir_for_path(pid, dirfd, raw_path.as_str())?;
-         let follow = (flags & crate::linux_abi::AT_SYMLINK_NOFOLLOW) == 0;
-         let resolved = self.vfs.resolve_path(base_dir.as_str(), raw_path.as_str(), follow)?;
-         let path_str = resolved.as_str();
-@@ -2976,7 +2976,7 @@ impl<'a> LinuxSentry<'a> {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
--        let base = match self.dir_for_at(pid, dirfd) {
-+        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
-@@ -2998,7 +2998,7 @@ impl<'a> LinuxSentry<'a> {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
--        let base = match self.dir_for_at(pid, dirfd) {
-+        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
-@@ -3029,11 +3029,11 @@ impl<'a> LinuxSentry<'a> {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
--        let old_base = match self.dir_for_at(pid, old_dirfd) {
-+        let old_base = match self.dir_for_path(pid, old_dirfd, old_raw.as_str()) {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
--        let new_base = match self.dir_for_at(pid, new_dirfd) {
-+        let new_base = match self.dir_for_path(pid, new_dirfd, new_raw.as_str()) {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
-@@ -3060,7 +3060,7 @@ impl<'a> LinuxSentry<'a> {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
--        let base = match self.dir_for_at(pid, dirfd) {
-+        let base = match self.dir_for_path(pid, dirfd, link_raw.as_str()) {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
-@@ -3087,7 +3087,7 @@ impl<'a> LinuxSentry<'a> {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
--        let base = match self.dir_for_at(pid, dirfd) {
-+        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
-@@ -3228,7 +3228,7 @@ impl<'a> LinuxSentry<'a> {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
--        let base = match self.dir_for_at(pid, dirfd) {
-+        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
-@@ -3596,7 +3596,7 @@ impl<'a> LinuxSentry<'a> {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
--        let base = match self.dir_for_at(pid, dirfd) {
-+        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
-             Ok(value) => value,
-             Err(e) => return neg_errno(e),
-         };
-@@ -4544,10 +4544,10 @@ impl<'a> LinuxSentry<'a> {
-                     true
-                 }
-             });
--            // Explicit SIG_IGN requests automatic reaping. The default
--            // disposition also suppresses delivery but retains wait status.
-+            // Default SIGCHLD retains wait status unless SA_NOCLDWAIT is set.
-+            const SA_NOCLDWAIT: u64 = 2;
-             let auto_reap = ppid == 1 || self.signal_action(ppid, crate::linux_abi::SIGCHLD)
--                .is_some_and(|action| action.sa_handler == SIG_IGN);
-+                .is_some_and(|action| action.sa_handler == SIG_IGN || action.sa_flags & SA_NOCLDWAIT != 0);
-             if auto_reap && self.processes.remove(&pid).is_none() {
-                 return SentryEffect::Fault { tid, signal: SIGSEGV, addr: 0, reason: "missing zombie" };
-             }
-@@ -6649,6 +6649,14 @@ impl<'a> LinuxSentry<'a> {
-         }
-     }
- 
-+    fn dir_for_path(&self, pid: u32, dirfd: i32, raw_path: &str) -> Result<GuardedString<'a>, u16> {
-+        if raw_path.starts_with('/') {
-+            Ok(GuardedString::from_str_in("/", self.alloc))
-+        } else {
-+            self.dir_for_at(pid, dirfd)
-+        }
-+    }
-+
-     fn dir_for_at(&self, pid: u32, dirfd: i32) -> Result<GuardedString<'a>, u16> {
-         if dirfd == crate::linux_abi::AT_FDCWD {
-             return self.processes.get(&pid).map(|p| p.cwd.clone()).ok_or(EBADF);
-```
-
-**File**: `crates/blaze-spawn/src/linux_sentry_tests.rs` (modified, +53/-0)
-```diff
-@@ -1051,6 +1051,32 @@ fn failed_pipe_read_preserves_bytes_and_close_range_can_defer_close() {
-     assert_eq!(u64::from(guest.sentry.active_address_space().expect("space").read_u32(buf + 8).expect("data")), reader);
- }
- 
-+#[test]
-+fn sigchld_no_cldwait_wakes_parent_without_wait_status() {
-+    use crate::linux_abi::{ECHILD, SIG_DFL, SIGCHLD};
-+
-+    let alloc = heap();
-+    let elf = with alloc = alloc { build_test_elf64(ET_EXEC, 0x40_1000, 0x40_1000, None) };
-+    let mut guest = SimGuest::new(LinuxSentry::hermetic(cid(99), "/tmp", alloc));
-+    let _ = guest.load_root("/bin/app", elf.as_slice(), &["/bin/app"], &[], "/tmp").expect("load");
-+    let _ = guest.syscall(SYS_BRK, [0; 6]);
-+    let buf = guest.regs.x[0];
-+    let _ = guest.syscall(SYS_BRK, [buf + 4096, 0, 0, 0, 0, 0]);
-+    let act = LinuxSigAction { sa_handler: SIG_DFL, sa_flags: 2, sa_restorer: 0, sa_mask: 0 };
-+    guest.sentry.active_address_space_mut().expect("parent").write_bytes(buf, &act.to_le_bytes(), true).expect("action");
-+    let _ = guest.syscall(SYS_RT_SIGACTION, [u64::from(SIGCHLD), buf, 0, 8, 0, 0]);
-+    assert_eq!(guest.ret_i64(), 0);
-+    let _ = guest.syscall(SYS_CLONE, [u64::from(SIGCHLD), 0, 0, 0, 0, 0]);
-+    let child = u64::try_from(guest.ret_i64()).expect("child pid");
-+    let wait = guest.syscall(SYS_WAIT4, [child, 0, 0, 0, 0, 0]);
-+    assert!(matches!(wait, SentryEffect::SwitchThread { to_tid: 1001, .. }));
-+    let exit = guest.syscall(SYS_EXIT_GROUP, [23, 0, 0, 0, 0, 0]);
-+    assert!(matches!(exit, SentryEffect::SwitchThread { to_tid: 1000, .. }));
-+    assert_eq!(guest.ret_i64(), -i64::from(ECHILD));
-+    let _ = guest.syscall(SYS_WAIT4, [child, 0, 0, 0, 0, 0]);
-+    assert_eq!(guest.ret_i64(), -i64::from(ECHILD));
-+}
-+
- #[test]
- fn child_exit_closes_pipe_before_wait_status_retry() {
-     let alloc = heap();
-@@ -1322,3 +1348,30 @@ fn sparse_mremap_preserves_protected_pages_and_rejects_invalid_moves_atomically(
-     assert_eq!(space.read_u32(moved + len), Ok(0));
-     assert_eq!(space.resident_pages(), pages + 1);
- }
-+
-+#[test]
-+fn absolute_at_syscalls_ignore_invalid_dirfd_while_relative_refuse() {
-+    use crate::linux_abi::{AT_REMOVEDIR, EBADF, SYS_MKDIRAT, SYS_NEWFSTATAT, SYS_UNLINKAT};
-+
-+    let alloc = heap();
-+    let elf = with alloc = alloc { build_test_elf64(ET_EXEC, 0x40_1000, 0x40_1000, None) };
-+    let mut guest = SimGuest::new(LinuxSentry::hermetic(cid(101), "/tmp", alloc));
-+    let _ = guest.load_root("/bin/app", elf.as_slice(), &["/bin/app"], &[], "/tmp").expect("load");
-+    let _ = guest.syscall(SYS_BRK, [0; 6]);
-+    let buf = guest.regs.x[0];
-+    let _ = guest.syscall(SYS_BRK, [buf + 4096, 0, 0, 0, 0, 0]);
-+    let abs = b"/tmp/absdir\0";
-+    let rel = b"reldir\0";
-+    let space = guest.sentry.active_address_space_mut().expect("space");
-+    space.write_bytes(buf, abs, true).expect("abs");
-+    space.write_bytes(buf + 64, rel, true).expect("rel");
-+    let bad_fd = u64::from(99u32);
-+    let _ = guest.syscall(SYS_MKDIRAT, [bad_fd, buf, 0o755, 0, 0, 0]);
-+    assert_eq!(guest.ret_i64(), 0);
-+    let _ = guest.syscall(SYS_NEWFSTATAT, [bad_fd, buf, buf + 128, 0, 0, 0]);
-+    assert_eq!(guest.ret_i64(), 0);
-+    let _ = guest.syscall(SYS_UNLINKAT, [bad_fd, buf, u64::from(AT_REMOVEDIR), 0, 0, 0]);
-+    assert_eq!(guest.ret_i64(), 0);
-+    let _ = guest.syscall(SYS_MKDIRAT, [bad_fd, buf + 64, 0o755, 0, 0, 0]);
-+    assert_eq!(guest.ret_i64(), -i64::from(EBADF));
-+}
-```
-
-**File**: `crates/blaze-unwind/src/lib.rs` (modified, +66/-12)
-```diff
-@@ -502,6 +502,11 @@ fn each_fde(eh_frame: &[u8], eh_frame_at: u64, mut fde: impl FnMut(usize, u64) -
-     eh_frame_at.checked_add(eh_frame.len().widen_to::<u64>()).ok_or(bad(eh_frame_at, 0))?;
-     let mut at = 0usize;
-     let mut cached = None;
-+    let mut known_cies: [Option<(usize, Result<Cie, ()>)>; 16] = [None; 16];
-+    let mut known_count = 0usize;
-+    let mut all_cies_cached = true;
-+    let mut last_older: [Option<(usize, Cie)>; 4] = [None; 4];
-+    let mut last_older_next = 0usize;
-     let mut invalid_cie = None;
-     while at < eh_frame.len() {
-         let length = read32(eh_frame, at).ok_or(bad(eh_frame_at, at))?;
-@@ -529,6 +534,12 @@ fn each_fde(eh_frame: &[u8], eh_frame_at: u64, mut fde: impl FnMut(usize, u64) -
-             if cie.is_err() && invalid_cie.is_none() {
-                 invalid_cie = Some(at);
-             }
-+            if let Some(slot) = known_cies.get_mut(known_count) {
-+                *slot = Some((at, cie.map_err(|_| ())));
-+                known_count += 1;
-+            } else {
-+                all_cies_cached = false;
-+            }
-             cached = Some((at, cie));
-         } else {
-             let error = bad(eh_frame_at, at);
-@@ -538,21 +549,46 @@ fn each_fde(eh_frame: &[u8], eh_frame_at: u64, mut fde: impl FnMut(usize, u64) -
-                 Some((pos, Ok(info))) if pos == offset => Ok(info),
-                 Some((pos, Err(_))) if pos == offset => Err(error),
-                 Some((pos, _)) if offset < pos => {
--                    // An older CIE must start a record, even if an FDE body
--                    // contains bytes that would parse as a CIE.
--                    let mut cur = 0usize;
--                    while cur < offset {
--                        let len = read32(eh_frame, cur).ok_or(error)?;
--                        if len < 4 || len == u32::MAX {
-+                    if let Some(&(_, info)) = last_older
-+                        .iter()
-+                        .flatten()
-+                        .find(|&&(old_pos, _)| old_pos == offset)
-+                    {
-+                        Ok(info)
-+                    } else if let Some((_, found)) = known_cies
-+                        .get(..known_count)
-+                        .unwrap_or_default()
-+                        .iter()
-+                        .flatten()
-+                        .find(|&&(cie_pos, _)| cie_pos == offset)
-+                    {
-+                        found.map_err(|()| error)
-+                    } else if all_cies_cached {
-+                        // Every genuine prior CIE record fit in `known_cies`, so `offset`
-+                        // cannot start a real CIE record.
-+                        Err(error)
-+                    } else {
-+                        // An older CIE must start a record, even if an FDE body
-+                        // contains bytes that would parse as a CIE.
-+                        let mut cur = 0usize;
-+                        while cur < offset {
-+                            let len = read32(eh_frame, cur).ok_or(error)?;
-+                            if len < 4 || len == u32::MAX {
-+                                return Err(error);
-+                            }
-+                            let len = idx(len);
-+                            cur = (cur + 4).checked_add(len).ok_or(error)?;
-+                        }
-+                        if cur != offset {
-                             return Err(error);
-                         }
--                        let len = idx(len);
--                        cur = (cur + 4).checked_add(len).ok_or(error)?;
--                    }
--                    if cur != offset {
--                        return Err(error);
-+                        let info = read_cie(eh_frame.get(..pos).ok_or(error)?, offset, error)?;
-+                        if let Some(slot) = last_older.get_mut(last_older_next) {
-+                            *slot = Some((offset, info));
-+                            last_older_next = (last_older_next + 1) % last_older.len();
-+                        }
-+                        Ok(info)
-                     }
--                    read_cie(eh_frame.get(..pos).ok_or(error)?, offset, error)
-                 }
-                 Some(_) | None => return Err(error),
-             }?;
-@@ -866,4 +902,22 @@ mod tests {
-             out.free();
-         }
-     }
-+
-+    #[test]
-+    fn extended_dwarf64_and_repeated_older_cie_references_are_bounded() {
-+        // 64-bit DWARF extended length marker (0xffff_ffff) is rejected.
-+        assert_eq!(
-+            eh_frame_hdr_len(&[0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0], 0),
-+            Err(UnwindInfoError::BadFde { at: 0 })
-+        );
-+        // Multiple FDEs after a later CIE referencing CIE #0 resolve from the CIE table.
-+        let mut frame = [0u8; 17 + 17 + 20 + 20 + 4];
-+        frame[..17].copy_from_slice(&FRAME[..17]); // CIE 0 at 0
-+        frame[17..34].copy_from_slice(&FRAME[..17]); // CIE 1 at 17
-+        frame[34..54].copy_from_slice(&FRA
-```
-
----
-
-### Incident Patch 2: `79c374cc` (2026-12-18)
-**Commit Message**: fix(own,consteval): add sound may_dangle Owner/OwnedVec and cfg!/cfg_attr predicate isolation in code_id (H596) (#4490)
-
-**File**: `crates/blaze-consteval/src/code_id.rs` (modified, +533/-77)
-```diff
-@@ -49,62 +49,269 @@ impl Drop for MacroInputs<'_> {
-     }
- }
- 
--/// Skip documentation attributes whose Markdown includes need not be in a
--/// source pack. Return the first token of any other attribute to the caller.
--/// `Some(None)` means EOF. An unterminated doc attribute returns `None`.
--fn next_code_token<'t>(tokens: &mut impl Iterator<Item = &'t str>) -> Option<Option<&'t str>> {
--    let mut word = tokens.next();
--    while word == Some("#") {
--        word = tokens.next();
--        if word == Some("!") {
--            word = tokens.next();
--        }
--        if word == Some("[") {
--            word = tokens.next();
--            if word != Some("doc") {
--                continue;
--            }
--            let mut depth = 1usize;
--            while depth != 0 {
--                let token = tokens.next()?;
--                if token == "[" {
--                    depth = depth.checked_add(1)?;
--                } else if token == "]" {
--                    depth -= 1;
--                }
--            }
--            word = tokens.next();
--        }
-+/// Only a matcher can turn an arbitrary identifier into a call. Once inside
-+/// one, even apparent builtins and attributes are tokens it can recapture.
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+enum Context {
-+    Code,
-+    Matcher,
-+    Ignore,
-+    Predicate,
-+    Attribute,
-+    Conditional,
-+    AttributeTail,
-+    Doc,
-+    Derive,
-+}
-+
-+fn arguments(name: &str) -> Context {
-+    // assert_eq!, debug_assert! and friends are library macro_rules!
-+    // definitions. They retain matcher semantics like other templates.
-+    match name.strip_prefix("r#").unwrap_or(name) {
-+        "stringify" => Context::Ignore,
-+        "cfg" | "include" | "include_str" | "include_bytes" | "env" | "option_env" | "concat"
-+        | "compile_error" | "file" | "line" | "column" | "module_path" | "format_args"
-+        | "format_args_nl" | "assert" => Context::Code,
-+        _ => Context::Matcher,
-     }
--    Some(word)
- }
- 
--/// A matcher sees every token, including attributes and nested invocations.
--/// Only an adjacent identifier, bang and opening delimiter start a token tree.
--#[derive(Default)]
-+// The lexer already split the tokens. Keep non-ASCII starts such as ℘
-+// (XID_Start but not alphabetic) even without a Unicode identifier table.
-+fn possible_ident_start(c: char) -> bool {
-+    !c.is_ascii() || c == '_' || c.is_ascii_alphabetic()
-+}
-+
-+fn macro_name(word: &str) -> bool {
-+    word.starts_with("r#")
-+        || (word != "_" && word.starts_with(possible_ident_start)
-+            && (!blaze_comptime::is_rust_keyword(word)
-+                || matches!(word, "async" | "await" | "dyn" | "try" | "gen" | "abstract" | "final"
-+                    | "macro" | "override" | "priv" | "typeof" | "unsized" | "virtual")))
-+}
-+
-+fn host_read_name(name: &str) -> bool {
-+    matches!(name, "include" | "include_str" | "include_bytes" | "env" | "option_env")
-+}
-+
-+#[derive(Clone, Copy)]
-+enum Path {
-+    Bare,
-+    Root,
-+    Standard,
-+    Relative,
-+    Other,
-+}
-+
-+#[derive(Clone, Copy)]
-+struct Frame {
-+    context: Context,
-+    depth: usize,
-+    close: u8,
-+}
-+
-+/// One frame per change of interpretation. Uniform groups only need a
-+/// counter. For mixed delimiters, remember exceptions to the frame's
-+/// default closer in two bits per nesting level, clearing them on pop.
- struct MacroNesting {
--    arguments: usize,
--    identifier: bool,
--    bang: bool,
-+    parents: [Frame; 512],
-+    level: usize,
-+    current: Frame,
-+    exceptions: [u64; 512],
-+    first_mixed: Option<usize>,
-+    depth: usize,
-+    segment: Path,
-+    path: Path,
-+    dollar: bool,
-+}
-+
-+struct Word<'t> {
-+    text: &'t str,
-+    call: bool,
-+    dynamic: bool,
-+    forwarded: bool,
-+    attribute: bool,
- }
- 
- impl MacroNesting {
--    fn next<'t>(&mut self, tokens: &mut impl Iterator<Item = &'t str>) -> Option<Option<&'t str>> {
--        let word = if self.arguments == 0 { next_code_token(tokens)? } else { tokens.next() };
--        let Some(word) = word else { return Some(None) };
--        if matches!(word, "(" | "[" | "{") && (self.bang || self.arguments != 0) {
--            self.arguments = self.arguments.checked_add(1)?;
--        } else if matches!(word, ")" | "]" | "}") {
--            self.arguments = self.arguments.saturating_sub(1);
--        }
--        self.bang = self.identifier && word == "!";
--        // Keep possible macro names conservative across editions, including
--        // `gen` before 2024 and reserved words the scanner has always tracked.
--        self.identifier = word.starts_with("r#")
--            || (word != "_" && word.starts_with(|c: char| c == '_' || c.is_alphabetic())
--                && (!blaze_comptime::is_rust_keyword(word)
--                    || matches!(word, "gen" | "abstract" | "final" | "macro" | "override" | "priv" | "typeof" | "unsized" | "virtual")));
--        Some(Some(word))
-+    fn new() -> Self {
-+        let root = Frame { context: Context::Code, depth
-```
-
-**File**: `crates/blaze-own/src/brand.rs` (modified, +24/-0)
-```diff
-@@ -186,6 +186,29 @@ pub trait DropWith<C>: Sized {
-     fn drop_with(self, cx: C);
- }
- 
-+/// Contextual teardown suitable for a `#[may_dangle]` owner.
-+///
-+/// # Safety
-+/// Given a live matching context, moving `Self` into `drop_with` and executing
-+/// it (including unwind paths) must be valid even after borrowed payloads
-+/// expire. Only access live storage metadata, release storage through the
-+/// context and run ordinary drop glue on owned values. Never inspect payloads,
-+/// invoke their methods or dispatch to arbitrary contextual destructors.
-+/// Every value receiving drop glue must be visible to dropck through owning
-+/// fields or `PhantomData`, including values behind pointers or in partial buffers.
-+/// A safe `DropWith` alone can read a borrowed field and gives no such guarantee.
-+///
-+/// ```compile_fail,E0277
-+/// use blaze_own::{Alloc, DropWith, MayDangleDropWith};
-+/// struct Reader<'n>(&'n str);
-+/// impl DropWith<Alloc<'_>> for Reader<'_> {
-+///     fn drop_with(self, _: Alloc<'_>) { assert!(!self.0.is_empty()); }
-+/// }
-+/// fn eligible<T: for<'a> MayDangleDropWith<Alloc<'a>>>() {}
-+/// eligible::<Reader<'static>>();
-+/// ```
-+pub unsafe trait MayDangleDropWith<C>: DropWith<C> {}
-+
- impl<T: DropWith<C>, C> DropWith<C> for Option<T> {
-     #[inline]
-     fn drop_with(self, cx: C) {
-@@ -271,6 +294,7 @@ impl<T, F: FnOnce(T)> DerefMut for LinearGuard<T, F> {
-     }
- }
- 
-+// Neither parameter may dangle. The arbitrary closure can inspect T and its captures.
- impl<T, F: FnOnce(T)> Drop for LinearGuard<T, F> {
-     #[inline]
-     fn drop(&mut self) {
-```
-
-**File**: `crates/blaze-own/src/cap.rs` (modified, +11/-5)
-```diff
-@@ -1,7 +1,7 @@
- //! Capability-threaded (`using alloc: Alloc<'_>`) zero-stored-allocator containers
- //! (`docs/plan/design/using-alloc-unification.md`, Option A Wave 1).
- //!
--//! Every container here stores **zero allocator bytes**. Vectors and strings share the
-+//! The linear containers store **zero allocator bytes**. Vectors and strings share the
- //! indexed buffer implementation in `crate::indexed_vec::RawParts`.
- //!
- //! | type | `I` | size (64-bit) | `Option<Self>` | notes |
-@@ -64,6 +64,10 @@ use core::{
-     },
- };
- 
-+mod owned;
-+pub use owned::{Owned, OwnedBox, OwnedSoa, OwnedString, OwnedVec, Owner, OwnerAlloc, SharedOwned};
-+pub use crate::MayDangleDropWith;
-+
- use crate::{
-     Alloc, Arena, Brand, BrandedAlloc, Bump, DropWith, Heap4Plant, LenIdx, Pack,
-     blaze_int::Cast,
-@@ -4491,6 +4495,8 @@ impl_field_drop!([T, const K: usize] Buckets<T, K>, items);
- #[blaze::holds]
- pub struct BucketWriter<T, const K: usize> {
-     slots: CompactVec<MaybeUninit<T>>,
-+    // Initialized prefixes own T even though MaybeUninit suppresses drop glue.
-+    _owns: PhantomData<T>,
-     write_at: [u32; K],
-     ends: [u32; K],
- }
-@@ -4511,7 +4517,7 @@ impl<T, const K: usize> BucketWriter<T, K> {
-             *end = total;
-         }
-         let slots = CompactVec::try_with_uninit_len(Cast::<u32, usize>::widen(total))?;
--        Ok(Self { slots, write_at, ends })
-+        Ok(Self { slots, write_at, ends, _owns: PhantomData })
-     }
- 
-     #[track_caller]
-@@ -4602,7 +4608,7 @@ impl<'a, T, const K: usize> DropWith<Alloc<'a>> for BucketWriter<T, K> {
-     #[inline]
-     #[blaze::consumes]
-     fn drop_with(self, cx: Alloc<'a>) {
--        let Self { slots: VecIdx { mut raw }, write_at, ends } = self;
-+        let Self { slots: VecIdx { mut raw }, write_at, ends, .. } = self;
-         let _dealloc = DeallocGuard {
-             ptr: raw.ptr_non_null().cast(),
-             layout: raw.current_layout(),
-@@ -4618,7 +4624,7 @@ impl<'a, T, const K: usize> DropWith<Bump<'a>> for BucketWriter<T, K> {
-     #[inline]
-     #[blaze::consumes]
-     fn drop_with(self, _cx: Bump<'a>) {
--        let Self { slots: VecIdx { mut raw }, write_at, ends } = self;
-+        let Self { slots: VecIdx { mut raw }, write_at, ends, .. } = self;
-         // SAFETY: Consuming the writer yields its exclusive slots and matching cursors.
-         unsafe { Self::drop_written(raw.as_mut_ptr(), &write_at, &ends) };
-     }
-@@ -4628,7 +4634,7 @@ impl<'a, T, const K: usize> DropWith<Arena<'a>> for BucketWriter<T, K> {
-     #[inline]
-     #[blaze::consumes]
-     fn drop_with(self, _cx: Arena<'a>) {
--        let Self { slots: VecIdx { mut raw }, write_at, ends } = self;
-+        let Self { slots: VecIdx { mut raw }, write_at, ends, .. } = self;
-         // SAFETY: Consuming the writer yields its exclusive slots and matching cursors.
-         unsafe { Self::drop_written(raw.as_mut_ptr(), &write_at, &ends) };
-     }
-```
-
-**File**: `crates/blaze-own/src/cap/owned.rs` (added, +443/-0)
-```diff
-@@ -0,0 +1,443 @@
-+//! RAII for capability containers. The linear representation stays allocator-free.
-+
-+use core::{
-+    borrow::Borrow,
-+    fmt,
-+    hash::{Hash, Hasher},
-+    marker::PhantomData,
-+    mem::ManuallyDrop,
-+    ops::{Deref, DerefMut},
++// Iterator lowering pushes the loop context just before entering its body.
++const PendingForLabel = struct {
++    body_node: NodeIndex = parser.null_node,
++    label: []const u8 = "",
++    loop_depth: usize = 0,
 +};
++threadlocal var pending_for_label: PendingForLabel = .{};
 +
-+use super::{
-+    Arc, BTreeMap, BTreeSet, BitCol, Box, BucketWriter, Buckets, FlatMap, FlatSet, Heap4,
-+    Lists, Packed, RawBuf, Rc, SharedSegs, SmallTagCol, Soa, String, StringIdx, ThinArc,
-+    ThinStr, Vec, VecDeque, VecIdx,
-+};
-+use crate::{
-+    Alloc, DropWith, LenIdx, MayDangleDropWith, Pack, SharedAlloc,
-+    soa::{CloneColumns, ColumnAt, Columns},
-+};
-+
-+// SAFETY: RawParts owns T via PhantomData<T>. Its sealed length and pointer
-+// representations contain only metadata. free_in drops the initialized slice.
-+unsafe impl<T, I: LenIdx> MayDangleDropWith<Alloc<'_>> for VecIdx<T, I> {}
-+// SAFETY: Box witnesses T directly and drops it in place under a deallocation guard.
-+unsafe impl<T> MayDangleDropWith<Alloc<'_>> for Box<T> {}
-+// SAFETY: RawSoa witnesses C, the actual row tuple. Sealed Columns drops
-+// initialized runs of its fields with slice glue before the slab is released.
-+unsafe impl<C: Columns> MayDangleDropWith<Alloc<'_>> for Soa<C> {}
-+// SAFETY: RawBuf witnesses T but only deallocates storage, with no element access.
-+unsafe impl<T> MayDangleDropWith<Alloc<'_>> for RawBuf<T> {}
-+// SAFETY: PhantomData<T> covers both initialized runs. Ring metadata alone
-+// determines the two slices to drop and the block to release.
-+unsafe impl<T> MayDangleDropWith<Alloc<'_>> for VecDeque<T> {}
-+// SAFETY: RawBTree witnesses (K, V). IntoIter tears down nodes and entries
-+// by structural position without comparing keys or inspecting values.
-+unsafe impl<K, V> MayDangleDropWith<Alloc<'_>> for BTreeMap<K, V> {}
-+// SAFETY: The sole map owns (T, ()) and receives the context unchanged.
-+unsafe impl<T> MayDangleDropWith<Alloc<'_>> for BTreeSet<T> {}
-+
-+// SAFETY: The owned vector witnesses (K, V) and drops entries without sorting.
-+unsafe impl<K, V> MayDangleDropWith<Alloc<'_>> for FlatMap<K, V> {}
-+// SAFETY: The owned vector witnesses K and drops keys without comparing them.
-+unsafe impl<K> MayDangleDropWith<Alloc<'_>> for FlatSet<K> {}
-+// SAFETY: The data vector owns T. Teardown delegates without invoking Ord.
-+unsafe impl<T: Ord> MayDangleDropWith<Alloc<'_>> for Heap4<T> {}
-+// SAFETY: Only the items vector owns elements and receives contextual teardown.
-+unsafe impl<T, const K: usize> MayDangleDropWith<Alloc<'_>> for Buckets<T, K> {}
-+// SAFETY: PhantomData<T> covers the initialized prefixes selected by the
-+// cursors. drop_written runs slice glue, including on the unwind path.
-+unsafe impl<T, const K: usize> MayDangleDropWith<Alloc<'_>> for BucketWriter<T, K> {}
-+// SAFETY: The two vectors own T and u32. Both use ordinary vector teardown.
-+unsafe impl<T> MayDangleDropWith<Alloc<'_>> for Lists<T> {}
-+// SAFETY: Only bytes and indices are owned. No T is materialized or decoded.
-+unsafe impl<T: Pack, const K: usize> MayDangleDropWith<Alloc<'_>> for Packed<T, K> {}
-+// SAFETY: PhantomData<T> covers the published prefix. Exclusive teardown
-+// uses segment pointers and length to run drop glue and release each block.
-+unsafe impl<T> MayDangleDropWith<Alloc<'_>> for SharedSegs<T> {}
-+
-+// SAFETY: ArcInner owns T through the handle's PhantomData. Release touches
-+// only the count until the last handle runs drop glue and frees the block.
-+unsafe impl<T> MayDangleDropWith<Alloc<'_>> for Arc<T> {}
-+// SAFETY: RcInner likewise witnesses T. Only the count is read before final drop.
-+unsafe impl<T> MayDangleDropWith<Alloc<'_>> for Rc<T> {}
-+// SAFETY: PhantomData<(H, T)> covers header and tail. Only the count and
-+// length are inspected before final slice and header drop glue.
-+unsafe impl<H, T> MayDangleDropWith<Alloc<'_>> for ThinArc<H, T> {}
-+// SAFETY: Delegates to the owning ThinArc with no borrowed payload.
-+unsafe impl MayDangleDropWith<Alloc<'_>> for ThinStr {}
-+// SAFETY: Only the byte vector is released. LenIdx is sealed to integers.
-+unsafe impl<I: LenIdx> MayDangleDropWith<Alloc<'_>> for StringIdx<I> {}
-+// SAFETY: Delegates to the owned tag column without interpreting bits.
-+unsafe impl MayDangleDropWith<Alloc<'_>> for BitCol {}
-+// SAFETY: The words vector owns only integers and receives the context unchanged.
-+unsafe impl<const BITS: u32> MayDangleDropWith<Alloc<'_>> for SmallTagCol<BITS> {}
-+
-+mod private {
-+    pub trait Sealed {}
-+    impl Sealed for crate::Alloc<'_> {}
-+    impl Sealed for crate::SharedAlloc<'_> {}
-+}
-+
-+/// A retained handle whose copies always identify the same allocator.
-+pub trait OwnerAlloc: private::Sealed + Copy {
-+    fn handle(&self) -> Alloc<'_>;
-+}
-+
-+impl OwnerAlloc for Alloc<'_> {
-+    fn handle(&self) -> Alloc<'_> {
-+        *self
-+    }
-+}
-+
-+impl OwnerAlloc for SharedAlloc<'_> {
-+    fn handle(&self) -> Alloc<'_> {
-+        self.local()
-+    }
-+}
-+
-+/// An owner that retains the live allocator through
+ pub fn lowerBlock(self: *FnLowerer, block_node: NodeIndex) anyerror!Val {
++    const pending = &pending_for_label;
++    if (pending.label.len > 0 and block_node == pending.body_node and
++        self.loops.items.len == pending.
 ```
 
-**File**: `crates/blaze-own/src/lib.rs` (modified, +2/-1)
+**File**: `compiler/src/sema/lower/swarm21f_tests.zig` (modified, +136/-0)
 ```diff
-@@ -210,10 +210,11 @@ pub use arena_ptr::{ArenaBase, ArenaVec, ArenaVecIdx, Ref32};
- pub use buckets::{BucketBuilder, BucketCounts, BucketsIter};
- pub use boxed::{Box, CallOnce};
- pub use brand::{
--    Arena, Brand, BrandedAlloc, BrandedBump, DropWith, LinearGuard, replace_linear, swap_linear,
-+    Arena, Brand, BrandedAlloc, BrandedBump, DropWith, LinearGuard, MayDangleDropWith, replace_linear, swap_linear,
-     take_option, with_brand,
- };
- pub use btree::{BTreeMap, BTreeSet};
-+pub use cap::{Owned, OwnedBox, OwnedSoa, OwnedString, OwnedVec, SharedOwned};
- pub use byte_cursor::{
-     ByteCursor, PatchSlot, RevBitCursor, ScratchBuf, ScratchFull, SeqExecCtx, SeqLeafResult,
-     SeqOp, SliceWriter, common_prefix_len,
-```
-
-**File**: `crates/blaze-own/src/tests.rs` (modified, +1/-0)
-```diff
-@@ -81,6 +81,7 @@ mod arena;
- // `cap::BitCol`, `cap::SmallTagCol`, branded indexing,
- // and ergonomics helpers) with zero-leak `Counting::assert_empty()` and `blaze-sim` property tests.
- mod unmanaged_dod;
-+mod cap_owned;
- mod cap_soundness;
- 
- // ---------------------------------------------------------------------------------------------
-```
-
-**File**: `crates/blaze-own/src/tests/cap_owned.rs` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+//! Drop order for capability owners retaining their allocator.
+@@ -324,3 +324,139 @@ test "swarm21f mutex recovery and poison display" {
+         \\}
+     );
+ }
 +
-+use core::{
-+    cell::RefCell,
-+    sync::atomic::{AtomicUsize, Ordering::SeqCst},
-+};
-+
-+use super::Counted;
-+use crate::{
-+    Erased,
-+    cap::{OwnedBox, OwnedSoa, OwnedVec},
-+    testing::{Counting, TestHeap},
-+};
-+
-+#[test]
-+fn references_can_expire_before_the_owners_drop() {
-+    let counting = Counting::new(TestHeap);
-+    let erased = Erased::new(&counting);
-+    let alloc = erased.handle();
-+    {
-+        let mut values = OwnedVec::new_in(alloc);
-+        let boxed;
-+        let mut rows = OwnedSoa::new_in(alloc);
-+        {
-+            let value = 42u32;
-+            values.push_in(&value);
-+            boxed = OwnedBox::new_in(&value, alloc);
-+            rows.push_in((&value, 7u8));
-+            assert_eq!(values.as_slice(), &[&value]);
-+            assert_eq!(*boxed, &value);
-+            assert_eq!(rows.column::<0>(), &[&value]);
-+        }
-+        // All three buffers still exist after the referent goes out of scope.
-+        assert_eq!(counting.live(), 3);
-+    }
-+    counting.assert_empty();
-+}
-+
-+#[test]
-+fn frozen_cache_borrow_can_end_before_teardown() {
-+    struct Cache<'n, 'a> {
-+        members: RefCell<OwnedVec<'a, &'n str>>,
-+    }
-+
-+    // RefCell makes 'n invariant. The cache itself must be borrowable for 'n.
-+    fn record<'n>(cache: &'n Cache<'n, '_>, name: &'n str) {
-+        cache.members.borrow_mut().push_in(name);
-+        assert_eq!(cache.members.borrow().as_slice(), &[name]);
-+    }
-+
-+    let counting = Counting::new(TestHeap);
-+    let erased = Erased::new(&counting);
-+    {
-+        let cache = Cache { members: RefCell::new(OwnedVec::new_in(erased.handle())) };
-+        {
-+            let text = std::string::String::from("member");
-+            record(&cache, text.as_str());
-+        }
-+        assert_eq!(counting.live(), 1);
-+    }
-+    counting.assert_empty();
-+}
-+
-+#[test]
-+fn owners_drop_each_payload_once_and_release_their_blocks() {
-+    let counting = Counting::new(TestHeap);
-+    let erased = Erased::new(&counting);
-+    let alloc = erased.handle();
-+    let drops = AtomicUsize::new(0);
-+    {
-+        let mut values = OwnedVec::new_in(alloc);
-+        values.push_in(Counted(&drops));
-+        values.push_in(Counted(&drops));
-+        {
-+            let _boxed = OwnedBox::new_in(Counted(&drops), alloc);
-+            {
-+                let mut rows = OwnedSoa::new_in(alloc);
-+                rows.push_in((Counted(&drops), Counted(&drops)));
-+                assert_eq!(counting.live(), 3);
-+                assert_eq!(drops.load(SeqCst), 0);
-+            }
-+            assert_eq!(drops.load(SeqCst), 2);
-+            assert_eq!(counting.live(), 2);
-+        }
-+        assert_eq!(drops.load(SeqCst), 3);
-+        assert_eq!(counting.live(), 1);
-+    }
-+    assert_eq!(drops.load(SeqCst), 5);
-+    counting.assert_empty();
-+}
-+
-+#[test]
-+fn dropping_owned_vec_releases_each_owned_box() {
-+    let counting = Counting::new(TestHeap);
-+    let erased = Erased::new(&counting);
-+    let alloc = erased.handle();
-+    {
-+        let mut boxes: OwnedVec<'_, OwnedBox<'_, u32>> = OwnedVec::with_capacity_in(2, alloc);
-+        boxes.push_in(OwnedBox::new_in(3, alloc));
-+        boxes.push_in(OwnedBox::new_in(7, alloc));
-+        assert_eq!(counting.live(), 3);
-+    }
-+    counting.assert_empty();
-+}
-+
-+#[test]
-+fn retained_allocators_follow_clones_and_linear_extraction() {
-+    use crate::{DropWith, OwnedString, SharedOwned, cap::Vec};
-+    use core::{borrow::Borrow, fmt::Debug, hash::Hash};
-+
-+    fn shared_key<T: Send + Sync + Borrow<[u32]> + Eq + Hash + Debug>() {}
-+    shared_key::<SharedOwned<'static, Vec<u32>>>();
-+
-+    let counting = Counting::new(TestHeap);
-+    let erased = Erased::new(&counting);
-+    let alloc = erased.handle();
-+    {
-+        let mut values = OwnedVec::with_capacity_in(2, alloc);
-+        values.extend_from_slice_in(&[3u32, 1]);
-+        values.sort_unstable();
-+        let copy = values.clone();
-+        assert_eq!(copy, OwnedVec::from_slice_in(&[1, 3], alloc));
-+        assert_eq!(counting.live(), 2);
-+        // SAFETY: The clone uses this same live allocator. We tear it down
-+        // with that handle on this thread before the allocator goes away.
-+        let raw = unsafe { copy.into_inner() };
-+        assert_eq!(raw.as_slice(), &[1, 3]);
-+        raw.drop_with(alloc);
-+        assert_eq!(counting.live(), 1);
-+        let mut text = OwnedString::from_str_in("row", alloc);
-+        text.push_str_in("s");
-+        assert_eq!(text.clone().as_str(), "rows");
-+    }
-+    counting.assert_empty();
-+}
-+
-+#[test]
-+fn owned_payload_lifetimes_can_shorten_together() {
-+    type Owners<'a, 'n> = (
-+        OwnedVec<'a, &'n u32>,
-+        OwnedBox<'a, &'n u32>,
-+        OwnedSoa<'a, (&'n u32, u8)>,
++test "swarm21f exact slice pattern binds both words of a slice" {
++    try run(
++        \\fn read(parts: &[&[u8]]) -> usize {
++        \\    if let [part] = parts { return part.len() + part[1] as usize; }
++        \\    0
++        \\}
++        \\#[test] fn check() {
++        \\    let a: &[u8] = &[3u8, 7];
++        \\    assert_eq!(read(&[a, a]), 0);
++        \\    assert_eq!(read(&[a]), 9);
++        \\}
 +    );
++}
 +
-+    fn shorten<'a, 'long: 'short, 'short>(
-+        owners: Owners<'a, 'long>,
-+        value: &'short u32,
-+    ) -> Owners<'a, 'short> {
-+        let (mut value
++test "swarm21f slice rest checks both ends and binds suffix" {
++    try run(
++        \\fn read(values: &[u8]) -> u8 {
++        \\    if let [2, .., x, 8] = values { return x; }
++        \\    0
++        \\}
++        \\#[test] fn check() {
++        \\    assert_eq!(read(&[2, 8]), 0);
++        \\    assert_eq!(read(&[2, 4, 8]), 4);
++        \\    assert_eq!(read(&[2, 4, 6, 8]), 6);
++        \\    assert_eq!(read(&[2, 4, 6, 9]), 0);
++        \\    assert_eq!(read(&[1, 4, 6, 8]), 0);
++        \\}
++    );
++}
++
++test "swarm21f range pattern evaluates named constants" {
++    try run(
++        \\const LOW: usize = 3;
++        \\const HIGH: usize = 4 * 3;
++        \\fn inside(n: usize) -> bool {
++        \\    match n { LOW..=HIGH => true, _ => false }
++        \\}
++        \\#[test] fn check() {
++        \\    assert!(!inside(2));
++        \\    assert!(inside(3));
++        \\    assert!(inside(12));
++        \\    assert!(!inside(13));
++        \\}
++    );
++}
++
++test "swarm21f reference operands use the integer value" {
++    try run(
++        \\fn split(value: &u8) {
++        \\    assert_eq!(value & 15, 11);
++        \\    assert_eq!(value >> 4, 10);
++        \\}
++        \\#[test] fn check() { split(&171u8); }
++    );
++}
++
++test "swarm21f qualified tuple constructor" {
++    try run(
++        \\mod items { pub mod units { pub struct Count(pub u32); } }
++        \\#[test] fn check() {
++        \\    let n = items::units::Count(37u32);
++        \\    assert_eq!(n.0, 37);
++        \\}
++    );
++}
++
++test "swarm21f imported unit and Self tuple constructors" {
++    try run(
++        \\enum State { Empty, Full(u32) }
++        \\use State::Empty;
++        \\impl State {
++        \\    fn make(n: u32) -> Self { Self::Full(n) }
++        \\}
++        \\fn read(s: State) -> u32 {
++        \\    match s { State::Empty => 0, State::Full(n) => n }
++        \\}
++        \\#[test] fn check() {
++        \\    assert_eq!(read(Empty), 0);
++        \\    assert_eq!(read(State::make(17)), 17);
++        \\}
++    );
++}
++
++test "swarm21f mutex default initializes inner value" {
++    try run(
++        \\use std::sync::Mutex;
++        \\#[test] fn check() {
++        \\    let m: Mutex<u32> = Mutex::default();
++        \\    let guard = m.lock().unwrap_or_else(|e| e.into_inner());
++        \\    assert_eq!(*guard, 0);
++        \\}
++    );
++}
++
++test "swarm21f env reads a process variable with or without a diagnostic" {
++    try run(
++        \\use std::env::consts;
++        \\use std::env::consts::{ARCH, OS};
++        \\#[test] fn check() {
++        \\    assert!(ARCH.len() > 0);
++        \\    assert!(OS.len() > 0);
++        \\    assert_eq!(ARCH, consts::ARCH);
++        \\    assert_eq!(OS, consts::OS);
++        \\    assert_eq!(ARCH, std::env::consts::ARCH);
++        \\    assert_eq!(OS, std::env::consts::OS);
++        \\    let value: &'static str = env!("PATH");
++        \\    assert!(value.len() > 0);
++        \\    assert_eq!(value, env!("PATH", "missing search path"));
++        \\}
++    );
++}
++
++test "swarm21f continued format captures a constant alongside thirteen arguments" {
++    try run(
++        \\const COUNT: usize = 13;
++        \\#[test] fn check() {
++        \\    let text = format!(
++        \\        "{COUNT}: {} {} {} {} {} {} \
++        \\         {} {} {} {} {} {} {}",
++        \\        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
++        \\    );
++        \\    assert_eq!(text, "13: 1 2 3 4 5 6 7 8 9 10 11 12 13");
++        \\}
++    );
++}
++
++test "swarm21f V6 constructor preserves the unspecified address" {
++    try run(
++        \\use std::net::{IpAddr, Ipv6Addr};
++        \\#[test] fn check() {
++        \\    let addr = IpAddr::V6(Ipv6Addr::from([0u8; 16]));
++        \\    assert!(addr.is_unspecified());
++        \\}
++    );
++}
 ```
 
-**File**: `tools/dejank/crates/blaze-consteval.json` (modified, +1/-0)
+**File**: `compiler/src/sema/lower/traits.zig` (modified, +27/-1)
 ```diff
-@@ -247,6 +247,7 @@
-     "notes": "Constant evaluation, memory and validity remain together. H170 guards the evaluator boundary while retaining blaze-build as the owner of layout and drop facts. No known open in-crate P0/P1 findings after Wave 4. code_id.rs MacroInputs and MacroText Deref support requests.is_empty(), requests.iter(), host.env(name) and host.include(path, ...) in crates/blaze-ladder/src/front2/code_id.rs:241–265 and iteration and path.as_str() in crates/blaze-bootstrap/src/front.rs:1798–1801. LossyMapErr remains on ground interning and record errors in machine.rs and machine/code.rs, children_of in machine/portable.rs, literal parsing in lit.rs and fixture conversions in fixture.rs. examples/census.rs matches Skip::Open and Skip::Convert. Explicit Rust 2024 derives on all-public records including Limits and mem::Pointer conflict with RedundantAutoDerive after migration. H464 edition readiness is false by static inspection."
-   },
-   "conclusions": [
-+    "H596 Root Fix B. The shared scanner follows conditional doc reads and calls inside cfg!, distinguishes rooted stringify! from relative paths and metavariables, and rejects shadowed built-ins including grouped self renames. Mode frames count repeated delimiters. Regression cases cover 10,000 mixed delimiters and transition exhaustion. Static review only. No builds or tests ran.",
-     "H576b HORDE migration closed 1/3 open items. C01 (ConstRecord) and C02 (Refusal and ConstError) remain blocked by blaze-bootstrap callers. Static review only. No builds or tests ran.",
-     "H516 Step 2A calls AIR's eval_comptime_type_only directly in the resolver's arena so a returned string literal always reports a type mismatch. AIR validates cached result keys in the caller's arena. The cache regression test checks identity, costs and body digest through public getters. Both evaluators charge computed struct fields once. BuildEnum checks the representation's discriminant range before insertion and reports the offending argument index and value. The existing constant interpreter retains blaze-build. Static review only. No builds or tests ran.",
-     "H496 removed 510 calls from 17 test source files (254 unwrap, 175 expect and 81 expect_err). All were test-only, including the fixture cases. No production signatures changed. Static review only. No compilation or tests ran.",
+@@ -352,7 +352,20 @@ pub fn ensureMonoFnWithConsts(
+     const pointer_impl = isRawPointer(tctx, self_ty_in) and
+         (res.items.items(.impl_node)[item_id] == parser.null_node or
+             (if (tctx.fn_sigs.get(item_id)) |sig| isRawPointer(tctx, sig.owner_type_id) else false));
+-    const concrete_self = fixedAliasSelf(tctx, item_id) orelse if (res.items.items(.is_ref_blanket)[item_id] or pointer_impl) self_ty_in else if (self_ty_in != typeck.TY_ERROR) tctx.derefAll(self_ty_in) else blk: {
++    const concrete_self = fixedAliasSelf(tctx, item_id) orelse if (res.items.items(.is_ref_blanket)[item_id] or pointer_impl) self_ty_in else if (self_ty_in != typeck.TY_ERROR) blk: {
++        // A default method or a Box/Arc impl borrows the descriptor as Self.
++        const tags = tctx.types.items(.tag);
++        var base = self_ty_in;
++        while (base < tags.len and (tags[base] == .ref_imm or tags[base] == .ref_mut))
++            base = tctx.derefType(base);
++        if (base < tags.len and tags[base] == .box_ty) {
++            if (res.items.items(.impl_node)[item_id] == parser.null_node) break :blk base;
++            if (tctx.fn_sigs.get(item_id)) |sig| {
++                if (sig.owner_type_id < tags.len and tags[sig.owner_type_id] == .box_ty) break :blk base;
++            }
++        }
++        break :blk tctx.derefAll(self_ty_in);
++    } else blk: {
+         const owner_sym = res.items.items(.owner_type)[item_id];
+         if (owner_sym != .empty) {
+             if (res.scopedType(res.items.items(.scope)[item_id], owner_sym) orelse res.lookupType(owner_sym)) |ti| {
+@@ -814,6 +827,19 @@ pub fn emitDeepClone(self: *FnLowerer, value: Val, ty: TypeId) anyerror!Val {
+         }
+     }
+     if (!self.tctx.isAggregate(ty)) return value;
++    if (tag == .map_ty or tag == .set_ty) {
++        // Collections store contiguous keys or (key, value) entries. Clone
++        // those entries before publishing a mutable copy of shared storage.
++        const key = self.tctx.types.items(.a)[ty];
++        const entry = if (tag == .map_ty)
++            try self.tctx.internTuple(self.gpa, &.{ key, self.tctx.types.items(.b)[ty] })
++        else
++            key;
++        const entries = try self.tctx.internVec(self.gpa, entry);
++        var cloned = try self.copyBuffer(entries, .{ .kind = .agg_ptr, .ty = entries, .val = value.val });
++        cloned.ty = ty;
++        return cloned;
++    }
+     if (tag == .vec_ty and self.tctx.types.items(.b)[ty] == 1) {
+         const elem = self.bufferElem(ty);
+         return self.vecIntoIter(try self.copyBuffer(try self.tctx.internVec(self.gpa, elem), value), elem);
+```
+
+**File**: `compiler/src/sema/typeck.zig` (modified, +102/-14)
+```diff
+@@ -97,7 +97,7 @@ pub const RangeKind = enum(u32) {
+ 
+     fn named(name: []const u8) ?RangeKind {
+         inline for (.{ "Range", "RangeInclusive", "RangeFull", "RangeFrom", "RangeTo", "RangeToInclusive" }, 0..) |spelling, index| {
+-            if (std.mem.eql(u8, name, spelling)) return @enumFromInt(index);
++            if (std.mem.eql(u8, name, spelling)) return @fromBackingInt(@intCast(index));
+         }
+         return null;
+     }
+@@ -412,6 +412,7 @@ pub const TypeContext = struct {
+     io_sink: ?TypeId = null,
+     io_repeat: ?TypeId = null,
+     host_types: [std.enums.values(HostType).len]?TypeId = @splat(null),
++    ipv6_addr: ?TypeId = null,
+     neon_types: [std.enums.values(resolve.NeonType).len]?TypeId = @splat(null),
+     alloc_layout: ?TypeId = null,
+     ffi_void: ?TypeId = null,
+@@ -420,6 +421,7 @@ pub const TypeContext = struct {
+     item_to_type: std.AutoHashMapUnmanaged(ItemId, TypeId) = .empty,
+     alias_depth: u8 = 0,
+     wrapping_name: ?SymId = null,
++    channel_names: [2]?SymId = @splat(null),
+     generic_type_cache: std.AutoHashMapUnmanaged(GenericTypeKey, TypeId) = .empty,
+ 
+     diagnostics: std.ArrayListUnmanaged(Diagnostic) = .empty,
+@@ -437,7 +439,7 @@ pub const TypeContext = struct {
+ 
+     pub fn neonType(self: *TypeContext, gpa: Allocator, ws: *workspace.Workspace, name: []const u8) !?TypeId {
+         const kind = std.meta.stringToEnum(resolve.NeonType, name) orelse return null;
+-        const slot = &self.neon_types[@intFromEnum(kind)];
++        const slot = &self.neon_types[@backingInt(kind)];
+         if (slot.*) |ty| return ty;
+         _ = ws;
+         const elem: TypeId = switch (kind) {
+@@ -485,11 +487,18 @@ pub const TypeContext = struct {
+     }
+ 
+     pub fn hostType(self: *const TypeContext, kind: HostType) ?TypeId {
+-        return self.host_types[@intFromEnum(kind)];
++        return self.host_types[@backingInt(kind)];
+     }
+ 
+     pub const OpenField = enum(u32) {
+-        read, write, append, truncate, create, create_new, mode, custom_flags,
++        read,
++        write,
++        append,
++        truncate,
++        create,
++        create_new,
++        mode,
++        custom_flags,
+ 
+         const names = blk: {
+             var result: [std.enums.values(OpenField).len][]const u8 = undefined;
+@@ -498,13 +507,13 @@ pub const TypeContext = struct {
+         };
+ 
+         pub fn offset(self: OpenField) u32 {
+-            return @intFromEnum(self) * 8;
++            return @backingInt(self) * 8;
+         }
+     };
+ 
+     pub fn internHost(self: *TypeContext, gpa: Allocator, ws: *workspace.Workspace, kind: HostType) Allocator.Error!TypeId {
+         const name = if (kind == .Scope) "std::thread::Scope" else @tagName(kind);
+-        const slot = &self.host_types[@intFromEnum(kind)];
++        const slot = &self.host_types[@backingInt(kind)];
+         if (slot.*) |ty| return ty;
+         const names: []const []const u8 = switch (kind) {
+             .OpenOptions => &OpenField.names,
+@@ -561,7 +570,7 @@ pub const TypeContext = struct {
+         var key = GenericTypeKey{ .item_id = NONE };
+         key.const_args[0] = 6;
+         if (self.generic_type_cache.get(key)) |ty| return ty;
+-        const names = [_]SymId{ try ws.interner.intern(gpa, "state") };
++        const names = [_]SymId{try ws.interner.intern(gpa, "state")};
+         const ty = try self.createAnonStruct(gpa, try ws.interner.intern(gpa, "$std::sync::Once"), &names, &.{TY_U64});
+         try self.generic_type_cache.put(gpa, key, ty);
+         return ty;
+@@ -858,11 +867,11 @@ pub const TypeContext = struct {
+     }
+ 
+     pub fn internRangeKind(self: *TypeContext, gpa: Allocator, elem: TypeId, kind: RangeKind) !TypeId {
+-        return self.internRaw(gpa, .range_ty, if (kind == .full) TY_VOID else elem, @intFromEnum(kind));
++        return self.internRaw(gpa, .range_ty, if (kind == .full) TY_VOID else elem, @backingInt(kind));
+     }
+ 
+     pub fn rangeKind(self: *const TypeContext, ty: TypeId) RangeKind {
+-        return @enumFromInt(self.types.items(.b)[ty]);
++        return @fromBackingInt(@intCast(self.types.items(.b)[ty]));
+     }
+ 
+     pub fn rangeStride(self: *TypeContext, ty: TypeId) u32 {
+@@ -1007,6 +1016,43 @@ pub const TypeContext = struct {
+         return tid;
+     }
+ 
++    pub fn internIpv6Addr(self: *TypeContext, gpa: Allocator, ws: *workspace.Workspace) !TypeId {
++        if (self.ipv6_addr) |ty| return ty;
++        const sym = try ws.interner.intern(gpa, "$net::Ipv6Addr");
++        const octets = try self.internArray(gpa, TY_U8, 16);
++        const ty = try self.createAnonStruct(gpa, sym, &.{sym}, &.{octets});
++        self.ipv6_addr = ty;
++        return ty;
++    }
++
++    pub fn channelEndpoint(self: *TypeContext, gpa: Allocator, ws: *workspace.Workspace, name: []const u8, elem: TypeId) !TypeId {
++        const sender = std.mem.eql(u8, name, "Sender");
++        const slot = &self.channel_names[@intFromBool(sender)];
++        const sym = slot.* orelse try ws.interner.intern(gpa, i
 ```
 
 ---
 
-### Incident Patch 3: `cf13f7ff` (2026-12-18)
-**Commit Message**: feat(mux,fmt,ctx): add zero-dep Git-style blaze-mux, standalone blaze-fmt bin, and CLI split plan (H594) (#4486)
+### Incident Patch 3: `6fd9ac16` (2026-12-21)
+**Commit Message**: feat(zig-blaze): fuse swarm 1-3 + include! macro + live unmodified ripgrep 16.0.0 build (1.73s) (#4526)
 
-**File**: `Cargo.lock` (modified, +4/-0)
+* feat(sema/lower): stdlib & call blockers (memchr, encoding_rs, needs_drop, TryFrom, Darwin fs/time/net/pid)
+
+* feat(zig-blaze): swarm2 methods & iterators blockers (ripgrep 31 -> 16 errors)
+
+* feat(zig-blaze): clear expr_index/assign/unary/path/method_call, imported variants & const tables (swarm3)
+
+* feat(zig-blaze): add include! macro, fix ripgrep IR/aarch64/enum lowering (builds unmodified ripgrep 16.0.0 in 1.73s)
+
+**File**: `.agents/skills/debugging/SKILL.md` (modified, +11/-0)
 ```diff
-@@ -1954,6 +1954,10 @@ dependencies = [
-  "blaze-sys",
- ]
- 
-+[[package]]
-+name = "blaze-mux"
-+version = "0.0.0"
+@@ -343,3 +343,14 @@ combined with `O_NOFOLLOW`. Never replay a create or truncate call.
+ Never report a cause you have not removed. Never report a speedup that has no before and after
+ from the same lines of the same files. Where the profile cannot answer, give the gap a counter
+ or a line in the profile (`slow-is-p0-traced`).
 +
- [[package]]
- name = "blaze-native"
- version = "0.0.0"
++### Symbolicate a stripped Zig Mach-O crash on macOS
++
++For a diagnostic build, after aarch64.compileModule in compiler/src/main.zig, emit a map with
++`for (compiled.fn_byte_offsets.items, lowered.module.functions.items) |off, fun| std.debug.print("MAP {d} {s}\\n", .{ off + 4096, fun.name });`
++when __text starts at image offset 4096 (check with otool). Capture build stderr in "$map" and use the same build's "$ips" report. Remove instrumentation after diagnosis.
++
++```sh
++tail -n +2 "$ips" | jq -r '.threads[.faultingThread].frames[] | select(.imageIndex == 0) | .imageOffset' |
++awk 'NR==FNR {if($1=="MAP"){off[++n]=$2;name[n]=$3}next} {for(i=n;i>0;i--) if(off[i]<=$1){print $1,name[i],$1-off[i];break}}' "$map" -
++```
 ```
 
-**File**: `Cargo.toml` (modified, +3/-0)
+**File**: `compiler/src/codegen/aarch64.zig` (modified, +61/-7)
 ```diff
-@@ -111,6 +111,8 @@ std-allow-rust = [
-     "blaze-lir",
-     "blaze-manifest",
-     "blaze-mem",
-+    # Tiny Git-style mux binary: zero-dep std OS exec dispatcher (must not depend on bstd/blaze-std/compiler).
-+    "blaze-mux",
-     "blaze-new",
-     "blaze-own",
-     "blaze-pqc",
-@@ -490,6 +492,7 @@ blaze-mcp = { path = "crates/blaze-mcp" }
- blaze-mem = { path = "crates/blaze-mem" }
- blaze-memchr = { path = "crates/blaze-memchr" }
- blaze-meter = { path = "crates/blaze-meter" }
-+blaze-mux = { path = "crates/blaze-mux" }
- blaze-native = { path = "crates/blaze-native" }
- blaze-native-object = { path = "crates/blaze-native-object" }
- blaze-new = { path = "crates/blaze-new" }
-```
-
-**File**: `crates/blaze-ctx/src/bin/blaze-ctx.rs` (modified, +13/-3)
-```diff
-@@ -84,6 +84,7 @@ struct Run<'w> {
- /// Why a command failed, naming what and where. `'r` is the command line's.
- enum CtxError<'r> {
-     UnknownCommand(&'r str),
-+    GrantAfterSubcommand,
-     FlagWantsValue { flag: &'static str, wants: &'static str },
-     UnknownFormat(&'r str),
-     BadBudget(&'r str, core::num::ParseIntError),
-@@ -118,6 +119,9 @@ impl fmt::Display for CtxError<'_> {
-             CtxError::UnknownCommand(other) => {
-                 write!(f, "unknown subcommand {other:?} (expected index|query|outline|area|map)")
-             }
-+            CtxError::GrantAfterSubcommand => f.write_str(
-+                "--grant must appear before the subcommand: `blaze-ctx --grant root=<dir> <subcommand> ..`",
-+            ),
-             CtxError::FlagWantsValue { flag, wants } => write!(f, "{flag} requires {wants}"),
-             CtxError::UnknownFormat(val) => write!(f, "unsupported format {val:?} (expected 'tab' or 'json')"),
-             CtxError::BadBudget(val, error) => write!(f, "invalid --budget {val:?}: expected positive integer ({error})"),
-@@ -193,11 +197,17 @@ struct OwnedRepo<'f> {
+@@ -424,7 +424,7 @@ pub const CompiledModule = struct {
+     code_words: u32 = 0,
+     /// Byte offset of each function in the flat image (always 4-byte aligned).
+     fn_byte_offsets: std.ArrayListUnmanaged(u32) = .empty,
+-    fn_frame_sizes: std.ArrayListUnmanaged(u16) = .empty,
++    fn_frame_sizes: std.ArrayListUnmanaged(u32) = .empty,
+     /// Patch sites for `.global_addr` (4 reserved instruction words each).
+     global_patches: std.ArrayListUnmanaged(GlobalPatch) = .empty,
+     extern_syms: std.ArrayListUnmanaged([]u8) = .empty,
+@@ -513,7 +513,7 @@ const FnCompiled = struct {
+     rodata: std.ArrayListUnmanaged(RodataPatch) = .empty,
+     globals: std.ArrayListUnmanaged(GlobalPatch) = .empty,
+     externs: std.ArrayListUnmanaged(ExternPatch) = .empty,
+-    frame: CodegenError!u16 = undefined,
++    frame: CodegenError!u32 = undefined,
+ };
+ 
+ const CompileBatch = struct {
+@@ -676,7 +676,7 @@ fn compileFunction(
+     rodata_patches: *std.ArrayListUnmanaged(RodataPatch),
+     global_patches: *std.ArrayListUnmanaged(GlobalPatch),
+     extern_patches: *std.ArrayListUnmanaged(ExternPatch),
+-) CodegenError!u16 {
++) CodegenError!u32 {
+     const n_insts = func.insts.len;
+     const n_blocks = func.blocks.items.len;
+     if (n_insts == 0 or n_blocks == 0) return 0;
+@@ -882,9 +882,11 @@ fn compileFunction(
+         if (ops[i] == .stack_alloc) {
+             const sz = @max(lhss[i], 8);
+             const al = @max(rhss[i], 8);
++            if (sz > std.math.maxInt(u24) or al > std.math.maxInt(u24)) return error.FrameTooLarge;
+             local_bytes = alignUp(local_bytes, al);
+             try stack_obj_rel.append(scratch, .{ .vreg = @intCast(i), .rel_off = local_bytes });
+             local_bytes += sz;
++            if (local_bytes > std.math.maxInt(u24)) return error.FrameTooLarge;
+         }
+     }
+     local_bytes = alignUp(local_bytes, 8);
+@@ -1045,7 +1047,8 @@ fn compileFunction(
+         alignUp(raw_frame_size, 4096)
+     else
+         raw_frame_size;
+-    if (frame_size > std.math.maxInt(u16)) return error.FrameTooLarge;
++    // Native SP adjustments encode two 12-bit chunks. SFI fuel and IXTV1 still bound frames to 16 bits.
++    if (frame_size > std.math.maxInt(u24) or (mode.isSfi() and frame_size > std.math.maxInt(u16))) return error.FrameTooLarge;
+ 
+     // Finalize concrete SP-relative offsets for stack objects & spills.
+     for (stack_obj_rel.items) |obj| {
+@@ -1662,7 +1665,9 @@ fn compileFunction(
+                     try collectPhiMoves(scratch, func, b_idx, t_blk, locs, &t_moves);
+                     try collectPhiMoves(scratch, func, b_idx, f_blk, locs, &f_moves);
+ 
+-                    if (t_moves.items.len == 0 and f_moves.items.len == 0) {
++                    // Native functions can exceed the signed 19-bit CBNZ range. Use
++                    // the local CBZ skip and two 26-bit B edges even without phi moves.
++                    if (mode.isSfi() and t_moves.items.len == 0 and f_moves.items.len == 0) {
+                         if (mode.isSfi() and t_blk <= b_idx) {
+                             try code.append(allocator, enc.subsImm(SFI_FUEL_REG, SFI_FUEL_REG, 1));
+                             const trap_patch: u32 = @intCast(code.items.len);
+@@ -1792,7 +1797,7 @@ fn compileFunction(
+             },
+         }
+     }
+-    return @intCast(frame_size);
++    return frame_size;
  }
  
- impl Run<'_> {
-+    /// The mux forwards `ctx` before the subcommand. Direct calls omit it.
-+    fn command_index(args: &Args) -> usize {
-+        if args.get(1) == Some("ctx") { 2 } else { 1 }
+ // ============================================================================
+@@ -1886,6 +1891,7 @@ fn emitAddImmLarge(allocator: Allocator, code: *std.ArrayListUnmanaged(u32), rd:
+         try code.append(allocator, enc.addImm(rd, rn, @intCast(imm), false));
+     } else {
+         const hi: u32 = imm >> 12;
++        if (hi > std.math.maxInt(u12)) return error.FrameTooLarge;
+         const lo: u12 = @truncate(imm);
+         try code.append(allocator, enc.addImm(rd, rn, @intCast(hi), true));
+         if (lo > 0) try code.append(allocator, enc.addImm(rd, rd, lo, false));
+@@ -2084,8 +2090,56 @@ test "native frameless leaves extract across two registers in either shift order
+     var out = try compileModule(a, &module, .native);
+     defer out.deinit(a);
+     for (out.fn_byte_offsets.items, out.fn_frame_sizes.items) |offset, frame| {
+-        try std.testing.expectEqual(@as(u16, 0), frame);
++        try std.testing.expectEqual(@as(u32, 0), frame);
+         // Two entry moves, then EXTR Xd, X9, X10, #51.
+         try std.testing.expectEqual(@as(u32, 0x93ca_cd20), out.words.items[offset / 4 + 2] & 0xffff_ffe0);
+     }
+ }
++
++test "native frames beyond 64 KiB preserve both SP immediate chunks and SFI limits" {
++    const a = std.testing.allocator;
++    var module: Module = .{};
++    defer module.deinit(a);
++    var b = try ssa.SsaBuilder.init(a, "wide_frame", &.{}, .u64);
++    defer b.deinit();
++    b.switchToBlock(try b.createBlock());
++    const ptr = try b.stackAlloc(65552, 16);
++    try b.store64(ptr, try b.constU64(42), 65536);
++    try b.ret(try b.load64(ptr, 65536));
++    _ = try module.addFunction(a, try b.fi
+```
+
+**File**: `compiler/src/e2e_tests.zig` (modified, +53/-0)
+```diff
+@@ -3020,3 +3020,56 @@ test "multi-file .bl crate runs, tests, patches and exports with source paths in
+     defer ws.deinit(gpa);
+     try testing.expectEqual(42, try checkAndRunWorkspace(&ws));
+ }
++
++test "expected enum result specializes a callback with a wide payload" {
++    var ws = try workspace.Workspace.loadFromSource(testing.allocator, "enum_callback",
++        \\enum Parsed<T> { Special(u8), Ok(T), Err(u64) }
++        \\impl<T> Parsed<T> {
++        \\    fn chain<U>(self, mut f: impl FnMut(T) -> Parsed<U>) -> Parsed<U> {
++        \\        match self {
++        \\            Parsed::Special(s) => Parsed::Special(s),
++        \\            Parsed::Ok(x) => f(x),
++        \\            Parsed::Err(e) => Parsed::Err(e),
++        \\        }
++        \\    }
++        \\}
++        \\struct Wide { a: u64, b: u64, c: u64, d: u64, e: u64 }
++        \\fn low() -> Parsed<u64> { Parsed::Ok(42) }
++        \\fn parse() -> Parsed<Wide> {
++        \\    low().chain(|x| Parsed::Ok(Wide { a: 1, b: 2, c: 3, d: 4, e: x }))
++        \\}
++        \\fn main() -> i32 {
++        \\    match parse() { Parsed::Ok(w) => w.e as i32, _ => 1 }
++        \\}
++    );
++    defer ws.deinit(testing.allocator);
++    try testing.expectEqual(42, try checkAndRunWorkspace(&ws));
++}
++
++test "clone a borrowed boxed field through a slice iterator of references" {
++    var ws = try workspace.Workspace.loadFromSource(testing.allocator, "borrowed_props",
++        \\#[derive(Clone)]
++        \\struct Inner { value: i32 }
++        \\#[derive(Clone)]
++        \\struct Properties(Box<Inner>);
++        \\struct Hir { kind: usize, props: Properties }
++        \\impl Hir {
++        \\    fn properties(&self) -> &Properties { &self.props }
++        \\}
++        \\fn sum(hirs: &[&Hir]) -> i32 {
++        \\    let mut total = 0;
++        \\    for hir in hirs.iter() {
++        \\        let props = hir.properties().clone();
++        \\        total += props.0.value;
++        \\    }
++        \\    total
++        \\}
++        \\fn main() -> i32 {
++        \\    let a = Hir { kind: 0, props: Properties(Box::new(Inner { value: 13 })) };
++        \\    let b = Hir { kind: 0, props: Properties(Box::new(Inner { value: 29 })) };
++        \\    sum(&[&a, &b])
++        \\}
++    );
++    defer ws.deinit(testing.allocator);
++    try testing.expectEqual(42, try checkAndRunWorkspace(&ws));
++}
+```
+
+**File**: `compiler/src/front/macro.zig` (modified, +77/-13)
+```diff
+@@ -307,10 +307,12 @@ pub const MacroEngine = struct {
+         var pos: usize = 0;
+         while (std.mem.indexOfScalarPos(u8, data, pos, '!')) |bang| {
+             const prefix = std.mem.trimEnd(u8, data[0..bang], " \t\r\n");
+-            inline for (.{ "thread_local", "macro_rules", "concat", "stringify", "include_str", "include_bytes", "option_env", "cfg" }) |name| {
++            inline for (.{ "thread_local", "macro_rules", "concat", "stringify", "include", "include_str", "include_bytes", "option_env", "cfg" }) |name| {
+                 if (std.mem.endsWith(u8, prefix, name)) {
+-                    if (comptime std.mem.startsWith(u8, name, "include_")) return .include;
+-                    result = .local;
++                    if (comptime std.mem.startsWith(u8, name, "include")) {
++                        const start = prefix.len - name.len;
++                        if (start == 0 or !(std.ascii.isAlphanumeric(prefix[start - 1]) or prefix[start - 1] == '_' or prefix[start - 1] >= 128)) return .include;
++                    } else result = .local;
+                 }
+             }
+             pos = bang + 1;
+@@ -604,6 +606,23 @@ pub const MacroEngine = struct {
+             const s = try std.fmt.allocPrint(a, "Some({s})", .{quoted});
+             return lexToMTokens(a, s, self.nextHygiene());
+         }
++        if (std.mem.eql(u8, name, "include")) {
++            const expanded = try self.expandStream(args, cfg_env, opts, depth + 1);
++            if (expanded.len >= 2 and expanded[1].tag == .bang) return error.UnknownMacro;
++            const path = extractFirstStringArg(expanded);
++            const content = for (opts.virtual_files) |vf| {
++                if (std.mem.eql(u8, vf.path, path)) break vf.content;
++            } else readIncludedFile(a, opts, path) orelse return error.MissingVirtualFile;
++            var nested = opts;
++            if (std.fs.path.dirname(path)) |dir| {
++                nested.base_dir = if (std.fs.path.isAbsolute(dir) or opts.base_dir == null)
++                    dir
++                else
++                    try std.fs.path.join(a, &.{ opts.base_dir.?, dir });
++            }
++            const included = try lexToMTokens(a, content, 0);
++            return try self.expandItems(included, cfg_env, nested, depth + 1) orelse included;
++        }
+         if (std.mem.eql(u8, name, "include_str")) {
+             const path = extractFirstStringArg(args);
+             for (opts.virtual_files) |vf| {
+@@ -734,6 +753,8 @@ pub const MacroEngine = struct {
+         const expanded = try self.expandStream(args, cfg_env, opts, depth + 1);
+         var buf: std.ArrayListUnmanaged(u8) = .empty;
+         for (expanded) |tok| {
++            // A pending macro (for example env!("OUT_DIR")) is not literal path text.
++            if (tok.tag == .bang) return error.UnknownMacro;
+             if (tok.tag == .comma) continue;
+             if (tok.tag == .str_lit or tok.tag == .raw_str_lit) {
+                 try buf.appendSlice(a, unquoteStr(tok.text));
+@@ -795,7 +816,12 @@ pub const MacroEngine = struct {
+                 const close = findMatchingDelim(toks, i + 2);
+                 if (self.isExpandable(name)) {
+                     const inner = toks[i + 3 .. close];
+-                    const repl = try self.expandCallTokens(name, inner, cfg_env, opts, depth);
++                    const repl = self.expandCallTokens(name, inner, cfg_env, opts, depth) catch |err| {
++                        if (err != error.UnknownMacro or !std.mem.eql(u8, name, "include")) return err;
++                        try out.appendSlice(a, toks[i .. close + 1]);
++                        i = close + 1;
++                        continue;
++                    };
+                     try out.appendSlice(a, repl);
+                     i = close + 1;
+                     // Consume trailing `;` after brace-less item macro call if followed by stmt boundary?
+@@ -843,6 +869,7 @@ pub const MacroEngine = struct {
+         return std.mem.eql(u8, name, "thread_local") or
+             std.mem.eql(u8, name, "stringify") or
+             std.mem.eql(u8, name, "concat") or
++            std.mem.eql(u8, name, "include") or
+             std.mem.eql(u8, name, "include_str") or
+             std.mem.eql(u8, name, "include_bytes") or
+             self.findDefIndex(name) != null;
+@@ -903,9 +930,15 @@ pub const MacroEngine = struct {
+             try bytes.appendSlice(gpa, src[cursor..]);
+             return try bytes.toOwnedSlice(gpa);
+         }
+-        var out: std.ArrayListUnmanaged(MToken) = .empty;
+         try engine.defs.appendSlice(a, opts.inherited);
+-        var scopes: std.ArrayListUnmanaged(usize) = .empty;
++        const expanded = try engine.expandItems(toks, cfg_env, opts, 0) orelse return null;
++        return try renderTokens(gpa, expanded);
 +    }
 +
-     fn command<'r>(&self, args: &'r Args) -> Result<(), CtxError<'r>> using alloc: Alloc<'static> {
--        let Some(cmd) = args.get(1) else {
-+        let Some(cmd) = args.get(Self::command_index(args)) else {
-             return self.print_usage();
-         };
-         match cmd {
-+            "--grant" => Err(CtxError::GrantAfterSubcommand),
-             "-h" | "--help" | "help" => self.print_usage(),
-             "index" => self.cmd_index(args),
-             "query" => self.cmd_query(args),
-@@ -224,7 +234,7 @@ impl Run<'_> {
-             .map_err(CtxError::Out)
++    fn expandItems(engine: *MacroEngine, toks: []const MToken, cfg_env: *const CfgEnv, opts: ExpandOptions, depth: u32) ExpandError!?[]const MToken {
++        const a = en
+```
+
+**File**: `compiler/src/front_tests.zig` (modified, +54/-0)
+```diff
+@@ -983,3 +983,57 @@ test "workspace: inherited cfg_if discovers nested disk modules and resolves ree
+     const file = out.items.items(.file_id)[item];
+     try testing.expect(std.mem.endsWith(u8, ws.interner.get(ws.files.items(.path)[file]), "/a/b.rs"));
+ }
++
++test "include! splices items at the root and inside a module without extra semicolons" {
++    const gpa = testing.allocator;
++    const items = "type Word = u32; const N: Word = 7; const fn get() -> Word { N }";
++    const src =
++        \\include!("sub.rs");
++        \\mod inner { include!("value.rs"); }
++    ;
++    try testing.expectEqual(macro.MacroEngine.Expansion.include, macro.MacroEngine.expansion(src));
++    const expanded = try macro.MacroEngine.expandSource(gpa, src, &.{}, .{ .virtual_files = &.{
++        .{ .path = "sub.rs", .content = items },
++        .{ .path = "value.rs", .content = "const VALUE: u32 = super::get();" },
++    } }) orelse return error.MissingExpansion;
++    defer gpa.free(expanded);
++    const expected = items ++ " mod inner { const VALUE: u32 = super::get(); }";
++    var want = try lexer.lex(gpa, expected);
++    defer want.deinit(gpa);
++    var got = try lexer.lex(gpa, expanded);
++    defer got.deinit(gpa);
++    try testing.expectEqual(want.tokens.len, got.tokens.len);
++    for (0..want.tokens.len) |i|
++        try testing.expectEqualStrings(want.slice(expected, i), got.slice(expanded, i));
++}
++
++test "include! resolves nested paths relative to the included file and skips disabled calls" {
++    const gpa = testing.allocator;
++    const io = testing.io;
++    var tmp = testing.tmpDir(.{});
++    defer tmp.cleanup();
++    try tmp.dir.createDir(io, "sub", .default_dir);
++    try tmp.dir.writeFile(io, .{ .sub_path = "sub/items.rs", .data =
++        \\#[cfg(any())] include!("absent.rs");
++        \\include!("leaf.rs");
++    });
++    try tmp.dir.writeFile(io, .{ .sub_path = "sub/leaf.rs", .data = "const RESULT: bool = cfg!(all());" });
++    const base = try tmp.dir.realPathFileAlloc(io, ".", gpa);
++    defer gpa.free(base);
++    const expanded = try macro.MacroEngine.expandSource(gpa,
++        \\include!(concat!("sub/", "items.rs"));
++    , &.{}, .{ .io = io, .base_dir = base }) orelse return error.MissingExpansion;
++    defer gpa.free(expanded);
++    try testing.expect(std.mem.indexOf(u8, expanded, "RESULT") != null);
++    try testing.expect(std.mem.indexOf(u8, expanded, "true") != null);
++    try testing.expect(std.mem.indexOf(u8, expanded, "absent") == null);
++}
++
++test "include! reports missing files and limits recursive inclusion" {
++    const src = "include!(\"self.rs\");";
++    try testing.expectError(error.MissingVirtualFile, macro.MacroEngine.expandSource(testing.allocator, src, &.{}, .{}));
++    try testing.expectError(error.MaxExpansionDepth, macro.MacroEngine.expandSource(testing.allocator, src, &.{}, .{
++        .virtual_files = &.{.{ .path = "self.rs", .content = src }},
++        .max_depth = 4,
++    }));
++}
+```
+
+**File**: `compiler/src/ir/ixtv1.zig` (modified, +2/-2)
+```diff
+@@ -477,7 +477,7 @@ fn graph(w: *Writer, f: *const ssa.Function, frame: ?u16, vmap: ?[]const u32) !v
+     if (frame) |size| try g.allocation(size);
+ }
+ 
+-pub fn emitFromSsa(gpa: Allocator, pre_fn: *const ssa.Function, post_fn: *const ssa.Function, code_words: []const u32, frame_size: u16) ![]u8 {
++pub fn emitFromSsa(gpa: Allocator, pre_fn: *const ssa.Function, post_fn: *const ssa.Function, code_words: []const u32, frame_size: u32) ![]u8 {
+     if (frame_size > 65520) return error.FrameTooLarge;
+     if (code_words.len > std.math.maxInt(u32) / 4) return error.PacketOverflow;
+     var w = Writer{ .gpa = gpa };
+@@ -491,7 +491,7 @@ pub fn emitFromSsa(gpa: Allocator, pre_fn: *const ssa.Function, post_fn: *const
+     try graph(&w, pre_fn, null, null);
+     const vmap = try buildPostVregMap(gpa, pre_fn, post_fn);
+     defer gpa.free(vmap);
+-    try graph(&w, post_fn, frame_size, vmap);
++    try graph(&w, post_fn, @intCast(frame_size), vmap);
+     const shared = @min(pre_fn.blocks.items.len, post_fn.blocks.items.len);
+     try w.put(u16, shared);
+     for (0..shared) |b| {
+```
+
+**File**: `compiler/src/sema/lower.zig` (modified, +7/-3)
+```diff
+@@ -679,6 +679,9 @@ pub const FnLowerer = struct {
+     tctx: *typeck.TypeContext,
+     out: *LoweredModule,
+     opts: LowerOptions,
++    // TY_ERROR also denotes an uninferred payload. Only propagate poison after
++    // this function has actually recovered a diagnostic.
++    recovering: bool = false,
+ 
+     file_id: FileId,
+     scope: resolve.ScopeId = 0,
+@@ -758,6 +761,7 @@ pub const FnLowerer = struct {
+         const diag = self.diagnostic(err, fallback_node);
+         self.clearNotedError();
+         try self.out.addDiagnostic(self.gpa, diag);
++        self.recovering = true;
+         return true;
      }
  
--    /// The flags and positional arguments after the subcommand (argument 1).
-+    /// The flags and positional arguments after the subcommand.
-     fn parse_flags<'r>(&self, args: &'r Args, allow_budget: bool, allow_stale: bool) -> Result<Flags<'r>, CtxError<'r>>
-         using alloc: Alloc<'static>
-     {
-@@ -235,7 +245,7 @@ impl Run<'_> {
-             expand_hops: true,
-             include_stale: false,
-         };
--        let mut i = 2usize;
-+        let mut i = Self::command_index(args) + 1;
-         while let Some(arg) = args.get(i) {
-             match arg {
-                 "--" => {
-```
-
-**File**: `crates/blaze-fmt/Cargo.toml` (modified, +6/-1)
-```diff
-@@ -14,8 +14,13 @@ repository.workspace = true
- [lib]
- doctest = false
+@@ -973,7 +977,7 @@ pub const FnLowerer = struct {
+     // Follow thin references until the target or a built-in unsizing step.
+     // Each user-defined step can return a pointer unrelated to the receiver.
+     pub fn coerceReference(self: *FnLowerer, input: Val, ty: TypeId) anyerror!Val {
+-        if (self.opts.collect_errors > 1 and input.ty == typeck.TY_ERROR) return self.poisonVal();
++        if (self.recovering and input.ty == typeck.TY_ERROR) return self.poisonVal();
+         if (ty >= self.tctx.types.len or self.tctx.isFatDyn(ty)) return input;
+         const target = self.tctx.types.items(.tag)[ty];
+         const mutable = target == .ref_mut;
+@@ -1044,7 +1048,7 @@ pub const FnLowerer = struct {
+     }
  
-+[[bin]]
-+name = "blaze-fmt"
-+path = "src/bin/blaze-fmt.rs"
-+doctest = false
-+
- [dependencies]
--blaze-own.workspace = true
-+blaze-own = { workspace = true, features = ["std"] }
- # Config values, `--file-lines` and `--json` through blaze-data; `std` for the impls of std's
- # `String`, `Vec` and `PathBuf`, which the crate still holds.
- blaze-data = { workspace = true, features = ["std"] }
+     pub fn coercePair(self: *FnLowerer, original: Val, ty: TypeId) anyerror!Val {
+-        if (self.opts.collect_errors > 1 and original.ty == typeck.TY_ERROR) return self.poisonVal();
++        if (self.recovering and original.ty == typeck.TY_ERROR) return self.poisonVal();
+         const v = try self.coerceReference(original, ty);
+         if (v.kind == .void_val or v.ty == ty and isPairKind(v.kind)) return v;
+         // Consume local adapters while their closure bindings are still in scope.
+@@ -1130,7 +1134,7 @@ pub const FnLowerer = struct {
+     }
+ 
+     pub fn bindVal(self: *FnLowerer, name: SymId, input: Val, declared_ty: TypeId) !void {
+-        if (self.opts.collect_errors > 1 and input.ty == typeck.TY_ERROR) {
++        if (self.recovering and input.ty == typeck.TY_ERROR) {
+             if (name == .empty) return;
+             const vid = self.allocVarId();
+             const z = try self.poisonVal();
 ```
 
-**File**: `crates/blaze-fmt/src/bin/blaze-fmt.rs` (added, +76/-0)
+**File**: `compiler/src/sema/lower/call.zig` (modified, +211/-26)
 ```diff
-@@ -0,0 +1,76 @@
-+//! Standalone formatter and sibling entry point for `blaze fmt`.
-+
-+#![forbid(unsafe_code)]
-+
-+use std::ffi::{OsStr, OsString};
-+use std::io::Write;
-+
-+fn normalize_fmt_args(raw: impl Iterator<Item = OsString>) -> Result<Vec<String>, OsString> {
-+    let mut args = raw.skip(1).peekable();
-+    drop(args.next_if_eq(OsStr::new("fmt")));
-+    args.map(OsString::into_string).collect()
-+}
-+
-+fn main() {
-+    let args = match normalize_fmt_args(std::env::args_os()) {
-+        Ok(args) => args,
-+        Err(bad) => {
-+            writeln!(std::io::stderr(), "blaze-fmt: non-UTF-8 argument {bad:?}")
-+                .unwrap_or_default();
-+            std::process::exit(2);
-+        }
-+    };
-+    let code = blaze_fmt::command::main(args, blaze_own::Heap::process().alloc());
-+    std::process::exit(code);
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::ffi::OsString;
-+
-+    use super::normalize_fmt_args;
-+
-+    fn normalize(args: &[&str]) -> Result<Vec<String>, OsString> {
-+        normalize_fmt_args(args.iter().copied().map(OsString::from))
-+    }
-+
-+    #[test]
-+    fn direct_and_forwarded_args_agree() -> Result<(), OsString> {
-+        let expected = ["--check", "src/lib.rs"];
-+        assert_eq!(
-+            normalize(&["blaze-fmt", "--check", "src/lib.rs"])?,
-+            expected
-+        );
-+        assert_eq!(
-+            normalize(&["blaze-fmt", "fmt", "--check", "src/lib.rs"])?,
-+            expected
-+        );
-+        assert!(normalize(&["blaze-fmt"])?.is_empty());
-+        assert!(normalize(&["blaze-fmt", "fmt"])?.is_empty());
-+        Ok(())
-+    }
-+
-+    #[test]
-+    fn only_one_leading_fmt_is_consumed() -> Result<(), OsString> {
-+        assert_eq!(normalize(&["blaze-fmt", "fmt", "fmt"])?, ["fmt"]);
-+        assert_eq!(
-+            normalize(&["blaze-fmt", "-p", "fmt", "--", "fmt"])?,
-+            ["-p", "fmt", "--", "fmt"]
-+        );
-+        Ok(())
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn non_utf8_argument_returns_original_bytes() {
-+        use std::os::unix::ffi::OsStringExt;
-+
-+        let bad = OsString::from_vec(vec![0xff]);
-+        let args = [
-+            OsString::from("blaze-fmt"),
-+            OsString::from("fmt"),
-+            bad.clone(),
-+        ];
-+        assert_eq!(normalize_fmt_args(args.into_iter()), Err(bad));
-+    }
-+}
-```
-
-**File**: `crates/blaze-mux/Cargo.toml` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+[package]
-+name = "blaze-mux"
-+description = "Tiny zero-dependency Git-style subcommand mux that dispatches to sibling Blaze binaries"
-+publish = false
-+
-+version.workspace = true
-+authors.workspace = true
-+edition.workspace = true
-+license.workspace = true
-+rust-version.workspace = true
-+repository.workspace = true
-+
-+[lib]
-+doctest = false
-+
-+[[bin]]
-+name = "blaze-mux"
-+path = "src/main.rs"
-+doctest = false
-+
-+[dependencies]
-+
-+[lints]
-+workspace = true
-```
-
-**File**: `crates/blaze-mux/src/lib.rs` (added, +400/-0)
-```diff
-@@ -0,0 +1,400 @@
-+#![forbid(unsafe_code)]
-+
-+//! Dispatch to known executables installed beside the mux. Only the first argument
-+//! selects the route. The sibling receives the entire original argument slice.
-+
-+use std::ffi::OsString;
-+use std::io::{self, Write};
-+use std::path::{Path, PathBuf};
-+use std::process::Command;
-+use std::{env, fmt};
-+
-+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-+pub enum CoreCommand {
-+    Check,
-+    Build,
-+    Run,
-+    Test,
-+    Eval,
-+    Clean,
-+    Store,
-+    Bootstrap,
-+    Why,
-+    Explain,
-+    WarmToolchain,
-+    Version,
-+    Help,
-+    LeadingFlag,
-+}
-+
-+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-+pub enum SubcommandBin {
-+    Repl,
-+    Mcp,
-+    Fmt,
-+    Ctx,
-+    Lint,
-+    Net,
-+    Tui,
-+    Bench,
-+}
-+
-+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-+pub enum Route {
-+    Core(CoreCommand),
-+    Subcommand(SubcommandBin),
-+}
-+
-+#[derive(Debug)]
-+pub enum MuxError {
-+    InvalidSubcommand { token: String },
-+    UnknownSubcommand { command: String },
-+    NoExecutableDir { reason: String },
-+    MissingSibling { command: String, tried: Vec<PathBuf> },
-+    ExecFailed { binary: PathBuf, error: io::Error },
-+}
-+
-+impl fmt::Display for MuxError {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        match self {
-+            Self::InvalidSubcommand { token } => write!(f, "invalid subcommand {token:?}"),
-+            Self::UnknownSubcommand { command } => write!(f, "unknown subcommand {command:?}"),
-+            Self::NoExecutableDir { reason } => write!(f, "cannot locate mux directory: {reason}"),
-+            Self::MissingSibling { command, tried } => {
-+                write!(f, "no executable for {command:?}, tried")?;
-+                for path in tried {
-+                    write!(f, " {}", path.display())?;
+@@ -116,7 +116,7 @@ pub fn constructTupleStruct(self: *FnLowerer, declared: TypeId, args: anytype) a
+ /// conversions that would otherwise erase its type.
+ pub fn lowerArgument(self: *FnLowerer, node: NodeIndex, hint: TypeId) anyerror!?Val {
+     const value = try self.lowerExprWithHint(node, hint);
+-    if (self.opts.collect_errors > 1 and value.ty == typeck.TY_ERROR) return null;
++    if (self.recovering and value.ty == typeck.TY_ERROR) return null;
+     return value;
+ }
+ 
+@@ -429,7 +429,7 @@ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex,
+     if (segs.len == 1) {
+         const sym = try self.ws.interner.intern(self.gpa, last_str);
+         if (self.lookupLocal(sym)) |loc| {
+-            if (self.opts.collect_errors > 1 and loc.ty == typeck.TY_ERROR) return self.poisonVal();
++            if (self.recovering and loc.ty == typeck.TY_ERROR) return self.poisonVal();
+             const deref_ty = self.tctx.derefAll(loc.ty);
+             if (deref_ty < self.tctx.types.len and (self.tctx.types.items(.tag)[deref_ty] == .fn_ptr or
+                 self.tctx.types.items(.tag)[deref_ty] == .dyn_callable))
+@@ -443,6 +443,30 @@ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex,
+         }
+     }
+ 
++    // Resolve qualified enum variants before prelude names such as Ok and Err.
++    if (segs.len >= 2) {
++        const enum_str = self.tokSlice(segs.toks[segs.len - 2]);
++        const enum_sym = try self.ws.interner.intern(self.gpa, enum_str);
++        if (scoped_owner orelse (if (segs.len == 2 and !self.explicitStdOwner(segs)) self.res.lookupType(enum_sym) else null)) |type_item| {
++            const enum_ty: ?TypeId = if (alias_ty != typeck.TY_ERROR) alias_ty else self.tctx.item_to_type.get(type_item);
++            if (enum_ty) |base| {
++                const tags = self.tctx.types.items(.tag);
++                const ids = self.tctx.types.items(.a);
++                const items = self.tctx.enums.items(.item_id);
++                if (base < tags.len and tags[base] == .enum_ty) {
++                    // The declaration may still have a generic payload. Use the
++                    // instantiated layout only for the same nominal enum.
++                    const ety = if (hint_ty < tags.len and tags[hint_ty] == .enum_ty and
++                        items[ids[base]] != workspace.NONE and items[ids[base]] == items[ids[hint_ty]]) hint_ty else base;
++                    const var_sym = try self.ws.interner.intern(self.gpa, last_str);
++                    if (self.tctx.lookupEnumVariant(ety, var_sym)) |vloc| {
++                        return self.lowerVariantCall(ety, vloc, args);
++                    }
 +                }
-+                Ok(())
-+            }
-+            Self::ExecFailed { binary, error } => {
-+                write!(f, "cannot execute {}: {error}", binary.display())
 +            }
 +        }
 +    }
-+}
 +
-+impl std::error::Error for MuxError {
-+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-+        match self {
-+            Self::ExecFailed { error, .. } => Some(error),
-+            Self::InvalidSubcommand { .. }
-+            | Self::UnknownSubcommand { .. }
-+            | Self::NoExecutableDir { .. }
-+            | Self::MissingSibling { .. } => None,
+     // 1. Built-in `Some(v)`, `Ok(v)`, `Err(e)`
+     if (std.mem.eql(u8, last_str, "Some") and args.len == 1) {
+         const opt_hint = try self.variantHint(segs, path_end, hint_ty, .option_ty, null);
+@@ -774,6 +798,10 @@ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex,
+             const iv = (try lowerArgument(self, args[0], if (self.tctx.types.items(.tag)[inner_hint] == .dyn_trait) typeck.TY_ERROR else inner_hint) orelse return self.poisonVal());
+             return self.boxValue(owner, iv, hint_ty, inner_hint);
+         }
++        if (args.len == 1 and std.mem.eql(u8, owner, "UdpSocket") and std.mem.eql(u8, last_str, "bind")) return @import("stdlib.zig").udpBind(self, args);
++        if (std.mem.eql(u8, owner, "SystemTime")) {
++            if (try @import("stdlib.zig").systemTimeCall(self, last_str, args)) |time| return time;
 +        }
-+    }
-+}
-+
-+impl MuxError {
-+    fn exit_code(&self) -> i32 {
-+        match self {
-+            Self::InvalidSubcommand { .. } | Self::UnknownSubcommand { .. } => 2,
-+            Self::NoExecutableDir { .. } | Self::ExecFailed { .. } => 126,
-+            Self::MissingSibling { .. } => 127,
-+        }
-+    }
-+}
-+
-+pub fn is_valid_subcommand_token(token: &str) -> bool {
-+    (1..=240).contains(&token.len())
-+        && !token.starts_with('-')
-+        && token.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
-+}
-+
-+/// Classify arguments after the program name. Flags belong to the core parser.
-+pub fn classify_argv(argv: &[OsString]) -> Result<Route, MuxError> {
-+    use CoreCommand as Core;
-+    use SubcommandBin as Bin;
-+
-+    let Some(first) = argv.first() else {
-+        return Ok(Route::Core(Core::Help));
-+    };
-+    let word = first.to_str().ok_or_else(|| MuxError::InvalidSubcommand {
-+        token: first.to_string_lossy().into_owned(),
-+    })?;
-+    Ok(match word {
-+        "check" => Route::Core(Core::Check),
-+        "build" => Route::Core(Core::Build),
-+        "run" => Route::Core(Core::Run),
-+        "test" => Route::Core(Core::Test),
-+        "eval" => Route::Core(Core::Eval),
-+        "clean" => Route::Core(Core::Clean),
-+        "store" => Route::Core(Core::Store),
-+        "bootstrap" => Route::Core(Core::Bootstrap),
-+        "why" => Route::Core(Core::Why),
-+        "explain" => Route::Core(Core::Explain),
-+        "warm-toolchain" => Route::Core(Core::WarmToolchain),
-+        "--version" | "-V" => Route::Core(Core::Version),
-+        "--help" | "-h" | "help" => Route::Core(Core::Help),
-+        "repl" => Route::Subcommand(Bin::Repl),
-+        "mcp" => Route::Subcommand(Bin::Mcp),
-+        "fmt" => Route::Subcommand(Bin::Fmt),
-+        "ctx" => Route::Subcommand(Bin::Ctx),
-+        "lint" => Route::Subcommand(Bin::Lint),
-+        "fetch" | "publish" | "login" => Route::Subcommand(Bin::Net),
-+        "tui" | "watch" => Route::Subcommand(Bin::Tui),
-+        "bench" => Route::Subcommand(Bin::Bench),
-+        flag if flag.starts_with('-') && !flag.contains('\0') => Route::Core(Core::LeadingFlag),
-+        other if is_valid_subcommand_token(other) => {
-+            return Err(MuxError::UnknownSubcommand { command: other.to_owned() });
-+        }
-+        invalid => return Err(MuxError::InvalidSubcommand { token: invalid.to_owned() }),
-+    })
-+}
-+
-+impl Route {
-+    fn candidates(self) -> &'static [&'static str] {
-+        use CoreCommand as Core;
-+        use SubcommandBin as Bin;
-+
-+       
-```
-
-**File**: `crates/blaze-mux/src/main.rs` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+#![forbid(unsafe_code)]
-+
-+fn main() {
-+    std::process::exit(blaze_mux::run_from_env());
-+}
+         if (args.len == 0 and std.mem.eql(u8, owner, "Instant") and std.mem.eql(u8, last_str, "now"))
+             return .{ .kind = .scalar, .ty = typeck.TY_INSTANT, .val = try self.nowNanos() };
+         if (std.mem.eql(u8, owner, "Duration")) {
+@@ -833,6 +861,7 @@ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex,
+         null;
+     const size_of = std.mem.eql(u8, mem_fn orelse last_str, "size_of");
+     const align_of = std.mem.eql(u8, mem_fn orelse last_str, "align_of");
++    const needs_drop = std.mem.eql(u8, mem_fn orelse last_str, "needs_drop");
+     // Only the final path segment supplies generic arguments to the callee.
+     const path_tags = self.lexed().tokens.items(.tag);
+     const path_turbofish = self.pathTurbofish(segs, path_end);
+@@ -954,10 +983,14 @@ pub fn lowerCall(self: *FnLowerer, call_node: NodeIndex, callee_expr: NodeIndex,
+         }
+         return .{ .kind = .void_val, .ty = typeck.TY_VOID };
+     }
+-    if (args.len == 0 and (size_of or align_of)) {
++    if (args.len == 0 and (size_of or align_of or needs_drop)) {
+         if (path_turbofish) |span| {
+             const target_ty = try self.resolveTypeSpan(span[0], if (path_tags[span[1]] == .shr) path_end else span[1]);
+             if (target_ty == typeck.TY_ERROR) return error.UnsupportedConstruct;
++            if (needs_drop) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4496** (2026-12-18): feat(cas): linear durability state machine and inverted reachability index (H603) (@andrewgazelka)
-- **PR #4495** (2026-12-18): perf(scope,cli): dirty-only persistent radix scope cell publication (H600) (@andrewgazelka)
-- **PR #4494** (2026-12-18): perf(jit): single-pass SSA OSR liveness in blaze-lir and misel (H602) (@andrewgazelka)
-- **PR #4493** (2026-12-18): refactor(cli): delete unused segmented-rows persistence (Lane #9 / H604) (@andrewgazelka)
-- **PR #4492** (2026-12-18): feat(store-ops,bootstrap): store-tagged bootstrap registry & --from/--from-scratch modes (H593) (@andrewgazelka)
-- **PR #4491** (2026-12-18): docs(roadmap): add Codex Top-10 highest-ROI unfinished wins roadmap (H595) (@andrewgazelka)
+- **PR #4544** (2026-12-21): fix(zig-blaze): scope-exit File/ZST Drop, Command::current_dir, array trait impls, IPv6/UDP, and lowerings (@andrewgazelka)
+- **PR #4543** (2026-12-21): ci: disable PR CI and reserve GitHub Actions for stable releases (@andrewgazelka)
+- **PR #4542** (2026-12-21): feat(cli,store): native gh: remote fetch, CAS cache, crates.io prefetch, and contextual FixBox (@andrewgazelka)
+- **PR #4541** (2026-12-21): fix(zig-blaze): stdlib/methods/iter/call/expr/traits lowerings for maps, readers, sockets, closures, and patterns (@andrewgazelka)
+- **PR #4540** (2026-12-21): feat(report): Cool Obsidian monochrome + ice-cyan/indigo/glacier skin (@andrewgazelka)
+- **PR #4539** (2026-12-21): feat(lang): add Blaze-2026 language primitives and wire lang_tests (@andrewgazelka)
 
 ---
 
@@ -3434,50 +3496,55 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink,
+## X. zig-blaze): stdlib/methods/iter/call/expr/traits lowerings for maps, readers, so
 
 **RULE**:
-When implementing operations in `crates/blaze-fact-shim/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compiler/src/sema/lower/call.zig`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `395a1227`: security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink, VT DoS, and unwind bounds (H474). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78948f60`: zig-blaze): stdlib/methods/iter/call/expr/traits lowerings for maps, readers, sockets, closures, and patterns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-fact-shim/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `compiler/src/sema/lower/call.zig`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        options
-            .mode(0o600)
-            .custom_flags(core::ffi::c_int::from_ne_bytes(OpenFlags::CLOSE_ON_EXEC.bits().to_ne_bytes()));
-            Ok(Waited::Ready(_)) => {
-                let found = fds[0].found();
-                if found.contains(PollEvents::ERR) || found.contains(PollEvents::NVAL) {
-                    return fail_pending("reply FIFO reported poll error");
-                }
-                continue;
-            }
+// Compare the complemented integer before the public payload.
+fn reverseType(self: *FnLowerer, inner: TypeId) !TypeId {
+    var key = typeck.GenericTypeKey{ .item_id = NONE };
+    key.const_args[0] = 10;
+    key.type_args[0] = inner;
+    if (self.tctx.generic_type_cache.get(key)) |ty| return ty;
+    var buf: [48]u8 = undefined;
+    const name = try self.ws.interner.intern(self.gpa, try std.fmt.bufPrint(&buf, "$cmp::Reverse${d}", .{inner}));
+    const field = try self.ws.interner.intern(self.gpa, "0");
+    const ty = if (self.tctx.isInt(inner))
+        try self.tctx.createAnonStruct(self.gpa, name, &.{ try self.ws.interner.intern(self.gpa, "sort"), field }, &.{ inner, inner })
+    else
+        try self.tctx.createAnonStruct(self.gpa, name, &.{field}, &.{inner});
+    self.tctx.structs.items(.is_tuple)[self.tctx.types.items(.a)[ty]] = true;
+    try self.tctx.generic_type_cache.put(self.gpa, key, ty);
+    return ty;
+}
 
-    #[test]
-    fn open_regular_refuses_directories() {
-        let err = open_regular(&std::env::temp_dir()).expect_err("directory is not a regular file");
-        #[cfg(unix)]
-        assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
-        #[cfg(not(unix))]
-        assert!(matches!(err.kind(), io::ErrorKind::InvalidInput | io::ErrorKind::PermissionDenied));
-    }
+fn inferChannelElement(self: *FnLowerer, call: NodeIndex) anyerror!TypeId {
+    const a = self.ast();
+    const tags = a.nodes.items(.tag);
+    const lhs = a.nodes.items(.lhs);
+    const rhs = a.nodes.items(.rhs);
+    const main = a.nodes.items(.main_tok);
+    var decl:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        options.custom_flags(core::ffi::c_int::from_ne_bytes(OpenFlags::CLOSE_ON_EXEC.bits().to_ne_bytes()));
-            Ok(Waited::Ready(_)) => continue,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `395a1227` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78948f60` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

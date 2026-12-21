@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T05:15:52.752Z",
-  "total_verified_learnings": 9376,
+  "last_updated": "2026-12-21T05:30:05.210Z",
+  "total_verified_learnings": 9377,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39031,
+  "total_items": 39043,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230811,8 +230811,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "1dc46315",
-      "content_hash": "2c23c9eb37046839a2f9e7e35f1b34016c86a7a38b546e76b5c9d2daf377c014",
+      "source_version": "a854b29a",
+      "content_hash": "4883be1f9705dffd409a6f888b825ef3320b5029afefd7dadfbfc31a9794e7f4",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -231000,6 +231000,11 @@
           "number": 15056,
           "title": "docs(release): verify security notes after advisory publication",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15228,
+          "title": "honor document chunk size and overlap settings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231007,7 +231012,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T22:45:08.789Z",
+      "verified_at": "2026-12-21T05:29:51.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231049,10 +231054,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "1dc46315",
-      "content_hash": "cea8f53d121ff5768661a5bd13edc1843c24e2999be03eda279a316462dd4216",
+      "source_version": "a854b29a",
+      "content_hash": "681238c2b1194afffcf057f25857ca85f40b8922c6b90cf6a789425cab1dddbd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T22:45:10.179Z"
+      "persisted_at": "2026-12-21T05:29:52.759Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -231061,10 +231066,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "1dc46315",
-      "content_hash": "074d508ef73a615fd7059ec6a5a6ebb9539b0e7fae8d82ae056df819067dee42",
+      "source_version": "a854b29a",
+      "content_hash": "4d852c17707d11c8318e73a557bcbfc7496e559143c325123205a7b46a413e71",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T22:45:10.651Z"
+      "persisted_at": "2026-12-21T05:29:53.176Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -231073,10 +231078,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "1dc46315",
-      "content_hash": "2803a03e7c8e775b3fabaefe8c171bcebdecc5de317a94b5e4d642b911eaa0f3",
+      "source_version": "a854b29a",
+      "content_hash": "552d738b76719c2ba56251f2f1348ff3a58ccd4ad4246470b2fcdf6f548610cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T22:45:10.996Z"
+      "persisted_at": "2026-12-21T05:29:53.625Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -260698,26 +260703,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/fossasia/arnstack",
-      "source_version": "b503ce98",
+      "source_url": "https://github.com/buriy/python-readability",
+      "source_version": "2a2f5d20",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T07:07:27.004Z"
+      "verified_at": "2026-12-21T05:29:41.332Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BXYP-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5PJS-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "fossasia-arnstack-learnings",
+      "repository": "buriy-python-readability-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fba7a32977589f46eb2f3ce215d41271d494cfa492f84f96a10345a08d9ce76",
+      "content_hash": "a851cd8f213e1770c2ffc421d4e968747f1929b9591ffa0e3ecdaa87cb58b3da",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T07:07:48.534Z"
+      "persisted_at": "2026-12-21T05:29:59.704Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -311451,8 +311456,8 @@
       "slug": "projectcontour-contour",
       "platform": "github",
       "source_url": "https://github.com/projectcontour/contour",
-      "source_version": "e2c5e78d",
-      "content_hash": "48e0052de8b2e24794e8d4964e0cd3c1ea39b7544534dd7bd01a7fb5bd734f41",
+      "source_version": "db4647a8",
+      "content_hash": "45cc30af94c6974d4e1014ecb7e3662f4c83478c4ecc325632ae953ace16b809",
       "dossier_path": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "promoted_rules": [
@@ -311505,6 +311510,11 @@
           "number": 14850,
           "title": "Add an Ingress Class printer column to the HTTPProxy CRD",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15227,
+          "title": "Update release and security docs for single release track support",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -311512,7 +311522,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T22:02:59.133Z",
+      "verified_at": "2026-12-21T05:29:48.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311554,10 +311564,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "repository": "projectcontour/contour",
-      "source_version": "e2c5e78d",
-      "content_hash": "07c128a860aacf404418e7d9a469afedaa4f06931d22937bfb5d8ba3c5a10e66",
+      "source_version": "db4647a8",
+      "content_hash": "4a79cd8ae768238753276a6ccb4e38bc4e5507808ca893e3eb93f81e07419cb7",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T22:03:00.742Z"
+      "persisted_at": "2026-12-21T05:29:49.550Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour",
@@ -311566,10 +311576,10 @@
       "relative_path": "08_VERIFICATION/projectcontour-contour-verification-protocol-empirical-defect-shield-for-project.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour/contour",
       "repository": "projectcontour/contour",
-      "source_version": "e2c5e78d",
-      "content_hash": "629293d054f1b66747ce6c1ba689e04cd6d6ea9e0a08e007f4f858936c0d6d3d",
+      "source_version": "db4647a8",
+      "content_hash": "293fcd0b686fd0e6383829552feaeecbd206096dfbd8cf8faf99483041df0bf5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:03:01.341Z"
+      "persisted_at": "2026-12-21T05:29:49.944Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "item_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -311579,9 +311589,9 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d67c37b3ffb9cd36e86365be819219a88d887d82ea9da0823a076daca135ad2",
+      "content_hash": "0fea1dad5fcbc464e78939482d1a91d27b98627b7dfed93e076cba55157d3a53",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T22:03:15.165Z"
+      "persisted_at": "2026-12-21T05:30:04.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin",
@@ -311591,9 +311601,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour-contour-learnings",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "902091a0a8731b032503d9e7fd02db6978079f8446a2c714dfd3a877247e70a5",
+      "content_hash": "41516fc96c6964e13cb80fbddae5b74aeecd95757efdc47bc5d63f43283b16f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:03:15.657Z"
+      "persisted_at": "2026-12-21T05:30:05.210Z"
     },
     "rule-9202": {
       "learning_id": "rule-9202",
@@ -360674,8 +360684,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "feca6104",
-      "content_hash": "047df0abb939775229d1eb469058107b34e2eac63713ad5cbe042d6a9591fccd",
+      "source_version": "8dfdb200",
+      "content_hash": "f096d78cc2f05877284365f2851123ce120946c0581974df88051c0e1cb22ece",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -360768,6 +360778,11 @@
           "number": 14983,
           "title": "security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink,",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15226,
+          "title": "stdlib/methods/iter/call/expr/traits lowerings for maps, readers, so",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -360775,7 +360790,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T12:32:09.905Z",
+      "verified_at": "2026-12-21T05:29:39.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -360841,10 +360856,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "feca6104",
-      "content_hash": "bc15fe92fb3f5a5bebf0bd8d9c699b0612602fb0893b575e0fcccda646a4f26e",
+      "source_version": "8dfdb200",
+      "content_hash": "dd84931f12e4c751ca4d0571878c947687cc0901bf1cd1256726d728d2d862bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:32:11.855Z"
+      "persisted_at": "2026-12-21T05:29:41.856Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -360880,9 +360895,9 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "df4766a20f9c187641e674d61a67c1abedbaa8c0467e05ea498698d21132f7ed",
+      "content_hash": "e600076ee865388d2fe7cacd9ebc46c9b0b5e387002f036ccf2a8ece9931b300",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:32:19.764Z"
+      "persisted_at": "2026-12-21T05:29:57.935Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings",
@@ -360904,9 +360919,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4c426748da1502fa5b138eb7b9a7a505343ac8ea801052794ef4ec0a4036fa0",
+      "content_hash": "9bdb4b3b8ce0295a0202d30fa5cd87b40f614dd6f8f853c29c1e4da83ad73e4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:32:20.151Z"
+      "persisted_at": "2026-12-21T05:29:58.338Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -548232,6 +548247,177 @@
       "content_hash": "42548fe9149eb4f58c637152546504f47db61b554d4b7e71ebf272672698f320",
       "domain_letter": "A",
       "persisted_at": "2026-12-21T05:15:49.570Z"
+    },
+    "rule-15226": {
+      "learning_id": "rule-15226",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15226,
+      "title": "stdlib/methods/iter/call/expr/traits lowerings for maps, readers, so",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "8dfdb200",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T05:29:39.641Z"
+    },
+    "candidate_directive-stdlib-methods-iter-call-expr-traits-lowerings-for-maps-readers-so": {
+      "item_id": "candidate_directive-stdlib-methods-iter-call-expr-traits-lowerings-for-maps-readers-so",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5AVC-stdlib-methods-iter-call-expr-traits-lowerings-for-maps-readers-so.md",
+      "title": "stdlib/methods/iter/call/expr/traits lowerings for maps, readers, so",
+      "repository": "indexable-inc/blaze",
+      "source_version": "8dfdb200",
+      "content_hash": "216d2c37e4b5999fb85a0a5fde003361f5fecdfe2453711d0fa5cbcbbd4da368",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T05:29:40.682Z"
+    },
+    "learn-github-buriy-python-readability": {
+      "learning_id": "learn-github-buriy-python-readability",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "buriy/python-readability",
+      "repository": "buriy/python-readability",
+      "slug": "buriy-python-readability",
+      "platform": "github",
+      "source_url": "https://github.com/buriy/python-readability",
+      "source_version": "2a2f5d20",
+      "content_hash": "9f926780fff2858e56202d367f86528ef916d6eb2a57783581639016adc0ca90",
+      "dossier_path": "07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 7277,
+          "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-21T05:29:41.332Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-buriy-python-readability-research-knowledge-intelligence-buriy-python-readabilit.md",
+      "title": "Research & Knowledge Intelligence: buriy/python-readability Core Invariants",
+      "repository": "buriy/python-readability",
+      "source_version": "2a2f5d20",
+      "content_hash": "73133ef16201ffd607f617639cb9a3fd17da40417be1e62a4503af549672a8e5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T05:29:42.978Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-buriy-python-readability": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buriy-python-readability",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/buriy-python-readability-verification-protocol-empirical-defect-shield-for-buriy.md",
+      "title": "Verification Protocol: Empirical Defect Shield for buriy/python-readability",
+      "repository": "buriy/python-readability",
+      "source_version": "2a2f5d20",
+      "content_hash": "4e876b724aa286d191a81b46f87f6e58a898507be94443cbff94781542587722",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T05:29:43.410Z"
+    },
+    "rule-15227": {
+      "learning_id": "rule-15227",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15227,
+      "title": "Update release and security docs for single release track support",
+      "source_url": "https://github.com/projectcontour/contour",
+      "source_version": "db4647a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T05:29:48.149Z"
+    },
+    "candidate_directive-update-release-and-security-docs-for-single-release-track-support": {
+      "item_id": "candidate_directive-update-release-and-security-docs-for-single-release-track-support",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5T7N-update-release-and-security-docs-for-single-release-track-support.md",
+      "title": "Update release and security docs for single release track support",
+      "repository": "projectcontour-contour-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a486c3ed4b76edd3e2bdfb8993ddfe70d6bbe94a7c2441d7b015e6976e692b7b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T05:30:04.453Z"
+    },
+    "rule-15228": {
+      "learning_id": "rule-15228",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15228,
+      "title": "honor document chunk size and overlap settings",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "a854b29a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T05:29:51.402Z"
+    },
+    "candidate_directive-honor-document-chunk-size-and-overlap-settings": {
+      "item_id": "candidate_directive-honor-document-chunk-size-and-overlap-settings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5JV7-honor-document-chunk-size-and-overlap-settings.md",
+      "title": "honor document chunk size and overlap settings",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "a854b29a",
+      "content_hash": "a8359f2b7653f91840475edf9e803a5e08c76c870d91bcece3206af33ff073cf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T05:29:52.341Z"
+    },
+    "candidate_directive-zig-blaze-stdlib-methods-iter-call-expr-traits-lowerings-for-maps-readers-so": {
+      "item_id": "candidate_directive-zig-blaze-stdlib-methods-iter-call-expr-traits-lowerings-for-maps-readers-so",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5NU2-zig-blaze-stdlib-methods-iter-call-expr-traits-lowerings-for-maps-readers-so.md",
+      "title": "zig-blaze): stdlib/methods/iter/call/expr/traits lowerings for maps, readers, so",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd7c706a4cb5f27f5cbf1df82f660345001399400c13df2fdcbf01a1b29940de",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T05:29:57.484Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-learnings-core-invarian": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-buriy-python-readability-learnings-research-knowledge-intelligence-buriy-python-.md",
+      "title": "Research & Knowledge Intelligence: buriy-python-readability-learnings Core Invariants",
+      "repository": "buriy-python-readability-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f3c01f51dc74559b1a13c8645819ff0fa3985449430ab11c961bfd619838203",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T05:30:00.116Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-buriy-python-readability-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buriy-python-readability-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/buriy-python-readability-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for buriy-python-readability-learnings",
+      "repository": "buriy-python-readability-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9c2bd5fc764bd93da1c4bda68df2c997bcda36e34d26381b137c9c80461de38e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T05:30:00.513Z"
     }
   },
   "ai-builder-brain": {

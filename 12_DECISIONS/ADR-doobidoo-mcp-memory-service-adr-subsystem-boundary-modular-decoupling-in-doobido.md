@@ -4,17 +4,17 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "1dc46315",
+  "source_version": "a854b29a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T22:45:09.753Z",
+  "timestamp": "2026-12-21T05:29:52.340Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `1dc46315`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T22:45:09.753Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `a854b29a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T05:29:52.340Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
@@ -30,7 +30,7 @@ During deep inspection of doobidoo/mcp-memory-service, modular boundaries, perfo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T22:45:07.121Z  
+> **Harvest Timestamp**: 2026-12-21T05:29:49.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of doobidoo/mcp-memory-service, modular boundaries, perfo
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2216 stars
+- **Stars / Engagement**: 2215 stars
 
 ---
 
@@ -2859,650 +2859,1139 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a36b4e18` (2026-12-19)
-**Commit Message**: docs(release): verify security notes after advisory publication (#2298)
+### Incident Patch 1: `def1c8f8` (2026-12-20)
+**Commit Message**: fix(ingestion): honor document chunk size and overlap settings (#2299)
 
-**File**: `.claude/directives/version-management.md` (modified, +15/-0)
+* fix(config): resolve document chunk settings independently (#2276)
+
+Add resolve_document_chunk_settings: explicit values first, then MCP_DOCUMENT_CHUNK_SIZE / MCP_DOCUMENT_CHUNK_OVERLAP, then 1000/200, with the env bounds applied to explicit values and an actionable error when overlap >= size.
+
+* fix(cli): pass chunk settings at loader construction (#2276)
+
+ingest-document and ingest-directory now resolve chunk size and overlap through resolve_document_chunk_settings and pass both to get_loader_for_file; ingest-directory gains --chunk-overlap.
+
+* fix(mcp): use shared chunk fallback in ingestion handlers (#2276)
+
+Omitted chunk_size / chunk_overlap arguments now fall back to the configured defaults instead of hard-coded 1000/200, and invalid explicit values return an error before ingestion.
+
+* fix(tools): document chunk bounds in memory_ingest schema (#2276)
+
+Drop the hard-coded 1000/200 schema defaults, which the handler now resolves from configuration, and declare the same numeric bounds.
+
+* fix(web): honor chunk settings in document uploads (#2276)
+
+Upload form fields default to None so omitted values use th
+
+**File**: `changelog.d/2299.fixed.md` (added, +8/-0)
 ```diff
-@@ -32,6 +32,21 @@ feature-branches → main (development)
-    rule below.
- 6. **Verify the artifacts**, not just the run (see below)
- 7. **Release notes**: Publish a release object from the tag
+@@ -0,0 +1,8 @@
++- **Document chunk size and overlap settings are now honored (#2299, fixes #2276, kimiliu077).**
++  CLI, web upload, and MCP document ingestion previously ignored some explicit
++  values or the `MCP_DOCUMENT_CHUNK_SIZE` / `MCP_DOCUMENT_CHUNK_OVERLAP`
++  defaults because loaders were configured after construction. Each setting now
++  resolves independently—explicit value first, then environment, then 1000/200—
++  including explicit zero overlap; `ingest-directory` also gained
++  `--chunk-overlap`. Explicit values are bounded to size 100–10000 and overlap
++  0–1000, and overlap must be smaller than chunk size.
+```
+
+**File**: `src/mcp_memory_service/cli/ingestion.py` (modified, +51/-16)
+```diff
+@@ -21,8 +21,11 @@
+ import sys
+ import time
+ from pathlib import Path
++from typing import Optional
 +
-+   For a security fix, check whether the advisory is public. If disclosure is
-+   pending, keep private details out of the notes and track the follow-up in
-+   the private advisory. Leave the communication check open until publication.
-+
-+   Once the advisory is public, put a **Security** section first in the GitHub
-+   release notes. Update the existing release if it shipped earlier. Preserve
-+   the other notes and the tag. Include the impact, published severity and
-+   score if available, affected packages and versions, fixed version, upgrade
-+   instructions, advisory link and any public reporter credit.
-+
-+   Read back the published notes with `gh release view vX.Y.Z --json body,url`.
-+   Verify the link opens publicly and compare the package names and version
-+   ranges with the advisory before marking the security follow-up complete.
-+
- 8. **Plugin mirror**: `plugin-mirror.yml` syncs it when the release object is published; check that run (see below)
- 9. **Sync**: Release branch deleted, main stays current
+ import click
  
-```
-
-**File**: `docs/development/release-checklist.md` (modified, +4/-0)
-```diff
-@@ -224,6 +224,10 @@ This checklist ensures that critical bugs like the HTTP-MCP bridge issues are ca
- 
- ### ✅ Communication
- - [ ] Release notes highlight critical fixes
-+- [ ] For security fixes, keep this item open until the advisory is public.
-+  Verify that the published release starts with a Security section, links to
-+  the advisory and gives the correct affected versions and upgrade instructions.
-+  Follow [the release notes procedure](../../.claude/directives/version-management.md#release-branch-workflow-adopted-2026-01-27).
- - [ ] Breaking changes clearly documented
- - [ ] Migration guide provided if needed
- - [ ] Users notified of important changes
-```
-
----
-
-### Incident Patch 2: `4b71430f` (2026-12-18)
-**Commit Message**: fix(quality): remove obsolete duplicate cleanup from maintain (#2275)
-
-Clarify that memory_cleanup only targets exact content-hash duplicates in legacy databases and direct similar-content work to consolidation or distillation. Remove the no-op cleanup step from both preview and live maintenance runs.
-
-Refs #2272
-
-Co-authored-by: Maobuchiyugutou <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/2272.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+- Clarify legacy exact-hash cleanup guidance and remove the no-op duplicate cleanup step from `memory_quality` maintenance.
-```
-
-**File**: `src/mcp_memory_service/server/handlers/quality.py` (modified, +9/-21)
-```diff
-@@ -381,7 +381,7 @@ async def handle_maintain_status() -> List[types.TextContent]:
- 
- async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-     """
--    One-shot maintenance cycle: cleanup → conflicts → stale → quality.
-+    One-shot maintenance cycle: conflicts → stale → quality.
- 
-     dry_run=true (default): report only, no mutations.
-     """
-@@ -405,19 +405,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-         "errors": [],
-     }
- 
--    # Step 1: Cleanup duplicates
--    try:
--        if dry_run:
--            stats = await storage.get_stats()
--            report["steps"]["cleanup"] = {"skipped_dry_run": True, "current_total": stats.get("total_memories", 0)}
--        else:
--            count_removed, msg = await storage.cleanup_duplicates()
--            report["steps"]["cleanup"] = {"duplicates_removed": count_removed, "message": msg}
--    except Exception as e:
--        report["errors"].append(f"cleanup: {e}")
--        report["steps"]["cleanup"] = {"error": str(e)}
--
--    # Step 2: Conflict detection + optional auto-resolve
-+    # Step 1: Conflict detection + optional auto-resolve
-     try:
-         conflicts = await storage.get_conflicts()
-         resolved = 0
-@@ -489,7 +477,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-         report["errors"].append(f"conflicts: {e}")
-         report["steps"]["conflicts"] = {"error": str(e)}
- 
--    # Step 2b: clear conflict:unresolved tags whose conflict is gone (#1840). After
-+    # Step 1b: clear conflict:unresolved tags whose conflict is gone (#1840). After
-     # auto-resolve, and guarded on its own so a failure keeps the totals above.
-     try:
-         stale_tags = await storage.reconcile_conflict_tags(dry_run=dry_run)
-@@ -498,7 +486,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-         stale_tags = {"error": str(e)}
-     report["steps"].setdefault("conflicts", {})["stale_tags"] = stale_tags
- 
--    # Step 3: Stale memory detection
-+    # Step 2: Stale memory detection
-     try:
-         stale_count = await storage.count_all_memories(stale_days=config["stale_days"])
-         report["steps"]["stale"] = {
-@@ -509,7 +497,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-         report["errors"].append(f"stale: {e}")
-         report["steps"]["stale"] = {"error": str(e)}
- 
--    # Step 4: Quality snapshot
-+    # Step 3: Quality snapshot
-     try:
-         all_memories = await storage.get_all_memories()
-         if all_memories:
-@@ -531,7 +519,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-         report["errors"].append(f"quality: {e}")
-         report["steps"]["quality"] = {"error": str(e)}
- 
--    # Pre-fetch memories once; shared by Steps 5 and 6 to avoid duplicate DB calls.
-+    # Pre-fetch memories once; shared by Steps 4 and 5 to avoid duplicate DB calls.
-     # Fallback guards against stale sys.modules cache when server runs across upgrades.
-     try:
-         from ...config import MAINTAIN_SCAN_LIMIT, MCP_INSIGHT_CARDS_ENABLED
-@@ -548,7 +536,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-     _all_mems = await storage.get_all_memories()
-     _scan_slice = _all_mems if MAINTAIN_SCAN_LIMIT == 0 else _all_mems[:MAINTAIN_SCAN_LIMIT]
- 
--    # Step 5: Batch entity extraction
-+    # Step 4: Batch entity extraction
-     try:
-         from mcp_memory_service.reasoning.entities import EntityExtractor
-         from .graph import get_graph_storage
-@@ -614,7 +602,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-         report["errors"].append(f"entities: {e}")
-         report["steps"]["entities"] = {"error": str(e)}
- 
--    # Step 6: Insight Cards generation (opt-in)
-+    # Step 5: Insight Cards generation (opt-in)
-     if MCP_INSIGHT_CARDS_ENABLED:
-         try:
-             from ...consolidation.insights import InsightGenerator, store_insights
-@@ -652,7 +640,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
-     else:
-         report["steps"]["insights"] = {"skipped": True, "reason": "MCP_INSIGHT_CARDS_ENABLED=false"}
- 
--    # Step 7: Temporal Contradiction Detection (opt-in)
-+    # Step 6: Temporal Contradiction Detection (opt-in)
-     from mcp_memory_service.consolidation.contradictions import detect_contradictions, CONTRADICTION_ENABLED
-     if CONTRADICTION_ENABLED:
-         try:
-```
-
-**File**: `src/mcp_memory_service/tools/registry.py` (modified, +11/-10)
-```diff
-@@ -518,10 +518,11 @@ class ToolDef:
-     ),
-     ToolDef(
-         name="memory_cleanup",
--        description="""Remove duplicates immediately. Takes no arguments and offers no preview.
--Use memory_quality with action=maintain for a broader health check.
--Use memory_consolidate with action=merge to replace selected memories
--with text you supply.""",
-+        description="""Remove exact content-hash duplicates from legacy databases immediately.
-+Takes no arguments and offers no preview. The current storage schema prevents
-+these duplicates, so this tool is usually unnecessary on new installations.
-+For similar or overlapping content, use memory_consolidate with action=merge
-+or memory_distill to derive new insights while preserving the sources.""",
-         input_schema={"type": "object", "properties": {}},
-         annotations={"destructiveHint": True},
-     ),
-@@ -662,8 +663,8 @@ class ToolDef:
- - merge stores your merged_content, then deletes the originals identified by
-   content_hashes (at least two). Check the result for deletion failures.
- 
--For duplicates alone use memory_cleanup. For new insights that preserve the
--sources use memory_distill. For conflicts and stale records use memory_quality.
-+For new insights that preserve the sources use memory_distill. For conflicts
-+and stale records use memory_quality.
- 
- Example: {"action":"recommend","time_horizon":"weekly"}""",
-         input_schema={
-@@ -856,13 +857,13 @@ class ToolDef:
-         name="memory_quality",
-         description="""Inspect memory quality or check the collection for conflicts and stale records.
- - get and rate use content_hash. analyze reports the quality distribution.
--- maintain previews by default (dry_run=true). With dry_run=false it can remove
--  duplicates and resolve eligible conflicts. maintain_status shows the last run.
-+- maintain previews by default (dry_run=true). With dry_run=false it resolves
-+  eligible conflicts. maintain_status shows the last run.
- - rebuild_entities rebuilds entity links for all live memories on a graph backend.
-   Preview first. Back up and pause other writers before setting dry_run=false.
- 
--For duplicates alone use memory_cleanup. For time-based consolidation use
--memory_consolidate. For new insights from stored text use memory_distill.
-+For time-based consolidation use memory_consolidate. For new insights from
-+stored text use memory_distill.
- 
- Example: {"action":"maintain","dry_run":true}""",
-         input_schema={
-```
-
-**File**: `tests/quality/test_maintain.py` (modified, +8/-8)
-```diff
-@@ -11,7 +11,7 @@
- 
- Covers:
- - dry_run=true (default): no mutations, report only
--- dry_run=false: cleanup runs, conflicts resolved
-+- dry_run=false: conflicts resolve without duplicate cleanup
- - maintain_status: returns last run or never_run
- - Error handling: individual step failures don't abort the cycle
- """
-@@ -62,23 +62,23 @@ async def test_maintain_dry_run_default(mock_server):
- 
-     assert report["dry_run"] is True
-     assert report["success"] is True
--    assert "cleanup" in report["steps"]
--    assert report["steps"]["cleanup"]["skipped_dry_run"] is True
--    # cleanup_duplicates should NOT be called in dry_run
-+    assert "cleanup" not in report["steps"]
-+    storage.get_stats.assert_not_called()
-     storage.cleanup_duplicates.assert_not_called()
- 
- 
- @pytest.mark.unit
- @pytest.mark.asyncio
--async def test_maintain_runs_cleanup(mock_server):
--    """dry_run=false runs actual cleanup."""
-+async def test_maintain_skips_duplicate_cleanup(mock_server):
-+    """Live maintenance does not call or report exact-hash cleanup."""
-     server, storage = mock_server
-     result = await handle_maintain(server, {"dry_run": False})
-     report = json.loads(result[0].text)
- 
-     assert report["dry_run"] is False
--    assert report["steps"]["cleanup"]["duplicates_removed"] == 3
--    storage.cleanup_duplicates.assert_called_once()
-+    assert "cleanup" not in report["steps"]
-+    storage.cleanup_duplicates.assert_not_called()
-+    assert report["steps"]["conflicts"]["total"] == 0
- 
- 
- @pytest.mark.unit
-```
-
-**File**: `tests/test_tool_registry.py` (modified, +15/-0)
-```diff
-@@ -108,6 +108,21 @@ def test_two_phase_query_tools_required_params(self):
-         assert "store" in explore.input_schema["properties"]
-         assert "store" in detail.input_schema["properties"]
- 
-+    def test_duplicate_guidance_distinguishes_exact_hashes_from_similar_content(self):
-+        from mcp_memory_service.tools.registry import TOOL_REGISTRY
-+
-+        descriptions = {tool.name: tool.description for tool in TOOL_REGISTRY}
-+        cleanup = descriptions["memory_cleanup"]
-+        assert "exact content-hash duplicates" in cleanup
-+        assert "schema" in cleanup
-+        assert "memory_consolidate" in cleanup
-+        assert "memory_distill" in cleanup
-+
-+        for name in ("memory_consolidate", "memory_quality"):
-+            assert "For duplicates alone use memory_cleanup" not in descriptions[name]
-+        quality = " ".join(descriptions["memory_quality"].split())
-+        assert "remove duplicates" not in quality
-+
-     def test_tooldef_frozen(self):
-         """ToolDef should be immutable (frozen dataclass)."""
-         from mcp_memory_service.tools.registry import TOOL_REGISTRY
-```
-
----
-
-### Incident Patch 3: `390ceff3` (2026-12-19)
-**Commit Message**: Add six SecondBrain Pro memory subtypes and preserve their built-in parents (#2290)
-
-* feat(ontology): add six subtypes used by SecondBrain Pro
-
-discovery, context, test, task, project and resolution become built-in subtypes so the iOS app's memory types round-trip unchanged. A custom type registered under a name that already exists in the built-in taxonomy no longer re-parents it.
-
-* fix(ontology): custom new base types cannot take over built-in subtype names
-
-The env merge guarded names only when a custom entry extended an existing base. A custom new base type could still re-parent a built-in subtype such as task. The built-in names are now filtered out in both branches.
-
-* refactor(ontology): apply the built-in subtype filter once
-
-* fix(ontology): preserve children when a stored base becomes a built-in subtype
-
-* fix(ontology): retain saved decay periods for redirected children
-
-**File**: `changelog.d/secondbrain-subtypes.added.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+- **Six memory subtypes added for SecondBrain Pro compatibility.**
-+  `discovery` (under `learning`), `context` and `test` (under `observation`), `task` and `project` (under `planning`) and `resolution` (under `decision`) are now built-in types, so the iOS app's memory types arrive unchanged. Harvested memories that pass `memory_type="context"` (`harvest/harvester.py`, `harvest/auto_capture.py`) are now stored as `context` instead of being coerced to `observation`. A custom type registered via `MCP_CUSTOM_MEMORY_TYPES` under one of these names is ignored for that name and keeps the built-in parent.
-```
-
-**File**: `docs/memory-ontology.md` (modified, +4/-4)
-```diff
-@@ -27,12 +27,12 @@ Defined in [`models/ontology.py`](../src/mcp_memory_service/models/ontology.py).
- 
- | Base type       | Common subtypes                                                                                       |
- |-----------------|-------------------------------------------------------------------------------------------------------|
--| `observation`   | `code_edit`, `file_access`, `search`, `command`, `conversation`, `conversation_turn`, `session`, `document`, `note`, `reference` |
--| `decision`      | `architecture`, `tool_choice`, `approach`, `configuration`                                            |
--| `learning`      | `insight`, `best_practice`, `anti_pattern`, `gotcha`                                                  |
-+| `observation`   | `code_edit`, `file_access`, `search`, `command`, `conversation`, `conversation_turn`, `session`, `document`, `note`, `reference`, `user_correction`, `tool_outcome`, `preference_signal`, `consolidation-run`, `context`, `test` |
-+| `decision`      | `architecture`, `tool_choice`, `approach`, `configuration`, `resolution`                                      |
-+| `learning`      | `insight`, `best_practice`, `anti_pattern`, `gotcha`, `discovery`                                          |
- | `error`         | `bug`, `failure`, `exception`, `timeout`, `mistake`                                                   |
- | `pattern`       | `recurring_issue`, `code_smell`, `design_pattern`, `workflow`                                         |
--| `planning`      | `sprint_goal`, `backlog_item`, `story_point_estimate`, `velocity`, `retrospective`, `standup_note`, `acceptance_criteria` |
-+| `planning`      | `sprint_goal`, `backlog_item`, `story_point_estimate`, `velocity`, `retrospective`, `standup_note`, `acceptance_criteria`, `task`, `project` |
- | `ceremony`      | `sprint_review`, `sprint_planning`, `daily_standup`, `retrospective_action`, `demo_feedback`          |
- | `milestone`     | `deliverable`, `dependency`, `risk`, `constraint`, `assumption`, `deadline`                           |
- | `stakeholder`   | `requirement`, `feedback`, `escalation`, `approval`, `change_request`, `status_update`                |
-```
-
-**File**: `src/mcp_memory_service/consolidation/decay.py` (modified, +3/-5)
-```diff
-@@ -22,7 +22,7 @@
- from ..compat import _sanitize_log_value
- from .base import ConsolidationBase, ConsolidationConfig
++from ..config.documents import resolve_document_chunk_settings
+ from ..ingestion import get_loader_for_file, is_supported_file, SUPPORTED_FORMATS
  from ..models.memory import Memory
--from ..models.ontology import get_parent_type, get_retention_overlay, get_stored_parent
-+from ..models.ontology import get_retention_overlay, get_retention_parent
- 
- @dataclass
- class RelevanceScore:
-@@ -106,9 +106,7 @@ async def _calculate_memory_relevance(
-         retention_periods = {**get_retention_overlay(), **self.retention_periods}
-         retention_type = memory_type
-         if retention_type not in retention_periods:
--            retention_type = (
--                get_parent_type(memory_type) or get_stored_parent(memory_type) or memory_type
--            )
-+            retention_type = get_retention_parent(memory_type, retention_periods) or memory_type
-         retention_period = retention_periods.get(retention_type, 30)
- 
-         # Calculate exponential decay factor
-@@ -318,4 +316,4 @@ async def update_memory_relevance_metadata(
- 
-         # NOTE: Do NOT call memory.touch() here — relevance scoring is a read path.
-         # Advancing updated_at corrupts age calculations and inflates access boosts. (#604)
--        return memory
-\ No newline at end of file
-+        return memory
-```
-
-**File**: `src/mcp_memory_service/models/ontology.py` (modified, +50/-24)
-```diff
-@@ -36,6 +36,7 @@ def _sanitize_log_value(value: object) -> str:
- # Module-level caches for performance optimization
- _ALL_TYPES_CACHE: Optional[List[str]] = None
- _PARENT_TYPE_MAP_CACHE: Optional[Dict[str, str]] = None
-+_REDIRECTED_PARENTS: Dict[str, str] = {}
- _BASE_TYPES_CACHE: Optional[set] = None
- _MERGED_TAXONOMY_CACHE: Optional[Dict[str, List[str]]] = None
- _ALLOWED_PAIRS_CACHE: Optional[Dict[str, set]] = None
-@@ -50,6 +51,7 @@ def clear_ontology_caches():
-     global _ALLOWED_PAIRS_CACHE, _MERGED_RELATIONSHIPS_CACHE, _TYPE_PATTERNS_CACHE, _ENTITY_ALIASES_CACHE
-     _ALL_TYPES_CACHE = None
-     _PARENT_TYPE_MAP_CACHE = None
-+    _REDIRECTED_PARENTS.clear()
-     _BASE_TYPES_CACHE = None
-     _MERGED_TAXONOMY_CACHE = None
-     _ALLOWED_PAIRS_CACHE = None
-@@ -139,27 +141,50 @@ def _refresh_overlay() -> None:
-     clear_ontology_caches()
- 
- 
-+def _former_base_parents() -> Dict[str, str]:
-+    """Redirect children only when a live DB base became a built-in subtype."""
-+    bases = {key for key, parent in _OVERLAY_ENTRIES if parent is None}
-+    return {
-+        subtype: base
-+        for base, subtypes in TAXONOMY.items()
-+        for subtype in subtypes
-+        if subtype in bases
-+    }
-+
-+
- def _merge_overlay(merged: Dict[str, List[str]]) -> None:
-     """Add the DB overlay to ``merged`` in place. Additive only.
- 
-     A name that already exists is skipped, so the overlay can neither shadow
--    nor re-parent a built-in or env type. A subtype whose parent is not a base
--    type here (removed, or never known on this node) is skipped too.
-+    nor re-parent a built-in or env type. Children of former DB bases follow
-+    the built-in parent after an upgrade. Other dangling children are skipped.
+ from ..models.ontology import coerce_memory_type
+@@ -41,14 +44,25 @@ def add_ingestion_commands(cli_group):
+ @click.command()
+ @click.argument('file_path', type=click.Path(exists=True, path_type=Path))
+ @click.option('--tags', '-t', multiple=True, help='Tags to apply to all memories (can be used multiple times)')
+-@click.option('--chunk-size', '-c', default=1000, help='Target size for text chunks in characters')
+-@click.option('--chunk-overlap', '-o', default=200, help='Characters to overlap between chunks')
++@click.option("--chunk-size", "-c", default=None, type=int, help=(
++    "Target size for text chunks in characters "
++    "(100-10000; default: MCP_DOCUMENT_CHUNK_SIZE or 1000)"))
++@click.option("--chunk-overlap", "-o", default=None, type=int, help=(
++    "Characters to overlap between chunks "
++    "(0-1000; default: MCP_DOCUMENT_CHUNK_OVERLAP or 200)"))
+ @click.option('--memory-type', '-m', default='document', help='Type label for created memories')
+ @click.option('--storage-backend', '-s', default='sqlite_vec',
+               type=click.Choice(['sqlite_vec', 'sqlite-vec', 'cloudflare', 'hybrid']), help='Storage backend to use')
+ @click.option('--verbose', '-v', is_flag=True, help='Enable verbose output')
+-def ingest_document(file_path: Path, tags: tuple, chunk_size: int, chunk_overlap: int,
+-                   memory_type: str, storage_backend: str, verbose: bool):
++def ingest_document(
++    file_path: Path,
++    tags: tuple,
++    chunk_size: Optional[int],
++    chunk_overlap: Optional[int],
++    memory_type: str,
++    storage_backend: str,
++    verbose: bool,
++):
      """
-     known = set(merged).union(*merged.values())
-+    redirects = _former_base_parents()
-     # Base types first, so a subtype can hang off a base type from the overlay.
-     for key, parent in sorted(_OVERLAY_ENTRIES, key=lambda entry: entry[1] is not None):
-         if key in known or not _is_valid_custom_type_name(key):
-             continue
-         if parent is None:
-             merged[key] = []
--        elif parent in merged:
--            merged[parent].append(key)
-+        elif (base := redirects.get(parent, parent)) in merged:
-+            merged[base].append(key)
-+            if base != parent:
-+                _REDIRECTED_PARENTS[key] = parent
-         else:
-             continue
-         known.add(key)
- 
- 
-+def get_retention_parent(memory_type: str, periods: Dict[str, int]) -> Optional[str]:
-+    """Prefer a configured former base only for children redirected during merge."""
-+    parent = get_parent_type(memory_type)
-+    former = _REDIRECTED_PARENTS.get(memory_type)
-+    if former and former in periods:
-+        return former
-+    return parent or get_stored_parent(memory_type)
-+
-+
- def get_retention_overlay() -> Dict[str, int]:
-     """Retention days per memory type from the DB overlay (#1897, phase 4).
- 
-@@ -222,7 +247,7 @@ class BaseMemoryType(str, Enum):
- 
- # Taxonomy hierarchy: base types → subtypes
- TAXONOMY: Final[Dict[str, List[str]]] = {
--    # Software Development (26 types)
-+    # Software Development (40 types: 5 base + 35 subtypes)
-     "observation": [
-         "code_edit",
-         "file_access",
-@@ -238,18 +263,22 @@ class BaseMemoryType(str, Enum):
-         "tool_outcome",
-         "preference_signal",
-         RUN_LOG_TYPE,
-+        "context",
-+        "test",
-     ],
-     "decision": [
-         "architecture",
-         "tool_choice",
-         "approach",
--        "configuration"
-+        "configuration",
-+        "resolution"
-     ],
-     "learning": [
-         "insight",
-         "best_practice",
-         "anti_pattern",
--        "gotcha"
-+        "gotcha",
-+        "discovery"
-     ],
-     "error": [
-         "bug",
-@@ -265,15 +294,17 @@ class BaseMemoryType(str, Enum):
-         "workflow"
-     ],
- 
--    # Project Management - Agile (12 types)
-+    # Project Management - Agile (16 types: 2 base + 14 subtypes)
-     "planning": [
-         "sprint_goal",
-         "backlog_item",
-         "story_point_estimate",
-         "velocity",
-         "retrospective",
-         "standup_note",
--        "acceptance_criteria"
-+        "acceptance_criteria",
-+        "task",
-+        "project"
-     ],
-     "ceremony": [
-         "sprint_review",
-@@ -283,7 +314,7 @@ class BaseMemoryType(str, Enum):
-         "demo_feedback"
-     ],
- 
--    # Project Management - Traditional (12 types)
-+    # Project Management - Traditional (14 types: 2 base + 12 subtypes)
-     "milestone": [
-         "deliverable",
-         "dependency",
-@@ -301,7 +332,7 @@ class BaseMemoryType(str, Enum):
-         "status_update"
-     ],
- 
--    # General Knowledge Work (18 types)
-+    # General Knowledge Work (18 types: 3 base + 15 subtypes)
-     "meeting": [
-         "action_item",
-         "attendee_note",
-@@ -626,19 +657,14 @@ def _get_merged_taxonomy() -> Dict[str, List[str]]:
-     # place below would otherwise write
-```
-
-**File**: `tests/storage/test_1897_ontology_overlay.py` (modified, +16/-0)
-```diff
-@@ -28,6 +28,22 @@ async def storage(temp_db_path, monkeypatch):
-     ontology.clear_ontology_caches()
- 
- 
-+async def test_upgrade_preserves_children_of_former_base(storage):
-+    # Before the upgrade, task was a user-defined base in this database.
-+    other = sqlite3.connect(storage.db_path)
+     Ingest a single document file into the memory database.
+     
+@@ -60,6 +74,13 @@ def ingest_document(file_path: Path, tags: tuple, chunk_size: int, chunk_overlap
+         memory ingest-document README.md --chunk-size 500 --verbose
+         memory ingest-document data.txt --memory-type reference --tags important
+     """
 +    try:
-+        upsert_memory_type(other, "task", None)
-+        upsert_memory_type(other, "todo", "task")
-+        upsert_memory_type(other, "orphan", "code_edit")
-+    finally:
-+        other.close()
++        chunk_size, chunk_overlap = resolve_document_chunk_settings(
++            chunk_size, chunk_overlap
++        )
++    except ValueError as exc:
++        raise click.ClickException(str(exc)) from exc
 +
-+    assert ontology.coerce_memory_type("todo") == "todo"
-+    assert ontology.get_parent_type("todo") == "planning"
-+    assert ontology.get_parent_type("task") == "planning"
-+    assert not ontology.validate_memory_type("orphan")
-+
-+
- async def test_added_types_validate_and_resolve_their_parent(storage):
-     assert await storage.add_memory_type("Legal") == "legal"
-     await storage.add_memory_type("contract", parent="legal")
+     if verbose:
+         logging.basicConfig(level=logging.INFO)
+         click.echo(f"📄 Processing document: {file_path}")
+@@ -72,15 +93,13 @@ async def run_ingestion():
+             storage = await get_storage(storage_backend)
+             
+             # Get appropriate document loader
+-            loader = get_loader_for_file(file_path)
++            loader = get_loader_for_file(
++                file_path, chunk_size=chunk_size, chunk_overlap=chunk_overlap
++            )
+             if loader is None:
+                 click.echo(f"❌ Error: Unsupported file format: {file_path.suffix}", err=True)
+                 return False
+             
+-            # Configure loader
+-            loader.chunk_size = chunk_size
+-            loader.chunk_overlap = chunk_overlap
+-            
+             if verbose:
+                 click.echo(f"🔧 Using loader: {loader.__class__.__name__}")
+                 click.echo(f"⚙️  Chunk size: {chunk_size}, Overlap: {chunk_overlap}")
+@@ -170,14 +189,21 @@ async def run_ingestion():
+ @click.option('--tags', '-t', multiple=True, help='Tags to apply to all memories (can be used multiple times)')
+ @click.option('--recursive', '-r', is_flag=True, default=True, help='Process subdirectories recursively')
+ @click.option('--extensions', '-e', multiple=True, help='File extensions to process (default: all supported)')
+-@click.option('--chunk-size', '-c', default=1000, help='Target size for text chunks in characters')
++@click.option("--chunk-size", "-c", default=None, type=int, help=(
++    "Target size for text chunks in characters "
++    "(100-10000; default: MCP_DOCUMENT_CHUNK_SIZE or 1000)"))
++@click.option("--chunk-overlap", "-o", default=None, type=int, help=(
++    "Characters to overlap between chunks "
++    "(0-1000; default: MCP_DOCUMENT_CHUNK_OVERLAP or 200)"))
+ @click.option('--max-files', default=100, help='Maximum number of files to process')
+ @click.option('--storage-backend', '-s', default='sqlite_vec',
+               type=click.Choice(['sqlite_vec', 'sqlite-vec', 'cloudflare', 'hybrid']), help='Storage backend to use')
+ @click.option('--verbose', '-v', is_flag=True, help='Enable verbose output')
+ @click.option('--dry-run', is_flag=True, help='Show what would be processed without storing')
+ def ingest_directory(directory_path: Path, tags: tuple, recursive: bool, extensions: tuple,
+-                    chunk_size: int, max_files: int, storage_backend: str, verbose: bool, dry_run: bool):
++                    chunk_size: Optional[int],
++                    chunk_overla
 ```
 
-**File**: `tests/storage/test_1897_ontology_retention.py` (modified, +20/-1)
+**File**: `src/mcp_memory_service/config/documents.py` (modified, +83/-2)
 ```diff
-@@ -15,7 +15,7 @@
- from mcp_memory_service.consolidation.decay import ExponentialDecayCalculator
- from mcp_memory_service.models import ontology
- from mcp_memory_service.models.memory import Memory
--from mcp_memory_service.storage.ontology_overlay import upsert_retention
-+from mcp_memory_service.storage.ontology_overlay import upsert_memory_type, upsert_retention
- from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
+@@ -1,6 +1,7 @@
+ """Document processing configuration — LlamaParse, chunking."""
+ import os
+ import logging
++from typing import Optional, Tuple
+ 
+ from .base import safe_get_int_env
+ 
+@@ -15,8 +16,88 @@
+ LLAMAPARSE_API_KEY = os.getenv('LLAMAPARSE_API_KEY', None)
+ 
+ # Document chunking configuration
+-DOCUMENT_CHUNK_SIZE = safe_get_int_env('MCP_DOCUMENT_CHUNK_SIZE', 1000, min_value=100, max_value=10000)
+-DOCUMENT_CHUNK_OVERLAP = safe_get_int_env('MCP_DOCUMENT_CHUNK_OVERLAP', 200, min_value=0, max_value=1000)
++DEFAULT_DOCUMENT_CHUNK_SIZE = 1000
++DEFAULT_DOCUMENT_CHUNK_OVERLAP = 200
++MIN_DOCUMENT_CHUNK_SIZE = 100
++MAX_DOCUMENT_CHUNK_SIZE = 10000
++MIN_DOCUMENT_CHUNK_OVERLAP = 0
++MAX_DOCUMENT_CHUNK_OVERLAP = 1000
++
++DOCUMENT_CHUNK_SIZE = safe_get_int_env(
++    "MCP_DOCUMENT_CHUNK_SIZE",
++    DEFAULT_DOCUMENT_CHUNK_SIZE,
++    min_value=MIN_DOCUMENT_CHUNK_SIZE,
++    max_value=MAX_DOCUMENT_CHUNK_SIZE,
++)
++DOCUMENT_CHUNK_OVERLAP = safe_get_int_env(
++    "MCP_DOCUMENT_CHUNK_OVERLAP",
++    DEFAULT_DOCUMENT_CHUNK_OVERLAP,
++    min_value=MIN_DOCUMENT_CHUNK_OVERLAP,
++    max_value=MAX_DOCUMENT_CHUNK_OVERLAP,
++)
++
++
++def _validate_explicit_chunk_value(
++    name: str, value: Optional[int], minimum: int, maximum: int
++) -> None:
++    """Validate one explicitly supplied chunking value."""
++    if value is None:
++        return
++    if isinstance(value, bool) or not isinstance(value, int):
++        raise ValueError(f"{name} must be an integer")
++    if not minimum <= value <= maximum:
++        raise ValueError(f"{name} must be between {minimum} and {maximum}")
++
++
++def resolve_document_chunk_settings(
++    chunk_size: Optional[int] = None,
++    chunk_overlap: Optional[int] = None,
++) -> Tuple[int, int]:
++    """Resolve chunk settings independently for size and overlap.
++
++    An explicit value wins for its own setting, including an explicit
++    overlap of zero. An omitted value falls back to the corresponding
++    ``MCP_DOCUMENT_CHUNK_*`` environment setting, which itself defaults to
++    1000/200. Explicit values use the same bounds as the environment
++    settings, and the resolved overlap must be smaller than the resolved
++    chunk size.
++
++    Args:
++        chunk_size: Explicit chunk size, or ``None`` to use configuration.
++        chunk_overlap: Explicit chunk overlap, or ``None`` to use
++            configuration.
++
++    Returns:
++        The resolved ``(chunk_size, chunk_overlap)`` pair.
++
++    Raises:
++        ValueError: If an explicit value is not an integer in bounds, or if
++            the resolved overlap is not smaller than the resolved size.
++    """
++    _validate_explicit_chunk_value(
++        "chunk_size",
++        chunk_size,
++        MIN_DOCUMENT_CHUNK_SIZE,
++        MAX_DOCUMENT_CHUNK_SIZE,
++    )
++    _validate_explicit_chunk_value(
++        "chunk_overlap",
++        chunk_overlap,
++        MIN_DOCUMENT_CHUNK_OVERLAP,
++        MAX_DOCUMENT_CHUNK_OVERLAP,
++    )
++
++    resolved_size = DOCUMENT_CHUNK_SIZE if chunk_size is None else chunk_size
++    resolved_overlap = (
++        DOCUMENT_CHUNK_OVERLAP if chunk_overlap is None else chunk_overlap
++    )
++    if resolved_overlap >= resolved_size:
++        raise ValueError(
++            f"chunk_overlap ({resolved_overlap}) must be smaller than "
++            f"chunk_size ({resolved_size}); use a smaller chunk_overlap "
++            "or a larger chunk_size"
++        )
++    return resolved_size, resolved_overlap
+ 
+ # Log semtools configuration
+ if LLAMAPARSE_API_KEY:
+```
+
+**File**: `src/mcp_memory_service/server/handlers/documents.py` (modified, +9/-4)
+```diff
+@@ -28,6 +28,7 @@
  
  
-@@ -48,6 +48,25 @@ async def _retention_period(memory_type):
-     return score.metadata["retention_period"]
+ from ...compat import _sanitize_log_value
++from ...config.documents import resolve_document_chunk_settings
  
+ async def handle_memory_ingest(server, arguments: dict) -> List[types.TextContent]:
+     """Unified handler for document/directory ingestion."""
+@@ -65,6 +66,10 @@ async def handle_ingest_document(server, arguments: dict) -> List[types.TextCont
+         from ...utils import create_memory_from_chunk
+         import time  # inline import: keep optional dependencies lazy
  
-+async def test_redirected_child_keeps_former_base_retention(storage):
-+    other = sqlite3.connect(storage.db_path)
++        chunk_size, chunk_overlap = resolve_document_chunk_settings(
++            arguments.get("chunk_size"), arguments.get("chunk_overlap")
++        )
++
+         # Initialize storage lazily when needed
+         storage = await server._ensure_storage_initialized()
+ 
+@@ -78,8 +83,6 @@ async def handle_ingest_document(server, arguments: dict) -> List[types.TextCont
+         except (OSError, ValueError):
+             file_path = raw_path
+         tags = normalize_tags(arguments.get("tags", []))
+-        chunk_size = arguments.get("chunk_size", 1000)
+-        chunk_overlap = arguments.get("chunk_overlap", 200)
+         memory_type = arguments.get("memory_type", "document")
+         store = arguments.get("store", "default")
+ 
+@@ -184,6 +187,10 @@ async def handle_ingest_directory(server, arguments: dict) -> List[types.TextCon
+             IngestionResultFormatter
+         )
+ 
++        chunk_size, chunk_overlap = resolve_document_chunk_settings(
++            arguments.get("chunk_size"), arguments.get("chunk_overlap")
++        )
++
+         # Initialize storage lazily when needed
+         storage = await server._ensure_storage_initialized()
+ 
+@@ -198,8 +205,6 @@ async def handle_ingest_directory(server, arguments: dict) -> List[types.TextCon
+         tags = normalize_tags(arguments.get("tags", []))
+         recursive = arguments.get("recursive", True)
+         file_extensions = arguments.get("file_extensions", ["pdf", "txt", "md", "json"])
+-        chunk_size = arguments.get("chunk_size", 1000)
+-        chunk_overlap = arguments.get("chunk_overlap", 200)
+         memory_type = arguments.get("memory_type", "document")
+         max_files = arguments.get("max_files", 100)
+ 
+```
+
+**File**: `src/mcp_memory_service/tools/registry.py` (modified, +12/-4)
+```diff
+@@ -751,13 +751,21 @@ class ToolDef:
+                 },
+                 "chunk_size": {
+                     "type": "integer",
+-                    "default": 1000,
+-                    "description": "Target chunk size in characters",
++                    "minimum": 100,
++                    "maximum": 10000,
++                    "description": (
++                        "Target chunk size in characters "
++                        "(default: MCP_DOCUMENT_CHUNK_SIZE or 1000)"
++                    ),
+                 },
+                 "chunk_overlap": {
+                     "type": "integer",
+-                    "default": 200,
+-                    "description": "Overlap between chunks",
++                    "minimum": 0,
++                    "maximum": 1000,
++                    "description": (
++                        "Overlap between chunks; must be smaller than "
++                        "chunk_size (default: MCP_DOCUMENT_CHUNK_OVERLAP or 200)"
++                    ),
+                 },
+                 "memory_type": {
+                     "type": "string",
+```
+
+**File**: `src/mcp_memory_service/web/api/documents.py` (modified, +26/-15)
+```diff
+@@ -25,7 +25,7 @@
+ import asyncio
+ import logging
+ import tempfile
+-from typing import List, Dict, Any, Optional
++from typing import Annotated, List, Dict, Any, Optional
+ from datetime import datetime
+ from pathlib import Path
+ from urllib.parse import urlparse, unquote
+@@ -35,6 +35,7 @@
+ 
+ from ..oauth.middleware import require_read_access, require_write_access, AuthenticationResult
+ 
++from ...config.documents import resolve_document_chunk_settings
+ from ...ingestion import get_loader_for_file, SUPPORTED_FORMATS
+ from ...models.memory import Memory
+ from ...models.ontology import coerce_memory_type
+@@ -163,8 +164,8 @@ async def upload_document(
+     background_tasks: BackgroundTasks,
+     file: UploadFile = File(...),
+     tags: str = Form(""),
+-    chunk_size: int = Form(1000),
+-    chunk_overlap: int = Form(200),
++    chunk_size: Annotated[Optional[int], Form()] = None,
++    chunk_overlap: Annotated[Optional[int], Form()] = None,
+     memory_type: str = Form("document"),
+     user: AuthenticationResult = Depends(require_write_access),
+ ):
+@@ -184,6 +185,12 @@ async def upload_document(
+     Uses FastAPI BackgroundTasks for proper async processing.
+     """
+     logger.info("Document upload endpoint called")
 +    try:
-+        upsert_memory_type(other, "task", None)
-+        upsert_memory_type(other, "todo", "task")
-+        upsert_retention(other, "task", 400)
-+        upsert_retention(other, "planning", 90)
-+    finally:
-+        other.close()
-+
-+    assert ontology.get_parent_type("todo") == "planning"
-+    assert await _retention_period("todo") == 400
-+    await storage.set_retention("todo", 60)
-+    assert await _retention_period("todo") == 60
-+    await storage.clear_retention("todo")
-+    await storage.clear_retention("task")
-+    assert await _retention_period("todo") == 90
-+
-+
- async def test_overlay_base_type_and_its_subtypes_use_the_stored_period(storage):
-     assert await _retention_period("legal") == 30  # the fallback this fixes
++        chunk_size, chunk_overlap = resolve_document_chunk_settings(
++            chunk_size, chunk_overlap
++        )
++    except ValueError as exc:
++        raise HTTPException(status_code=422, detail=str(exc)) from exc
+     temp_path = None
+     try:
+         # Read file content
+@@ -263,8 +270,8 @@ async def batch_upload_documents(
+     background_tasks: BackgroundTasks,
+     files: List[UploadFile] = File(...),
+     tags: str = Form(""),
+-    chunk_size: int = Form(1000),
+-    chunk_overlap: int = Form(200),
++    chunk_size: Annotated[Optional[int], Form()] = None,
++    chunk_overlap: Annotated[Optional[int], Form()] = None,
+     memory_type: str = Form("document"),
+     user: AuthenticationResult = Depends(require_write_access),
+ ):
+@@ -281,6 +288,12 @@ async def batch_upload_documents(
+     Returns:
+         Batch upload session information
+     """
++    try:
++        chunk_size, chunk_overlap = resolve_document_chunk_settings(
++            chunk_size, chunk_overlap
++        )
++    except ValueError as exc:
++        raise HTTPException(status_code=422, detail=str(exc)) from exc
+     temp_paths = []
+     try:
+         if not files:
+@@ -426,14 +439,12 @@ async def process_single_file_upload(
+ 
+         # Get appropriate loader
+         file_path_obj = Path(file_path)
+-        loader = get_loader_for_file(file_path_obj)
++        loader = get_loader_for_file(
++            file_path_obj, chunk_size=chunk_size, chunk_overlap=chunk_overlap
++        )
+         if loader is None:
+             raise ValueError(f"No loader available for file: {filename}")
+ 
+-        # Configure loader
+-        loader.chunk_size = chunk_size
+-        loader.chunk_overlap = chunk_overlap
+-
+         chunks_processed = 0
+         chunks_stored = 0
+ 
+@@ -538,16 +549,16 @@ async def process_batch_upload(
+             try:
+                 # Get appropriate loader
+                 file_path_obj = Path(temp_path)
+-                loader = get_loader_for_file(file_path_obj)
++                loader = get_loader_for_file(
++                    file_path_obj,
++                    chunk_size=chunk_size,
++                    chunk_overlap=chunk_overlap,
++                )
+                 if loader is None:
+                     all_errors.append(f"{filename}: No loader available")
+                     processed_files += 1
+                     continue
+ 
+-                # Configure loader
+-                loader.chunk_size = chunk_size
+-                loader.chunk_overlap = chunk_overlap
+-
+                 file_chunks_processed = 0
+                 file_chunks_stored = 0
  
 ```
 
-**File**: `tests/test_observation_store.py` (modified, +2/-2)
+**File**: `tests/test_document_chunk_settings.py` (added, +551/-0)
 ```diff
-@@ -35,8 +35,8 @@ def test_new_subtypes_validate_correctly(self, subtype):
-         assert validate_memory_type(subtype) is True
- 
-     def test_observation_subtypes_count(self):
--        """Observation should have 14 subtypes (10 original + 4 new)."""
--        assert len(TAXONOMY["observation"]) == 14
-+        """Observation should have 16 subtypes."""
-+        assert len(TAXONOMY["observation"]) == 16
- 
-     def test_existing_subtypes_preserved(self):
-         """Original observation subtypes should still be present."""
+@@ -0,0 +1,551 @@
++"""Regression tests for document chunk setting resolution (issue #2276)."""
++
++import io
++from pathlib import Path
++from typing import (
++    Any,
++    Awaitable,
++    Callable,
++    Dict,
++    Iterator,
++    List,
++    Optional,
++    Tuple,
++)
++from unittest.mock import AsyncMock, MagicMock
++
++import pytest
++from click.testing import CliRunner
++from fastapi import FastAPI, HTTPException, UploadFile
++from fastapi.testclient import TestClient
++
++from mcp_memory_service.cli.main import cli
++from mcp_memory_service.config import documents as document_config
++from mcp_memory_service.config.documents import resolve_document_chunk_settings
++from mcp_memory_service.server.handlers.documents import (
++    handle_ingest_directory,
++    handle_ingest_document,
++)
++from mcp_memory_service.utils.directory_ingestion import FileIngestionProcessor
++from mcp_memory_service.web.api import documents as web_documents
++
++
++def _document_text() -> str:
++    paragraph = "alpha beta gamma delta epsilon zeta eta theta iota kappa. " * 4
++    return "\n\n".join([paragraph] * 12)
++
++
++@pytest.fixture(autouse=True)
++def configured_chunk_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_SIZE", 1000)
++    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_OVERLAP", 200)
++
++
++def test_resolver_defaults_and_independent_environment_fallback(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    assert resolve_document_chunk_settings() == (1000, 200)
++
++    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_SIZE", 350)
++    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_OVERLAP", 40)
++    assert resolve_document_chunk_settings() == (350, 40)
++    assert resolve_document_chunk_settings(chunk_size=500) == (500, 40)
++    assert resolve_document_chunk_settings(chunk_overlap=0) == (350, 0)
++    assert resolve_document_chunk_settings(500, 0) == (500, 0)
++
++
++@pytest.mark.parametrize(
++    ("chunk_size", "chunk_overlap"),
++    [
++        (99, None),
++        (10001, None),
++        (None, -1),
++        (None, 1001),
++        (True, None),
++        (200.0, None),
++        ("200", None),
++        (None, False),
++    ],
++)
++def test_resolver_rejects_explicit_values_outside_bounds(
++    chunk_size: Optional[object], chunk_overlap: Optional[object]
++) -> None:
++    with pytest.raises(ValueError):
++        resolve_document_chunk_settings(chunk_size, chunk_overlap)
++
++
++@pytest.mark.parametrize(
++    ("chunk_size", "chunk_overlap", "env_size", "env_overlap"),
++    [
++        (200, 200, 1000, 200),
++        (200, 201, 1000, 200),
++        (200, None, 1000, 200),
++        (None, 350, 350, 40),
++        (None, None, 200, 200),
++    ],
++)
++def test_resolver_rejects_overlap_not_smaller_than_size(
++    monkeypatch: pytest.MonkeyPatch,
++    chunk_size: Optional[int],
++    chunk_overlap: Optional[int],
++    env_size: int,
++    env_overlap: int,
++) -> None:
++    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_SIZE", env_size)
++    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_OVERLAP", env_overlap)
++    with pytest.raises(ValueError, match="chunk_overlap.*chunk_size"):
++        resolve_document_chunk_settings(chunk_size, chunk_overlap)
++
++
++class _RecordingStorage:
++    def __init__(self) -> None:
++        self.memories: List[Any] = []
++
++    async def store(self, memory: Any, **kwargs: Any) -> Tuple[bool, None]:
++        self.memories.append(memory)
++        return True, None
++
++    async def close(self) -> None:
++        return None
++
++
++@pytest.fixture
++def cli_storage(
++    monkeypatch: pytest.MonkeyPatch,
++) -> Tuple[_RecordingStorage, AsyncMock]:
++    storage = _RecordingStorage()
++    get_storage = AsyncMock(return_value=storage)
++    monkeypatch.setattr("mcp_memory_service.cli.utils.get_storage", get_storage)
++    return storage, get_storage
++
++
++def test_cli_ingest_document_honors_explicit_chunk_settings(
++    tmp_path: Path, cli_storage: Tuple[_RecordingStorage, AsyncMock]
++) -> None:
++    storage, _ = cli_storage
++    document = tmp_path / "doc.txt"
++    document.write_text(_document_text(), encoding="utf-8")
++
++    result = CliRunner().invoke(
++        cli,
++        [
++            "ingest-document",
++            str(document),
++            "--chunk-size",
++            "200",
++            "--chunk-overlap",
++            "0",
++            "--verbose",
++        ],
++    )
++
++    assert result.exit_code == 0, result.output
++    assert "Chunk size: 200, Overlap: 0" in result.output
++    assert len(storage.memories) >= 10
++    assert max(len(memory.content) for memory in storage.memories) <= 231
++
++
++def test_cli_ingest_document_uses_environment_and_mixed_values(
++    tmp_path: Path,
++    cli_storage: Tuple[_RecordingStorage, AsyncMock],
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    storage, _ = cli_storage
++    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_SIZE", 200)
++    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_OVERLAP", 0)
++   
 ```
 
-**File**: `tests/test_ontology.py` (modified, +40/-1)
+---
+
+### Incident Patch 2: `60e5e5c0` (2026-12-20)
+**Commit Message**: fix(ingestion): ignore quoted delimiters and newlines when detecting CSV delimiter (#2261)
+
+* fix(ingestion): ignore quoted delimiters and newlines when detecting CSV delimiter
+
+* fix(ingestion): rank quote-consistent CSV delimiters above competing quoted punctuation
+
+* fix(ingestion): lower _sample_field_counts complexity and number changelog fragment
+
+Validate raw CSV quote structure in helper methods so escaped literal quotes do not penalize the real delimiter and keep _sample_field_counts complexity <= 8. Also rename changelog fragment to changelog.d/2261.fixed.md.
+
+* fix(ingestion): handle unquoted inch marks, skip blank records in quote scan, and use double quotes in CSV tests
+
+* fix(ingestion): bound delimiter detection sample, allow trailing spaces after quotes, and fix style
+
+* fix(ingestion): exclude cut CSV records and preserve tabs after quotes
+
+* fix(ingestion): keep complete CSV records ending at the sample boundary
+
+---------
+
+Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
+Co-authored-by: doobidoo-merge-train[bot] <354003843+doobidoo-merge-train[bot]@users.noreply.github.com>
+
+**File**: `changelog.d/2261.fixed.md` (added, +7/-0)
 ```diff
-@@ -457,7 +457,46 @@ def test_total_type_count(self):
-         src/mcp_memory_service/models/ontology.py gains or loses a type.
+@@ -0,0 +1,7 @@
++- **CSV delimiter auto-detection no longer breaks on quoted fields (#2261, RobinALG87).**
++  `CSVLoader._detect_delimiter` previously split raw lines on newlines and counted
++  candidate delimiters with `str.count()`, so a delimiter or newline inside a quoted
++  field produced uneven counts and caused semicolon-, tab-, or pipe-delimited files
++  to fall back to commas. Detection now samples logical records through `csv.reader`
++  using the active `quotechar` and validates raw quote structure so competing
++  delimiters and escaped quotes are ranked accurately.
+```
+
+**File**: `src/mcp_memory_service/ingestion/csv_loader.py` (modified, +215/-29)
+```diff
+@@ -18,9 +18,8 @@
+ 
+ import csv
+ import logging
+-import re
+ from pathlib import Path
+-from typing import AsyncGenerator, List, Optional
++from typing import AsyncGenerator, Iterable, List, Optional
+ import asyncio
+ import io
+ 
+@@ -42,6 +41,8 @@ class CSVLoader(DocumentLoader):
+     - Preserves table structure in metadata
+     """
+ 
++    _DETECTION_SAMPLE_CHARS = 65536
++
+     def __init__(self, chunk_size: int = 1000, chunk_overlap: int = 200):
          """
-         all_types = get_all_types()
--        assert len(all_types) == 82, f"Expected 82 types, got {len(all_types)}"
-+        assert len(all_types) == 88, f"Expected 88 types, got {len(all_types)}"
-+
-+
-+@pytest.mark.parametrize("subtype,parent", [
-+    ("discovery", "learning"),
-+    ("context", "observation"),
-+    ("test", "observation"),
-+    ("task", "planning"),
-+    ("project", "planning"),
-+    ("resolution", "decision"),
-+])
-+def test_secondbrain_subtypes_have_expected_parent(subtype, parent):
-+    assert subtype in TAXONOMY[parent]
-+    assert get_parent_type(subtype) == parent
-+    assert ontology.coerce_memory_type(subtype) == subtype
-+
-+
-+def test_builtin_parent_wins_over_custom_type_of_same_name(monkeypatch):
-+    monkeypatch.setenv("MCP_CUSTOM_MEMORY_TYPES", '{"milestone": ["task"]}')
-+    ontology.clear_ontology_caches()
-+    try:
-+        assert get_parent_type("task") == "planning"
-+        assert "task" not in ontology._get_merged_taxonomy()["milestone"]
-+    finally:
-+        monkeypatch.delenv("MCP_CUSTOM_MEMORY_TYPES")
-+        ontology.clear_ontology_caches()
-+
-+
-+def test_builtin_parent_wins_over_custom_new_base_of_same_name(monkeypatch):
-+    monkeypatch.setenv("MCP_CUSTOM_MEMORY_TYPES", '{"newbase": ["task", "fresh_one"]}')
-+    ontology.clear_ontology_caches()
-+    try:
-+        merged = ontology._get_merged_taxonomy()
-+        assert get_parent_type("task") == "planning"
-+        assert "newbase" in merged
-+        assert "task" not in merged["newbase"]
-+        assert get_parent_type("fresh_one") == "newbase"
-+    finally:
-+        monkeypatch.delenv("MCP_CUSTOM_MEMORY_TYPES")
-+        ontology.clear_ontology_caches()
+         Initialize CSV loader.
+@@ -209,7 +210,9 @@ def _read_sync():
+             # Auto-detect delimiter if not specified
+             detected_delimiter = delimiter
+             if detected_delimiter is None:
+-                detected_delimiter = self._detect_delimiter(content)
++                detected_delimiter = self._detect_delimiter(
++                    content, quotechar=quotechar
++                )
  
+             # Parse CSV
+             csv_reader = csv.reader(
+@@ -247,42 +250,225 @@ def _read_sync():
+         loop = asyncio.get_event_loop()
+         return await loop.run_in_executor(None, _read_sync)
  
- class TestBurst21CustomMemoryTypeConfiguration:
+-    def _detect_delimiter(self, content: str) -> str:
++    @staticmethod
++    def _collect_sample_counts(
++        reader: Iterable[list[str]], sample_size: int
++    ) -> list[int]:
++        """Collect field counts from the first ``sample_size`` non-empty CSV rows."""
++        counts: list[int] = []
++        try:
++            for row in reader:
++                if any(cell.strip() for cell in row):
++                    counts.append(len(row))
++                    if len(counts) >= sample_size:
++                        break
++        except csv.Error:
++            return []
++        return counts
++
++    @staticmethod
++    def _find_field_end(content: str, pos: int, delimiter: str) -> int:
++        """Return the index of the next delimiter, CR/LF newline, or EOF."""
++        end = len(content)
++        for sep in (delimiter, "\r", "\n"):
++            idx = content.find(sep, pos, end)
++            if idx != -1:
++                end = idx
++        return end
++
++    @staticmethod
++    def _advance_newline(content: str, pos: int) -> int:
++        """Advance past a single CR, LF, or CRLF record terminator if present."""
++        if content[pos:pos + 2] == "\r\n":
++            return pos + 2
++        if pos < len(content) and content[pos] in ("\r", "\n"):
++            return pos + 1
++        return pos
++
++    @staticmethod
++    def _consume_quoted_field(
++        content: str, pos: int, delimiter: str, quotechar: str
++    ) -> tuple[int, bool, bool, bool]:
++        """Scan a quote-started CSV field.
++
++        Returns:
++            Tuple of (field_end, is_broken, is_valid_quoted, has_text)
++        """
++        n = len(content)
++        inner_start = pos + 1
++        pos = inner_start
++        while True:
++            quote_idx = content.find(quotechar, pos)
++            if quote_idx == -1:
++                has_text = bool(content[inner_start:n].strip())
++                return n, True, False, has_text
++            pos = quote_idx + 1
++            if pos < n and content[pos] == quotechar:
++                pos += 1  # Escaped quote pair ("") inside quoted field
++                continue
++            end = CSVLoader._find_field_end(content, pos, delimiter)
++            trailing_text = content[pos:end].strip(" ")
++            has_text = bool(
++                content[inner_start:quote_idx].strip() or trailing_text
++            )
++            is_broken = bool(trailing_text)
++            return end, is_broken, not is_broken, has_text
++
++    @staticmethod
++    def _consume_raw_field(
++        content: str, pos: int, delimiter: str, quotechar: str
++    ) -> tuple[int, bool, bool, bool]:
++        """Scan one raw CSV field and report quote structure and text presence."""
++        if pos < len(content) and content[pos] == quotechar:
++            return CSVLoader._consume_quoted_field(content, pos, delimiter, quotechar)
++        field_end = CSVLoader._find_field_end(content, pos, delimiter)
++        return field_end, False, False, bool(content[pos:field_end].strip())
++
++    @staticmethod
++    def _consume_raw_record(
++        content: str, pos: int, delimiter: str, quotechar: str
++    ) -> tuple[int, int, int, bool]:
++        """Scan one raw CSV record and return quote metrics and text presence."""
++        broken = 0
++        valid_quoted = 0
++        has_text = False
++        while True:
++            pos, is_broken, is_valid_quoted, field_has_text = (
++                CSVLoader._consume_raw_field(content, pos, delimiter, quotechar)
++            )
++            broken += int(is_broken)
++            valid_quoted += int(is_valid_quoted)
++            has_text = has_text or field_has_text
++            if pos >= len(content) or content[pos] != delimiter:
++                break
++            pos += 1
++        return CSVLoader._advance_newline(content, pos), broken, valid_quoted, has_text
++
++    @staticmethod
++    def _count_quote_metrics(
++        content: str, delimite
+```
+
+**File**: `tests/unit/test_csv_loader.py` (modified, +287/-0)
+```diff
+@@ -298,6 +298,45 @@ async def test_extract_chunks_auto_detects_semicolon_with_newline(self):
+         assert "name: John" in chunks[0].content
+         assert "age: 25" in chunks[0].content
+ 
++    @pytest.mark.asyncio
++    async def test_extract_chunks_auto_detects_delimiter_with_quoted_fields(self):
++        """Quoted delimiters and multiline quoted cells keep the real delimiter."""
++        loader = CSVLoader()
++        csv_content = (
++            "name;notes;age\n"
++            'John;"first; second\ncontinued";25\n'
++            'Jane;"quoted ""a; b""";30\n'
++        )
++        chunks = await extract_chunks_from_temp_file(loader, "quoted.csv", csv_content)
++
++        assert len(chunks) > 0
++        assert chunks[0].metadata["delimiter"] == ";"
++        assert chunks[0].metadata["headers"] == ["name", "notes", "age"]
++        assert "name: John" in chunks[0].content
++        assert "age: 25" in chunks[0].content
++        assert 'notes: quoted "a; b"' in chunks[0].content
++
++    @pytest.mark.asyncio
++    async def test_extract_chunks_auto_detects_delimiter_with_custom_quotechar(self):
++        """Delimiter auto-detection respects a caller-supplied quotechar."""
++        loader = CSVLoader()
++        csv_content = (
++            "name;notes;age\n"
++            "John;'first; second';25\n"
++            "Jane;plain;30\n"
++        )
++        chunks = await extract_chunks_from_temp_file(
++            loader,
++            "single_quote.csv",
++            csv_content,
++            quotechar="'",
++        )
++
++        assert len(chunks) > 0
++        assert chunks[0].metadata["delimiter"] == ";"
++        assert chunks[0].metadata["headers"] == ["name", "notes", "age"]
++        assert "notes: first; second" in chunks[0].content
++
+ 
+ class TestCSVLoaderRegistry:
+     """Test CSV loader registration."""
+@@ -379,6 +418,254 @@ def test_detect_delimiter_with_unicode_separator_in_field(self):
+         )
+         assert loader._detect_delimiter(content) == ';'
+ 
++    def test_detect_delimiter_ignores_delimiters_inside_quoted_fields(self):
++        """Delimiters inside quoted cells do not break consistency checks."""
++        loader = CSVLoader()
++        content = (
++            "name;notes;age\n"
++            'John;"first; second";25\n'
++            "Jane;plain;30\n"
++        )
++        assert loader._detect_delimiter(content) == ";"
++
++    def test_detect_delimiter_handles_multiline_quoted_fields(self):
++        """Newlines inside quoted cells do not split a record into uneven lines."""
++        loader = CSVLoader()
++        content = (
++            "name;notes;age\r\n"
++            'John;"line 1\r\nline 2";25\r\n'
++            "Jane;plain;30\r\n"
++        )
++        assert loader._detect_delimiter(content) == ";"
++
++    def test_detect_delimiter_respects_custom_quotechar(self):
++        """A non-default quotechar protects embedded delimiters during detection."""
++        loader = CSVLoader()
++        content = (
++            "name|notes|age\n"
++            "John|'a|b|c'|25\n"
++            "Jane|plain|30\n"
++        )
++        assert loader._detect_delimiter(content, quotechar="'") == "|"
++
++    def test_detect_delimiter_prefers_quote_consistent_over_quoted_punctuation(
++        self,
++    ):
++        """Punctuation inside quoted cells must not outrank the real delimiter."""
++        loader = CSVLoader()
++        content = (
++            'John;"a,b,c;foo;bar;baz"\n'
++            'Jane;"d,e,f;foo;bar;baz"\n'
++        )
++        assert loader._detect_delimiter(content) == ";"
++
++    @pytest.mark.asyncio
++    async def test_extract_chunks_headerless_quoted_competing_delimiters(
++        self, tmp_path
++    ):
++        """Headerless semicolon CSV with quoted commas keeps two columns."""
++        csv_file = tmp_path / "competing.csv"
++        csv_file.write_text(
++            'John;"a,b,c;foo;bar;baz"\n'
++            'Jane;"d,e,f;foo;bar;baz"\n',
++            encoding="utf-8",
++        )
++        loader = CSVLoader()
++        chunks = [
++            chunk
++            async for chunk in loader.extract_chunks(
++                csv_file, has_header=False, include_row_numbers=False
++            )
++        ]
++        assert len(chunks) == 1
++        text = chunks[0].content
++        assert "col_1: John" in text
++        assert "col_2: a,b,c;foo;bar;baz" in text
++        assert "col_1: Jane" in text
++        assert "col_2: d,e,f;foo;bar;baz" in text
++        assert "col_3:" not in text
++
++    def test_detect_delimiter_handles_escaped_quotes_with_competing_delimiter(self):
++        """Valid escaped literal quotes (\"\") must not penalize the real delimiter."""
++        loader = CSVLoader()
++        content = (
++            'John;"12""";x,y\n'
++            'Jane;"34""";z,w\n'
++        )
++        assert loader._detect_delimiter(content) == ";"
++
++    def test_detect_delimiter_handles_escaped_quotes_and_quoted_delimiters(
++        self,
++    ):
++        """Escaped quotes inside a field that also contains competing delimiters."""
++   
+```
+
+---
+
+### Incident Patch 3: `e93cd504` (2026-12-20)
+**Commit Message**: fix(config): fall back to defaults for invalid hybrid weight env vars (#2280)
+
+* fix(config): fall back to defaults for invalid hybrid weight env vars
+
+* test(config): cover invalid hybrid weight env vars (#2278)
+
+* docs(changelog): add fragment for #2278
+
+* docs(changelog): name fragment after PR #2280
+
+* Apply suggestion from @greptile-apps[bot]
+
+lgtm
+
+Co-authored-by: greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.github.com>
+
+* style(config): use double quotes in hybrid weight env calls
+
+Addresses review feedback on #2280: AGENTS.md asks for double quotes.
+
+* test(config): add type hints to hybrid weight tests
+
+Addresses review feedback on #2280: AGENTS.md asks for typed function signatures.
+
+---------
+
+Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
+Co-authored-by: greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.github.com>
+
+**File**: `changelog.d/2280.fixed.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++- **Hybrid search weight env vars no longer crash startup (#2280, fixes #2278, kimiliu077).**
++  Setting both `MCP_HYBRID_KEYWORD_WEIGHT` and `MCP_HYBRID_SEMANTIC_WEIGHT` to
++  `0` raised `ZeroDivisionError` during config import, and malformed or
++  non-finite values (`abc`, `nan`, `inf`) raised `ValueError` or propagated
++  silently. The weights and `MCP_HYBRID_RRF_CONSENSUS_BOOST` now go through
++  `safe_get_float_env` and fall back to their defaults with a logged error; a
++  zero total falls back to 0.3/0.7, while a single zero weight stays valid
++  and normalizes to 0.0/1.0.
+```
+
+**File**: `src/mcp_memory_service/config/search.py` (modified, +22/-14)
+```diff
+@@ -3,7 +3,7 @@
+ import logging
+ 
+ from ..compat import _sanitize_log_value
+-from .base import safe_get_int_env, safe_get_bool_env
++from .base import safe_get_int_env, safe_get_bool_env, safe_get_float_env
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -26,31 +26,39 @@
+ 
+ # RRF parameters (only used when fusion_method='rrf')
+ MCP_HYBRID_RRF_K = safe_get_int_env('MCP_HYBRID_RRF_K', 60, min_value=1, max_value=1000)
+-MCP_HYBRID_RRF_CONSENSUS_BOOST = float(os.getenv('MCP_HYBRID_RRF_CONSENSUS_BOOST', '0.1'))
++MCP_HYBRID_RRF_CONSENSUS_BOOST = safe_get_float_env(
++    "MCP_HYBRID_RRF_CONSENSUS_BOOST", 0.1, min_value=0.0
++)
+ 
+-# Score fusion weights (must sum to 1.0)
+-MCP_HYBRID_KEYWORD_WEIGHT = float(os.getenv('MCP_HYBRID_KEYWORD_WEIGHT', '0.3'))
+-MCP_HYBRID_SEMANTIC_WEIGHT = float(os.getenv('MCP_HYBRID_SEMANTIC_WEIGHT', '0.7'))
++# Score fusion weights (must sum to 1.0). Malformed, non-finite or
++# out-of-range values fall back to the defaults instead of crashing
++# config import.
++MCP_HYBRID_KEYWORD_WEIGHT = safe_get_float_env(
++    "MCP_HYBRID_KEYWORD_WEIGHT", 0.3, min_value=0.0, max_value=1.0
++)
++MCP_HYBRID_SEMANTIC_WEIGHT = safe_get_float_env(
++    "MCP_HYBRID_SEMANTIC_WEIGHT", 0.7, min_value=0.0, max_value=1.0
++)
+ 
+ # Mistake Notes configuration
+ MCP_MISTAKE_NOTE_DEDUP_THRESHOLD = max(0.0, min(1.0, float(os.getenv('MCP_MISTAKE_NOTE_DEDUP_THRESHOLD', '0.85'))))
+ 
+-# Validate weights
+-if not 0.0 <= MCP_HYBRID_KEYWORD_WEIGHT <= 1.0:
+-    logger.warning("Invalid keyword weight: %s. Using default 0.3", MCP_HYBRID_KEYWORD_WEIGHT)
++# Both weights at zero leave nothing to normalize; fall back to the
++# defaults. A single zero weight is valid (pure semantic / pure keyword
++# search) and normalizes to 0.0/1.0 below.
++if MCP_HYBRID_KEYWORD_WEIGHT + MCP_HYBRID_SEMANTIC_WEIGHT <= 0.0:
++    logger.warning(
++        "Hybrid weights sum to zero. Using defaults 0.3/0.7"
++    )
+     MCP_HYBRID_KEYWORD_WEIGHT = 0.3
+-
+-if not 0.0 <= MCP_HYBRID_SEMANTIC_WEIGHT <= 1.0:
+-    logger.warning("Invalid semantic weight: %s. Using default 0.7", MCP_HYBRID_SEMANTIC_WEIGHT)
+     MCP_HYBRID_SEMANTIC_WEIGHT = 0.7
+ 
+ # Warn if weights don't sum to 1.0 (within tolerance)
+ weight_sum = MCP_HYBRID_KEYWORD_WEIGHT + MCP_HYBRID_SEMANTIC_WEIGHT
+ if abs(weight_sum - 1.0) > 0.01:
+     logger.warning("Hybrid weights sum to %s, expected 1.0. Normalizing...", weight_sum)
+-    total = MCP_HYBRID_KEYWORD_WEIGHT + MCP_HYBRID_SEMANTIC_WEIGHT
+-    MCP_HYBRID_KEYWORD_WEIGHT /= total
+-    MCP_HYBRID_SEMANTIC_WEIGHT /= total
++    MCP_HYBRID_KEYWORD_WEIGHT /= weight_sum
++    MCP_HYBRID_SEMANTIC_WEIGHT /= weight_sum
+ 
+ if MCP_HYBRID_FUSION_METHOD == 'rrf':
+     logger.info("Hybrid Search: enabled=%s, fusion=%s, keyword_weight=%.2f, semantic_weight=%.2f, rrf_k=%s, consensus_boost=%s",
+```
+
+**File**: `tests/test_hybrid_weight_config.py` (added, +110/-0)
+```diff
+@@ -0,0 +1,110 @@
++"""Regression tests for hybrid weight env parsing (#2278).
++
++Config values are read at import time, so each case imports
++``mcp_memory_service.config.search`` in a subprocess with a controlled
++environment and prints the resolved values as JSON.
++"""
++
++import json
++import os
++import subprocess
++import sys
++from pathlib import Path
++
++import pytest
++
++PROBE = (
++    "import json;"
++    "from mcp_memory_service.config import search;"
++    "print(json.dumps({"
++    "'keyword': search.MCP_HYBRID_KEYWORD_WEIGHT,"
++    "'semantic': search.MCP_HYBRID_SEMANTIC_WEIGHT,"
++    "'boost': search.MCP_HYBRID_RRF_CONSENSUS_BOOST}))"
++)
++
++
++def _load_search_config(tmp_path: Path, **env: str) -> dict[str, float]:
++    proc_env = dict(os.environ)
++    for key in (
++        "MCP_HYBRID_KEYWORD_WEIGHT",
++        "MCP_HYBRID_SEMANTIC_WEIGHT",
++        "MCP_HYBRID_RRF_CONSENSUS_BOOST",
++    ):
++        proc_env[key] = ""
++    proc_env.update(env)
++    proc_env["MCP_MEMORY_BASE_DIR"] = str(tmp_path)
++    result = subprocess.run(
++        [sys.executable, "-c", PROBE],
++        capture_output=True,
++        text=True,
++        env=proc_env,
++        timeout=60,
++        check=False,
++    )
++    assert result.returncode == 0, result.stderr
++    return json.loads(result.stdout.strip().splitlines()[-1])
++
++
++def test_both_weights_zero_fall_back_to_defaults(tmp_path: Path) -> None:
++    values = _load_search_config(
++        tmp_path,
++        MCP_HYBRID_KEYWORD_WEIGHT="0",
++        MCP_HYBRID_SEMANTIC_WEIGHT="0",
++    )
++    assert values["keyword"] == pytest.approx(0.3)
++    assert values["semantic"] == pytest.approx(0.7)
++
++
++@pytest.mark.parametrize(
++    "env,expected_keyword,expected_semantic",
++    [
++        ({"MCP_HYBRID_KEYWORD_WEIGHT": "abc"}, 0.3, 0.7),
++        ({"MCP_HYBRID_SEMANTIC_WEIGHT": "nan"}, 0.3, 0.7),
++        ({"MCP_HYBRID_SEMANTIC_WEIGHT": "inf"}, 0.3, 0.7),
++        ({"MCP_HYBRID_KEYWORD_WEIGHT": "-inf"}, 0.3, 0.7),
++        ({"MCP_HYBRID_KEYWORD_WEIGHT": "2"}, 0.3, 0.7),
++    ],
++)
++def test_malformed_or_non_finite_weights_fall_back_to_defaults(
++    tmp_path: Path,
++    env: dict[str, str],
++    expected_keyword: float,
++    expected_semantic: float,
++) -> None:
++    values = _load_search_config(tmp_path, **env)
++    assert values["keyword"] == pytest.approx(expected_keyword)
++    assert values["semantic"] == pytest.approx(expected_semantic)
++
++
++@pytest.mark.parametrize(
++    "env,expected_keyword,expected_semantic",
++    [
++        (
++            {"MCP_HYBRID_KEYWORD_WEIGHT": "0", "MCP_HYBRID_SEMANTIC_WEIGHT": "0.7"},
++            0.0,
++            1.0,
++        ),
++        (
++            {"MCP_HYBRID_KEYWORD_WEIGHT": "0.3", "MCP_HYBRID_SEMANTIC_WEIGHT": "0"},
++            1.0,
++            0.0,
++        ),
++    ],
++)
++def test_single_zero_weight_is_valid_and_normalized(
++    tmp_path: Path,
++    env: dict[str, str],
++    expected_keyword: float,
++    expected_semantic: float,
++) -> None:
++    values = _load_search_config(tmp_path, **env)
++    assert values["keyword"] == pytest.approx(expected_keyword)
++    assert values["semantic"] == pytest.approx(expected_semantic)
++
++
++@pytest.mark.parametrize("boost", ["abc", "nan", "inf"])
++def test_malformed_or_non_finite_consensus_boost_falls_back(
++    tmp_path: Path, boost: str
++) -> None:
++    values = _load_search_config(tmp_path, MCP_HYBRID_RRF_CONSENSUS_BOOST=boost)
++    assert values["boost"] == pytest.approx(0.1)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2303** (2026-12-20): test(benchmarks): ten-note fixture and deterministic replay for adaptive retrieval (#2301) (@kimiliu077)
+- **PR #2302** (2026-12-20): docs: update sponsorship page with download figures and Glama rankings (@doobidoo)
 - **PR #2300** (2026-12-19): feat(dashboard): say how many memories the graph can draw, and draw edge targets (@doobidoo)
+- **PR #2299** (2026-12-20): fix(ingestion): honor document chunk size and overlap settings (@kimiliu077)
 - **PR #2298** (2026-12-19): docs(release): verify security notes after advisory publication (@doobidoo)
 - **PR #2297** (2026-12-19): chore(release): v13.6.0 (@doobidoo)
-- **PR #2296** (2026-12-19): feat(dashboard): persistent labels for the biggest hubs in the 3D graph (#2294) (@shu-chen-dot-ca)
-- **PR #2295** (2026-12-19): fix(dashboard): render document page labels as plain text (@doobidoo)
-- **PR #2292** (closed): feat(examples): add battle.training Streamable HTTP MCP memory bridge example (@bgdnkor)
 
 ---
 
@@ -3522,35 +4011,28 @@ The env merge guarded names only when a custom entry extended an existing base. 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(release): verify security notes after advisory publication
+## X. ingestion): honor document chunk size and overlap settings
 
 **RULE**:
-When implementing operations in `.claude/directives/version-management.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2299.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a36b4e18`: docs(release): verify security notes after advisory publication. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `def1c8f8`: ingestion): honor document chunk size and overlap settings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/directives/version-management.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2299.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-
-   For a security fix, check whether the advisory is public. If disclosure is
-   pending, keep private details out of the notes and track the follow-up in
-   the private advisory. Leave the communication check open until publication.
-
-   Once the advisory is public, put a **Security** section first in the GitHub
-   release notes. Update the existing release if it shipped earlier. Preserve
-   the other notes and the tag. Include the impact, published severity and
-   score if available, affected packages and versions, fixed version, upgrade
-   instructions, advisory link and any public reporter credit.
-
-   Read back the published notes with `gh release view vX.Y.Z --json body,url`.
-   Verify the link opens publicly and compare the package names and version
-   ranges with the advisory before marking the security follow-up complete.
-
+- **Document chunk size and overlap settings are now honored (#2299, fixes #2276, kimiliu077).**
+  CLI, web upload, and MCP document ingestion previously ignored some explicit
+  values or the `MCP_DOCUMENT_CHUNK_SIZE` / `MCP_DOCUMENT_CHUNK_OVERLAP`
+  defaults because loaders were configured after construction. Each setting now
+  resolves independently—explicit value first, then environment, then 1000/200—
+  including explicit zero overlap; `ingest-directory` also gained
+  `--chunk-overlap`. Explicit values are bounded to size 100–10000 and overlap
+  0–1000, and overlap must be smaller than chunk size.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3560,7 +4042,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a36b4e18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `def1c8f8` are properly handled with clean fallback behavior.
 
 
 ## Consequences

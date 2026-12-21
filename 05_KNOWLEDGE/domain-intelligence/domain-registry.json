@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T05:15:52.352Z",
-  "total_records": 4550,
+  "last_updated": "2026-12-21T05:30:04.820Z",
+  "total_records": 4552,
   "domains": {
     "A": {
       "total": 55,
@@ -137,7 +137,7 @@
       ]
     },
     "D": {
-      "total": 1467,
+      "total": 1469,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1605,7 +1605,9 @@
         "DOM-D-B52E2B73",
         "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i",
         "DOM-D-9895A721",
-        "DOM-D-38D6A50D"
+        "DOM-D-38D6A50D",
+        "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-learnings-core-invarian"
       ]
     },
     "E": {
@@ -15500,8 +15502,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "cea8f53d121ff5768661a5bd13edc1843c24e2999be03eda279a316462dd4216",
-      "created_at": "2026-12-19T22:45:10.179Z"
+      "content_hash": "681238c2b1194afffcf057f25857ca85f40b8922c6b90cf6a789425cab1dddbd",
+      "created_at": "2026-12-21T05:29:52.759Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -33397,8 +33399,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "07c128a860aacf404418e7d9a469afedaa4f06931d22937bfb5d8ba3c5a10e66",
-      "created_at": "2026-12-18T22:03:00.742Z"
+      "content_hash": "4a79cd8ae768238753276a6ccb4e38bc4e5507808ca893e3eb93f81e07419cb7",
+      "created_at": "2026-12-21T05:29:49.550Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -33406,8 +33408,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "3d67c37b3ffb9cd36e86365be819219a88d887d82ea9da0823a076daca135ad2",
-      "created_at": "2026-12-18T22:03:15.165Z"
+      "content_hash": "0fea1dad5fcbc464e78939482d1a91d27b98627b7dfed93e076cba55157d3a53",
+      "created_at": "2026-12-21T05:30:04.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",
@@ -44767,8 +44769,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "e16a983b498a4fbac43ce02b789908cdf6437ff9abda0d185a6391cc628d9a46",
-      "created_at": "2026-12-19T12:32:11.457Z"
+      "content_hash": "76fb251789a245a288ee4a06af0998a53cfd7c80da9e24abd54d9e7fa23d7b8d",
+      "created_at": "2026-12-21T05:29:41.236Z"
     },
     "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants",
@@ -44776,8 +44778,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-learnings-quality-verification-intelligence-indexable-inc-bl.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "df4766a20f9c187641e674d61a67c1abedbaa8c0467e05ea498698d21132f7ed",
-      "created_at": "2026-12-19T12:32:19.764Z"
+      "content_hash": "e600076ee865388d2fe7cacd9ebc46c9b0b5e387002f036ccf2a8ece9931b300",
+      "created_at": "2026-12-21T05:29:57.935Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants",
@@ -81985,6 +81987,24 @@
       "repository": "archivebox-archivebox-learnings",
       "content_hash": "42548fe9149eb4f58c637152546504f47db61b554d4b7e71ebf272672698f320",
       "created_at": "2026-12-21T05:15:49.570Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: buriy/python-readability Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-buriy-python-readability-research-knowledge-intelligence-buriy-python-readabilit.md",
+      "repository": "buriy/python-readability",
+      "content_hash": "73133ef16201ffd607f617639cb9a3fd17da40417be1e62a4503af549672a8e5",
+      "created_at": "2026-12-21T05:29:42.978Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-learnings-core-invarian": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-buriy-python-readability-learnings-core-invarian",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: buriy-python-readability-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-buriy-python-readability-learnings-research-knowledge-intelligence-buriy-python-.md",
+      "repository": "buriy-python-readability-learnings",
+      "content_hash": "4f3c01f51dc74559b1a13c8645819ff0fa3985449430ab11c961bfd619838203",
+      "created_at": "2026-12-21T05:30:00.116Z"
     }
   }
 }

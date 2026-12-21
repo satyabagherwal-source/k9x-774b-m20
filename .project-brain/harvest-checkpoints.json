@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T05:15:41.331Z",
+  "last_updated": "2026-12-21T05:29:51.915Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "2c23c9eb37046839a2f9e7e35f1b34016c86a7a38b546e76b5c9d2daf377c014",
-      "verified_at": "2026-12-19T22:45:09.269Z",
+      "content_hash": "4883be1f9705dffd409a6f888b825ef3320b5029afefd7dadfbfc31a9794e7f4",
+      "verified_at": "2026-12-21T05:29:51.914Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:45:09.269Z"
+      "last_updated": "2026-12-21T05:29:51.914Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -10251,14 +10251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectcontour-contour",
-      "content_hash": "48e0052de8b2e24794e8d4964e0cd3c1ea39b7544534dd7bd01a7fb5bd734f41",
-      "verified_at": "2026-12-18T22:02:59.726Z",
+      "content_hash": "45cc30af94c6974d4e1014ecb7e3662f4c83478c4ecc325632ae953ace16b809",
+      "verified_at": "2026-12-21T05:29:48.649Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T22:02:59.726Z"
+      "last_updated": "2026-12-21T05:29:48.649Z"
     },
     "topoteretes/cognee": {
       "repository": "topoteretes/cognee",
@@ -13986,14 +13986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-buriy-python-readability",
-      "content_hash": "a49a298e87b06503e27752dcc71158a1da746526f15f0b32c28fdee6bbaf9876",
-      "verified_at": "2026-10-19T22:26:44.856Z",
+      "content_hash": "9f926780fff2858e56202d367f86528ef916d6eb2a57783581639016adc0ca90",
+      "verified_at": "2026-12-21T05:29:42.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T22:26:44.856Z"
+      "last_updated": "2026-12-21T05:29:42.074Z"
     },
     "Louis-CFM/coucou": {
       "repository": "Louis-CFM/coucou",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "047df0abb939775229d1eb469058107b34e2eac63713ad5cbe042d6a9591fccd",
-      "verified_at": "2026-12-19T12:32:10.498Z",
+      "content_hash": "f096d78cc2f05877284365f2851123ce120946c0581974df88051c0e1cb22ece",
+      "verified_at": "2026-12-21T05:29:40.226Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T12:32:10.498Z"
+      "last_updated": "2026-12-21T05:29:40.226Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",
