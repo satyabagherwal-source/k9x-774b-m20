@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T17:18:31.682Z",
-    "lastVerified": "2026-12-21T17:18:31.682Z",
+    "lastChecked": "2026-12-21T17:33:04.754Z",
+    "lastVerified": "2026-12-21T17:33:04.754Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -140,12 +140,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T16:37:48.566Z",
-    "lastVerified": "2026-12-21T16:37:48.566Z",
+    "lastChecked": "2026-12-21T17:32:59.830Z",
+    "lastVerified": "2026-12-21T17:32:59.830Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -154,7 +154,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3f7f8622"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -587,22 +588,21 @@
     "lastVerified": "2026-12-21T05:15:38.409Z"
   },
   "nolabs-ai-nono": {
-    "name": "nono",
+    "name": "nolabs-ai/nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T09:06:43.830Z",
-    "lastVerified": "2026-12-21T09:06:43.830Z",
+    "lastChecked": "2026-12-21T17:32:58.622Z",
+    "lastVerified": "2026-12-21T17:32:58.622Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "972df5aec91991b08892b33c51a0150a4d47a68403006408a3aca0a62dbf7a9d",
+    "contentHash": "036636b858366e85d30f1f3bf0d99d322e1dd4cb78dbdad1dd47c24cf72e1db0",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2568fb93"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -3129,14 +3129,14 @@
     "officialUrl": "https://github.com/o2sh/onefetch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T00:26:32.484Z",
-    "lastVerified": "2026-12-20T00:26:32.484Z",
+    "lastChecked": "2026-12-21T17:32:47.728Z",
+    "lastVerified": "2026-12-21T17:32:47.728Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "0232e3dd71ddeca31d784d76b49ffc77f6eec3fb03947df94b8ed7afdaf0162d",
+    "contentHash": "d1a1068bebb2d7031c592ce55500adc2a58298836a400a7fb1edea5ac1358fca",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3818,14 +3818,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T12:16:44.388Z",
-    "lastVerified": "2026-12-20T12:16:44.388Z",
+    "lastChecked": "2026-12-21T17:32:57.387Z",
+    "lastVerified": "2026-12-21T17:32:57.387Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "7095ac138b79edd950afa1ecd2b4fc1a4473fe3221479516859a18d4e6d8cad2",
+    "contentHash": "d9729328d123e8039eecc0edf6bbffef0247639e1b8549ccf9dae7d7841a7d70",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6386,9 +6386,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-20T08:51:32.076Z",
+    "lastChecked": "2026-12-21T17:32:56.999Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-20T08:51:32.076Z"
+    "lastVerified": "2026-12-21T17:32:56.999Z"
   },
   "graphprotocol-graph-node": {
     "name": "graph-node",
@@ -9800,9 +9800,9 @@
   "ivanvorobei-swiftui": {
     "name": "SwiftUI",
     "officialUrl": "https://github.com/ivanvorobei/SwiftUI",
-    "lastChecked": "2026-12-18T05:08:21.044Z",
+    "lastChecked": "2026-12-21T17:32:49.532Z",
     "revisionIdentifier": "b6cfb6d0",
-    "lastVerified": "2026-12-18T05:08:21.044Z"
+    "lastVerified": "2026-12-21T17:32:49.532Z"
   },
   "iaincollins-structured-data-testing-tool": {
     "name": "structured-data-testing-tool",
@@ -11805,9 +11805,9 @@
   "evanw-esbuild": {
     "name": "esbuild",
     "officialUrl": "https://github.com/evanw/esbuild",
-    "lastChecked": "2026-12-15T22:03:31.143Z",
+    "lastChecked": "2026-12-21T17:32:47.009Z",
     "revisionIdentifier": "f6058f83",
-    "lastVerified": "2026-12-15T22:03:31.143Z"
+    "lastVerified": "2026-12-21T17:32:47.009Z"
   },
   "shpigford-chops": {
     "name": "chops",

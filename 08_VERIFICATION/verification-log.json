@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-QYAN",
-    "timestamp": "2026-12-19T05:15:10.751Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "81e03dc0dacaee269db31cf33914164ab771f662a0505766a078c82e2ba6d332",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-8ZVU",
-    "timestamp": "2026-12-19T05:29:12.618Z",
-    "repository": "Cloudflare/clef-flash",
-    "learningId": "learn-huggingface-cloudflare-clef-flash",
-    "contentHash": "799e4a84f3cc044d0a9b79f8f03e99db21ea2c1202665d8596e05299dee27e2f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-93QI",
-    "timestamp": "2026-12-19T05:29:17.610Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-9ASR",
     "timestamp": "2026-12-19T05:29:26.763Z",
     "repository": "gravitl/netmaker",
@@ -7490,6 +7445,51 @@
     "repository": "ydb-platform/ydb",
     "learningId": "learn-github-ydb-platform-ydb",
     "contentHash": "df2457b37d0492031a9c69943782ef509fa3aeb020b110e61d5ccc624838ec51",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ZA2V",
+    "timestamp": "2026-12-21T17:32:49.735Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "d1a1068bebb2d7031c592ce55500adc2a58298836a400a7fb1edea5ac1358fca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ZHEH",
+    "timestamp": "2026-12-21T17:32:59.225Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "d9729328d123e8039eecc0edf6bbffef0247639e1b8549ccf9dae7d7841a7d70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ZIH0",
+    "timestamp": "2026-12-21T17:33:00.612Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "036636b858366e85d30f1f3bf0d99d322e1dd4cb78dbdad1dd47c24cf72e1db0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -20832,3 +20832,6 @@ Every entry in this ledger must capture:
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `ced4828a` | Multi-dimensional audit evidence | 2026-12-21T17:07:01.665Z |
 | `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `1fa4d252` | Multi-dimensional audit evidence | 2026-12-21T17:18:16.504Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `f412564e` | Multi-dimensional audit evidence | 2026-12-21T17:18:27.765Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `3f093a5a` | Multi-dimensional audit evidence | 2026-12-21T17:32:49.742Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `597c9c32` | Multi-dimensional audit evidence | 2026-12-21T17:32:59.233Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `8b96bddb` | Multi-dimensional audit evidence | 2026-12-21T17:33:00.619Z |

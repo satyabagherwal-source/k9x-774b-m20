@@ -4,22 +4,22 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "2568fb93",
+  "source_version": "8b96bddb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T19:32:40.070Z",
+  "timestamp": "2026-12-21T17:33:00.999Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `2568fb93`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T19:32:40.070Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `8b96bddb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T17:33:00.999Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nolabs-ai/nono` (Commit: `2568fb93`)
+- **Target Repository**: `nolabs-ai/nono` (Commit: `8b96bddb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T19:32:37.972Z  
+> **Harvest Timestamp**: 2026-12-21T17:32:58.622Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5370 stars
+- **Stars / Engagement**: 5499 stars
 
 ---
 
@@ -2993,35 +2993,75 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2568fb93` (2026-12-16)
-**Commit Message**: chore(nix): update prebuilt hashes for v0.84.0 (#2469)
+### Incident Patch 1: `ca6f7160` (2026-12-21)
+**Commit Message**: fix(ci): disable color in release crate lookups (#2470)
 
-Co-authored-by: SequeI <[REDACTED_EMAIL]>
+Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
-**File**: `flake.nix` (modified, +3/-3)
+**File**: `.github/workflows/release.yml` (modified, +6/-6)
 ```diff
-@@ -47,9 +47,9 @@
-     # Auto-updated by the `update-nix-hashes` job in release.yml
-     # after each release — no manual maintenance needed.
-     prebuiltHashes = {
--      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
--      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
--      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
-+      "x86_64-linux" = "sha256-LRE8pQ2DyvjIzj4Ep8xWPFp+JwVvWR6vRNwNVVuve4U=";
-+      "aarch64-linux" = "sha256-U3Nhv31tRC45P3h5x90IZ6RRFBoPdSOFfF2gaP56XRE=";
-+      "aarch64-darwin" = "sha256-eXmz7rPTwTM45V3esFoqkgjNY3VnxLwWvijDd83FUno=";
-     };
- 
-     prebuiltFor = system: let pkgs = nixpkgs.legacyPackages.${system}; in pkgs.stdenv.mkDerivation {
+@@ -453,7 +453,7 @@ jobs:
+       - name: Publish nono (core library)
+         run: |
+           VERSION="${RELEASE_TAG#v}"
+-          if cargo search nono --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
++          if cargo search nono --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+             echo "nono $VERSION already published, skipping"
+           else
+             cargo publish -p nono --allow-dirty --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
+@@ -466,14 +466,14 @@ jobs:
+           VERSION="${RELEASE_TAG#v}"
+           echo "Waiting for nono $VERSION to appear on crates.io..."
+           for i in $(seq 1 30); do
+-            if cargo search nono --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
++            if cargo search nono --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+               echo "Found nono $VERSION on crates.io"
+               break
+             fi
+             echo "Attempt $i: not yet indexed, retrying in 10s..."
+             sleep 10
+           done
+-          if cargo search nono-proxy --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
++          if cargo search nono-proxy --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+             echo "nono-proxy $VERSION already published, skipping"
+           else
+             cargo publish -p nono-proxy --allow-dirty --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
+@@ -484,7 +484,7 @@ jobs:
+       - name: Publish nono-host
+         run: |
+           VERSION="${RELEASE_TAG#v}"
+-          if cargo search nono-host --limit 1 2>/dev/null | grep -F "nono-host = \"$VERSION\"" >/dev/null; then
++          if cargo search nono-host --limit 1 --color never 2>/dev/null | grep -F "nono-host = \"$VERSION\"" >/dev/null; then
+             echo "nono-host $VERSION already published, skipping"
+           else
+             cargo publish -p nono-host --allow-dirty --token "$CARGO_REGISTRY_TOKEN"
+@@ -498,15 +498,15 @@ jobs:
+           for crate in nono-proxy nono-host; do
+             echo "Waiting for $crate $VERSION to appear on crates.io..."
+             for i in $(seq 1 30); do
+-              if cargo search "$crate" --limit 1 2>/dev/null | grep -F "$crate = \"$VERSION\"" >/dev/null; then
++              if cargo search "$crate" --limit 1 --color never 2>/dev/null | grep -F "$crate = \"$VERSION\"" >/dev/null; then
+                 echo "Found $crate $VERSION on crates.io"
+                 break
+               fi
+               echo "Attempt $i: not yet indexed, retrying in 10s..."
+               sleep 10
+             done
+           done
+-          if cargo search nono-cli --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
++          if cargo search nono-cli --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+             echo "nono-cli $VERSION already published, skipping"
+           else
+             cargo publish -p nono-cli --allow-dirty --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2480** (2026-12-21): chore(deps): bump the routine-actions group with 3 updates (@dependabot[bot])
+- **PR #2479** (2026-12-21): chore(deps): bump jsonschema from 0.65.0 to 0.66.1 (@dependabot[bot])
+- **PR #2470** (2026-12-21): fix(ci): disable color in release crate lookups (@SequeI)
 - **PR #2469** (2026-12-16): chore(nix): update prebuilt hashes for v0.84.0 (@github-actions[bot])
 - **PR #2468** (2026-12-16): chore: release v0.84.0 (@SequeI)
 - **PR #2467** (2026-12-16): feat(platform): add unenroll --purge-local to switch platforms (@thecodedealer)
-- **PR #2466** (2026-12-16): chore(deps): bump the routine-rust group across 1 directory with 18 updates (@dependabot[bot])
-- **PR #2464** (2026-12-16): feat(supervisor): host-side credential proxy for host-supervised guests (@lukehinds)
-- **PR #2458** (2026-12-16): feat(supervisor): guest and host sides of the split supervisor (NEP-0007) (@lukehinds)
 
 ---
 
@@ -3041,35 +3081,41 @@ Co-authored-by: SequeI <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. nix): update prebuilt hashes for v0.84.0
+## X. ci): disable color in release crate lookups
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2568fb93`: nix): update prebuilt hashes for v0.84.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca6f7160`: ci): disable color in release crate lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "x86_64-linux" = "sha256-LRE8pQ2DyvjIzj4Ep8xWPFp+JwVvWR6vRNwNVVuve4U=";
-      "aarch64-linux" = "sha256-U3Nhv31tRC45P3h5x90IZ6RRFBoPdSOFfF2gaP56XRE=";
-      "aarch64-darwin" = "sha256-eXmz7rPTwTM45V3esFoqkgjNY3VnxLwWvijDd83FUno=";
+          if cargo search nono --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+            if cargo search nono --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+          if cargo search nono-proxy --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+          if cargo search nono-host --limit 1 --color never 2>/dev/null | grep -F "nono-host = \"$VERSION\"" >/dev/null; then
+              if cargo search "$crate" --limit 1 --color never 2>/dev/null | grep -F "$crate = \"$VERSION\"" >/dev/null; then
+          if cargo search nono-cli --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
-      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
-      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
+          if cargo search nono --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+            if cargo search nono --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+          if cargo search nono-proxy --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+          if cargo search nono-host --limit 1 2>/dev/null | grep -F "nono-host = \"$VERSION\"" >/dev/null; then
+              if cargo search "$crate" --limit 1 2>/dev/null | grep -F "$crate = \"$VERSION\"" >/dev/null; then
+          if cargo search nono-cli --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2568fb93` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca6f7160` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

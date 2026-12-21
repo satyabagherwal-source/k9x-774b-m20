@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "2568fb93",
+    "sourceVersion": "8b96bddb",
     "license": "Apache-2.0",
-    "contentHash": "972df5aec91991b08892b33c51a0150a4d47a68403006408a3aca0a62dbf7a9d",
-    "lastHarvestedAt": "2026-12-16T19:32:39.716Z",
+    "contentHash": "036636b858366e85d30f1f3bf0d99d322e1dd4cb78dbdad1dd47c24cf72e1db0",
+    "lastHarvestedAt": "2026-12-21T17:33:00.619Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "609d5f20",
+    "sourceVersion": "597c9c32",
     "license": "Apache-2.0",
-    "contentHash": "7095ac138b79edd950afa1ecd2b4fc1a4473fe3221479516859a18d4e6d8cad2",
-    "lastHarvestedAt": "2026-12-20T12:17:45.910Z",
+    "contentHash": "d9729328d123e8039eecc0edf6bbffef0247639e1b8549ccf9dae7d7841a7d70",
+    "lastHarvestedAt": "2026-12-21T17:32:59.233Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "64e5d2b9",
+    "sourceVersion": "3f093a5a",
     "license": "MIT",
-    "contentHash": "0232e3dd71ddeca31d784d76b49ffc77f6eec3fb03947df94b8ed7afdaf0162d",
-    "lastHarvestedAt": "2026-12-20T00:26:34.523Z",
+    "contentHash": "d1a1068bebb2d7031c592ce55500adc2a58298836a400a7fb1edea5ac1358fca",
+    "lastHarvestedAt": "2026-12-21T17:32:49.742Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {

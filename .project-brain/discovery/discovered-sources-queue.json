@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T17:18:32.460Z",
+  "updated_at": "2026-12-21T17:33:06.841Z",
   "stats": {
-    "total_discovered": 21282,
-    "approved_pending_harvest": 20247,
+    "total_discovered": 21291,
+    "approved_pending_harvest": 20256,
     "harvested_count": 0,
     "rejected_count": 1035,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20219,
+      "COMMUNITY_AND_EXPERT": 20228,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -460990,6 +460990,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md",
         "fileName": "rollup-rollup-learnings.md"
+      }
+    },
+    "SRC-C6D9E5D646DE": {
+      "id": "SRC-C6D9E5D646DE",
+      "url": "https://img.shields.io/crates/v/onefetch",
+      "title": "https://img.shields.io/crates/v/onefetch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:05.377Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-FA0A6983D246": {
+      "id": "SRC-FA0A6983D246",
+      "url": "https://crates.io/crates/onefetch",
+      "title": "https://crates.io/crates/onefetch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:05.561Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-8DF7BCF5628C": {
+      "id": "SRC-8DF7BCF5628C",
+      "url": "https://img.shields.io/github/actions/workflow/status/o2sh/onefetch/ci.yml",
+      "title": "https://img.shields.io/github/actions/workflow/status/o2sh/onefetch/ci.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:05.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-0F5D9FC185FE": {
+      "id": "SRC-0F5D9FC185FE",
+      "url": "https://github.com/o2sh/onefetch/actions/workflows/ci.yml",
+      "title": "https://github.com/o2sh/onefetch/actions/workflows/ci.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:05.934Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-D2AEA8261513": {
+      "id": "SRC-D2AEA8261513",
+      "url": "https://img.shields.io/crates/msrv/onefetch",
+      "title": "https://img.shields.io/crates/msrv/onefetch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:06.115Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-770DC754EE2C": {
+      "id": "SRC-770DC754EE2C",
+      "url": "https://img.shields.io/crates/v/onefetch?style=flat-square",
+      "title": "https://img.shields.io/crates/v/onefetch?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:06.305Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-1287109F361C": {
+      "id": "SRC-1287109F361C",
+      "url": "https://img.shields.io/github/actions/workflow/status/o2sh/onefetch/ci.yml?style=flat-square",
+      "title": "https://img.shields.io/github/actions/workflow/status/o2sh/onefetch/ci.yml?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:06.482Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-B771259DDFC8": {
+      "id": "SRC-B771259DDFC8",
+      "url": "https://img.shields.io/crates/msrv/onefetch?style=flat-square",
+      "title": "https://img.shields.io/crates/msrv/onefetch?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:06.661Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-9B578AB3C1F6": {
+      "id": "SRC-9B578AB3C1F6",
+      "url": "https://onefetch.dev/",
+      "title": "https://onefetch.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T17:33:06.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
       }
     }
   }
