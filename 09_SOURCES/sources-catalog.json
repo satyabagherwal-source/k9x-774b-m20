@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "667936cc",
+    "sourceVersion": "0f997fd7",
     "license": "NOASSERTION",
-    "contentHash": "cf8a487b536745e58377ecb97e5714dde151b986b9e208a25a1cb416575783f1",
-    "lastHarvestedAt": "2026-12-19T05:29:26.769Z",
+    "contentHash": "3d95bc9465a878d245d70fa73325b18de8ed9c9af85357a84d1e06b1856f398d",
+    "lastHarvestedAt": "2026-12-21T10:12:34.120Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -7963,10 +7963,10 @@
     "repository": "ParthJadhav/app-store-screenshots",
     "platform": "github",
     "sourceUrl": "https://github.com/ParthJadhav/app-store-screenshots",
-    "sourceVersion": "70ead1e5",
+    "sourceVersion": "9d564719",
     "license": "MIT",
-    "contentHash": "f8da3196f104b3d94e42a46381cf2d53d2974377431e595ae65f2c7b33163520",
-    "lastHarvestedAt": "2026-12-17T22:57:32.989Z",
+    "contentHash": "4216b8f4a833544fe7d47d178292f01aca3d74ce3a328d892a795474c1111264",
+    "lastHarvestedAt": "2026-12-21T10:12:32.063Z",
     "learningId": "learn-github-parthjadhav-app-store-screenshots"
   },
   "juanpe-about-swiftui": {
@@ -14915,8 +14915,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
     "sourceVersion": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
     "license": "Open-Source",
-    "contentHash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
-    "lastHarvestedAt": "2026-12-15T16:05:10.216Z",
+    "contentHash": "4c4fd881140b0e4d117d4367885a7f5471c9087f17eb7d88266be0d5be84a432",
+    "lastHarvestedAt": "2026-12-21T10:12:45.803Z",
     "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored"
   },
   "hf-unsloth-deepseek-v4.1-flash-1214-gguf": {

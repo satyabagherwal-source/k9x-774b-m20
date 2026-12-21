@@ -20768,3 +20768,6 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `bb0bc617` | Multi-dimensional audit evidence | 2026-12-21T09:20:42.958Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `486090bd` | Multi-dimensional audit evidence | 2026-12-21T09:54:20.588Z |
 | `learn-github-nodejs-undici` | `https://github.com/nodejs/undici` | `fa3bee44` | Multi-dimensional audit evidence | 2026-12-21T09:54:22.384Z |
+| `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `9d564719` | Multi-dimensional audit evidence | 2026-12-21T10:12:32.063Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `0f997fd7` | Multi-dimensional audit evidence | 2026-12-21T10:12:34.120Z |
+| `learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored` | `https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-21T10:12:45.803Z |

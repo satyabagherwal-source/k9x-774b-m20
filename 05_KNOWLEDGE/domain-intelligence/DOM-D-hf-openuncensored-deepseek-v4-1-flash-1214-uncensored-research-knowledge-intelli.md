@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
   "source_version": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T16:05:10.655Z",
+  "timestamp": "2026-12-21T10:12:46.138Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored](https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored) (Revision: `hf-openunc`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T16:05:10.655Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T10:12:46.138Z`  
 > **Learning ID**: `learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored](https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:05:09.044Z  
+> **Harvest Timestamp**: 2026-12-21T10:12:21.155Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1966 downloads | 334 likes
+- **Stars / Engagement**: 7677 downloads | 748 likes
 
 ---
 

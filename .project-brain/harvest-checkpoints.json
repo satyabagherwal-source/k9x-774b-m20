@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T09:54:22.393Z",
+  "last_updated": "2026-12-21T10:12:45.812Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "cf8a487b536745e58377ecb97e5714dde151b986b9e208a25a1cb416575783f1",
-      "verified_at": "2026-12-19T05:29:26.781Z",
+      "content_hash": "3d95bc9465a878d245d70fa73325b18de8ed9c9af85357a84d1e06b1856f398d",
+      "verified_at": "2026-12-21T10:12:34.128Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T05:29:26.781Z"
+      "last_updated": "2026-12-21T10:12:34.128Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -11976,14 +11976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-parthjadhav-app-store-screenshots",
-      "content_hash": "f8da3196f104b3d94e42a46381cf2d53d2974377431e595ae65f2c7b33163520",
-      "verified_at": "2026-12-17T22:57:32.997Z",
+      "content_hash": "4216b8f4a833544fe7d47d178292f01aca3d74ce3a328d892a795474c1111264",
+      "verified_at": "2026-12-21T10:12:32.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:57:32.997Z"
+      "last_updated": "2026-12-21T10:12:32.071Z"
     },
     "Juanpe/About-SwiftUI": {
       "repository": "Juanpe/About-SwiftUI",
@@ -22581,14 +22581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
-      "content_hash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
-      "verified_at": "2026-12-15T16:05:10.227Z",
+      "content_hash": "4c4fd881140b0e4d117d4367885a7f5471c9087f17eb7d88266be0d5be84a432",
+      "verified_at": "2026-12-21T10:12:45.811Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T16:05:10.227Z"
+      "last_updated": "2026-12-21T10:12:45.811Z"
     },
     "unsloth/DeepSeek-V4.1-Flash-1214-GGUF": {
       "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",

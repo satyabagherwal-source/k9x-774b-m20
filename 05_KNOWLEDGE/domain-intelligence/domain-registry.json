@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T09:54:35.744Z",
+  "last_updated": "2026-12-21T10:12:52.197Z",
   "total_records": 4563,
   "domains": {
     "A": {
@@ -22890,8 +22890,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "a8c9fc976f0661d1752687f5a3855da63e777ffeb53d7e68ef64caf9bacaa458",
-      "created_at": "2026-12-19T05:29:41.499Z"
+      "content_hash": "9478543f55cf3469246458a7350aae9768327128daf5e67f1a0fc253c965030c",
+      "created_at": "2026-12-21T10:12:52.197Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -30018,8 +30018,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "11181f87e8991223b078ffab703095d0035a0e96ac84214ea4cb621fe096b41a",
-      "created_at": "2026-12-19T05:29:27.700Z"
+      "content_hash": "d9953affca2e14d4b963d6930375dfafa34def33d1cd426bfdcb965c5c3dd74d",
+      "created_at": "2026-12-21T10:12:34.832Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -72943,8 +72943,8 @@
       "title": "Technical Construction Intelligence: ParthJadhav/app-store-screenshots Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-technical-construction-intelligence-parthjadha.md",
       "repository": "ParthJadhav/app-store-screenshots",
-      "content_hash": "7423845582c0434caf439460b62b1cc6b87bb63007bec950c449285596ff5b6d",
-      "created_at": "2026-12-17T22:57:33.695Z"
+      "content_hash": "fce2b053f9e99074fd237484fccebaa246e9b118e08a17997cb30e18202a4bcb",
+      "created_at": "2026-12-21T10:12:32.809Z"
     },
     "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-",
@@ -72952,8 +72952,8 @@
       "title": "Technical Construction Intelligence: parthjadhav-app-store-screenshots-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-learnings-technical-construction-intelligence-.md",
       "repository": "parthjadhav-app-store-screenshots-learnings",
-      "content_hash": "cfeae6fae00582f7192ad1bdd5e2a58a53eaaa4ba71733524f7bb4d77a3133d8",
-      "created_at": "2026-12-17T22:59:31.053Z"
+      "content_hash": "ade64d68543bd9b0dd7b18a12f124b983934d2c30024c60ba095fb903d7aac7b",
+      "created_at": "2026-12-21T10:12:50.836Z"
     },
     "DOM-K-5F7F04B9": {
       "record_id": "DOM-K-5F7F04B9",
@@ -73801,8 +73801,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-deepseek-v4-1-flash-1214-uncensored-research-knowledge-intelli.md",
       "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-      "content_hash": "5e65d80f44e66771f674953492951854790773e616e664169b3d5dadd94a72c3",
-      "created_at": "2026-12-15T16:05:10.655Z"
+      "content_hash": "ca52185688001ae613be230f47ae5d3280b4d3c1c316e0e0d48376b3f61b470c",
+      "created_at": "2026-12-21T10:12:46.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen",
@@ -73810,8 +73810,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-deepseek-v4-1-flash-1214-uncensored-learnings-research-knowled.md",
       "repository": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings",
-      "content_hash": "141276d960f6a1d8d94bb9b97b02dfc4693221ad46e18902c844662ea4444e4f",
-      "created_at": "2026-12-15T16:05:34.616Z"
+      "content_hash": "995afaed5e76f4390ce179f56273fedd83822bcfe3583259b1b7b676b3f2a08e",
+      "created_at": "2026-12-21T10:12:49.585Z"
     },
     "DOM-D-EF5242EA": {
       "record_id": "DOM-D-EF5242EA",

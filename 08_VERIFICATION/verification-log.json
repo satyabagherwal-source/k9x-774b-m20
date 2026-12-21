@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-11XU",
-    "timestamp": "2026-12-19T00:43:05.874Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "010a70e6d59e5984a655e1562858bd5434b9c913f1ab0e0892f306ea6f7ffe82",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-H1SG",
-    "timestamp": "2026-12-19T00:55:32.176Z",
-    "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "6cf3d0851caa5a7c4467f9c6f2b06b4d701fc90c6d688b302e7ed69c28b5e50f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-H6DE",
-    "timestamp": "2026-12-19T00:55:38.114Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "b6481d0564dde1642c6bc62fe8714786357c34963f72bead89b4b1c348127c3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-HELS",
     "timestamp": "2026-12-19T00:55:48.784Z",
     "repository": "trinodb/trino",
@@ -7492,6 +7447,51 @@
     "contentHash": "4f8cd9d0eb39dae14db040ec6f309d4f09f3da560af7e0b293cabd9544755877",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-922J",
+    "timestamp": "2026-12-21T10:12:32.059Z",
+    "repository": "ParthJadhav/app-store-screenshots",
+    "learningId": "learn-github-parthjadhav-app-store-screenshots",
+    "contentHash": "4216b8f4a833544fe7d47d178292f01aca3d74ce3a328d892a795474c1111264",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-93NO",
+    "timestamp": "2026-12-21T10:12:34.116Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "3d95bc9465a878d245d70fa73325b18de8ed9c9af85357a84d1e06b1856f398d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9CO7",
+    "timestamp": "2026-12-21T10:12:45.799Z",
+    "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
+    "contentHash": "4c4fd881140b0e4d117d4367885a7f5471c9087f17eb7d88266be0d5be84a432",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

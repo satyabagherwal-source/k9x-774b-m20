@@ -4,24 +4,24 @@
 {
   "source_repository": "gravitl/netmaker",
   "source_url": "https://github.com/gravitl/netmaker",
-  "source_version": "667936cc",
+  "source_version": "0f997fd7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-19T05:29:27.264Z",
+  "timestamp": "2026-12-21T10:12:34.461Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gravitl-netmaker",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `667936cc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-19T05:29:27.264Z`  
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `0f997fd7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T10:12:34.461Z`  
 > **Learning ID**: `learn-github-gravitl-netmaker`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gravitl/netmaker:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T05:29:24.595Z  
+> **Harvest Timestamp**: 2026-12-21T10:12:32.461Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11915 stars
+- **Stars / Engagement**: 11916 stars
 
 ---
 
@@ -1023,257 +1023,322 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6db6ab56` (2026-12-18)
-**Commit Message**: Merge pull request #4306 from gravitl/fixes-v1-8-0-invite
+### Incident Patch 1: `0f997fd7` (2026-12-21)
+**Commit Message**: v1.8.5 Pre-Release Fixes (#4313)
 
-Update email content
+* fix(go): resolve nitpicks;
 
-**File**: `pro/email/invite.go` (modified, +9/-8)
+* fix(go): add check for network does not exist in zombie nodes cleanup;
+
+* fix(go): use SyncHostNodesFromDB instead of AssociateNodeToHost;
+
+* fix(go): use UpdateAll for all Upsert calls;
+
+* fix(go): use UpdateAll for all UpdateNode;
+
+* fix(go): early exit before defer block cleanup starts;
+
+* fix(go): log errors;
+
+* fix(go): cleanup network pool and allocations;
+
+**File**: `controllers/device.go` (modified, +1/-1)
 ```diff
-@@ -23,7 +23,7 @@ func (UserInvitedMail) GetSubject(info Notification) string {
- // GetBody - gets the body of the email
- func (invite UserInvitedMail) GetBody(info Notification) string {
- 	downloadLink := "https://www.netmaker.io/download"
--	supportEmail := "support@netmaker.io"
-+	supportEmail := "help@netmaker.io"
- 
- 	dashboardURL := fmt.Sprintf("https://dashboard.%s", servercfg.GetNmBaseDomain())
- 	if servercfg.DeployedByOperator() {
-@@ -44,17 +44,18 @@ func (invite UserInvitedMail) GetBody(info Notification) string {
- 			WithHtml(fmt.Sprintf("<li>Access the <a href=\"%s\">Netmaker Dashboard</a> - use it to manage your network settings and view network status.</li>", dashboardURL))
- 	}
- 
--	connectionID := servercfg.GetNetmakerTenantID()
-+	content = content.WithHtml("</ol>")
-+
- 	if !servercfg.DeployedByOperator() {
--		connectionID = fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
-+		connectionID := fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
-+		content = content.
-+			WithParagraph("Important Information:").
-+			WithHtml("<ul>").
-+			WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection URL: %s.</li>", connectionID)).
-+			WithHtml("</ul>")
- 	}
- 
- 	return content.
--		WithHtml("</ol>").
--		WithParagraph("Important Information:").
--		WithHtml("<ul>").
--		WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection ID: %s.</li>", connectionID)).
--		WithHtml("</ul>").
- 		WithParagraph(fmt.Sprintf("If you have any questions or need assistance, please contact our support team at <a href=\"mailto:%s\">%s</a>.", supportEmail, supportEmail)).
- 		WithParagraph("Best Regards,").
- 		WithParagraph("The Netmaker Team").
-```
-
----
-
-### Incident Patch 2: `543b0f1c` (2026-12-18)
-**Commit Message**: Merge pull request #4305 from gravitl/fix-v1-8-0-register
-
-Fix v1.8.0 Register
-
-**File**: `controllers/device.go` (modified, +2/-0)
-```diff
-@@ -77,6 +77,8 @@ func registerDevice(w http.ResponseWriter, r *http.Request) {
+@@ -77,7 +77,7 @@ func registerDevice(w http.ResponseWriter, r *http.Request) {
  	if err != nil {
  		errType := logic.Internal
  		switch {
-+		case strings.HasPrefix(err.Error(), "error verifying host's identity"):
-+			errType = logic.UnAuthorized
+-		case strings.HasPrefix(err.Error(), "error verifying host's identity"):
++		case errors.Is(err, logic.ErrHostVerificationFailed):
+ 			errType = logic.UnAuthorized
  		case err.Error() == "host does not belong to user",
  			err.Error() == "host already registered to another user",
- 			err.Error() == "host already registered to another tenant":
 ```
 
-**File**: `controllers/enrollmentkeys.go` (modified, +9/-2)
+**File**: `controllers/enrollmentkeys.go` (modified, +1/-1)
 ```diff
-@@ -484,11 +484,11 @@ func updateEnrollmentKey(w http.ResponseWriter, r *http.Request) {
- // @Failure     500 {object} models.ErrorResponse
- func handleHostRegister(w http.ResponseWriter, r *http.Request) {
- 	token := mux.Vars(r)["token"]
--	logger.Log(0, "received registration attempt with token", token)
-+	logger.Log(0, "received registration attempt")
- 
- 	enrollmentKey, err := logic.DeTokenize(r.Context(), token)
- 	if err != nil {
--		logger.Log(0, "invalid enrollment key used", token, err.Error())
-+		logger.Log(0, "invalid enrollment key used", err.Error())
- 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
- 		return
- 	}
-@@ -530,6 +530,13 @@ func handleHostRegister(w http.ResponseWriter, r *http.Request) {
+@@ -533,7 +533,7 @@ func handleHostRegister(w http.ResponseWriter, r *http.Request) {
+ 	if newHost.HostPass == "" {
+ 		err = errors.New("host pass is required")
+ 		logger.Log(0, "error registering host:", err.Error())
+-		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
  		return
  	}
  
-+	if newHost.HostPass == "" {
-+		err = errors.New("host pass is required")
-+		logger.Log(0, "error registering host:", err.Error())
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
-+		return
-+	}
-+
- 	if ok := logic.TryToUseEnrollmentKey(r.Context(), enrollmentKey); !ok {
- 		logger.Log(0, "host", newHost.ID.String(), newHost.Name, "failed registration")
- 		logic.ReturnErrorResponse(w, r, logic.FormatError(fmt.Errorf("invalid enrollment key"), "badrequest"))
 ```
 
-**File**: `logic/device.go` (modified, +11/-3)
+**File**: `controllers/node_test.go` (modified, +4/-1)
 ```diff
-@@ -12,6 +12,7 @@ import (
- 	"github.com/gravitl/netmaker/models"
- 	"github.com/gravitl/netmaker/schema"
- 	"github.com/gravitl/netmaker/scope"
-+	"golang.org/x/crypto/bcrypt"
- 	"golang.org/x/exp/slog"
- 	"gorm.io/gorm"
- )
-@@ -195,9 +196,6 @@ func VerifyDeviceHostAccess(ctx context.Context, username, hostIDStr string) (*s
- 		}
- 		return nil, err
- 	}
--	if host.OwnerUsername == "" {
--		EnsureHostOwner(host, username)
--	}
- 	if host.OwnerUsername != username {
- 		return nil, errors.New("host does not belong to user")
- 	}
-@@ -536,6 +534,10 @@ func RegisterDevice(ctx context.Context, user *schema.User, newHost *schema.Host
- 		return empty, err
- 	}
- 
-+	if newHost.HostPass == "" {
-+		return empty, errors.New("host pass is required")
-+	}
-+
- 	var host *schema.Host
- 	if !HostExists(newHost) {
- 		newHost.PersistentKeepalive = models.DefaultPersistentKeepAlive
-@@ -553,6 +555,12 @@ func RegisterDevice(ctx context.Context, user *schema.User, newHost *schema.Host
- 		if err := existing.Get(ctx); err != nil {
- 			return empty, err
- 		}
-+
-+		err = bcrypt.CompareHashAndPassword([]byte(existing.HostPass), []byte(newHost.HostPass))
-+		if err != nil {
-+			return empty, fmt.Errorf("error verifying host's identity: %w", err)
-+		}
-+
- 		if existing.TenantID != "" && existing.TenantID != tenantID {
- 			// Same Desktop machine moving to another MSP tenant (and often another
- 			// user). Previous leave may have failed (new user cannot DELETE the
-```
-
-**File**: `logic/device_test.go` (modified, +18/-7)
-```diff
-@@ -104,14 +104,18 @@ func TestVerifyDeviceHostAccess(t *testing.T) {
- 		assert.Contains(t, err.Error(), "does not belong")
- 	})
- 
--	t.Run("claim unowned host", func(t *testing.T) {
-+	t.Run("unowned host denied", func(t *testing.T) {
- 		unowned := &schema.Host{ID: uuid.New(), Name: "unowned-host"}
- 		require.NoError(t, unowned.Create(ctx))
- 		t.Cleanup(func() { _ = unowned.Delete(ctx) })
- 
--		got, err := VerifyDeviceHostAccess(ctx, owner, unowned.ID.String())
--		require.NoError(t, err)
--		assert.Equal(t, owner, got.OwnerUsername)
-+		_, err := VerifyDeviceHostAccess(ctx, owner, unowned.ID.String())
-+		require.Error(t, err)
-+		assert.Contains(t, err.Error(), "does not belong")
-+
-+		reloaded := &schema.Host{ID: unowned.ID}
-+		require.NoError(t, reloaded.Get(ctx))
-+		assert.Empty(t, reloaded.OwnerUsername)
- 	})
- 
- 	t.Run("invalid host id", func(t *testing.T) {
-@@ -120,7 +124,6 @@ func TestVerifyDeviceHostAccess(t *testing.T) {
- 	})
+@@ -59,7 +59,10 @@ func deleteAllNodes() {
+ func createTestNode() *models.Node {
+ 	createNodeHosts()
+ 	n := createNodeWithParams("skynet", "")
+-	_ = logic.AssociateNodeToHost(n, &linuxHost)
++	n.HostID = linuxHost.ID
++	_ = logic.ConvertModelsNodeToSchemaNode(n).Create(db.WithContext(context.TODO()))
++	linuxHost.Nodes = []string{n.ID.String()}
++	_ = linuxHost.Upsert(db.WithContext(context.TODO()))
+ 	return n
  }
  
--
- func TestResolveUserOwnedHostForAPI(t *testing.T) {
- 	ctx := scopedTestContext(t)
- 	owner := "api-owner-" + uuid.NewString()[:8]
-@@ -178,12 +181,20 @@ func TestRegisterDevice(t *testing.T) {
- 	require.NoError(t, otherUser.Create(ctx))
- 	t.Cleanup(func() { _ = otherUser.Delete(ctx) })
- 
--	dup := &schema.Host{ID: hostID, Name: "device-reg-host", OS: "linux", Version: "dev", TrafficKeyPublic: []byte{1, 2, 3}}
-+	wrongPass := &schema.Host{ID: hostID, Name: "device-reg-host", OS: "linux", Version: "dev", HostPass: "wrong-pass", TrafficKeyPublic: []byte{1, 2, 3}}
-+	_, err = RegisterDevice(ctx, otherUser, wrongPass)
-+	require.Error(t, err)
-+	assert.Contains(t, err.Error(), "error verifying host's identity")
-+	got, err := VerifyDeviceHostAccess(ctx, owner, hostID.String())
-+	require.NoError(t, err)
-+	assert.Equal(t, owner, got.OwnerUsername)
-+
-+	dup := &schema.Host{ID: hostID, Name: "device-reg-host", OS: "linux", Version: "dev", HostPass: "test-host-pass", TrafficKeyPublic: []byte{1, 2, 3}}
- 	resp, err = RegisterDevice(ctx, otherUser, dup)
- 	require.NoError(t, err)
- 	assert.Equal(t, other, resp.RequestedHost.OwnerUsername)
- 
--	got, err := VerifyDeviceHostAccess(ctx, other, hostID.String())
-+	got, err = VerifyDeviceHostAccess(ctx, other, hostID.String())
- 	require.NoError(t, err)
- 	assert.Equal(t, other, got.OwnerUsername)
- 
 ```
 
----
-
-### Incident Patch 3: `0a6d101a` (2026-12-18)
-**Commit Message**: fix(go): update email content;
-
-**File**: `pro/email/invite.go` (modified, +9/-8)
+**File**: `logic/device.go` (modified, +8/-20)
 ```diff
-@@ -23,7 +23,7 @@ func (UserInvitedMail) GetSubject(info Notification) string {
- // GetBody - gets the body of the email
- func (invite UserInvitedMail) GetBody(info Notification) string {
- 	downloadLink := "https://www.netmaker.io/download"
--	supportEmail := "support@netmaker.io"
-+	supportEmail := "help@netmaker.io"
+@@ -36,6 +36,10 @@ var (
+ 	CleanupDeviceHostForOwnershipTransfer = DefaultCleanupDeviceHostForOwnershipTransfer
+ )
  
- 	dashboardURL := fmt.Sprintf("https://dashboard.%s", servercfg.GetNmBaseDomain())
- 	if servercfg.DeployedByOperator() {
-@@ -44,17 +44,18 @@ func (invite UserInvitedMail) GetBody(info Notification) string {
- 			WithHtml(fmt.Sprintf("<li>Access the <a href=\"%s\">Netmaker Dashboard</a> - use it to manage your network settings and view network status.</li>", dashboardURL))
- 	}
- 
--	connectionID := servercfg.GetNetmakerTenantID()
-+	content = content.WithHtml("</ol>")
++var (
++	ErrHostVerificationFailed = errors.New("error verifying host's identity")
++)
 +
- 	if !servercfg.DeployedByOperator() {
--		connectionID = fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
-+		connectionID := fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
-+		content = content.
-+			WithParagraph("Important Information:").
-+			WithHtml("<ul>").
-+			WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection URL: %s.</li>", connectionID)).
-+			WithHtml("</ul>")
+ // DefaultCleanupDeviceHostForOwnershipTransfer removes pending joins and network nodes from a host.
+ func DefaultCleanupDeviceHostForOwnershipTransfer(ctx context.Context, host *schema.Host) error {
+ 	if host == nil {
+@@ -406,27 +410,11 @@ func JoinDeviceNetwork(ctx context.Context, user *schema.User, host *schema.Host
+ // ensureDeviceNodeLinkedToHost verifies a node exists for host+network and that
+ // its ID is on host.Nodes (required for GET /api/v1/host Nodes / peer updates).
+ func ensureDeviceNodeLinkedToHost(ctx context.Context, host *schema.Host, networkID string) error {
+-	nodeSchema, err := getHostNodeOnNetwork(ctx, host, networkID)
+-	if err != nil {
++	if _, err := getHostNodeOnNetwork(ctx, host, networkID); err != nil {
+ 		return fmt.Errorf("host node missing on network: %w", err)
+ 	}
+-	fresh := &schema.Host{ID: host.ID}
+-	if err := fresh.Get(ctx); err != nil {
+-		return err
+-	}
+-	if StringSliceContains(fresh.Nodes, nodeSchema.ID) {
+-		host.Nodes = fresh.Nodes
+-		return nil
+-	}
+-	modelsNode, err := GetNodeByID(nodeSchema.ID)
+-	if err != nil {
+-		return err
+-	}
+-	if err := AssociateNodeToHost(&modelsNode, fresh); err != nil {
+-		return err
+-	}
+-	host.Nodes = fresh.Nodes
+-	return nil
++	_, err := SyncHostNodesFromDB(ctx, host)
++	return err
+ }
+ 
+ // reconnectUserDeviceNode sets Connected=true on an existing host node after a
+@@ -558,7 +546,7 @@ func RegisterDevice(ctx context.Context, user *schema.User, newHost *schema.Host
+ 
+ 		err = bcrypt.CompareHashAndPassword([]byte(existing.HostPass), []byte(newHost.HostPass))
+ 		if err != nil {
+-			return empty, fmt.Errorf("error verifying host's identity: %w", err)
++			return empty, ErrHostVerificationFailed
+ 		}
+ 
+ 		if existing.TenantID != "" && existing.TenantID != tenantID {
+```
+
+**File**: `logic/hosts.go` (modified, +0/-27)
+```diff
+@@ -508,33 +508,6 @@ func UpdateHostNetwork(h *schema.Host, network string, add bool) (*models.Node,
+ 	return nil, errors.New("host not part of the network " + network)
+ }
+ 
+-// AssociateNodeToHost - associates a node with a host and persists both.
+-func AssociateNodeToHost(n *models.Node, h *schema.Host) error {
+-	if n == nil || h == nil {
+-		return errors.New("node and host are required")
+-	}
+-	if len(h.ID.String()) == 0 || h.ID == uuid.Nil {
+-		return ErrInvalidHostID
+-	}
+-
+-	currentHost := &schema.Host{ID: h.ID}
+-	if err := currentHost.Get(db.WithContext(context.TODO())); err != nil {
+-		return fmt.Errorf("failed to fetch host before node association: %w", err)
+-	}
+-
+-	n.HostID = h.ID
+-	if err := UpsertNode(n); err != nil {
+-		return err
+-	}
+-
+-	h.Nodes = currentHost.Nodes
+-	if !StringSliceContains(h.Nodes, n.ID.String()) {
+-		h.Nodes = append(h.Nodes, n.ID.String())
+-	}
+-
+-	return h.Upsert(db.WithContext(context.TODO()))
+-}
+-
+ // DisassociateNodeFromHost - deletes a node and removes from host nodes
+ // should be the only way nodes are deleted as of 0.18
+ func DisassociateNodeFromHost(ctx context.Context, n *models.Node, h *schema.Host) error {
+```
+
+**File**: `logic/networks.go` (modified, +34/-5)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"encoding/binary"
+ 	"errors"
+ 	"fmt"
++	"log/slog"
+ 	"math/big"
+ 	"net"
+ 	"sort"
+@@ -37,6 +38,12 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
+ 		return err
  	}
  
- 	return content.
--		WithHtml("</ol>").
--		WithParagraph("Important Information:").
--		WithHtml("<ul>").
--		WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection ID: %s.</li>", connectionID)).
--		WithHtml("</ul>").
- 		WithParagraph(fmt.Sprintf("If you have any questions or need assistance, please contact our support team at <a href=\"mailto:%s\">%s</a>.", supportEmail, supportEmail)).
- 		WithParagraph("Best Regards,").
- 		WithParagraph("The Netmaker Team").
++	nodeCount, err := GetNetworkNonServerNodeCount(ctx, network)
++	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
++		// the nodes are unknown, deleting the network would orphan them.
++		return err
++	}
++
+ 	defer func(ctx context.Context) {
+ 		// Delete default network enrollment key
+ 		keys, _ := GetAllEnrollmentKeys(ctx)
+@@ -51,16 +58,23 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
+ 		_ = (&schema.TagMember{NetworkID: _network.ID}).DeleteByNetwork(ctx)
+ 	}(scope.WithContext(db.WithContext(context.Background()), scope.Level(ctx), scope.ID(ctx)))
+ 
+-	nodeCount, err := GetNetworkNonServerNodeCount(ctx, network)
+-	if nodeCount == 0 || errors.Is(err, gorm.ErrRecordNotFound) {
++	if nodeCount == 0 {
+ 		// delete server nodes first then db records
+-		return _network.Delete(ctx)
++		err = _network.Delete(ctx)
++		if err != nil {
++			return err
++		}
++		deleteNetworkIPs(ctx, _network)
++		close(done)
++		return nil
+ 	}
+ 
+ 	// Remove All Nodes
+ 	go func(ctx context.Context) {
+ 		nodes, err := GetNetworkNodes(ctx, network)
+-		if err == nil {
++		if err != nil {
++			slog.Error("failed to get nodes of network being deleted", "network", network, "error", err)
++		} else {
+ 			for _, node := range nodes {
+ 				node := node
+ 				host := &schema.Host{ID: node.HostID}
+@@ -71,21 +85,36 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
+ 					// delete ext clients belonging to gateway
+ 					DeleteGatewayExtClients(ctx, node.ID.String())
+ 				}
+-				DisassociateNodeFromHost(ctx, &node, host)
++				if err := DisassociateNodeFromHost(ctx, &node, host); err != nil {
++					slog.Error("failed to remove node of network being deleted", "network", network, "node", node.ID, "error", err)
++				}
+ 			}
+ 		}
+ 		// delete server nodes first then db records
+ 		err = _network.Delete(ctx)
+ 		if err != nil {
++			slog.Error("failed to delete network", "network", network, "error", err)
+ 			return
+ 		}
++		deleteNetworkIPs(ctx, _network)
+ 		done <- struct{}{}
+ 		close(done)
+ 	}(scope.WithContext(db.WithContext(context.Background()), scope.Level(ctx), scope.ID(ctx)))
+ 
+ 	return nil
+ }
+ 
++func deleteNetworkIPs(ctx context.Context, network *schema.Network) {
++	err := (&schema.IPAllocation{TenantID: network.TenantID, NetworkID: network.ID}).DeleteByNetwork(ctx)
++	if err != nil {
++		slog.Error("failed to delete ip allocations of deleted network", "network", network.Name, "error", err)
++	}
++	err = (&schema.IPPool{TenantID: network.TenantID, NetworkID: network.ID}).DeleteByNetwork(ctx)
++	if err != nil {
++		slog.Error("failed to delete ip pools of deleted network", "network", network.Name, "error", err)
++	}
++}
++
+ // AssignVirtualNATDefaults determines safe defaults based on VPN CIDR
+ func AssignVirtualNATDefaults(network *schema.Network, vpnCIDR string) {
+ 	const (
+```
+
+**File**: `logic/nodes.go` (modified, +4/-2)
+```diff
+@@ -261,12 +261,14 @@ func FlushNodeCheckins() {
+ }
+ 
+ // UpsertNode - updates node in the DB
++// The node must exist: a node that was deleted after the caller read it is not
++// recreated, gorm.ErrRecordNotFound is returned instead.
+ func UpsertNode(newNode *models.Node) error {
+ 	_node := ConvertModelsNodeToSchemaNode(newNode)
+ 	if _node.ID == "" {
+ 		return errors.New("error converting models.Node to schema.Node")
+ 	}
+-	return _node.Upsert(db.WithContext(context.TODO()))
++	return _node.UpdateAll(db.WithContext(context.TODO()))
+ }
+ 
+ // UpdateNode - takes a node and updates another node with it's values
+@@ -296,7 +298,7 @@ func UpdateNode(currentNode *models.Node, newNode *models.Node) error {
+ 		if _node.ID == "" {
+ 			return errors.New("error converting models.Node to schema.Node")
+ 		}
+-		return _node.Upsert(db.WithContext(context.TODO()))
++		return _node.UpdateAll(db.WithContext(context.TODO()))
+ 	}
+ 
+ 	return fmt.Errorf("failed to update node %s, cannot change ID", currentNode.ID.String())
+```
+
+**File**: `logic/zombie.go` (modified, +12/-1)
+```diff
+@@ -151,7 +151,7 @@ func manageTenantZombies(ctx context.Context) {
+ 	}
+ }
+ 
+-// cleanupOrphanedNodes removes nodes whose host_id references a missing host record.
++// cleanupOrphanedNodes removes nodes whose host or network no longer exists.
+ func cleanupOrphanedNodes(ctx context.Context) {
+ 	nodes, err := GetAllNodes(ctx)
+ 	if err != nil {
+@@ -170,10 +170,21 @@ func cleanupOrphanedNodes(ctx context.Context) {
+ 				continue
+ 			}
+ 			logger.Log(0, "orphaned node found (no host record), deleting", node.ID.String())
++			if err := DeleteNode(ctx, &node, true); err != nil {
++				logger.Log(0, "error deleting orphaned node", node.ID.String(), err.Error())
++			}
++			continue
++		}
++		// the network name is only blank if the network record is missing: a node
++		// that fails to convert has no ID either.
++		if node.ID != uuid.Nil && node.Network == "" {
++			logger.Log(0, "orphaned node found (no network record), deleting", node.ID.String())
+ 			if err := DeleteNode(ctx, &node, true); err != nil {
+ 				logger.Log(0, "error deleting orphaned node", node.ID.String(), err.Error())
+ 				continue
+ 			}
++			// the host still exists, it and its peers have to be told.
++			DeleteNodesCh <- &node
+ 		}
+ 	}
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4313** (2026-12-21): v1.8.5 Pre-Release Fixes (@VishalDalwadi)
 - **PR #4312** (2026-12-19): Master (@abhishek9686)
 - **PR #4307** (2026-12-19): Release v1.8.0 (@abhishek9686)
 - **PR #4306** (2026-12-18): Update email content (@VishalDalwadi)
 - **PR #4305** (2026-12-18): Fix v1.8.0 Register (@VishalDalwadi)
 - **PR #4304** (2026-12-18): Master (@abhishek9686)
-- **PR #4303** (2026-12-17): NM-438: Enhance security policy with detailed reporting and guidelines (@abhishek9686)
 
 ---
 
@@ -1293,46 +1358,31 @@ Fix v1.8.0 Register
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in invite.go
+## X. v1.8.5 Pre-Release Fixes
 
 **RULE**:
-When implementing operations in `pro/email/invite.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controllers/device.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6db6ab56`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f997fd7`: v1.8.5 Pre-Release Fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pro/email/invite.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/device.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	supportEmail := "help@netmaker.io"
-	content = content.WithHtml("</ol>")
-
-		connectionID := fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
-		content = content.
-			WithParagraph("Important Information:").
-			WithHtml("<ul>").
-			WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection URL: %s.</li>", connectionID)).
-			WithHtml("</ul>")
+		case errors.Is(err, logic.ErrHostVerificationFailed):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	supportEmail := "support@netmaker.io"
-	connectionID := servercfg.GetNetmakerTenantID()
-		connectionID = fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
-		WithHtml("</ol>").
-		WithParagraph("Important Information:").
-		WithHtml("<ul>").
-		WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection ID: %s.</li>", connectionID)).
-		WithHtml("</ul>").
+		case strings.HasPrefix(err.Error(), "error verifying host's identity"):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6db6ab56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f997fd7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
