@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T15:58:00.891Z",
+  "last_updated": "2026-12-21T16:12:07.741Z",
   "total_records": 4568,
   "domains": {
     "A": {
@@ -10674,8 +10674,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "fc7ef1c317837ca2468148411b6742f673c3eaddbfdf5fa0fd4a40643a8fa3bf",
-      "created_at": "2026-12-18T20:48:16.505Z"
+      "content_hash": "98fbba9e1860095ff0d58d576d4c9dfa315fd3ac9a41f637f796c11bbf4f6814",
+      "created_at": "2026-12-21T16:11:49.904Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -17647,8 +17647,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "6b8e67dc9ef4571644e7161081f233fc86cb41eb575465ed0fbd8820b785de80",
-      "created_at": "2026-12-21T15:03:27.790Z"
+      "content_hash": "b656f32c451e255248f750798a7f6a92f70528c00c7c51da4383350873390e6e",
+      "created_at": "2026-12-21T16:11:56.760Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -28061,8 +28061,8 @@
       "title": "Technical Construction Intelligence: google/closure-compiler Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-technical-construction-intelligence-google-closure-compi.md",
       "repository": "google/closure-compiler",
-      "content_hash": "b49a2a308175fd58d61ba72d9d66b40b78f3fc4c6d59360133808eeb75f95df5",
-      "created_at": "2026-12-15T20:36:12.880Z"
+      "content_hash": "5a2f44d743cf7b7d31dc97ef90788705bd553f8457af8bbd85199b0e3b4e6747",
+      "created_at": "2026-12-21T16:11:43.943Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar",
@@ -28070,8 +28070,8 @@
       "title": "Technical Construction Intelligence: google-closure-compiler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-learnings-technical-construction-intelligence-google-clo.md",
       "repository": "google-closure-compiler-learnings",
-      "content_hash": "93fd5ea70524e228f76178bdeac6bfb8ad74eeb7a5b614924550a0f18a637d1d",
-      "created_at": "2026-12-15T20:36:20.475Z"
+      "content_hash": "a9b07c91c6a31e6268835df76dcc59b6d36a32d9a3ee8d6e748887d591b11718",
+      "created_at": "2026-12-21T16:12:02.215Z"
     },
     "DOM-H-7AD63040": {
       "record_id": "DOM-H-7AD63040",
@@ -29380,8 +29380,8 @@
       "title": "Technical Construction Intelligence: apache/zookeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-zookeeper-technical-construction-intelligence-apache-zookeeper-core-invar.md",
       "repository": "apache/zookeeper",
-      "content_hash": "0faad377989425d6db922f243cd5af7a643d9b75e166ab8034937ca3d718f4d2",
-      "created_at": "2026-12-17T18:42:52.918Z"
+      "content_hash": "46a3c701a27c60201014ebd6b1df5d518c085bddf13aa5b38c89d346c227bf0d",
+      "created_at": "2026-12-21T16:11:53.647Z"
     },
     "DOM-D-C917D98C": {
       "record_id": "DOM-D-C917D98C",
@@ -43598,8 +43598,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "3a25692b903c82229e853a10930d23fa503cf273f4bcad3a44be4a27e95b71c7",
-      "created_at": "2026-12-19T06:04:42.996Z"
+      "content_hash": "89766d08171a2e8376f16699cd0eb2231f2408e609c6d5716221ef409da117f6",
+      "created_at": "2026-12-21T16:11:49.618Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -43607,8 +43607,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "c82f90a06bbbce6fc5b35f6d3c527462d1126c8e5f05fd1c1401357a94a2440c",
-      "created_at": "2026-12-19T06:04:58.005Z"
+      "content_hash": "cb25342dbdfd0ba2837d76697f59afa9a73f81b8daaccf1cf9bdbb94eb963a8d",
+      "created_at": "2026-12-21T16:12:07.741Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",
@@ -63772,8 +63772,8 @@
       "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
       "repository": "igorescodro/alkaa",
-      "content_hash": "de87097a98fd1c8a933b7d4b06aafcb90515c1a9fa81f57fe184f29990996c11",
-      "created_at": "2026-12-14T20:38:25.373Z"
+      "content_hash": "8abb46625097cb36fc148911f1b0fdf978011952520b8dd0904f7422dc5cd05a",
+      "created_at": "2026-12-21T16:11:45.556Z"
     },
     "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
@@ -63790,8 +63790,8 @@
       "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-learnings-architecture-intelligence-igorescodro-alkaa-learning.md",
       "repository": "igorescodro-alkaa-learnings",
-      "content_hash": "dde7f42551cdf4b8eecf9d5487851b3b231f494f2eb05180d08369e0a72d2254",
-      "created_at": "2026-12-14T20:38:39.496Z"
+      "content_hash": "4d87392954b6b7b63081434a8965f527b79c8ace42bfce7dbade9aee9aaf0916",
+      "created_at": "2026-12-21T16:12:03.726Z"
     },
     "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",

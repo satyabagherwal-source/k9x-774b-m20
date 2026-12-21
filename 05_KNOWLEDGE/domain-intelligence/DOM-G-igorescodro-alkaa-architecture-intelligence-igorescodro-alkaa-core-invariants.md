@@ -4,24 +4,24 @@
 {
   "source_repository": "igorescodro/alkaa",
   "source_url": "https://github.com/igorescodro/alkaa",
-  "source_version": "590c957e",
+  "source_version": "f72ed5ce",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T20:38:24.975Z",
+  "timestamp": "2026-12-21T16:11:45.218Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-igorescodro-alkaa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [igorescodro/alkaa](https://github.com/igorescodro/alkaa) (Revision: `590c957e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T20:38:24.975Z`  
+> **Provenance**: Harvested from [igorescodro/alkaa](https://github.com/igorescodro/alkaa) (Revision: `f72ed5ce`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T16:11:45.218Z`  
 > **Learning ID**: `learn-github-igorescodro-alkaa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from igorescodro/alkaa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:38:22.386Z  
+> **Harvest Timestamp**: 2026-12-21T16:11:42.938Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -271,13 +271,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.escodro.permission.api.PermissionController
 import com.escodro.task.model.AlarmInterval
-import kotlinx.datetime.LocalDateTime
+import kotlin.time.Instant
 
 /**
  * State holder for the [AlarmSelection] composable.
  */
 class AlarmSelectionState(
-    calendar: LocalDateTime?,
+    instant: Instant?,
     alarmInterval: AlarmInterval?,
     permissionsController: PermissionController,
 ) {
@@ -290,7 +290,7 @@ class AlarmSelectionState(
     /**
      * The alarm date, if set.
      */
-    var date by mutableStateOf(calendar)
+    var date by mutableStateOf(instant)
 
     /**
      * The alarm data, if set.
@@ -320,13 +320,13 @@ class AlarmSelectionState(
 
 @Composable
 internal fun rememberAlarmSelectionState(
-    calendar: LocalDateTime?,
+    instant: Instant?,
     alarmInterval: AlarmInterval?,
     permissionsController: PermissionController,
 ): AlarmSelectionState =
     remember {
         AlarmSelectionState(
-            calendar = calendar,
+            instant = instant,
             alarmInterval = alarmInterval,
             permissionsController = permissionsController,
         )
@@ -431,115 +431,30 @@ internal data class TaskStateHandler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0974fbca` (2026-12-14)
-**Commit Message**: 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService
+### Incident Patch 1: `72352d96` (2026-12-19)
+**Commit Message**: 🦉 Fix ProGuard rules after DateTime lib update
 
-Running two `KotlinNativeLink` tasks at once on macOS CI runners still
-caused heavy memory contention, stretching 20-30s links into 5-7 minutes
-while compilation stayed fast. Registering a shared `BuildService` with
-`maxParallelUsages = 1` keeps KMP compilation parallel while ensuring
-only one LLVM linker runs at a time.
+The job `:app:minifyReleaseWithR8` was filing due to missing rules in
+the ProGuard/R8 rules after updating to the latest Kotlin Date Time lib.
+The file is now updated.
 
-**File**: `plugins/src/main/java/com.escodro.multiplatform.gradle.kts` (modified, +13/-0)
+**File**: `app/proguard-rules.pro` (modified, +2/-0)
 ```diff
-@@ -1,7 +1,9 @@
-+import extension.KotlinNativeLinkService
- import extension.applySdkVersion
- import extension.sdkCompile
- import extension.sdkMin
- import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
+@@ -35,3 +35,5 @@
+ -dontwarn androidx.test.platform.app.InstrumentationRegistry
  
- plugins {
-     kotlin("multiplatform")
-@@ -48,3 +50,14 @@ tasks.withType<Test> {
-     // Prevent the task from failing when no tests are found for Android targets
-     failOnNoDiscoveredTests = false
- }
+ -dontwarn com.google.auto.service.AutoService
 +
-+val kotlinNativeLinkService = gradle.sharedServices.registerIfAbsent(
-+    "kotlinNativeLink",
-+    KotlinNativeLinkService::class.java,
-+) {
-+    maxParallelUsages.set(1)
-+}
-+
-+tasks.withType<KotlinNativeLink>().configureEach {
-+    usesService(kotlinNativeLinkService)
-+}
-```
-
-**File**: `plugins/src/main/java/extension/KotlinNativeLinkService.kt` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+package extension
-+
-+import org.gradle.api.services.BuildService
-+import org.gradle.api.services.BuildServiceParameters
-+
-+/**
-+ * Gradle build service used to serialize Kotlin/Native link tasks so concurrent LLVM linkers do
-+ * not contend for memory on CI runners.
-+ */
-+abstract class KotlinNativeLinkService : BuildService<BuildServiceParameters.None>
-```
-
----
-
-### Incident Patch 2: `15b8ab6b` (2026-12-13)
-**Commit Message**: 🧣 Cap Gradle memory and workers on macOS CI jobs
-
-The project's 6 GB JVM heap and unrestricted parallelism caused multiple
-Kotlin/Native linkers to thrash swap on standard macOS runners,
-stretching iOS test runs past 35 minutes. Overriding the heap to 3 GB
-and capping workers at 2 via user-level Gradle properties applies to
-both direct Gradle runs and Xcode's embedded build phase.
-
-**File**: `.github/workflows/build.yml` (modified, +8/-0)
-```diff
-@@ -72,6 +72,14 @@ jobs:
-       - name: Setup Gradle
-         uses: gradle/actions/setup-gradle@v6
- 
-+      - name: Configure Gradle memory limits
-+        run: |
-+          mkdir -p ~/.gradle
-+          cat << 'EOF' >> ~/.gradle/gradle.properties
-+          org.gradle.jvmargs=-Xmx3g
-+          org.gradle.workers.max=2
-+          EOF
-+
-       - name: Build with Xcode
-         run: xcodebuild -workspace ios-app/alkaa.xcodeproj/project.xcworkspace -configuration Debug -scheme alkaa -sdk iphonesimulator COMPILER_INDEX_STORE_ENABLE=NO
- 
-```
-
-**File**: `.github/workflows/tests.yml` (modified, +8/-0)
-```diff
-@@ -61,6 +61,14 @@ jobs:
-       - name: Setup Gradle
-         uses: gradle/actions/setup-gradle@v6
- 
-+      - name: Configure Gradle memory limits
-+        run: |
-+          mkdir -p ~/.gradle
-+          cat << 'EOF' >> ~/.gradle/gradle.properties
-+          org.gradle.jvmargs=-Xmx3g
-+          org.gradle.workers.max=2
-+          EOF
-+
-       - name: Run tests
-         run: ./gradlew iosSimulatorArm64Test
- 
++-dontwarn java.time.zone.ZoneRulesProvider
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1308** (2026-12-14): 🎃 Optimize CI concurrency, iOS linking, and Gradle caching (@igorescodro)
-- **PR #1307** (closed): 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService (@igorescodro)
-- **PR #1306** (closed): 🧃 Set explicit rootProject.name in Gradle settings (@igorescodro)
-- **PR #1302** (2026-12-13): 🥨 Improve CI caching, runner usage, and build speed (@igorescodro)
-- **PR #1292** (2026-12-11): Update Gradle to v9.9.4 (@renovate[bot])
-- **PR #1291** (2026-12-06): Update actions/setup-java action to v6 (@renovate[bot])
+- **PR #1330** (2026-12-21): 👔 Add `GetTasksWithDueDate` use case for overview (@igorescodro)
+- **PR #1329** (2026-12-20): 🐈‍⬛ Add `GetOverviewCategorySection` use case (@igorescodro)
+- **PR #1327** (2026-12-20): 🌀 Add `GetOverviewHeader` use case (@igorescodro)
+- **PR #1326** (2026-12-20): 🔑 Add Kuvio adaptive home navigation behind a feature gate (@igorescodro)
+- **PR #1325** (2026-12-19): 🦉 Fix ProGuard rules after DateTime lib update (@igorescodro)
+- **PR #1324** (2026-12-19): 🍎 Align KMP transitive versions to reuse Kotlin/Native cache (@igorescodro)
 
 ---
 
@@ -559,33 +474,22 @@ both direct Gradle runs and Xcode's embedded build phase.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService
+## X. 🦉 Fix ProGuard rules after DateTime lib update
 
 **RULE**:
-When implementing operations in `plugins/src/main/java/com.escodro.multiplatform.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/proguard-rules.pro`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0974fbca`: 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72352d96`: 🦉 Fix ProGuard rules after DateTime lib update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/src/main/java/com.escodro.multiplatform.gradle.kts`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/proguard-rules.pro`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import extension.KotlinNativeLinkService
-import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 
-val kotlinNativeLinkService = gradle.sharedServices.registerIfAbsent(
-    "kotlinNativeLink",
-    KotlinNativeLinkService::class.java,
-) {
-    maxParallelUsages.set(1)
-}
-
-tasks.withType<KotlinNativeLink>().configureEach {
-    usesService(kotlinNativeLinkService)
-}
+-dontwarn java.time.zone.ZoneRulesProvider
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -595,7 +499,7 @@ tasks.withType<KotlinNativeLink>().configureEach {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0974fbca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72352d96` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

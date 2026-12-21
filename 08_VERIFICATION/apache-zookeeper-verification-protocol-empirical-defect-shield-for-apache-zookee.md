@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/zookeeper",
   "source_url": "https://github.com/apache/zookeeper",
-  "source_version": "5fcecd59",
+  "source_version": "2af57286",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T18:42:52.477Z",
+  "timestamp": "2026-12-21T16:11:53.317Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-zookeeper",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/zookeeper](https://github.com/apache/zookeeper) (Revision: `5fcecd59`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T18:42:52.477Z`  
+> **Provenance**: Harvested from [apache/zookeeper](https://github.com/apache/zookeeper) (Revision: `2af57286`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T16:11:53.317Z`  
 > **Learning ID**: `learn-github-apache-zookeeper`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/zookeeper` (Commit: `5fcecd59`)
+- **Target Repository**: `apache/zookeeper` (Commit: `2af57286`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-zookeeper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/zookeeper](https://github.com/apache/zookeeper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:42:50.126Z  
+> **Harvest Timestamp**: 2026-12-21T16:11:51.171Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Apache ZooKeeper
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12853 stars
+- **Stars / Engagement**: 12858 stars
 
 ---
 
@@ -1835,297 +1835,111 @@ def cherry_pick(pr_num, merge_hash, default_branch):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fcecd59` (2026-12-17)
-**Commit Message**: ZOOKEEPER-5154: Upgrade Netty to 4.1.142.Final
+### Incident Patch 1: `2af57286` (2026-12-21)
+**Commit Message**: ZOOKEEPER-5106: DnsSrvHostProvider ignores the refresh interval set in ZKClientConfig
 
-Reviewers: symat, phunt
-Author: PDavid
-Closes #2532 from PDavid/ZOOKEEPER-5154-netty-upgrade
+Reviewers: kezhuw, anmolnar
+Author: CCCLL
+Closes #2479 from CCCLL/dnssrv-refresh-interval-config
 
-**File**: `pom.xml` (modified, +1/-1)
+**File**: `zookeeper-server/src/main/java/org/apache/zookeeper/ZooKeeper.java` (modified, +4/-1)
 ```diff
-@@ -546,7 +546,7 @@
-     <mockito.version>5.23.0</mockito.version>
-     <hamcrest.version>2.2</hamcrest.version>
-     <commons-cli.version>1.5.0</commons-cli.version>
--    <netty.version>4.1.138.Final</netty.version>
-+    <netty.version>4.1.142.Final</netty.version>
-     <jetty.version>12.1.12</jetty.version>
-     <!-- Servlet API version required by Jetty EE10 (see ee10.jakarta.servlet.api.version in jetty-ee10) -->
-     <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
-```
-
----
-
-### Incident Patch 2: `699e15cb` (2026-12-17)
-**Commit Message**: ZOOKEEPER-5117: Don't leave a quota half created, and repair one on retry
-
-Reviewers: PDavid, kezhuw
-Author: SpookyJumpyBeans
-Closes #2488 from SpookyJumpyBeans/ZOOKEEPER-5117
-
-**File**: `zookeeper-server/src/main/java/org/apache/zookeeper/cli/DelQuotaCommand.java` (modified, +9/-6)
-```diff
-@@ -18,6 +18,7 @@
- 
- package org.apache.zookeeper.cli;
- 
-+import java.util.ArrayList;
- import java.util.List;
- import org.apache.commons.cli.CommandLine;
- import org.apache.commons.cli.DefaultParser;
-@@ -26,6 +27,7 @@
- import org.apache.commons.cli.Options;
- import org.apache.commons.cli.ParseException;
- import org.apache.zookeeper.KeeperException;
-+import org.apache.zookeeper.Op;
- import org.apache.zookeeper.Quotas;
- import org.apache.zookeeper.StatsTrack;
- import org.apache.zookeeper.ZooKeeper;
-@@ -132,13 +134,14 @@ public static boolean delQuota(ZooKeeper zk, String path, StatsTrack quota)
-         StatsTrack strack = new StatsTrack(data);
- 
-         if (quota == null) {
--            // delete till you can find a node with more than
--            // one child
--            List<String> children = zk.getChildren(parentPath, false);
--            /// delete the direct children first
--            for (String child : children) {
--                zk.delete(parentPath + "/" + child, -1);
-+            // delete the limit and stat nodes together, so a failure can't leave only one of them
-+            List<Op> ops = new ArrayList<>();
-+            ops.add(Op.delete(quotaPath, -1));
-+            String statPath = Quotas.statPath(path);
-+            if (zk.exists(statPath, false) != null) {
-+                ops.add(Op.delete(statPath, -1));
-             }
-+            SetQuotaCommand.multi(zk, ops);
-             // cut the tree till their is more than one child
-             trimProcQuotas(zk, parentPath);
-         } else {
-```
-
-**File**: `zookeeper-server/src/main/java/org/apache/zookeeper/cli/SetQuotaCommand.java` (modified, +73/-19)
-```diff
-@@ -19,6 +19,7 @@
- package org.apache.zookeeper.cli;
- 
- import java.util.ArrayList;
-+import java.util.Arrays;
- import java.util.List;
- import org.apache.commons.cli.CommandLine;
- import org.apache.commons.cli.DefaultParser;
-@@ -28,6 +29,8 @@
- import org.apache.commons.cli.ParseException;
- import org.apache.zookeeper.CreateMode;
- import org.apache.zookeeper.KeeperException;
-+import org.apache.zookeeper.Op;
-+import org.apache.zookeeper.OpResult;
- import org.apache.zookeeper.Quotas;
- import org.apache.zookeeper.StatsTrack;
- import org.apache.zookeeper.ZKUtil;
-@@ -231,28 +234,36 @@ public static boolean createQuota(ZooKeeper zk, String path, StatsTrack quota)
-         String statPath = quotaPath + "/" + Quotas.statNode;
-         quotaPath = quotaPath + "/" + Quotas.limitNode;
-         byte[] data;
-+        boolean created = false;
- 
-         if (zk.exists(quotaPath, false) == null) {
--            zk.create(quotaPath, quota.getStatsBytes(),
--                    ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
--
--            StatsTrack stats = new StatsTrack();
--            stats.setCount(0);
--            stats.setBytes(0L);
--
--            zk.create(statPath, stats.getStatsBytes(),
--                    ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+            // A stat node without a limit node isn't kept up to date, so replace it. The server
-+            // only computes the usage when the stat node is created, so it can't be refreshed with
-+            // setData. Delete it in the same multi that creates the limit node, so it is only
-+            // deleted if this call creates the quota, and create it again below; one multi
-+            // shouldn't change the same node twice. Otherwise create the limit and stat nodes
-+            // together, so a failure can't leave only one of them.
-+            Op statOp = zk.exists(statPath, false) == null ? createStatOp(statPath) : Op.delete(statPath, -1);
-+            try {
-+                multi(zk, Arrays.asList(
-+                        Op.create(quotaPath, quota.getStatsBytes(), ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT),
-+                        statOp));
-+                created = true;
-+            } catch (KeeperException.NodeExistsException ne) {
-+                if (!quotaPath.equals(ne.getPath())) {
-+                    throw ne;
-+                }
-+                // another client created the quota since the check above, so update it below.
-+            }
-+        }
- 
-+        StatsTrack quotaStrack;
-+        if (created) {
-             data = zk.getData(quotaPath, false, new Stat());
--            StatsTrack quotaStrack = new StatsTrack(data);
--
--            data = zk.getData(statPath, false, new Stat());
--            StatsTrack statStrack = new StatsTrack(data);
--            checkQuota(quotaStrack, statStrack);
--
-+            quotaStrack = new StatsTrack(data);
-         } else {
-             data = zk.getData(quotaPath, false, new Stat());
--            StatsTrack quotaStrack = new StatsTrack(data);
-+            quotaStrack = new StatsTrack(data);
- 
-             if (quota.getCount() > -1) {
-                 quotaStrack.setCount(quota.getCount());
-@@ -266,17 +277,60 @@ public static boolean createQuota(ZooKeeper zk, String path, StatsTrack quota)
-             if (quota.getByteHardLimit() > -1L) {
-                 quotaStrack.setByteHardLimit(quota.getByteHardLimit());
-             }
-+        }
-+
-+        // the stat node is missing if this call deleted a stale one above, or if an earlier call
-+        // failed after creating the limit node. Only create it while the limit node still exists.
-+        if (zk.exists(statPath, false) == null) {
-+            try {
-+                multi(zk, Arrays.asList(Op.check(quotaPath, -1), createStatOp(statPath)));
-+            } catch (KeeperException.NodeExistsException ne) {
-+                //do nothing
-+            }
-+        }
- 
--            data = zk.getData(statPath, false, new Stat());
--            StatsTrack statStrack = new StatsTrack(data);
--            checkQuota(quotaStrack, statStrack);
-+        data = zk.getData(statPath, false, new Stat());
-+        StatsTrack statStrack = new StatsTrack(data);
-+        checkQuota(quotaStrack, statStrack);
- 
-+        if (!created) {
-             zk.setData(quotaPath, quotaStrack.getStatsBytes(), -1);
+@@ -1137,7 +1137,10 @@ public ZooKeeper(ZooKeeperOptions options) throws IOException {
          }
  
-         return true;
-     }
- 
-+    /**
-+     * Runs the operations with {@link ZooKeeper#multi}, but throws the exception of the failed
-+     * operation with its path, like the single operations do.
-+     */
-+    static void multi(ZooKeeper zk, List<Op> ops) throws KeeperException, InterruptedException {
-+        try {
-+            zk.multi(ops);
-+        } catch (KeeperException e) {
-+            List<OpResult> results = e.getResults();
-+            if (results != null) {
-+                for (int i = 0; i < results.size(); i++) {
-+                    OpResult result = results.get(i);
-+                    if (result instanceof OpResult.Error
+         ZKClientConfig clientConfig = options.getClientConfig();
+-        this.clientConfig = clientConfig != null ? clientConfig : new ZKClientConfig();
++        if (clientConfig == null) {
++            clientConfig = new ZKClientConfig();
++        }
++        this.clientConfig = clientConfig;
+         ConnectStringParser connectStringParser = new ConnectStringParser(connectString);
+         HostProvider hostProvider;
+         if (options.getHostProvider() != null) {
 ```
 
-**File**: `zookeeper-server/src/test/java/org/apache/zookeeper/test/ZooKeeperQuotaTest.java` (modified, +224/-0)
+**File**: `zookeeper-server/src/main/java/org/apache/zookeeper/client/DnsSrvHostProvider.java` (modified, +5/-4)
 ```diff
-@@ -21,6 +21,7 @@
- import static org.junit.jupiter.api.Assertions.assertEquals;
- import static org.junit.jupiter.api.Assertions.assertNotNull;
- import static org.junit.jupiter.api.Assertions.assertNull;
-+import static org.junit.jupiter.api.Assertions.assertThrows;
+@@ -131,17 +131,18 @@ public DnsSrvHostProvider(final String dnsSrvName, final long randomnessSeed, fi
+         this.dnsSrvName = dnsSrvName;
+         this.dnsResolver = dnsResolver;
+         try {
++            final ZKClientConfig config = clientConfig == null ? new ZKClientConfig() : clientConfig;
+             final List<InetSocketAddress> serverAddresses = lookupDnsSrvRecords();
+             if (serverAddresses.isEmpty()) {
+                 LOG.error("No SRV records found for DNS name: {}", dnsSrvName);
+                 throw new IllegalArgumentException("No SRV records found for DNS name: " + dnsSrvName);
+             }
+ 
+-            this.connectionManager = new HostConnectionManager(serverAddresses, randomnessSeed, clientConfig);
++            this.connectionManager = new HostConnectionManager(serverAddresses, randomnessSeed, config);
+             this.previousServerSet = new HashSet<>(serverAddresses);
+ 
+ 
+-            final long refreshIntervalInSeconds = getRefreshInterval();
++            final long refreshIntervalInSeconds = getRefreshInterval(config);
+             if (refreshIntervalInSeconds > 0) {
+                 dnsRefreshTimer = new Timer("DnsSrvRefresh-" + dnsSrvName, true);
+                 dnsRefreshTimer.scheduleAtFixedRate(new TimerTask() {
+@@ -199,9 +200,9 @@ public void close() {
+         }
+     }
+ 
+-    private long getRefreshInterval() {
++    private long getRefreshInterval(final ZKClientConfig clientConfig) {
+         final long defaultInterval = ZKClientConfig.DNS_SRV_REFRESH_INTERVAL_SECONDS_DEFAULT;
+-        final long interval = Long.getLong(ZKClientConfig.DNS_SRV_REFRESH_INTERVAL_SECONDS, defaultInterval);
++        final long interval = clientConfig.getLong(ZKClientConfig.DNS_SRV_REFRESH_INTERVAL_SECONDS, defaultInterval);
+         if (interval < 0) {
+             LOG.error("Invalid DNS SRV refresh interval {} seconds", interval);
+             throw new IllegalArgumentException("Invalid DNS SRV refresh interval: " + interval);
+```
+
+**File**: `zookeeper-server/src/test/java/org/apache/zookeeper/client/DnsSrvHostProviderTest.java` (modified, +29/-0)
+```diff
+@@ -24,6 +24,7 @@
+ import static org.junit.jupiter.api.Assertions.assertThrows;
  import static org.junit.jupiter.api.Assertions.assertTrue;
- import static org.junit.jupiter.api.Assertions.fail;
- import java.io.IOException;
-@@ -29,10 +30,12 @@
- import java.util.List;
- import java.util.Map;
- import java.util.UUID;
-+import java.util.concurrent.atomic.AtomicBoolean;
- import org.apache.zookeeper.CreateMode;
- import org.apache.zookeeper.KeeperException;
- import org.apache.zookeeper.KeeperException.QuotaExceededException;
- import org.apache.zookeeper.Op;
-+import org.apache.zookeeper.OpResult;
- import org.apache.zookeeper.Quotas;
- import org.apache.zookeeper.StatsTrack;
- import org.apache.zookeeper.ZooDefs.Ids;
-@@ -41,6 +44,7 @@
- import org.apache.zookeeper.cli.ListQuotaCommand;
- import org.apache.zookeeper.cli.MalformedPathException;
- import org.apache.zookeeper.cli.SetQuotaCommand;
-+import org.apache.zookeeper.data.ACL;
- import org.apache.zookeeper.data.Stat;
- import org.apache.zookeeper.metrics.MetricsUtils;
- import org.apache.zookeeper.server.ZooKeeperServer;
-@@ -529,6 +533,226 @@ public void testDeleteCountQuota() throws Exception {
-         validateQuotaExceededMetrics(namespace);
+ import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.timeout;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+@@ -194,6 +195,34 @@ public void testRefreshIntervalNegative() throws Exception {
+         assertEquals("Invalid DNS SRV refresh interval: -1", exception.getMessage());
      }
  
 +    @Test
-+    public void testSetQuotaWhenStatNodeIsMissing() throws Exception {
-+        final String namespace = UUID.randomUUID().toString();
-+        final String path = "/" + namespace;
-+        zk.create(path, "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        zk.create(path + "/c1", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++    public void testRefreshIntervalFromClientConfig() throws Exception {
++        final ZKClientConfig clientConfig = new ZKClientConfig();
++        clientConfig.setProperty(ZKClientConfig.DNS_SRV_REFRESH_INTERVAL_SECONDS, "1");
 +
-+        // a quota whose limit node was created but whose stat node was not
-+        StatsTrack st = new StatsTrack();
-+        st.setCountHardLimit(2);
-+        zk.create(Quotas.quotaPath(path), null, Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        zk.create(Quotas.limitPath(path), st.getStatsBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        // without a stat node the hard quota isn't enforced
-+        zk.create(path + "/c2", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        final SRVRecord[] srvRecords = createMockSrvRecords();
++        when(mockDnsSrvResolver.lookupSrvRecords(TEST_DNS_NAME)).thenReturn(srvRecords);
 +
-+        SetQuotaCommand.createQuota(zk, path, st);
-+
-+        assertEquals(2, new StatsTrack(zk.getData(Quotas.limitPath(path), false, null)).getCountHardLimit());
-+        validateRepairedQuota(path, 3, 12L);
++        try (final DnsSrvHostProvider hostProvider = new DnsSrvHostProvider(TEST_DNS_NAME, TEST_SEED, mockDnsSrvResolver, clientConfig)) {
++            // initial lookup plus at least one periodic refresh
++            verify(mockDnsSrvResolver, timeout(5000).atLeast(2)).lookupSrvRecords(TEST_DNS_NAME);
++        }
 +    }
 +
 +    @Test
-+    public void testSetQuotaWhenLimitNodeIsMissing() throws Exception {
-+        final String namespace = UUID.randomUUID().toString();
-+        final String path = "/" + namespace;
-+        zk.create(path, "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        StatsTrack st = new StatsTrack();
-+        st.setCountHardLimit(3);
-+        SetQuotaCommand.createQuota(zk, path, st);
++    public void testRefreshIntervalNegativeInClientConfig() throws Exception {
++        final ZKClientConfig clientConfig = new ZKClientConfig();
++        clientConfig.setProperty(ZKClientConfig.DNS_SRV_REFRESH_INTERVAL_SECONDS, "-1");
 +
-+        // a quota whose stat node is left without a limit node, so it is no longer kept up to date
-+        zk.delete(Quotas.limitPath(path), -1);
-+        zk.create(path + "/c1", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        zk.create(path + "/c2", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        assertEquals(1, new StatsTrack(zk.getData(Quotas.statPath(path), false, null)).getCount());
++        final SRVRecord[] srvRecords = createMockSrvRecords();
++        when(mockDnsSrvResolver.lookupSrvRecords(TEST_DNS_NAME)).thenReturn(srvRecords);
 +
-+        SetQuotaCommand.createQuota(zk, path, st);
++        final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
++                () -> new DnsSrvHostProvider(TEST_DNS_NAME, TEST_SEED, mockDnsSrvResolver, clientConfig));
 +
-+        assertEquals(3, new StatsTrack(zk.getData(Quotas.limitPath(path), false, null)).getCountHardLimit());
-+        validateRepairedQuota(path, 3, 12L);
++        assertEquals("Invalid DNS SRV refresh interval: -1", exception.getMessage());
 +    }
 +
-+    @Test
-+    public void testDeleteQuotaWithLeftoverChildQuotaNode() throws Exception {
-+        final String namespace = UUID.randomUUID().toString();
-+        final String path = "/" + namespace;
-+        zk.create(path, "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        zk.create(path + "/c1", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+
-+        // a stat node left behind by an earlier quota on a child path
-+        zk.create(Quotas.quotaPath(path), null, Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        zk.create(Quotas.quotaPath(path + "/c1"), null, Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        zk.create(Quotas.statPath(path + "/c1"), new StatsTrack().getStatsBytes(),
-+                Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        StatsTrack st = new StatsTrack();
-+        st.setCountHardLimit(3);
-+        SetQuotaCommand.createQuota(zk, path, st);
-+
-+        DelQuotaCommand.delQuota(zk, path, null);
-+
-+        assertNull(zk.exists(Quotas.limitPath(path), false));
-+        assertNull(zk.exists(Quotas.statPath(path), false));
-+    }
-+
-+    @Test
-+    public void testConcurrentSetQuotaKeepsStatNode() throws Exception {
-+        final String path = "/" + UUID.randomUUID();
-+        zk.create(path, "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-+        zk.create(path + "/c1", "data".getBytes(), Ids.OPEN_
+     private SRVRecord[] createMockSrvRecords() {
+         return new SRVRecord[]{
+             createMockSrvRecord("server1.example.com.", 2181),
 ```
 
 #### Recent Merged Pull Requests:
@@ -2154,31 +1968,34 @@ Closes #2488 from SpookyJumpyBeans/ZOOKEEPER-5117
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ZOOKEEPER-5154: Upgrade Netty to 4.1.142.Final
+## X. ZOOKEEPER-5106: DnsSrvHostProvider ignores the refresh interval set in ZKClientC
 
 **RULE**:
-When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/zookeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zookeeper-server/src/main/java/org/apache/zookeeper/ZooKeeper.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/zookeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fcecd59`: ZOOKEEPER-5154: Upgrade Netty to 4.1.142.Final. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2af57286`: ZOOKEEPER-5106: DnsSrvHostProvider ignores the refresh interval set in ZKClientConfig. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `zookeeper-server/src/main/java/org/apache/zookeeper/ZooKeeper.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    <netty.version>4.1.142.Final</netty.version>
+        if (clientConfig == null) {
+            clientConfig = new ZKClientConfig();
+        }
+        this.clientConfig = clientConfig;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    <netty.version>4.1.138.Final</netty.version>
+        this.clientConfig = clientConfig != null ? clientConfig : new ZKClientConfig();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fcecd59` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2af57286` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

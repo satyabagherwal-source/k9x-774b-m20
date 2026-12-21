@@ -20810,3 +20810,9 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `d6a999f7` | Multi-dimensional audit evidence | 2026-12-21T15:57:34.932Z |
 | `learn-github-scrapinghub-dateparser` | `https://github.com/scrapinghub/dateparser` | `c4e5955e` | Multi-dimensional audit evidence | 2026-12-21T15:57:37.757Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `56789880` | Multi-dimensional audit evidence | 2026-12-21T15:57:48.447Z |
+| `learn-github-google-closure-compiler` | `https://github.com/google/closure-compiler` | `efbda664` | Multi-dimensional audit evidence | 2026-12-21T16:11:43.132Z |
+| `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `f72ed5ce` | Multi-dimensional audit evidence | 2026-12-21T16:11:44.846Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `2af6f363` | Multi-dimensional audit evidence | 2026-12-21T16:11:48.877Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `6333e041` | Multi-dimensional audit evidence | 2026-12-21T16:11:49.168Z |
+| `learn-github-apache-zookeeper` | `https://github.com/apache/zookeeper` | `2af57286` | Multi-dimensional audit evidence | 2026-12-21T16:11:52.937Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `72763abc` | Multi-dimensional audit evidence | 2026-12-21T16:11:56.055Z |

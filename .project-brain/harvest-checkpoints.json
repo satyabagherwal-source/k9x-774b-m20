@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T15:57:48.460Z",
+  "last_updated": "2026-12-21T16:11:56.064Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "1f40f5a04f6f6e0871ddf8692ea80852b40ea581aec9b7c71d1dcb10681b1ee2",
-      "verified_at": "2026-12-18T20:48:15.619Z",
+      "content_hash": "027a507cab7d54d19e0e412701576380078a0c3da5f02e69ebb46f990541c04e",
+      "verified_at": "2026-12-21T16:11:49.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:48:15.619Z"
+      "last_updated": "2026-12-21T16:11:49.177Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "80550a596821740885371b89cddda2bd5f45827c3f69b8ac011b07dc5097c5e4",
-      "verified_at": "2026-12-21T15:03:26.826Z",
+      "content_hash": "6f44a72e4f6b5d5ca37f474fd534cfa8b4fa77554154b70f583ee80b19b2c68a",
+      "verified_at": "2026-12-21T16:11:56.064Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T15:03:26.826Z"
+      "last_updated": "2026-12-21T16:11:56.064Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5121,14 +5121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kumahq-kuma",
-      "content_hash": "0444205ba94d0b5813885da6b923a304075be80b96a83f5a351a9febf8f68b6f",
-      "verified_at": "2026-12-19T06:04:42.339Z",
+      "content_hash": "6b644b7ca2ccaac1701c649fde60c1b5b683db51f92d9bc1cb9479620e3fadf0",
+      "verified_at": "2026-12-21T16:11:48.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:04:42.339Z"
+      "last_updated": "2026-12-21T16:11:48.886Z"
     },
     "cilium/cilium": {
       "repository": "cilium/cilium",
@@ -7806,14 +7806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-zookeeper",
-      "content_hash": "7a11e3b803a5a6bcf071f3b9e8304183184d8666a0315b071ef3d63c1b921cb9",
-      "verified_at": "2026-12-17T18:42:52.057Z",
+      "content_hash": "4ae2873762f379e0cc1397539bf3931344c313e80cca7260792745ef8f62ae2c",
+      "verified_at": "2026-12-21T16:11:52.946Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:42:52.058Z"
+      "last_updated": "2026-12-21T16:11:52.946Z"
     },
     "primer/react": {
       "repository": "primer/react",
@@ -12261,14 +12261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-igorescodro-alkaa",
-      "content_hash": "9b5b26a8ffafa517c9ed990a1410de4e421c0e021d2c37fd9e8fa26627db2894",
-      "verified_at": "2026-12-18T03:49:54.267Z",
+      "content_hash": "f106f881750ebb953a13ff958790e646cb555850a4127e6c1df66cb9d33b81f2",
+      "verified_at": "2026-12-21T16:11:44.855Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T03:49:54.267Z"
+      "last_updated": "2026-12-21T16:11:44.855Z"
     },
     "vanniktech/Emoji": {
       "repository": "vanniktech/Emoji",
@@ -14946,14 +14946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-closure-compiler",
-      "content_hash": "86c8f08217c17f6de3bef415f1c3f99e30f66b1dcb3ad2f29e0cd3f361efd8e1",
-      "verified_at": "2026-12-15T20:36:12.253Z",
+      "content_hash": "78e2df4ec8199f8135d8f78c415231846364ef79334294020d294210f0f4f8a1",
+      "verified_at": "2026-12-21T16:11:43.144Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:36:12.253Z"
+      "last_updated": "2026-12-21T16:11:43.144Z"
     },
     "Shpigford/chops": {
       "repository": "Shpigford/chops",

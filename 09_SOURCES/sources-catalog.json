@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "7c97739d",
+    "sourceVersion": "6333e041",
     "license": "Apache-2.0",
-    "contentHash": "1f40f5a04f6f6e0871ddf8692ea80852b40ea581aec9b7c71d1dcb10681b1ee2",
-    "lastHarvestedAt": "2026-12-18T20:48:15.609Z",
+    "contentHash": "027a507cab7d54d19e0e412701576380078a0c3da5f02e69ebb46f990541c04e",
+    "lastHarvestedAt": "2026-12-21T16:11:49.168Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b0be220c",
+    "sourceVersion": "72763abc",
     "license": "Apache-2.0",
-    "contentHash": "80550a596821740885371b89cddda2bd5f45827c3f69b8ac011b07dc5097c5e4",
-    "lastHarvestedAt": "2026-12-21T15:03:26.813Z",
+    "contentHash": "6f44a72e4f6b5d5ca37f474fd534cfa8b4fa77554154b70f583ee80b19b2c68a",
+    "lastHarvestedAt": "2026-12-21T16:11:56.055Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3333,10 +3333,10 @@
     "repository": "kumahq/kuma",
     "platform": "github",
     "sourceUrl": "https://github.com/kumahq/kuma",
-    "sourceVersion": "e40278b7",
+    "sourceVersion": "2af6f363",
     "license": "Apache-2.0",
-    "contentHash": "0444205ba94d0b5813885da6b923a304075be80b96a83f5a351a9febf8f68b6f",
-    "lastHarvestedAt": "2026-12-19T06:04:42.247Z",
+    "contentHash": "6b644b7ca2ccaac1701c649fde60c1b5b683db51f92d9bc1cb9479620e3fadf0",
+    "lastHarvestedAt": "2026-12-21T16:11:48.877Z",
     "learningId": "learn-github-kumahq-kuma"
   },
   "cilium-cilium": {
@@ -5123,10 +5123,10 @@
     "repository": "apache/zookeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/zookeeper",
-    "sourceVersion": "5fcecd59",
+    "sourceVersion": "2af57286",
     "license": "Apache-2.0",
-    "contentHash": "7a11e3b803a5a6bcf071f3b9e8304183184d8666a0315b071ef3d63c1b921cb9",
-    "lastHarvestedAt": "2026-12-17T18:42:52.044Z",
+    "contentHash": "4ae2873762f379e0cc1397539bf3931344c313e80cca7260792745ef8f62ae2c",
+    "lastHarvestedAt": "2026-12-21T16:11:52.937Z",
     "learningId": "learn-github-apache-zookeeper"
   },
   "primer-react": {
@@ -8153,10 +8153,10 @@
     "repository": "igorescodro/alkaa",
     "platform": "github",
     "sourceUrl": "https://github.com/igorescodro/alkaa",
-    "sourceVersion": "a1b1aa2f",
+    "sourceVersion": "f72ed5ce",
     "license": "Apache-2.0",
-    "contentHash": "9b5b26a8ffafa517c9ed990a1410de4e421c0e021d2c37fd9e8fa26627db2894",
-    "lastHarvestedAt": "2026-12-18T03:49:54.260Z",
+    "contentHash": "f106f881750ebb953a13ff958790e646cb555850a4127e6c1df66cb9d33b81f2",
+    "lastHarvestedAt": "2026-12-21T16:11:44.846Z",
     "learningId": "learn-github-igorescodro-alkaa"
   },
   "vanniktech-emoji": {
@@ -9933,10 +9933,10 @@
     "repository": "google/closure-compiler",
     "platform": "github",
     "sourceUrl": "https://github.com/google/closure-compiler",
-    "sourceVersion": "93c3946a",
+    "sourceVersion": "efbda664",
     "license": "Apache-2.0",
-    "contentHash": "86c8f08217c17f6de3bef415f1c3f99e30f66b1dcb3ad2f29e0cd3f361efd8e1",
-    "lastHarvestedAt": "2026-12-15T20:36:12.244Z",
+    "contentHash": "78e2df4ec8199f8135d8f78c415231846364ef79334294020d294210f0f4f8a1",
+    "lastHarvestedAt": "2026-12-21T16:11:43.132Z",
     "learningId": "learn-github-google-closure-compiler"
   },
   "shpigford-chops": {

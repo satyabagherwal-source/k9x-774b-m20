@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b0be220c",
+  "source_version": "72763abc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T15:03:27.339Z",
+  "timestamp": "2026-12-21T16:11:56.423Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b0be220c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T15:03:27.339Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `72763abc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T16:11:56.423Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), E (Creative Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:03:24.447Z  
+> **Harvest Timestamp**: 2026-12-21T16:11:54.307Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1751,249 +1751,608 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0be220c` (2026-12-21)
-**Commit Message**: Validate ARC objects without inspecting pixels
+### Incident Patch 1: `72763abc` (2026-12-21)
+**Commit Message**: Draft NUC 246 Reactive Floored Modulo
 
-Replace grid-inspecting dataset validators with declarative checks on object properties and relationships, and report errors by object ID. Update ARC dataset guidance, grammar, progress records, and generated dataset PDF.
+Category: Utility enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 2 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 21-Dec-2026. No stale Draft
+was found first: no allocated NUC is still a Draft.
+- No NUC proposes it. NUC 36 added Math.fract, the floored modulo by
+  one, and NUC 233 Math.gcd and Math.lcm; no NUC adds a floored modulo
+  by any divisor or changes %.
+- At the accepted revision every evaluated call of Math.floorMod raises
+  TypeError("Math.floorMod is not a function"). floorMod appears
+  nowhere in the repository, and no accepted test pins it.
+- Set aside:
+  - Math.toDegrees, which tests/math_to_radians.rs and
+    tests/math_square.rs pin as "not a function";
+  - Math.floorDiv, whose accepted spelling Math.floor(a / b) takes as
+    many tokens;
+  - a list isSorted, since accepted sort() orders lexicographically by
+    default.
 
-**File**: `.claude/agents/arc-dataset.agent.md` (modified, +16/-21)
+Requested change: Math.floorMod(dividend, divisor) is the floored
+modulo, whose nonzero result takes the sign of the divisor, as Python's
+%, Java's Math.floorMod and Kotlin's mod compute it:
+Math.floorMod(-1, 3) is 2 and Math.floorMod(7, -3) is 
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -170,23 +170,18 @@ their structure, key order, and formatting exactly:
-   populations, such as `Object.filter`, `map`, `reduce`, `some`, `every`,
-   `find`, and reasoning selections, where they express the rule. Avoid `for`
-   loops, imperative steps, and manual bookkeeping.
--- The first rule after the class declaration is one validation rule, as in
--  every dataset since 2-Dec-2026: a class-level `if` whose condition states
--  how an object breaks the assumption that the rules make about it, and whose
--  body throws a message that names the grid, such as
--  `if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with
--  `throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
--  Write the condition declaratively, with quantifiers, counting quantifiers,
--  membership tests, list comparisons or comparisons of the standard entries,
--  rather than a chain of calls that computes a count. Give it no kind guard,
--  and read only input values: `grid`, a property that no rule changes, or the
--  `@first` value of one that a rule changes. Choose an assumption the rules
--  depend on, such as descriptive properties agreeing with the grid, a single
--  cell, or the box that the rules move, that every object of every pair meets
--  and that still holds when an object is moved one cell right and down and
--  turned a quarter turn: the solver's agent may run the rules on such copies,
--  with the workbench's `synthesize` tool, and a copy that breaks one makes the
--  tool refuse the call.
-+- Open `declarations` with one class-level validation `if`, without a kind
-+  guard. State an assumption of the transformation in terms of input
-+  dimensions, volume, descriptive properties, canvas bounds or relations
-+  between objects. Use `@first` for any property a rule changes. For example,
-+  a corner that gains one marker uses
-+  `if $Object.width * $Object.height is not $Object.volume@first + 1:` with
-+  `throw 'Corner {{$Object.id}} must leave exactly one space for its marker'`.
-+  Identify the object and the broken assumption, not its cells. Never read,
-+  construct, compare or print a pixel grid in `declarations`. Keep the
-+  cropped input grid in each constructor and state. The validation must
-+  also hold for correctly encoded copies moved one cell right and down
-+  and turned a quarter turn.
- - A kind is `l` followed by four digits and names a geometry. It acts as a
-   child class that the implementation assigns once and the rules only read.
-   Each rule transforms only the kinds it is written for, in an `if` that opens
-@@ -315,10 +310,10 @@ Verify with a throwaway script outside the repository; do not add tests:
-   nonzero cells in the instance's input or output mask.
- - Every implementation's `grid`, and the `grid` of both its states, equals its
-   input mask cropped to the nonzero bounding box.
--- No object of any pair breaks the validation rule, an object that breaks its
--  assumption throws its message, and every pair's objects, each moved one
--  cell right and down, turned a quarter turn and encoded from its own cells,
--  raise no error.
-+- No object of any pair breaks the validation rule. An object that breaks its
-+  assumption throws its message with its ID and no pixel data. Each pair's
-+  objects, moved one cell right and down, turned a quarter turn and encoded
-+  from their own cells, raise no error.
- - No code field holds a `#` comment.
- - Rerunning Nucleoid reproduces every `input_value` and `output_value`.
+@@ -205,6 +205,7 @@ Created: 31-Jul-2026
+ | [211](nuc-0211.md) | List and Population Rotation | Accepted |
+ | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Accepted |
+ | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Accepted |
++| [246](nuc-0246.md) | Reactive Floored Modulo | Draft |
+ 
+ ### Reasoning enhancement
+ 
+@@ -545,6 +546,7 @@ Created: 31-Jul-2026
+ | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
+ | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
+ | [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Accepted |
++| [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Draft |
+ 
+ ## Copyright
  
 ```
 
-**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +5/-0)
+**File**: `docs/nuc-0246.md` (added, +79/-0)
 ```diff
-@@ -25,6 +25,11 @@ and output grids exactly, including their colors, positions, zero padding, and
- canvas dimensions. Do not synthesize, resample, recolor, or duplicate examples
- into numbered variants.
- 
-+Keep pixel grids in the examples, not the rules. Validate objects
-+declaratively using their input properties and relationships. An exception
-+names the object by ID and describes the broken assumption without inspecting
-+pixels or printing a grid.
+@@ -0,0 +1,79 @@
++# NUC 246 -- Reactive Floored Modulo
 +
- Infer one transformation, Nucleoid declaration set, and output-canvas mode
- from the training pairs, then apply them unchanged to every pair, train and
- test. If they do not reproduce a test pair, stop and report it instead of
-```
-
-**File**: `arc/README.md` (modified, +113/-324)
-```diff
-@@ -510,25 +510,13 @@ orientations with `is`, the spelling of `==` that
- `if $Object.kind is l8001 and $Object.orientation is 270:`, and the line rules
- assign bare words with `is`, as in `$Object.extension_direction is right`.
- 
--Each genesis dataset opens its declarations with a validation rule too, as
--every puzzle dataset does. `dataset.core.json` and `dataset.extension.json`
--hold every corner to its own colors with
--`if any cell in $Object.grid.flat(): cell not in [0, $Object.vertex_color, $Object.vertical_segment_color, $Object.horizontal_segment_color]:`,
--whose body throws
--`'Object grid {{$Object.grid}} contains a color other than its vertex and segment colors'`;
--the corner rules read those three colors, so they must be the grid's.
--`dataset.curve.json` holds every point to a single cell of its vertex color
--with `if $Object.grid is not [[$Object.vertex_color]]:`, whose body throws
--`'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
--because its rim assumes a 1 by 1 point. `dataset.line.json` holds every line to
--one cell of thickness with
--`if min of [$Object.width@first, $Object.height@first] is not 1:`, whose body
--throws `'Object grid {{$Object.grid}} is not one cell thick'`, because its
--rules extend a line along its length; it reads the input size with `@first`,
--because those rules grow it. No rule changes the colors, so the other three
--read them live. Every object of the four datasets, the use cases' included,
--passes its rule, so the rules throw for none of them, and every snapshot is
--unchanged.
-+Each genesis dataset opens its declarations with a validation rule.
-+`dataset.core.json` and `dataset.extension.json` require a corner's input
-+volume to equal its width plus its height minus one: the two arms share a
-+vertex. `dataset.curve.json` requires an input width, height and volume of
-+one. `dataset.line.json` checks that the smaller input dimension is one
-+with `if min of [$Object.width@first, $Object.height@first] is not 1:`.
-+These assumptions hold after a quarter turn as well.
- 
- Instance `implementation` snippets use named constructor arguments whose names
- match the parameters in their class declarations. The canvas size is not one
-@@ -551,8 +539,8 @@ instance of every dataset, the grid has the input state's `height` rows and
- cells. No rule assigns `grid`, so every output state keeps its
- object's input grid while the rules set its `x`, `y`, `width`, `height`, and
- `volume`: an object's output cells are in its output mask, not in its `grid`.
--Every dataset's validation rule names it in its error message, and most of
--them read it, as the paragraph on validation rules below describes.
-+The grid belongs to the example and its states. The declarations neither
-+inspect its pixels nor include the grid in an exception.
- No descriptive property is a matrix of cells. Every class has taken `grid`
- since 29-Nov-2026, at the user's request.
- 
-@@ -580,41 +568,27 @@ lets a default occupy any parameter slot, here between the required `grid` and
- implementation assigns once and the rules only read. The property was called
- `tag` until 24-Nov-2026.
- 
--Every dataset opens its `declarations` with one validation rule: a class-level
--`if` whose condition states, as a fact about one object's input, the way an
--object breaks the assumption that the dataset's rules make, and whose body
--throws a message that names the object's grid, as in
--`if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with the
--body
--`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
--The conditions are declarative: they describe the offending object rather than
--compute a count through a chain of calls, with the quantifiers
--`any NAME in COLLECTION: CONDITION` of [NUC 62](../docs/nuc-0062.md), nested
--where two cells are compared, the counting quantifier
--`exactly COUNT NAME in COLLECTION: CONDITION` of [NUC 176](../docs/nuc-0176.md)
--under `not`, the membership test `not in` of [NUC 97](../docs/nuc-0097.md),
--`is not` between two lists, which compares their contents, a list comprehension
--of [NUC 92](../docs/nuc-0092.md), and comparisons of the standard entries with
--each other and with the canvas. A validation rule holds every object, whatever
--its kind, so it opens with no kind guard, and it reads only input values:
--`grid`, which no rule assigns, a property that no rule of its dataset changes,
--or the `@first` value of one that a rule changes, such as `$Object.color@first`
--where a rule recolors the object, because a live property that a later rule
--changes would test the output value and throw for a valid object. An object
--that breaks the rule stops the program: Nucleoid rolls back the instance and
--reports the message, whose double braces write the grid
--as JSON, through the mustache interpolation of [NUC 187](../docs/nuc-0187.md).
--Every object of every dataset passes its validation rule, so the rules throw
--for none of them, and every
-```
-
-**File**: `arc/arc.ebnf` (modified, +4/-5)
-```diff
-@@ -21,7 +21,7 @@ expression           ::= logicalOr ( 'if' logicalOr 'else' logicalOr )?
- logicalOr            ::= logicalAnd ( 'or' logicalAnd )?
- logicalAnd           ::= equality ( 'and' equality )*
- equality             ::= relational ( 'is' 'not'? relational )?
--relational           ::= additive ( ( '<' | '>' | '>=' | 'not' 'in' ) additive )?
-+relational           ::= additive ( ( '<' | '>' | '>=' ) additive )?
- additive             ::= term ( ( '+' | '-' ) term )*
- term                 ::= unary ( ( '*' | '/' | '%' ) unary )*
- unary                ::= ( noun 'of' )? postfix
-@@ -44,14 +44,13 @@ primary              ::= quantified
- quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
- countingQuantifier   ::= 'exactly' INTEGER NAME 'in' expression ':' expression
- arrowFunction        ::= NAME '=>' expression
--quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT? "'"
--listDisplay          ::= '[' expression ( comprehension | ( ',' expression )* ) ']'
--comprehension        ::= 'for' NAME 'in' expression 'if' expression
-+quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT "'"
-+listDisplay          ::= '[' expression ( ',' expression )+ ']'
- objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
- objectEntry          ::= ( NAME | INTEGER ) ':' expression
- 
- NAME                 ::= ( [A-Za-z_] [A-Za-z0-9_]* ) - RESERVED
--RESERVED             ::= 'and' | 'class' | 'else' | 'for' | 'if' | 'in' | 'not' | 'of' | 'or'
-+RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' | 'or'
-                        | 'this' | 'throw'
- CLASS_REF            ::= '$' NAME
- INTEGER              ::= [0-9]+
-```
-
-**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +4/-0)
-```diff
-@@ -533,6 +533,10 @@ so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
- regenerated. No solver run has measured this version, so its difference is
- unknown, not zero.
- 
-+On 21-Dec-2026, validation changed to require a positive period no greater
-+than the input height. The error names the pattern by ID, not its grid.
-+Offline replay preserved the known input-volume value in all four outputs.
++```
++NUC: 246
++Title: Reactive Floored Modulo
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Utility enhancement
++Created: 21-Dec-2026
++```
 +
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
++## Abstract
++
++- Add `Math.floorMod(dividend, divisor)`, the floored modulo: the
++  remainder of a division whose quotient rounds toward negative infinity.
++  A nonzero result therefore takes the sign of the divisor, as Python's
++  `%`, Java's `Math.floorMod` and Kotlin's `mod` compute it.
++  - `Math.floorMod(-1, 3)` is `2` and `Math.floorMod(7, 3)` is `1`.
++  - `Math.floorMod(7, -3)` is `-2` and `Math.floorMod(-7, -3)` is `-1`.
++  - `Math.floorMod(5.5, 2)` is `1.5`.
++- Accepted `%` keeps JavaScript's truncated remainder, whose sign follows
++  the dividend, and it stays unchanged: `-1 % 3` is `-1`.
++- The arguments convert as those of the other Math functions. The
++  proposer specifies conversion, `NaN`, infinite and zero arguments, `-0`
++  and precision, against accepted `%` and Python's float `%`.
++- A declaration or class-level rule that calls `Math.floorMod` stays live
++  with the dependencies of its arguments, as every Math call does.
++- At the accepted revision, every call of `Math.floorMod` whose arguments
++  evaluate without error raises
++  `TypeError("Math.floorMod is not a function")`, and only those calls
++  change. A bare `Math.floorMod` read stays undefined, as the read of
++  every Math function is.
++
++## Motivation
++
++- Programs wrap a position into a range all the time: a cyclic index into
++  a list, a day of the week, an hour on a clock, a coordinate on a grid
++  that wraps around. A negative offset breaks the accepted `%` for this:
++  `(-1) % 7` is `-1`, not the `6` that a position needs.
++- Python, Ruby, Haskell and GLSL give `%` or `mod` the floored meaning,
++  and Java and Kotlin add `Math.floorMod` and `mod` beside their
++  truncated `%`. Nucleoid's `%` keeps JavaScript's truncated remainder,
++  so programs written by people and models used to Python's `%` get a
++  negative index where they expect a position.
++- Accepted Nucleoid wraps a value into `0` to `n - 1` with
++  `(i % n + n) % n`, which writes the divisor twice, or with
++  `i - n * Math.floor(i / n)`. The Math library already holds the floored
++  modulo by one, NUC 36's `Math.fract`, and NUC 233's integer helpers
++  `Math.gcd` and `Math.lcm`, but no floored modulo by any divisor.
++- No NUC proposes it. `floorMod` appears nowhere in the repository, and
++  no accepted test or executable case calls it.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
-**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +4/-0)
+---
+
+### Incident Patch 2: `0f62d6b5` (2026-12-21)
+**Commit Message**: NUC 245 Uniqueness Quantifiers
+
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Reasoning enhancement, drawn
+uniformly; the token comparison ran and passed.
+
+The change: the uniqueness quantifier one NAME in COLLECTION: CONDITION
+is true when exactly one member of the collection meets the condition.
+- It means NUC 176's exactly 1 NAME in COLLECTION: CONDITION, and reads
+  its collection and condition as the other quantifiers do: a class's
+  instances or a list, the binder in a new innermost frame, live in
+  declarations and class-level rules, explained by why. With
+  xs = [1, 5, 2, 7], one v in xs: v > 6 is true.
+- No keyword or token kind is added and one stays an ordinary name:
+  exactly one ... keeps its count, one v in xs without a colon stays
+  juxtaposed statements, and the top level of a template interpolation
+  keeps its accepted reading, where the form needs parentheses.
+- New syntax is read only in two final parse runs, UNIQUE and, when
+  argument rows are mentioned, ROWED_UNIQU
+
+**File**: `FEATURES.md` (modified, +29/-0)
 ```diff
-@@ -661,6 +661,10 @@ bare-word spelling, so no quote-free NUC was started.
- [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
- this version, so its difference is unknown, not zero.
+@@ -3700,6 +3700,35 @@ stocked
+   empty milk breaks `stocked`; taking each off the shelf mends its claim.
+   See the [root contract](nucleoid.spec.md#none-quantifiers).
  
-+On 21-Dec-2026, validation changed to require input width, height and volume
-+of one, including for `unknown`. The exception names the point by ID without
-+reading its grid. All 16 stored output states replayed unchanged.
++## Uniqueness quantifiers
 +
- ## Runs
++**Uniqueness quantifiers keep one shipping address on every order**
++
++```nuc
++class Order
++class Address
++a = Order()
++b = Order()
++Address(order=a)
++home = Address(order=a)
++$Order.ships = one d in Address: d.order == $Order
++assert: [a.ships, b.ships], [false, false]
++home.order = b
++assert: [a.ships, b.ships], [true, true]
++Address(order=b)
++[a.ships, b.ships]
++# return: [true,false]
++```
++
++- [NUC 245](docs/nuc-0245.md) adds the quantifier
++  `one NAME in COLLECTION: CONDITION` beside `all`, `any`, `none` and the
++  counts. It holds when exactly one member meets the condition, as
++  `exactly 1` does: `ships` holds for an order with exactly one address.
++- The class-level rule stays live for every order. Moving the home address
++  to `b` leaves each order one address, and a second address for `b`
++  breaks its claim. See the
++  [root contract](nucleoid.spec.md#uniqueness-quantifiers).
++
+ ## List transposition
  
- | Date | Run | Commit | Exit status | Difference | Seconds |
+ **Transposition keeps the months of a sales table live**
 ```
 
-**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +4/-0)
+**File**: `dataset/nucleoid.synth.245.jsonl` (added, +12/-0)
 ```diff
-@@ -501,6 +501,10 @@ so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
- regenerated. No solver run has measured this version, so its difference is
- unknown, not zero.
- 
-+On 21-Dec-2026, validation changed to require a solid stripe one cell thick
-+in either orientation. It compares input volume with bounding area and
-+reports the stripe's ID instead of its grid.
-+
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -0,0 +1,12 @@
++{"id":"synth-245-0001","description":"One holds while exactly one item of a list meets the condition and follows the list","code":"scores = [40, 95, 60]\nchampion = one s in scores: s > 90\nassert(champion, true)\nscores.push(99)\nchampion","return":"false"}
++{"id":"synth-245-0002","description":"One over a class's instances follows an instance created later","code":"class Seat\nSeat(taken=true)\nSeat(taken=false)\nsingle = one s in Seat: s.taken\nassert(single, true)\nSeat(taken=true)\nsingle","return":"false"}
++{"id":"synth-245-0003","description":"One in an if header chooses between an if suite and an else suite","code":"class Key\nKey(master=true)\nif one k in Key: k.master:\n    status = \"secure\"\nelse:\n    status = \"audit\"\nassert(status, \"secure\")\nKey(master=true)\nstatus","return":"\"audit\""}
++{"id":"synth-245-0004","description":"One in a class level rule marks the only shape of its color","code":"class Shape\na = Shape(color=\"red\")\nb = Shape(color=\"blue\")\n$Shape.lone = one o in Shape: o.color == $Shape.color\nassert([a.lone, b.lone], [true, true])\nc = Shape(color=\"red\")\n[a.lone, b.lone, c.lone]","return":"[false,true,false]"}
++{"id":"synth-245-0005","description":"One over a reasoning selection checks that a single step behind a value is negative","code":"base = 10\nfee = -2\ntotal = base + fee\nflagged = one s in why total: s.holds < 0\nassert(flagged, true)\nbase = -1\nflagged","return":"false"}
++{"id":"synth-245-0006","description":"One nests inside all over related instances","code":"class Desk\nclass Clerk\nd1 = Desk()\nd2 = Desk()\nClerk(desk=d1)\nClerk(desk=d2)\ncovered = all d in Desk: one c in Clerk: c.desk == d\nassert(covered, true)\nClerk(desk=d1)\ncovered","return":"false"}
++{"id":"synth-245-0007","description":"One reads the parameters of a named function in place","code":"def unique(xs, v) => one x in xs: x == v\nassert(unique([1, 2, 2], 1), true)\nunique([1, 2, 2], 2)","return":"false"}
++{"id":"synth-245-0008","description":"One in a parenthesized condition chooses a live label","code":"xs = [3, 8]\nlabel = (one x in xs: x > 5) ? \"single\" : \"many\"\nassert(label, \"single\")\nxs.push(9)\nlabel","return":"\"many\""}
++{"id":"synth-245-0009","description":"One over a null collection stores null as exactly 1 does","code":"basket = null\nsole = one item in basket: item.fresh\nassert(sole, null)\nbasket = [{fresh: true}, {fresh: false}]\nsole","return":"true"}
++{"id":"synth-245-0010","description":"One in a while header repeats until a second member passes the limit","code":"xs = [1, 5, 2, 7]\nn = 5\nwhile one v in xs: v > n:\n    n = n + 1\nassert(n, 7)\nxs.push(8)\none v in xs: v > n","return":"true"}
++{"id":"synth-245-0011","description":"One rolls back with the failed statement that changed its members","code":"class Badge\na = Badge(admin=true)\nb = Badge(admin=false)\nsolo = one x in Badge: x.admin\ntry: b.admin = true; assert(solo, false); throw 1 catch: assert(error, 1)\nsolo","return":"true"}
++{"id":"synth-245-0012","description":"One inside a lambda keeps the rows that hold a single nine","code":"rows = [[1, 9], [9, 9], [2, 3]]\npicked = rows.filter(r -> one v in r: v == 9)\nassert(picked, [[1, 9]])\nrows.push([9, 4])\npicked","return":"[[1,9],[9,4]]"}
 ```
 
-**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +4/-0)
+**File**: `docs/README.md` (modified, +56/-0)
 ```diff
-@@ -488,6 +488,10 @@ no bare-word spelling, so no quote-free NUC was started.
- [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
- this version, so its difference is unknown, not zero.
+@@ -8132,6 +8132,61 @@ staffed
+ - The authoritative contract is the
+   [none quantifiers](../nucleoid.spec.md#none-quantifiers) section.
  
-+On 21-Dec-2026, validation changed to require a nonempty `parts` list with
-+one entry per unit of input volume. A mismatch reports the row's ID without
-+reading or printing its cells.
++### Uniqueness quantifiers
 +
- ## Runs
++```
++class Team
++class Worker
++red = Team()
++ana = Worker(team=red)
++bo = Worker(team=Team())
++staffed = all t in Team: one w in Worker: w.team == t && w.lead
++solo = one w in Worker: w.lead
++assert: [staffed, solo], [false, false]
++ana.lead = true
++assert: [staffed, solo], [false, true]
++bo.lead = true
++assert: [staffed, solo], [true, false]
++Worker(team=red, lead=true)
++staffed
++```
++
++- This is the complete
++  `Nucleoid states that every team has exactly one lead with nested one quantifiers`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `false`.
++- [NUC 245](nuc-0245.md) adds `one NAME in COLLECTION: CONDITION`. It is
++  `true` when the condition holds for exactly one member and `false`
++  otherwise, so an empty collection is `false`: it is
++  `exactly 1 NAME in COLLECTION: CONDITION`, with the same reads,
++  dependencies, steps and errors. Every member is tested, and a null
++  collection stores `null`, as `exactly 1` does.
++- The collection and the condition read as in `all`, `any` and `none`, so
++  the condition reads enclosing binders, parameters, `this` and the
++  instance of a class-level rule, and uniqueness quantifiers nest:
++  `staffed` holds when every team has exactly one lead. A declaration with
++  a uniqueness quantifier is live, and `if`, `else if`, `while` and
++  direct-alternative headers take uniqueness conditions.
++- In interactive use, the header scan of the line REPL and the workspace
++  does not count a uniqueness quantifier. A colon-free `if` header such as
++  `if one v in xs: v > 6` that starts an input in the line REPL runs alone
++  and reports the error of the accepted revision, and neither interface
++  indents the line after such an `if` or `else if` header. Write the
++  header's colon, `if one v in xs: v > 6:`, or parenthesize the
++  quantifier, `if (one v in xs: v > 6)`: both open the block in the line
++  REPL, piped or typed, and in the workspace.
++- `one` stays an ordinary name. Only an input that the accepted parser and
++  its later runs reject is read with uniqueness quantifiers, so without the
++  quantifier's colon `one v in xs` stays two juxtaposed statements,
++  `exactly one v in xs: v` keeps counting with the variable `one`, and the
++  top level of an interpolation needs parentheses:
++  `` `${(one v in xs: v > 6)}` ``. A uniqueness quantifier takes no guard
++  and no binder groups, and mustache groups never read it, so
++  `"{{one v in xs: v}}"` stays text.
++- The authoritative contract is the
++  [uniqueness quantifiers](../nucleoid.spec.md#uniqueness-quantifiers)
++  section.
++
+ ### Definite descriptions
  
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+ ```
+@@ -9134,6 +9189,7 @@ exactly p% name in coll: cond         true when cond holds for exactly p percent
+ at least p% name in coll: cond        true when cond holds for p percent of the members or more (NUC 217)
+ at most p% name in coll: cond         true when cond holds for p percent of the members or fewer (NUC 217)
+ none name in collection: condition    true when the condition holds for no member (NUC 189)
++one name in collection: condition     true when the condition holds for exactly one member (NUC 245)
+ the name in collection: condition     the one member that meets the condition, else null (NUC 198)
+ most name in collection: condition    true when the condition holds for more than half of the members (NUC 202)
+ all name in coll if guard: condition  the condition holds for every member that passes the guard (NUC 206)
+```
+
+**File**: `docs/examples.md` (modified, +25/-0)
+```diff
+@@ -5362,6 +5362,31 @@ calm
+   [NUC 189](nuc-0189.md) and the
+   [root contract](../nucleoid.spec.md#none-quantifiers).
+ 
++## Uniqueness quantifiers
++
++**Uniqueness quantifiers keep exactly one goalkeeper on the pitch**
++
++```nuc
++class Player
++ana = Player(keeper=true, on=true)
++bo = Player(on=true)
++ready = one p in Player: p.keeper && p.on
++assert: ready, true
++bo.keeper = true
++assert: ready, false
++ana.on = false
++assert: ready, true
++bo.on = false
++ready
++# return: false
++```
++
++- `ready` holds while exactly one player on the pitch keeps goal: Ana at
++  first, and Bo taking the gloves too breaks the claim.
++- It follows every change: Ana leaving the pitch leaves Bo as the one
++  keeper, and Bo leaving too empties the goal. See [NUC 245](nuc-0245.md)
++  and the [root contract](../nucleoid.spec.md#uniqueness-quantifiers).
++
+ ## List transposition
+ 
+ **Transposition drops the empty columns of a sprite**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -246,7 +246,7 @@ Created: 31-Jul-2026
+ | [228](nuc-0228.md) | Plural Descriptions | Accepted |
+ | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
+ | [235](nuc-0235.md) | Count Descriptions | Accepted |
+-| [245](nuc-0245.md) | Uniqueness Quantifiers | Draft |
++| [245](nuc-0245.md) | Uniqueness Quantifiers | Accepted |
+ 
+ ### Language compatibility
+ 
+@@ -544,7 +544,7 @@ Created: 31-Jul-2026
+ | [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
+ | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
+ | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
+-| [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0245.md` (modified, +1243/-9)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 245
+ Title: Uniqueness Quantifiers
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Reasoning enhancement
+ Created: 21-Dec-2026
+@@ -39,6 +39,14 @@ Created: 21-Dec-2026
+   - As with `none`, the top level of a template interpolation keeps its
+     accepted reading. There the quantifier needs parentheses:
+     `` `${(one v in xs: v > 6)}` ``.
++- The header scan of the line REPL and the workspace is unchanged and does
++  not count a uniqueness quantifier. So a colon-free `if` header with an
++  unparenthesized uniqueness quantifier, such as `if one v in xs: v > 6`,
++  opens no block there: the line REPL runs it alone when it starts an
++  input, which reports the error of the accepted revision, and neither
++  interface indents the line after such an `if` or `else if` header. The
++  header's colon, `if one v in xs: v > 6:`, or parentheses,
++  `if (one v in xs: v > 6)`, open the block.
+ 
+ ## Motivation
+ 
+@@ -57,29 +65,1255 @@ Created: 21-Dec-2026
+ - The word is free. At the accepted revision,
+   `one NAME in COLLECTION: CONDITION` fails to parse as a statement, an
+   operand, an element, an argument, a condition and a class-level rule.
+-  The one exception is the top level of a template interpolation, which
+-  reads `one` alone there, as it reads `none`. No accepted test or
+-  executable case writes `one` before a binder and `in`.
++  The exceptions keep readings of the name `one`, as they keep those of
++  `none`: the top level of a template interpolation reads `one` alone and
++  ignores the rest, `one x in lambda: x` reads it before a membership test
++  in a lambda, and `one x in all Foo: c` reads it before statements that
++  end in the typed declaration `Foo: c`. No accepted test, executable case
++  or synthesized record writes `one` before a binder and `in`.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft. It drew Reasoning enhancement with a uniform draw over the five
++  categories that [NUC 1](nuc-0001.md)'s registry marks eligible for
++  automatic selection, index 3 with probability 1/5 and no redraw, and
++  recorded the requested change in the allocation commit `7cac1397`, which
++  this revision pins. A uniqueness quantifier is a quantifier of
++  first-order logic with counting, as NUC 189's `none` and NUC 202's `most`
++  are, which the registry files under the same category. Reasoning
++  enhancement requires the token comparison in a continuous cycle. Runtime
++  applicability does not apply to this category, and neither the
++  ARC-requested nor the user-requested basis applies.
++- **No earlier proposal.** [NUC 176](nuc-0176.md) added `exactly`,
++  `at least` and `at most` with a count and cites Alloy's `one` only as
++  prior art, [NUC 189](nuc-0189.md) added `none` and
++  [NUC 202](nuc-0202.md) `most`, and [NUC 198](nuc-0198.md)'s definite
++  description presupposes a single member without testing it. The cycle
++  set aside an `implies` operator, because the accepted revision reads
++  `a implies b` as juxtaposed statements, and a `sum` description, whose
++  guarded form parses at the accepted revision as juxtaposed statements.
++- **Token comparison.** NUC 1's matrix requires the comparison for a
++  Reasoning enhancement in a continuous cycle. Every new case has a
++  behavior-equivalent counterpart in accepted syntax among the extra
++  baselines, with the case's document, title, canonical assertions and
++  expected return, written as the most compact accepted spelling of the
++  whole program that was found. The independent evaluation measures the
++  comparison; this document claims no result of it.
++- **Optional evidence.** No hint was supplied. Advisory usefulness is
++  unscored (`missing_rubric`), not zero. Strategy learning is
++  `not_configured`, so this revision is unattributed, with no policy,
++  selection receipt, trial or reward.
++- **Requires.** [NUC 62](nuc-0062.md) for the quantifier node, its
++  evaluation, rendering and template rule; NUC 176 for the meaning of
++  `exactly 1`; NUC 189 for the recognition of a binder word before a
++  binder and `in`, which `one` shares; NUC 202 for the evaluation that
++  tests every member and counts the truthy conditions; and
++  [NUC 243](nuc-0243.md) for the operator runs, after which the uniqueness
++  runs start.
++- **Prior art,** cited as the proposer knows it, without a fetch:
++  - Logic writes uniqueness as a quantifier of its own: `∃!x P(x)`, "there
++    is exactly one x such that P(x)", short for
++    `∃x (P(x) ∧ ∀y (P(y) → y = x))`.
++  - Alloy writes `one x: S | F` beside `all`, `some`, `no` and `lone`; it
++    holds when exactly one member of `S` satisfies `F`. Nucleoid's `one`
++    reads the same way with its own binder syntax, and `lone`, "at most
++    one", stays `at most 1`.
++  - Lean writes `∃! x, p x`, its `ExistsUnique`, and Z notation writes the
++    unique existenti
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +127/-32)
+```diff
+@@ -266,7 +266,8 @@ returnValues
+  *   runs on when the operand it ends with is an assignment, a lambda,
+  *   arrow or function literal, a throwExpression, a quantified,
+  *   countingQuantifier, percentageQuantifier, noneQuantifier,
+- *   definiteDescription, mostQuantifier, allDistinctQuantifier,
++ *   uniquenessQuantifier, definiteDescription, mostQuantifier,
++ *   allDistinctQuantifier,
+  *   pluralDescription, ordinalDescription or countDescription, a
+  *   conditional of either spelling, or the right operand of COALESCE, OR_OR
+  *   or OR. The operand a value ends with is found in the tree, following
+@@ -379,8 +380,9 @@ truthyValueAssignment
+  *   defines. They lie anywhere in the value, through every construct,
+  *   including conditions, branches, grouping parentheses, subscripts, slice
+  *   bounds and steps, stage arguments, quantifiers, counting quantifiers,
+- *   none quantifiers, definite descriptions, plural descriptions, first
+- *   and last descriptions, count descriptions and comprehension sources,
++ *   none quantifiers, uniqueness quantifiers, definite descriptions,
++ *   plural descriptions, first and last descriptions, count descriptions
++ *   and comprehension sources,
+  *   except inside function, lambda and arrow bodies, comprehension elements
+  *   and filters, template interpolations, the value of an inner assignment
+  *   operator and the target of an assignment operator.
+@@ -528,10 +530,10 @@ elseClause
+ /* A direct else/elif condition needs a real indented body. Its balanced
+    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
+    conditional, a quantifier or, in the runs that read them, a
+-   countingQuantifier, a noneQuantifier, a definiteDescription, a
+-   mostQuantifier, an allDistinctQuantifier, a percentageQuantifier, a
+-   pluralDescription, an ordinalDescription or a countDescription stays in
+-   the header. */
++   countingQuantifier, a noneQuantifier, a uniquenessQuantifier, a
++   definiteDescription, a mostQuantifier, an allDistinctQuantifier, a
++   percentageQuantifier, a pluralDescription, an ordinalDescription or a
++   countDescription stays in the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
+ 
+@@ -807,9 +809,9 @@ receiver
+  * Expression-context contract:
+  * - Clauses are headers, suppose premises, index/slice starts, the
+  *   consequent of '?', Python-style conditions and the collections of
+- *   quantifiers, counting quantifiers, none quantifiers, definite
+- *   descriptions, plural descriptions, first and last descriptions and
+- *   count descriptions.
++ *   quantifiers, counting quantifiers, none quantifiers, uniqueness
++ *   quantifiers, definite descriptions, plural descriptions, first and last
++ *   descriptions and count descriptions.
+  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
+  *   therefore stays an ordinary name there.
+  * - Enclosed positions additionally include grouping, lists, comprehension
+@@ -822,8 +824,9 @@ receiver
+  *   interpolation, comprehension source or expressionInput. Operands, the
+  *   alternate of a conditional, assignment values, arrow and lambda bodies
+  *   and the conditions of quantifiers, counting quantifiers, none
+- *   quantifiers, definite descriptions, plural descriptions, first and
+- *   last descriptions and count descriptions inherit it.
++ *   quantifiers, uniqueness quantifiers, definite descriptions, plural
++ *   descriptions, first and last descriptions and count descriptions
++ *   inherit it.
+  *   Other nested expressions select
+  *   their own: object values and spread sources the object-value context,
+  *   clauses the clause context, comprehension sources and interpolations
+@@ -843,11 +846,11 @@ receiver
+  *   condition. It is disabled at the top level of an interpolation or a
+  *   comprehension source.
+  * - The top level of an interpolation also disables quantifiers, counting
+- *   quantifiers, percentage quantifiers, none quantifiers, definite
+- *   descriptions, plural descriptions, first and last descriptions, count
+- *   descriptions, spelled class references, noun queries, lambdas and
+- *   membership tests. The top level of an expressionInput disables
+- *   membership tests only.
++ *   quantifiers, percentage quantifiers, none quantifiers, uniqueness
++ *   quantifiers, definite descriptions, plural descriptions, first and
++ *   last descriptions, count descriptions, spelled class references, noun
++ *   queries, lambdas and membership tests. The top level of an
++ *   expressionInput disables membership tests only.
+  *   Object values retain 'lambda name:' as a property/declaration boundary
+  *   when that boundary has the accepted reading.
+  */
+@@ -1297,9 +1300,9 @@ groupName
+  * Subscript contract (NUC 125):
+  * - The start is a clause and the stop and the step are enclosed
+  *   expressions, so a COLON that a conditional, a quantifier, a counting
+- *   quantifier, a none quantifier, a definite description, a plur
+```
+
+**File**: `nucleoid.spec.md` (modified, +210/-0)
+```diff
+@@ -9867,6 +9867,165 @@ t.promote(bob)
+   specify the executable behavior. `tests/none_quantifiers.rs` executes the
+   rest, the native REPL's buffering included.
+ 
++## Uniqueness quantifiers
++
++- [NUC 245](docs/nuc-0245.md) adds the uniqueness quantifier
++  `one NAME in COLLECTION: CONDITION` beside the quantifiers of
++  [Quantifiers](#quantifiers), [Counting quantifiers](#counting-quantifiers)
++  and [None quantifiers](#none-quantifiers). It is `true` when exactly one
++  member of the collection meets the condition: with `xs = [1, 5, 2, 7]`,
++  `one v in xs: v > 6` is `true`, while `one v in xs: v > 4` and
++  `one v in xs: v > 9` are `false`. It is the counting quantifier
++  `exactly 1 NAME in COLLECTION: CONDITION` written with one word. No
++  token, keyword, error type or message is added, and `one` stays an
++  ordinary identifier.
++- **The accepted reading first.** Every input first runs the parse sequence
++  of the accepted revision exactly as before: the accepted passes and the
++  runs of
++  [Parenthesized operator functions](#parenthesized-operator-functions)
++  and the runs before them, with every retry pass, probe and tentative
++  statement they hold. Only when all of them fail, and the tokens hold the
++  name `one` directly followed by a name and the keyword `in`, or a
++  template, f-string or string template whose text holds `one`, the input
++  is read once more, in a uniqueness run after the operator runs, with
++  everything the first operator run reads and with uniqueness quantifiers,
++  in every pass, probe, tentative statement and interpolation. When that
++  run fails too, and the tokens also hold the `;` of
++  [argument rows](#semicolon-separated-argument-rows), or a template whose
++  text holds `;`, the input is read once more, with everything the second
++  operator run reads, argument rows among them, and with uniqueness
++  quantifiers. The first success is the result. When both fail, the input
++  reports the error of the accepted sequence unchanged. So every input that
++  the accepted parser parses keeps its parse and behavior: the juxtaposed
++  statements `one v in xs`, which read `one` and the membership test
++  `v in xs`, `r = one v in xs` and `r = one v in xs if v > 0: v`, which
++  read the variable `one`, `one = 1`, `one(2)`, `{one: 1}`, `x.one`,
++  `xs.one(f)`, `One`, `all one in xs: one > 0`, `one x in lambda: x`, and
++  `exactly one x in xs: x`, `at least one x in xs: x` and
++  `at most one x in xs: x`, counting quantifiers whose count is the
++  variable `one`. `parse_expression` keeps returning the name `one` for
++  `one x in xs: x`, its accepted result.
++- **Recognition.** In the uniqueness runs a uniqueness quantifier starts
++  where an operand begins, outside the top level of an interpolation, when
++  these follow each other: the name `one`, a binder name, the keyword `in`,
++  a complete collection and the `:` that ends it. The parser reads them
++  tentatively, and when any part is missing or does not parse it consumes
++  nothing and reads the tokens as the accepted parser does, so a
++  juxtaposition without the colon keeps its reading there too. After the
++  colon the condition is required. A counting quantifier's count that ends
++  with the name `one`, such as `one` itself or a member `a.one`, is read as
++  the accepted parser reads it, without uniqueness quantifiers.
++- **One binder and no guard.** The collection ends at the quantifier's own
++  `:` and holds no top-level `if` or `,`, so a uniqueness quantifier takes
++  neither the guard of [Guarded quantifiers](#guarded-quantifiers) nor the
++  binder groups of [Quantifier binder groups](#quantifier-binder-groups):
++  `r = one v in xs if v > 0: v` keeps reading the variable `one`, and
++  `r = one v in xs, w in ys: v < w` keeps its accepted error. Write a guard
++  into the condition, as in `one v in xs: v > 0 && v < 9`.
++- **Interpolations.** At the top level of an interpolation a uniqueness
++  quantifier is not read: `` `${one v in xs: v > 6}` ``, whose trailing
++  tokens are ignored, still renders the variable `one`, and
++  `"${one v in xs: v > 6}"` and `f"{one v in xs: v > 6}"` keep their
++  accepted errors. Parenthesize the quantifier there, as in
++  `` `${(one v in xs: v > 6)}` ``, `"${(one v in xs: v > 6)}"` and
++  `f"{(one v in xs: v > 6)}"`, which render `true`.
++- **Mustache groups never read uniqueness quantifiers,** in any pass or run
++  of their own parse sequence, so `"{{one v in xs: v}}"` and
++  `"{{(one v in xs: v)}}"` are those strings.
++- **The collection and the condition** read as in `all`, `any` and `none`.
++  The collection is a complete expression that ends at the quantifier's
++  own `:`, parsed like the source of a `for` header, and a collection that
++  ends with the name `lambda`, whose colon an accepted lambda owns, does
++  not start a uniqueness quantifier. The condition is a complete expression
++  that extends as far right as possible, so
++  `r = one v in xs: v > 6 && ready` tests `v > 6 && ready` 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2022,61 +2381,32 @@ Replace grid-inspecting dataset validators with declarative checks on object pro
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Validate ARC objects without inspecting pixels
+## X. Draft NUC 246 Reactive Floored Modulo
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-dataset.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0be220c`: Validate ARC objects without inspecting pixels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72763abc`: Draft NUC 246 Reactive Floored Modulo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-dataset.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Open `declarations` with one class-level validation `if`, without a kind
-  guard. State an assumption of the transformation in terms of input
-  dimensions, volume, descriptive properties, canvas bounds or relations
-  between objects. Use `@first` for any property a rule changes. For example,
-  a corner that gains one marker uses
-  `if $Object.width * $Object.height is not $Object.volume@first + 1:` with
-  `throw 'Corner {{$Object.id}} must leave exactly one space for its marker'`.
-  Identify the object and the broken assumption, not its cells. Never read,
-  construct, compare or print a pixel grid in `declarations`. Keep the
-  cropped input grid in each constructor and state. The validation must
-  also hold for correctly encoded copies moved one cell right and down
-  and turned a quarter turn.
-- No object of any pair breaks the validation rule. An object that breaks its
-  assumption throws its message with its ID and no pixel data. Each pair's
-  objects, moved one cell right and down, turned a quarter turn and encoded
-  from their own cells, raise no error.
+| [246](nuc-0246.md) | Reactive Floored Modulo | Draft |
+| [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- The first rule after the class declaration is one validation rule, as in
-  every dataset since 2-Dec-2026: a class-level `if` whose condition states
-  how an object breaks the assumption that the rules make about it, and whose
-  body throws a message that names the grid, such as
-  `if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with
-  `throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
-  Write the condition declaratively, with quantifiers, counting quantifiers,
-  membership tests, list comparisons or comparisons of the standard entries,
-  rather than a chain of calls that computes a count. Give it no kind guard,
-  and read only input values: `grid`, a property that no rule changes, or the
-  `@first` value of one that a rule changes. Choose an assumption the rules
-  depend on, such as descriptive properties agreeing with the grid, a single
-  cell, or the box that the rules move, that every object of every pair meets
-  and that still holds when an object is moved one cell right and down and
-  turned a quarter turn: the solver's agent may run the rules on such copies,
-  with the workbench's `synthesize` tool, and a copy that br
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0be220c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72763abc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

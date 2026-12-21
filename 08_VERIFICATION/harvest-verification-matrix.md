@@ -20777,3 +20777,9 @@
 | `CYCLE-20261221-KSI3` | `2026-12-21T15:57:34.923Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15284` | Yes (`b51bcbe7...`) |
 | `CYCLE-20261221-KUON` | `2026-12-21T15:57:37.751Z` | `scrapinghub/dateparser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15285` | Yes (`b2bbfb1d...`) |
 | `CYCLE-20261221-L2XL` | `2026-12-21T15:57:48.441Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15286` | Yes (`abf0ebab...`) |
+| `CYCLE-20261221-2YZ9` | `2026-12-21T16:11:43.125Z` | `google/closure-compiler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15287` | Yes (`78e2df4e...`) |
+| `CYCLE-20261221-30AV` | `2026-12-21T16:11:44.839Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15288` | Yes (`f106f881...`) |
+| `CYCLE-20261221-33ET` | `2026-12-21T16:11:48.869Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15289` | Yes (`6b644b7c...`) |
+| `CYCLE-20261221-33MX` | `2026-12-21T16:11:49.161Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14036` | Yes (`027a507c...`) |
+| `CYCLE-20261221-36JN` | `2026-12-21T16:11:52.931Z` | `apache/zookeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15290` | Yes (`4ae28737...`) |
+| `CYCLE-20261221-38Y9` | `2026-12-21T16:11:56.049Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15291` | Yes (`6f44a72e...`) |

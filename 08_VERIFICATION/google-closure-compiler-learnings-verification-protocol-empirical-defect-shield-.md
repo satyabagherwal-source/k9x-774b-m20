@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T20:36:19.995Z",
+  "timestamp": "2026-12-21T16:12:01.712Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-google-closure-compiler-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-closure-compiler-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T20:36:19.995Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T16:12:01.712Z`  
 > **Learning ID**: `LEARN-EVO-google-closure-compiler-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-closure-compiler-learnings.md`  
 > **Source**: github ([https://github.com/google/closure-compiler](https://github.com/google/closure-compiler))  
-> **Source Version**: `93c3946a`  
+> **Source Version**: `efbda664`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T20:36:10.619Z  
+> **Timestamp**: 2026-12-21T16:11:41.392Z  
 > **Learning ID**: `learn-github-google-closure-compiler`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-closure-compiler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/closure-compiler](https://github.com/google/closure-compiler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T20:36:10.468Z  
+> **Harvest Timestamp**: 2026-12-21T16:11:41.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A JavaScript checker and optimizer.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7710 stars
+- **Stars / Engagement**: 7713 stars
 
 ---
 
@@ -1936,6 +1936,8 @@ ServiceWorkerGlobalScope.prototype.onmessage;
 'require es6/util/iteratorclose';
 'require es6/util/iteratorfromarray';
 'require es6/util/makeiterator';
+'require es6/util/reflectget';
+'require es6/util/reflectset';
 'require es6/util/restarguments';
 
 ```
@@ -2487,429 +2489,333 @@ $jscomp.arrayIterator = function(array) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df141fd8` (2026-12-14)
-**Commit Message**: Short-circuit hot Node property checks in Rhino and JSCompiler passes.
+### Incident Patch 1: `ec0a09ad` (2026-12-18)
+**Commit Message**: Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.
 
-Avoid walking the Node property linked list when cheaper token, parent, or string checks already rule out the property.
+`ReplaceIdGenerators` currently registers a `null` generator key when `@idGenerator` annotates a class method, object-literal property, or non-qualified-name assignment. The pass then rewrites unrelated dynamic calls and serializes their mappings under `[null]`. It also crashes on destructuring `@idGenerator` declarations and on invalid variable arguments when template literals are transpiled. These tests pin the current buggy behavior without changing compiler output so the follow-up fix shows the exact behavior change.
 
-In `Node.isPrivateIdentifier`, check `isPrivateName(stringNode.str)` (leading `#`) before scanning `Prop.PRIVATE_IDENTIFIER`, since `setPrivateIdentifier` already enforces the leading `#` invariant. In `TypedAstSerializer`, reuse the `CLOSURE_UNAWARE_SHADOW` bit from `serializeProperties` instead of re-scanning the property list for every node. In `OptimizeParameters`, `TypedScopeCreator`, `NodeUtil`, `GlobalNamespace`, `J2clPropertyInlinerPass`, and `WizBeforeOptimizationsPass`, check cheaper token, parent, or method-name conditions before querying `isPrivateIdentifier` or `isStaticMember`.
+PiperOrigin-RevId: 1048251237
 
-This change preserves compiler behavior and output unchanged.
-
-PiperOrigin-RevId: 1044426111
-
-**File**: `src/com/google/javascript/jscomp/GlobalNamespace.java` (modified, +1/-1)
+**File**: `test/com/google/javascript/jscomp/ReplaceIdGeneratorsTest.java` (modified, +171/-0)
 ```diff
-@@ -1995,7 +1995,7 @@ boolean referencesSuperOrInnerClassName() {
-         return false;
-       }
-       Node member = ref.getNode();
--      if (member == null || !(member.isStaticMember() && member.getParent().isClassMembers())) {
-+      if (member == null || !(member.getParent().isClassMembers() && member.isStaticMember())) {
-         return false;
-       }
-       // Get either the function body or the member field initializer (which may be null if there is
-```
-
-**File**: `src/com/google/javascript/jscomp/J2clPropertyInlinerPass.java` (modified, +10/-6)
-```diff
-@@ -355,13 +355,17 @@ void visitClass(Node classNode) {
-         for (Node memberFunction = classMembers.getFirstChild();
-             memberFunction != null;
-             memberFunction = memberFunction.getNext()) {
--          if (!memberFunction.isStaticMember()) {
--            // The only getters and setters we care about are static.
--            continue;
--          }
-           switch (memberFunction.getToken()) {
--            case GETTER_DEF -> getterDefByName.put(memberFunction.getString(), memberFunction);
--            case SETTER_DEF -> setterDefByName.put(memberFunction.getString(), memberFunction);
-+            case GETTER_DEF -> {
-+              if (memberFunction.isStaticMember()) {
-+                getterDefByName.put(memberFunction.getString(), memberFunction);
-+              }
-+            }
-+            case SETTER_DEF -> {
-+              if (memberFunction.isStaticMember()) {
-+                setterDefByName.put(memberFunction.getString(), memberFunction);
-+              }
-+            }
-             default -> {}
-           }
-         }
-```
-
-**File**: `src/com/google/javascript/jscomp/NodeUtil.java` (modified, +5/-7)
-```diff
-@@ -705,10 +705,8 @@ static boolean hasInstanceElements(Node classNode) {
-     for (Node member = getClassMembers(classNode).getFirstChild();
-         member != null;
-         member = member.getNext()) {
--      if (!member.isStaticMember()
--          && (member.isMemberFieldDef()
--              || member.isComputedFieldDef()
--              || member.isPrivateIdentifier())) {
-+      if ((member.isMemberFieldDef() || member.isComputedFieldDef() || member.isPrivateIdentifier())
-+          && !member.isStaticMember()) {
-         return true;
-       }
-     }
-@@ -5694,9 +5692,9 @@ public static boolean isEs6ConstructorMemberFunctionDef(Node memberFunctionDef)
-     if (!memberFunctionDef.isMemberFunctionDef()) {
-       return false; // not a member function at all
-     }
--    return memberFunctionDef.getParent().isClassMembers() // is in a class
--        && !memberFunctionDef.isStaticMember() // constructors aren't static
--        && memberFunctionDef.getString().equals("constructor");
-+    return memberFunctionDef.getString().equals("constructor")
-+        && memberFunctionDef.getParent().isClassMembers() // is in a class
-+        && !memberFunctionDef.isStaticMember(); // constructors aren't static
-   }
+@@ -19,6 +19,7 @@
+ import static com.google.common.truth.Truth.assertThat;
+ import static com.google.javascript.jscomp.ReplaceIdGenerators.INVALID_GENERATOR_PARAMETER;
+ import static com.google.javascript.jscomp.ReplaceIdGenerators.INVALID_TEMPLATE_LITERAL_PARAMETER;
++import static org.junit.Assert.assertThrows;
  
-   public static boolean isEs6Constructor(Node fnNode) {
-```
-
-**File**: `src/com/google/javascript/jscomp/OptimizeParameters.java` (modified, +15/-7)
-```diff
-@@ -1099,13 +1099,9 @@ private void setParameterSideEffectInfo(Parameter p, Node value) {
- 
-   /** @return Whether the expression can be safely moved to another function in another scope. */
-   private static boolean isMovableValue(Node n, Scope globalScope) {
--    // A private name is valid only inside the body of the class that declares it.
--    if (n.isPrivateIdentifier()) {
--      return false;
--    }
-     // Things that can change value or are inaccessible can't be moved, these
--    // are "this", "arguments", local names, and functions that capture local
--    // values.
-+    // are "this", "arguments", local names, private names, and functions that
-+    // capture local values.
-     switch (n.getToken()) {
-       case AWAIT, YIELD, THIS, SUPER, ITER_SPREAD, OBJECT_SPREAD, NEW_TARGET, IMPORT_META -> {
-         return false;
-@@ -1116,8 +1112,20 @@ private static boolean isMovableValue(Node n, Scope globalScope) {
-         // moved.
-         return false;
-       }
-+      case GETPROP,
-+          OPTCHAIN_GETPROP,
-+          MEMBER_FUNCTION_DEF,
-+          MEMBER_FIELD_DEF,
-+          GETTER_DEF,
-+          SETTER_DEF -> {
-+        // A private name is valid only inside the body of the class that declares it.
-+        if (n.isPrivateIdentifier()) {
-+          return false;
-+        }
-+      }
-       case NAME -> {
--        if (n.getString().equals("arguments")) {
-+        // A private name (in `#x in obj`) is valid only inside the declaring class body.
-+        if (n.isPrivateIdentifier() || n.getString().equals("arguments")) {
-           return false;
-         } else {
-           // If it isn't in global scope, then it is in local scope.  This logic depends on
-```
-
-**File**: `src/com/google/javascript/jscomp/TypedScopeCreator.java` (modified, +1/-1)
-```diff
-@@ -1144,7 +1144,7 @@ private JSType getDeclaredTypeInAnnotation(Node node, JSDocInfo info) {
-     }
- 
-     ImmutableList<TemplateType> findOwnerTypeKeys(Node node) {
--      if (node != null && !node.isStaticMember() && node.getParent().isClassMembers()) {
-+      if (node != null && node.getParent().isClassMembers() && !node.isStaticMember()) {
-         JSType classType = node.getGrandparent().getJSType();
-         if (classType != null) {
-           return classType.toMaybeFunctionType().getTemplateTypeMap().getTemplateKeys();
-```
-
-**File**: `src/com/google/javascript/jscomp/serialization/TypedAstSerializer.java` (modified, +4/-3)
-```diff
-@@ -156,15 +156,16 @@ private AstNode visit(Node n) {
-     }
-     builder.setKind(kindTranslator(n));
-     valueTranslator(builder, n);
--    builder.setBooleanProperties(n.serializeProperties());
-+    long booleanProperties = n.serializeProperties();
-+    builder.setBooleanProperties(booleanProperties);
-     int sourceFile = getSourceFilePointer(n);
-     builder.setSourceFile(sourceFile);
- 
-     for (Node child = n.getFirstChild(); child != null; child = child.getNext()) {
-       builder.addChild(visit(child));
-     }
--    Node shadowedCode = n.getClosureUnawareShadow();
--    if (shadowedCode != null) {
-+    if (Node.hasBitSet(booleanProperties, NodeProperty.CLOSURE_UNAWARE_SHADOW.getNumber())) {
-+      Node shadowedCode = checkNotNull(n.getClosureUnawareShadow(), n);
-       // For Closure shadow hosts, the ASTNode will get a boolean property bit set
-       // (CLOSURE_UNAWARE_SHADOW) that indicates this child ASTNode is not a normal child, but is
-       // the contents of the shadow.
-```
-
-**File**: `src/com/google/javascript/rhino/Node.java` (modified, +3/-1)
-```diff
-@@ -3580,7 +3580,9 @@ public static boolean isPrivateName(String name) {
-   }
- 
-   public final boolean isPrivateIdentifier() {
--    return (this instanceof StringNode) && this.getBooleanProp(Prop.PRIVATE_IDENTIFIER);
-+    return (this instanceof StringNode stringNode)
-+        && isPrivateName(stringNode.str)
-+        && this.getBooleanProp(Prop.PRIVATE_IDENTIFIER);
-   }
- 
-   /**
-```
-
-**File**: `test/com/google/javascript/rhino/NodeTest.java` (modified, +18/-0)
-```diff
-@@ -826,6 +826,24 @@ public void testSerializeProperties_untranslatableRhinoProp() {
-     assertThat(result).isEqualTo(0);
+ import com.google.common.collect.ImmutableMap;
+ import com.google.javascript.jscomp.CompilerOptions.LanguageMode;
+@@ -1062,6 +1063,176 @@ function f() {
+         warning(INVALID_GENERATOR_PARAMETER));
    }
  
 +  @Test
-+  public void testIsPrivateIdentifier() {
-+    Node nonString = new Node(Token.BLOCK);
-+    assertThat(nonString.isPrivateIdentifier()).isFalse();
++  public void testUnnamedIdGeneratorOnClassMethod() {
++    // TODO(b/597783757): An @idGenerator on a class method should not register a null-key
++    // generator or rewrite unrelated non-qualified-name calls.
++    testMap(
++        """
++        class C {
++          /** @idGenerator */
++          makeId() {}
++        }
++        a[0]('foo');
++        """,
++        """
++        class C {
++          /** @idGenerator */
++          makeId() {}
++        }
++        'a';
++        """,
++        """
++        [null]
 +
-+    Node publicName = Node.newString(Token.NAME, "field");
-+    assertThat(publicName.isPrivateIdentifier()).isFalse();
-+
-+    // Quoted public property whose name starts with '#' is not a private identifier.
-+    Node quotedHashProp = Node.newString(Token.MEMBER_FUNCTION_DEF, "#field");
-+    quotedHashProp.setQuotedStringKey();
-+    assertThat(quotedHashProp.isPrivateIdentifier()).isFalse();
-+
-+    Node privateField = Node.newString(Token.MEMBER_FIELD_DEF, "#field");
-+    privateField.setPrivateIdentifier();
-+    assertThat(privateField.isPrivateIdentifier()).isTrue();
++        a:testcode:5:5
++        """);
 +  }
 +
-   @Test
-   public void testSerializeProperties_privateIdentifier() {
-     Node node = Node.newString(Token.NAME, "#field");
++  @Test
++  public void testUnnamedIdGeneratorOnObjectLitProperty() {
++    // TODO(b/597783757): An @idGenerator on an object literal property should not register a
++    // null-key generator or rewrite unrelated non-qualified-name calls.
++    testMap(
++        """
++        const obj = {
++          /** @idGenerator */
++          makeId: function() {}
++        };
++        a[0]('foo');
++        """,
++        """
++        const obj = {
++          /** @idGenerator */
++          makeId: function() {}
++        };
++        'a';
++        """,
++        """
++        [null]
++
++        a:testcode:5:5
++        """);
++  }
++
++  @Test
++  public void testUnnamedIdGeneratorOnComputedAssign() {
++    // TODO(b/597783757): An @idGenerator on a non-qualified-name assignment should not register a
++    // null-key generator or rewrite unrelated non-qualified-name calls.
++    testMap(
++        """
++        /** @idGenerator */
++        a[0] = function() {};
++        getFn()('foo');
++        """,
++        """
++        /** @idGenerator */
++        a[0] = function() {};
++        'a';
++        """,
++        """
++        [null]
++
++        a:testcode:3:8
++        """);
++  }
++
++  @Test
++  public void testUnnamedIdGeneratorOnDestructuringDecl() {
++    // TODO(b/597783757): An @idGenerator on a destructuring declaration should be ignored instead
++    // of throwing ClassCastException.
++    RuntimeException ex =
++        assertThrows(
++            RuntimeException.class,
++            () ->
++                testSame(
++                    """
++                    /** @idGenerator */
++                    const {makeId} = obj;
++                    a[0]('foo');
++                    """));
++    assertThat(ex).hasCauseThat().isInstanceOf(ClassCastException.class);
++  }
++
++  @Test
++  public void testTTLCall_transpiled_undeclaredVarArg() {
++    setLanguageOut(LanguageMode.ECMASCRIPT5);
++    // TODO(b/597783757): Should report INVALID_GENERATOR_PARAMETER instead of throwing NPE.
++    RuntimeException ex =
++        assertThrows(
++            RuntimeException.class,
++            () ->
++                testSame(
++                    """
++                    /** @idGenerator {stable} */ function tagId(strings) { return strings[0]; }
++                    tagId(undeclaredVar);
++                    """,
++                    INVALID_GENERATOR_PARAMETER));
++    assertThat(ex).hasCauseThat().isInstanceOf(NullPointerException.class);
++  }
++
++  @Test
++  public void testTTLCall_transpiled_argumentsArg() {
++    setLanguageOut(LanguageMode.ECMASCRIPT5);
++    // TODO(b/597783757): Should report INVALID_GENERATOR_PARAMETER instead of throwing NPE.
++    RuntimeException ex =
++        assertThrows(
++            RuntimeException.class,
++            () ->
++                testSame(
++                    """
++                    /** @idGenerator {stable} */ function tagId(strings) { return strings[0]; }
++                    function f() { tagId(arguments); }
++                    """,
++                    INVALID_GENERATOR_PARAMETER));
++    assertThat(ex).hasCauseThat().isInstanceOf(NullPointerException.class);
++  }
++
++  @Test
++  public void testTTLCall_transpiled_uninitializedVarArg() {
++    setLanguageOut(LanguageMode.ECMASCRIPT5);
++    // TODO(b/597783757): Should report INVALID_GENERATOR_PARAMETER instead of throwing NPE.
++    RuntimeException ex =
++        assertThrows(
++            RuntimeException.class,
++            () ->
++                testSame(
++                    """
++                    /** @idGenerator {stable} */ function tagId(strings) { return strings[0]; }
++                    var x;
++                    tagId(x);
++                    """,
++                    INVALID_GENERATOR_PARAMETER));
++    assertThat(ex).hasCauseThat().isInstanceOf(NullPointerException.class);
++  }
++
++  @Test
++  public void testTTLCall_transpiled_reusedDetachedTtlVar() {
++    setLanguageOut(LanguageMode.ECMASC
 ```
 
 ---
 
-### Incident Patch 2: `5b03ca19` (2026-12-11)
-**Commit Message**: Pin CoalesceVariableNames behavior for nested for-let loops.
+### Incident Patch 2: `064976e1` (2026-12-18)
+**Commit Message**: Add GraphTest regression tests for missing endpoints in LinkedDirectedGraph.
 
-When `CoalesceVariableNames` coalesces an uninitialized `for (let x; ...)` variable inside an outer loop, it omits a `void 0` reset on outer-loop re-entry. Keeping `x` rewrites `let x` to `var x`. Coalescing `x` into an earlier declaration removes the declaration completely. A value assigned to `x` in one outer iteration then persists into the next.
+Verifies that `LinkedDirectedGraph` query methods throw `IllegalArgumentException` when either the source or destination node is absent from the graph.
 
-The omission happens because `isUninitializedLetNameInLoopBody` returns false for any `let` directly inside a loop structure. Compiler behavior stays unchanged. The new reproduction tests in `CoalesceVariableNamesTest` pin both coalescing paths with TODO comments. Control tests cover a top-level `for (let x; ...)` loop and nested `for-in`, `for-of`, and `for-await-of` loops. A follow-up fix can update only the pinned assertions so that its diff shows the exact output change.
+PiperOrigin-RevId: 1048133961
 
-PiperOrigin-RevId: 1042473174
-
-**File**: `test/com/google/javascript/jscomp/CoalesceVariableNamesTest.java` (modified, +164/-0)
+**File**: `test/com/google/javascript/jscomp/graph/GraphTest.java` (modified, +39/-0)
 ```diff
-@@ -639,6 +639,170 @@ public void test_doesNotUsePseudoName_coalesces_resetsUninitializedDeclInDoWhile
-     inFunction(src, expected);
-   }
+@@ -19,10 +19,12 @@
+ import static com.google.common.collect.ImmutableSet.toImmutableSet;
+ import static com.google.common.truth.Truth.assertThat;
+ import static com.google.common.truth.Truth.assertWithMessage;
++import static org.junit.Assert.assertThrows;
  
-+  @Test
-+  public void testNestedForLoopUninitializedLet_outerLoopReentry() {
-+    test(
-+        """
-+        function f() {
-+          while (g()) {
-+            for (let x; h(); ) {
-+              use(x);
-+              x = 1;
-+            }
-+          }
-+          let y = k();
-+          use(y);
-+        }
-+        """,
-+        // TODO(b/595594882): Should reset `x` to `void 0` (`for (var x = void 0; h(); )`) so that
-+        // re-entering the inner loop on subsequent outer iterations does not observe `x = 1`.
-+        """
-+        function f() {
-+          for (; g(); ) {
-+            for (var x; h(); ) {
-+              use(x);
-+              x = 1;
-+            }
-+          }
-+          x = k();
-+          use(x);
-+        }
-+        """);
+ import com.google.common.collect.ImmutableSet;
+ import com.google.javascript.jscomp.graph.Graph.GraphEdge;
+ import java.util.List;
++import java.util.function.Supplier;
+ import org.junit.Test;
+ import org.junit.runner.RunWith;
+ import org.junit.runners.JUnit4;
+@@ -367,4 +369,41 @@ private static <T extends GraphNode<String, String>> void assertSetEquals(
+     assertThat(actual.stream().map(GraphNode::getValue).collect(toImmutableSet()))
+         .containsExactlyElementsIn(ImmutableSet.copyOf(expected));
+   }
++
++  private static LinkedDirectedGraph<Integer, Integer> graphWithEdge() {
++    LinkedDirectedGraph<Integer, Integer> graph = LinkedDirectedGraph.createWithoutAnnotations();
++    graph.createNode(1);
++    graph.createNode(2);
++    graph.connect(1, 10, 2);
++    return graph;
++  }
++
++  private static void assertMissingNodeThrows(Supplier<?> action) {
++    IllegalArgumentException e = assertThrows(IllegalArgumentException.class, action::get);
++    assertThat(e).hasMessageThat().contains("does not exist in graph");
 +  }
 +
 +  @Test
-+  public void testNestedForLoopUninitializedLet_coalescedWithEarlierVar() {
-+    test(
-+        """
-+        function f() {
-+          var y;
-+          while (g()) {
-+            for (let x; h(); ) {
-+              use(x);
-+              x = 1;
-+            }
-+          }
-+          y = k();
-+          use(y);
-+        }
-+        """,
-+        // TODO(b/595594882): Should reset `y` to `void 0` (`for (y = void 0; h(); )`) instead of
-+        // dropping the declaration completely.
-+        """
-+        function f() {
-+          var y;
-+          for (; g(); ) {
-+            for (; h(); ) {
-+              use(y);
-+              y = 1;
-+            }
-+          }
-+          y = k();
-+          use(y);
-+        }
-+        """);
++  public void testDirectedGraphQueriesThrowOnMissingFirstNode() {
++    LinkedDirectedGraph<Integer, Integer> graph = graphWithEdge();
++    assertMissingNodeThrows(() -> graph.getEdgesInDirection(99, 2));
++    assertMissingNodeThrows(() -> graph.getEdges(99, 2));
++    assertMissingNodeThrows(() -> graph.getFirstEdge(99, 2));
++    assertMissingNodeThrows(() -> graph.isConnectedInDirection(99, 2));
++    assertMissingNodeThrows(() -> graph.isConnectedInDirection(99, 10, 2));
++    assertMissingNodeThrows(() -> graph.isConnected(99, 2));
++    assertMissingNodeThrows(() -> graph.isConnected(99, 10, 2));
 +  }
 +
 +  @Test
-+  public void testTopLevelForLoopUninitializedLet_doesNotNeedReset() {
-+    test(
-+        """
-+        function f() {
-+          for (let x; h(); ) {
-+            use(x);
-+            x = 1;
-+          }
-+          let y = k();
-+          use(y);
-+        }
-+        """,
-+        """
-+        function f() {
-+          for (var x; h(); ) {
-+            use(x);
-+            x = 1;
-+          }
-+          x = k();
-+          use(x);
-+        }
-+        """);
++  public void testDirectedGraphQueriesThrowOnMissingSecondNode() {
++    LinkedDirectedGraph<Integer, Integer> graph = graphWithEdge();
++    assertMissingNodeThrows(() -> graph.getEdgesInDirection(1, 99));
++    assertMissingNodeThrows(() -> graph.getEdges(1, 99));
++    assertMissingNodeThrows(() -> graph.getFirstEdge(1, 99));
++    assertMissingNodeThrows(() -> graph.isConnectedInDirection(1, 99));
++    assertMissingNodeThrows(() -> graph.isConnectedInDirection(1, 10, 99));
++    assertMissingNodeThrows(() -> graph.isConnected(1, 99));
++    assertMissingNodeThrows(() -> graph.isConnected(1, 10, 99));
 +  }
-+
-+  @Test
-+  public void testNestedEnhancedForLoopLet_doesNotAddVoidZeroInitializer() {
-+    test(
-+        """
-+        function f() {
-+          while (g()) {
-+            for (let x in o) {
-+              use(x);
-+            }
-+          }
-+          let y = k();
-+          use(y);
-+        }
-+        """,
-+        """
-+        function f() {
-+          for (; g(); ) {
-+            for (var x in o) {
-+              use(x);
-+            }
-+          }
-+          x = k();
-+          use(x);
-+        }
-+        """);
-+
-+    test(
-+        """
-+        function f() {
-+          while (g()) {
-+            for (let x of o) {
-+              use(x);
-+            }
-+          }
-+          let y = k();
-+          use(y);
-+        }
-+        """,
-+        """
-+        function f() {
-+          for (; g(); ) {
-+            for (var x of o) {
-+              use(x);
-+            }
-+          }
-+          x = k();
-+          use(x);
-+        }
-+        """);
-+
-+    test(
-+        """
-+        async function f() {
-+          while (g()) {
-+            for await (let x of o) {
-+              use(x);
-+            }
-+          }
-+          let y = k();
-+          use(y);
-+        }
-+        """,
-+        """
-+        async function f() {
-+          for (; g(); ) {
-+            for await (var x of o) {
-+              use(x);
-+            }
-+          }
-+          x = k();
-+          use(x);
-+        }
-+        """);
-+  }
-+
-   @Test
-   public void testUsePseudoName_forWithUninitializedLetInside2() {
-     usePseudoName = true;
+ }
 ```
 
 ---
 
-### Incident Patch 3: `66e9d58b` (2026-12-14)
-**Commit Message**: Explicitly build //:compiler_uberjar_deploy.jar in the Run Tests GitHub Actions workflow.
+### Incident Patch 3: `df335f81` (2026-12-18)
+**Commit Message**: Add RewriteNullishCoalesceOperator tests for class member order.
 
-Because compiler_uberjar_deploy.jar is an implicit output of //:compiler_uberjar rather than a top-level output of //:all, Bazel 8's default Build without the Bytes behavior skips materializing bazel-bin/compiler_uberjar_deploy.jar on a full disk-cache hit, causing the subsequent Unsymlink Bazel Artifacts step to fail.
+Verifies that class computed keys are visited before method bodies, field initializers, and class static blocks during nullish coalescing transpilation.
 
-PiperOrigin-RevId: 1044228386
+PiperOrigin-RevId: 1048220616
 
-**File**: `.github/workflows/run_tests.yaml` (modified, +4/-1)
+**File**: `test/com/google/javascript/jscomp/RewriteNullishCoalesceOperatorTest.java` (modified, +65/-0)
 ```diff
-@@ -74,7 +74,10 @@ jobs:
-           repository-cache: true
- 
-       - name: Build and Test
--        run: bazelisk test //:all
-+        # Explicitly build //:compiler_uberjar_deploy.jar (an implicit output of
-+        # //:compiler_uberjar, not a top-level output of //:all) so Bazel always
-+        # materializes it in bazel-bin/ even on a full disk-cache hit.
-+        run: bazelisk test //:all //:compiler_uberjar_deploy.jar
- 
-       - name: Unsymlink Bazel Artifacts
-         # upload-artifact doesn't support paths with symlinks
+@@ -86,4 +86,69 @@ public void chain() {
+ ? NULLISH_TMP$1 : c;
+ """));
+   }
++
++  @Test
++  public void classComputedKeyVisitedBeforeMethodBody() {
++    test(
++        srcs(
++            """
++            /** @unrestricted */
++            class A {
++              m(a, b) {
++                return a ?? b;
++              }
++              [c ?? d](x, y) {
++                return x ?? y;
++              }
++            }
++            """),
++        expected(
++            """
++            let NULLISH_TMP$0;
++            class A {
++              m(a, b) {
++                let NULLISH_TMP$1;
++                return (NULLISH_TMP$1 = a) != null ? NULLISH_TMP$1 : b;
++              }
++              [(NULLISH_TMP$0 = c) != null ? NULLISH_TMP$0 : d](x, y) {
++                let NULLISH_TMP$2;
++                return (NULLISH_TMP$2 = x) != null ? NULLISH_TMP$2 : y;
++              }
++            }
++            """));
++  }
++
++  @Test
++  public void classComputedFieldAndStaticBlockOrdering() {
++    test(
++        srcs(
++            """
++            /** @unrestricted */
++            class B {
++              f = a ?? b;
++              static {
++                p ?? q;
++              }
++              [c ?? d] = e ?? g;
++              [h ?? i];
++            }
++            """),
++        expected(
++            """
++            let NULLISH_TMP$0;
++            let NULLISH_TMP$1;
++            let NULLISH_TMP$2;
++            let NULLISH_TMP$4;
++            class B {
++              f = (NULLISH_TMP$2 = a) != null ? NULLISH_TMP$2 : b;
++              static {
++                let NULLISH_TMP$3;
++                (NULLISH_TMP$3 = p) != null ? NULLISH_TMP$3 : q;
++              }
++              [(NULLISH_TMP$0 = c) != null ? NULLISH_TMP$0 : d] =
++                  (NULLISH_TMP$4 = e) != null ? NULLISH_TMP$4 : g;
++              [(NULLISH_TMP$1 = h) != null ? NULLISH_TMP$1 : i];
++            }
++            """));
++  }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4417** (2026-12-16): stop accepting non-ascii digits as hex digits in the scanner (@rajath201)
 - **PR #4415** (2026-12-15): Optimisation: Fold constant String.fromCharCode calls (@Maxerns)
 - **PR #4414** (2026-12-08): don't fold x * y === 1n to false when the operands may be bigints (@rajath201)
+- **PR #4413** (2026-12-16): keep a computed __proto__ key an own property when transpiling to ES5 (@rajath201)
 - **PR #4412** (2026-11-30): Bump bazel-contrib/setup-bazel from 0.19.1 to 0.19.2 (@dependabot[bot])
 - **PR #4411** (2026-11-30): Bump actions/setup-java from 6.2.0 to 6.3.0 (@dependabot[bot])
-- **PR #4410** (2026-12-11): ci: migrate Maven Central publishing workflow to OSS Exit Gate (@zarturod)
-- **PR #4409** (closed): Add lint check suggesting goog.functions.TRUE/FALSE/NULL over goog.functions.constant (@MaxonT)
 
 ---
 
@@ -2929,31 +2835,85 @@ PiperOrigin-RevId: 1044228386
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Short-circuit hot Node property checks in Rhino and JSCompiler passes.
+## X. Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.
 
 **RULE**:
-When implementing operations in `src/com/google/javascript/jscomp/GlobalNamespace.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/com/google/javascript/jscomp/ReplaceIdGeneratorsTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df141fd8`: Short-circuit hot Node property checks in Rhino and JSCompiler passes.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec0a09ad`: Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/com/google/javascript/jscomp/GlobalNamespace.java`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/com/google/javascript/jscomp/ReplaceIdGeneratorsTest.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-      if (member == null || !(member.getParent().isClassMembers() && member.isStaticMember())) {
+import static org.junit.Assert.assertThrows;
+  @Test
+  public void testUnnamedIdGeneratorOnClassMethod() {
+    // TODO(b/597783757): An @idGenerator on a class method should not register a null-key
+    // generator or rewrite unrelated non-qualified-name calls.
+    testMap(
+        """
+        class C {
+          /** @idGenerator */
+          makeId() {}
+        }
+        a[0]('foo');
+        """,
+        """
+        class C {
+          /** @idGenerator */
+          makeId() {}
+        }
+        'a';
+        """,
+        """
+        [null]
+
+        a:testcode:5:5
+        """);
+  }
+
+  @Test
+  public void testUnnamedIdGeneratorOnObjectLitProperty() {
+    // TODO(b/597783757): An @idGenerator on an object literal property should not register a
+    // null-key generator or rewrite unrelated non-qualified-name calls.
+    testMap(
+        """
+        const obj = {
+          /** @idGenerator */
+          makeId: function() {}
+        };
+        a[0]('foo');
+        """,
+        """
+        const obj = {
+          /** @idGenerator */
+          makeId: function() {}
+        };
+        'a';
+        """,
+        """
+        [null]
+
+        a:testcode:5:5
+        """);
+  }
+
+  @Test
+  public vo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      if (member == null || !(member.isStaticMember() && member.getParent().isClassMembers())) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df141fd8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec0a09ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

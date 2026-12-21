@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T15:58:01.285Z",
+  "last_updated": "2026-12-21T16:12:08.013Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39203,
+  "total_items": 39213,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "7c97739d",
-      "content_hash": "7287c90d468c8ea8910c65e748d165c00342598dad36406c39b88d2e8612bbdd",
+      "source_version": "6333e041",
+      "content_hash": "09da1131132c481217ac29c163442b5d43d9e1fb5d330cd2bbc0280bf2cf974c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T20:48:17.231Z"
+      "persisted_at": "2026-12-21T16:11:50.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -218220,13 +218220,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "7c97739d",
-      "content_hash": "1919d4258f97ab6ed07114598d435d6619f9e9b182519a4216cab606572a6ea7",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "6333e041",
+      "content_hash": "027a507cab7d54d19e0e412701576380078a0c3da5f02e69ebb46f990541c04e",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218441,7 +218441,7 @@
         {
           "number": 14036,
           "title": "build(deps): bump the github-actions group with 2 updates",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 14062,
@@ -218474,7 +218474,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T17:04:43.603Z",
+      "verified_at": "2026-12-21T16:11:48.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237544,10 +237544,10 @@
       "relative_path": "08_VERIFICATION/kumahq-kuma-verification-protocol-empirical-defect-shield-for-kumahq-kuma.md",
       "title": "Verification Protocol: Empirical Defect Shield for kumahq/kuma",
       "repository": "kumahq/kuma",
-      "source_version": "e40278b7",
-      "content_hash": "f3be407040eaaa49273671783a698c6d00dfbc2c49c1eb7a8d2ff2e9e2b7c583",
+      "source_version": "2af6f363",
+      "content_hash": "cc2e94f0f18c726888db264d20bba5d03ff08c9692200dad2e84183c67bf1a8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:04:43.299Z"
+      "persisted_at": "2026-12-21T16:11:49.931Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-learnings-c": {
       "item_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-learnings-c",
@@ -238551,8 +238551,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b0be220c",
-      "content_hash": "80550a596821740885371b89cddda2bd5f45827c3f69b8ac011b07dc5097c5e4",
+      "source_version": "72763abc",
+      "content_hash": "6f44a72e4f6b5d5ca37f474fd534cfa8b4fa77554154b70f583ee80b19b2c68a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239345,6 +239345,11 @@
           "number": 15282,
           "title": "Validate ARC objects without inspecting pixels",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15291,
+          "title": "Draft NUC 246 Reactive Floored Modulo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239352,7 +239357,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T15:03:26.317Z",
+      "verified_at": "2026-12-21T16:11:55.680Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239394,10 +239399,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b0be220c",
-      "content_hash": "6b8e67dc9ef4571644e7161081f233fc86cb41eb575465ed0fbd8820b785de80",
+      "source_version": "72763abc",
+      "content_hash": "b656f32c451e255248f750798a7f6a92f70528c00c7c51da4383350873390e6e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T15:03:27.790Z"
+      "persisted_at": "2026-12-21T16:11:56.760Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -239406,10 +239411,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b0be220c",
-      "content_hash": "847f103f73d0220e9d74123e440473d0a715902bf5111a6968b325822634fbfb",
+      "source_version": "72763abc",
+      "content_hash": "63b9d507771d347e7de7bab9215167275abe7f6ebc256c153d624b6462ff46f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:03:28.247Z"
+      "persisted_at": "2026-12-21T16:11:57.111Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -287058,9 +287063,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kumahq-kuma-learnings",
       "repository": "kumahq-kuma-learnings",
       "source_version": "HEAD",
-      "content_hash": "52a7c82f1f615cf03fbcb5157568af7645c85792954f89075e168e7e3f58ca7f",
+      "content_hash": "33ee7a261b1ce3262a507491ec52d494e0539975dd3d71200eec959892f0909f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:04:58.285Z"
+      "persisted_at": "2026-12-21T16:12:08.013Z"
     },
     "learn-github-scrapinghub-dateparser": {
       "learning_id": "learn-github-scrapinghub-dateparser",
@@ -287646,8 +287651,8 @@
       "slug": "google-closure-compiler",
       "platform": "github",
       "source_url": "https://github.com/google/closure-compiler",
-      "source_version": "93c3946a",
-      "content_hash": "86c8f08217c17f6de3bef415f1c3f99e30f66b1dcb3ad2f29e0cd3f361efd8e1",
+      "source_version": "efbda664",
+      "content_hash": "78e2df4ec8199f8135d8f78c415231846364ef79334294020d294210f0f4f8a1",
       "dossier_path": "07_PROJECT_LEARNING/google-closure-compiler-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-closure-compiler-learnings.md",
       "promoted_rules": [
@@ -287685,6 +287690,11 @@
           "number": 14220,
           "title": "Short-circuit hot Node property checks in Rhino and JSCompiler passes.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15287,
+          "title": "Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287692,7 +287702,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T20:36:11.894Z",
+      "verified_at": "2026-12-21T16:11:42.735Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287734,10 +287744,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-technical-construction-intelligence-google-closure-compi.md",
       "title": "Technical Construction Intelligence: google/closure-compiler Core Invariants",
       "repository": "google/closure-compiler",
-      "source_version": "93c3946a",
-      "content_hash": "b49a2a308175fd58d61ba72d9d66b40b78f3fc4c6d59360133808eeb75f95df5",
+      "source_version": "efbda664",
+      "content_hash": "5a2f44d743cf7b7d31dc97ef90788705bd553f8457af8bbd85199b0e3b4e6747",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:36:12.880Z"
+      "persisted_at": "2026-12-21T16:11:43.943Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-closure-compiler": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-closure-compiler",
@@ -287797,9 +287807,9 @@
       "title": "Technical Construction Intelligence: google-closure-compiler-learnings Core Invariants",
       "repository": "google-closure-compiler-learnings",
       "source_version": "HEAD",
-      "content_hash": "93fd5ea70524e228f76178bdeac6bfb8ad74eeb7a5b614924550a0f18a637d1d",
+      "content_hash": "a9b07c91c6a31e6268835df76dcc59b6d36a32d9a3ee8d6e748887d591b11718",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:36:20.475Z"
+      "persisted_at": "2026-12-21T16:12:02.215Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-closure-compiler-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-closure-compiler-learni",
@@ -287809,9 +287819,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-closure-compiler-learnings",
       "repository": "google-closure-compiler-learnings",
       "source_version": "HEAD",
-      "content_hash": "b74530ee8658e584744df0f83059756f3867c08b8444331b51f3db4a7c00ce14",
+      "content_hash": "353417968b1840b5b6e2e94da2b377e12c248c8fabd10d5c5a29eaff4d56bb09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:36:20.740Z"
+      "persisted_at": "2026-12-21T16:12:02.499Z"
     },
     "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-learnings-core-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-learnings-core-",
@@ -294548,8 +294558,8 @@
       "slug": "apache-zookeeper",
       "platform": "github",
       "source_url": "https://github.com/apache/zookeeper",
-      "source_version": "5fcecd59",
-      "content_hash": "7a11e3b803a5a6bcf071f3b9e8304183184d8666a0315b071ef3d63c1b921cb9",
+      "source_version": "2af57286",
+      "content_hash": "4ae2873762f379e0cc1397539bf3931344c313e80cca7260792745ef8f62ae2c",
       "dossier_path": "07_PROJECT_LEARNING/apache-zookeeper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-zookeeper-learnings.md",
       "promoted_rules": [
@@ -294587,6 +294597,11 @@
           "number": 14647,
           "title": "Upgrade Netty to 4.1.142.Final",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15290,
+          "title": "DnsSrvHostProvider ignores the refresh interval set in ZKClientC",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294594,7 +294609,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T18:42:51.565Z",
+      "verified_at": "2026-12-21T16:11:52.524Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294636,10 +294651,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-zookeeper-technical-construction-intelligence-apache-zookeeper-core-invar.md",
       "title": "Technical Construction Intelligence: apache/zookeeper Core Invariants",
       "repository": "apache/zookeeper",
-      "source_version": "5fcecd59",
-      "content_hash": "0faad377989425d6db922f243cd5af7a643d9b75e166ab8034937ca3d718f4d2",
+      "source_version": "2af57286",
+      "content_hash": "46a3c701a27c60201014ebd6b1df5d518c085bddf13aa5b38c89d346c227bf0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T18:42:52.918Z"
+      "persisted_at": "2026-12-21T16:11:53.647Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-zookeeper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-zookeeper",
@@ -294648,10 +294663,10 @@
       "relative_path": "08_VERIFICATION/apache-zookeeper-verification-protocol-empirical-defect-shield-for-apache-zookee.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/zookeeper",
       "repository": "apache/zookeeper",
-      "source_version": "2b86687b",
-      "content_hash": "619c1890666b3285b4a79652b37a728b42ca622b46ab18f0ebfdb97a8db7fdb2",
+      "source_version": "2af57286",
+      "content_hash": "52a769746b83a94d07d71ab29421d3a7573f716b26722efafee0356a1b88a109",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T08:44:12.277Z"
+      "persisted_at": "2026-12-21T16:11:53.940Z"
     },
     "domain_intelligence-architecture-intelligence-faker-js-faker-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-faker-js-faker-learnings-core-invariants",
@@ -354975,10 +354990,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "repository": "kumahq/kuma",
-      "source_version": "e40278b7",
-      "content_hash": "3a25692b903c82229e853a10930d23fa503cf273f4bcad3a44be4a27e95b71c7",
+      "source_version": "2af6f363",
+      "content_hash": "89766d08171a2e8376f16699cd0eb2231f2408e609c6d5716221ef409da117f6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:04:42.996Z"
+      "persisted_at": "2026-12-21T16:11:49.618Z"
     },
     "candidate_directive-deps-bump-gcr-io-distroless-base-nossl-debian13-debug-nonroot-from-37b8b2d-to": {
       "item_id": "candidate_directive-deps-bump-gcr-io-distroless-base-nossl-debian13-debug-nonroot-from-37b8b2d-to",
@@ -355000,9 +355015,9 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "repository": "kumahq-kuma-learnings",
       "source_version": "HEAD",
-      "content_hash": "c82f90a06bbbce6fc5b35f6d3c527462d1126c8e5f05fd1c1401357a94a2440c",
+      "content_hash": "cb25342dbdfd0ba2837d76697f59afa9a73f81b8daaccf1cf9bdbb94eb963a8d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:04:58.005Z"
+      "persisted_at": "2026-12-21T16:12:07.741Z"
     },
     "rule-10159": {
       "learning_id": "rule-10159",
@@ -439296,8 +439311,8 @@
       "slug": "igorescodro-alkaa",
       "platform": "github",
       "source_url": "https://github.com/igorescodro/alkaa",
-      "source_version": "a1b1aa2f",
-      "content_hash": "9b5b26a8ffafa517c9ed990a1410de4e421c0e021d2c37fd9e8fa26627db2894",
+      "source_version": "f72ed5ce",
+      "content_hash": "f106f881750ebb953a13ff958790e646cb555850a4127e6c1df66cb9d33b81f2",
       "dossier_path": "07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
       "promoted_rules": [
@@ -439325,6 +439340,11 @@
           "number": 14721,
           "title": "⚾️ Add Kuvio task card, chip, and repeat icon",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15288,
+          "title": "🦉 Fix ProGuard rules after DateTime lib update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -439332,7 +439352,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:49:53.944Z",
+      "verified_at": "2026-12-21T16:11:44.403Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -439386,10 +439406,10 @@
       "relative_path": "08_VERIFICATION/igorescodro-alkaa-verification-protocol-empirical-defect-shield-for-igorescodro-.md",
       "title": "Verification Protocol: Empirical Defect Shield for igorescodro/alkaa",
       "repository": "igorescodro/alkaa",
-      "source_version": "a1b1aa2f",
-      "content_hash": "52120d122a6f0052a443367cceaf35ccc359cb7c206507164a4af7d262fae250",
+      "source_version": "f72ed5ce",
+      "content_hash": "6115ff5a17dc302024a4ac99133d72bc65f8ddaa34f5b1cf88f744ad40a735f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:49:55.325Z"
+      "persisted_at": "2026-12-21T16:11:45.864Z"
     },
     "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants",
@@ -439411,9 +439431,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for igorescodro-alkaa-learnings",
       "repository": "igorescodro-alkaa-learnings",
       "source_version": "HEAD",
-      "content_hash": "fae5de814fbda87aa05dfb4a6a1daa866ac7481f41ac16507edd37f74cb0f94b",
+      "content_hash": "ee001c39cdf6c12b76fa253eb992f1bc0e580faea355e7538b62ba4576fec94c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:50:02.139Z"
+      "persisted_at": "2026-12-21T16:12:04.001Z"
     },
     "rule-12346": {
       "learning_id": "rule-12346",
@@ -459162,10 +459182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
       "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
       "repository": "igorescodro/alkaa",
-      "source_version": "590c957e",
-      "content_hash": "de87097a98fd1c8a933b7d4b06aafcb90515c1a9fa81f57fe184f29990996c11",
+      "source_version": "f72ed5ce",
+      "content_hash": "8abb46625097cb36fc148911f1b0fdf978011952520b8dd0904f7422dc5cd05a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T20:38:25.373Z"
+      "persisted_at": "2026-12-21T16:11:45.556Z"
     },
     "rule-12848": {
       "learning_id": "rule-12848",
@@ -459225,9 +459245,9 @@
       "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
       "repository": "igorescodro-alkaa-learnings",
       "source_version": "HEAD",
-      "content_hash": "dde7f42551cdf4b8eecf9d5487851b3b231f494f2eb05180d08369e0a72d2254",
+      "content_hash": "4d87392954b6b7b63081434a8965f527b79c8ace42bfce7dbade9aee9aaf0916",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T20:38:39.496Z"
+      "persisted_at": "2026-12-21T16:12:03.726Z"
     },
     "candidate_directive-nm-399-add-auto-relay-reset-apis": {
       "item_id": "candidate_directive-nm-399-add-auto-relay-reset-apis",
@@ -504243,14 +504263,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14036,
       "title": "build(deps): bump the github-actions group with 2 updates",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "03305a6e",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "6333e041",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-14T19:39:12.282Z"
+      "verified_at": "2026-12-21T16:11:48.749Z"
     },
     "candidate_directive-build-deps-bump-the-github-actions-group-with-2-updates": {
       "item_id": "candidate_directive-build-deps-bump-the-github-actions-group-with-2-updates",
@@ -550772,6 +550792,134 @@
       "content_hash": "4113d0329de976d50d8c21a30c2ad3aca0917dab8d67ebfcc654cc9535e2a8b4",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T15:58:00.433Z"
+    },
+    "rule-15287": {
+      "learning_id": "rule-15287",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15287,
+      "title": "Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.",
+      "source_url": "https://github.com/google/closure-compiler",
+      "source_version": "efbda664",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:11:42.735Z"
+    },
+    "candidate_directive-pin-replaceidgenerators-unnamed-generator-and-template-literal-bugs": {
+      "item_id": "candidate_directive-pin-replaceidgenerators-unnamed-generator-and-template-literal-bugs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3DGH-pin-replaceidgenerators-unnamed-generator-and-template-literal-bugs.md",
+      "title": "Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.",
+      "repository": "google-closure-compiler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e61eb42b0d13f0ef8dd14e58a87bf12654dc5a0914e4d67cb9ff393d231e081",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T16:12:01.890Z"
+    },
+    "rule-15288": {
+      "learning_id": "rule-15288",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15288,
+      "title": "🦉 Fix ProGuard rules after DateTime lib update",
+      "source_url": "https://github.com/igorescodro/alkaa",
+      "source_version": "f72ed5ce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:11:44.403Z"
+    },
+    "candidate_directive-fix-proguard-rules-after-datetime-lib-update": {
+      "item_id": "candidate_directive-fix-proguard-rules-after-datetime-lib-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3EML-fix-proguard-rules-after-datetime-lib-update.md",
+      "title": "🦉 Fix ProGuard rules after DateTime lib update",
+      "repository": "igorescodro-alkaa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "46059f55df1c7737ae905c5c997c1d4eb48d0ab4748bbfea3b31709659c6612f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:12:03.406Z"
+    },
+    "candidate_directive-bump-ginkgo-from-2-37-0-to-2-39-1": {
+      "item_id": "candidate_directive-bump-ginkgo-from-2-37-0-to-2-39-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-33Q0-bump-ginkgo-from-2-37-0-to-2-39-1.md",
+      "title": "bump ginkgo from 2.37.0 to 2.39.1",
+      "repository": "kumahq/kuma",
+      "source_version": "2af6f363",
+      "content_hash": "f279fae6e758c872e4060849f24842060c81a372eb66153fed73d60c8f31398d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:11:49.273Z"
+    },
+    "rule-15290": {
+      "learning_id": "rule-15290",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15290,
+      "title": "DnsSrvHostProvider ignores the refresh interval set in ZKClientC",
+      "source_url": "https://github.com/apache/zookeeper",
+      "source_version": "2af57286",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:11:52.524Z"
+    },
+    "candidate_directive-dnssrvhostprovider-ignores-the-refresh-interval-set-in-zkclientc": {
+      "item_id": "candidate_directive-dnssrvhostprovider-ignores-the-refresh-interval-set-in-zkclientc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-36UC-dnssrvhostprovider-ignores-the-refresh-interval-set-in-zkclientc.md",
+      "title": "DnsSrvHostProvider ignores the refresh interval set in ZKClientC",
+      "repository": "apache/zookeeper",
+      "source_version": "2af57286",
+      "content_hash": "349a0795b5e6e0abdeb5ceb2daaf1a1fce3e4acaa737b2ea01d6af13fd0312d3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T16:11:53.317Z"
+    },
+    "rule-15291": {
+      "learning_id": "rule-15291",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15291,
+      "title": "Draft NUC 246 Reactive Floored Modulo",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "72763abc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:11:55.680Z"
+    },
+    "candidate_directive-draft-nuc-246-reactive-floored-modulo": {
+      "item_id": "candidate_directive-draft-nuc-246-reactive-floored-modulo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-398M-draft-nuc-246-reactive-floored-modulo.md",
+      "title": "Draft NUC 246 Reactive Floored Modulo",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "72763abc",
+      "content_hash": "1fa96fe26eccd2875fc542726f205fe36ff7b873aae8543e49091d95fdd18802",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:11:56.424Z"
+    },
+    "candidate_directive-deps-bump-ginkgo-from-2-37-0-to-2-39-1": {
+      "item_id": "candidate_directive-deps-bump-ginkgo-from-2-37-0-to-2-39-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3HQ4-deps-bump-ginkgo-from-2-37-0-to-2-39-1.md",
+      "title": "deps): bump ginkgo from 2.37.0 to 2.39.1",
+      "repository": "kumahq-kuma-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f0718cef0b0dc434911ad35175612d4e413c996970668e20c96cef31a185cff",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:12:07.421Z"
     }
   },
   "ai-builder-brain": {
