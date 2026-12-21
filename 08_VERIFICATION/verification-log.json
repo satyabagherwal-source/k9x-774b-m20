@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-N9NS",
-    "timestamp": "2026-12-19T10:48:14.248Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-CPYS",
-    "timestamp": "2026-12-19T11:08:01.780Z",
-    "repository": "openai/gpt-oss-120b",
-    "learningId": "learn-huggingface-openai-gpt-oss-120b",
-    "contentHash": "80b33ac24edeac73d0a5c6f9c4fb5559d043e91a4c90b8a0586ecb8e494ab564",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-CRW4",
-    "timestamp": "2026-12-19T11:08:04.276Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "17316fbae58a37a00cb4772a1f049931d6ecec22c357841a1f8ffffe1eee44f6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-CYFI",
-    "timestamp": "2026-12-19T11:08:12.750Z",
-    "repository": "electron/electron",
-    "learningId": "learn-github-electron-electron",
-    "contentHash": "b208fb005aef0503ca3e05e7f736684fef855cfdc05147868d3a3cc1115580da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-D298",
     "timestamp": "2026-12-19T11:08:17.708Z",
     "repository": "milvus-io/milvus",
@@ -7490,6 +7430,66 @@
     "repository": "crossplane/crossplane",
     "learningId": "learn-github-crossplane-crossplane",
     "contentHash": "9fa2dbd98e729f7ef9d8db4e8c2f456fa6ddb1592779fbe8245f952680bf8d01",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9PGN",
+    "timestamp": "2026-12-21T23:44:51.239Z",
+    "repository": "transact-rs/sqlx",
+    "learningId": "learn-github-transact-rs-sqlx",
+    "contentHash": "02d86785bc4bb1919791fb73e06fbb6b6cf4532594f75751f6db4e837b61eabe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9QSU",
+    "timestamp": "2026-12-21T23:44:52.974Z",
+    "repository": "fastify/fastify",
+    "learningId": "learn-github-fastify-fastify",
+    "contentHash": "5d6ff087b3092edbb4fd8e57a85011a2ddf7c040d7bb7432b72e1c4d7feeaa19",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9W8J",
+    "timestamp": "2026-12-21T23:45:00.019Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "0cc70562cbd74a8d3a18384152e6eb369d9ca13c4ad22471891ad74d6c0f2afb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-A0GL",
+    "timestamp": "2026-12-21T23:45:05.493Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "06adad9bd3ce3e21a91d4180a8ea0f9fcd5050a5d038976bfe0de56dad304eac",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

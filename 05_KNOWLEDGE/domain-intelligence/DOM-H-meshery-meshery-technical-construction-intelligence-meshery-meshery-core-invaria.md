@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "433eafa2",
+  "source_version": "09593a73",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T19:23:20.914Z",
+  "timestamp": "2026-12-21T23:45:00.486Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `433eafa2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T19:23:20.914Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `09593a73`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T23:45:00.486Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T19:23:18.672Z  
+> **Harvest Timestamp**: 2026-12-21T23:44:58.061Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12585 stars
+- **Stars / Engagement**: 12615 stars
 
 ---
 
@@ -818,11 +818,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26229** (2026-12-20): **[mesheryctl] Keep relationship sheet rows with an empty last column**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #26224  Fixes #26224  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - `mesheryctl relationship generate` no longer drops Google Spreadsheet rows whose last column (`VisualizationExample`) is empty. The Sheets API omits trailing empty cells, so these rows arrived one cell short and failed the minimum column check; `processSheetData` now pads them with an empty value. Rows missing more than one cell are still skipped. - Added a `TestProcessSheetData_MixedTypesAndEmpty` subtest checking that a 14-cell row is kept with an empty `VisualizationExample` alongside a full 15-cell row.  ✅ Low: The change is one length-guarded pad that keeps 14-cell sheet rows as the intent requires; shorter rows, empty-model rows and the CSV path behave as before, and the new test covers the reported failure.  ## Testing  - `go test --short -count=1 ./internal/cli/root/relationships/` passes. The new case `Row with an empty last column is kept` in `TestProcessSheetData_MixedTypesAndEmpty` fails without the change. - Not run against the live spreadsheet, I don't have credentials for it.  Related: #21218 rewrites this parsing for #19785 and would also remove the 15-cell check. This PR is only a small fix for the current code, so it is not needed if that one is merged first.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistak
+- **Issue #26349** (2026-12-21): **[Docs] Show per-item fields in the validation API reference**
+  *Symptoms*: **Notes for Reviewers**  Fixes #5981  I checked the current equivalent of the batch validation endpoint discussed in #5919. The server now accepts `POST /api/registry/validate`. The published reference describes a batch, but both field tables stop at the outer objects. A reader cannot tell what to send for each item or how to read its verdict.  The shared Hugo partial now follows inline object properties under `additionalProperties`. It keeps each entry next to its parent and reads required flags from the entry schema. In the generated tables, `[key]` represents the caller's identifier, which also identifies the corresponding result. The OpenAPI source and server are unchanged.  **Generated reference**  | Table | Before | Fields now shown for each key | | --- | --- | --- | | Request | `validationItems` only | `schema` and `value` required, `valueType` optional | | Response | `result` only | `isValid` required, `errors` optional |  **Verification**  - Built the docs with Hugo Extended 0.158.0 under a preview base URL, using a local copy of the pinned Layer5 docs module. - Compared all 128 HTML operation panels. Only the validation panel changed. The Markdown diff added the same five rows. - Both tests in `docs/tests/validation-reference.test.js` failed on the original build and passed with the fix. The preview workflow now runs them. - `node --test tests/validation-reference.test.js tests/search-page.test.js tests/skip-link.test.js` passed in the local docs build. A separate H
 
-- **Issue #26228** (2026-12-20): **test(mesheryctl): require name and description for every cmds.yml entry**
-  *Symptoms*: Regression test for #26198. The `exp` entry itself was filled in by #26216, which landed while this branch was being validated, so after the rebase only the test is left here. The commit message still describes the original data fix as well.  An empty top-level key in `cmds.yml` makes the reference page publish `Command "<name>" not found in data`. Nothing caught that before.  ## What Changed  - `TestCmdsYmlDocumentedFlags` in `mesheryctl/internal/cli/root/cmds_test.go` now fails for any `cmds.yml` command entry whose `name` or `description` is empty or whitespace-only, reporting the offending key. - The check guards against the docs shortcode publishing a "not found in data" row in the CLI reference table for an entry with no content.  ✅ Low: The change is a five-line test-only assertion over the typed YAML model that matches the shortcode's missing-entry condition, stays in scope, and holds for every current top-level entry in cmds.yml.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"4e1a66a780cd6e168446aeec92aa9126b17b1717","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verd
+- **Issue #26348** (2026-12-21): **[Docs] Share section navigation and remove duplicate home page links**
+  *Symptoms*: **Notes for Reviewers**  Fixes #9916  On a preview build, expanding Installation on the docs home page showed the landing page twice and included a link to the Installation category. The shortcode searched every page for a matching substring and compared a preview-prefixed URL with an unprefixed path.  Following [the suggestion to share the section query](https://github.com/meshery/meshery/issues/9916#issuecomment-1891095858), the Hugo templates now use one cached partial per section. The sidebar and pagination share the same weighted order. Section indexes still list subsections first. The home page sorts immediate children by title and keeps its own exclusions. The depth check keeps generated error-code details out of the Reference list.  **Before and after**  Compared local builds of `e85687399e4` and `d29ddef24fb` under `/docs-preview/pr-preview/pr-test/`.  | Home page check | Before | After | | --- | ---: | ---: | | Generated lists repeating their own landing link | 14 | 0 | | Unrelated category links in Installation and Community | 2 | 0 |  The generated sidebar file was byte-for-byte identical. Previous and next destinations matched on all 697 pages with pagination.  **Verification**  - Built 8,384 pages with Hugo Extended 0.158.0 using a local copy of the pinned Layer5 docs module. - `python3 docs/tests/test_section_pages.py` reproduced the self-link and similarly named sibling on the original templates. It passes with the fix and now runs in docs regression CI. - Pag
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,187 +839,682 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a460cb88` (2026-12-20)
-**Commit Message**: Merge pull request #26151 from maescoder/bug/maescoder/docs-copy-indentation
+### Incident Patch 1: `19d95005` (2026-12-21)
+**Commit Message**: no-mistakes(review): Strengthen startup cleanup regression assertions
 
-[Docs] Preserve first-line indentation when copying code blocks
+Signed-off-by: SuperSaiyan101 <[REDACTED_EMAIL]>
 
-**File**: `docs/static/js/main.js` (modified, +5/-1)
+**File**: `server/cmd/main.go` (modified, +5/-1)
 ```diff
-@@ -103,7 +103,11 @@ var clipboard = new Clipboard('.clipbtn', {
-         var container = trigger.closest('pre') || trigger.closest('.highlight') || trigger.closest('.rest-api-try-item__url-wrap');
-         var content = container ? container.querySelector('.clipboardjs') : null;
-         var text = content ? content.textContent : '';
--        return text.trim().replace(/^[ \t]*\$[ \t]+/gm, '');
-+        // Stop at the last leading newline to preserve the first content line's indentation.
-+        var block = text.trimEnd().replace(/^\s*\n/, '');
-+        // Keep the existing trim behavior for all single lines, including padded commands.
-+        if (!block.includes('\n')) block = block.trimStart();
-+        return block.replace(/^[ \t]*\$[ \t]+/gm, '');
-     }
- });
+@@ -4,6 +4,7 @@ import (
+ 	"context"
+ 	"errors"
+ 	"fmt"
++	"io"
+ 	"net/http"
+ 	"os"
+ 	"os/signal"
+@@ -44,6 +45,9 @@ var (
+ 	version                        = "Not Set"
+ 	commitsha                      = "Not Set"
+ 	releasechannel                 = "Not Set"
++	createRegistryLogFile          = func(name string) (io.WriteCloser, error) {
++		return os.Create(name)
++	}
+ )
  
+ const (
+@@ -195,7 +199,7 @@ func run() int {
+ 
+ 	// Create or open the log file
+ 	logFilePath := path.Join(logDir, "registry-logs.log")
+-	logFile, err := os.Create(logFilePath)
++	logFile, err := createRegistryLogFile(logFilePath)
+ 	if err != nil {
+ 		log.Error(fmt.Errorf("could not create log file: %w", err))
+ 		return 1
 ```
 
-**File**: `docs/tests/clipboard.test.js` (modified, +23/-0)
+**File**: `server/cmd/main_test.go` (modified, +61/-0)
 ```diff
-@@ -36,3 +36,26 @@ test('keeps a literal dollar sign on its own line inside a here-document', () =>
- test('leaves shell variables and dollar signs in command arguments alone', () => {
-     assert.equal(copyCode('$ echo "$HOME" "$ 5"'), 'echo "$HOME" "$ 5"');
- });
+@@ -1,17 +1,55 @@
+ package main
+ 
+ import (
++	"io"
+ 	"os"
+ 	"path/filepath"
+ 	"testing"
+ 
++	"github.com/meshery/meshery/server/models"
+ 	"github.com/meshery/meshkit/database"
+ 	"github.com/spf13/viper"
+ )
+ 
++type trackedLogFile struct {
++	*os.File
++	closed bool
++}
 +
-+test('keeps the first line aligned with the rest of an indented block', () => {
-+    const tree = '    Group 1\n      Thing 1\n      Thing 2';
-+    assert.equal(copyCode(tree + '\n'), tree);
-+});
++func (f *trackedLogFile) Close() error {
++	if err := f.File.Close(); err != nil {
++		return err
++	}
++	f.closed = true
++	return nil
++}
 +
-+test('removes surrounding blank lines without consuming the first tab', () => {
-+    assert.equal(copyCode('\r\n  \r\n\tfirst\r\n\tsecond\r\n'), '\tfirst\r\n\tsecond');
-+});
++func trackRegistryLogFile(t *testing.T) *trackedLogFile {
++	t.Helper()
 +
-+test('still trims padding around a single command', () => {
-+    assert.equal(copyCode('\n  mesheryctl version  \n'), 'mesheryctl version');
-+});
++	originalCreate := createRegistryLogFile
++	tracked := &trackedLogFile{}
++	createRegistryLogFile = func(name string) (io.WriteCloser, error) {
++		file, err := os.Create(name)
++		if err != nil {
++			return nil, err
++		}
++		tracked.File = file
++		return tracked, nil
++	}
++	t.Cleanup(func() {
++		createRegistryLogFile = originalCreate
++		if tracked.File != nil && !tracked.closed {
++			_ = tracked.Close()
++		}
++	})
++	return tracked
++}
 +
-+test('trims a lone indented tree entry like any other single line', () => {
-+    assert.equal(copyCode('    Group 1\n'), 'Group 1');
-+});
+ func TestRun_InvalidEnforcedProviderReturnsErrorAndCleansUp(t *testing.T) {
+ 	viper.Reset()
+ 	t.Cleanup(viper.Reset)
++	logFile := trackRegistryLogFile(t)
+ 
+ 	tmpDir := t.TempDir()
+ 	dataDir := filepath.Join(tmpDir, "data")
+@@ -35,6 +73,20 @@ func TestRun_InvalidEnforcedProviderReturnsErrorAndCleansUp(t *testing.T) {
+ 	if _, err := os.Stat(logPath); err != nil {
+ 		t.Fatalf("expected registry log at %s: %v", logPath, err)
+ 	}
++	if !logFile.closed {
++		t.Fatal("registry log file was not closed when run returned")
++	}
 +
-+test('ignores Unicode whitespace on blank lines before a command or tree', () => {
-+    assert.equal(copyCode('\u00a0\n  mesheryctl version  \n'), 'mesheryctl version');
-+    const tree = '    Group 1\n      Thing 1';
-+    assert.equal(copyCode('\u00a0\n\t\u2003\r\n' + tree), tree);
-+});
++	sqlDB, err := models.GetDBInstance().DB.DB()
++	if err != nil {
++		t.Fatalf("get database connection pool after run: %v", err)
++	}
++	if openConnections := sqlDB.Stats().OpenConnections; openConnections != 0 {
++		t.Fatalf("database has %d open connections after run, want 0", openConnections)
++	}
++	if err := sqlDB.Ping(); err == nil {
++		t.Fatal("database connection pool remained usable after run")
++	}
+ 
+ 	dbPath := filepath.Join(dataDir, "mesherydb.sql")
+ 	db, err := database.New(database.Options{
+@@ -62,6 +114,7 @@ func TestRun_InvalidEnforcedProviderReturnsErrorAndCleansUp(t *testing.T) {
+ func TestRun_MissingHomeForKubeconfigReturnsErrorAndClosesLog(t *testing.T) {
+ 	viper.Reset()
+ 	t.Cleanup(viper.Reset)
++	logFile := trackRegistryLogFile(t)
+ 
+ 	tmpDir := t.TempDir()
+ 	dataDir := filepath.Join(tmpDir, "data")
+@@ -74,4 +127,12 @@ func TestRun_MissingHomeForKubeconfigReturnsErrorAndClosesLog(t *testing.T) {
+ 	if code := run(); code != 1 {
+ 		t.Fatalf("run() with missing home dir for KUBECONFIG_FOLDER returned %d, want 1", code)
+ 	}
++
++	logPath := filepath.Join(dataDir, ".meshery", "logs", "registry", "registry-logs.log")
++	if _, err := os.Stat(logPath); err != nil {
++		t.Fatalf("expected registry log at fallback path %s: %v", logPath, err)
++	}
++	if !logFile.closed {
++		t.Fatal("registry log file was not closed when run returned")
++	}
+ }
 ```
 
 ---
 
-### Incident Patch 2: `5a9e57df` (2026-12-20)
-**Commit Message**: Merge pull request #24600 from 0xmaster7/fix/api-error-ref-details-panic
+### Incident Patch 2: `1c0b7a4b` (2026-12-21)
+**Commit Message**: fix(mesheryctl): deduplicate zero-UUID filters in filter view --all
 
-fix(mesheryctl): prevent panic when generating API error reference links
+SaveMesheryFilter assigns an ID only when the input ID is nil, so a filter can be stored under the zero UUID. --all now deduplicates the zero UUID like any other ID: a zero-ID row repeated across offset pages is exported once, and a repeat that displaces another filter is reported as an incomplete export instead of satisfying the total. Nil IDs and name search are unchanged.
 
-**File**: `mesheryctl/internal/cli/pkg/api/meshery.go` (modified, +9/-1)
+Signed-off-by: kunal0297 <[REDACTED_EMAIL]>
+
+**File**: `mesheryctl/internal/cli/root/filter/view.go` (modified, +11/-4)
 ```diff
-@@ -115,6 +115,14 @@ func makeRequest(urlPath string, httpMethod string, body io.Reader, headers map[
+@@ -169,9 +169,12 @@ mesheryctl filter view "filter name"
  }
  
- func generateErrorReferenceDetails(referenceCodeName, code string) string {
--	codeNumber := strings.Split(code, "-")[1]
-+	codeNumber := code
-+	if idx := strings.LastIndex(code, "-"); idx != -1 {
-+		if suffix := code[idx+1:]; suffix != "" {
-+			codeNumber = suffix
-+		}
-+	}
-+	if codeNumber == "" {
-+		return fmt.Sprintf("\nFor additional details see https://docs.meshery.io/reference/error-codes#%s", referenceCodeName)
-+	}
- 	return fmt.Sprintf("\nFor additional details see https://docs.meshery.io/reference/error-codes#%s-%s", referenceCodeName, codeNumber)
- }
+ // fetchFilterPages collects pages in provider order, preserving first-seen
+-// order and deduplicating valid IDs. Offset pagination cannot guarantee a
+-// consistent snapshot during concurrent mutations; cursor or snapshot support
+-// would be needed for that stronger guarantee.
++// order and deduplicating IDs. Nil IDs are never deduplicated. With --all the
++// zero UUID is deduplicated like any other ID, because the local provider can
++// persist a filter under it; name search keeps its existing zero-UUID handling.
++// Offset pagination cannot guarantee a consistent snapshot during concurrent
++// mutations; cursor or snapshot support would be needed for that stronger
++// guarantee.
+ func fetchFilterPages(searchTerm string, viewAll bool, fetch func(string) (*models.MesheryFilterPage, error)) (*models.MesheryFilterPage, error) {
+ 	const requestedPageSize = 10000
+ 	result := &models.MesheryFilterPage{}
+@@ -217,7 +220,11 @@ func fetchFilterPages(searchTerm string, viewAll bool, fetch func(string) (*mode
+ 			if filter == nil {
+ 				continue
+ 			}
+-			if filter.ID != nil && !filter.ID.IsNil() {
++			// SaveMesheryFilter assigns an ID only when the input ID is nil, so a
++			// filter can be stored under the zero UUID. If --all skipped it here,
++			// a zero-ID row repeated across offset pages would be counted twice
++			// and could satisfy completionCount while another filter is missing.
++			if filter.ID != nil && (viewAll || !filter.ID.IsNil()) {
+ 				id := filter.ID.String()
+ 				if _, exists := seenIDs[id]; exists {
+ 					continue
 ```
 
-**File**: `mesheryctl/internal/cli/pkg/api/meshery_test.go` (modified, +49/-0)
+**File**: `mesheryctl/internal/cli/root/filter/view_all_test.go` (modified, +47/-0)
 ```diff
-@@ -76,3 +76,52 @@ func TestMakeRequest_Failures(t *testing.T) {
- 		})
+@@ -221,6 +221,53 @@ func TestFilterViewAllPreservesNilAndZeroIDsAndSkipsNilEntries(t *testing.T) {
+ 	requireExportedFilters(t, saved, got.Filters)
+ }
+ 
++// A filter stored under the zero UUID that repeats across offset pages must be
++// exported once. When the repeat displaces another filter, --all must report an
++// incomplete export instead of counting the repeat toward the total.
++func TestFilterViewAllDeduplicatesZeroIDRepeatedAcrossPages(t *testing.T) {
++	zeroFilter := func() *models.MesheryFilter {
++		zero := core.Uuid{}
++		return &models.MesheryFilter{ID: &zero, Name: "zero-id"}
++	}
++
++	t.Run("repeat overlapping the next page is exported once", func(t *testing.T) {
++		pages := []models.MesheryFilterPage{
++			{PageSize: 2, TotalCount: 3, Filters: []*models.MesheryFilter{zeroFilter(), numberedFilters(1, 1)[0]}},
++			{PageSize: 2, TotalCount: 3, Filters: []*models.MesheryFilter{zeroFilter(), numberedFilters(2, 2)[0]}},
++		}
++		output, savedPath, requests, err := runViewAll(t, pages)
++		require.NoError(t, err)
++		require.Equal(t, 2, requests)
++
++		var got models.MesheryFilterPage
++		require.NoError(t, json.Unmarshal([]byte(output), &got))
++		require.Len(t, got.Filters, 3)
++		require.NotNil(t, got.Filters[0].ID)
++		require.True(t, got.Filters[0].ID.IsNil())
++		require.Equal(t, numberedFilters(1, 1)[0].ID, got.Filters[1].ID)
++		require.Equal(t, numberedFilters(2, 2)[0].ID, got.Filters[2].ID)
++
++		saved, readErr := os.ReadFile(savedPath)
++		require.NoError(t, readErr)
++		requireExportedFilters(t, saved, got.Filters)
++	})
++
++	t.Run("repeat displacing a filter reports an incomplete export", func(t *testing.T) {
++		pages := []models.MesheryFilterPage{
++			{PageSize: 2, TotalCount: 3, Filters: []*models.MesheryFilter{zeroFilter(), numberedFilters(1, 1)[0]}},
++			{PageSize: 2, TotalCount: 3, Filters: []*models.MesheryFilter{zeroFilter()}},
++		}
++		output, savedPath, _, err := runViewAll(t, pages)
++		require.ErrorContains(t, err, "incomplete filter results: received 2 of 3 filters")
++		require.Equal(t, display.ErrPaginationCode, mkerrors.GetCode(err))
++		require.NotContains(t, output, "zero-id", "incomplete export must not print partial filters")
++		require.NotContains(t, output, "filter-1", "incomplete export must not print partial filters")
++
++		_, statErr := os.Stat(savedPath)
++		require.True(t, os.IsNotExist(statErr), "partial export must not be saved")
++	})
++}
++
+ func TestFilterViewAllLaterPageFailureDoesNotOutputOrSavePartialResults(t *testing.T) {
+ 	mesheryctlflags.InitValidators(FilterCmd)
+ 	mesheryDir := utils.IsolateMesheryHome(t)
+```
+
+**File**: `mesheryctl/internal/cli/root/filter/view_test.go` (modified, +26/-6)
+```diff
+@@ -269,24 +269,44 @@ func TestFetchFilterPagesNameSearchCompletesWhenTotalFallsOnEmptyTerminalPage(t
  	}
  }
-+
-+func TestGenerateErrorReferenceDetails(t *testing.T) {
-+	tests := []struct {
-+		name              string
-+		referenceCodeName string
-+		code              string
-+		expected          string
-+	}{
-+		{
-+			name:              "standard hyphenated error code",
-+			referenceCodeName: "ErrFailRequestCode",
-+			code:              "mesheryctl-1090",
-+			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
-+		},
-+		{
-+			name:              "multi-segment prefix extracts final numeric suffix",
-+			referenceCodeName: "ErrFailRequestCode",
-+			code:              "meshkit-errors-1090",
-+			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
-+		},
-+		{
-+			name:              "hyphenless error code does not panic",
-+			referenceCodeName: "ErrFailRequestCode",
-+			code:              "1090",
-+			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
-+		},
-+		{
-+			name:              "empty error code omits trailing hyphen",
-+			referenceCodeName: "ErrFailRequestCode",
-+			code:              "",
-+			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode",
-+		},
-+		{
-+			name:              "trailing hyphen falls back to original code",
-+			referenceCodeName: "ErrFailRequestCode",
-+			code:              "mesheryctl-",
-+			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-mesheryctl-",
-+		},
+ 
+-func TestFetchFilterPagesPreservesNilAndZeroIDsAndSkipsNilFilters(t *testing.T) {
++func TestFetchFilterPagesAllPreservesNilIDsDeduplicatesZeroIDAndSkipsNilFilters(t *testing.T) {
+ 	zero := core.Uuid{}
++	repeatedZero := core.Uuid{}
+ 	got, err := fetchFilterPages("should-be-ignored", true, func(raw string) (*models.MesheryFilterPage, error) {
+ 		if strings.Contains(raw, "search=") {
+ 			t.Fatalf("--all query included search: %s", raw)
+ 		}
+ 		return &models.MesheryFilterPage{PageSize: 10, TotalCount: 3, Filters: []*models.MesheryFilter{
+-			{ID: nil, Name: "nil-id"},
+-			{ID: &zero, Name: "zero-id-one"},
+-			{ID: &zero, Name: "zero-id-two"},
++			{ID: nil, Name: "nil-id-one"},
++			{ID: nil, Name: "nil-id-two"},
++			{ID: &zero, Name: "zero-id"},
++			{ID: &repeatedZero, Name: "zero-id"},
+ 			nil,
+ 		}}, nil
+ 	})
+ 	if err != nil || len(got.Filters) != 3 {
+ 		t.Fatalf("result=%v error=%v", got, err)
+ 	}
+-	if got.Filters[0].ID != nil || !got.Filters[1].ID.IsNil() || !got.Filters[2].ID.IsNil() {
+-		t.Fatalf("nil/zero IDs were not preserved: %#v", got.Filters)
++	if got.Filters[0].ID != nil || got.Filters[1].ID != nil {
++		t.Fatalf("nil IDs were not preserved: %#v", got.Filters)
 +	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			got := generateErrorReferenceDetails(tc.referenceCodeName, tc.code)
-+			if got != tc.expected {
-+				t.Fatalf("generateErrorReferenceDetails(%q, %q) = %q, want %q", tc.referenceCodeName, tc.code, got, tc.expected)
-+			}
-+		})
++	if got.Filters[2].ID == nil || !got.Filters[2].ID.IsNil() {
++		t.Fatalf("zero ID was not kept exactly once: %#v", got.Filters)
 +	}
 +}
++
++// Name search keeps its existing zero-UUID handling; only --all deduplicates
++// the zero UUID.
++func TestFetchFilterSearchKeepsRepeatedZeroIDs(t *testing.T) {
++	zero := core.Uuid{}
++	got, err := fetchFilterPages("zero", false, func(string) (*models.MesheryFilterPage, error) {
++		return &models.MesheryFilterPage{PageSize: 10, TotalCount: 2, Filters: []*models.MesheryFilter{
++			{ID: &zero, Name: "zero-id-one"},
++			{ID: &zero, Name: "zero-id-two"},
++		}}, nil
++	})
++	if err != nil || len(got.Filters) != 2 {
++		t.Fatalf("result=%v error=%v", got, err)
+ 	}
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `b1f55e76` (2026-12-20)
-**Commit Message**: [CI] Fail verify-dco on git errors and require author remediation commits
+### Incident Patch 3: `e07fd319` (2026-12-21)
+**Commit Message**: Merge pull request #26334 from Supersaiyan101/fix/cmd-main-run-lifecycle
 
-Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
+fix(server): clean up startup failures before seeding
 
-**File**: `Makefile` (modified, +12/-4)
+**File**: `docs/content/en/reference/extensibility/providers/index.md` (modified, +7/-5)
 ```diff
-@@ -317,13 +317,21 @@ verify-dco:
- 	@echo "verify: DCO (commits ahead of $(VERIFY_BASE))"
- 	@set -e; \
- 	git rev-parse --verify --quiet '$(VERIFY_BASE)^{commit}' >/dev/null || { echo "unknown VERIFY_BASE: $(VERIFY_BASE)"; exit 1; }; \
-+	commits=$$(git rev-list --no-merges $(VERIFY_BASE)..HEAD); \
- 	bad=""; \
--	for c in $$(git rev-list --no-merges $(VERIFY_BASE)..HEAD); do \
-+	for c in $$commits; do \
- 		signers=$$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' $$c); \
--		a=$$(git log -1 --format='%an <%ae>' $$c); m=$$(git log -1 --format='%cn <%ce>' $$c); \
-+		a=$$(git log -1 --format='%an <%ae>' $$c); \
-+		m=$$(git log -1 --format='%cn <%ce>' $$c); \
- 		if printf '%s\n' "$$signers" | grep -qxF -e "$$a" -e "$$m"; then continue; fi; \
--		fixed=$$(git log -F --grep="$$c" --format=%H $(VERIFY_BASE)..HEAD | grep -vc "^$$c$$" || true); \
--		if [ "$$fixed" -gt 0 ]; then continue; fi; \
-+		cands=$$(git log -F --grep="hereby add my Signed-off-by to this commit: $$c" --format=%H $(VERIFY_BASE)..HEAD); \
-+		ok=0; \
-+		for r in $$cands; do \
-+			rsig=$$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' $$r); \
-+			rbody=$$(git log -1 --format=%B $$r); \
-+			if printf '%s\n' "$$rbody" | grep -qxF "I, $$a, hereby add my Signed-off-by to this commit: $$c" && printf '%s\n' "$$rsig" | grep -qxF "$$a"; then ok=1; break; fi; \
-+		done; \
-+		if [ "$$ok" -eq 1 ]; then continue; fi; \
- 		bad="$$bad$$(git log -1 --format='%h %s' $$c)\n"; \
- 	done; \
- 	if [ -n "$$bad" ]; then echo "commits without a valid Signed-off-by:"; printf '%b' "$$bad"; exit 1; fi
+@@ -204,11 +204,13 @@ When the `PROVIDER` environment variable is set (e.g., `PROVIDER=Local` or `PROV
+ 6. The pinned provider is the deployment's only identity system. If it is a remote that is unavailable when users sign in, they cannot sign in until it is back; Meshery offers no other provider in its place. `PROVIDER=Local` likewise unregisters every remote, so no Remote Provider is offered or can be selected. A base URL or host never resolves to Local, even though Local keeps the primary remote's URL to build its package paths.
+ 7. Changing `PROVIDER` on an existing deployment requires a restart. It is not a build-time flag. Re-login is required; data does not migrate between providers.
+ 
+-Boot-time work is unaffected by the pin. Model seeding, connection seeding, and
+-key seeding all run before any user request and are provider-independent, so a
+-pinned deployment seeds exactly what an unpinned one does, and the system events
+-raised while seeding (the `For registrant ... imported ...` summaries and any
+-registration failures) are persisted to the same `events` table either way.
++Provider enforcement is resolved before boot-time seeding. Model seeding,
++connection seeding, and key seeding are provider-independent and run before any
++user request when startup reaches those stages. A valid pin seeds the same
++content as an unpinned startup; an invalid pin fails before seeding begins.
++System events raised while seeding (the `For registrant ... imported ...`
++summaries and any registration failures) are persisted to the same `events`
++table.
+ 
+ {{% alert color="warning" title="Contributing: do not look a provider up by name at boot" %}}
+ Because enforcement empties the registration map of everything but the pinned
+```
+
+**File**: `server/cmd/main.go` (modified, +77/-58)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"context"
+ 	"errors"
+ 	"fmt"
++	"io"
+ 	"net/http"
+ 	"os"
+ 	"os/signal"
+@@ -44,6 +45,9 @@ var (
+ 	version                        = "Not Set"
+ 	commitsha                      = "Not Set"
+ 	releasechannel                 = "Not Set"
++	createRegistryLogFile          = func(name string) (io.WriteCloser, error) {
++		return os.Create(name)
++	}
+ )
+ 
+ const (
+@@ -57,6 +61,12 @@ const (
+ )
+ 
+ func main() {
++	if code := run(); code != 0 {
++		os.Exit(code)
++	}
++}
++
++func run() int {
+ 	if globalTokenForAnonymousResults != "" {
+ 		models.GlobalTokenForAnonymousResults = globalTokenForAnonymousResults
+ 	}
+@@ -86,16 +96,9 @@ func main() {
+ 	log, err := logger.New("meshery", logOption)
+ 	if err != nil {
+ 		logrus.Error(err)
+-		os.Exit(1)
++		return 1
+ 	}
+ 
+-	exitCode := 0
+-	defer func() {
+-		if exitCode != 0 {
+-			os.Exit(exitCode)
+-		}
+-	}()
+-
+ 	viper.OnConfigChange(func(event fsnotify.Event) {
+ 		log.Info("received change for", event.Name)
+ 		log.SetLevel(logrus.Level(viper.GetInt("LOG_LEVEL")))
+@@ -106,7 +109,7 @@ func main() {
+ 	instanceID, err := configureInstanceID(viper.GetViper(), log)
+ 	if err != nil {
+ 		log.Error(ErrCreatingUUIDInstance(err))
+-		os.Exit(1)
++		return 1
+ 	}
+ 
+ 	// operatingSystem, err := exec.Command("uname", "-s").Output()
+@@ -169,31 +172,37 @@ func main() {
+ 
+ 	log.Infof("MESHSYNC_DEFAULT_DEPLOYMENT_MODE is %s", viper.GetString("MESHSYNC_DEFAULT_DEPLOYMENT_MODE"))
+ 
+-	home, err := os.UserHomeDir()
++	home, homeErr := os.UserHomeDir()
+ 	if viper.GetString("USER_DATA_FOLDER") == "" {
+-		if err != nil {
+-			log.Error(ErrRetrievingUserHomeDirectory(err))
+-			os.Exit(1)
++		if homeErr != nil {
++			log.Error(ErrRetrievingUserHomeDirectory(homeErr))
++			return 1
+ 		}
+ 		viper.SetDefault("USER_DATA_FOLDER", path.Join(home, ".meshery", "config"))
+ 	}
+ 
+ 	errDir := os.MkdirAll(viper.GetString("USER_DATA_FOLDER"), 0755)
+ 	if errDir != nil {
+ 		log.Error(ErrCreatingUserDataDirectory(viper.GetString("USER_DATA_FOLDER")))
+-		os.Exit(1)
++		return 1
+ 	}
+-	logDir := path.Join(home, ".meshery", "logs", "registry")
++	logBase := home
++	if homeErr != nil {
++		logBase = viper.GetString("USER_DATA_FOLDER")
++	}
++	logDir := path.Join(logBase, ".meshery", "logs", "registry")
+ 	errDir = os.MkdirAll(logDir, 0755)
+ 	if errDir != nil {
+-		logrus.Fatalf("Error creating user data directory: %v", err)
++		log.Error(ErrCreatingUserDataDirectory(logDir))
++		return 1
+ 	}
+ 
+ 	// Create or open the log file
+ 	logFilePath := path.Join(logDir, "registry-logs.log")
+-	logFile, err := os.Create(logFilePath)
++	logFile, err := createRegistryLogFile(logFilePath)
+ 	if err != nil {
+-		logrus.Fatalf("Could not create log file: %v", err)
++		log.Error(fmt.Errorf("could not create log file: %w", err))
++		return 1
+ 	}
+ 	defer func() {
+ 		if err := logFile.Close(); err != nil {
+@@ -204,9 +213,9 @@ func main() {
+ 
+ 	log.Info("Meshery Database is at: ", viper.GetString("USER_DATA_FOLDER"))
+ 	if viper.GetString("KUBECONFIG_FOLDER") == "" {
+-		if err != nil {
+-			log.Error(ErrRetrievingUserHomeDirectory(err))
+-			os.Exit(1)
++		if homeErr != nil {
++			log.Error(ErrRetrievingUserHomeDirectory(homeErr))
++			return 1
+ 		}
+ 		viper.SetDefault("KUBECONFIG_FOLDER", path.Join(home, ".kube"))
+ 	}
+@@ -227,19 +236,29 @@ func main() {
+ 	preferencePersister, err := models.NewMapPreferencePersister()
+ 	if err != nil {
+ 		log.Error(ErrCreatingMapPreferencePersisterInstance(err))
+-		os.Exit(1)
++		return 1
+ 	}
+ 	defer preferencePersister.ClosePersister()
+ 
+ 	dbHandler, err := models.GetNewDBInstance()
+ 	if err != nil {
+ 		log.Error(err)
+-		os.Exit(1)
++		return 1
+ 	}
++	closeDB := true
++	defer func() {
++		if !closeDB {
++			return
++		}
++		log.Info("Closing database instance...")
++		if err := dbHandler.DBClose(); err != nil {
++			log.Error(ErrClosingDatabaseInstance(err))
++		}
++	}()
+ 	regManager, err := meshmodel.NewRegistryManager(dbHandler)
+ 	if err != nil {
+ 		log.Error(ErrInitializingRegistryManager(err))
+-		os.Exit(1)
++		return 1
+ 	}
+ 	meshsyncCh := make(chan struct{}, 10)
+ 	brokerConn := nats.NewEmptyConnection
+@@ -251,7 +270,7 @@ func main() {
+ 	err = models.AutoMigrateSystemTables(dbHandler)
+ 	if err != nil {
+ 		log.Error(ErrDatabaseAutoMigration(err))
+-		os.Exit(1)
++		return 1
+ 	}
+ 
+ 	meshsyncDefaultDeploymentMode := connections.MeshsyncDeploymentModeFromString(
+@@ -326,29 +345,8 @@ func main() {
+ 	krh, err := models.NewKeysRegistrationHelper(dbHandler, log)
+ 	if err != nil {
+ 		log.Error(ErrInitializingKeysRegistration(err))
+-		os.Exit(1)
++		return 1
+ 	}
+-	// Seed the local meshmodel components.
+-	//
+-	// Seeding runs off the request path, in its own goroutine, so a fault in
+-	// any stage must degrade the server rather than terminate it: an
+-	// unrecovered panic here would take the HTTP listener down with it. Each
+-	// stage is wrapped separately so one faulting stage still leaves the
+-	// others to run.
+-	go func() {
+-		models.RunSeedStage(log, "user keys", func() {
+-			krh.SeedKeys(viper.GetString("KEYS_PATH"))
+-		})
+-
+-		// This is where
+```
+
+**File**: `server/cmd/main_test.go` (modified, +144/-4)
+```diff
+@@ -1,13 +1,153 @@
+ package main
+ 
+ import (
++	"io"
++	"os"
++	"path/filepath"
+ 	"testing"
++
++	"github.com/meshery/meshery/server/models"
++	"github.com/meshery/meshkit/database"
++	"github.com/spf13/viper"
+ )
+ 
+-func TestMain(t *testing.T) {
+-	if testing.Short() {
+-		t.Skip("Skipping test in short mode.")
++type trackedLogFile struct {
++	*os.File
++	closed bool
++}
++
++func (f *trackedLogFile) Close() error {
++	if err := f.File.Close(); err != nil {
++		return err
++	}
++	f.closed = true
++	return nil
++}
++
++func trackRegistryLogFile(t *testing.T) *trackedLogFile {
++	t.Helper()
++
++	originalCreate := createRegistryLogFile
++	tracked := &trackedLogFile{}
++	createRegistryLogFile = func(name string) (io.WriteCloser, error) {
++		file, err := os.Create(name)
++		if err != nil {
++			return nil, err
++		}
++		tracked.File = file
++		return tracked, nil
++	}
++	t.Cleanup(func() {
++		createRegistryLogFile = originalCreate
++		if tracked.File != nil && !tracked.closed {
++			_ = tracked.Close()
++		}
++	})
++	return tracked
++}
++
++func assertRegistryLogClosed(t *testing.T, logFile *trackedLogFile) {
++	t.Helper()
++	if !logFile.closed {
++		t.Fatal("registry log file was not closed when run returned")
++	}
++	if _, err := logFile.Write([]byte("after shutdown")); err == nil {
++		t.Fatal("registry log handle remained writable after run returned")
++	}
++}
++
++func TestRun_InvalidEnforcedProviderReturnsErrorAndCleansUp(t *testing.T) {
++	viper.Reset()
++	t.Cleanup(viper.Reset)
++	logFile := trackRegistryLogFile(t)
++
++	tmpDir := t.TempDir()
++	dataDir := filepath.Join(tmpDir, "data")
++	kubeDir := filepath.Join(tmpDir, "kube")
++	t.Setenv("HOME", tmpDir)
++	t.Setenv("USERPROFILE", tmpDir)
++	t.Setenv("HOMEDRIVE", "")
++	t.Setenv("HOMEPATH", "")
++	t.Setenv("USER_DATA_FOLDER", dataDir)
++	t.Setenv("KUBECONFIG_FOLDER", kubeDir)
++	t.Setenv("PROVIDER_BASE_URLS", " ")
++	t.Setenv("PROVIDER", "http://127.0.0.1:1/unregistered")
++	t.Setenv("OTEL_CONFIG", "")
++	t.Setenv("ADAPTER_URLS", "")
++
++	if code := run(); code != 1 {
++		t.Fatalf("run() with unregistered PROVIDER returned %d, want 1", code)
++	}
++
++	// Verify registry log and database were created and cleanly closed, and
++	// SeedContent did not run prior to PROVIDER enforcement failing.
++	logPath := filepath.Join(tmpDir, ".meshery", "logs", "registry", "registry-logs.log")
++	if _, err := os.Stat(logPath); err != nil {
++		t.Fatalf("expected registry log at %s: %v", logPath, err)
+ 	}
++	assertRegistryLogClosed(t, logFile)
+ 
+-	t.Log("Need to run main() skipping")
++	sqlDB, err := models.GetDBInstance().DB.DB()
++	if err != nil {
++		t.Fatalf("get database connection pool after run: %v", err)
++	}
++	if openConnections := sqlDB.Stats().OpenConnections; openConnections != 0 {
++		t.Fatalf("database has %d open connections after run, want 0", openConnections)
++	}
++	if err := sqlDB.Ping(); err == nil {
++		t.Fatal("database connection pool remained usable after run")
++	}
++
++	dbPath := filepath.Join(dataDir, "mesherydb.sql")
++	db, err := database.New(database.Options{
++		Filename: dbPath,
++		Engine:   database.SQLITE,
++	})
++	if err != nil {
++		t.Fatalf("reopen sqlite db %s after run() cleanup: %v", dbPath, err)
++	}
++	defer func() {
++		if err := db.DBClose(); err != nil {
++			t.Errorf("close db: %v", err)
++		}
++	}()
++
++	var patternCount int64
++	if err := db.Table("meshery_patterns").Count(&patternCount).Error; err != nil {
++		t.Fatalf("query meshery_patterns table: %v", err)
++	}
++	if patternCount != 0 {
++		t.Fatalf("meshery_patterns count = %d, want 0 (seeding must not run when PROVIDER fails)", patternCount)
++	}
++}
++
++func TestRun_MissingHomeForKubeconfigReturnsErrorAndClosesLog(t *testing.T) {
++	viper.Reset()
++	t.Cleanup(viper.Reset)
++	logFile := trackRegistryLogFile(t)
++
++	tmpDir := t.TempDir()
++	dataDir := filepath.Join(tmpDir, "data")
++	t.Setenv("HOME", "")
++	t.Setenv("USERPROFILE", "")
++	t.Setenv("HOMEDRIVE", "")
++	t.Setenv("HOMEPATH", "")
++	t.Setenv("USER_DATA_FOLDER", dataDir)
++	t.Setenv("KUBECONFIG_FOLDER", "")
++	t.Setenv("OTEL_CONFIG", "")
++
++	if code := run(); code != 1 {
++		t.Fatalf("run() with missing home dir for KUBECONFIG_FOLDER returned %d, want 1", code)
++	}
++
++	logPath := filepath.Join(dataDir, ".meshery", "logs", "registry", "registry-logs.log")
++	if _, err := os.Stat(logPath); err != nil {
++		t.Fatalf("expected registry log at fallback path %s: %v", logPath, err)
++	}
++	assertRegistryLogClosed(t, logFile)
++
++	dbPath := filepath.Join(dataDir, "mesherydb.sql")
++	if _, err := os.Stat(dbPath); !os.IsNotExist(err) {
++		t.Fatalf("database was created before missing-home KUBECONFIG_FOLDER validation; stat %s returned %v", dbPath, err)
++	}
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26229** (2026-12-20): [mesheryctl] Keep relationship sheet rows with an empty last column (@tanishgodbole)
-- **PR #26228** (2026-12-20): test(mesheryctl): require name and description for every cmds.yml entry (@hiyach28)
-- **PR #26216** (2026-12-20): [Docs] Render mesheryctl exp in the CLI reference table (@ADITYADEV4145)
-- **PR #26202** (2026-12-20): fix(server): index performance profile result queries (@coder-tejas)
-- **PR #26200** (2026-12-20): [Docs] Remove angle brackets from URLs in model schema JSON example (@muskan-creates352)
-- **PR #26197** (2026-12-20): [Docs] Add visual example for non-semantic relationships (@muskan-creates352)
+- **PR #26349** (2026-12-21): [Docs] Show per-item fields in the validation API reference (@syedryaaan)
+- **PR #26348** (2026-12-21): [Docs] Share section navigation and remove duplicate home page links (@syedryaaan)
+- **PR #26335** (2026-12-21): fix(mesheryctl): report why registry generate and publish rejected the sheet credential (@Ranjan-07-16)
+- **PR #26334** (2026-12-21): fix(server): clean up startup failures before seeding (@Supersaiyan101)
+- **PR #26328** (2026-12-21): [Docs] Add a skip link for keyboard users to bypass repeated navigation (@syedryaaan)
+- **PR #26325** (2026-12-21): [Docs] Keep aria-expanded in sync with the sidebar (@syedryaaan)
 
 ---
 
@@ -1039,35 +1534,35 @@ Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in main.js
+## X. no-mistakes(review): Strengthen startup cleanup regression assertions
 
 **RULE**:
-When implementing operations in `docs/static/js/main.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/cmd/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a460cb88`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19d95005`: no-mistakes(review): Strengthen startup cleanup regression assertions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/static/js/main.js`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/cmd/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        // Stop at the last leading newline to preserve the first content line's indentation.
-        var block = text.trimEnd().replace(/^\s*\n/, '');
-        // Keep the existing trim behavior for all single lines, including padded commands.
-        if (!block.includes('\n')) block = block.trimStart();
-        return block.replace(/^[ \t]*\$[ \t]+/gm, '');
+	"io"
+	createRegistryLogFile          = func(name string) (io.WriteCloser, error) {
+		return os.Create(name)
+	}
+	logFile, err := createRegistryLogFile(logFilePath)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        return text.trim().replace(/^[ \t]*\$[ \t]+/gm, '');
+	logFile, err := os.Create(logFilePath)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a460cb88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19d95005` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

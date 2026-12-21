@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T23:30:56.787Z",
+  "last_updated": "2026-12-21T23:45:05.511Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3141,14 +3141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fastify-fastify",
-      "content_hash": "726d5e37878b398eb0acecd05038b36803051295a0772165efbf8d27299fe3bb",
-      "verified_at": "2026-12-16T03:37:59.545Z",
+      "content_hash": "5d6ff087b3092edbb4fd8e57a85011a2ddf7c040d7bb7432b72e1c4d7feeaa19",
+      "verified_at": "2026-12-21T23:44:53.165Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T03:37:59.545Z"
+      "last_updated": "2026-12-21T23:44:53.165Z"
     },
     "expressjs/express": {
       "repository": "expressjs/express",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "3f41fad14294aa1a2840f627561507136a22446b10b414f273cc7f3b31e75ccf",
-      "verified_at": "2026-12-20T19:23:20.550Z",
+      "content_hash": "0cc70562cbd74a8d3a18384152e6eb369d9ca13c4ad22471891ad74d6c0f2afb",
+      "verified_at": "2026-12-21T23:45:00.035Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T19:23:20.550Z"
+      "last_updated": "2026-12-21T23:45:00.035Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -8046,14 +8046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-transact-rs-sqlx",
-      "content_hash": "e378afb66b651dee2a0761354a0a457f7a713bb27d9efd7d1d5bc5589a678339",
-      "verified_at": "2026-12-20T06:22:14.319Z",
+      "content_hash": "02d86785bc4bb1919791fb73e06fbb6b6cf4532594f75751f6db4e837b61eabe",
+      "verified_at": "2026-12-21T23:44:51.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T06:22:14.319Z"
+      "last_updated": "2026-12-21T23:44:51.257Z"
     },
     "bergside/typeui": {
       "repository": "bergside/typeui",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "9774f7aa6433be9c4c6d0b504c433322352c49488dcbd8c708baa45c2c60ae91",
-      "verified_at": "2026-12-19T08:33:31.487Z",
+      "content_hash": "06adad9bd3ce3e21a91d4180a8ea0f9fcd5050a5d038976bfe0de56dad304eac",
+      "verified_at": "2026-12-21T23:45:05.510Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T08:33:31.487Z"
+      "last_updated": "2026-12-21T23:45:05.510Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",

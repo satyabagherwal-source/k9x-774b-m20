@@ -2003,10 +2003,10 @@
     "repository": "fastify/fastify",
     "platform": "github",
     "sourceUrl": "https://github.com/fastify/fastify",
-    "sourceVersion": "b7b06cf4",
+    "sourceVersion": "780cf49b",
     "license": "MIT",
-    "contentHash": "726d5e37878b398eb0acecd05038b36803051295a0772165efbf8d27299fe3bb",
-    "lastHarvestedAt": "2026-12-16T03:37:59.535Z",
+    "contentHash": "5d6ff087b3092edbb4fd8e57a85011a2ddf7c040d7bb7432b72e1c4d7feeaa19",
+    "lastHarvestedAt": "2026-12-21T23:44:53.026Z",
     "learningId": "learn-github-fastify-fastify"
   },
   "expressjs-express": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "433eafa2",
+    "sourceVersion": "09593a73",
     "license": "Apache-2.0",
-    "contentHash": "3f41fad14294aa1a2840f627561507136a22446b10b414f273cc7f3b31e75ccf",
-    "lastHarvestedAt": "2026-12-20T19:23:20.540Z",
+    "contentHash": "0cc70562cbd74a8d3a18384152e6eb369d9ca13c4ad22471891ad74d6c0f2afb",
+    "lastHarvestedAt": "2026-12-21T23:45:00.024Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -5283,10 +5283,10 @@
     "repository": "transact-rs/sqlx",
     "platform": "github",
     "sourceUrl": "https://github.com/transact-rs/sqlx",
-    "sourceVersion": "0e56a91b",
+    "sourceVersion": "b509740f",
     "license": "Apache-2.0",
-    "contentHash": "e378afb66b651dee2a0761354a0a457f7a713bb27d9efd7d1d5bc5589a678339",
-    "lastHarvestedAt": "2026-12-20T06:22:14.309Z",
+    "contentHash": "02d86785bc4bb1919791fb73e06fbb6b6cf4532594f75751f6db4e837b61eabe",
+    "lastHarvestedAt": "2026-12-21T23:44:51.245Z",
     "learningId": "learn-github-transact-rs-sqlx"
   },
   "bergside-typeui": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "7cfad537",
+    "sourceVersion": "74d0ec43",
     "license": "Apache-2.0",
-    "contentHash": "9774f7aa6433be9c4c6d0b504c433322352c49488dcbd8c708baa45c2c60ae91",
-    "lastHarvestedAt": "2026-12-19T08:33:31.478Z",
+    "contentHash": "06adad9bd3ce3e21a91d4180a8ea0f9fcd5050a5d038976bfe0de56dad304eac",
+    "lastHarvestedAt": "2026-12-21T23:45:05.498Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

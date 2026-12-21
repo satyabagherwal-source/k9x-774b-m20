@@ -20901,3 +20901,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-huggingfaceswarms-smolswarm-9b` | `https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-21T23:30:44.008Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `d53264db` | Multi-dimensional audit evidence | 2026-12-21T23:30:56.777Z |
 | `learn-dom-d-2434814c` | `project://hf-huggingfaceswarms-smolswarm-9b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md` | 2026-12-21T23:31:30.389Z |
+| `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `b509740f` | Multi-dimensional audit evidence | 2026-12-21T23:44:51.245Z |
+| `learn-github-fastify-fastify` | `https://github.com/fastify/fastify` | `780cf49b` | Multi-dimensional audit evidence | 2026-12-21T23:44:53.026Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `09593a73` | Multi-dimensional audit evidence | 2026-12-21T23:45:00.024Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `74d0ec43` | Multi-dimensional audit evidence | 2026-12-21T23:45:05.498Z |

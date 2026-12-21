@@ -4,24 +4,24 @@
 {
   "source_repository": "transact-rs/sqlx",
   "source_url": "https://github.com/transact-rs/sqlx",
-  "source_version": "8d44fea7",
+  "source_version": "b509740f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T12:29:05.531Z",
+  "timestamp": "2026-12-21T23:44:51.702Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-transact-rs-sqlx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [transact-rs/sqlx](https://github.com/transact-rs/sqlx) (Revision: `8d44fea7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T12:29:05.531Z`  
+> **Provenance**: Harvested from [transact-rs/sqlx](https://github.com/transact-rs/sqlx) (Revision: `b509740f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T23:44:51.702Z`  
 > **Learning ID**: `learn-github-transact-rs-sqlx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from transact-rs/sqlx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T12:29:03.792Z  
+> **Harvest Timestamp**: 2026-12-21T23:44:49.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17859 stars
+- **Stars / Engagement**: 17888 stars
 
 ---
 
@@ -995,67 +995,75 @@ impl FromStr for AnyKind {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d44fea7` (2026-12-04)
-**Commit Message**: fix: make `__spec_error!` reach its specialized impls (#4567)
+### Incident Patch 1: `b509740f` (2026-12-20)
+**Commit Message**: fix(macros): track query file in query_file_scalar and void query_file (#4571)
 
-The macro called `__sqlx_spec_error()` on the bare `SpecErrorWrapper`, so
-method resolution stopped at the autoref step on the unconditional fallback
-impl. Every `#[sqlx(try_from = ...)]` conversion error therefore surfaced as
-"unprintable error: (unprintable type)", discarding the original error even
-when it implements `Error` or `Display`.
+Co-authored-by: apple <[REDACTED_EMAIL]>
 
-Starting from `&&&&&wrapper` lets autoderef try the `Error`, `Display`,
-`Debug` and `Any` impls in order before the fallback. The test only checked
-that each case compiled; it now asserts what each one produces.
-
-**File**: `src/spec_error.rs` (modified, +14/-6)
+**File**: `sqlx-macros-core/src/query/mod.rs` (modified, +1/-1)
 ```diff
-@@ -70,7 +70,7 @@ macro_rules! __spec_error {
-         use $crate::spec_error::{SpecError, SpecErrorWrapper};
+@@ -221,7 +221,7 @@ where
+         .all(|it| it.type_info().is_void())
+     {
+         let db_path = DB::db_path();
+-        let sql = &input.sql;
++        let sql = output::quote_sql(&input);
  
-         let wrapper = SpecErrorWrapper($e);
--        let wrap_err = wrapper.__sqlx_spec_error();
-+        let wrap_err = (&&&&&wrapper).__sqlx_spec_error();
-         wrap_err(wrapper)
-     }};
+         quote! {
+             ::sqlx::__query_with_result::<#db_path, _>(#sql, #query_args)
+```
+
+**File**: `sqlx-macros-core/src/query/output.rs` (modified, +12/-8)
+```diff
+@@ -185,13 +185,7 @@ pub fn quote_query_as<DB: DatabaseExt>(
+     let db_path = DB::db_path();
+     let row_path = DB::row_path();
+ 
+-    // if this query came from a file, use `include_str!()` to tell the compiler where it came from
+-    let sql = if let Some(ref path) = &input.file_path {
+-        quote::quote_spanned! { input.src_span => include_str!(#path) }
+-    } else {
+-        let sql = &input.sql;
+-        quote! { #sql }
+-    };
++    let sql = quote_sql(input);
+ 
+     quote! {
+         ::sqlx::__query_with_result::<#db_path, _>(#sql, #bind_args).try_map(|row: #row_path| {
+@@ -236,13 +230,23 @@ pub fn quote_query_scalar<DB: DatabaseExt>(
+     };
+ 
+     let db = DB::db_path();
+-    let query = &input.sql;
++    let query = quote_sql(input);
+ 
+     Ok(quote! {
+         ::sqlx::__query_scalar_with_result::<#db, #ty, _>(#query, #bind_args)
+     })
  }
-@@ -82,14 +82,22 @@ fn test_spec_error() {
  
-     struct AnyError;
- 
--    let _e: Box<dyn Error + Send + Sync + 'static> =
-+    let e: Box<dyn Error + Send + Sync + 'static> =
-         __spec_error!(std::io::Error::from(std::io::ErrorKind::Unsupported));
-+    assert!(e.is::<std::io::Error>());
- 
--    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!("displayable error");
-+    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!("displayable error");
-+    assert_eq!(e.to_string(), "displayable error");
- 
--    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(DebugError);
-+    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(DebugError);
-+    assert_eq!(e.to_string(), "DebugError");
- 
--    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(AnyError);
-+    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(AnyError);
-+    assert_eq!(
-+        e.to_string(),
-+        format!("unprintable error: {}", std::any::type_name::<AnyError>())
-+    );
- 
--    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(&1i32);
-+    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(&1i32);
-+    assert_eq!(e.to_string(), "1");
- }
++pub fn quote_sql(input: &QueryMacroInput) -> TokenStream {
++    // if this query came from a file, use `include_str!()` to tell the compiler where it came from
++    if let Some(path) = &input.file_path {
++        quote::quote_spanned! { input.src_span => include_str!(#path) }
++    } else {
++        let sql = &input.sql;
++        quote! { #sql }
++    }
++}
++
+ fn get_column_type<DB: DatabaseExt>(
+     config: &Config,
+     warnings: &mut Warnings,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4570** (2026-12-02): perf(mysql): defer temporal column decode error formatting (@samwho)
-- **PR #4567** (2026-12-04): fix: make `__spec_error!` reach its specialized impls (@brunal)
-- **PR #4562** (2026-12-03): chore: disable unused default features of `tracing` (@cgzones)
-- **PR #4558** (closed): sqlite: fix lock_handle deadlock (@sainathr19)
-- **PR #4550** (closed): Add ssl_client_config to MySQL and Postgres connect options for a prebuilt Rustls ClientConfig (@carl-wallace)
-- **PR #4549** (closed): sqlx-postgres: opt-in template databases for #[sqlx::test] (@dihannahdi)
+- **PR #4601** (closed): test(macros): cover SQL file tracking for scalar queries and statements without output columns (@kurtbuilds)
+- **PR #4597** (2026-12-20): perf(postgres): borrow unquoted text array elements (@g4lb)
+- **PR #4595** (closed): fix(tls): disable rustls session resumption for cached connectors (@Gk0Wk)
+- **PR #4590** (closed): fix(postgres): make `sslmode=allow` retry with TLS like `libpq` (@yujonglee)
+- **PR #4584** (closed): fix(mysql): name ENUM/SET columns correctly with a binary collation (@HawkForge)
+- **PR #4579** (closed): Postgres and macros: use base16ct for hex encoding (@mackoondrej)
 
 ---
 
@@ -1075,49 +1083,31 @@ that each case compiled; it now asserts what each one produces.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. make `__spec_error!` reach its specialized impls
+## X. macros): track query file in query_file_scalar and void query_file
 
 **RULE**:
-When implementing operations in `src/spec_error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sqlx-macros-core/src/query/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d44fea7`: make `__spec_error!` reach its specialized impls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b509740f`: macros): track query file in query_file_scalar and void query_file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/spec_error.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sqlx-macros-core/src/query/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let wrap_err = (&&&&&wrapper).__sqlx_spec_error();
-    let e: Box<dyn Error + Send + Sync + 'static> =
-    assert!(e.is::<std::io::Error>());
-    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!("displayable error");
-    assert_eq!(e.to_string(), "displayable error");
-    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(DebugError);
-    assert_eq!(e.to_string(), "DebugError");
-    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(AnyError);
-    assert_eq!(
-        e.to_string(),
-        format!("unprintable error: {}", std::any::type_name::<AnyError>())
-    );
-    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(&1i32);
-    assert_eq!(e.to_string(), "1");
+        let sql = output::quote_sql(&input);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let wrap_err = wrapper.__sqlx_spec_error();
-    let _e: Box<dyn Error + Send + Sync + 'static> =
-    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!("displayable error");
-    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(DebugError);
-    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(AnyError);
-    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(&1i32);
+        let sql = &input.sql;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d44fea7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b509740f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

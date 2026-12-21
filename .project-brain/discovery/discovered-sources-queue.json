@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T23:31:35.169Z",
+  "updated_at": "2026-12-21T23:45:15.558Z",
   "stats": {
-    "total_discovered": 21492,
-    "approved_pending_harvest": 20445,
+    "total_discovered": 21496,
+    "approved_pending_harvest": 20447,
     "harvested_count": 0,
-    "rejected_count": 1047,
+    "rejected_count": 1049,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20425,
+      "COMMUNITY_AND_EXPERT": 20429,
       "OFFICIAL_DOCUMENTATION": 615,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -465526,6 +465526,80 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
         "fileName": "crossplane-crossplane-learnings.md"
+      }
+    },
+    "SRC-CFE9A2F309CA": {
+      "id": "SRC-CFE9A2F309CA",
+      "url": "http://127.0.0.1:${fastify.server.address(",
+      "title": "http://127.0.0.1:${fastify.server.address(",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T23:45:12.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fastify-fastify-learnings.md",
+        "fileName": "fastify-fastify-learnings.md"
+      }
+    },
+    "SRC-A02C6B1D6372": {
+      "id": "SRC-A02C6B1D6372",
+      "url": "https://cla/",
+      "title": "https://cla/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:45:13.061Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fastify-fastify-learnings.md",
+        "fileName": "fastify-fastify-learnings.md"
+      }
+    },
+    "SRC-D753B608BA75": {
+      "id": "SRC-D753B608BA75",
+      "url": "https://github.com/meshery/meshery/issues/9916",
+      "title": "https://github.com/meshery/meshery/issues/9916",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:45:15.296Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-90322DA179A2": {
+      "id": "SRC-90322DA179A2",
+      "url": "http://127.0.0.1:1/unregistered",
+      "title": "http://127.0.0.1:1/unregistered",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T23:45:15.558Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
       }
     }
   }

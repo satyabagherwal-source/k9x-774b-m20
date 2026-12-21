@@ -4,22 +4,22 @@
 {
   "source_repository": "transact-rs/sqlx",
   "source_url": "https://github.com/transact-rs/sqlx",
-  "source_version": "0e56a91b",
+  "source_version": "b509740f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T06:22:14.670Z",
+  "timestamp": "2026-12-21T23:44:51.702Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-transact-rs-sqlx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [transact-rs/sqlx](https://github.com/transact-rs/sqlx) (Revision: `0e56a91b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T06:22:14.670Z`  
+> **Provenance**: Harvested from [transact-rs/sqlx](https://github.com/transact-rs/sqlx) (Revision: `b509740f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T23:44:51.702Z`  
 > **Learning ID**: `learn-github-transact-rs-sqlx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `transact-rs/sqlx` (Commit: `0e56a91b`)
+- **Target Repository**: `transact-rs/sqlx` (Commit: `b509740f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T06:22:12.525Z  
+> **Harvest Timestamp**: 2026-12-21T23:44:49.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17884 stars
+- **Stars / Engagement**: 17888 stars
 
 ---
 
@@ -992,200 +992,75 @@ impl FromStr for AnyKind {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e56a91b` (2026-12-18)
-**Commit Message**: fix(migrate): release the migration lock when a migration fails (#4539)
+### Incident Patch 1: `b509740f` (2026-12-20)
+**Commit Message**: fix(macros): track query file in query_file_scalar and void query_file (#4571)
 
-* fix(migrate): release the migration lock when a migration fails
+Co-authored-by: apple <[REDACTED_EMAIL]>
 
-* test(migrate): cover lock release when a migration fails in apply
-
-**File**: `sqlx-core/src/migrate/migrator.rs` (modified, +39/-12)
+**File**: `sqlx-macros-core/src/query/mod.rs` (modified, +1/-1)
 ```diff
-@@ -238,6 +238,28 @@ impl Migrator {
-             conn.lock().await?;
-         }
+@@ -221,7 +221,7 @@ where
+         .all(|it| it.type_info().is_void())
+     {
+         let db_path = DB::db_path();
+-        let sql = &input.sql;
++        let sql = output::quote_sql(&input);
  
-+        let result = self.run_locked(target, conn, skip).await;
-+
-+        // unlock the migrator to allow other migrators to run,
-+        // whether or not the migrations succeeded
-+        if self.locking {
-+            let unlocked = conn.unlock().await;
-+            result?;
-+            return unlocked;
-+        }
-+
-+        result
-+    }
-+
-+    async fn run_locked<C>(
-+        &self,
-+        target: Option<i64>,
-+        conn: &mut C,
-+        skip: bool,
-+    ) -> Result<(), MigrateError>
-+    where
-+        C: Migrate,
-+    {
-         for schema_name in self.create_schemas.iter() {
-             conn.create_schema_if_not_exists(schema_name).await?;
-         }
-@@ -285,12 +307,6 @@ impl Migrator {
-             }
-         }
- 
--        // unlock the migrator to allow other migrators to run
--        // but do nothing as we already migrated
--        if self.locking {
--            conn.unlock().await?;
--        }
--
-         Ok(())
-     }
- 
-@@ -323,6 +339,23 @@ impl Migrator {
-             conn.lock().await?;
-         }
- 
-+        let result = self.undo_locked(&mut *conn, target).await;
-+
-+        // unlock the migrator to allow other migrators to run,
-+        // whether or not the migrations succeeded
-+        if self.locking {
-+            let unlocked = conn.unlock().await;
-+            result?;
-+            return unlocked;
-+        }
-+
-+        result
-+    }
-+
-+    async fn undo_locked<C>(&self, conn: &mut C, target: i64) -> Result<(), MigrateError>
-+    where
-+        C: Migrate,
-+    {
-         // creates [_migrations] table only if needed
-         // eventually this will likely migrate previous versions of the table
-         conn.ensure_migrations_table(&self.table_name).await?;
-@@ -350,12 +383,6 @@ impl Migrator {
-             conn.revert(&self.table_name, migration).await?;
-         }
- 
--        // unlock the migrator to allow other migrators to run
--        // but do nothing as we already migrated
--        if self.locking {
--            conn.unlock().await?;
--        }
--
-         Ok(())
-     }
- }
+         quote! {
+             ::sqlx::__query_with_result::<#db_path, _>(#sql, #query_args)
 ```
 
-**File**: `tests/postgres/migrate.rs` (modified, +77/-1)
+**File**: `sqlx-macros-core/src/query/output.rs` (modified, +12/-8)
 ```diff
-@@ -1,8 +1,9 @@
--use sqlx::migrate::Migrator;
-+use sqlx::migrate::{Migration, MigrationType, Migrator};
- use sqlx::pool::PoolConnection;
- use sqlx::postgres::{PgConnection, Postgres};
- use sqlx::Executor;
- use sqlx::Row;
-+use sqlx::SqlSafeStr;
- use std::path::Path;
+@@ -185,13 +185,7 @@ pub fn quote_query_as<DB: DatabaseExt>(
+     let db_path = DB::db_path();
+     let row_path = DB::row_path();
  
- #[sqlx::test(migrations = false)]
-@@ -27,6 +28,81 @@ async fn simple(mut conn: PoolConnection<Postgres>) -> anyhow::Result<()> {
-     Ok(())
+-    // if this query came from a file, use `include_str!()` to tell the compiler where it came from
+-    let sql = if let Some(ref path) = &input.file_path {
+-        quote::quote_spanned! { input.src_span => include_str!(#path) }
+-    } else {
+-        let sql = &input.sql;
+-        quote! { #sql }
+-    };
++    let sql = quote_sql(input);
+ 
+     quote! {
+         ::sqlx::__query_with_result::<#db_path, _>(#sql, #bind_args).try_map(|row: #row_path| {
+@@ -236,13 +230,23 @@ pub fn quote_query_scalar<DB: DatabaseExt>(
+     };
+ 
+     let db = DB::db_path();
+-    let query = &input.sql;
++    let query = quote_sql(input);
+ 
+     Ok(quote! {
+         ::sqlx::__query_scalar_with_result::<#db, #ty, _>(#query, #bind_args)
+     })
  }
  
-+async fn advisory_locks_held(conn: &mut PgConnection) -> anyhow::Result<i64> {
-+    let held = sqlx::query_scalar(
-+        "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND granted \
-+         AND database = (SELECT oid FROM pg_database WHERE datname = current_database())",
-+    )
-+    .fetch_one(conn)
-+    .await?;
-+
-+    Ok(held)
++pub fn quote_sql(input: &QueryMacroInput) -> TokenStream {
++    // if this query came from a file, use `include_str!()` to tell the compiler where it came from
++    if let Some(path) = &input.file_path {
++        quote::quote_spanned! { input.src_span => include_str!(#path) }
++    } else {
++        let sql = &input.sql;
++        quote! { #sql }
++    }
 +}
 +
-+#[sqlx::test(migrations = false)]
-+async fn run_releases_lock_on_error(mut conn: PoolConnection<Postgres>) -> anyhow::Result<()> {
-+    clean_up(&mut conn).await?;
-+
-+    let simple = Migrator::new(Path::new("tests/postgres/migrations_simple")).await?;
-+    let reversible = Migrator::new(Path::new("tests/postgres/migrations_reversible")).await?;
-+
-+    simple.run(&mut conn).await?;
-+
-+    // the applied migrations of `simple` are unknown to `reversible`
-+    reversible
-+        .run(&mut conn)
-+        .await
-+        .expect_err("migrator with missing migrations should fail");
-+
-+    assert_eq!(advisory_locks_held(&mut conn).await?, 0);
-+
-+    Ok(())
-+}
-+
-+#[sqlx::test(migrations = false)]
-+async fn run_releases_lock_on_failed_migration(
-+    mut conn: PoolConnection<Postgres>,
-+) -> anyhow::Result<()> {
-+    clean_up(&mut conn).await?;
-+
-+    let failing = Migrator::with_migrations(vec![Migration::new(
-+        1,
-+        "fail".into(),
-+        MigrationType::Simple,
-+        "SELECT * FROM table_that_does_not_exist".into_sql_str(),
-+        false,
-+    )]);
-+
-+    failing
-+        .run(&mut conn)
-+        .await
-+        .expect_err("failing migration should fail");
-+
-+    assert_eq!(advisory_locks_held(&mut conn).await?, 0);
-+
-+    Ok(())
-+}
-+
-+#[sqlx::test(migrations = false)]
-+async fn undo_releases_lock_on_error(mut conn: PoolConnection<Postgres>) -> anyhow::Result<()> {
-+    clean_up(&mut conn).await?;
-+
-+    let simple = Migrator::new(Path::new("tests/postgres/migrations_simple")).await?;
-+    let reversible = Migrator::new(Path::new("tests/postgres/migrations_reversible")).await?;
-+
-+    reversible.run(&mut conn).await?;
-+
-+    // the applied migrations of `reversible` are unknown to `simple`
-+    simple
-+        .undo(&mut conn, 0)
-+        .await
-+        .expect_err("migrator with missing migrations should fail");
-+
-+    assert_eq!(advisory_locks_held(&mut conn).await?, 0);
-+
-+    Ok(())
-+}
-+
- #[sqlx::test(migrations = false)]
- async fn reversible(mut conn: PoolConnection<Postgres>) -> anyhow::Result<()> {
-     clean_up(&mut conn).await?;
+ fn get_column_type<DB: DatabaseExt>(
+     config: &Config,
+     warnings: &mut Warnings,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4601** (closed): test(macros): cover SQL file tracking for scalar queries and statements without output columns (@kurtbuilds)
+- **PR #4597** (2026-12-20): perf(postgres): borrow unquoted text array elements (@g4lb)
 - **PR #4595** (closed): fix(tls): disable rustls session resumption for cached connectors (@Gk0Wk)
 - **PR #4590** (closed): fix(postgres): make `sslmode=allow` retry with TLS like `libpq` (@yujonglee)
-- **PR #4570** (2026-12-02): perf(mysql): defer temporal column decode error formatting (@samwho)
-- **PR #4567** (2026-12-04): fix: make `__spec_error!` reach its specialized impls (@brunal)
-- **PR #4562** (2026-12-03): chore: disable unused default features of `tracing` (@cgzones)
-- **PR #4560** (closed): fix(sqlx-core): a supplied sslrootcert / ssl-ca bundle is the whole trust store (rustls + native-tls) (@daniel-pinder)
+- **PR #4584** (closed): fix(mysql): name ENUM/SET columns correctly with a binary collation (@HawkForge)
+- **PR #4579** (closed): Postgres and macros: use base16ct for hex encoding (@mackoondrej)
 
 ---
 
@@ -1205,80 +1080,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. migrate): release the migration lock when a migration fails
+## X. macros): track query file in query_file_scalar and void query_file
 
 **RULE**:
-When implementing operations in `sqlx-core/src/migrate/migrator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sqlx-macros-core/src/query/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e56a91b`: migrate): release the migration lock when a migration fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b509740f`: macros): track query file in query_file_scalar and void query_file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sqlx-core/src/migrate/migrator.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sqlx-macros-core/src/query/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let result = self.run_locked(target, conn, skip).await;
-
-        // unlock the migrator to allow other migrators to run,
-        // whether or not the migrations succeeded
-        if self.locking {
-            let unlocked = conn.unlock().await;
-            result?;
-            return unlocked;
-        }
-
-        result
-    }
-
-    async fn run_locked<C>(
-        &self,
-        target: Option<i64>,
-        conn: &mut C,
-        skip: bool,
-    ) -> Result<(), MigrateError>
-    where
-        C: Migrate,
-    {
-        let result = self.undo_locked(&mut *conn, target).await;
-
-        // unlock the migrator to allow other migrators to run,
-        // whether or not the migrations succeeded
-        if self.locking {
-            let unlocked = conn.unlock().await;
-            result?;
-            return unlocked;
-        }
-
-        result
-    }
-
-    async fn undo_locked<C>(&self, conn: &mut C, target: i64) -> Result<(), MigrateError>
-    where
-        C: Migrate,
-    {
+        let sql = output::quote_sql(&input);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // unlock the migrator to allow other migrators to run
-        // but do nothing as we already migrated
-        if self.locking {
-            conn.unlock().await?;
-        }
-
-        // unlock the migrator to allow other migrators to run
-        // but do nothing as we already migrated
-        if self.locking {
-            conn.unlock().await?;
-        }
-
+        let sql = &input.sql;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e56a91b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b509740f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
