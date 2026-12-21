@@ -20828,3 +20828,5 @@
 | `CYCLE-20261221-605H` | `2026-12-21T19:58:01.541Z` | `mswjs/msw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15326` | Yes (`66de72b2...`) |
 | `CYCLE-20261221-67BX` | `2026-12-21T19:58:10.845Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md` | Yes (`e7d7c202...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T19:58:54.072Z` | `genkit-ai-genkit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41FD5AC3` [Domain D] | Yes (`57f7a5be...`) |
+| `CYCLE-20261221-V2VP` | `2026-12-21T20:17:31.477Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`1a4db8c3...`) |
+| `CYCLE-20261221-V9XK` | `2026-12-21T20:17:40.616Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15327` | Yes (`711b25d0...`) |

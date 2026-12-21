@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T19:58:10.864Z",
-  "total_cycles_completed": 19557,
-  "total_learnings_persisted": 19557,
-  "total_rules_promoted": 16573,
+  "last_updated": "2026-12-21T20:17:40.631Z",
+  "total_cycles_completed": 19559,
+  "total_learnings_persisted": 19559,
+  "total_rules_promoted": 16574,
   "history": [
-    {
-      "timestamp": "2026-12-20T16:59:25.726Z",
-      "repository": "ShayanAbbas1/dbdelve",
-      "learningId": "learn-github-shayanabbas1-dbdelve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T17:18:43.313Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T17:34:01.103Z",
       "repository": "domcyrus/rustnet",
@@ -1403,6 +1389,20 @@
       "repository": "genkit-ai/genkit",
       "learningId": "learn-github-genkit-ai-genkit",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T20:17:31.493Z",
+      "repository": "jellyfin/Swiftfin",
+      "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T20:17:40.631Z",
+      "repository": "RediSearch/RediSearch",
+      "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

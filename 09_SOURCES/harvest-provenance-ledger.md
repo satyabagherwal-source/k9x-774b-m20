@@ -20861,3 +20861,5 @@ Every entry in this ledger must capture:
 | `learn-github-mswjs-msw` | `https://github.com/mswjs/msw` | `e78b1ea0` | Multi-dimensional audit evidence | 2026-12-21T19:58:01.547Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `33e7c672` | Multi-dimensional audit evidence | 2026-12-21T19:58:10.857Z |
 | `learn-dom-d-41fd5ac3` | `project://genkit-ai-genkit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md` | 2026-12-21T19:58:54.072Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `282be8aa` | Multi-dimensional audit evidence | 2026-12-21T20:17:31.485Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `02971700` | Multi-dimensional audit evidence | 2026-12-21T20:17:40.623Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "34485da4",
+  "source_version": "02971700",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-20T12:16:50.998Z",
+  "timestamp": "2026-12-21T20:17:41.029Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `34485da4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-20T12:16:50.998Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `02971700`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T20:17:41.029Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `RediSearch/RediSearch` (Commit: `34485da4`)
+- **Target Repository**: `RediSearch/RediSearch` (Commit: `02971700`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T12:16:48.877Z  
+> **Harvest Timestamp**: 2026-12-21T20:17:38.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6253 stars
+- **Stars / Engagement**: 6255 stars
 
 ---
 
@@ -1971,626 +1971,579 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34485da4` (2026-12-20)
-**Commit Message**: [MOD-22093] Reduce indexing time for wide documents (#12913)
+### Incident Patch 1: `a5919ebe` (2026-12-20)
+**Commit Message**: [MOD-21506] Fix a crash when loading a schema with an empty field name (#12930)
 
-* Reuse schema field indices throughout document indexing
+* Reject an empty or unterminated field string when loading a schema
 
-* Address schema index and scratch allocation review feedback
+Field names and paths are saved with their terminating NUL. The loader
+asserted that the saved length was non-zero, so a schema whose field string
+was empty took the server down instead of failing the load, and a string
+without the NUL lost its last byte. Treat both as malformed input and fail
+the load the way a short read does; RESTORE then answers 'Bad data format'.
 
-**File**: `src/disk_indexer.c` (modified, +3/-3)
+The flag that chose whether to drop the NUL was true at every call site, so
+it is removed.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Restore the valid payload with _FT._RESTOREIFNX in the field-string test
+
+A plain RESTORE of a valid index payload stores the loaded index as a key
+whose free callback does nothing, so the index was never freed and
+LeakSanitizer failed the sanitizer job. _FT._RESTOREIFNX goes through the
+same loader and registers the index, which is then freed normally.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/rdb.h` (modified, +21/-15)
 ```diff
-@@ -150,7 +150,7 @@ static void bulkStageFields(RSAddDocumentCtx *aCtx, RedisSearchCtx *sctx) {
+@@ -11,21 +11,27 @@
  
-   const Document *doc = aCtx->doc;
-   for (size_t ii = 0; ii < doc->numFields; ++ii) {
--    const FieldSpec *fs = aCtx->fspecs + ii;
-+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
-     FieldIndexerData *fdata = aCtx->fdatas + ii;
-     if (fs->types == INDEXFLD_T_FULLTEXT || !FieldSpec_IsIndexable(fs) || fdata->isNull) {
-       continue;
-@@ -278,7 +278,7 @@ static void applyTextIndex(RSAddDocumentCtx *aCtx, RedisSearchCtx *ctx) {
- static void bulkApplyFields(RSAddDocumentCtx *aCtx) {
-   const Document *doc = aCtx->doc;
-   for (size_t ii = 0; ii < doc->numFields; ++ii) {
--    const FieldSpec *fs = aCtx->fspecs + ii;
-+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
-     FieldIndexerData *fdata = aCtx->fdatas + ii;
-     if (fs->types == INDEXFLD_T_FULLTEXT || !FieldSpec_IsIndexable(fs) || fdata->isNull) {
-       continue;
-@@ -299,7 +299,7 @@ static void applyVectorInserts(RSAddDocumentCtx *aCtx, RedisSearchCtx *ctx) {
-   IndexSpec *spec = ctx->spec;
-   const Document *doc = aCtx->doc;
-   for (size_t ii = 0; ii < doc->numFields; ++ii) {
--    const FieldSpec *fs = aCtx->fspecs + ii;
-+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
-     FieldIndexerData *fdata = aCtx->fdatas + ii;
-     if (!FieldSpec_IsIndexable(fs) || fdata->isNull) continue;
-     if (!(doc->fields[ii].indexAs & INDEXFLD_T_VECTOR)) continue;
+ // For rdb short read
+ 
+-#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, exclude_null_delimiter_from_len, cleanup_exp)  \
+-do {                                                                \
+-  size_t tmp_len;                                                   \
+-  size_t *tmp_len_ptr = len ? len : &tmp_len;                       \
+-  char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr);    \
+-  if (RedisModule_IsIOError(rdb)) {                                 \
+-    cleanup_exp;                                                    \
+-  }                                                                 \
+-  RS_ASSERT(oldbuf);                                                \
+-  RedisModule_Assert(*tmp_len_ptr);                                 \
+-  ptr = rm_malloc(*tmp_len_ptr);                                    \
+-  memcpy(ptr, oldbuf, *tmp_len_ptr);                                \
+-  *tmp_len_ptr -= exclude_null_delimiter_from_len;                  \
+-  RedisModule_Free(oldbuf);                                         \
+-} while (0)
++// Load a string saved with its terminating NUL into an rm_malloc'd copy, and set *len to its length
++// without that NUL. The bytes come from RDB or RESTORE input, so a value that is empty or does not
++// end in NUL is malformed: it runs cleanup_exp, as a short read does, rather than asserting.
++#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, cleanup_exp) \
++  do {                                                             \
++    size_t tmp_len;                                                \
++    size_t *tmp_len_ptr = len ? len : &tmp_len;                    \
++    char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr); \
++    if (RedisModule_IsIOError(rdb)) {                              \
++      cleanup_exp;                                                 \
++    }                                                              \
++    RS_ASSERT(oldbuf);                                             \
++    if (*tmp_len_ptr == 0 || oldbuf[*tmp_len_ptr - 1] != '\0') {   \
++      RedisModule_Free(oldbuf);                                    \
++      cleanup_exp;                                                 \
++    }                                                              \
++    ptr = rm_malloc(*tmp_len_ptr);                                 \
++    memcpy(ptr, oldbuf, *tmp_len_ptr);                             \
++    *tmp_len_ptr -= 1;                                             \
++    RedisModule_Free(oldbuf);                                      \
++  } while (0)
+ 
+ #define LoadStringBuffer_IOError(rdb, len_ptr, cleanup_exp)     \
+   ({                                                            \
 ```
 
-**File**: `src/document.c` (modified, +26/-74)
+**File**: `src/spec.c` (modified, +3/-3)
 ```diff
-@@ -69,7 +69,6 @@ static void freeDocumentContext(void *p) {
-     ForwardIndexFree(aCtx->fwIdx);
-   }
- 
--  rm_free(aCtx->fspecs);
-   rm_free(aCtx->fdatas);
-   rm_free(aCtx->fieldChanges);
-   if (aCtx->specName) {
-@@ -78,61 +77,26 @@ static void freeDocumentContext(void *p) {
-   rm_free(aCtx);
- }
- 
--#define FIELD_IS_VALID(aCtx, ix) ((aCtx)->fspecs[ix].fieldName != NULL)
--#define FIELD_IS_NULL(aCtx, ix) ((aCtx)->fdatas[ix].isNull)
--
--static int AddDocumentCtx_SetDocument(RSAddDocumentCtx *aCtx, IndexSpec *sp) {
-+static void AddDocumentCtx_SetDocument(RSAddDocumentCtx *aCtx, IndexSpec *sp) {
-   Document *doc = aCtx->doc;
--
--  aCtx->fspecs = rm_realloc(aCtx->fspecs, sizeof(*aCtx->fspecs) * doc->numFields);
--  aCtx->fdatas = rm_realloc(aCtx->fdatas, sizeof(*aCtx->fdatas) * doc->numFields);
--  // zero out field data. We check at the destructor to see if there is any
--  // left-over tag data here; if we've realloc'd, then this contains
--  // garbage
--  memset(aCtx->fspecs, 0, sizeof(*aCtx->fspecs) * doc->numFields);
--  memset(aCtx->fdatas, 0, sizeof(*aCtx->fdatas) * doc->numFields);
--
-+  if (doc->numFields > 0) {
-+    aCtx->fdatas = rm_realloc(aCtx->fdatas, sizeof(*aCtx->fdatas) * doc->numFields);
-+    // Cleanup also visits fields that preprocessing did not reach.
-+    memset(aCtx->fdatas, 0, sizeof(*aCtx->fdatas) * doc->numFields);
-+  }
- 
-   size_t numTextIndexable = 0;
--
--  // size: uint16_t * SPEC_MAX_FIELDS
--  FieldSpecDedupeArray dedupe = {0};
--
-   for (size_t i = 0; i < doc->numFields; i++) {
--    DocumentField *f = doc->fields + i;
--    const FieldSpec *fs = IndexSpec_GetField(sp, f->docFieldName);
--    if (!fs || (isSpecHash(sp) && !f->text)) {
--      aCtx->fspecs[i].fieldName = NULL;
--      aCtx->fspecs[i].fieldPath = NULL;
--      aCtx->fspecs[i].types = 0;
--      continue;
--    }
--
--    aCtx->fspecs[i] = *fs;
--    if (dedupe[fs->index]) {
--      QueryError_SetWithUserDataFmt(&aCtx->status, QUERY_ERROR_CODE_DUP_FIELD, "Tried to insert field twice", ": '%s'", HiddenString_GetUnsafe(fs->fieldName, NULL));
--      return -1;
--    }
--
--    dedupe[fs->index] = 1;
--
-+    const DocumentField *f = &doc->fields[i];
-+    RS_ASSERT(f->schemaIndex < sp->numFields);
-+    RS_ASSERT(i == 0 || doc->fields[i - 1].schemaIndex < f->schemaIndex);
-+    const FieldSpec *fs = &sp->fields[f->schemaIndex];
-+    RS_ASSERT(f->indexAs == fs->types);
-     if (FieldSpec_IsSortable(fs)) {
-       // mark sortable fields to be updated in the state flags
-       aCtx->stateFlags |= ACTX_F_SORTABLES;
-     }
- 
--    // See what we want the given field indexed as:
--    if (!f->indexAs) {
--      f->indexAs = fs->types;
--    } else {
--      // Verify the flags:
--      if ((f->indexAs & fs->types) != f->indexAs) {
--        QueryError_SetWithUserDataFmt(&aCtx->status, QUERY_ERROR_CODE_UNSUPP_TYPE,
--                               "Tried to index field as a type that is not specified in schema", ": %s", HiddenString_GetUnsafe(fs->fieldName, NULL));
--        return -1;
--      }
--    }
--
-     if (FieldSpec_IsIndexable(fs) && (f->indexAs & INDEXFLD_T_FULLTEXT)) {
-       numTextIndexable++;
-     }
-@@ -149,15 +113,14 @@ static int AddDocumentCtx_SetDocument(RSAddDocumentCtx *aCtx, IndexSpec *sp) {
-       aCtx->offsetsWriter = NewVarintVectorWriter(16);
-     }
-   }
--  return 0;
- }
- 
- // Contract documented on the declaration in document.h.
- bool AddDocumentCtx_ShouldRelabelField(const RSAddDocumentCtx *aCtx, t_fieldIndex f_idx) {
-   return AddDocumentCtx_FieldChange(aCtx, f_idx) == ChangedFieldInd_VerifiedNo && aCtx->oldDocId != 0;
- }
- 
--RSAddDocumentCtx *NewAddDocumentCtx(IndexSpec *sp, Document *doc, QueryError *status) {
-+RSAddDocumentCtx *NewAddDocumentCtx(IndexSpec *sp, Document *doc) {
- 
-   if (!actxPool_g) {
-     // Bounded because each pooled context keeps its forward index alive.
-@@ -190,12 +153,7 @@ RSAddDocumentCtx *NewAddDocumentCtx(IndexSpec *sp, Document *doc, QueryError *st
- 
-   // Assign the document:
-   aCtx->doc = doc;
--  if (AddDocumentCtx_SetDocument(aCtx, sp) != 0) {
--    QueryError_CloneFrom(&aCtx->status, status);
--    QueryError_ClearError(&aCtx->status);
--    mempool_release(actxPool_g, aCtx);
--    return NULL;
--  }
-+  AddDocumentCtx_SetDocument(aCtx, sp);
- 
-   // try to reuse the forward index on recycled contexts
-   if (aCtx->fwIdx) {
-@@ -244,19 +202,17 @@ void AddDocumentCtx_Finish(RSAddDocumentCtx *aCtx) {
- void AddDocumentCtx_Free(RSAddDocumentCtx *aCtx) {
-   // Free preprocessed data; this is the only reliable place to do it.
-   for (size_t ii = 0; ii < aCtx->doc->numFields; ++ii) {
--    if (FIELD_IS_VALID(aCtx, ii)) {
--      if (FIELD_IS(aCtx->fspecs + ii, INDEXFLD_T_TAG) && aCtx->fdatas[ii].tags) {
--        TagIndex_FreePreprocessedData(aCtx->fdatas[ii].tags);
--        aCtx->fdatas[ii].tags = NULL;
--      } else if (FIELD_IS(aCtx->fspecs + ii, INDEXFLD_T_SPARSE_VECTOR) &&
--                 aCtx->fdatas[ii].sparseVec) {
--        PreparedSparseVector_Free(aCtx->fdatas[ii].sparseVec);
--        aCtx->fdatas[ii].sparseVec = NUL
+@@ -2971,7 +2971,7 @@ int bit(t_fieldMask id) {
+ static int FieldSpec_RdbLoadCompat8(RedisModuleIO *rdb, FieldSpec *f, int encver) {
+   char* name = NULL;
+   size_t len = 0;
+-  LoadStringBufferAlloc_IOErrors(rdb, name, &len, true, goto fail);
++  LoadStringBufferAlloc_IOErrors(rdb, name, &len, goto fail);
+   f->fieldName = NewHiddenString(name, len, false);
+   // These encodings predate field paths; a field without one uses its name, as elsewhere.
+   f->fieldPath = f->fieldName;
+@@ -3079,7 +3079,7 @@ static int FieldSpec_RdbLoad(RedisModuleIO *rdb, FieldSpec *f, StrongRef sp_ref,
+   char* name = NULL;
+   size_t len = 0;
+   uint64_t types = 0;
+-  LoadStringBufferAlloc_IOErrors(rdb, name, &len, true, goto fail);
++  LoadStringBufferAlloc_IOErrors(rdb, name, &len, goto fail);
+   if (memchr(name, '\0', len)) {
+     rm_free(name);
+     goto fail;
+@@ -3088,7 +3088,7 @@ static int FieldSpec_RdbLoad(RedisModuleIO *rdb, FieldSpec *f, StrongRef sp_ref,
+   f->fieldPath = f->fieldName;
+   if (encver >= INDEX_JSON_VERSION) {
+     if (LoadUnsigned_IOError(rdb, goto fail) == 1) {
+-      LoadStringBufferAlloc_IOErrors(rdb, name, &len, true, goto fail);
++      LoadStringBufferAlloc_IOErrors(rdb, name, &len, goto fail);
+       if (memchr(name, '\0', len)) {
+         rm_free(name);
+         goto fail;
 ```
 
-**File**: `src/document.h` (modified, +6/-16)
+**File**: `tests/pytests/test_index.py` (modified, +37/-0)
 ```diff
-@@ -90,6 +90,7 @@ typedef struct DocumentField {
-   RSValue *multisv; // sortable value for multi value (pre-calculated during ingestion)
-   FieldVarType unionType;
-   FieldType indexAs;
-+  t_fieldIndex schemaIndex;  // Position of this field in IndexSpec.fields.
- } DocumentField;
+@@ -6,6 +6,7 @@
+ # GNU Affero General Public License v3 (AGPLv3).
  
- typedef struct Document {
-@@ -317,9 +318,6 @@ typedef struct RSAddDocumentCtx {
-   struct RSByteOffsetsBuilder *byteOffsets;
-   VarintVectorWriter *offsetsWriter;
+ from common import *
++from test_legacy_module_types import _binary_conn, _dump_payload, _module_string
  
--  // Information about each field in the document. This is read from the spec
--  // and cached, so that we can look it up without holding the GIL
--  FieldSpec *fspecs;
-   RSTokenizer *tokenizer;
+ def validate_spec_invidx_info(env, expected_reply, msg, depth=0):
+     debug_output = env.cmd(debug_cmd(), "SPEC_INVIDXES_INFO", "idx")
+@@ -313,6 +314,42 @@ def test_restore_schema_of_existing_aliased_index(env: Env):
+     env.expect('FT.SEARCH', 'a1', 'hello', 'NOCONTENT').equal([1, 'doc:1'])
+     env.assertEqual(sorted(env.cmd('FT.ALIASLIST', 'idx')), ['a1', 'a2'])
  
-   // New flags to assign to the document
-@@ -382,20 +380,12 @@ static inline ChangedFieldInd AddDocumentCtx_FieldChange(const RSAddDocumentCtx
- bool AddDocumentCtx_ShouldRelabelField(const RSAddDocumentCtx *aCtx, t_fieldIndex f_idx);
- 
- /**
-- * Creates a new context used for adding documents. Once created, call
-- * AddDocumentCtx_Preprocess and then AddDocumentCtx_Submit on it.
-- *
-- * - client is a blocked client which will be used as the context for this
-- *   operation.
-- * - sp is the index that this document will be added to
-- * - base is the document to be indexed. The context will take ownership of the
-- *   document's contents (but not the structure itself). Thus, you should not
-- *   call Document_Free on the document after a successful return of this
-- *   function.
-- *
-- * When done, call AddDocumentCtx_Free
-+ * Create an indexing context for a document loaded from sp. Its fields must carry their
-+ * schema indices in strictly increasing order and their corresponding schema types.
-+ * Hold the Redis GIL through preprocessing and submission to keep the schema stable.
-+ * Cleanup frees the document contents unless the caller sets ACTX_F_NOFREEDOC.
-  */
--RSAddDocumentCtx *NewAddDocumentCtx(IndexSpec *sp, Document *base, QueryError *status);
-+RSAddDocumentCtx *NewAddDocumentCtx(IndexSpec *sp, Document *doc);
- 
- /**
-  * Run each field's preprocessor: tokenize text into the forward index, split tags, parse
-```
-
-**File**: `src/document_basic.c` (modified, +3/-0)
-```diff
-@@ -208,7 +208,9 @@ int Document_LoadSchemaFieldHash(Document *doc, RedisSearchCtx *sctx, RedisModul
-     }
- 
-     size_t oix = doc->numFields++;
-+    doc->fields[oix].schemaIndex = field->index;
-     doc->fields[oix].docFieldName = HiddenString_Duplicate(field->fieldName);
-+    doc->fields[oix].indexAs = field->types;
-     // on crdt the return value might be the underline value, we must copy it!!!
-     doc->fields[oix].text = RedisModule_CreateStringFromString(sctx->redisCtx, v);
-     doc->fields[oix].unionType = FLD_VAR_T_RMS;
-@@ -298,6 +300,7 @@ int Document_LoadSchemaFieldJson(Document *doc, RedisSearchCtx *sctx, RedisModul
-     }
- 
-     size_t oix = doc->numFields++;
-+    doc->fields[oix].schemaIndex = field->index;
-     doc->fields[oix].docFieldName = HiddenString_Duplicate(field->fieldName);
-     // Set before loading, not left to preprocessing: if the load fails after storing a
-     // multi-value array, `ClearOwnedField` only frees it when `indexAs` is set.
-```
-
-**File**: `src/indexer.c` (modified, +3/-4)
-```diff
-@@ -146,8 +146,7 @@ static const FieldIndexerData *fieldValue(const RSAddDocumentCtx *aCtx,
-                                                   const t_fieldIndex f_idx) {
-   const Document *doc = aCtx->doc;
-   for (size_t ii = 0; ii < doc->numFields; ++ii) {
--    const FieldSpec *fs = aCtx->fspecs + ii;
--    if (!fs->fieldName || fs->index != f_idx) continue;
-+    if (doc->fields[ii].schemaIndex != f_idx) continue;
-     const FieldIndexerData *fdata = aCtx->fdatas + ii;
-     return fdata->isNull ? NULL : fdata;
-   }
-@@ -405,7 +404,7 @@ static void revertPendingRelabels(RSAddDocumentCtx *aCtx, const IndexSpec *spec,
-   if (!aCtx->fieldChanges || !aCtx->oldDocId) return;
-   const Document *doc = aCtx->doc;
-   for (size_t ii = fromField; ii < doc->numFields; ++ii) {
--    const FieldSpec *fs = aCtx->fspecs + ii;
-+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
-     const bool isVector = fs->types == INDEXFLD_T_VECTOR;
-     const bool isGeometry = fs->types & INDEXFLD_T_GEOMETRY;
-     if (!(isVector || isGeometry) || aCtx->fieldChanges[fs->index] != ChangedFieldInd_VerifiedNo) {
-@@ -446,7 +445,7 @@ static void bulkIndexFields(RSAddDocumentCtx *aCtx, RedisSearchCtx *sctx) {
- 
-   const Document *doc = aCtx->doc;
-   for (size_t ii = 0; ii < doc->numFields; ++ii) {
--    const FieldSpec *fs = aCtx->fspecs + ii;
-+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
-     FieldIndexerData *fdata = aCtx->fdatas + ii;
-     if (fs->types == INDEXFLD_T_FULLTEXT || !FieldSpec_IsIndexable(fs) || fdata->isNull) {
-       continue;
-```
-
-**File**: `src/spec.c` (modified, +3/-8)
-```diff
-@@ -4302,12 +4302,11 @@ static void AddDocumentCtx_MarkForRelabel(RSAddDocumentCtx *aCtx, const IndexSpe
- 
-   const Document *doc = aCtx->doc;
-   for (size_t ii = 0; ii < doc->numFields; ++ii) {
--    const FieldSpec *fs = aCtx->fspecs + ii;
-+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
-     const FieldType as = doc->fields[ii].indexAs;
-     const bool alterGeometry =
-         (as & INDEXFLD_T_GEOMETRY) && alterAddedFieldsStart != RS_INVALID_FIELD_INDEX;
--    if (!fs->fieldName || !FieldSpec_IsIndexable(fs) ||
--        !((as & INDEXFLD_T_VECTOR) || alterGeometry)) {
-+    if (!FieldSpec_IsIndexable(fs) || !((as & INDEXFLD_T_VECTOR) || alterGeometry)) {
-       continue;
-     }
-     ChangedFieldInd mark = ChangedFieldInd_Unverified;
-@@ -4392,11 +4391,7 @@ static int indexSpecUpdateDoc(IndexSpec *spec, RedisModuleCtx *ctx, RedisModuleS
-   // vector) run before taking the write lock, so they do not block index readers. They touch
-   // the document, the schema, the synonym map and global pools, which are guarded by the GIL
-   // rather than the spec lock; this caller holds the GIL until the document is submitted.
--  RSAddDocumentCtx *aCtx = NewAddDocumentCtx(spec, &doc, &status);
--  // NewAddDocumentCtx rejects a field given twice or typed outside the schema. The loaders above
--  // build `doc` from the schema, one entry per schema field and with the schema's types, so
--  // neither can happen here.
--  RS_LOG_ASSERT(aCtx, "a document loaded from the schema must fit the schema");
-+  RSAddDocumentCtx *aCtx = NewAddDocumentCtx(spec, &doc);
-   aCtx->stateFlags |= ACTX_F_NOFREEDOC;
-   // Reuse the caller's open key handle for the DocIdMeta update, if provided.
-   aCtx->disk.openKey = openKey;
-```
-
-**File**: `src/spec.h` (modified, +0/-7)
-```diff
-@@ -199,13 +199,6 @@ extern bool isCrdt;
- extern bool isTrimming; // TODO: remove this when redis deprecates sharding trimming events
- extern bool isFlex;
- 
--/**
-- * This "ID" type is independent of the field mask, and is used to distinguish
-- * between one field and another field. For now, the ID is the position in
-- * the array of fields - a detail we'll try to hide.
-- */
--typedef uint16_t FieldSpecDedupeArray[SPEC_MAX_FIELDS];
--
- #define INDEX_DEFAULT_FLAGS \
-   Index_StoreFreqs | Index_StoreTermOffsets | Index_StoreFieldFlags | Index_StoreByteOffsets
- 
-```
-
-**File**: `tests/cpptests/test_cpp_disk_slot_trim.cpp` (modified, +2/-2)
-```diff
-@@ -1803,8 +1803,8 @@ TEST_F(DiskSlotTrimTest, BackendClearedReplacementIdUsesFreshDocumentAccountingA
-   RedisModule_CloseKey(key);
-   ASSERT_EQ(DocIdMeta_Set(RSDummyContext, doc.docKey, spec->specId, 42, DOCID_META_DOCLEN_UNKNOWN),
-             REDISMODULE_OK);
--  QueryError error = QueryError_Default();
--  auto *ctx = NewAddDocumentCtx(spec, &doc, &error);
-+  doc.fields[0].schemaIndex = spec->fields[0].index;
-+  auto *ctx = NewAddDocumentCtx(spec, &doc);
-   ASSERT_NE(ctx, nullptr);
-   ctx->stateFlags |= ACTX_F_NOFREEDOC;
-   ctx->fdatas[0].vector = reinterpret_cast<const char *>(vector);
++@skip(cluster=True)
++def test_restore_rejects_field_strings_without_terminating_nul(env: Env):
++    """Field names and paths are saved with their terminating NUL. A RESTORE payload whose field
++    string is empty, or does not end in NUL, is malformed: RESTORE must reject it and the server must
++    keep running, instead of the loader asserting on the empty string and exiting."""
++    skipOnExistingEnv(env)
++    conn = _binary_conn(env)
++    # `p AS title` saves the path `p` after the name `title`, so both strings are in the payload.
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'p', 'AS', 'title', 'TEXT').ok()
++    dump, encode = env.cmd(debug_cmd(), 'DUMP_SCHEMA', 'idx', NEVER_DECODE=True)
++    encver = int(encode)
++    env.expect('FT.DROPINDEX', 'idx').ok()
++
++    name, path = _module_string(b'title\x00'), _module_string(b'p\x00')
++    for saved in (name, path):
++        env.assertEqual(dump.count(saved), 1, message=saved)
++    malformed = {
++        'empty name': dump.replace(name, _module_string(b'')),
++        'name without NUL': dump.replace(name, _module_string(b'title')),
++        'empty path': dump.replace(path, _module_string(b'')),
++        'path without NUL': dump.replace(path, _module_string(b'p')),
++    }
++    for case, body in malformed.items():
++        key = 'bad:' + case
++        env.expect('RESTORE', key, 0, _dump_payload(conn, 'ft_index0', body, encver)) \
++           .error().contains('Bad data format')
++        env.assertEqual(conn.execute_command('EXISTS', key), 0, message=case)
++        env.assertTrue(env.isUp(), message=case)
++    env.expect('FT._LIST').equal([])
++
++    # The unmodified payload restores, so the rejections above come from the field strings. A plain
++    # RESTORE of a valid payload would store the index as a key that is never freed.
++    env.cmd('DEBUG', 'MARK-INTERNAL-CLIENT')
++    env.expect('_FT._RESTOREIFNX', 'SCHEMA', encode, dump).ok()
++    env.expect('FT._LIST').equal(['idx'])
++
+ @skip(cluster=True)
+ def test_forward_index_reuse_after_large_document(env: Env):
+     """Documents indexed after one with enough unique terms to make the pooled forward index release
 ```
 
 ---
 
-### Incident Patch 2: `b1058e3c` (2026-12-20)
-**Commit Message**: [MOD-21535] Rename the Search disk cache limit to search-disk-buffer-cache-percentage, default 20 and minimum 5 (#13009)
+### Incident Patch 2: `47b94c21` (2026-12-20)
+**Commit Message**: Fix data race in VecSim log timestamp formatting (#13043)
 
-[MOD-21535] Rename the Search disk cache limit to search-disk-buffer-cache-percentage
+Use localtime_r in the VecSim log formatter
 
-The capacity holds the memtables as well as the block cache, which
-"cache limit" hides. The default goes from 30 to 20, because Search
-already uses RAM for its in-memory structures, and the minimum goes
-from 1 to 5, because the memtables need room.
+createLogString called std::localtime, which returns a pointer into a
+buffer shared by all threads. Indexes log from several threads at once
+(for example a FLAT resize on one thread while another replaces the HNSW
+entry point), so concurrent log calls race on that buffer and on libc's
+timezone state. ThreadSanitizer reports it in multithreaded index tests.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/vecsim/vec_sim_interface.cpp` (modified, +5/-2)
+```diff
+@@ -43,9 +43,12 @@ static std::string createLogString(const char *level, const char *message) {
+     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
+ 
+     // Format timestamp
+-    std::tm *tm_info = std::localtime(&time_t);
++    // localtime_r, not std::localtime: indexes log from several threads at once, and
++    // std::localtime returns a pointer into a buffer shared by all threads.
++    std::tm tm_info;
++    localtime_r(&time_t, &tm_info);
+     char timestamp[100];
+-    std::strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", tm_info);
++    std::strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", &tm_info);
+ 
+     // Format log entry
+     std::ostringstream oss;
+```
+
+---
+
+### Incident Patch 3: `14edc3b6` (2026-12-21)
+**Commit Message**: [MOD-20956] Revert the TEXT, TAG and VECTOR diagnostics in FT.INFO (#13037)
+
+This reverts commit d04ae111a (#13007).
+
+Review after the merge questioned whether these column-family and
+compaction counters belong in FT.INFO: they describe storage-engine
+internals and may fit a debug command better. They are removed until
+that is decided.
+
+The tree is identical to master before that commit. The paired
+Enterprise change was not merged, so nothing else needs reverting.
 
 Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `module.conf` (modified, +2/-2)
+**File**: `src/coord/info_command.c` (modified, +0/-19)
 ```diff
-@@ -299,9 +299,9 @@
+@@ -85,25 +85,11 @@ static InfoFieldSpec docTableSpecs[] = {
+ static InfoFieldSpec textResourceSpecs[] = {
+     {.name = "memtable_bytes", .type = InfoField_WholeSum},
+     {.name = "storage_bytes", .type = InfoField_WholeSum},
+-    {.name = "active_memtable_bytes", .type = InfoField_WholeSum},
+-    {.name = "immutable_memtable_count", .type = InfoField_WholeSum},
+-    {.name = "immutable_memtable_entry_count", .type = InfoField_WholeSum},
+-    {.name = "flush_pending_column_family_count", .type = InfoField_WholeSum},
+-    {.name = "live_version_count", .type = InfoField_WholeSum},
+-    {.name = "compaction_cycles_total", .type = InfoField_WholeSum},
+-    {.name = "compaction_duration_ms_total", .type = InfoField_WholeSum},
+ };
  
- # Maximum memory available to the shared Search SpeedB block cache and write buffers,
- # as a percentage of Redis' bigredis-max-ram.
--# numeric, valid range: [1, 100], default: 30
-+# numeric, valid range: [5, 100], default: 20
- #
--# search-disk-cache-limit-percentage 30
-+# search-disk-buffer-cache-percentage 20
+ static InfoFieldSpec tagResourceSpecs[] = {
+     {.name = "memtable_bytes", .type = InfoField_WholeSum},
+     {.name = "storage_bytes", .type = InfoField_WholeSum},
+-    {.name = "active_memtable_bytes", .type = InfoField_WholeSum},
+-    {.name = "immutable_memtable_count", .type = InfoField_WholeSum},
+-    {.name = "immutable_memtable_entry_count", .type = InfoField_WholeSum},
+-    {.name = "flush_pending_column_family_count", .type = InfoField_WholeSum},
+-    {.name = "live_version_count", .type = InfoField_WholeSum},
+-    {.name = "compaction_cycles_total", .type = InfoField_WholeSum},
+-    {.name = "compaction_duration_ms_total", .type = InfoField_WholeSum},
+ };
  
- # Open SST readers that all Search disk indexes of the shard share. Immutable.
- # numeric, valid range: [1024, 1048576], default: 50000
+ static InfoFieldSpec storageResourceSpecs[] = {
+@@ -129,11 +115,6 @@ static InfoFieldSpec vectorResourceSpecs[] = {
+     {.name = "management_ram_bytes", .type = InfoField_WholeSum},
+     {.name = "memtable_bytes", .type = InfoField_WholeSum},
+     {.name = "storage_bytes", .type = InfoField_WholeSum},
+-    {.name = "active_memtable_bytes", .type = InfoField_WholeSum},
+-    {.name = "immutable_memtable_count", .type = InfoField_WholeSum},
+-    {.name = "immutable_memtable_entry_count", .type = InfoField_WholeSum},
+-    {.name = "flush_pending_column_family_count", .type = InfoField_WholeSum},
+-    {.name = "live_version_count", .type = InfoField_WholeSum},
+ };
+ 
+ static InfoFieldSpec gcSpecs[] = {
 ```
 
-**File**: `src/config.c` (modified, +7/-7)
+**File**: `src/info/info_command.c` (modified, +0/-21)
 ```diff
-@@ -816,17 +816,17 @@ static int set_gc_threads(const char *name, long long val, void *privdata,
- 
- // Redis calls this on CONFIG SET only, after the set callback, and restores the previous value
- // when it fails.
--static int apply_disk_cache_limit_percentage(RedisModuleCtx *ctx, void *privdata,
--                                             RedisModuleString **err) {
-+static int apply_disk_buffer_cache_percentage(RedisModuleCtx *ctx, void *privdata,
-+                                              RedisModuleString **err) {
-   REDISMODULE_NOT_USED(ctx);
-   REDISMODULE_NOT_USED(privdata);
-   if (!SearchDisk_IsInitialized()) {
-     return REDISMODULE_OK;
+@@ -436,13 +436,6 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
+     REPLY_KVMAP("text");
+     REPLY_KVINT("memtable_bytes", text.memtable_bytes);
+     REPLY_KVINT("storage_bytes", text.storage_bytes);
+-    REPLY_KVINT("active_memtable_bytes", text.active_memtable_bytes);
+-    REPLY_KVINT("immutable_memtable_count", text.immutable_memtable_count);
+-    REPLY_KVINT("immutable_memtable_entry_count", text.immutable_memtable_entry_count);
+-    REPLY_KVINT("flush_pending_column_family_count", text.flush_pending_column_family_count);
+-    REPLY_KVINT("live_version_count", text.live_version_count);
+-    REPLY_KVINT("compaction_cycles_total", text.compaction_cycles_total);
+-    REPLY_KVINT("compaction_duration_ms_total", text.compaction_duration_ms_total);
+     REPLY_MAP_END;
+     REPLY_KVMAP("doc_table");
+     REPLY_KVINT("memtable_bytes", resources.doc_table.memtable_bytes);
+@@ -464,14 +457,6 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
+     REPLY_KVMAP("tag");
+     REPLY_KVINT("memtable_bytes", resources.tag.memtable_bytes);
+     REPLY_KVINT("storage_bytes", resources.tag.storage_bytes);
+-    REPLY_KVINT("active_memtable_bytes", resources.tag.active_memtable_bytes);
+-    REPLY_KVINT("immutable_memtable_count", resources.tag.immutable_memtable_count);
+-    REPLY_KVINT("immutable_memtable_entry_count", resources.tag.immutable_memtable_entry_count);
+-    REPLY_KVINT("flush_pending_column_family_count",
+-                resources.tag.flush_pending_column_family_count);
+-    REPLY_KVINT("live_version_count", resources.tag.live_version_count);
+-    REPLY_KVINT("compaction_cycles_total", resources.tag.compaction_cycles_total);
+-    REPLY_KVINT("compaction_duration_ms_total", resources.tag.compaction_duration_ms_total);
+     REPLY_MAP_END;
+     REPLY_KVMAP("numeric");
+     REPLY_KVINT("memtable_bytes", resources.numeric.memtable_bytes);
+@@ -487,12 +472,6 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
+     REPLY_KVINT("management_ram_bytes", vector_stats.ram.management_ram_bytes);
+     REPLY_KVINT("memtable_bytes", resources.vector.memtable_bytes);
+     REPLY_KVINT("storage_bytes", resources.vector.storage_bytes);
+-    REPLY_KVINT("active_memtable_bytes", resources.vector.active_memtable_bytes);
+-    REPLY_KVINT("immutable_memtable_count", resources.vector.immutable_memtable_count);
+-    REPLY_KVINT("immutable_memtable_entry_count", resources.vector.immutable_memtable_entry_count);
+-    REPLY_KVINT("flush_pending_column_family_count",
+-                resources.vector.flush_pending_column_family_count);
+-    REPLY_KVINT("live_version_count", resources.vector.live_version_count);
+     REPLY_MAP_END;
+     REPLY_MAP_END;
    }
-   const char *reason = NULL;
--  if (!SearchDisk_UpdateCacheLimitPercentage(&reason)) {
--    *err = RedisModule_CreateStringPrintf(NULL, "Cannot set search-disk-cache-limit-percentage: %s",
--                                          reason);
-+  if (!SearchDisk_UpdateBufferCachePercentage(&reason)) {
-+    *err = RedisModule_CreateStringPrintf(
-+        NULL, "Cannot set search-disk-buffer-cache-percentage: %s", reason);
-     return REDISMODULE_ERR;
-   }
-   return REDISMODULE_OK;
-@@ -2855,10 +2855,10 @@ int RegisterModuleConfig_Local(RedisModuleCtx *ctx) {
- 
-   RM_TRY(
-     RedisModule_RegisterNumericConfig(
--      ctx, "search-disk-cache-limit-percentage", DEFAULT_DISK_MAX_MEMORY_PERCENTAGE,
-+      ctx, "search-disk-buffer-cache-percentage", DEFAULT_DISK_MAX_MEMORY_PERCENTAGE,
-       REDISMODULE_CONFIG_UNPREFIXED,
-       DISK_MAX_MEMORY_PERCENTAGE_MIN, DISK_MAX_MEMORY_PERCENTAGE_MAX, get_uint8_numeric_config,
--      set_uint8_numeric_config, apply_disk_cache_limit_percentage,
-+      set_uint8_numeric_config, apply_disk_buffer_cache_percentage,
-       (void *)&(RSGlobalConfig.diskMaxMemoryPercentage)
-     )
-   )
 ```
 
-**File**: `src/config.h` (modified, +3/-2)
+**File**: `src/search_disk_types.h` (modified, +0/-19)
 ```diff
-@@ -473,8 +473,9 @@ static_assert(MAX_GC_THREADS <= UINT8_MAX, "search-gc-threads is kept in a byte"
- #define DEFAULT_MIN_TRIM_DELAY 2000  // 2 seconds in milliseconds
- #define DEFAULT_MAX_TRIM_DELAY 5000  // 5 seconds in milliseconds
- #define DEFAULT_TRIMMING_STATE_CHECK_DELAY 100 // 0.1 seconds in milliseconds (We check the trimming state every 0.1 seconds, between MIN_TRIM_DELAY and MAX_TRIM_DELAY)
--#define DEFAULT_DISK_MAX_MEMORY_PERCENTAGE 30
--#define DISK_MAX_MEMORY_PERCENTAGE_MIN 1
-+#define DEFAULT_DISK_MAX_MEMORY_PERCENTAGE 20
-+// Memtables are charged against this capacity too; below this they have too little room.
-+#define DISK_MAX_MEMORY_PERCENTAGE_MIN 5
- #define DISK_MAX_MEMORY_PERCENTAGE_MAX 100
- // Part of the shared WBM capacity that each disk index must have. An index that does not fit
- // is not created.
+@@ -257,25 +257,11 @@ typedef struct PerFieldCfDiskMetrics {
+ typedef struct TagResourceMetrics {
+   uint64_t memtable_bytes;
+   uint64_t storage_bytes;
+-  uint64_t active_memtable_bytes;
+-  uint64_t immutable_memtable_count;
+-  uint64_t immutable_memtable_entry_count;
+-  uint64_t flush_pending_column_family_count;
+-  uint64_t live_version_count;
+-  uint64_t compaction_cycles_total;
+-  uint64_t compaction_duration_ms_total;
+ } TagResourceMetrics;
+ 
+ typedef struct TextResourceMetrics {
+   uint64_t memtable_bytes;
+   uint64_t storage_bytes;
+-  uint64_t active_memtable_bytes;
+-  uint64_t immutable_memtable_count;
+-  uint64_t immutable_memtable_entry_count;
+-  uint64_t flush_pending_column_family_count;
+-  uint64_t live_version_count;
+-  uint64_t compaction_cycles_total;
+-  uint64_t compaction_duration_ms_total;
+ } TextResourceMetrics;
+ 
+ typedef struct DocTableResourceMetrics {
+@@ -312,11 +298,6 @@ typedef struct GeoResourceMetrics {
+ typedef struct VectorResourceMetrics {
+   uint64_t memtable_bytes;
+   uint64_t storage_bytes;
+-  uint64_t active_memtable_bytes;
+-  uint64_t immutable_memtable_count;
+-  uint64_t immutable_memtable_entry_count;
+-  uint64_t flush_pending_column_family_count;
+-  uint64_t live_version_count;
+ } VectorResourceMetrics;
+ 
+ /* Numeric cached values; reading these never collects native properties. */
 ```
 
-**File**: `src/search_disk.c` (modified, +3/-3)
+**File**: `tests/cpptests/coord_tests/test_cpp_field_disk_metrics.cpp` (modified, +10/-80)
 ```diff
-@@ -112,9 +112,9 @@ static bool SearchDisk_HasMemoryForIndexCount(size_t count, bool restoring, Quer
-         status, QUERY_ERROR_CODE_DISK_CREATION,
-         restoring
-             ? "Cannot restore disk index: write-buffer budget exceeds Search disk maximum memory; "
--              "raise search-disk-cache-limit-percentage or reduce the number of indexes"
-+              "raise search-disk-buffer-cache-percentage or reduce the number of indexes"
-             : "Cannot create disk index: write-buffer budget exceeds Search disk maximum memory; "
--              "raise search-disk-cache-limit-percentage or reduce the number of indexes");
-+              "raise search-disk-buffer-cache-percentage or reduce the number of indexes");
-     return false;
-   }
-   return true;
-@@ -940,7 +940,7 @@ void SearchDisk_UpdateMemoryLimit(size_t memoryLimitBytes) {
-   }
+@@ -156,7 +156,7 @@ void expectInvertedIndexResources(const std::vector<std::string> &output, const
+   const std::vector<std::string> resources = {
+       "string:column_families", "map:postponed", "string:" + indexType, "map:postponed",
+       "string:memtable_bytes", "integer:" + std::to_string(memtableBytes),
+-      "string:storage_bytes", "integer:" + std::to_string(storageBytes)};
++      "string:storage_bytes", "integer:" + std::to_string(storageBytes), "setmap:2", "setmap:1"};
+   EXPECT_NE(std::search(output.begin(), output.end(), resources.begin(), resources.end()),
+             output.end());
+ }
+@@ -292,65 +292,28 @@ TEST_F(FieldDiskMetricsTest, InfoReducerSumsTextOverheadAndColumnFamilyResources
+       .str("column_families")
+       .arr(2)
+       .str("text")
+-      .arr(20)
++      .arr(6)
+       .str("ram_metadata_bytes")
+       .integer(262144)
+       .str("memtable_bytes")
+       .integer(20)
+       .str("storage_bytes")
+-      .integer(1000)
+-      .str("active_memtable_bytes")
+-      .integer(1)
+-      .str("immutable_memtable_count")
+-      .integer(2)
+-      .str("immutable_memtable_entry_count")
+-      .integer(3)
+-      .str("flush_pending_column_family_count")
+-      .integer(4)
+-      .str("live_version_count")
+-      .integer(5)
+-      .str("compaction_cycles_total")
+-      .integer(6)
+-      .str("compaction_duration_ms_total")
+-      .integer(7);
++      .integer(1000);
+   Resp resp3;
+   resp3.map(2)
+       .str("text_overhead_sz_mb")
+       .real("0.5")
+       .str("column_families")
+       .map(1)
+       .str("text")
+-      .map(9)
++      .map(2)
+       .str("memtable_bytes")
+       .integer(50)
+       .str("storage_bytes")
+-      .integer(4000)
+-      .str("active_memtable_bytes")
+-      .integer(10)
+-      .str("immutable_memtable_count")
+-      .integer(20)
+-      .str("immutable_memtable_entry_count")
+-      .integer(30)
+-      .str("flush_pending_column_family_count")
+-      .integer(40)
+-      .str("live_version_count")
+-      .integer(50)
+-      .str("compaction_cycles_total")
+-      .integer(60)
+-      .str("compaction_duration_ms_total")
+-      .integer(70);
++      .integer(4000);
+   const auto output = reduceInfoReplies({parseReply(resp2.s), parseReply(resp3.s)});
+ 
+   expectInvertedIndexResources(output, "text", 0.75, 70, 5000);
+-  const std::vector<std::string> diagnostics = {
+-      "string:storage_bytes", "integer:5000",
+-      "string:active_memtable_bytes", "integer:11", "string:immutable_memtable_count", "integer:22",
+-      "string:immutable_memtable_entry_count", "integer:33",
+-      "string:flush_pending_column_family_count", "integer:44",
+-      "string:live_version_count", "integer:55", "string:compaction_cycles_total", "integer:66",
+-      "string:compaction_duration_ms_total", "integer:77", "setmap:9", "setmap:1"};
+-  EXPECT_NE(std::search(output.begin(), output.end(), diagnostics.begin(), diagnostics.end()),
+-            output.end());
  }
  
--bool SearchDisk_UpdateCacheLimitPercentage(const char **reason) {
-+bool SearchDisk_UpdateBufferCachePercentage(const char **reason) {
-   RS_ASSERT(disk && disk_db && reason);
-   size_t maxCount;
-   // A value that the registered indexes do not fit would also fail their restore on the next load.
-```
-
-**File**: `src/search_disk.h` (modified, +2/-2)
-```diff
-@@ -1052,15 +1052,15 @@ void SearchDisk_CloseConsistencyWindow(IndexSpec *sp, bool reopenNumericGate);
- void SearchDisk_UpdateMemoryLimit(size_t memoryLimitBytes);
+ TEST_F(FieldDiskMetricsTest, InfoReducerSumsTagColumnFamilyResources) {
+@@ -362,39 +325,16 @@ TEST_F(FieldDiskMetricsTest, InfoReducerSumsTagColumnFamilyResources) {
+         .str("column_families")
+         .arr(2)
+         .str("tag")
+-        .arr(18)
++        .arr(4)
+         .str("memtable_bytes")
+         .integer(memtable)
+         .str("storage_bytes")
+-        .integer(storage)
+-        .str("active_memtable_bytes")
+-        .integer(1)
+-        .str("immutable_memtable_count")
+-        .integer(2)
+-        .str("immutable_memtable_entry_count")
+-        .integer(3)
+-        .str("flush_pending_column_family_count")
+-        .integer(4)
+-        .str("live_version_count")
+-        .integer(5)
+-        .str("compaction_cycles_total")
+-        .integer(6)
+-        .str("compaction_duration_ms_total")
+-        .integer(7);
++        .integer(storage);
+     return parseReply(r.s);
+   };
+   const auto output = reduceInfoReplies({shardReply("0.25", 20, 1000), shardReply("0.5", 50, 4000)});
  
- /**
-- * @brief Update the Search disk resource limits to the current search-disk-cache-limit-percentage.
-+ * @brief Update the Search disk resource limits to the current search-disk-buffer-cache-percentage.
-  *
-  * Call only when SearchDisk_IsInitialized().
-  *
-  * @param reason Set to a static string that gives the reason, when the result is false
-  * @return false if the registered disk indexes do not fit the new maximum memory, or if the disk
-  *         backend rejected the value. The limits are then unchanged.
-  */
--bool SearchDisk_UpdateCacheLimitPercentage(const char **reason);
-+bool SearchDisk_UpdateBufferCachePercentage(const char **reason);
- 
- // VecSimDisk's global consistency lock. Declared here to avoid pulling in the full
- // vecsim header (which depends on C++ types); resolved at link time.
-```
-
-**File**: `src/search_disk_api.h` (modified, +1/-1)
-```diff
-@@ -192,7 +192,7 @@ typedef struct BasicDiskAPI {
-    *
-    * @param disk Pointer to the disk context
-    * @param memoryLimitBytes Current bigredis-max-ram value in bytes
--   * @param maxMemoryPercentage Current search-disk-cache-limit-percentage value
-+   * @param maxMemoryPercentage Current search-disk-buffer-cache-percentage value
-    * @return true if all derived capacities were applied. false if the values were rejected, in
-    *         which case no capacity changed.
-    */
-```
-
-**File**: `tests/cpptests/test_cpp_disk_open_fields.cpp` (modified, +6/-6)
-```diff
-@@ -500,7 +500,7 @@ TEST_F(DiskSchemaOpenTest, CreateIsRefusedAboveTheWriteBufferBudget) {
-   EXPECT_EQ(openCalls.size(), 2u);
+   expectInvertedIndexResources(output, "tag", 0.75, 70, 5000);
+-  const std::vector<std::string> diagnostics = {
+-      "string:storage_bytes", "integer:5000",
+-      "string:active_memtable_bytes", "integer:2", "string:immutable_memtable_count", "integer:4",
+-      "string:immutable_memtable_entry_count", "integer:6",
+-      "string:flush_pending_column_family_count", "integer:8",
+-      "string:live_version_count", "integer:10", "string:compaction_cycles_total", "integer:12",
+-      "string:compaction_duration_ms_total", "integer:14", "setmap:9", "setmap:1"};
+-  EXPECT_NE(std::search(output.begin(), output.end(), diagnostics.begin(), diagnostics.end()),
+-            output.end());
  }
  
--TEST_F(DiskSchemaOpenTest, CacheLimitPercentageReachesDiskBackend) {
-+TEST_F(DiskSchemaOpenTest, BufferCachePercentageReachesDiskBackend) {
-   Restore<decltype(RSGlobalConfig.diskMaxMemoryPercentage)> percentage{
-       RSGlobalConfig.diskMaxMemoryPercentage};
-   static size_t appliedPercentage;
-@@ -514,20 +514,20 @@ TEST_F(DiskSchemaOpenTest, CacheLimitPercentageReachesDiskBackend) {
- 
-   const char *reason = nullptr;
-   RSGlobalConfig.diskMaxMemoryPercentage = 45;
--  EXPECT_TRUE(SearchDisk_UpdateCacheLimitPercentage(&reason));
-+  EXPECT_TRUE(SearchDisk_UpdateBufferCachePercentage(&reason));
-   EXPECT_EQ(appliedPercentage, 45u);
- 
-   RSGlobalConfig.diskMaxMemoryPercentage = 55;
-   SearchDisk_UpdateMemoryLimit(size_t{1} << 40);
-   EXPECT_EQ(appliedPercentage, 55u);
- 
-   applyResult = false;
--  EXPECT_FALSE(SearchDisk_UpdateCacheLimitPercentage(&reason));
-+  EXPECT_FALSE(SearchDisk_UpdateBufferCachePercentage(&reason));
-   ASSERT_NE(reason, nullptr);
-   EXPECT_NE(std::string(reason).find("see the log"), std::string::npos) << reason;
- }
- 
--TEST_F(DiskSchemaOpenTest, CacheLimitPercentageBelowTheRegisteredIndexesIsRefused) {
-+TEST_F(DiskSchemaOpenTest, BufferCachePercentageBelowTheRegisteredIndexesIsRefused) {
-   Restore<decltype(RSGlobalConfig.diskMaxMemoryPercentage)> percentage{
-       RSGlobalConfig.diskMaxMemoryPercentage};
-   static size_t backendCalls;
-@@ -548,13 +548,13 @@ TEST_F(DiskSchemaOpenTest, CacheLimitPercentageBelowTheRegisteredIndexesIsRefuse
-   // The maximum memory is the budget of one index.
-   RSGlobalConfig.diskMaxMemoryPercentage = 25;
-   const char *reason = nullptr;
--  EXPECT_FALSE(SearchDisk_UpdateCacheLimitPercentage(&reason));
-+  EXPECT_FALSE(SearchDisk_UpdateBufferCachePercentage(&reason));
-   ASSERT_NE(reason, nullptr);
-   EXPECT_NE(std::string(reason).find("existing disk indexes"), std::string::npos) << reason;
-   EXPECT_EQ(backendCalls, 0u);
- 
-   RSGlobalConfig.diskMaxMemoryPercentage = 50;
--  EXPECT_TRUE(SearchDisk_UpdateCacheLimitPercentage(&reason));
-+  EXPECT_TRUE(SearchDisk_UpdateBufferCachePercentage(&reason));
-   EXPECT_EQ(backendCalls, 1u);
- }
- 
+ TEST_F(FieldDiskMetricsTest, InfoReducerSumsStorageColumnFamilyResources) {
+@@ -499,17 +439,12 @@ TEST_F(FieldDiskMetricsTest, InfoReducerSumsVectorResourcesAndKeepsLegacyMemory)
+       }
+     }, resp3);
+     if (disk) {
+-      r.str("column_families").map(1, resp3).str("vector").map(10, resp3)
++      r.str("column_families").map(1, resp3).str("v
 ```
 
-**File**: `tests/pytests/test_config.py` (modified, +16/-15)
+**File**: `tests/cpptests/test_cpp_disk_open_fields.cpp` (modified, +4/-79)
 ```diff
-@@ -2413,15 +2413,15 @@ def testDefaultScorerConfig(env):
- @skip(cluster=True)
- def test_flex_disk_resource_configs(env):
-     configs = {
--        'search-disk-cache-limit-percentage': '30',
-+        'search-disk-buffer-cache-percentage': '20',
-         'search-disk-sst-reader-pool-size': '50000',
-         'search-disk-memory-limit-percentage': '60',
-         'search-disk-write-buffer-min-percentage': '20',
-         'search-disk-write-buffer-per-index-mb': '3',
-         'search-disk-max-open-files': '200',
-     }
--    mutable = 'search-disk-cache-limit-percentage'
--    visible = ('search-disk-cache-limit-percentage', 'search-disk-sst-reader-pool-size')
-+    mutable = 'search-disk-buffer-cache-percentage'
-+    visible = ('search-disk-buffer-cache-percentage', 'search-disk-sst-reader-pool-size')
-     wildcard_result = env.cmd('CONFIG', 'GET', 'search-disk-*')
-     for name, default in configs.items():
-         env.expect('CONFIG', 'GET', name).equal([name, default])
-@@ -2434,8 +2434,9 @@ def test_flex_disk_resource_configs(env):
+@@ -1080,9 +1080,8 @@ TEST_F(DiskSchemaOpenTest, IndexInfoReportsTagDictionaryMemory) {
+   EXPECT_EQ(readTagOverhead("info_without_tags"), 0.0);
+ }
  
-     env.expect('CONFIG', 'SET', mutable, '45').ok()
-     env.expect('CONFIG', 'GET', mutable).equal([mutable, '45'])
--    env.expect('CONFIG', 'SET', mutable, '101').error()
--    env.expect('CONFIG', 'GET', mutable).equal([mutable, '45'])
-+    for out_of_range in ('4', '101'):
-+        env.expect('CONFIG', 'SET', mutable, out_of_range).error()
-+        env.expect('CONFIG', 'GET', mutable).equal([mutable, '45'])
-     env.expect('CONFIG', 'SET', mutable, configs[mutable]).ok()
+-// Every diagnostic carries its own value, so a reply that reads the wrong member or the wrong
+-// group's struct fails.
+-TEST_F(DiskSchemaOpenTest, IndexInfoReportsColumnFamilyDiagnostics) {
++// Every diagnostic carries its own value, so a reply that reads the wrong member fails.
++TEST_F(DiskSchemaOpenTest, IndexInfoReportsMissingDiagnostics) {
+   api.docTable.getMaxDocId = [](RedisSearchDiskIndexSpec *) -> t_docId { return 0; };
+   api.metrics.getNumRecords = [](RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
+   api.metrics.getInvertedIndexTotalBlocks = [](RedisSearchDiskIndexSpec *) -> uint64_t {
+@@ -1098,15 +1097,12 @@ TEST_F(DiskSchemaOpenTest, IndexInfoReportsColumnFamilyDiagnostics) {
+   };
+   api.metrics.collectInfoIndexMetrics = [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) {
+     CachedIndexMetrics metrics{};
+-    metrics.text = {11, 12, 13, 14, 15, 16, 17, 18, 19};
+-    metrics.tag = {21, 22, 23, 24, 25, 26, 27, 28, 29};
+-    metrics.vector = {31, 32, 33, 34, 35, 36, 37};
+     metrics.missing = {41, 42, 43, 44, 45, 46, 47, 48, 49};
+     return metrics;
+   };
  
+   QueryError err = QueryError_Default();
+-  ASSERT_NE(create("info_diagnostics", {"tag", "TAG"}, &err), nullptr)
++  ASSERT_NE(create("info_missing_diagnostics", {"tag", "TAG"}, &err), nullptr)
+       << QueryError_GetUserError(&err);
  
-@@ -2462,11 +2463,11 @@ def _disk_resource_startup_log(log_dir):
- def test_flex_disk_resource_config_startup_boundaries():
-     accepted = (
-         {
--            'search-disk-cache-limit-percentage': '1',
-+            'search-disk-buffer-cache-percentage': '5',
-             'search-disk-sst-reader-pool-size': str(DISK_SST_READER_POOL_SIZE_MIN),
-         },
-         {
--            'search-disk-cache-limit-percentage': '100',
-+            'search-disk-buffer-cache-percentage': '100',
-             'search-disk-sst-reader-pool-size': str(DISK_SST_READER_POOL_SIZE_MAX),
-         },
-     )
-@@ -2507,8 +2508,8 @@ def test_flex_ignored_disk_resource_configs_at_startup():
-     )
-     try:
-         env.assertTrue(env.isUp())
--        env.expect('CONFIG', 'GET', 'search-disk-cache-limit-percentage').equal(
--            ['search-disk-cache-limit-percentage', '30']
-+        env.expect('CONFIG', 'GET', 'search-disk-buffer-cache-percentage').equal(
-+            ['search-disk-buffer-cache-percentage', '20']
-         )
-         env.expect('CONFIG', 'GET', 'search-disk-sst-reader-pool-size').equal(
-             ['search-disk-sst-reader-pool-size', '50000']
-@@ -2549,14 +2550,14 @@ def _assert_disk_resource_startup_rejected(directives, diagnostic, config_issue=
- def test_flex_disk_resource_config_startup_rejections():
-     invalid = (
-         (
--            (('search-disk-cache-limit-percentage', '0'),),
--            'argument must be between 1 and 100 inclusive',
--            'search-disk-cache-limit-percentage',
-+            (('search-disk-buffer-cache-percentage', '4'),),
-+            'argument must be between 5 and 100 inclusive',
-+            'search-disk-buffer-cache-percentage',
-         ),
-         (
--            (('search-disk-cache-limit-percentage', '101'),),
--            'argument must be between 1 and 100 inclusive',
--            'search-disk-cache-limit-percentage',
-+            (('search-disk-buffer-cache-percentage', '101'),),
-+            'argument must be between 5 and 100 inclusive',
-+            'search-disk-buffer-cache-percentage',
-         ),
-         (
-             (('search-disk-sst-reader-pool-size', str(DISK_SST_READER_POOL_SIZE_MIN - 1)),),
+   Restore stringHook{RedisModule_ReplyWithSimpleString};
+@@ -1122,7 +1118,7 @@ TEST_F(DiskSchemaOpenTest, IndexInfoReportsColumnFamilyDiagnostics) {
+ 
+   auto &reply = RMCK_GetReplyLog(RSDummyContext);
+   reply.clear();
+-  RMCK::ArgvList args(RSDummyContext, "FT.INFO", "info_diagnostics");
++  RMCK::ArgvList args(RSDummyContext, "FT.INFO", "info_missing_diagnostics");
+   ASSERT_EQ(IndexInfoCommand(RSDummyContext, args.data(), args.size()), REDISMODULE_OK);
+   const std::vector<std::string> expected = {"missing",
+                                              "map:postponed",
+@@ -1147,77 +1143,6 @@ TEST_F(DiskSchemaOpenTest, IndexInfoReportsColumnFamilyDiagnostics) {
+                                              "setmap:9"};
+   EXPECT_NE(std::search(reply.begin(), reply.end(), expected.begin(), expected.end()), reply.end())
+       << ::testing::PrintToString(reply);
+-  const std::vector<std::string> text = {"text",
+-                                         "map:postponed",
+-                                         "memtable_bytes",
+-                                         "11",
+-                                         "storage_bytes",
+-                                         "12",
+-                                         "active_memtable_bytes",
+-                                         "13",
+-                                         "immutable_memtable_count",
+-                                         "14",
+-                                         "immutable_memtable_entry_count",
+-                                         "15",
+-                                         "flush_pending_column_family_count",
+-                                         "16",
+-                                         "live_version_count",
+-                                         "17",
+-                                         "compaction_cycles_total",
+-                                         "18",
+-                                         "compaction_duration_ms_total",
+-                                         "19",
+-                                         "setmap:9"};
+-  EXPECT_NE(std::search(reply.begin(), reply.end(), text.begin(), text.end()), reply.end())
+-      << ::testing::PrintToString(reply);
+-  const std::vector<std::string> tag = {"tag",
+-                                        "map:postponed",
+-                                        "memtable_bytes",
+-                                        "21",
+-                                        "storage_bytes",
+-                                        "22",
+-                                        "active_memtable_bytes",
+-                                        "23",
+-                                        "immutable_memtable_count",
+-                                        "24",
+-                                        "immutable_memtable_entry_count",
+-                                        "25",
+-                                        "flush_pending_column_family_count",
+-                                        "26",
+-                                        "live_version_count",
+-                                        "27",
+-                                        "compaction_cycles_total",
+-                                        "28",
+-                                        "compaction_duration_ms_total",
+-                                        "29",
+-                                        "setmap:9"};
+-  EXPECT_NE(std::search(reply.begin(), reply.end(), tag.begin(), tag.end()), reply.end())
+-  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13030** (2026-12-18): [8.4] [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (@redisearch-backport-pull-request[bot])
-- **PR #13029** (2026-12-18): [8.6] [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (@redisearch-backport-pull-request[bot])
-- **PR #13028** (2026-12-18): [8.8] [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (@redisearch-backport-pull-request[bot])
-- **PR #13027** (2026-12-18): [8.10] [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (@redisearch-backport-pull-request[bot])
-- **PR #13018** (2026-12-18): [MOD-20955] Report MISSING column-family diagnostics in disk FT.INFO (@nafraf)
-- **PR #13010** (2026-12-17): [MOD-20961] [Disk observability] Expose the document cleanup backlog in FT.INFO (@nafraf)
+- **PR #13058** (closed): [MOD-21237] Keep score skipping from changing disk replies with a $as tag clause (@JoanFM)
+- **PR #13056** (2026-12-21): [MOD-22280] Fix FT.SEARCH returning ERRCLUSTER on standalone Enterprise servers without a proxy (@GuyAv46)
+- **PR #13051** (2026-12-21): [MOD-21968] Expose BigRmDbPath through the Rust module bindings (@nonirosenfeldredis)
+- **PR #13043** (2026-12-20): Fix data race in VecSim log timestamp formatting (@JoanFM)
+- **PR #13040** (2026-12-20): [MOD-22252] Fix SORTBY optimization of nested ranges on the sort field (@Itzikvaknin)
+- **PR #13039** (2026-12-21): [MOD-22256] Fix cluster KNN with SORTBY on a numeric field returning non-nearest documents (@Itzikvaknin)
 
 ---
 
@@ -2610,35 +2563,61 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-22093] Reduce indexing time for wide documents
+## X. [MOD-21506] Fix a crash when loading a schema with an empty field name
 
 **RULE**:
-When implementing operations in `src/disk_indexer.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/rdb.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34485da4`: [MOD-22093] Reduce indexing time for wide documents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5919ebe`: [MOD-21506] Fix a crash when loading a schema with an empty field name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/disk_indexer.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/rdb.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
-    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
-    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
+// Load a string saved with its terminating NUL into an rm_malloc'd copy, and set *len to its length
+// without that NUL. The bytes come from RDB or RESTORE input, so a value that is empty or does not
+// end in NUL is malformed: it runs cleanup_exp, as a short read does, rather than asserting.
+#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, cleanup_exp) \
+  do {                                                             \
+    size_t tmp_len;                                                \
+    size_t *tmp_len_ptr = len ? len : &tmp_len;                    \
+    char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr); \
+    if (RedisModule_IsIOError(rdb)) {                              \
+      cleanup_exp;                                                 \
+    }                                                              \
+    RS_ASSERT(oldbuf);                                             \
+    if (*tmp_len_ptr == 0 || oldbuf[*tmp_len_ptr - 1] != '\0') {   \
+      RedisModule_Free(oldbuf);                                    \
+      cleanup_exp;                                                 \
+    }                                                              \
+    ptr 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    const FieldSpec *fs = aCtx->fspecs + ii;
-    const FieldSpec *fs = aCtx->fspecs + ii;
-    const FieldSpec *fs = aCtx->fspecs + ii;
+#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, exclude_null_delimiter_from_len, cleanup_exp)  \
+do {                                                                \
+  size_t tmp_len;                                                   \
+  size_t *tmp_len_ptr = len ? len : &tmp_len;                       \
+  char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr);    \
+  if (RedisModule_IsIOError(rdb)) {                                 \
+    cleanup_exp;                                                    \
+  }                                                                 \
+  RS_ASSERT(oldbuf);                                                \
+  RedisModule_Assert(*tmp_len_ptr);                                 \
+  ptr = rm_malloc(*tmp_len_ptr);                                    \
+  memcpy(ptr, oldbuf, *tmp_len_ptr);                                \
+  *tmp_len_ptr -= exclude_null_delimiter_from_len;                  \
+  RedisModule_Free(oldbuf);                                         \
+} while (0)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34485da4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5919ebe` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

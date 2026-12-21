@@ -1215866,3 +1215866,103 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `abc8e470` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15327. [MOD-21506] Fix a crash when loading a schema with an empty field name (Harvested from RediSearch/RediSearch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[MOD-21506] Fix a crash when loading a schema with an empty field name",
+  "source": "RediSearch/RediSearch",
+  "source_url": "https://github.com/RediSearch/RediSearch",
+  "source_version": "02971700",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-21T20:17:39.569Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-redisearch-redisearch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `02971700`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/rdb.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a5919ebe`: [MOD-21506] Fix a crash when loading a schema with an empty field name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/rdb.h`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+// Load a string saved with its terminating NUL into an rm_malloc'd copy, and set *len to its length
+// without that NUL. The bytes come from RDB or RESTORE input, so a value that is empty or does not
+// end in NUL is malformed: it runs cleanup_exp, as a short read does, rather than asserting.
+#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, cleanup_exp) \
+  do {                                                             \
+    size_t tmp_len;                                                \
+    size_t *tmp_len_ptr = len ? len : &tmp_len;                    \
+    char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr); \
+    if (RedisModule_IsIOError(rdb)) {                              \
+      cleanup_exp;                                                 \
+    }                                                              \
+    RS_ASSERT(oldbuf);                                             \
+    if (*tmp_len_ptr == 0 || oldbuf[*tmp_len_ptr - 1] != '\0') {   \
+      RedisModule_Free(oldbuf);                                    \
+      cleanup_exp;                                                 \
+    }                                                              \
+    ptr 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, exclude_null_delimiter_from_len, cleanup_exp)  \
+do {                                                                \
+  size_t tmp_len;                                                   \
+  size_t *tmp_len_ptr = len ? len : &tmp_len;                       \
+  char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr);    \
+  if (RedisModule_IsIOError(rdb)) {                                 \
+    cleanup_exp;                                                    \
+  }                                                                 \
+  RS_ASSERT(oldbuf);                                                \
+  RedisModule_Assert(*tmp_len_ptr);                                 \
+  ptr = rm_malloc(*tmp_len_ptr);                                    \
+  memcpy(ptr, oldbuf, *tmp_len_ptr);                                \
+  *tmp_len_ptr -= exclude_null_delimiter_from_len;                  \
+  RedisModule_Free(oldbuf);                                         \
+} while (0)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a5919ebe` are properly handled with clean fallback behavior.

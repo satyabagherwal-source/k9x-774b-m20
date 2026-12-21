@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:22:30.178Z",
+  "timestamp": "2026-12-21T20:17:45.925Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jellyfin-swiftfin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jellyfin-swiftfin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:22:30.178Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T20:17:45.925Z`  
 > **Learning ID**: `LEARN-EVO-jellyfin-swiftfin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jellyfin-swiftfin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
-> **Source Version**: `dd144aee`  
+> **Source Version**: `282be8aa`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:21:38.015Z  
+> **Timestamp**: 2026-12-21T20:17:30.368Z  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:21:37.905Z  
+> **Harvest Timestamp**: 2026-12-21T20:17:30.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4337 stars
+- **Stars / Engagement**: 4351 stars
 
 ---
 
@@ -109,7 +109,6 @@ final class EPGScrollState {
 // Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
-import Foundation
 import JellyfinAPI
 
 // This is only kept as reference until more strongly-typed errors are implemented.
@@ -230,7 +229,6 @@ import JellyfinAPI
 // Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
-import Foundation
 import JellyfinAPI
 
 extension PlayerStateInfo {
@@ -266,7 +264,7 @@ import SwiftUI
 
 extension PlaystateCommand: Displayable, SystemImageable {
 
-    var displayTitle: String {
+    var displayText: Text {
         switch self {
         case .stop:
             L10n.stop
@@ -325,12 +323,12 @@ extension PlaystateCommand: Displayable, SystemImageable {
 // Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
-import Foundation
 import JellyfinAPI
+import SwiftUI
 
 extension TaskState: Displayable {
 
-    var displayTitle: String {
+    var displayText: Text {
         switch self {
         case .cancelling:
             L10n.cancelling
@@ -664,11 +662,11 @@ extension MediaPlayerQueue {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2523** (2026-12-13): **Enable Season Rows in Collections**
-  *Symptoms*: ### Summary  Resolves: https://github.com/jellyfin/Swiftfin/issues/2513  Stops getting children from folders (Episodes, Collections, etc.). Allows series as a section in Collections:  Web  <img width="626" height="606" alt="Screenshot 2026-12-11 at 20 58 34" src="https://github.com/user-attachments/assets/e3019b7f-26a6-4985-ae80-6a9df7ca48fb" />  Swiftfin  <img width="1206" height="2622" alt="Screenshot iPhone 17 Pro 12-11-2026 at 20 58 10" src="https://github.com/user-attachments/assets/8771db96-603f-4762-b656-673a398989e1" />
+- **Issue #2534** (2026-12-18): **External text subtitles (SRT/VTT) not displayed with AVPlayer engine (work with MPV)**
+  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  External text subtitles (.srt and .vtt) are listed and selectable in Swiftfin, but are never rendered when the AVPlayer engine is used. With the MPV engine, and/or in the Jellyfin web client, the same subtitles display correctly.  ### Additional testing - Same files, same server, same account:   - MPV engine (iPhone and Apple TV): SRT and WebVTT subtitles are displayed.   - AVPlayer engine (iPhone and Apple TV): neither SRT nor WebVTT is displayed.   - Jellyfin web client: displayed. - Hand-written 2-cue test file (cues at 0:05 and 0:10, UTF-8) behaves the same, so file content/encoding is not the cause. - Trie
 
-- **Issue #2513** (2026-12-13): **Seasons do not show up in collections**
-  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  If you specifically add a season of a show to a collection, swiftfin will not display it. Instead, it will only display the episodes as separate entries. This becomes messy very quickly when 1 season gets mixed up with hundreds of episodes from other tv shows. As you can see, the AoT specials season is missing from the screenshot on the right. I didn't get a picture, but the enclosed episodes are lumped with the rest at the bottom  This is a very similar to issue #2512. However, I thought this warranted a separate report due to the nature of having to add a new section specifically for seasons.  <img width="650
+- **Issue #2530** (2026-12-17): **Icon stutter on focus changes in detail view**
+  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  I was noticing stuttering when changing focus to or from the favorite or completed buttons on my 2nd Gen Apple TV. The buttons change state multiple times during the focus change.  This was not noticeable in the Apple TV emulator on my M3 Pro Mac, but is very noticeable on my 2nd Generation Apple TV 4K.  ## Root Cause  ItemView held its FocusCoordinator as a @StateObject, so every focus change in the action bar (Play, watched, favorite, ...) invalidated the whole page. ContentGroupScrollView and every content row below it, including all cast and season posters is affected by this excessive invalidation. Content
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -685,22 +683,22 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd144aee` (2026-12-13)
-**Commit Message**: Translated using Weblate (Bulgarian)
+### Incident Patch 1: `282be8aa` (2026-12-21)
+**Commit Message**: Translated using Weblate (Lithuanian)
 
-Currently translated at 100.0% (1040 of 1040 strings)
+Currently translated at 69.2% (726 of 1048 strings)
 
 Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/bg/
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/lt/
 
 
 
 ---
 
-### Incident Patch 2: `5cad07c7` (2026-12-14)
+### Incident Patch 2: `bd402e37` (2026-12-21)
 **Commit Message**: Translated using Weblate (Catalan)
 
-Currently translated at 86.5% (900 of 1040 strings)
+Currently translated at 100.0% (1048 of 1048 strings)
 
 Translation: Swiftfin/Swiftfin
 Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/ca/
@@ -708,12 +706,12 @@ Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/ca/
 
 
 #### Recent Merged Pull Requests:
-- **PR #2523** (2026-12-13): Enable Season Rows in Collections (@JPKribs)
-- **PR #2522** (2026-12-13): Item view collections (@JPKribs)
-- **PR #2506** (2026-12-10): Show iPad status bar when controls are visible (@VictoriaKGN)
-- **PR #2504** (2026-12-09): Add TV Channels to Collections (@JPKribs)
-- **PR #2503** (2026-12-10): Retain Collection/Playlist Item Order (@JPKribs)
-- **PR #2499** (2026-12-08): Build out `ItemView`'s Default Focus (@JPKribs)
+- **PR #2541** (2026-12-21): Toolbar Profile Image Content Margins (@LePips)
+- **PR #2538** (2026-12-20): Accessible Format Styles (@LePips)
+- **PR #2536** (2026-12-20): Player button sizing, animations, autoplay adjustments (@LePips)
+- **PR #2535** (2026-12-21): Adds an opt-in "Start in Landscape" toggle under Settings (@lzgh0102)
+- **PR #2531** (2026-12-17): Fix item view stutter on focus changes (@AndrewReaganM)
+- **PR #2528** (closed): Add custom CA and client certificate (mTLS) support (@tosiek)
 
 ---
 

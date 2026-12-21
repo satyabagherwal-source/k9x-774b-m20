@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T19:58:10.869Z",
+  "last_updated": "2026-12-21T20:17:40.634Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "a5516b45020f1d4d54b7bf57314a9052a541bc253ae422f1d2ac4d216214edf1",
-      "verified_at": "2026-12-20T12:16:50.662Z",
+      "content_hash": "711b25d0ea61ae92e4650c4e62e91f891898a9ccc9afd31d705b5ead676f7acb",
+      "verified_at": "2026-12-21T20:17:40.634Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T12:16:50.662Z"
+      "last_updated": "2026-12-21T20:17:40.634Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "70dd571a3f86ff16af6e6bb67fdf02950f41d7241db16ac56a77a8b9ca9bb8bb",
-      "verified_at": "2026-12-18T07:19:32.415Z",
+      "content_hash": "1a4db8c39b1630c05234af66e3e060132b4209cefbe697596cdd49caa79c8075",
+      "verified_at": "2026-12-21T20:17:31.496Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T07:19:32.415Z"
+      "last_updated": "2026-12-21T20:17:31.496Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",

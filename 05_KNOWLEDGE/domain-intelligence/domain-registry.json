@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T19:58:59.578Z",
+  "last_updated": "2026-12-21T20:17:50.145Z",
   "total_records": 4575,
   "domains": {
     "A": {
@@ -25051,8 +25051,8 @@
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "repository": "jellyfin/Swiftfin",
-      "content_hash": "057534f6c69025c94ba2870a23ad9cccbbc7329abd2a22d54bc024b910bb5e4f",
-      "created_at": "2026-12-15T00:21:39.212Z"
+      "content_hash": "474479d3a089fe6ce8e805852b5cb3dcd7e66471cf1fe42b76a70cb5137117f3",
+      "created_at": "2026-12-21T20:17:31.876Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva",
@@ -25069,8 +25069,8 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-learnings-technical-construction-intelligence-jellyfin-swiftfi.md",
       "repository": "jellyfin-swiftfin-learnings",
-      "content_hash": "5dffc49219e5ac0885b89f53cfecb7d5dfe04f30ad5224d21ee8cab2301409b3",
-      "created_at": "2026-12-15T00:22:30.377Z"
+      "content_hash": "18574acd9266eb2e57e6f7124fb5fc3d7178f6eec9b117314b106729248a302d",
+      "created_at": "2026-12-21T20:17:46.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants",
@@ -30126,8 +30126,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "ffaa0362e3fb5049d4e99207c6be329a9cdb916baec8e298292ce08f6f4ffbc6",
-      "created_at": "2026-12-20T12:16:51.304Z"
+      "content_hash": "4fae0ed09d35e59613dc877011a68a9ac0627609d0e3267ef79af9b99562c039",
+      "created_at": "2026-12-21T20:17:41.491Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -38251,8 +38251,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "8d15e0f4925e1cc36cada86a5644b9f0d31a7a8c499c5ad89f4a205ddea645c2",
-      "created_at": "2026-12-20T12:17:54.879Z"
+      "content_hash": "16369d3e2c7ae83eefb2517dc1e447ef39ab66b40bcac15b64e3bb1a3e114e5e",
+      "created_at": "2026-12-21T20:17:47.693Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",
@@ -80982,8 +80982,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "408d7bfd03bedd7c81707af96565e6623aadff857aa5867fcab9142bdee3ba73",
-      "created_at": "2026-12-21T19:58:59.578Z"
+      "content_hash": "0b3b67d971c57a44bd29af3a4340d6c31ff309312d04440ce29440b677855330",
+      "created_at": "2026-12-21T20:17:50.145Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
