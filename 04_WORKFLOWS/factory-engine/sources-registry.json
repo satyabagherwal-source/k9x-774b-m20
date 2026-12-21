@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T01:49:27.013Z",
-    "lastVerified": "2026-12-21T01:49:27.013Z",
+    "lastChecked": "2026-12-21T02:02:36.350Z",
+    "lastVerified": "2026-12-21T02:02:36.350Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T00:28:22.631Z",
-    "lastVerified": "2026-12-21T00:28:22.631Z",
+    "lastChecked": "2026-12-21T02:02:26.175Z",
+    "lastVerified": "2026-12-21T02:02:26.175Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -591,8 +591,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T18:24:30.392Z",
-    "lastVerified": "2026-12-20T18:24:30.392Z",
+    "lastChecked": "2026-12-21T02:02:21.348Z",
+    "lastVerified": "2026-12-21T02:02:21.348Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2794,14 +2794,14 @@
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T19:20:02.655Z",
-    "lastVerified": "2026-12-19T19:20:02.655Z",
+    "lastChecked": "2026-12-21T02:02:30.035Z",
+    "lastVerified": "2026-12-21T02:02:30.035Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "dbedf9cb37ccebe2834ddd4c2be13d027d1a8d9d6d9736c605bd57e58079a440",
+    "contentHash": "e4efd5adae4c07d26b6adfbc540f6125e669fb0af45104b9354ac67fadc169c2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7004,12 +7004,12 @@
     "lastVerified": "2026-12-20T22:21:54.899Z"
   },
   "linkerd-linkerd2": {
-    "name": "linkerd/linkerd2",
+    "name": "linkerd2",
     "officialUrl": "https://github.com/linkerd/linkerd2",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T21:46:12.781Z",
-    "lastVerified": "2026-12-19T21:46:12.781Z",
+    "lastChecked": "2026-12-21T02:02:18.799Z",
+    "lastVerified": "2026-12-21T02:02:18.799Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkerd-linkerd2",
@@ -7018,7 +7018,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "31388d49"
   },
   "genkit-ai-genkit": {
     "name": "genkit-ai/genkit",
@@ -7781,9 +7782,9 @@
   "mobilenativefoundation-store": {
     "name": "Store",
     "officialUrl": "https://github.com/MobileNativeFoundation/Store",
-    "lastChecked": "2026-12-17T15:42:05.341Z",
+    "lastChecked": "2026-12-21T02:02:16.169Z",
     "revisionIdentifier": "74a5988f",
-    "lastVerified": "2026-12-17T15:42:05.341Z"
+    "lastVerified": "2026-12-21T02:02:16.169Z"
   },
   "apache-pinot": {
     "name": "pinot",
@@ -8654,14 +8655,14 @@
     "officialUrl": "https://github.com/apache/arrow",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-19T07:12:35.598Z",
-    "lastVerified": "2026-12-19T07:12:35.598Z",
+    "lastChecked": "2026-12-21T02:02:16.699Z",
+    "lastVerified": "2026-12-21T02:02:16.699Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-arrow",
-    "contentHash": "e45952a7c793d73bb909f3d2a8c6771e1c9af612bf75a550aef5891978201d00",
+    "contentHash": "70ea20e0bbcf57d7f578e122a00f028cf97511575f32ad1615d1236a98b4b865",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10536,9 +10537,9 @@
   "joshcarty-google-searchconsole": {
     "name": "google-searchconsole",
     "officialUrl": "https://github.com/joshcarty/google-searchconsole",
-    "lastChecked": "2026-12-15T06:47:50.482Z",
+    "lastChecked": "2026-12-21T02:02:13.601Z",
     "revisionIdentifier": "9ab5a265",
-    "lastVerified": "2026-12-15T06:47:50.482Z"
+    "lastVerified": "2026-12-21T02:02:13.601Z"
   },
   "kamgurgul-cpu-info": {
     "name": "cpu-info",

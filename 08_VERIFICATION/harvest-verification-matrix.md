@@ -20664,3 +20664,5 @@
 | `CYCLE-20261221-9S7U` | `2026-12-21T01:49:12.858Z` | `joreilly/PeopleInSpace` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15197` | Yes (`f948f9b6...`) |
 | `CYCLE-20261221-9TZO` | `2026-12-21T01:49:15.156Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15198` | Yes (`ce54beea...`) |
 | `CYCLE-20261221-A06K` | `2026-12-21T01:49:23.180Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15199` | Yes (`f297b49d...`) |
+| `CYCLE-20261221-QMNT` | `2026-12-21T02:02:18.809Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15200` | Yes (`70ea20e0...`) |
+| `CYCLE-20261221-QWUO` | `2026-12-21T02:02:32.016Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15201` | Yes (`e4efd5ad...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T01:49:32.206Z",
+  "last_updated": "2026-12-21T02:02:43.934Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38960,
+  "total_items": 38965,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c04352de831451ea86df86fe55c36ec418212bbe92635f7e73ede63f0051a771",
+      "content_hash": "ff9791bca921dbb6f75d505046472e807a31d38b795840c650eb3cf63088721e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T22:52:45.511Z"
+      "persisted_at": "2026-12-21T02:02:43.642Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0d26f823572baa81a841eefd50323ae7af36f89d70bec571994ef5fc0a8fa61",
+      "content_hash": "731393ae75c32acf263d300912ad55bbae6dd299e745fc12c222c30136c6bb9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T22:52:45.901Z"
+      "persisted_at": "2026-12-21T02:02:43.934Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -223514,8 +223514,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "94c930eb",
-      "content_hash": "dbedf9cb37ccebe2834ddd4c2be13d027d1a8d9d6d9736c605bd57e58079a440",
+      "source_version": "7d341190",
+      "content_hash": "e4efd5adae4c07d26b6adfbc540f6125e669fb0af45104b9354ac67fadc169c2",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -223628,6 +223628,11 @@
           "number": 15029,
           "title": "Match corpus.grep off the event loop, one batch at a time",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15201,
+          "title": "Empirical Invariant Guard in luna_decisions.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223635,7 +223640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T19:20:04.085Z",
+      "verified_at": "2026-12-21T02:02:31.451Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223677,10 +223682,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "2b2f52a1",
-      "content_hash": "5cd167d26f3bb36e67cfe0d9e96344d3d2e15c80c2b7b27a01b8901e826af9e5",
+      "source_version": "7d341190",
+      "content_hash": "d0f18c7d3a8f9b2958c6b83e3604836cf26da9ba2f3c824eedbad0ae5236dcd4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T11:28:57.446Z"
+      "persisted_at": "2026-12-21T02:02:32.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -223689,10 +223694,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "94c930eb",
-      "content_hash": "9cc13a205614029b31282219ce355c51476b608b4e548685ac718bf322359c17",
+      "source_version": "7d341190",
+      "content_hash": "72c0cbcc3fe5987b81b2f494448cc8c7655848af009c6d67eb844bc328a58492",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:20:06.179Z"
+      "persisted_at": "2026-12-21T02:02:33.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -223714,9 +223719,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ff8aac45c3354370c412937b00f59f843ba60bc0e7ccf750cfe2ce5bff9dc6f",
+      "content_hash": "f5279717eefb61c1c1f42602f4e3e8172bf96cfb7ba3b9600ad3cddd12941cbb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T11:29:03.529Z"
+      "persisted_at": "2026-12-21T02:02:40.030Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -223726,9 +223731,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3237b034728807e38f81acff8695bfd768d3980c8bbf5b7af18c0379508f3fe",
+      "content_hash": "3fc8196aeda8fcede569cfdd70e496805e8b936569f849ddbfd52b89e5ea7fd1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:20:14.975Z"
+      "persisted_at": "2026-12-21T02:02:40.375Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -247025,8 +247030,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "06a6ad82",
-      "content_hash": "e45952a7c793d73bb909f3d2a8c6771e1c9af612bf75a550aef5891978201d00",
+      "source_version": "76a9290f",
+      "content_hash": "70ea20e0bbcf57d7f578e122a00f028cf97511575f32ad1615d1236a98b4b865",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -247149,6 +247154,11 @@
           "number": 14922,
           "title": "[Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15200,
+          "title": "[Dev][Developer Tools] Tell agents to disclose unreviewed AI work in A",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247156,7 +247166,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T07:12:37.426Z",
+      "verified_at": "2026-12-21T02:02:18.294Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247198,10 +247208,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "06a6ad82",
-      "content_hash": "5a1f6d821446bda6f5c3e276691e9f0e0e86fc8d1a77f918106b1ecb2552608f",
+      "source_version": "76a9290f",
+      "content_hash": "849866cf31e7f4826332c68e9de70867064b09ef88c9b6d32bdc78014a3dbde0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T07:12:38.910Z"
+      "persisted_at": "2026-12-21T02:02:19.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -247210,10 +247220,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "06a6ad82",
-      "content_hash": "9403965ee39a2e0b197115ea6d1d595b516bae301deb7c7bb29b2a4bf72e8cf6",
+      "source_version": "76a9290f",
+      "content_hash": "e2fb38f40bd0419833461c6bcf9fa70d2b0e57769af1bbf27fad2303de4f1b5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T07:12:39.341Z"
+      "persisted_at": "2026-12-21T02:02:20.207Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -247463,9 +247473,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9434344e4fbbf5e9e70ab23434d275c1672b9dd73bb886877810632ad1513c8",
+      "content_hash": "e98f38e0c5d00f1503d70e2ddb02620f598a15dc166e9c8c165426c646cb797b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T07:12:58.154Z"
+      "persisted_at": "2026-12-21T02:02:38.147Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -247475,9 +247485,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "61b85ed39f1330269e51b4bef1141e73576408bb1408eecaeeb23e722813381b",
+      "content_hash": "adc296fd41064f611edc378f30693229e1b4e644ddc371d2531ec7ea48d5ec16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T07:12:58.540Z"
+      "persisted_at": "2026-12-21T02:02:38.562Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -414947,9 +414957,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "497dcc43f196b8a7d681f34062f8327419d1d07af4f953f0434a18c1fcc8be62",
+      "content_hash": "b5c9bef6c8cfe809705f8c0a235b22e5fdca50ba25af6651055f2d01713229e4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T22:52:45.001Z"
+      "persisted_at": "2026-12-21T02:02:43.311Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -535313,13 +535323,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YU54-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-R57I-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4ce54305655fc06ffd1918c94b130b9633c91d1a85d22a9b4a0e19a917f364e",
+      "content_hash": "527cee3268e2c46959b1eb119a0fd82365eee2f06db9cfcffef668bf93f69892",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T22:52:44.442Z"
+      "persisted_at": "2026-12-21T02:02:42.847Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -547198,6 +547208,70 @@
       "content_hash": "98d8525e7a815adb9503c7943d0c2147a7d40cb4b648412dc6d92ff49e24baa0",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T01:49:31.606Z"
+    },
+    "rule-15200": {
+      "learning_id": "rule-15200",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15200,
+      "title": "[Dev][Developer Tools] Tell agents to disclose unreviewed AI work in A",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "76a9290f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T02:02:18.294Z"
+    },
+    "candidate_directive-dev-developer-tools-tell-agents-to-disclose-unreviewed-ai-work-in-a": {
+      "item_id": "candidate_directive-dev-developer-tools-tell-agents-to-disclose-unreviewed-ai-work-in-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QN04-dev-developer-tools-tell-agents-to-disclose-unreviewed-ai-work-in-a.md",
+      "title": "[Dev][Developer Tools] Tell agents to disclose unreviewed AI work in A",
+      "repository": "apache/arrow",
+      "source_version": "76a9290f",
+      "content_hash": "bacdef0c044f7dcfcaeecce31200dacc3722c2c3ddb03cfdc3903ba4941499ac",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T02:02:19.254Z"
+    },
+    "rule-15201": {
+      "learning_id": "rule-15201",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15201,
+      "title": "Empirical Invariant Guard in luna_decisions.py",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "7d341190",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T02:02:31.451Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-luna_decisions-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-luna_decisions-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R2OE-empirical-invariant-guard-in-luna_decisions-py.md",
+      "title": "Empirical Invariant Guard in luna_decisions.py",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e02d7cb552a84e02b6a17f2d59fd53fc9c76841720993b292a11c94d3e48839c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T02:02:39.566Z"
+    },
+    "candidate_directive-gh-56314-dev-developer-tools-tell-agents-to-disclose-unreviewed-ai-work-in-a": {
+      "item_id": "candidate_directive-gh-56314-dev-developer-tools-tell-agents-to-disclose-unreviewed-ai-work-in-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R17Y-gh-56314-dev-developer-tools-tell-agents-to-disclose-unreviewed-ai-work-in-a.md",
+      "title": "GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in A",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0f1955fd1f2df77562751026911623caa67722fb29b4b3ab24c3c607bf45a24d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T02:02:37.679Z"
     }
   },
   "ai-builder-brain": {

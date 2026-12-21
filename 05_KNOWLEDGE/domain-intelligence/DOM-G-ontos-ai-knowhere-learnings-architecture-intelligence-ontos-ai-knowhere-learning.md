@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T11:29:02.870Z",
+  "timestamp": "2026-12-21T02:02:39.381Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T11:29:02.870Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T02:02:39.381Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ontos-ai-knowhere-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `2b2f52a1`  
+> **Source Version**: `7d341190`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T11:28:54.449Z  
+> **Timestamp**: 2026-12-21T02:02:30.040Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T11:28:54.442Z  
+> **Harvest Timestamp**: 2026-12-21T02:02:30.035Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4309 stars
+- **Stars / Engagement**: 4316 stars
 
 ---
 
@@ -1030,872 +1030,535 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c1285a9` (2026-12-17)
-**Commit Message**: Infer forced null-page parent starts and run probes concurrently
+### Incident Patch 1: `7d341190` (2026-12-20)
+**Commit Message**: Merge pull request #680 from Ontos-AI/fix/wangbinqi/csv-long-cells
 
-A null-page parent whose TOC first child has a page, with no body page
-before that child able to hold the parent's own start, now takes the
-child's page instead of a title probe. The remaining probes run in one
-gevent pool sized by the shared title-locate concurrency, waiting only
-when a running probe's scope reaches the walk cursor.
+Keep long CSV and TSV cells whole
 
-On a 55-page standard drawing set the structure step drops from 117.6 s
-to 28.4 s with identical section page ranges.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/worker/app/services/document_agent/manifest.py` (modified, +22/-1)
+**File**: `apps/worker/app/services/document_parser/formats/excel/luna_decisions.py` (modified, +9/-2)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -28,9 +28,12 @@
+     cell_text,
+     merge_at,
+ )
++from app.services.document_parser.support.text_helpers import truncate_text
  
- from __future__ import annotations
+ _CLOCKWISE_DIRS = ("up", "right", "down", "left")
+ _BOUNDARY_EDGE = 5
++# The judge compares table shapes; a cell can hold a whole document.
++_CELL_PREVIEW_CHARS = 100
+ _CHOICE_MERGE = "merge"
+ _CHOICE_SEPARATE = "separate"
  
--from dataclasses import asdict, dataclass, field
-+from dataclasses import asdict, dataclass, field, replace
- from datetime import datetime, timezone
- from typing import Any, Literal, Protocol
- 
-@@ -214,3 +214,24 @@ class ToolContext:
-     trace: Any
-     output_dir: str | None = None
-     settings: dict[str, Any] = field(default_factory=dict)
-+
-+
-+# Title-locate jobs run at once in one pool: pending TOC calibrations, or
-+# independent null-page probes within one TOC.
-+TITLE_LOCATE_CONCURRENCY = 10
-+
-+
-+def fork_tool_context(ctx: ToolContext) -> ToolContext:
-+    """Shallow-fork ``ctx`` for one concurrent title-locate job.
-+
-+    Shares ``page_full_text_cache`` and other blackboard fields by reference;
-+    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
-+    """
-+    return ToolContext(
-+        pdf_path=ctx.pdf_path,
-+        job_id=ctx.job_id,
-+        blackboard=replace(ctx.blackboard, page_text_search_view=None),
-+        trace=ctx.trace,
-+        output_dir=ctx.output_dir,
-+        settings=ctx.settings,
+@@ -439,8 +442,12 @@ def _cell_preview(sheet: SheetGrid, row: int, col: int) -> str:
+     merge = merge_at(sheet, row, col)
+     origin_row, origin_col = (row, col) if merge is None else (merge[0], merge[1])
+     cell = sheet.cells.get((origin_row, origin_col))
+-    shown = cell_text(cell).strip()
+-    formula = "" if cell is None or not cell.formula else cell.formula
++    shown = truncate_text(cell_text(cell).strip(), _CELL_PREVIEW_CHARS, 0)
++    formula = (
++        ""
++        if cell is None or not cell.formula
++        else truncate_text(cell.formula, _CELL_PREVIEW_CHARS, 0)
 +    )
+     span = ""
+     if merge is not None:
+         min_row, min_col, max_row, max_col = merge
 ```
 
-**File**: `apps/worker/app/services/document_agent/structure/anchoring_primitives.py` (modified, +1/-0)
+**File**: `apps/worker/app/services/document_parser/formats/excel/normalize.py` (modified, +14/-4)
 ```diff
-@@ -937,6 +937,7 @@ def apply_null_page_locates_and_prune(
+@@ -9,11 +9,13 @@
  
-     overrides, null_page_report = locate_null_page_overrides(
-         nodes=working,
-+        toc_nodes=toc_nodes,
-         match_overrides=overrides,
-         body_pages=body_pages,
-         ctx=ctx,
-```
-
-**File**: `apps/worker/app/services/document_agent/structure/null_page_react.py` (modified, +164/-29)
-```diff
-@@ -1,7 +1,8 @@
- """Find the physical page where a TOC title starts.
- 
--``locate_title_start`` is shared by the null-page probe (every TOC node with
--``printed_page=None``, parent-first) and calibration. Each search round
-+``locate_title_start`` is shared by the null-page probe (TOC nodes with
-+``printed_page=None``, parents before children; a parent whose start is
-+forced by its first child is inferred instead) and calibration. Each search round
- collects candidate pages in ``[left, right]``: text hits on body pages and
- page-image vector neighbours. The VLM then checks one page per round, the
- lowest candidate not yet rejected, beside its neighbouring pages; code decides
-@@ -20,12 +21,15 @@
+ import openpyxl
  from loguru import logger
+-from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE, TYPE_STRING
++from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
++from openpyxl.cell.rich_text import CellRichText
+ from openpyxl.workbook.child import INVALID_TITLE_REGEX
  
- from app.services.document_agent.manifest import (
-+    TITLE_LOCATE_CONCURRENCY,
-     VISUAL_PAGE_QUERY_SETTING,
-     ToolContext,
-+    fork_tool_context,
- )
- from app.services.document_agent.structure.hierarchy_locator import (
-     TitleMatch,
-     TitleNode,
-+    _is_rehome_match,
-     first_leaf_start_under,
- )
- from app.services.document_agent.structure.section_page_verify import (
-@@ -662,37 +666,145 @@ def _apply_grep_result(
-         ctx.blackboard.page_text_search_view = None
+ from app.services.document_parser.conversion.legacy_converter import xls_to_xlsx
+ from app.services.document_parser.formats.excel.workbook_grid import general_number_text
++from shared.core.config import settings
+ from shared.core.exceptions.domain_exceptions import TableParsingException
  
+ # OOXML worksheet title limit.
+@@ -110,6 +112,10 @@ def _read_delimited_rows(
+ ) -> list[list[str]]:
+     if text == "":
+         return []
++    # A longer field raises; Python's default of 131,072 characters is below what
++    # real files hold. No field is longer than the largest file accepted. The
++    # limit is process-wide, so it is one constant and not the size of this text.
++    csv.field_size_limit(settings.MAX_FILE_SIZE)
+     stream = io.StringIO(text)
+     if delimiter is None:
+         try:
+@@ -175,9 +181,13 @@ def _write_xlsx_rows(
+     for row_index, row in enumerate(rows, start=1):
+         for column_index, field in enumerate(row, start=1):
+             value = _cell_value(field)
+-            cell = sheet.cell(row=row_index, column=column_index, value=value)
+-            if isinstance(value, str) and value.startswith("="):
+-                cell.data_type = TYPE_STRING
++            # openpyxl cuts a plain string at Excel's 32,767 characters and reads
++            # a leading "=" as a formula. It writes rich text as it is.
++            sheet.cell(
++                row=row_index,
++                column=column_index,
++                value=CellRichText(value) if isinstance(value, str) else value,
++            )
  
-+def _toc_first_child_titles(
-+    toc_nodes: list[TitleNode],
-+    parent_titles: tuple[str, ...] = (),
-+) -> dict[tuple[str, ...], str]:
-+    """Map each TOC parent path to the path segment of its first child."""
-+    out: dict[tuple[str, ...], str] = {}
-+    for node in toc_nodes:
-+        path_titles = (*parent_titles, node.path_segment)
-+        if node.children:
-+            out[path_titles] = node.children[0].path_segment
-+            out.update(_toc_first_child_titles(node.children, path_titles))
-+    return out
+     workbook.save(destination)
+     workbook.close()
+```
+
+**File**: `apps/worker/tests/contract/test_spreadsheet_delimited_parser_contract.py` (modified, +118/-0)
+```diff
+@@ -370,3 +370,121 @@ def test_control_character_log_has_the_count_but_not_the_content(
+     assert len(messages) == 1
+     assert "Cleaned 2 control characters" in messages[0]
+     assert "private" not in messages[0]
 +
 +
-+def _first_child_start(
-+    node: TitleNode,
-+    path_titles: tuple[str, ...],
-+    overrides: dict[tuple[str, ...], TitleMatch],
-+    toc_first_children: dict[tuple[str, ...], str],
-+) -> int | None:
-+    """Page of ``node``'s first TOC child, when that child has one.
-+
-+    The child must still be the first child the TOC gives (a pruned first
-+    child leaves the real start unknown). A null-page parent child gets the
-+    page this same rule gives it; rehome matches do not count.
-+    """
-+    if not node.children:
-+        return None
-+    child = node.children[0]
-+    if toc_first_children.get(path_titles) != child.path_segment:
-+        return None
-+    child_path = (*path_titles, child.path_segment)
-+    match = overrides.get(child_path)
-+    if match is not None:
-+        return None if _is_rehome_match(match) else int(match.page)
-+    if child.printed_page is None:
-+        return _first_child_start(child, child_path, overrides, toc_first_children)
-+    return None
++def _long_text(length: int) -> str:
++    """Text whose every part is distinct, so a cut or a repeat is visible."""
++    numbered = "".join(f"句{index:07d}。" for index in range(length // 9 + 1))
++    return numbered[:length]
 +
 +
-+def _parent_start_is_forced(
-+    *,
-+    left: int,
-+    left_is_located: bool,
-+    first_child_page: int,
-+    body_pages: list[int],
-+) -> bool:
-+    """True when no body page before the first child can hold the parent start.
++# Excel holds 32,767 characters in a cell; Python's csv module reads 131,072 in a field.
++@pytest.mark.parametrize("length", [32_767, 32_768, 131_073, 200_000])
++def test_long_fields_reach_the_work_copy_whole(
++    worker_contract_environment: None,
++    tmp_path: Path,
++    length: int,
++) -> None:
++    del worker_contract_environment
++    text = _long_text(length)
++    source_path = tmp_path / "long.csv"
++    source_path.write_bytes(f"id,text\nfirst,{text}\nsecond,={text}\n".encode())
++    rows = _work_copy_rows(source_path, tmp_path)
++    assert [[len(str(value)) for value in row] for row in rows] == [
++        [2, 4],
++        [5, length],
++        [6, length + 1],
++    ]
++    assert rows[1][1] == text
++    assert rows[2][1] == f"={text}"
 +
-+    A located ``left`` is the previous node's start; a parent sharing that page
-+    is accepted noise, so it is not a candidate.
-+    """
-+    if left > first_child_page:
-+        return False
-+    return not any(
-+        left <= page < first_child_page and not (left_is_located and page == left)
-+        for page in body_pages
++
++@pytest.mark.parametrize(("extension", "delimiter"), [("csv", ","), ("tsv", "\t")])
++def test_long_field_is_whole_in_the_table_html(
++    worker_contract_environment: None,
++    tmp_path: Path,
++    extension: str,
++    delimiter: str,
++) -> None:
++    del worker_contract_environment
++    text = _long_text(200_000)
++    table_html = _parse_single_table(
++        tmp_path,
++        f"long.{extension}",
++        f"school{delimiter}text\nnorth{delimiter}{text}\n".encode(),
++        "long",
++    )
++    assert _table_cells(table_html) == ["school", "text", "north", text]
++
++
++def test_long_field_is_whole_after_the_baseline_and_after_refinement(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    import shutil
++
++    from app.services.document_ingestion.sheet_enrichment_service import (
++        SheetRevisionTarget,
++        refine_sheet_group,
++    )
++    from app.services.document_parser.formats.excel.baseline import (
++        WORKBOOK_REL,
++        parse_excel_baseline,
++    )
++    from app.services.document_parser.formats.excel.normalize import (
++        normalize_table_source,
 +    )
 +
++    text = _long_text(200_000)
++    source_path = tmp_path / "long.csv"
++    source_path.write_bytes(f"school,text\nnorth,{text}\n".encode())
++    baseline_dir = tmp_path / "baseline"
++    baseline = parse_excel_baseline(
++        normalize_table_source(str(source_path), "long.csv", str(baseline_dir)),
++        file_name="long.csv",
++        output_dir=str(baseline_dir),
++        relative_root="long.csv",
++    )
++    baseline_html = (baseline_dir / str(baseline["content"].iloc[0])).read_text(
++        encoding="utf-8"
++    )
++    assert _table_cells(baseline_html) == ["school", "text", "north", text]
++    coarse_metadata = baseline["extra_metadata"].iloc[0]
++    assert text in str(coarse_metadata)
 +
-+@dataclass
-+class _RunningProbe:
-+    entry: dict[str, Any]
-+    path_titles: tuple[str, ...]
-+    right: int
-+    greenlet: Any
++    class _BaselineStorage:
++        def download_raw_to_temp(self, *, relative_path: str, temp_dir: str, **_: object) -> str:
++            target = Path(temp_dir) / "downloaded.xlsx"
++            shutil.copyfile(baseline_dir / relative_path, target)
++            return str(target)
 +
-+
- def locate_null_page_overrides(
-     *,
-     nodes: list[TitleNode],
-+    toc_nodes: list[TitleNode],
-     match_overrides: dict[tuple[str, ...], TitleMatch],
-     body_pages: list[int],
-     ctx: ToolContext | None,
-     structural_parent_paths: set[tuple[str, ...]] | None = None,
- ) -> tuple[dict[tuple[str, ...], TitleMatch], list[dict[str, Any]]]:
--    """Locate all null-page nodes in parent-first DFS order.
-+    """Locate all null-page nodes, walking parents before children.
++    workspace_dir = tmp_path / "workspace"
++    refine_sheet_group(
++        workspace_dir=str(workspace_dir),
++        target=SheetRevisionTarget(
++            document_id="doc_long",
++            job_id="job_long",
++            user_id="owner",
++            namespace="default",
++            source_file_name="long.csv",
++            raw_prefix=None,
++            job_metadata={
++                "sheet_progressive_artifact_refs": [WORKBOOK_REL],
++                "parsing_params": {"summary_table": False},
++            },
++            claim_generation=None,
++            serving_raw_prefix=None,
++        ),
++        scope_id="sheets:1",
++        sheet_names=("long",),
++        storage=_BaselineStorage(),  # type: ignore[arg-type]
++    )
++    refined_tables = list(workspace_dir.rglob("tables/*.html"))
++    assert len(refined_tables) == 1
++    assert _table_cells(refined_tables[0].read_text(encoding="utf-8")) == [
++        "school",
++        "text",
++        "north",
++        text,
++    ]
+```
+
+**File**: `apps/worker/tests/unit/test_excel_luna_decisions.py` (modified, +29/-0)
+```diff
+@@ -78,6 +78,35 @@ def test_large_center_preview_omits_interior_rows_and_cols(tmp_path: Path) -> No
+     assert "A1:" not in right
  
-     Left bound is the max confirmed page among all preorder predecessors
-     (fallback: body start). Right bound is the earliest of the node's first
-     located descendant, the next located sibling/subtree start, and the
-     inherited scope right. No fixed page-window cap on either side.
+ 
++def test_preview_shortens_long_cells_and_formulas(tmp_path: Path) -> None:
++    workbook = Workbook()
++    sheet = workbook.active
++    sheet["A1"] = "short"
++    sheet["B1"] = "L" * 5_000
++    sheet["A2"] = "=" + "+".join(["1"] * 2_000)
++    sheet["B2"] = "x" * 100
++    sheet["D1"] = "Side"
++    sheet["D2"] = "Value"
++    path = _save(tmp_path / "long.xlsx", workbook)
 +
-+    A null-page parent takes its first TOC child's page without a probe when
-+    no body page before that child can hold its own start
-+    (``_parent_start_is_forced``).
++    judge = _RecordingJudge()
++    evaluate_sheet_blocks(
++        load_workbook_grid(str(path)).sheets[0],
++        [
++            Region(min_row=1, min_col=1, max_row=2, max_col=2),
++            Region(min_row=1, min_col=4, max_row=2, max_col=4),
++        ],
++        formula_nodes=(),
++        judge=judge,
++    )
 +
-+    Probes run concurrently in a pool of ``TITLE_LOCATE_CONCURRENCY``. A
-+    running probe can only raise the cursor up to its own right bound, so a
-+    node is decided only after every running probe whose right bound reaches
-+    the cursor has finished; results equal the sequential walk.
++    center = str(judge.states[0]["center"])
++    assert '"short"' in center
++    assert f'"{"L" * 100}..."' in center
++    assert f'"{"x" * 100}"' in center, "text at the limit is not marked as cut"
++    assert len(center) < 1_000
++
++
+ def test_one_column_strip_is_never_a_merge_center(tmp_path: Path) -> None:
+     workbook = Workbook()
+     sheet = workbook.active
+```
+
+---
+
+### Incident Patch 2: `f73097e1` (2026-12-20)
+**Commit Message**: Merge pull request #678 from Ontos-AI/fix/wangbinqi/csv-control-characters
+
+Remove control characters from CSV and TSV fields
+
+**File**: `apps/worker/app/services/document_parser/formats/excel/normalize.py` (modified, +31/-3)
+```diff
+@@ -4,10 +4,12 @@
+ import csv
+ import io
+ import math
++import re
+ from pathlib import Path
+ 
+ import openpyxl
+-from openpyxl.cell.cell import TYPE_STRING
++from loguru import logger
++from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE, TYPE_STRING
+ from openpyxl.workbook.child import INVALID_TITLE_REGEX
+ 
+ from app.services.document_parser.conversion.legacy_converter import xls_to_xlsx
+@@ -30,6 +32,8 @@
+ # Excel forbids these characters in a sheet title; the work copy replaces them.
+ _SHEET_TITLE_REPLACEMENT = "_"
+ _WORK_DIR_NAME = ".work"
++# Control characters that separate text; deleting them would join the words.
++_LINE_BREAK_CONTROL_CHARACTERS = "\v\f"
+ 
+ 
+ def normalize_table_source(path: str, filename: str, output_dir: str) -> str:
+@@ -59,11 +63,12 @@ def normalize_table_source(path: str, filename: str, output_dir: str) -> str:
+ def read_delimited_rows(path: str) -> list[list[str]]:
+     """Decoded fields of a csv/tsv source, one list per row.
+ 
+-    A tsv is split on tabs; a csv delimiter is detected from the text.
++    A tsv is split on tabs; a csv delimiter is detected from the text. Fields
++    hold no control characters that a worksheet cell cannot store.
      """
-     if not nodes or not body_pages:
-         return dict(match_overrides), []
- 
-+    from gevent.pool import Pool as GeventPool
-+
-     out = dict(match_overrides)
-     parent_paths = structural_parent_paths or set()
-+    toc_first_children = _toc_first_child_titles(toc_nodes)
-```
-
-**File**: `apps/worker/app/services/document_agent/structure/toc_anchoring.py` (modified, +7/-20)
-```diff
-@@ -8,7 +8,11 @@
- 
- from loguru import logger
- 
--from app.services.document_agent.manifest import ToolContext
-+from app.services.document_agent.manifest import (
-+    TITLE_LOCATE_CONCURRENCY,
-+    ToolContext,
-+    fork_tool_context,
-+)
- from app.services.document_agent.pdf_text import page_content_map
- from app.services.document_agent.structure.anchoring_primitives import (
-     SkeletonAnchor,
-@@ -31,23 +35,6 @@
- from app.services.document_agent.structure.toc_nesting import PendingTocNesting, nest_pending_tocs
- 
- _LOG_PREFIX = "[profile.toc_anchoring]"
--PENDING_TOC_CALIBRATION_CONCURRENCY = 10
--
--
--def fork_ctx_for_pending(ctx: ToolContext) -> ToolContext:
--    """Shallow-fork ctx for one pending TOC job.
--
--    Shares ``page_full_text_cache`` and other blackboard fields by reference;
--    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
--    """
--    return ToolContext(
--        pdf_path=ctx.pdf_path,
--        job_id=ctx.job_id,
--        blackboard=replace(ctx.blackboard, page_text_search_view=None),
--        trace=ctx.trace,
--        output_dir=ctx.output_dir,
--        settings=ctx.settings,
--    )
+     delimiter = "\t" if Path(path).suffix.lower() == ".tsv" else None
+     text = _decode_table_text(Path(path).read_bytes())
+-    return _read_delimited_rows(text, delimiter=delimiter)
++    return _clean_control_characters(_read_delimited_rows(text, delimiter=delimiter))
  
  
- def run_toc_anchoring(ctx: ToolContext) -> None:
-@@ -871,7 +858,7 @@ def _calibrate_pending_tocs(
- 
-     from gevent.pool import Pool as GeventPool
- 
--    pool_size = min(PENDING_TOC_CALIBRATION_CONCURRENCY, len(indices))
-+    pool_size = min(TITLE_LOCATE_CONCURRENCY, len(indices))
-     logger.info(
-         "{} pending TOC calibration: count={} concurrency={}",
-         _LOG_PREFIX,
-@@ -888,7 +875,7 @@ def _calibrate_pending_tocs(
-                 pending=pending,
-                 page_count=page_count,
-             ),
--            ctx=fork_ctx_for_pending(ctx),
-+            ctx=fork_tool_context(ctx),
-             page_texts=page_texts,
-             body_pages=body_pages,
-         )
-```
-
-**File**: `apps/worker/tests/contract/test_profile_skeleton_anchor_wiring_contract.py` (modified, +5/-5)
-```diff
-@@ -314,16 +314,16 @@ def test_profile_unnumbered_toc_is_never_pending_or_calibrated() -> None:
-     assert ctx.blackboard.toc_hierarchies == hierarchies
+ def _delimited_text_to_xlsx(
+@@ -116,6 +121,29 @@ def _read_delimited_rows(
+     return [list(row) for row in reader]
  
  
--def test_fork_ctx_for_pending_isolates_search_view() -> None:
--    """H7b: each pending job gets its own page_text_search_view."""
--    from app.services.document_agent.structure.toc_anchoring import fork_ctx_for_pending
-+def test_fork_tool_context_isolates_search_view() -> None:
-+    """H7b: each concurrent title-locate job gets its own page_text_search_view."""
-+    from app.services.document_agent.manifest import fork_tool_context
- 
-     ctx = _ctx(page_count=10)
-     ctx.blackboard.page_full_text_cache = {1: "shared"}
-     ctx.blackboard.page_text_search_view = {1: "parent-stale"}
- 
--    job_a = fork_ctx_for_pending(ctx)
--    job_b = fork_ctx_for_pending(ctx)
-+    job_a = fork_tool_context(ctx)
-+    job_b = fork_tool_context(ctx)
- 
-     assert job_a.blackboard.page_text_search_view is None
-     assert job_b.blackboard.page_text_search_view is None
-```
-
-**File**: `apps/worker/tests/contract/test_structure_anchoring_contract.py` (modified, +321/-5)
-```diff
-@@ -96,6 +96,7 @@ def test_all_null_page_nodes_unresolved_without_ctx_in_parent_first_order() -> N
-     )
-     overrides, report = locate_null_page_overrides(
-         nodes=[parent],
-+        toc_nodes=[parent],
-         match_overrides={},
-         body_pages=[1, 2, 3],
-         ctx=None,
-@@ -160,6 +161,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=nodes,
-+            toc_nodes=nodes,
-             match_overrides={},
-             body_pages=[1, 2, 3, 4, 5],
-             ctx=ctx,
-@@ -214,6 +216,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=nodes,
-+            toc_nodes=nodes,
-             match_overrides={},
-             body_pages=list(range(1, 21)),
-             ctx=ctx,
-@@ -256,6 +259,7 @@ def fail_probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]],
-     with patch.object(npr, "locate_title_start", side_effect=fail_probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[parent],
-+            toc_nodes=[parent],
-             match_overrides={},
-             body_pages=[1, 2, 3, 4, 5],
-             ctx=ctx,
-@@ -288,6 +292,7 @@ def track(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
-     with patch.object(npr, "locate_title_start", side_effect=track):
-         overrides, report = locate_null_page_overrides(
-             nodes=[shell, leaf],
-+            toc_nodes=[shell, leaf],
-             match_overrides={},
-             body_pages=[1, 2, 3, 4, 5],
-             ctx=ctx,
-@@ -647,6 +652,7 @@ def fake_react(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]],
-     with patch.object(npr, "locate_title_start", side_effect=fake_react):
-         overrides, report = locate_null_page_overrides(
-             nodes=[leaf],
-+            toc_nodes=[leaf],
-             match_overrides={},
-             body_pages=list(range(1, 21)),
-             ctx=ctx,
-@@ -671,6 +677,7 @@ def test_null_page_parent_without_descendant_anchor_uses_inherited_scope() -> No
-     )
-     overrides, report = locate_null_page_overrides(
-         nodes=[parent],
-+        toc_nodes=[parent],
-         match_overrides={},
-         body_pages=[1, 2, 3],
-         ctx=None,
-@@ -718,6 +725,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[parent],
-+            toc_nodes=[parent],
-             match_overrides=leaf_match,
-             body_pages=[4, 5, 6],
-             ctx=_ctx(),
-@@ -770,6 +778,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[parent],
-+            toc_nodes=[parent],
-             match_overrides=leaf_match,
-             body_pages=body_pages,
-             ctx=_ctx(),
-@@ -808,6 +817,7 @@ def probe(**kwargs: Any) -> tuple[None, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         _overrides, report = locate_null_page_overrides(
-             nodes=[prior, parent],
-+            toc_nodes=[prior, parent],
-             match_overrides={
-                 ("E11 Utilities",): TitleMatch(
-                     page=250,
-@@ -876,6 +886,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[left, right],
-+            toc_nodes=[left, right],
-             match_overrides=overrides_in,
-             body_pages=list(range(1, 61)),
-             ctx=_ctx(),
-@@ -934,18 +945,24 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[parent],
-+            toc_nodes=[parent],
-             match_overrides=overrides_in,
-             body_pages=list(range(280, 330)),
-             ctx=_ctx(),
-         )
- 
--    assert scopes == [
--        ("3 Advertising", 280, 304),
--        ("3.1 Street Furniture with Advertising", 304, 304),
--    ]
-+    # The confirmed parent page 304 is the child's located left bound and its
-+    # first child's page, so the child start is forced: inferred, not probed.
-+    assert scopes == [("3 Advertising", 280, 304)]
-     assert overrides[("3 Advertising",)].page == 304
--    assert overrides[("3 Advertising", "3.1 Street Furniture with Ad
-```
-
-**File**: `docs/design/null-page-parent-inference-plan.md` (added, +84/-0)
-```diff
-@@ -0,0 +1,84 @@
-+# Null-page parents: infer from the first child, probe independent nodes concurrently
-+
-+## 1. Problem
-+
-+Production job `job_eddea9571e07` (55-page drawing atlas, 24S913) and the same
-+file run locally spent about 78 s of the coarse structure step in the null-page
-+probe (`null_page_react.locate_null_page_overrides`). Offset calibration had
-+already anchored all 28 leaves in about 6 s.
-+
-+Six TOC nodes had no printed page. Five were group headings (给水, 热水, 排水,
-+雨水, 水处理) whose own title never appears as a page heading. For four of
-+them the search scope was two pages: the previous located page and the first
-+child's page, with no page in between. The answer was forced (the first child's
-+page), yet each one ran 3–4 planner rounds and 2 page checks before giving up;
-+the final range resolver then inferred the first child's page anyway
-+(`hierarchy_locator._infer_start_from_descendant_overrides`).
-+
-+## 2. Agreed design
-+
-+- The null-page walk stays top-down (preorder). Calibration is unchanged.
-+- **Rule A** — a null-page parent skips the probe and takes its first child's
-+  page when all of these hold:
-+  1. Its first child in the pruned working tree is its first child in the TOC
-+     tree (a pruned first child means the real first child is unknown).
-+  2. That first child has a page: its own non-rehome override, or, when the
-+     child is itself a null-page parent, the page the same rule gives it. This
-+     is a pure computation, so it works top-down; it only ever looks at one
-+     parent/first-child pair at a time.
-+  3. No body page can hold the parent's own start: no body page `p` with
-+     `left <= p < first_child_page`. When `left` is a located page (the
-+     previous node's start), `left` itself is not a candidate: sharing that
-+     page is accepted noise of 1–2 pages.
-+  4. `left <= first_child_page`. Otherwise the existing bad-window path runs.
-+- **Rule B** (same offset on both sides ⇒ infer) is not done: it can merge a
-+  multi-page unlisted parent intro into the previous section.
-+- **Concurrency** — probes whose bounds cannot depend on a still-running probe
-+  run concurrently. A probe's left bound is the running cursor; an earlier
-+  probe can only move it up to that probe's right bound. So before a null-page
-+  node is decided, if any running probe's right bound exceeds the cursor known
-+  from finished work, wait for running probes first. Otherwise decide and,
-+  when a probe is needed, start it in the pool. Results are identical to the
-+  sequential walk.
-+
-+## 3. Changes
-+
-+| File | Change |
-+| --- | --- |
-+| `document_agent/manifest.py` | Receive `fork_ctx_for_pending` (renamed `fork_tool_context`) and the existing concurrency `10` (renamed `TITLE_LOCATE_CONCURRENCY`) from `toc_anchoring.py`, so `null_page_react` can use both without an import cycle. No new number. |
-+| `structure/toc_anchoring.py` | Import both from `manifest`; drop the local copies. |
-+| `structure/null_page_react.py` | Rule A; `toc_nodes` parameter; scheduler over a gevent pool; report rows get `result="inferred_first_child"`; docstrings. |
-+| `structure/anchoring_primitives.py` | `apply_null_page_locates_and_prune` passes its `toc_nodes` through. |
-+| Tests | Update the ordering/scope contracts that change; add rule A, pruned-first-child, chain, concurrency and error-propagation tests. |
-+
-+The inferred match uses the existing source `inferred_descendant` (no code
-+branches on match source except the rehome flag). It is written to the
-+overrides like a probe hit, so it narrows later left bounds the same way.
-+
-+## 4. Upstream and downstream
-+
-+- Callers: `anchor_hierarchy_from_regimes` (primary and pending TOCs) and
-+  `anchor_hierarchy_from_offset` (offset, PDF outline, slide routes) both reach
-+  the walk only through `apply_null_page_locates_and_prune`.
-+- `bulk_count` is frozen before the walk: inferred matches stay out, like
-+  probe hits.
-+- After the walk: `prune_unanchored_toc_leaves`, `_filter_overrides_to_tree`,
-+  `insert_unconfirmed_sections`, then `resolve_hierarchy_page_ranges`. A parent
-+  override equal to its first child's page yields no `parent_self_only` span,
-+  which is the same range the resolver's fallback produced before.
-+- `skeleton_extractor` buckets the report by `kind`; an inferred row has a
-+  page, so it counts as located. Row order is unchanged (walk order).
-+- Shared state: each probe gets a forked context, so `page_text_search_view`
-+  (set by grep and by strip actions) is never shared. Page rendering for page
-+  checks stays bounded by the PyMuPDF subprocess pool.
-+- Nesting: pending TOC calibrations already run in a pool of the same size and
-+  each runs this walk, so the worst case is the product. Rendering is still
-+  bounded per process by the subprocess pool, which every page check passes
-+  through.
-+
-+## 5. Verification
-+
-+- Worker unit and contract tests; `make check`.
-+- Rerun the 55-page atlas to coarse locally: expect 给水/热水/雨水/水处理
-+  inferred witho
-```
-
----
-
-### Incident Patch 2: `9c8ec80f` (2026-12-18)
-**Commit Message**: Make the local debug stack start like production
-
-debug-live start/check now prepare the environment before starting the
-API and worker:
-
-- apply the literal KNOWHERE_* settings of the ECS task definition
-  templates (60 s indexing timeout, on-demand PG lexical copy), which
-  staging and production run with;
-- read KNOWHERE_LEXICAL_BACKEND from the database control row with
-  deployment_backend, as the release workflow does;
-- refuse CELERY_BROKER_URL / CELERY_RESULT_BACKEND, which Celery reads
-  over CELERY_REDIS_URL, so the broker is Redis as in production;
-- start a stopped Docker container behind Postgres, Redis, S3 or
-  OpenSearch and wait until it accepts connections.
-
-Redis and LocalStack restart with Docker. LocalStack's PERSISTENCE and
-DATA_DIR are dropped: the community image keeps S3 objects only while
-the container runs. The .env examples set the AWS checksum mode
-LocalStack 3.8 needs for multipart uploads, and debug-live.sh is
-executable as the README says.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/.env.example` (modified, +3/-0)
-```diff
-@@ -71,6 +71,9 @@ S3_TEMP_PATH=/tmp
- S3_REGION=us-west-1
- S3_USE_SSL=false
- S3_ADDRESSING_STYLE=path
-+# LocalStack 3.8 rejects the CRC32 checksums newer botocore sends by default.
-+AWS_REQUEST_CHECKSUM_CALCULATION=when_required
-+AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
- S3_WEBHOOK_AUTH_TOKEN=replace-with-a-shared-secret
- 
- # Required for specific features: OSS settings
-```
-
-**File**: `apps/worker/.env.example` (modified, +3/-0)
-```diff
-@@ -56,6 +56,9 @@ S3_TEMP_PATH=/tmp
- S3_REGION=us-west-1
- S3_USE_SSL=false
- S3_ADDRESSING_STYLE=path
-+# LocalStack 3.8 rejects the CRC32 checksums newer botocore sends by default.
-+AWS_REQUEST_CHECKSUM_CALCULATION=when_required
-+AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
- S3_WEBHOOK_AUTH_TOKEN=replace-with-a-shared-secret
- 
- # Required for specific features: OSS settings
-```
-
-**File**: `deploy/local-dev/README.md` (modified, +40/-0)
-```diff
-@@ -17,6 +17,43 @@ cd deploy/local-dev
- ./start-dev.sh
- ```
- 
-+## Run the API and Worker
-+
-+Start them with the debug-live helper, never with a hand-exported partial env:
-+
-+```bash
-+./deploy/local-dev/debug-live.sh start
-+./deploy/local-dev/debug-live.sh check
-+./deploy/local-dev/debug-live.sh stop
-+```
-+
-+Before starting, `start` and `check` make the local run behave like staging and
-+production:
-+
-+- The literal `KNOWHERE_*` settings of `deploy/ecs/task-definition-*.staging.json`
-+  (the templates also rendered for production) override `.env`, for example the
-+  60 s indexing timeout and the on-demand PostgreSQL lexical copy.
-+- `KNOWHERE_LEXICAL_BACKEND` is the backend the database's control row serves,
-+  read with `shared.services.retrieval.lexical.deployment_backend`, as the
-+  release workflow does.
-+- Celery uses `CELERY_REDIS_URL` for the broker and results, as in production.
-+  `CELERY_BROKER_URL` or `CELERY_RESULT_BACKEND` in `.env` is refused.
-+- Postgres, Redis, S3 and, for the OpenSearch backend, `KNOWHERE_OPENSEARCH_URL`
-+  must accept connections. A stopped Docker container publishing that port is
-+  started first.
-+
-+When the control row serves OpenSearch, run the production version locally once:
-+
-+```bash
-+docker run -d --name knowhere_os_test --restart unless-stopped \
-+  -p 127.0.0.1:9201:9200 \
-+  -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true \
-+  -e DISABLE_INSTALL_DEMO_CONFIG=true -e OPENSEARCH_JAVA_OPTS="-Xms1g -Xmx1g" \
-+  opensearchproject/opensearch:3.9.0
-+```
-+
-+and set `KNOWHERE_OPENSEARCH_URL=http://127.0.0.1:9201` in `.env`.
-+
- ## Verify the Local API
- 
- After you start the API process locally, confirm the service is reachable:
-@@ -55,3 +92,6 @@ cd deploy/local-dev
- - The Compose file is `deploy/local-dev/docker-compose.dev.yml`.
- - `stop-dev.sh` automatically uses `docker-compose` when available and falls back to `docker compose` otherwise.
- - Local development infrastructure belongs here; remote deployment assets do not.
-+- Community LocalStack keeps S3 objects only while its container runs. After a
-+  restart the buckets are recreated empty, so files of earlier local jobs are
-+  gone; submit a new job to test.
-```
-
-**File**: `deploy/local-dev/debug_live.py` (modified, +148/-8)
-```diff
-@@ -6,6 +6,19 @@
- skips VLM and leaves fat leaves unsplit. This script is the local entry
- that must be used instead of hand-started processes.
- 
-+Before starting, it makes the local run behave like staging and production:
-+- the literal ``KNOWHERE_*`` settings of the ECS task definition templates
-+  (``deploy/ecs/task-definition-*.staging.json``, also rendered for
-+  production) override the .env values;
-+- ``KNOWHERE_LEXICAL_BACKEND`` is the backend the database's control row
-+  serves, read the way the release workflow reads it;
-+- Celery uses ``CELERY_REDIS_URL`` for the broker and results as in
-+  production, so ``CELERY_BROKER_URL`` or ``CELERY_RESULT_BACKEND`` in .env is
-+  refused;
-+- every local service the settings point at (Postgres, Redis, S3, OpenSearch)
-+  must accept connections; a stopped Docker container publishing that port is
-+  started first.
-+
- Usage (from repo root):
-   ./deploy/local-dev/debug-live.sh check
-   ./deploy/local-dev/debug-live.sh start
-@@ -36,6 +49,14 @@
- PID_PATH = Path("/tmp/knowhere-debug-live.json")
- REQUIRED_ENV = ("IMAGE_MODEL", "DATABASE_URL")
- CREDIT_TOP_UP = 50_000_000
-+TASK_DEFINITIONS = (
-+    ROOT / "deploy" / "ecs" / "task-definition-api.staging.json",
-+    ROOT / "deploy" / "ecs" / "task-definition-worker.staging.json",
-+)
-+PRODUCTION_SETTING_PREFIX = "KNOWHERE_"
-+LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
-+SERVICE_START_TIMEOUT_SECONDS = 90
-+CELERY_ENV_OVERRIDES = ("CELERY_BROKER_URL", "CELERY_RESULT_BACKEND")
- 
- 
- def _load_env_file(path: Path, env: dict[str, str]) -> None:
-@@ -85,10 +106,131 @@ def check_env(env: Mapping[str, str]) -> None:
-         raise SystemExit("refusing to start: " + ", ".join(missing) + " empty after loading .env")
- 
- 
--def _port_open(port: int) -> bool:
--    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
--        sock.settimeout(0.3)
--        return sock.connect_ex(("127.0.0.1", port)) == 0
-+def _port_open(port: int, host: str = "127.0.0.1") -> bool:
-+    try:
-+        with socket.create_connection((host, port), timeout=0.3):
-+            return True
-+    except OSError:
-+        return False
-+
-+
-+def production_settings() -> dict[str, str]:
-+    """Literal ``KNOWHERE_*`` settings the ECS templates give every service."""
-+    settings: dict[str, str] = {}
-+    for path in TASK_DEFINITIONS:
-+        definition = json.loads(path.read_text())
-+        for container in definition["containerDefinitions"]:
-+            for item in container.get("environment", []):
-+                name, value = str(item["name"]), str(item["value"])
-+                if not name.startswith(PRODUCTION_SETTING_PREFIX) or "${" in value:
-+                    continue
-+                if settings.setdefault(name, value) != value:
-+                    raise SystemExit(f"{name} differs between the ECS task definitions")
-+    return settings
-+
-+
-+def _served_lexical_backend(env: Mapping[str, str]) -> str:
-+    """The backend the control row serves, as the release workflow reads it."""
-+    proc = subprocess.run(
-+        [sys.executable, "-m", "shared.services.retrieval.lexical.deployment_backend"],
-+        cwd=WORKER_ROOT,
-+        env=dict(env),
-+        capture_output=True,
-+        text=True,
-+        check=False,
-+    )
-+    prefix = "KNOWHERE_LEXICAL_BACKEND="
-+    for line in proc.stdout.splitlines():
-+        if line.startswith(prefix):
-+            return line[len(prefix):].strip()
-+    raise SystemExit(
-+        "could not read the lexical backend control row: "
-+        + (proc.stderr.strip().splitlines() or ["no output"])[-1]
-+    )
-+
-+
-+def apply_production_settings(env: dict[str, str]) -> None:
-+    # Celery reads these from the environment over the app's own config.
-+    overrides = [key for key in CELERY_ENV_OVERRIDES if str(env.get(key) or "").strip()]
-+    if overrides:
-+        raise SystemExit(
-+            f"{', '.join(overrides)} set in .env; production uses CELERY_REDIS_URL "
-+            "for the broker and results. Remove them."
++def _clean_control_characters(rows: list[list[str]]) -> list[list[str]]:
++    cleaned_rows: list[list[str]] = []
++    cleaned_count = 0
++    for row in rows:
++        cleaned_row: list[str] = []
++        for field in row:
++            cleaned_field, field_count = ILLEGAL_CHARACTERS_RE.subn(
++                _replace_control_character, field
++            )
++            cleaned_row.append(cleaned_field)
++            cleaned_count += field_count
++        cleaned_rows.append(cleaned_row)
++    if cleaned_count > 0:
++        logger.warning(
++            f"Cleaned {cleaned_count} control characters from a delimited table source"
 +        )
-+    for name, value in production_settings().items():
-+        env[name] = value
-+        print(f"production setting {name}={value}")
-+    backend = _served_lexical_backend(env)
-+    env["KNOWHERE_LEXICAL_BACKEND"] = backend
-+    print(f"lexical backend from the control row: {backend}")
++    return cleaned_rows
 +
 +
-+def _base_services(env: Mapping[str, str]) -> list[tuple[str, str, int]]:
-+    """``(name, host, port)`` of Postgres, Redis and S3 as the settings name them."""
-+    services: list[tuple[str, str, int]] = []
-+    database = urlparse(str(env["DATABASE_URL"]))
-+    services.append(("postgres", database.hostname or "", database.port or 5432))
-+    services.append(
-+        ("redis", str(env.get("REDIS_HOST") or ""), int(env.get("REDIS_PORT") or 6379))
-+    )
-+    s3 = urlparse(str(env.get("S3_ENDPOINT_URL") or ""))
-+    if s3.hostname:
-+        services.append(("s3", s3.hostname, s3.port or (443 if s3.scheme == "https" else 80)))
-+    return services
++def _replace_control_character(match: re.Match[str]) -> str:
++    return "\n" if match.group() in _LINE_BREAK_CONTROL_CHARACTERS else ""
 +
 +
-+def _opensearch_services(env:
+ def _work_xlsx_path(output_dir: str, stem: str) -> Path:
+     work_dir = Path(output_dir) / _WORK_DIR_NAME
+     work_dir.mkdir(parents=True, exist_ok=True)
 ```
 
-**File**: `deploy/local-dev/docker-compose.dev.yml` (modified, +4/-2)
+**File**: `apps/worker/tests/contract/test_spreadsheet_delimited_parser_contract.py` (modified, +116/-0)
 ```diff
-@@ -3,6 +3,7 @@ services:
-   redis:
-     image: redis:7-alpine
-     container_name: knowhere_redis
-+    restart: unless-stopped
-     ports:
-       - "6379:6379"
-     command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru --stop-writes-on-bgsave-error no
-@@ -42,6 +43,7 @@ services:
-   localstack:
-     image: localstack/localstack:3.8
-     container_name: knowhere_localstack
-+    restart: unless-stopped
-     ports:
-       - "4566:4566"
-     extra_hosts:
-@@ -50,8 +52,8 @@ services:
-       # Core LocalStack configuration
-       SERVICES: s3,sns,sqs,lambda,iam,sts
-       DEBUG: 1
--      PERSISTENCE: 1
--      DATA_DIR: /var/lib/localstack/data
-+      # Community LocalStack keeps S3 objects only while the container runs;
-+      # the init script recreates the buckets after a restart.
-       # S3 behavior
-       S3_SKIP_SIGNATURE_VALIDATION: 1
-       S3_SKIP_SSL_VERIFICATION: 1
+@@ -254,3 +254,119 @@ def test_utf16_csv_with_bom_parses(
+         tmp_path, "wide.csv", "产品,数量\n茶叶,2\n".encode("utf-16"), "wide"
+     )
+     assert _table_cells(table_html) == ["产品", "数量", "茶叶", "2"]
++
++
++@pytest.mark.parametrize(
++    ("filename", "data"),
++    [
++        ("admission.csv", b"school,text\nnorth,Computer\x02 Science\n"),
++        ("admission.tsv", b"school\ttext\nnorth\tComputer\x02 Science\n"),
++    ],
++)
++def test_control_characters_are_removed_from_cells(
++    worker_contract_environment: None,
++    tmp_path: Path,
++    filename: str,
++    data: bytes,
++) -> None:
++    del worker_contract_environment
++    table_html = _parse_single_table(tmp_path, filename, data, "admission")
++    assert _table_cells(table_html) == ["school", "text", "north", "Computer Science"]
++
++
++def _work_copy_rows(source_path: Path, output_dir: Path) -> list[list[object]]:
++    from openpyxl import load_workbook
++
++    from app.services.document_parser.formats.excel.normalize import (
++        normalize_table_source,
++    )
++
++    workbook = load_workbook(
++        normalize_table_source(str(source_path), source_path.name, str(output_dir))
++    )
++    try:
++        return [list(row) for row in workbook.worksheets[0].iter_rows(values_only=True)]
++    finally:
++        workbook.close()
++
++
++def test_vertical_tab_and_form_feed_become_line_breaks(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    source_path = tmp_path / "breaks.csv"
++    source_path.write_bytes(b"id,text\n1,one\x0btwo\x0cthree\n")
++    assert _work_copy_rows(source_path, tmp_path) == [
++        ["id", "text"],
++        [1, "one\ntwo\nthree"],
++    ]
++
++
++def test_fields_without_control_characters_are_unchanged(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    from app.services.document_parser.formats.excel.normalize import read_delimited_rows
++
++    source_path = tmp_path / "plain.csv"
++    source_path.write_bytes(
++        'name,note\n 茶叶 ,"line\nbreak\tand tab"\n001,=SUM(1)\n'.encode()
++    )
++    assert read_delimited_rows(str(source_path)) == [
++        ["name", "note"],
++        [" 茶叶 ", "line\nbreak\tand tab"],
++        ["001", "=SUM(1)"],
++    ]
++
++
++def test_estimate_counts_the_cells_left_after_removing_control_characters(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    from app.services.document_parser.formats.excel.normalize import read_delimited_rows
++
++    source_path = tmp_path / "cells.csv"
++    source_path.write_bytes(b"a,b,c\n\x02,x\x02,\x0c\n\x00\x1f,y,=z\x02\n")
++    written = [
++        value
++        for row in _work_copy_rows(source_path, tmp_path)
++        for value in row
++        if value is not None
++    ]
++    # The page estimate that billing uses counts these fields.
++    counted = [
++        field
++        for row in read_delimited_rows(str(source_path))
++        for field in row
++        if field != ""
++    ]
++    assert written == counted == ["a", "b", "c", "x", "\n", "y", "=z"]
++
++
++def test_control_character_log_has_the_count_but_not_the_content(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    from loguru import logger
++
++    from app.services.document_parser.formats.excel.normalize import read_delimited_rows
++
++    dirty_path = tmp_path / "dirty.csv"
++    dirty_path.write_bytes(b"id,text\n1,private\x02\x0btext\n")
++    clean_path = tmp_path / "clean.csv"
++    clean_path.write_bytes(b"id,text\n1,ok\n")
++    messages: list[str] = []
++    sink_id = logger.add(lambda message: messages.append(str(message)), level="WARNING")
++    try:
++        read_delimited_rows(str(dirty_path))
++        read_delimited_rows(str(clean_path))
++    finally:
++        logger.remove(sink_id)
++
++    assert len(messages) == 1
++    assert "Cleaned 2 control characters" in messages[0]
++    assert "private" not in messages[0]
 ```
 
 ---
 
-### Incident Patch 3: `213d23f7` (2026-12-18)
-**Commit Message**: Submit a local test file with one debug-live command
+### Incident Patch 3: `02a644f0` (2026-12-20)
+**Commit Message**: Merge pull request #679 from Ontos-AI/fix/wangbinqi/api-keep-alive
 
-debug-live.sh submit <file> creates a job on the local API, uploads the
-file and confirms it, using KNOWHERE_LOCAL_TEST_API_KEY from .env.
-Local parse tests no longer depend on a helper script and key file kept
-outside the repository.
+Keep idle API connections open longer than the load balancer
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `deploy/local-dev/README.md` (modified, +10/-0)
+**File**: `apps/api/main.py` (modified, +13/-1)
 ```diff
-@@ -42,6 +42,16 @@ production:
-   must accept connections. A stopped Docker container publishing that port is
-   started first.
+@@ -23,6 +23,11 @@
+ from app.services.rate_limit.rule_loader import load_rules
+ from shared.services.telemetry.api_metrics import ApiRequestTelemetryMetrics
  
-+To parse a file, set `KNOWHERE_LOCAL_TEST_API_KEY` in `apps/api/.env` to an API
-+key of the local database, then:
++# Must stay above the load balancer's idle timeout (120 seconds). Otherwise the
++# API can close an idle connection just as the load balancer reuses it, and the
++# caller gets a 502 that the API never logs.
++KEEP_ALIVE_TIMEOUT_SECONDS: int = 125
 +
-+```bash
-+./deploy/local-dev/debug-live.sh submit "/path/to/file.pdf"
-+./deploy/local-dev/debug-live.sh submit "/path/to/file.pdf" --mode full --namespace my-test
-+```
-+
-+It prints the job id; follow the run in `/tmp/knowhere-debug-live-worker.log`.
-+
- When the control row serves OpenSearch, run the production version locally once:
  
- ```bash
+ @asynccontextmanager
+ async def lifespan(app: FastAPI):
+@@ -281,4 +286,11 @@ async def health_check():
+     port = 5005
+     reload = False  # Enable hot reload
+     host = "0.0.0.0"
+-    uvicorn.run(app, host=host, port=port, reload=reload, log_level="debug")
++    uvicorn.run(
++        app,
++        host=host,
++        port=port,
++        reload=reload,
++        log_level="debug",
++        timeout_keep_alive=KEEP_ALIVE_TIMEOUT_SECONDS,
++    )
 ```
 
-**File**: `deploy/local-dev/debug_live.py` (modified, +48/-0)
+**File**: `apps/api/tests/unit/test_server_keep_alive.py` (added, +28/-0)
 ```diff
-@@ -57,6 +57,8 @@
- LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
- SERVICE_START_TIMEOUT_SECONDS = 90
- CELERY_ENV_OVERRIDES = ("CELERY_BROKER_URL", "CELERY_RESULT_BACKEND")
-+LOCAL_JOBS_URL = "http://127.0.0.1:5005/api/v2/jobs"
-+LOCAL_TEST_API_KEY_ENV = "KNOWHERE_LOCAL_TEST_API_KEY"
- 
- 
- def _load_env_file(path: Path, env: dict[str, str]) -> None:
-@@ -423,6 +425,47 @@ def cmd_health(_args: argparse.Namespace) -> None:
-         raise SystemExit(f"api down: {exc}") from exc
- 
- 
-+def _post_job_api(url: str, api_key: str, payload: Mapping[str, object] | None) -> dict:
-+    request = urllib.request.Request(
-+        url,
-+        data=json.dumps(payload or {}).encode(),
-+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-+        method="POST",
+@@ -0,0 +1,28 @@
++import runpy
++from pathlib import Path
++from typing import Any
++
++import pytest
++import uvicorn
++
++_API_ENTRYPOINT: Path = Path(__file__).resolve().parents[2] / "main.py"
++_LOAD_BALANCER_IDLE_TIMEOUT_SECONDS: int = 120
++
++
++def test_server_keeps_idle_connections_longer_than_the_load_balancer(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    server_options: dict[str, Any] = {}
++
++    def capture_server_options(_app: object, **options: Any) -> None:
++        server_options.update(options)
++
++    monkeypatch.setattr(uvicorn, "run", capture_server_options)
++
++    runpy.run_path(str(_API_ENTRYPOINT), run_name="__main__")
++
++    # Uvicorn's own default is 5 seconds, so a missing option must fail here.
++    assert (
++        server_options.get("timeout_keep_alive", 5)
++        > _LOAD_BALANCER_IDLE_TIMEOUT_SECONDS
 +    )
-+    with urllib.request.urlopen(request, timeout=60) as response:
-+        return json.loads(response.read())
-+
-+
-+def cmd_submit(args: argparse.Namespace) -> None:
-+    """Create a job on the local API, upload the file and confirm it."""
-+    env = load_debug_env(database_url=args.database_url)
-+    api_key = str(env.get(LOCAL_TEST_API_KEY_ENV) or "").strip()
-+    if not api_key:
-+        raise SystemExit(f"set {LOCAL_TEST_API_KEY_ENV} in apps/api/.env to a key of the local database")
-+    path = Path(args.file).expanduser()
-+    job = _post_job_api(
-+        LOCAL_JOBS_URL,
-+        api_key,
-+        {
-+            "source_type": "file",
-+            "file_name": path.name,
-+            "namespace": args.namespace,
-+            "ingestion_mode": args.mode,
-+        },
-+    )
-+    upload = urllib.request.Request(
-+        job["upload_url"],
-+        data=path.read_bytes(),
-+        headers=dict(job.get("upload_headers") or {}),
-+        method="PUT",
-+    )
-+    with urllib.request.urlopen(upload, timeout=300) as response:
-+        if response.status not in (200, 204):
-+            raise SystemExit(f"upload failed: http {response.status}")
-+    _post_job_api(f"{LOCAL_JOBS_URL}/{job['job_id']}/confirm-upload", api_key, None)
-+    print(f"job_id={job['job_id']} file={path.name} mode={args.mode} namespace={args.namespace}")
-+
-+
- def build_parser() -> argparse.ArgumentParser:
-     parser = argparse.ArgumentParser(description="Start the local live debug stack with full .env")
-     parser.add_argument(
-@@ -440,6 +483,10 @@ def build_parser() -> argparse.ArgumentParser:
-     requeue = sub.add_parser("requeue-scope", help="Reset one scope to queued and enqueue Fine")
-     requeue.add_argument("--document-id", required=True)
-     requeue.add_argument("--scope-id", required=True)
-+    submit = sub.add_parser("submit", help="Upload a file to the local API as a new job")
-+    submit.add_argument("file")
-+    submit.add_argument("--mode", choices=("progressive", "full"), default="progressive")
-+    submit.add_argument("--namespace", default="local-test")
-     return parser
- 
- 
-@@ -453,6 +500,7 @@ def main() -> int:
-         "health": cmd_health,
-         "ensure-credits": cmd_ensure_credits,
-         "requeue-scope": cmd_requeue_scope,
-+        "submit": cmd_submit,
-     }
-     commands[args.command](args)
-     return 0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #663** (2026-12-18): Merge main into staging: daily backup check, one name per deployment setting (@suguanYang)
-- **PR #662** (2026-12-18): Keep entities as the only parsed term field and drop keywords (@EricNGOntos)
-- **PR #661** (2026-12-18): List each document that mentions a grep term once (@EricNGOntos)
-- **PR #660** (2026-12-18): Log an error when OpenSearch has no good daily backup, and use one name per deployment setting (@suguanYang)
-- **PR #659** (2026-12-18): Submit a local test file with one debug-live command (@EricNGOntos)
-- **PR #658** (2026-12-18): Merge main into staging: title locate rounds, PDF outline trust, local stack parity (@EricNGOntos)
+- **PR #680** (2026-12-20): Keep long CSV and TSV cells whole (@suguanYang)
+- **PR #679** (2026-12-20): Keep idle API connections open longer than the load balancer (@suguanYang)
+- **PR #678** (2026-12-20): Remove control characters from CSV and TSV fields (@suguanYang)
+- **PR #677** (2026-12-20): Merge main into staging: smaller API database pool, emptied indexes closed in one sweep (@suguanYang)
+- **PR #676** (2026-12-20): Give each API task a smaller database pool (@suguanYang)
+- **PR #675** (2026-12-19): Close indexes the hourly sweep empties in the same sweep (@suguanYang)
 
 ---
 
@@ -1915,52 +1578,40 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Infer forced null-page parent starts and run probes concurrently
+## X. Empirical Invariant Guard in luna_decisions.py
 
 **RULE**:
-When implementing operations in `apps/worker/app/services/document_agent/manifest.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/services/document_parser/formats/excel/luna_decisions.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c1285a9`: Infer forced null-page parent starts and run probes concurrently. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7d341190`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_agent/manifest.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_parser/formats/excel/luna_decisions.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from dataclasses import asdict, dataclass, field, replace
-
-
-# Title-locate jobs run at once in one pool: pending TOC calibrations, or
-# independent null-page probes within one TOC.
-TITLE_LOCATE_CONCURRENCY = 10
-
-
-def fork_tool_context(ctx: ToolContext) -> ToolContext:
-    """Shallow-fork ``ctx`` for one concurrent title-locate job.
-
-    Shares ``page_full_text_cache`` and other blackboard fields by reference;
-    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
-    """
-    return ToolContext(
-        pdf_path=ctx.pdf_path,
-        job_id=ctx.job_id,
-        blackboard=replace(ctx.blackboard, page_text_search_view=None),
-        trace=ctx.trace,
-        output_dir=ctx.output_dir,
-        settings=ctx.settings,
+from app.services.document_parser.support.text_helpers import truncate_text
+# The judge compares table shapes; a cell can hold a whole document.
+_CELL_PREVIEW_CHARS = 100
+    shown = truncate_text(cell_text(cell).strip(), _CELL_PREVIEW_CHARS, 0)
+    formula = (
+        ""
+        if cell is None or not cell.formula
+        else truncate_text(cell.formula, _CELL_PREVIEW_CHARS, 0)
     )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from dataclasses import asdict, dataclass, field
+    shown = cell_text(cell).strip()
+    formula = "" if cell is None or not cell.formula else cell.formula
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c1285a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7d341190` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

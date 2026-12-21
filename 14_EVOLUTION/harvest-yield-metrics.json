@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T01:49:23.192Z",
-  "total_cycles_completed": 19408,
-  "total_learnings_persisted": 19408,
-  "total_rules_promoted": 16435,
+  "last_updated": "2026-12-21T02:02:32.028Z",
+  "total_cycles_completed": 19410,
+  "total_learnings_persisted": 19410,
+  "total_rules_promoted": 16437,
   "history": [
-    {
-      "timestamp": "2026-12-19T21:21:19.332Z",
-      "repository": "mudler/locate-anything.cpp-gguf",
-      "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T21:21:20.683Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T21:21:26.855Z",
       "repository": "react/react-native",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T01:49:23.192Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T02:02:18.821Z",
+      "repository": "apache/arrow",
+      "learningId": "learn-github-apache-arrow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T02:02:32.028Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

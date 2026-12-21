@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T19:20:13.740Z",
+  "timestamp": "2026-12-21T02:02:39.381Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T19:20:13.740Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T02:02:39.381Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `94c930eb`  
+> **Source Version**: `7d341190`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T19:20:02.661Z  
+> **Timestamp**: 2026-12-21T02:02:30.040Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T19:20:02.655Z  
+> **Harvest Timestamp**: 2026-12-21T02:02:30.035Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4302 stars
+- **Stars / Engagement**: 4316 stars
 
 ---
 
@@ -1027,1193 +1027,535 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `730691a3` (2026-12-19)
-**Commit Message**: Match corpus.grep off the event loop, one batch at a time
+### Incident Patch 1: `7d341190` (2026-12-20)
+**Commit Message**: Merge pull request #680 from Ontos-AI/fix/wangbinqi/csv-long-cells
 
-A namespace-wide grep fetched every matched text at once and matched it on
-the API event loop inside an open transaction. At half a CPU core a 59 MB
-search with 283 terms stopped the whole process for 40 seconds.
+Keep long CSV and TSV cells whole
 
-The rows query now returns addresses and text sizes. Texts are read and
-matched in 4 MiB batches in a worker thread, inside one slot per process.
-No transaction is open while a call waits or matches, and a cancelled call
-keeps the slot until its thread ends.
-
-Each text is tokenized once for all terms. Results are unchanged.
-
-Every corpus tool call logs its tool name, outcome and duration; grep adds
-counts, sizes, wait time and match time. No caller text is logged.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/shared-python/shared/services/retrieval/agent_tools/match_slot.py` (added, +51/-0)
+**File**: `apps/worker/app/services/document_parser/formats/excel/luna_decisions.py` (modified, +9/-2)
 ```diff
-@@ -0,0 +1,51 @@
-+"""One text match at a time per process.
+@@ -28,9 +28,12 @@
+     cell_text,
+     merge_at,
+ )
++from app.services.document_parser.support.text_helpers import truncate_text
+ 
+ _CLOCKWISE_DIRS = ("up", "right", "down", "left")
+ _BOUNDARY_EDGE = 5
++# The judge compares table shapes; a cell can hold a whole document.
++_CELL_PREVIEW_CHARS = 100
+ _CHOICE_MERGE = "merge"
+ _CHOICE_SEPARATE = "separate"
+ 
+@@ -439,8 +442,12 @@ def _cell_preview(sheet: SheetGrid, row: int, col: int) -> str:
+     merge = merge_at(sheet, row, col)
+     origin_row, origin_col = (row, col) if merge is None else (merge[0], merge[1])
+     cell = sheet.cells.get((origin_row, origin_col))
+-    shown = cell_text(cell).strip()
+-    formula = "" if cell is None or not cell.formula else cell.formula
++    shown = truncate_text(cell_text(cell).strip(), _CELL_PREVIEW_CHARS, 0)
++    formula = (
++        ""
++        if cell is None or not cell.formula
++        else truncate_text(cell.formula, _CELL_PREVIEW_CHARS, 0)
++    )
+     span = ""
+     if merge is not None:
+         min_row, min_col, max_row, max_col = merge
+```
+
+**File**: `apps/worker/app/services/document_parser/formats/excel/normalize.py` (modified, +14/-4)
+```diff
+@@ -9,11 +9,13 @@
+ 
+ import openpyxl
+ from loguru import logger
+-from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE, TYPE_STRING
++from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
++from openpyxl.cell.rich_text import CellRichText
+ from openpyxl.workbook.child import INVALID_TITLE_REGEX
+ 
+ from app.services.document_parser.conversion.legacy_converter import xls_to_xlsx
+ from app.services.document_parser.formats.excel.workbook_grid import general_number_text
++from shared.core.config import settings
+ from shared.core.exceptions.domain_exceptions import TableParsingException
+ 
+ # OOXML worksheet title limit.
+@@ -110,6 +112,10 @@ def _read_delimited_rows(
+ ) -> list[list[str]]:
+     if text == "":
+         return []
++    # A longer field raises; Python's default of 131,072 characters is below what
++    # real files hold. No field is longer than the largest file accepted. The
++    # limit is process-wide, so it is one constant and not the size of this text.
++    csv.field_size_limit(settings.MAX_FILE_SIZE)
+     stream = io.StringIO(text)
+     if delimiter is None:
+         try:
+@@ -175,9 +181,13 @@ def _write_xlsx_rows(
+     for row_index, row in enumerate(rows, start=1):
+         for column_index, field in enumerate(row, start=1):
+             value = _cell_value(field)
+-            cell = sheet.cell(row=row_index, column=column_index, value=value)
+-            if isinstance(value, str) and value.startswith("="):
+-                cell.data_type = TYPE_STRING
++            # openpyxl cuts a plain string at Excel's 32,767 characters and reads
++            # a leading "=" as a formula. It writes rich text as it is.
++            sheet.cell(
++                row=row_index,
++                column=column_index,
++                value=CellRichText(value) if isinstance(value, str) else value,
++            )
+ 
+     workbook.save(destination)
+     workbook.close()
+```
+
+**File**: `apps/worker/tests/contract/test_spreadsheet_delimited_parser_contract.py` (modified, +118/-0)
+```diff
+@@ -370,3 +370,121 @@ def test_control_character_log_has_the_count_but_not_the_content(
+     assert len(messages) == 1
+     assert "Cleaned 2 control characters" in messages[0]
+     assert "private" not in messages[0]
 +
-+Matching is pure Python: several threads would only take turns on one core
-+while each holds its own texts in memory. A caller therefore loads a batch and
-+matches it inside the slot, and gives the slot up between batches, so a small
-+search waits for at most one batch of each search ahead of it.
-+"""
 +
-+from __future__ import annotations
-+
-+import asyncio
-+from collections.abc import Awaitable, Callable
-+from typing import ClassVar, TypeVar
-+from weakref import WeakKeyDictionary
-+
-+_Batch = TypeVar("_Batch")
++def _long_text(length: int) -> str:
++    """Text whose every part is distinct, so a cut or a repeat is visible."""
++    numbered = "".join(f"句{index:07d}。" for index in range(length // 9 + 1))
++    return numbered[:length]
 +
 +
-+class MatchSlot:
-+    # asyncio locks belong to one event loop; the API process runs one.
-+    _locks: ClassVar[WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock]] = (
-+        WeakKeyDictionary()
++# Excel holds 32,767 characters in a cell; Python's csv module reads 131,072 in a field.
++@pytest.mark.parametrize("length", [32_767, 32_768, 131_073, 200_000])
++def test_long_fields_reach_the_work_copy_whole(
++    worker_contract_environment: None,
++    tmp_path: Path,
++    length: int,
++) -> None:
++    del worker_contract_environment
++    text = _long_text(length)
++    source_path = tmp_path / "long.csv"
++    source_path.write_bytes(f"id,text\nfirst,{text}\nsecond,={text}\n".encode())
++    rows = _work_copy_rows(source_path, tmp_path)
++    assert [[len(str(value)) for value in row] for row in rows] == [
++        [2, 4],
++        [5, length],
++        [6, length + 1],
++    ]
++    assert rows[1][1] == text
++    assert rows[2][1] == f"={text}"
++
++
++@pytest.mark.parametrize(("extension", "delimiter"), [("csv", ","), ("tsv", "\t")])
++def test_long_field_is_whole_in_the_table_html(
++    worker_contract_environment: None,
++    tmp_path: Path,
++    extension: str,
++    delimiter: str,
++) -> None:
++    del worker_contract_environment
++    text = _long_text(200_000)
++    table_html = _parse_single_table(
++        tmp_path,
++        f"long.{extension}",
++        f"school{delimiter}text\nnorth{delimiter}{text}\n".encode(),
++        "long",
++    )
++    assert _table_cells(table_html) == ["school", "text", "north", text]
++
++
++def test_long_field_is_whole_after_the_baseline_and_after_refinement(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    import shutil
++
++    from app.services.document_ingestion.sheet_enrichment_service import (
++        SheetRevisionTarget,
++        refine_sheet_group,
++    )
++    from app.services.document_parser.formats.excel.baseline import (
++        WORKBOOK_REL,
++        parse_excel_baseline,
++    )
++    from app.services.document_parser.formats.excel.normalize import (
++        normalize_table_source,
 +    )
 +
-+    @classmethod
-+    async def run(
-+        cls, load: Callable[[], Awaitable[_Batch]], match: Callable[[_Batch], None]
-+    ) -> None:
-+        """Wait for the slot (first come, first served), ``load`` a batch, then
-+        ``match`` it in a worker thread.
++    text = _long_text(200_000)
++    source_path = tmp_path / "long.csv"
++    source_path.write_bytes(f"school,text\nnorth,{text}\n".encode())
++    baseline_dir = tmp_path / "baseline"
++    baseline = parse_excel_baseline(
++        normalize_table_source(str(source_path), "long.csv", str(baseline_dir)),
++        file_name="long.csv",
++        output_dir=str(baseline_dir),
++        relative_root="long.csv",
++    )
++    baseline_html = (baseline_dir / str(baseline["content"].iloc[0])).read_text(
++        encoding="utf-8"
++    )
++    assert _table_cells(baseline_html) == ["school", "text", "north", text]
++    coarse_metadata = baseline["extra_metadata"].iloc[0]
++    assert text in str(coarse_metadata)
 +
-+        A thread cannot be stopped. When the caller is cancelled during the
-+        match, the slot stays taken until that thread has finished.
-+        """
-+        lock = cls._locks.setdefault(asyncio.get_running_loop(), asyncio.Lock())
-+        await lock.acquire()
-+        try:
-+            batch = await load()
-+            matching = asyncio.ensure_future(asyncio.to_thread(match, batch))
-+        except BaseException:
-+            lock.release()
-+            raise
-+        matching.add_done_callback(lambda done: _release(lock, done))
-+        await asyncio.shield(matching)
++    class _BaselineStorage:
++        def download_raw_to_temp(self, *, relative_path: str, temp_dir: str, **_: object) -> str:
++            target = Path(temp_dir) / "downloaded.xlsx"
++            shutil.copyfile(baseline_dir / relative_path, target)
++            return str(target)
 +
-+
-+def _release(lock: asyncio.Lock, matching: asyncio.Future[None]) -> None:
-+    lock.release()
-+    # Read the error of a match nobody waits for, so asyncio does not report it.
-+    if not matching.cancelled():
-+        matching.exception()
++    workspace_dir = tmp_path / "workspace"
++    refine_sheet_group(
++        workspace_dir=str(workspace_dir),
++        target=SheetRevisionTarget(
++            document_id="doc_long",
++            job_id="job_long",
++            user_id="owner",
++            namespace="default",
++            source_file_name="long.csv",
++            raw_prefix=None,
++            job_metadata={
++                "sheet_progressive_artifact_refs": [WORKBOOK_REL],
++                "parsing_params": {"summary_table": False},
++            },
++            claim_generation=None,
++            serving_raw_prefix=None,
++        ),
++        scope_id="sheets:1",
++        sheet_names=("long",),
++        storage=_BaselineStorage(),  # type: ignore[arg-type]
++    )
++    refined_tables = list(workspace_dir.rglob("tables/*.html"))
++    assert len(refined_tables) == 1
++    assert _table_cells(refined_tables[0].read_text(encoding="utf-8")) == [
++        "school",
++        "text",
++        "north",
++        text,
++    ]
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/agent_tools/registry.py` (modified, +37/-0)
+**File**: `apps/worker/tests/unit/test_excel_luna_decisions.py` (modified, +29/-0)
 ```diff
-@@ -13,14 +13,17 @@
- 
- from __future__ import annotations
- 
-+import asyncio
- import logging
- from collections.abc import Awaitable, Callable, Mapping, Set
- from contextlib import AbstractAsyncContextManager
- from dataclasses import dataclass, field, replace
-+from time import perf_counter
- from typing import Any
- 
- import jsonschema
- import jsonschema.validators
-+from sqlalchemy.exc import StatementError
- from sqlalchemy.ext.asyncio import AsyncSession
- 
- from shared.services.retrieval.document_scope import DocumentScope
-@@ -117,6 +120,8 @@ class Decision:
- class ToolContext:
-     """Per-call execution context. One instance is built per tool dispatch."""
- 
-+    # A session for this one call, handed over without pending writes: a tool
-+    # may end its read transaction before slow work that needs no database.
-     db: AsyncSession
-     user_id: str
-     namespace: str
-@@ -141,6 +146,9 @@ class ToolContext:
-     # in this episode. corpus.read uses them for unrefined page nodes.
-     lit_pages_by_chunk: Mapping[tuple[str, str], tuple[int, ...]] | None = None
-     lit_pages_by_path: Mapping[tuple[str, str], tuple[int, ...]] | None = None
-+    # Sizes and timings a tool adds to the call's log line. Numbers only, so
-+    # search terms, content and document names cannot reach the log.
-+    log_fields: dict[str, int] = field(default_factory=dict)
+@@ -78,6 +78,35 @@ def test_large_center_preview_omits_interior_rows_and_cols(tmp_path: Path) -> No
+     assert "A1:" not in right
  
  
- @dataclass
-@@ -193,6 +201,32 @@ def all(self) -> list[ToolSpec]:
- 
-     async def dispatch(
-         self, name: str, ctx: ToolContext, args: dict[str, Any]
-+    ) -> ToolResult:
-+        """Run one tool call and log its duration and outcome."""
-+        is_known = self.get(name) is not None
-+        started_at = perf_counter()
-+        outcome = "raised"
-+        try:
-+            result = await self._run(name, ctx, args)
-+            outcome = "ok" if result.error is None else "error"
-+            return result
-+        except asyncio.CancelledError:
-+            outcome = "cancelled"
-+            raise
-+        finally:
-+            logger.info(
-+                "corpus tool call: tool=%s outcome=%s duration_ms=%d%s",
-+                # An unregistered name is caller text.
-+                name if is_known else "unknown",
-+                outcome,
-+                round((perf_counter() - started_at) * 1000),
-+                "".join(f" {key}={value}" for key, value in ctx.log_fields.items())
-+                if is_known
-+                else "",
-+            )
++def test_preview_shortens_long_cells_and_formulas(tmp_path: Path) -> None:
++    workbook = Workbook()
++    sheet = workbook.active
++    sheet["A1"] = "short"
++    sheet["B1"] = "L" * 5_000
++    sheet["A2"] = "=" + "+".join(["1"] * 2_000)
++    sheet["B2"] = "x" * 100
++    sheet["D1"] = "Side"
++    sheet["D2"] = "Value"
++    path = _save(tmp_path / "long.xlsx", workbook)
 +
-+    async def _run(
-+        self, name: str, ctx: ToolContext, args: dict[str, Any]
-     ) -> ToolResult:
-         NativeFailureState.raiseCurrent()
-         spec = self.get(name)
-@@ -215,6 +249,9 @@ async def dispatch(
-             NativeFailureState.recordCurrent(error)
-             raise
-         except Exception as exc:  # noqa: BLE001 - ordinary tool errors remain recoverable
-+            if isinstance(exc, StatementError):
-+                # Bound parameters hold the caller's search terms.
-+                exc.hide_parameters = True
-             logger.exception("corpus tool %s raised", name)
-             return ToolResult(
-                 text="",
++    judge = _RecordingJudge()
++    evaluate_sheet_blocks(
++        load_workbook_grid(str(path)).sheets[0],
++        [
++            Region(min_row=1, min_col=1, max_row=2, max_col=2),
++            Region(min_row=1, min_col=4, max_row=2, max_col=4),
++        ],
++        formula_nodes=(),
++        judge=judge,
++    )
++
++    center = str(judge.states[0]["center"])
++    assert '"short"' in center
++    assert f'"{"L" * 100}..."' in center
++    assert f'"{"x" * 100}"' in center, "text at the limit is not marked as cut"
++    assert len(center) < 1_000
++
++
+ def test_one_column_strip_is_never_a_merge_center(tmp_path: Path) -> None:
+     workbook = Workbook()
+     sheet = workbook.active
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/agent_tools/term_matching.py` (added, +171/-0)
+---
+
+### Incident Patch 2: `f73097e1` (2026-12-20)
+**Commit Message**: Merge pull request #678 from Ontos-AI/fix/wangbinqi/csv-control-characters
+
+Remove control characters from CSV and TSV fields
+
+**File**: `apps/worker/app/services/document_parser/formats/excel/normalize.py` (modified, +31/-3)
 ```diff
-@@ -0,0 +1,171 @@
-+"""Match many terms against chunk texts for ``corpus.grep``.
-+
-+Plain data in, plain data out: no session and no ORM row, so the caller can run
-+every ``add`` in a worker thread. Both collectors take chunks batch by batch in
-+``(document, sort order)`` order and keep only what the answer needs, never a
-+chunk's text.
-+
-+With ``whole_word`` a text is tokenized once for all terms. Its tokens are
-+joined into one space-padded string, and a term's tokens are a consecutive run
-+of the text's tokens exactly when the term's own joined string is a substring.
-+"""
-+
-+from __future__ import annotations
-+
+@@ -4,10 +4,12 @@
+ import csv
+ import io
+ import math
 +import re
-+from collections import defaultdict
-+from dataclasses import dataclass, field
-+from itertools import islice
-+from typing import Any
-+
-+from shared.services.retrieval.agent_tools.snippet import build_snippet
-+from shared.services.retrieval.word_tokens import iter_word_matches, word_tokens
-+
-+# One matched chunk's address fields and its text.
-+ChunkText = tuple[dict[str, Any], str]
-+
-+
-+def _joined_tokens(text: str) -> str:
-+    """``text``'s lowercased tokens, space-joined and space-padded."""
-+    return f" {' '.join(match.group() for match in iter_word_matches(text)).lower()} "
-+
-+
-+class _WordTerms:
-+    """The whole-word terms, found by their longest token."""
-+
-+    def __init__(self, terms: list[str]) -> None:
-+        self._joined: list[str] = []
-+        self._lengths: list[int] = []
-+        self._indexes_by_token: dict[str, list[int]] = defaultdict(list)
-+        for index, term in enumerate(terms):
-+            tokens = [token for token, _start, _end in word_tokens(term)]
-+            self._joined.append(f" {' '.join(tokens)} ")
-+            self._lengths.append(len(tokens))
-+            # A term without tokens matches nothing.
-+            if tokens:
-+                self._indexes_by_token[max(tokens, key=len)].append(index)
-+
-+    def find(self, joined_text: str) -> list[int]:
-+        """Indexes of the terms that ``joined_text`` mentions."""
-+        return [
-+            index
-+            for token in self._indexes_by_token.keys() & set(joined_text.split())
-+            for index in self._indexes_by_token[token]
-+            if self._joined[index] in joined_text
-+        ]
-+
-+    def locate(self, index: int, text: str, joined_text: str) -> tuple[int, int]:
-+        """Span in ``text`` of the first mention of a term ``find`` returned."""
-+        # Every token before the run contributes exactly one space.
-+        first = joined_text.count(" ", 0, joined_text.index(self._joined[index]))
-+        run = list(islice(iter_word_matches(text), first, first + self._lengths[index]))
-+        return run[0].start(), run[-1].end()
-+
-+
-+class DocumentMentions:
-+    """Per term, the documents that mention it, in document order."""
-+
-+    def __init__(self, terms: list[str], *, whole_word: bool) -> None:
-+        self._terms = terms
-+        self._words = _WordTerms(terms) if whole_word else None
-+        self._needles = [term.lower() for term in terms]
-+        self._documents: list[dict[str, None]] = [{} for _ in terms]
-+
-+    def add(self, chunks: list[ChunkText]) -> None:
-+        for hit, text in chunks:
-+            document_id = str(hit["document_id"])
-+            for index in self._find(document_id, text.lower()):
-+                self._documents[index][document_id] = None
-+
-+    def _find(self, document_id: str, lowered: str) -> list[int]:
-+        if self._words is not None:
-+            return self._words.find(_joined_tokens(lowered))
-+        return [
-+            index
-+            for index, needle in enumerate(self._needles)
-+            if document_id not in self._documents[index] and needle in lowered
-+        ]
-+
-+    def list_documents(self) -> list[tuple[str, list[str]]]:
-+        return [
-+            (term, list(documents))
-+            for term, documents in zip(self._terms, self._documents, strict=True)
-+        ]
+ from pathlib import Path
+ 
+ import openpyxl
+-from openpyxl.cell.cell import TYPE_STRING
++from loguru import logger
++from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE, TYPE_STRING
+ from openpyxl.workbook.child import INVALID_TITLE_REGEX
+ 
+ from app.services.document_parser.conversion.legacy_converter import xls_to_xlsx
+@@ -30,6 +32,8 @@
+ # Excel forbids these characters in a sheet title; the work copy replaces them.
+ _SHEET_TITLE_REPLACEMENT = "_"
+ _WORK_DIR_NAME = ".work"
++# Control characters that separate text; deleting them would join the words.
++_LINE_BREAK_CONTROL_CHARACTERS = "\v\f"
+ 
+ 
+ def normalize_table_source(path: str, filename: str, output_dir: str) -> str:
+@@ -59,11 +63,12 @@ def normalize_table_source(path: str, filename: str, output_dir: str) -> str:
+ def read_delimited_rows(path: str) -> list[list[str]]:
+     """Decoded fields of a csv/tsv source, one list per row.
+ 
+-    A tsv is split on tabs; a csv delimiter is detected from the text.
++    A tsv is split on tabs; a csv delimiter is detected from the text. Fields
++    hold no control characters that a worksheet cell cannot store.
+     """
+     delimiter = "\t" if Path(path).suffix.lower() == ".tsv" else None
+     text = _decode_table_text(Path(path).read_bytes())
+-    return _read_delimited_rows(text, delimiter=delimiter)
++    return _clean_control_characters(_read_delimited_rows(text, delimiter=delimiter))
+ 
+ 
+ def _delimited_text_to_xlsx(
+@@ -116,6 +121,29 @@ def _read_delimited_rows(
+     return [list(row) for row in reader]
+ 
+ 
++def _clean_control_characters(rows: list[list[str]]) -> list[list[str]]:
++    cleaned_rows: list[list[str]] = []
++    cleaned_count = 0
++    for row in rows:
++        cleaned_row: list[str] = []
++        for field in row:
++            cleaned_field, field_count = ILLEGAL_CHARACTERS_RE.subn(
++                _replace_control_character, field
++            )
++            cleaned_row.append(cleaned_field)
++            cleaned_count += field_count
++        cleaned_rows.append(cleaned_row)
++    if cleaned_count > 0:
++        logger.warning(
++            f"Cleaned {cleaned_count} control characters from a delimited table source"
++        )
++    return cleaned_rows
 +
 +
-+@dataclass
-+class TermSections:
-+    """One term's matching sections: the first ones with a snippet, and how
-+    many each document has."""
-+
-+    term: str
-+    shown: list[dict[str, Any]] = field(default_factory=list)
-+    count: int = 0
-+    count_by_document: dict[str, int] = field(default_factory=dict)
-+    file_name_by_document: dict[str, str] = field(default_factory=dict)
++def _replace_control_character(match: re.Match[str]) -> str:
++    return "\n" if match.group() in _LINE_BREAK_CONTROL_CHARACTERS else ""
 +
 +
-+class SectionMentions:
-+    """Per term, the first mentioning chunk of each section."""
-+
-+    def __init__(
-+        self, terms: list[str], *, whole_word: bool, context_chars: int, limit: int
-+    ) -> None:
-+        self._words = _WordTerms(terms) if whole_word else None
-+        self._patterns = [re.compile(re.escape(term), re.IGNORECASE) for term in terms]
-+        self._context_chars = context_chars
-+        # No term shows more rows than the call's whole limit.
-+        self._limit = limit
-+        self._sections = [TermSections(term) for term in terms]
-+        # Chunks arrive document by document, so only the current document's
-+        # sections can repeat
+ def _work_xlsx_path(output_dir: str, stem: str) -> Path:
+     work_dir = Path(output_dir) / _WORK_DIR_NAME
+     work_dir.mkdir(parents=True, exist_ok=True)
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/agent_tools/tools/grep.py` (modified, +140/-152)
+**File**: `apps/worker/tests/contract/test_spreadsheet_delimited_parser_contract.py` (modified, +116/-0)
 ```diff
-@@ -25,10 +25,14 @@
- token instead of the whole term (any true match contains every token), and
- the rule is applied in Python. Without ``whole_word`` nothing changes.
- 
-+Matching every chunk of a namespace can take tens of seconds of CPU. The rows
-+query returns addresses and text sizes only; the texts are then read and
-+matched a batch at a time, in a worker thread, inside the process's one
-+``MatchSlot``. No transaction is open while a call waits or matches.
-+
- ``document_counts`` returns no rows: ``payload.details.document_counts``
- lists, per term, the documents that mention it, over every match (``limit``
--does not apply). A document counts once: its first mention ends the search for
--that term in it, and each chunk's text is tokenized at most once for all terms.
-+does not apply). A document counts once.
- """
- 
- from __future__ import annotations
-@@ -39,7 +43,9 @@
- from shared.services.retrieval.lexical.additivevisibility import AdditiveVisibility
- 
- import re
--from collections import defaultdict
-+from collections import Counter
-+from collections.abc import Callable, Iterator
-+from time import perf_counter
- from typing import Any
- 
- from sqlalchemy import false, func, or_, select
-@@ -50,6 +56,7 @@
-     format_scanned_pages_pending_ocr_note,
-     load_revision_enrichment_status,
- )
-+from shared.services.retrieval.agent_tools.match_slot import MatchSlot
- from shared.services.retrieval.agent_tools.registry import (
-     ToolContext,
-     ToolResult,
-@@ -63,12 +70,22 @@
-     resolve_scope,
-     scope_orm_clause,
- )
--from shared.services.retrieval.agent_tools.snippet import build_row, build_snippet, format_row
-+from shared.services.retrieval.agent_tools.snippet import build_row, format_row
-+from shared.services.retrieval.agent_tools.term_matching import (
-+    ChunkText,
-+    DocumentMentions,
-+    SectionMentions,
-+    TermSections,
-+)
- from shared.services.retrieval.settings import HOSTED_ASSET_CHUNK_TYPES
- from shared.services.retrieval.word_tokens import word_tokens
- 
- _DEFAULT_LIMIT = 30
- _DEFAULT_CONTEXT_CHARS = 80
-+# One batch is what a search holds in memory and how long another one waits:
-+# 4 MiB takes about 1.5 s for 283 terms on half a CPU core.
-+_BATCH_TEXT_BYTES = 4 * 1024 * 1024
-+_BATCH_CHUNKS = 1_000
- 
- 
- def _terms_from_args(args: dict[str, Any]) -> list[str]:
-@@ -122,116 +139,78 @@ def _term_search(
+@@ -254,3 +254,119 @@ def test_utf16_csv_with_bom_parses(
+         tmp_path, "wide.csv", "产品,数量\n茶叶,2\n".encode("utf-16"), "wide"
      )
- 
- 
--def _term_span(text: str, term: str, whole_word: bool) -> tuple[int, int] | None:
--    if not whole_word:
--        match = re.search(re.escape(term), text, flags=re.IGNORECASE)
--        return match.span() if match else None
--    wanted = [token for token, _s, _e in word_tokens(term)]
--    if not wanted:
--        return None
--    found = word_tokens(text)
--    for first in range(len(found) - len(wanted) + 1):
--        run = found[first : first + len(wanted)]
--        if [token for token, _s, _e in run] == wanted:
--            return run[0][1], run[-1][2]
--    return None
--
--
--def _first_hit_per_section(
--    hits: list[dict[str, Any]], term: str, whole_word: bool
--) -> list[tuple[dict[str, Any], tuple[int, int]]]:
--    """Keep the first hit per ``(document_id, section_path)`` for this term,
--    with the span of its first counted occurrence.
--
--    ``hits`` must already be in document / sort order.
--    """
--    kept: dict[tuple[str, str], tuple[dict[str, Any], tuple[int, int]]] = {}
--    for hit in hits:
--        key = (str(hit["document_id"]), str(hit["section_path"] or ""))
--        if key in kept:
--            continue
--        span = _term_span(str(hit["term_search_text"] or ""), term, whole_word)
--        if span is None:
--            continue
--        kept[key] = (hit, span)
--    return list(kept.values())
--
--
--def _sections_for_term(
--    hits: list[dict[str, Any]], term: str, context_chars: int, whole_word: bool
--) -> list[dict[str, Any]]:
--    """One snippet-bearing hit per matching section, in document / sort order."""
--    return [
--        {
--            **hit,
--            "snippet": build_snippet(
--                str(hit["term_search_text"] or ""), span, hit_context=context_chars
--            ),
--        }
--        for hit, span in _first_hit_per_section(hits, term, whole_word)
--    ]
--
--
--def _token_run(text: str) -> str:
--    """``text``'s tokens, space-joined and space-padded: a term's tokens are a
--    consecutive run in the text's tokens exactly when the term's run is a
--    substring of the text's."""
--    return f" {' '.join(token for token, _s, _e in word_tokens(text))} "
--
--
--def _document_counts_result(
--    hits: list[dict[str, Any]], terms: list[str], whole_word: bool
--) -> ToolResult:
--    """Per term, the documents that mention it, in document order."""
--    texts_by_document: dict[str, list[str]] = defaultdict(list)
--    for hit in hits:
--        texts_by_document[str(hit["document_id"])].append(
--            str(hit["term_search_text"] or "").lower()
--        )
--    token_runs: dict[tuple[str, int], str] = {}
--
--    def mentions(document_id: str, ind
+     assert _table_cells(table_html) == ["产品", "数量", "茶叶", "2"]
++
++
++@pytest.mark.parametrize(
++    ("filename", "data"),
++    [
++        ("admission.csv", b"school,text\nnorth,Computer\x02 Science\n"),
++        ("admission.tsv", b"school\ttext\nnorth\tComputer\x02 Science\n"),
++    ],
++)
++def test_control_characters_are_removed_from_cells(
++    worker_contract_environment: None,
++    tmp_path: Path,
++    filename: str,
++    data: bytes,
++) -> None:
++    del worker_contract_environment
++    table_html = _parse_single_table(tmp_path, filename, data, "admission")
++    assert _table_cells(table_html) == ["school", "text", "north", "Computer Science"]
++
++
++def _work_copy_rows(source_path: Path, output_dir: Path) -> list[list[object]]:
++    from openpyxl import load_workbook
++
++    from app.services.document_parser.formats.excel.normalize import (
++        normalize_table_source,
++    )
++
++    workbook = load_workbook(
++        normalize_table_source(str(source_path), source_path.name, str(output_dir))
++    )
++    try:
++        return [list(row) for row in workbook.worksheets[0].iter_rows(values_only=True)]
++    finally:
++        workbook.close()
++
++
++def test_vertical_tab_and_form_feed_become_line_breaks(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    source_path = tmp_path / "breaks.csv"
++    source_path.write_bytes(b"id,text\n1,one\x0btwo\x0cthree\n")
++    assert _work_copy_rows(source_path, tmp_path) == [
++        ["id", "text"],
++        [1, "one\ntwo\nthree"],
++    ]
++
++
++def test_fields_without_control_characters_are_unchanged(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    from app.services.document_parser.formats.excel.normalize import read_delimited_rows
++
++    source_path = tmp_path / "plain.csv"
++    source_path.write_bytes(
++        'name,note\n 茶叶 ,"line\nbreak\tand tab"\n001,=SUM(1)\n'.encode()
++    )
++    assert read_delimited_rows(str(source_path)) == [
++        ["name", "note"],
++        [" 茶叶 ", "line\nbreak\tand tab"],
++        ["001", "=SUM(1)"],
++    ]
++
++
++def test_estimate_counts_the_cells_left_after_removing_control_characters(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    from app.services.document_parser.formats.excel.normalize import read_delimited_rows
++
++    source_path = tmp_path / "cells.csv"
++    source_path.write_bytes(b"a,b,c\n\x02,x\x02,\x0c\n\x00\x1f,y,=z\x02\n")
++    written = [
++        value
++        for row in _work_copy_rows(source_path, tmp_path)
++        for value in row
++        if value is not None
++    ]
++    # The page estimate that billing uses counts these fields.
++    counted = [
++        field
++        for row in read_delimited_rows(str(source_path))
++        for field in row
++        if field != ""
++    ]
++    assert written == counted == ["a", "b", "c", "x", "\n", "y", "=z"]
++
++
++def test_control_character_log_has_the_count_but_not_the_content(
++    worker_contract_environment: None,
++    tmp_path: Path,
++) -> None:
++    del worker_contract_environment
++    from loguru import logger
++
++    from app.services.document_parser.formats.excel.normalize import read_delimited_rows
++
++    dirty_path = tmp_path / "dirty.csv"
++    dirty_path.write_bytes(b"id,text\n1,private\x02\x0btext\n")
++    clean_path = tmp_path / "clean.csv"
++    clean_path.write_bytes(b"id,text\n1,ok\n")
++    messages: list[str] = []
++    sink_id = logger.add(lambda message: messages.append(str(message)), level="WARNING")
++    try:
++        read_delimited_rows(str(dirty_path))
++        read_delimited_rows(str(clean_path))
++    finally:
++        logger.remove(sink_id)
++
++    assert len(messages) == 1
++    assert "Cleaned 2 control characters" in messages[0]
++    assert "private" not in messages[0]
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/word_tokens.py` (modified, +7/-1)
-```diff
-@@ -7,6 +7,7 @@
- from __future__ import annotations
- 
- import re
-+from collections.abc import Iterator
- from dataclasses import dataclass
- 
- 
-@@ -50,9 +51,14 @@ class WordLanguage:
- )
- 
- 
-+def iter_word_matches(text: str) -> Iterator[re.Match[str]]:
-+    """One match per token of ``text``, in order, in its original case."""
-+    return _WORD_TOKEN.finditer(text)
-+
-+
- def word_tokens(text: str) -> list[tuple[str, int, int]]:
-     """Lowercased tokens of ``text`` with their character spans."""
-     return [
-         (match.group().lower(), match.start(), match.end())
--        for match in _WORD_TOKEN.finditer(text)
-+        for match in iter_word_matches(text)
-     ]
-```
+---
 
-**File**: `packages/shared-python/shared/tests/test_agent_tools_discovery_read_contract.py` (modified, +13/-12)
+### Incident Patch 3: `02a644f0` (2026-12-20)
+**Commit Message**: Merge pull request #679 from Ontos-AI/fix/wangbinqi/api-keep-alive
+
+Keep idle API connections open longer than the load balancer
+
+**File**: `apps/api/main.py` (modified, +13/-1)
 ```diff
-@@ -61,20 +61,18 @@ def __init__(self, session: Session) -> None:
-     async def execute(self, statement):  # noqa: ANN001
-         return self._session.execute(statement)
+@@ -23,6 +23,11 @@
+ from app.services.rate_limit.rule_loader import load_rules
+ from shared.services.telemetry.api_metrics import ApiRequestTelemetryMetrics
  
-+    async def commit(self) -> None:
-+        self._session.commit()
-+
- 
- class _GrepRows:
-     def all(self) -> list[tuple[object, ...]]:
--        return [
--            (
--                CHUNK_TABLE,
--                DOC_ID,
--                "table",
--                "dose table 30 mg",
--                1,
--                PATH_ROOT,
--                FILE_NAME,
--            )
--        ]
-+        return [("row_table", CHUNK_TABLE, DOC_ID, "table", 16, PATH_ROOT, FILE_NAME)]
-+
-+
-+class _GrepTexts:
-+    def all(self) -> list[tuple[object, ...]]:
-+        return [("row_table", "dose table 30 mg")]
- 
- 
- class _EmptyHostRows:
-@@ -92,6 +90,9 @@ async def execute(self, statement):  # noqa: ANN001
-         self._index += 1
-         return result
- 
-+    async def commit(self) -> None:
-+        pass
++# Must stay above the load balancer's idle timeout (120 seconds). Otherwise the
++# API can close an idle connection just as the load balancer reuses it, and the
++# caller gets a 502 that the API never logs.
++KEEP_ALIVE_TIMEOUT_SECONDS: int = 125
 +
  
  @asynccontextmanager
- async def _unused_db_factory():
-@@ -382,7 +383,7 @@ async def test_assets_visible_chunk_id_reads(discovery_ctx: ToolContext) -> None
- @pytest.mark.asyncio
- async def test_grep_table_visible_chunk_id_reads(discovery_ctx: ToolContext) -> None:
-     grep_ctx = ToolContext(
--        db=_RecordingDb([_GrepRows(), _EmptyHostRows()]),  # type: ignore[arg-type]
-+        db=_RecordingDb([_GrepRows(), _GrepTexts(), _EmptyHostRows()]),  # type: ignore[arg-type]
-         user_id=USER_ID,
-         namespace=NAMESPACE,
-         db_factory=_unused_db_factory,
-```
-
-**File**: `packages/shared-python/shared/tests/test_agent_tools_explore_table_image.py` (modified, +18/-17)
-```diff
-@@ -857,35 +857,35 @@ async def _discovery(*_args, **_kwargs):  # noqa: ANN001
- 
- class _GrepConnectedRow:
-     def all(self) -> list[tuple[object, ...]]:
--        return [
--            (
--                CHUNK_TEXT,
--                DOC_ID,
--                "text",
--                "intro body 30 mg mention",
--                1,
--                PATH_INTRO,
--                FILE_NAME,
--            )
--        ]
-+        return [("row_text", CHUNK_TEXT, DOC_ID, "text", 24, PATH_INTRO, FILE_NAME)]
-+
-+
-+class _GrepConnectedText:
-+    def all(self) -> list[tuple[object, ...]]:
-+        return [("row_text", "intro body 30 mg mention")]
- 
- 
- class _GrepThenSession:
--    def __init__(self, session: Session, first_result: object) -> None:
-+    def __init__(self, session: Session, *grep_results: object) -> None:
-         self._session = session
--        self._first = first_result
-+        self._grep_results = list(grep_results)
-         self.execute_count = 0
- 
-     async def execute(self, statement):  # noqa: ANN001
-         self.execute_count += 1
--        if self.execute_count == 1:
--            return self._first
-+        if self._grep_results:
-+            return self._grep_results.pop(0)
-         return self._session.execute(statement)
- 
-+    async def commit(self) -> None:
-+        self._session.commit()
-+
- 
- @pytest.mark.asyncio
- async def test_grep_connected_table_is_not_mounted(explore_ctx: ToolContext) -> None:
--    db = _GrepThenSession(explore_ctx.db._session, _GrepConnectedRow())
-+    db = _GrepThenSession(
-+        explore_ctx.db._session, _GrepConnectedRow(), _GrepConnectedText()
+ async def lifespan(app: FastAPI):
+@@ -281,4 +286,11 @@ async def health_check():
+     port = 5005
+     reload = False  # Enable hot reload
+     host = "0.0.0.0"
+-    uvicorn.run(app, host=host, port=port, reload=reload, log_level="debug")
++    uvicorn.run(
++        app,
++        host=host,
++        port=port,
++        reload=reload,
++        log_level="debug",
++        timeout_keep_alive=KEEP_ALIVE_TIMEOUT_SECONDS,
 +    )
-     ctx = ToolContext(
-         db=db,  # type: ignore[arg-type]
-         user_id=USER_ID,
-@@ -897,5 +897,6 @@ async def test_grep_connected_table_is_not_mounted(explore_ctx: ToolContext) ->
-     assert "mounted table" not in result.text
-     assert "<table" not in result.text
-     assert "intro body 30 mg mention" in result.text
--    assert db.execute_count == 1
-+    # The matched rows and their texts; nothing is read for the table.
-+    assert db.execute_count == 2
- 
 ```
 
-**File**: `packages/shared-python/shared/tests/test_agent_tools_grep.py` (modified, +40/-21)
+**File**: `apps/api/tests/unit/test_server_keep_alive.py` (added, +28/-0)
 ```diff
-@@ -24,7 +24,6 @@
- from shared.services.retrieval.agent_tools.snippet import build_row, format_row
- from shared.services.retrieval.agent_tools.tools.grep import (
-     _term_search,
--    _term_span,
-     _terms_from_args,
-     grep,
- )
-@@ -66,7 +65,7 @@ def all(self) -> list[tuple[object, ...]]:
-                 document_id="doc_a",
-                 term="other HFrEF note",
-                 section_path="notes.pdf / Leaf",
--                source_file_name="notes.pdf",
-+                source_file_name="guide.pdf",
-                 sort_order=2,
-             ),
-         ]
-@@ -77,6 +76,14 @@ def all(self) -> list[tuple[object, ...]]:
-         return []
- 
- 
-+class _CannedRows:
-+    def __init__(self, rows: list[tuple[object, ...]]) -> None:
-+        self._rows = rows
+@@ -0,0 +1,28 @@
++import runpy
++from pathlib import Path
++from typing import Any
 +
-+    def all(self) -> list[tuple[object, ...]]:
-+        return self._rows
++import pytest
++import uvicorn
++
++_API_ENTRYPOINT: Path = Path(__file__).resolve().parents[2] / "main.py"
++_LOAD_BALANCER_IDLE_TIMEOUT_SECONDS: int = 120
 +
 +
- class _ScalarsResult:
-     """Fakes ``(await db.execute(...)).scalars().all()`` for ORM lookups
-     (``resolve_scope``'s ``Document`` query)."""
-@@ -98,17 +105,41 @@ class _SequencedDb:
-     ``Document`` lookup before grep's own rows query — this fake replaces
-     the single-result ``_RecordingDb`` so each call gets the result meant
-     for it.
-+
-+    Grep's rows query returns addresses and text sizes; the texts are read by
-+    row id afterwards. One canned chunk row answers both, and the text reads
-+    are not counted as ``execute()`` calls.
-     """
- 
-     def __init__(self, results: list[Any]) -> None:
-         self.results = list(results)
-         self.execute_count = 0
-         self.statements: list[Any] = []
-+        self.texts: dict[str, object] = {}
- 
-     async def execute(self, statement: Any):  # noqa: ANN001
-+        columns = statement.selected_columns.keys()
-+        if columns == ["id", "term_search_text"]:
-+            row_ids = statement.whereclause.right.value
-+            return _CannedRows([(row_id, self.texts[row_id]) for row_id in row_ids])
-         self.execute_count += 1
-         self.statements.append(statement)
--        return self.results[self.execute_count - 1]
-+        result = self.results[self.execute_count - 1]
-+        return self._address_rows(result.all()) if "text_bytes" in columns else result
-+
-+    async def commit(self) -> None:
-+        pass
-+
-+    def _address_rows(self, rows: list[tuple[object, ...]]) -> "_CannedRows":
-+        address_rows: list[tuple[object, ...]] = []
-+        for chunk_id, document_id, chunk_type, text, _order, section_path, file_name in rows:
-+            row_id = f"row_{len(self.texts)}"
-+            self.texts[row_id] = text
-+            address_rows.append(
-+                (row_id, chunk_id, document_id, chunk_type, len(str(text).encode()),
-+                 section_path, file_name)
-+            )
-+        return _CannedRows(address_rows)
- 
-     @property
-     def statement(self) -> Any:
-@@ -242,7 +273,7 @@ async def test_grep_limit_folds_leftover_sections_per_document() -> None:
-     assert result.refs == [{"document_id": "doc_a", "chunk_id": "chunk_a"}]
-     assert result.text.startswith("HFrEF\n")
-     assert "notes.pdf / Leaf" not in result.text
--    assert "notes.pdf 还有 1 节命中 — scope=[{document_id: doc_a}]" in result.text
-+    assert "guide.pdf 还有 1 节命中 — scope=[{document_id: doc_a}]" in result.text
- 
- 
- @pytest.mark.asyncio
-@@ -607,14 +638,6 @@ def all(self) -> list[tuple[object, ...]]:
-     assert "second TGFBR2 line" not in result.text
- 
- 
--class _CannedRows:
--    def __init__(self, rows: list[tuple[object, ...]]) -> None:
--        self._rows = rows
--
--    def all(self) -> list[tuple[object, ...]]:
--        return self._rows
--
--
- def _ctx_with_rows(*results: Any) -> ToolContext:
-     return ToolContext(
-         db=_SequencedDb(list(results)),  # type: ignore[arg-type]
-@@ -654,15 +677,11 @@ def _one_text_row(text: str, *, chunk_id: str = "chunk_a", section: str = "s1")
-         ("--", "anything", False),
-     ],
- )
--def test_term_span_whole_word_rule(term: str, text: str, matches: bool) -> None:
--    assert (_term_span(text, term, True) is not None) is matches
--
--
--def test_term_span_whole_word_covers_first_to_last_token() -> None:
--    assert _term_span("we use claude-code daily", "Claude Code", True) == (7, 18)
--    assert _term_span("我喜欢英伟达的芯片", "英伟达", True) == (3, 6)
--    # A rejected start must not hide a later whole run.
--    assert _term_span("a b a b c", "a b c", True) == (4, 9)
-+@pytest.mark.asyncio
-+async def test_grep_whole_word_rule(term: str, text: str, matches: bool) -> None:
-+    arguments = {"patterns": [term, "unrelated"], "whole_word": True}
-+    result = await grep(_ctx_with_rows(_CannedRows([_one_text_row(text)]), _ScalarsResult([])), arguments)
-+    assert bool(result.payload["rows"]) is matches
- 
- 
- def test_term_search_whole_word_prefilters_on_longest_token() -> None:
-```
-
----
-
-### Incident Patch 2: `ca0be394` (2026-12-19)
-**Commit Message**: Merge pull request #671 from Ontos-AI/fix/wangbinqi/empty-index-close-churn
-
-Close an emptied search index once, after its last cleanup
-
-**File**: `apps/api/tests/contract/test_lexical_index_resolution_contract.py` (modified, +129/-7)
-```diff
-@@ -1,4 +1,4 @@
--"""Owned PostgreSQL checks: unknown close outcomes are retried, resolved, and alerted."""
-+"""Owned PostgreSQL checks: empty indexes close once; unknown close outcomes are retried, resolved, and alerted."""
- 
- from __future__ import annotations
- 
-@@ -31,6 +31,10 @@ class FakeNode:
-     openNames: set[str] = field(default_factory=set)
-     closeBehaviours: list[_CloseBehaviour] = field(default_factory=list)
-     closeRequests: list[str] = field(default_factory=list)
-+    closeTimeouts: list[float] = field(default_factory=list)
-+    openRequests: list[str] = field(default_factory=list)
-+    deletedIdentities: list[str] = field(default_factory=list)
-+    undeletableIdentities: set[str] = field(default_factory=set)
- 
-     def snapshot(self) -> Any:
-         from shared.services.retrieval.lexical.nativestate import NativeLifecycleSnapshot
-@@ -44,9 +48,21 @@ def snapshot(self) -> Any:
-                 for name in self.uuids if name not in self.openNames}},
-         })
- 
--    def close(self, name: str) -> None:
-+    def open(self, name: str) -> None:
-+        self.openRequests.append(name)
-+        self.openNames.add(name)
-+
-+    def delete(self, name: str, identity: str) -> bool:
-+        assert name in self.openNames, "records can only be deleted from an open index"
-+        if identity in self.undeletableIdentities:
-+            return False
-+        self.deletedIdentities.append(identity)
-+        return True
-+
-+    def close(self, name: str, *, timeoutSeconds: float) -> None:
-         from shared.services.retrieval.lexical.error import LexicalIndexError
-         self.closeRequests.append(name)
-+        self.closeTimeouts.append(timeoutSeconds)
-         behaviour: _CloseBehaviour = self.closeBehaviours.pop(0) if self.closeBehaviours else "normal"
-         if behaviour == "unanswered":
-             raise LexicalIndexError("Native lexical transport failed", isRetryable=True, hasUnknownOutcome=True)
-@@ -66,11 +82,17 @@ def getLifecycleSnapshot(self, **arguments: object) -> Any:
-     def forScope(self, scope: object) -> FakeIndex:
-         return self
- 
--    def setIndexOpen(self, *, isOpen: bool, **arguments: object) -> None:
-+    def setIndexOpen(self, *, isOpen: bool, timeoutSeconds: float, **arguments: object) -> None:
-         if isOpen:
--            self.node.openNames.add(self.indexName)
-+            self.node.open(self.indexName)
-             return
--        self.node.close(self.indexName)
-+        self.node.close(self.indexName, timeoutSeconds=timeoutSeconds)
-+
-+    def deleteDocument(self, documentId: str) -> bool:
-+        return self.node.delete(self.indexName, documentId)
-+
-+    def deleteBuild(self, buildId: str) -> bool:
-+        return self.node.delete(self.indexName, buildId)
- 
-     def close(self) -> None:
-         pass
-@@ -98,6 +120,41 @@ def addIndex(self, namespace: str, *, state: str, isNativeOpen: bool, nativeUuid
-         self.sent.clear()
-         return scope, FakeIndex(self.node, indexName)
- 
-+    def addArchivedDocuments(self, scope: Any, count: int) -> list[str]:
-+        """Archive documents whose index cleanup is already due."""
-+        from shared.models.database.document import Document
-+        from shared.models.database.user import User
-+        from shared.services.retrieval.lexical.coordination import LexicalCoordination
-+        documentIds: list[str] = [f"doc_{uuid4().hex[:12]}" for _ in range(count)]
-+        with Session(self.engine) as db, db.begin():
-+            db.merge(User(id=scope.ownerId, name="Resolution", email="resolution@example.invalid"))
-+            db.flush()
-+            dueAt = LexicalCoordination.getDatabaseTime(db)
-+            db.add_all([Document(document_id=documentId, user_id=scope.ownerId, namespace=scope.namespace,
-+                status="archived", index_cleanup_after=dueAt) for documentId in documentIds])
-+        self.sent.clear()
-+        return documentIds
-+
-+    def addFailedAttempt(self, scope: Any, documentId: str) -> str:
-+        """Record a failed enrichment attempt whose index cleanup is already due."""
-+        from shared.models.database.document_enrichment_publication import DocumentEnrichmentPublication
-+        from shared.models.database.job import Job
-+        from shared.models.database.job_result import JobResult
-+        from shared.services.retrieval.lexical.coordination import LexicalCoordination
-+        jobId: str = f"job-{uuid4().hex[:20]}"
-+        attemptId: str = str(uuid4())
-+        with Session(self.engine) as db, db.begin():
-+            db.add(Job(job_id=jobId, user_id=scope.ownerId, job_type="document_ingestion", source_type="file", status="done"))
-+            db.flush()
-+            result: JobResult = JobResult(job_id=jobId, document_id=documentId, delivery_mode="url")
-+            db.add(result)
-+            db.flush()
-+            db.add(DocumentEnrichmentPublication(id=attemptId, document_id=documentId, job_result_id=result.id,
-+                user_id=scope.ownerId, namespace=scope.name
-```
-
-**File**: `deploy/opensearch/README.md` (modified, +3/-1)
-```diff
-@@ -619,7 +619,9 @@ of about 100 units each:
- - Each lifecycle operation waits at most 5 s (`_WAIT_SECONDS` in
-   `coordination.py`), so a burst of more than about 12 cold opens fails the
-   later ones as retryable and journals those rows as uncertain. A higher open
--  limit keeps more namespaces warm and makes such bursts rarer.
-+  limit keeps more namespaces warm and makes such bursts rarer. Closing an
-+  emptied namespace runs in the background and waits up to 10 s
-+  (`_EMPTY_CLOSE_SECONDS`).
- 
- Use `launch-issuer.py --kind operator` with the `release` child command shown
- by `native_operator.py --help`. Review separate plans for `phase:"prepare"`,
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/lexical/coordination.py` (modified, +21/-1)
-```diff
-@@ -17,6 +17,8 @@
- from sqlalchemy.orm import Session, sessionmaker
- 
- from shared.core.config import settings
-+from shared.models.database.document import Document
-+from shared.models.database.document_enrichment_publication import DocumentEnrichmentPublication
- from shared.models.database.lexicalcontrol import LexicalBackendControl
- from shared.models.database.lexicalnamespace import LexicalNamespaceIndex
- from shared.models.database.lexicalbuild import LexicalBuild
-@@ -40,6 +42,10 @@
- # ``closing`` while it is retried, so no open can interleave and resending is safe.
- _CLOSE_ATTEMPTS: int = 3
- _CLOSE_RETRY_PAUSE_SECONDS: float = 0.5
-+# Closing an empty index runs off the request path. A normal close takes up to about
-+# 1.6 s, so the first of the shared attempts needs more than a third of ``_WAIT_SECONDS``.
-+# Stays below ``_OPERATION_EXPIRY``, which would mark a live reservation unresolved.
-+_EMPTY_CLOSE_SECONDS: float = 10.0
- # Resolution runs off the request path, so it can wait for a slow close.
- _RESOLUTION_SECONDS: float = 30.0
- 
-@@ -211,10 +217,13 @@ def trimIdle(self, native: OpenSearchLexicalIndex) -> int:
-     def closeEmpty(self, *, scope: LexicalScope, native: OpenSearchLexicalIndex) -> bool:
-         """Close an empty, settled scope through the ordinary lifecycle fence.
- 
-+        Records still awaiting cleanup keep it open, because deleting them would
-+        reopen it. The cleanup that finishes last closes it.
-+
-         The registry and its native UUID survive. A later admission opens the
-         same index; an absent previously established index remains a fault.
-         """
--        deadline: float = time.monotonic() + _WAIT_SECONDS
-+        deadline: float = time.monotonic() + _EMPTY_CLOSE_SECONDS
-         with self._transaction(deadline) as db:
-             if not self._canCloseEmpty(db, scope):
-                 return False
-@@ -298,6 +307,17 @@ def _canCloseEmpty(db: Session, scope: LexicalScope) -> bool:
-         if db.scalar(select(LexicalBuild.id).where(LexicalBuild.namespaceIndexId == scope.fingerprint,
-             (LexicalBuild.state == "writing") | (LexicalBuild.cleanupState == "pending")).limit(1)) is not None:
-             return False
-+        # Only private corpora schedule these cleanups; a demo scope matches no row.
-+        if db.scalar(select(Document.document_id).where(Document.user_id == scope.ownerId,
-+            Document.namespace == scope.namespace, Document.status == "archived",
-+            Document.index_cleanup_after.is_not(None)).limit(1)) is not None:
-+            return False
-+        if db.scalar(select(DocumentEnrichmentPublication.id).where(
-+            DocumentEnrichmentPublication.user_id == scope.ownerId,
-+            DocumentEnrichmentPublication.namespace == scope.namespace,
-+            DocumentEnrichmentPublication.state == "failed",
-+            DocumentEnrichmentPublication.cleanup_after.is_not(None)).limit(1)) is not None:
-+            return False
-         return db.scalar(select(LexicalLease.id).where(LexicalLease.namespaceIndexId == scope.fingerprint,
-             LexicalLease.state != "released").limit(1)) is None
- 
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/lexical/maintenance.py` (modified, +6/-2)
-```diff
-@@ -125,7 +125,7 @@ def cleanBuild(buildId: str, hop: int = 0) -> _Outcome:
- 
- @celery_app.task(name=CLEAN_ARCHIVED_DOCUMENT_TASK)
- def cleanArchivedDocument(documentId: str, hop: int = 0) -> _Outcome:
--    """Remove one archived document from its index and close an empty namespace."""
-+    """Remove one archived document from its index; the last pending cleanup closes an empty namespace."""
-     sessions: sessionmaker[Session] = get_sync_session_factory()
-     with sessions.begin() as db:
-         document: Document | None = db.get(Document, documentId)
-@@ -147,7 +147,8 @@ def cleanFailedAttempt(attemptId: str, hop: int = 0) -> _Outcome:
-     """Settle one enrichment attempt's native cleanup once it is due.
- 
-     A failed attempt loses its records; a published one has the builds whose
--    rows it retired rewritten when its inline rewrite did not finish.
-+    rows it retired rewritten when its inline rewrite did not finish. The last
-+    pending cleanup closes an empty namespace.
-     """
-     sessions: sessionmaker[Session] = get_sync_session_factory()
-     with sessions.begin() as db:
-@@ -157,8 +158,11 @@ def cleanFailedAttempt(attemptId: str, hop: int = 0) -> _Outcome:
-         now: datetime = LexicalCoordination.getDatabaseTime(db)
-         if attempt.cleanup_after > now:
-             return _reschedule(CLEAN_FAILED_ATTEMPT_TASK, attemptId, attempt.cleanup_after - now, hop)
-+        namespaceIndexId: str = LexicalScope(ownerId=attempt.user_id, namespace=attempt.namespace).fingerprint
-     if not AdditiveCleanup(sessions).collectAttempt(attemptId):
-         return _reschedule(CLEAN_FAILED_ATTEMPT_TASK, attemptId, _CLAIM_LEASE, hop)
-+    _runSafely("Empty namespace", lambda: int(
-+        LexicalCleanup(sessionFactory=sessions).closeEmptyNamespace(namespaceIndexId)))
-     return "completed"
- 
- 
-```
-
----
-
-### Incident Patch 3: `94c930eb` (2026-12-19)
-**Commit Message**: Merge pull request #675 from Ontos-AI/fix/wangbinqi/sweep-closes-emptied-index
-
-Close indexes the hourly sweep empties in the same sweep
-
-**File**: `apps/api/tests/contract/test_lexical_index_resolution_contract.py` (modified, +93/-9)
-```diff
-@@ -82,6 +82,12 @@ def getLifecycleSnapshot(self, **arguments: object) -> Any:
-     def forScope(self, scope: object) -> FakeIndex:
-         return self
- 
-+    def getClusterUuid(self) -> str:
-+        return "cluster"
-+
-+    def getIndexUuid(self) -> str:
-+        return self.node.uuids[self.indexName]
-+
-     def setIndexOpen(self, *, isOpen: bool, timeoutSeconds: float, **arguments: object) -> None:
-         if isOpen:
-             self.node.open(self.indexName)
-@@ -138,23 +144,44 @@ def addArchivedDocuments(self, scope: Any, count: int) -> list[str]:
-     def addFailedAttempt(self, scope: Any, documentId: str) -> str:
-         """Record a failed enrichment attempt whose index cleanup is already due."""
-         from shared.models.database.document_enrichment_publication import DocumentEnrichmentPublication
--        from shared.models.database.job import Job
--        from shared.models.database.job_result import JobResult
-         from shared.services.retrieval.lexical.coordination import LexicalCoordination
--        jobId: str = f"job-{uuid4().hex[:20]}"
-         attemptId: str = str(uuid4())
-         with Session(self.engine) as db, db.begin():
--            db.add(Job(job_id=jobId, user_id=scope.ownerId, job_type="document_ingestion", source_type="file", status="done"))
--            db.flush()
--            result: JobResult = JobResult(job_id=jobId, document_id=documentId, delivery_mode="url")
--            db.add(result)
--            db.flush()
--            db.add(DocumentEnrichmentPublication(id=attemptId, document_id=documentId, job_result_id=result.id,
-+            _, revisionId = self._addRevision(db, scope, documentId)
-+            db.add(DocumentEnrichmentPublication(id=attemptId, document_id=documentId, job_result_id=revisionId,
-                 user_id=scope.ownerId, namespace=scope.namespace, scope_id="scope", state="failed",
-                 cleanup_after=LexicalCoordination.getDatabaseTime(db)))
-         self.sent.clear()
-         return attemptId
- 
-+    def addRetiredBuild(self, scope: Any, documentId: str) -> str:
-+        """Record a retired build whose cleanup is due but was never dispatched."""
-+        from shared.models.database.indexing import IndexingAttempt
-+        from shared.models.database.lexicalbuild import LexicalBuild
-+        buildId: str = str(uuid4())
-+        with Session(self.engine) as db, db.begin():
-+            jobId, revisionId = self._addRevision(db, scope, documentId)
-+            attempt: IndexingAttempt = IndexingAttempt(jobId=jobId, revisionId=revisionId, state="succeeded")
-+            db.add(attempt)
-+            db.flush()
-+            db.add(LexicalBuild(id=buildId, attemptId=attempt.id, namespaceIndexId=scope.fingerprint,
-+                documentId=documentId, revisionId=revisionId, ownerToken=str(uuid4()), state="retired",
-+                cleanupState="pending"))
-+        self.sent.clear()
-+        return buildId
-+
-+    @staticmethod
-+    def _addRevision(db: Session, scope: Any, documentId: str) -> tuple[str, str]:
-+        from shared.models.database.job import Job
-+        from shared.models.database.job_result import JobResult
-+        jobId: str = f"job-{uuid4().hex[:20]}"
-+        db.add(Job(job_id=jobId, user_id=scope.ownerId, job_type="document_ingestion", source_type="file", status="done"))
-+        db.flush()
-+        result: JobResult = JobResult(job_id=jobId, document_id=documentId, delivery_mode="url")
-+        db.add(result)
-+        db.flush()
-+        return jobId, result.id
-+
-     def state(self, scope: Any) -> str:
-         from shared.models.database.lexicalnamespace import LexicalNamespaceIndex
-         with Session(self.engine) as db:
-@@ -376,6 +403,63 @@ def test_last_failed_attempt_cleanup_closes_the_emptied_index(resolutionRuntime:
-     assert resolutionRuntime.node.openRequests == []
- 
- 
-+def _sweepWithoutRegularScan(monkeypatch: pytest.MonkeyPatch, runtime: ResolutionRuntime) -> None:
-+    """Sweep as if many older namespaces were ahead in the regular empty-index scan."""
-+    from shared.models.database.lexicalcontrol import LexicalBackendControl
-+    from shared.services.retrieval.lexical import maintenance
-+    from shared.services.retrieval.lexical.cleanup import LexicalCleanup
-+
-+    with Session(runtime.engine) as db, db.begin():
-+        db.merge(LexicalBackendControl(id=1, backend="opensearch", mode="serving", epoch=1, clusterUuid="cluster"))
-+    monkeypatch.setattr(LexicalCleanup, "closeEmptyNamespaces", lambda self: 0)
-+    monkeypatch.setattr(maintenance, "turnOverIndexes", lambda: 0)
-+    maintenance.sweepLexical()
-+
-+
-+def test_sweep_closes_the_index_emptied_by_a_build_whose_dispatch_was_lost(
-+    monkeypatch: pytest.MonkeyPatch, resolutionRuntime: ResolutionRuntime,
++def test_server_keeps_idle_connections_longer_than_the_load_balancer(
++    monkeypatch: pytest.MonkeyPatch,
 +) -> None:
-+    from shared.services.retrieval.lexical import maintenance
++    server_options: dict[str, Any] = {}
 +
-+    scope, native = resolutionRuntime.addIndex("lost-build-dispatch", state="open", isNativeOpen=True)
-+    documentId: str = resolutionRuntime.addArchivedDocuments(scope,
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/lexical/additivecleanup.py` (modified, +9/-2)
-```diff
-@@ -56,6 +56,7 @@ def _collectDocuments(self, *, documentId: str | None = None) -> CleanupBatch:
-             for row in pending:
-                 row.index_cleanup_after = retryAt
-         successes = 0
-+        cleanedNamespaceIds: set[str] = set()
-         for identity, scope in targets:
-             try:
-                 if self._delete(scope, documentId=identity):
-@@ -64,9 +65,11 @@ def _collectDocuments(self, *, documentId: str | None = None) -> CleanupBatch:
-                         if document is not None and document.status == "archived" and document.index_cleanup_after == retryAt:
-                             document.index_cleanup_after = None
-                     successes += 1
-+                    cleanedNamespaceIds.add(scope.fingerprint)
-             except Exception as error:
-                 logger.warning("Archived document index cleanup deferred: document_id={}, error_type={}", identity, type(error).__name__)
--        return CleanupBatch(claimed=len(targets), succeeded=successes)
-+        return CleanupBatch(claimed=len(targets), succeeded=successes,
-+            cleanedNamespaceIds=frozenset(cleanedNamespaceIds))
- 
-     def _collectAttempts(self, *, attemptId: str | None = None) -> CleanupBatch:
-         with self.sessions.begin() as db:
-@@ -89,21 +92,25 @@ def _collectAttempts(self, *, attemptId: str | None = None) -> CleanupBatch:
-             for row in pending:
-                 row.cleanup_after = retryAt
-         successes = 0
-+        cleanedNamespaceIds: set[str] = set()
-         for identity, state, scope, publicationScope in targets:
-             try:
-                 if state == "published":
-                     if AdditiveRetirement.settleDue(self.sessions, scope=publicationScope, attemptId=identity):
-                         successes += 1
-+                        cleanedNamespaceIds.add(scope.fingerprint)
-                     continue
-                 if self._delete(scope, attemptId=identity):
-                     with self.sessions.begin() as db:
-                         attempt = db.get(DocumentEnrichmentPublication, identity, with_for_update=True)
-                         if attempt is not None and attempt.state == "failed" and attempt.cleanup_after == retryAt:
-                             attempt.cleanup_after = None
-                     successes += 1
-+                    cleanedNamespaceIds.add(scope.fingerprint)
-             except Exception as error:
-                 logger.warning("Enrichment index cleanup deferred: attempt_id={}, error_type={}", identity, type(error).__name__)
--        return CleanupBatch(claimed=len(targets), succeeded=successes)
-+        return CleanupBatch(claimed=len(targets), succeeded=successes,
-+            cleanedNamespaceIds=frozenset(cleanedNamespaceIds))
- 
-     def _delete(
-         self, scope: LexicalScope, *, documentId: str | None = None, attemptId: str | None = None,
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/lexical/cleanupbatch.py` (modified, +5/-1)
-```diff
-@@ -9,10 +9,14 @@ class CleanupBatch:
- 
-     A sweep keeps calling a pass while it still claims rows; claimed rows move
-     their next due time forward, so a pass never claims the same row twice.
-+    ``cleanedNamespaceIds`` names the namespace indexes that lost records, because
-+    a cleanup may have emptied them.
-     """
- 
-     claimed: int
-     succeeded: int
-+    cleanedNamespaceIds: frozenset[str] = frozenset()
- 
-     def __add__(self, other: "CleanupBatch") -> "CleanupBatch":
--        return CleanupBatch(claimed=self.claimed + other.claimed, succeeded=self.succeeded + other.succeeded)
-+        return CleanupBatch(claimed=self.claimed + other.claimed, succeeded=self.succeeded + other.succeeded,
-+            cleanedNamespaceIds=self.cleanedNamespaceIds | other.cleanedNamespaceIds)
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/lexical/maintenance.py` (modified, +54/-20)
-```diff
-@@ -8,15 +8,18 @@
- 
- ``maintainLexical`` runs hourly in the shared periodic database slot. It releases
- uncertain leases that can no longer cover a request, resolves unsettled indexes,
--collects whatever a lost or failed dispatch left pending, and runs index turnover
--as a safety net. Between sweeps nothing here queries the database unless work was committed.
-+collects whatever a lost or failed dispatch left pending, closes the indexes that
-+work emptied, and runs index turnover as a safety net. Between sweeps nothing here
-+queries the database unless work was committed.
- 
- Low-priority rollback-copy and retired-build work never gates completion.
- """
- 
- import time
- from collections.abc import Callable
-+from dataclasses import dataclass
- from datetime import datetime, timedelta
-+from functools import partial
- from typing import Final
- 
- from loguru import logger
-@@ -63,6 +66,14 @@
- _Outcome = str
- 
- 
-+@dataclass(frozen=True)
-+class _ClaimedBuild:
-+    identity: str
-+    namespaceIndexId: str
-+    copyState: str
-+    cleanupState: str
++    def capture_server_options(_app: object, **options: Any) -> None:
++        server_options.update(options)
 +
++    monkeypatch.setattr(uvicorn, "run", capture_server_options)
 +
- @celery_app.task(name=MAINTAIN_TASK)
- def maintainLexical() -> int:
-     """Hourly safety sweep; a duplicate Beat firing in the same window is skipped."""
-@@ -79,18 +90,24 @@ def sweepLexical() -> int:
-     sessions: sessionmaker[Session] = get_sync_session_factory()
-     # First, so builds whose only blocker was a settled uncertain lease complete in this sweep.
-     completed: int = _runSafely("Uncertain lease", lambda: _releaseSettledLeases(sessions))
-+    cleanedNamespaceIds: frozenset[str] = frozenset()
-     while time.monotonic() < deadline:
--        claimed: tuple[tuple[str, str, str], ...] | None = _claimPendingBuilds(sessions, isNativeServing)
-+        claimed: tuple[_ClaimedBuild, ...] | None = _claimPendingBuilds(sessions, isNativeServing)
-         if claimed is None:
-             return completed
-         if not claimed:
-             break
--        completed += _processBuilds(sessions, claimed, isNativeServing)
-+        builds: CleanupBatch = _processBuilds(sessions, claimed, isNativeServing)
-+        completed += builds.succeeded
-+        cleanedNamespaceIds |= builds.cleanedNamespaceIds
-     if isNativeServing:
-         # First, so a resolved index frees its slot before turnover counts capacity.
-         completed += _runSafely("Index resolution",
-             lambda: LexicalIndexResolution(sessionFactory=sessions).resolveDue(deadline))
--        completed += _drain("Additive index", lambda: AdditiveCleanup(sessions).runBatch(), deadline)
-+        additive: CleanupBatch = _drain("Additive index", lambda: AdditiveCleanup(sessions).runBatch(), deadline)
-+        completed += additive.succeeded
-+        # The scan below checks 20 namespaces an hour, so one emptied here could stay open for a day.
-+        completed += _closeCleanedNamespaces(sessions, cleanedNamespaceIds | additive.cleanedNamespaceIds, deadline)
-         completed += _runSafely("Empty namespace", lambda: LexicalCleanup(sessionFactory=sessions).closeEmptyNamespaces())
-         completed += _runSafely("Index turnover", turnOverIndexes)
-     completed += _runSafely("Manifest", lambda: collectPublishedManifests(sessions))
-@@ -194,7 +211,7 @@ def _releaseSettledLeases(sessions: sessionmaker[Session]) -> int:
- 
- 
- def _claimPendingBuilds(sessions: sessionmaker[Session],
--                        isNativeServing: bool) -> tuple[tuple[str, str, str], ...] | None:
-+                        isNativeServing: bool) -> tuple[_ClaimedBuild, ...] | None:
-     """Claim one batch of due builds; None when the backend is not serving."""
-     with sessions.begin() as db:
-         control: LexicalBackendControl | None = db.get(
-@@ -217,39 +234,56 @@ def _claimPendingBuilds(sessions: sessionmaker[Session],
-                 .limit(20).with_for_update(skip_locked=True)))
-         for row in rows:
-             row.nextMaintenanceAt = now + _CLAIM_LEASE
--        return tuple((row.id, row.legacyCopyState, row.cleanupState) for row in rows)
-+        return tuple(_ClaimedBuild(identity=row.id, namespaceIndexId=row.namespaceIndexId,
-+            copyState=row.legacyCopyState, cleanupState=row.cleanupState) for row in rows)
- 
- 
--def _processBuilds(sessions: sessionmaker[Session], claimed: tuple[tuple[str, str, str], ...],
--                   isNativeServing: bool) -> int:
-+def _processBuilds(sessions: sessionmaker[Session], claimed: tuple[_ClaimedBuild, ...],
-+                   isNativeServing: bool) -> CleanupBatch:
-     completed: int = 0
--    for identity, copyState, cleanupState in claimed:
--        if isNativeServing and copyState == "pending":
-+    cleanedNamespaceIds: set[str] = set()
-+    for build in claimed:
-+        if isNativeServing and build.copyState == "pending":
-             try:
--                completed += int(LegacyCopyDispatch.submit(identity))
-+                completed += int(LegacyCopyDispatch.submit(build.identity))
-             except Exception as error:
--                logger.error("PG copy maintenan
++    runpy.run_path(str(_API_ENTRYPOINT), run_name="__main__")
++
++    # Uvicorn's own default is 5 seconds, so a missing option must fail here.
++    assert (
++        server_options.get("timeout_keep_alive", 5)
++        > _LOAD_BALANCER_IDLE_TIMEOUT_SECONDS
++    )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #680** (2026-12-20): Keep long CSV and TSV cells whole (@suguanYang)
+- **PR #679** (2026-12-20): Keep idle API connections open longer than the load balancer (@suguanYang)
+- **PR #678** (2026-12-20): Remove control characters from CSV and TSV fields (@suguanYang)
+- **PR #677** (2026-12-20): Merge main into staging: smaller API database pool, emptied indexes closed in one sweep (@suguanYang)
+- **PR #676** (2026-12-20): Give each API task a smaller database pool (@suguanYang)
 - **PR #675** (2026-12-19): Close indexes the hourly sweep empties in the same sweep (@suguanYang)
-- **PR #674** (2026-12-19): Merge main into staging: search connections returned early, no unplaced table downloads (@suguanYang)
-- **PR #673** (2026-12-19): Return search connections to the pool before waiting on other work (@suguanYang)
-- **PR #672** (2026-12-19): Look for a table's place in the text before downloading it (@suguanYang)
-- **PR #671** (2026-12-19): Close an emptied search index once, after its last cleanup (@suguanYang)
-- **PR #670** (2026-12-19): Merge main into staging: corpus.grep off the event loop, less work per search (@suguanYang)
 
 ---
 
@@ -2233,65 +1575,40 @@ Close indexes the hourly sweep empties in the same sweep
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Match corpus.grep off the event loop, one batch at a time
+## X. Empirical Invariant Guard in luna_decisions.py
 
 **RULE**:
-When implementing operations in `packages/shared-python/shared/services/retrieval/agent_tools/match_slot.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/services/document_parser/formats/excel/luna_decisions.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `730691a3`: Match corpus.grep off the event loop, one batch at a time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7d341190`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/shared-python/shared/services/retrieval/agent_tools/match_slot.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_parser/formats/excel/luna_decisions.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-"""One text match at a time per process.
-
-Matching is pure Python: several threads would only take turns on one core
-while each holds its own texts in memory. A caller therefore loads a batch and
-matches it inside the slot, and gives the slot up between batches, so a small
-search waits for at most one batch of each search ahead of it.
-"""
-
-from __future__ import annotations
-
-import asyncio
-from collections.abc import Awaitable, Callable
-from typing import ClassVar, TypeVar
-from weakref import WeakKeyDictionary
-
-_Batch = TypeVar("_Batch")
-
-
-class MatchSlot:
-    # asyncio locks belong to one event loop; the API process runs one.
-    _locks: ClassVar[WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock]] = (
-        WeakKeyDictionary()
+from app.services.document_parser.support.text_helpers import truncate_text
+# The judge compares table shapes; a cell can hold a whole document.
+_CELL_PREVIEW_CHARS = 100
+    shown = truncate_text(cell_text(cell).strip(), _CELL_PREVIEW_CHARS, 0)
+    formula = (
+        ""
+        if cell is None or not cell.formula
+        else truncate_text(cell.formula, _CELL_PREVIEW_CHARS, 0)
     )
-
-    @classmethod
-    async def run(
-        cls, load: Callable[[], Awaitable[_Batch]], match: Callable[[_Batch], None]
-    ) -> None:
-        """Wait for the slot (first come, first served), ``load`` a batch, then
-        ``match`` it in a worker thread.
-
-        A thread cannot be stopped. When the caller is cancelled during the
-        match, the slot stays taken until that thread has finished.
-        """
-        lock = cls._locks.setdef
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    shown = cell_text(cell).strip()
+    formula = "" if cell is None or not cell.formula else cell.formula
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `730691a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7d341190` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

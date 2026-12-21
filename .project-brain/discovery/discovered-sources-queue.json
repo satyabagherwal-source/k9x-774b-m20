@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T01:49:29.453Z",
+  "updated_at": "2026-12-21T02:02:37.088Z",
   "stats": {
-    "total_discovered": 20956,
-    "approved_pending_harvest": 19939,
+    "total_discovered": 20957,
+    "approved_pending_harvest": 19940,
     "harvested_count": 0,
     "rejected_count": 1017,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19905,
+      "COMMUNITY_AND_EXPERT": 19906,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -453943,6 +453943,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
         "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-D401963CB606": {
+      "id": "SRC-D401963CB606",
+      "url": "https://arrow.apache.org/docs/r/articles/install.html",
+      "title": "https://arrow.apache.org/docs/r/articles/install.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T02:02:37.087Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
       }
     }
   }

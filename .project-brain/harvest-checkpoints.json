@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T01:49:23.195Z",
+  "last_updated": "2026-12-21T02:02:32.033Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "dbedf9cb37ccebe2834ddd4c2be13d027d1a8d9d6d9736c605bd57e58079a440",
-      "verified_at": "2026-12-19T19:20:04.622Z",
+      "content_hash": "e4efd5adae4c07d26b6adfbc540f6125e669fb0af45104b9354ac67fadc169c2",
+      "verified_at": "2026-12-21T02:02:32.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T19:20:04.622Z"
+      "last_updated": "2026-12-21T02:02:32.032Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "e45952a7c793d73bb909f3d2a8c6771e1c9af612bf75a550aef5891978201d00",
-      "verified_at": "2026-12-19T07:12:37.971Z",
+      "content_hash": "70ea20e0bbcf57d7f578e122a00f028cf97511575f32ad1615d1236a98b4b865",
+      "verified_at": "2026-12-21T02:02:18.825Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:12:37.971Z"
+      "last_updated": "2026-12-21T02:02:18.825Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",

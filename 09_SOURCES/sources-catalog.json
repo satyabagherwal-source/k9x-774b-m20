@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "94c930eb",
+    "sourceVersion": "7d341190",
     "license": "Apache-2.0",
-    "contentHash": "dbedf9cb37ccebe2834ddd4c2be13d027d1a8d9d6d9736c605bd57e58079a440",
-    "lastHarvestedAt": "2026-12-19T19:20:04.610Z",
+    "contentHash": "e4efd5adae4c07d26b6adfbc540f6125e669fb0af45104b9354ac67fadc169c2",
+    "lastHarvestedAt": "2026-12-21T02:02:32.021Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "06a6ad82",
+    "sourceVersion": "76a9290f",
     "license": "Apache-2.0",
-    "contentHash": "e45952a7c793d73bb909f3d2a8c6771e1c9af612bf75a550aef5891978201d00",
-    "lastHarvestedAt": "2026-12-19T07:12:37.959Z",
+    "contentHash": "70ea20e0bbcf57d7f578e122a00f028cf97511575f32ad1615d1236a98b4b865",
+    "lastHarvestedAt": "2026-12-21T02:02:18.815Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {

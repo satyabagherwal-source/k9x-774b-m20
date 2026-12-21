@@ -20697,3 +20697,5 @@ Every entry in this ledger must capture:
 | `learn-github-joreilly-peopleinspace` | `https://github.com/joreilly/PeopleInSpace` | `cf43e8f5` | Multi-dimensional audit evidence | 2026-12-21T01:49:12.865Z |
 | `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `2a4eb811` | Multi-dimensional audit evidence | 2026-12-21T01:49:15.162Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b652923a` | Multi-dimensional audit evidence | 2026-12-21T01:49:23.186Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `76a9290f` | Multi-dimensional audit evidence | 2026-12-21T02:02:18.815Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `7d341190` | Multi-dimensional audit evidence | 2026-12-21T02:02:32.021Z |

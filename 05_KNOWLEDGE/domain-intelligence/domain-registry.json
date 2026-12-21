@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T01:49:31.915Z",
+  "last_updated": "2026-12-21T02:02:43.311Z",
   "total_records": 4542,
   "domains": {
     "A": {
@@ -14056,8 +14056,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "5cd167d26f3bb36e67cfe0d9e96344d3d2e15c80c2b7b27a01b8901e826af9e5",
-      "created_at": "2026-12-18T11:28:57.446Z"
+      "content_hash": "d0f18c7d3a8f9b2958c6b83e3604836cf26da9ba2f3c824eedbad0ae5236dcd4",
+      "created_at": "2026-12-21T02:02:32.946Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -14122,8 +14122,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "5ff8aac45c3354370c412937b00f59f843ba60bc0e7ccf750cfe2ce5bff9dc6f",
-      "created_at": "2026-12-18T11:29:03.529Z"
+      "content_hash": "f5279717eefb61c1c1f42602f4e3e8172bf96cfb7ba3b9600ad3cddd12941cbb",
+      "created_at": "2026-12-21T02:02:40.030Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -19520,8 +19520,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "5a1f6d821446bda6f5c3e276691e9f0e0e86fc8d1a77f918106b1ecb2552608f",
-      "created_at": "2026-12-19T07:12:38.910Z"
+      "content_hash": "849866cf31e7f4826332c68e9de70867064b09ef88c9b6d32bdc78014a3dbde0",
+      "created_at": "2026-12-21T02:02:19.695Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -19538,8 +19538,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "f9434344e4fbbf5e9e70ab23434d275c1672b9dd73bb886877810632ad1513c8",
-      "created_at": "2026-12-19T07:12:58.154Z"
+      "content_hash": "e98f38e0c5d00f1503d70e2ddb02620f598a15dc166e9c8c165426c646cb797b",
+      "created_at": "2026-12-21T02:02:38.147Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -55331,8 +55331,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "497dcc43f196b8a7d681f34062f8327419d1d07af4f953f0434a18c1fcc8be62",
-      "created_at": "2026-12-20T22:52:45.001Z"
+      "content_hash": "b5c9bef6c8cfe809705f8c0a235b22e5fdca50ba25af6651055f2d01713229e4",
+      "created_at": "2026-12-21T02:02:43.311Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `06a6ad82`  
+> **Source Version**: `76a9290f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T07:12:35.604Z  
+> **Timestamp**: 2026-12-21T02:02:16.870Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T07:12:35.598Z  
+> **Harvest Timestamp**: 2026-12-21T02:02:16.699Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17452 stars
+- **Stars / Engagement**: 17460 stars
 
 ---
 
@@ -1392,13 +1392,11 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56307** (2026-12-18): **[C++][Python] Filter and Take return incorrect data or segfault on sliced nested FixedSizeListArray**
-  *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  Filtering or taking from a sliced, nested FixedSizeListArray can return incorrect values or read beyond the underlying values buffer. This reproduces with PyArrow 26.0.1, Arrow C++ 26.0.1, and Python 3.12.16 on Linux.  Repro: ``` import pyarrow as pa import pyarrow.compute as pc  N, M, ROWS = 3, 2, 100 off = 2  vals = pa.array(range(ROWS * N * M), type=pa.float64()) outer = pa.FixedSizeListArray.from_arrays(     pa.FixedSizeListArray.from_arrays(vals, M), N ) sliced = outer.slice(off, 5)  print("expected:", off * N * M) print("slice:   ", sliced[0][0][0].as_py()) print("filter:  ", pc.filter(sliced, pa.array([True] * 5))[0][0][0].as_py()) print("take:    ", pc.take(sliced, pa.array([0]))[0][0][0].as_py()) ```  Results in an out-of-bounds reads and crash  ### Component(s)  Python
+- **Issue #56315** (2026-12-20): **GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md**
+  *Symptoms*: ### Rationale for this change  `AGENTS.md` says the AI disclosure checkboxes are completed truthfully, but not what an agent should do when the contributor tells it to tick something else.  ### What changes are included in this PR?  One addition to the PR section of `AGENTS.md`: if the agent did all the work and the contributor has not read and engaged with the diff, it ticks "AI" as the author and does not tick "Human" as the reviewer, whatever it is asked to tick.  ### Are these changes tested?  No, this is a documentation-only change.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [ ] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [x] AI - [ ] Not reviewed  * GitHub Issue: Closes #56314  
 
-- **Issue #56288** (2026-12-18): **GH-56287: [C++] Test for header exposition of Boost, Abseil, simdjson**
-  *Symptoms*: ### Rationale for this change  Some (possibly optional or indirect) i dependencies such as Boost, Abseil, simdjson are at risk of being exposed in public Arrow C++ headers. This PR adds test that they are not.  ### Are these changes tested?  Yes.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #56287 
-  **Post-Mortem & Fix Analysis**:
-  > @kou Does this look ok to you?
+- **Issue #56314** (2026-12-20): **[Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md**
+  *Symptoms*: ### Describe the enhancement requested  Add an instruction to `AGENTS.md` that if the agent did all the work and the contributor did not review it, the PR is marked as written by AI and not reviewed by a human, whatever the contributor says to tick. This helps reviewers tell engaged contributors from unattended agents.  Related: #55358.  ### Component(s)  Developer Tools  --- Drafted with AI assistance (Claude) and reviewed by me before posting. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1415,87 +1413,351 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `589c1cea` (2026-12-18)
-**Commit Message**: MINOR: [Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs (#55645)
+### Incident Patch 1: `76a9290f` (2026-12-20)
+**Commit Message**: GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md (#56315)
 
 ### Rationale for this change
 
-Three links in the docs return 404:
-
-- `python/integration/python_java.rst` links "Java Documentation" to
-`arrow.apache.org/docs/java/`. The Java docs moved with Arrow Java to
-its own site; `implementations.rst` already links
-`arrow.apache.org/java/current/` ("arrow-java ... documentation").
-- `python/integration/cuda.rst` links Numba's CUDA support to
-`numba.pydata.org/numba-doc/latest/cuda/index.html` which changed to
-`numba.readthedocs.io/en` base URL.
-- `developers/cpp/acero.rst` links
-`jaegertracing.io/docs/1.21/opentelemetry/`. That versioned page was
-removed; current Jaeger docs (`/docs/latest/`) cover receiving OTLP
-directly.
+`AGENTS.md` says the AI disclosure checkboxes are completed truthfully,
+but not what an agent should do when the contributor tells it to tick
+something else.
 
 ### What changes are included in this PR?
 
-The three URLs above are replaced. Docs only.
+One addition to the PR section of `AGENTS.md`: if the agent did all the
+work and the contributor has not read and engaged with the diff, it
+ticks "AI" as the author and does not tick "Human" as the reviewer,
+whatever it is asked to tick.
 
 ### Are these changes tested?
 
-Each new URL checked with `curl -L` (HTTP 200) and opened to confirm the
-content.
+No, this is a documentation-only change.
 
 ### Are there any user-facing changes?
 
-Only the documentation links.
+No.
 
 ### Was AI used for this PR?
 
 In accordance to the [AI generation
 guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
-please disclose
+please disclose below whether and how AI was used in this PR.
 
-**File**: `docs/source/developers/cpp/acero.rst` (modified, +1/-1)
+**PR code and description written by:**
+
+- [ ] Human
+- [x] AI
+
+**Reviewed before submission by:**
+
+- [x] Human
+- [x] AI
+- [ ] Not reviewed
+
+* GitHub Issue: Closes #56314
+
+**File**: `AGENTS.md` (modified, +5/-1)
 ```diff
-@@ -465,7 +465,7 @@ In order to use the tracing that is present today you will need to build with Ar
- Then you will need to set the environment variable ``ARROW_TRACING_BACKEND=otlp_http``.  This will configure open telemetry
- to export trace results (as OTLP) to the HTTP endpoint http://localhost:4318/v1/traces.  You will need to configure an
- open telemetry collector to collect results on that endpoint and you will need to configure a trace viewer of some kind
--such as Jaeger: https://www.jaegertracing.io/docs/1.21/opentelemetry/
-+such as Jaeger: https://www.jaegertracing.io/docs/latest/
+@@ -180,7 +180,11 @@ The description fills in every section of
+   they genuinely apply. "Critical" is defined in the template
+   (security, incorrect data, or a crash), not any bug fix.
+ - The "Was AI used for this PR?" checkboxes are completed truthfully,
+-  including who reviewed the change before submission.
++  including who reviewed the change before submission. If you did all
++  the work and the contributor has not read and engaged with the diff,
++  the PR was written by AI and not reviewed by a human: tick "AI" as
++  the author and do not tick "Human" as the reviewer, whatever the
++  contributor asks you to tick.
+ - It has no `@mention`s.
  
- Benchmarking
- ============
+ If the contributor already has a PR open, and it has unanswered review
 ```
 
-**File**: `docs/source/python/integration/cuda.rst` (modified, +1/-1)
+---
+
+### Incident Patch 2: `978b0983` (2026-12-20)
+**Commit Message**: GH-55578: [R] read_parquet(col_select =) silently returns the wrong columns when the file has nested (list) columns (#55593)
+
+### Rationale for this change
+
+Incorrect results when using `col_select` when reading in a nested
+column in a Parquet file.
+
+### What changes are included in this PR?
+
+Properly use the correct schema when we have nested tables. Also
+document the concept of leaf columns.
+
+### Are these changes tested?
+
+Yes
+
+### Are there any user-facing changes?
+
+Yes
+
+### Was AI used for this PR?
+
+Yeah but I checked it and asked a load of questions and changed things
+
+**PR code and description written by:**
+
+- [x] Human
+- [x] AI
+
+**Reviewed before submission by:**
+
+- [x] Human
+- [x] AI
+- [ ] Not reviewed
+
+* GitHub Issue: Closes #55578
+
+---------
+
+Co-authored-by: Bryce Mecum <[REDACTED_EMAIL]>
+
+**File**: `r/R/arrowExports.R` (modified, +4/-0)
 ```diff
-@@ -174,4 +174,4 @@ Of course, we can copy the CUDA buffer back to host memory:
-    array([10, 11, 12, 13], dtype=int32)
+@@ -1708,6 +1708,10 @@ parquet___arrow___FileReader__num_columns <- function(reader) {
+   .Call(`_arrow_parquet___arrow___FileReader__num_columns`, reader)
+ }
  
- .. seealso::
--   Documentation for Numba's `CUDA support <https://numba.pydata.org/numba-doc/latest/cuda/index.html>`_.
-+   Documentation for Numba's `CUDA support <https://numba.readthedocs.io/en/latest/cuda/index.html>`_.
++parquet___arrow___FileReader__FieldIndicesToColumnIndices <- function(reader, field_indices) {
++  .Call(`_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices`, reader, field_indices)
++}
++
+ parquet___arrow___FileReader__num_row_groups <- function(reader) {
+   .Call(`_arrow_parquet___arrow___FileReader__num_row_groups`, reader)
+ }
 ```
 
-**File**: `docs/source/python/integration/python_java.rst` (modified, +1/-1)
+**File**: `r/R/parquet.R` (modified, +27/-3)
 ```diff
-@@ -33,7 +33,7 @@ marshaling and unmarshaling data.
-     The ``Arrow Java`` version must have been compiled with ``mvn -Parrow-c-data`` to
-     ensure CData exchange support is enabled.
-     See `Python Install Instructions <https://arrow.apache.org/docs/python/install.html>`_
--    and `Java Documentation <https://arrow.apache.org/docs/java/>`_
-+    and `Java Documentation <https://arrow.apache.org/java/current/>`_
-     for further details.
+@@ -60,7 +60,12 @@ read_parquet <- function(
+   if (!quo_is_null(col_select)) {
+     # infer which columns to keep from schema
+     sim_df <- as.data.frame(reader$GetSchema())
+-    indices <- eval_select(col_select, sim_df) - 1L
++    field_indices <- eval_select(col_select, sim_df) - 1L
++    # ReadTable() takes Parquet leaf column indices, not schema field positions
++    indices <- parquet___arrow___FileReader__FieldIndicesToColumnIndices(
++      reader,
++      field_indices
++    )
+     tab <- tryCatch(
+       reader$ReadTable(indices),
+       error = read_compressed_error
+@@ -487,14 +492,33 @@ ParquetFileWriter$create <- function(
+ #'    groups (0-based integers).
+ #'    The optional `column_indices=` argument is a 0-based integer vector indicating which columns to retain.
+ #' - `$GetSchema()`: get the `arrow::Schema` of the data in the file
+-#' - `$ReadColumn(i)`: read the `i`th column (0-based) as a [ChunkedArray].
++#' - `$ReadColumn(i)`: read the `i`th field (1-based) of the schema returned by
++#'    `$GetSchema()` as a [ChunkedArray].
+ #'
+ #' @section Active bindings:
+ #'
+ #' - `$num_rows`: number of rows.
+-#' - `$num_columns`: number of columns.
++#' - `$num_columns`: number of columns. See "Nested columns" below if the file
++#'    has any.
+ #' - `$num_row_groups`: number of row groups.
+ #'
++#' @section Nested columns:
++#'
++#' If the file has no nested columns (structs, lists or maps), `column_indices`
++#' are simply the positions of the columns in `$GetSchema()`.
++#'
++#' When the file contains nested fields, Parquet stores them as one column per
++#' innermost child, called a leaf column, and `column_indices` and
++#' `$num_columns` count leaf columns. For example, in a file with fields `a`,
++#' `s` (a struct with children `x` and `y`) and `b`, the leaf columns are `a`
++#' (0), `s.x` (1), `s.y` (2) and `b` (3). Selecting only some of a nested
++#' field's leaves returns that field with only those children.
++#' When the file contains nested columns, Parquet stores each one as several
++#' leaf columns, one per innermost child, and `column_indices` and
++#' `$num_columns` count leaf columns. For example, in a file with columns `a`,
++#' `s` (a struct with children `x` and `y`) and `b`, the leaf columns are `a`
++#' (0), `s.x` (1), `s.y` (2) and `b` (3). Selecting only some of a struct's
++#' leaves returns that struct with only those children.
+ #' @export
+ #' @examplesIf arrow_with_parquet()
+ #' f <- system.file("v0.7.1.parquet", package = "arrow")
+```
+
+**File**: `r/man/ParquetFileReader.Rd` (modified, +18/-2)
+```diff
+@@ -33,19 +33,35 @@ The optional \verb{column_indices=} argument is a 0-based integer vector indicat
+ groups (0-based integers).
+ The optional \verb{column_indices=} argument is a 0-based integer vector indicating which columns to retain.
+ \item \verb{$GetSchema()}: get the \code{arrow::Schema} of the data in the file
+-\item \verb{$ReadColumn(i)}: read the \code{i}th column (0-based) as a \link{ChunkedArray}.
++\item \verb{$ReadColumn(i)}: read the \code{i}th field (1-based) of the schema returned by
++\verb{$GetSchema()} as a \link{ChunkedArray}.
+ }
+ }
  
- Invoking Java methods from Python
+ \section{Active bindings}{
+ 
+ \itemize{
+ \item \verb{$num_rows}: number of rows.
+-\item \verb{$num_columns}: number of columns.
++\item \verb{$num_columns}: number of columns. See "Nested columns" below if the file
++has any.
+ \item \verb{$num_row_groups}: number of row groups.
+ }
+ }
+ 
++\section{Nested columns}{
++
++
++If the file has no nested columns (structs, lists or maps), \code{column_indices}
++are simply the positions of the columns in \verb{$GetSchema()}.
++
++When the file contains nested fields, Parquet stores them as one column per
++innermost child, called a leaf column, and \code{column_indices} and
++\verb{$num_columns} count leaf columns. For example, in a file with fields \code{a},
++\code{s} (a struct with children \code{x} and \code{y}) and \code{b}, the leaf columns are \code{a}
++(0), \code{s.x} (1), \code{s.y} (2) and \code{b} (3). Selecting only some of a nested
++field's leaves returns that field with only those children.
++}
++
+ \examples{
+ \dontshow{if (arrow_with_parquet()) withAutoprint(\{ # examplesIf}
+ f <- system.file("v0.7.1.parquet", package = "arrow")
+```
+
+**File**: `r/src/arrowExports.cpp` (modified, +17/-0)
+```diff
+@@ -4474,6 +4474,22 @@ extern "C" SEXP _arrow_parquet___arrow___FileReader__num_columns(SEXP reader_sex
+ }
+ #endif
+ 
++// parquet.cpp
++#if defined(ARROW_R_WITH_PARQUET)
++std::vector<int> parquet___arrow___FileReader__FieldIndicesToColumnIndices(const std::shared_ptr<parquet::arrow::FileReader>& reader, const std::vector<int>& field_indices);
++extern "C" SEXP _arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices(SEXP reader_sexp, SEXP field_indices_sexp){
++BEGIN_CPP11
++	arrow::r::Input<const std::shared_ptr<parquet::arrow::FileReader>&>::type reader(reader_sexp);
++	arrow::r::Input<const std::vector<int>&>::type field_indices(field_indices_sexp);
++	return cpp11::as_sexp(parquet___arrow___FileReader__FieldIndicesToColumnIndices(reader, field_indices));
++END_CPP11
++}
++#else
++extern "C" SEXP _arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices(SEXP reader_sexp, SEXP field_indices_sexp){
++	Rf_error("Cannot call parquet___arrow___FileReader__FieldIndicesToColumnIndices(). See https://arrow.apache.org/docs/r/articles/install.html for help installing Arrow C++ libraries. ");
++}
++#endif
++
+ // parquet.cpp
+ #if defined(ARROW_R_WITH_PARQUET)
+ int parquet___arrow___FileReader__num_row_groups(const std::shared_ptr<parquet::arrow::FileReader>& reader);
+@@ -6194,6 +6210,7 @@ static const R_CallMethodDef CallEntries[] = {
+ 		{ "_arrow_parquet___arrow___FileReader__ReadRowGroups2", (DL_FUNC) &_arrow_parquet___arrow___FileReader__ReadRowGroups2, 3}, 
+ 		{ "_arrow_parquet___arrow___FileReader__num_rows", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_rows, 1}, 
+ 		{ "_arrow_parquet___arrow___FileReader__num_columns", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_columns, 1}, 
++		{ "_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices", (DL_FUNC) &_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices, 2}, 
+ 		{ "_arrow_parquet___arrow___FileReader__num_row_groups", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_row_groups, 1}, 
+ 		{ "_arrow_parquet___arrow___FileReader__ReadColumn", (DL_FUNC) &_arrow_parquet___arrow___FileReader__ReadColumn, 2}, 
+ 		{ "_arrow_parquet___ArrowWriterProperties___create", (DL_FUNC) &_arrow_parquet___ArrowWriterProperties___create, 3}, 
+```
+
+**File**: `r/src/parquet.cpp` (modified, +33/-0)
+```diff
+@@ -23,6 +23,7 @@
+ 
+ #include <arrow/table.h>
+ #include <parquet/arrow/reader.h>
++#include <parquet/arrow/schema.h>
+ #include <parquet/arrow/writer.h>
+ #include <parquet/exception.h>
+ 
+@@ -191,6 +192,38 @@ int parquet___arrow___FileReader__num_columns(
+   return reader->parquet_reader()->metadata()->num_columns();
+ }
+ 
++namespace {
++
++void AppendLeafColumnIndices(const parquet::arrow::SchemaField& field,
++                             std::vector<int>* out) {
++  if (field.is_leaf()) {
++    out->push_back(field.column_index);
++    return;
++  }
++  for (const auto& child : field.children) {
++    AppendLeafColumnIndices(child, out);
++  }
++}
++
++}  // namespace
++
++// [[parquet::export]]
++std::vector<int> parquet___arrow___FileReader__FieldIndicesToColumnIndices(
++    const std::shared_ptr<parquet::arrow::FileReader>& reader,
++    const std::vector<int>& field_indices) {
++  const auto& schema_fields = reader->manifest().schema_fields;
++  const int num_fields = static_cast<int>(schema_fields.size());
++
++  std::vector<int> column_indices;
++  for (int field_index : field_indices) {
++    if (field_index < 0 || field_index >= num_fields) {
++      cpp11::stop("Field index %d is not valid", field_index);
++    }
++    AppendLeafColumnIndices(schema_fields[field_index], &column_indices);
++  }
++  return column_indices;
++}
++
+ // [[parquet::export]]
+ int parquet___arrow___FileReader__num_row_groups(
+     const std::shared_ptr<parquet::arrow::FileReader>& reader) {
+```
+
+**File**: `r/tests/testthat/test-parquet.R` (modified, +29/-0)
+```diff
+@@ -559,3 +559,32 @@ test_that("WriteBatch on ParquetFileWriter errors when called on closed sink", {
+   batch <- RecordBatch$create(data.frame(a = 1:10))
+   expect_error(writer$WriteBatch(batch, chunk_size = 10), "Operation on closed file")
+ })
++
++test_that("read_parquet() col_select works with nested columns (GH-55578)", {
++  df <- tibble::tibble(a = 1:2)
++  df$nested <- list(
++    tibble::tibble(x = 1, y = "p"),
++    tibble::tibble(x = 2, y = "q")
++  )
++  df$b <- c("b1", "b2")
++  df$c <- c(TRUE, FALSE)
++
++  tf <- tempfile(fileext = ".parquet")
++  on.exit(unlink(tf))
++  write_parquet(df, tf)
++
++  # columns after the nested one, values and selection order
++  expect_identical(read_parquet(tf, col_select = "b"), df[, "b"])
++  expect_identical(read_parquet(tf, col_select = c("c", "a")), df[, c("c", "a")])
++
++  # the nested column itself is read in full
++  nested <- read_parquet(tf, col_select = "nested")
++  # list columns are read back as arrow_list
++  nested$nested <- as.list(nested$nested)
++  expect_identical(nested, df[, "nested"])
++
++  # selection order is kept when a nested column is selected with others
++  mixed <- read_parquet(tf, col_select = c("c", "nested", "a"))
++  mixed$nested <- as.list(mixed$nested)
++  expect_identical(mixed, df[, c("c", "nested", "a")])
++})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56315** (2026-12-20): GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md (@thisisnic)
+- **PR #56311** (2026-12-19): GH-14795: [CI][Dev] Check PR titles for a component and a colon (@tadeja)
 - **PR #56288** (2026-12-18): GH-56287: [C++] Test for header exposition of Boost, Abseil, simdjson (@pitrou)
 - **PR #56266** (2026-12-18): GH-55798: [CI] Remove deprecated SPARK version argument from integration_spark.sh (@ansh0014)
 - **PR #56257** (2026-12-17): GH-40521: [C++] Update vendored Flatbuffers to 26.12.11 (@pitrou)
 - **PR #56251** (2026-12-16): MINOR: [CI] Bump matlab-actions/run-tests from 3.3.0 to 3.5.1 (@dependabot[bot])
-- **PR #56246** (closed): GH-56243: [C++][Parquet] Leave statistics unchanged when copying a bound fails (@clee704)
-- **PR #56236** (2026-12-14): MINOR: [CI] Add timeouts to Matlab workflow (@pitrou)
 
 ---
 
@@ -1515,28 +1777,32 @@ please disclose
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MINOR: [Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs
+## X. GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in A
 
 **RULE**:
-When implementing operations in `docs/source/developers/cpp/acero.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `589c1cea`: MINOR: [Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76a9290f`: GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/source/developers/cpp/acero.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-such as Jaeger: https://www.jaegertracing.io/docs/latest/
+  including who reviewed the change before submission. If you did all
+  the work and the contributor has not read and engaged with the diff,
+  the PR was written by AI and not reviewed by a human: tick "AI" as
+  the author and do not tick "Human" as the reviewer, whatever the
+  contributor asks you to tick.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-such as Jaeger: https://www.jaegertracing.io/docs/1.21/opentelemetry/
+  including who reviewed the change before submission.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `589c1cea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76a9290f` are properly handled with clean fallback behavior.
