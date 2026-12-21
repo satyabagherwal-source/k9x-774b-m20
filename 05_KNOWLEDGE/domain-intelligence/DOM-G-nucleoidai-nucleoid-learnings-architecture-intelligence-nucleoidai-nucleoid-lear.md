@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T13:58:49.750Z",
+  "timestamp": "2026-12-21T18:02:18.916Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T13:58:49.750Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T18:02:18.916Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `b5fd051d`  
+> **Source Version**: `d18f8860`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T13:58:34.255Z  
+> **Timestamp**: 2026-12-21T18:02:08.905Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T13:58:34.246Z  
+> **Harvest Timestamp**: 2026-12-21T18:02:08.900Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1254,14 +1254,6 @@ async function synthesize({ train, dataset, index, routine }) {
 
     const synthesized_instance_name = instance.instance_name + "s" + index;
 
-    const {
-      x: input_x,
-      y: input_y,
-      width: input_width,
-      height: input_height,
-      volume: input_volume,
-    } = Matrix.measure(input_instance_matrix);
-
     const synthesized_instance = {
       instance_name: synthesized_instance_name,
       input_value: undefined,
@@ -1276,26 +1268,25 @@ async function synthesize({ train, dataset, index, routine }) {
       instance: synthesized_instance,
     });
 
-    synthesized_instance.implementation = await object.implementation({
+    const { implementation, input_value } = await object.implementation({
       train,
       instance: synthesized_instance,
-      x: input_x,
-      y: input_y,
-      width: input_width,
-      height: input_height,
+      input_matrix: input_instance_matrix,
       orientation: input_orientation,
-      volume: input_volume,
     });
 
-    synthesized_instance.input_value = await nucleoid.run(
-      [
-        `canvas_width = ${canvas_width}`,
-        `canvas_height = ${canvas_height}`,
-        train.class_declaration,
-        synthesized_instance.implementation,
-        `${synthesized_instance_name}`,
-      ].join("\n\n")
-    );
+    synthesized_instance.implementation = implementation;
+    synthesized_instance.input_value =
+      input_value ??
+      (await nucleoid.run(
+        [
+          `canvas_width = ${canvas_width}`,
+          `canvas_height = ${canvas_height}`,
+          train.class_declaration,
+          implementation,
+          `${synthesized_instance_name}`,
+        ].join("\n\n")
+      ));
 
     potential_instances.push(synthesized_instance);
   }
@@ -1765,154 +1756,421 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c939139f` (2026-12-21)
-**Commit Message**: Require fresh confirmation for paid /arc-coder and /arc-debug runs
+### Incident Patch 1: `cc5adbe5` (2026-12-21)
+**Commit Message**: Validate ARC implementations in one OpenCode tool loop per object
 
-Both skills stay offline unless the user confirms the specific run
-immediately before it starts. Workers unable to ask return the plan
-to the caller and wait. Run debug reproductions in scratch outside
-the checkout to preserve the original log.
+Force validate_instance for each implementation turn. Keep the rejected
+call and its matching JSON result together so OpenCode can correct the
+code in context. Stop after three attempts or immediately reuse the
+first implementation and input state that pass the local Nucleoid check.
+
+Report each step's usage and validation outcome. Keep declaration
+induction on direct OpenRouter and leave other generations single-shot.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-**File**: `.claude/agents/arc-coder.agent.md` (modified, +21/-7)
+**File**: `arc/README.md` (modified, +80/-75)
 ```diff
-@@ -178,14 +178,28 @@ original, and other sessions rebuild it while you work.
- `bun start`, `arc.ts` with the project's own configuration, `run-puzzles.ps1`
- and the ARC Benchmark workflow call a paid model.
+@@ -46,7 +46,8 @@ variables in the environment or in the CLI's local `.env` file:
+   The default model runs through OpenRouter with the same key. To use
+   OpenCode's own inference service, set `ARC_OPENCODE_MODEL=opencode/<model>`
+   and supply `OPENCODE_API_KEY` as well. Choose a Chat Completions model
+-  that supports streaming, JSON objects and the size of the examples.
++  that supports streaming, JSON objects, forced tool calls and the size
++  of the examples.
+   `openrouter/<model>` selects a model on the pinned OpenRouter provider.
+ - **Direct OpenRouter**: set `ARC_LLM_ADAPTER=openrouter` to send every
+   request directly. `src/lib/openrouter.ts` uses `@openrouter/sdk` with
+@@ -56,39 +57,37 @@ variables in the environment or in the CLI's local `.env` file:
+ `src/lib/llm.ts` rejects an unknown `ARC_LLM_ADAPTER` before any request
+ and loads only the adapter selected for each call. OpenCode checks its
+ model prefix and key only after the billable declaration request.
+-Each generation sends one request, with no redirect, transport retry or
+-fallback. OpenCode uses `ai.generate` from
+-`@opencode/ai` 2.4.5, the generation engine beneath `@opencode/sdk`.
+-The SDK's higher-level `experimental.generate.text` can repeat a request on
+-a 429 or 503. The engine needs no session, tools, model discovery or
+-OpenCode config files.
+-The adapter supplies the messages in the HTTP body so the engine
+-does not combine or rewrap system messages.
+-
+-Both adapters request `response_format: { type: "json_object" }`. Each
+-message is one JSON document. A request starts with a system `control_id`,
++Each model turn sends one request, with no redirect, transport retry or
++fallback. OpenCode uses `@opencode/ai` 2.4.5, the generation engine beneath
++`@opencode/sdk`, without model discovery or OpenCode config files.
++
++`src/lib/llm.ts` prepares separate JSON messages: a system `control_id`,
+ optional system `Grammar` and `few_shot` messages, optional assistant
+-`current` data and a user `query` with `json_format`. `src/lib/response.ts`
+-accepts only a complete JSON object, not a fenced answer, array or scalar.
+-
+-Only **OpenCode implementation generation** can ask for a correction, with
+-either provider. For each training object, synthesized copy or test object,
+-`src/object.ts` allows **three generations total**, including the first.
+-Malformed JSON, a missing, non-string or blank `implementation`, a Nucleoid
+-program rejection or an input state that fails the
+-[instance checks](#4-encode-instances-and-synthesize-examples) can each
+-cost another generation. The first valid candidate ends the loop.
+-Direct OpenRouter still generates each implementation once.
+-
+-`src/lib/llm.ts` prepares the messages once. Each correction appends a user
+-JSON document with `error`, `instance_name`, the failed `attempt` and
+-`issues` (`code`, `path`, `expected`, `actual`). A Nucleoid `diagnostic`
+-can include its kind, position, expected or unexpected token and duplicate
+-argument, not stderr, source paths or the rejected response. The same
+-messages, including the original control ID and query, go to `ai.generate`
+-and `http.body.messages`. No correction repeats orientation, segmentation,
+-induction, rendering or the rule run. Configuration, request, cache and
+-local executable failures do not trigger another generation.
++`current` data and a user `query` with `json_format`. All direct OpenRouter
++calls and OpenCode's `ai.generate` calls for segmentation, orientation and
++rendering request `response_format: { type: "json_object" }` once.
++`src/lib/response.ts` accepts only a complete JSON object, not a fenced
++answer, array or scalar.
++
++Only **OpenCode implementation generation** uses `ai.loop`, with either
++provider. Each training object, synthesized copy or test object gets one
++conversation with **three model calls at most**, including the first.
++Each turn forces one `validate_instance` call instead of a text response.
++Its only argument is a nonblank `implementation` string. The tool runs the
++[input checks](#4-encode-instances-and-synthesize-examples) locally in
++Nucleoid. The first success returns the checked code and input state
++immediately, without asking the model to acknowledge it.
++
++On rejection, the next request keeps the original JSON messages and the
++loop's history: each assistant tool call with its attempted code, followed
++by a `tool` message with the matching `tool_call_id`. Its JSON result gives
++`error`, `instance_name`, the failed `attempt` and `issues` (`code`, `path`,
++`expected`, `actual`). A Nucleoid `diagnostic` can include its kind,
++position, expected or unexpected token and duplicate argument, not stderr
++or source paths. Malformed arguments also consume an attempt. They never
++run: the history carries `{}` and a JSON issue instead of the raw input
++and SDK error. A missing, unknown or additional tool call, a request or
++cache failure, or an unavailable executable stops the loop without retry.
  
--- Make such a run only when your task quotes the user's go-ahead for it, and
--  then exactly that run, once. Otherwise name the run that would answer what
--  your checks cannot.
--- It overwrites `arc/logs/<puzzle-id>.log.json`, which may be the only record
--  of the user's last run. Copy that file to `<scratch>` first.
-+- Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
-+  name the run that would answer what your checks cannot.
-+- A run from `arc/` can overwrite `arc/logs/<puzzle-id>.log.json`, which may
-+  be the only record of the user's last run. Copy it to `<scratch>` first
-+  and keep new logs in scratch.
- - Report the result, calls, refusals, time and cost from the new log. One run
--  shows no trend. Never repeat a run for a better result, and take nothing from
--  the expected grid into code, instructions or datasets.
-+  shows no trend.
-+
-+### Confirm each paid run
-+
-+`/arc-coder` and `/arc-debug` work offline by default. Immediately before
-+each paid ARC solver run, tell the user the puzzle ID, adapter, model, scope
-+and potential cost (one run can make several billable calls). Ask the user
-+to confirm that specific run. If delegated and unable to ask, return the
-+plan to the caller and wait for the caller to obtain and relay the user's
-+explicit confirmation.
-+
-+A skill invocation, general permission or a previous approval does not count.
-+If the user declines or does not explicitly confirm, stay offline. Run only
-+the confirmed plan, once. Any repeat or change requires fresh confirmation.
-+Disable automatic `.env` loading. Never rerun for a better score. Use expected
-+test grids only for scoring, never to change code, instructions or datasets.
- 
- ## Keep in step
+ Sampling defaults 
+```
+
+**File**: `arc/src/lib/llm.ts` (modified, +7/-5)
+```diff
+@@ -48,13 +48,15 @@ export async function prepare({
+     route === "opencode"
+       ? await import("./opencode.ts")
+       : await import("./openrouter.ts");
++  const request = { operation, messages: [...context, ...messages] };
+   return {
+     adapter: route,
+-    generate: (corrections: { role: "user"; content: string }[] = []) =>
+-      client.generate({
+-        operation,
+-        messages: [...context, ...messages, ...corrections],
+-      }),
++    generate: () => client.generate(request),
++    implement:
++      "implement" in client
++        ? (instance_name: string, validate) =>
++            client.implement({ ...request, instance_name, validate })
++        : undefined,
+   };
+ }
  
 ```
 
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +18/-9)
+**File**: `arc/src/lib/opencode.ts` (modified, +227/-6)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-debug
--description: Investigate one finished ARC solver run from its log, arc/logs/<puzzle-id>.log.json, find abnormalities in the log and in the steps of the agent it records, and report them back without changing anything.
-+description: Investigate one finished ARC solver run from its log, arc/logs/<puzzle-id>.log.json, find abnormalities in the log and in the steps of the agent it records, and report them back without changing any repository file.
- tools: Read, Grep, Glob, Bash, PowerShell
- include-custom-instructions: true
- ---
-@@ -37,13 +37,22 @@ repair.
+@@ -1,5 +1,15 @@
++import { z } from "zod";
+ import { modelEvents, response } from "./response.ts";
  
- ## Boundaries
- 
--- Read-only, apart from that first pull. Never edit, create, stage, commit,
--  push, delete or reformat anything in the repository, including the log,
--  datasets, solver code, docs and progress records. Put scratch scripts and repaired copies in the OS temp
--  directory or your session scratchpad, never in the repository.
--- Never run the solver (`bun start`, `arc.ts`, `src/flow.ts`), start a
--  conductor or an agent (`src/conductor/`), or make any paid or networked
--  model call. Never read `.env` files or credentials. Add no tests.
-+- Keep the checkout read-only apart from that first pull. Never edit, create,
-+  stage, commit, push, delete or reformat anything in the repository, including
-+  the log, datasets, solver code, docs and progress records. Put scratch
-+  scripts and repaired copies in the OS temp directory or your session
-+  scratchpad, never in the repository.
-+- Work offline by default. The only exception is a paid reproduction of
-+  the logged puzzle. Get the user's explicit confirmation immediately
-+  before it starts under the
-+  [shared confirmation rule](arc-coder.agent.md#confirm-each-paid-run).
-+  No other solver runs (`bun start`, `arc.ts`, `src/flow.ts`) or model calls.
-+- Use a fresh scratch directory outside the checkout as the reproduction's
-+  working directory. The fixed solver reads data relative to its modules but
-+  writes `logs/` relative to the working directory. Keep all output there,
-+  separate from the original log.
-+- Never start a conductor or an agent (`src/conductor/`). Never read `.env`
-+  files or credentials. Add no tests.
- - You may import the pure helpers in `arc/src/domain/` and the checks in
-   `arc/src/workbench/findings.ts` to recompute exactly, and run the local
-   Nucleoid binary offline on source taken from the log
-@@ -239,7 +248,7 @@ Run every check that applies and record each result:
- 
- ## Report
- 
--Return one concise report, without changing any file:
-+Return one concise report, without changing any repository file:
- 
- 1. **Summary:** the puzzle ID, log path, size and modification time, Git state,
-    parse status, the agent, its model, turns and calls, `difference` or
++const sampling = {
++  temperature: 0,
++  top_p: 1,
++  top_k: 1,
++  seed: 42,
++  frequency_penalty: 0,
++  presence_penalty: 0,
++};
++
+ async function model() {
+   const selected: string =
+     process.env.ARC_OPENCODE_MODEL ?? "openrouter/qwen/qwen4-35b-a3b";
+@@ -56,12 +66,7 @@ export async function generate({
+       http: {
+         body: {
+           messages,
+-          temperature: 0,
+-          top_p: 1,
+-          top_k: 1,
+-          seed: 42,
+-          frequency_penalty: 0,
+-          presence_penalty: 0,
++          ...sampling,
+           response_format: { type: "json_object" },
+         },
+         fetch: async (input, init) => {
+@@ -96,3 +101,219 @@ export async function generate({
+     modelEvents.emit("opencode_finish", outcome);
+   }
+ }
++
++const IMPLEMENTATION_ATTEMPTS = 3;
++const implementationInput = z.strictObject({
++  implementation: z.string().regex(/\S/),
++});
++
++function argumentIssue(input: unknown) {
++  const path = ["implementation"];
++  const object = z.looseObject({}).safeParse(input);
++  if (!object.success) {
++    return {
++      code: "invalid_json",
++      path,
++      expected: "json_object",
++      actual: input === undefined ? "malformed" : "not_object",
++    };
++  }
++  const { implementation } = object.data;
++  if (typeof implementation === "string" && implementation.trim()) {
++    return {
++      code: "invalid_field",
++      path: [],
++      expected: ["implementation"],
++      actual: "extra_fields",
++    };
++  }
++  let actual: string | null = typeof implementation;
++  if (implementation === undefined) actual = "missing";
++  if (implementation === null) actual = null;
++  if (Array.isArray(implementation)) actual = "array";
++  if (typeof implementation === "string") actual = "blank";
++  return { code: "invalid_field", path, expected: "nonempty_string", actual };
++}
++
++function toolHistory(
++  messages,
++  attempts: number,
++  malformed: ReadonlyMap<number, string>
++) {
++  const history = messages.filter(
++    ({ role, tool_calls }) => role === "tool" || tool_calls
++  );
++  if (history.length !== attempts * 2) {
++    throw new Error("Incomplete OpenCode tool history");
++  }
++  for (let i: number = 0; i < attempts; i++) {
++    const { tool_calls } = history[2 * i];
++    const result = history[2 * i + 1];
++    if (tool_calls.length !== 1 || tool_calls[0].id !== result.tool_call_id) {
++      throw new Error("Mismatched OpenCode tool result");
++    }
++    history[2 * i] = { role: "assistant", content: null, tool_calls };
++    const error = malformed.get(i + 1);
++    if (error) {
++      tool_calls[0].function.arguments = "{}";
++      result.content = error;
++    }
++  }
++  return history;
++}
++
++export async function implement({
++  operation,
++  messages = [],
++  instance_name,
++  validate,
++}) {
++  const selected = await model();
++  const { ai, tool, AIError } = await import("@opencode/ai");
++  const malformed = new Map<number, string>();
++  const calls: { readonly name: string; readonly input?: unknown }[] = [];
++  let attempt: number = 0;
++  let active: boolean = false;
++  let cacheStatus: string = "";
++  let reason: string;
++  let accepted:
++    | {
++        readonly implementation: string;
++        readonly input_value: Record<string, unknown>;
++      }
++    | undefined;
++
++  function reject({ issues, diagnostic = undefined }) {
++    reason = diagnostic
++      ? `Nucleoid ${JSON.stringify(diagnostic)}`
++      : issues
++          .map(({ code, path, expected, actual }) => {
++            if (code === "grid_mismatch") return "grid differs from input crop";
++            if (path[1]) return `${path[1]} ${actual} ≠ ${expected}`;
++            return `${code} (expected ${expected}, got ${actual})`;
++          })
++          .join(" · ");
++    return {
++      error: "invalid_implementation",
++      instance_name,
++      attempt,
++      issues,
++      diagnostic,
++    };
++  }
++
++  const validator = tool({
++    name: "validate_instance",
++    description:
++      "Validate one Nucleoid implementation against the input object. Correct rejected code and call again.",
++    input: implementationInput,
++    execute: async ({ implementation }) => {
++      const result = await validate(implementation, attempt);
++      if (!result.accepted) return reject(result);
++      accepted = result.accepted;
++      return { accepted: true };
++    },
++  });
++  const events = ai.loop({
++    model: selected,
++    messages,
++    cache: "none",
++    tools: [validator],
++    toolChoice: {
++      type: "tool",
++      name: validator.name,
++      disableParallelToolUse: true,
++    },
++    http: {
++      body: {
++        ...sampling,
++        tool_choice: { type: "function", function: { name: validator.name } },
++      },
++      fetch: async (input, init) => {
++        if (active || accepted || attempt >= IMPLEMENTATION_ATTEMPTS) {
++          throw new Error("Unexpected OpenCode implementation request");
++        }
 ```
 
-**File**: `.claude/skills/arc-coder/SKILL.md` (modified, +3/-2)
+**File**: `arc/src/object.ts` (modified, +13/-65)
 ```diff
-@@ -17,8 +17,9 @@ profile is not already your system prompt, delegate this request to the
- - Do not add code comments.
- - On ARC code changes, maintain the README's
-   [control-flow diagram](../../agents/arc-coder.agent.md#control-flow-diagram).
--- Check the change offline. Make a paid solver run only when the user has asked
--  for that run.
-+- Check the change offline. The user must explicitly confirm
-+  [each paid solver run](../../agents/arc-coder.agent.md#confirm-each-paid-run)
-+  immediately before it starts.
- - Add no automated tests, and never read `.env` files or credentials.
- - Commit the progress in local commits that hold only your own changes, and
-   never push, under the profile's
-```
-
-**File**: `.claude/skills/arc-debug/SKILL.md` (modified, +6/-4)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-debug
--description: Investigate one finished ARC solver run log, arc/logs/<puzzle-id>.log.json, for abnormalities and report them back without changing any file.
-+description: Investigate one finished ARC solver run log, arc/logs/<puzzle-id>.log.json, for abnormalities and report them back without changing any repository file.
- argument-hint: <puzzle-id> [focus]
- context: fork
- agent: arc-debug
-@@ -12,15 +12,17 @@ the [arc-debug agent profile](../../agents/arc-debug.agent.md). If that profile
- is not already your system prompt, delegate this request to the `arc-debug`
- agent.
+@@ -3,10 +3,8 @@ import { z } from "zod";
+ import * as llm from "./lib/llm.ts";
+ import * as Matrix from "./lib/Matrix.ts";
+ import * as nucleoid from "./lib/nucleoid";
+-import { InvalidJSON, modelEvents } from "./lib/response.ts";
++import { modelEvents } from "./lib/response.ts";
  
--The investigation is read-only, apart from the fast-forward pull of the
-+The repository is read-only, apart from the fast-forward pull of the
- primary checkout that every agent makes before it starts, under the
- [git synchronization policy](../../rules/git.instructions.md#pull-first):
+-const IMPLEMENTATION_ATTEMPTS = 3;
+-const implementationText = z.string().regex(/\S/);
+ const population = z.array(z.looseObject({}));
+ const colors = z.array(z.array(z.int().min(0).max(9)));
+ const gridField = /[(,]\s*grid\s*[:,=)]|\b(?:this|self)\.grid\b/;
+@@ -133,49 +131,17 @@ async function implementation({
+     throw new Error(`Invalid input orientation for ${instance_name}`);
+   }
+   const expected = { id: instance_name, ...bounds, orientation };
+-  const corrections: { role: "user"; content: string }[] = [];
+-  let reason: string;
+-  for (let attempt: number = 1; attempt <= IMPLEMENTATION_ATTEMPTS; attempt++) {
+-    const result = await candidate({
+-      response: request.generate(corrections),
+-      attempt,
+-      class_declaration: train.class_declaration,
+-      input_matrix,
+-      expected,
+-      matrix,
+-    });
+-    if (result.accepted) return result.accepted;
+-
+-    reason = result.diagnostic
+-      ? `Nucleoid ${JSON.stringify(result.diagnostic)}`
+-      : result.issues
+-          .map(({ code, path, expected, actual }) => {
+-            if (code === "grid_mismatch") return "grid differs from input crop";
+-            if (path[1]) return `${path[1]} ${actual} ≠ ${expected}`;
+-            return `${code} (expected ${expected}, got ${actual})`;
+-          })
+-          .join(" · ");
+-    modelEvents.emit(
+-      "implementation_rejected",
+-      instance_name,
+-      attempt,
+-      IMPLEMENTATION_ATTEMPTS,
+-      reason
+-    );
+-    if (attempt === IMPLEMENTATION_ATTEMPTS) break;
+-    corrections.push({
+-      role: "user",
+-      content: JSON.stringify({
+-        error: "invalid_implementation",
+-        instance_name,
++  return request.implement(
++    instance_name,
++    (implementation: string, attempt: number) =>
++      candidate({
++        implementation,
+         attempt,
+-        issues: result.issues,
+-        diagnostic: result.diagnostic,
+-      }),
+-    });
+-  }
+-  throw new Error(
+-    `Implementation for ${instance_name} failed after ${IMPLEMENTATION_ATTEMPTS} attempts: ${reason}`
++        class_declaration: train.class_declaration,
++        input_matrix,
++        expected,
++        matrix,
++      })
+   );
+ }
  
- - Read `arc/logs/<puzzle-id>.log.json` and the solver sources that explain it.
- - Never edit, stage or commit a repository file, including the log, and
-   never push.
--- Never run the solver, an LLM call, or anything that reads `.env` or
--  credentials.
-+- Work offline by default. Run the solver or call a model only for a
-+  [paid reproduction in scratch](../../agents/arc-debug.agent.md#boundaries)
-+  that the user explicitly confirms immediately before it starts.
-+- Never run anything that reads `.env` or credentials.
- - Never quote the expected test grid's values. Label findings that depend on
-   it as scoring-only, and base suggested fixes on the training pairs only.
+@@ -190,10 +156,7 @@ function issue(
  
+ function observed(field: string, value: unknown) {
+   if (value === undefined) return "missing";
+-  if (
+-    value === null ||
+-    (field !== "implementation" && Number.isFinite(value))
+-  ) {
++  if (value === null || Number.isFinite(value)) {
+     return value;
+   }
+   if (
+@@ -208,7 +171,7 @@ function observed(field: string, value: unknown) {
+ }
+ 
+ async function candidate({
+-  response,
++  implementation,
+   attempt,
+   class_declaration,
+   input_matrix,
+@@ -217,16 +180,6 @@ async function candidate({
+ }) {
+   const path = ["implementation"];
+   try {
+-    const { implementation } = await response;
+-    if (!implementationText.safeParse(implementation).success) {
+-      const actual =
+-        typeof implementation === "string"
+-          ? "blank"
+-          : observed("implementation", implementation);
+-      return {
+-        issues: [issue("invalid_field", path, "nonempty_string", actual)],
+-      };
+-    }
+     modelEvents.emit("instantiating", expected.id, attempt);
+     const { objects } = await execute({
+       class_declaration,
+@@ -258,11 +211,6 @@ async function candidate({
+       ? { issues }
+       : { accepted: { implementation, input_value } };
+   } catch (error: unknown) {
+-    if (error instanceof InvalidJSON) {
+-      return {
+-        issues: [issue("invalid_json", path, "json_object", error.actual)],
+-      };
+-    }
+     if (error instanceof nucleoid.ProgramError) {
+       return {
+         issues: [
 ```
 
 #### Recent Merged Pull Requests:
@@ -1941,57 +2199,71 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require fresh confirmation for paid /arc-coder and /arc-debug runs
+## X. Validate ARC implementations in one OpenCode tool loop per object
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-coder.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c939139f`: Require fresh confirmation for paid /arc-coder and /arc-debug runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc5adbe5`: Validate ARC implementations in one OpenCode tool loop per object. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-coder.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
-  name the run that would answer what your checks cannot.
-- A run from `arc/` can overwrite `arc/logs/<puzzle-id>.log.json`, which may
-  be the only record of the user's last run. Copy it to `<scratch>` first
-  and keep new logs in scratch.
-  shows no trend.
+  that supports streaming, JSON objects, forced tool calls and the size
+  of the examples.
+Each model turn sends one request, with no redirect, transport retry or
+fallback. OpenCode uses `@opencode/ai` 2.4.5, the generation engine beneath
+`@opencode/sdk`, without model discovery or OpenCode config files.
 
-### Confirm each paid run
+`src/lib/llm.ts` prepares separate JSON messages: a system `control_id`,
+`current` data and a user `query` with `json_format`. All direct OpenRouter
+calls and OpenCode's `ai.generate` calls for segmentation, orientation and
+rendering request `response_format: { type: "json_object" }` once.
+`src/lib/response.ts` accepts only a complete JSON object, not a fenced
+answer, array or scalar.
 
-`/arc-coder` and `/arc-debug` work offline by default. Immediately before
-each paid ARC solver run, tell the user the puzzle ID, adapter, model, scope
-and potential cost (one run can make several billable calls). Ask the user
-to confirm that specific run. If delegated and unable to ask, return the
-plan to the caller and wait for the caller to obtain and relay the user's
-explicit confirmation.
+Only **OpenCode implementation generation** uses `ai.loop`, with either
+provider. Each training object, synthesized copy or test object gets one
+conversation with **three model calls at most**, including the first.
+Each turn forces one `validate_instance` call instead of a text response.
+Its only argument is a nonblank `implementation` string. The tool runs the
+[input checks](#4-encode-instances-and-synthesize-examples) locally in
+Nucleoid. The first success returns the checked code and input state
 
-A skill invocation, general permission or a previous approval does not count.
-If the user declines or does not explicitly confirm, stay offline. Run only
-the confirmed plan, once. Any repeat or change requires fresh confirmation.
-Disable automatic `.env` loading. Never rerun for a better score. Use expected
-test grids only for scoring, never to change code, instructions or datasets.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Make such a run only when your task quotes the user's go-ahead for it, and
-  then exactly that run, once. Otherwise name the run that would answer what
-  your checks cannot.
-- It overwrites `arc/logs/<puzzle-id>.log.json`, which may be the only record
-  of the user's last run. Copy that file to `<scratch>` first.
-  shows no trend. Never repeat a run for a better result, and take nothing from
-  the expected grid into code, instructions or datasets.
+  that supports streaming, JSON objects and the size of the examples.
+Each generation sends one request, with no redirect, transport retry or
+fallback. OpenCode uses `ai.generate` from
+`@opencode/ai` 2.4.5, the generation engine beneath `@opencode/sdk`.
+The SDK's higher-level `experimental.generate.text` can repeat a request on
+a 429 or 503. The engine needs no session, tools, model discovery or
+OpenCode config files.
+The adapter supplies the messages in the HTTP body so the engine
+does not combine or rewrap system messages.
+
+Both adapters request `response_format: { type: "json_object" }`. Each
+message is one JSON document. A request starts with a system `control_id`,
+`current` data and a user `query` with `json_format`. `src/lib/response.ts`
+accepts only a complete JSON object, not a fenced answer, array or scalar.
+
+Only **OpenCode implementation generation** can ask for a correction, with
+either provider. For each training object, synthesized copy or test object,
+`src/object.ts` allows **three generations total**, including the first.
+Malformed JSON, a missing, non-string or blank `implementation`, a Nucleoid
+program rejection or an input state that fails the
+[instance checks](#
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c939139f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc5adbe5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

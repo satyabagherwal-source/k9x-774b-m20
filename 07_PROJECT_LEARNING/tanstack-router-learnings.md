@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tanstack-router-learnings.md`  
 > **Source**: github ([https://github.com/TanStack/router](https://github.com/TanStack/router))  
-> **Source Version**: `67f60a23`  
+> **Source Version**: `3be9ae0c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:29:02.997Z  
+> **Timestamp**: 2026-12-21T18:01:56.994Z  
 > **Learning ID**: `learn-github-tanstack-router`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tanstack-router-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TanStack/router](https://github.com/TanStack/router))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:29:02.804Z  
+> **Harvest Timestamp**: 2026-12-21T18:01:56.839Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🤖 A client-first, server-capable, fully type-safe router and full-stack framework for the web (React and more).
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15453 stars
+- **Stars / Engagement**: 15480 stars
 
 ---
 
@@ -879,356 +879,1371 @@ coreBench(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34dca491` (2026-12-15)
-**Commit Message**: test(router-core): stabilize the pending SSR serialization timeout test (#9217)
+### Incident Patch 1: `eb9ceba7` (2026-12-18)
+**Commit Message**: test(benchmarks): stabilize Solid aborted-request memory measurements (#9285)
 
-Control the lifetime and serialization timers from stream creation, then advance only to the serialization deadline after upstream closes.
+test(benchmarks): isolate Solid aborted-request warmup batches
+
+Use the existing CodSpeed-only pre-invocation hook to collect between batches. Leave the shared runner, all 40 aborts and their cleanup, and the other 47 workloads unchanged.
 
 Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
-**File**: `packages/router-core/tests/transformStreamWithRouter.test.ts` (modified, +29/-21)
+**File**: `benchmarks/memory/README.md` (modified, +7/-0)
 ```diff
-@@ -4207,40 +4207,48 @@ describe('transformReadableStreamWithRouter — hydration output ordering', () =
-       },
-     }
+@@ -66,6 +66,13 @@ continuity). Never grow an existing scenario for a new case — add a scenario.
+   loop, outside the measurement marker and before CodSpeed forces GC. Promise-only
+   warmup chains can keep WeakRef targets alive through a collection in the same
+   job. Client app setup also runs before the forced GC.
++- Only Solid `aborted-requests` also forces GC after that turn, before each
++  CodSpeed memory invocation. CodSpeed collects before measurement but not
++  between warmups. In [ten alternating pairs on one ARM runner](https://app.codspeed.io/TanStack/router/runs/6b252f14cc7b1bf3c709e53b),
++  peak spread fell from 35.77% to 1.04%. Each batch still runs all 40 aborts
++  without a forced collection or a reset of the handler, URL counter or caches.
++  Compare peaks within the same warmup profile: a lower baseline is not an
++  application memory saving.
+ - Do not force GC inside a measured request loop or poll `heapUsed` to choose
+   how much work to do. Both introduce allocator activity from the harness into
+   the measurement. Footprint scenarios run exactly one large request per
+```
+
+**File**: `benchmarks/memory/server/scenarios/aborted-requests/solid/memory.bench.ts` (modified, +6/-3)
+```diff
+@@ -3,14 +3,17 @@ import {
+   memoryBenchHooks,
+   memoryBenchOptions,
+ } from '#memory-server/bench-utils'
++import { isMemoryInstrumented } from '../../../../turn'
+ import { workloadGroup } from './setup'
  
--    const upstream = createControlledStream<Uint8Array>()
--    const out = transformReadableStreamWithRouter(
--      router as any,
--      upstream.stream as any,
--      { timeoutMs: 25 },
--    )
--    const reader = out.getReader()
--
--    upstream.controller.enqueue(
--      encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
--    )
--    expect(decoder.decode((await reader.read()).value!)).toBe(
--      `<html><body>${SCRIPT_BARRIER_HTML}`,
--    )
--    expect(decoder.decode((await reader.read()).value!)).toBe(
--      '<main>app</main>',
--    )
--
-+    vi.useFakeTimers()
-     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-     const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout')
-     try {
--      upstream.controller.close()
-+      const upstream = createControlledStream<Uint8Array>()
-+      const out = transformReadableStreamWithRouter(
-+        router as any,
-+        upstream.stream as any,
-+        { timeoutMs: 25 },
-+      )
-+      const reader = out.getReader()
+ await workloadGroup.sanity()
  
--      await expect(reader.read()).rejects.toThrow(
--        'Serialization timeout after app render finished',
-+      upstream.controller.enqueue(
-+        encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
-+      )
-+      expect(decoder.decode((await reader.read()).value!)).toBe(
-+        `<html><body>${SCRIPT_BARRIER_HTML}`,
-       )
-+      expect(decoder.decode((await reader.read()).value!)).toBe(
-+        '<main>app</main>',
-+      )
-+
-+      // Ignore the lifetime timer armed at stream creation.
-+      setTimeoutSpy.mockClear()
-+      upstream.controller.close()
-+      const readError = expect(reader.read()).rejects.toThrow(
-+        /^Serialization timeout after app render finished$/,
-+      )
-+      await flush(10)
-+      await vi.advanceTimersByTimeAsync(25)
-+      await readError
-+
-       expect(setRenderFinished).toHaveBeenCalledOnce()
-+      expect(setRenderFinished).toHaveBeenCalledBefore(setTimeoutSpy)
-       expect(setTimeoutSpy).toHaveBeenCalledOnce()
-       expect(setTimeoutSpy).toHaveBeenCalledWith(expect.any(Function), 25)
-       expect(errorSpy).toHaveBeenCalledOnce()
-       expect(cleanup).toHaveBeenCalledTimes(1)
-     } finally {
-       setTimeoutSpy.mockRestore()
-       errorSpy.mockRestore()
-+      vi.useRealTimers()
-     }
-   })
+ test('memory', async ({ bench }) => {
++  // Collect between warmup batches, never between the 40 aborts in a batch.
++  const hooks = memoryBenchHooks(
++    isMemoryInstrumented() ? { before: () => global.gc!() } : undefined,
++  )
+   for (const workload of workloadGroup.workloads) {
+-    await bench(workload.name, memoryBenchHooks(), workload.run).run(
+-      memoryBenchOptions,
+-    )
++    await bench(workload.name, hooks, workload.run).run(memoryBenchOptions)
+   }
  })
 ```
 
 ---
 
-### Incident Patch 2: `59b7e473` (2026-12-15)
-**Commit Message**: perf(start-server-core): transform inline CSS in the request’s manifest clone (#9210)
+### Incident Patch 2: `30279473` (2026-12-16)
+**Commit Message**: perf(react-router): render SSR head tags directly without Asset wrappers (#9044)
 
-perf(start-server-core): transform CSS in the request manifest clone
+* perf(react-router): render SSR head tags directly without Asset wrappers
 
-Skip cloning inline styles and templates for linked requests. For inline requests, transform only styles that have templates and replace their existing values without rebuilding the ordered record.
+On the server path in TanStack Router's HeadContent and HeadContent.dev components, read router matches once via buildTagsFromMatches and render raw <title>, <meta>, <link>, <style>, and <script> elements directly through renderServerAssets / renderServerAsset instead of mounting <Asset> (useMemo), <InlineCssStyle> (useState + useMemo), <Script>, useTags, useHydrated, or useEffect wrappers and serializing JSON.stringify(tag) keys on SSR.
+
+Also branch early in <Asset> on isServer ?? useRouter({ warn: false })?.isServer ?? typeof document === 'undefined' so direct <Asset> usage on SSR bypasses client hooks without regressing client bundle size (-6 B gzip on react-start.minimal, -3 B on react-start.full, -10 B on react-router.full, 0 B raw in Vite/Rolldown).
 
 Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
-**File**: `.changeset/bright-dingos-dress.md` (added, +5/-0)
+* perf(react-router): simplify SSR head rendering with jsxs and zero-spread attrs
+
+- Use jsx/jsxs(Fragment, { children }) in renderServerAssets without
+  per-element keys, avoiding React 19 dev key-getter dictionary-mode
+  deop
+
+**File**: `.changeset/bypass-asset-wrapper-headcontent-ssr.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@tanstack/start-server-core': patch
++'@tanstack/react-router': patch
 +---
 +
-+Avoid copying inline CSS that a request opts out of and transform CSS URLs directly in the request's cloned manifest.
++Reduce server rendering work for `<HeadContent>`, `<Scripts>`, and `<Asset>` by rendering tags directly without client hooks or per-tag React keys.
 ```
 
-**File**: `packages/start-server-core/src/transformAssetUrls.ts` (modified, +24/-41)
+**File**: `packages/react-router/src/Asset.tsx` (modified, +71/-46)
 ```diff
-@@ -180,6 +180,7 @@ function escapeCssString(value: string) {
+@@ -1,6 +1,7 @@
+ 'use client'
+ 
+ import * as React from 'react'
++import { Fragment, jsx, jsxs } from 'react/jsx-runtime'
+ import { isServer } from '@tanstack/router-core/isServer'
+ import { useRouter } from './useRouter'
+ import { useHydrated } from './ClientOnly'
+@@ -27,44 +28,66 @@ function warnScriptSrcAndChildren(
+   }
  }
  
- async function transformInlineCssTemplate(options: {
-+  styles: Record<string, string>
-   stylesheetHref: string
-   template: { strings: Array<string>; urls: Array<string> }
-   transformFn: TransformAssetsFn
-@@ -206,39 +207,8 @@ async function transformInlineCssTemplate(options: {
-     css += escapeCssString(transformed.href) + strings[index + 1]!
-   }
- 
--  return css
--}
--
--async function transformInlineCssStyles(
--  inlineCss: NonNullable<ServerManifest['inlineCss']>,
--  transformFn: TransformAssetsFn,
--) {
--  const transformedStyles: Record<string, string> = {}
--
--  const transformedEntries = await Promise.all(
--    Object.entries(inlineCss.styles).map(async ([stylesheetHref, css]) => {
--      const template = inlineCss.templates?.[stylesheetHref]
--      return [
--        stylesheetHref,
--        template
--          ? await transformInlineCssTemplate({
--              stylesheetHref,
--              template,
--              transformFn,
--            })
--          : css,
--      ] as const
--    }),
--  )
--
--  for (const [stylesheetHref, css] of transformedEntries) {
--    transformedStyles[stylesheetHref] = css
+-export function renderServerScript(
+-  attrs: ScriptAttrs | undefined,
+-  children: string | undefined,
+-  preventScriptHoist?: boolean,
+-  key?: React.Key,
++function renderServerAsset(
++  asset: RouterManagedTag & {
++    preventScriptHoist?: boolean
++  },
++  nonce: string | undefined,
++  props: NonNullable<RouterManagedTag['attrs']> = asset.attrs ?? {},
+ ): React.ReactElement | null {
+-  if (process.env.NODE_ENV !== 'production') {
+-    warnScriptSrcAndChildren(attrs, children)
 -  }
 -
--  return {
--    styles: transformedStyles,
--    ...(inlineCss.templates ? { templates: inlineCss.templates } : {}),
--  }
-+  // The request owns this clone. Replacing existing values preserves CSS order.
-+  options.styles[options.stylesheetHref] = css
- }
- 
- function resolveTransformAssetsCrossOrigin(
-@@ -359,8 +329,11 @@ export async function transformManifestAssets(
-     inlineCss?: boolean
-   },
- ): Promise<ServerManifest> {
-+  if (_opts?.inlineCss === false && source.inlineCss) {
-+    source = { ...source }
-+    delete source.inlineCss
-+  }
-   const manifest = structuredClone(source)
--  const inlineCssEnabled = _opts?.inlineCss !== false
-   const scriptTransforms = new Map<
-     string,
-     Promise<Exclude<TransformAssetResult, string>>
-@@ -381,13 +354,23 @@ export async function transformManifestAssets(
-     return transformed
-   }
- 
--  if (!inlineCssEnabled) {
--    delete manifest.inlineCss
--  } else if (manifest.inlineCss) {
--    manifest.inlineCss = await transformInlineCssStyles(
--      manifest.inlineCss,
--      transformFn,
+-  if (attrs?.src) {
+-    if (!preventScriptHoist) {
+-      return <script key={key} {...attrs} />
+-    }
+-
+-    return (
+-      <script
+-        key={key}
+-        {...attrs}
+-        // React hoists async src scripts into <head> during SSR unless they
+-        // have an event handler. TanStack Start's client entry must stay after
+-        // router dehydration.
+-        onLoad={noopScriptHandler}
+-      />
 -    )
-+  if (manifest.inlineCss?.templates) {
-+    const { styles, templates } = manifest.inlineCss
-+    const pending: Array<Promise<void>> = []
-+    for (const stylesheetHref of Object.keys(styles)) {
-+      const template = templates[stylesheetHref]
-+      if (template) {
-+        pending.push(
-+          transformInlineCssTemplate({
-+            styles,
-+            stylesheetHref,
-+            template,
-+            transformFn,
-+          }),
-+        )
+-  }
+-
+-  if (typeof children === 'string') {
+-    return (
+-      <script
+-        key={key}
+-        {...attrs}
+-        dangerouslySetInnerHTML={{ __html: children }}
+-      />
+-    )
++  const { children } = asset
++  switch (asset.tag) {
++    case 'title':
++      props.children = children
++      return jsx('title', props)
++    case 'meta':
++      return jsx('meta', props)
++    case 'link':
++      if (props.precedence == null && props.rel === 'stylesheet') {
++        props.precedence = 'default'
 +      }
-+    }
-+    await Promise.all(pending)
++      props.nonce = nonce
++      return jsx('link', props)
++    case 'style':
++      if (
++        asset.inlineCss &&
++        (process.env.TSS_INLINE_CSS_ENABLED === 'true' ||
++          (process.env.TSS_INLINE_CSS_ENABLED === undefined && isServer))
++      ) {
++        props[INLINE_CSS_HYDRATION_ATTR] = ''
++        props.dangerouslySetInnerHTML = { __html: children ?? '' }
++      } else {
++        props.dangerouslySetInnerHTML =
++          children === undefined ? undefined : { __html: children }
++      }
++      props.nonce = nonce
++      return jsx('style', props)
++    case 'script':
++      if (process.env.NODE_ENV !== 'production') {
++        warnScriptSrcAndChildren(props, children)
++      }
++      if (props.src) {
++        if (asset.preventScriptHoist) {
++          // Keep TanStack Start's async entry after router dehydration.
++          props.onLoad = noopScriptHandler
++        }
++        return jsx('script', props)
++      }
++      return typeof children === 'string' ? (
++        <script {...props} dangerouslySetInnerHTML={{ __html: children }} />
++      ) : null
++    default:
++      return null
+   }
++}
+ 
+-  return null
++export function renderServerAssets(
++  assets: Array<RouterManagedTag>,
++  nonce?: string,
++) {
++  const children = assets.map((asset) => renderServerAsset(asset, nonce))
++  // This server-only list is never reconciled, so it needs no per-tag keys.
++  return jsxs(Fragment, { children })
+ }
+ 
+ function setScriptAttrs(
+@@ -92,8 +115,21 @@ export function Asset(
+     preventScriptHoist?: boolean
+   },
+ ): React.ReactElement | null {
++  // --- Server rendering ---
++  if (
++    isServer ??
++    // eslint-disable-next-line react-hooks/rules-of-hooks -- condition is static
++    useRouter({ warn: false })?.isServer ??
++    typeof document === 'undefined'
++  ) {
++    // React can freeze props in development. Only generated tags own their attrs.
++    return renderServerAsset(asset, asset.nonce, { ...asset.attrs })
++  }
++
++  // --- Client rendering ---
+   const { attrs, children, nonce } = asset
+   // React 19 compares this object by reference before assigning innerHTML.
++  // eslint-disable-next-line react-hooks/rules-of-hooks -- condition is static
+   const innerHTML = React.useMemo(
+     () => (children === undefined ? undefined : { __html: children }),
+     [children],
+@@ -186,20 +222,10 @@ export function Script({
+   asset: {
+     attrs?: ScriptAttrs
+     children?: string
+-    preventScriptHoist?: boolean
+   }
+ }) {
+   const { attrs, children } = asset
+-  // --- Server rendering ---
+-  // eslint-disable-next-line react-hooks/rules-of-hooks -- condition is static
+-  if (isServer ?? useRouter().isServer) {
+-    return renderServerScript(attrs, children, asset.preventScriptHoist)
+-  }
+-
+-  // --- Client rendering ---
+-  // eslint-disable-next-line react-hooks/rules-of-hooks -- condition is static
+   const hydrated = useHydrated()
+-  // eslint-disable-next-line react-hooks/rules-of-hooks -- condition is static
+   const innerHTML = React.useMemo(
+     () => (children === undefined ? undefined : { __html: children }),
+     [children],
+@@ -214,7 +240,6 @@ export function Script({
+     warnScriptSrcAndChildren(attrs, children)
    }
  
-   for (const route of Object.values(manifest.routes)) {
+-  // eslint-disable-next-line react-hooks
 ```
 
-**File**: `packages/start-server-core/tests/transformAssets.test.ts` (modified, +31/-0)
+**File**: `packages/react-router/src/HeadContent.dev.tsx` (modified, +9/-1)
 ```diff
-@@ -379,6 +379,37 @@ describe('transformAssets', () => {
-     })
-   })
+@@ -2,7 +2,8 @@
  
-+  it('keeps inline and linked CSS transforms isolated across requests', async () => {
-+    const source: ServerManifest = {
-+      inlineCss: {
-+        styles: { '/app.css': 'body{background:url(/bg.png)}' },
-+        templates: {
-+          '/app.css': {
-+            strings: ['body{background:url("', '")}'],
-+            urls: ['/bg.png'],
-+          },
-+        },
-+      },
-+      routes: { __root__: { css: ['/app.css'] } },
+ import * as React from 'react'
+ import { DEV_STYLES_ATTR } from '@tanstack/router-core'
+-import { Asset } from './Asset'
++import { isServer } from '@tanstack/router-core/isServer'
++import { Asset, renderServerAssets } from './Asset'
+ import { useRouter } from './useRouter'
+ import { useHydrated } from './ClientOnly'
+ import { useTags } from './headContentUtils'
+@@ -21,10 +22,17 @@ export function HeadContent(props: HeadContentProps) {
+   const tags = useTags(props.assetCrossOrigin)
+   const router = useRouter()
+   const nonce = router.options.ssr?.nonce
++
++  if (isServer ?? router.isServer) {
++    return renderServerAssets(tags, nonce)
++  }
++
++  // eslint-disable-next-line react-hooks/rules-of-hooks -- condition is static
+   const hydrated = useHydrated()
+ 
+   // Fallback cleanup for hydration mismatch cases
+   // Runs when hydration completes to remove any orphaned dev styles links from DOM
++  // eslint-disable-next-line react-hooks/rules-of-hooks -- condition is static
+   React.useEffect(() => {
+     if (hydrated) {
+       document
+```
+
+**File**: `packages/react-router/src/HeadContent.tsx` (modified, +7/-1)
+```diff
+@@ -1,7 +1,8 @@
+ 'use client'
+ 
+ import * as React from 'react'
+-import { Asset } from './Asset'
++import { isServer } from '@tanstack/router-core/isServer'
++import { Asset, renderServerAssets } from './Asset'
+ import { useRouter } from './useRouter'
+ import { useTags } from './headContentUtils'
+ import type { AssetCrossOriginConfig } from '@tanstack/router-core'
+@@ -19,6 +20,11 @@ export function HeadContent(props: HeadContentProps) {
+   const tags = useTags(props.assetCrossOrigin)
+   const router = useRouter()
+   const nonce = router.options.ssr?.nonce
++
++  if (isServer ?? router.isServer) {
++    return renderServerAssets(tags, nonce)
++  }
++
+   return (
+     <>
+       {tags.map((tag) => (
+```
+
+**File**: `packages/react-router/src/Scripts.tsx` (modified, +5/-20)
+```diff
+@@ -5,7 +5,7 @@ import {
+   getSsrBodyScriptParts,
+ } from '@tanstack/router-core'
+ import { isServer } from '@tanstack/router-core/isServer'
+-import { Script, renderServerScript } from './Asset'
++import { Script, renderServerAssets } from './Asset'
+ import { useRouter } from './useRouter'
+ import type { RouterManagedTag } from '@tanstack/router-core'
+ 
+@@ -29,13 +29,13 @@ export const Scripts = () => {
+       router.ssr?.manifest,
+       nonce,
+     )
+-    for (const script of parts[1]) {
++    const manifestScripts: Array<ScriptRenderAsset> = parts[1]
++    for (const script of manifestScripts) {
+       if (typeof script.attrs?.src === 'string') {
+-        const scriptWithHoist = script as ScriptRenderAsset
+-        scriptWithHoist.preventScriptHoist = true
++        script.preventScriptHoist = true
+       }
+     }
+-    return renderServerScripts(
++    return renderServerAssets(
+       composeSsrBodyScripts(
+         parts,
+         router.serverSsr?.takeInitialHydrationScriptTags(),
+@@ -65,18 +65,3 @@ export const Scripts = () => {
+     </>
+   )
+ }
+-
+-function renderServerScripts(scripts: Array<ScriptRenderAsset>) {
+-  return (
+-    <>
+-      {scripts.map((asset, i) =>
+-        renderServerScript(
+-          asset.attrs,
+-          asset.children,
+-          asset.preventScriptHoist,
+-          `tsr-scripts-${asset.tag}-${i}`,
+-        ),
+-      )}
+-    </>
+-  )
+-}
+```
+
+**File**: `packages/react-router/src/headContentUtils.tsx` (modified, +55/-66)
+```diff
+@@ -24,18 +24,19 @@ function buildTagsFromMatches(
+   assetCrossOrigin?: AssetCrossOriginConfig,
+ ): Array<RouterManagedTag> {
+   matches = _getAssetMatches(matches)
+-  const routeMeta = matches
+-    .map((match) => match.meta)
+-    .filter((meta) => meta !== undefined)
+-
+   const resultMeta: Array<RouterManagedTag> = []
+   const metaByAttribute: Record<string, true> = {}
+   let title: RouterManagedTag | undefined
+-  for (let i = routeMeta.length - 1; i >= 0; i--) {
+-    const metas = routeMeta[i]!
++  for (let i = matches.length - 1; i >= 0; i--) {
++    const metas = matches[i]!.meta
++    if (!metas) {
++      continue
 +    }
+     for (let j = metas.length - 1; j >= 0; j--) {
+       const m = metas[j]
+-      if (!m) continue
++      if (!m) {
++        continue
++      }
+ 
+       if (m.title) {
+         if (!title) {
+@@ -62,9 +63,8 @@ function buildTagsFromMatches(
+         if (attribute) {
+           if (metaByAttribute[attribute]) {
+             continue
+-          } else {
+-            metaByAttribute[attribute] = true
+           }
++          metaByAttribute[attribute] = true
+         }
+ 
+         resultMeta.push({
+@@ -93,23 +93,45 @@ function buildTagsFromMatches(
+   }
+   resultMeta.reverse()
+ 
+-  const constructedLinks = matches
+-    .flatMap((match) => match.links ?? [])
+-    .filter((link) => link !== undefined)
+-    .map((link) => ({
+-      tag: 'link',
+-      attrs: {
+-        ...link,
+-        nonce,
+-      },
+-    })) satisfies Array<RouterManagedTag>
+-
+   const manifest = router.ssr?.manifest
++  const preloadLinks: Array<RouterManagedTag> = []
++  const constructedLinks: Array<RouterManagedTag> = []
+   const manifestCssTags: Array<RouterManagedTag> = []
+-  if (manifest) {
+-    matches.forEach((match) => {
+-      const css = manifest.routes[match.routeId]?.css
+-      css?.forEach((link) => {
++  const styles: Array<RouterManagedTag> = []
++  const headScripts: Array<RouterManagedTag> = []
 +
-+    const [inline, linked] = await Promise.all([
-+      transformManifestAssets(source, ({ url }) => `/inline${url}`),
-+      transformManifestAssets(source, ({ url }) => `/linked${url}`, {
-+        inlineCss: false,
-+      }),
-+    ])
++  for (const match of matches) {
++    match.links?.forEach((link) => {
++      if (link) {
++        constructedLinks.push({ tag: 'link', attrs: { ...link, nonce } })
++      }
++    })
++    match.styles?.forEach((style) => {
++      if (style) {
++        const { children, ...attrs } = style
++        attrs.nonce = nonce
++        styles.push({
++          tag: 'style',
++          attrs,
++          children: children as string | undefined,
++        })
++      }
++    })
++    match.headScripts?.forEach((script) => {
++      if (script) {
++        const { children, ...attrs } = script
++        attrs.nonce = nonce
++        headScripts.push({
++          tag: 'script',
++          attrs,
++          children: children as string | undefined,
++        })
++      }
++    })
 +
-+    expect(inline.inlineCss?.styles['/app.css']).toBe(
-+      'body{background:url("/inline/bg.png")}',
-+    )
-+    expect(linked.inlineCss).toBeUndefined()
-+    expect(linked.routes.__root__?.css).toEqual(['/linked/app.css'])
-+    expect(source.inlineCss?.styles['/app.css']).toBe(
-+      'body{background:url(/bg.png)}',
-+    )
++    if (manifest) {
++      const route = manifest.routes[match.routeId]
++      route?.css?.forEach((link) => {
+         const resolvedLink = resolveManifestCssLink(link)
+         manifestCssTags.push({
+           tag: 'link',
+@@ -124,25 +146,7 @@ function buildTagsFromMatches(
+           },
+         })
+       })
+-    })
+-
+-    if (manifest.inlineStyle) {
+-      manifestCssTags.push({
+-        tag: 'style',
+-        attrs: {
+-          ...manifest.inlineStyle.attrs,
+-          nonce,
+-        },
+-        children: manifest.inlineStyle.children,
+-        inlineCss: true,
+-      })
+-    }
+-  }
+-
+-  const preloadLinks: Array<RouterManagedTag> = []
+-  if (manifest) {
+-    matches.forEach((match) => {
+-      manifest.routes[match.routeId]?.preloads?.forEach((preload) => {
++      route?.preloads?.forEach((preload) => {
+         preloadLinks.push({
+           tag: 'link',
+           attrs: {
+@@ -151,32 +155,17 @@ function buildTagsFromMatches(
+           },
+         })
+       })
+-    })
++    }
+   }
+ 
+-  const styles = matches
+-    .flatMap((match) => match.styles ?? [])
+-    .filter((style) => style !== undefined)
+-    .map(({ children, ...attrs }) => ({
++  if (manifest?.inlineStyle) {
++    manifestCssTags.push({
+       tag: 'style',
+-      attrs: {
+-        ...attrs,
+-        nonce,
+-      },
+-      children: children as string | undefined,
+-    })) satisfies Array<RouterManagedTag>
+-
+-  const headScripts = matches
+-    .flatMap((match) => match.headScripts ?? [])
+-    .filter((script) => script !== undefined)
+-    .map(({ children, ...script }) => ({
+-      tag: 'script',
+-      attrs: {
+-        ...script,
+-        nonce,
+-      },
+-      children: children as string | undefined,
+-    })) satisfies Array<RouterManagedTag>
++      attrs: { ...manifest.inlineStyle.attrs, nonce },
++      children: manifest.inlineStyle.children,
++      inlineCss: true,
++    })
++  }
+ 
+   const tags: Array<RouterManagedTag> = []
+   appendUniqueUserTags(tags, resultMeta)
+```
+
+**File**: `packages/react-router/tests/Asset.test.tsx` (modified, +218/-0)
+```diff
+@@ -221,3 +221,221 @@ test('renders script assets on the server without hoisting when preventScriptHoi
+     warnSpy.mockRestore()
+   }
+ })
++
++test('renders non-script head assets directly on the server with precedence, nonce, and inlineCss', () => {
++  vi.stubEnv('TSS_INLINE_CSS_ENABLED', 'true')
++  const existingInlineStyle = document.createElement('style')
++  existingInlineStyle.setAttribute('data-tsr-inline-css', '')
++  existingInlineStyle.textContent = '.client-dom-only{color:purple}'
++  document.head.appendChild(existingInlineStyle)
++
++  const router = createRouter({
++    routeTree: createRootRoute(),
++    history: createMemoryHistory(),
++    isServer: true,
 +  })
 +
-   it('preserves inline CSS style order when template transforms resolve out of order', async () => {
-     const resolvers = new Map<string, (value: string) => void>()
-     const transformFn = vi.fn((context) => {
++  try {
++    const html = ReactDOMServer.renderToString(
++      <RouterContextProvider router={router}>
++        <html>
++          <head>
++            <Asset tag="title" attrs={{ lang: 'en' }}>
++              Server Title
++            </Asset>
++            <Asset
++              tag="meta"
++              attrs={{ name: 'description', content: 'Server desc' }}
++            />
++            <Asset
++              tag="link"
++              attrs={{ rel: 'stylesheet', href: '/default-precedence.css' }}
++              nonce="ssr-nonce"
++            />
++            <Asset
++              tag="link"
++              attrs={{
++                rel: 'stylesheet',
++                href: '/custom-precedence.css',
++                precedence: 'high',
++              }}
++              nonce="ssr-nonce"
++            />
++            <Asset
++              tag="link"
++              attrs={{ rel: 'icon', href: '/favicon.ico' }}
++              nonce="ssr-nonce"
++            />
++            <Asset
++              tag="style"
++              attrs={{ id: 'regular-style' }}
++              nonce="ssr-nonce"
++            >
++              {'.regular{color:red}'}
++            </Asset>
++            <Asset
++              tag="style"
++              attrs={{
++                id: 'empty-style',
++                dangerouslySetInnerHTML: { __html: '.stale{color:red}' },
++              }}
++            />
++            <Asset
++              tag="style"
++              attrs={{ id: 'inline-css-style' }}
++              inlineCss
++              nonce="ssr-nonce"
++            >
++              {'.inline{color:blue}'}
++            </Asset>
++            <Asset
++              tag="style"
++              attrs={{ id: 'inline-css-placeholder' }}
++              inlineCss
++              nonce="ssr-nonce"
++            />
++          </head>
++          <body />
++        </html>
++      </RouterContextProvider>,
++    )
++
++    const doc = new DOMParser().parseFromString(html, 'text/html')
++
++    const title = doc.head.querySelector('title')
++    expect(title?.textContent).toBe('Server Title')
++    expect(title?.getAttribute('lang')).toBe('en')
++
++    const meta = doc.head.querySelector('meta[name="description"]')
++    expect(meta?.getAttribute('content')).toBe('Server desc')
++
++    const defaultCss = doc.head.querySelector(
++      'link[href="/default-precedence.css"]',
++    )
++    expect(defaultCss?.getAttribute('rel')).toBe('stylesheet')
++    expect(defaultCss?.getAttribute('data-precedence')).toBe('default')
++    expect(defaultCss?.getAttribute('nonce')).toBe('ssr-nonce')
++
++    const customCss = doc.head.querySelector(
++      'link[href="/custom-precedence.css"]',
++    )
++    expect(customCss?.getAttribute('data-precedence')).toBe('high')
++    expect(customCss?.getAttribute('nonce')).toBe('ssr-nonce')
++
++    const icon = doc.head.querySelector('link[rel="icon"]')
++    expect(icon?.getAttribute('href')).toBe('/favicon.ico')
++    expect(icon?.hasAttribute('data-precedence')).toBe(false)
++    expect(icon?.getAttribute('nonce')).toBe('ssr-nonce')
++
++    const regularStyle = doc.head.querySelector('style#regular-style')
++    expect(regularStyle?.textContent).toBe('.regular{color:red}')
++    expect(regularStyle?.getAttribute('nonce')).toBe('ssr-nonce')
++    expect(regularStyle?.hasAttribute('data-tsr-inline-css')).toBe(false)
++
++    const emptyStyle = doc.head.querySelector('style#empty-style')
++    expect(emptyStyle?.textContent).toBe('')
++
++    const inlineCssStyle = doc.head.querySelector('style#inline-css-style')
++    expect(inlineCssStyle?.textContent).toBe('.inline{color:blue}')
++    expect(inlineCssStyle?.getAttribute('nonce')).toBe('ssr-nonce')
++    expect(inlineCssStyle?.getAttribute('data-tsr-inline-css')).toBe('')
++
++    const inlineCssPlaceholder = doc.head.querySelector(
++      'style#inline-css-placeholder',
++    )
++    expect(inlineCssPlaceholder?.getAttribute('data-tsr-inline-css')).toBe('')
++    expect(inlineCssPlaceholder?.textContent).toBe('')
++
++    expect(html).not.toContain('client-dom-only')
++    expect(html).not.toContain('suppressHydrationWarning')
++  } finally {
++    existingInlineStyle.remove()
++  }
++})
++
++test('renders non-script Asset outside RouterContextProvider without warning', () => {
++  const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
++  try {
++    c
+```
+
+**File**: `packages/react-router/tests/HeadContent.test.tsx` (added, +790/-0)
+```diff
+@@ -0,0 +1,790 @@
++import { afterEach, describe, expect, test, vi } from 'vitest'
++import { act, cleanup, waitFor } from '@testing-library/react'
++import { hydrateRoot } from 'react-dom/client'
++import ReactDOMServer from 'react-dom/server'
++import {
++  DEV_STYLES_ATTR,
++  createInlineCssStyleAsset,
++} from '@tanstack/router-core'
++import {
++  HeadContent,
++  Link,
++  Outlet,
++  RouterContextProvider,
++  RouterProvider,
++  createMemoryHistory,
++  createRootRoute,
++  createRoute,
++  createRouter,
++} from '../src'
++import { HeadContent as DevHeadContent } from '../src/HeadContent.dev'
++import type { Manifest } from '@tanstack/router-core'
++
++afterEach(() => {
++  cleanup()
++  vi.unstubAllEnvs()
++  document.head.innerHTML = ''
++})
++
++describe('HeadContent SSR', () => {
++  test('renders title, meta, links, manifest CSS/preloads, inlineCss, styles, and head scripts in order', async () => {
++    vi.stubEnv('TSS_INLINE_CSS_ENABLED', 'true')
++
++    const rootRoute = createRootRoute({
++      head: () => ({
++        meta: [
++          { title: 'Root Title' },
++          { name: 'description', content: 'Root description' },
++          { property: 'og:site_name', content: 'TanStack Router' },
++          {
++            'script:ld+json': {
++              '@context': 'https://schema.org',
++              '@type': 'WebSite',
++              name: 'TanStack Router',
++            },
++          },
++        ],
++        links: [
++          { rel: 'icon', href: '/favicon.ico' },
++          { rel: 'stylesheet', href: '/route-default.css' },
++          {
++            rel: 'stylesheet',
++            href: '/route-custom.css',
++            precedence: 'high',
++          },
++        ],
++        styles: [
++          { id: 'route-style', children: '.route-style{color:green}' },
++          { id: 'route-empty-style' },
++        ],
++        scripts: [
++          { src: '/head-ext.js', async: true },
++          { id: 'head-inline', children: 'window.__headInline = 1' },
++          {
++            id: 'head-json',
++            type: 'application/json',
++            children: '{"head":true}',
++          },
++          { id: 'head-empty', children: '' },
++          { id: 'head-omitted', type: 'module' },
++        ],
++      }),
++      component: () => (
++        <html>
++          <head>
++            <HeadContent
++              assetCrossOrigin={{
++                script: 'anonymous',
++                stylesheet: 'use-credentials',
++              }}
++            />
++          </head>
++          <body>
++            <Outlet />
++          </body>
++        </html>
++      ),
++    })
++
++    const indexRoute = createRoute({
++      path: '/',
++      getParentRoute: () => rootRoute,
++      head: () => ({
++        meta: [
++          { title: 'Index Title' },
++          undefined,
++          { name: 'description', content: 'Index description' },
++        ],
++        links: [
++          { rel: 'icon', href: '/favicon.ico' },
++          undefined,
++          { rel: 'alternate', href: '/index.xml' },
++        ],
++        styles: [
++          { id: 'route-style', children: '.route-style{color:green}' },
++          undefined,
++          { id: 'index-style', children: '.index{color:blue}' },
++        ],
++        scripts: [
++          { id: 'head-inline', children: 'window.__headInline = 1' },
++          undefined,
++          { id: 'index-inline', children: 'window.__index = 1' },
++        ],
++      }),
++      component: () => <div>Index</div>,
++    })
++
++    const router = createRouter({
++      history: createMemoryHistory({ initialEntries: ['/'] }),
++      routeTree: rootRoute.addChildren([indexRoute]),
++      isServer: true,
++      ssr: { nonce: 'head-nonce' },
++    })
++
++    const manifest: Manifest = {
++      inlineStyle: createInlineCssStyleAsset('.inline-shell{color:navy}'),
++      routes: {
++        [rootRoute.id]: {
++          preloads: ['/assets/root.js'],
++          css: ['/assets/manifest.css'],
++        },
++      },
++    }
++    router.ssr = { manifest }
++
++    await router.load()
++
++    const html = ReactDOMServer.renderToString(
++      <RouterProvider router={router} />,
++    )
++    expect(html).not.toContain('suppressHydrationWarning')
++    expect(html).not.toContain('head-omitted')
++
++    const doc = new DOMParser().parseFromString(html, 'text/html')
++    const headChildren = Array.from(doc.head.children)
++
++    expect(doc.head.querySelector('title')?.textContent).toBe('Index Title')
++
++    const cspNonceMeta = doc.head.querySelector('meta[property="csp-nonce"]')
++    expect(cspNonceMeta?.getAttribute('content')).toBe('head-nonce')
++
++    const descMeta = doc.head.querySelector('meta[name="description"]')
++    expect(descMeta?.getAttribute('content')).toBe('Index description')
++    expect(doc.head.querySelectorAll('meta[name="description"]')).toHaveLength(
++      1,
++    )
++
++    const ldJson = doc.head.querySelector('script[type="application/ld+json"]')
++    expect(ldJson?.textContent).toContain('TanStack Router')
++
++    const preload = doc.head.quer
 ```
 
 ---
 
-### Incident Patch 3: `de1c093c` (2026-12-15)
-**Commit Message**: perf(router-core): derive script matches from split SSR close prefixes (#9205)
+### Incident Patch 3: `bd2cf747` (2026-12-19)
+**Commit Message**: fix(benchmarks): reject stale bundle-size variant dependencies (#9171)
 
-Reuse the document-close overlap offset to recover a trailing < or </ without rescanning the withheld bytes.
+* fix(benchmarks): reject stale bundle-size variant dependencies
+
+Pair package inputs with their built dist contents after successful Nx builds. Verify shared dependencies before reusing measurements and before publishing new cache entries so reverting an adapter cannot silently mix builds.
 
 Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
-**File**: `.changeset/wide-pots-dream.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@tanstack/router-core': patch
-+---
-+
-+Avoid rescanning split HTML closing tags when tracking where to insert hydration scripts in React SSR streams.
-```
+* fix(benchmarks): avoid requiring the unused React peer for other frameworks
 
-**File**: `packages/router-core/src/ssr/transformStreamWithRouter.ts` (modified, +3/-1)
-```diff
-@@ -724,7 +724,9 @@ function makeMergeStream(
-       useScriptCloseSafePoints &&
-       hydrationOutput!.state !== HydrationScriptOutputState.Done
-     ) {
--      advanceScriptCloseTail(getSafePointMatcher(), carry)
-+      // After skipping any overlapping `</body>`, only `<` or `</` can start `</script>`.
-+      const tailLength = carry.length - prefixLength
-+      getSafePointMatcher().matched = tailLength <= 2 ? tailLength : 0
-     }
-     insertionBoundary = useRecordEndSafePoints && atRecordEnd
-     return enqueueAppBytes(carry)
-```
+The router plugin references its target adapter by name. Only traverse its optional React peer through actual React dependencies, so a React-only edit cannot block Solid and Vue probes.
 
-**File**: `packages/router-core/tests/transformStreamWithRouter.test.ts` (modified, +56/-0)
+Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+
+**File**: `benchmarks/bundle-size/README.md` (modified, +6/-4)
 ```diff
-@@ -1897,6 +1897,62 @@ describe('transformReadableStreamWithRouter — cleanup side-effects', () => {
-     },
-   )
+@@ -180,25 +180,27 @@ Shared options:
  
-+  test.each(
-+    internalSplitOffsets(DOCUMENT_CLOSE).flatMap((length) =>
-+      [true, false].map((readyFirst) => ({ length, readyFirst })),
-+    ),
-+  )(
-+    'resumes a script after $length withheld bytes (ready first: $readyFirst)',
-+    async ({ length, readyFirst }) => {
-+      const late = createDeferred<string>()
-+      const router = createRealSsrRouter({ late: late.promise })
-+      const ssr = attachRouterServerSsrUtils({ router, manifest: undefined })
-+      await router.load()
-+      await ssr.dehydrate()
-+      const shell = renderInitialScripts(ssr.takeInitialHydrationScriptTags()!)
-+      const upstream = makeManualUpstream()
-+      const stream = transformReadableStreamWithRouter(
-+        router,
-+        upstream.stream,
-+        {
-+          rendererSafePoint: 'script-close',
-+        },
-+      )
-+      const reader = stream.getReader()
-+      const opening = '<script>// </scr'
-+      const carry = DOCUMENT_CLOSE.slice(0, length)
-+      const suffix = carry.endsWith('</')
-+        ? 'script>'
-+        : carry.endsWith('<')
-+          ? '/script>'
-+          : 'ipt>more()</script>'
+ ### How variant builds work
+ 
++Before using a scenario for the first time, run `pnpm benchmark:bundle-size:run --scenario <ids>`. After a successful Nx package build, the runner records hashes of each built package's inputs and `dist/` contents in `benchmarks/bundle-size/.work/builds/`. `--skip-package-builds` does not record builds. `--build-projects` only covers the selected projects and their dependencies.
 +
-+      upstream.push(shell + opening + carry)
-+      expect(decoder.decode((await reader.read()).value)).toBe(shell)
-+      expect(decoder.decode((await reader.read()).value)).toBe(opening)
-+      if (readyFirst) {
-+        late.resolve('ready')
-+        await flush(20)
+ The tools do not use Nx. They work like this:
+ 
+ 1. Diff `packages/` (or `--paths <pathspecs>`) between the working tree and the merge-base of `HEAD` and `--base` (default `origin/main`). Untracked files count as added. The changed file contents are read once at startup, so later edits to them do not mix into a run. Other files of a changed package are read from disk when it is built, so do not edit them during a run. The diff pins its own format (`a/` and `b/` prefixes, no color, no external diff driver, blank context lines kept), so user git settings such as `diff.mnemonicPrefix`, `diff.noprefix`, or `diff.suppressBlankEmpty` do not affect it.
+ 2. Keep only changed packages that the selected scenarios use: the scenario's package and its workspace `dependencies`, `peerDependencies`, and `optionalDependencies`, transitively. Other changed packages are listed as ignored and are not built.
+ 3. Build each remaining changed package with Vite from its own `vite.config.ts`, ES format only, without declarations or CommonJS. If the package's `build` script also runs `tsc -p <config>`, as the Solid packages do for `dist/source`, that output is replayed with per-file TypeScript transpilation.
+-4. Cache each package build by a hash of `pnpm-lock.yaml` and the root `tsconfig.json` (which pin the build toolchain), the package's top-level files, `src/`, and the overlaid contents in `benchmarks/bundle-size/.work/packages/` (gitignored). Each package keeps its 40 newest builds; builds used in the last hour are never pruned. A cached package costs nothing, and a fresh one usually takes well under a second. A build is written to a private temporary directory and renamed into place when complete, so a cache entry is either complete or absent.
+-5. Build the scenario with a plugin that redirects imports of a changed package's `dist/` files to its variant build. Files that exist only in the variant build, such as new source files, resolve there too. Modules from a variant build get the `sideEffects` setting of their package's `package.json`, as they would from `dist/`. Standalone router scenarios build in memory, and their measurements (plus emitted JS and source maps for the attribution tools) are cached under `benchmarks/bundle-size/.work/scenarios/` by toolchain, Node zlib/brotli versions, scenario files, variant package hashes, and the `dist/` metadata of unchanged dependencies, so repeated runs of `probe`, `heatmap`, `branch-diff`, and `hunks` skip Vite entirely. TanStack Start scenarios are not cached: they always build, writing to `benchmarks/bundle-size/.work/dist/run-<pid>/`, never to the shared `dist/`, and that output is deleted when the process exits.
++4. Cache each package build by a hash of the Node version, `pnpm-lock.yaml`, the root and benchmark `tsconfig.json`, the package's top-level files, `src/`, and the overlaid contents in `benchmarks/bundle-size/.work/packages/` (gitignored). Each package keeps its 40 newest builds; builds used in the last hour are never pruned. A build is written to a private temporary directory and renamed into place when complete, so a cache entry is either complete or absent.
++5. Before building a scenario or returning a cached measurement, check the recorded inputs and `dist/` contents of dependencies without a variant. If either differs or the build cannot be verified, the tool names the package and stops. Rerun `pnpm benchmark:bundle-size:run --scenario <ids>` without `--skip-package-builds` to refresh it. This also applies after reverting edits or deleting `.work/`.
++6. Build the scenario with a plugin that redirects imports of a changed package's `dist/` files to its variant build. Files that exist only in the variant build, such as new source files, resolve there too. Modules from a variant build get the `sideEffects` setting of their package's `package.json`, as they would from `dist/`. Standalone router scenarios build in memory, and their measurements (plus emitted JS and source maps for the attribution tools) are cached under `benchmarks/bundle-size/.work/scenarios/` by toolchain, Node zlib/brotli versions, scenario files, variant package hashes, and verified dependency hashes, so repeated runs of `probe`, `heatmap`, `branch-diff`, and `hunks` skip Vite entirely. TanStack Start scenarios are not cached: they always build, writing to `benchmarks/bundle-size/.work/dist/run-<pid>/`, never to the shared `dist/`, and that output is deleted when the process exits.
+ 
+ Source files and working tree edits are never modified. Reverts an
+```
+
+**File**: `scripts/benchmarks/bundle-size/measure.mjs` (modified, +7/-4)
+```diff
+@@ -16,6 +16,7 @@ import {
+   benchmarkRow,
+   parseMaybeDataJs,
+ } from './history-data.mjs'
++import { recordPackageBuilds } from './package-inputs.mjs'
+ 
+ let viteModulePromise
+ function loadVite() {
+@@ -501,10 +502,12 @@ function buildRequiredPackages({
+     args.push('--skipNxCache')
+   }
+ 
+-  execFileSync(process.env.npm_execpath || 'pnpm', args, {
+-    cwd: repoRoot,
+-    stdio: 'inherit',
+-    env: process.env,
++  recordPackageBuilds(projects, () => {
++    execFileSync(process.env.npm_execpath || 'pnpm', args, {
++      cwd: repoRoot,
++      stdio: 'inherit',
++      env: process.env,
++    })
+   })
+ 
+   return projects
+```
+
+**File**: `scripts/benchmarks/bundle-size/package-inputs.mjs` (added, +223/-0)
+```diff
+@@ -0,0 +1,223 @@
++import { createHash, hash as digest } from 'node:crypto'
++import fs from 'node:fs'
++import path from 'node:path'
++
++import { repoRoot } from './git-diff.mjs'
++
++export const workRoot = path.join(repoRoot, 'benchmarks/bundle-size/.work')
++// Bump when the variant build or cache layout changes so cached builds are rebuilt.
++export const CACHE_VERSION = '5'
++
++/** @type {Map<string, {dir: string, json: any}> | undefined} */
++let workspacePackages
++
++/** Workspace packages by name, with repo-relative dirs. */
++function readWorkspacePackages() {
++  if (!workspacePackages) {
++    workspacePackages = new Map()
++    for (const entry of fs.readdirSync(path.join(repoRoot, 'packages'))) {
++      const file = path.join(repoRoot, 'packages', entry, 'package.json')
++      if (fs.existsSync(file)) {
++        const json = JSON.parse(fs.readFileSync(file, 'utf8'))
++        workspacePackages.set(json.name, { dir: `packages/${entry}`, json })
 +      }
-+      upstream.push(suffix)
-+      const bytes = (await reader.read()).value!
-+      expect(
-+        decoder.decode(structuredClone(bytes, { transfer: [bytes.buffer] })),
-+      ).toBe(carry)
-+      expect(decoder.decode((await reader.read()).value)).toBe(suffix)
-+      if (!readyFirst) {
-+        late.resolve('ready')
-+        await flush(20)
++    }
++  }
++  return workspacePackages
++}
++
++/**
++ * Repo-relative dirs of the workspace packages that the scenarios' runtime
++ * packages (`packageName` and `buildProjects`) depend on, transitively.
++ * @param {Array<{packageName: string, buildProjects?: string[]}>} scenarios
++ */
++export function scenarioPackageDirs(scenarios) {
++  const packages = readWorkspacePackages()
++  const pending = scenarios.flatMap((scenario) => [
++    scenario.packageName,
++    ...(scenario.buildProjects || []),
++  ])
++  /** @type {Set<string>} */
++  const dirs = new Set()
++  while (pending.length > 0) {
++    const entry = packages.get(/** @type {string} */ (pending.pop()))
++    if (!entry || dirs.has(entry.dir)) {
++      continue
++    }
++    dirs.add(entry.dir)
++    for (const field of [
++      'dependencies',
++      'peerDependencies',
++      'optionalDependencies',
++    ]) {
++      for (const name of Object.keys(entry.json[field] || {})) {
++        // The plugin targets the scenario's adapter. React scenarios already
++        // include it directly; its optional peer isn't used by Solid or Vue.
++        if (
++          field === 'peerDependencies' &&
++          entry.json.name === '@tanstack/router-plugin' &&
++          name === '@tanstack/react-router' &&
++          entry.json.peerDependenciesMeta?.[name]?.optional
++        ) {
++          continue
++        }
++        pending.push(name)
 +      }
-+      upstream.push('<p>tail</p>' + DOCUMENT_CLOSE)
-+      upstream.close()
-+      reader.releaseLock()
-+      const rest = await readAll(stream)
-+      expect(rest).toMatch(/^<script>[\s\S]*ready/)
-+      expect(rest.endsWith('</script><p>tail</p>' + DOCUMENT_CLOSE)).toBe(true)
-+    },
++    }
++  }
++  return dirs
++}
++
++/** @param {string} dir */
++function listFiles(dir) {
++  if (!fs.existsSync(dir)) {
++    return []
++  }
++  return fs
++    .readdirSync(dir, { recursive: true, withFileTypes: true })
++    .filter((entry) => entry.isFile())
++    .map((entry) => path.join(entry.parentPath, entry.name))
++}
++
++// Reuse file digests across hunks in one process only. A new command always
++// reads the bytes, even if a checkout or cache restore preserved timestamps.
++/** @type {Map<string, {ino: bigint, ctimeNs: bigint, mtimeNs: bigint, hash: Buffer}>} */
++const fileHashes = new Map()
++
++/** @param {string} file */
++function fileHash(file) {
++  const { ino, ctimeNs, mtimeNs } = fs.statSync(file, { bigint: true })
++  const cached = fileHashes.get(file)
++  if (
++    cached &&
++    cached.ino === ino &&
++    cached.ctimeNs === ctimeNs &&
++    cached.mtimeNs === mtimeNs
++  ) {
++    return cached.hash
++  }
++  const hash = digest('sha256', fs.readFileSync(file), 'buffer')
++  fileHashes.set(file, { ino, ctimeNs, mtimeNs, hash })
++  return hash
++}
++
++/** The lockfile pins Vite, Rolldown, `@tanstack/vite-config` and TypeScript. */
++export function readToolchainHash() {
++  const hash = createHash('sha256').update(process.version)
++  for (const file of [
++    'pnpm-lock.yaml',
++    'tsconfig.json',
++    'benchmarks/bundle-size/tsconfig.json',
++  ]) {
++    hash.update(fileHash(path.join(repoRoot, file)))
++  }
++  return hash.digest()
++}
++
++/**
++ * Hashes everything that can change a package build: the toolchain
++ * (`pnpm-lock.yaml` and the root `tsconfig.json`), top-level config files,
++ * `src/`, and the overlay.
++ * @param {string} packageDir absolute
++ * @param {Map<string, string | null>} [overlay]
++ */
++export function packageInputHash(packageDir, overlay = new Map()) {
++  const hash = createHash('sha256')
++    .update(CACHE_VERSION)
++    .update(readToolchainHash())
++  const topLevel = fs
++    .readdirSync(packageDir, { withFileTypes: true })
++    .filter((entry) => entry.isFile())
++    .map((entry) => path.join(packageDir, entry.name))
++  const srcDir = path.join(packageDir, 'src')
++  const files = new Set([...topLevel, ...listFiles(srcDir)])
++  for (const file of overlay.keys()) {
++    if (file.startsWith(srcDir + path.sep)) {
++      files.add(file)
++    }
++  }
++  for (const file of [...files].sort()) {
++    const content = overlay.get(file)
++    hash.update(`\0${path.relative(packageDir, file)}\0`)
++    if (content === undefined) {
++      hash.update(fileHash(file))
++    } else {
++      hash.update(
++        content === null ? '\0deleted' : digest('sha256', content, 'buffer'),
++  
+```
+
+**File**: `scripts/benchmarks/bundle-size/variants.mjs` (modified, +54/-167)
+```diff
+@@ -17,10 +17,17 @@ import {
+   resolveBundleFiles,
+   resolveManifestBundleFiles,
+ } from './measure.mjs'
++import {
++  CACHE_VERSION,
++  packageInputHash,
++  readToolchainHash,
++  scenarioPackageDirs,
++  verifiedPackageHash,
++  workRoot,
++} from './package-inputs.mjs'
++
++export { scenarioPackageDirs, workRoot }
+ 
+-export const workRoot = path.join(repoRoot, 'benchmarks/bundle-size/.work')
+-// Bump when the variant build or cache layout changes so cached builds are rebuilt.
+-const CACHE_VERSION = '4'
+ const MAX_CACHED_BUILDS_PER_PACKAGE = 40
+ // Builds used within the last hour are kept so long runs never prune their own inputs.
+ const CACHE_GRACE_MS = 60 * 60 * 1000
+@@ -49,54 +56,6 @@ export function resolveVariantScenarios(value) {
+   return scenarios
+ }
+ 
+-/** @type {Map<string, {dir: string, json: any}> | undefined} */
+-let workspacePackages
+-
+-/** Workspace packages by name, with repo-relative dirs. */
+-function readWorkspacePackages() {
+-  if (!workspacePackages) {
+-    workspacePackages = new Map()
+-    for (const entry of fs.readdirSync(path.join(repoRoot, 'packages'))) {
+-      const file = path.join(repoRoot, 'packages', entry, 'package.json')
+-      if (fs.existsSync(file)) {
+-        const json = JSON.parse(fs.readFileSync(file, 'utf8'))
+-        workspacePackages.set(json.name, { dir: `packages/${entry}`, json })
+-      }
+-    }
+-  }
+-  return workspacePackages
+-}
+-
+-/**
+- * Repo-relative dirs of the workspace packages that the scenarios' runtime
+- * packages (`packageName` and `buildProjects`) depend on, transitively.
+- * @param {Array<{packageName: string, buildProjects?: string[]}>} scenarios
+- */
+-export function scenarioPackageDirs(scenarios) {
+-  const packages = readWorkspacePackages()
+-  const pending = scenarios.flatMap((scenario) => [
+-    scenario.packageName,
+-    ...(scenario.buildProjects || []),
+-  ])
+-  /** @type {Set<string>} */
+-  const dirs = new Set()
+-  while (pending.length > 0) {
+-    const entry = packages.get(/** @type {string} */ (pending.pop()))
+-    if (!entry || dirs.has(entry.dir)) {
+-      continue
+-    }
+-    dirs.add(entry.dir)
+-    for (const field of [
+-      'dependencies',
+-      'peerDependencies',
+-      'optionalDependencies',
+-    ]) {
+-      pending.push(...Object.keys(entry.json[field] || {}))
+-    }
+-  }
+-  return dirs
+-}
+-
+ /**
+  * Workspace package dirs whose `dist/` or variant output affects building
+  * `scenario` (its runtime closure plus `@tanstack/router-plugin`'s closure for
+@@ -111,80 +70,6 @@ export function scenarioCachePackageDirs(scenario) {
+   )
+ }
+ 
+-/** @param {string} dir */
+-function listFiles(dir) {
+-  if (!fs.existsSync(dir)) {
+-    return []
+-  }
+-  return fs
+-    .readdirSync(dir, { recursive: true, withFileTypes: true })
+-    .filter((entry) => entry.isFile())
+-    .map((entry) => path.join(entry.parentPath, entry.name))
+-}
+-
+-/**
+- * @param {string} file
+- * @param {Overlay} overlay
+- */
+-function readWithOverlay(file, overlay) {
+-  const content = overlay.get(file)
+-  return content !== undefined ? content : fs.readFileSync(file, 'utf8')
+-}
+-
+-/** @type {Buffer | undefined} */
+-let toolchainHash
+-
+-/**
+- * The lockfile pins vite, rolldown, `@tanstack/vite-config` and TypeScript;
+- * root and benchmark tsconfigs configure compilation. Pre-hashed once so we
+- * don't keep or re-hash the full lockfile on every cache lookup.
+- */
+-function readToolchainHash() {
+-  if (!toolchainHash) {
+-    const hash = createHash('sha256')
+-    for (const file of [
+-      'pnpm-lock.yaml',
+-      'tsconfig.json',
+-      'benchmarks/bundle-size/tsconfig.json',
+-    ]) {
+-      hash.update(fs.readFileSync(path.join(repoRoot, file)))
+-      hash.update('\0')
+-    }
+-    toolchainHash = hash.digest()
+-  }
+-  return toolchainHash
+-}
+-
+-/**
+- * Hashes everything that can change a package build: the toolchain
+- * (`pnpm-lock.yaml` and the root `tsconfig.json`), top-level config files,
+- * `src/`, and the overlay.
+- * @param {string} packageDir absolute
+- * @param {Overlay} overlay
+- */
+-function packageInputHash(packageDir, overlay) {
+-  const hash = createHash('sha256')
+-    .update(CACHE_VERSION)
+-    .update(readToolchainHash())
+-  const topLevel = fs
+-    .readdirSync(packageDir, { withFileTypes: true })
+-    .filter((entry) => entry.isFile())
+-    .map((entry) => path.join(packageDir, entry.name))
+-  const srcDir = path.join(packageDir, 'src')
+-  const files = new Set([...topLevel, ...listFiles(srcDir)])
+-  for (const file of overlay.keys()) {
+-    if (file.startsWith(srcDir + path.sep)) {
+-      files.add(file)
+-    }
+-  }
+-  for (const file of [...files].sort()) {
+-    const content = readWithOverlay(file, overlay)
+-    hash.update(`\0${path.relative(packageDir, file)}\0`)
+-    hash.update(content === null ? '\0deleted' : content)
+-  }
+-  return hash.digest('hex').slice(0, 16)
+-}
+-
+ /** @param {unknown[]} plugins */
+ async function flattenPlugins(plugins) {
+   /** @type {any[]} */
+@@ -301,7 +186,7 @@ async function transpileTscOutput(packageDir, 
+```
+
+**File**: `scripts/benchmarks/bundle-size/variants.test.mjs` (modified, +160/-0)
+```diff
+@@ -1,5 +1,7 @@
+ import assert from 'node:assert/strict'
++import { execFileSync } from 'node:child_process'
+ import fs from 'node:fs'
++import os from 'node:os'
+ import path from 'node:path'
+ import test from 'node:test'
+ 
+@@ -51,6 +53,17 @@ test('hashes the full build-plugin closure for scenario caching', () => {
+   assert.ok(startDirs.has('packages/router-utils'))
+ })
+ 
++test('does not require a fresh React build for other frameworks via the plugin peer', () => {
++  for (const scenario of resolveVariantScenarios(
++    'solid-router.minimal,vue-start.full',
++  )) {
++    const dirs = scenarioCachePackageDirs(scenario)
++    assert.ok(dirs.has('packages/router-plugin'))
++    assert.ok(dirs.has(`packages/${scenario.framework}-router`))
++    assert.ok(!dirs.has('packages/react-router'))
++  }
++})
++
+ test('rejects a scenario list without ids', () => {
+   assert.throws(() => resolveVariantScenarios(' , '), /at least one scenario/)
+ })
+@@ -64,6 +77,153 @@ test('keeps the requested ranking scenario first, including aliases', () => {
+   )
+ })
+ 
++/** @param {import('node:test').TestContext} t */
++function adapterFixture(t) {
++  const root = fs.mkdtempSync(
++    path.join(fs.realpathSync(os.tmpdir()), 'bundle-variants-'),
 +  )
++  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
++  const scripts = path.join(root, 'scripts/benchmarks/bundle-size')
++  fs.cpSync(import.meta.dirname, scripts, { recursive: true })
++  /**
++   * @param {string} file
++   * @param {string} content
++   */
++  function write(file, content) {
++    const target = path.join(root, file)
++    fs.mkdirSync(path.dirname(target), { recursive: true })
++    fs.writeFileSync(target, content)
++    return target
++  }
++  write('pnpm-lock.yaml', '')
++  write('tsconfig.json', '{}')
++  write('benchmarks/bundle-size/tsconfig.json', '{}')
++  write('benchmarks/bundle-size/scenarios/react-router-minimal/index.html', '')
++  write(
++    'packages/react-router/package.json',
++    JSON.stringify({
++      name: '@tanstack/react-router',
++      dependencies: { '@tanstack/router-core': '*' },
++    }),
++  )
++  write('packages/router-core/package.json', '{"name":"@tanstack/router-core"}')
++  const source = write('packages/react-router/src/index.js', 'old')
++  const dist = write('packages/react-router/dist/index.js', '')
++  const replacement = path.join(root, 'replacement.js')
 +
-   test('does not join a script close across skipped close-carry bytes', async () => {
-     const { router, emitScriptBatch, finishSerialization } = makeRouter()
-     const upstream = makeManualUpstream()
++  // Stand in for `pnpm exec nx ...` and Vite in this isolated workspace.
++  write(
++    'exec',
++    `if (process.argv.some(arg => arg.includes('@tanstack/react-router'))) {
++      require('node:fs').copyFileSync('packages/react-router/src/index.js', 'packages/react-router/dist/index.js')
++    }`,
++  )
++  write('node_modules/vite/package.json', '{"exports":"./index.mjs"}')
++  write(
++    'node_modules/vite/index.mjs',
++    `import fs from 'node:fs'
++    export function loadConfigFromFile() {}
++    export function build({ build: { outDir, write } }) {
++      const file = 'index.js'
++      const dist = ${JSON.stringify(dist)}
++      const replacement = ${JSON.stringify(replacement)}
++      if (!write && fs.existsSync(replacement)) {
++        fs.renameSync(replacement, dist)
++      }
++      const code = fs.readFileSync(dist, 'utf8')
++      const manifest = JSON.stringify({ index: { file, isEntry: true } })
++      if (write) {
++        fs.mkdirSync(outDir + '/.vite', { recursive: true })
++        fs.writeFileSync(outDir + '/.vite/manifest.json', manifest)
++        fs.writeFileSync(outDir + '/' + file, code)
++      }
++      return { output: [
++        { type: 'asset', fileName: '.vite/manifest.json', source: manifest },
++        { type: 'chunk', fileName: file, code },
++      ] }
++    }`,
++  )
++  const probeScript = write(
++    'probe.mjs',
++    `import { measureScenarioVariant, resolveVariantScenarios } from './scripts/benchmarks/bundle-size/variants.mjs'
++    const [scenario] = resolveVariantScenarios('react-router.minimal')
++    const measure = () => measureScenarioVariant({
++      scenario,
++      packageOutDirs: new Map([['packages/router-core', 'core']]),
++      label: 'probe-current',
++    })
++    console.log(JSON.stringify(await measure()))`,
++  )
++  const probe = () =>
++    JSON.parse(
++      execFileSync(process.execPath, [probeScript], {
++        cwd: root,
++        encoding: 'utf8',
++        stdio: 'pipe',
++      }),
++    )
++  /** @param {string[]} args */
++  const build = (...args) =>
++    execFileSync(
++      process.execPath,
++      [
++        path.join(scripts, 'measure.mjs'),
++        '--measurements-only',
++        '--scenario',
++        'react-router.minimal',
++        ...args,
++      ],
++      { cwd: root, env: { ...process.env, npm_execpath: process.execPath } },
++    )
++
++  return { build, probe, source, dist, replacement }
++}
++
++const staleAdapter =
++  /packages\/react-router.*benchmark:bundle-size:run.*react-router\.minimal/
++
++test('checks the unchanged adapter before reusing a warm core-only measurement', (t) => {
++  const { build, probe, source, dist } = adapterFixt
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9244** (2026-12-15): chore(benchmarks): diagnose SSR object retention outside CodSpeed (@schiller-manuel)
-- **PR #9238** (2026-12-15): feat(benchmarks): count SSR load promises and reaction jobs locally (@schiller-manuel)
-- **PR #9225** (2026-12-15): perf(router-core): keep synchronous SSR route hooks synchronous (@schiller-manuel)
-- **PR #9217** (2026-12-15): test(router-core): stabilize the pending SSR serialization timeout test (@schiller-manuel)
-- **PR #9216** (2026-12-15): perf(router-core): reduce client code for manifest script preloads (@schiller-manuel)
-- **PR #9215** (2026-12-15): perf(start-server-core): only await asynchronous SSR asset transforms (@schiller-manuel)
+- **PR #9317** (2026-12-20): fix(benchmarks): settle background reloads in the loaders scenario (@schiller-manuel)
+- **PR #9312** (closed): fix(router-core): keep ParsedLocation.href in-app before output rewrite (@mxdsl)
+- **PR #9305** (closed): fix(start-plugin-core): include .lazy route styles and module preloads in SSR (@schiller-manuel)
+- **PR #9302** (2026-12-19): fix(react-start-client): render never() boundaries on fresh client mounts (@schiller-manuel)
+- **PR #9301** (2026-12-19): perf(react-start): share the visible() and load() server renderer (@schiller-manuel)
+- **PR #9299** (2026-12-19): fix(router-core): update React Link when the cleared search key changes (@schiller-manuel)
 
 ---
 
@@ -1248,76 +2263,34 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(router-core): stabilize the pending SSR serialization timeout test
+## X. test(benchmarks): stabilize Solid aborted-request memory measurements
 
 **RULE**:
-When implementing operations in `packages/router-core/tests/transformStreamWithRouter.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/memory/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34dca491`: test(router-core): stabilize the pending SSR serialization timeout test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb9ceba7`: test(benchmarks): stabilize Solid aborted-request memory measurements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/router-core/tests/transformStreamWithRouter.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/memory/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    vi.useFakeTimers()
-      const upstream = createControlledStream<Uint8Array>()
-      const out = transformReadableStreamWithRouter(
-        router as any,
-        upstream.stream as any,
-        { timeoutMs: 25 },
-      )
-      const reader = out.getReader()
-      upstream.controller.enqueue(
-        encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
-      )
-      expect(decoder.decode((await reader.read()).value!)).toBe(
-        `<html><body>${SCRIPT_BARRIER_HTML}`,
-      expect(decoder.decode((await reader.read()).value!)).toBe(
-        '<main>app</main>',
-      )
-
-      // Ignore the lifetime timer armed at stream creation.
-      setTimeoutSpy.mockClear()
-      upstream.controller.close()
-      const readError = expect(reader.read()).rejects.toThrow(
-        /^Serialization timeout after app render finished$/,
-      )
-      await flush(10)
-      await vi.advanceTimersByTimeAsync(25)
-      await readError
-
-      expect(setRenderFinished).toHaveBeenCalledBefore(setTimeoutSpy)
-      vi.useRealTimers()
+- Only Solid `aborted-requests` also forces GC after that turn, before each
+  CodSpeed memory invocation. CodSpeed collects before measurement but not
+  between warmups. In [ten alternating pairs on one ARM runner](https://app.codspeed.io/TanStack/router/runs/6b252f14cc7b1bf3c709e53b),
+  peak spread fell from 35.77% to 1.04%. Each batch still runs all 40 aborts
+  without a forced collection or a reset of the handler, URL counter or caches.
+  Compare peaks within the same warmup profile: a lower baseline is not an
+  application memory saving.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    const upstream = createControlledStream<Uint8Array>()
-    const out = transformReadableStreamWithRouter(
-      router as any,
-      upstream.stream as any,
-      { timeoutMs: 25 },
-    )
-    const reader = out.getReader()
-
-    upstream.controller.enqueue(
-      encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
-    )
-    expect(decoder.decode((await reader.read()).value!)).toBe(
-      `<html><body>${SCRIPT_BARRIER_HTML}`,
-    )
-    expect(decoder.decode((await reader.read()).value!)).toBe(
-      '<main>app</main>',
-    )
-
-      upstream.controller.close()
-      await expect(reader.read()).rejects.toThrow(
-        'Serialization timeout after app render finished',
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34dca491` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb9ceba7` are properly handled with clean fallback behavior.

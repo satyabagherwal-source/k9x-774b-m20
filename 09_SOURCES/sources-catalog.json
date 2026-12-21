@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "72763abc",
+    "sourceVersion": "d18f8860",
     "license": "Apache-2.0",
-    "contentHash": "6f44a72e4f6b5d5ca37f474fd534cfa8b4fa77554154b70f583ee80b19b2c68a",
-    "lastHarvestedAt": "2026-12-21T16:11:56.055Z",
+    "contentHash": "d4a53e74b9335cc8a16f473251746aab2a6f32475f1a99cb1ae12c7bc4d2f0e2",
+    "lastHarvestedAt": "2026-12-21T18:02:10.467Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -8233,10 +8233,10 @@
     "repository": "maziyarpanahi/openmed",
     "platform": "github",
     "sourceUrl": "https://github.com/maziyarpanahi/openmed",
-    "sourceVersion": "d107fec6",
+    "sourceVersion": "c2fb96e5",
     "license": "Apache-2.0",
-    "contentHash": "83f2d322b81fa2560c3f6c123b463a637bf54a9b80b7398323626a08f194ed80",
-    "lastHarvestedAt": "2026-12-14T22:29:39.802Z",
+    "contentHash": "d0641fbffe2d25058b49c0f56658fd883a852431c04d77b98a9f7fd8586533d5",
+    "lastHarvestedAt": "2026-12-21T18:02:00.714Z",
     "learningId": "learn-github-maziyarpanahi-openmed"
   },
   "bernaferrari-figmatocode": {
@@ -11383,10 +11383,10 @@
     "repository": "TanStack/router",
     "platform": "github",
     "sourceUrl": "https://github.com/TanStack/router",
-    "sourceVersion": "67f60a23",
+    "sourceVersion": "3be9ae0c",
     "license": "MIT",
-    "contentHash": "0cf08c3e3aa926f9cf2057f95877e56c469da778936281208bcf405ead1a689f",
-    "lastHarvestedAt": "2026-12-15T22:29:05.109Z",
+    "contentHash": "b7585cac06b1ec7480dbe5e18c891fad81b0d05c215c5ef363f2ce93c2e498e3",
+    "lastHarvestedAt": "2026-12-21T18:01:58.655Z",
     "learningId": "learn-github-tanstack-router"
   },
   "hf-tencent-hy-simulmt-30b-a3b-fp8": {

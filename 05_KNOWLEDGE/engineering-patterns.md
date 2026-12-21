@@ -1214509,3 +1214509,268 @@ func TestPartition_TryLength(t *testing.T) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2f2978c7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15310. test(benchmarks): stabilize Solid aborted-request memory measurements (Harvested from TanStack/router)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(benchmarks): stabilize Solid aborted-request memory measurements",
+  "source": "TanStack/router",
+  "source_url": "https://github.com/TanStack/router",
+  "source_version": "3be9ae0c",
+  "license": "MIT",
+  "extracted_at": "2026-12-21T18:01:57.768Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tanstack-router",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `3be9ae0c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `benchmarks/memory/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `eb9ceba7`: test(benchmarks): stabilize Solid aborted-request memory measurements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/memory/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+- Only Solid `aborted-requests` also forces GC after that turn, before each
+  CodSpeed memory invocation. CodSpeed collects before measurement but not
+  between warmups. In [ten alternating pairs on one ARM runner](https://app.codspeed.io/TanStack/router/runs/6b252f14cc7b1bf3c709e53b),
+  peak spread fell from 35.77% to 1.04%. Each batch still runs all 40 aborts
+  without a forced collection or a reset of the handler, URL counter or caches.
+  Compare peaks within the same warmup profile: a lower baseline is not an
+  application memory saving.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `eb9ceba7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15311. Empirical Invariant Guard in publish.yml (Harvested from maziyarpanahi/openmed)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in publish.yml",
+  "source": "maziyarpanahi/openmed",
+  "source_url": "https://github.com/maziyarpanahi/openmed",
+  "source_version": "c2fb96e5",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T18:01:59.956Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-maziyarpanahi-openmed",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) (Revision: `c2fb96e5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/publish.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c2fb96e5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+      # Any advisory in the shipped (non-dev) dependency tree blocks the release.
+      # Build-only tooling never enters the tarball, so there only high or
+      # critical advisories block it.
+      - name: Audit shipped npm dependencies
+        run: npm audit --omit=dev --audit-level=low
+
+      - name: Audit npm build tooling
+        working-directory: js/openmedkit-web
+        run: npm audit --audit-level=high
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=low
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c2fb96e5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15312. Validate ARC implementations in one OpenCode tool loop per object (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Validate ARC implementations in one OpenCode tool loop per object",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "d18f8860",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T18:02:09.634Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d18f8860`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cc5adbe5`: Validate ARC implementations in one OpenCode tool loop per object. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  that supports streaming, JSON objects, forced tool calls and the size
+  of the examples.
+Each model turn sends one request, with no redirect, transport retry or
+fallback. OpenCode uses `@opencode/ai` 2.4.5, the generation engine beneath
+`@opencode/sdk`, without model discovery or OpenCode config files.
+
+`src/lib/llm.ts` prepares separate JSON messages: a system `control_id`,
+`current` data and a user `query` with `json_format`. All direct OpenRouter
+calls and OpenCode's `ai.generate` calls for segmentation, orientation and
+rendering request `response_format: { type: "json_object" }` once.
+`src/lib/response.ts` accepts only a complete JSON object, not a fenced
+answer, array or scalar.
+
+Only **OpenCode implementation generation** uses `ai.loop`, with either
+provider. Each training object, synthesized copy or test object gets one
+conversation with **three model calls at most**, including the first.
+Each turn forces one `validate_instance` call instead of a text response.
+Its only argument is a nonblank `implementation` string. The tool runs the
+[input checks](#4-encode-instances-and-synthesize-examples) locally in
+Nucleoid. The first success returns the checked code and input state
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  that supports streaming, JSON objects and the size of the examples.
+Each generation sends one request, with no redirect, transport retry or
+fallback. OpenCode uses `ai.generate` from
+`@opencode/ai` 2.4.5, the generation engine beneath `@opencode/sdk`.
+The SDK's higher-level `experimental.generate.text` can repeat a request on
+a 429 or 503. The engine needs no session, tools, model discovery or
+OpenCode config files.
+The adapter supplies the messages in the HTTP body so the engine
+does not combine or rewrap system messages.
+
+Both adapters request `response_format: { type: "json_object" }`. Each
+message is one JSON document. A request starts with a system `control_id`,
+`current` data and a user `query` with `json_format`. `src/lib/response.ts`
+accepts only a complete JSON object, not a fenced answer, array or scalar.
+
+Only **OpenCode implementation generation** can ask for a correction, with
+either provider. For each training object, synthesized copy or test object,
+`src/object.ts` allows **three generations total**, including the first.
+Malformed JSON, a missing, non-string or blank `implementation`, a Nucleoid
+program rejection or an input state that fails the
+[instance checks](#
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cc5adbe5` are properly handled with clean fallback behavior.

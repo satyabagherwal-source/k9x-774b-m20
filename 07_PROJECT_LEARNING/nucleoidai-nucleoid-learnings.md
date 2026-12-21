@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `72763abc`  
+> **Source Version**: `d18f8860`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T16:11:54.313Z  
+> **Timestamp**: 2026-12-21T18:02:08.905Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:11:54.307Z  
+> **Harvest Timestamp**: 2026-12-21T18:02:08.900Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1226,14 +1226,6 @@ async function synthesize({ train, dataset, index, routine }) {
 
     const synthesized_instance_name = instance.instance_name + "s" + index;
 
-    const {
-      x: input_x,
-      y: input_y,
-      width: input_width,
-      height: input_height,
-      volume: input_volume,
-    } = Matrix.measure(input_instance_matrix);
-
     const synthesized_instance = {
       instance_name: synthesized_instance_name,
       input_value: undefined,
@@ -1248,26 +1240,25 @@ async function synthesize({ train, dataset, index, routine }) {
       instance: synthesized_instance,
     });
 
-    synthesized_instance.implementation = await object.implementation({
+    const { implementation, input_value } = await object.implementation({
       train,
       instance: synthesized_instance,
-      x: input_x,
-      y: input_y,
-      width: input_width,
-      height: input_height,
+      input_matrix: input_instance_matrix,
       orientation: input_orientation,
-      volume: input_volume,
     });
 
-    synthesized_instance.input_value = await nucleoid.run(
-      [
-        `canvas_width = ${canvas_width}`,
-        `canvas_height = ${canvas_height}`,
-        train.class_declaration,
-        synthesized_instance.implementation,
-        `${synthesized_instance_name}`,
-      ].join("\n\n")
-    );
+    synthesized_instance.implementation = implementation;
+    synthesized_instance.input_value =
+      input_value ??
+      (await nucleoid.run(
+        [
+          `canvas_width = ${canvas_width}`,
+          `canvas_height = ${canvas_height}`,
+          train.class_declaration,
+          implementation,
+          `${synthesized_instance_name}`,
+        ].join("\n\n")
+      ));
 
     potential_instances.push(synthesized_instance);
   }
@@ -1737,608 +1728,421 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72763abc` (2026-12-21)
-**Commit Message**: Draft NUC 246 Reactive Floored Modulo
+### Incident Patch 1: `cc5adbe5` (2026-12-21)
+**Commit Message**: Validate ARC implementations in one OpenCode tool loop per object
 
-Category: Utility enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 2 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 21-Dec-2026. No stale Draft
-was found first: no allocated NUC is still a Draft.
-- No NUC proposes it. NUC 36 added Math.fract, the floored modulo by
-  one, and NUC 233 Math.gcd and Math.lcm; no NUC adds a floored modulo
-  by any divisor or changes %.
-- At the accepted revision every evaluated call of Math.floorMod raises
-  TypeError("Math.floorMod is not a function"). floorMod appears
-  nowhere in the repository, and no accepted test pins it.
-- Set aside:
-  - Math.toDegrees, which tests/math_to_radians.rs and
-    tests/math_square.rs pin as "not a function";
-  - Math.floorDiv, whose accepted spelling Math.floor(a / b) takes as
-    many tokens;
-  - a list isSorted, since accepted sort() orders lexicographically by
-    default.
+Force validate_instance for each implementation turn. Keep the rejected
+call and its matching JSON result together so OpenCode can correct the
+code in context. Stop after three attempts or immediately reuse the
+first implementation and input state that pass the local Nucleoid check.
 
-Requested change: Math.floorMod(dividend, divisor) is the floored
-modulo, whose nonzero result takes the sign of the divisor, as Python's
-%, Java's Math.floorMod and Kotlin's mod compute it:
-Math.floorMod(-1, 3) is 2 and Math.floorMod(7, -3) is 
+Report each step's usage and validation outcome. Keep declaration
+induction on direct OpenRouter and leave other generations single-shot.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `arc/README.md` (modified, +80/-75)
 ```diff
-@@ -205,6 +205,7 @@ Created: 31-Jul-2026
- | [211](nuc-0211.md) | List and Population Rotation | Accepted |
- | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Accepted |
- | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Accepted |
-+| [246](nuc-0246.md) | Reactive Floored Modulo | Draft |
+@@ -46,7 +46,8 @@ variables in the environment or in the CLI's local `.env` file:
+   The default model runs through OpenRouter with the same key. To use
+   OpenCode's own inference service, set `ARC_OPENCODE_MODEL=opencode/<model>`
+   and supply `OPENCODE_API_KEY` as well. Choose a Chat Completions model
+-  that supports streaming, JSON objects and the size of the examples.
++  that supports streaming, JSON objects, forced tool calls and the size
++  of the examples.
+   `openrouter/<model>` selects a model on the pinned OpenRouter provider.
+ - **Direct OpenRouter**: set `ARC_LLM_ADAPTER=openrouter` to send every
+   request directly. `src/lib/openrouter.ts` uses `@openrouter/sdk` with
+@@ -56,39 +57,37 @@ variables in the environment or in the CLI's local `.env` file:
+ `src/lib/llm.ts` rejects an unknown `ARC_LLM_ADAPTER` before any request
+ and loads only the adapter selected for each call. OpenCode checks its
+ model prefix and key only after the billable declaration request.
+-Each generation sends one request, with no redirect, transport retry or
+-fallback. OpenCode uses `ai.generate` from
+-`@opencode/ai` 2.4.5, the generation engine beneath `@opencode/sdk`.
+-The SDK's higher-level `experimental.generate.text` can repeat a request on
+-a 429 or 503. The engine needs no session, tools, model discovery or
+-OpenCode config files.
+-The adapter supplies the messages in the HTTP body so the engine
+-does not combine or rewrap system messages.
+-
+-Both adapters request `response_format: { type: "json_object" }`. Each
+-message is one JSON document. A request starts with a system `control_id`,
++Each model turn sends one request, with no redirect, transport retry or
++fallback. OpenCode uses `@opencode/ai` 2.4.5, the generation engine beneath
++`@opencode/sdk`, without model discovery or OpenCode config files.
++
++`src/lib/llm.ts` prepares separate JSON messages: a system `control_id`,
+ optional system `Grammar` and `few_shot` messages, optional assistant
+-`current` data and a user `query` with `json_format`. `src/lib/response.ts`
+-accepts only a complete JSON object, not a fenced answer, array or scalar.
+-
+-Only **OpenCode implementation generation** can ask for a correction, with
+-either provider. For each training object, synthesized copy or test object,
+-`src/object.ts` allows **three generations total**, including the first.
+-Malformed JSON, a missing, non-string or blank `implementation`, a Nucleoid
+-program rejection or an input state that fails the
+-[instance checks](#4-encode-instances-and-synthesize-examples) can each
+-cost another generation. The first valid candidate ends the loop.
+-Direct OpenRouter still generates each implementation once.
+-
+-`src/lib/llm.ts` prepares the messages once. Each correction appends a user
+-JSON document with `error`, `instance_name`, the failed `attempt` and
+-`issues` (`code`, `path`, `expected`, `actual`). A Nucleoid `diagnostic`
+-can include its kind, position, expected or unexpected token and duplicate
+-argument, not stderr, source paths or the rejected response. The same
+-messages, including the original control ID and query, go to `ai.generate`
+-and `http.body.messages`. No correction repeats orientation, segmentation,
+-induction, rendering or the rule run. Configuration, request, cache and
+-local executable failures do not trigger another generation.
++`current` data and a user `query` with `json_format`. All direct OpenRouter
++calls and OpenCode's `ai.generate` calls for segmentation, orientation and
++rendering request `response_format: { type: "json_object" }` once.
++`src/lib/response.ts` accepts only a complete JSON object, not a fenced
++answer, array or scalar.
++
++Only **OpenCode implementation generation** uses `ai.loop`, with either
++provider. Each training object, synthesized copy or test object gets one
++conversation with **three model calls at most**, including the first.
++Each turn forces one `validate_instance` call instead of a text response.
++Its only argument is a nonblank `implementation` string. The tool runs the
++[input checks](#4-encode-instances-and-synthesize-examples) locally in
++Nucleoid. The first success returns the checked code and input state
++immediately, without asking the model to acknowledge it.
++
++On rejection, the next request keeps the original JSON messages and the
++loop's history: each assistant tool call with its attempted code, followed
++by a `tool` message with the matching `tool_call_id`. Its JSON result gives
++`error`, `instance_name`, the failed `attempt` and `issues` (`code`, `path`,
++`expected`, `actual`). A Nucleoid `diagnostic` can include its kind,
++position, expected or unexpected token and duplicate argument, not stderr
++or source paths. Malformed arguments also consume an attempt. They never
++run: the history carries `{}` and a JSON issue instead of the raw input
++and SDK error. A missing, unknown or additional tool call, a request or
++cache failure, or an unavailable executable stops the loop without retry.
  
- ### Reasoning enhancement
- 
-@@ -545,6 +546,7 @@ Created: 31-Jul-2026
- | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
- | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
- | [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Accepted |
-+| [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Draft |
- 
- ## Copyright
+ Sampling defaults 
+```
+
+**File**: `arc/src/lib/llm.ts` (modified, +7/-5)
+```diff
+@@ -48,13 +48,15 @@ export async function prepare({
+     route === "opencode"
+       ? await import("./opencode.ts")
+       : await import("./openrouter.ts");
++  const request = { operation, messages: [...context, ...messages] };
+   return {
+     adapter: route,
+-    generate: (corrections: { role: "user"; content: string }[] = []) =>
+-      client.generate({
+-        operation,
+-        messages: [...context, ...messages, ...corrections],
+-      }),
++    generate: () => client.generate(request),
++    implement:
++      "implement" in client
++        ? (instance_name: string, validate) =>
++            client.implement({ ...request, instance_name, validate })
++        : undefined,
+   };
+ }
  
 ```
 
-**File**: `docs/nuc-0246.md` (added, +79/-0)
+**File**: `arc/src/lib/opencode.ts` (modified, +227/-6)
 ```diff
-@@ -0,0 +1,79 @@
-+# NUC 246 -- Reactive Floored Modulo
+@@ -1,5 +1,15 @@
++import { z } from "zod";
+ import { modelEvents, response } from "./response.ts";
+ 
++const sampling = {
++  temperature: 0,
++  top_p: 1,
++  top_k: 1,
++  seed: 42,
++  frequency_penalty: 0,
++  presence_penalty: 0,
++};
 +
-+```
-+NUC: 246
-+Title: Reactive Floored Modulo
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Utility enhancement
-+Created: 21-Dec-2026
-+```
+ async function model() {
+   const selected: string =
+     process.env.ARC_OPENCODE_MODEL ?? "openrouter/qwen/qwen4-35b-a3b";
+@@ -56,12 +66,7 @@ export async function generate({
+       http: {
+         body: {
+           messages,
+-          temperature: 0,
+-          top_p: 1,
+-          top_k: 1,
+-          seed: 42,
+-          frequency_penalty: 0,
+-          presence_penalty: 0,
++          ...sampling,
+           response_format: { type: "json_object" },
+         },
+         fetch: async (input, init) => {
+@@ -96,3 +101,219 @@ export async function generate({
+     modelEvents.emit("opencode_finish", outcome);
+   }
+ }
 +
-+## Abstract
++const IMPLEMENTATION_ATTEMPTS = 3;
++const implementationInput = z.strictObject({
++  implementation: z.string().regex(/\S/),
++});
 +
-+- Add `Math.floorMod(dividend, divisor)`, the floored modulo: the
-+  remainder of a division whose quotient rounds toward negative infinity.
-+  A nonzero result therefore takes the sign of the divisor, as Python's
-+  `%`, Java's `Math.floorMod` and Kotlin's `mod` compute it.
-+  - `Math.floorMod(-1, 3)` is `2` and `Math.floorMod(7, 3)` is `1`.
-+  - `Math.floorMod(7, -3)` is `-2` and `Math.floorMod(-7, -3)` is `-1`.
-+  - `Math.floorMod(5.5, 2)` is `1.5`.
-+- Accepted `%` keeps JavaScript's truncated remainder, whose sign follows
-+  the dividend, and it stays unchanged: `-1 % 3` is `-1`.
-+- The arguments convert as those of the other Math functions. The
-+  proposer specifies conversion, `NaN`, infinite and zero arguments, `-0`
-+  and precision, against accepted `%` and Python's float `%`.
-+- A declaration or class-level rule that calls `Math.floorMod` stays live
-+  with the dependencies of its arguments, as every Math call does.
-+- At the accepted revision, every call of `Math.floorMod` whose arguments
-+  evaluate without error raises
-+  `TypeError("Math.floorMod is not a function")`, and only those calls
-+  change. A bare `Math.floorMod` read stays undefined, as the read of
-+  every Math function is.
++function argumentIssue(input: unknown) {
++  const path = ["implementation"];
++  const object = z.looseObject({}).safeParse(input);
++  if (!object.success) {
++    return {
++      code: "invalid_json",
++      path,
++      expected: "json_object",
++      actual: input === undefined ? "malformed" : "not_object",
++    };
++  }
++  const { implementation } = object.data;
++  if (typeof implementation === "string" && implementation.trim()) {
++    return {
++      code: "invalid_field",
++      path: [],
++      expected: ["implementation"],
++      actual: "extra_fields",
++    };
++  }
++  let actual: string | null = typeof implementation;
++  if (implementation === undefined) actual = "missing";
++  if (implementation === null) actual = null;
++  if (Array.isArray(implementation)) actual = "array";
++  if (typeof implementation === "string") actual = "blank";
++  return { code: "invalid_field", path, expected: "nonempty_string", actual };
++}
 +
-+## Motivation
++function toolHistory(
++  messages,
++  attempts: number,
++  malformed: ReadonlyMap<number, string>
++) {
++  const history = messages.filter(
++    ({ role, tool_calls }) => role === "tool" || tool_calls
++  );
++  if (history.length !== attempts * 2) {
++    throw new Error("Incomplete OpenCode tool history");
++  }
++  for (let i: number = 0; i < attempts; i++) {
++    const { tool_calls } = history[2 * i];
++    const result = history[2 * i + 1];
++    if (tool_calls.length !== 1 || tool_calls[0].id !== result.tool_call_id) {
++      throw new Error("Mismatched OpenCode tool result");
++    }
++    history[2 * i] = { role: "assistant", content: null, tool_calls };
++    const error = malformed.get(i + 1);
++    if (error) {
++      tool_calls[0].function.arguments = "{}";
++      result.content = error;
++    }
++  }
++  return history;
++}
 +
-+- Programs wrap a position into a range all the time: a cyclic index into
-+  a list, a day of the week, an hour on a clock, a coordinate on a grid
-+  that wraps around. A negative offset breaks the accepted `%` for this:
-+  `(-1) % 7` is `-1`, not the `6` that a position needs.
-+- Python, Ruby, Haskell and GLSL give `%` or `mod` the floored meaning,
-+  and Java and Kotlin add `Math.floorMod` and `mod` beside their
-+  truncated `%`. Nucleoid's `%` keeps JavaScript's truncated remainder,
-+  so programs written by people and models used to Python's `%` get a
-+  negative index where they expect a position.
-+- Accepted Nucleoid wraps a value into `0` to `n - 1` with
-+  `(i % n + n) % n`, which writes the divisor twice, or with
-+  `i - n * Math.floor(i / n)`. The Math library already holds the floored
-+  modulo by one, NUC 36's `Math.fract`, and NUC 233's integer helpers
-+  `Math.gcd` and `Math.lcm`, but no floored modulo by any divisor.
-+- No NUC proposes it. `floorMod` appears nowhere in the repository, and
-+  no accepted test or executable case calls it.
++export async function implement({
++  operation,
++  messages = [],
++  instance_name,
++  validate,
++}) {
++  const selected = await model();
++  const { ai, tool, AIError } = await import("@opencode/ai");
++  const malformed = new Map<number, string>();
++  const calls: { readonly name: string; readonly input?: unknown }[] = [];
++  let attempt: number = 0;
++  let active: boolean = false;
++  let cacheStatus: string = "";
++  let reason: string;
++  let accepted:
++    | {
++        readonly implementation: string;
++        readonly input_value: Record<string, unknown>;
++      }
++    | undefined;
 +
-+## Rationale
++  function reject({ issues, diagnostic = undefined }) {
++    reason = diagnostic
++      ? `Nucleoid ${JSON.stringify(diagnostic)}`
++      : issues
++          .map(({ code, path, expected, actual }) => {
++            if (code === "grid_mismatch") return "grid differs from input crop";
++            if (path[1]) return `${path[1]} ${actual} ≠ ${expected}`;
++            return `${code} (expected ${expected}, got ${actual})`;
++          })
++          .join(" · ");
++    return {
++      error: "invalid_implementation",
++      instance_name,
++      attempt,
++      issues,
++      diagnostic,
++    };
++  }
 +
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
++  const validator = tool({
++    name: "validate_instance",
++    description:
++      "Validate one Nucleoid implementation against the input object. Correct rejected code and call again.",
++    input: implementationInput,
++    execute: async ({ implementation }) => {
++      const result = await validate(implementation, attempt);
++      if (!result.accepted) return reject(result);
++      accepted = result.accepted;
++      return { accepted: true };
++    },
++  });
++  const events = ai.loop({
++    model: selected,
++    messages,
++    cache: "none",
++    tools: [validator],
++    toolChoice: {
++      type: "tool",
++      name: validator.name,
++      disableParallelToolUse: true,
++    },
++    http: {
++      body: {
++        ...sampling,
++        tool_choice: { type: "function", function: { name: validator.name } },
++      },
++      fetch: async (input, init) => {
++        if (active || accepted || attempt >= IMPLEMENTATION_ATTEMPTS) {
++          throw new Error("Unexpected OpenCode implementation request");
++        }
 ```
 
----
-
-### Incident Patch 2: `0f62d6b5` (2026-12-21)
-**Commit Message**: NUC 245 Uniqueness Quantifiers
-
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Reasoning enhancement, drawn
-uniformly; the token comparison ran and passed.
-
-The change: the uniqueness quantifier one NAME in COLLECTION: CONDITION
-is true when exactly one member of the collection meets the condition.
-- It means NUC 176's exactly 1 NAME in COLLECTION: CONDITION, and reads
-  its collection and condition as the other quantifiers do: a class's
-  instances or a list, the binder in a new innermost frame, live in
-  declarations and class-level rules, explained by why. With
-  xs = [1, 5, 2, 7], one v in xs: v > 6 is true.
-- No keyword or token kind is added and one stays an ordinary name:
-  exactly one ... keeps its count, one v in xs without a colon stays
-  juxtaposed statements, and the top level of a template interpolation
-  keeps its accepted reading, where the form needs parentheses.
-- New syntax is read only in two final parse runs, UNIQUE and, when
-  argument rows are mentioned, ROWED_UNIQU
-
-**File**: `FEATURES.md` (modified, +29/-0)
+**File**: `arc/src/object.ts` (modified, +13/-65)
 ```diff
-@@ -3700,6 +3700,35 @@ stocked
-   empty milk breaks `stocked`; taking each off the shelf mends its claim.
-   See the [root contract](nucleoid.spec.md#none-quantifiers).
+@@ -3,10 +3,8 @@ import { z } from "zod";
+ import * as llm from "./lib/llm.ts";
+ import * as Matrix from "./lib/Matrix.ts";
+ import * as nucleoid from "./lib/nucleoid";
+-import { InvalidJSON, modelEvents } from "./lib/response.ts";
++import { modelEvents } from "./lib/response.ts";
  
-+## Uniqueness quantifiers
-+
-+**Uniqueness quantifiers keep one shipping address on every order**
-+
-+```nuc
-+class Order
-+class Address
-+a = Order()
-+b = Order()
-+Address(order=a)
-+home = Address(order=a)
-+$Order.ships = one d in Address: d.order == $Order
-+assert: [a.ships, b.ships], [false, false]
-+home.order = b
-+assert: [a.ships, b.ships], [true, true]
-+Address(order=b)
-+[a.ships, b.ships]
-+# return: [true,false]
-+```
-+
-+- [NUC 245](docs/nuc-0245.md) adds the quantifier
-+  `one NAME in COLLECTION: CONDITION` beside `all`, `any`, `none` and the
-+  counts. It holds when exactly one member meets the condition, as
-+  `exactly 1` does: `ships` holds for an order with exactly one address.
-+- The class-level rule stays live for every order. Moving the home address
-+  to `b` leaves each order one address, and a second address for `b`
-+  breaks its claim. See the
-+  [root contract](nucleoid.spec.md#uniqueness-quantifiers).
-+
- ## List transposition
+-const IMPLEMENTATION_ATTEMPTS = 3;
+-const implementationText = z.string().regex(/\S/);
+ const population = z.array(z.looseObject({}));
+ const colors = z.array(z.array(z.int().min(0).max(9)));
+ const gridField = /[(,]\s*grid\s*[:,=)]|\b(?:this|self)\.grid\b/;
+@@ -133,49 +131,17 @@ async function implementation({
+     throw new Error(`Invalid input orientation for ${instance_name}`);
+   }
+   const expected = { id: instance_name, ...bounds, orientation };
+-  const corrections: { role: "user"; content: string }[] = [];
+-  let reason: string;
+-  for (let attempt: number = 1; attempt <= IMPLEMENTATION_ATTEMPTS; attempt++) {
+-    const result = await candidate({
+-      response: request.generate(corrections),
+-      attempt,
+-      class_declaration: train.class_declaration,
+-      input_matrix,
+-      expected,
+-      matrix,
+-    });
+-    if (result.accepted) return result.accepted;
+-
+-    reason = result.diagnostic
+-      ? `Nucleoid ${JSON.stringify(result.diagnostic)}`
+-      : result.issues
+-          .map(({ code, path, expected, actual }) => {
+-            if (code === "grid_mismatch") return "grid differs from input crop";
+-            if (path[1]) return `${path[1]} ${actual} ≠ ${expected}`;
+-            return `${code} (expected ${expected}, got ${actual})`;
+-          })
+-          .join(" · ");
+-    modelEvents.emit(
+-      "implementation_rejected",
+-      instance_name,
+-      attempt,
+-      IMPLEMENTATION_ATTEMPTS,
+-      reason
+-    );
+-    if (attempt === IMPLEMENTATION_ATTEMPTS) break;
+-    corrections.push({
+-      role: "user",
+-      content: JSON.stringify({
+-        error: "invalid_implementation",
+-        instance_name,
++  return request.implement(
++    instance_name,
++    (implementation: string, attempt: number) =>
++      candidate({
++        implementation,
+         attempt,
+-        issues: result.issues,
+-        diagnostic: result.diagnostic,
+-      }),
+-    });
+-  }
+-  throw new Error(
+-    `Implementation for ${instance_name} failed after ${IMPLEMENTATION_ATTEMPTS} attempts: ${reason}`
++        class_declaration: train.class_declaration,
++        input_matrix,
++        expected,
++        matrix,
++      })
+   );
+ }
  
- **Transposition keeps the months of a sales table live**
-```
-
-**File**: `dataset/nucleoid.synth.245.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-245-0001","description":"One holds while exactly one item of a list meets the condition and follows the list","code":"scores = [40, 95, 60]\nchampion = one s in scores: s > 90\nassert(champion, true)\nscores.push(99)\nchampion","return":"false"}
-+{"id":"synth-245-0002","description":"One over a class's instances follows an instance created later","code":"class Seat\nSeat(taken=true)\nSeat(taken=false)\nsingle = one s in Seat: s.taken\nassert(single, true)\nSeat(taken=true)\nsingle","return":"false"}
-+{"id":"synth-245-0003","description":"One in an if header chooses between an if suite and an else suite","code":"class Key\nKey(master=true)\nif one k in Key: k.master:\n    status = \"secure\"\nelse:\n    status = \"audit\"\nassert(status, \"secure\")\nKey(master=true)\nstatus","return":"\"audit\""}
-+{"id":"synth-245-0004","description":"One in a class level rule marks the only shape of its color","code":"class Shape\na = Shape(color=\"red\")\nb = Shape(color=\"blue\")\n$Shape.lone = one o in Shape: o.color == $Shape.color\nassert([a.lone, b.lone], [true, true])\nc = Shape(color=\"red\")\n[a.lone, b.lone, c.lone]","return":"[false,true,false]"}
-+{"id":"synth-245-0005","description":"One over a reasoning selection checks that a single step behind a value is negative","code":"base = 10\nfee = -2\ntotal = base + fee\nflagged = one s in why total: s.holds < 0\nassert(flagged, true)\nbase = -1\nflagged","return":"false"}
-+{"id":"synth-245-0006","description":"One nests inside all over related instances","code":"class Desk\nclass Clerk\nd1 = Desk()\nd2 = Desk()\nClerk(desk=d1)\nClerk(desk=d2)\ncovered = all d in Desk: one c in Clerk: c.desk == d\nassert(covered, true)\nClerk(desk=d1)\ncovered","return":"false"}
-+{"id":"synth-245-0007","description":"One reads the parameters of a named function in place","code":"def unique(xs, v) => one x in xs: x == v\nassert(unique([1, 2, 2], 1), true)\nunique([1, 2, 2], 2)","return":"false"}
-+{"id":"synth-245-0008","description":"One in a parenthesized condition chooses a live label","code":"xs = [3, 8]\nlabel = (one x in xs: x > 5) ? \"single\" : \"many\"\nassert(label, \"single\")\nxs.push(9)\nlabel","return":"\"many\""}
-+{"id":"synth-245-0009","description":"One over a null collection stores null as exactly 1 does","code":"basket = null\nsole = one item in basket: item.fresh\nassert(sole, null)\nbasket = [{fresh: true}, {fresh: false}]\nsole","return":"true"}
-+{"id":"synth-245-0010","description":"One in a while header repeats until a second member passes the limit","code":"xs = [1, 5, 2, 7]\nn = 5\nwhile one v in xs: v > n:\n    n = n + 1\nassert(n, 7)\nxs.push(8)\none v in xs: v > n","return":"true"}
-+{"id":"synth-245-0011","description":"One rolls back with the failed statement that changed its members","code":"class Badge\na = Badge(admin=true)\nb = Badge(admin=false)\nsolo = one x in Badge: x.admin\ntry: b.admin = true; assert(solo, false); throw 1 catch: assert(error, 1)\nsolo","return":"true"}
-+{"id":"synth-245-0012","description":"One inside a lambda keeps the rows that hold a single nine","code":"rows = [[1, 9], [9, 9], [2, 3]]\npicked = rows.filter(r -> one v in r: v == 9)\nassert(picked, [[1, 9]])\nrows.push([9, 4])\npicked","return":"[[1,9],[9,4]]"}
-```
-
-**File**: `docs/README.md` (modified, +56/-0)
-```diff
-@@ -8132,6 +8132,61 @@ staffed
- - The authoritative contract is the
-   [none quantifiers](../nucleoid.spec.md#none-quantifiers) section.
+@@ -190,10 +156,7 @@ function issue(
  
-+### Uniqueness quantifiers
-+
-+```
-+class Team
-+class Worker
-+red = Team()
-+ana = Worker(team=red)
-+bo = Worker(team=Team())
-+staffed = all t in Team: one w in Worker: w.team == t && w.lead
-+solo = one w in Worker: w.lead
-+assert: [staffed, solo], [false, false]
-+ana.lead = true
-+assert: [staffed, solo], [false, true]
-+bo.lead = true
-+assert: [staffed, solo], [true, false]
-+Worker(team=red, lead=true)
-+staffed
-+```
-+
-+- This is the complete
-+  `Nucleoid states that every team has exactly one lead with nested one quantifiers`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `false`.
-+- [NUC 245](nuc-0245.md) adds `one NAME in COLLECTION: CONDITION`. It is
-+  `true` when the condition holds for exactly one member and `false`
-+  otherwise, so an empty collection is `false`: it is
-+  `exactly 1 NAME in COLLECTION: CONDITION`, with the same reads,
-+  dependencies, steps and errors. Every member is tested, and a null
-+  collection stores `null`, as `exactly 1` does.
-+- The collection and the condition read as in `all`, `any` and `none`, so
-+  the condition reads enclosing binders, parameters, `this` and the
-+  instance of a class-level rule, and uniqueness quantifiers nest:
-+  `staffed` holds when every team has exactly one lead. A declaration with
-+  a uniqueness quantifier is live, and `if`, `else if`, `while` and
-+  direct-alternative headers take uniqueness conditions.
-+- In interactive use, the header scan of the line REPL and the workspace
-+  does not count a uniqueness quantifier. A colon-free `if` header such as
-+  `if one v in xs: v > 6` that starts an input in the line REPL runs alone
-+  and reports the error of the accepted revision, and neither interface
-+  indents the line after such an `if` or `else if` header. Write the
-+  header's colon, `if one v in xs: v > 6:`, or parenthesize the
-+  quantifier, `if (one v in xs: v > 6)`: both open the block in the line
-+  REPL, piped or typed, and in the workspace.
-+- `one` stays an ordinary name. Only an input that the accepted parser and
-+  its later runs reject is read with uniqueness quantifiers, so without the
-+  quantifier's colon `one v in xs` stays two juxtaposed statements,
-+  `exactly one v in xs: v` keeps counting with the variable `one`, and the
-+  top level of an interpolation needs parentheses:
-+  `` `${(one v in xs: v > 6)}` ``. A uniqueness quantifier takes no guard
-+  and no binder groups, and mustache groups never read it, so
-+  `"{{one v in xs: v}}"` stays text.
-+- The authoritative contract is the
-+  [uniqueness quantifiers](../nucleoid.spec.md#uniqueness-quantifiers)
-+  section.
-+
- ### Definite descriptions
+ function observed(field: string, value: unknown) {
+   if (value === undefined) return "missing";
+-  if (
+-    value === null ||
+-    (field !== "implementation" && Number.isFinite(value))
+-  ) {
++  if (value === null || Number.isFinite(value)) {
+     return value;
+   }
+   if (
+@@ -208,7 +171,7 @@ function observed(field: string, value: unknown) {
+ }
  
- ```
-@@ -9134,6 +9189,7 @@ exactly p% name in coll: cond         true when cond holds for exactly p percent
- at least p% name in coll: cond        true when cond holds for p percent of the members or more (NUC 217)
- at most p% name in coll: cond         true when cond holds for p percent of the members or fewer (NUC 217)
- none name in collection: condition    true when the condition holds for no member (NUC 189)
-+one name in collection: condition     true when the condition holds for exactly one member (NUC 245)
- the name in collection: condition     the one member that meets the condition, else null (NUC 198)
- most name in collection: condition    true when the condition holds for more than half of the members (NUC 202)
- all name in coll if guard: condition  the condition holds for every member that passes the guard (NUC 206)
-```
-
-**File**: `docs/examples.md` (modified, +25/-0)
-```diff
-@@ -5362,6 +5362,31 @@ calm
-   [NUC 189](nuc-0189.md) and the
-   [root contract](../nucleoid.spec.md#none-quantifiers).
- 
-+## Uniqueness quantifiers
-+
-+**Uniqueness quantifiers keep exactly one goalkeeper on the pitch**
-+
-+```nuc
-+class Player
-+ana = Player(keeper=true, on=true)
-+bo = Player(on=true)
-+ready = one p in Player: p.keeper && p.on
-+assert: ready, true
-+bo.keeper = true
-+assert: ready, false
-+ana.on = false
-+assert: ready, true
-+bo.on = false
-+ready
-+# return: false
-+```
-+
-+- `ready` holds while exactly one player on the pitch keeps goal: Ana at
-+  first, and Bo taking the gloves too breaks the claim.
-+- It follows every change: Ana leaving the pitch leaves Bo as the one
-+  keeper, and Bo leaving too empties the goal. See [NUC 245](nuc-0245.md)
-+  and the [root contract](../nucleoid.spec.md#uniqueness-quantifiers).
-+
- ## List transposition
- 
- **Transposition drops the empty columns of a sprite**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -246,7 +246,7 @@ Created: 31-Jul-2026
- | [228](nuc-0228.md) | Plural Descriptions | Accepted |
- | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
- | [235](nuc-0235.md) | Count Descriptions | Accepted |
--| [245](nuc-0245.md) | Uniqueness Quantifiers | Draft |
-+| [245](nuc-0245.md) | Uniqueness Quantifiers | Accepted |
- 
- ### Language compatibility
- 
-@@ -544,7 +544,7 @@ Created: 31-Jul-2026
- | [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
- | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
- | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
--| [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Draft |
-+| [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0245.md` (modified, +1243/-9)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 245
- Title: Uniqueness Quantifiers
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Reasoning enhancement
- Created: 21-Dec-2026
-@@ -39,6 +39,14 @@ Created: 21-Dec-2026
-   - As with `none`, the top level of a template interpolation keeps its
-     accepted reading. There the quantifier needs parentheses:
-     `` `${(one v in xs: v > 6)}` ``.
-+- The header scan of the line REPL and the workspace is unchanged and does
-+  not count a uniqueness quantifier. So a colon-free `if` header with an
-+  unparenthesized uniqueness quantifier, such as `if one v in xs: v > 6`,
-+  opens no block there: the line REPL runs it alone when it starts an
-+  input, which reports the error of the accepted revision, and neither
-+  interface indents the line after such an `if` or `else if` header. The
-+  header's colon, `if one v in xs: v > 6:`, or parentheses,
-+  `if (one v in xs: v > 6)`, open the block.
- 
- ## Motivation
- 
-@@ -57,29 +65,1255 @@ Created: 21-Dec-2026
- - The word is free. At the accepted revision,
-   `one NAME in COLLECTION: CONDITION` fails to parse as a statement, an
-   operand, an element, an argument, a condition and a class-level rule.
--  The one exception is the top level of a template interpolation, which
--  reads `one` alone there, as it reads `none`. No accepted test or
--  executable case writes `one` before a binder and `in`.
-+  The exceptions keep readings of the name `one`, as they keep those of
-+  `none`: the top level of a template interpolation reads `one` alone and
-+  ignores the rest, `one x in lambda: x` reads it before a membership test
-+  in a lambda, and `one x in all Foo: c` reads it before statements that
-+  end in the typed declaration `Foo: c`. No accepted test, executable case
-+  or synthesized record writes `one` before a binder and `in`.
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft. It drew Reasoning enhancement with a uniform draw over the five
-+  categories that [NUC 1](nuc-0001.md)'s registry marks eligible for
-+  automatic selection, index 3 with probability 1/5 and no redraw, and
-+  recorded the requested change in the allocation commit `7cac1397`, which
-+  this revision pins. A uniqueness quantifier is a quantifier of
-+  first-order logic with counting, as NUC 189's `none` and NUC 202's `most`
-+  are, which the registry files under the same category. Reasoning
-+  enhancement requires the token comparison in a continuous cycle. Runtime
-+  applicability does not apply to this category, and neither the
-+  ARC-requested nor the user-requested basis applies.
-+- **No earlier proposal.** [NUC 176](nuc-0176.md) added `exactly`,
-+  `at least` and `at most` with a count and cites Alloy's `one` only as
-+  prior art, [NUC 189](nuc-0189.md) added `none` and
-+  [NUC 202](nuc-0202.md) `most`, and [NUC 198](nuc-0198.md)'s definite
-+  description presupposes a single member without testing it. The cycle
-+  set aside an `implies` operator, because the accepted revision reads
-+  `a implies b` as juxtaposed statements, and a `sum` description, whose
-+  guarded form parses at the accepted revision as juxtaposed statements.
-+- **Token comparison.** NUC 1's matrix requires the comparison for a
-+  Reasoning enhancement in a continuous cycle. Every new case has a
-+  behavior-equivalent counterpart in accepted syntax among the extra
-+  baselines, with the case's document, title, canonical assertions and
-+  expected return, written as the most compact accepted spelling of the
-+  whole program that was found. The independent evaluation measures the
-+  comparison; this document claims no result of it.
-+- **Optional evidence.** No hint was supplied. Advisory usefulness is
-+  unscored (`missing_rubric`), not zero. Strategy learning is
-+  `not_configured`, so this revision is unattributed, with no policy,
-+  selection receipt, trial or reward.
-+- **Requires.** [NUC 62](nuc-0062.md) for the quantifier node, its
-+  evaluation, rendering and template rule; NUC 176 for the meaning of
-+  `exactly 1`; NUC 189 for the recognition of a binder word before a
-+  binder and `in`, which `one` shares; NUC 202 for the evaluation that
-+  tests every member and counts the truthy conditions; and
-+  [NUC 243](nuc-0243.md) for the operator runs, after which the uniqueness
-+  runs start.
-+- **Prior art,** cited as the proposer knows it, without a fetch:
-+  - Logic writes uniqueness as a quantifier of its own: `∃!x P(x)`, "there
-+    is exactly one x such that P(x)", short for
-+    `∃x (P(x) ∧ ∀y (P(y) → y = x))`.
-+  - Alloy writes `one x: S | F` beside `all`, `some`, `no` and `lone`; it
-+    holds when exactly one member of `S` satisfies `F`. Nucleoid's `one`
-+    reads the same way with its own binder syntax, and `lone`, "at most
-+    one", stays `at most 1`.
-+  - Lean writes `∃! x, p x`, its `ExistsUnique`, and Z notation writes the
-+    unique existenti
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +127/-32)
-```diff
-@@ -266,7 +266,8 @@ returnValues
-  *   runs on when the operand it ends with is an assignment, a lambda,
-  *   arrow or function literal, a throwExpression, a quantified,
-  *   countingQuantifier, percentageQuantifier, noneQuantifier,
-- *   definiteDescription, mostQuantifier, allDistinctQuantifier,
-+ *   uniquenessQuantifier, definiteDescription, mostQuantifier,
-+ *   allDistinctQuantifier,
-  *   pluralDescription, ordinalDescription or countDescription, a
-  *   conditional of either spelling, or the right operand of COALESCE, OR_OR
-  *   or OR. The operand a value ends with is found in the tree, following
-@@ -379,8 +380,9 @@ truthyValueAssignment
-  *   defines. They lie anywhere in the value, through every construct,
-  *   including conditions, branches, grouping parentheses, subscripts, slice
-  *   bounds and steps, stage arguments, quantifiers, counting quantifiers,
-- *   none quantifiers, definite descriptions, plural descriptions, first
-- *   and last descriptions, count descriptions and comprehension sources,
-+ *   none quantifiers, uniqueness quantifiers, definite descriptions,
-+ *   plural descriptions, first and last descriptions, count descriptions
-+ *   and comprehension sources,
-  *   except inside function, lambda and arrow bodies, comprehension elements
-  *   and filters, template interpolations, the value of an inner assignment
-  *   operator and the target of an assignment operator.
-@@ -528,10 +530,10 @@ elseClause
- /* A direct else/elif condition needs a real indented body. Its balanced
-    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
-    conditional, a quantifier or, in the runs that read them, a
--   countingQuantifier, a noneQuantifier, a definiteDescription, a
--   mostQuantifier, an allDistinctQuantifier, a percentageQuantifier, a
--   pluralDescription, an ordinalDescription or a countDescription stays in
--   the header. */
-+   countingQuantifier, a noneQuantifier, a uniquenessQuantifier, a
-+   definiteDescription, a mostQuantifier, an allDistinctQuantifier, a
-+   percentageQuantifier, a pluralDescription, an ordinalDescription or a
-+   countDescription stays in the header. */
- directCondition
-     ::= clauseExpression COLON? indentedBlock elseClause?
- 
-@@ -807,9 +809,9 @@ receiver
-  * Expression-context contract:
-  * - Clauses are headers, suppose premises, index/slice starts, the
-  *   consequent of '?', Python-style conditions and the collections of
-- *   quantifiers, counting quantifiers, none quantifiers, definite
-- *   descriptions, plural descriptions, first and last descriptions and
-- *   count descriptions.
-+ *   quantifiers, counting quantifiers, none quantifiers, uniqueness
-+ *   quantifiers, definite descriptions, plural descriptions, first and last
-+ *   descriptions and count descriptions.
-  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
-  *   therefore stays an ordinary name there.
-  * - Enclosed positions additionally include grouping, lists, comprehension
-@@ -822,8 +824,9 @@ receiver
-  *   interpolation, comprehension source or expressionInput. Operands, the
-  *   alternate of a conditional, assignment values, arrow and lambda bodies
-  *   and the conditions of quantifiers, counting quantifiers, none
-- *   quantifiers, definite descriptions, plural descriptions, first and
-- *   last descriptions and count descriptions inherit it.
-+ *   quantifiers, uniqueness quantifiers, definite descriptions, plural
-+ *   descriptions, first and last descriptions and count descriptions
-+ *   inherit it.
-  *   Other nested expressions select
-  *   their own: object values and spread sources the object-value context,
-  *   clauses the clause context, comprehension sources and interpolations
-@@ -843,11 +846,11 @@ receiver
-  *   condition. It is disabled at the top level of an interpolation or a
-  *   comprehension source.
-  * - The top level of an interpolation also disables quantifiers, counting
-- *   quantifiers, percentage quantifiers, none quantifiers, definite
-- *   descriptions, plural descriptions, first and last descriptions, count
-- *   descriptions, spelled class references, noun queries, lambdas and
-- *   membership tests. The top level of an expressionInput disables
-- *   membership tests only.
-+ *   quantifiers, percentage quantifiers, none quantifiers, uniqueness
-+ *   quantifiers, definite descriptions, plural descriptions, first and
-+ *   last descriptions, count descriptions, spelled class references, noun
-+ *   queries, lambdas and membership tests. The top level of an
-+ *   expressionInput disables membership tests only.
-  *   Object values retain 'lambda name:' as a property/declaration boundary
-  *   when that boundary has the accepted reading.
-  */
-@@ -1297,9 +1300,9 @@ groupName
-  * Subscript contract (NUC 125):
-  * - The start is a clause and the stop and the step are enclosed
-  *   expressions, so a COLON that a conditional, a quantifier, a counting
-- *   quantifier, a none quantifier, a definite description, a plur
-```
-
-**File**: `nucleoid.spec.md` (modified, +210/-0)
-```diff
-@@ -9867,6 +9867,165 @@ t.promote(bob)
-   specify the executable behavior. `tests/none_quantifiers.rs` executes the
-   rest, the native REPL's buffering included.
- 
-+## Uniqueness quantifiers
-+
-+- [NUC 245](docs/nuc-0245.md) adds the uniqueness quantifier
-+  `one NAME in COLLECTION: CONDITION` beside the quantifiers of
-+  [Quantifiers](#quantifiers), [Counting quantifiers](#counting-quantifiers)
-+  and [None quantifiers](#none-quantifiers). It is `true` when exactly one
-+  member of the collection meets the condition: with `xs = [1, 5, 2, 7]`,
-+  `one v in xs: v > 6` is `true`, while `one v in xs: v > 4` and
-+  `one v in xs: v > 9` are `false`. It is the counting quantifier
-+  `exactly 1 NAME in COLLECTION: CONDITION` written with one word. No
-+  token, keyword, error type or message is added, and `one` stays an
-+  ordinary identifier.
-+- **The accepted reading first.** Every input first runs the parse sequence
-+  of the accepted revision exactly as before: the accepted passes and the
-+  runs of
-+  [Parenthesized operator functions](#parenthesized-operator-functions)
-+  and the runs before them, with every retry pass, probe and tentative
-+  statement they hold. Only when all of them fail, and the tokens hold the
-+  name `one` directly followed by a name and the keyword `in`, or a
-+  template, f-string or string template whose text holds `one`, the input
-+  is read once more, in a uniqueness run after the operator runs, with
-+  everything the first operator run reads and with uniqueness quantifiers,
-+  in every pass, probe, tentative statement and interpolation. When that
-+  run fails too, and the tokens also hold the `;` of
-+  [argument rows](#semicolon-separated-argument-rows), or a template whose
-+  text holds `;`, the input is read once more, with everything the second
-+  operator run reads, argument rows among them, and with uniqueness
-+  quantifiers. The first success is the result. When both fail, the input
-+  reports the error of the accepted sequence unchanged. So every input that
-+  the accepted parser parses keeps its parse and behavior: the juxtaposed
-+  statements `one v in xs`, which read `one` and the membership test
-+  `v in xs`, `r = one v in xs` and `r = one v in xs if v > 0: v`, which
-+  read the variable `one`, `one = 1`, `one(2)`, `{one: 1}`, `x.one`,
-+  `xs.one(f)`, `One`, `all one in xs: one > 0`, `one x in lambda: x`, and
-+  `exactly one x in xs: x`, `at least one x in xs: x` and
-+  `at most one x in xs: x`, counting quantifiers whose count is the
-+  variable `one`. `parse_expression` keeps returning the name `one` for
-+  `one x in xs: x`, its accepted result.
-+- **Recognition.** In the uniqueness runs a uniqueness quantifier starts
-+  where an operand begins, outside the top level of an interpolation, when
-+  these follow each other: the name `one`, a binder name, the keyword `in`,
-+  a complete collection and the `:` that ends it. The parser reads them
-+  tentatively, and when any part is missing or does not parse it consumes
-+  nothing and reads the tokens as the accepted parser does, so a
-+  juxtaposition without the colon keeps its reading there too. After the
-+  colon the condition is required. A counting quantifier's count that ends
-+  with the name `one`, such as `one` itself or a member `a.one`, is read as
-+  the accepted parser reads it, without uniqueness quantifiers.
-+- **One binder and no guard.** The collection ends at the quantifier's own
-+  `:` and holds no top-level `if` or `,`, so a uniqueness quantifier takes
-+  neither the guard of [Guarded quantifiers](#guarded-quantifiers) nor the
-+  binder groups of [Quantifier binder groups](#quantifier-binder-groups):
-+  `r = one v in xs if v > 0: v` keeps reading the variable `one`, and
-+  `r = one v in xs, w in ys: v < w` keeps its accepted error. Write a guard
-+  into the condition, as in `one v in xs: v > 0 && v < 9`.
-+- **Interpolations.** At the top level of an interpolation a uniqueness
-+  quantifier is not read: `` `${one v in xs: v > 6}` ``, whose trailing
-+  tokens are ignored, still renders the variable `one`, and
-+  `"${one v in xs: v > 6}"` and `f"{one v in xs: v > 6}"` keep their
-+  accepted errors. Parenthesize the quantifier there, as in
-+  `` `${(one v in xs: v > 6)}` ``, `"${(one v in xs: v > 6)}"` and
-+  `f"{(one v in xs: v > 6)}"`, which render `true`.
-+- **Mustache groups never read uniqueness quantifiers,** in any pass or run
-+  of their own parse sequence, so `"{{one v in xs: v}}"` and
-+  `"{{(one v in xs: v)}}"` are those strings.
-+- **The collection and the condition** read as in `all`, `any` and `none`.
-+  The collection is a complete expression that ends at the quantifier's
-+  own `:`, parsed like the source of a `for` header, and a collection that
-+  ends with the name `lambda`, whose colon an accepted lambda owns, does
-+  not start a uniqueness quantifier. The condition is a complete expression
-+  that extends as far right as possible, so
-+  `r = one v in xs: v > 6 && ready` tests `v > 6 && ready` 
+ async function candidate({
+-  response,
++  implementation,
+   attempt,
+   class_declaration,
+   input_matrix,
+@@ -217,16 +180,6 @@ async function candidate({
+ }) {
+   const path = ["implementation"];
+   try {
+-    const { implementation } = await response;
+-    if (!implementationText.safeParse(implementation).success) {
+-      const actual =
+-        typeof implementation === "string"
+-          ? "blank"
+-          : observed("implementation", implementation);
+-      return {
+-        issues: [issue("invalid_field", path, "nonempty_string", actual)],
+-      };
+-    }
+     modelEvents.emit("instantiating", expected.id, attempt);
+     const { objects } = await execute({
+       class_declaration,
+@@ -258,11 +211,6 @@ async function candidate({
+       ? { issues }
+       : { accepted: { implementation, input_value } };
+   } catch (error: unknown) {
+-    if (error instanceof InvalidJSON) {
+-      return {
+-        issues: [issue("invalid_json", path, "json_object", error.actual)],
+-      };
+-    }
+     if (error instanceof nucleoid.ProgramError) {
+       return {
+         issues: [
 ```
 
 #### Recent Merged Pull Requests:
@@ -2367,29 +2171,68 @@ is true when exactly one member of the collection meets the condition.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 246 Reactive Floored Modulo
+## X. Validate ARC implementations in one OpenCode tool loop per object
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72763abc`: Draft NUC 246 Reactive Floored Modulo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc5adbe5`: Validate ARC implementations in one OpenCode tool loop per object. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [246](nuc-0246.md) | Reactive Floored Modulo | Draft |
-| [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Draft |
+  that supports streaming, JSON objects, forced tool calls and the size
+  of the examples.
+Each model turn sends one request, with no redirect, transport retry or
+fallback. OpenCode uses `@opencode/ai` 2.4.5, the generation engine beneath
+`@opencode/sdk`, without model discovery or OpenCode config files.
+
+`src/lib/llm.ts` prepares separate JSON messages: a system `control_id`,
+`current` data and a user `query` with `json_format`. All direct OpenRouter
+calls and OpenCode's `ai.generate` calls for segmentation, orientation and
+rendering request `response_format: { type: "json_object" }` once.
+`src/lib/response.ts` accepts only a complete JSON object, not a fenced
+answer, array or scalar.
+
+Only **OpenCode implementation generation** uses `ai.loop`, with either
+provider. Each training object, synthesized copy or test object gets one
+conversation with **three model calls at most**, including the first.
+Each turn forces one `validate_instance` call instead of a text response.
+Its only argument is a nonblank `implementation` string. The tool runs the
+[input checks](#4-encode-instances-and-synthesize-examples) locally in
+Nucleoid. The first success returns the checked code and input state
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  that supports streaming, JSON objects and the size of the examples.
+Each generation sends one request, with no redirect, transport retry or
+fallback. OpenCode uses `ai.generate` from
+`@opencode/ai` 2.4.5, the generation engine beneath `@opencode/sdk`.
+The SDK's higher-level `experimental.generate.text` can repeat a request on
+a 429 or 503. The engine needs no session, tools, model discovery or
+OpenCode config files.
+The adapter supplies the messages in the HTTP body so the engine
+does not combine or rewrap system messages.
+
+Both adapters request `response_format: { type: "json_object" }`. Each
+message is one JSON document. A request starts with a system `control_id`,
+`current` data and a user `query` with `json_format`. `src/lib/response.ts`
+accepts only a complete JSON object, not a fenced answer, array or scalar.
+
+Only **OpenCode implementation generation** can ask for a correction, with
+either provider. For each training object, synthesized copy or test object,
+`src/object.ts` allows **three generations total**, including the first.
+Malformed JSON, a missing, non-string or blank `implementation`, a Nucleoid
+program rejection or an input state that fails the
+[instance checks](#
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72763abc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc5adbe5` are properly handled with clean fallback behavior.

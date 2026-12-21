@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T17:48:16.297Z",
+  "last_updated": "2026-12-21T18:02:19.433Z",
   "total_records": 4570,
   "domains": {
     "A": {
@@ -17649,8 +17649,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "b656f32c451e255248f750798a7f6a92f70528c00c7c51da4383350873390e6e",
-      "created_at": "2026-12-21T16:11:56.760Z"
+      "content_hash": "5c85c75fb4d548b088c429eed76247e814773bd813f7599b76d1f1ee129a07e4",
+      "created_at": "2026-12-21T18:02:11.172Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -18099,8 +18099,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "2b0d91839b70f6b8fbf9749f593075e22038fce452e145848118089681eafe98",
-      "created_at": "2026-12-21T13:58:50.409Z"
+      "content_hash": "09c1eab0ecaa1e2914544458ffec6b0867902f8b4f75c3b6256a14138f83cb0b",
+      "created_at": "2026-12-21T18:02:19.433Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -49923,8 +49923,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi/openmed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-quality-verification-intelligence-maziyarpanahi-openmed-co.md",
       "repository": "maziyarpanahi/openmed",
-      "content_hash": "267187dabf541ad871ee8ed28f8df34dfcda56cf3e3c439fbdaa4eaae40760a4",
-      "created_at": "2026-12-14T22:29:40.437Z"
+      "content_hash": "9263853e75afef40b92a0bd49d21d68072d53f95a4a7b7ee9e8f1a06d519ff3d",
+      "created_at": "2026-12-21T18:02:01.433Z"
     },
     "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant",
@@ -49932,8 +49932,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-learnings-quality-verification-intelligence-maziyarpanahi-.md",
       "repository": "maziyarpanahi-openmed-learnings",
-      "content_hash": "96dc809dbaa092e72c62e1cd9baac5db828cb3f0c0e893c14f53ea66f1c6e1e7",
-      "created_at": "2026-12-14T22:29:53.909Z"
+      "content_hash": "5123d2f9a0a3c0e429239578f0a8afa45b3a4b3fdf5fc501e0aceada963ad8f8",
+      "created_at": "2026-12-21T18:02:17.234Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in",
@@ -50813,8 +50813,8 @@
       "title": "Technical Construction Intelligence: TanStack/router Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-technical-construction-intelligence-tanstack-router-core-invaria.md",
       "repository": "TanStack/router",
-      "content_hash": "18bb13ea569c80f5ba03d177006609e3924411d1f5e8f84bd363941aae42bd7d",
-      "created_at": "2026-12-15T22:29:06.010Z"
+      "content_hash": "85049587cd3c1551431b89a13ae16a44f257664bbebc518477d51655fc3b352c",
+      "created_at": "2026-12-21T18:01:59.505Z"
     },
     "DOM-B-67232C2A": {
       "record_id": "DOM-B-67232C2A",
@@ -50865,8 +50865,8 @@
       "title": "Technical Construction Intelligence: tanstack-router-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-learnings-technical-construction-intelligence-tanstack-router-le.md",
       "repository": "tanstack-router-learnings",
-      "content_hash": "a5cc6287d69527f414fa0f01fc7c4fecfdf8477615d78b0feeea40e0fdac379c",
-      "created_at": "2026-12-15T22:30:05.658Z"
+      "content_hash": "aa8797161e3ff1936a9d7f5e5e9df297334540dd493f81a6de4a8e2d47bd09b5",
+      "created_at": "2026-12-21T18:02:15.777Z"
     },
     "DOM-K-287B8757": {
       "record_id": "DOM-K-287B8757",
