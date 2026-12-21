@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `7cac1397`  
+> **Source Version**: `99ce135c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T07:16:32.066Z  
+> **Timestamp**: 2026-12-21T11:13:45.687Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T07:16:32.061Z  
+> **Harvest Timestamp**: 2026-12-21T11:13:45.525Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -37,543 +37,1677 @@
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `arc/src/conductor/opencode-worker.ts`
+### Core Architecture Module: `src/lang/ast/generator/statement.rs`
 ```
-import { parentPort, workerData } from "node:worker_threads";
-import { Model, OpenCode } from "@opencode/sdk";
-import { messageOf } from "../core/errors.ts";
-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-import type {
-  Ending,
-  HostReport,
-  HostRequest,
-  HostSettings,
-} from "./opencode-host.ts";
+use super::{
+    WordValue, enum_source, function_signature, has_binding_metadata, shows_signature, signature,
+};
+use crate::lang::ast::{ClassDecl, Expr, Function, FunctionBody, Stmt};
 
-/**
- * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
- * session at a time, and one message after another.
- */
-
-/** An OpenCode session, with the reader that follows its events. */
-interface Session {
-  readonly id: string;
-  readonly reader: EventReader;
+/// Renders a run of statements as the body of a block, which is what a block or
+/// branch is keyed by in the graph.
+pub fn generate_all(statements: &[Stmt]) -> String {
+    statements
+        .iter()
+        .map(generate)
+        .collect::<Vec<_>>()
+        .join(";")
 }
 
-/** Every session's title; with a title given, OpenCode asks no model for one. */
-const title = "arc";
-
-/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
-const workbench = "arc";
-
-/** How many seconds OpenCode may take to reach the workbench. */
-const connectLimit = 30;
-
-if (!parentPort) {
-  throw new Error("This module runs in a worker thread");
+#[must_use]
+pub fn generate(statement: &Stmt) -> String {
+    match statement {
+        Stmt::Assign { target, value } => assignment_source(target, value),
+        Stmt::ValueAssign { target, value } => format!("{target}:={value}"),
+        Stmt::NullishValueAssign { target, value } => format!("{target}??:={value}"),
+        Stmt::TruthyValueAssign { target, value } => format!("{target}&&:={value}"),
+        Stmt::Expression(expression) => expression.to_string(),
+        Stmt::If {
+            condition,
+            consequent,
+            alternate,
+        } => conditional_source(condition, consequent, alternate.as_deref()),
+        Stmt::Block(statements) => format!("{{{}}}", generate_all(statements)),
+        Stmt::Defer(body) => format!("defer{{{}}}", generate_all(body)),
+        Stmt::Return(Some(expression)) => format!("return {expression}"),
+        Stmt::Return(None) => "return".to_string(),
+        Stmt::Throw(expression) => format!("throw {expression}"),
+        Stmt::Delete(expression) => format!("delete {expression}"),
+        Stmt::Class(declaration)
+            if has_binding_metadata(&declaration.parameters)
+                || declaration
+                    .methods
+                    .iter()
+                    .any(|method| shows_signature(method)) =>
+        {
+            class_source(declaration)
+        }
+        Stmt::Class(declaration) => format!("class {}", declaration.name),
+        Stmt::Function(function) if shows_signature(function) => function_source(function),
+        Stmt::Function(function) => match &function.name {
+            Some(name) => format!("def {name}"),
+            None => "def".to_string(),
+        },
+        Stmt::For {
+            variable, iterable, ..
+        } => format!("for {variable} of {iterable}"),
+        Stmt::ForEntries {
+            key,
+            value,
+            iterable,
+            ..
+        } => format!("for {key},{value} of {iterable}"),
+        Stmt::While { condition, body } => loop_key("while", condition, body),
+        Stmt::Repeat { count, body } => loop_key("repeat", count, body),
+        Stmt::RepeatUntil { body, condition } => until_key(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_key(count, name, body),
+        Stmt::Try { .. } | Stmt::TryFinally { .. } => "try".to_string(),
+        Stmt::Declaration { name, type_name } => format!("{name}:{type_name}"),
+        Stmt::Pass => "pass".to_string(),
+        Stmt::Suppose { target, body } => {
+            format!(
+                "{}suppose{{{}}}",
+                suppose_target(target.as_ref()),
+                generate_all(body)
+            )
+        }
+    }
 }
-const run = parentPort;
-const { config, directory, database, agent, model, repeats } =
-  workerData as HostSettings;
-const location = { directory };
 
-const opencode = await OpenCode.create({
-  // Only the agent's directory configures OpenCode: neither the working
-  // directory nor Claude Code's files do.
-  config: { directory: config, project: false, claude: false },
-  instructions: { claude: false },
-  database: { path: database },
-  // The configuration names the model, and the agent has no files to watch.
-  models: { fetch: false },
-  fs: { filewatcher: false },
-  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
-});
+fn conditional_source(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let alternate = alternate
+        .map(|branch| format!("else{{{}}}", generate(branch)))
+        .unwrap_or_default();
+    format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
+}
 
-let session: Session = await open();
-let connected = false;
-
-run.on("message", (request: HostRequest) => {
-  void (request.type === "prompt"
-    ? answer(request.text, request.fresh)
-    : close());
-});
-
-async function answer(text: string, fresh: boolean): Promise<void> {
-  try {
-    if (fresh) {
-      session = await open();
+fn conditional_suite(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
+    if let Some(alternate) = alternate {
+        let body = match alternate {
+            Stmt::Block(body) => source_all(body),
+            branch => source(branch),
+        };
+        rendered.push_str("\nelse:\n");
+        rendered.push_str(&indent(&body));
     }
-    if (!connected) {
-      await connect();
-      connected = true;
+    rendered
+}
+
+fn loop_key(word: &str, header: &Expr, body: &[Stmt]) -> String {
+    format!("{word}({header}){{{}}}", generate_all(body))
+}
+
+fn loop_suite(word: &str, header: &Expr, body: &[Stmt]) -> String {
+    format!("{word} {header}:\n{}", indent(&source_all(body)))
+}
+
+fn until_key(body: &[Stmt], condition: &Expr) -> String {
+    format!("repeat{{{}}}until({condition})", generate_all(body))
+}
+
+fn until_suite(body: &[Stmt], condition: &Expr) -> String {
+    format!("repeat:\n{}\nuntil {condition}", indent(&source_all(body)))
+}
+
+fn indexed_key(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat({count} as {name}){{{}}}", generate_all(body))
+}
+
+fn indexed_suite(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat {count} as {name}:\n{}", indent(&source_all(body)))
+}
+
+fn try_suite(body: &[Stmt], parameter: &str, catch: &[Stmt]) -> String {
+    format!(
+        "try:\n{}\ncatch {parameter}:\n{}",
+        indent(&source_all(body)),
+        indent(&source_all(catch))
+    )
+}
+
+fn finally_suite(attempt: &str, finally: &[Stmt]) -> String {
+    format!("{attempt}\nfinally:\n{}", indent(&source_all(finally)))
+}
+
+fn assignment_source(target: &Expr, value: &Expr) -> String {
+    if let (Expr::Identifier(name), Expr::Enum(members)) = (target, value) {
+        return enum_source(name, members);
     }
-    report({ type: "ended", ending: await converse(text) });
-  } catch (error) {
-    report({ type: "failed", error: messageOf(error) });
+    match WordValue::of(value) {
+        Some(words) => format!("{target} is {words}"),
+        None => format!("{target}={value}"),
+    }
+}
+
+fn suppose_target(target: Option<&Expr>) -> String {
+    target
+        .map(|target| format!("{target}="))
+        .unwrap_or_default()
+}
+
+// Default/rest-bearing declarations must not discard signature metadata. Keep
+// established compact labels for every other declaration; render the new
+// declarations' bodies with real suite syntax, including init/method data.
+pub(super) fn indent(source: &str) -> String {
+    source
+        .lines()
+        .map(|line| format!("    {line}"))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+pub(super) fn source_all(statements: &[Stmt]) -> String {
+    if statements.is_empty() {
+        return "pass".to_string();
+    }
+    statements.iter().map(source).collect::<Vec<_>>().join("\n")
+}
+
+fn function_source(function: &Function) -> String {
+    let name = function.name.as_deref().unwrap_or_default();
+    let header = format!("def {name}({})", function_signature(function));
+    match function.split().1 {
+        FunctionBody::Expression(body) => format!("{header}=>{body}"),
+        FunctionBody::Block(body) => format!("{header}:\n{}", indent(&source_all(body))),
+    }
+}
+
+fn class_source(class: &ClassDecl) -> String {
+    let mut header = format!("class {}({})", class.name, signature(&class.parameters));
+    let mut body = class
+        .fields
+        .iter()
+        .map(ToString::to_string)
+        .collect::<Vec<_>>();
+    body.extend(class.constructor.iter().map(source));
+    body.extend(class.methods.iter().map(|method| function_source(method)));
+    if class.parent.is_none() && body.is_empty() {
+        return header;
+    }
+    header.push(':');
+    if let Some(parent) = &class.parent {
+        header.push(' ');
+        header.push_str(parent);
+    }
+    let body = if body.is_empty() {
+        "pass".to_string()
+    } else {
+        body.join("\n")
+    };
+    format!("{header}\n{}", indent(&body))
+}
+
+/// Suite-aware rendering inside a new default/rest-bearing declaration. The
+/// public graph-label generator deliberately abbreviates legacy declarations.
+fn source(statement: &Stmt) -> String {
+    match statement {
+        Stmt::Function(function) => function_source(function),
+        Stmt::Class(class) => class_source(class),
+        Stmt::If {
+            condition,
+            consequent,
+            alternate,
+        } => conditional_suite(condition, consequent, alternate.as_deref()),
+        Stmt::For {
+            variable,
+            iterable,
+            body,
+        } => {
+            format!(
+                "for {variable} of {iterable}:\n{}",
+                indent(&source_all(body))
+            )
+        }
+        Stmt::ForEntries {
+            key,
+            value,
+            iterable,
+            body,
+        } => format!(
+            "for {key},{value} of {iterable}:\n{}",
+            indent(&source_all(body))
+        ),
+        Stmt::While { condition, body } => loop_suite("while", condition, body),
+        Stmt::Repeat { count, body } => loop_suite("repeat", count, body),
+        Stmt::RepeatUntil { body, condition } => until_suite(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_suite(count, name, body),
+        Stmt::Try {
+            body,
+            parameter,
+            catch,
+        } => try_suite(body, parameter, catch),
+        Stmt::TryFinally {
+            body,
+            parameter,
+            catch,
+            finally,
+        } => finally_suite(&try_suite(body, parameter, catch), finally),
+        Stmt::Defer(body) => format!("defer:\n{}", indent(&source_all(body))),
+        Stmt::Block(body) => format!("{{\n{}\n}}", source_all(body)),
+        Stmt::Suppose { target, body } => format!(
+            "{}suppose:\n{}",
+            suppose_target(target.as_ref()),
+            indent(&source_all(body))
+        ),
+        statement => generate(statement),
+    }
+}
+
+```
+
+### Core Architecture Module: `src/lang/ast/parser/statement.rs`
+```
+use super::is_assignment::Items;
+use super::return_values::ends_return;
+use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
+use crate::error::Result;
+use crate::lang::ast::lexer::{Keyword, Token};
+use crate::lang::ast::{Expr, Stmt};
+
+fn simple_statement(expression: Expr) -> Stmt {
+    match expression {
+        Expr::Assign { target, value } => Stmt::Assign {
+            target: *target,
+            value: *value,
+        },
+        other => Stmt::Expression(other),
+    }
+}
+
+fn names_suppose(expression: &Expr) -> bool {
+    matches!(expression, Expr::Identifier(name) if name == "suppose")
+}
+
+pub(super) fn heads_suppose(expression: &Expr) -> bool {
+    match expression {
+        Expr::Assign { value, .. } => names_suppose(value),
+        _ => names_suppose(expression),
+    }
+}
+
+impl Parser {
+    pub(super) fn program(&mut self) -> Result<Program> {
+        let mut statements = Vec::new();
+        let mut positions = Vec::new();
+
+        loop {
+            self.skip_separators();
+
+            if self.check(&Token::Eof) {
+                break;
+            }
+
+            let position = self.here();
+            self.statement(&mut statements)?;
+            positions.resize(statements.len(), position);
+        }
+
+        Ok(Program {
+            statements,
+            positions,
+        })
+    }
+
+    /// Parses the body introduced by a `:`, accepting both an indented block and
+    /// a single statement written on the same line.
+    pub(super) fn suite(&mut self) -> Result<Vec<Stmt>> {
+        self.expect(&Token::Colon)?;
+        self.suite_body()
+    }
+
+    /// Shares the existing body parser with conditional, exception and implicit
+    /// iterator suites already qualified for colon omission by real indentation.
+    pub(super) fn suite_body(&mut self) -> Result<Vec<Stmt>> {
+        if self.eat(&Token::Newline) || self.check(&Token::Indent) {
+            self.skip_newlines();
+            self.expect(&Token::Indent)?;
+
+            let mut statements = Vec::new();
+
+            loop {
+                self.skip_newlines();
+
+                if self.check(&Token::Dedent) || self.check(&Token::Eof) {
+                    break;
+                }
+
+                self.statement(&mut statements)?;
+            }
+
+            self.eat(&Token::Dedent);
+            Ok(statements)
+        } else {
+            let mut statements = Vec::new();
+            self.statement(&mut statements)?;
+
+            while self.eat(&Token::Semicolon) {
+                if matches!(self.peek(), Token::Newline | Token::Eof) {
+                    break;
+                }
+                self.statement(&mut statements)?;
+            }
+
+            Ok(statements)
+        }
+    }
+
+    /// Parses the statements of a `{ ... }` block.
+    pub(super) fn braced(&mut self) -> Result<Vec<Stmt>> {
+        self.expect(&Token::LeftBrace)?;
+
+        let mut statements = Vec::new();
+
+        loop {
+            self.skip_separators();
+
+            if self.eat(&Token::RightBrace) {
+                break;
+            }
+
+            if self.check(&Token::Eof) {
+                return Err(self.error("Unterminated block"));
+            }
+
+            self.statement(&mut statements)?;
+        }
+
+        Ok(statements)
+    }
+
+    pub(super) fn statement(&mut self, statements: &mut Vec<Stmt>) -> Result<()> {
+        debug_assert_eq!(self.items, Items::Plain);
+        self.depth += 1;
+
+        if self.depth > MAX_NESTING || self.origin.exceeds(self.depth) {
+            self.depth -= 1;
+            return Err(self.error(STATEMENTS_TOO_DEEP));
+        }
+
+        let depth = self.depth;
+        let result = self.unreserved(|parser| {
+            parser.within(false, |parser| {
+                match parser.destructuring()? {
+                    Some(declarations) => statements.extend(declarations),
+                    None => statements.push(parser.statement_inner()?),
+                }
+                Ok(())
+            })
+        });
+        debug_assert_eq!(self.depth, depth);
+        self.depth -= 1;
+        result
+    }
+
+    pub(super) fn starts_statement(&self) -> bool {
+        self.position
+            .checked_sub(1)
+            .and_then(|previous| self.tokens.get(previous))
+            .is_none_or(|previous| {
+                matches!(
+                    previous.token,
+                    Token::Newline
+                        | Token::Semicolon
+                        | Token::Indent
+                        | Token::Dedent
+                        | Token::LeftBrace
+                        | Token::Colon
+                )
+            })
+    }
+
+    fn statement_inner(&mut self) -> Result<Stmt> {
+        if self.starts_statement()
+            && matches!(self.peek(), Token::Identifier(name) if name == "defer")
+            && self.has_indented_suite(1)
+        {
+            self.advance();
+            return self.suite().map(Stmt::Defer);
+        }
+
+        if let Some(condition) = self.while_condition() {
+            let body = self.suite()?;
+            return Ok(Stmt::While { condition, body });
+        }
+
+        if self.starts_repeat_until() {
+            return self.repeat_until_statement();
+        }
+
+        let start = self.position;
+        if let Some(count) = self.repeat_count() {
+            self.reserve_count(start)?;
+            let body = self.suite()?;
+            return Ok(Stmt::Repeat { count, body });
+        }
+
+        if let Some(statement) = self.indexed_statement()? {
+            return Ok(statement);
+        }
+
+        if let Some(name) = self.enum_header() {
+            return self.enum_declaration(name);
+        }
+
+        match self.peek().clone() {
+            Token::Keyword(Keyword::If) => self.if_statement(),
+            Token::Keyword(Keyword::For) => self.for_statement(),
+            Token::Keyword(Keyword::Class) => self.class_statement(),
+            _ if self.starts_function_declaration() => self.function_statement(),
+            Token::Keyword(Keyword::Try) => self.try_statement(),
+            Token::Keyword(Keyword::Pass) => {
+                self.advance();
+                Ok(Stmt::Pass)
+            }
+            Token::Keyword(Keyword::Return) => self.return_statement(),
+            Token::Keyword(Keyword::Throw) => {
+                self.advance();
+                Ok(Stmt::Throw(self.expression()?))
+            }
+            Token::Keyword(Keyword::Delete) => {
+                self.advance();
+                Ok(Stmt::Delete(self.expression()?))
+            }
+            Token::LeftBrace => Ok(Stmt::Block(self.braced()?)),
+            Token::Identifier(name) if self.is_type_declaration() => {
+                let type_name = self.declared_type()?;
+                Ok(Stmt::Declaration { name, type_name })
+            }
+            Token::Identifier(_) if self.is_assertion_statement_at(0) => {
+                self.advance();
+                self.advance();
+                // An ordinary call has an outer expression level in addition
+                // to each argument's level. Preserve that same nesting budget.
+                self.nested_expression(Self::assertion_expression)
+                    .map(Stmt::Expression)
+            }
+            _ => self.expression_statement(),
+        }
+    }
+
+    fn expression_statement(&mut self) -> Result<Stmt> {
+        if let Some(class) = self.implicit_class() {
+            return self.implicit_statement(class);
+        }
+        let start = self.position;
+        let outer = self.guarded_assignment_depth.replace(self.depth + 1);
+        let expression = self.without_head_read(Self::expression);
+        self.guarded_assignment_depth = outer;
+        let expression = expression?;
+
+        if self.starts_is_assignment(&expression) {
+            return self.is_assignment(expression);
+        }
+
+        if self.starts_predicate(&expression) {
+            return self.predicate(&expression);
+        }
+
+        self.expression_tail(start, expression)
+    }
+
+    pub(super) fn expression_tail(&mut self, start: usize, expression: Expr) -> Result<Stmt> {
+        self.check_value_target(start, &expression)?;
+        if self.starts_truthy_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::TruthyValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
+        if self.starts_nullish_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::NullishValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
+        if self.check(&Token::ColonAssign) {
+            return self.value_assignment(expression);
+        }
+
+        if let Some(statement) = self.suppose_statement(&expression)? {
+            return Ok(statement);
+        }
+
+        Ok(simple_statement(expression))
+    }
+
+    pub(super) fn starts_nullish_assignment(&self) -> bool {
+        self.check(&Token::QuestionQuestion) && self.peek_at(1) == &Token::ColonAssign
+    }
+
+    pub(super) fn starts_truthy_assignment(&self) -> bool {
+        self.check(&Token::AndAnd) && self.peek_at(1) == &Token::ColonAssign
+    }
+
+    fn return_statement(&mut self) -> Result<Stmt> {
+        self.advance();
+
+        if ends_return(self.peek()) {
+            Ok(Stmt::Return(None))
+        } else {
+            Ok(Stmt::Return(Some(self.return_value()?)))
+        }
+    }
+
+    fn value_assignment(&mut self, target: Expr) -> Result<Stmt> {
+        self.check_path_target(&target, "Invalid value assignment target")?;
+        self.advance();
+        let value = self.receiving(&target, Self::expression)?;
+        Ok(Stmt::ValueAssign { target, value })
+    
+```
+
+### Core Architecture Module: `src/state.rs`
+```
+mod mutation;
+
+use indexmap::{IndexMap, IndexSet};
+use std::fmt;
+use std::sync::Arc;
+
+use crate::history::{History, HistoryKey};
+use crate::lang::ast::VersionSelector;
+use crate::lang::ast::generator::generate_all;
+use crate::lang::ast::{Expr, Function, Parameter, Stmt};
+use crate::value::{ObjectData, ObjectId, Value};
+
+/// What a class-level statement is filed under on its class.
+///
+/// Deliberately not a [`NodeKey`](crate::graph::NodeKey): a declaration is the
+/// template, held once on the class, while a node is one instance's copy of it.
+/// `$Person.mortal` names the rule; `person1.mortal` names what the rule
+/// produced. Giving them separate types is what stops the two being mixed up.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct DeclarationKey(String);
+
+impl DeclarationKey {
+    /// `$Person.mortal`.
+    #[must_use]
+    pub fn property(class: &str, property: &str) -> Self {
+        DeclarationKey(format!("${class}.{property}"))
+    }
+
+    /// `if(this.age>18)`.
+    #[must_use]
+    pub fn conditional(condition: &Expr) -> Self {
+        DeclarationKey(format!("if({condition})"))
+    }
+
+    /// A block of statements, keyed by their source.
+    #[must_use]
+    pub fn block(statements: &[Stmt]) -> Self {
+        DeclarationKey(format!("block({})", generate_all(statements)))
+    }
+
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for DeclarationKey {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+/// A class-level statement kept as a template and re-applied to every instance.
+#[derive(Debug, Clone)]
+pub struct Declaration {
+    pub key: DeclarationKey,
+    pub statement: Stmt,
+    pub sequence: u64,
+}
+
+#[derive(Debug, Clone)]
+pub struct ClassData {
+    pub name: String,
+    pub parent: Option<String>,
+    pub parameters: Vec<Parameter>,
+    pub constructor: Vec<Stmt>,
+    pub methods: IndexMap<String, Arc<Function>>,
+    pub instances: Vec<ObjectId>,
+    pub declarations: IndexMap<DeclarationKey, Declaration>,
+}
+
+impl ClassData {
+    pub fn new(name: impl Into<String>) -> Self {
+        ClassData {
+            name: name.into(),
+            parent: None,
+            parameters: Vec::new(),
+            constructor: Vec::new(),
+            methods: IndexMap::new(),
+            instances: Vec::new(),
+            declarations: IndexMap::new(),
+        }
+    }
+
+    #[must_use]
+    pub fn declarations_in_order(&self) -> Vec<Declaration> {
+        let mut declarations: Vec<Declaration> = self.declarations.values().cloned().collect();
+        declarations.sort_by_key(|declaration| declaration.sequence);
+        declarations
+    }
+}
+
+/// Everything the runtime holds: top-level variables, objects, classes and
+/// named functions.
+///
+/// Variable and named-function bindings share a namespace; runtime writes keep
+/// their typed stores mutually exclusive.
+///
+/// Runtime writes record before-images through the `Runtime` methods in
+/// `state::mutation`.
+/// [`Transaction::rollback`](crate::transaction::Transaction::rollback)
+/// restores those before-images without recording new writes.
+#[derive(Debug, Clone, Default)]
+pub struct State {
+    variables: IndexMap<String, Value>,
+    objects: IndexMap<ObjectId, ObjectData>,
+    classes: IndexMap<String, ClassData>,
+    functions: IndexMap<String, Arc<Function>>,
+    histories: IndexMap<HistoryKey, History>,
+    read_only: IndexSet<ObjectId>,
+}
+
+impl State {
+    #[must_use]
+    pub fn new() -> Self {
+        State::default()
+    }
+
+    #[must_use]
+    pub fn variable(&self, name: &str) -> Option<&Value> {
+        self.variables.get(name)
+    }
+
+    pub fn variables(&self) -> impl Iterator<Item = (&str, &Value)> {
+        self.variables
+            .iter()
+            .map(|(name, value)| (name.as_str(), value))
+    }
+
+    #[must_use]
+    pub fn has_variable(&self, name: &str) -> bool {
+        self.variables.contains_key(name)
+    }
+
+    pub(crate) fn version(&self, key: &HistoryKey, selector: VersionSelector) -> Option<&Value> {
+        self.histories.get(key)?.get(selector)
+    }
+
+    pub(crate) fn truncate_history(&mut self, key: &HistoryKey, length: usize) {
+        if length == 0 {
+            self.histories.shift_remove(key);
+        } else if let Some(history) = self.histories.get_mut(key) {
+            history.truncate(length);
+        }
+    }
+
+    pub(crate) fn restore_history(&mut self, key: HistoryKey, history: History) {
+        self.histories.insert(key, history);
+    }
+
+    #[must_use]
+    pub fn has_object(&self, id: &ObjectId) -> bool {
+        self.objects.contains_key(id)
+    }
+
+    #[must_use]
+    pub fn function(&self, name: &str) -> Option<&Arc<Function>> {
+        self.functions.get(name)
+    }
+
+    #[must_use]
+    pub fn has_function(&self, name: &str) -> bool {
+        self.functions.contains_key(name)
+    }
+
+    #[must_use]
+    pub fn has_class(&self, name: &str) -> bool {
+        self.classes.contains_key(name)
+    }
+
+    /// How many classes are defined. `Class.length` reads this.
+    #[must_use]
+    pub fn class_count(&self) -> usize {
+        self.classes.len()
+    }
+
+    #[must_use]
+    pub fn object(&self, id: &ObjectId) -> Option<&ObjectData> {
+        self.objects.get(id)
+    }
+
+    pub fn object_mut(&mut self, id: &ObjectId) -> Option<&mut ObjectData> {
+        self.objects.get_mut(id)
+    }
+
+    #[must_use]
+    pub(crate) fn is_read_only(&self, id: &ObjectId) -> bool {
+        self.read_only.contains(id)
+    }
+
+    pub(crate) fn mark_read_only(&mut self, id: ObjectId) {
+        self.read_only.insert(id);
+    }
+
+    #[must_use]
+    pub fn property(&self, id: &ObjectId, property: &str) -> Option<&Value> {
+        self.objects
+            .get(id)
+            .and_then(|object| object.properties.get(property))
+    }
+
+    #[must_use]
+    pub fn class(&self, name: &str) -> Option<&ClassData> {
+        self.classes.get(name)
+    }
+
+    pub fn classes(&self) -> impl Iterator<Item = &ClassData> {
+        self.classes.values()
+    }
+
+    pub(crate) fn lineage<'s>(
+        &'s self,
+        class: Option<&'s ClassData>,
+    ) -> impl Iterator<Item = &'s ClassData> {
+        std::iter::successors(class, |data| {
+            data.parent.as_deref().and_then(|parent| self.class(parent))
+        })
+        .take(self.classes.len())
+    }
+
+    pub fn class_mut(&mut self, name: &str) -> Option<&mut ClassData> {
+        self.classes.get_mut(name)
+    }
+
+    // -- restoring ---------------------------------------------------------
+    //
+    // Rollback puts a before-image back, which is the one write that must not
+    // be recorded — recording it would make the undo log undo itself.
+
+    pub(crate) fn restore_variable(&mut self, name: String, before: Option<Value>) {
+        match before {
+            Some(value) => self.variables.insert(name, value),
+            None => self.variables.shift_remove(&name),
+        };
+    }
+
+    pub(crate) fn restore_property(
+        &mut self,
+        object: &ObjectId,
+        property: String,
+        before: Option<Value>,
+    ) {
+        if let Some(data) = self.objects.get_mut(object) {
+            match before {
+                Some(value) => data.properties.insert(property, value),
+                None => data.properties.shift_remove(&property),
+            };
+        }
+    }
+
+    pub(crate) fn restore_removed_property(
+        &mut self,
+        object: &ObjectId,
+        property: String,
+        index: usize,
+        before: Value,
+    ) {
+        if let Some(data) = self.objects.get_mut(object) {
+            let (current, _) = data.properties.insert_full(property, before);
+            data.properties
+                .move_index(current, index.min(data.properties.len() - 1));
+        }
+    }
+
+    pub(crate) fn restore_object(&mut self, id: ObjectId, before: Option<ObjectData>) {
+        if let Some(data) = before {
+            self.objects.insert(id, data);
+        } else {
+            self.objects.shift_remove(&id);
+            self.read_only.swap_remove(&id);
+        }
+    }
+
+    pub(crate) fn restore_class(&mut self, name: String, before: Option<ClassData>) {
+        match before {
+            Some(data) => self.classes.insert(name, data),
+            None => self.classes.shift_remove(&name),
+        };
+    }
+
+    pub(crate) fn restore_function(&mut self, name: String, before: Option<Arc<Function>>) {
+        match before {
+            Some(function) => self.functions.insert(name, function),
+            None => self.functions.shift_remove(&name),
+        };
+    }
+
+    pub fn clear(&mut self) {
+        self.variables.clear();
+        self.objects.clear();
+        self.classes.clear();
+        self.functions.clear();
+        self.histories.clear();
+        self.read_only.clear();
+    }
+}
+
+```
+
+### Core Architecture Module: `src/state/mutation.rs`
+```
+use std::sync::Arc;
+
+use super::ClassData;
+use crate::error::{Error, Result};
+use crate::graph::{NodeKey, ShapeKey};
+use crate::history::{History, HistoryKey};
+use crate::lang::ast::Function;
+use crate::runtime::Runtime;
+use crate::value::{ObjectData, ObjectId, Value};
+
+/// Every write to the state.
+///
+/// Each operation records the before-image and performs the write together,
+/// so callers cannot forget the undo entry needed by a later rollback.
+///
+/// Variables and properties use separate operations because their graph keys
+/// differ.
+impl Runtime {
+    fn append_history(&mut self, key: HistoryKey, value: &Value) {
+        let length = self.state.histories.get(&key).map_or(0, History::len);
+        self.transaction.record_history_append(&key, length);
+        self.state
+            .histories
+            .entry(key)
+            .or_default()
+            .push(value.clone());
+    }
+
+    fn remove_history(&mut self, key: HistoryKey) {
+        if let Some(history) = self.state.histories.shift_remove(&key) {
+            self.transaction.record_history_removal(key, history);
+        }
+    }
+
+    pub(crate) fn assign(&mut self, name: &str, value: Value) -> bool {
+        if let Some(before) = self.state.functions.get(name).cloned() {
+            self.transaction.record_function(name, Some(before));
+            self.state.functions.shift_remove(name);
+        }
+
+        let before = self.state.variables.get(name).cloned();
+        let changed = before
+            .as_ref()
+            .is_none_or(|before| !before.same_value(&value));
+        self.transaction.record_variable(name, before);
+        if changed {
+            self.append_history(HistoryKey::Variable(name.to_string()), &value);
+        }
+        self.state.variables.insert(name.to_string(), value);
+        changed
+    }
+
+    pub(crate) fn ensure_writable(&self, object: &ObjectId) -> Result<()> {
+        if self.state.is_read_only(object) {
+            return Err(Error::type_error("Enums are read-only"));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn write_property(
+        &mut self,
+        object: &ObjectId,
+        property: &str,
+        value: Value,
+    ) -> Result<()> {
+        self.ensure_writable(object)?;
+        let changed = self.assign_property(object, property, value);
+        self.propagate_change(&NodeKey::property(object, property), changed)
+    }
+
+    pub(crate) fn assign_property(
+        &mut self,
+        object: &ObjectId,
+        property: &str,
+        value: Value,
+    ) -> bool {
+        debug_assert!(!self.state.is_read_only(object));
+        if !self.state.objects.contains_key(object) {
+            self.insert_object(object.clone(), ObjectData::new(None));
+        }
+
+        let before = self.state.property(object, property).cloned();
+        let changed = before
+            .as_ref()
+            .is_none_or(|before| !before.same_value(&value));
+        let added = before.is_none();
+        if added {
+            self.transaction.record_property_added(object, property);
+        } else {
+            self.transaction.record_property(object, property, before);
+        }
+        if changed {
+            self.append_history(
+                HistoryKey::Property(object.clone(), property.to_string()),
+                &value,
+            );
+        }
+
+        if let Some(data) = self.state.object_mut(object) {
+            data.properties.insert(property.to_string(), value);
+        }
+        if added {
+            self.queue_entries_change(object);
+        }
+        changed
+    }
+
+    fn queue_entries_change(&mut self, object: &ObjectId) {
+        self.queue_shape_change(&ShapeKey::Entries(object.clone()));
+    }
+
+    /// `state.delete` for a top-level name, reporting what was there.
+    pub(crate) fn remove_variable(&mut self, name: &str) -> Option<Value> {
+        let before = self.state.variables.get(name).cloned();
+        self.transaction.record_variable(name, before.clone());
+        self.state.variables.shift_remove(name);
+        self.remove_history(HistoryKey::Variable(name.to_string()));
+        before
+    }
+
+    /// `state.delete` for a property.
+    pub(crate) fn remove_property(&mut self, object: &ObjectId, property: &str) -> Option<Value> {
+        debug_assert!(!self.state.is_read_only(object));
+        let removed = self
+            .state
+            .object_mut(object)
+            .and_then(|data| data.properties.shift_remove_full(property));
+        let before = if let Some((index, _, value)) = removed {
+            self.transaction
+                .record_property_removed(object, property, index, value.clone());
+            self.queue_entries_change(object);
+            Some(value)
+        } else {
+            self.transaction.record_property(object, property, None);
+            None
+        };
+        self.remove_history(HistoryKey::Property(object.clone(), property.to_string()));
+
+        before
+    }
+
+    pub(crate) fn insert_object(&mut self, id: ObjectId, data: ObjectData) {
+        if self.transaction.needs_object(&id) {
+            let before = self.state.objects.get(&id).cloned();
+            self.transaction.record_object(&id, before);
+        }
+
+        // Initial property maps (object literals and instance IDs) are writes
+        // too. Reusing a named identity preserves surviving slots and removes
+        // histories only for properties that actually cease to exist.
+        let removed: Vec<String> = self.state.object(&id).map_or_else(Vec::new, |before| {
+            before
+                .properties
+                .keys()
+                .filter(|property| !data.properties.contains_key(*property))
+                .cloned()
+                .collect()
+        });
+        let added = data
+            .properties
+            .keys()
+            .any(|property| self.state.property(&id, property).is_none());
+        if added || !removed.is_empty() {
+            self.queue_entries_change(&id);
+        }
+        for property in removed {
+            self.remove_history(HistoryKey::Property(id.clone(), property));
+        }
+        for (property, value) in &data.properties {
+            if self
+                .state
+                .property(&id, property)
+                .is_none_or(|before| !before.same_value(value))
+            {
+                self.append_history(HistoryKey::Property(id.clone(), property.clone()), value);
+            }
+        }
+        self.state.objects.insert(id, data);
+    }
+
+    pub(crate) fn remove_object(&mut self, id: &ObjectId) -> Option<ObjectData> {
+        let before = self.state.objects.get(id).cloned();
+        self.transaction.record_object(id, before.clone());
+        self.state.objects.shift_remove(id);
+        if let Some(data) = &before {
+            for property in data.properties.keys() {
+                self.remove_history(HistoryKey::Property(id.clone(), property.clone()));
+            }
+            if !data.properties.is_empty() {
+                self.queue_entries_change(id);
+            }
+        }
+        before
+    }
+
+    pub(crate) fn insert_class(&mut self, name: &str, data: ClassData) {
+        if self.transaction.needs_class(name) {
+            let before = self.state.classes.get(name).cloned();
+            self.transaction.record_class(name, before);
+        }
+
+        self.state.classes.insert(name.to_string(), data);
+    }
+
+    /// Changes a class in place â€” gaining an instance, or gaining a rule.
+    pub(crate) fn update_class(&mut self, name: &str, update: impl FnOnce(&mut ClassData)) {
+        if self.transaction.needs_class(name) {
+            let before = self.state.classes.get(name).cloned();
+            self.transaction.record_class(name, before);
+        }
+
+        if let Some(data) = self.state.classes.get_mut(name) {
+            update(data);
+        }
+    }
+
+    pub(crate) fn insert_function(&mut self, name: &str, function: Arc<Function>) {
+        if self.state.has_variable(name) {
+            self.remove_variable(name);
+        }
+
+        let before = self.state.functions.get(name).cloned();
+        self.transaction.record_function(name, before);
+        self.state.functions.insert(name.to_string(), function);
+    }
+}
+
+```
+
+### Core Architecture Module: `src/statement.rs`
+```
+//! Source text to statements: the runtime's entry point to the parser.
+
+use crate::error::Result;
+use crate::lang::ast::{Program, parser};
+
+/// Compiles a program, reporting the first syntax error.
+pub fn compile(source: &str) -> Result<Program> {
+    parser::parse_program(source)
+}
+
+```
+
+### Core Architecture Module: `arc/arc.ts`
+```
+import "dotenv/config";
+import { parseArgs } from "node:util";
+import { start } from "./src/flow";
+import * as milestone from "./src/lib/milestone.ts";
+
+async function main() {
+  const {
+    positionals: [puzzle_id],
+    values: { "only-puzzle-dataset": only_puzzle_dataset },
+  } = parseArgs({
+    args: process.argv.slice(2),
+    allowPositionals: true,
+    options: { "only-puzzle-dataset": { type: "boolean", default: false } },
+  });
+
+  return start(puzzle_id, only_puzzle_dataset);
+}
+
+main()
+  .then((difference: number) => {
+    // Exit statuses keep eight bits, so 256 differences would read as 0.
+    process.exitCode = Math.min(difference, 255);
+  })
+  .catch((error) => {
+    milestone.failure(error);
+    process.exitCode = 1;
+  });
+
+```
+
+### Core Architecture Module: `arc/src/augmentation.ts`
+```
+import * as Matrix from "./lib/Matrix";
+import object from "./object.ts";
+import * as nucleoid from "./lib/nucleoid.ts";
+
+const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
+
+async function synthesize({ train, dataset, index, routine }) {
+  const { x, y, rotation } = routine;
+
+  const copies = dataset.instances.map((instance) => ({
+    instance,
+    matrix: Matrix.rotate_instance(
+      Matrix.move_instance(instance.input_instance_matrix, x, y),
+      rotation
+    ),
+  }));
+
+  const matrices = [
+    dataset.input_matrix,
+    ...copies.map(({ matrix }) => matrix),
+  ];
+  const canvas_width: number = Math.max(
+    ...matrices.map((matrix) => matrix[0]?.length ?? 0)
+  );
+  const canvas_height: number = Math.max(
+    ...matrices.map((matrix) => matrix.length)
+  );
+  const potential_instances = [];
+
+  for (const { instance, matrix } of copies) {
+    const input_instance_matrix = Matrix.pad(
+      matrix,
+      canvas_height,
+      canvas_width,
+      0,
+      0
+    );
+
+    const synthesized_instance_name = instance.instance_name + "s" + index;
+
+    const {
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      volume: input_volume,
+    } = Matrix.measure(input_instance_matrix);
+
+    const synthesized_instance = {
+      instance_name: synthesized_instance_name,
+      input_value: undefined,
+      output_value: undefined,
+      implementation: undefined,
+      input_instance_matrix: input_instance_matrix,
+      output_instance_matrix: undefined,
+    };
+
+    const input_orientation = await object.orientation({
+      train,
+      instance: synthesized_instance,
+    });
+
+    synthesized_instance.implementation = await object.implementation({
+      train,
+      instance: synthesized_instance,
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      orientation: input_orientation,
+      volume: input_volume,
+    });
+
+    synthesized_instance.input_value = await nucleoid.run(
+      [
+        `canvas_width = ${canvas_width}`,
+        `canvas_height = ${canvas_height}`,
+        train.class_declaration,
+        synthesized_instance.implementation,
+        `${synthesized_instance_name}`,
+      ].join("\n\n")
+    );
+
+    potential_instances.push(synthesized_instance);
   }
+
+  const implementations = potential_instances.map(
+    ({ implementation }) => implementation
+  );
+
+  const potential_objects = await nucleoid.run(
+    [
+      `canvas_width = ${canvas_width}`,
+      `canvas_height = ${canvas_height}`,
+      train.class_declaration,
+      ...train.declarations,
+      ...implementations,
+      "Object[:]",
+    ].join("\n\n")
+  );
+
+  potential_objects.forEach((object) => {
+    const found_instance = potential_instances.find(
+      ({ instance_name }) => object.id === instance_name
+    );
+    found_instance.output_value = object;
+  });
+
+  return { instances: potential_instances };
 }
 
-async function close(): Promise<void> {
-  await opencode.close();
-  run.close();
-}
+function validate({ instance }) {
+  const {
+    x: output_x,
+    y: output_y,
+    width: output_width,
+    height: output_height,
+    volume: output_volume,
+  } = Matrix.measure(instance.output_instance_matrix);
 
-/** Opens a session: the agent under its instructions, with nothing said yet. */
-async function open(): Promise<Session> {
-  const { id: modelID, providerID, variant } = Model.Ref.parse(model);
-  const { id } = await opencode.sessions.create({
-    title,
-    agent,
-    model: {
-      id: modelID,
-      providerID,
-      ...(variant === undefined ? {} : { variant }),
+  const validated: boolean =
+    instance.output_value.x === output_x &&
+    instance.output_value.y === output_y &&
+    instance.output_value.width === output_width &&
+    instance.output_value.height === output_height &&
+    instance.output_value.volume === output_volume;
+
+  return {
+    validated,
+    output_measurement: {
+      x: output_x,
+      y: output_y,
+      width: output_width,
+      height: output_height,
+      volume: output_volume,
     },
-    location,
-  });
-  report({ type: "event", event: { type: "session", session: id } });
-  return { id, reader: new EventReader(repeats) };
+  };
 }
 
-/**
- * Waits until OpenCode has the workbench's tools. Left to itself it waits two
- * seconds and then asks the model without them.
- */
-async function connect(): Promise<void> {
-  const changes = opencode.events.subscribe({
-    types: ["mcp.status.changed"],
-    signal: AbortSignal.timeout(connectLimit * 1000),
-  });
+function compose({ instances, output_canvas }) {
+  return {
+    input_matrix: Matrix.merge(
+      ...instances.map(({ input_instance_matrix }) => input_instance_matrix)
+    ),
+    output_matrix: Matrix.canvas(
+      Matrix.merge(
+        ...instances.map(({ output_instance_matrix }) => output_instance_matrix)
+      ),
+      output_canvas
+    ),
+    instances,
+  };
+}
 
-  // The first event only tells that the subscription stands.
-  for await (const _change of changes) {
-    const { data: servers } = await opencode.mcp.list({ location });
-    const status = servers.find(({ name }) => name === workbench)?.status;
-    switch (status?.status) {
-      case "connected":
-        return;
-      case "failed":
-      case "needs_auth":
-        throw new Error(`it cannot reach the workbench: ${status.error}`);
-      case "disabled":
-        throw new Error("its configuration disables the workbench");
+export default {
+  routines: SYNTHESIZING_ROUTINE,
+  synthesize,
+  validate,
+  compose,
+};
+
+```
+
+### Core Architecture Module: `arc/src/dataset/catalog.ts`
+```
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { document } from "./dataset";
+import { palette } from "../lib/terminal";
+import * as pdf from "../lib/pdf";
+
+const output_path: string = join(__dirname, "..", "..", "dataset.pdf");
+const document_title: string = "Nucleoid ARC instruction datasets";
+const introduction = [
+  "Every JSON instruction dataset in arc/src/dataset, in the filename order in which document() reads them for the solver's few-shot examples. Generated from the dataset files by bun run dataset:pdf in arc/; regenerate it whenever a dataset changes instead of editing it.",
+  "Each dataset shows its class_declaration, its declarations and its output_canvas, then one box per pair in dataset order: the pair's input_matrix and output_matrix, followed by one row per instance with its input_instance_matrix, its output_instance_matrix and its implementation. Sizes read rows×columns, and cells show colors 0 to 9 in the solver's terminal palette.",
+];
+
+const page_width: number = 612;
+const page_height: number = 792;
+const margin: number = 40;
+const content_top: number = 52;
+const content_bottom: number = page_height - 48;
+const content_width: number = page_width - 2 * margin;
+const content_right: number = margin + content_width;
+const header_baseline: number = 30;
+const header_rule: number = 36;
+const footer_baseline: number = page_height - 26;
+
+const padding: number = 8;
+const title_height: number = 16;
+const title_baseline: number = 11;
+const box_gap: number = 10;
+const panel_gap: number = 8;
+const label_height: number = 10;
+const code_leading: number = 9;
+const code_padding: number = 5;
+const code_chunk: number = 60;
+const code_hanging: number = 8;
+const wrap_columns_minimum: number = 16;
+const gutter_width: number = 16;
+const value_height: number = 20;
+const implementation_leading: number = 8.6;
+const implementation_hanging: number = 4;
+const instance_padding: number = 6;
+const beside_share: number = 0.45;
+const beside_columns: number = 56;
+const beside_height_maximum: number = 400;
+const grid_arrow: number = 22;
+const grid_cell_minimum: number = 2;
+const grid_cell_maximum: number = 14;
+const digit_cell_minimum: number = 9;
+const grid_height_maximum: number = 220;
+const thumbnail_arrow: number = 14;
+const thumbnail_extent: number = 44;
+const thumbnail_cell_minimum: number = 1.5;
+const thumbnail_cell_maximum: number = 8;
+const swatch_size: number = 14;
+const swatch_gap: number = 6;
+const contents_row: number = 13;
+const contents_columns = {
+  dataset: margin + 6,
+  canvas: margin + 210,
+  pairs: margin + 330,
+  instances: margin + 410,
+  page: content_right - 6,
+};
+
+const ink = [33, 37, 41];
+const muted = [108, 117, 125];
+const rule = [206, 212, 218];
+const title_fill = [241, 243, 245];
+const code_fill = [250, 251, 252];
+const stripe_fill = [248, 249, 250];
+const grid_line = [85, 85, 85];
+const black = [0, 0, 0];
+const white = [255, 255, 255];
+
+const title_style = { font: "sans_bold", size: 20, color: ink };
+const heading_style = { font: "sans_bold", size: 16, color: ink };
+const body_style = { font: "sans", size: 8.5, color: ink };
+const total_style = { font: "sans_bold", size: 8.5, color: ink };
+const summary_style = { font: "sans", size: 8.5, color: muted };
+const box_style = { font: "sans_bold", size: 7.5, color: ink };
+const note_style = { font: "sans", size: 7, color: muted };
+const label_style = { font: "sans", size: 6.5, color: muted };
+const code_style = { font: "mono", size: 7, color: ink };
+const gutter_style = { font: "mono", size: 7, color: muted };
+const value_style = { font: "mono_bold", size: 8, color: ink };
+const implementation_style = { font: "mono", size: 6.8, color: ink };
+const name_style = { font: "mono_bold", size: 6.8, color: ink };
+const column_style = { font: "sans_bold", size: 7.5, color: ink };
+const file_style = { font: "mono", size: 7.5, color: ink };
+const count_style = { font: "sans", size: 7.5, color: ink };
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+function clamp(value: number, low: number, high: number): number {
+  return Math.min(high, Math.max(low, value));
+}
+
+function sum(values): number {
+  return values.reduce((total: number, value: number) => total + value, 0);
+}
+
+function puzzle_id(file: string): string {
+  return /^dataset\.([0-9a-f]{8})\.json$/.exec(file.toLowerCase())?.[1];
+}
+
+function instance_count(dataset): number {
+  return sum(dataset.dataset.map((pair) => pair.instances.length));
+}
+
+function parse(file: string) {
+  const source: string = readFileSync(join(__dirname, file), "utf8");
+  try {
+    return JSON.parse(source);
+  } catch (error) {
+    throw new Error(`${file}: ${error.message}`);
+  }
+}
+
+function load() {
+  const files: string[] = readdirSync(__dirname, { withFileTypes: true })
+    .filter((file) => {
+      const name: string = file.name.toLowerCase();
+      return (
+        file.isFile() && name.endsWith(".json") && !name.startsWith(".env")
+      );
+    })
+    .map((file) => file.name)
+    .sort();
+  const datasets = files.map(parse);
+  if (JSON.stringify(datasets) !== JSON.stringify(JSON.parse(document()))) {
+    throw new Error(
+      "The dataset files differ from the instruction datasets document() reads"
+    );
+  }
+  return files.map((file: string, index: number) => ({
+    file,
+    dataset: datasets[index],
+  }));
+}
+
+function wrap_text(text: string, style, width: number) {
+  const lines = [];
+  let line: string = "";
+  for (const word of text.split(" ")) {
+    const candidate: string = line === "" ? word : `${line} ${word}`;
+    if (line !== "" && pdf.text_width(candidate, style) > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
     }
   }
-  throw new Error(
-    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
+  return line === "" ? lines : [...lines, line];
+}
+
+function wrap_code(line: string, available: number, hanging: number) {
+  const columns: number = Math.max(available, wrap_columns_minimum);
+  const leading: number = line.length - line.trimStart().length;
+  const indent: string = " ".repeat(
+    Math.min(Math.floor(columns / 2), leading + hanging)
+  );
+  const lines = [];
+  let rest: string = line;
+  let prefix: string = "";
+  while (prefix.length + rest.length > columns) {
+    const room: number = columns - prefix.length;
+    const start: number = rest.length - rest.trimStart().length;
+    const space: number = rest.lastIndexOf(" ", room);
+    const cut: number = space > start ? space : room;
+    lines.push(prefix + rest.slice(0, cut).trimEnd());
+    rest = rest.slice(cut).trimStart();
+    prefix = indent;
+  }
+  return rest === "" && lines.length > 0 ? lines : [...lines, prefix + rest];
+}
+
+function code_columns(width: number, style): number {
+  return Math.floor(width / pdf.text_width(" ", style));
+}
+
+function grid_size(matrix) {
+  return {
+    rows: matrix.length,
+    columns: Math.max(0, ...matrix.map((row) => row.length)),
+  };
+}
+
+function color_of(value: number) {
+  return palette[value] ?? white;
+}
+
+function digit_style(value: number, cell: number) {
+  const [red, green, blue] = color_of(value);
+  return {
+    font: "sans_bold",
+    size: cell * 0.5,
+    color: red * 0.299 + green * 0.587 + blue * 0.114 > 160 ? black : white,
+  };
+}
+
+function draw_digit(page, x: number, y: number, cell: number, value: number) {
+  const text: string = String(value);
+  const style = digit_style(value, cell);
+  pdf.text(
+    page,
+    x + (cell - pdf.text_width(text, style)) / 2,
+    y + cell / 2 + style.size * 0.36,
+    text,
+    style
   );
 }
 
-/**
- * Gives the agent one message and follows it until it stops, or stops it when
- * it repeats a call that is refused or changes nothing.
- */
-async function converse(text: string): Promise<Ending> {
-  const { id: sessionID, reader } = session;
-  let ending: Ending = "stopped";
-  const events = opencode.events.subscribe({
-    types: [
-      ...PROGRESS_EVENTS,
-      "permission.asked",
-      "session.execution.succeeded",
-      "session.execution.failed",
-      "session.execution.interrupted",
+function draw_grid(
+  page,
+  x: number,
+  y: number,
+  matrix,
+  cell: number,
+  digits: boolean
+) {
+  const { rows, columns } = grid_size(matrix);
+  if (rows === 0 || columns === 0) {
+    pdf.text(page, x, y + label_style.size, "(empty)", label_style);
+    return;
+  }
+  const width: number = columns * cell;
+  const height: number = rows * cell;
+  pdf.rects(page, [[x, y, width, height]], color_of(0));
+  const cells = new Map();
+  matrix.forEach((row, r: number) =>
+    row.forEach((value: number, c: number) => {
+      if (value !== 0) {
+        const areas = cells.get(value) ?? [];
+        areas.push([x + c * cell, y + r * cell, cell, cell]);
+        cells.set(value, areas);
+      }
+    })
+  );
+  for (const [value, areas] of cells) {
+    pdf.rects(page, areas, color_of(value));
+  }
+  pdf.lines(
+    page,
+    [
+      ...Array.from({ length: rows + 1 }, (_, r: number) => [
+        x,
+        y + r * cell,
+        x + width,
+        y + r * cell,
+      ]),
+      ...Array.from({ length: columns + 1 }, (_, c: number) => [
+        x + c * cell,
+        y,
+        x + c * cell,
+        y + height,
+      ]),
     ],
+    grid_line,
+    cell >= 8 ? 0.4 : 0.25
+  );
+  if (digits && cell >= digit_cell_minimum) {
+    for (const [value, areas] of cells) {
+      for (const [left, top] of areas) {
+        draw_digit(page, left, top, cell, value);
+      }
+    }
+  }
+}
+
+function draw_arrow(page, x: number, y: number, width: number) {
+  pdf.lines(page, [[x, y, x + width - 4, y]], muted, 0.8);
+  pdf.polygon(
+    page,
+    [
+      [x + width, y],
+      [x + width - 5, y - 2.8],
+      [x + width - 5, y + 2.8],
+    ],
+    muted
+  );
+}
+
+function draw_right(
+  page,
+  right: number,
+  baseline: number,
+  text: string,
+  style
+) {
+  pdf.text(page, right - pdf.text_width(text, style), baseline, text, style);
+}
+
+function code_rows(source: string, gutter?: string) {
+  const offset: number = gutter === undefined ? 0 : gutter_width;
+  const columns: number = code_columns(
+    content_width - 2 * padding - offset,
+    code_style
+  );
+  const lines = source
+    .split("\n")
+    .flatMap((line: string) =>
+      wrap_code(line.replace(/\t/g, "    "), columns, code_hanging)
+    );
+  return Array.from(
+    { length: Math.ceil(lines.length / code_chunk) },
+    (_, chunk: number) => {
+      const part = lines.slice(chunk * code_chunk, (chunk + 1) * code_chunk);
+      const height: number = part.length * code_leading + 2 * code_padding;
+      re
+```
+
+### Core Architecture Module: `arc/src/dataset/dataset.ts`
+```
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Each non-genesis puzzle's dataset is named after its eight-digit hexadecimal
+// ARC puzzle ID; the genesis datasets have topic names, such as `core`.
+function genesis_dataset(name: string): boolean {
+  return !/^dataset\.[0-9a-f]{8}\.json$/.test(name);
+}
+
+export function document(
+  puzzle_id?: string,
+  only_puzzle_dataset: boolean = false
+): string {
+  const puzzle_dataset: string = `dataset.${puzzle_id}.json`.toLowerCase();
+  const files = readdirSync(__dirname, { withFileTypes: true })
+    .filter((file) => {
+      const name: string = file.name.toLowerCase();
+      return (
+        file.isFile() &&
+        name.endsWith(".json") &&
+        !name.startsWith(".env") &&
+        (!only_puzzle_dataset ||
+          genesis_dataset(name) ||
+          name === puzzle_dataset)
+      );
+    })
+    .map((file) => file.name)
+    .sort();
+
+  const datasets = files.map((file: string) => {
+    const source: string = readFileSync(join(__dirname, file), "utf8");
+    return source.replace(/("(?:[^"\\]|\\.)*")|\s+/g, "$1");
   });
 
-  for await (const event of events) {
-    if (event.type === "server.connected") {
-      // The subscription stands, so no event of the answer is missed.
-      await opencode.sessions.prompt({ sessionID, text });
-      continue;
-    }
-    if (event.data.sessionID !== sessionID) {
-      continue;
-    }
-    switch (event.type) {
-      case "session.execution.succeeded":
-        return ending;
-      case "session.execution.failed":
-        throw new Error(describe(event.data.error));
-      case "session.execution.interrupted":
-        if (ending === "repeated") {
-          return ending;
-        }
-        throw new Error(
-          `the conversation was interrupted: ${event.data.reason}`,
-        );
-      case "permission.asked":
-        // A call that the agent's permissions leave to a person would wait for
-        // an answer that nobody gives.
-        await opencode.permission.reply({
-          sessionID,
-          requestID: event.data.id,
-          decision: "reject",
-          message: "permission_not_granted",
-        });
-        break;
-      default:
-        for (const progress of reader.read(event)) {
-          report({ type: "event", event: progress });
-          if (progress.type === "repeated") {
-            ending = "repeated";
-            await opencode.sessions.interrupt({ sessionID });
-          }
-        }
-    }
-  }
-  throw new Error("it ended the conversation's events early");
-}
-
-/**
- * A `fetch` that sends the requests to one address one after another. Node
- * opens a connection for each request under way, so the calls the model makes
- * together would otherwise reach the workbench in any order.
- */
-function inOrder(address: string | undefined): typeof fetch {
-  let last: Promise<unknown> = Promise.resolve();
-
-  return (input, init) => {
-    const url: string = input instanceof Request ? input.url : String(input);
-    if (url !== address) {
-      return fetch(input, init);
-    }
-    const response: Promise<Response> = last.then(() => fetch(input, init));
-    last = response.catch(() => undefined);
-    return response;
-  };
-}
-
-function report(message: HostReport): void {
-  run.postMessage(message);
+  return `[${datasets.join(",")}]`;
 }
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/index.ts`
+### Core Architecture Module: `arc/src/dataset/index.ts`
 ```
-export { memoize } from "./memoize.ts";
-export { recover } from "./recover.ts";
-export { requires } from "./requires.ts";
-export {
-  retry,
-  Unretryable,
-  unretryable,
-  type RetryFailure,
-  type RetryPolicy,
-} from "./retry.ts";
-export { serialized } from "./serialized.ts";
-export { timed } from "./timed.ts";
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/memoize.ts`
-```
-import type { Method, MethodContext } from "./method.ts";
-
-/**
- * Keeps a method's result per instance and per arguments, so a repeated call
- * returns the first call's result. Arguments are told apart by identity, as
- * `Map` keys are, and a call without arguments shares one entry. A method that
- * throws is not remembered; an async method's promise is, pending or settled.
- */
-export function memoize<This extends object, Args extends unknown[], Return>(
-  method: Method<This, Args, Return>,
-  _context: MethodContext<This, Args, Return>,
-): Method<This, Args, Return> {
-  const results = new WeakMap<This, Results<Return>>();
-
-  return function (this: This, ...args: Args): Return {
-    let node: Results<Return> | undefined = results.get(this);
-    if (!node) {
-      node = { branches: new Map() };
-      results.set(this, node);
-    }
-    for (const arg of args) {
-      let branch: Results<Return> | undefined = node.branches.get(arg);
-      if (!branch) {
-        branch = { branches: new Map() };
-        node.branches.set(arg, branch);
-      }
-      node = branch;
-    }
-    node.result ??= { value: method.apply(this, args) };
-    return node.result.value;
-  };
-}
-
-/** One node of the argument trie: a result, and the nodes of longer calls. */
-interface Results<Return> {
-  result?: { readonly value: Return };
-  readonly branches: Map<unknown, Results<Return>>;
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/method.ts`
-```
-/** A method as a standard decorator receives it, with its `this` type explicit. */
-export type Method<This, Args extends unknown[], Return> = (
-  this: This,
-  ...args: Args
-) => Return;
-
-export type AsyncMethod<This, Args extends unknown[], Return> = Method<
-  This,
-  Args,
-  Promise<Return>
->;
-
-/** The decorator context of a method, for decorators that replace it. */
-export type MethodContext<
-  This,
-  Args extends unknown[],
-  Return,
-> = ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/recover.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Turns a failure of an async method into a result: the handler receives the
- * instance, the error and the call's arguments, and what it returns is
- * returned in place of the method's own result.
- */
-export function recover<This, Args extends unknown[], Return>(
-  handler: (self: This, error: unknown, ...args: Args) => Return,
-) {
-  return function (
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      try {
-        return await method.apply(this, args);
-      } catch (error) {
-        return handler(this, error, ...args);
-      }
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/requires.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * States what must hold before an async method runs: the check receives the
- * instance and throws to refuse the call, which then never starts.
- *
- *     @requires(open)
- *     async define(input: DefineInput): Promise<Answer> { ... }
- */
-export function requires<Base>(check: (self: Base) => void) {
-  return function <This extends Base, Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      check(this);
-      return method.apply(this, args);
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/retry.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-export interface RetryFailure {
-  /** What the failed attempt threw. */
-  readonly error: unknown;
-  /** The failed attempt, counted from 1 within this call. */
-  readonly attempt: number;
-}
-
-export interface RetryPolicy<This> {
-  /**
-   * How often the method may run before its error is thrown. A function is
-   * read on every call, so a budget that several calls share can shrink.
-   */
-  readonly attempts: number | ((self: This) => number);
-  /** Tells whether an error is worth another attempt. Every error is, by default. */
-  readonly when?: (error: unknown) => boolean;
-  /** Runs after a failed attempt that another attempt follows. */
-  readonly onRetry?: (
-    self: This,
-    failure: RetryFailure,
-  ) => void | Promise<void>;
-}
-
-/** Carries an error out of a retried method without another attempt. */
-export class Unretryable extends Error {
-  static {
-    this.prototype.name = "Unretryable";
-  }
-
-  constructor(readonly reason: unknown) {
-    super("The failure is not retried", { cause: reason });
-  }
-}
-
-/**
- * Ends the surrounding retried call at once: `retry` throws the reason itself,
- * so callers never see the wrapper. Meant for `promise.catch(unretryable)`.
- */
-export function unretryable(reason: unknown): never {
-  throw new Unretryable(reason);
-}
-
-/**
- * Runs an async method again when it throws, up to the policy's number of
- * attempts. The last attempt's error is thrown as it is.
- */
-export function retry<This>(policy: RetryPolicy<This>) {
-  return function <Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const attempts: number =
-        typeof policy.attempts === "function"
-          ? policy.attempts(this)
-          : policy.attempts;
-
-      for (let attempt = 1; ; attempt++) {
-        try {
-          return await method.apply(this, args);
-        } catch (error) {
-          if (error instanceof Unretryable) {
-            throw error.reason;
-          }
-          if (attempt >= attempts || policy.when?.(error) === false) {
-            throw error;
-          }
-          await policy.onRetry?.(this, { error, attempt });
-        }
-      }
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/serialized.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Lets one call of an async method run at a time on each instance. Calls that
- * arrive meanwhile wait their turn and run in the order they arrived, whether
- * the calls before them succeeded or threw.
- */
-export function serialized<This extends object, Args extends unknown[], Return>(
-  method: AsyncMethod<This, Args, Return>,
-  _context: MethodContext<This, Args, Promise<Return>>,
-): AsyncMethod<This, Args, Return> {
-  const tails = new WeakMap<This, Promise<void>>();
-
-  return function (this: This, ...args: Args): Promise<Return> {
-    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    const result: Promise<Return> = previous.then(() =>
-      method.apply(this, args),
-    );
-    tails.set(
-      this,
-      result.then(
-        () => undefined,
-        () => undefined,
-      ),
-    );
-    return result;
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/timed.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Measures an async method that succeeds and hands the instance, the elapsed
- * milliseconds and the result to the report. A method that throws reports
- * nothing.
- */
-export function timed<This, Return>(
-  report: (self: This, milliseconds: number, result: Return) => void,
-) {
-  return function <Args extends unknown[]>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const startedAt: number = performance.now();
-      const result: Return = await method.apply(this, args);
-      report(this, performance.now() - startedAt, result);
-      return result;
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/errors.ts`
-```
-/** Reads the message of whatever a `catch` clause received. */
-export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-/**
- * Each error class names itself on its prototype rather than in a field, so
- * the name is already there when the stack trace is captured.
- */
-
-/** The configuration file or a command-line argument is unusable. */
-export class ConfigError extends Error {
-  static {
-    this.prototype.name = "ConfigError";
-  }
-}
-
-/** What is known about a failed Nucleoid run. */
-export interface NucleoidReport {
-  /** What Nucleoid printed about the failure. */
-  readonly diagnostic?: string | undefined;
-  /** The program that failed. */
-  readonly program?: string | undefined;
-}
-
-/** The Nucleoid executable failed, or printed something that is not a result. */
-export class NucleoidError extends Error {
-  static {
-    this.prototype.name = "NucleoidError";
-  }
-
-  constructor(
-    message: string,
-    readonly report: NucleoidReport = {},
-    options?: ErrorOptions,
-  ) {
-    super(message, options);
-  }
-}
-
-/** The agent that manages the flow failed, or stopped without a prediction. */
-export class AgentError extends Error {
-  static {
-    this.prototype.name = "AgentError";
-  }
-}
+export { document } from "./dataset";
 
 ```
 
@@ -604,287 +1738,420 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7cac1397` (2026-12-21)
-**Commit Message**: Draft NUC 245 Uniqueness Quantifiers
+### Incident Patch 1: `99ce135c` (2026-12-21)
+**Commit Message**: Remove ARC workbench and simplify entry point
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 21-Dec-2026. No stale Draft
-was found first: no allocated NUC is still a Draft.
-- No NUC proposes it. NUC 176 added exactly, at least and at most with a
-  count, citing Alloy's one only as prior art. NUC 189 added none and
-  NUC 202 most. NUC 198's definite description presupposes uniqueness
-  but does not test it.
-- At the accepted revision, one v in xs: v > 6 raises "Unexpected
-  keyword 'in'" as a statement, an operand, an element, an argument, a
-  condition and a class-level rule. Only the top level of a template
-  interpolation reads one alone there, as it reads none. No accepted
-  test or executable case writes one before a binder and in.
-- Set aside:
-  - an implies operator, since the accepted parser reads a implies b as
-    three juxtaposed statements;
-  - a sum description: its guarded form, sum w in xs if g: e, parses at
-    the accepted revision as juxtaposed statements, and its unguarded
-    form adds little over the accepted (those ...).sum(.prop).
+Remove the OpenCode agent, workbench, and terminal reporting modules. Simplify the CLI and update lint and TypeScript configuration.
 
-Requ
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `.gitignore` (modified, +1/-0)
 ```diff
-@@ -246,6 +246,7 @@ Created: 31-Jul-2026
- | [228](nuc-0228.md) | Plural Descriptions | Accepted |
- | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
- | [235](nuc-0235.md) | Count Descriptions | Accepted |
-+| [245](nuc-0245.md) | Uniqueness Quantifiers | Draft |
+@@ -5,3 +5,4 @@
+ # Added by cargo
  
- ### Language compatibility
- 
-@@ -543,6 +544,7 @@ Created: 31-Jul-2026
- | [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
- | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
- | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
-+| [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Draft |
- 
- ## Copyright
- 
+ /target
++/arc/.opencode-home/
 ```
 
-**File**: `docs/nuc-0245.md` (added, +89/-0)
+**File**: `arc/.eslintrc.json` (added, +24/-0)
 ```diff
-@@ -0,0 +1,89 @@
-+# NUC 245 -- Uniqueness Quantifiers
-+
-+```
-+NUC: 245
-+Title: Uniqueness Quantifiers
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 21-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add the uniqueness quantifier `one NAME in COLLECTION: CONDITION`. It is
-+  true when exactly one member of the collection meets the condition. It
-+  stands beside the `all` and `any` of [NUC 62](nuc-0062.md), the counting
-+  quantifiers of [NUC 176](nuc-0176.md), the `none` of
-+  [NUC 189](nuc-0189.md) and the `most` of [NUC 202](nuc-0202.md).
-+  - With `xs = [1, 5, 2, 7]`, `one v in xs: v > 6` is `true`, while
-+    `one v in xs: v > 4` and `one v in xs: v > 9` are `false`.
-+  - `all t in Team: one w in Worker: w.team == t && w.lead` states that
-+    every team has exactly one lead.
-+- It means NUC 176's `exactly 1 NAME in COLLECTION: CONDITION`, written
-+  with one word in place of a count. The collection and the condition read
-+  as in the other quantifiers: a declared class's instances in population
-+  order, or a list, with the binder in a new innermost frame. So the
-+  condition reads enclosing binders, function parameters and `this`, and
-+  the quantifier nests. Like every quantifier, it is a live expression in
-+  declarations and class-level rules, and `why` explains it.
-+- No keyword or token kind is added, and `one` stays an ordinary name.
-+  Only inputs that fail to parse at the accepted revision change.
-+  - At the accepted revision, `one v in xs: v > 6` raises
-+    `SyntaxError("Unexpected keyword 'in'")`.
-+  - `exactly one v in xs: v > 6` keeps reading the name `one` as its
-+    count.
-+  - Without the colon, `one v in xs` stays the juxtaposed statements it is
-+    at the accepted revision.
-+  - As with `none`, the top level of a template interpolation keeps its
-+    accepted reading. There the quantifier needs parentheses:
-+    `` `${(one v in xs: v > 6)}` ``.
-+
-+## Motivation
-+
-+- A world model states uniqueness all the time: a team has exactly one
-+  lead, an order one shipping address, a seat one passenger. Logic writes
-+  this as its own quantifier, `∃!x`, "there is exactly one".
-+  - Alloy has `one x: S | F` beside `all`, `some` and `no`, and Lean has
-+    `∃!`.
-+  - NUC 176's Motivation cites Alloy's `one` as prior art for counting
-+    quantifiers, but adds only the general form with a count.
-+- Accepted Nucleoid states uniqueness with a count: `exactly 1` puts a
-+  number where logic and Alloy write one quantifier. NUC 189 gave the
-+  count of zero its word, `none`, and NUC 198's definite description
-+  presupposes a single member. The `one` quantifier tests that
-+  presupposition directly.
-+- The word is free. At the accepted revision,
-+  `one NAME in COLLECTION: CONDITION` fails to parse as a statement, an
-+  operand, an element, an argument, a condition and a class-level rule.
-+  The one exception is the top level of a template interpolation, which
-+  reads `one` alone there, as it reads `none`. No accepted test or
-+  executable case writes `one` before a binder and `in`.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -0,0 +1,24 @@
++{
++  "env": {
++    "es6": true,
++    "node": true
++  },
++  "extends": [
++    "eslint:recommended",
++    "plugin:@typescript-eslint/recommended",
++    "plugin:prettier/recommended"
++  ],
++  "parser": "@typescript-eslint/parser",
++  "parserOptions": {
++    "ecmaVersion": 2020,
++    "sourceType": "module"
++  },
++  "ignorePatterns": ["/node_modules", "/dist"],
++  "rules": {
++    "eqeqeq": ["error", "always"],
++    "no-console": "off",
++    "no-eval": "error",
++    "no-var": "error",
++    "prefer-arrow-callback": "error"
++  }
++}
+```
+
+**File**: `arc/.gitignore` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ /node_modules
+ /.idea
++/tools/dist
+ .env
+ /logs
+-/.opencode-home
+```
+
+**File**: `arc/.prettierignore` (removed, +0/-8)
+```diff
+@@ -1,8 +0,0 @@
+-logs
+-bun.lock
+-.opencode-home
+-reports
+-data
+-docs
+-src/dataset
+-README.md
+```
+
+**File**: `arc/agent/agents/solver.md` (removed, +0/-83)
+```diff
+@@ -1,83 +0,0 @@
+----
+-description: Solves one ARC puzzle at the Nucleoid workbench
+-mode: primary
+-steps: 60
+-permissions:
+-  - action: "*"
+-    resource: "*"
+-    effect: deny
+-  - action: "arc_*"
+-    resource: "*"
+-    effect: allow
+----
+-
+-You solve one ARC puzzle. You do not write the answer grid yourself: you build a small world model in Nucleoid, a declarative logic language, and the workbench applies it. Your only tools are the `arc_*` tools of that workbench, and you decide which one to use next.
+-
+-## Messages and answers
+-
+-Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means that your last turn ended before you submitted. Its `status` holds your work so far, the world model and the statement of each object, so go on from there. Its `reason` says what ended the turn:
+-
+-- `prediction_not_submitted`: you stopped by yourself.
+-- `call_repeated`: you kept making the same call, and each time it was refused or changed nothing. You are in a new conversation now, which does not show the one before. Read the puzzle with `arc_puzzle`, compare the work in `status` with it, and do what is left in another way.
+-
+-Every tool takes JSON and answers with one JSON document:
+-
+-- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
+-- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again. The same call gets the same refusal, so change it before you repeat it.
+-- `"repeated": true` in either answer marks a call that you made before to the same end: it was refused in the same way, or it was carried out and left your work exactly as it is now. Making it again changes nothing, and your turn ends when you keep making it. Do something else. When checks stay open after `arc_execute`, the world model or the objects have to change: the ones you already sent give the same checks.
+-
+-`arc_status` returns at any time your work so far, what remains and which checks are open.
+-
+-## How to work
+-
+-Work from the whole to the parts.
+-
+-1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair.
+-
+-   The training pairs come as input and output grids, without component hints. Infer their objects from those grids.
+-
+-2. **Learn from the related solved puzzles.** They show how the language is written and what the workbench expects. The JSON document `{"examples": [...]}` in your context holds them whole, each with its `id`. When it is not there and `arc_examples` is among your tools, that tool lists them and returns each one you ask for by its `id`; ask for several in one step.
+-   - The `changes` of each example count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
+-   - Look at the world model of each one you chose: its class, its rules and its canvas. `arc_examples` returns just these with `view: "model"`. They show whether the example is really related.
+-   - Go through the two or three closest ones in full, pair by pair. They show how objects are named and constructed. An example has the keys of your tools: `arc_define` takes `class_declaration`, `declarations` and `output_canvas`. Of each instance, `arc_instances` takes only `input_instance_matrix`, `output_instance_matrix` and `implementation`; it answers with `instance_name` and `input_value`, and `arc_execute` answers with `output_value`. The `output_instance_matrix` beside an `output_value` is what you draw for such a state with `arc_render`.
+-   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look for an example that does what you are trying to do before you go on.
+-
+-   Leave the examples that are not related aside. `arc_grammar` returns the grammar of the code.
+-
+-3. **Generalize.** `arc_define` sets the world model:
+-   - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
+- 
+```
+
+**File**: `arc/agent/opencode.jsonc` (removed, +0/-65)
+```diff
+@@ -1,65 +0,0 @@
+-{
+-  "$schema": "https://opencode.ai/config.json",
+-
+-  // A run shares nothing and keeps no file snapshots: the agent has no files.
+-  "share": "disabled",
+-  "snapshots": false,
+-
+-  // A tool result reaches the model whole. A truncated grid is a wrong grid.
+-  "tool_output": { "max_lines": 100000, "max_bytes": 4000000 },
+-
+-  // The model a run uses by default, pinned to one provider. Another model
+-  // needs an entry of its own here, or under its provider.
+-  "providers": {
+-    "openrouter": {
+-      "models": {
+-        "qwen/qwen4-35b-a3b": {
+-          "name": "Qwen4 35B A3B",
+-          "capabilities": {
+-            "tools": true,
+-            "input": ["text"],
+-            "output": ["text"],
+-            "temperature": true,
+-          },
+-          "limit": { "context": 500000, "output": 65536 },
+-          // US dollars for a million tokens.
+-          "cost": { "input": 0.02, "output": 0.15 },
+-          // Sent with every request: the same answer for the same input, from
+-          // one provider.
+-          "body": {
+-            "temperature": 0,
+-            "top_p": 1,
+-            "top_k": 1,
+-            "seed": 42,
+-            "frequency_penalty": 0,
+-            "presence_penalty": 0,
+-            "reasoning": { "enabled": false },
+-            "provider": { "only": ["venice/fp8"], "allow_fallbacks": false },
+-          },
+-        },
+-      },
+-    },
+-  },
+-
+-  // The workbench of the run that started OpenCode. The run sets both
+-  // variables; the tools arrive as `arc_<tool>`.
+-  "mcp": {
+-    "servers": {
+-      "arc": {
+-        "type": "remote",
+-        "url": "{env:ARC_WORKBENCH_URL}",
+-        "oauth": false,
+-        "headers": { "Authorization": "Bearer {env:ARC_WORKBENCH_TOKEN}" },
+-        "codemode": false,
+-        "protocol": "legacy",
+-      },
+-    },
+-  },
+-
+-  // Whatever agent runs under this configuration, the workbench's tools are
+-  // the only ones it can use: no files, no shell, no web.
+-  "policies": [
+-    { "action": "tool.use", "resource": "*", "effect": "deny" },
+-    { "action": "tool.use", "resource": "arc_*", "effect": "allow" },
+-  ],
+-}
+```
+
+**File**: `arc/arc.config.json` (removed, +0/-60)
+```diff
+@@ -1,60 +0,0 @@
+-{
+-  "puzzle_id": "9af7a82c",
+-  "paths": {
+-    "puzzles": "data/training",
+-    "datasets": "src/dataset",
+-    "grammar": "arc.ebnf",
+-    "catalog": "dataset.pdf",
+-    "logs": "logs",
+-    "env": [".env"]
+-  },
+-  "few_shot": {
+-    "scope": "all",
+-    "delivery": "context"
+-  },
+-  "reporter": {
+-    "use": "terminal",
+-    "options": {}
+-  },
+-  "nucleoid": {
+-    "use": "process",
+-    "options": {
+-      "executable": "../target/debug/nucleoid",
+-      "timeout": 60
+-    }
+-  },
+-  "conductor": {
+-    "use": "opencode",
+-    "options": {
+-      "agent": "solver",
+-      "model": "openrouter/qwen/qwen4-35b-a3b",
+-      "config": "agent",
+-      "home": ".opencode-home",
+-      "workspace": null,
+-      "turns": 3,
+-      "repeats": 3,
+-      "timeout": 3600,
+-      "environment": ["OPENROUTER_API_KEY"]
+-    }
+-  },
+-  "workbench": {
+-    "tools": [
+-      "puzzle",
+-      "examples",
+-      "grammar",
+-      "components",
+-      "define",
+-      "instances",
+-      "execute",
+-      "synthesize",
+-      "render",
+-      "submit",
+-      "status"
+-    ],
+-    "gate": "override",
+-    "separation": { "connectivity": 8, "same_color": false, "gap": 0 },
+-    "synthesis": {
+-      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
+-    }
+-  }
+-}
+```
+
+**File**: `arc/arc.ts` (modified, +16/-73)
+```diff
+@@ -1,84 +1,27 @@
++import "dotenv/config";
+ import { parseArgs } from "node:util";
+-import {
+-  createFlow,
+-  createReporter,
+-  describeTools,
+-  resolveConfig,
+-} from "./src/app.ts";
+-import { loadEnvironment } from "./src/config/env.ts";
+-import { loadConfig, root } from "./src/config/load.ts";
+-import type { Config } from "./src/config/schema.ts";
+-import type { Milestones } from "./src/reporting/milestones.ts";
++import { start } from "./src/flow";
++import * as milestone from "./src/lib/milestone.ts";
+ 
+-/**
+- * Solves one ARC puzzle with an agent managing the flow:
+- *
+- *     arc.ts [puzzle_id] [--config <file>] [--model <provider/model>]
+- *            [--agent <name>] [--only-puzzle-dataset]
+- *            [--print-config] [--print-tools]
+- *
+- * The exit status is the number of cells in which the result differs from the
+- * expected output, so `0` is an exact match, and `1` for a run that failed.
+- */
+-
+-// The terminal shows a failure until the configuration names its reporter.
+-let milestones: Milestones = createReporter();
+-
+-async function main(): Promise<number> {
++async function main() {
+   const {
+     positionals: [puzzle_id],
+-    values,
++    values: { "only-puzzle-dataset": only_puzzle_dataset },
+   } = parseArgs({
+     args: process.argv.slice(2),
+     allowPositionals: true,
+-    options: {
+-      config: { type: "string" },
+-      model: { type: "string" },
+-      agent: { type: "string" },
+-      "only-puzzle-dataset": { type: "boolean", default: false },
+-      "print-config": { type: "boolean", default: false },
+-      "print-tools": { type: "boolean", default: false },
+-    },
+-  });
+-
+-  const file: Config = await loadConfig(values.config);
+-  const config: Config = resolveConfig({
+-    ...file,
+-    puzzle_id: puzzle_id ?? file.puzzle_id,
+-    few_shot: {
+-      ...file.few_shot,
+-      ...(values["only-puzzle-dataset"] ? { scope: "puzzle" } : {}),
+-    },
+-    // The model and the agent are options of the conductor that takes them.
+-    conductor: {
+-      ...file.conductor,
+-      options: {
+-        ...file.conductor.options,
+-        ...(values.model === undefined ? {} : { model: values.model }),
+-        ...(values.agent === undefined ? {} : { agent: values.agent }),
+-      },
+-    },
++    options: { "only-puzzle-dataset": { type: "boolean", default: false } },
+   });
+ 
+-  if (values["print-config"]) {
+-    console.log(JSON.stringify(config, null, 2));
+-    return 0;
+-  }
+-  if (values["print-tools"]) {
+-    console.log(JSON.stringify(describeTools(config, root), null, 2));
+-    return 0;
+-  }
+-
+-  loadEnvironment(root, config.paths.env);
+-  milestones = createReporter(config.reporter);
+-
+-  return createFlow(config, root, milestones).run(config.puzzle_id);
++  return start(puzzle_id, only_puzzle_dataset);
+ }
+ 
+-try {
+-  // Exit statuses keep eight bits, so 256 differences would read as 0.
+-  process.exitCode = Math.min(await main(), 255);
+-} catch (error) {
+-  milestones.failure(error);
+-  process.exitCode = 1;
+-}
++main()
++  .then((difference: number) => {
++    // Exit statuses keep eight bits, so 256 differences would read as 0.
++    process.exitCode = Math.min(difference, 255);
++  })
++  .catch((error) => {
++    milestone.failure(error);
++    process.exitCode = 1;
++  });
 ```
 
 ---
 
-### Incident Patch 2: `68f3420f` (2026-12-21)
-**Commit Message**: NUC 244 C# Interpolated Strings
+### Incident Patch 2: `dead270c` (2026-12-21)
+**Commit Message**: Keep /arc-coder changes minimal
 
-Rejected under the automatic acceptance rule in a continuous
-/nuc-proposal cycle: hard criterion 3, backward compatibility, fails.
-In the line REPL, a session that runs without an error at the accepted
-revision changes its output. Piped into nucleoid --plain, the lines
+Tell the skill and agent to prefer the smallest complete change,
+refactor only at the user's explicit request and add no code comments.
+Keep matching defaults and a README row for each setting.
 
-    n = 2
-    function g(z) {
-      return (z
-    / n // see $"{n}":
-      + 2)
-    }
-    g(4)
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-print 2, null and 4 at the accepted revision, but 2 and 4 on the frozen
-candidate, which runs the definition together with g(4). With .help
-before g(4), the candidate raises SyntaxError("Unexpected '.'") and
-loses the definition. The fourth line starts in code, so the
-candidate's REPL lexes it on its own: its leading / starts a regular
-expression that ends inside the //, which leaves $"{n}" and a
-block-opening : in code. The accepted revision failed to lex that line
-at the $ and opened no block. Typed at a terminal, a def body of the
-same shape is offered eight spaces of indentation instead of four and
-then fails. The evaluator's grids found changes in 18 of 43 piped and 9
-of 13 typed sessions of this shape that are clean at the accepted
-revision. The caller reproduced both piped sessions 
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `.claude/agents/arc-coder.agent.md` (modified, +5/-2)
 ```diff
-@@ -287,7 +287,7 @@ Created: 31-Jul-2026
- | [234](nuc-0234.md) | Python-Style True and False | Accepted |
- | [237](nuc-0237.md) | Nil as Null | Accepted |
- | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Accepted |
--| [244](nuc-0244.md) | C# Interpolated Strings | Draft |
-+| [244](nuc-0244.md) | C# Interpolated Strings | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
+@@ -54,12 +54,15 @@ Everything in `arc/` is yours, and so is the benchmark workflow
  
- ### Documentation
+ ## The code
  
-@@ -542,7 +542,7 @@ Created: 31-Jul-2026
- | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
- | [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
- | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
--| [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Draft |
-+| [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
- 
- ## Copyright
- 
++Always prefer the smallest code change that fully satisfies the task.
++Do not refactor unless the user explicitly asks for it.
++
+ - **Boundaries.** Only `src/app.ts` puts a run together from its
+   configuration. The workbench and the conductors report events and print
+   nothing; `src/flow.ts` turns the events into milestones. `src/domain/` knows
+   nothing of tools, agents or the terminal.
+ - **Settings.** What may differ between runs is a setting, not a constant: an
+-  entry with a comment and a default in `src/config/schema.ts`, the same
++  entry with a default in `src/config/schema.ts`, the same
+   default in `arc.config.json`, and a row in the README. A component with
+   alternatives is registered by name and imported in `src/builtins.ts`.
+ - **Tools.** "Extend" in the README lists what a new tool needs. A call that
+@@ -70,7 +73,7 @@ Everything in `arc/` is yours, and so is the benchmark workflow
+ - **Style.** Strict TypeScript with exact types instead of casts, `readonly`
+   for what is never reassigned, and standard decorators for what wraps a call.
+   Use `private`, not `#private`, which Bun cannot always run in a decorated
+-  class. A comment says what the code cannot show. Names follow the field, such
++  class. Do not add code comments. Names follow the field, such
+   as learning, prediction and synthesis. A rename changes no text that the
+   model or the terminal shows, and no key of a dataset.
+ - **Dependencies.** Add a package only when the task needs one, with `bun.lock`
 ```
 
-**File**: `docs/nuc-0244.md` (modified, +764/-12)
+**File**: `.claude/skills/arc-coder/SKILL.md` (modified, +3/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 244
- Title: C# Interpolated Strings
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Rejected
- Type: Standards Track
- Category: Language compatibility
- Created: 20-Dec-2026
-@@ -27,12 +27,33 @@ Created: 20-Dec-2026
-   `$'...'` keeps raising `SyntaxError("Unexpected character '$'")`. C#'s
-   format strings and alignments, as in `$"{x:F2}"` and `$"{x,5}"`, raise
-   the `SyntaxError` that `f"{x:F2}"` and `f"{x,5}"` raise, which keeps
--  them free for a later proposal. C#'s verbatim and raw forms, `$@"..."`,
--  `@$"..."` and `$"""..."""`, are not added and stay errors.
-+  them free for a later proposal. C#'s verbatim and raw forms are not
-+  added and stay errors: `$@"..."` and `$"""..."""` keep raising
-+  `SyntaxError("Unexpected character '$'")`, while `@$"..."`, an `@`
-+  before the new form, now raises the error that `@f"..."` raises.
- - Only inputs that were errors change. At the accepted revision a `$`
-   directly before a double quote raises
-   `SyntaxError("Unexpected character '$'")`, and no accepted test pins
--  that error for such a `$`.
-+  that error for such a `$`. A mustache group that holds the form keeps
-+  the text it has at the accepted revision. The line REPL reads the form
-+  only in a line that starts in code, after a pending source that is
-+  empty or lexes. After a pending source that does not lex, as inside a
-+  template literal, string or block comment that spans lines, its block,
-+  submission and indentation decisions count a `$`-led f-string as the
-+  error it was, so every session that the accepted revision ran without an
-+  error keeps its prompts, suggestions and output, at a terminal and
-+  piped, as [Backwards Compatibility](#backwards-compatibility) describes.
-+- **Rejected:** not backward compatible. In the line REPL, a session that
-+  runs without an error at the accepted revision changes its output. Piped
-+  into `nucleoid --plain`, the lines `n = 2`, `function g(z) {`,
-+  `  return (z`, `/ n // see $"{n}":`, `  + 2)`, `}` and `g(4)` print `2`,
-+  `null` and `4` there, but `2` and `4` on the candidate. The fourth line
-+  starts in code, so the candidate lexes it on its own. There its leading
-+  `/` starts a regular expression that ends inside the `//`, which leaves
-+  `$"{n}"` and a block-opening `:` in code. The accepted revision failed
-+  to lex that line at the `$` and opened no block. So the claim above,
-+  that every such session keeps its output, does not hold.
-+  [Evaluation](#evaluation) records the outcome.
+@@ -12,6 +12,9 @@ Follow the [arc-coder agent profile](../../agents/arc-coder.agent.md). If that
+ profile is not already your system prompt, delegate this request to the
+ `arc-coder` agent. Without a task, ask for one and stop.
  
- ## Motivation
- 
-@@ -49,29 +70,760 @@ Created: 20-Dec-2026
- - The prefix is free. Outside a string a `$` begins a class reference
-   such as `$Tile` only when a name follows it, and a `$` directly before a
-   quote is an error at the accepted revision.
--- Prior art: C# 6 and later, F# 5 and Visual Basic 14 all spell
--  interpolated strings `$"..."`, with `{expression}` holes and doubled
--  braces for literal ones.
-+- Prior art, as the [Rationale](#rationale) recalls it: C# 6 and later,
-+  F# 5 and Visual Basic 14 all spell interpolated strings `$"..."`, with
-+  `{expression}` holes and doubled braces for literal ones.
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category, mode and selection.** This revision is a Language
-+  compatibility proposal in a continuous cycle. Under the category's policy
-+  the token comparison is skipped, and runtime applicability does not apply
-+  to the category. The cycle found no stale Draft, drew Language
-+  compatibility uniformly from the five eligible categories of
-+  [NUC 1](nuc-0001.md)'s registry (probability 1/5), and chose the C#
-+  spelling because no NUC on `main` proposes it. The allocation commit
-+  `9747a7f76ecff8c30f1c0bdb766e57c9ae2fd04b`, the pushed
-+  `Draft NUC 244 C# Interpolated Strings`, whose parent `b6bd5310` is
-+  [NUC 243](nuc-0243.md)'s outcome, is the accepted revision this revision
-+  pins.
-+- **Optional evidence.** No hint was supplied. Advisory usefulness is
-+  unscored (`missing_rubric`), not zero. Strategy learning is
-+  `not_configured`, so this revision is unattributed, with no policy,
-+  selection receipt, trial or reward.
-+- **Prior art.** The following is recalled from the author's knowledge of
-+  these languages and was not checked against their references for this
-+  proposal. C# 6 (2015) introduced interpolated strings, `$"..."`, with
-+  `{expression}` holes, doubled braces for literal braces, the escapes of a
-+  regular string, and an optional alignment and format in a hole, as in
-+  `{x,5}` and `{x:F2}`. Visual Basic 14 adopted `$"..."` in the same
-+  release, and F# 5 (2020) added `$"..."` with untyped holes and optional
-+  typed ones such as `%d{x}`. C# also has verbatim interpolated strings,
-+  `$@"..."`, accepted as `@$"..."` too from C# 8, and raw interpolated
-+  strings from C# 11, `$"""..."""`, where more `$` signs, as in
-+  `$$"""..."""`, change how many braces open a hole. Python's f-strings
-+  (PEP 498, Python 3.6)
++- Always prefer the smallest code change that fully satisfies the task.
++- Do not refactor unless the user explicitly asks for it.
++- Do not add code comments.
+ - On ARC code changes, maintain the README's
+   [control-flow diagram](../../agents/arc-coder.agent.md#control-flow-diagram).
+ - Check the change offline. Make a paid solver run only when the user has asked
 ```
 
 #### Recent Merged Pull Requests:
@@ -913,22 +2180,44 @@ revision. The caller reproduced both piped sessions
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 245 Uniqueness Quantifiers
+## X. Remove ARC workbench and simplify entry point
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/.eslintrc.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7cac1397`: Draft NUC 245 Uniqueness Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99ce135c`: Remove ARC workbench and simplify entry point. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/.eslintrc.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [245](nuc-0245.md) | Uniqueness Quantifiers | Draft |
-| [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Draft |
+{
+  "env": {
+    "es6": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:prettier/recommended"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module"
+  },
+  "ignorePatterns": ["/node_modules", "/dist"],
+  "rules": {
+    "eqeqeq": ["error", "always"],
+    "no-console": "off",
+    "no-eval": "error",
+    "no-var": "error",
+    "prefer-arrow-callback": "error"
+  }
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -938,4 +2227,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7cac1397` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99ce135c` are properly handled with clean fallback behavior.

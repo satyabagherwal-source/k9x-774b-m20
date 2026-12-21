@@ -20773,3 +20773,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored` | `https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-21T10:12:45.803Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `db09d0d9` | Multi-dimensional audit evidence | 2026-12-21T10:29:43.312Z |
 | `learn-github-axios-axios` | `https://github.com/axios/axios` | `ff6f6289` | Multi-dimensional audit evidence | 2026-12-21T10:34:41.770Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `99ce135c` | Multi-dimensional audit evidence | 2026-12-21T11:13:47.639Z |

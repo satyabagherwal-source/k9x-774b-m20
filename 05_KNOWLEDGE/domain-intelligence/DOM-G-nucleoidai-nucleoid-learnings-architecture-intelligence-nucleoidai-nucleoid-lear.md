@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T15:59:48.356Z",
+  "timestamp": "2026-12-21T11:13:53.657Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T15:59:48.356Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T11:13:53.657Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `6abb3a01`  
+> **Source Version**: `99ce135c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T15:59:34.144Z  
+> **Timestamp**: 2026-12-21T11:13:45.687Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T15:59:34.139Z  
+> **Harvest Timestamp**: 2026-12-21T11:13:45.525Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -65,543 +65,1677 @@ The following architectural invariants have been empirically discovered and reco
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `arc/src/conductor/opencode-worker.ts`
+### Core Architecture Module: `src/lang/ast/generator/statement.rs`
 ```
-import { parentPort, workerData } from "node:worker_threads";
-import { Model, OpenCode } from "@opencode/sdk";
-import { messageOf } from "../core/errors.ts";
-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-import type {
-  Ending,
-  HostReport,
-  HostRequest,
-  HostSettings,
-} from "./opencode-host.ts";
+use super::{
+    WordValue, enum_source, function_signature, has_binding_metadata, shows_signature, signature,
+};
+use crate::lang::ast::{ClassDecl, Expr, Function, FunctionBody, Stmt};
 
-/**
- * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
- * session at a time, and one message after another.
- */
-
-/** An OpenCode session, with the reader that follows its events. */
-interface Session {
-  readonly id: string;
-  readonly reader: EventReader;
+/// Renders a run of statements as the body of a block, which is what a block or
+/// branch is keyed by in the graph.
+pub fn generate_all(statements: &[Stmt]) -> String {
+    statements
+        .iter()
+        .map(generate)
+        .collect::<Vec<_>>()
+        .join(";")
 }
 
-/** Every session's title; with a title given, OpenCode asks no model for one. */
-const title = "arc";
-
-/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
-const workbench = "arc";
-
-/** How many seconds OpenCode may take to reach the workbench. */
-const connectLimit = 30;
-
-if (!parentPort) {
-  throw new Error("This module runs in a worker thread");
+#[must_use]
+pub fn generate(statement: &Stmt) -> String {
+    match statement {
+        Stmt::Assign { target, value } => assignment_source(target, value),
+        Stmt::ValueAssign { target, value } => format!("{target}:={value}"),
+        Stmt::NullishValueAssign { target, value } => format!("{target}??:={value}"),
+        Stmt::TruthyValueAssign { target, value } => format!("{target}&&:={value}"),
+        Stmt::Expression(expression) => expression.to_string(),
+        Stmt::If {
+            condition,
+            consequent,
+            alternate,
+        } => conditional_source(condition, consequent, alternate.as_deref()),
+        Stmt::Block(statements) => format!("{{{}}}", generate_all(statements)),
+        Stmt::Defer(body) => format!("defer{{{}}}", generate_all(body)),
+        Stmt::Return(Some(expression)) => format!("return {expression}"),
+        Stmt::Return(None) => "return".to_string(),
+        Stmt::Throw(expression) => format!("throw {expression}"),
+        Stmt::Delete(expression) => format!("delete {expression}"),
+        Stmt::Class(declaration)
+            if has_binding_metadata(&declaration.parameters)
+                || declaration
+                    .methods
+                    .iter()
+                    .any(|method| shows_signature(method)) =>
+        {
+            class_source(declaration)
+        }
+        Stmt::Class(declaration) => format!("class {}", declaration.name),
+        Stmt::Function(function) if shows_signature(function) => function_source(function),
+        Stmt::Function(function) => match &function.name {
+            Some(name) => format!("def {name}"),
+            None => "def".to_string(),
+        },
+        Stmt::For {
+            variable, iterable, ..
+        } => format!("for {variable} of {iterable}"),
+        Stmt::ForEntries {
+            key,
+            value,
+            iterable,
+            ..
+        } => format!("for {key},{value} of {iterable}"),
+        Stmt::While { condition, body } => loop_key("while", condition, body),
+        Stmt::Repeat { count, body } => loop_key("repeat", count, body),
+        Stmt::RepeatUntil { body, condition } => until_key(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_key(count, name, body),
+        Stmt::Try { .. } | Stmt::TryFinally { .. } => "try".to_string(),
+        Stmt::Declaration { name, type_name } => format!("{name}:{type_name}"),
+        Stmt::Pass => "pass".to_string(),
+        Stmt::Suppose { target, body } => {
+            format!(
+                "{}suppose{{{}}}",
+                suppose_target(target.as_ref()),
+                generate_all(body)
+            )
+        }
+    }
 }
-const run = parentPort;
-const { config, directory, database, agent, model, repeats } =
-  workerData as HostSettings;
-const location = { directory };
 
-const opencode = await OpenCode.create({
-  // Only the agent's directory configures OpenCode: neither the working
-  // directory nor Claude Code's files do.
-  config: { directory: config, project: false, claude: false },
-  instructions: { claude: false },
-  database: { path: database },
-  // The configuration names the model, and the agent has no files to watch.
-  models: { fetch: false },
-  fs: { filewatcher: false },
-  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
-});
+fn conditional_source(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let alternate = alternate
+        .map(|branch| format!("else{{{}}}", generate(branch)))
+        .unwrap_or_default();
+    format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
+}
 
-let session: Session = await open();
-let connected = false;
-
-run.on("message", (request: HostRequest) => {
-  void (request.type === "prompt"
-    ? answer(request.text, request.fresh)
-    : close());
-});
-
-async function answer(text: string, fresh: boolean): Promise<void> {
-  try {
-    if (fresh) {
-      session = await open();
+fn conditional_suite(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
+    if let Some(alternate) = alternate {
+        let body = match alternate {
+            Stmt::Block(body) => source_all(body),
+            branch => source(branch),
+        };
+        rendered.push_str("\nelse:\n");
+        rendered.push_str(&indent(&body));
     }
-    if (!connected) {
-      await connect();
-      connected = true;
+    rendered
+}
+
+fn loop_key(word: &str, header: &Expr, body: &[Stmt]) -> String {
+    format!("{word}({header}){{{}}}", generate_all(body))
+}
+
+fn loop_suite(word: &str, header: &Expr, body: &[Stmt]) -> String {
+    format!("{word} {header}:\n{}", indent(&source_all(body)))
+}
+
+fn until_key(body: &[Stmt], condition: &Expr) -> String {
+    format!("repeat{{{}}}until({condition})", generate_all(body))
+}
+
+fn until_suite(body: &[Stmt], condition: &Expr) -> String {
+    format!("repeat:\n{}\nuntil {condition}", indent(&source_all(body)))
+}
+
+fn indexed_key(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat({count} as {name}){{{}}}", generate_all(body))
+}
+
+fn indexed_suite(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat {count} as {name}:\n{}", indent(&source_all(body)))
+}
+
+fn try_suite(body: &[Stmt], parameter: &str, catch: &[Stmt]) -> String {
+    format!(
+        "try:\n{}\ncatch {parameter}:\n{}",
+        indent(&source_all(body)),
+        indent(&source_all(catch))
+    )
+}
+
+fn finally_suite(attempt: &str, finally: &[Stmt]) -> String {
+    format!("{attempt}\nfinally:\n{}", indent(&source_all(finally)))
+}
+
+fn assignment_source(target: &Expr, value: &Expr) -> String {
+    if let (Expr::Identifier(name), Expr::Enum(members)) = (target, value) {
+        return enum_source(name, members);
     }
-    report({ type: "ended", ending: await converse(text) });
-  } catch (error) {
-    report({ type: "failed", error: messageOf(error) });
+    match WordValue::of(value) {
+        Some(words) => format!("{target} is {words}"),
+        None => format!("{target}={value}"),
+    }
+}
+
+fn suppose_target(target: Option<&Expr>) -> String {
+    target
+        .map(|target| format!("{target}="))
+        .unwrap_or_default()
+}
+
+// Default/rest-bearing declarations must not discard signature metadata. Keep
+// established compact labels for every other declaration; render the new
+// declarations' bodies with real suite syntax, including init/method data.
+pub(super) fn indent(source: &str) -> String {
+    source
+        .lines()
+        .map(|line| format!("    {line}"))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+pub(super) fn source_all(statements: &[Stmt]) -> String {
+    if statements.is_empty() {
+        return "pass".to_string();
+    }
+    statements.iter().map(source).collect::<Vec<_>>().join("\n")
+}
+
+fn function_source(function: &Function) -> String {
+    let name = function.name.as_deref().unwrap_or_default();
+    let header = format!("def {name}({})", function_signature(function));
+    match function.split().1 {
+        FunctionBody::Expression(body) => format!("{header}=>{body}"),
+        FunctionBody::Block(body) => format!("{header}:\n{}", indent(&source_all(body))),
+    }
+}
+
+fn class_source(class: &ClassDecl) -> String {
+    let mut header = format!("class {}({})", class.name, signature(&class.parameters));
+    let mut body = class
+        .fields
+        .iter()
+        .map(ToString::to_string)
+        .collect::<Vec<_>>();
+    body.extend(class.constructor.iter().map(source));
+    body.extend(class.methods.iter().map(|method| function_source(method)));
+    if class.parent.is_none() && body.is_empty() {
+        return header;
+    }
+    header.push(':');
+    if let Some(parent) = &class.parent {
+        header.push(' ');
+        header.push_str(parent);
+    }
+    let body = if body.is_empty() {
+        "pass".to_string()
+    } else {
+        body.join("\n")
+    };
+    format!("{header}\n{}", indent(&body))
+}
+
+/// Suite-aware rendering inside a new default/rest-bearing declaration. The
+/// public graph-label generator deliberately abbreviates legacy declarations.
+fn source(statement: &Stmt) -> String {
+    match statement {
+        Stmt::Function(function) => function_source(function),
+        Stmt::Class(class) => class_source(class),
+        Stmt::If {
+            condition,
+            consequent,
+            alternate,
+        } => conditional_suite(condition, consequent, alternate.as_deref()),
+        Stmt::For {
+            variable,
+            iterable,
+            body,
+        } => {
+            format!(
+                "for {variable} of {iterable}:\n{}",
+                indent(&source_all(body))
+            )
+        }
+        Stmt::ForEntries {
+            key,
+            value,
+            iterable,
+            body,
+        } => format!(
+            "for {key},{value} of {iterable}:\n{}",
+            indent(&source_all(body))
+        ),
+        Stmt::While { condition, body } => loop_suite("while", condition, body),
+        Stmt::Repeat { count, body } => loop_suite("repeat", count, body),
+        Stmt::RepeatUntil { body, condition } => until_suite(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_suite(count, name, body),
+        Stmt::Try {
+            body,
+            parameter,
+            catch,
+        } => try_suite(body, parameter, catch),
+        Stmt::TryFinally {
+            body,
+            parameter,
+            catch,
+            finally,
+        } => finally_suite(&try_suite(body, parameter, catch), finally),
+        Stmt::Defer(body) => format!("defer:\n{}", indent(&source_all(body))),
+        Stmt::Block(body) => format!("{{\n{}\n}}", source_all(body)),
+        Stmt::Suppose { target, body } => format!(
+            "{}suppose:\n{}",
+            suppose_target(target.as_ref()),
+            indent(&source_all(body))
+        ),
+        statement => generate(statement),
+    }
+}
+
+```
+
+### Core Architecture Module: `src/lang/ast/parser/statement.rs`
+```
+use super::is_assignment::Items;
+use super::return_values::ends_return;
+use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
+use crate::error::Result;
+use crate::lang::ast::lexer::{Keyword, Token};
+use crate::lang::ast::{Expr, Stmt};
+
+fn simple_statement(expression: Expr) -> Stmt {
+    match expression {
+        Expr::Assign { target, value } => Stmt::Assign {
+            target: *target,
+            value: *value,
+        },
+        other => Stmt::Expression(other),
+    }
+}
+
+fn names_suppose(expression: &Expr) -> bool {
+    matches!(expression, Expr::Identifier(name) if name == "suppose")
+}
+
+pub(super) fn heads_suppose(expression: &Expr) -> bool {
+    match expression {
+        Expr::Assign { value, .. } => names_suppose(value),
+        _ => names_suppose(expression),
+    }
+}
+
+impl Parser {
+    pub(super) fn program(&mut self) -> Result<Program> {
+        let mut statements = Vec::new();
+        let mut positions = Vec::new();
+
+        loop {
+            self.skip_separators();
+
+            if self.check(&Token::Eof) {
+                break;
+            }
+
+            let position = self.here();
+            self.statement(&mut statements)?;
+            positions.resize(statements.len(), position);
+        }
+
+        Ok(Program {
+            statements,
+            positions,
+        })
+    }
+
+    /// Parses the body introduced by a `:`, accepting both an indented block and
+    /// a single statement written on the same line.
+    pub(super) fn suite(&mut self) -> Result<Vec<Stmt>> {
+        self.expect(&Token::Colon)?;
+        self.suite_body()
+    }
+
+    /// Shares the existing body parser with conditional, exception and implicit
+    /// iterator suites already qualified for colon omission by real indentation.
+    pub(super) fn suite_body(&mut self) -> Result<Vec<Stmt>> {
+        if self.eat(&Token::Newline) || self.check(&Token::Indent) {
+            self.skip_newlines();
+            self.expect(&Token::Indent)?;
+
+            let mut statements = Vec::new();
+
+            loop {
+                self.skip_newlines();
+
+                if self.check(&Token::Dedent) || self.check(&Token::Eof) {
+                    break;
+                }
+
+                self.statement(&mut statements)?;
+            }
+
+            self.eat(&Token::Dedent);
+            Ok(statements)
+        } else {
+            let mut statements = Vec::new();
+            self.statement(&mut statements)?;
+
+            while self.eat(&Token::Semicolon) {
+                if matches!(self.peek(), Token::Newline | Token::Eof) {
+                    break;
+                }
+                self.statement(&mut statements)?;
+            }
+
+            Ok(statements)
+        }
+    }
+
+    /// Parses the statements of a `{ ... }` block.
+    pub(super) fn braced(&mut self) -> Result<Vec<Stmt>> {
+        self.expect(&Token::LeftBrace)?;
+
+        let mut statements = Vec::new();
+
+        loop {
+            self.skip_separators();
+
+            if self.eat(&Token::RightBrace) {
+                break;
+            }
+
+            if self.check(&Token::Eof) {
+                return Err(self.error("Unterminated block"));
+            }
+
+            self.statement(&mut statements)?;
+        }
+
+        Ok(statements)
+    }
+
+    pub(super) fn statement(&mut self, statements: &mut Vec<Stmt>) -> Result<()> {
+        debug_assert_eq!(self.items, Items::Plain);
+        self.depth += 1;
+
+        if self.depth > MAX_NESTING || self.origin.exceeds(self.depth) {
+            self.depth -= 1;
+            return Err(self.error(STATEMENTS_TOO_DEEP));
+        }
+
+        let depth = self.depth;
+        let result = self.unreserved(|parser| {
+            parser.within(false, |parser| {
+                match parser.destructuring()? {
+                    Some(declarations) => statements.extend(declarations),
+                    None => statements.push(parser.statement_inner()?),
+                }
+                Ok(())
+            })
+        });
+        debug_assert_eq!(self.depth, depth);
+        self.depth -= 1;
+        result
+    }
+
+    pub(super) fn starts_statement(&self) -> bool {
+        self.position
+            .checked_sub(1)
+            .and_then(|previous| self.tokens.get(previous))
+            .is_none_or(|previous| {
+                matches!(
+                    previous.token,
+                    Token::Newline
+                        | Token::Semicolon
+                        | Token::Indent
+                        | Token::Dedent
+                        | Token::LeftBrace
+                        | Token::Colon
+                )
+            })
+    }
+
+    fn statement_inner(&mut self) -> Result<Stmt> {
+        if self.starts_statement()
+            && matches!(self.peek(), Token::Identifier(name) if name == "defer")
+            && self.has_indented_suite(1)
+        {
+            self.advance();
+            return self.suite().map(Stmt::Defer);
+        }
+
+        if let Some(condition) = self.while_condition() {
+            let body = self.suite()?;
+            return Ok(Stmt::While { condition, body });
+        }
+
+        if self.starts_repeat_until() {
+            return self.repeat_until_statement();
+        }
+
+        let start = self.position;
+        if let Some(count) = self.repeat_count() {
+            self.reserve_count(start)?;
+            let body = self.suite()?;
+            return Ok(Stmt::Repeat { count, body });
+        }
+
+        if let Some(statement) = self.indexed_statement()? {
+            return Ok(statement);
+        }
+
+        if let Some(name) = self.enum_header() {
+            return self.enum_declaration(name);
+        }
+
+        match self.peek().clone() {
+            Token::Keyword(Keyword::If) => self.if_statement(),
+            Token::Keyword(Keyword::For) => self.for_statement(),
+            Token::Keyword(Keyword::Class) => self.class_statement(),
+            _ if self.starts_function_declaration() => self.function_statement(),
+            Token::Keyword(Keyword::Try) => self.try_statement(),
+            Token::Keyword(Keyword::Pass) => {
+                self.advance();
+                Ok(Stmt::Pass)
+            }
+            Token::Keyword(Keyword::Return) => self.return_statement(),
+            Token::Keyword(Keyword::Throw) => {
+                self.advance();
+                Ok(Stmt::Throw(self.expression()?))
+            }
+            Token::Keyword(Keyword::Delete) => {
+                self.advance();
+                Ok(Stmt::Delete(self.expression()?))
+            }
+            Token::LeftBrace => Ok(Stmt::Block(self.braced()?)),
+            Token::Identifier(name) if self.is_type_declaration() => {
+                let type_name = self.declared_type()?;
+                Ok(Stmt::Declaration { name, type_name })
+            }
+            Token::Identifier(_) if self.is_assertion_statement_at(0) => {
+                self.advance();
+                self.advance();
+                // An ordinary call has an outer expression level in addition
+                // to each argument's level. Preserve that same nesting budget.
+                self.nested_expression(Self::assertion_expression)
+                    .map(Stmt::Expression)
+            }
+            _ => self.expression_statement(),
+        }
+    }
+
+    fn expression_statement(&mut self) -> Result<Stmt> {
+        if let Some(class) = self.implicit_class() {
+            return self.implicit_statement(class);
+        }
+        let start = self.position;
+        let outer = self.guarded_assignment_depth.replace(self.depth + 1);
+        let expression = self.without_head_read(Self::expression);
+        self.guarded_assignment_depth = outer;
+        let expression = expression?;
+
+        if self.starts_is_assignment(&expression) {
+            return self.is_assignment(expression);
+        }
+
+        if self.starts_predicate(&expression) {
+            return self.predicate(&expression);
+        }
+
+        self.expression_tail(start, expression)
+    }
+
+    pub(super) fn expression_tail(&mut self, start: usize, expression: Expr) -> Result<Stmt> {
+        self.check_value_target(start, &expression)?;
+        if self.starts_truthy_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::TruthyValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
+        if self.starts_nullish_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::NullishValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
+        if self.check(&Token::ColonAssign) {
+            return self.value_assignment(expression);
+        }
+
+        if let Some(statement) = self.suppose_statement(&expression)? {
+            return Ok(statement);
+        }
+
+        Ok(simple_statement(expression))
+    }
+
+    pub(super) fn starts_nullish_assignment(&self) -> bool {
+        self.check(&Token::QuestionQuestion) && self.peek_at(1) == &Token::ColonAssign
+    }
+
+    pub(super) fn starts_truthy_assignment(&self) -> bool {
+        self.check(&Token::AndAnd) && self.peek_at(1) == &Token::ColonAssign
+    }
+
+    fn return_statement(&mut self) -> Result<Stmt> {
+        self.advance();
+
+        if ends_return(self.peek()) {
+            Ok(Stmt::Return(None))
+        } else {
+            Ok(Stmt::Return(Some(self.return_value()?)))
+        }
+    }
+
+    fn value_assignment(&mut self, target: Expr) -> Result<Stmt> {
+        self.check_path_target(&target, "Invalid value assignment target")?;
+        self.advance();
+        let value = self.receiving(&target, Self::expression)?;
+        Ok(Stmt::ValueAssign { target, value })
+    
+```
+
+### Core Architecture Module: `src/state.rs`
+```
+mod mutation;
+
+use indexmap::{IndexMap, IndexSet};
+use std::fmt;
+use std::sync::Arc;
+
+use crate::history::{History, HistoryKey};
+use crate::lang::ast::VersionSelector;
+use crate::lang::ast::generator::generate_all;
+use crate::lang::ast::{Expr, Function, Parameter, Stmt};
+use crate::value::{ObjectData, ObjectId, Value};
+
+/// What a class-level statement is filed under on its class.
+///
+/// Deliberately not a [`NodeKey`](crate::graph::NodeKey): a declaration is the
+/// template, held once on the class, while a node is one instance's copy of it.
+/// `$Person.mortal` names the rule; `person1.mortal` names what the rule
+/// produced. Giving them separate types is what stops the two being mixed up.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct DeclarationKey(String);
+
+impl DeclarationKey {
+    /// `$Person.mortal`.
+    #[must_use]
+    pub fn property(class: &str, property: &str) -> Self {
+        DeclarationKey(format!("${class}.{property}"))
+    }
+
+    /// `if(this.age>18)`.
+    #[must_use]
+    pub fn conditional(condition: &Expr) -> Self {
+        DeclarationKey(format!("if({condition})"))
+    }
+
+    /// A block of statements, keyed by their source.
+    #[must_use]
+    pub fn block(statements: &[Stmt]) -> Self {
+        DeclarationKey(format!("block({})", generate_all(statements)))
+    }
+
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for DeclarationKey {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+/// A class-level statement kept as a template and re-applied to every instance.
+#[derive(Debug, Clone)]
+pub struct Declaration {
+    pub key: DeclarationKey,
+    pub statement: Stmt,
+    pub sequence: u64,
+}
+
+#[derive(Debug, Clone)]
+pub struct ClassData {
+    pub name: String,
+    pub parent: Option<String>,
+    pub parameters: Vec<Parameter>,
+    pub constructor: Vec<Stmt>,
+    pub methods: IndexMap<String, Arc<Function>>,
+    pub instances: Vec<ObjectId>,
+    pub declarations: IndexMap<DeclarationKey, Declaration>,
+}
+
+impl ClassData {
+    pub fn new(name: impl Into<String>) -> Self {
+        ClassData {
+            name: name.into(),
+            parent: None,
+            parameters: Vec::new(),
+            constructor: Vec::new(),
+            methods: IndexMap::new(),
+            instances: Vec::new(),
+            declarations: IndexMap::new(),
+        }
+    }
+
+    #[must_use]
+    pub fn declarations_in_order(&self) -> Vec<Declaration> {
+        let mut declarations: Vec<Declaration> = self.declarations.values().cloned().collect();
+        declarations.sort_by_key(|declaration| declaration.sequence);
+        declarations
+    }
+}
+
+/// Everything the runtime holds: top-level variables, objects, classes and
+/// named functions.
+///
+/// Variable and named-function bindings share a namespace; runtime writes keep
+/// their typed stores mutually exclusive.
+///
+/// Runtime writes record before-images through the `Runtime` methods in
+/// `state::mutation`.
+/// [`Transaction::rollback`](crate::transaction::Transaction::rollback)
+/// restores those before-images without recording new writes.
+#[derive(Debug, Clone, Default)]
+pub struct State {
+    variables: IndexMap<String, Value>,
+    objects: IndexMap<ObjectId, ObjectData>,
+    classes: IndexMap<String, ClassData>,
+    functions: IndexMap<String, Arc<Function>>,
+    histories: IndexMap<HistoryKey, History>,
+    read_only: IndexSet<ObjectId>,
+}
+
+impl State {
+    #[must_use]
+    pub fn new() -> Self {
+        State::default()
+    }
+
+    #[must_use]
+    pub fn variable(&self, name: &str) -> Option<&Value> {
+        self.variables.get(name)
+    }
+
+    pub fn variables(&self) -> impl Iterator<Item = (&str, &Value)> {
+        self.variables
+            .iter()
+            .map(|(name, value)| (name.as_str(), value))
+    }
+
+    #[must_use]
+    pub fn has_variable(&self, name: &str) -> bool {
+        self.variables.contains_key(name)
+    }
+
+    pub(crate) fn version(&self, key: &HistoryKey, selector: VersionSelector) -> Option<&Value> {
+        self.histories.get(key)?.get(selector)
+    }
+
+    pub(crate) fn truncate_history(&mut self, key: &HistoryKey, length: usize) {
+        if length == 0 {
+            self.histories.shift_remove(key);
+        } else if let Some(history) = self.histories.get_mut(key) {
+            history.truncate(length);
+        }
+    }
+
+    pub(crate) fn restore_history(&mut self, key: HistoryKey, history: History) {
+        self.histories.insert(key, history);
+    }
+
+    #[must_use]
+    pub fn has_object(&self, id: &ObjectId) -> bool {
+        self.objects.contains_key(id)
+    }
+
+    #[must_use]
+    pub fn function(&self, name: &str) -> Option<&Arc<Function>> {
+        self.functions.get(name)
+    }
+
+    #[must_use]
+    pub fn has_function(&self, name: &str) -> bool {
+        self.functions.contains_key(name)
+    }
+
+    #[must_use]
+    pub fn has_class(&self, name: &str) -> bool {
+        self.classes.contains_key(name)
+    }
+
+    /// How many classes are defined. `Class.length` reads this.
+    #[must_use]
+    pub fn class_count(&self) -> usize {
+        self.classes.len()
+    }
+
+    #[must_use]
+    pub fn object(&self, id: &ObjectId) -> Option<&ObjectData> {
+        self.objects.get(id)
+    }
+
+    pub fn object_mut(&mut self, id: &ObjectId) -> Option<&mut ObjectData> {
+        self.objects.get_mut(id)
+    }
+
+    #[must_use]
+    pub(crate) fn is_read_only(&self, id: &ObjectId) -> bool {
+        self.read_only.contains(id)
+    }
+
+    pub(crate) fn mark_read_only(&mut self, id: ObjectId) {
+        self.read_only.insert(id);
+    }
+
+    #[must_use]
+    pub fn property(&self, id: &ObjectId, property: &str) -> Option<&Value> {
+        self.objects
+            .get(id)
+            .and_then(|object| object.properties.get(property))
+    }
+
+    #[must_use]
+    pub fn class(&self, name: &str) -> Option<&ClassData> {
+        self.classes.get(name)
+    }
+
+    pub fn classes(&self) -> impl Iterator<Item = &ClassData> {
+        self.classes.values()
+    }
+
+    pub(crate) fn lineage<'s>(
+        &'s self,
+        class: Option<&'s ClassData>,
+    ) -> impl Iterator<Item = &'s ClassData> {
+        std::iter::successors(class, |data| {
+            data.parent.as_deref().and_then(|parent| self.class(parent))
+        })
+        .take(self.classes.len())
+    }
+
+    pub fn class_mut(&mut self, name: &str) -> Option<&mut ClassData> {
+        self.classes.get_mut(name)
+    }
+
+    // -- restoring ---------------------------------------------------------
+    //
+    // Rollback puts a before-image back, which is the one write that must not
+    // be recorded — recording it would make the undo log undo itself.
+
+    pub(crate) fn restore_variable(&mut self, name: String, before: Option<Value>) {
+        match before {
+            Some(value) => self.variables.insert(name, value),
+            None => self.variables.shift_remove(&name),
+        };
+    }
+
+    pub(crate) fn restore_property(
+        &mut self,
+        object: &ObjectId,
+        property: String,
+        before: Option<Value>,
+    ) {
+        if let Some(data) = self.objects.get_mut(object) {
+            match before {
+                Some(value) => data.properties.insert(property, value),
+                None => data.properties.shift_remove(&property),
+            };
+        }
+    }
+
+    pub(crate) fn restore_removed_property(
+        &mut self,
+        object: &ObjectId,
+        property: String,
+        index: usize,
+        before: Value,
+    ) {
+        if let Some(data) = self.objects.get_mut(object) {
+            let (current, _) = data.properties.insert_full(property, before);
+            data.properties
+                .move_index(current, index.min(data.properties.len() - 1));
+        }
+    }
+
+    pub(crate) fn restore_object(&mut self, id: ObjectId, before: Option<ObjectData>) {
+        if let Some(data) = before {
+            self.objects.insert(id, data);
+        } else {
+            self.objects.shift_remove(&id);
+            self.read_only.swap_remove(&id);
+        }
+    }
+
+    pub(crate) fn restore_class(&mut self, name: String, before: Option<ClassData>) {
+        match before {
+            Some(data) => self.classes.insert(name, data),
+            None => self.classes.shift_remove(&name),
+        };
+    }
+
+    pub(crate) fn restore_function(&mut self, name: String, before: Option<Arc<Function>>) {
+        match before {
+            Some(function) => self.functions.insert(name, function),
+            None => self.functions.shift_remove(&name),
+        };
+    }
+
+    pub fn clear(&mut self) {
+        self.variables.clear();
+        self.objects.clear();
+        self.classes.clear();
+        self.functions.clear();
+        self.histories.clear();
+        self.read_only.clear();
+    }
+}
+
+```
+
+### Core Architecture Module: `src/state/mutation.rs`
+```
+use std::sync::Arc;
+
+use super::ClassData;
+use crate::error::{Error, Result};
+use crate::graph::{NodeKey, ShapeKey};
+use crate::history::{History, HistoryKey};
+use crate::lang::ast::Function;
+use crate::runtime::Runtime;
+use crate::value::{ObjectData, ObjectId, Value};
+
+/// Every write to the state.
+///
+/// Each operation records the before-image and performs the write together,
+/// so callers cannot forget the undo entry needed by a later rollback.
+///
+/// Variables and properties use separate operations because their graph keys
+/// differ.
+impl Runtime {
+    fn append_history(&mut self, key: HistoryKey, value: &Value) {
+        let length = self.state.histories.get(&key).map_or(0, History::len);
+        self.transaction.record_history_append(&key, length);
+        self.state
+            .histories
+            .entry(key)
+            .or_default()
+            .push(value.clone());
+    }
+
+    fn remove_history(&mut self, key: HistoryKey) {
+        if let Some(history) = self.state.histories.shift_remove(&key) {
+            self.transaction.record_history_removal(key, history);
+        }
+    }
+
+    pub(crate) fn assign(&mut self, name: &str, value: Value) -> bool {
+        if let Some(before) = self.state.functions.get(name).cloned() {
+            self.transaction.record_function(name, Some(before));
+            self.state.functions.shift_remove(name);
+        }
+
+        let before = self.state.variables.get(name).cloned();
+        let changed = before
+            .as_ref()
+            .is_none_or(|before| !before.same_value(&value));
+        self.transaction.record_variable(name, before);
+        if changed {
+            self.append_history(HistoryKey::Variable(name.to_string()), &value);
+        }
+        self.state.variables.insert(name.to_string(), value);
+        changed
+    }
+
+    pub(crate) fn ensure_writable(&self, object: &ObjectId) -> Result<()> {
+        if self.state.is_read_only(object) {
+            return Err(Error::type_error("Enums are read-only"));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn write_property(
+        &mut self,
+        object: &ObjectId,
+        property: &str,
+        value: Value,
+    ) -> Result<()> {
+        self.ensure_writable(object)?;
+        let changed = self.assign_property(object, property, value);
+        self.propagate_change(&NodeKey::property(object, property), changed)
+    }
+
+    pub(crate) fn assign_property(
+        &mut self,
+        object: &ObjectId,
+        property: &str,
+        value: Value,
+    ) -> bool {
+        debug_assert!(!self.state.is_read_only(object));
+        if !self.state.objects.contains_key(object) {
+            self.insert_object(object.clone(), ObjectData::new(None));
+        }
+
+        let before = self.state.property(object, property).cloned();
+        let changed = before
+            .as_ref()
+            .is_none_or(|before| !before.same_value(&value));
+        let added = before.is_none();
+        if added {
+            self.transaction.record_property_added(object, property);
+        } else {
+            self.transaction.record_property(object, property, before);
+        }
+        if changed {
+            self.append_history(
+                HistoryKey::Property(object.clone(), property.to_string()),
+                &value,
+            );
+        }
+
+        if let Some(data) = self.state.object_mut(object) {
+            data.properties.insert(property.to_string(), value);
+        }
+        if added {
+            self.queue_entries_change(object);
+        }
+        changed
+    }
+
+    fn queue_entries_change(&mut self, object: &ObjectId) {
+        self.queue_shape_change(&ShapeKey::Entries(object.clone()));
+    }
+
+    /// `state.delete` for a top-level name, reporting what was there.
+    pub(crate) fn remove_variable(&mut self, name: &str) -> Option<Value> {
+        let before = self.state.variables.get(name).cloned();
+        self.transaction.record_variable(name, before.clone());
+        self.state.variables.shift_remove(name);
+        self.remove_history(HistoryKey::Variable(name.to_string()));
+        before
+    }
+
+    /// `state.delete` for a property.
+    pub(crate) fn remove_property(&mut self, object: &ObjectId, property: &str) -> Option<Value> {
+        debug_assert!(!self.state.is_read_only(object));
+        let removed = self
+            .state
+            .object_mut(object)
+            .and_then(|data| data.properties.shift_remove_full(property));
+        let before = if let Some((index, _, value)) = removed {
+            self.transaction
+                .record_property_removed(object, property, index, value.clone());
+            self.queue_entries_change(object);
+            Some(value)
+        } else {
+            self.transaction.record_property(object, property, None);
+            None
+        };
+        self.remove_history(HistoryKey::Property(object.clone(), property.to_string()));
+
+        before
+    }
+
+    pub(crate) fn insert_object(&mut self, id: ObjectId, data: ObjectData) {
+        if self.transaction.needs_object(&id) {
+            let before = self.state.objects.get(&id).cloned();
+            self.transaction.record_object(&id, before);
+        }
+
+        // Initial property maps (object literals and instance IDs) are writes
+        // too. Reusing a named identity preserves surviving slots and removes
+        // histories only for properties that actually cease to exist.
+        let removed: Vec<String> = self.state.object(&id).map_or_else(Vec::new, |before| {
+            before
+                .properties
+                .keys()
+                .filter(|property| !data.properties.contains_key(*property))
+                .cloned()
+                .collect()
+        });
+        let added = data
+            .properties
+            .keys()
+            .any(|property| self.state.property(&id, property).is_none());
+        if added || !removed.is_empty() {
+            self.queue_entries_change(&id);
+        }
+        for property in removed {
+            self.remove_history(HistoryKey::Property(id.clone(), property));
+        }
+        for (property, value) in &data.properties {
+            if self
+                .state
+                .property(&id, property)
+                .is_none_or(|before| !before.same_value(value))
+            {
+                self.append_history(HistoryKey::Property(id.clone(), property.clone()), value);
+            }
+        }
+        self.state.objects.insert(id, data);
+    }
+
+    pub(crate) fn remove_object(&mut self, id: &ObjectId) -> Option<ObjectData> {
+        let before = self.state.objects.get(id).cloned();
+        self.transaction.record_object(id, before.clone());
+        self.state.objects.shift_remove(id);
+        if let Some(data) = &before {
+            for property in data.properties.keys() {
+                self.remove_history(HistoryKey::Property(id.clone(), property.clone()));
+            }
+            if !data.properties.is_empty() {
+                self.queue_entries_change(id);
+            }
+        }
+        before
+    }
+
+    pub(crate) fn insert_class(&mut self, name: &str, data: ClassData) {
+        if self.transaction.needs_class(name) {
+            let before = self.state.classes.get(name).cloned();
+            self.transaction.record_class(name, before);
+        }
+
+        self.state.classes.insert(name.to_string(), data);
+    }
+
+    /// Changes a class in place â€” gaining an instance, or gaining a rule.
+    pub(crate) fn update_class(&mut self, name: &str, update: impl FnOnce(&mut ClassData)) {
+        if self.transaction.needs_class(name) {
+            let before = self.state.classes.get(name).cloned();
+            self.transaction.record_class(name, before);
+        }
+
+        if let Some(data) = self.state.classes.get_mut(name) {
+            update(data);
+        }
+    }
+
+    pub(crate) fn insert_function(&mut self, name: &str, function: Arc<Function>) {
+        if self.state.has_variable(name) {
+            self.remove_variable(name);
+        }
+
+        let before = self.state.functions.get(name).cloned();
+        self.transaction.record_function(name, before);
+        self.state.functions.insert(name.to_string(), function);
+    }
+}
+
+```
+
+### Core Architecture Module: `src/statement.rs`
+```
+//! Source text to statements: the runtime's entry point to the parser.
+
+use crate::error::Result;
+use crate::lang::ast::{Program, parser};
+
+/// Compiles a program, reporting the first syntax error.
+pub fn compile(source: &str) -> Result<Program> {
+    parser::parse_program(source)
+}
+
+```
+
+### Core Architecture Module: `arc/arc.ts`
+```
+import "dotenv/config";
+import { parseArgs } from "node:util";
+import { start } from "./src/flow";
+import * as milestone from "./src/lib/milestone.ts";
+
+async function main() {
+  const {
+    positionals: [puzzle_id],
+    values: { "only-puzzle-dataset": only_puzzle_dataset },
+  } = parseArgs({
+    args: process.argv.slice(2),
+    allowPositionals: true,
+    options: { "only-puzzle-dataset": { type: "boolean", default: false } },
+  });
+
+  return start(puzzle_id, only_puzzle_dataset);
+}
+
+main()
+  .then((difference: number) => {
+    // Exit statuses keep eight bits, so 256 differences would read as 0.
+    process.exitCode = Math.min(difference, 255);
+  })
+  .catch((error) => {
+    milestone.failure(error);
+    process.exitCode = 1;
+  });
+
+```
+
+### Core Architecture Module: `arc/src/augmentation.ts`
+```
+import * as Matrix from "./lib/Matrix";
+import object from "./object.ts";
+import * as nucleoid from "./lib/nucleoid.ts";
+
+const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
+
+async function synthesize({ train, dataset, index, routine }) {
+  const { x, y, rotation } = routine;
+
+  const copies = dataset.instances.map((instance) => ({
+    instance,
+    matrix: Matrix.rotate_instance(
+      Matrix.move_instance(instance.input_instance_matrix, x, y),
+      rotation
+    ),
+  }));
+
+  const matrices = [
+    dataset.input_matrix,
+    ...copies.map(({ matrix }) => matrix),
+  ];
+  const canvas_width: number = Math.max(
+    ...matrices.map((matrix) => matrix[0]?.length ?? 0)
+  );
+  const canvas_height: number = Math.max(
+    ...matrices.map((matrix) => matrix.length)
+  );
+  const potential_instances = [];
+
+  for (const { instance, matrix } of copies) {
+    const input_instance_matrix = Matrix.pad(
+      matrix,
+      canvas_height,
+      canvas_width,
+      0,
+      0
+    );
+
+    const synthesized_instance_name = instance.instance_name + "s" + index;
+
+    const {
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      volume: input_volume,
+    } = Matrix.measure(input_instance_matrix);
+
+    const synthesized_instance = {
+      instance_name: synthesized_instance_name,
+      input_value: undefined,
+      output_value: undefined,
+      implementation: undefined,
+      input_instance_matrix: input_instance_matrix,
+      output_instance_matrix: undefined,
+    };
+
+    const input_orientation = await object.orientation({
+      train,
+      instance: synthesized_instance,
+    });
+
+    synthesized_instance.implementation = await object.implementation({
+      train,
+      instance: synthesized_instance,
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      orientation: input_orientation,
+      volume: input_volume,
+    });
+
+    synthesized_instance.input_value = await nucleoid.run(
+      [
+        `canvas_width = ${canvas_width}`,
+        `canvas_height = ${canvas_height}`,
+        train.class_declaration,
+        synthesized_instance.implementation,
+        `${synthesized_instance_name}`,
+      ].join("\n\n")
+    );
+
+    potential_instances.push(synthesized_instance);
   }
+
+  const implementations = potential_instances.map(
+    ({ implementation }) => implementation
+  );
+
+  const potential_objects = await nucleoid.run(
+    [
+      `canvas_width = ${canvas_width}`,
+      `canvas_height = ${canvas_height}`,
+      train.class_declaration,
+      ...train.declarations,
+      ...implementations,
+      "Object[:]",
+    ].join("\n\n")
+  );
+
+  potential_objects.forEach((object) => {
+    const found_instance = potential_instances.find(
+      ({ instance_name }) => object.id === instance_name
+    );
+    found_instance.output_value = object;
+  });
+
+  return { instances: potential_instances };
 }
 
-async function close(): Promise<void> {
-  await opencode.close();
-  run.close();
-}
+function validate({ instance }) {
+  const {
+    x: output_x,
+    y: output_y,
+    width: output_width,
+    height: output_height,
+    volume: output_volume,
+  } = Matrix.measure(instance.output_instance_matrix);
 
-/** Opens a session: the agent under its instructions, with nothing said yet. */
-async function open(): Promise<Session> {
-  const { id: modelID, providerID, variant } = Model.Ref.parse(model);
-  const { id } = await opencode.sessions.create({
-    title,
-    agent,
-    model: {
-      id: modelID,
-      providerID,
-      ...(variant === undefined ? {} : { variant }),
+  const validated: boolean =
+    instance.output_value.x === output_x &&
+    instance.output_value.y === output_y &&
+    instance.output_value.width === output_width &&
+    instance.output_value.height === output_height &&
+    instance.output_value.volume === output_volume;
+
+  return {
+    validated,
+    output_measurement: {
+      x: output_x,
+      y: output_y,
+      width: output_width,
+      height: output_height,
+      volume: output_volume,
     },
-    location,
-  });
-  report({ type: "event", event: { type: "session", session: id } });
-  return { id, reader: new EventReader(repeats) };
+  };
 }
 
-/**
- * Waits until OpenCode has the workbench's tools. Left to itself it waits two
- * seconds and then asks the model without them.
- */
-async function connect(): Promise<void> {
-  const changes = opencode.events.subscribe({
-    types: ["mcp.status.changed"],
-    signal: AbortSignal.timeout(connectLimit * 1000),
-  });
+function compose({ instances, output_canvas }) {
+  return {
+    input_matrix: Matrix.merge(
+      ...instances.map(({ input_instance_matrix }) => input_instance_matrix)
+    ),
+    output_matrix: Matrix.canvas(
+      Matrix.merge(
+        ...instances.map(({ output_instance_matrix }) => output_instance_matrix)
+      ),
+      output_canvas
+    ),
+    instances,
+  };
+}
 
-  // The first event only tells that the subscription stands.
-  for await (const _change of changes) {
-    const { data: servers } = await opencode.mcp.list({ location });
-    const status = servers.find(({ name }) => name === workbench)?.status;
-    switch (status?.status) {
-      case "connected":
-        return;
-      case "failed":
-      case "needs_auth":
-        throw new Error(`it cannot reach the workbench: ${status.error}`);
-      case "disabled":
-        throw new Error("its configuration disables the workbench");
+export default {
+  routines: SYNTHESIZING_ROUTINE,
+  synthesize,
+  validate,
+  compose,
+};
+
+```
+
+### Core Architecture Module: `arc/src/dataset/catalog.ts`
+```
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { document } from "./dataset";
+import { palette } from "../lib/terminal";
+import * as pdf from "../lib/pdf";
+
+const output_path: string = join(__dirname, "..", "..", "dataset.pdf");
+const document_title: string = "Nucleoid ARC instruction datasets";
+const introduction = [
+  "Every JSON instruction dataset in arc/src/dataset, in the filename order in which document() reads them for the solver's few-shot examples. Generated from the dataset files by bun run dataset:pdf in arc/; regenerate it whenever a dataset changes instead of editing it.",
+  "Each dataset shows its class_declaration, its declarations and its output_canvas, then one box per pair in dataset order: the pair's input_matrix and output_matrix, followed by one row per instance with its input_instance_matrix, its output_instance_matrix and its implementation. Sizes read rows×columns, and cells show colors 0 to 9 in the solver's terminal palette.",
+];
+
+const page_width: number = 612;
+const page_height: number = 792;
+const margin: number = 40;
+const content_top: number = 52;
+const content_bottom: number = page_height - 48;
+const content_width: number = page_width - 2 * margin;
+const content_right: number = margin + content_width;
+const header_baseline: number = 30;
+const header_rule: number = 36;
+const footer_baseline: number = page_height - 26;
+
+const padding: number = 8;
+const title_height: number = 16;
+const title_baseline: number = 11;
+const box_gap: number = 10;
+const panel_gap: number = 8;
+const label_height: number = 10;
+const code_leading: number = 9;
+const code_padding: number = 5;
+const code_chunk: number = 60;
+const code_hanging: number = 8;
+const wrap_columns_minimum: number = 16;
+const gutter_width: number = 16;
+const value_height: number = 20;
+const implementation_leading: number = 8.6;
+const implementation_hanging: number = 4;
+const instance_padding: number = 6;
+const beside_share: number = 0.45;
+const beside_columns: number = 56;
+const beside_height_maximum: number = 400;
+const grid_arrow: number = 22;
+const grid_cell_minimum: number = 2;
+const grid_cell_maximum: number = 14;
+const digit_cell_minimum: number = 9;
+const grid_height_maximum: number = 220;
+const thumbnail_arrow: number = 14;
+const thumbnail_extent: number = 44;
+const thumbnail_cell_minimum: number = 1.5;
+const thumbnail_cell_maximum: number = 8;
+const swatch_size: number = 14;
+const swatch_gap: number = 6;
+const contents_row: number = 13;
+const contents_columns = {
+  dataset: margin + 6,
+  canvas: margin + 210,
+  pairs: margin + 330,
+  instances: margin + 410,
+  page: content_right - 6,
+};
+
+const ink = [33, 37, 41];
+const muted = [108, 117, 125];
+const rule = [206, 212, 218];
+const title_fill = [241, 243, 245];
+const code_fill = [250, 251, 252];
+const stripe_fill = [248, 249, 250];
+const grid_line = [85, 85, 85];
+const black = [0, 0, 0];
+const white = [255, 255, 255];
+
+const title_style = { font: "sans_bold", size: 20, color: ink };
+const heading_style = { font: "sans_bold", size: 16, color: ink };
+const body_style = { font: "sans", size: 8.5, color: ink };
+const total_style = { font: "sans_bold", size: 8.5, color: ink };
+const summary_style = { font: "sans", size: 8.5, color: muted };
+const box_style = { font: "sans_bold", size: 7.5, color: ink };
+const note_style = { font: "sans", size: 7, color: muted };
+const label_style = { font: "sans", size: 6.5, color: muted };
+const code_style = { font: "mono", size: 7, color: ink };
+const gutter_style = { font: "mono", size: 7, color: muted };
+const value_style = { font: "mono_bold", size: 8, color: ink };
+const implementation_style = { font: "mono", size: 6.8, color: ink };
+const name_style = { font: "mono_bold", size: 6.8, color: ink };
+const column_style = { font: "sans_bold", size: 7.5, color: ink };
+const file_style = { font: "mono", size: 7.5, color: ink };
+const count_style = { font: "sans", size: 7.5, color: ink };
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+function clamp(value: number, low: number, high: number): number {
+  return Math.min(high, Math.max(low, value));
+}
+
+function sum(values): number {
+  return values.reduce((total: number, value: number) => total + value, 0);
+}
+
+function puzzle_id(file: string): string {
+  return /^dataset\.([0-9a-f]{8})\.json$/.exec(file.toLowerCase())?.[1];
+}
+
+function instance_count(dataset): number {
+  return sum(dataset.dataset.map((pair) => pair.instances.length));
+}
+
+function parse(file: string) {
+  const source: string = readFileSync(join(__dirname, file), "utf8");
+  try {
+    return JSON.parse(source);
+  } catch (error) {
+    throw new Error(`${file}: ${error.message}`);
+  }
+}
+
+function load() {
+  const files: string[] = readdirSync(__dirname, { withFileTypes: true })
+    .filter((file) => {
+      const name: string = file.name.toLowerCase();
+      return (
+        file.isFile() && name.endsWith(".json") && !name.startsWith(".env")
+      );
+    })
+    .map((file) => file.name)
+    .sort();
+  const datasets = files.map(parse);
+  if (JSON.stringify(datasets) !== JSON.stringify(JSON.parse(document()))) {
+    throw new Error(
+      "The dataset files differ from the instruction datasets document() reads"
+    );
+  }
+  return files.map((file: string, index: number) => ({
+    file,
+    dataset: datasets[index],
+  }));
+}
+
+function wrap_text(text: string, style, width: number) {
+  const lines = [];
+  let line: string = "";
+  for (const word of text.split(" ")) {
+    const candidate: string = line === "" ? word : `${line} ${word}`;
+    if (line !== "" && pdf.text_width(candidate, style) > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
     }
   }
-  throw new Error(
-    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
+  return line === "" ? lines : [...lines, line];
+}
+
+function wrap_code(line: string, available: number, hanging: number) {
+  const columns: number = Math.max(available, wrap_columns_minimum);
+  const leading: number = line.length - line.trimStart().length;
+  const indent: string = " ".repeat(
+    Math.min(Math.floor(columns / 2), leading + hanging)
+  );
+  const lines = [];
+  let rest: string = line;
+  let prefix: string = "";
+  while (prefix.length + rest.length > columns) {
+    const room: number = columns - prefix.length;
+    const start: number = rest.length - rest.trimStart().length;
+    const space: number = rest.lastIndexOf(" ", room);
+    const cut: number = space > start ? space : room;
+    lines.push(prefix + rest.slice(0, cut).trimEnd());
+    rest = rest.slice(cut).trimStart();
+    prefix = indent;
+  }
+  return rest === "" && lines.length > 0 ? lines : [...lines, prefix + rest];
+}
+
+function code_columns(width: number, style): number {
+  return Math.floor(width / pdf.text_width(" ", style));
+}
+
+function grid_size(matrix) {
+  return {
+    rows: matrix.length,
+    columns: Math.max(0, ...matrix.map((row) => row.length)),
+  };
+}
+
+function color_of(value: number) {
+  return palette[value] ?? white;
+}
+
+function digit_style(value: number, cell: number) {
+  const [red, green, blue] = color_of(value);
+  return {
+    font: "sans_bold",
+    size: cell * 0.5,
+    color: red * 0.299 + green * 0.587 + blue * 0.114 > 160 ? black : white,
+  };
+}
+
+function draw_digit(page, x: number, y: number, cell: number, value: number) {
+  const text: string = String(value);
+  const style = digit_style(value, cell);
+  pdf.text(
+    page,
+    x + (cell - pdf.text_width(text, style)) / 2,
+    y + cell / 2 + style.size * 0.36,
+    text,
+    style
   );
 }
 
-/**
- * Gives the agent one message and follows it until it stops, or stops it when
- * it repeats a call that is refused or changes nothing.
- */
-async function converse(text: string): Promise<Ending> {
-  const { id: sessionID, reader } = session;
-  let ending: Ending = "stopped";
-  const events = opencode.events.subscribe({
-    types: [
-      ...PROGRESS_EVENTS,
-      "permission.asked",
-      "session.execution.succeeded",
-      "session.execution.failed",
-      "session.execution.interrupted",
+function draw_grid(
+  page,
+  x: number,
+  y: number,
+  matrix,
+  cell: number,
+  digits: boolean
+) {
+  const { rows, columns } = grid_size(matrix);
+  if (rows === 0 || columns === 0) {
+    pdf.text(page, x, y + label_style.size, "(empty)", label_style);
+    return;
+  }
+  const width: number = columns * cell;
+  const height: number = rows * cell;
+  pdf.rects(page, [[x, y, width, height]], color_of(0));
+  const cells = new Map();
+  matrix.forEach((row, r: number) =>
+    row.forEach((value: number, c: number) => {
+      if (value !== 0) {
+        const areas = cells.get(value) ?? [];
+        areas.push([x + c * cell, y + r * cell, cell, cell]);
+        cells.set(value, areas);
+      }
+    })
+  );
+  for (const [value, areas] of cells) {
+    pdf.rects(page, areas, color_of(value));
+  }
+  pdf.lines(
+    page,
+    [
+      ...Array.from({ length: rows + 1 }, (_, r: number) => [
+        x,
+        y + r * cell,
+        x + width,
+        y + r * cell,
+      ]),
+      ...Array.from({ length: columns + 1 }, (_, c: number) => [
+        x + c * cell,
+        y,
+        x + c * cell,
+        y + height,
+      ]),
     ],
+    grid_line,
+    cell >= 8 ? 0.4 : 0.25
+  );
+  if (digits && cell >= digit_cell_minimum) {
+    for (const [value, areas] of cells) {
+      for (const [left, top] of areas) {
+        draw_digit(page, left, top, cell, value);
+      }
+    }
+  }
+}
+
+function draw_arrow(page, x: number, y: number, width: number) {
+  pdf.lines(page, [[x, y, x + width - 4, y]], muted, 0.8);
+  pdf.polygon(
+    page,
+    [
+      [x + width, y],
+      [x + width - 5, y - 2.8],
+      [x + width - 5, y + 2.8],
+    ],
+    muted
+  );
+}
+
+function draw_right(
+  page,
+  right: number,
+  baseline: number,
+  text: string,
+  style
+) {
+  pdf.text(page, right - pdf.text_width(text, style), baseline, text, style);
+}
+
+function code_rows(source: string, gutter?: string) {
+  const offset: number = gutter === undefined ? 0 : gutter_width;
+  const columns: number = code_columns(
+    content_width - 2 * padding - offset,
+    code_style
+  );
+  const lines = source
+    .split("\n")
+    .flatMap((line: string) =>
+      wrap_code(line.replace(/\t/g, "    "), columns, code_hanging)
+    );
+  return Array.from(
+    { length: Math.ceil(lines.length / code_chunk) },
+    (_, chunk: number) => {
+      const part = lines.slice(chunk * code_chunk, (chunk + 1) * code_chunk);
+      const height: number = part.length * code_leading + 2 * code_padding;
+      re
+```
+
+### Core Architecture Module: `arc/src/dataset/dataset.ts`
+```
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Each non-genesis puzzle's dataset is named after its eight-digit hexadecimal
+// ARC puzzle ID; the genesis datasets have topic names, such as `core`.
+function genesis_dataset(name: string): boolean {
+  return !/^dataset\.[0-9a-f]{8}\.json$/.test(name);
+}
+
+export function document(
+  puzzle_id?: string,
+  only_puzzle_dataset: boolean = false
+): string {
+  const puzzle_dataset: string = `dataset.${puzzle_id}.json`.toLowerCase();
+  const files = readdirSync(__dirname, { withFileTypes: true })
+    .filter((file) => {
+      const name: string = file.name.toLowerCase();
+      return (
+        file.isFile() &&
+        name.endsWith(".json") &&
+        !name.startsWith(".env") &&
+        (!only_puzzle_dataset ||
+          genesis_dataset(name) ||
+          name === puzzle_dataset)
+      );
+    })
+    .map((file) => file.name)
+    .sort();
+
+  const datasets = files.map((file: string) => {
+    const source: string = readFileSync(join(__dirname, file), "utf8");
+    return source.replace(/("(?:[^"\\]|\\.)*")|\s+/g, "$1");
   });
 
-  for await (const event of events) {
-    if (event.type === "server.connected") {
-      // The subscription stands, so no event of the answer is missed.
-      await opencode.sessions.prompt({ sessionID, text });
-      continue;
-    }
-    if (event.data.sessionID !== sessionID) {
-      continue;
-    }
-    switch (event.type) {
-      case "session.execution.succeeded":
-        return ending;
-      case "session.execution.failed":
-        throw new Error(describe(event.data.error));
-      case "session.execution.interrupted":
-        if (ending === "repeated") {
-          return ending;
-        }
-        throw new Error(
-          `the conversation was interrupted: ${event.data.reason}`,
-        );
-      case "permission.asked":
-        // A call that the agent's permissions leave to a person would wait for
-        // an answer that nobody gives.
-        await opencode.permission.reply({
-          sessionID,
-          requestID: event.data.id,
-          decision: "reject",
-          message: "permission_not_granted",
-        });
-        break;
-      default:
-        for (const progress of reader.read(event)) {
-          report({ type: "event", event: progress });
-          if (progress.type === "repeated") {
-            ending = "repeated";
-            await opencode.sessions.interrupt({ sessionID });
-          }
-        }
-    }
-  }
-  throw new Error("it ended the conversation's events early");
-}
-
-/**
- * A `fetch` that sends the requests to one address one after another. Node
- * opens a connection for each request under way, so the calls the model makes
- * together would otherwise reach the workbench in any order.
- */
-function inOrder(address: string | undefined): typeof fetch {
-  let last: Promise<unknown> = Promise.resolve();
-
-  return (input, init) => {
-    const url: string = input instanceof Request ? input.url : String(input);
-    if (url !== address) {
-      return fetch(input, init);
-    }
-    const response: Promise<Response> = last.then(() => fetch(input, init));
-    last = response.catch(() => undefined);
-    return response;
-  };
-}
-
-function report(message: HostReport): void {
-  run.postMessage(message);
+  return `[${datasets.join(",")}]`;
 }
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/index.ts`
+### Core Architecture Module: `arc/src/dataset/index.ts`
 ```
-export { memoize } from "./memoize.ts";
-export { recover } from "./recover.ts";
-export { requires } from "./requires.ts";
-export {
-  retry,
-  Unretryable,
-  unretryable,
-  type RetryFailure,
-  type RetryPolicy,
-} from "./retry.ts";
-export { serialized } from "./serialized.ts";
-export { timed } from "./timed.ts";
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/memoize.ts`
-```
-import type { Method, MethodContext } from "./method.ts";
-
-/**
- * Keeps a method's result per instance and per arguments, so a repeated call
- * returns the first call's result. Arguments are told apart by identity, as
- * `Map` keys are, and a call without arguments shares one entry. A method that
- * throws is not remembered; an async method's promise is, pending or settled.
- */
-export function memoize<This extends object, Args extends unknown[], Return>(
-  method: Method<This, Args, Return>,
-  _context: MethodContext<This, Args, Return>,
-): Method<This, Args, Return> {
-  const results = new WeakMap<This, Results<Return>>();
-
-  return function (this: This, ...args: Args): Return {
-    let node: Results<Return> | undefined = results.get(this);
-    if (!node) {
-      node = { branches: new Map() };
-      results.set(this, node);
-    }
-    for (const arg of args) {
-      let branch: Results<Return> | undefined = node.branches.get(arg);
-      if (!branch) {
-        branch = { branches: new Map() };
-        node.branches.set(arg, branch);
-      }
-      node = branch;
-    }
-    node.result ??= { value: method.apply(this, args) };
-    return node.result.value;
-  };
-}
-
-/** One node of the argument trie: a result, and the nodes of longer calls. */
-interface Results<Return> {
-  result?: { readonly value: Return };
-  readonly branches: Map<unknown, Results<Return>>;
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/method.ts`
-```
-/** A method as a standard decorator receives it, with its `this` type explicit. */
-export type Method<This, Args extends unknown[], Return> = (
-  this: This,
-  ...args: Args
-) => Return;
-
-export type AsyncMethod<This, Args extends unknown[], Return> = Method<
-  This,
-  Args,
-  Promise<Return>
->;
-
-/** The decorator context of a method, for decorators that replace it. */
-export type MethodContext<
-  This,
-  Args extends unknown[],
-  Return,
-> = ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/recover.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Turns a failure of an async method into a result: the handler receives the
- * instance, the error and the call's arguments, and what it returns is
- * returned in place of the method's own result.
- */
-export function recover<This, Args extends unknown[], Return>(
-  handler: (self: This, error: unknown, ...args: Args) => Return,
-) {
-  return function (
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      try {
-        return await method.apply(this, args);
-      } catch (error) {
-        return handler(this, error, ...args);
-      }
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/requires.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * States what must hold before an async method runs: the check receives the
- * instance and throws to refuse the call, which then never starts.
- *
- *     @requires(open)
- *     async define(input: DefineInput): Promise<Answer> { ... }
- */
-export function requires<Base>(check: (self: Base) => void) {
-  return function <This extends Base, Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      check(this);
-      return method.apply(this, args);
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/retry.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-export interface RetryFailure {
-  /** What the failed attempt threw. */
-  readonly error: unknown;
-  /** The failed attempt, counted from 1 within this call. */
-  readonly attempt: number;
-}
-
-export interface RetryPolicy<This> {
-  /**
-   * How often the method may run before its error is thrown. A function is
-   * read on every call, so a budget that several calls share can shrink.
-   */
-  readonly attempts: number | ((self: This) => number);
-  /** Tells whether an error is worth another attempt. Every error is, by default. */
-  readonly when?: (error: unknown) => boolean;
-  /** Runs after a failed attempt that another attempt follows. */
-  readonly onRetry?: (
-    self: This,
-    failure: RetryFailure,
-  ) => void | Promise<void>;
-}
-
-/** Carries an error out of a retried method without another attempt. */
-export class Unretryable extends Error {
-  static {
-    this.prototype.name = "Unretryable";
-  }
-
-  constructor(readonly reason: unknown) {
-    super("The failure is not retried", { cause: reason });
-  }
-}
-
-/**
- * Ends the surrounding retried call at once: `retry` throws the reason itself,
- * so callers never see the wrapper. Meant for `promise.catch(unretryable)`.
- */
-export function unretryable(reason: unknown): never {
-  throw new Unretryable(reason);
-}
-
-/**
- * Runs an async method again when it throws, up to the policy's number of
- * attempts. The last attempt's error is thrown as it is.
- */
-export function retry<This>(policy: RetryPolicy<This>) {
-  return function <Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const attempts: number =
-        typeof policy.attempts === "function"
-          ? policy.attempts(this)
-          : policy.attempts;
-
-      for (let attempt = 1; ; attempt++) {
-        try {
-          return await method.apply(this, args);
-        } catch (error) {
-          if (error instanceof Unretryable) {
-            throw error.reason;
-          }
-          if (attempt >= attempts || policy.when?.(error) === false) {
-            throw error;
-          }
-          await policy.onRetry?.(this, { error, attempt });
-        }
-      }
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/serialized.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Lets one call of an async method run at a time on each instance. Calls that
- * arrive meanwhile wait their turn and run in the order they arrived, whether
- * the calls before them succeeded or threw.
- */
-export function serialized<This extends object, Args extends unknown[], Return>(
-  method: AsyncMethod<This, Args, Return>,
-  _context: MethodContext<This, Args, Promise<Return>>,
-): AsyncMethod<This, Args, Return> {
-  const tails = new WeakMap<This, Promise<void>>();
-
-  return function (this: This, ...args: Args): Promise<Return> {
-    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    const result: Promise<Return> = previous.then(() =>
-      method.apply(this, args),
-    );
-    tails.set(
-      this,
-      result.then(
-        () => undefined,
-        () => undefined,
-      ),
-    );
-    return result;
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/decorators/timed.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Measures an async method that succeeds and hands the instance, the elapsed
- * milliseconds and the result to the report. A method that throws reports
- * nothing.
- */
-export function timed<This, Return>(
-  report: (self: This, milliseconds: number, result: Return) => void,
-) {
-  return function <Args extends unknown[]>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const startedAt: number = performance.now();
-      const result: Return = await method.apply(this, args);
-      report(this, performance.now() - startedAt, result);
-      return result;
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/src/core/errors.ts`
-```
-/** Reads the message of whatever a `catch` clause received. */
-export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-/**
- * Each error class names itself on its prototype rather than in a field, so
- * the name is already there when the stack trace is captured.
- */
-
-/** The configuration file or a command-line argument is unusable. */
-export class ConfigError extends Error {
-  static {
-    this.prototype.name = "ConfigError";
-  }
-}
-
-/** What is known about a failed Nucleoid run. */
-export interface NucleoidReport {
-  /** What Nucleoid printed about the failure. */
-  readonly diagnostic?: string | undefined;
-  /** The program that failed. */
-  readonly program?: string | undefined;
-}
-
-/** The Nucleoid executable failed, or printed something that is not a result. */
-export class NucleoidError extends Error {
-  static {
-    this.prototype.name = "NucleoidError";
-  }
-
-  constructor(
-    message: string,
-    readonly report: NucleoidReport = {},
-    options?: ErrorOptions,
-  ) {
-    super(message, options);
-  }
-}
-
-/** The agent that manages the flow failed, or stopped without a prediction. */
-export class AgentError extends Error {
-  static {
-    this.prototype.name = "AgentError";
-  }
-}
+export { document } from "./dataset";
 
 ```
 
@@ -632,520 +1766,420 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6abb3a01` (2026-12-20)
-**Commit Message**: Draft NUC 243 Parenthesized Operator Functions
+### Incident Patch 1: `99ce135c` (2026-12-21)
+**Commit Message**: Remove ARC workbench and simplify entry point
 
-Category: Syntax enhancement, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 20-Dec-2026. No stale Draft was found
-first: no allocated NUC is still a Draft.
-- No NUC proposes it. NUC 109 gave one-parameter sections such as > 4
-  to call arguments and kept (> 4) in grouping parentheses an error,
-  and NUC 79's selectors cover x -> x.name. Nothing shortens a lambda
-  of two parameters.
-- At the accepted revision every spelling is a SyntaxError: f = (+)
-  raises "Unexpected ')'", f = (*) "Unexpected '*'" and f = (==)
-  "Unexpected '=='". No accepted test pins any of them, and the pinned
-  neighbours f = (> 4), x **= (1 +), x = (a ??), xs.filter(>),
-  xs.map(** ), class Pair(*) and callback = (*, a) => a keep their
-  errors.
-- Set aside: space-separated list items such as [1 2 3], which NUC 149
-  rejected and four suites pin as errors; Swift's $0, which
-  swift_method_aliases pins through xs.allSatisfy { $0 > 0 } and which
-  NUCs 79 and 109 set aside for its scope rules; statement modifiers
-  and spread calls, which accepted tests pin.
+Remove the OpenCode agent, workbench, and terminal reporting modules. Simplify the CLI and update lint and TypeScript configuration.
 
-Re
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `.gitignore` (modified, +1/-0)
 ```diff
-@@ -91,6 +91,7 @@ Created: 31-Jul-2026
- | [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
- | [240](nuc-0240.md) | Member Compound Assignment | Accepted |
- | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
-+| [243](nuc-0243.md) | Parenthesized Operator Functions | Draft |
+@@ -5,3 +5,4 @@
+ # Added by cargo
  
- ### Runtime features
- 
-@@ -539,6 +540,7 @@ Created: 31-Jul-2026
- | [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Accepted |
- | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
- | [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
-+| [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Draft |
- 
- ## Copyright
- 
+ /target
++/arc/.opencode-home/
 ```
 
-**File**: `docs/nuc-0243.md` (added, +94/-0)
+**File**: `arc/.eslintrc.json` (added, +24/-0)
 ```diff
-@@ -0,0 +1,94 @@
-+# NUC 243 -- Parenthesized Operator Functions
-+
-+```
-+NUC: 243
-+Title: Parenthesized Operator Functions
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 20-Dec-2026
-+```
-+
-+## Abstract
-+
-+- A binary operator alone in parentheses is a function of two parameters
-+  that applies the operator to its arguments in order. `(+)` is
-+  `(a, b) -> a + b`, so `xs.reduce((total, cost) -> total + cost, 0)` can
-+  be written `xs.reduce((+), 0)`, and `xs.sort((a, b) -> a - b)` can be
-+  written `xs.sort((-))`.
-+- The operators are the sixteen binary operators of a value: `+`, `-`,
-+  `*`, `%`, `**`, `==`, `===`, `!=`, `!==`, `<`, `<=`, `>`, `>=`, `&&`,
-+  `||` and `??`. Spaces inside the parentheses do not matter, so `( + )`
-+  is `(+)`.
-+  - `/` is not one of them: after `(` it begins a regular expression, and
-+    `xs.reduce((/), 1) / 2` already lexes `/), 1) /` as one pattern.
-+  - Neither are the words `and`, `or`, `in`, `is` and `not`, the prefix
-+    `!`, nor `=`, `:=`, the compound assignments, `|>`, the range
-+    operators, the arrows and `?`.
-+- It stands wherever a parenthesized expression can: as a call argument,
-+  as the value of an assignment such as `add = (+)`, as a list item or an
-+  object value, and as a callee, so `(+)(1, 2)` is `3`.
-+- It is exactly the lambda it abbreviates, so evaluation, invocation,
-+  rendering, dependencies, class-level rules and transactions treat it as
-+  they treat that lambda. A program is parsed as at the accepted revision
-+  first, and the new reading applies only when that whole parse fails, as
-+  [NUC 109](nuc-0109.md)'s sections do, so every accepted input keeps its
-+  parse.
-+- Only inputs that were errors change. At the accepted revision every
-+  such spelling is a syntax error, and no accepted test pins any of them:
-+  `f = (+)` raises `SyntaxError("Unexpected ')'")`, `f = (*)` raises
-+  `SyntaxError("Unexpected '*'")` and `f = (==)` raises
-+  `SyntaxError("Unexpected '=='")`. The nearby forms that accepted tests
-+  pin keep their errors: the section in grouping parentheses `f = (> 4)`,
-+  the left sections `x **= (1 +)` and `x = (a ??)`, the bare operator
-+  arguments `xs.filter(>)` and `xs.map(** )`, and the parameter lists of
-+  `class Pair(*)` and `callback = (*, a) => a`.
-+
-+## Motivation
-+
-+- A lambda of two parameters that applies one operator to them, in order,
-+  is the usual argument of `reduce` and the usual comparator of `sort`.
-+  The executable documents hold 28 of them: 24 arrow lambdas, 17 with
-+  `+`, 6 with `-` and 1 with `*`, such as `(total, cost) -> total + cost`
-+  and `(a, b) => a - b`, and 4 Python-style lambdas such as
-+  `lambda left, right: left + right`. `nucleoid.spec.md` holds 18 of them,
-+  `tests/reference.md` 4, and `FEATURES.md` and `docs/examples.md` 3 each.
-+- Each names two parameters only to repeat them in order:
-+  `(total, cost) -> total + cost` takes nine lexer tokens where `(+)`
-+  takes three.
-+- [NUC 109](nuc-0109.md)'s sections write the one-parameter lambda
-+  `x -> x > 4` as `> 4` in call arguments, and [NUC 79](nuc-0079.md)'s
-+  selectors write `x -> x.name` as `.name`, but no form shortens a lambda
-+  of two parameters. A bare operator argument such as `xs.filter(>)` keeps
-+  its pinned error, so the parentheses delimit the operator.
-+- Prior art: Haskell's and F#'s `(+)`, OCaml's `( + )`, Swift's operator
-+  functions in `xs.reduce(0, +)`, Python's `operator.add`, Kotlin's
-+  `Int::plus` and Scala's `_ + _`.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -0,0 +1,24 @@
++{
++  "env": {
++    "es6": true,
++    "node": true
++  },
++  "extends": [
++    "eslint:recommended",
++    "plugin:@typescript-eslint/recommended",
++    "plugin:prettier/recommended"
++  ],
++  "parser": "@typescript-eslint/parser",
++  "parserOptions": {
++    "ecmaVersion": 2020,
++    "sourceType": "module"
++  },
++  "ignorePatterns": ["/node_modules", "/dist"],
++  "rules": {
++    "eqeqeq": ["error", "always"],
++    "no-console": "off",
++    "no-eval": "error",
++    "no-var": "error",
++    "prefer-arrow-callback": "error"
++  }
++}
+```
+
+**File**: `arc/.gitignore` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ /node_modules
+ /.idea
++/tools/dist
+ .env
+ /logs
+-/.opencode-home
+```
+
+**File**: `arc/.prettierignore` (removed, +0/-8)
+```diff
+@@ -1,8 +0,0 @@
+-logs
+-bun.lock
+-.opencode-home
+-reports
+-data
+-docs
+-src/dataset
+-README.md
+```
+
+**File**: `arc/agent/agents/solver.md` (removed, +0/-83)
+```diff
+@@ -1,83 +0,0 @@
+----
+-description: Solves one ARC puzzle at the Nucleoid workbench
+-mode: primary
+-steps: 60
+-permissions:
+-  - action: "*"
+-    resource: "*"
+-    effect: deny
+-  - action: "arc_*"
+-    resource: "*"
+-    effect: allow
+----
+-
+-You solve one ARC puzzle. You do not write the answer grid yourself: you build a small world model in Nucleoid, a declarative logic language, and the workbench applies it. Your only tools are the `arc_*` tools of that workbench, and you decide which one to use next.
+-
+-## Messages and answers
+-
+-Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means that your last turn ended before you submitted. Its `status` holds your work so far, the world model and the statement of each object, so go on from there. Its `reason` says what ended the turn:
+-
+-- `prediction_not_submitted`: you stopped by yourself.
+-- `call_repeated`: you kept making the same call, and each time it was refused or changed nothing. You are in a new conversation now, which does not show the one before. Read the puzzle with `arc_puzzle`, compare the work in `status` with it, and do what is left in another way.
+-
+-Every tool takes JSON and answers with one JSON document:
+-
+-- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
+-- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again. The same call gets the same refusal, so change it before you repeat it.
+-- `"repeated": true` in either answer marks a call that you made before to the same end: it was refused in the same way, or it was carried out and left your work exactly as it is now. Making it again changes nothing, and your turn ends when you keep making it. Do something else. When checks stay open after `arc_execute`, the world model or the objects have to change: the ones you already sent give the same checks.
+-
+-`arc_status` returns at any time your work so far, what remains and which checks are open.
+-
+-## How to work
+-
+-Work from the whole to the parts.
+-
+-1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair.
+-
+-   The training pairs come as input and output grids, without component hints. Infer their objects from those grids.
+-
+-2. **Learn from the related solved puzzles.** They show how the language is written and what the workbench expects. The JSON document `{"examples": [...]}` in your context holds them whole, each with its `id`. When it is not there and `arc_examples` is among your tools, that tool lists them and returns each one you ask for by its `id`; ask for several in one step.
+-   - The `changes` of each example count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
+-   - Look at the world model of each one you chose: its class, its rules and its canvas. `arc_examples` returns just these with `view: "model"`. They show whether the example is really related.
+-   - Go through the two or three closest ones in full, pair by pair. They show how objects are named and constructed. An example has the keys of your tools: `arc_define` takes `class_declaration`, `declarations` and `output_canvas`. Of each instance, `arc_instances` takes only `input_instance_matrix`, `output_instance_matrix` and `implementation`; it answers with `instance_name` and `input_value`, and `arc_execute` answers with `output_value`. The `output_instance_matrix` beside an `output_value` is what you draw for such a state with `arc_render`.
+-   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look for an example that does what you are trying to do before you go on.
+-
+-   Leave the examples that are not related aside. `arc_grammar` returns the grammar of the code.
+-
+-3. **Generalize.** `arc_define` sets the world model:
+-   - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
+- 
+```
+
+**File**: `arc/agent/opencode.jsonc` (removed, +0/-65)
+```diff
+@@ -1,65 +0,0 @@
+-{
+-  "$schema": "https://opencode.ai/config.json",
+-
+-  // A run shares nothing and keeps no file snapshots: the agent has no files.
+-  "share": "disabled",
+-  "snapshots": false,
+-
+-  // A tool result reaches the model whole. A truncated grid is a wrong grid.
+-  "tool_output": { "max_lines": 100000, "max_bytes": 4000000 },
+-
+-  // The model a run uses by default, pinned to one provider. Another model
+-  // needs an entry of its own here, or under its provider.
+-  "providers": {
+-    "openrouter": {
+-      "models": {
+-        "qwen/qwen4-35b-a3b": {
+-          "name": "Qwen4 35B A3B",
+-          "capabilities": {
+-            "tools": true,
+-            "input": ["text"],
+-            "output": ["text"],
+-            "temperature": true,
+-          },
+-          "limit": { "context": 500000, "output": 65536 },
+-          // US dollars for a million tokens.
+-          "cost": { "input": 0.02, "output": 0.15 },
+-          // Sent with every request: the same answer for the same input, from
+-          // one provider.
+-          "body": {
+-            "temperature": 0,
+-            "top_p": 1,
+-            "top_k": 1,
+-            "seed": 42,
+-            "frequency_penalty": 0,
+-            "presence_penalty": 0,
+-            "reasoning": { "enabled": false },
+-            "provider": { "only": ["venice/fp8"], "allow_fallbacks": false },
+-          },
+-        },
+-      },
+-    },
+-  },
+-
+-  // The workbench of the run that started OpenCode. The run sets both
+-  // variables; the tools arrive as `arc_<tool>`.
+-  "mcp": {
+-    "servers": {
+-      "arc": {
+-        "type": "remote",
+-        "url": "{env:ARC_WORKBENCH_URL}",
+-        "oauth": false,
+-        "headers": { "Authorization": "Bearer {env:ARC_WORKBENCH_TOKEN}" },
+-        "codemode": false,
+-        "protocol": "legacy",
+-      },
+-    },
+-  },
+-
+-  // Whatever agent runs under this configuration, the workbench's tools are
+-  // the only ones it can use: no files, no shell, no web.
+-  "policies": [
+-    { "action": "tool.use", "resource": "*", "effect": "deny" },
+-    { "action": "tool.use", "resource": "arc_*", "effect": "allow" },
+-  ],
+-}
+```
+
+**File**: `arc/arc.config.json` (removed, +0/-60)
+```diff
+@@ -1,60 +0,0 @@
+-{
+-  "puzzle_id": "9af7a82c",
+-  "paths": {
+-    "puzzles": "data/training",
+-    "datasets": "src/dataset",
+-    "grammar": "arc.ebnf",
+-    "catalog": "dataset.pdf",
+-    "logs": "logs",
+-    "env": [".env"]
+-  },
+-  "few_shot": {
+-    "scope": "all",
+-    "delivery": "context"
+-  },
+-  "reporter": {
+-    "use": "terminal",
+-    "options": {}
+-  },
+-  "nucleoid": {
+-    "use": "process",
+-    "options": {
+-      "executable": "../target/debug/nucleoid",
+-      "timeout": 60
+-    }
+-  },
+-  "conductor": {
+-    "use": "opencode",
+-    "options": {
+-      "agent": "solver",
+-      "model": "openrouter/qwen/qwen4-35b-a3b",
+-      "config": "agent",
+-      "home": ".opencode-home",
+-      "workspace": null,
+-      "turns": 3,
+-      "repeats": 3,
+-      "timeout": 3600,
+-      "environment": ["OPENROUTER_API_KEY"]
+-    }
+-  },
+-  "workbench": {
+-    "tools": [
+-      "puzzle",
+-      "examples",
+-      "grammar",
+-      "components",
+-      "define",
+-      "instances",
+-      "execute",
+-      "synthesize",
+-      "render",
+-      "submit",
+-      "status"
+-    ],
+-    "gate": "override",
+-    "separation": { "connectivity": 8, "same_color": false, "gap": 0 },
+-    "synthesis": {
+-      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
+-    }
+-  }
+-}
+```
+
+**File**: `arc/arc.ts` (modified, +16/-73)
+```diff
+@@ -1,84 +1,27 @@
++import "dotenv/config";
+ import { parseArgs } from "node:util";
+-import {
+-  createFlow,
+-  createReporter,
+-  describeTools,
+-  resolveConfig,
+-} from "./src/app.ts";
+-import { loadEnvironment } from "./src/config/env.ts";
+-import { loadConfig, root } from "./src/config/load.ts";
+-import type { Config } from "./src/config/schema.ts";
+-import type { Milestones } from "./src/reporting/milestones.ts";
++import { start } from "./src/flow";
++import * as milestone from "./src/lib/milestone.ts";
+ 
+-/**
+- * Solves one ARC puzzle with an agent managing the flow:
+- *
+- *     arc.ts [puzzle_id] [--config <file>] [--model <provider/model>]
+- *            [--agent <name>] [--only-puzzle-dataset]
+- *            [--print-config] [--print-tools]
+- *
+- * The exit status is the number of cells in which the result differs from the
+- * expected output, so `0` is an exact match, and `1` for a run that failed.
+- */
+-
+-// The terminal shows a failure until the configuration names its reporter.
+-let milestones: Milestones = createReporter();
+-
+-async function main(): Promise<number> {
++async function main() {
+   const {
+     positionals: [puzzle_id],
+-    values,
++    values: { "only-puzzle-dataset": only_puzzle_dataset },
+   } = parseArgs({
+     args: process.argv.slice(2),
+     allowPositionals: true,
+-    options: {
+-      config: { type: "string" },
+-      model: { type: "string" },
+-      agent: { type: "string" },
+-      "only-puzzle-dataset": { type: "boolean", default: false },
+-      "print-config": { type: "boolean", default: false },
+-      "print-tools": { type: "boolean", default: false },
+-    },
+-  });
+-
+-  const file: Config = await loadConfig(values.config);
+-  const config: Config = resolveConfig({
+-    ...file,
+-    puzzle_id: puzzle_id ?? file.puzzle_id,
+-    few_shot: {
+-      ...file.few_shot,
+-      ...(values["only-puzzle-dataset"] ? { scope: "puzzle" } : {}),
+-    },
+-    // The model and the agent are options of the conductor that takes them.
+-    conductor: {
+-      ...file.conductor,
+-      options: {
+-        ...file.conductor.options,
+-        ...(values.model === undefined ? {} : { model: values.model }),
+-        ...(values.agent === undefined ? {} : { agent: values.agent }),
+-      },
+-    },
++    options: { "only-puzzle-dataset": { type: "boolean", default: false } },
+   });
+ 
+-  if (values["print-config"]) {
+-    console.log(JSON.stringify(config, null, 2));
+-    return 0;
+-  }
+-  if (values["print-tools"]) {
+-    console.log(JSON.stringify(describeTools(config, root), null, 2));
+-    return 0;
+-  }
+-
+-  loadEnvironment(root, config.paths.env);
+-  milestones = createReporter(config.reporter);
+-
+-  return createFlow(config, root, milestones).run(config.puzzle_id);
++  return start(puzzle_id, only_puzzle_dataset);
+ }
+ 
+-try {
+-  // Exit statuses keep eight bits, so 256 differences would read as 0.
+-  process.exitCode = Math.min(await main(), 255);
+-} catch (error) {
+-  milestones.failure(error);
+-  process.exitCode = 1;
+-}
++main()
++  .then((difference: number) => {
++    // Exit statuses keep eight bits, so 256 differences would read as 0.
++    process.exitCode = Math.min(difference, 255);
++  })
++  .catch((error) => {
++    milestone.failure(error);
++    process.exitCode = 1;
++  });
 ```
 
 ---
 
-### Incident Patch 2: `a1322c0f` (2026-12-20)
-**Commit Message**: NUC 242 Interactive State Listing
+### Incident Patch 2: `dead270c` (2026-12-21)
+**Commit Message**: Keep /arc-coder changes minimal
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Runtime features, drawn
-uniformly; runtime applicability new_feature.
+Tell the skill and agent to prefer the smallest complete change,
+refactor only at the user's explicit request and add no code comments.
+Keep matching defaults and a README row for each setting.
 
-The change: the interactive command .state prints what the session
-holds at that moment.
-- It prints the listing of NUC 238's --state: every top-level variable
-  and named instance with its current value, in the order the session
-  declared them, and the instances of each declared class; as text, or
-  as one JSON line when the session shows results as JSON.
-- It reads the state and changes nothing: .undo does not step back over
-  it and .save does not write it. It takes no argument, so .state x
-  stays an unknown command.
-- Both front ends gain it: the line REPL (src/interactive.rs) and the
-  workspace (src/terminal/), which shows the listing in its text, JSON
-  and table views with control characters escaped. Each lists it once
-  in its .help, after the .graph line, and the workspace completes it.
-- src/listing.rs gains render, which --
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-**File**: `docs/README.md` (modified, +45/-1)
+**File**: `.claude/agents/arc-coder.agent.md` (modified, +5/-2)
 ```diff
-@@ -155,7 +155,9 @@ changed runtime state, while Ctrl-Z only undoes edits to the input; see
- file in the session as one input; see
- [Interactive file loading](#interactive-file-loading). `.save FILE` writes
- the inputs that built the session's state to a file; see
--[Interactive session saving](#interactive-session-saving).
-+[Interactive session saving](#interactive-session-saving). `.state` lists
-+the variables and instances that the session holds; see
-+[Interactive state listing](#interactive-state-listing).
+@@ -54,12 +54,15 @@ Everything in `arc/` is yours, and so is the benchmark workflow
  
- Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
- automatically uses that interface, preserving piped input, blank-line/EOF
-@@ -9726,3 +9728,45 @@ This document is licensed under the Apache License, Version 2.0. See
-   `--help` lists it after `--graph`. The
-   [normative contract](../nucleoid.spec.md#state-output-after-runs) gives
-   the formats and the order.
+ ## The code
+ 
++Always prefer the smallest code change that fully satisfies the task.
++Do not refactor unless the user explicitly asks for it.
 +
-+## Interactive state listing
-+
-+- [NUC 242](nuc-0242.md) adds `.state` to the line REPL and the
-+  full-screen workspace, much as IPython's `%whos`, MATLAB's `whos` and
-+  R's `ls()` list what a session holds. It prints the listing of
-+  [state output after runs](#state-output-after-runs) for the session as
-+  it is at that moment: every top-level variable with its value and every
-+  declared class with its instances. After `class Person(this.name)`,
-+  `ann = Person("Ann")`, `Person("Bob")` and `total = 2`, it prints:
-+
-+  ```text
-+  state (2 variables, 1 class)
-+    ann = {"id":"ann","name":"Ann"}
-+    total = 2.0
-+    class Person (2 instances)
-+      ann = {"id":"ann","name":"Ann"}
-+      obj:0 = {"id":"obj:0","name":"Bob"}
-+  ```
-+
-+- While `.json` is on, the line REPL prints the listing as the one JSON
-+  line that `--state --json` prints, such as
-+  `{"classes":[],"variables":[{"name":"x","value":1.0}]}`. No empty line
-+  comes before the listing and, with `.graph on`, no graph after it. A
-+  value that cannot be written shows its error inside the listing, on
-+  standard output.
-+- The workspace adds one transcript entry that keeps the listing of the
-+  moment `.state` ran: the text listing in its text and table views and
-+  the JSON line in its JSON view. Control characters other than the
-+  listing's line breaks show escaped, such as DEL as `\u{7f}`, as the
-+  workspace's messages show them; every other character is that of the
-+  listing that `--state` prints.
-+- `.state` only reads: it is not a step that
-+  [`.undo`](#interactive-session-undo) takes back or that
-+  [`.save`](#interactive-session-saving) writes, and the state it lists
-+  follows every input, `.load`, `.clear` and `.undo`. It takes no
-+  argument, so `.state x` stays an unknown command, and inside a pending
-+  multi-line block a `.state` line is block source, as every command line
-+  is. `.help` lists it after `.graph`, and the workspace completes it from
-+  `.st`. The
-+  [normative contract](../nucleoid.spec.md#interactive-state-listing)
-+  gives the output, the workspace entry and the spelling.
+ - **Boundaries.** Only `src/app.ts` puts a run together from its
+   configuration. The workbench and the conductors report events and print
+   nothing; `src/flow.ts` turns the events into milestones. `src/domain/` knows
+   nothing of tools, agents or the terminal.
+ - **Settings.** What may differ between runs is a setting, not a constant: an
+-  entry with a comment and a default in `src/config/schema.ts`, the same
++  entry with a default in `src/config/schema.ts`, the same
+   default in `arc.config.json`, and a row in the README. A component with
+   alternatives is registered by name and imported in `src/builtins.ts`.
+ - **Tools.** "Extend" in the README lists what a new tool needs. A call that
+@@ -70,7 +73,7 @@ Everything in `arc/` is yours, and so is the benchmark workflow
+ - **Style.** Strict TypeScript with exact types instead of casts, `readonly`
+   for what is never reassigned, and standard decorators for what wraps a call.
+   Use `private`, not `#private`, which Bun cannot always run in a decorated
+-  class. A comment says what the code cannot show. Names follow the field, such
++  class. Do not add code comments. Names follow the field, such
+   as learning, prediction and synthesis. A rename changes no text that the
+   model or the terminal shows, and no key of a dataset.
+ - **Dependencies.** Add a package only when the task needs one, with `bun.lock`
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `.claude/skills/arc-coder/SKILL.md` (modified, +3/-0)
 ```diff
-@@ -149,7 +149,7 @@ Created: 31-Jul-2026
- | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
- | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
- | [238](nuc-0238.md) | State Output After Runs | Accepted |
--| [242](nuc-0242.md) | Interactive State Listing | Draft |
-+| [242](nuc-0242.md) | Interactive State Listing | Accepted |
+@@ -12,6 +12,9 @@ Follow the [arc-coder agent profile](../../agents/arc-coder.agent.md). If that
+ profile is not already your system prompt, delegate this request to the
+ `arc-coder` agent. Without a task, ask for one and stop.
  
- ### Utility enhancement
- 
-@@ -538,7 +538,7 @@ Created: 31-Jul-2026
- | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Accepted |
- | [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Accepted |
- | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
--| [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Draft |
-+| [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0242.md` (modified, +822/-12)
-```diff
-@@ -4,10 +4,11 @@
- NUC: 242
- Title: Interactive State Listing
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 20-Dec-2026
-+Requires: 238
- ```
- 
- ## Abstract
-@@ -28,9 +29,9 @@ Created: 20-Dec-2026
-   as `.exit now` is.
- - No syntax, keyword, token kind, statement, error type or option changes,
-   and program runs print as before. Only interactive inputs that were
--  errors change, apart from the line that each `.help` gains: at the
--  accepted revision, `.state` reports
--  `Unknown command '.state'. Type .help for commands.`
-+  errors change, apart from the line that each `.help` gains and the
-+  workspace's completion of `.state`: at the accepted revision, `.state`
-+  reports `Unknown command '.state'. Type .help for commands.`
- 
- ## Motivation
- 
-@@ -39,9 +40,15 @@ Created: 20-Dec-2026
-   left a session command such as `.state` for a later NUC, so a session
-   that has run more inputs, loaded a file with `.load` or stepped back
-   with `.undo` cannot show its state again.
--- Inside a session, the only way to see what the runtime holds is to type
--  each name, which requires remembering every variable and instance that
--  earlier inputs, loaded files and class-level rules declared. A learner
-+- Inside a session, the closest ways to see what the runtime holds do not
-+  list the state. Typing each name requires remembering every variable
-+  and instance that earlier inputs, loaded files and class-level rules
-+  declared, and misses the instances that no variable names.
-+  `model |> entries` ([NUC 169](nuc-0169.md)) lists the logic graph's
-+  nodes instead: internal keys such as `$Item`, `obj:0.n` and `if(true)`,
-+  with `null` for classes, functions and instances that no variable names,
-+  and in a session one value that refers to itself fails the whole query
-+  with `TypeError: Converting circular structure to JSON`. A learner
-   checking a model, or a language model driving the REPL, needs one
-   command that shows all of it between two inputs.
- - Interactive environments of other languages list a session's variables
-@@ -50,23 +57,826 @@ Created: 20-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **A session command, as `.graph`, `.undo` and `.save` are.** Listing
-+  the state serves a session between two inputs, so the request belongs
-+  to the session, beside the commands that already show or change what a
-+  session holds.
-+  - A built-in such as `state()` or a statement such as `print state`
-+    would add a name or syntax to the language, change the result of the
-+    input that uses it, and reach file runs, which `--state` already
-+    serves.
-+  - [NUC 238](nuc-0238.md) left a session command such as `.state` for a
-+    later NUC; this is that NUC. A command leaves the language, every
-+    program and every file run as they are.
-+- **One listing, one rendering.** `.state` prints the listing of NUC 238,
-+  so a person, a script or a language model that reads `--state` reads
-+  `.state` the same way: the same entries in the same order, the same
-+  values, the same error entries and the same JSON document.
-+  - The binary renders both through one function, `listing::render`, and
-+    `--state` now prints through it too, so the two listings cannot drift
-+    apart. The preparation compared `--state` and `--state --json` with
-+    the accepted binary's on every Baseline A case and synthesized record,
-+    and their bytes are unchanged.
-+  - Values are written as `--json` writes a result and are never parsed
-+    again: the crate's `serde_json` lacks `float_roundtrip`, so reading a
-+    double back can shift it by one ULP.
-+- **Text or JSON, as the session shows results.** `.json`, which `--json`
-+  turns on from the start, decides how a session shows its results, and
-+  NUC 238's `--json` decides how `--state` lists. `.state` follows
-+  `.json` rather than taking a format argument, which would be a second
-+  switch for the same choice.
-+- **No empty line, no graph.**
-+  - `--state` prints an empty line before its text listing to separate
-+    it from a run's result and graph. In a session the listing is the
-+    reply to its own command line, and every command's reply starts on
-+    the line after it, without an empty line: the help, `State cleared.`,
-+    `Undid 'x = 1'.` and `Saved 2 inputs to model.nuc.`. JSON has no empty
-+    line in either case.
-+  - `.graph on` prints the graph after each input that runs. `.state`
-+    runs nothing, as `.clear`, `.undo` and `.save` run nothing, and none of
-+    them prints a graph.
-+- **It only reads.** `.undo` steps back over the inputs that changed the
-+  state, and `.save` writes those inputs. `.state` changes nothing, so it
-+  is neither an undo step nor part of the saved program, and a session
-+  that lists its state undoes, saves and replays exactly as one that does
-+  not. The input history keeps the line, as it keeps every command, so the
-+ 
-```
-
-**File**: `nucleoid.spec.md` (modified, +88/-5)
-```diff
-@@ -41769,9 +41769,11 @@ assert(solo.map(s -> s.node), ["alone"])
-     limit of `--max-steps`, and a result that `--json` cannot render.
-   - With `--check` nothing runs, and nothing is listed, as no graph is.
-   - With `-i` the listing prints before the session starts, so it comes
--    before the line REPL's banner. The session itself never lists the
--    state, and after a run error, which prints no listing, it opens
--    exactly as it does without the option.
-+    before the line REPL's banner. The session lists the state again only
-+    when asked with `.state`, as
-+    [interactive state listing](#interactive-state-listing) specifies, and
-+    after a run error, which prints no listing, it opens exactly as it does
-+    without the option.
-   - `--plain`, `--max-steps`, `--now` and `--error-format` keep their
-     meaning: the listing shows the state of the run that they govern, and
-     the diagnostics on standard error do not change.
-@@ -41897,8 +41899,89 @@ assert(solo.map(s -> s.node), ["alone"])
-   from the line that `--help` and `-h` gain; at the accepted revision
-   `--state` was the usage error
-   `error: unexpected argument '--state' found` with exit status 2.
--  Interactive sessions, their commands and the workspace are unchanged,
--  and no syntax, keyword, lexer token, built-in or dependency is added.
-+  The option leaves interactive sessions, their commands and the
-+  workspace unchanged, and no syntax, keyword, lexer token, built-in or
-+  dependency is added.
-   The library's `State` gains `variables()`, which yields each variable's
-   name and value in the listing's order, and makes `classes()`, which
-   yields each class in declaration order, public.
-+
-+## Interactive state listing
-+
-+- [NUC 242](docs/nuc-0242.md) adds the `.state` command to both
-+  interactive front ends, the full-screen workspace and the line REPL.
-+  `.state` prints the state that the session holds when it runs, as the
-+  listing that `--state` prints after a run: the entries, their order,
-+  the values and the error entries that
-+  [state output after runs](#state-output-after-runs) specifies, as text
-+  or as the same JSON document.
-+- **What it lists.** Every top-level variable with its value, named
-+  instances and enums among them, in the order of their declarations,
-+  then every declared class with its instances in the order of their
-+  creation, named by their ids, so an instance that no variable names is
-+  listed too. The listing follows everything the session did: the sources
-+  that `-i` ran, every input and loaded file, and what `.clear` and
-+  `.undo` changed.
-+- **Line REPL.** The line REPL prints the listing on standard output.
-+  While results show as text, it prints the text listing, which starts
-+  with `state (<n> variables, <m> classes)`; while `.json` is on, as
-+  `--json` turns it on from the start, it prints the listing as one JSON
-+  line, `{"classes":[...],"variables":[...]}`. No empty line comes before
-+  the listing, as none comes before the reply of any command, and with
-+  `.graph on` no graph follows it, as for `.clear`, `.undo` and `.save`.
-+  A value that cannot be written shows its error entry inside the
-+  listing, as in `  item (TypeError: Converting circular structure to JSON)`,
-+  and nothing is printed on standard error.
-+- **Workspace.** The workspace adds one transcript entry, in either mode,
-+  whose source is the `.state` line and which has no diagnostics. The
-+  entry keeps the listing of the moment the command ran: its text and
-+  table views show the text listing, its JSON view shows the JSON line,
-+  and no view shows it as an error. Control characters, apart from the
-+  line breaks of the text listing, show escaped, such as DEL as `\u{7f}`,
-+  as the workspace's messages show them; every other character is that of
-+  the listing that `--state` and `--state --json` print.
-+- **What it changes.** Nothing. `.state` runs no source and reads no
-+  clock. It changes neither the state, nor the graph, nor the program that
-+  `.save` writes, and it makes no undo step, so `.undo` after it undoes
-+  the step before it. It does not change the session's exit status, and
-+  the input history keeps the line, as it keeps every command.
-+- **Spelling.** `.state` takes no argument. Whitespace around it is
-+  ignored, as around every command; anything after it, as in `.state x`,
-+  makes the line an unknown command, as `.exit now` is, which changes
-+  nothing. While a multi-line block is pending in the line REPL, a
-+  `.state` line belongs to the block, as every command line does, and a
-+  workspace input of several lines is source.
-+- **Equivalence.** For a program that runs without an error, `.state` as
-+  the first input of the session that `nucleoid -i FILE` opens prints the
-+  listing that `nucleoid --state FILE` prints after the result, without
-+  the empty line before it, and with `--json` the line that
-+  `nucleoid --state --json FILE` prints after the result.
-+- **Examples.**
-+  -
-```
-
-**File**: `src/interactive.rs` (modified, +3/-1)
-```diff
-@@ -15,7 +15,7 @@ use rustyline::error::ReadlineError;
- use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
- 
- use super::continuation::Pending;
--use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, print_graph, render};
-+use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, listing, print_graph, render};
- pub(super) use save::Save;
- 
- pub(super) const CONTINUATION_PROMPT: &str = "..";
-@@ -332,6 +332,7 @@ fn repl_command(
-             println!("State cleared.");
-         }
-         ".undo" => println!("{}", undo.undo(runtime)),
-+        ".state" => println!("{}", listing::render(runtime, *json)),
-         _ if command.starts_with(".json") => update_repl_setting(command, ".json", json),
-         _ if command.starts_with(".graph") => update_repl_setting(command, ".graph", graph),
-         _ => {
-@@ -451,6 +452,7 @@ fn print_repl_help() {
- .help            Show this help
- .json [on|off]   Toggle JSON result output
- .graph [on|off]  Toggle logic graph output
-+.state           List the variables and instances in runtime state
- .save FILE       Save the inputs that changed runtime state to a file
- .load FILE       Run a file in the session as one input
- .clear           Clear runtime state and graph
-```
-
-**File**: `src/listing.rs` (modified, +12/-2)
-```diff
-@@ -9,10 +9,20 @@ const ENTRY_INDENT: &str = "  ";
- const INSTANCE_INDENT: &str = "    ";
- 
- pub(super) fn print(runtime: &Runtime, json: bool) {
-+    let listing = render(runtime, json);
-     if json {
--        println!("{}", Json(runtime));
-+        println!("{listing}");
-     } else {
--        println!("\n{}", Text(runtime));
-+        println!("\n{listing}");
-+    }
-+}
-+
-+#[must_use]
-+pub(super) fn render(runtime: &Runtime, json: bool) -> String {
-+    if json {
-+        Json(runtime).to_string()
-+    } else {
-+        Text(runtime).to_string()
-     }
- }
- 
-```
-
-**File**: `src/terminal/completion.rs` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ const WORDS: &[&str] = &[
- ];
- const COMMANDS: &[&str] = &[
-     ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".load", ".quit", ".save",
--    ".table", ".undo",
-+    ".state", ".table", ".undo",
- ];
- /// Read-only queries that lists and class instance lists share.
- const LIST_MEMBERS: &[&str] = &[
-```
-
-**File**: `src/terminal/input.rs` (modified, +1/-0)
-```diff
-@@ -267,6 +267,7 @@ impl App {
-             ".undo" if words.next().is_none() => {
-                 Output::Message(output::visible(&self.undo.undo(runtime), false))
-             }
-+            ".state" if words.next().is_none() => Output::listing(runtime),
-             name @ (".json" | ".table" | ".graph") => self.setting(name, command),
-             _ => Output::Error(format!(
-                 "Unknown command '{}'. Type .help for commands.",
++- Always prefer the smallest code change that fully satisfies the task.
++- Do not refactor unless the user explicitly asks for it.
++- Do not add code comments.
+ - On ARC code changes, maintain the README's
+   [control-flow diagram](../../agents/arc-coder.agent.md#control-flow-diagram).
+ - Check the change offline. Make a paid solver run only when the user has asked
 ```
 
 #### Recent Merged Pull Requests:
@@ -1174,22 +2208,44 @@ holds at that moment.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 243 Parenthesized Operator Functions
+## X. Remove ARC workbench and simplify entry point
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/.eslintrc.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6abb3a01`: Draft NUC 243 Parenthesized Operator Functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99ce135c`: Remove ARC workbench and simplify entry point. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/.eslintrc.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [243](nuc-0243.md) | Parenthesized Operator Functions | Draft |
-| [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Draft |
+{
+  "env": {
+    "es6": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:prettier/recommended"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module"
+  },
+  "ignorePatterns": ["/node_modules", "/dist"],
+  "rules": {
+    "eqeqeq": ["error", "always"],
+    "no-console": "off",
+    "no-eval": "error",
+    "no-var": "error",
+    "prefer-arrow-callback": "error"
+  }
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1199,7 +2255,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6abb3a01` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99ce135c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

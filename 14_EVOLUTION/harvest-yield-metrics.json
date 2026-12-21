@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T10:34:41.776Z",
-  "total_cycles_completed": 19475,
-  "total_learnings_persisted": 19475,
-  "total_rules_promoted": 16495,
+  "last_updated": "2026-12-21T11:13:47.645Z",
+  "total_cycles_completed": 19476,
+  "total_learnings_persisted": 19476,
+  "total_rules_promoted": 16496,
   "history": [
-    {
-      "timestamp": "2026-12-20T02:56:10.090Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T03:10:23.806Z",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T10:34:41.776Z",
       "repository": "axios/axios",
       "learningId": "learn-github-axios-axios",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T11:13:47.645Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

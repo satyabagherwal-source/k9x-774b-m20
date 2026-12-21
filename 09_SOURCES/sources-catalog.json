@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "7cac1397",
+    "sourceVersion": "99ce135c",
     "license": "Apache-2.0",
-    "contentHash": "8dbc77c13527f3244015f40179b96421e1570cd36f371e1d2d6e26d95ac3f0db",
-    "lastHarvestedAt": "2026-12-21T07:16:33.914Z",
+    "contentHash": "3c7e09386f4f1bf3db70112df6eb029d843302a5dd127576308ab5312cb54d95",
+    "lastHarvestedAt": "2026-12-21T11:13:47.639Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
