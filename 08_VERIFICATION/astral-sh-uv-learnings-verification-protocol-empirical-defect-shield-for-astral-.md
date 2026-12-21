@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T06:43:44.214Z",
+  "timestamp": "2026-12-21T00:53:31.548Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-uv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-uv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T06:43:44.214Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T00:53:31.548Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-uv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
-> **Source Version**: `358824e0`  
+> **Source Version**: `d702093e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T06:43:27.876Z  
+> **Timestamp**: 2026-12-21T00:53:11.939Z  
 > **Learning ID**: `learn-github-astral-sh-uv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:43:27.870Z  
+> **Harvest Timestamp**: 2026-12-21T00:53:11.778Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93456 stars
+- **Stars / Engagement**: 93552 stars
 
 ---
 
@@ -1519,11 +1519,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24099** (2026-12-18): **Skip the subsequent index hint for packages pinned to an index**
-  *Symptoms*: When a package pinned through `tool.uv.sources` has no usable distribution, uv can suggest `--index-strategy unsafe-best-match` to search other indexes. The pin limits the package to one index under every strategy, so omit that hint for pinned packages.
+- **Issue #24128** (2026-12-19): **Compare `max` suffixes consistently across version representations**
+  *Symptoms*: ## Summary  We can get `a == b` and `b == c`, but `a < c`, when comparing versions with an internal `max` suffix.  ```rust let [a, b, c] = [0, 1 << 20, 1].map(|n| Version::new([1]).with_max(Some(n)));  assert_eq!(a, b); assert_eq!(b, c); assert!(a < c); ```  The compact representation stores the suffix number in 20 bits, so we compare `a` and `c` by number. The suffix on `b` is too large to fit. When either version uses the full representation, we treat every `max` suffix as a post-release numbered `u64::MAX`, dropping the suffix number.  We now distinguish post-releases from `max` suffixes in the comparison key and compare the number within each kind. This gives us `a < c < b` and keeps even the largest post-release below `max0` for the same base version.
 
-- **Issue #24098** (2026-12-18): **Preserve epochs in wildcard requirements in resolution errors**
-  *Symptoms*: Resolution errors can show `==2!1.4.*` as `==1.4.*` because the formatter drops the epoch along with the internal `.dev0` suffix. Keep the epoch when rendering a wildcard and leave ranges that span different epochs explicit.
+- **Issue #24127** (2026-12-20): **Fix cold-cache wheel installs on WSL1**
+  *Symptoms*: ## Summary  On WSL1, uv 0.14.0 can [fail to install a wheel into an empty cache](https://github.com/treeleaves30760/pairmux/pull/98). We hardlink files from the unpacked wheel into `files-v0`, then rename the temporary directory into `archive-v0`. WSL1 can [reject that rename](https://github.com/microsoft/WSL/issues/1420) even after we've closed all the files.  ```sh # With uv 0.14.0 on WSL1, from the root of the repository uv pip install --no-cache --no-deps --target "$(mktemp -d)" test/links/maturin-1.4.0-py3-none-any.whl # ... failed to rename file from ... to .../archive-v0/...: Permission denied (os error 13) ```  In the [filesystem tests](https://github.com/treeleaves30760/pairmux/actions/runs/50497426502/job/155813074756), waiting a second before the first rename didn't help, but a second rename succeeded.  We now retry the rename once on WSL1. We only check the kernel release if the rename fails with `PermissionDenied`. Installing Ubuntu's pip wheel into an empty cache shared 430 files between the archive and `files-v0` on both [WSL1](https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380468) and [WSL2](https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380443).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1540,173 +1540,194 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `968cb70e` (2026-12-18)
-**Commit Message**: Allow GUIs launched through `uvw` to open in the foreground more reliably (#24079)
+### Incident Patch 1: `d702093e` (2026-12-20)
+**Commit Message**: Fix cold-cache wheel installs on WSL1 (#24127)
 
-Fixes #19156, supersedes #23252.
+## Summary
 
-When launching a Python GUI application via `uvw`, if the process that
-launched `uvw` exits before `uv` loads `user32.dll`, the window manager
-may not record that the `uv` process has permission to launch foreground
-windows. This can in turn prevent the Python interpreter from qualifying
-for that permission, so a window spawned by it can end up behind other
-windows.
+On WSL1, uv 0.14.0 can [fail to install a wheel into an empty
+cache](https://github.com/treeleaves30760/pairmux/pull/98). We hardlink
+files from the unpacked wheel into `files-v0`, then rename the temporary
+directory into `archive-v0`. WSL1 can [reject that
+rename](https://github.com/microsoft/WSL/issues/1420) even after we've
+closed all the files.
 
-This can happen, for example, when launching (via Explorer, i.e.
-double-clicking) a batch file containing `start uvw run gui.py`.
-
-This seems to be because `uvw` doesn't load `user32.dll` which, as part
-of its initialisation code, tells the window manager about the process
-causing the window manager to initialise its record of the process which
-checks if the process is able to create foreground windows.
-
-This check includes a recursive check of the process's living parents
-for that permission. There's an additional check for the immediate
-parent in a short-lived record kept for processes that have exited.
-
-The issue is therefore that, since `uvw` doesn't make the window manager
-aware of itself, when `uv
-
-**File**: `crates/uv-windows/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -18,6 +18,6 @@ pub use ctrl_handler::{CtrlHandlerError, install_ctrl_handler};
- pub use exception::install_unhandled_exception_handler;
- pub use job::{Job, JobError};
- #[cfg(feature = "std")]
--pub use spawn::spawn_child;
-+pub use spawn::{ensure_gui_thread, spawn_child};
- #[cfg(feature = "std")]
- pub use wine::is_wine;
+```sh
+# With uv 0.14.0 on WSL1, from the root of the repository
+uv pip install --no-cache --no-deps --target "$(mktemp -d)" test/links/maturin-1.4.0-py3-none-any.whl
+# ... failed to rename file from ... to .../archive-v0/...: Permission denied (os error 13)
 ```
 
-**File**: `crates/uv-windows/src/spawn.rs` (modified, +8/-0)
+In the [filesystem
+tests](https://github.com/treeleaves30760/pairmux/actions/runs/50497426502/job/155813074756),
+waiting a second before the first rename didn't help, but a second
+rename succeeded.
+
+We now retry the rename once on WSL1. We only check the kernel release
+if the rename fails with `PermissionDenied`. Installing Ubuntu's pip
+wheel into an empty cache shared 430 files between the archive and
+`files-v0` on both
+[WSL1](https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380468)
+and
+[WSL2](https:/
+
+**File**: `crates/uv-fs/src/lib.rs` (modified, +32/-2)
 ```diff
-@@ -15,6 +15,7 @@ use windows::Win32::Foundation::{HANDLE, WAIT_OBJECT_0};
- use windows::Win32::System::Threading::{
-     CREATE_NO_WINDOW, GetExitCodeProcess, INFINITE, WaitForSingleObject,
- };
-+use windows::Win32::UI::WindowsAndMessaging::IsGUIThread;
- 
- use crate::job::JobError;
- use crate::{Job, install_ctrl_handler};
-@@ -46,6 +47,13 @@ impl<'a> SupervisedChild<'a> {
-     }
+@@ -661,7 +661,19 @@ fn backoff_file_move() -> backon::ExponentialBackoff {
+         .build()
  }
  
-+/// Makes a best-effort attempt to convert the calling thread to a GUI thread if needed.
-+#[expect(unsafe_code)]
-+pub fn ensure_gui_thread() {
-+    // SAFETY: `IsGUIThread` operates on the calling thread and takes no pointers.
-+    let _ = unsafe { IsGUIThread(true) };
+-/// Rename a file, retrying (on Windows) if it fails due to transient operating system errors.
++/// Returns whether the current process is running under WSL1.
++///
++/// WSL1 reports a kernel release like `4.4.0-20348-Microsoft`, while WSL2 reports
++/// a release like `6.18.58.1-microsoft-standard-WSL2`.
++#[cfg(all(target_os = "linux", feature = "tokio"))]
++fn is_wsl1() -> bool {
++    rustix::system::uname()
++        .release()
++        .to_bytes()
++        .ends_with(b"-Microsoft")
 +}
 +
- /// Spawns a child process using Job Objects to ensure proper cleanup.
- ///
- /// When the parent process is terminated (e.g., by Task Scheduler), the child process
++/// Rename a file or directory, retrying transient errors on Windows and WSL1.
+ #[cfg(feature = "tokio")]
+ pub async fn rename_with_retry(
+     from: impl AsRef<Path>,
+@@ -694,7 +706,25 @@ pub async fn rename_with_retry(
+             })
+             .await
+     }
+-    #[cfg(not(windows))]
++    #[cfg(target_os = "linux")]
++    {
++        let result = fs_err::tokio::rename(&from, &to).await;
++
++        // When we hardlink a file out of a directory, WSL1 can keep a handle open on
++        // that file. Windows then refuses to rename the directory. We suspect the first
++        // failed rename releases the cached handle, since one immediate retry succeeds
++        // even when waiting before the first attempt doesn't help.
++        //
++        // See <https://github.com/microsoft/WSL/issues/1420#issuecomment-264733385>.
++        if let Err(err) = &result
++            && err.kind() == io::ErrorKind::PermissionDenied
++            && is_wsl1()
++        {
++            return fs_err::tokio::rename(&from, &to).await;
++        }
++        result
++    }
++    #[cfg(not(any(windows, target_os = "linux")))]
+     {
+         fs_err::tokio::rename(from, to).await
+     }
 ```
 
-**File**: `crates/uv/src/bin/uvw.rs` (modified, +7/-1)
+---
+
+### Incident Patch 2: `ddcca5d2` (2026-12-19)
+**Commit Message**: Compare `max` suffixes consistently across version representations (#24128)
+
+## Summary
+
+We can get `a == b` and `b == c`, but `a < c`, when comparing versions
+with an internal `max` suffix.
+
+```rust
+let [a, b, c] = [0, 1 << 20, 1].map(|n| Version::new([1]).with_max(Some(n)));
+
+assert_eq!(a, b);
+assert_eq!(b, c);
+assert!(a < c);
+```
+
+The compact representation stores the suffix number in 20 bits, so we
+compare `a` and `c` by number. The suffix on `b` is too large to fit.
+When either version uses the full representation, we treat every `max`
+suffix as a post-release numbered `u64::MAX`, dropping the suffix
+number.
+
+We now distinguish post-releases from `max` suffixes in the comparison
+key and compare the number within each kind. This gives us `a < c < b`
+and keeps even the largest post-release below `max0` for the same base
+version.
+
+Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
+
+**File**: `crates/uv-pep440/src/version.rs` (modified, +28/-7)
 ```diff
-@@ -12,7 +12,13 @@ fn exec_spawn(cmd: &mut Command) -> std::io::Result<Infallible> {
-             let err = cmd.exec();
-             Err(err)
-         },
--        windows => uv_windows::spawn_child(cmd, true),
-+        windows => {
-+            // When a batch file runs `start uvw`, cmd.exe can exit before the GUI opens.
-+            // Initializing GUI state in uvw helps Windows recognize the foreground launch.
-+            // See: <https://github.com/astral-sh/uv/issues/19156>
-+            uv_windows::ensure_gui_thread();
-+            uv_windows::spawn_child(cmd, true)
-+        }
-     }
+@@ -2779,6 +2779,14 @@ fn compare_release(this: &[u64], other: &[u64]) -> Ordering {
+     Ordering::Equal
  }
  
-```
-
----
-
-### Incident Patch 2: `34c3b854` (2026-12-18)
-**Commit Message**: Explain why benchmark builds run `cargo metadata --locked` first (#24087)
-
-The benchmark jobs discard the output of `cargo metadata`. Explain how
-running it with `--locked` catches a stale lockfile before
-`cargo-codspeed` can update it during metadata resolution.
-
----------
-
-Co-authored-by: zaniebot <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/bench.yml` (modified, +6/-2)
-```diff
-@@ -57,7 +57,9 @@ jobs:
++/// For a given base version, `max` sorts after every post-release, even at
++/// `u64::MAX`. Within each variant, compare the number as in [`VersionSmall`].
++#[derive(Eq, PartialEq, Ord, PartialOrd)]
++enum PostKey {
++    Post(u64),
++    Max(u64),
++}
++
+ /// Compare the parts attached after the release, given equal release
+ ///
+ /// According to [a summary of permitted suffixes and relative
+@@ -2794,20 +2802,18 @@ fn compare_release(this: &[u64], other: &[u64]) -> Ordering {
+ /// implementation
+ ///
+ /// [pep440-suffix-ordering]: https://peps.python.org/pep-0440/#summary-of-permitted-suffixes-and-relative-ordering
+-fn sortable_tuple(version: &Version) -> (u64, u64, Option<u64>, u64, LocalVersionSlice<'_>) {
++fn sortable_tuple(version: &Version) -> (u64, u64, Option<PostKey>, u64, LocalVersionSlice<'_>) {
+     sortable_tuple_with(version, version.post(), version.dev())
+ }
  
-       - name: "Build benchmarks"
-         run: |
--          # cargo-codspeed resolves metadata before passing --locked to Cargo.
-+          # `cargo-codspeed` resolves metadata before forwarding `--locked` to Cargo.
-+          # Run `cargo metadata --locked` first to catch a stale lockfile before
-+          # `cargo-codspeed` can update it.
-           cargo metadata --locked --format-version 1 > /dev/null
-           uv run --only-dev cargo codspeed build --locked -m walltime --profile profiling -p uv-bench --bench uv --bench workspace_discovery --bench git_fetch --bench uv_pep508 --bench uv_settings
- 
-@@ -181,7 +183,9 @@ jobs:
- 
-       - name: "Build benchmarks"
-         run: |
--          # cargo-codspeed resolves metadata before passing --locked to Cargo.
-+          # `cargo-codspeed` resolves metadata before forwarding `--locked` to Cargo.
-+          # Run `cargo metadata --locked` first to catch a stale lockfile before
-+          # `cargo-codspeed` can update it.
-           cargo metadata --locked --format-version 1 > /dev/null
-           uv run --only-dev cargo codspeed build --locked --profile profiling -p uv-bench
- 
-```
-
----
-
-### Incident Patch 3: `82fb576a` (2026-12-18)
-**Commit Message**: Explain when file allocation fixtures cannot exercise their assertions (#24085)
-
-An inline byte may use no blocks, while an extended file can occupy
-every block. Explain which allocation property each fixture needs before
-it can distinguish disk usage from file length.
-
----------
-
-Co-authored-by: zaniebot <[REDACTED_EMAIL]>
-
-**File**: `crates/uv-cache/tests/removal.rs` (modified, +4/-2)
-```diff
-@@ -21,7 +21,8 @@ fn remove_path_allocated_blocks() -> Result<(), Error> {
-     let cache = Cache::temp()?;
-     let path = cache.root().join("cached.bin");
-     fs_err::write(&path, [0])?;
--    // Some filesystems store small files inline without allocating a block.
-+    // Some filesystems store small files inline without allocating a block. Skip the test
-+    // if our one-byte file has no blocks to count.
-     if synced_metadata(&path)?.blocks() == 0 {
-         return Ok(());
+ fn sortable_tuple_with(
+     version: &Version,
+     post: Option<u64>,
+     dev: Option<u64>,
+-) -> (u64, u64, Option<u64>, u64, LocalVersionSlice<'_>) {
+-    // If the version is a "max" version, use a post version larger than any possible post version.
+-    let post = if version.max().is_some() {
+-        Some(u64::MAX)
+-    } else {
+-        post
++) -> (u64, u64, Option<PostKey>, u64, LocalVersionSlice<'_>) {
++    let post = match version.max() {
++        Some(max) => Some(PostKey::Max(max)),
++        None => post.map(PostKey::Post),
+     };
+     match (version.pre(), post, dev, version.min()) {
+         // min release
+@@ -4245,6 +4251,21 @@ mod tests {
+         }
      }
-@@ -51,7 +52,8 @@ fn prune_sparse_file() -> Result<(), Error> {
-     let sparse = nested.join("sparse.bin");
-     File::create(&sparse)?.set_len(1024 * 1024)?;
-     let sparse_metadata = synced_metadata(&sparse)?;
--    // Some filesystems, including HFS+, allocate the entire extended file.
-+    // Some filesystems, including HFS+, allocate the entire file when it grows. Skip the
-+    // test if there is no hole to distinguish allocated bytes from file length.
-     if sparse_metadata.blocks() >= sparse_metadata.len() / 512 {
-         return Ok(());
-     }
+ 
++    /// The first two suffixes fit in [`VersionSmall`]. The others force a full comparison.
++    #[test]
++    fn max_version_ordering() {
++        let [first, second, large, largest] =
++            [0, 1, VersionSmall::SUFFIX_VERSION_MASK + 1, u64::MAX]
++                .map(|n| Version::new([1]).with_max(Some(n)));
++
++        assert!(Version::new([1]).with_post(Some(u64::MAX)) < first);
++        assert!(first < second);
++        assert!(second < large);
++        assert!(first < large);
++        assert!(large < largest);
++        assert_eq!(second, Version::new([1, 0, 0, 0, 0]).with_max(Some(1)));
++    }
++
+     // Tests our bespoke u64 decimal integer parser.
+     #[test]
+     fn parse_number_u64() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24115** (2026-12-19): Avoid reopening temporary files when copying wheels on Linux (@charliermarsh)
-- **PR #24106** (2026-12-18): Centralize the cache paths for shared wheel files (@charliermarsh)
-- **PR #24105** (2026-12-18): Return typed entries from seekable ZIP extraction (@charliermarsh)
-- **PR #24104** (2026-12-18): Preserve excluded-version specifiers in resolution errors (@astral-automations-bot[bot])
-- **PR #24103** (2026-12-18): Simplify repeated dependency resolution failures (@astral-automations-bot[bot])
-- **PR #24102** (2026-12-18): Show wildcard exclusions in resolution errors (@astral-automations-bot[bot])
+- **PR #24128** (2026-12-19): Compare `max` suffixes consistently across version representations (@astral-automations-bot[bot])
+- **PR #24127** (2026-12-20): Fix cold-cache wheel installs on WSL1 (@charliermarsh)
+- **PR #24124** (2026-12-19): Preserve minor version exclusions when simplifying markers (@charliermarsh)
+- **PR #24123** (2026-12-19): Avoid reopening temporary files when copying wheels on Android (@charliermarsh)
+- **PR #24122** (2026-12-19): Avoid reopening temporary files when copying wheels on FreeBSD (@charliermarsh)
+- **PR #24119** (closed): Open queued wheel directories once during installation (@charliermarsh)
 
 ---
 
@@ -1726,31 +1747,61 @@ Co-authored-by: zaniebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Allow GUIs launched through `uvw` to open in the foreground more reliably
+## X. cold-cache wheel installs on WSL1
 
 **RULE**:
-When implementing operations in `crates/uv-windows/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv-fs/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `968cb70e`: Allow GUIs launched through `uvw` to open in the foreground more reliably. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d702093e`: cold-cache wheel installs on WSL1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-windows/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-fs/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub use spawn::{ensure_gui_thread, spawn_child};
+/// Returns whether the current process is running under WSL1.
+///
+/// WSL1 reports a kernel release like `4.4.0-20348-Microsoft`, while WSL2 reports
+/// a release like `6.18.58.1-microsoft-standard-WSL2`.
+#[cfg(all(target_os = "linux", feature = "tokio"))]
+fn is_wsl1() -> bool {
+    rustix::system::uname()
+        .release()
+        .to_bytes()
+        .ends_with(b"-Microsoft")
+}
+
+/// Rename a file or directory, retrying transient errors on Windows and WSL1.
+    #[cfg(target_os = "linux")]
+    {
+        let result = fs_err::tokio::rename(&from, &to).await;
+
+        // When we hardlink a file out of a directory, WSL1 can keep a handle open on
+        // that file. Windows then refuses to rename the directory. We suspect the first
+        // failed rename releases the cached handle, since one immediate retry succeeds
+        // even when waiting before the first attempt doesn't help.
+        //
+        // See <https://github.com/microsoft/WSL/issues/1420#issuecomment-264733385>.
+        if let Err(err) = &result
+            && err.kind() == io::ErrorKind::PermissionDenied
+            && is_wsl1()
+        {
+            return fs_err::tokio::rename(&from, &to).await;
+        }
+       
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-pub use spawn::spawn_child;
+/// Rename a file, retrying (on Windows) if it fails due to transient operating system errors.
+    #[cfg(not(windows))]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `968cb70e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d702093e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

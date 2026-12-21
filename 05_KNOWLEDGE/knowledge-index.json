@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T00:41:05.650Z",
+  "last_updated": "2026-12-21T00:54:06.500Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38946,
+  "total_items": 38953,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -245770,8 +245770,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "358824e0",
-      "content_hash": "71b3d598d1dc94f89a8be3140e753fad58ed0955d37c05eccf7e371b79e0d875",
+      "source_version": "d702093e",
+      "content_hash": "a7876bd3e362f32dc7805b326f378fcdfb6fd924ea3e4abfa13bd433577dcff3",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -245874,6 +245874,11 @@
           "number": 14914,
           "title": "Allow GUIs launched through `uvw` to open in the foreground more reliably",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15194,
+          "title": "cold-cache wheel installs on WSL1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245881,7 +245886,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:43:29.254Z",
+      "verified_at": "2026-12-21T00:53:13.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245923,10 +245928,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "358824e0",
-      "content_hash": "cc6209b1eafae43b382b60c399304a6da8f6a076ab4ca9590daf365910877a99",
+      "source_version": "d702093e",
+      "content_hash": "758b6c4c2e2cceffb2fc3b3912e73155ae7089e7aab8b33c3fa8f222f83a7dc4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:43:30.345Z"
+      "persisted_at": "2026-12-21T00:53:14.356Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -245935,10 +245940,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "358824e0",
-      "content_hash": "6d0d4e87b340c9d75bddb955d0baf44ee616ca7bbcb5e94e6450dea61883c070",
+      "source_version": "d702093e",
+      "content_hash": "a2a086500b98214ba5e263af3fe73084038c0646e4abc16111b1a2b3e2545e77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:43:30.676Z"
+      "persisted_at": "2026-12-21T00:53:14.734Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -246326,9 +246331,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "1043ab4924122fc1682c71fc19d0cc1f51af8ab74227940d96a6a6413b28d4ed",
+      "content_hash": "6f40aec59c32a43d5fea46a2160edc012d2508aa16233fa0aed6a08a44072dda",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:43:44.717Z"
+      "persisted_at": "2026-12-21T00:53:32.042Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -246338,9 +246343,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea3241445cf23e71cba2844c856be1d14dfc36a693a3957006aa152e984631bb",
+      "content_hash": "42c8a462caf5b67110c9578fe9d0f32e06032926a1bcad7517a832d474a5e70e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:43:44.994Z"
+      "persisted_at": "2026-12-21T00:53:32.321Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -256429,8 +256434,8 @@
       "slug": "tencent-tds-kuiklyui",
       "platform": "github",
       "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-      "source_version": "db1479e5",
-      "content_hash": "0f2b14f3f2e474ad67e8b8477e42f20bdc124617f0d7c0393d1db1747a0c0d56",
+      "source_version": "80ea8e53",
+      "content_hash": "a59f42e280ed39e0f567148b938c2c6b0cb7b89404fd7bd686900065a2c84545",
       "dossier_path": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "promoted_rules": [
@@ -256488,6 +256493,11 @@
           "number": 14614,
           "title": "stop applySoftWrap from overwriting text overflow mode",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15195,
+          "title": "require main-axis dominance for oriented drag slop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256495,7 +256505,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:07:55.510Z",
+      "verified_at": "2026-12-21T00:53:18.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256535,10 +256545,10 @@
       "relative_path": "08_VERIFICATION/tencent-tds-kuiklyui-verification-protocol-empirical-defect-shield-for-tencent-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for Tencent-TDS/KuiklyUI",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "db1479e5",
-      "content_hash": "e8c9f0453307e6074db9fa290e3c4a759432b1d83ad6fb48de379d1dabc6adfc",
+      "source_version": "80ea8e53",
+      "content_hash": "907a54797a4c47f2c3ec60510067693db12eb8503d99341ddcc140f1e321ae6b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:07:57.531Z"
+      "persisted_at": "2026-12-21T00:53:19.562Z"
     },
     "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts": {
       "item_id": "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts",
@@ -256620,9 +256630,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent-tds-kuiklyui-learnings",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "63a246559a6b49ba2698e3db21238ac2d1149c3a7e80d18e3353ed1ad7f704b1",
+      "content_hash": "cd625c5a654454feae4b96fb30fb8fb50a94de238eb01df389663fbd8bcb84cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:10:58.468Z"
+      "persisted_at": "2026-12-21T00:53:33.986Z"
     },
     "learn-huggingface-fishaudio-drama-3": {
       "learning_id": "learn-huggingface-fishaudio-drama-3",
@@ -308340,10 +308350,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "db1479e5",
-      "content_hash": "fe34387245d3469f50e7f5e88973f35a2abe86ece9dc2ca3bb8b39ad48c196f0",
+      "source_version": "80ea8e53",
+      "content_hash": "8d05e96b4bb605c4479eca906584c80bc302108a9c48c3d6f802eb39d33c4c90",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T15:07:57.039Z"
+      "persisted_at": "2026-12-21T00:53:19.206Z"
     },
     "rule-9140": {
       "learning_id": "rule-9140",
@@ -308403,9 +308413,9 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "cabc40a47214aa48215214f02634a339c140f14bc5001adc4d46e511b9e6f76d",
+      "content_hash": "0923e310de3ef85555f8f7643ed2515a9967d5a5879d11cec2fb528307a2dbbc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T15:10:58.114Z"
+      "persisted_at": "2026-12-21T00:53:33.704Z"
     },
     "rule-9141": {
       "learning_id": "rule-9141",
@@ -379353,8 +379363,8 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "7b080238",
-      "content_hash": "e4e6e5559d9b8123a3633cd6a8834fcac99efeaf6e716f9709b3e4cd7786f48a",
+      "source_version": "26595889",
+      "content_hash": "9940e011d674b686f552632933d5f5baf2f278640450e27bde49f204325ed126",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
@@ -379377,6 +379387,11 @@
           "number": 14781,
           "title": "add --type filter to memory list command",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15196,
+          "title": "docs(contributor): contrib-readme-action has updated readme",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -379384,7 +379399,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T10:37:49.987Z",
+      "verified_at": "2026-12-21T00:53:25.744Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -379426,10 +379441,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "7b080238",
-      "content_hash": "f500842e6f28d746a2b71ee30af8d1007592739e5f83eb75bee1850a9556219a",
+      "source_version": "26595889",
+      "content_hash": "cd44c6f926a18f86e73b1f43e0f91bbf27941c3c775c194ebed07c970fe27531",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T10:37:51.386Z"
+      "persisted_at": "2026-12-21T00:53:26.764Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -379438,10 +379453,10 @@
       "relative_path": "08_VERIFICATION/caviraoss-longmemory-verification-protocol-empirical-defect-shield-for-caviraoss.md",
       "title": "Verification Protocol: Empirical Defect Shield for CaviraOSS/LongMemory",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "7b080238",
-      "content_hash": "24125964b5ad1a0fedcf7cf3a9b3c35376f044f11a5be5d750af78c60187e2c9",
+      "source_version": "26595889",
+      "content_hash": "537ed00ee5b0c6def166aeeaed992087d0b77df2bf569a88f7fc72181bc5a8c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T10:37:51.867Z"
+      "persisted_at": "2026-12-21T00:53:27.110Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -379451,9 +379466,9 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e4d240d61e874dda99ee46e3cef5d2b73f0ecf3bfa5be0b94524eab004a6742",
+      "content_hash": "79930919ca61046bfc890251dadf07862064fa4fc6df4442a26c73a8177d5b62",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T10:40:23.502Z"
+      "persisted_at": "2026-12-21T00:54:06.170Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings",
@@ -379463,9 +379478,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for caviraoss-longmemory-learnings",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "980d2529420d276971ab1eff8a93f1607c95b2d81a70a21bcd4ef205df697c98",
+      "content_hash": "28c4f4fd66cd1002dc7ddf305a28c3b13b90ed276bb597ba4cacaa600d436f97",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T10:40:23.936Z"
+      "persisted_at": "2026-12-21T00:54:06.500Z"
     },
     "rule-10770": {
       "learning_id": "rule-10770",
@@ -546988,6 +547003,96 @@
       "content_hash": "d65c6d66cd800c10f52cbf51d344c39c81daad48602f994ed590192f75f57e68",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T00:41:03.027Z"
+    },
+    "rule-15194": {
+      "learning_id": "rule-15194",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15194,
+      "title": "cold-cache wheel installs on WSL1",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "d702093e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:53:13.298Z"
+    },
+    "candidate_directive-cold-cache-wheel-installs-on-wsl1": {
+      "item_id": "candidate_directive-cold-cache-wheel-installs-on-wsl1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A66U-cold-cache-wheel-installs-on-wsl1.md",
+      "title": "cold-cache wheel installs on WSL1",
+      "repository": "astral-sh-uv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b516fc4f8cef1322dd168ad6b4f16a49838819a2a46411ccf301894deaddbf0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T00:53:31.735Z"
+    },
+    "rule-15195": {
+      "learning_id": "rule-15195",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15195,
+      "title": "require main-axis dominance for oriented drag slop",
+      "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+      "source_version": "80ea8e53",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:53:18.200Z"
+    },
+    "candidate_directive-require-main-axis-dominance-for-oriented-drag-slop": {
+      "item_id": "candidate_directive-require-main-axis-dominance-for-oriented-drag-slop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9WA4-require-main-axis-dominance-for-oriented-drag-slop.md",
+      "title": "require main-axis dominance for oriented drag slop",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "80ea8e53",
+      "content_hash": "a804c96d92a401059ce975fc16f518a0f593f27cb3ba25d2499169d74ae56ac3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T00:53:18.893Z"
+    },
+    "rule-15196": {
+      "learning_id": "rule-15196",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15196,
+      "title": "docs(contributor): contrib-readme-action has updated readme",
+      "source_url": "https://github.com/CaviraOSS/LongMemory",
+      "source_version": "26595889",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:53:25.744Z"
+    },
+    "candidate_directive-docs-contributor-contrib-readme-action-has-updated-readme": {
+      "item_id": "candidate_directive-docs-contributor-contrib-readme-action-has-updated-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AWHJ-docs-contributor-contrib-readme-action-has-updated-readme.md",
+      "title": "docs(contributor): contrib-readme-action has updated readme",
+      "repository": "caviraoss-longmemory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "02b58b7eab3e6674c2a3f5ce1008eb1ac0bf8a70838812e3e5af993be7f42f26",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T00:54:05.816Z"
+    },
+    "candidate_directive-compose-require-main-axis-dominance-for-oriented-drag-slop": {
+      "item_id": "candidate_directive-compose-require-main-axis-dominance-for-oriented-drag-slop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A7GO-compose-require-main-axis-dominance-for-oriented-drag-slop.md",
+      "title": "compose): require main-axis dominance for oriented drag slop",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "53b9762b9f1d6470853dfea7ebda08718af6b5cf2554b50d37d156329d24c5d5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T00:53:33.385Z"
     }
   },
   "ai-builder-brain": {

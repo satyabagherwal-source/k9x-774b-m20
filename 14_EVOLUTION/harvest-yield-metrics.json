@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T00:40:54.022Z",
-  "total_cycles_completed": 19402,
-  "total_learnings_persisted": 19402,
-  "total_rules_promoted": 16429,
+  "last_updated": "2026-12-21T00:53:26.102Z",
+  "total_cycles_completed": 19405,
+  "total_learnings_persisted": 19405,
+  "total_rules_promoted": 16432,
   "history": [
-    {
-      "timestamp": "2026-12-19T20:53:58.324Z",
-      "repository": "anshpay/simbox",
-      "learningId": "learn-github-anshpay-simbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T20:54:00.201Z",
-      "repository": "rook/rook",
-      "learningId": "learn-github-rook-rook",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T21:08:54.888Z",
-      "repository": "zai-org/GLM-5.3",
-      "learningId": "learn-huggingface-zai-org-glm-5-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T21:09:02.016Z",
       "repository": "pierridotite/mobile-agent-testers",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-21T00:40:54.022Z",
       "repository": "microsoft/agent-governance-toolkit",
       "learningId": "learn-github-microsoft-agent-governance-toolkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T00:53:13.665Z",
+      "repository": "astral-sh/uv",
+      "learningId": "learn-github-astral-sh-uv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T00:53:18.555Z",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "learningId": "learn-github-tencent-tds-kuiklyui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T00:53:26.102Z",
+      "repository": "CaviraOSS/LongMemory",
+      "learningId": "learn-github-caviraoss-longmemory",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

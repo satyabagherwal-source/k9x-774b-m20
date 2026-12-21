@@ -20657,3 +20657,7 @@
 | `CYCLE-20261221-DZEJ` | `2026-12-21T00:28:29.947Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15191` | Yes (`aabe0e2b...`) |
 | `CYCLE-20261221-TRKN` | `2026-12-21T00:40:46.295Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15192` | Yes (`b0b22f6f...`) |
 | `CYCLE-20261221-TXIY` | `2026-12-21T00:40:54.010Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15193` | Yes (`eb457eb8...`) |
+| `CYCLE-20261221-9S8L` | `2026-12-21T00:53:13.653Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15194` | Yes (`a7876bd3...`) |
+| `CYCLE-20261221-9W0F` | `2026-12-21T00:53:18.543Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15195` | Yes (`a59f42e2...`) |
+| `CYCLE-20261221-A1U2` | `2026-12-21T00:53:26.090Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15196` | Yes (`9940e011...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T00:54:03.459Z` | `caviraoss-longmemory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-0BF1FFD9` [Domain I] | Yes (`94b1f464...`) |

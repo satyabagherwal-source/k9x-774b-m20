@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T00:41:05.360Z",
-  "total_records": 4541,
+  "last_updated": "2026-12-21T00:54:06.170Z",
+  "total_records": 4542,
   "domains": {
     "A": {
       "total": 53,
@@ -3765,7 +3765,7 @@
       ]
     },
     "I": {
-      "total": 268,
+      "total": 269,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4034,7 +4034,8 @@
         "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants",
         "DOM-I-D5C26812",
         "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants",
-        "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants",
+        "DOM-I-0BF1FFD9"
       ]
     },
     "J": {
@@ -19318,8 +19319,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "cc6209b1eafae43b382b60c399304a6da8f6a076ab4ca9590daf365910877a99",
-      "created_at": "2026-12-19T06:43:30.345Z"
+      "content_hash": "758b6c4c2e2cceffb2fc3b3912e73155ae7089e7aab8b33c3fa8f222f83a7dc4",
+      "created_at": "2026-12-21T00:53:14.356Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -19345,8 +19346,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "1043ab4924122fc1682c71fc19d0cc1f51af8ab74227940d96a6a6413b28d4ed",
-      "created_at": "2026-12-19T06:43:44.717Z"
+      "content_hash": "6f40aec59c32a43d5fea46a2160edc012d2508aa16233fa0aed6a08a44072dda",
+      "created_at": "2026-12-21T00:53:32.042Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -32428,8 +32429,8 @@
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "repository": "Tencent-TDS/KuiklyUI",
-      "content_hash": "fe34387245d3469f50e7f5e88973f35a2abe86ece9dc2ca3bb8b39ad48c196f0",
-      "created_at": "2026-12-17T15:07:57.039Z"
+      "content_hash": "8d05e96b4bb605c4479eca906584c80bc302108a9c48c3d6f802eb39d33c4c90",
+      "created_at": "2026-12-21T00:53:19.206Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -32437,8 +32438,8 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-learnings-architecture-intelligence-tencent-tds-kuiklyui-le.md",
       "repository": "tencent-tds-kuiklyui-learnings",
-      "content_hash": "cabc40a47214aa48215214f02634a339c140f14bc5001adc4d46e511b9e6f76d",
-      "created_at": "2026-12-17T15:10:58.114Z"
+      "content_hash": "0923e310de3ef85555f8f7643ed2515a9967d5a5879d11cec2fb528307a2dbbc",
+      "created_at": "2026-12-21T00:53:33.704Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants",
@@ -48575,8 +48576,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "f500842e6f28d746a2b71ee30af8d1007592739e5f83eb75bee1850a9556219a",
-      "created_at": "2026-12-18T10:37:51.386Z"
+      "content_hash": "cd44c6f926a18f86e73b1f43e0f91bbf27941c3c775c194ebed07c970fe27531",
+      "created_at": "2026-12-21T00:53:26.764Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -48584,8 +48585,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "4e4d240d61e874dda99ee46e3cef5d2b73f0ecf3bfa5be0b94524eab004a6742",
-      "created_at": "2026-12-18T10:40:23.502Z"
+      "content_hash": "79930919ca61046bfc890251dadf07862064fa4fc6df4442a26c73a8177d5b62",
+      "created_at": "2026-12-21T00:54:06.170Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",
@@ -81724,6 +81725,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T22:35:55.242Z"
+    },
+    "DOM-I-0BF1FFD9": {
+      "record_id": "DOM-I-0BF1FFD9",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "docs(contributor): contrib-readme-action has updated readme",
+      "content": "When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "94b1f46477ca32402c69c55fc345f12233b847d4ac6fb211289942cb3e57bc49",
+      "summary": "Prevents defects observed in production commit `26595889`: docs(contributor): contrib-readme-action has updated readme. Unvalidated executio -> When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "provenance": {
+        "source_uri": "project://caviraoss-longmemory/caviraoss-longmemory-learnings.md",
+        "source_version": "26595889",
+        "observed_at": "2026-12-21T00:53:24.398Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (caviraoss-longmemory)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of caviraoss-longmemory"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T00:54:03.401Z"
     }
   }
 }

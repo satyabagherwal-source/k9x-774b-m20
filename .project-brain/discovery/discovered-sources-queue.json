@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T00:41:02.439Z",
+  "updated_at": "2026-12-21T00:54:05.337Z",
   "stats": {
-    "total_discovered": 20938,
-    "approved_pending_harvest": 19921,
+    "total_discovered": 20954,
+    "approved_pending_harvest": 19937,
     "harvested_count": 0,
     "rejected_count": 1017,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19887,
+      "COMMUNITY_AND_EXPERT": 19903,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -453547,6 +453547,358 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
         "fileName": "microsoft-agent-governance-toolkit-learnings.md"
+      }
+    },
+    "SRC-C1647B6D610F": {
+      "id": "SRC-C1647B6D610F",
+      "url": "https://github.com/treeleaves30760/pairmux/pull/98",
+      "title": "https://github.com/treeleaves30760/pairmux/pull/98",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:53:30.455Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-F49D979AAED4": {
+      "id": "SRC-F49D979AAED4",
+      "url": "https://github.com/microsoft/WSL/issues/1420",
+      "title": "https://github.com/microsoft/WSL/issues/1420",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:53:30.628Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-B04CA1BE84C6": {
+      "id": "SRC-B04CA1BE84C6",
+      "url": "https://github.com/treeleaves30760/pairmux/actions/runs/50497426502/job/155813074756",
+      "title": "https://github.com/treeleaves30760/pairmux/actions/runs/50497426502/job/155813074756",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:53:30.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-A18C00733E83": {
+      "id": "SRC-A18C00733E83",
+      "url": "https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380468",
+      "title": "https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380468",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:53:30.964Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-D6309E0B1314": {
+      "id": "SRC-D6309E0B1314",
+      "url": "https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380443",
+      "title": "https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380443",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:53:31.123Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-AE0C9B4C0B7B": {
+      "id": "SRC-AE0C9B4C0B7B",
+      "url": "https://peps.python.org/pep-0440",
+      "title": "https://peps.python.org/pep-0440",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:53:31.288Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-ADC6E016092A": {
+      "id": "SRC-ADC6E016092A",
+      "url": "https://github.com/rainbow7/KuiklyUI/tree/bugfix/compose-drag-axis-lock-repro",
+      "title": "https://github.com/rainbow7/KuiklyUI/tree/bugfix/compose-drag-axis-lock-repro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:53:32.946Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-B1AC9CA50A7D": {
+      "id": "SRC-B1AC9CA50A7D",
+      "url": "https://github.com/chiragroy2007",
+      "title": "https://github.com/chiragroy2007",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:03.648Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-60D5B48C58AC": {
+      "id": "SRC-60D5B48C58AC",
+      "url": "https://avatars.githubusercontent.com/u/150446481?v=4",
+      "title": "https://avatars.githubusercontent.com/u/150446481?v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:03.831Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-F2DC6D66C44B": {
+      "id": "SRC-F2DC6D66C44B",
+      "url": "https://github.com/ammesonb",
+      "title": "https://github.com/ammesonb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:04.017Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-5B831F825C74": {
+      "id": "SRC-5B831F825C74",
+      "url": "https://avatars.githubusercontent.com/u/2522710?v=4",
+      "title": "https://avatars.githubusercontent.com/u/2522710?v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:04.226Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-9839E27D3B03": {
+      "id": "SRC-9839E27D3B03",
+      "url": "https://github.com/auto-pr-bot",
+      "title": "https://github.com/auto-pr-bot",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:04.411Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-73A91479D22E": {
+      "id": "SRC-73A91479D22E",
+      "url": "https://avatars.githubusercontent.com/u/245575329?v=4",
+      "title": "https://avatars.githubusercontent.com/u/245575329?v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:04.594Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-29991148F371": {
+      "id": "SRC-29991148F371",
+      "url": "https://leaflow.net/",
+      "title": "https://leaflow.net/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:04.974Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-40400A66B2A2": {
+      "id": "SRC-40400A66B2A2",
+      "url": "https://leaflow.net/badges/sponsored-en-dark.svg",
+      "title": "https://leaflow.net/badges/sponsored-en-dark.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:05.157Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-2D55C2906BF7": {
+      "id": "SRC-2D55C2906BF7",
+      "url": "https://leaflow.net/badges/sponsored-en-light.svg",
+      "title": "https://leaflow.net/badges/sponsored-en-light.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:54:05.337Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
       }
     }
   }

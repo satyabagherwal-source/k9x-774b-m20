@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T00:40:54.026Z",
+  "last_updated": "2026-12-21T00:53:26.105Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10896,14 +10896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tencent-tds-kuiklyui",
-      "content_hash": "0f2b14f3f2e474ad67e8b8477e42f20bdc124617f0d7c0393d1db1747a0c0d56",
-      "verified_at": "2026-12-17T15:07:55.953Z",
+      "content_hash": "a59f42e280ed39e0f567148b938c2c6b0cb7b89404fd7bd686900065a2c84545",
+      "verified_at": "2026-12-21T00:53:18.557Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T15:07:55.953Z"
+      "last_updated": "2026-12-21T00:53:18.557Z"
     },
     "SeaQL/sea-orm": {
       "repository": "SeaQL/sea-orm",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "71b3d598d1dc94f89a8be3140e753fad58ed0955d37c05eccf7e371b79e0d875",
-      "verified_at": "2026-12-19T06:43:29.649Z",
+      "content_hash": "a7876bd3e362f32dc7805b326f378fcdfb6fd924ea3e4abfa13bd433577dcff3",
+      "verified_at": "2026-12-21T00:53:13.668Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:43:29.649Z"
+      "last_updated": "2026-12-21T00:53:13.668Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "e4e6e5559d9b8123a3633cd6a8834fcac99efeaf6e716f9709b3e4cd7786f48a",
-      "verified_at": "2026-12-18T10:37:50.467Z",
+      "content_hash": "9940e011d674b686f552632933d5f5baf2f278640450e27bde49f204325ed126",
+      "verified_at": "2026-12-21T00:53:26.105Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T10:37:50.467Z"
+      "last_updated": "2026-12-21T00:53:26.105Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",

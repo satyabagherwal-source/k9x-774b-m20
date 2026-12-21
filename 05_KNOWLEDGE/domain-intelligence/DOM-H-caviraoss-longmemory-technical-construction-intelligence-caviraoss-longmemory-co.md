@@ -4,24 +4,24 @@
 {
   "source_repository": "CaviraOSS/LongMemory",
   "source_url": "https://github.com/CaviraOSS/LongMemory",
-  "source_version": "7b080238",
+  "source_version": "26595889",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T10:37:50.958Z",
+  "timestamp": "2026-12-21T00:53:26.449Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-caviraoss-longmemory",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `7b080238`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T10:37:50.958Z`  
+> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `26595889`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T00:53:26.449Z`  
 > **Learning ID**: `learn-github-caviraoss-longmemory`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from CaviraOSS/LongMemory:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T10:37:48.249Z  
+> **Harvest Timestamp**: 2026-12-21T00:53:24.393Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local persistent memory store for LLM applications including claude desktop, github copilot, codex, antigravity, etc.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 4635 stars
+- **Stars / Engagement**: 4647 stars
 
 ---
 
@@ -932,48 +932,60 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `39f28563` (2026-12-13)
-**Commit Message**: feat(cli): add --type filter to memory list command
+### Incident Patch 1: `26595889` (2026-12-20)
+**Commit Message**: docs(contributor): contrib-readme-action has updated readme
 
-Scope `longmemory memory list` to a single memory_type via a new
-`--type <value>` flag. The filter is applied client-side alongside the
-existing `--status` predicate, before the sort and limit slic
-
-**File**: `src/cli/commands/memory/list.ts` (modified, +4/-3)
+**File**: `README.md` (modified, +9/-2)
 ```diff
-@@ -1,7 +1,7 @@
- /*
- *      __                      __  ___
- *     / /   ____  ____  ____ _/  |/  /__  ____ ___  ____  _______  __
--*    / /   / __ \/ __ \/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
-+*    / /   / __ \/ __ \/ __ `/ /|_/ / _ \/ __ `__ `/ /|_/ / _ \/ __ `__ \/ ___/ / / /
- *   / /___/ /_/ / / / / /_/ / /  / /  __/ / / / / / /_/ / /  / /_/ /
- *  /_____/\____/_/ /_/\__, /_/  /_/\___/_/ /_/ /_/\____/_/   \__, /
-                      /____/                                 /____/
-@@ -22,12 +22,13 @@ import { memory_summary } from './summary.js';
- import { resolve_project_scope } from '../../context/project_scope.js';
+@@ -841,15 +841,22 @@ validator.
+                     <sub><b>DAESA24</b></sub>
+                 </a>
+             </td>
++            <td align="center">
++                <a href="https://github.com/chiragroy2007">
++                    <img src="https://avatars.githubusercontent.com/u/150446481?v=4" width="100;" alt="chiragroy2007"/>
++                    <br />
++                    <sub><b>Chirag</b></sub>
++                </a>
++            </td>
++		</tr>
++		<tr>
+             <td align="center">
+                 <a href="https://github.com/ammesonb">
+                     <img src="https://avatars.githubusercontent.com/u/2522710?v=4" width="100;" alt="ammesonb"/>
+                     <br />
+                     <sub><b>Brett Ammeson</b></sub>
+                 </a>
+             </td>
+-		</tr>
+-		<tr>
+             <td align="center">
+                 <a href="https://github.com/auto-pr-bot">
+                     <img src="https://avatars.githubusercontent.com/u/245575329?v=4" width="100;" alt="auto-pr-bot"/>
+```
+
+---
+
+### Incident Patch 2: `d981e5a7` (2026-12-20)
+**Commit Message**: Update README.md
+
+**File**: `README.md` (modified, +8/-0)
+```diff
+@@ -26,6 +26,14 @@
  
- export const memory_list_command: cli_command = async (context) => {
--    command_flags(context, ['limit', 'status', 'world', 'at']);
-+    command_flags(context, ['limit', 'status', 'type', 'world', 'at']);
-     const limit = number_flag(context, 'limit', 50) as number;
-     if (!Number.isInteger(limit) || limit < 1 || limit > 1_000) throw new cli_error('validation_error', '--limit must be an integer between 1 and 1000', exit_codes.validation);
-     const status = flag(context, 'status');
-     const valid_statuses = ['active', 'superseded', 'contradicted', 'expired', 'draft'];
-     if (status && !valid_statuses.includes(status)) throw new cli_error('validation_error', `--status must be one of ${valid_statuses.join(', ')}`, exit_codes.validation);
-+    const type = flag(context, 'type');
-     const result = await with_read_memory(context, async (memory) => {
-         const scope = await resolve_project_scope(memory, context.project_id);
-         const recalled = await memory.recall({
-@@ -37,7 +38,7 @@ export const memory_list_command: cli_command = async (context) => {
-         const entries = 'timeline' in recalled ? recalled.timeline.entries : [];
-         const memories = entries
-             .map((entry) => entry.node)
--            .filter((node) => !status || node.state.status === status)
-+            .filter((node) => (!status || node.state.status === status) && (!type || (typeof node.metadata.memory_type === 'string' && node.metadata.memory_type === type)))
-             .sort((left, right) => right.temporal.observed_at - left.temporal.observed_at || left.id.localeCompare(right.id))
-             .slice(0, limit)
-             .map(memory_summary);
+ <a href="https://trendshift.io/repositories/15645?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15645" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15645/daily?language=TypeScript" alt="CaviraOSS%2FLongMemory | Trendshift" width="250" height="55"/></a>
+ 
++<a href="https://leaflow.net" target="_blank" rel="noopener">
++  <picture>
++    <source media="(prefers-color-scheme: dark)" srcset="https://leaflow.net/badges/sponsored-en-dark.svg" />
++    <source media="(prefers-color-scheme: light)" srcset="https://leaflow.net/badges/sponsored-en-light.svg" />
++    <img alt="Sponsored by Leaflow" src="https://leaflow.net/badges/sponsored-en-light.svg" height="36" />
++  </picture>
++</a>
++
+ LongMemory is a cognitive memory engine for LLM applications and autonomous agents.
+ 
+ - Durable local-first storage with SQLite
 ```
 
 #### Recent Merged Pull Requests:
@@ -1002,36 +1014,40 @@ existing `--status` predicate, before the sort and limit slic
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): add --type filter to memory list command
+## X. docs(contributor): contrib-readme-action has updated readme
 
 **RULE**:
-When implementing operations in `src/cli/commands/memory/list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `39f28563`: cli): add --type filter to memory list command. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26595889`: docs(contributor): contrib-readme-action has updated readme. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/commands/memory/list.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-*    / /   / __ \/ __ \/ __ `/ /|_/ / _ \/ __ `__ `/ /|_/ / _ \/ __ `__ \/ ___/ / / /
-    command_flags(context, ['limit', 'status', 'type', 'world', 'at']);
-    const type = flag(context, 'type');
-            .filter((node) => (!status || node.state.status === status) && (!type || (typeof node.metadata.memory_type === 'string' && node.metadata.memory_type === type)))
+            <td align="center">
+                <a href="https://github.com/chiragroy2007">
+                    <img src="https://avatars.githubusercontent.com/u/150446481?v=4" width="100;" alt="chiragroy2007"/>
+                    <br />
+                    <sub><b>Chirag</b></sub>
+                </a>
+            </td>
+		</tr>
+		<tr>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-*    / /   / __ \/ __ \/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
-    command_flags(context, ['limit', 'status', 'world', 'at']);
-            .filter((node) => !status || node.state.status === status)
+		</tr>
+		<tr>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `39f28563` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26595889` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T15:10:57.479Z",
+  "timestamp": "2026-12-21T00:53:33.201Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tencent-tds-kuiklyui-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tencent-tds-kuiklyui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T15:10:57.479Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T00:53:33.201Z`  
 > **Learning ID**: `LEARN-EVO-tencent-tds-kuiklyui-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source**: github ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
-> **Source Version**: `db1479e5`  
+> **Source Version**: `80ea8e53`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T15:07:54.006Z  
+> **Timestamp**: 2026-12-21T00:53:16.884Z  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T15:07:53.999Z  
+> **Harvest Timestamp**: 2026-12-21T00:53:16.880Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3671 stars
+- **Stars / Engagement**: 3674 stars
 
 ---
 
@@ -781,13 +781,11 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1960** (2026-12-16): **fix(compose): realign scroll offset when lazy list items shrink**
-  *Symptoms*: Extract ScrollableState.onItemCountChanged across LazyList, LazyGrid and LazyStaggeredGridMeasure to invalidate realContentSize and schedule alignment on item shrink or non-initial growth.  Add isNativeBottomBounce (scoped to iOS/OHOS/macOS bounce platforms and requiring known realContentSize <= viewportSize with composeOffset <= 0) to avoid fighting native bottom-bounce animations without masking stale currentContentSize desyncs.  Return OffsetAlignmentResult (APPLIED/DEFERRED/SKIPPED) from applyScrollViewOffsetDelta, shrink contentSize immediately after APPLIED, handle measured empty lazy lists/grids returning 0, add ContentSizeAlignmentTest coverage, and add LazyListShrinkJumpDemo repro page.
-  **Post-Mortem & Fix Analysis**:
-  > 整体修复思路很清晰（offset 对齐与 contentSize 收缩合并到同一回调 + 三端回弹保护 + 空列表返回 0 + 返回值区分 `APPLIED/DEFERRED/SKIPPED`），单测和三端验证也比较完整。  不过有两个中风险边界建议关注下：  1. **空列表 / 短列表重新加载多条数据时，可能存在 150ms 不可滚动窗口（Android 较明显）**    - 当列表为空（0 条）或缩成短列表（如 3 行）后，`currentContentSize` 会被收缩并钳制到 `viewportSize`（原生可滚动范围为 0）。    - 随后数据重新增长（`0 -> N` 或 `3 -> 30`）时，`onItemCountChanged` 清掉了 `realContentSize` 并调度 `tryExpandStartSizeNoScroll()`，但该函数内部有 `delay(150)`，要等 150ms 后才会通过 `canScrollForward && reachBtm` 把 `currentContentSize` 扩回 `minDelta`。    - 在这 150ms 内，Android 原生 `ScrollView` 因为 `contentSize == viewportSize` 可能无法响应立即上滑（甚至不触发 `scroll` 回调），需要等 150ms 后重滑才恢复。建议在 `onItemCountChanged` 的增长分支检查若 `currentContentSize <= viewportSize` 时考虑立即预扩容，避免刚加载出数据前 150ms 滑不动。  2. **`onItemCountChanged` 调度 `tryExpandStartSizeNoScroll()` 会取消并覆盖已有的 `forceExpand = true` 任务**    - `LazyListState.scrollToItem`（`LazyListState.kt:447`）和 Android `onResume`（`AndroidBackgroundAlignmentExtensions.kt:80`）都会调用 `tryExpandStartSizeNoScroll(forceExpand = true)`。    - 紧接着
+- **Issue #1964** (2026-12-18): **fix(compose): require main-axis dominance for oriented drag slop**
+  *Symptoms*: Fixes #1963.  ## Problem  In a vertical `LazyColumn`, a row that uses `Modifier.anchoredDraggable(orientation = Orientation.Horizontal)` (for example, swipe-to-reveal row actions) can start a horizontal drag during a mostly vertical scroll when the finger has a small horizontal drift. The row moves/opens its actions while the user is trying to scroll the list.  ## Root cause  `TouchSlopDetector.addPointerInputChange` only checks whether the accumulated main-axis displacement reaches the touch slop. When an orientation is set, it does not check the cross-axis displacement.  `LazyColumn` scrolling is handled by a native ScrollerView, whose consumption is forwarded to Compose via `nativeEvent = "cancel"` only after the native scroll has already started. Before that, an oriented Compose drag inside the row observes the same pointer stream. If the horizontal drift crosses the slop first, the horizontal draggable claims the gesture.  ## Fix  Require the main axis to dominate the cross axis before treating the slop as crossed when `orientation != null`. When the main axis becomes dominant, discard the movement accumulated while it was not dominant, so the first drag amount starts from the dominance event instead of including the entire prefix. Dominance is evaluated on the cumulative movement and its result is kept when the accumulator restarts, so a single reversing frame does not clear the dominance state. `orientation == null` (unoriented drag) is unchanged.  Document the directi
 
-- **Issue #1959** (2026-12-16): **fix(compose): stop applySoftWrap from overwriting text overflow mode**
-  *Symptoms*: fix(compose): stop applySoftWrap from overwriting text overflow mode
+- **Issue #1963** (2026-12-18): **[Compose] 竖向滚动时行内横向 anchoredDraggable 会被误触发**
+  *Symptoms*: ### 描述 bug  在竖向 `LazyColumn` 的列表项内使用 `Modifier.anchoredDraggable(orientation = Orientation.Horizontal)`（例如行内左滑菜单）时，竖向滚动过程中手指的轻微横向漂移会被识别为横向拖拽，触发行的左滑位移/菜单，干扰正常列表滚动。  ### 根因  `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/gestures/DragGestureDetector.kt` 的 `TouchSlopDetector.addPointerInputChange` 只检查主轴累计位移是否达到 `touchSlop`，没有要求主轴位移大于副轴位移：  ```kotlin val inDirection = if (orientation == null) {     totalPositionChange.getDistance() } else {     totalPositionChange.mainAxis().absoluteValue }  val hasCrossedSlop = inDirection >= touchSlop ```  `LazyColumn` 的滚动由原生 ScrollerView 处理，原生消费通过 `nativeEvent = "cancel"` 传给 Compose 存在延迟。在原生消费到达之前，行内横向 `anchoredDraggable` 会观察同一份指针事件；如果横向漂移先累计超过 `touchSlop`，行内手势会先锁定并消费事件，而它本身是纵向为主的滚动。  ### 复现步骤  1. 构造一个竖向 `LazyColumn`，每个 item 是满宽、带 `Modifier.anchoredDraggable(state, orientation = Orientation.Horizontal)` 的行（例如行内左滑菜单）； 2. 在列表区域缓慢竖直滑动，并让手指带横向漂移（例如横向位移接近纵向的 0.9 倍）； 3. 观察横向位移是否先超过 touchSlop，行内横向拖拽被触发。  ### 最小复现  - Demo 分支：https://github.com/rainbow7/KuiklyUI/tree/bugfix/compose-drag-axis-lock-repro - 页面入口：`ComposeAllSample` → `SwipeAxisLockDemo` - 在列表上做“主要竖直、同时带横向漂移”的滑动（例如横向/纵向位移约 0.9:1）。未修复版本中，行会被横向拖开并露出 Action 区域。  ### 期望结果  - 竖向为主的手势交给 `LazyColumn` 滚动，不触发行内横向拖拽； - 只有横向为主的滑动才触发行内横向拖拽； - 两个方向互不争抢。  ### 实际结果  竖向滚动过程中出现行内横向位移/左滑菜单。  ### 设备信息  - Device: Android phone - OS and version: Android 12 - Kuikly SDK version: 2.32.0（当前 main 也可复现）  ### 补充说明  修复思路：`orientation != null` 时，在判定越过 `touchSlop` 之前要求主轴累计位移大于副轴累计位移；`orientation ==
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -804,485 +802,279 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `998497f6` (2026-12-16)
-**Commit Message**: fix(compose): stop applySoftWrap from overwriting text overflow mode (#1959)
+### Incident Patch 1: `80ea8e53` (2026-12-18)
+**Commit Message**: fix(compose): require main-axis dominance for oriented drag slop (#1964)
 
-Signed-off-by: valoxbwang <[REDACTED_EMAIL]>
+* fix(compose): require main-axis dominance for oriented drag slop
 
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/text/KuiklyTextExtension.kt` (modified, +7/-16)
+Oriented drag detectors could claim a mostly vertical scroll gesture
+when horizontal drift crossed the touch slop before the native vertical
+scroller reported its consumption. Require the main axis to dominate
+the cross axis before treating the slop as crossed. Unoriented drag
+behavior is unchanged.
+
+* fix(compose): start oriented drag at dominance transition
+
+Discard movement accumulated before the main axis becomes dominant so
+the first drag amount after crossing the slop does not include the
+pre-dominance prefix. Strengthen the slop detector tests with exact
+offset assertions, and document the direction-lock difference from
+Jetpack Compose.
+
+* fix(compose): keep cumulative dominance across reversal frames
+
+Dominance is defined on the accumulated movement. When the accumulator
+restarts at a dominance transition, keep the result computed from the
+cumulative movement so a single reversing frame does not clear the
+state and cause another discard. Add coverage for reversal frames,
+dominance flips, and vertical transitions.
+
+---------
+
+Co-author
+
+**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/gestures/DragGestureDetector.kt` (modified, +28/-5)
 ```diff
-@@ -261,24 +261,15 @@ internal fun TextAttr.applyTextDecoration(decoration: TextDecoration?) {
- }
- 
- internal fun TextAttr.applySoftWrap(softWrap: Boolean) {
--    val target = if (softWrap) "wordWrapping" else "clip"
--
--    val current = getProp(TextConst.TEXT_OVERFLOW) as? String
--    if (softWrap && (current == null || current == target) && getProp(TextConst.LINES) == null) {
--        return
--    }
-+    // softWrap 无法对overflow 产生影响
-+    // softWrap 取值由 maxlines 所体现
-+    // Native 始终沿用 softWrap 默认为 true，支持自动换行，设置为 false 由跨端进行处理
-+    // softWrap = false，禁用软换行，maxlines = 1 与之匹配，不考虑换行符所产生的硬换行
-+    // softWrap = true，启用软换行，maxlines 取用户设置的值或 Native 的默认值
-+    // overflow 始终按用户设置的下发或取 Native 的默认值
- 
-     if (!softWrap) {
--        if (current != target) {
--            setProp(TextConst.TEXT_OVERFLOW, target)
--        }
--        if ((getProp(TextConst.LINES) as? Int) != 1) {
--            setProp(TextConst.LINES, 1)
--        }
--    } else {
--        if (current != null && current != target) {
--            setProp(TextConst.TEXT_OVERFLOW, target)
--        }
-+        setProp(TextConst.LINES, 1)
-     }
- }
- 
-```
-
-**File**: `docs/Compose/text-input.md` (modified, +5/-0)
-```diff
-@@ -24,6 +24,11 @@
- 
- `AnnotatedString` 重载额外支持 `inlineContent` 参数，用于在文本中插入行内组合内容。
- 
-+::: warning 与官方 Jetpack Compose 的行为差异
-+- **`softWrap = false`**：由于 Kuikly Compose 文本由三端原生排版引擎渲染（而非自绘 Canvas），测量与绘制共用容器宽度约束，因此 `softWrap = false` 时会通过下发 `numberOfLines = 1` 强制限制为单行显示（即使同时传入 `maxLines > 1` 或文本内含硬换行符 `\n`，也只展示 1 行）。
-+- **`overflow`**：未设置值时三端的默认效果是 tail；并且 Android 暂且支持clip的效果；iOS与鸿蒙支持。
-+:::
-+
- **示例**
- 
- ```kotlin
-```
-
----
-
-### Incident Patch 2: `9c6df3bf` (2026-12-16)
-**Commit Message**: fix(android): decouple OverScrollHandler edge checks from scrollEnabled (#1957)
-
-OverScrollHandler.isInStart() and isInEnd() previously called
-KRRecyclerView.canScrollVertically()/canScrollHorizontally(), which
-return false whenever scrollEnabled is false. When userScrollEnabled was
-switched from true to false on the last page while an overscroll
-bounce-back animator was active, isInStart() flipped to true and caused
-toOverScrollOffset() to discard -contentView.top and emit
-contentOffsetY=0, making PagerState.currentPage jump from the last page
-to 0.
-
-Expose canScrollContentVertically/Horizontally on KRRecyclerView using
-super.canScrollVertically/Horizontally so OverScrollHandler checks
-geometric scroll bounds independent of user gesture lock.
-
-Co-authored-by: zenipchen <[REDACTED_EMAIL]>
-Co-authored-by: Grok Build <[REDACTED_EMAIL]>
-
-**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/expand/component/list/KRRecyclerView.kt` (modified, +8/-0)
-```diff
-@@ -2158,6 +2158,14 @@ class KRRecyclerView : RecyclerView, IKuiklyRenderViewExport, NestedScrollingChi
- 
-     fun isNestScrolling() = nestedScrollAxes != SCROLL_AXIS_NONE
- 
-+    internal fun canScrollContentHorizontally(direction: Int): Boolean {
-+        return super.canScrollHorizontally(direction)
-+    }
-+
-+    internal fun canScrollContentVertically(direction: Int): Boolean {
-+        return super.canScrollVertically(direction)
-+    }
-+
-     override fun canScrollHorizontally(direction: Int): Boolean {
-         if (!scrollEnabled) {
-             return false
-```
-
-**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/expand/component/list/OverScrollHandler.kt` (modified, +4/-4)
-```diff
-@@ -361,17 +361,17 @@ internal class OverScrollHandler(
- 
-     fun isInStart(): Boolean {
-         return if (isVertical) {
--            !recyclerView.canScrollVertically(DIRECTION_SCROLL_UP)
-+            !recyclerView.canScrollContentVertically(DIRECTION_SCROLL_UP)
-         } else {
--            !recyclerView.canScrollHorizontally(DIRECTION_SCROLL_UP)
-+            !recyclerView.canScrollContentHorizontally(DIRECTION_SCROLL_UP)
-         }
-     }
- 
-     private fun isInEnd(): Boolean {
-         return if (isVertical) {
--            !recyclerView.canScrollVertically(DIRECTION_SCROLL_DOWN)
-+            !recyclerView.canScrollContentVertically(DIRECTION_SCROLL_DOWN)
-         } else {
--            !recyclerView.canScrollHorizontally(DIRECTION_SCROLL_DOWN)
-+            !recyclerView.canScrollContentHorizontally(DIRECTION_SCROLL_DOWN)
-         }
-     }
- 
-```
-
----
-
-### Incident Patch 3: `db1479e5` (2026-12-16)
-**Commit Message**: fix(compose): realign scroll offset when lazy list items shrink (#1960)
-
-* fix(compose): realign scroll offset when lazy list items shrink
-
-Extract ScrollableState.onItemCountChanged across LazyList, LazyGrid and LazyStaggeredGridMeasure to invalidate realContentSize and schedule alignment on item shrink or non-initial growth.
-
-Add isNativeBottomBounce (scoped to iOS/OHOS/macOS bounce platforms and requiring known realContentSize <= viewportSize with composeOffset <= 0) to avoid fighting native bottom-bounce animations without masking stale currentContentSize desyncs.
-
-Return OffsetAlignmentResult (APPLIED/DEFERRED/SKIPPED) from applyScrollViewOffsetDelta, shrink contentSize immediately after APPLIED, handle measured empty lazy lists/grids returning 0, add ContentSizeAlignmentTest coverage, and add LazyListShrinkJumpDemo repro page.
-
-* fix(compose): keep lazy lists scrollable after clamped content grows
-
-A short or empty list clamps native content size to the viewport, so reloading more items left the list unscrollable until the 150ms alignment delay. Restore the scroll range once the non-lookahead measure reports it can scroll forward, without subscribing the measure pass to conte
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/lazy/LazyList.kt` (modified, +6/-10)
-```diff
-@@ -35,7 +35,9 @@ import com.tencent.kuikly.compose.foundation.lazy.layout.StickyItemsPlacement
- import com.tencent.kuikly.compose.foundation.lazy.layout.lazyLayoutSemantics
- import com.tencent.kuikly.compose.foundation.lazy.layout.calculateLazyLayoutPinnedIndices
- import com.tencent.kuikly.compose.foundation.lazy.layout.lazyLayoutBeyondBoundsModifier
-+import com.tencent.kuikly.compose.scroller.consumePendingScrollRangeRestore
- import com.tencent.kuikly.compose.scroller.kuiklyInfo
-+import com.tencent.kuikly.compose.scroller.onItemCountChanged
- import com.tencent.kuikly.compose.scroller.tryExpandStartSizeNoScroll
- import com.tencent.kuikly.compose.ui.Alignment
- import com.tencent.kuikly.compose.ui.ExperimentalComposeUiApi
-@@ -266,16 +268,7 @@ private fun rememberLazyListMeasurePolicy(
-         val spaceBetweenItems = spaceBetweenItemsDp.roundToPx()
- 
-         val itemsCount = itemProvider.itemCount
--
--        if (state.kuiklyInfo.cachedTotalItems > 0) {
--            if (itemsCount < state.kuiklyInfo.cachedTotalItems) {
--                state.kuiklyInfo.offsetDirty = true
--            } else if (itemsCount > state.kuiklyInfo.cachedTotalItems) {
--                state.kuiklyInfo.clearExactContentSize()
--                state.tryExpandStartSizeNoScroll()
--            }
--        }
--        state.kuiklyInfo.cachedTotalItems = itemsCount
-+        state.onItemCountChanged(itemsCount)
- 
-         // can be negative if the content padding is larger than the max size from constraints
-         val mainAxisAvailableSize = if (isVertical) {
-@@ -416,6 +409,9 @@ private fun rememberLazyListMeasurePolicy(
-         state.kuiklyInfo.stickyPinnedItemKeys = measureResult.stickingItemKeys
- 
-         state.applyMeasureResult(measureResult, isLookingAhead)
-+        if (!isLookingAhead) {
-+            state.consumePendingScrollRangeRestore(measureResult.canScrollForward)
-+        }
-         measureResult
-     }
- }
-```
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/lazy/grid/LazyGrid.kt` (modified, +4/-10)
-```diff
-@@ -31,7 +31,9 @@ import androidx.compose.runtime.Composable
- import androidx.compose.runtime.remember
- import androidx.compose.runtime.rememberCoroutineScope
- import androidx.compose.runtime.snapshots.Snapshot
-+import com.tencent.kuikly.compose.scroller.consumePendingScrollRangeRestore
- import com.tencent.kuikly.compose.scroller.kuiklyInfo
-+import com.tencent.kuikly.compose.scroller.onItemCountChanged
- import com.tencent.kuikly.compose.scroller.tryExpandStartSizeNoScroll
- import com.tencent.kuikly.compose.ui.Modifier
- import com.tencent.kuikly.compose.ui.layout.MeasureResult
-@@ -234,16 +236,7 @@ private fun rememberLazyGridMeasurePolicy(
-             state.kuiklyInfo.clearExactContentSize()
-         }
-         val itemsCount = itemProvider.itemCount
--
--        if (state.kuiklyInfo.cachedTotalItems > 0) {
--            if (itemsCount < state.kuiklyInfo.cachedTotalItems) {
--                state.kuiklyInfo.offsetDirty = true
--            } else if (itemsCount > state.kuiklyInfo.cachedTotalItems) {
--                state.kuiklyInfo.clearExactContentSize()
--                state.tryExpandStartSizeNoScroll()
--            }
--        }
--        state.kuiklyInfo.cachedTotalItems = itemsCount
-+        state.onItemCountChanged(itemsCount)
- 
-         // can be negative if the content padding is larger than the max size from constraints
-         val mainAxisAvailableSize = if (isVertical) {
-@@ -420,6 +413,7 @@ private fun rememberLazyGridMeasurePolicy(
-                 }
-             )
-         state.applyMeasureResult(measureResult)
-+        state.consumePendingScrollRangeRestore(measureResult.canScrollForward)
-         measureResult
-     }
- }
-```
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridMeasure.kt` (modified, +2/-10)
-```diff
-@@ -25,6 +25,7 @@ import com.tencent.kuikly.compose.foundation.lazy.layout.LazyLayoutMeasuredItemP
- import com.tencent.kuikly.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridLaneInfo.Companion.FullSpan
- import com.tencent.kuikly.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridLaneInfo.Companion.Unset
- import com.tencent.kuikly.compose.scroller.kuiklyInfo
-+import com.tencent.kuikly.compose.scroller.onItemCountChanged
- import com.tencent.kuikly.compose.scroller.tryExpandStartSizeNoScroll
- import com.tencent.kuikly.compose.ui.layout.Placeable
- import com.tencent.kuikly.compose.ui.unit.Constraints
-@@ -284,17 +285,8 @@ private fun LazyStaggeredGridMeasureContext.measure(
- ): LazyStaggeredGridMeasureResult {
-     withDebugLogging(measureScope) {
-         val itemCount = itemProvider.itemCount
--
-         // 检测 item 数量变化
--        if (state.kuiklyInfo.cachedTotalItems > 0) {
--            if (itemCount < state.kuiklyInfo.cachedTotalItems) {
--                state.kuiklyInfo.offsetDirty = true
--            } else if (itemCount > state.kuiklyInfo.cachedTotalItems) {
--                state.kuiklyInfo.clearExactContentSize()
--                state.tryExpandStartSizeNoScroll()
--            }
--        }
--        state.kuiklyInfo.cachedTotalItems = itemCount
-+        state.onItemCountChanged(itemCount)
- 
-         if (itemCount <= 0 || laneCount == 0) {
-             var layoutWidth = constraints.minWidth
-```
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridMeasurePolicy.kt` (modified, +2/-0)
-```diff
-@@ -24,6 +24,7 @@ import com.tencent.kuikly.compose.foundation.layout.calculateEndPadding
- import com.tencent.kuikly.compose.foundation.layout.calculateStartPadding
- import com.tencent.kuikly.compose.foundation.lazy.layout.LazyLayoutMeasureScope
- import com.tencent.kuikly.compose.foundation.lazy.layout.calculateLazyLayoutPinnedIndices
-+import com.tencent.kuikly.compose.scroller.consumePendingScrollRangeRestore
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.remember
- import com.tencent.kuikly.compose.ui.unit.Constraints
-@@ -124,6 +125,7 @@ internal fun rememberStaggeredGridMeasurePolicy(
- //                graphicsContext = graphicsContext
-             )
-         state.applyMeasureResult(measureResult)
-+        state.consumePendingScrollRangeRestore(measureResult.canScrollForward)
-         measureResult
-     }
- }
-```
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/gestures/KuiklyScrollInfo.kt` (modified, +17/-0)
-```diff
-@@ -117,6 +117,21 @@ class KuiklyScrollInfo {
+@@ -813,6 +813,7 @@ internal class TouchSlopDetector(val orientation: Orientation? = null) {
+      * The accumulation of drag deltas in this detector.
       */
-     internal var appleScrollViewOffsetJob: Job? = null
+     private var totalPositionChange: Offset = Offset.Zero
++    private var wasMainAxisDominant: Boolean = false
  
-+    /**
-+     * Survives replacement of [appleScrollViewOffsetJob].
-+     * A later `tryExpandStartSizeNoScroll(forceExpand = false)` cancels the previous job,
-+     * so the requested flag is OR-merged here and cleared only after the winning job finishes
-+     * its delay(s), when `scope == null`, or on [resetForNewScrollView] / reuse.
-+     */
-+    internal var pendingForceExpand: Boolean = false
-+
-+    /**
-+     * Item count grew while native content size was clamped to the viewport (scroll range 0).
-+     * Consumed and cleared after the non-lookahead measure pass so a scrollable list does not
-+     * stay unscrollable for the 150ms alignment delay.
-+     */
-+    internal var pendingScrollRangeRestore: Boolean = false
-+
      /**
-      * Coroutine scope
-      */
-@@ -205,6 +220,8 @@ class KuiklyScrollInfo {
-         // Cancel and clear any pending tasks
-         appleScrollViewOffsetJob?.cancel()
-         appleScrollViewOffsetJob = null
-+        pendingForceExpand = false
-+        pendingScrollRangeRestore = false
+      * Adds [dragEvent] to this detector. If the accumulated position changes crosses the touch
+@@ -828,14 +829,35 @@ internal class TouchSlopDetector(val orientation: Orientation? = null) {
+         val positionChange = currentPosition - previousPosition
+         totalPositionChange += positionChange
  
-         // Reset basic offset and scroll state
-         ignoreScrollOffset = null
-```
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/layout/SubcomposeLayoutEx.kt` (modified, +2/-0)
-```diff
-@@ -149,6 +149,8 @@ internal fun restoreScrollerViewOnReuse(
-     kuiklyInfo.ignoreScrollOffset = null
-     kuiklyInfo.appleScrollViewOffsetJob?.cancel()
-     kuiklyInfo.appleScrollViewOffsetJob = null
-+    kuiklyInfo.pendingForceExpand = false
-+    kuiklyInfo.pendingScrollRangeRestore = false
-     kuiklyInfo.realContentSize = null
- 
-     // Restore contentSize first (UIKit clamps contentOffset to contentSize bounds)
-```
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/scroller/ContentSizeExtensions.kt` (modified, +158/-18)
-```diff
-@@ -15,6 +15,7 @@
- 
- package com.tencent.kuikly.compose.scroller
- 
-+import androidx.compose.runtime.snapshots.Snapshot
- import com.tencent.kuikly.compose.foundation.ScrollState
- import com.tencent.kuikly.compose.foundation.gestures.Orientation
- import com.tencent.kuikly.compose.foundation.gestures.ScrollableState
-@@ -27,6 +28,7 @@ import com.tencent.kuikly.compose.foundation.pager.PagerState
- import com.tencent.kuikly.compose.foundation.pager.ScrollViewOffsetAlignmentCancellation
- import com.tencent.kuikly.compose.foundation.pager.calculateNewMaxScrollOffset
- import com.tencent.kuikly.compose.foundation.pager.mainAxisViewportSize
-+import com.tencent.kuikly.compose.gestures.KuiklyScrollInfo
- import com.tencent.kuikly.compose.scroller.ScrollableStateConstants.DEFAULT_CONTENT_SIZE
- import com.tencent.kuikly.compose.ui.unit.Dp
- import com.tencent.kuikly.compose.ui.unit.LayoutDirection
-@@ -79,7 +81,7 @@ internal fun ScrollableState.calculateContentSize(): Int {
-         // content frame is still a few pixels larger than the viewport. Those pixels
-         // become a real scroll range, and the drag is reset because Compose is already
-         // at the top. Clamp to the viewport so that range does not exist.
--        if (this is LazyListState && viewportSize > 0 && !canScrollForward && !canScrollBackward) {
-+        if (this.isLazyListOrGrid() && viewportSize > 0 && !canScrollForward && !canScrollBackward) {
-             exact = viewportSize
+-        val inDirection = if (orientation == null) {
+-            totalPositionChange.getDistance()
+-        } else {
+-            totalPositionChange.mainAxis().absoluteValue
++        if (orientation == null) {
++            val inDirection = totalPositionChange.getDistance()
++            return if (inDirection >= touchSlop) {
++                calculatePostSlopOffset(touchSlop)
++            } else {
++                null
++            }
          }
-         kuiklyInfo.realContentSize = exact
-@@ -165,6 +167,9 @@ private fun ScrollableState.composeViewportMainAxisSize(): Int? {
- }
  
- private fun LazyListState.calculateLazyListContentSize(curOffset: Float): Int? {
-+    if (layoutInfo.totalItemsCount == 0 && (composeViewportMainAxisSize() ?: 0) > 0) {
-+        return 0
-+    }
-     val lastItem = layoutInfo.visibleItemsInfo.lastOrNull()
-     return if (lastItem != null && lastItem.index == layoutInfo.totalItemsCount - 1) {
-         (curOffset + lastItem.offset + lastItem.size).toInt()
-@@ -196,6 +201,9 @@ private fun DrawerInternalPagerState.calculateDynamicPagerContentSize(curOffset:
- }
+-        val hasCrossedSlop = inDirection >= touchSlop
++        // Native scroll containers (e.g. the ScrollerView behind LazyColumn) report their
++        // consumption to Compose only after the native scroll has already started. Require the
++        // main axis to dominate the cross axis before crossing the slop, otherwise a row's
++        // horizontal draggable can claim a mostly vertical scroll gesture.
++        //
++        // Once the main axis becomes dominant, discard the movement accumulated while it was not
++        // dominant. Otherwise the first drag amount would include the whole non-dominant prefix
++        // and make the target jump when the slop is finally crossed. Dominance is evaluated on
++        // the cumulative movement; keep that result after discarding so a reversing frame does
++        // not clear the dominance state.
++        val isMainAxisDominant =
++            totalPositionChange.mainAxis().absoluteValue >
++                totalPositionChange.crossAxis().absoluteValue
++        if (isMainAxisDominant && !wasMainAxisDominant) {
++            totalPositionChange = positionChange
++        }
++        wasMainAxisDominant = isMainAxisDominant
  
- private fun LazyGridState.calculateLazyGridContentSize(curOffset: Float): Int? {
-+    if (layoutInfo.totalItemsCount == 0 && (composeViewportMainAxisSize() ?: 0) > 0) {
-+        return 0
-+    }
-     val lastItem = layoutInfo.visibleItemsInfo.lastOrNull()
-     return if (lastItem != null && lastItem.index == layoutInfo.totalItemsCount - 1) {
-         if (layoutInfo.orientation == Orientation.Vertical) {
-@@ -207,6 +215,9 @@ private fun LazyGridState.calculateLazyGridContentSize(curOffset: Float): Int? {
- }
++        val hasCrossedSlop = isMainAxisDominant &&
++            totalPositionChange.mainAxis().absoluteValue >= touchSlop
+         return if (hasCrossedSlop) {
+             calculatePostSlopOffset(touchSlop)
+         } else {
+@@ -848,6 +870,7 @@ internal class TouchSlopDetector(val orientation: Orientation? = null) {
+      */
+     fun reset() {
+         totalPositionChange = Offset.Zero
++        wasMainAxisDominant = false
+     }
  
- private fun LazyStaggeredGridState.calculateLazyStaggeredGridContentSize(curOffset: Float): Int? {
-+    if (layoutInfo.totalItemsCount == 0 && (composeViewportMainAxisSize() ?: 0) > 0) {
-+        return 0
-+    }
-     val lastItem = layoutInfo.visibleItemsInfo.lastOrNull()
-     return if (lastItem != null && lastItem.index == layoutInfo.totalItemsCount - 1) {
-         if (layoutInfo.orientation == Orientation.Vertical) {
-@@ -236,6 +247,110 @@ private fun ScrollableState.isComposeAtTopForScrollSync(): Boolean {
-     return isAtTop()
- }
- 
-+/**
-+ * Whether a positive native [offset] represents bottom bounce when content does not exceed
-+ * the viewport, rather than a real scroll desync:
-+ * 1. The platform supports native elastic overscroll bounce (`iOS`, `OHOS`, `macOS`).
-+ * 2. Compose is already aligned at 0 ([composeOffset] <= 0f) and layout has a positive [viewportSize].
-+ * 3. The exact content size is known ([realContentSize] != null) and does not exceed [viewportSize];
-+ *    when [realContentSize] is null (unknown/stale) or larger than [viewportSize], native bounce
-+ *    cannot return to 0 on its own and alignment must not be skipped.
-+ * 4. [offset] exceeds the current native scroll range `max(0, currentContentSize - viewportSize)`,
-+ *    confirming native itself cannot hold [offset] without bouncing back.
-+ */
-+internal fun isNativeBottomBounce(
-+    offset: Int,
-+    composeOffset: Float,
-+    realContentSize: Int?,
-+    currentContentSize: Int,
-+    viewportSize: Int,
-+    supportsBounce: Boolean,
-+): Boolean {
-+    if (!supportsBounce) return false
-+    if (composeOffset > 0f || viewportSize <= 0) return false
-+    if (realContentSize == null || realContentSize > viewportSize) return false
-+    return offset > max(0, currentContentSize - viewportSize)
-+}
-+
-+private fun KuiklyScrollInfo.shouldSkipAlignmentForBounce(offset: Int): Boolean =
-+    isNativeBottomBounce(
-+        offset = offset,
-+        composeOffset = composeOffset,
-+        realContentSize = realContentSize,
-+        currentContentSize = currentContentSize,
-+        viewportSize = viewportSize,
-+        supportsBounce = pageData?.let { it.isIOS || it.isOhOs || it.isMacOS } == true,
-+    )
-+
-+/**
-+ * Native content size is clamped to the viewport, so the scroll range is 0.
-+ */
-+internal fun isContentSizeClampedToViewport(currentContentSize: Int, vie
+     private fun calculatePostSlopOffset(touchSlop: Float): Offset {
 ```
 
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/scroller/ScrollableStateExtensions.kt` (modified, +23/-4)
+**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/foundation/gestures/TouchSlopDetectorTest.kt` (added, +217/-0)
 ```diff
-@@ -163,14 +163,32 @@ internal fun ScrollableState.shouldRejectNativeScrollOffset(newOffset: Int): Boo
- }
- 
- /**
-- * Apply scroll view offset delta
-+ * Outcome of [applyScrollViewOffsetDelta].
-  */
--internal fun ScrollableState.applyScrollViewOffsetDelta(delta: Int) {
--    if (kuiklyInfo.scrollView == null || delta == 0) return
-+internal enum class OffsetAlignmentResult {
-+    /** Offset delta was applied to the native scroll view immediately. */
-+    APPLIED,
-+
-+    /** Alignment was deferred (e.g. Android page is invisible) and marked dirty for resume. */
-+    DEFERRED,
-+
-+    /** No scroll view is bound or [delta] is 0; nothing was changed. */
-+    SKIPPED,
-+}
-+
-+/**
-+ * Apply scroll view offset delta.
-+ *
-+ * @return [OffsetAlignmentResult.APPLIED] when applied immediately,
-+ *   [OffsetAlignmentResult.DEFERRED] when deferred to page resume, or
-+ *   [OffsetAlignmentResult.SKIPPED] when there is no scroll view or [delta] is 0.
+@@ -0,0 +1,217 @@
++/*
++ * Tencent is pleased to support the open source community by making KuiklyUI
++ * available.
++ * Copyright (C) 2026 Tencent. All rights reserved.
++ * Licensed under the License of KuiklyUI;
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ * https://github.com/Tencent-TDS/KuiklyUI/blob/main/LICENSE
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
 + */
-+internal fun ScrollableState.applyScrollViewOffsetDelta(delta: Int): OffsetAlignmentResult {
-+    if (kuiklyInfo.scrollView == null || delta == 0) return OffsetAlignmentResult.SKIPPED
++
++package com.tencent.kuikly.compose.foundation.gestures
++
++import com.tencent.kuikly.compose.ui.geometry.Offset
++import com.tencent.kuikly.compose.ui.input.pointer.PointerId
++import com.tencent.kuikly.compose.ui.input.pointer.PointerInputChange
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
++
++class TouchSlopDetectorTest {
++
++    private val touchSlop = 18f
++
++    @Test
++    fun horizontalDetectorAcceptsHorizontalDrag() {
++        val detector = TouchSlopDetector(Orientation.Horizontal)
++
++        assertEquals(
++            Offset(2f, 0f),
++            detector.addPointerInputChange(change(20f, 0f), touchSlop),
++        )
++    }
++
++    @Test
++    fun horizontalDetectorRejectsVerticalScrollWithHorizontalDrift() {
++        val detector = TouchSlopDetector(Orientation.Horizontal)
++
++        // |dx| already exceeds the slop, but the gesture is clearly vertical.
++        assertNull(detector.addPointerInputChange(change(25f, 40f), touchSlop))
++    }
++
++    @Test
++    fun horizontalDetectorStartsFromDominanceTransition() {
++        val detector = TouchSlopDetector(Orientation.Horizontal)
++
++        assertNull(
++            detector.addPointerInputChange(
++                change(10f, 30f, previousX = 0f, previousY = 0f),
++                touchSlop,
++            )
++        )
++        assertNull(
++            detector.addPointerInputChange(
++                change(30f, 40f, previousX = 10f, previousY = 30f),
++                touchSlop,
++            )
++        )
++        assertEquals(
++            Offset(7f, 0f),
++            detector.addPointerInputChange(
++                change(55f, 40f, previousX = 30f, previousY = 40f),
++                touchSlop,
++            ),
++        )
++    }
++
++    @Test
++    fun horizontalDetectorDropsPreDominanceMovement() {
++        val detector = TouchSlopDetector(Orientation.Horizontal)
++
++        assertNull(detector.addPointerInputChange(change(80f, 100f), touchSlop))
++        assertEquals(
++            Offset(22f, 0f),
++            detector.addPointerInputChange(
++                change(120f, 100f, previousX = 80f, previousY = 100f),
++                touchSlop,
++            ),
++        )
++    }
++
++    @Test
++    fun horizontalDetectorKeepsDominanceAcrossReversalFrame() {
++        val detector = TouchSlopDetector(Orientation.Horizontal)
++
++        assertNull(detector.addPointerInputChange(change(25f, 40f), touchSlop))
++        assertNull(
++            detector.addPointerInputChange(
++                change(35f, 5f, previousX = 25f, previousY = 40f),
++                touchSlop,
++            )
++        )
++        assertEquals(
++            Offset(22f, -35f),
++            detector.addPointerInputChange(
++                change(65f, 5f, previousX = 35f, previousY = 5f),
++                touchSlop,
++            ),
++        )
++    }
++
++    @Test
++    fun horizontalDetectorDominanceCanFlipAndReturn() {
++        val detector = TouchSlopDetector(Orientation.Horizontal)
++
++        assertNull(detector.addPointerInputChange(change(10f, 0f), touchSlop))
++        assertNull(
++            detector.addPointerInputChange(
++                change(15f, 20f, previousX = 10f, previousY = 0f),
++                touchSlop,
++            )
++        )
++        assertEquals(
++            Offset(7f, 0f),
++            detector.addPointerInputChange(
++                change(40f, 20f, previousX = 15f, previousY = 20f),
++                touchSlop,
++            ),
++        )
++    }
++
++    @Test
++    fun horizontalDetectorAcceptsHorizontalDragWhenCrossAxisAlsoCrossesSlop() {
++        val detector = TouchSlopDetector(Orientation.Horizontal)
++
++        assertEquals(
++            Offset(22f, 30f),
++            detector.addPointerInputChange(change(40f, 30f), touchSlop),
++        )
++    }
++
++    @Test
++    fun verticalDetectorUsesVerticalAsMainAxis() {
++        val detector = TouchSlopDetector(Orientation.Vertical)
++
++        assertNull(detector.addPointerInputChange(change(40f, 25f), touchSlop))
++    }
++
++    @Test
++    fun verticalDetectorStartsFromDominanceTransition() {
++        val detector = TouchSlopDetector(Orientation.Vertical)
++
++        assertNull(detector.addPointerInputChange(change(0f, 10f), touchSlop))
++        assertNull(
++  
+```
+
+**File**: `docs/Compose/gesture-system.md` (modified, +2/-1)
+```diff
+@@ -7,7 +7,7 @@
  
-     if (shouldDeferAndroidOffsetAlignment()) {
-         kuiklyInfo.offsetDirty = true
--        return
-+        return OffsetAlignmentResult.DEFERRED
-     }
+ ## 支持的手势 API
  
-     val newOffset = kuiklyInfo.scrollView!!.applyOffsetDelta(delta, kuiklyInfo)
-@@ -179,6 +197,7 @@ internal fun ScrollableState.applyScrollViewOffsetDelta(delta: Int) {
-     } else {
-         newOffset.x.toFloat()
-     }
-+    return OffsetAlignmentResult.APPLIED
- } 
+-Kuikly 当前重点支持以下手势 API，并与 Jetpack Compose 对齐：
++Kuikly 当前重点支持以下手势 API，基础用法与 Jetpack Compose 对齐（方向锁有额外约束，见注意事项）：
  
- /**
+ ### 点击手势
+ 
+@@ -181,4 +181,5 @@ fun CombinedClickableExample() {
+ 
+ - **性能考虑**：使用 `pointerInput()` 进行自定义手势处理时，注意避免在回调中进行耗时操作，以免影响手势响应性能。
+ - **状态管理**：手势相关的状态（如拖拽偏移量、缩放比例等）应使用 `remember` 和 `mutableStateOf` 管理，确保状态在重组时正确保持。
++- **方向锁**：`draggable()`、`anchoredDraggable()`、`detectHorizontalDragGestures()`、`detectVerticalDragGestures()` 等带方向锁的手势，越过 touch slop 时还要求主轴累计位移大于副轴，并且只从主轴开始占优时重新累计位移，避免把此前非主轴主导的位移计入首个拖动增量。这一点与 Jetpack Compose 只检查主轴位移不同，用于避免竖向滚动容器里行内横向手势误触发；`detectDragGestures()` 等不锁方向的手势不受影响。
+ - **⚠️ 重要**：`pointerInput(key)` 的闭包会捕获创建时的变量值。如果闭包内需要读取外部状态，必须将该状态作为 key 参数，否则读取到的永远是旧值，会导致点击/触摸事件看起来"失效"。详见 [FAQ - 点击事件失效/状态不更新](./faq.md#1-点击事件失效--触摸手势获取不到最新状态)。
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1964** (2026-12-18): fix(compose): require main-axis dominance for oriented drag slop (@rainbow7)
 - **PR #1960** (2026-12-16): fix(compose): realign scroll offset when lazy list items shrink (@iPel)
 - **PR #1959** (2026-12-16): fix(compose): stop applySoftWrap from overwriting text overflow mode (@RoeKun)
 - **PR #1957** (2026-12-16): fix(android): prevent Pager jump to 0 when disabling scroll on last page with bounce (@zenipchen)
 - **PR #1956** (2026-12-14): fix(ios): preserve kern and firstLineHeadIndent in coretext measure width (@RoeKun)
 - **PR #1955** (2026-12-11): fix(compose): avoid mutex unlock crash when a tap gesture page is destroyed (@iPel)
-- **PR #1954** (2026-12-11): fix(ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0 (@RoeKun)
 
 ---
 
@@ -1302,52 +1094,55 @@ A short or empty list clamps native content size to the viewport, so reloading m
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compose): stop applySoftWrap from overwriting text overflow mode
+## X. compose): require main-axis dominance for oriented drag slop
 
 **RULE**:
-When implementing operations in `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/text/KuiklyTextExtension.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/gestures/DragGestureDetector.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `998497f6`: compose): stop applySoftWrap from overwriting text overflow mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `80ea8e53`: compose): require main-axis dominance for oriented drag slop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/text/KuiklyTextExtension.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/gestures/DragGestureDetector.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    // softWrap 无法对overflow 产生影响
-    // softWrap 取值由 maxlines 所体现
-    // Native 始终沿用 softWrap 默认为 true，支持自动换行，设置为 false 由跨端进行处理
-    // softWrap = false，禁用软换行，maxlines = 1 与之匹配，不考虑换行符所产生的硬换行
-    // softWrap = true，启用软换行，maxlines 取用户设置的值或 Native 的默认值
-    // overflow 始终按用户设置的下发或取 Native 的默认值
-        setProp(TextConst.LINES, 1)
+    private var wasMainAxisDominant: Boolean = false
+        if (orientation == null) {
+            val inDirection = totalPositionChange.getDistance()
+            return if (inDirection >= touchSlop) {
+                calculatePostSlopOffset(touchSlop)
+            } else {
+                null
+            }
+        // Native scroll containers (e.g. the ScrollerView behind LazyColumn) report their
+        // consumption to Compose only after the native scroll has already started. Require the
+        // main axis to dominate the cross axis before crossing the slop, otherwise a row's
+        // horizontal draggable can claim a mostly vertical scroll gesture.
+        //
+        // Once the main axis becomes dominant, discard the movement accumulated while it was not
+        // dominant. Otherwise the first drag amount would include the whole non-dominant prefix
+        // and make the target jump when the slop is finally crossed. Dominance is evaluated on
+        // the cumulative movement; keep that result after discarding so a reversing frame does
+        // not clear the dominance state.
+        val isMainAxisDominant =
+            totalPositionChange.mainAxis().absoluteValue >
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    val target = if (softWrap) "wordWrapping" else "clip"
-
-    val current = getProp(TextConst.TEXT_OVERFLOW) as? String
-    if (softWrap && (current == null || current == target) && getProp(TextConst.LINES) == null) {
-        return
-    }
-        if (current != target) {
-            setProp(TextConst.TEXT_OVERFLOW, target)
-        }
-        if ((getProp(TextConst.LINES) as? Int) != 1) {
-            setProp(TextConst.LINES, 1)
-        }
-    } else {
-        if (current != null && current != target) {
-            setProp(TextConst.TEXT_OVERFLOW, target)
-        }
+        val inDirection = if (orientation == null) {
+            totalPositionChange.getDistance()
+        } else {
+            totalPositionChange.mainAxis().absoluteValue
+        val hasCrossedSlop = inDirection >= touchSlop
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `998497f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `80ea8e53` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -20690,3 +20690,7 @@ Every entry in this ledger must capture:
 | `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `ee8c7073` | Multi-dimensional audit evidence | 2026-12-21T00:28:29.955Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `bf196100` | Multi-dimensional audit evidence | 2026-12-21T00:40:46.301Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `c2e5be62` | Multi-dimensional audit evidence | 2026-12-21T00:40:54.016Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `d702093e` | Multi-dimensional audit evidence | 2026-12-21T00:53:13.659Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `80ea8e53` | Multi-dimensional audit evidence | 2026-12-21T00:53:18.549Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `26595889` | Multi-dimensional audit evidence | 2026-12-21T00:53:26.096Z |
+| `learn-dom-i-0bf1ffd9` | `project://caviraoss-longmemory` | `26595889` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | 2026-12-21T00:54:03.459Z |

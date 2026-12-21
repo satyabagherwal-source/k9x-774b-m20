@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "db1479e5",
+    "sourceVersion": "80ea8e53",
     "license": "NOASSERTION",
-    "contentHash": "0f2b14f3f2e474ad67e8b8477e42f20bdc124617f0d7c0393d1db1747a0c0d56",
-    "lastHarvestedAt": "2026-12-17T15:07:55.937Z",
+    "contentHash": "a59f42e280ed39e0f567148b938c2c6b0cb7b89404fd7bd686900065a2c84545",
+    "lastHarvestedAt": "2026-12-21T00:53:18.549Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "358824e0",
+    "sourceVersion": "d702093e",
     "license": "Apache-2.0",
-    "contentHash": "71b3d598d1dc94f89a8be3140e753fad58ed0955d37c05eccf7e371b79e0d875",
-    "lastHarvestedAt": "2026-12-19T06:43:29.641Z",
+    "contentHash": "a7876bd3e362f32dc7805b326f378fcdfb6fd924ea3e4abfa13bd433577dcff3",
+    "lastHarvestedAt": "2026-12-21T00:53:13.659Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "7b080238",
+    "sourceVersion": "26595889",
     "license": "Apache-2.0",
-    "contentHash": "e4e6e5559d9b8123a3633cd6a8834fcac99efeaf6e716f9709b3e4cd7786f48a",
-    "lastHarvestedAt": "2026-12-18T10:37:50.455Z",
+    "contentHash": "9940e011d674b686f552632933d5f5baf2f278640450e27bde49f204325ed126",
+    "lastHarvestedAt": "2026-12-21T00:53:26.096Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {
