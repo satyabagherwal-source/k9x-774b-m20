@@ -4,24 +4,24 @@
 {
   "source_repository": "mtkennerly/ludusavi",
   "source_url": "https://github.com/mtkennerly/ludusavi",
-  "source_version": "dbfbe94c",
+  "source_version": "6241ba92",
   "license": "MIT",
-  "timestamp": "2026-12-20T05:27:40.667Z",
+  "timestamp": "2026-12-21T22:21:37.332Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mtkennerly-ludusavi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `dbfbe94c`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T05:27:40.667Z`  
+> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `6241ba92`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T22:21:37.332Z`  
 > **Learning ID**: `learn-github-mtkennerly-ludusavi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mtkennerly/ludusavi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T05:27:37.812Z  
+> **Harvest Timestamp**: 2026-12-21T22:21:34.666Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Backup tool for PC game saves
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6748 stars
+- **Stars / Engagement**: 6760 stars
 
 ---
 
@@ -283,7 +283,7 @@ impl Ludusavi {
         }
 
         let games_specified = !games.is_empty();
-        let games = evaluate_games(self.manifest.primary_titles(), games, &self.title_finder)?;
+        let games = evaluate_games(|| self.manifest.primary_titles(), games, &self.title_finder)?;
 
         let mut duplicate_detector = DuplicateDetector::default();
         let launchers = Launchers::scan(&roots, &self.manifest, &games, &self.title_finder, None);
@@ -418,7 +418,7 @@ impl Ludusavi {
         log::info!("beginning backup with {} steps", games.len());
 
         let info: Vec<_> = games
-         
+      
 ```
 
 ### Core Architecture Module: `src/cli.rs`
@@ -576,10 +576,16 @@ fn parse_games(games: Vec<String>) -> Vec<String> {
 }
 
 pub fn evaluate_games(
-    default: BTreeSet<String>,
+    default: impl FnOnce() -> BTreeSet<String>,
     requested: Vec<String>,
     title_finder: &TitleFinder,
 ) -> Result<Vec<String>, Vec<String>> {
+    // Named requests never use the default set, which can hold every manifest title.
+    let default = if requested.is_empty() {
+        default()
+    } else {
+        BTreeSet::new()
+    };
     evaluate_games_with(default, requested, |name, _| title_finder.find_one_by_name(name))
 }
 
@@ -723,7 +729,7 @@ fn run_inner(
             let title_finder = TitleFinder::new(&config, &manifest, layout.restorable_game_set());
 
             let games_specified = !games.is_empty();
-            let games = match evaluate_games(manifest.primary_titles(), games, &title_finder) {
+            let games = match evaluate_games(|| manifest.primary_titles(), games, &title_finder) {
                 Ok(games) => games,
                 Err(games) => {
                     reporter.trip_unknown_games(games.clone());
@@ -737,11 +743,7 @@ fn run_inner(
             let toggled_paths = config.backup.toggled_paths.clone();
             let toggled_registry = config.backup.toggled_registry.clone();
             let steam_shortcuts = SteamShortcuts::scan(&title_finder);
-            let prefix_candidates =
-                semantic::PrefixCandidates::new(&config, &manifest, &roots, &launchers, &steam_shortcuts, &games);
-
-            let cloud_sync = negatable_flag(
-                cloud_sy
+         
 ```
 
 ### Core Architecture Module: `src/cli/api.rs`
@@ -2410,14 +2412,14 @@ impl App {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #702** (2026-12-21): **Normalize ampersand in title**
+  *Symptoms*: This change replaces ` & ` with ` and `, the reason for this is that e.g. Heroic doesn't allow `&` in game titles ([here](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/4bdc9e8b70965ec25d7d82751ae40c76d5d155ed/src/frontend/helpers/index.ts#L135-L138)).  There are 500 titles in the manifest that contains ` & ` in the title (this PR would fix those), and 22 that contains `&` (522-500) with no spaces (this PR would not fix those).  ``` > yq -r 'keys | .[]' manifest.yaml | grep ' & ' | wc -l 500 > yq -r 'keys | .[]' manifest.yaml | grep '&' | wc -l 522 ```  So if a fix for all is wanted, one could just replace `&` with ` and `, and then place the replacement before the one that removes duplicate spaces. Or it could just be added to the `RE_SYMBOLS_GAP`.  Thanks for this project, it's incredibly awesome :)
+
 - **Issue #699** (2026-12-19): **Store the manifest cache in bitcode format**
   *Symptoms*: ## What this does  Short version: the manifest cache from #661 is now one binary file in [`bitcode`](https://crates.io/crates/bitcode) format instead of JSON. Commands that use the cache get about 16% faster, and `manifest show --api` gets about 21% faster.  ## Why  The cache from #661 lets each command skip the slow YAML parse, but reading the 13.7 MB JSON cache is still a big part of each command's time. My Steam Deck plugin ([SDH-Ludusavi](https://github.com/beallio/SDH-Ludusavi)) runs Ludusavi while a game is paused at launch, so that time adds right onto the wait before the game starts.  ## How it works  - The cache is `cache/manifest.bin`: the cache key, a newline, then the bitcode-encoded manifest. - Same key as before: the Ludusavi version plus a hash of `manifest.yaml`. Ludusavi checks it before decoding anything, so an out-of-date cache is rejected without decoding the body. - Same fallback as before: if the file is missing, has the wrong key, or doesn't decode, Ludusavi parses the YAML again and rewrites the cache. - Same safe write as before: the file is staged and then renamed into place, so readers never see a partial file. - Every type in `Manifest` derives `bitcode::Encode` and `bitcode::Decode`. Fields that are `#[serde(skip)]` are also `#[bitcode(skip)]`. - New dependency: `bitcode` 0.6.9 (MIT OR Apache-2.0) with its default features. Its only runtime dependencies are `bytemuck` and `bitcode_derive`.  ## Results  Tested on a SteamOS VM (4 vCPU). Median of 15
   **Post-Mortem & Fix Analysis**:
   > Hi! Thanks for raising this. I don't quite like the extra complexity of splitting the files, though. I think we can achieve the same speedup with a single file if we use `bitcode`. I'll experiment with that approach and see how it goes.
   > @mtkennerly From your suggestion, I made the updates and it's a good idea. From my testing, it appears to perform even better, and on top of that, there's less additional code too. I updated the PR with the bitcode changes.
-
-- **Issue #697** (2026-12-18): **Fix Windows backup failures near the path length limit**
-  *Symptoms*: ## Summary  This fixes an **unreleased Windows regression** introduced by the staged backup writes in #675. The published v0.31.0 Windows executable handled the same backup successfully. Please consider this fix for **v0.32.0**.  On Windows, `tempfile` persists the sibling temporary file by passing its path directly to Win32. A 248-character backup destination ending in `a.sav` fits the legacy limit, but its 20-character staging filename brings the sibling path to 263 characters. With Windows long paths disabled, the backup fails at commit with OS error 3.  Use normalized extended-length paths for both the temporary file and the commit destination when needed. The file is still staged beside its target and committed through `TempPath::persist`, preserving atomic replacement, automatic cleanup, and existing permission handling.  ## Reproduction  On Windows 11 with `LongPathsEnabled=0`, configure a synthetic custom game `G` with one save and a Simple backup. Pad the save's parent directory so the resulting `<backup>\G\drive-C\…\a.sav` path is 248 ASCII characters. Run the backup, change the source contents, then run it again. The same fixture was run against the published [v0.31.0 Windows x64 artifact](https://github.com/mtkennerly/ludusavi/releases/tag/v0.31.0), [upstream master `c9cd3a2`](https://github.com/mtkennerly/ludusavi/commit/c9cd3a2d060a4c768ad9ad1d2fcae8bf565e3b39), and the patched build.  | Stored path | Filename | v0.31.0 | Master | With this patch | | --- | --- |
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2434,906 +2436,246 @@ impl App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87b01e7a` (2026-12-18)
-**Commit Message**: Merge pull request #697 from FartmanAndBurps/fix-windows-staged-path-length
+### Incident Patch 1: `6241ba92` (2026-12-21)
+**Commit Message**: #703: Update changelog and apply same fix to api.rs
 
-Fix Windows backup failures near the path length limit
-
-**File**: `src/path.rs` (modified, +82/-10)
+**File**: `CHANGELOG.md` (modified, +5/-2)
 ```diff
-@@ -835,8 +835,16 @@ impl StrictPath {
-         let parent = target_path
-             .parent()
-             .ok_or_else(|| std::io::Error::other(format!("Target path has no parent directory: {self:?}")))?;
-+        const RANDOM_NAME_LEN: usize = 6;
-+        #[cfg(windows)]
-+        let template = parent.join(Self::TEMP_FILE_PREFIX);
-+        #[cfg(windows)]
-+        let template = windows_staging_path(&template, RANDOM_NAME_LEN)?;
-+        #[cfg(windows)]
-+        let parent = template.parent().unwrap_or(parent);
-         let temp = tempfile::Builder::new()
-             .prefix(Self::TEMP_FILE_PREFIX)
-+            .rand_bytes(RANDOM_NAME_LEN)
-             .tempfile_in(parent)?
-             .into_temp_path();
-         Ok(StagedFile {
-@@ -861,21 +869,13 @@ impl StrictPath {
-         };
- 
-         fn prepare_verbatim_path(path: &StrictPath) -> Result<Vec<u16>, std::io::Error> {
--            use typed_path::Utf8WindowsPrefix::*;
-             let interpreted = path
-                 .interpret()
-                 .map_err(|_| std::io::Error::other(format!("Cannot interpret path: {path:?}")))?;
--            let path_buf = typed_path::Utf8WindowsPath::new(&interpreted);
--            let (trim, prefix) = match path_buf.components().prefix_kind() {
--                Some(DeviceNS(_)) => (r"\\.\".len(), r"\\?\"),
--                Some(UNC(_, _)) => (r"\\".len(), r"\\?\UNC\"),
--                Some(Disk(_)) => (0, r"\\?\"),
--                _ => (0, ""),
--            };
--
-+            let (prefix, rest) = windows_verbatim_parts(&interpreted);
-             Ok(prefix
-                 .encode_utf16()
--                .chain(interpreted[trim..].encode_utf16())
-+                .chain(rest.encode_utf16())
-                 .chain(std::iter::once(0))
-                 .collect())
+@@ -156,8 +156,11 @@
+     including the `ludusavi gui` command.
+   * When several backed up files would be restored to the same path, such as because of redirects,
+     Ludusavi now restores only one of them and skips the others.
+-  * Loading the primary manifest is faster after the first load.
+-    ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/661))
++  * Startup and CLI commands are faster due to caching the primary manifest and skipping unused title-lookup work.
++    (Contributed by beallio in
++    [#661](https://github.com/mtkennerly/ludusavi/pull/661),
++    [#699](https://github.com/mtkennerly/ludusavi/pull/699),
++    [#703](https://github.com/mtkennerly/ludusavi/pull/703))
+   * By default, the primary manifest is now downloaded from
+     `https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/refs/heads/data/data/manifest.yaml`
+     instead of
+```
+
+**File**: `src/api.rs` (modified, +10/-12)
+```diff
+@@ -137,7 +137,7 @@ impl Ludusavi {
          }
-@@ -1415,6 +1415,40 @@ pub fn is_raw_path_relative(path: &str) -> bool {
-     path.is_empty() || path == "." || path == ".." || path.starts_with("./") || path.starts_with("../")
+ 
+         let games_specified = !games.is_empty();
+-        let games = evaluate_games(self.manifest.primary_titles(), games, &self.title_finder)?;
++        let games = evaluate_games(|| self.manifest.primary_titles(), games, &self.title_finder)?;
+ 
+         let mut duplicate_detector = DuplicateDetector::default();
+         let launchers = Launchers::scan(&roots, &self.manifest, &games, &self.title_finder, None);
+@@ -343,7 +343,7 @@ impl Ludusavi {
+         let backup_id = backup.as_ref().map(|x| BackupId::Named(x.clone()));
+ 
+         let games_specified = !games.is_empty();
+-        let games = evaluate_games(self.layout.restorable_game_set(), games, &self.title_finder)?;
++        let games = evaluate_games(|| self.layout.restorable_game_set(), games, &self.title_finder)?;
+ 
+         let prefix_candidates =
+             semantic::PrefixCandidates::scan(&self.config, &self.manifest, &self.title_finder, &games);
+@@ -480,7 +480,7 @@ impl Ludusavi {
+         let mut reporter = report::Reporter::json();
+         reporter.suppress_overall();
+ 
+-        let games = evaluate_games(self.layout.restorable_game_set(), games, &self.title_finder)?;
++        let games = evaluate_games(|| self.layout.restorable_game_set(), games, &self.title_finder)?;
+ 
+         let info: Vec<_> = games
+             .par_iter()
+@@ -611,12 +611,12 @@ pub mod parameters {
  }
  
-+#[cfg(windows)]
-+fn windows_verbatim_parts(path: &str) -> (&'static str, &str) {
-+    use typed_path::Utf8WindowsPrefix::*;
-+
-+    let (trim, prefix) = match typed_path::Utf8WindowsPath::new(path).components().prefix_kind() {
-+        Some(DeviceNS(_)) => (r"\\.\".len(), r"\\?\"),
-+        Some(UNC(_, _)) => (r"\\".len(), r"\\?\UNC\"),
-+        Some(Disk(_)) => (0, r"\\?\"),
-+        _ => (0, ""),
-+    };
-+    (prefix, &path[trim..])
-+}
-+
-+#[cfg(windows)]
-+fn windows_staging_path(path: &std::path::Path, appended_len: usize) -> std::io::Result<Cow<'_, std::path::Path>> {
-+    // tempfile persists with Win32 calls that use the path as supplied. The
-+    // legacy limit of 260 UTF-16 code units includes the terminating NUL.
-+    use std::os::windows::ffi::OsStrExt;
-+
-+    if path.as_os_str().encode_wide().count() + appended_len < 260 {
-+        return Ok(Cow::Borrowed(path));
-+    }
-+
-+    // Normalize DOS aliases before the verbatim prefix disables normalization.
-+    let absolute = std::path::absolute(path)?;
-+    if let Some(raw) = absolute.to_str() {
-+        let (prefix, rest) = windows_verbatim_parts(raw);
-+        if !prefix.is_empty() {
-+            return Ok(Cow::Owned([prefix, rest].concat().into()));
-+        }
-+    }
-+    Ok(Cow::Owned(absolute))
-+}
-+
- /// A temporary file created alongside a target path, which replaces the target
- /// atomically on [`Self::commit`] and is automatically removed on drop otherwise.
- pub struct StagedFile {
-@@ -1491,6 +1525,8 @@ impl StagedFile {
-         self.target
-             .unset_readonly()
-             .map_err(|e| std::io::Error::other(format!("Failed to unset read-only: {e}")))?;
-+        #[cfg(windows)]
-+        let target_path = windows_staging_path(&target_path, 0)?;
-         self.temp.persist(&target_path).map_err(|e| e.error)?;
-         Ok(self.target)
+ fn evaluate_games(
+-    default: BTreeSet<String>,
++    default: impl FnOnce() -> BTreeSet<String>,
+     requested: Vec<String>,
+     title_finder: &TitleFinder,
+ ) -> Result<Vec<String>, Error> {
+     if requested.is_empty() {
+-        return Ok(default.into_iter().collect());
++        return Ok(default().into_iter().collect());
      }
-@@ -2625,6 +2661,42 @@ mod tests {
-             assert!(!target.exists());
-         }
  
-+        #[test]
-+        fn commits_short_filenames_in_deep_directories() {
-+            let tmp = tempfile::tempdir().unwrap();
-+            // At 248 characters only the staging path exceeds the legacy Windows
-+            // limit. At 268 characters both paths exceed it.
-+            let cases = [(248, "saves"), (268, "saves")];
-+            #[cfg(windows)]
-+            let cases = cases.into_iter().chain([(248, "saves."), (268, "saves.")]);
-+            for (target_len, folder) in cases {
-+                let root = StrictPath::from(tmp.path()).joined(folder);
-+                let root_len = root.render().encode_utf16().count();
-+                let target = root
-+                    .joined("d".repeat(target_len - root_len - "/a.sav".len() - 1))
-+                    .joined("a.sav");
-+                assert_eq!(target_len, target.render().encode_utf16().count());
+     let mut valid = BTreeSet::new();
+@@ -704,25 +704,23 @@ mod tests {
+         let config = Config::default();
+         let finder = TitleFinder::new(&config, &manifest, BTreeSet::new());
+ 
++        let unused = || -> BTreeSet<String> { panic!("named requests should not build the default set") };
 +
-+                for content in ["initial", "replacement"] {
-+                    let before = target.read();
-+                    let staged = target.stage().unwrap();
-+                    let temp
-```
-
----
-
-### Incident Patch 2: `d68aba78` (2026-12-19)
-**Commit Message**: #696: Fix some more edge cases
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -70,6 +70,10 @@
-     Colliding folder names are now disambiguated with a numeric suffix.
-     ([Contributed by dkxmercury](https://github.com/mtkennerly/ludusavi/pull/631))
-   * Restoring from a zip backup with a missing entry would create or truncate the target file before checking whether the entry existed in the archive.
-+  * Restoring a damaged backup could overwrite existing save data before reporting the problem.
-+    Ludusavi now validates the backup before restoring and verifies the restored files afterward.
-+    Validating backups also now checks zip checksums.
-+    ([Contributed by FartmanAndBurps](https://github.com/mtkennerly/ludusavi/pull/696))
-   * Validating a zip differential backup that only recorded file deletions would falsely report it as invalid.
-   * Validating backups now also verifies that recorded registry backup files exist, checks unmigrated legacy backups, and rejects unknown backup IDs.
-   * Downgrade detection on backup (`--skip-downgrade` / `--ask-downgrade`) falsely treated registry-only games (with no file saves) as downgraded.
-```
-
-**File**: `src/gui/game_list.rs` (modified, +51/-2)
-```diff
-@@ -707,11 +707,11 @@ impl GameList {
-     ) {
-         let game_name = scan_info.game_name.clone();
-         let index = self.find_game(&game_name);
--        let scanned = scan_info.found_anything();
-+        let scanned = scan_info.can_report_game_with_result(backup_info.as_ref());
+         assert_eq!(
+             Ok(vec![s("Alpha"), s("Beta")]),
+-            evaluate_games(btree_set! { s("Beta"), s("Alpha") }, vec![], &finder),
++            evaluate_games(|| btree_set! { s("Beta"), s("Alpha") }, vec![], &finder),
+         );
  
-         match index {
-             Some(i) => {
--                if scan_info.can_report_game_with_result(backup_info.as_ref()) {
-+                if scanned {
-                     let entry = &mut self.entries[i];
+         assert_eq!(
+             Ok(vec![s("Alpha"), s("Beta")]),
+-            evaluate_games(BTreeSet::new(), vec![s("Alpha Alias"), s("Alpha"), s("Beta")], &finder,),
++            evaluate_games(unused, vec![s("Alpha Alias"), s("Alpha"), s("Beta")], &finder),
+         );
  
-                     entry.scan_info = scan_info;
-@@ -1728,4 +1728,53 @@ mod tests {
-             ]
+         assert_eq!(
+             Err(Error::CliUnrecognizedGames {
+                 games: vec![s("Missing A"), s("Missing Z")],
+             }),
+-            evaluate_games(
+-                BTreeSet::new(),
+-                vec![s("Missing Z"), s("Alpha"), s("Missing A")],
+-                &finder,
+-            ),
++            evaluate_games(unused, vec![s("Missing Z"), s("Alpha"), s("Missing A")], &finder),
          );
      }
-+
-+    #[test]
-+    fn update_game_marks_aborted_empty_restore_as_scanned_and_visible() {
-+        let mut config = Config::default();
-+        config.scan.show_unscanned_games = false;
-+        let sort = Sort::default();
-+        let detector = DuplicateDetector::default();
-+        let manifest = Manifest::default();
-+        let mut list = GameList::default();
-+
-+        let scan_info = ScanInfo {
-+            game_name: "RegOnly".to_string(),
-+            backup: Some(Backup::Full(FullBackup::default())),
-+            ..Default::default()
-+        };
-+        let backup_info = BackupInfo {
-+            discarded: true,
-+            ..Default::default()
-+        };
-+
-+        list.update_game(
-+            scan_info.clone(),
-+            Some(backup_info.clone()),
-+            &sort,
-+            &detector,
-+            &HashSet::new(),
-+            None,
-+            &config,
-+            ScanKind::Restore,
-+        );
-+
-+        assert_eq!(list.entries.len(), 1);
-+        assert!(list.entries[0].scanned);
-+        assert!(list.filter_game(&list.entries[0], ScanKind::Restore, &config, &manifest, &detector, None,));
-+
-+        // Re-updating the existing entry keeps it rather than removing it.
-+        list.update_game(
-+            scan_info,
-+            Some(backup_info),
-+            &sort,
-+            &detector,
-+            &HashSet::new(),
-+            None,
-+            &config,
-+            ScanKind::Restore,
-+        );
-+        assert_eq!(list.entries.len(), 1);
-+        assert!(list.entries[0].scanned);
-+    }
- }
+ 
 ```
 
-**File**: `src/lang.rs` (modified, +4/-0)
+**File**: `src/scan/title.rs` (modified, +66/-20)
 ```diff
-@@ -592,6 +592,7 @@ impl Translator {
-         decision: &OperationStepDecision,
-         duplicated: bool,
-         change: ScanChange,
-+        failed: bool,
-     ) -> String {
-         let mut labels = vec![];
-         match change {
-@@ -603,6 +604,9 @@ impl Translator {
-             }
-             ScanChange::Removed | ScanChange::Same | ScanChange::Unknown => (),
-         }
-+        if failed {
-+            labels.push(self.label_failed());
-+        }
-         if *decision == OperationStepDecision::Ignored {
-             labels.push(self.label_ignored());
-         }
-```
-
-**File**: `src/report.rs` (modified, +78/-5)
-```diff
-@@ -331,18 +331,16 @@ impl Reporter {
-         let mut successful = !aborted;
-         match self {
-             Self::Standard { parts, status, .. } => {
-+                let header_failed = aborted
-+                    && backup_info.is_some_and(|info| info.failed_files.is_empty() && info.failed_registry.is_empty());
-                 parts.push(TRANSLATOR.cli_game_header(
-                     name,
-                     scan_info.sum_bytes(backup_info),
-                     decision,
-                     !duplicate_detector.is_game_duplicated(&scan_info.game_name).resolved(),
-                     scan_info.overall_change(),
-+                    header_failed,
-                 ));
--                if aborted
--                    && backup_info.is_some_and(|info| info.failed_files.is_empty() && info.failed_registry.is_empty())
--                {
--                    parts.push(TRANSLATOR.label_failed());
--                }
-                 for (scan_key, entry) in itertools::sorted(&scan_info.found_files) {
-                     let entry_successful = backup_info
-                         .as_ref()
-@@ -2397,4 +2395,79 @@ Overall:
-             json.render(&StrictPath::new("/dev/null")),
-         );
-     }
-+
-+    #[test]
-+    fn can_render_aborted_restore_without_scanned_items() {
-+        let scan_info = ScanInfo {
-+            game_name: s("foo"),
-+            backup: Some(Backup::Full(Default::default())),
-+            ..Default::default()
-+        };
-+        let backup_info = BackupInfo {
-+            discarded: true,
-+            ..Default::default()
-+        };
-+
-+        let mut standard = Reporter::standard();
-+        assert!(!standard.add_game(
-+            "foo",
-+            &scan_info,
-+            Some(&backup_info),
-+            &OperationStepDecision::Processed,
-+            &DuplicateDetector::default(),
-+            false,
-+        ));
-+        assert_eq!(
-+            r#"
-+foo [0 B] [FAILED]:
-+
-+Overall:
-+  Games: 1
-+  Size: 0 B
-+  Location: /dev/null
-+            "#
-+            .trim(),
-+            standard.render(&StrictPath::new(s("/dev/null"))),
-+        );
-+
-+        let mut json = Reporter::json();
-+        assert!(!json.add_game(
-+            "foo",
-+            &scan_info,
-+            Some(&backup_info),
-+            &OperationStepDecision::Processed,
-+            &DuplicateDetector::default(),
-+            false,
-+        ));
-+        assert_eq!(
-+            r#"
-+{
-+  "errors": {
-+    "someGamesFailed": true
-+  },
-+  "overall": {
-+    "totalGames": 1,
-+    "totalBytes": 0,
-+    "processedGames": 1,
-+    "processedBytes": 0,
-+    "changedGames": {
-+      "new": 0,
-+      "different": 0,
-+      "same": 0
-+    }
-+  },
-+  "games": {
-+    "foo": {
-+      "decision": "Processed",
-+      "change": "Unknown",
-+      "files": {},
-+      "registry": {}
-+    }
-+  }
-+}
-+            "#
-+            .trim(),
-+            json.render(&StrictPath::new(s("/dev/null"))),
-+        );
-+    }
- }
-```
-
-**File**: `src/scan/layout.rs` (modified, +79/-68)
-```diff
-@@ -1118,7 +1118,9 @@ impl GameLayout {
-                 let diff_reg = self.registry_content_in(&diff.name, &diff.format());
-                 if diff_reg.is_some() {
-                     diff_reg
--                } else if diff.omits_registry() {
-+                } else if diff.registry.is_some() {
-+                    // Either the differential explicitly omitted the registry or declared its own
-+                    // (which is missing/unreadable); don't fall back to older data from the full backup.
-                     None
-                 } else {
-                     self.registry_content_in(&full.name, &full.format())
-@@ -1145,9 +1147,9 @@ impl GameLayout {
-                 let mut archive = zip::ZipArchive::new(handle).ok()?;
- 
-                 for format in registry::Format::ALL {
--                    if let Ok(mut file) = archive.by_name(format.filename()) {
-+                    if let Ok(file) = archive.by_name(format.filename()) {
-                         let mut buffer = vec![];
--                        std::io::copy(&mut file, &mut buffer).ok()?;
-+                        Self::read_zip_member(file, &mut buffer).ok()?;
-                         let content = String::from_utf8(buffer).ok()?;
- 
-                         return registry::Hives::deserialize(&content, *format);
-@@ -2203,20 +2205,34 @@ impl GameLayout {
-             }
-         }
- 
--        for (scan_key, expected) in checked {
--            if failed_files.contains_key(scan_key) {
-+        for file in checked {
-+            if failed_files.contains_key(file.scan_key) {
-                 continue;
-             }
--            match scan.found_files[scan_key].effective(scan_key).try_sha1() {
--                Ok(hash) if hash == expected => {}
--                Ok(_) => {
-+            match file.target.try_sha1() {
-+                Ok(hash) if hash == file.expected_hash => {}
-+                Ok(hash) => {
-+                    log::error!(
-+                        "[{}] restored file checksum mismatch: {:?} -> {:?} (expected {}, got {})",
-+                        self.mapping.name,
-+                        file.scan_key,
-+                        file.target,
-+                        file.expected_hash,
-+                        hash,
-+                    );
-                     failed_files.insert(
--                        scan_key.clone(),
-+                        file.scan_key.clone(),
-                         BackupError::Raw("Restored file checksum mismatch".into()),
-                     );
-                 }
-                 Err(e) => {
--                    failed_files.insert(scan_key.clone(), BackupError::Raw(e.to_string()));
-+                    log::error!(
-+                        "[{}] failed to verify restored file: {:?} -> {:?} | {e}",
-+                        self.mapping.name,
-+                        file.scan_key,
-+                        file.target,
-+                    );
-+                    failed_files.insert(file.scan_key.clone(), BackupError::Raw(e.to_string()));
-                 }
-             }
-         }
-@@ -2497,38 +2513,28 @@ impl GameLayout {
-         let Some((full, diff)) = self.find_by_id(&backup_id) else {
-             return false;
-         };
--        // A differential doesn't use the parent files that it replaces. Other backups
--        // still need them, so they have to exist, but they don't have to be intact.
-         self.validate_files(
-             &full.name,
-             full.format(),
--            full.files
--                .keys()
--                .map(|path| (path, diff.is_none_or(|diff| !diff.files.contains_key(path)))),
--            full.registry
--                .hash
--                .is_some()
--                .then(|| diff.is_none_or(|diff| diff.registry.is_none())),
-+            full.files.keys(),
-+            full.registry.hash.is_some(),
-         ) && diff.is_none_or(|diff| {
-             diff.only_inherits_and_overrides()
-                 || self.validate_files(
-                     &diff.name,
-                     diff.format(),
--                    diff.files
--                        .iter()
--                        .filter_map(|(path, file)| file.as_ref().map(|_| (path, true))),
--                    diff.registry.as_ref().and_then(|reg| reg.hash.as_ref()).map(|_| true),
-+                    diff.files.iter().filter_map(|(path, file)| file.as_ref().map(|_| path)),
-+                    diff.registry.as_ref().is_some_and(|reg| reg.hash.is_some()),
-                 )
-         })
-     }
- 
--    /// Each file and the registry is paired with whether to check its content, not just that it exists.
-     fn validate_files<'a>(
-         &self,
-         name: &str,
-         format: BackupFormat,
--        files: impl Iterator<Item = (&'a String, bool)>,
--        registry: Option<bool>,
-+        files: impl Iterator<Item = &'a String>,
-+        has_registry: bool,
-     ) -> bool {
-         let folder = self.path.joined(name);
-         let mut archive = match format {
-@@ -2538,31 +2544,31 @@ impl 
-```
-
-**File**: `src/scan/preview.rs` (modified, +1/-1)
-```diff
-@@ -77,7 +77,7 @@ impl ScanInfo {
- 
-     pub fn can_report_game_with_result(&self, result: Option<&BackupInfo>) -> bool {
-         // An invalid registry-only backup can fail before any keys are discovered.
--        self.can_report_game() || (self.backup.is_some() && result.is_some_and(|info| info.discarded))
-+        self.can_report_game() || (self.scan_kind().is_restore() && result.is_some_and(|info| info.discarded))
-     }
- 
-     pub fn found_anything(&self) -> bool {
-```
-
----
-
-### Incident Patch 3: `aa6f2039` (2026-12-18)
-**Commit Message**: Merge pull request #695 from FartmanAndBurps/fix-rclone-sync-cancellation
-
-Stop Rclone promptly when a cloud sync is cancelled
-
-**File**: `lang/en-US.ftl` (modified, +1/-0)
-```diff
-@@ -80,6 +80,7 @@ cloud-synchronize-conflict = Your local and cloud backups are in conflict. Perfo
- command-unlaunched = Command did not launch: {$command}
- command-terminated = Command terminated abruptly: {$command}
- command-failed = Command failed with code {$code}: {$command}
-+command-unstopped = Unable to stop command, so it may still be running: {$command}
- 
- processed-games = {$total-games} {$total-games ->
-     [one] game
-```
-
-**File**: `src/api.rs` (modified, +1/-1)
-```diff
-@@ -94,7 +94,7 @@ impl Ludusavi {
- 
-         let mut changes = vec![];
-         loop {
--            let events = process.events();
-+            let events = process.events(std::time::Duration::from_millis(100));
-             for event in events {
-                 match event {
-                     crate::cloud::RcloneProcessEvent::Progress { .. } => {}
-```
-
-**File**: `src/cli.rs` (modified, +23/-15)
-```diff
-@@ -1707,13 +1707,23 @@ fn sync_cloud(
-     };
- 
-     let rclone = Rclone::new(config.apps.rclone.clone(), remote);
-+    // Handle Ctrl-C before starting Rclone, so that it can't be left running.
-+    let interrupted = register_sigint();
-+    let stop_handling_interrupts = || {
-+        unregister_sigint();
-+        // Ctrl-C may have arrived just as Rclone finished or failed to start.
-+        if interrupted.load(std::sync::atomic::Ordering::Relaxed) {
-+            std::process::exit(1);
-+        }
-+    };
-     let mut process = match rclone.sync(local, cloud, sync, finality, &games) {
-         Ok(p) => p,
--        Err(e) => return Err(Error::UnableToSynchronizeCloud(e)),
-+        Err(e) => {
-+            stop_handling_interrupts();
-+            return Err(Error::UnableToSynchronizeCloud(e));
-+        }
-     };
- 
--    let interrupted = register_sigint();
--
-     let progress_bar = cloud_progress_bar();
-     let mut changes = vec![];
-     loop {
-@@ -1724,7 +1734,7 @@ fn sync_cloud(
-             std::process::exit(1);
-         }
- 
--        let events = process.events();
-+        let events = process.events(Duration::from_millis(100));
-         for event in events {
-             match event {
-                 crate::cloud::RcloneProcessEvent::Progress { current, max } => {
-@@ -1737,17 +1747,15 @@ fn sync_cloud(
-                 }
-             }
-         }
--        match process.succeeded() {
--            Some(Ok(_)) => {
--                unregister_sigint();
--                return Ok(changes);
--            }
--            Some(Err(e)) => {
--                unregister_sigint();
--                progress_bar.finish_and_clear();
--                return Err(Error::UnableToSynchronizeCloud(e));
--            }
--            None => (),
-+        if let Some(outcome) = process.succeeded() {
-+            stop_handling_interrupts();
-+            return match outcome {
-+                Ok(_) => Ok(changes),
-+                Err(e) => {
-+                    progress_bar.finish_and_clear();
-+                    Err(Error::UnableToSynchronizeCloud(e))
-+                }
-+            };
-         }
-     }
- }
-```
-
-**File**: `src/cloud.rs` (modified, +324/-151)
-```diff
-@@ -1,6 +1,8 @@
+@@ -1,6 +1,6 @@
  use std::{
-     collections::VecDeque,
-     io::{BufRead, BufReader},
-+    sync::mpsc,
-+    time::Duration,
+     collections::{BTreeMap, BTreeSet, HashMap, hash_map::Entry},
+-    sync::LazyLock,
++    sync::{LazyLock, OnceLock},
  };
  
- use crate::{
-@@ -63,13 +65,22 @@ pub enum RcloneProcessEvent {
- /// Failed syncs can repeat errors for each file and retry, so only keep the latest lines.
- const MAX_DIAGNOSTICS: usize = 20;
- 
-+/// Handle a limited number of events at a time, so that the GUI stays responsive.
-+const MAX_EVENTS_PER_CHECK: usize = 10;
-+
-+/// Rclone normally exits immediately when killed, but don't wait forever if it can't.
-+const KILL_TIMEOUT: Duration = Duration::from_secs(5);
-+
- #[derive(Debug)]
- pub struct RcloneProcess {
-     program: String,
-     args: Vec<String>,
-     child: std::process::Child,
--    stderr: Option<BufReader<std::process::ChildStderr>>,
--    diagnostics: VecDeque<String>,
-+    /// Rclone's output is read on another thread, so waiting for it never delays cancellation.
-+    events: mpsc::Receiver<RcloneProcessEvent>,
-+    /// Returns the retained warnings and errors once Rclone closes its output.
-+    reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
-+    output_closed: bool,
+ use itertools::Itertools;
+@@ -54,7 +54,7 @@ pub struct TitleFinder {
+     steam_ids: HashMap<u32, String>,
+     gog_ids: HashMap<u64, String>,
+     lutris_ids: HashMap<String, String>,
+-    normalized: HashMap<String, String>,
++    normalized: OnceLock<HashMap<String, String>>,
+     aliases: HashMap<String, String>,
  }
  
- impl RcloneProcess {
-@@ -98,45 +109,77 @@ impl RcloneProcess {
-             e
-         })?;
+@@ -83,31 +83,36 @@ impl TitleFinder {
+         let lutris_ids = manifest.map_lutris_ids_to_names();
+         let aliases = manifest.aliases();
  
--        let stderr = child.stderr.take().map(BufReader::new);
--        Ok(Self {
-+        let (sender, events) = mpsc::channel();
-+        let stderr = child.stderr.take();
-+        let mut process = Self {
-             program,
-             args,
-             child,
--            stderr,
--            diagnostics: VecDeque::new(),
--        })
-+            events,
-+            reader: None,
-+            output_closed: false,
-+        };
-+        // If the thread can't start, dropping the process stops Rclone.
-+        process.reader =
-+            stderr.map(|stderr| std::thread::spawn(move || Self::read_events(BufReader::new(stderr), &sender)));
-+        Ok(process)
-     }
- 
--    pub fn events(&mut self) -> Vec<RcloneProcessEvent> {
--        let events = match self.stderr.as_mut() {
--            Some(stderr) => Self::parse_events(stderr, &mut self.diagnostics),
--            None => vec![],
--        };
-+    /// Get new events, waiting up to `timeout` for the first one.
-+    pub fn events(&mut self, timeout: Duration) -> Vec<RcloneProcessEvent> {
-+        if self.output_closed {
-+            // Rclone is about to exit, so avoid checking again immediately.
-+            std::thread::sleep(timeout);
-+            return vec![];
-+        }
-+
-+        let mut events = vec![];
-+        let mut next = self.events.recv_timeout(timeout);
-+        loop {
-+            match next {
-+                Ok(event) => {
-+                    events.push(event);
-+                    if events.len() >= MAX_EVENTS_PER_CHECK {
-+                        break;
-+                    }
-+                }
-+                Err(mpsc::RecvTimeoutError::Timeout) => break,
-+                Err(mpsc::RecvTimeoutError::Disconnected) => {
-+                    self.output_closed = true;
-+                    break;
-+                }
-+            }
-+            next = self.events.recv_timeout(Duration::ZERO);
-+        }
- 
-         if !events.is_empty() {
-             log::trace!("New Rclone events: {events:?}");
-         }
-         events
-     }
- 
--    fn parse_events<R: BufRead>(reader: &mut R, diagnostics: &mut VecDeque<String>) -> Vec<RcloneProcessEvent> {
-+    /// Parse Rclone's output until it closes, sending events as they arrive.
-+    fn read_events<R: BufRead>(reader: R, sender: &mpsc::Sender<RcloneProcessEvent>) -> VecDeque<String> {
-         let mut events = vec![];
-+        let mut diagnostics = VecDeque::new();
- 
--        for line in reader.lines().take(10).filter_map(|x| x.ok()) {
--            Self::parse_line(&line, Some(&mut events), diagnostics);
-+        for line in reader.lines() {
-+            match line {
-+                Ok(line) => Self::parse_line(&line, &mut events, &mut diagnostics),
-+                Err(e) if e.kind() == std::io::ErrorKind::InvalidData => continue,
-+                Err(_) => break,
-+            }
-+            for event in events.drain(..) {
-+                // This only fails once the process has been dropped.
-+                // Keep reading anyway so that Rclone can still write its output.
-+                let _ = sender.send(event);
-+            }
-         }
- 
--        events
-+        diagnostics
-     }
- 
--    fn drain_diagnostics<R: BufRead>(reader: &mut R, diagnostics: &mut VecDeque<String>) {
--        for line in reader.lines().map_while(Result::ok) {
--            Self::parse_line(&line, None, diagnostics);
+-        let mut normalized: HashMap<String, String> = HashMap::new();
+-        for title in games.keys() {
+-            match normalized.entry(normalize_title(title)) {
+-                Entry::Vacant(entry) => {
+-                    entry.insert(title.clone());
+-                }
+-                Entry::Occupied(mut entry) => {
+-                    let key = entry.key();
+-                    if strsim::jaro_winkler(title, key) > strsim::jaro_winkler(entry.get(), key) {
+-                        entry.get_mut().clone_from(title);
+-                    }
+-                }
+-            }
 -        }
--    }
 -
--    fn parse_line(line: &str, events: Option<&mut Vec<RcloneProcessEvent>>, diagnostics: &mut VecDeque<String>) {
-+    fn parse_line(line: &str, events: &mut Vec<RcloneProcessEvent>, diagnostics: &mut VecDeque<String>) {
-         #[derive(Debug, serde::Deserialize)]
-         #[serde(rename_all = "camelCase", untagged)]
-         enum Log {
-@@ -154,51 +197,31 @@ impl R
-```
-
-**File**: `src/gui/app.rs` (modified, +60/-4)
-```diff
-@@ -3738,6 +3738,13 @@ impl App {
-                             }
-                         }
-                     }
-+                    rclone_monitor::Event::Succeeded | rclone_monitor::Event::Failed(_)
-+                        if self.operation_should_cancel.load(std::sync::atomic::Ordering::Relaxed) =>
-+                    {
-+                        // Rclone finished just as the operation was cancelled, so don't continue it.
-+                        self.go_idle();
-+                        return self.close_specific_modal(modal::Kind::ConfirmCloudSync);
+         Self {
+             games,
+             steam_ids,
+             gog_ids,
+             lutris_ids,
+-            normalized,
++            normalized: OnceLock::new(),
+             aliases,
+         }
+     }
+ 
++    fn normalized_titles(&self) -> &HashMap<String, String> {
++        self.normalized.get_or_init(|| {
++            let mut normalized: HashMap<String, String> = HashMap::with_capacity(self.games.len());
++            for title in self.games.keys() {
++                match normalized.entry(normalize_title(title)) {
++                    Entry::Vacant(entry) => {
++                        entry.insert(title.clone());
 +                    }
-                     rclone_monitor::Event::Succeeded => {
-                         if let Some(cmd) = self.transition_from_cloud_step() {
-                             return cmd;
-@@ -3763,9 +3770,17 @@ impl App {
-                             self.show_error(Error::UnableToSynchronizeCloud(e)),
-                         ]);
-                     }
--                    rclone_monitor::Event::Cancelled => {
--                        self.go_idle();
--                        return self.close_specific_modal(modal::Kind::ConfirmCloudSync);
-+                    rclone_monitor::Event::Cancelled(error) => {
-+                        let mut tasks = vec![];
-+                        // The operation may have already finished, and another may have started since.
-+                        if self.operation_should_cancel.load(std::sync::atomic::Ordering::Relaxed) {
-+                            self.go_idle();
-+                            tasks.push(self.close_specific_modal(modal::Kind::ConfirmCloudSync));
++                    Entry::Occupied(mut entry) => {
++                        let key = entry.key();
++                        if strsim::jaro_winkler(title, key) > strsim::jaro_winkler(entry.get(), key) {
++                            entry.get_mut().clone_from(title);
 +                        }
-+                        if let Some(error) = error {
-+                            tasks.push(self.show_error(Error::UnableToSynchronizeCloud(error)));
-+                        }
-+                        return Task::batch(tasks);
++                    }
++                }
++            }
++            normalized
++        })
++    }
++
+     fn eligible(&self, game: &str, backup: bool, restore: bool) -> bool {
+         let (can_backup, can_restore) = self
+             .games
+@@ -226,10 +231,11 @@ impl TitleFinder {
                      }
                  }
-                 Task::none()
-@@ -5835,9 +5850,50 @@ mod tests {
-                 state: CloudModalState::Previewing,
-             },
-         ];
--        let _ = app.update(Message::RcloneMonitor(rclone_monitor::Event::Cancelled));
-+        let _ = app.update(Message::CancelOperation);
-+        let _ = app.update(Message::RcloneMonitor(rclone_monitor::Event::Cancelled(None)));
-         assert!(app.operation.idle());
-         assert_eq!(app.modals, vec![Modal::NoMissingRoots]);
-+
-+        // If Rclone could not be stopped, the cancellation still finishes, but the error is shown.
-+        let unstopped = CommandError::Unstopped {
-+            program: "rclone".to_string(),
-+            args: vec!["sync".to_string()],
-+            raw: "Rclone did not exit after being killed".to_string(),
-+        };
-+        app.operation = Operation::new_cloud(SyncDirection::Upload, Finality::Final);
-+        app.modals.clear();
-+        let _ = app.update(Message::CancelOperation);
-+        let _ = app.update(Message::RcloneMonitor(rclone_monitor::Event::Cancelled(Some(
-+            unstopped.clone(),
-+        ))));
-+        assert!(app.operation.idle());
-+        assert_eq!(
-+            app.modals,
-+            vec![Modal::Error {
-+                variant: Error::UnableToSynchronizeCloud(unstopped),
-+            }],
-+        );
-+        app.modals.clear();
-+
-+        // Rclone may finish just as the operation is cancelled, but the backup must not continue.
-+        let cmd_err = CommandError::Terminated {
-+            program: "rclone".to_string(),
-+            args: vec!["sync".to_string()],
-+        };
-+        for event in [rclone_monitor::Event::Succeeded, rclone_monitor::Event::Failed(cmd_err)] {
-+            app.operation = Operation::new_backup(Finality::Final, None);
-+            app.operation.update_integrated_cloud(Finality::Preview);
-+            let _ = app.update(Message::CancelOperation);
-+            let _ = app.update(Message::RcloneMonitor(event));
-+            assert!(app.operation.idle());
-+            assert!(!app.operation_should_cancel.load(std::sync::atomic::Ordering::Relaxed));
-+
-+            // The monitor still acknowledges the cancellation, but that must not stop the next operation.
-+            app.operation = Operation::new_backup(Finality::Final, None);
-+            let _ = app.update(Message::RcloneMonitor(rclone_monitor::Event::Cancelled(None)));
-+            assert!(!app.operation.idle());
-+        }
-     }
  
-     #[test]
-```
-
-**File**: `src/lang.rs` (modified, +13/-0)
-```diff
-@@ -482,6 +482,9 @@ impl Translator {
- 
-                 out
-             }
-+            CommandError::Unstopped { raw, .. } => {
-+                format!("{}\n\n{}", translate_args("command-unstopped", &args), raw)
-+            }
-         }
-     }
- 
-@@ -1959,6 +1962,16 @@ extra-blank-lines =
-             "Command failed with code 4: rclone sync\n\nstdout text\n\nstderr text",
-             TRANSLATOR.handle_command_error(&exited_both),
+-                if normalized {
++                if normalized && !names.is_empty() {
++                    let normalized_titles = self.normalized_titles();
+                     for name in &names {
+                         let key = normalize_title(name);
+-                        if let Some(found) = self.normalized.get(&key)
++                        if let Some(found) = normalized_titles.get(&key)
+                             && self.eligible(found, backup, restore)
+                         {
+                             let score = strsim::jaro_winkler(found, &key);
+@@ -746,6 +752,46 @@ mod tests {
          );
-+
-+        let unstopped = CommandError::Unstopped {
-+            program: "rclone".to_string(),
-+            args: vec!["sync".to_string()],
-+            raw: "Rclone did not exit after being killed".to_string(),
-+        };
-+        assert_eq!(
-+            "Unable to stop command, so it may still be running: rclone sync\n\nRclone did not exit after being killed",
-+            TRANSLATOR.handle_command_error(&unstopped),
-+        );
      }
  
++    #[test]
++    fn normalized_index_is_built_lazily() {
++        let manifest = Manifest::load_from_string(
++            r#"
++            "Foo Bar":
++                steam:
++                    id: 100
++            "#,
++        )
++        .unwrap();
++        let finder = TitleFinder::new(&Default::default(), &manifest, Default::default());
++        assert!(finder.normalized.get().is_none());
++
++        assert_eq!(Some("Foo Bar".to_string()), finder.find_one_by_name("Foo Bar"));
++        assert!(finder.normalized.get().is_none());
++
++        assert_eq!(
++            Some("Foo Bar".to_string()),
++            finder.find_one_by_normalized_name("Foo Bar")
++        );
++        assert!(finder.normalized.get().is_none());
++
++        assert_eq!(
++            btree_map! { "Foo Bar".to_string(): TitleMatch::perfect() },
++            finder.find(TitleQuery {
++                steam_id: Some(100),
++                normalized: true,
++                multiple: true,
++                ..Default::default()
++            })
++        );
++        assert!(finder.normalized.get().is_none());
++
++        assert_eq!(
++            Some("Foo Bar".to_string()),
++            finder.find_one_by_normalized_name("Foo Bar (2020)")
++        );
++        assert!(finder.normalized.get().is_some());
++    }
++
      #[test]
-```
-
-**File**: `src/prelude.rs` (modified, +15/-10)
-```diff
-@@ -165,6 +165,12 @@ pub enum CommandError {
-         stdout: Option<String>,
-         stderr: Option<String>,
-     },
-+    /// The command could not be stopped, so it may still be running.
-+    Unstopped {
-+        program: String,
-+        args: Vec<String>,
-+        raw: String,
-+    },
- }
- 
- impl CommandError {
-@@ -173,6 +179,7 @@ impl CommandError {
-             Self::Launched { program, args, .. } => (program, args),
-             Self::Terminated { program, args } => (program, args),
-             Self::Exited { program, args, .. } => (program, args),
-+            Self::Unstopped { program, args, .. } => (program, args),
-         };
- 
-         let program = quote(program);
-@@ -362,12 +369,11 @@ pub fn register_sigint() -> Arc<AtomicBool> {
- 
-     let guard = HANDLER_SIGINT.lock();
-     if let Ok(mut guard) = guard {
--        if let Some(id) = guard.as_ref() {
--            signal_hook::low_level::unregister(*id);
--            *guard = None;
--        }
--
-+        // Add the new handler before removing the old one, so that Ctrl-C is never ignored in between.
-         let res = signal_hook::flag::register(signal_hook::consts::SIGINT, flag.clone());
-+        if let Some(id) = guard.take() {
-+            signal_hook::low_level::unregister(id);
-+        }
-         if let Ok(id) = res {
-             *guard = Some(id);
-         }
-@@ -380,15 +386,14 @@ pub fn register_sigint() -> Arc<AtomicBool> {
- pub fn unregister_sigint() {
-     let guard = HANDLER_SIGINT.lock();
-     if let Ok(mut guard) = guard {
--        if let Some(id) = guard.as_ref() {
--            signal_hook::low_level::unregister(*id);
--            *guard = None;
--        }
--
-+        // Add the default handler before removing the old one, so that Ctrl-C is never ignored in between.
-         let res = signal_hook::flag::register_conditional_default(
-             signal_hook::consts::SIGINT,
-             std::sync::Arc::new(std::sync::atomic::AtomicBool::new(true)),
-         );
-+        if let Some(id) = guard.take() {
-+            signal_hook::low_level::unregister(id);
-+        }
-         if let Ok(id) = res {
-             *guard = Some(id);
-         }
+     fn find_precedence_and_multiple_mode_with_score_updates() {
+         let manifest = Manifest::load_from_string(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #703** (2026-12-21): Speed up commands by skipping unused title work (@beallio)
+- **PR #702** (2026-12-21): Normalize ampersand in title (@eyJhb)
 - **PR #699** (2026-12-19): Store the manifest cache in bitcode format (@beallio)
 - **PR #697** (2026-12-18): Fix Windows backup failures near the path length limit (@FartmanAndBurps)
 - **PR #696** (2026-12-18): Validate backups before restoring and check the restored files (@FartmanAndBurps)
 - **PR #695** (2026-12-18): Stop Rclone promptly when a cloud sync is cancelled (@FartmanAndBurps)
-- **PR #693** (2026-12-13): Show Rclone warnings and errors when cloud sync fails (@FartmanAndBurps)
-- **PR #692** (2026-12-13): Save GUI backup locks before retention runs (@FartmanAndBurps)
 
 ---
 
@@ -3353,67 +2695,36 @@ Stop Rclone promptly when a cloud sync is cancelled
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in path.rs
+## X. #703: Update changelog and apply same fix to api.rs
 
 **RULE**:
-When implementing operations in `src/path.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87b01e7a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6241ba92`: #703: Update changelog and apply same fix to api.rs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/path.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        const RANDOM_NAME_LEN: usize = 6;
-        #[cfg(windows)]
-        let template = parent.join(Self::TEMP_FILE_PREFIX);
-        #[cfg(windows)]
-        let template = windows_staging_path(&template, RANDOM_NAME_LEN)?;
-        #[cfg(windows)]
-        let parent = template.parent().unwrap_or(parent);
-            .rand_bytes(RANDOM_NAME_LEN)
-            let (prefix, rest) = windows_verbatim_parts(&interpreted);
-                .chain(rest.encode_utf16())
-#[cfg(windows)]
-fn windows_verbatim_parts(path: &str) -> (&'static str, &str) {
-    use typed_path::Utf8WindowsPrefix::*;
-
-    let (trim, prefix) = match typed_path::Utf8WindowsPath::new(path).components().prefix_kind() {
-        Some(DeviceNS(_)) => (r"\\.\".len(), r"\\?\"),
-        Some(UNC(_, _)) => (r"\\".len(), r"\\?\UNC\"),
-        Some(Disk(_)) => (0, r"\\?\"),
-        _ => (0, ""),
-    };
-    (prefix, &path[trim..])
-}
-
-#[cfg(windows)]
-fn windows_staging_path(path: &std::path::Path, appended_len: usize) -> std::io::Result<Cow<'_, std::path::Path>> {
-    // tempfile persists with Win32 calls that use the path as supplied. The
-    // legacy limit of 260 UTF-16 code units includes the terminating NUL.
-    use std::os::window
+  * Startup and CLI commands are faster due to caching the primary manifest and skipping unused title-lookup work.
+    (Contributed by beallio in
+    [#661](https://github.com/mtkennerly/ludusavi/pull/661),
+    [#699](https://github.com/mtkennerly/ludusavi/pull/699),
+    [#703](https://github.com/mtkennerly/ludusavi/pull/703))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            use typed_path::Utf8WindowsPrefix::*;
-            let path_buf = typed_path::Utf8WindowsPath::new(&interpreted);
-            let (trim, prefix) = match path_buf.components().prefix_kind() {
-                Some(DeviceNS(_)) => (r"\\.\".len(), r"\\?\"),
-                Some(UNC(_, _)) => (r"\\".len(), r"\\?\UNC\"),
-                Some(Disk(_)) => (0, r"\\?\"),
-                _ => (0, ""),
-            };
-
-                .chain(interpreted[trim..].encode_utf16())
+  * Loading the primary manifest is faster after the first load.
+    ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/661))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87b01e7a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6241ba92` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

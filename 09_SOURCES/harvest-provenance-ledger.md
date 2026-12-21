@@ -20882,3 +20882,7 @@ Every entry in this ledger must capture:
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `86cdabee` | Multi-dimensional audit evidence | 2026-12-21T22:05:28.624Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `c2a96548` | Multi-dimensional audit evidence | 2026-12-21T22:05:31.827Z |
 | `learn-dom-d-3526eda1` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-21T22:06:11.686Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `6241ba92` | Multi-dimensional audit evidence | 2026-12-21T22:21:36.865Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `02dcfb37` | Multi-dimensional audit evidence | 2026-12-21T22:21:46.828Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `d8f26741` | Multi-dimensional audit evidence | 2026-12-21T22:21:47.403Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `41a2347c` | Multi-dimensional audit evidence | 2026-12-21T22:21:50.157Z |

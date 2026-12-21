@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T22:06:21.834Z",
+  "last_updated": "2026-12-21T22:22:03.309Z",
   "directives": [
     {
       "id": "CD-001",
@@ -177230,6 +177230,77 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A4F1E6-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-B33L",
+      "directive_title": "#703: Update changelog and apply same fix to api.rs",
+      "source_repo": "mtkennerly-ludusavi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B33L-703-update-changelog-and-apply-same-fix-to-api-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-B6N1",
+      "directive_title": "a panic in the PCL binder when a union discriminator is not a string",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B6N1-a-panic-in-the-pcl-binder-when-a-union-discriminator-is-not-a-string.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-B86L",
+      "directive_title": ".policy.yml: add holiday freeze merge gate",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B86L-policy-yml-add-holiday-freeze-merge-gate.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-AYDB",
+      "directive_title": "take the credential revision lock under the caller's lease",
+      "source_repo": "volcengine/OpenViking",
+      "source_commit": "41a2347c",
+      "staged_file": "11_INBOX/candidate-directives/CD-AYDB-take-the-credential-revision-lock-under-the-caller-s-lease.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-4A56C3",
+      "directive_title": "#703: Update changelog and apply same fix to api.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mtkennerly-ludusavi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4A56C3--703-update-changelog-and-apply-same-fix.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-6CC815",
+      "directive_title": "a panic in the PCL binder when a union discriminator is not a string",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pulumi-pulumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6CC815-a-panic-in-the-pcl-binder-when-a-union-d.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-C70B31",
+      "directive_title": ".policy.yml: add holiday freeze merge gate",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C70B31--policy-yml-add-holiday-freeze-merge-gat.md",
       "staged_date": "2026-12-21"
     }
   ]

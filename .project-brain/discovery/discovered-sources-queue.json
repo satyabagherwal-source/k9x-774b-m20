@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T22:06:12.653Z",
+  "updated_at": "2026-12-21T22:22:00.668Z",
   "stats": {
-    "total_discovered": 21430,
-    "approved_pending_harvest": 20383,
+    "total_discovered": 21441,
+    "approved_pending_harvest": 20394,
     "harvested_count": 0,
     "rejected_count": 1047,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20365,
+      "COMMUNITY_AND_EXPERT": 20376,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -464162,6 +464162,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
         "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-D8ACA010956E": {
+      "id": "SRC-D8ACA010956E",
+      "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/4bdc9e8b70965ec25d7d82751ae40c76d5d155ed/src/frontend/helpers/index.ts",
+      "title": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/4bdc9e8b70965ec25d7d82751ae40c76d5d155ed/src/frontend/helpers/index.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:21:55.107Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-FEF72759B275": {
+      "id": "SRC-FEF72759B275",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/699",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/699",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:21:55.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-D101132D980C": {
+      "id": "SRC-D101132D980C",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/703",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/703",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:21:55.965Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-A9D0EC87F815": {
+      "id": "SRC-A9D0EC87F815",
+      "url": "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/refs/heads/data/data/manifest.yaml%60",
+      "title": "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/refs/heads/data/data/manifest.yaml%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:21:56.176Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-A9BF0C44F2BE": {
+      "id": "SRC-A9BF0C44F2BE",
+      "url": "https://github.com/pulumi/pulumi/actions/runs/50866180265",
+      "title": "https://github.com/pulumi/pulumi/actions/runs/50866180265",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:21:59.266Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-965D07625D45": {
+      "id": "SRC-965D07625D45",
+      "url": "https://github.com/pulumi/pulumi/actions/runs/50866180265/job/157010057494",
+      "title": "https://github.com/pulumi/pulumi/actions/runs/50866180265/job/157010057494",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:21:59.479Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-C46B3D74BE25": {
+      "id": "SRC-C46B3D74BE25",
+      "url": "https://github.com/pulumi/pulumi/actions/runs/50889305582",
+      "title": "https://github.com/pulumi/pulumi/actions/runs/50889305582",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:21:59.738Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-55C4AC3829A8": {
+      "id": "SRC-55C4AC3829A8",
+      "url": "https://github.com/pulumi/pulumi/actions/runs/50854804403",
+      "title": "https://github.com/pulumi/pulumi/actions/runs/50854804403",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:21:59.962Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-29FCCB3937A2": {
+      "id": "SRC-29FCCB3937A2",
+      "url": "https://github.com/pulumi/pulumi/actions/runs/50854804403/job/156966436166",
+      "title": "https://github.com/pulumi/pulumi/actions/runs/50854804403/job/156966436166",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:22:00.174Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-B7D1C823D618": {
+      "id": "SRC-B7D1C823D618",
+      "url": "https://github.com/pulumi/pulumi/actions/runs/50859651564",
+      "title": "https://github.com/pulumi/pulumi/actions/runs/50859651564",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:22:00.456Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-87C2F889DF11": {
+      "id": "SRC-87C2F889DF11",
+      "url": "https://linear.app/pulumi/issue/IAC-4999",
+      "title": "https://linear.app/pulumi/issue/IAC-4999",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:22:00.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
       }
     }
   }

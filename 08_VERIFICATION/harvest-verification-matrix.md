@@ -20849,3 +20849,7 @@
 | `CYCLE-20261221-PWO3` | `2026-12-21T22:05:28.611Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | Yes (`67dd894a...`) |
 | `CYCLE-20261221-PZ5A` | `2026-12-21T22:05:31.822Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15341` | Yes (`18be77da...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T22:06:11.686Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3526EDA1` [Domain D] | Yes (`02500ef5...`) |
+| `CYCLE-20261221-ANRW` | `2026-12-21T22:21:36.860Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15342` | Yes (`87b5e998...`) |
+| `CYCLE-20261221-AVGL` | `2026-12-21T22:21:46.821Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15343` | Yes (`4c0251a1...`) |
+| `CYCLE-20261221-AVWL` | `2026-12-21T22:21:47.397Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15344` | Yes (`876cf1ad...`) |
+| `CYCLE-20261221-AY13` | `2026-12-21T22:21:50.151Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15345` | Yes (`d5c11c39...`) |

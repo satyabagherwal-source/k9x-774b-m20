@@ -4,24 +4,24 @@
 {
   "source_repository": "pulumi/pulumi",
   "source_url": "https://github.com/pulumi/pulumi",
-  "source_version": "a73dc7e7",
+  "source_version": "02dcfb37",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T08:51:59.211Z",
+  "timestamp": "2026-12-21T22:21:47.297Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pulumi-pulumi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `a73dc7e7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T08:51:59.211Z`  
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `02dcfb37`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T22:21:47.297Z`  
 > **Learning ID**: `learn-github-pulumi-pulumi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pulumi/pulumi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T08:46:55.681Z  
+> **Harvest Timestamp**: 2026-12-21T22:21:44.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26015 stars
+- **Stars / Engagement**: 26021 stars
 
 ---
 
@@ -989,18 +989,17 @@ func SetUserAgentAIAgent(agent string) {
 }
 
 func sanitizeUserAgentToken(s string) string {
-	s = strings.TrimSpace(s)
-	if s == "" {
-		return ""
-	}
-	replacer := strings.NewReplacer(
-		" ", "-",
-		"\t", "-",
-		"(", "",
-		")", "",
-		";", "",
-	)
-	return replacer.Replace(s)
+	return strings.Map(func(r rune) rune {
+		switch {
+		case r == ' ' || r == '\t':
+			return '-'
+		case r == '(' || r == ')' || r == ';':
+			return -1
+		case r < '!' || r > '~':
+			return -1
+		}
+		return r
+	}, strings.TrimSpace(s))
 }
 
 func UserAgent() string {
@@ -1135,7 +1134,7 @@ func (t *refreshableAPIAccessToken) Get(_ context.Context) (string, error) {
 func (t *refreshableAPIAccessToken) Refresh(ctx context.Context, prevAccessToken string) error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	// If another caller already refreshed while we were queued
+	// If a
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/api_endpoints.go`
@@ -1703,15 +1702,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26223** (2026-12-17): **Workflow failure: Update Automation APIs at Regenerate automation APIs**
-  *Symptoms*: ## Workflow Failure  [Update Automation APIs](https://github.com/pulumi/pulumi/blob/master/.github/workflows/update-automation-api.yml) has failed. See the list of failures below:  - [2026-12-17T18:59:09.000Z](https://github.com/pulumi/pulumi/actions/runs/50132018458)   - ❌ [Regenerate automation APIs](https://github.com/pulumi/pulumi/actions/runs/50132018458/job/154581604397): Regenerate (failure)
+- **Issue #26285** (2026-12-21): **Workflow failure: On Push at update-dev-version**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-21T18:25:37.000Z](https://github.com/pulumi/pulumi/actions/runs/50866180265)   - ❌ [update-dev-version](https://github.com/pulumi/pulumi/actions/runs/50866180265/job/157010057494): Dispatch event to docs repo (failure)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-17T22:52:38.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435735)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-21T20:31:10.000Z](https://github.com/pulumi/pulumi/actions/runs/50889305582)
 
-- **Issue #26192** (2026-12-17): **Workflow failure: Pull Request on #26167**
-  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26167  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-16T19:30:47.000Z](https://github.com/pulumi/pulumi/actions/runs/49878959659)
+- **Issue #26283** (2026-12-21): **Workflow failure: On Push at update-dev-version**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-21T17:20:11.000Z](https://github.com/pulumi/pulumi/actions/runs/50854804403)   - ❌ [update-dev-version](https://github.com/pulumi/pulumi/actions/runs/50854804403/job/156966436166): Dispatch event to docs repo (failure)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the associated PR #26167 was merged.  PR: https://github.com/pulumi/pulumi/pull/26167
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-21T17:51:50.000Z](https://github.com/pulumi/pulumi/actions/runs/50859651564)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1728,515 +1727,425 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ffd7b6e5` (2026-12-17)
-**Commit Message**: Update dependency semver to v7.8.6 [SECURITY] (#26174)
-
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [semver](https://redirect.github.com/npm/node-semver) | [`7.7.3` →
-`7.8.6`](https://renovatebot.com/diffs/npm/semver/7.7.3/7.8.6) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/semver/7.8.6?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/semver/7.7.3/7.8.6?slim=true)
-|
-| [semver](https://redirect.github.com/npm/node-semver) | [`7.5.4` →
-`7.8.6`](https://renovatebot.com/diffs/npm/semver/7.5.4/7.8.6) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/semver/7.8.6?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/semver/7.5.4/7.8.6?slim=true)
-|
-| [semver](https://redirect.github.com/npm/node-semver) | [`7.8.5` →
-`7.8.6`](https://renovatebot.com/diffs/npm/semver/7.8.5/7.8.6) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/semver/7.8.6?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/semver/7.8.5/7.8.6?slim=true)
-
-**File**: `sdk/nodejs/package-lock.json` (modified, +5/-5)
-```diff
-@@ -1,12 +1,12 @@
- {
-     "name": "@pulumi/pulumi",
--    "version": "3.281.0",
-+    "version": "3.282.0",
-     "lockfileVersion": 3,
-     "requires": true,
-     "packages": {
-         "": {
-             "name": "@pulumi/pulumi",
--            "version": "3.281.0",
-+            "version": "3.282.0",
-             "license": "Apache-2.0",
-             "dependencies": {
-                 "@grpc/grpc-js": "^1.10.1",
-@@ -6556,9 +6556,9 @@
-             }
-         },
-         "node_modules/semver": {
--            "version": "7.8.5",
--            "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
--            "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-+            "version": "7.8.6",
-+            "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+            "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-             "license": "ISC",
-             "bin": {
-                 "semver": "bin/semver.js"
-```
-
-**File**: `sdk/nodejs/tests/runtime/testdata/closure-tests/codepaths-app/package.json` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
-     "dependencies": {
-         "execa": "5.1.1",
-         "mockpackage": "file:../mockpackage-src",
--        "semver": "7.5.4",
-+        "semver": "7.8.6",
-         "which": "1.3.1"
-     }
- }
-```
-
-**File**: `sdk/nodejs/tests/runtime/testdata/closure-tests/test.ts` (modified, +0/-2)
-```diff
-@@ -134,7 +134,6 @@ describe("computeCodePaths", () => {
-                 "node_modules/human-signals",
-                 "node_modules/is-stream",
-                 "node_modules/isexe",
--                "node_modules/lru-cache",
-                 "node_modules/merge-stream",
-                 "node_modules/mimic-fn",
-                 "node_modules/mockpackage",
-@@ -147,7 +146,6 @@ describe("computeCodePaths", () => {
-                 "node_modules/signal-exit",
-                 "node_modules/strip-final-newline",
-                 "node_modules/which",
--                "node_modules/yallist",
-             ];
-             if (packageManager === "pnpm") {
-                 // In the zip, which@2 sits at node_modules/cross-spawn/node_modules/which under
-```
-
-**File**: `tests/integration/nodejs/codepaths-nested/package.json` (modified, +1/-1)
-```diff
-@@ -4,6 +4,6 @@
-     "main": "nested/index.ts",
-     "dependencies": {
-         "@pulumi/pulumi": "latest",
--        "semver": "7.7.3"
-+        "semver": "7.8.6"
-     }
- }
-\ No newline at end of file
-```
-
-**File**: `tests/integration/nodejs/codepaths-tsc/package.json` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@
-     "dependencies": {
-         "@pulumi/pulumi": "latest",
-         "typescript": "3.9.10",
--        "semver": "7.7.3"
-+        "semver": "7.8.6"
-     },
-     "devDependencies": {
-         "@types/node": "14.18.63"
-```
-
-**File**: `tests/integration/nodejs/codepaths-workspaces-tsc/infra/package.json` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@
-         "@pulumi/pulumi": "latest",
-         "my-dynamic-provider": "1.0.0",
-         "my-random": "1.0.0",
--        "semver": "7.7.3",
-+        "semver": "7.8.6",
-         "typescript": "3.9.10"
-     },
-     "devDependencies": {
-```
-
-**File**: `tests/integration/nodejs/codepaths-workspaces/infra/package.json` (modified, +1/-1)
-```diff
-@@ -6,6 +6,6 @@
-         "@pulumi/pulumi": "latest",
-         "my-dynamic-provider": "1.0.0",
-         "my-random": "1.0.0",
--        "semver": "7.7.3"
-+        "semver": "7.8.6"
-     }
- }
-\ No newline at end of file
-```
-
-**File**: `tests/integration/nodejs/codepaths/package.json` (modified, +1/-1)
-```diff
-@@ -4,6 +4,6 @@
-     "main": "index.ts",
-     "dependencies": {
-         "@pulumi/pulumi": "latest",
--        "semver": "7.7.3"
-+        "semver": "7.8.6"
-     }
- }
-\ No newline at end of file
-```
-
----
-
-### Incident Patch 2: `87bf011f` (2026-12-17)
-**Commit Message**: Fix incorrect diff behaviour for secret objects (#26193)
+### Incident Patch 1: `af9d2b02` (2026-12-21)
+**Commit Message**: Fix a panic in the PCL binder when a union discriminator is not a string (#26130)
 
 ## Summary
 
-When a provider's detailed diff names a property inside a secret, the
-diff display showed that property's name, even though its value was
-redacted. Show a change to the whole secret property instead.
+Fixes #26116.
 
-Fixes #3153, IAC-778
+`resolveUnionOfObjects` called `AsString()` on the discriminator key and
+value without checking their type, so a non-string literal at the
+discriminator key (the rapid test generates `false`) panicked with `not
+a string`. It now only uses known, non-null string values. Anything else
+leaves the union unresolved and binding carries on, so a bad input
+becomes a normal type-check diagnostic instead of a crash.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+This is the binder half of #23298, without the rapidresource change.
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+## Test plan
 
-**File**: `changelog/pending/cli-display-fix-20261216-184159.yaml` (added, +4/-0)
+- [x] Added appropriate unit tests -
+`TestResolveUnionOfObjectsNonStringDiscriminator` in
+`pkg/codegen/pcl/binder_resource_test.go` (string discriminator still
+resolves; bool, number and null values and a non-string key leave the
+union alone). It panics on master and passes with the fix.
+- [x] `go test ./importer -run 'TestRapidGenerateHCL2Definition$'
+-rapid.seed=15095374865205318756`: panics after 13 tests on master,
+passes 100 tests with the fix. Also ran it with `-rapid.checks=2000`,
+passes.
+
+## Validation
+
+- [x] `go test ./codegen/pcl/... ./importer/...` (in `pkg`): pass
+- [x] `go ve
+
+**File**: `changelog/pending/20261214--programgen--pcl-union-discriminator-panic.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: cli/display
++component: programgen
 +kind: fix
-+body: Fix diffs revealing the names of properties nested inside secrets
-+time: 2026-12-16T18:41:59.410093+01:00
++body: Fix a panic in the PCL binder when the discriminator of a union input is not a string
++time: 2026-12-14T11:40:00.000000000+05:30
 ```
 
-**File**: `pkg/engine/detailedDiff.go` (modified, +12/-1)
+**File**: `pkg/codegen/pcl/binder_resource.go` (modified, +16/-12)
 ```diff
-@@ -58,12 +58,19 @@ func valueOrUnknown(v property.Value, exists bool) property.Value {
- 	return property.New(property.Computed)
- }
+@@ -203,19 +203,21 @@ func annotateAttributeValue(expr model.Expression, attributeType schema.Type) mo
+ 			for _, item := range attrValue.Items {
+ 				// annotate the nested object properties
+ 				// here when the key is a literal such as { key = <inner value> }
+-				keyLiteral, isLit := item.Key.(*model.LiteralValueExpression)
+-				if isLit {
+-					correspondingSchemaType, ok := schemaProperties[keyLiteral.Value.AsString()]
+-					if ok {
+-						item.Value = annotateAttributeValue(item.Value, correspondingSchemaType)
++				if keyLiteral, ok := item.Key.(*model.LiteralValueExpression); ok {
++					if key, ok := stringValue(keyLiteral.Value); ok {
++						if correspondingSchemaType, ok := schemaProperties[key]; ok {
++							item.Value = annotateAttributeValue(item.Value, correspondingSchemaType)
++						}
+ 					}
+ 				}
  
-+// isOpaqueSecret reports whether v is a secret whose contents are not available, as is the case once it has been
-+// redacted.
-+func isOpaqueSecret(v property.Value) bool {
-+	return v.IsSecret() && !v.IsMap() && !v.IsArray() && !v.IsComputed()
-+}
-+
- // addDiff inserts a diff of the given kind at the given path into the parent ValueDiff.
- //
- // If the path consists of a single element, a diff of the indicated kind is inserted directly. Otherwise, if the
- // property named by the first element of the path exists in both parents, we snip off the first element of the path
- // and recurse into the property itself. If the property does not exist in one parent or the other, the diff kind is
--// disregarded and the change is treated as either an Add or a Delete.
-+// disregarded and the change is treated as either an Add or a Delete. If either value is an opaque secret, we record an
-+// update of the whole property, as the rest of the path would reveal the structure of the secret.
- func addDiff(path resource.PropertyPath, kind plugin.DiffKind, parent *property.ValueDiff,
- 	oldParent, newParent property.Value,
- ) {
-@@ -108,6 +115,8 @@ func addDiff(path resource.PropertyPath, kind plugin.DiffKind, parent *property.
- 				parent.Array.Adds[element] = new
- 			case !old.IsNull() && new.IsNull():
- 				parent.Array.Deletes[element] = old
-+			case isOpaqueSecret(old) || isOpaqueSecret(new):
-+				parent.Array.Updates[element] = property.ValueDiff{Old: old, New: new}
- 			default:
- 				ed := parent.Array.Updates[element]
- 				addDiff(path[1:], kind, &ed, old, new)
-@@ -145,6 +154,8 @@ func addDiff(path resource.PropertyPath, kind plugin.DiffKind, parent *property.
- 				parent.Object.Adds[element] = new
- 			case !old.IsNull() && new.IsNull():
- 				parent.Object.Deletes[element] = old
-+			case isOpaqueSecret(old) || isOpaqueSecret(new):
-+				parent.Object.Updates[element] = property.ValueDiff{Old: old, New: new}
- 			default:
- 				ed := parent.Object.Updates[element]
- 				addDiff(path[1:], kind, &ed, old, new)
+ 				// here when the key is a quoted literal such as { "key" = <inner value> }
+ 				if templateExpression, ok := item.Key.(*model.TemplateExpression); ok && len(templateExpression.Parts) == 1 {
+ 					if literalValue, ok := templateExpression.Parts[0].(*model.LiteralValueExpression); ok {
+-						if correspondingSchemaType, ok := schemaProperties[literalValue.Value.AsString()]; ok {
+-							item.Value = annotateAttributeValue(item.Value, correspondingSchemaType)
++						if key, ok := stringValue(literalValue.Value); ok {
++							if correspondingSchemaType, ok := schemaProperties[key]; ok {
++								item.Value = annotateAttributeValue(item.Value, correspondingSchemaType)
++							}
+ 						}
+ 					}
+ 				}
+@@ -285,15 +287,15 @@ func resolveUnionOfObjects(objectExpr *model.ObjectConsExpression, union *schema
+ 	var discriminatorValue string
+ 	for _, item := range objectExpr.Items {
+ 		if key, ok := item.Key.(*model.LiteralValueExpression); ok {
+-			if key.Value.AsString() == union.Discriminator {
++			if keyValue, ok := stringValue(key.Value); ok && keyValue == union.Discriminator {
+ 				if value, ok := item.Value.(*model.LiteralValueExpression); ok {
+-					discriminatorValue = value.Value.AsString()
++					discriminatorValue, _ = stringValue(value.Value)
+ 					break
+ 				}
+ 
+ 				if value, ok := item.Value.(*model.TemplateExpression); ok && len(value.Parts) == 1 {
+ 					if literalValue, ok := value.Parts[0].(*model.LiteralValueExpression); ok {
+-						discriminatorValue = literalValue.Value.AsString()
++						discriminatorValue, _ = stringValue(literalValue.Value)
+ 						break
+ 					}
+ 				}
+@@ -351,8 +353,10 @@ func (b *binder) resolveInputUnions(
+ 						// found the corresponding object type for this PCL expression, resolve nested unions if any
+ 						nestedInputs := map[string]model.Expression{}
+ 						for _, item := range objectExpr.Items {
+-							if key, ok := literalExprValue(item.Key); ok && key.Type().Equals(cty.String) {
+-								nestedInputs[key.AsString()] = item.Value
++							if literal, ok := literalExprValue(item.Key); ok {
++								if key, ok := stringValue(literal); ok {
++									nestedInputs[key] = item.Value
++								}
+ 							}
+ 						}
+ 
 ```
 
-**File**: `pkg/engine/detailedDiff_test.go` (modified, +51/-0)
+**File**: `pkg/codegen/pcl/binder_resource_test.go` (modified, +118/-0)
 ```diff
-@@ -846,3 +846,54 @@ func TestTranslateDetailedDiffRefreshInputDiff(t *testing.T) {
- 
- 	assert.Equal(t, map[string]property.Value{"oof": property.New("rab")}, diff.Adds)
+@@ -672,3 +672,121 @@ func (l *stubSchemaLoader) LoadPackageV2(
+ ) (*schema.Package, error) {
+ 	return l.Package, nil
  }
 +
-+// Regression test for https://github.com/pulumi/pulumi/issues/3153: a detailed diff may name properties nested inside a
-+// secret, and those names must not be displayed.
-+func TestTranslateDetailedDiffInsideSecret(t *testing.T) {
++func TestResolveUnionOfObjectsNonStringDiscriminator(t *testing.T) {
 +	t.Parallel()
 +
-+	secret := property.New("[secret]").WithSecret(true)
-+	object := property.New(map[string]property.Value{"foo": secret})
-+	array := property.New([]property.Value{secret})
-+
-+	cases := []struct {
-+		name     string
-+		old, new property.Value
-+		diff     map[string]plugin.PropertyDiff
-+	}{
-+		{"object to secret", object, secret, map[string]plugin.PropertyDiff{
-+			"data.foo": {Kind: plugin.DiffDeleteReplace, InputDiff: true},
-+			"data.bar": {Kind: plugin.DiffAddReplace, InputDiff: true},
-+		}},
-+		{"secret to object", secret, object, map[string]plugin.PropertyDiff{
-+			"data.foo": {Kind: plugin.DiffAdd, InputDiff: true},
-+			"data.bar": {Kind: plugin.DiffDelete, InputDiff: true},
-+		}},
-+		{"secret to secret", secret, secret, map[string]plugin.PropertyDiff{
-+			"data.bar.baz": {Kind: plugin.DiffUpdate, InputDiff: true},
-+		}},
-+		{"array to secret", array, secret, map[string]plugin.PropertyDiff{
-+			"data[0]": {Kind: plugin.DiffDelete, InputDiff: true},
-+			"data[1]": {Kind: plugin.DiffAdd, InputDiff: true},
-+		}},
++	cat := &schema.ObjectType{Token: "pkg:index:Cat"}
++	dog := &schema.ObjectType{Token: "pkg:index:Dog"}
++	union := &schema.UnionType{
++		ElementTypes:  []schema.Type{cat, dog},
++		Discriminator: "kind",
++		Mapping: map[string]string{
++			"cat": "pkg:index:Cat",
++			"dog": "pkg:index:Dog",
++		},
 +	}
 +
-+	for _, c := range cases {
-+		t.Run(c.name, func(t *testing.T) {
-+			t.Parallel()
++	object := func(key, value cty.Value) *model.ObjectConsExpression {
++		return &model.ObjectConsExpression{
++			Items: []model.ObjectConsItem{{
++				Key:   &model.LiteralValueExpression{Value: key},
++				Value: &model.LiteralValueExpression{Value: value},
++			}},
++		}
++	}
 +
-+			diff, _ := TranslateDetailedDiff(&StepEventMetadata{
-+				Old: &StepEventStateMetadata{
-+					Inputs: property.NewMap(map[string]property.Value{"data": c.old}),
++	// A string discriminator still picks the matching object type.
++	require.Equal(t, schema.Type(dog), resolveUnionOfObjects(object(cty.StringVal("kind"), cty.StringVal("dog")), union))
++
++	// Values that are not strings can't select a type, so the union is left as is
++	// instead of panicking with "not a string".
++	for _, value := range []cty.Value{cty.False, cty.NumberIntVal(1), cty.NullVal(cty.String)} {
++		require.Equal(t, schema.Type(union), resolveUnionOfObjects(object(cty.StringVal("kind"), value), union))
++	}
++
++	// A non-string key is skipped too.
++	require.Equal(t, schema.Type(union), resolveUnionOfObjects(object(cty.NumberIntVal(1), cty.StringVal("dog")), union))
++}
++
++// TestNonStringKeysAndDiscriminators ensures that object keys and discriminator values that are not strings do
++// not panic when a program is bound, annotated, and rewritten.
++func TestNonStringKeysAndDiscriminators(t *testing.T) {
++	t.Parallel()
++
++	variant := func(kind string) schema.ComplexTypeSpec {
++		return schema.ComplexTypeSpec{ObjectTypeSpec: schema.ObjectTypeSpec{
++			Type: "object",
++			Properties: map[string]schema.PropertySpec{
++				"kind": {TypeSpec: schema.TypeSpec{Type: "string"}, Const: kind},
++			},
++			Required: []string{"kind"},
++		}}
++	}
++	properties := map[string]schema.PropertySpec{
++		"object": {TypeSpec: schema.TypeSpec{Ref: "#/types/foo:index:Cat"}},
++		"union": {TypeSpec: schema.TypeSpec{
++			OneOf: []schema.TypeSpec{
++				{Ref: "#/types/foo:index:Cat"},
++				{Ref: "#/types/foo:index:Dog"},
++			},
++			Discriminator: &schema.DiscriminatorSpec{
++				PropertyName: "kind",
++				Mapping: map[string]string{
++					"cat": "#/types/foo:index:Cat",
++					"dog": "#/types/foo:index:Dog",
 +				},
-+				New: &StepEventStateMetadata{
-+					Inputs: property.NewMap(map[string]property.Value{"data": c.new}),
-+				},
-+				DetailedDiff: c.diff,
-+			}, false)
-+			assert.Empty(t, diff.Adds)
-+			assert.Empty(t, diff.Deletes)
-+			assert.Equal(t, map[string]property.ValueDiff{"data": {Old: c.old, New: c.new}}, diff.Updates)
-+		})
++			},
++		}},
++	}
++	pkg, diags, err := schema.BindSpec(schema.PackageSpec{
++		Name:    "foo",
++		Version: "1.0.0",
++		Types: map[string]schema.ComplexTypeSpec{
++			"foo:index:Cat": variant("cat"),
++			"foo:index:Dog": variant("dog"),
++		},
++		Resources: map[string]schema.ResourceSpec{
++			"foo:index:Foo": {
++				ObjectTypeSpec:  schema.ObjectTypeSpec{Properties: properties},
++				InputProperties: properties,
++			},
++		},
++	}, schema.NewNullLoader(), schema.ValidationOptions{})
++	require.NoError(t, err)
++	require.False(t, diags.HasErrors(), "BindSpec diagnostics: %v", diags.Error())
++
++	for _, property := range []string{"object", "union"} {
++		for _, value := range []string{
++			`{ 1 = "x" }`,
++			`{ (true) = "x" }`,
++			`{ "${1}" = "x" }`,
++			`{ kind = 1 }`,
++			`{ kind = "${1}" }`,
++			`{ kind = null }`,
++		} {
++			t.Run(property+" "+value, func(t *testing.T) {
++				t.Parallel()
++
++				parser := syntax.NewParser()
++				src := fmt.Sprintf("resource foo \"foo:index:Foo\" {\n\t%s = %s\n}", property, value)
++				require.NoError(t, parser.ParseFile(strings.NewReader(src), "test.pp"))
++				require.False(t, parser.Diagnostics.HasErrors(), "parse diagnostics: %v", parser.Diagnostics)
++
++				prog, _, err := BindProgram(parser.Files, &stubSchemaLoader{Package: pkg}, NonStrictBindOptions()...)
++				require.NoError(t, err)
++
++				require.Len(t, prog.Nodes, 1)
++				res := prog.Nodes[0].(*Resource)
++				require.Len(t, res.Inputs, 1)
++				require.NotPanics(t, func() { AnnotateResourceInputs(res) })
++
++				inputType, diags := res.InputType.Traverse(hcl.TraverseAttr{Name: property})
++				require.False(t, diags.HasErrors(), "traverse diagnostics: %v", diags)
++				require.NotPanics(t, func() {
++					_, _ = RewriteConversions(res.Inputs[0].Value, inputType.(model.Type))
++				})
++			})
++		}
 +	}
 +}
+```
+
+**File**: `pkg/codegen/pcl/rewrite_convert.go` (modified, +13/-1)
+```diff
+@@ -251,7 +251,10 @@ func resolveDiscriminatedUnions(obj *model.ObjectConsExpression, modelType model
+ 	objTypes := GetDiscriminatedUnionObjectMapping(modelUnion)
+ 	for _, item := range obj.Items {
+ 		name, ok := item.Key.(*model.LiteralValueExpression)
+-		if !ok || name.Value.AsString() != union.Discriminator {
++		if !ok {
++			continue
++		}
++		if key, ok := stringValue(name.Value); !ok || key != union.Discriminator {
+ 			continue
+ 		}
+ 
+@@ -391,6 +394,15 @@ func convertLiteralToString(from model.Expression) (string, bool) {
+ 	return "", false
+ }
+ 
++// stringValue returns the string that v holds. It returns false if v is unknown, null, or not a string, all of which
++// make cty.Value.AsString panic.
++func stringValue(v cty.Value) (string, bool) {
++	if !v.IsKnown() || v.IsNull() || !v.Type().Equals(cty.String) {
++		return "", false
++	}
++	return v.AsString(), true
++}
++
+ func literalExprValue(expr model.Expression) (cty.Value, bool) {
+ 	if lit, ok := expr.(*model.LiteralValueExpression); ok {
+ 		return lit.Value, true
 ```
 
 ---
 
-### Incident Patch 3: `828214aa` (2026-12-17)
-**Commit Message**: Fix loading provider checksums from Pulumi.yaml (#26204)
+### Incident Patch 2: `f9cb8ddf` (2026-12-21)
+**Commit Message**: Fix exponential time in the schema binder's required-property cycle check (#26267)
 
-Each checksum was serialized as a []byte field. That worked for
-Pulumi.json because Go's JSON encoder and decoder represent byte
-slices as base64 strings. Go's YAML decoder expects a sequence
-for a byte slice, so it rejected the strings the project schema
-allows.
+When the schema binder checked for unsatisfiable required-property
+cycles, it did not remember which object types it had already explored.
+It walked every path through the graph of required properties, so a
+small acyclic schema whose types each refer to the next type twice took
+exponential time to bind.
 
-Encode and decode checksums as base64 strings explicitly in both
-formats. Existing Pulumi.json files with valid checksums continue
-to work, and Pulumi.yaml can now read and write the same values.
-Report invalid base64 and digests of the wrong length with an
-error that names the platform.
+Record the types that are known not to reach a cycle, and share that
+record between roots, so that each of these types is explored once. The
+reported diagnostics do not change.
 
-**File**: `changelog/pending/cli-fix-20261217-131340.yaml` (added, +4/-0)
+Fixes https://linear.app/pulumi/issue/IAC-4999
+
+**File**: `changelog/pending/pkg-fix-20261221-160501.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: cli
++component: pkg
 +kind: fix
-+body: Fix loading provider checksums from Pulumi.yaml project files
-+time: 2026-12-17T13:13:40.743527+01:00
++body: Fix schema binding taking exponential time on deeply nested required object types
++time: 2026-12-21T16:05:01.946452+01:00
 ```
 
-**File**: `sdk/go/common/workspace/project.go` (modified, +29/-5)
+**File**: `pkg/codegen/schema/bind.go` (modified, +15/-3)
 ```diff
-@@ -15,7 +15,9 @@
- package workspace
+@@ -1648,11 +1648,12 @@ func validateNoRequiredObjectCycles(typeList []Type) hcl.Diagnostics {
  
- import (
-+	"crypto/sha256"
- 	_ "embed"
-+	"encoding/base64"
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-@@ -124,8 +126,8 @@ type PackageSpec struct {
- 	// Any parameters needed to configure the package.
- 	Parameters []string
- 
--	// if set will be used to validate the plugin downloaded matches. This is keyed by
--	// "$os-$arch", e.g. "linux-x64".
-+	// Checksums contains SHA-256 digests of the provider archives by OS and architecture,
-+	// for example "linux-amd64". Project files encode each digest as a base64 string.
- 	Checksums map[string][]byte
- 
- 	// The server to download the plugin from, if needed.
-@@ -195,7 +197,7 @@ type packageSpecMarshalled struct {
- 	Source            string            `json:"source" yaml:"source"`
- 	Version           string            `json:"version,omitzero" yaml:"version,omitempty"`
- 	Parameters        []string          `json:"parameters,omitzero" yaml:"parameters,omitempty"`
--	Checksums         map[string][]byte `json:"checksums,omitzero" yaml:"checksums,omitempty"`
-+	Checksums         map[string]string `json:"checksums,omitzero" yaml:"checksums,omitempty"`
- 	PluginDownloadURL string            `json:"pluginDownloadURL,omitzero" yaml:"pluginDownloadURL,omitempty"`
- 	Extensions        []string          `json:"extensions,omitzero" yaml:"extensions,omitempty"`
- }
-@@ -209,11 +211,18 @@ func marshalPackageSpec[T any](ps PackageSpec, from func(any) (T, error)) (T, er
+ 	var diags hcl.Diagnostics
+ 	reported := map[string]bool{}
++	acyclic := map[*ObjectType]bool{}
+ 	for _, obj := range objects {
+ 		if reported[obj.Token] {
+ 			continue
  		}
- 		return from(name)
- 	}
-+	var checksums map[string]string
-+	if ps.Checksums != nil {
-+		checksums = make(map[string]string, len(ps.Checksums))
-+		for platform, digest := range ps.Checksums {
-+			checksums[platform] = base64.StdEncoding.EncodeToString(digest)
-+		}
+-		if cycle := findRequiredObjectCycle(obj, nil, map[*ObjectType]bool{}); cycle != nil {
++		if cycle := findRequiredObjectCycle(obj, nil, map[*ObjectType]bool{}, acyclic); cycle != nil {
+ 			tokens := make([]string, len(cycle))
+ 			for i, c := range cycle {
+ 				tokens[i] = c.Token
+@@ -1669,7 +1670,17 @@ func validateNoRequiredObjectCycles(typeList []Type) hcl.Diagnostics {
+ // findRequiredObjectCycle DFSes the required-property graph rooted at obj.
+ // If a cycle is found, it returns the slice of object types on that cycle,
+ // starting at the first repeated node and ending with the same node again.
+-func findRequiredObjectCycle(obj *ObjectType, path []*ObjectType, onPath map[*ObjectType]bool) []*ObjectType {
++//
++// acyclic holds the object types already known not to reach a cycle. It is shared
++// between roots, and prevents the search from walking every path through the graph,
++// of which there may be exponentially many.
++func findRequiredObjectCycle(
++	obj *ObjectType, path []*ObjectType, onPath, acyclic map[*ObjectType]bool,
++) []*ObjectType {
++	if acyclic[obj] {
++		return nil
 +	}
- 	return from(packageSpecMarshalled{
- 		Source:            ps.Source,
- 		Version:           ps.Version,
- 		Parameters:        ps.Parameters,
--		Checksums:         ps.Checksums,
-+		Checksums:         checksums,
- 		PluginDownloadURL: ps.PluginDownloadURL,
- 		Extensions:        ps.Extensions,
- 	})
-@@ -239,11 +248,26 @@ func (ps *PackageSpec) unmarshal(from func(any) error) error {
- 	if err != nil {
- 		return errors.New("package must be either a string or a package specification object")
++
+ 	// walkRequiredType strips non-cycling wrappers (InputType) and recurses into
+ 	// ObjectType refs. Array, Map, Union, and Optional are not followed because
+ 	// they admit a non-recursive value. TokenType is also a leaf: it stands for
+@@ -1681,7 +1692,7 @@ func findRequiredObjectCycle(obj *ObjectType, path []*ObjectType, onPath map[*Ob
+ 		case *InputType:
+ 			return walkRequiredType(t.ElementType, path)
+ 		case *ObjectType:
+-			return findRequiredObjectCycle(t, path, onPath)
++			return findRequiredObjectCycle(t, path, onPath, acyclic)
+ 		}
+ 		return nil
  	}
-+	var checksums map[string][]byte
-+	if full.Checksums != nil {
-+		checksums = make(map[string][]byte, len(full.Checksums))
-+		for platform, encoded := range full.Checksums {
-+			digest, err := base64.StdEncoding.DecodeString(encoded)
-+			if err != nil {
-+				return fmt.Errorf("invalid checksum for %q: expected base64: %w", platform, err)
-+			}
-+			if len(digest) != sha256.Size {
-+				return fmt.Errorf("invalid checksum for %q: expected %d SHA-256 bytes, got %d",
-+					platform, sha256.Size, len(digest))
-+			}
-+			checksums[platform] = digest
-+		}
-+	}
- 	*ps = PackageSpec{
- 		Source:               full.Source,
- 		Version:              full.Version,
- 		Parameters:           full.Parameters,
--		Checksums:            full.Checksums,
-+		Checksums:            checksums,
- 		PluginDownloadURL:    full.PluginDownloadURL,
- 		Extensions:           full.Extensions,
- 		unmarshalledFromFull: true,
-```
-
-**File**: `sdk/go/common/workspace/project.json` (modified, +1/-1)
-```diff
-@@ -288,7 +288,7 @@
-                 },
-                 "checksums":{
-                     "type": "object",
--                    "description":"The checksums of the downloaded plugin, by os-arch",
-+                    "description":"Base64-encoded SHA-256 digests of the provider archives, keyed by OS and architecture (for example, linux-amd64).",
-                     "additionalProperties": {
-                         "type": "string"
-                     }
-```
-
-**File**: `sdk/go/common/workspace/project_test.go` (modified, +61/-10)
-```diff
-@@ -16,6 +16,7 @@ package workspace
- 
- import (
- 	"bytes"
-+	"encoding/hex"
- 	"encoding/json"
- 	"log/slog"
- 	"os"
-@@ -1497,6 +1498,61 @@ packages:
- 	})
+@@ -1706,6 +1717,7 @@ func findRequiredObjectCycle(obj *ObjectType, path []*ObjectType, onPath map[*Ob
+ 			return cycle
+ 		}
+ 	}
++	acyclic[obj] = true
+ 	return nil
  }
  
-+func TestProjectPackageChecksums(t *testing.T) {
-+	t.Parallel()
-+
-+	const platform = "linux-amd64"
-+	const digest = "g8d+7BxoNINI1jYj8DxxHDUV6G5n6H9ualkhwz9/UzM="
-+	const digestHex = "83c77eec1c68348348d63623f03c711c3515e86e67e87f6e6a5921c33f7f5333"
-+	for _, format := range []struct {
-+		path      string
-+		marshaler encoding.Marshaler
-+	}{
-+		{path: "Pulumi.yaml", marshaler: encoding.YAML},
-+		{path: "Pulumi.json", marshaler: encoding.JSON},
-+	} {
-+		t.Run(format.path, func(t *testing.T) {
-+			t.Parallel()
-+
-+			load := func(checksum string) (*Project, error) {
-+				t.Helper()
-+				data, err := format.marshaler.Marshal(map[string]any{
-+					"name":    "example",
-+					"runtime": "nodejs",
-+					"packages": map[string]any{
-+						"aws": map[string]any{
-+							"source":    "aws",
-+							"version":   "6.0.0",
-+							"checksums": map[string]string{platform: checksum},
-+						},
-+					},
-+				})
-+				require.NoError(t, err)
-+				return LoadProjectBytes(data, format.path, format.marshaler)
-+			}
-+
-+			proj, err := load(digest)
-+			require.NoError(t, err)
-+			assert.Equal(t, digestHex, hex.EncodeToString(proj.Packages["aws"].Checksums[platform]))
-+
-+			// Write a new project to exercise encoding from the decoded specification.
-+			written, err := format.marshaler.Marshal(&Project{
-+				Name: proj.Name, Runtime: proj.Runtime, Packages: proj.Packages,
-+			})
-+			require.NoError(t, err)
-+			assert.Contains(t, string(written), digest)
-+			reloaded, err := LoadProjectBytes(written, format.path, format.marshaler)
-+			require.NoError(t, err)
-+			assert.Equal(t, proj.Packages, reloaded.Packages)
-+
-+			_, err = load("invalid base64")
-+			require.ErrorContains(t, err, `invalid checksum for "linux-amd64": expected base64`)
-+			_, err = load("AA==")
-+			require.ErrorContains(t, err, `invalid checksum for "linux-amd64": expected 32 SHA-256 bytes, got 1`)
-+		})
-+	}
-+}
-+
- func TestPackageValueSerializationExtension(t *testing.T) {
- 	t.Parallel()
+```
+
+**File**: `pkg/codegen/schema/schema_test.go` (modified, +18/-0)
+```diff
+@@ -3848,6 +3848,24 @@ func TestRequiredObjectCycles(t *testing.T) {
+ 		assert.Empty(t, diags)
+ 	})
  
-@@ -1613,16 +1669,11 @@ func requireTextualRepresentationIsSpec(t *testing.T, ps PackageSpec) PackageSpe
- 	t.Helper()
- 	b, err := json.Marshal(ps)
- 	require.NoError(t, err)
--	var v packageSpecMarshalled
--	err = json.Unmarshal(b, &v)
--	require.NoError(t, err)
--	return PackageSpec{
--		Source:            v.Source,
--		Version:           v.Version,
--		Parameters:        v.Parameters,
--		Checksums:         v.Checksums,
--		PluginDownloadURL: v.PluginDownloadURL,
--	}
-+	var object map[string]json.RawMessage
-+	require.NoError(t, json.Unmarshal(b, &object))
-+	var spec PackageSpec
-+	require.NoError(t, json.Unmarshal(b, &spec))
-+	return spec
++	// The number of paths through this graph is exponential in its depth, so this
++	// test only terminates if each type is explored once.
++	t.Run("DeepAcyclicDiamondChainIsAllowed", func(t *testing.T) {
++		t.Parallel()
++		const depth = 100
++		token := func(i int) string { return fmt.Sprintf("test:index:T%d", i) }
++		types := map[string]ComplexTypeSpec{token(depth): objType(nil)}
++		for i := range depth {
++			types[token(i)] = objType(map[string]PropertySpec{
++				"a": {TypeSpec: refSpec(token(i + 1))},
++				"b": {TypeSpec: refSpec(token(i + 1))},
++			}, "a", "b")
++		}
++		_, diags, err := BindSpec(pkgWithTypes(types), NewNullLoader(), ValidationOptions{AllowDanglingReferences: true})
++		require.NoError(t, err)
++		assert.Empty(t, diags)
++	})
++
+ 	t.Run("DisjointCyclesAreReportedSeparately", func(t *testing.T) {
+ 		t.Parallel()
+ 		spec := pkgWithTypes(map[string]ComplexTypeSpec{
+```
+
+---
+
+### Incident Patch 3: `95a0e7bb` (2026-12-21)
+**Commit Message**: Fix race between TestPluginDebuggerAttachPython and TestDebuggerAttachPython (#26247)
+
+These tests can race the default port for the debugger and cause each
+other to hang. While we do run
+`netutil.FindNextAvailablePort(preferredDebugPort)` to pick a free port,
+this can still race between chosing the port
+and actually using it.
+
+**File**: `tests/integration/integration_python_test.go` (modified, +3/-4)
+```diff
+@@ -1591,9 +1591,9 @@ func TestConfigGetterOverloads(t *testing.T) {
+ 
+ // Test that we can run a program, attach a debugger to it, and send debugging commands using the dap protocol
+ // and finally that the program terminates successfully after the debugger is detached.
++//
++//nolint:paralleltest // Both Python debugger tests can select the same port before debugpy binds it.
+ func TestDebuggerAttachPython(t *testing.T) {
+-	t.Parallel()
+-
+ 	// TODO[pulumi/pulumi#18437]: Run this test on windows
+ 	if runtime.GOOS == "windows" {
+ 		t.Skip("Skipping test on windows")
+@@ -1722,9 +1722,8 @@ outer:
+ 	wg.Wait()
  }
  
- func TestAddPackage(t *testing.T) {
++//nolint:paralleltest // Both Python debugger tests can select the same port before debugpy binds it.
+ func TestPluginDebuggerAttachPython(t *testing.T) {
+-	t.Parallel()
+-
+ 	// TODO[pulumi/pulumi#18437]: Run this test on windows
+ 	if runtime.GOOS == "windows" {
+ 		t.Skip("Skipping test on windows")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26211** (2026-12-17): Test that each plugin run updates the last-use time (@iwahbe)
-- **PR #26210** (2026-12-17): Run the workspace package tests on Windows (@iwahbe)
-- **PR #26209** (closed): [DO NOT MERGE] Windows probe: workspace package tests (@iwahbe)
-- **PR #26208** (closed): [DO NOT MERGE] Windows probe: plugin lastused marker mtime (@iwahbe)
-- **PR #26204** (2026-12-17): Fix loading provider checksums from Pulumi.yaml (@julienp)
-- **PR #26201** (2026-12-17): Regenerate automation APIs (@pulumi-bot)
+- **PR #26274** (2026-12-21): Escape logical names in generated Go programs (@iwahbe)
+- **PR #26272** (2026-12-21): Correctly return diags in PartialPackage.Provider (@julienp)
+- **PR #26271** (2026-12-21): tighten id-token: write permissions (@tgummerer)
+- **PR #26270** (2026-12-21): Pass the release tag to on-release.yml scripts through env (@i-am-tom)
+- **PR #26268** (2026-12-21): Escape output names and values in `pulumi stack output --shell` (@iwahbe)
+- **PR #26267** (2026-12-21): Fix exponential time in the schema binder's required-property cycle check (@iwahbe)
 
 ---
 
@@ -2256,39 +2165,34 @@ error that names the platform.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependency semver to v7.8.6 [SECURITY]
+## X. a panic in the PCL binder when a union discriminator is not a string
 
 **RULE**:
-When implementing operations in `sdk/nodejs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/20261214--programgen--pcl-union-discriminator-panic.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ffd7b6e5`: Update dependency semver to v7.8.6 [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af9d2b02`: a panic in the PCL binder when a union discriminator is not a string. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/nodejs/package-lock.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261214--programgen--pcl-union-discriminator-panic.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    "version": "3.282.0",
-            "version": "3.282.0",
-            "version": "7.8.6",
-            "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-            "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+component: programgen
+kind: fix
+body: Fix a panic in the PCL binder when the discriminator of a union input is not a string
+time: 2026-12-14T11:40:00.000000000+05:30
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    "version": "3.281.0",
-            "version": "3.281.0",
-            "version": "7.8.5",
-            "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-            "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ffd7b6e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af9d2b02` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

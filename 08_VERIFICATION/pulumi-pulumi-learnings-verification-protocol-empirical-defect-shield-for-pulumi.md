@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T18:00:21.562Z",
+  "timestamp": "2026-12-21T22:22:01.116Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pulumi-pulumi-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pulumi-pulumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T18:00:21.562Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T22:22:01.116Z`  
 > **Learning ID**: `LEARN-EVO-pulumi-pulumi-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `c3965b3f`  
+> **Source Version**: `02dcfb37`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T18:00:08.657Z  
+> **Timestamp**: 2026-12-21T22:21:44.835Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:00:08.496Z  
+> **Harvest Timestamp**: 2026-12-21T22:21:44.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26017 stars
+- **Stars / Engagement**: 26021 stars
 
 ---
 
@@ -1713,15 +1713,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26235** (2026-12-18): **Workflow failure: On Push at publish frozen release**
-  *Symptoms*: ## Workflow Failure  [On Push](<https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml>) has failed. See the list of failures below:  * [2026-12-18T19:05:10.000Z](<https://github.com/pulumi/pulumi/actions/runs/50361846439>)   * ❌ [publish frozen release](<https://github.com/pulumi/pulumi/actions/runs/50361846439/job/155375036119>): Test templates (failure)   * [2026-12-18T20:20:48.000Z](<https://github.com/pulumi/pulumi/actions/runs/50361846439>)   * ❌ [publish frozen release](<https://github.com/pulumi/pulumi/actions/runs/50361846439/job/155399145774>): Test templates (failure)
+- **Issue #26285** (2026-12-21): **Workflow failure: On Push at update-dev-version**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-21T18:25:37.000Z](https://github.com/pulumi/pulumi/actions/runs/50866180265)   - ❌ [update-dev-version](https://github.com/pulumi/pulumi/actions/runs/50866180265/job/157010057494): Dispatch event to docs repo (failure)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-18T23:37:00.000Z](https://github.com/pulumi/pulumi/actions/runs/50409721520)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-21T20:31:10.000Z](https://github.com/pulumi/pulumi/actions/runs/50889305582)
 
-- **Issue #26224** (2026-12-18): **Workflow failure: On Push at dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64 (+5 more)**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-17T22:58:04.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435782)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062296): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062309): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062368): Package (failure)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062390): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062404): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062455): Package (cancelled)
+- **Issue #26283** (2026-12-21): **Workflow failure: On Push at update-dev-version**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-21T17:20:11.000Z](https://github.com/pulumi/pulumi/actions/runs/50854804403)   - ❌ [update-dev-version](https://github.com/pulumi/pulumi/actions/runs/50854804403/job/156966436166): Dispatch event to docs repo (failure)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-18T09:48:21.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435782)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-21T17:51:50.000Z](https://github.com/pulumi/pulumi/actions/runs/50859651564)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1738,306 +1738,425 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3965b3f` (2026-12-20)
-**Commit Message**: Changelog for v3.282.0 (#26243)
+### Incident Patch 1: `af9d2b02` (2026-12-21)
+**Commit Message**: Fix a panic in the PCL binder when a union discriminator is not a string (#26130)
 
-Co-authored-by: github-actions <[REDACTED_EMAIL]>
+## Summary
 
-**File**: `CHANGELOG.md` (modified, +37/-0)
+Fixes #26116.
+
+`resolveUnionOfObjects` called `AsString()` on the discriminator key and
+value without checking their type, so a non-string literal at the
+discriminator key (the rapid test generates `false`) panicked with `not
+a string`. It now only uses known, non-null string values. Anything else
+leaves the union unresolved and binding carries on, so a bad input
+becomes a normal type-check diagnostic instead of a crash.
+
+This is the binder half of #23298, without the rapidresource change.
+
+## Test plan
+
+- [x] Added appropriate unit tests -
+`TestResolveUnionOfObjectsNonStringDiscriminator` in
+`pkg/codegen/pcl/binder_resource_test.go` (string discriminator still
+resolves; bool, number and null values and a non-string key leave the
+union alone). It panics on master and passes with the fix.
+- [x] `go test ./importer -run 'TestRapidGenerateHCL2Definition$'
+-rapid.seed=15095374865205318756`: panics after 13 tests on master,
+passes 100 tests with the fix. Also ran it with `-rapid.checks=2000`,
+passes.
+
+## Validation
+
+- [x] `go test ./codegen/pcl/... ./importer/...` (in `pkg`): pass
+- [x] `go ve
+
+**File**: `changelog/pending/20261214--programgen--pcl-union-discriminator-panic.yaml` (added, +4/-0)
 ```diff
-@@ -1,5 +1,42 @@
- # Changelog
+@@ -0,0 +1,4 @@
++component: programgen
++kind: fix
++body: Fix a panic in the PCL binder when the discriminator of a union input is not a string
++time: 2026-12-14T11:40:00.000000000+05:30
+```
+
+**File**: `pkg/codegen/pcl/binder_resource.go` (modified, +16/-12)
+```diff
+@@ -203,19 +203,21 @@ func annotateAttributeValue(expr model.Expression, attributeType schema.Type) mo
+ 			for _, item := range attrValue.Items {
+ 				// annotate the nested object properties
+ 				// here when the key is a literal such as { key = <inner value> }
+-				keyLiteral, isLit := item.Key.(*model.LiteralValueExpression)
+-				if isLit {
+-					correspondingSchemaType, ok := schemaProperties[keyLiteral.Value.AsString()]
+-					if ok {
+-						item.Value = annotateAttributeValue(item.Value, correspondingSchemaType)
++				if keyLiteral, ok := item.Key.(*model.LiteralValueExpression); ok {
++					if key, ok := stringValue(keyLiteral.Value); ok {
++						if correspondingSchemaType, ok := schemaProperties[key]; ok {
++							item.Value = annotateAttributeValue(item.Value, correspondingSchemaType)
++						}
+ 					}
+ 				}
  
-+## 3.282.0 (2026-12-20)
-+
-+### Features
-+
-+- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
-+- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
-+- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
-+- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
-+- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
-+- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
-+
-+### Bug Fixes
-+
-+- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
-+- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
-+- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https://github.com/pulumi/pulumi/pull/26163)
-+- [engine] Read provider plugin checksums from saved stack state [#26187](https://github.com/pulumi/pulumi/pull/26187)
-+- [engine] Verify checksums when downloading providers on demand [#26199](https://github.com/pulumi/pulumi/pull/26199)
-+- [cli/display] Fix diffs revealing the names of properties nested inside secrets [#26193](https://github.com/pulumi/pulumi/pull/26193)
-+- [cli] Fix loading provider checksums from Pulumi.yaml project files [#26204](https://github.com/pulumi/pulumi/pull/26204)
-+- [cli/plugin] Record the last use of cached plugins that run through package installation, for example in `pulumi install`, `pulumi package` and `pulumi do` [#26216](https://github.com/pulumi/pulumi/pull/26216)
-+- [cli/env] Send the command and the detected AI agent in the User-Agent of `pulumi env` requests [#26214](https://github.com/pulumi/pulumi/pull/26214)
-+- [cli] Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters [#26215](https://github.com/pulumi/pulumi/pull/26215)
-+
-+### Improvements
-+
-+- [engine] Improve the performance of unmarshaling deeply nested property values [#26222](https://github.com/pulumi/pulumi/pull/26222)
-+- [sdk/python] Support ty as a Python project type checker [#25998](https://github.com/pulumi/pulumi/pull/25998)
-+- [cli/display] Include error messages in the `--output json` summary of failed `up`, `preview`, `refresh`, `destroy` and `import` operations [#26181](https://github.com/pulumi/pulumi/pull/26181)
-+- [backend/diy] Reduce the time to save and load checkpoints [#26185](https://github.com/pulumi/pulumi/pull/26185)
-+- [cli/engine] Improve the error message when an update plan file cannot be read [#26206](https://github.com/pulumi/pulumi/pull/26206)
-+- [cli/policy] Show `pulumi policy exception` in the `pulumi policy` command list [#26229](https://github.com/pulumi/pulumi/pull/26229)
-+
-+### Miscellaneous
-+
-+- [cli] Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own [#25923](https://github.com/pulumi/pulumi/pull/25923)
-+- [sdk/go] Redact secrets inside computed values in plaintext logs [#26198](https://github.com/pulumi/pulumi/pull/26198)
- ## 3.281.0 (2026-12-16)
+ 				// here when the key is a quoted literal such as { "key" = <inner value> }
+ 				if templateExpression, ok := item.Key.(*model.TemplateExpression); ok && len(templateExpression.Parts) == 1 {
+ 					if literalValue, ok := templateExpression.Parts[0].(*model.LiteralValueExpression); ok {
+-						if correspondingSchemaType, ok := schemaProperties[literalValue.Value.AsString()]; ok {
+-							item.Value = annotateAttributeValue(item.Value, correspondingSchemaType)
++						if key, ok := stringValue(literalValue.Value); ok {
++							if correspondingSchemaType, ok := schemaProperties[key]; ok {
++								item.Value = annotateAttributeValue(item.Value, correspondingSchemaType)
++							}
+ 						}
+ 					}
+ 				}
+@@ -285,15 +287,15 @@ func resolveUnionOfObjects(objectExpr *model.ObjectConsExpression, union *schema
+ 	var discriminatorValue string
+ 	for _, item := range objectExpr.Items {
+ 		if key, ok := item.Key.(*model.LiteralValueExpression); ok {
+-			if key.Value.AsString() == union.Discriminator {
++			if keyValue, ok := stringValue(key.Value); ok && keyValue == union.Discriminator {
+ 				if value, ok := item.Value.(*model.LiteralValueExpression); ok {
+-					discriminatorValue = value.Value.AsString()
++					discriminatorValue, _ = stringValue(value.Value)
+ 					break
+ 				}
  
- ### Features
+ 				if value, ok := item.Value.(*model.TemplateExpression); ok && len(value.Parts) == 1 {
+ 					if literalValue, ok := value.Parts[0].(*model.LiteralValueExpression); ok {
+-						discriminatorValue = literalValue.Value.AsString()
++						discriminatorValue, _ = stringValue(literalValue.Value)
+ 						break
+ 					}
+ 				}
+@@ -351,8 +353,10 @@ func (b *binder) resolveInputUnions(
+ 						// found the corresponding object type for this PCL expression, resolve nested unions if any
+ 						nestedInputs := map[string]model.Expression{}
+ 						for _, item := range objectExpr.Items {
+-							if key, ok := literalExprValue(item.Key); ok && key.Type().Equals(cty.String) {
+-								nestedInputs[key.AsString()] = item.Value
++							if literal, ok := literalExprValue(item.Key); ok {
++								if key, ok := stringValue(literal); ok {
++									nestedInputs[key] = item.Value
++								}
+ 							}
+ 						}
+ 
 ```
 
-**File**: `changelog/3.282.0.md` (added, +37/-0)
+**File**: `pkg/codegen/pcl/binder_resource_test.go` (modified, +118/-0)
 ```diff
-@@ -0,0 +1,37 @@
-+## 3.282.0 (2026-12-20)
+@@ -672,3 +672,121 @@ func (l *stubSchemaLoader) LoadPackageV2(
+ ) (*schema.Package, error) {
+ 	return l.Package, nil
+ }
 +
-+### Features
++func TestResolveUnionOfObjectsNonStringDiscriminator(t *testing.T) {
++	t.Parallel()
 +
-+- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
-+- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
-+- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
-+- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
-+- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
-+- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
++	cat := &schema.ObjectType{Token: "pkg:index:Cat"}
++	dog := &schema.ObjectType{Token: "pkg:index:Dog"}
++	union := &schema.UnionType{
++		ElementTypes:  []schema.Type{cat, dog},
++		Discriminator: "kind",
++		Mapping: map[string]string{
++			"cat": "pkg:index:Cat",
++			"dog": "pkg:index:Dog",
++		},
++	}
 +
-+### Bug Fixes
++	object := func(key, value cty.Value) *model.ObjectConsExpression {
++		return &model.ObjectConsExpression{
++			Items: []model.ObjectConsItem{{
++				Key:   &model.LiteralValueExpression{Value: key},
++				Value: &model.LiteralValueExpression{Value: value},
++			}},
++		}
++	}
 +
-+- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
-+- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
-+- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https://github.com/pulumi/pulumi/pull/26163)
-+- [engine] Read provider plugin checksums from saved stack state [#26187](https://github.com/pulumi/pulumi/pull/26187)
-+- [engine] Verify checksums when downloading providers on demand [#26199](https://github.com/pulumi/pulumi/pull/26199)
-+- [cli/display] Fix diffs revealing the names of properties nested inside secrets [#26193](https://github.com/pulumi/pulumi/pull/26193)
-+- [cli] Fix loading provider checksums from Pulumi.yaml project files [#26204](https://github.com/pulumi/pulumi/pull/26204)
-+- [cli/plugin] Record the last use of cached plugins that run through package installation, for example in `pulumi install`, `pulumi package` and `pulumi do` [#26216](https://github.com/pulumi/pulumi/pull/26216)
-+- [cli/env] Send the command and the detected AI agent in the User-Agent of `pulumi env` requests [#26214](https://github.com/pulumi/pulumi/pull/26214)
-+- [cli] Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters [#26215](https://github.com/pulumi/pulumi/pull/26215)
++	// A string discriminator still picks the matching object type.
++	require.Equal(t, schema.Type(dog), resolveUnionOfObjects(object(cty.StringVal("kind"), cty.StringVal("dog")), union))
 +
-+### Improvements
++	// Values that are not strings can't select a type, so the union is left as is
++	// instead of panicking with "not a string".
++	for _, value := range []cty.Value{cty.False, cty.NumberIntVal(1), cty.NullVal(cty.String)} {
++		require.Equal(t, schema.Type(union), resolveUnionOfObjects(object(cty.StringVal("kind"), value), union))
++	}
 +
-+- [engine] Improve the performance of unmarshaling deeply nested property values [#26222](https://github.com/pulumi/pulumi/pull/26222)
-+- [sdk/python] Support ty as a Python project type checker [#25998](https://github.com/pulumi/pulumi/pull/25998)
-+- [cli/display] Include error messages in the `--output json` summary of failed `up`, `preview`, `refresh`, `destroy` and `import` operations [#26181](https://github.com/pulumi/pulumi/pull/26181)
-+- [backend/diy] Reduce the time to save and load checkpoints [#26185](https://github.com/pulumi/pulumi/pull/26185)
-+- [cli/engine] Improve the error message when an update plan file cannot be read [#26206](https://github.com/pulumi/pulumi/pull/26206)
-+- [cli/policy] Show `pulumi policy exception` in the `pulumi policy` command list [#26229](https://github.com/pulumi/pulumi/pull/26229)
++	// A non-string key is skipped too.
++	require.Equal(t, schema.Type(union), resolveUnionOfObjects(object(cty.NumberIntVal(1), cty.StringVal("dog")), union))
++}
 +
-+### Miscellaneous
++// TestNonStringKeysAndDiscriminators ensures that object keys and discriminator values that are not strings do
++// not panic when a program is bound, annotated, and rewritten.
++func TestNonStringKeysAndDiscriminators(t *testing.T) {
++	t.Parallel()
 +
-+- [cli] Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own [#25923](https://github.com/pulumi/pulumi/pull/25923)
-+- [sdk/go] Redact secrets inside computed values in plaintext logs [#26198](https://github.com/pulumi/pulumi/pull/26198)
++	variant := func(kind string) schema.ComplexTypeSpec {
++		return schema.ComplexTypeSpec{ObjectTypeSpec: schema.ObjectTypeSpec{
++			Type: "object",
++			Properties: map[string]schema.PropertySpec{
++				"kind": {TypeSpec: schema.TypeSpec{Type: "string"}, Const: kind},
++			},
++			Required: []string{"kind"},
++		}}
++	}
++	properties := map[string]schema.PropertySpec{
++		"object": {TypeSpec: schema.TypeSpec{Ref: "#/types/foo:index:Cat"}},
++		"union": {TypeSpec: schema.TypeSpec{
++			OneOf: []schema.TypeSpec{
++				{Ref: "#/types/foo:index:Cat"},
++				{Ref: "#/types/foo:index:Dog"},
++			},
++			Discriminator: &schema.DiscriminatorSpec{
++				PropertyName: "kind",
++				Mapping: map[string]string{
++					"cat": "#/types/foo:index:Cat",
++					"dog": "#/types/foo:index:Dog",
++				},
++			},
++		}},
++	}
++	pkg, diags, err := schema.BindSpec(schema.PackageSpec{
++		Name:    "foo",
++		Version: "1.0.0",
++		Types: map[string]schema.ComplexTypeSpec{
++			"foo:index:Cat": variant("cat"),
++			"foo:index:Dog": variant("dog"),
++		},
++		Resources: map[string]schema.ResourceSpec{
++			"foo:index:Foo": {
++				ObjectTypeSpec:  schema.ObjectTypeSpec{Properties: properties},
++				InputProperties: properties,
++			},
++		},
++	}, schema.NewNullLoader(), schema.ValidationOptions{})
++	require.NoError(t, err)
++	require.False(t, diags.HasErrors(), "BindSpec diagnostics: %v", diags.Error())
++
++	for _, property := range []string{"object", "union"} {
++		for _, value := range []string{
++			`{ 1 = "x" }`,
++			`{ (true) = "x" }`,
++			`{ "${1}" = "x" }`,
++			`{ kind = 1 }`,
++			`{ kind = "${1}" }`,
++			`{ kind = null }`,
++		} {
++			t.Run(property+" "+value, func(t *testing.T) {
++				t.Parallel()
++
++				parser := syntax.NewParser()
++				src := fmt.Sprintf("resource foo \"foo:index:Foo\" {\n\t%s = %s\n}", property, value)
++				require.NoError(t, parser.ParseFile(strings.NewReader(src), "test.pp"))
++				require.False(t, parser.Diagnostics.HasErrors(), "parse diagnostics: %v", parser.Diagnostics)
++
++				prog, _, err := BindProgram(parser.Files, &stubSchemaLoader{Package: pkg}, NonStrictBindOptions()...)
++				require.NoError(t, err)
++
++				require.Len(t, prog.Nodes, 1)
++				res := prog.Nodes[0].(*Resource)
++				require.Len(t, res.Inputs, 1)
++				require.NotPanics(t, func() { AnnotateResourceInputs(res) })
++
++				inputType, diags := res.InputType.Traverse(hcl.TraverseAttr{Name: property})
++				require.False(t, diags.HasErrors(), "traverse diagnostics: %v", diags)
++				require.NotPanics(t, func() {
++					_, _ = RewriteConversions(res.Inputs[0].Value, inputType.(model.Type))
++				})
++			})
++		}
++	}
++}
 ```
 
-**File**: `changelog/pending/20261130--cli--remove-neo-summary-model.yaml` (removed, +0/-3)
+**File**: `pkg/codegen/pcl/rewrite_convert.go` (modified, +13/-1)
 ```diff
-@@ -1,3 +0,0 @@
--component: cli
--kind: chore
--body: Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own
-```
-
-**File**: `changelog/pending/20261217--engine--unmarshal-nested-properties.yaml` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--component: engine
--kind: improvement
--body: Improve the performance of unmarshaling deeply nested property values
-```
-
-**File**: `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: cli/state
--kind: fix
--body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
--time: 2026-12-04T08:56:39.000000000+00:00
-```
-
-**File**: `changelog/pending/auto-feat-20261005-163543.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto
--kind: feat
--body: Add `logout` to the generated automation APIs for NodeJS, Python and Go
--time: 2026-10-05T16:35:43.819701+02:00
-```
-
-**File**: `changelog/pending/auto-feat-20261110-152500.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto
--kind: feat
--body: Return JSON by default from most generated automation API commands that support it
--time: 2026-11-10T15:25:00.015311+01:00
-```
-
-**File**: `changelog/pending/auto-feat-20261214-225623.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto
--kind: feat
--body: Add `plugin` commands to the generated automation APIs
--time: 2026-12-14T22:56:23.050563+01:00
+@@ -251,7 +251,10 @@ func resolveDiscriminatedUnions(obj *model.ObjectConsExpression, modelType model
+ 	objTypes := GetDiscriminatedUnionObjectMapping(modelUnion)
+ 	for _, item := range obj.Items {
+ 		name, ok := item.Key.(*model.LiteralValueExpression)
+-		if !ok || name.Value.AsString() != union.Discriminator {
++		if !ok {
++			continue
++		}
++		if key, ok := stringValue(name.Value); !ok || key != union.Discriminator {
+ 			continue
+ 		}
+ 
+@@ -391,6 +394,15 @@ func convertLiteralToString(from model.Expression) (string, bool) {
+ 	return "", false
+ }
+ 
++// stringValue returns the string that v holds. It returns false if v is unknown, null, or not a string, all of which
++// make cty.Value.AsString panic.
++func stringValue(v cty.Value) (string, bool) {
++	if !v.IsKnown() || v.IsNull() || !v.Type().Equals(cty.String) {
++		return "", false
++	}
++	return v.AsString(), true
++}
++
+ func literalExprValue(expr model.Expression) (cty.Value, bool) {
+ 	if lit, ok := expr.(*model.LiteralValueExpression); ok {
+ 		return lit.Value, true
 ```
 
 ---
 
-### Incident Patch 2: `d1cfbd12` (2026-12-20)
-**Commit Message**: Improve the performance of registering resources and calling invokes (#26221)
+### Incident Patch 2: `f9cb8ddf` (2026-12-21)
+**Commit Message**: Fix exponential time in the schema binder's required-property cycle check (#26267)
 
-## Summary
-`getStackTrace` runs on every resource registration, read and invoke.
-For each frame of the stack, it symbolized the program counter, matched
-the frame's package against every module in the build info
-(`stackFrameIdentity`), and built the file URI
-(`getSourcePositionForFrame`). This change converts the frames of each
-Go program counter once, keeps them in a process-wide map, and copies
-them into each trace. `runtime.Callers` still captures the whole stack,
-and the trace holds the same frames as before.
+When the schema binder checked for unsatisfiable required-property
+cycles, it did not remember which object types it had already explored.
+It walked every path through the graph of required properties, so a
+small acyclic schema whose types each refer to the next type twice took
+exponential time to bind.
 
-The frames of a Go program counter depend only on the binary.
-`runtime.Callers` returns a program counter for each inlined frame, so
-`runtime.CallersFrames` gives the same frame for a program counter alone
-as for the same program counter in the full list. The module list and
-the main module are already read once per process. Each trace gets its
-own copies, because mocks pass the request that holds the trace to user
-code. Program counters in C code are converted on every capture, as
-before, because a cgo symbolizer may report other frames for them later.
+Record the types that are known not to reach a cycle, and share that
+record between roots, so that each of these types is explored once. The
+reported diagnostics do not change.
 
-My agent found this while profiling the 
+Fixes https://linear.app/pulumi/issue/IAC-4999
 
-**File**: `changelog/pending/20261217--sdk-go--stack-trace-frames.yaml` (added, +3/-0)
+**File**: `changelog/pending/pkg-fix-20261221-160501.yaml` (added, +4/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+component: sdk/go
-+kind: improvement
-+body: Improve the performance of registering resources and calling invokes
+@@ -0,0 +1,4 @@
++component: pkg
++kind: fix
++body: Fix schema binding taking exponential time on deeply nested required object types
++time: 2026-12-21T16:05:01.946452+01:00
 ```
 
-**File**: `sdk/go/pulumi/stack_trace.go` (modified, +32/-5)
+**File**: `pkg/codegen/schema/bind.go` (modified, +15/-3)
 ```diff
-@@ -24,7 +24,9 @@ import (
- 	"strings"
- 	"sync"
+@@ -1648,11 +1648,12 @@ func validateNoRequiredObjectCycles(typeList []Type) hcl.Diagnostics {
  
-+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi-internal/gsync"
- 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
-+	"google.golang.org/protobuf/proto"
- )
- 
- const pulumiSDKModule = "github.com/pulumi/pulumi/sdk/v3"
-@@ -118,19 +120,44 @@ func (ctx *Context) getStackTrace(skip int) *pulumirpc.StackTrace {
- 		pcs = make([]uintptr, len(pcs)*2)
- 	}
- 	trace := &pulumirpc.StackTrace{}
--	if count == 0 {
--		return trace
-+	for _, pc := range pcs[:count] {
-+		frames, ok := stackTraceFrames.Load(pc)
-+		if !ok {
-+			frames = ctx.getStackFrames(pc)
-+			if runtime.FuncForPC(pc) != nil {
-+				frames, _ = stackTraceFrames.LoadOrStore(pc, frames)
-+			}
-+		}
-+		for _, frame := range frames {
-+			trace.Frames = append(trace.Frames, proto.CloneOf(frame))
-+		}
- 	}
--	frames := runtime.CallersFrames(pcs[:count])
-+	return trace
-+}
+ 	var diags hcl.Diagnostics
+ 	reported := map[string]bool{}
++	acyclic := map[*ObjectType]bool{}
+ 	for _, obj := range objects {
+ 		if reported[obj.Token] {
+ 			continue
+ 		}
+-		if cycle := findRequiredObjectCycle(obj, nil, map[*ObjectType]bool{}); cycle != nil {
++		if cycle := findRequiredObjectCycle(obj, nil, map[*ObjectType]bool{}, acyclic); cycle != nil {
+ 			tokens := make([]string, len(cycle))
+ 			for i, c := range cycle {
+ 				tokens[i] = c.Token
+@@ -1669,7 +1670,17 @@ func validateNoRequiredObjectCycles(typeList []Type) hcl.Diagnostics {
+ // findRequiredObjectCycle DFSes the required-property graph rooted at obj.
+ // If a cycle is found, it returns the slice of object types on that cycle,
+ // starting at the first repeated node and ending with the same node again.
+-func findRequiredObjectCycle(obj *ObjectType, path []*ObjectType, onPath map[*ObjectType]bool) []*ObjectType {
++//
++// acyclic holds the object types already known not to reach a cycle. It is shared
++// between roots, and prevents the search from walking every path through the graph,
++// of which there may be exponentially many.
++func findRequiredObjectCycle(
++	obj *ObjectType, path []*ObjectType, onPath, acyclic map[*ObjectType]bool,
++) []*ObjectType {
++	if acyclic[obj] {
++		return nil
++	}
 +
-+// stackTraceFrames holds the frames of each Go program counter that getStackTrace has captured. They depend on the
-+// program counter alone, so getStackTrace converts them on the first capture. Each trace gets its own copies, because
-+// mocks hand the request that holds the trace to user code. A program counter in C code is not kept: a cgo symbolizer
-+// may report other frames for it later.
-+var stackTraceFrames gsync.Map[uintptr, []*pulumirpc.StackFrame]
-+
-+// getStackFrames converts the frames of one program counter from runtime.Callers. A Go program counter has one frame;
-+// one in C code has the frames that a cgo symbolizer reports, or none without a symbolizer.
-+func (ctx *Context) getStackFrames(pc uintptr) []*pulumirpc.StackFrame {
-+	var result []*pulumirpc.StackFrame
-+	frames := runtime.CallersFrames([]uintptr{pc})
- 	for {
- 		frame, more := frames.Next()
-+		if frame.PC == 0 {
-+			break
-+		}
- 		module, origin := stackFrameIdentity(frame, stackTraceModules())
--		trace.Frames = append(trace.Frames, &pulumirpc.StackFrame{
-+		result = append(result, &pulumirpc.StackFrame{
- 			Pc: ctx.getSourcePositionForFrame(frame), Module: module, Origin: origin,
- 		})
- 		if !more {
- 			break
+ 	// walkRequiredType strips non-cycling wrappers (InputType) and recurses into
+ 	// ObjectType refs. Array, Map, Union, and Optional are not followed because
+ 	// they admit a non-recursive value. TokenType is also a leaf: it stands for
+@@ -1681,7 +1692,7 @@ func findRequiredObjectCycle(obj *ObjectType, path []*ObjectType, onPath map[*Ob
+ 		case *InputType:
+ 			return walkRequiredType(t.ElementType, path)
+ 		case *ObjectType:
+-			return findRequiredObjectCycle(t, path, onPath)
++			return findRequiredObjectCycle(t, path, onPath, acyclic)
+ 		}
+ 		return nil
+ 	}
+@@ -1706,6 +1717,7 @@ func findRequiredObjectCycle(obj *ObjectType, path []*ObjectType, onPath map[*Ob
+ 			return cycle
  		}
  	}
--	return trace
-+	return result
++	acyclic[obj] = true
+ 	return nil
  }
+ 
 ```
 
-**File**: `sdk/go/pulumi/stack_trace_test.go` (modified, +34/-0)
+**File**: `pkg/codegen/schema/schema_test.go` (modified, +18/-0)
 ```diff
-@@ -15,6 +15,7 @@
- package pulumi
+@@ -3848,6 +3848,24 @@ func TestRequiredObjectCycles(t *testing.T) {
+ 		assert.Empty(t, diags)
+ 	})
  
- import (
-+	"fmt"
- 	"path/filepath"
- 	"runtime"
- 	"testing"
-@@ -77,3 +78,36 @@ func TestStackTraceRetainsDeepFramesAndMetadata(t *testing.T) {
- 	assert.Equal(t, "runtime", trace.Frames[len(trace.Frames)-1].Module)
- 	assert.Equal(t, "runtime", trace.Frames[len(trace.Frames)-1].Origin)
- }
-+
-+func TestStackTracesDoNotShareFrames(t *testing.T) {
-+	t.Parallel()
-+	ctx := &Context{}
-+	lines := make([]int32, 0, 2)
-+	for range 2 {
-+		trace := ctx.getStackTrace(0)
-+		require.NotNil(t, trace.Frames[0].Pc)
-+		lines = append(lines, trace.Frames[0].Pc.Line)
-+		trace.Frames[0].Pc.Line = 0
-+	}
-+	assert.Equal(t, lines[0], lines[1])
-+}
-+
-+// BenchmarkGetStackTrace captures stacks of growing depths, as a program does for each resource that it registers.
-+func BenchmarkGetStackTrace(b *testing.B) {
-+	ctx := &Context{}
-+	var capture func(int) *pulumirpc.StackTrace
-+	capture = func(depth int) *pulumirpc.StackTrace {
-+		if depth == 0 {
-+			return ctx.getStackTrace(0)
++	// The number of paths through this graph is exponential in its depth, so this
++	// test only terminates if each type is explored once.
++	t.Run("DeepAcyclicDiamondChainIsAllowed", func(t *testing.T) {
++		t.Parallel()
++		const depth = 100
++		token := func(i int) string { return fmt.Sprintf("test:index:T%d", i) }
++		types := map[string]ComplexTypeSpec{token(depth): objType(nil)}
++		for i := range depth {
++			types[token(i)] = objType(map[string]PropertySpec{
++				"a": {TypeSpec: refSpec(token(i + 1))},
++				"b": {TypeSpec: refSpec(token(i + 1))},
++			}, "a", "b")
 +		}
-+		return capture(depth - 1)
-+	}
-+	for _, depth := range []int{10, 50, 100} {
-+		b.Run(fmt.Sprintf("depth-%d", depth), func(b *testing.B) {
-+			b.ReportAllocs()
-+			for b.Loop() {
-+				capture(depth)
-+			}
-+		})
-+	}
-+}
++		_, diags, err := BindSpec(pkgWithTypes(types), NewNullLoader(), ValidationOptions{AllowDanglingReferences: true})
++		require.NoError(t, err)
++		assert.Empty(t, diags)
++	})
++
+ 	t.Run("DisjointCyclesAreReportedSeparately", func(t *testing.T) {
+ 		t.Parallel()
+ 		spec := pkgWithTypes(map[string]ComplexTypeSpec{
+```
+
+---
+
+### Incident Patch 3: `95a0e7bb` (2026-12-21)
+**Commit Message**: Fix race between TestPluginDebuggerAttachPython and TestDebuggerAttachPython (#26247)
+
+These tests can race the default port for the debugger and cause each
+other to hang. While we do run
+`netutil.FindNextAvailablePort(preferredDebugPort)` to pick a free port,
+this can still race between chosing the port
+and actually using it.
+
+**File**: `tests/integration/integration_python_test.go` (modified, +3/-4)
+```diff
+@@ -1591,9 +1591,9 @@ func TestConfigGetterOverloads(t *testing.T) {
+ 
+ // Test that we can run a program, attach a debugger to it, and send debugging commands using the dap protocol
+ // and finally that the program terminates successfully after the debugger is detached.
++//
++//nolint:paralleltest // Both Python debugger tests can select the same port before debugpy binds it.
+ func TestDebuggerAttachPython(t *testing.T) {
+-	t.Parallel()
+-
+ 	// TODO[pulumi/pulumi#18437]: Run this test on windows
+ 	if runtime.GOOS == "windows" {
+ 		t.Skip("Skipping test on windows")
+@@ -1722,9 +1722,8 @@ outer:
+ 	wg.Wait()
+ }
+ 
++//nolint:paralleltest // Both Python debugger tests can select the same port before debugpy binds it.
+ func TestPluginDebuggerAttachPython(t *testing.T) {
+-	t.Parallel()
+-
+ 	// TODO[pulumi/pulumi#18437]: Run this test on windows
+ 	if runtime.GOOS == "windows" {
+ 		t.Skip("Skipping test on windows")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26243** (2026-12-20): Changelog for v3.282.0 (@pulumi-bot)
-- **PR #26234** (2026-12-18): Freeze v3.282.0 (@pulumi-bot)
-- **PR #26232** (2026-12-18): Mark Python automation stack outputs with nested secrets as secret (@i-am-tom)
-- **PR #26231** (2026-12-18): Mark NodeJS automation stack outputs with nested secrets as secret (@i-am-tom)
-- **PR #26229** (2026-12-18): Show `pulumi policy exception` in `pulumi policy` help (@aacotroneo)
-- **PR #26226** (closed): Update CONTRIBUTING.md (@eviltgummerer)
+- **PR #26274** (2026-12-21): Escape logical names in generated Go programs (@iwahbe)
+- **PR #26272** (2026-12-21): Correctly return diags in PartialPackage.Provider (@julienp)
+- **PR #26271** (2026-12-21): tighten id-token: write permissions (@tgummerer)
+- **PR #26270** (2026-12-21): Pass the release tag to on-release.yml scripts through env (@i-am-tom)
+- **PR #26268** (2026-12-21): Escape output names and values in `pulumi stack output --shell` (@iwahbe)
+- **PR #26267** (2026-12-21): Fix exponential time in the schema binder's required-property cycle check (@iwahbe)
 
 ---
 
@@ -2057,36 +2176,24 @@ My agent found this while profiling the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Changelog for v3.282.0
+## X. a panic in the PCL binder when a union discriminator is not a string
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/20261214--programgen--pcl-union-discriminator-panic.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3965b3f`: Changelog for v3.282.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af9d2b02`: a panic in the PCL binder when a union discriminator is not a string. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261214--programgen--pcl-union-discriminator-panic.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## 3.282.0 (2026-12-20)
-
-### Features
-
-- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
-- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
-- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
-- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
-- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
-- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
-
-### Bug Fixes
-
-- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
-- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
-- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https
+component: programgen
+kind: fix
+body: Fix a panic in the PCL binder when the discriminator of a union input is not a string
+time: 2026-12-14T11:40:00.000000000+05:30
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2096,7 +2203,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3965b3f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af9d2b02` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

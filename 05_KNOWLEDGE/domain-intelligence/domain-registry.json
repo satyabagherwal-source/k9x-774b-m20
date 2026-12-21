@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T22:06:22.416Z",
+  "last_updated": "2026-12-21T22:22:03.777Z",
   "total_records": 4579,
   "domains": {
     "A": {
@@ -10466,8 +10466,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "8d15b4f959e4e47bf6a3f4ed4f841275a58342dc2f492ad3ce69dae75a052b09",
-      "created_at": "2026-12-21T06:42:35.840Z"
+      "content_hash": "2293610d1ee1397b7c32555cf39787c6a064af98cc420ac3cbe8072bd0cd711e",
+      "created_at": "2026-12-21T22:21:48.493Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -11156,8 +11156,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "eefc5069b0b89da9b35a39505a63973d4283bcd6055fb5784f727637b95c3d28",
-      "created_at": "2026-12-20T14:59:49.087Z"
+      "content_hash": "d707efa77d656d57c2b186bedb3ec1750848cc29ffaf645bd8c3e8f841fff20e",
+      "created_at": "2026-12-21T22:21:51.034Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -15493,8 +15493,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "ca86c11bd2e050b621d1dc4e1e8e2bd03f3cf07e0e19d28bddf55b7f01951411",
-      "created_at": "2026-12-21T06:43:36.113Z"
+      "content_hash": "19feba85068859192ce2850c3bc3b55d54d27347ca43631085ec78b51b460174",
+      "created_at": "2026-12-21T22:22:03.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -19986,8 +19986,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "d8107b697fdedd7c9cf175572fc1469df407585d09dad5d9e6b6538c25f57850",
-      "created_at": "2026-12-18T08:51:59.610Z"
+      "content_hash": "0aec220e7a24c5f378cb96744cdb836c03b67506ababe8dde270259e99bc56ba",
+      "created_at": "2026-12-21T22:21:47.779Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -20055,8 +20055,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "ae938aa52ff0d0e31502b2755f9fc68b178811b3fcc93e01f41ab8b43b9adb04",
-      "created_at": "2026-12-18T08:52:11.249Z"
+      "content_hash": "1dcf389899183e95e6a1078d52efbaea417278f2aa4180b75afb406588731cc6",
+      "created_at": "2026-12-21T22:22:01.719Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -60501,8 +60501,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "d4049285c194a819125fe857d98a67c6a658b72dee3bdb0106086fa45bed1397",
-      "created_at": "2026-12-20T05:27:41.092Z"
+      "content_hash": "c8917f38f82032e0ac1fd30b2d75ac57d8a259b8f6d45d3891f6b587238a3942",
+      "created_at": "2026-12-21T22:21:37.832Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -60510,8 +60510,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "d6217c78b6676e48b752256aa5da69ca671b2c79601a24e8abb9678b0565b1e0",
-      "created_at": "2026-12-20T05:27:47.733Z"
+      "content_hash": "d66de9af86a6a7d2829492203934ef1f5c834a98ce724699ef8b4b3477fdf5c7",
+      "created_at": "2026-12-21T22:21:57.131Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",

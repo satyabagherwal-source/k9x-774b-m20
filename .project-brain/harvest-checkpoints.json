@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T22:05:31.839Z",
+  "last_updated": "2026-12-21T22:21:50.168Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "3fca19492ce68bb3d227b92e0b2d8eaee1b74752a843eb0d85d6bca3fb33ef44",
-      "verified_at": "2026-12-20T14:59:48.175Z",
+      "content_hash": "d5c11c39818be8d5788e2e0ee9af08face7904796dca1b0d7580dfa2e199615e",
+      "verified_at": "2026-12-21T22:21:50.167Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T14:59:48.175Z"
+      "last_updated": "2026-12-21T22:21:50.167Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "e1c1444b15dfe786196f0de3ef8ff7eb14258c38c98b191297c5b68e0fae4964",
-      "verified_at": "2026-12-21T06:42:34.876Z",
+      "content_hash": "876cf1ada1315c23f2e04868383dabd3386aaedc6d061a5442dd22fc2aa458ba",
+      "verified_at": "2026-12-21T22:21:47.414Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T06:42:34.876Z"
+      "last_updated": "2026-12-21T22:21:47.414Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "b28a1bf8e0b51bdea36744f782d7eb74e7f52ffd28ca484af16bcebcc85a8e17",
-      "verified_at": "2026-12-20T18:00:09.800Z",
+      "content_hash": "4c0251a1e7d52ec1c41dd0cc2ae0530d0e9836a4d8255c0a93f3f0be25fc0d98",
+      "verified_at": "2026-12-21T22:21:46.842Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T18:00:09.800Z"
+      "last_updated": "2026-12-21T22:21:46.842Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -7536,14 +7536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mtkennerly-ludusavi",
-      "content_hash": "54d2329e750e29e90384a53c72801a2af7a60d6ec11d628ae928459de5281979",
-      "verified_at": "2026-12-20T05:27:40.190Z",
+      "content_hash": "87b5e9986cdd8518433b162dc35b38a36bafb07f20c7a4f29721d76855b5a9f7",
+      "verified_at": "2026-12-21T22:21:36.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T05:27:40.190Z"
+      "last_updated": "2026-12-21T22:21:36.876Z"
     },
     "nativewind/nativewind": {
       "repository": "nativewind/nativewind",

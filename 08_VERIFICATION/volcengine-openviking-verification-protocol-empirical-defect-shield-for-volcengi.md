@@ -4,22 +4,22 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "4a94e6f3",
+  "source_version": "41a2347c",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-20T14:59:48.619Z",
+  "timestamp": "2026-12-21T22:21:50.592Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `4a94e6f3`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-20T14:59:48.619Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `41a2347c`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-21T22:21:50.592Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `volcengine/OpenViking` (Commit: `4a94e6f3`)
+- **Target Repository**: `volcengine/OpenViking` (Commit: `41a2347c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T14:59:47.114Z  
+> **Harvest Timestamp**: 2026-12-21T22:21:48.123Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43887 stars
+- **Stars / Engagement**: 43936 stars
 
 ---
 
@@ -1310,329 +1310,369 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a94e6f3` (2026-12-19)
-**Commit Message**: perf(vikingfs): add opt-in instance-local content cache (#7454)
+### Incident Patch 1: `e0e18f8b` (2026-12-21)
+**Commit Message**: fix(privacy): take the credential revision lock under the caller's lease (#9566)
 
-* perf(storage): read first and only stat when the read came back empty
+Provisioning writes of a new user run the privacy sanitizer, whose
+credential revision lock waited for the Tree lease the same request
+already held, so create_account and register_user failed after 30 s
+with privacy mode auto. Pass the write's lease_ref down to the lock
+as owner_lease_ref.
 
-Upstream refactored read_file into read_file_bytes/_read_bytes; move the
-read-first probe into _read_bytes so the not-found and directory contracts
-still hold for backends that return empty bytes or raise a plugin error.
+Co-authored-by: Petr Jendrejovsky <[REDACTED_EMAIL]>
 
-* perf(viking_fs): cache memory file reads behind the read-first path
-
-Hold decoded file text in a TTL/LRU cache keyed by account+uri, checked
-after ACL authorization and invalidated on write, append, rm, mv and cp.
-Served reads skip _uri_to_path and the AGFS read; slicing stays per call.
-
-* fix(vikingfs): make content cache opt-in and instance-safe
-
-* fix(vikingfs): close content cache review gaps
-
-* fix(vikingfs): address remaining content cache regressions
-
-* fix(vikingfs): preserve root agent namespace restore
-
-* perf(vikingfs): avoid scans on single-file cache invalidation
-
-Skip cache path work while disabled, use exact invalidation for single-file mutations, and keep the cache-hit path to a single lock acquisition without weakening in-flight read protection.
-
-* test(storage): add end-to-end content cache performance UT
-
---
-
-**File**: `docs/en/operate/storage/storage-and-cache.md` (modified, +15/-0)
+**File**: `openviking/privacy/sanitizer.py` (modified, +15/-4)
 ```diff
-@@ -148,6 +148,21 @@ Query results live in HASH buckets (`{<service_name>}:ov:cache:v1:<path_key>:<op
- 
- ---
- 
-+## VikingFS Content Body Cache
-+
-+`storage.agfs.content_cache` is an opt-in, process-local LRU+TTL cache for complete text bodies read through `VikingFS.read_file`. It runs only after URI resolution and ACL/namespace checks, so authorization and account results are never cached. Reads with `with_meta=True` or `max_bytes` always bypass it, and writes, deletes, copies, moves, snapshots, account cleanup, and direct AGFS mutations invalidate affected entries.
-+
-+| Field | Default | Meaning |
-+| --- | --- | --- |
-+| `enabled` | `false` | Enable the text-body cache for each `VikingFS` instance |
-+| `ttl_seconds` | `600` | Cache entry lifetime in seconds (finite positive float) |
-+| `max_entries` | `4096` | Maximum number of cached entries per instance |
-+| `max_entry_bytes` | `262144` | Maximum UTF-8 body size eligible for caching |
-+
-+> **Single-process / single-writer only:** The cache lives in the current Python process and is never synchronized across processes or replicas. Enable it only for single-process, single-writer deployments without external writes that bypass OpenViking. Keep it disabled for multi-replica deployments or when writes must be immediately consistent everywhere.
-+
-+---
-+
- ## PostgreSQL QueueFS
- 
- PostgreSQL QueueFS persists queues, messages, and consumer leases in PostgreSQL so multiple server/worker instances sharing a writable primary and `service_name` can compete to consume the same queue.
-```
-
-**File**: `docs/en/reference/config/server.md` (modified, +6/-1)
-```diff
-@@ -283,11 +283,16 @@ Single-host deployments use `local` file/vector storage with a unified `storage.
-       <td>Local data root directory</td>
-     </tr>
-     <tr>
--      <td class="ov-group" rowspan="7"><code>storage.agfs</code></td>
-+      <td class="ov-group" rowspan="8"><code>storage.agfs</code></td>
-       <td class="ov-key"><code>backend</code></td>
-       <td class="ov-def"><code>"local"</code></td>
-       <td><code>"local"</code>, <code>"local_to_nas"</code> (parallel NAS grep), <code>"s3"</code>, <code>"memory"</code></td>
-     </tr>
-+    <tr>
-+      <td class="ov-key"><code>content_cache</code></td>
-+      <td class="ov-def"><code>enabled: false</code></td>
-+      <td>Optional per-<code>VikingFS</code> text-body LRU+TTL cache (<code>ttl_seconds: 600</code>, <code>max_entries: 4096</code>, <code>max_entry_bytes: 262144</code>); single-process / single-writer only, never caches ACL/account checks, and <code>with_meta</code> / <code>max_bytes</code> bypass it</td>
-+    </tr>
-     <tr>
-       <td class="ov-key"><code>s3.*</code></td>
-       <td class="ov-def">—</td>
-```
-
-**File**: `docs/zh/operate/storage/storage-and-cache.md` (modified, +15/-0)
-```diff
-@@ -148,6 +148,21 @@ OpenViking -> RAGFS / MountableFS
- 
- ---
- 
-+## VikingFS 正文缓存
-+
-+`storage.agfs.content_cache` 是面向 `VikingFS.read_file` 完整文本正文的可选进程内 LRU+TTL 缓存。每次读取仍先执行 URI 解析和 ACL/namespace 校验，再查询缓存，因此不会缓存鉴权或账号结果；`with_meta=True` 与 `max_bytes` 读取始终绕过缓存。写入、删除、复制、移动、快照恢复、账号清理以及底层 AGFS 直写都会使受影响条目失效。
-+
-+| 配置项 | 默认值 | 说明 |
-+| --- | --- | --- |
-+| `enabled` | `false` | 为每个 `VikingFS` 实例启用文本正文缓存 |
-+| `ttl_seconds` | `600` | 缓存项存活时间（秒，有限正浮点数） |
-+| `max_entries` | `4096` | 每个实例最多缓存的条目数 |
-+| `max_entry_bytes` | `262144` | 单条正文可缓存的最大 UTF-8 字节数 |
-+
-+> **仅限单进程 / 单写者：** 该缓存只存在于当前 Python 进程内，不会跨进程或跨副本同步。仅建议在单进程、单写者且没有绕开 OpenViking 的外部直写时开启；多副本部署或要求写入后立即全局一致时应保持关闭。
-+
-+---
-+
- ## PostgreSQL QueueFS
- 
- PostgreSQL QueueFS 将队列、消息和消费者租约持久化到 PostgreSQL，支持连接同一可写主库且共享 `service_name` 的多实例竞争消费。
-```
-
-**File**: `docs/zh/reference/config/server.md` (modified, +6/-1)
-```diff
-@@ -283,11 +283,16 @@ openviking-server --config /path/to/ov.conf
-       <td>本地数据根目录</td>
-     </tr>
-     <tr>
--      <td class="ov-group" rowspan="7"><code>storage.agfs</code></td>
-+      <td class="ov-group" rowspan="8"><code>storage.agfs</code></td>
-       <td class="ov-key"><code>backend</code></td>
-       <td class="ov-def"><code>"local"</code></td>
-       <td><code>"local"</code>、<code>"local_to_nas"</code>（NAS 并行 grep）、<code>"s3"</code>、<code>"memory"</code></td>
-     </tr>
-+    <tr>
-+      <td class="ov-key"><code>content_cache</code></td>
-+      <td class="ov-def"><code>enabled: false</code></td>
-+      <td>可选的按 <code>VikingFS</code> 实例隔离的文本正文 LRU+TTL 缓存（<code>ttl_seconds: 600</code>、<code>max_entries: 4096</code>、<code>max_entry_bytes: 262144</code>）；仅限单进程/单写者，不缓存 ACL/账号校验结果，<code>with_meta</code> 与 <code>max_bytes</code> 始终绕过</td>
-+    </tr>
-     <tr>
-       <td class="ov-key"><code>s3.*</code></td>
-       <td class="ov-def">—</td>
-```
-
-**File**: `openviking/eval/ragas/playback.py` (modified, +1/-0)
-```diff
-@@ -245,6 +245,7 @@ def _init_backends(self) -> None:
-                 agfs=agfs_client,
-                 vector_store=vector_store,
-                 vlm_resolver=ClusterVLMResolver(lambda: config),
-+                content_cache_config=agfs_config.content_cache,
-             )
-         self._vector_store = vector_store
- 
-```
-
-**File**: `openviking/pyagfs/async_client.py` (modified, +134/-37)
-```diff
-@@ -5,9 +5,11 @@
- from __future__ import annotations
- 
- import asyncio
-+import logging
-+import weakref
- from collections.abc import Iterator
- from threading import Lock
--from typing import Any, BinaryIO, Dict, List, Union
-+from typing import Any, BinaryIO, Callable, ClassVar, Dict, List, Tuple, Union
- 
- from openviking.service.task.tracker_concurrency import run_to_completion
- from openviking.storage.errors import InvalidPathLockRequestError
-@@ -16,6 +18,13 @@
- from .protocols import AGFSSyncClientProtocol, CacheRuntimeHandleProtocol
- 
- _SYSTEM_ACCOUNT_ID = "_system"
-+_MutationObserver = Callable[[str, Tuple[str, ...]], None]
-+_MutationObserverEntry = tuple[
-+    weakref.ReferenceType[Any],
-+    weakref.ReferenceType[Any] | None,
-+    _MutationObserver,
-+]
-+_logger = logging.getLogger(__name__)
- 
- 
- def fs_ctx_from_agfs_path(path: str) -> Dict[str, str]:
-@@ -91,11 +100,82 @@ class AsyncAGFSClient:
-     without occupying that shared executor.
-     """
- 
-+    _mutation_observers: ClassVar[dict[int, list[_MutationObserverEntry]]] = {}
-+    _mutation_observers_lock: ClassVar[Lock] = Lock()
-+
-     def __init__(self, client: AGFSSyncClientProtocol):
-         self._client = client
-         self._cache_runtimes: dict[str, CacheRuntimeHandleProtocol] = {}
-         self._cache_runtime_lock = Lock()
- 
-+    def add_mutation_observer(self, observer: _MutationObserver) -> None:
-+        """Observe mutations through wrappers sharing this underlying AGFS client.
-+
-+        Bound methods are stored as weak references to both the owner and this
-+        adapter. The unbound function stays strongly referenced, so a temporary
-+        bound-method object cannot be collected immediately after registration.
-+        """
-+        owner = getattr(observer, "__self__", None)
-+        function = getattr(observer, "__func__", observer)
-+        owner_ref = weakref.ref(owner) if owner is not None else None
-+        wrapper_ref = weakref.ref(self)
-+        client_id = id(self._client)
-+        with self._mutation_observers_lock:
-+            observers = self._mutation_observers.setdefault(client_id, [])
-+            live: list[_MutationObserverEntry] = []
-+            for entry in observers:
-+                existing_wrapper = entry[0]()
-+                existing_owner = entry[1]() if entry[1] is not None else None
-+                if existing_wrapper is None or (entry[1] is not None and existing_owner is None):
-+                    continue
-+                live.append(entry)
-+                if existing_wrapper._client is not self._client or entry[2] is not function:
-+                    continue
-+                if (owner is None and entry[1] is None) or (
-+                    owner is not None and existing_owner is owner
-+                ):
-+                    self._mutation_observers[client_id] = live
-+                    return
-+            live.append((wrapper_ref, owner_ref, function))
-+            self._mutation_observers[client_id] = live
-+
-+    @classmethod
-+    def _notify_mutation(cls, client: AGFSSyncClientProtocol, operation: str, *paths: str) -> None:
-+        """Notify cache observers without letting observer failures affect I/O."""
-+        client_id = id(client)
-+        with cls._mutation_observers_lock:
-+            entries = list(cls._mutation_observers.get(client_id, ()))
-+            if not entries:
-+                return
-+            live: list[_MutationObserverEntry] = []
-+            callbacks: list[_MutationObserver] = []
-+            changed = False
-+            for entry in entries:
-+                wrapper = entry[0]()
-+                owner = entry[1]() if entry[1] is not None else None
-+                if wrapper is None or wrapper._client is not client:
-+                    changed = True
-+                    continue
-+                if entry[1] is not None and owner is None:
-+                    changed = True
-+                    continue
-+                live.append(entry)
-+                callback = entry[2].__get__(owner) if owner is not None else entry[2]
-+                callbacks.append(callback)
-+            # Keep the registry mutation and callback snapshot under one lock;
-+            # otherwise a concurrent registration can be overwritten by this
-+            # notification's stale list.
-+            if changed:
-+                if live:
-+                    cls._mutation_observers[client_id] = live
-+                else:
-+                    cls._mutation_observers.pop(client_id, None)
-+        for callback in callbacks:
-+            try:
-+                callback(operation, tuple(paths))
-+            except Exception as exc:
-+                _logger.debug("AGFS mutation observer failed: %s", type(exc).__name__)
-+
-     def cache_runtime(self, instance: str = "default") -> CacheRuntimeHandleProtocol:
-         """Return the configured cache Runtime selected by instance.
- 
-@@ -225,9 +305,12 @@ async def write(
-         2. If automatic PathLock is disabled, the caller must assess the possi
-```
-
-**File**: `openviking/service/core.py` (modified, +2/-1)
-```diff
-@@ -698,6 +698,7 @@ async def _initialize(self) -> None:
-             vlm_resolver=self._vlm_resolver,
-             embedding_provider=self._embedding_provider,
-             vector_config_resolver=self._vector_config_resolver,
-+            content_cache_config=config.storage.agfs.content_cache,
-         )
-         if enable_recorder:
-             logger.info("VikingFS IO Recorder enabled")
-@@ -872,7 +873,7 @@ async def _initialize(self) -> None:
-             self.compile_config_cleanup = configured_compile_store.delete_config
-             compile_store = configured_compile_store
-         else:
--            compile_store = CompileStateStore(self._agfs_client)
-+            compile_store = CompileStateStore(self._viking_fs._async_agfs)
-             self.compile_config_cleanup = compile_store.delete_config
-         compile_lifecycle = CompileLifecycle(compile_store, self._viking_fs)
-         self._compile_service.configure_lifecycle(compile_lifecycle)
-```
-
-**File**: `openviking/service/deletion/service.py` (modified, +18/-10)
-```diff
-@@ -437,17 +437,25 @@ async def _delete_account_files(self, account_id: str) -> None:
-         agfs = self._service.viking_fs._async_agfs
-         path = f"/local/{account_id}"
+@@ -229,6 +229,7 @@ async def sanitize(
+         max_replacements: int | None = None,
+         fail_on_match_limit: bool = True,
+         settings: ResolvedPrivacyConfig | None = None,
++        lease_ref: dict[str, Any] | None = None,
+     ) -> PrivacySanitizationResult:
+         """Replace registered values in an explicitly selected document."""
+         if (
+@@ -248,7 +249,7 @@ async def sanitize(
+         if effective_max_replacements <= 0:
+             raise ValueError("max_replacements must be positive")
+         scope = self.scope_from_uri(uri, ctx)
+-        matcher = await self._matcher(ctx, scope=scope, settings=settings)
++        matcher = await self._matcher(ctx, scope=scope, settings=settings, lease_ref=lease_ref)
+         if not matcher.has_values:
+             return PrivacySanitizationResult(content=content)
+         content_bytes = len(content.encode("utf-8"))
+@@ -341,6 +342,7 @@ async def sanitize_for_write(
+         ctx: RequestContext,
+         uri: str,
+         settings: ResolvedPrivacyConfig | None = None,
++        lease_ref: dict[str, Any] | None = None,
+     ) -> str:
+         """Apply automatic matching, keeping input on overflow or structure failure."""
+         if not content:
+@@ -352,7 +354,12 @@ async def sanitize_for_write(
+         reason = "match_limit_exceeded"
          try:
--            await agfs.rm(path, recursive=True, auto_pathlock=False)
--        except Exception as exc:
--            if not is_not_found_error(exc):
-+            try:
-+                await agfs.rm(path, recursive=True, auto_pathlock=False)
-+            except Exception as exc:
-+                if not is_not_found_error(exc):
-+                    raise
-+            try:
-+                await agfs.stat(path)
-+            except Exception as exc:
-+                if is_not_found_error(exc):
-+                    return
-                 raise
--        try:
--            await agfs.stat(path)
--        except Exception as exc:
--            if is_not_found_error(exc):
--                return
--            raise
--        raise RuntimeError("Account directory still exists after deletion")
-+            raise RuntimeError("Account directory still exists after deletion")
-+        finally:
-+            # Account cleanup bypasses VikingFS mutation paths and may be
-+            # partially applied before an error, so invalidate this account's
-+            # subtree without evicting unrelated accounts from the instance.
-+            read_cache = getattr(self._service.viking_fs, "_read_cache", None)
-+            if read_cache is not None:
-+                read_cache.invalidate_prefix(path)
+             result = await self.sanitize(
+-                content, ctx=ctx, uri=uri, settings=settings, fail_on_match_limit=False
++                content,
++                ctx=ctx,
++                uri=uri,
++                settings=settings,
++                fail_on_match_limit=False,
++                lease_ref=lease_ref,
+             )
+             if not result.match_limit_exceeded:
+                 return result.content
+@@ -378,6 +385,7 @@ async def _matcher(
+         settings: ResolvedPrivacyConfig,
+         snapshot: UserPrivacyConfigVersion | None = None,
+         seal: bool = False,
++        lease_ref: dict[str, Any] | None = None,
+     ) -> _PreparedMatcher:
+         settings_hash = hashlib.sha256(
+             json.dumps(asdict(settings), sort_keys=True).encode("utf-8")
+@@ -386,7 +394,9 @@ async def _matcher(
+             # A separate cache entry: the storage paths must keep matching
+             # current Credential values only.
+             settings_hash += ":seal"
+-        cache_key, current = await self._matcher_state(ctx, scope, settings_hash, snapshot)
++        cache_key, current = await self._matcher_state(
++            ctx, scope, settings_hash, snapshot, lease_ref
++        )
+         now = self._monotonic_clock()
+         cached = self._cache.get(cache_key)
+         if cached is not None and now - cached[0] < self._cache_ttl_seconds:
+@@ -439,6 +449,7 @@ async def _matcher_state(
+         scope: tuple[str, str] | None,
+         settings_hash: str,
+         snapshot: UserPrivacyConfigVersion | None,
++        lease_ref: dict[str, Any] | None = None,
+     ) -> tuple[
+         tuple[str, str, str, str, tuple[str, str] | None, int, str],
+         UserPrivacyConfigVersion | None,
+@@ -454,7 +465,7 @@ async def _matcher_state(
+                 ctx.user.user_id,
+                 # Persisted and shared by workers, so another worker's write
+                 # invalidates this cache on the next call; the TTL is a backstop.
+-                await self._privacy.credential_revision(ctx),
++                await self._privacy.credential_revision(ctx, owner_lease_ref=lease_ref),
+                 settings_hash,
+                 scope,
+                 current.version if current else 0,
+```
+
+**File**: `openviking/privacy/service.py` (modified, +15/-5)
+```diff
+@@ -75,7 +75,9 @@ def data_policies(self) -> UserDataPolicyService:
+     def _credential_revision_uri(self, ctx: RequestContext) -> str:
+         return f"{self._user_root(ctx)}/settings/{_CREDENTIAL_REVISION_FILE}"
  
-     async def _delete_account_snapshots(self, account_id: str) -> None:
-         """Drop the account's snapshot history; no ref or run outlives the account."""
+-    async def credential_revision(self, ctx: RequestContext) -> str:
++    async def credential_revision(
++        self, ctx: RequestContext, owner_lease_ref: Optional[dict[str, Any]] = None
++    ) -> str:
+         """Return the caller's persisted Credential catalog revision.
+ 
+         The revision is an opaque random token shared by every worker. A user
+@@ -85,7 +87,9 @@ async def credential_revision(self, ctx: RequestContext) -> str:
+         revision = await self._read_credential_revision(ctx)
+         if revision is not None:
+             return revision
+-        async with self._exact_lock(ctx, self._credential_revision_uri(ctx)) as lease:
++        async with self._exact_lock(
++            ctx, self._credential_revision_uri(ctx), owner_lease_ref=owner_lease_ref
++        ) as lease:
+             # Another worker may have created it while this one waited.
+             revision = await self._read_credential_revision(ctx)
+             if revision is not None:
+@@ -237,17 +241,23 @@ async def enroll_lock(self, ctx: RequestContext) -> AsyncIterator[Optional[dict[
+ 
+     @asynccontextmanager
+     async def _exact_lock(
+-        self, ctx: RequestContext, uri: str
++        self, ctx: RequestContext, uri: str, owner_lease_ref: Optional[dict[str, Any]] = None
+     ) -> AsyncIterator[Optional[dict[str, Any]]]:
+-        """Wait for a short exclusive lock on one file; concurrent writers would otherwise fail."""
++        """Wait for a short exclusive lock on one file; concurrent writers would otherwise fail.
++
++        A caller that already holds a lease covering ``uri`` passes it as ``owner_lease_ref``
++        so the lock is acquired reentrantly instead of waiting for that lease.
++        """
+         uri_to_path = getattr(self._viking_fs, "_uri_to_path", None)
+         agfs = getattr(self._viking_fs, "_async_agfs", None)
+         acquire = getattr(agfs, "pathlock_acquire_exact", None)
+         release = getattr(agfs, "pathlock_release", None)
+         if not callable(uri_to_path) or not callable(acquire) or not callable(release):
+             yield None
+             return
+-        lease = await acquire(uri_to_path(uri, ctx=ctx), timeout_secs=30.0)
++        lease = await acquire(
++            uri_to_path(uri, ctx=ctx), timeout_secs=30.0, owner_lease_ref=owner_lease_ref
++        )
+         try:
+             yield lease
+         finally:
+```
+
+**File**: `openviking/storage/viking_fs/_ops.py` (modified, +3/-1)
+```diff
+@@ -2628,7 +2628,9 @@ async def _write_file_content(
+         if isinstance(content, str):
+             sanitizer = getattr(self, "_privacy_sanitizer", None)
+             if sanitizer is not None and ctx is not None:
+-                content = await sanitizer.sanitize_for_write(content, ctx=ctx, uri=uri)
++                content = await sanitizer.sanitize_for_write(
++                    content, ctx=ctx, uri=uri, lease_ref=lease_ref
++                )
+             content = content.encode("utf-8")
+ 
+         path = self._uri_to_path(uri, ctx=ctx)
+```
+
+**File**: `tests/server/test_admin_api.py` (modified, +18/-0)
+```diff
+@@ -2771,6 +2771,24 @@ async def test_create_duplicate_account_fails(admin_client: httpx.AsyncClient):
+ # ---- User CRUD ----
+ 
+ 
++async def test_provisioning_with_automatic_privacy(admin_app, admin_client: httpx.AsyncClient):
++    """Provisioning writes of a new user sanitize under the workspace lease they already hold."""
++    admin_app.state.config.user_config_defaults = UserConfig(privacy={"mode": "auto"})
++    acct = _uid()
++    created = await admin_client.post(
++        "/api/v1/admin/accounts",
++        json={"account_id": acct, "admin_user_id": "alice"},
++        headers=root_headers(),
++    )
++    assert created.status_code == 200, created.text
++    registered = await admin_client.post(
++        f"/api/v1/admin/accounts/{acct}/users",
++        json={"user_id": "bob", "role": "user"},
++        headers=root_headers(),
++    )
++    assert registered.status_code == 200, registered.text
++
++
+ @pytest.mark.parametrize("caller", ["root", "admin"])
+ async def test_register_user(admin_client: httpx.AsyncClient, caller):
+     """ROOT and account ADMIN can issue a key for a regular account user."""
+```
+
+**File**: `tests/unit/test_privacy_sanitizer.py` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ def __init__(self, configs=None):
+     async def get_settings(self, _ctx):
+         return self.settings
+ 
+-    async def credential_revision(self, _ctx):
++    async def credential_revision(self, _ctx, owner_lease_ref=None):
+         self.revision_reads += 1
+         return str(self.credentials_revision)
+ 
+```
+
+---
+
+### Incident Patch 2: `c188ad71` (2026-12-21)
+**Commit Message**: fix(plugins): probe and scope legacy peer recall under actor scope (#7485) (#9312)
+
+Under recallPeerScope="actor", buildRecallBlockDetailed() previously ran an
+unconditional second recall for legacyPeerId with the same session_id and
+concatenated two <openviking-context> wrappers, duplicating shared self
+memories and advancing the session RecallLedger twice per turn.
+
+Replace the unconditional second recall with a structured client flow:
+- Probe GET /api/v1/fs/stat?uri=viking://~/peers/<legacyPeerId> as the legacy
+  peer first (with a 10-minute per-fetchJSON WeakMap cache for definitive
+  200/404 answers): short-circuit on 404 or non-directory, allow 405/501 for
+  older servers, and log recall_legacy_peer_probe_skipped on 403/5xx/network
+  errors without caching transient failures.
+- Share one token budget across both passes and skip probing when remaining
+  budget is below 64 tokens.
+- Drop sessionId on the legacy pass so RecallLedger advances once per turn.
+- Filter legacy hits strictly on structured entries with a positive peer
+  subtree allowlist (peers/<legacyPeerId>/), seen primary URIs, and caller
+  excludeUris before local compression; forward-render trimmed entries with
+  
+
+**File**: `examples/agent-hook-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.7",
++  "version": "1.0.8",
+   "description": "Persistent context for Claude Code, powered by OpenViking. Auto-recall relevant context (memories, resources and skills) at session start and capture important information during conversations.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/.codex-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.7",
++  "version": "1.0.8",
+   "description": "Persistent context for Codex, powered by OpenViking. Recall on UserPromptSubmit, incremental add_message on Stop (per turn), commit on SessionEnd (Codex >= 0.145) and on PreCompact; the server's session policy commits by threshold and idle time. Includes a local stdio MCP proxy that reads OpenViking credentials from env/ovcli.conf.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/hosts/codebuddy/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.7",
++  "version": "1.0.8",
+   "description": "Persistent context for the CodeBuddy Code CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/hosts/copilot/openviking.integration.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "id": "openviking-memory",
+-  "version": "1.0.7",
++  "version": "1.0.8",
+   "clients": [
+     "copilot"
+   ],
+```
+
+**File**: `examples/agent-hook-plugin/hosts/cursor/openviking.integration.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "id": "openviking-memory",
+-  "version": "1.0.7",
++  "version": "1.0.8",
+   "clients": [
+     "cursor"
+   ],
+```
+
+**File**: `examples/agent-hook-plugin/hosts/kimicode/kimi.plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.7",
++  "version": "1.0.8",
+   "description": "Persistent context for Kimi Code CLI, powered by OpenViking.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/hosts/kimicode/openviking.integration.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "id": "openviking-memory",
+-  "version": "1.0.7",
++  "version": "1.0.8",
+   "clients": [
+     "kimicode"
+   ],
+```
+
+**File**: `examples/agent-hook-plugin/hosts/mcode/openviking.integration.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "id": "openviking-memory",
+-  "version": "1.0.7",
++  "version": "1.0.8",
+   "clients": [
+     "mcode"
+   ],
+```
+
+---
+
+### Incident Patch 3: `0b088451` (2026-12-21)
+**Commit Message**: fix(config): preserve unset pgvector fields during resolution (#9671)
+
+* fix(config): preserve unset pgvector fields during resolution
+
+Signed-off-by: wangshun <[REDACTED_EMAIL]>
+
+* test(config): remove redundant unit tests
+
+Signed-off-by: qin-ctx <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: wangshun <[REDACTED_EMAIL]>
+Signed-off-by: qin-ctx <[REDACTED_EMAIL]>
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+
+**File**: `openviking/config/vector.py` (modified, +1/-1)
+```diff
+@@ -124,7 +124,7 @@ def resolve_effective_vectordb(
+         account = AccountVectorDBConfig.model_validate(account)
+     if cluster is None and account is None:
+         raise ValueError("Account requires settings.vectordb or cluster storage.vectordb")
+-    base = cluster.model_dump(by_alias=True) if cluster is not None else {}
++    base = cluster.model_dump(by_alias=True, exclude_unset=True) if cluster is not None else {}
+     override = _account_values(account)
+     if "project_name" in override:
+         override["project"] = override.pop("project_name")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9604** (2026-12-20): feat(superagent): discover qoder and agy models reliably on /runtime card (@nexw)
-- **PR #9596** (2026-12-20): fix(superagent): page long model catalogs on Lark settings cards (@nexw)
-- **PR #9584** (2026-12-19): fix(superagent): drop the DSH version upper bound and report a host plugin that did not load (@krsish)
-- **PR #9574** (2026-12-18): docs: add missing agent logos to the docs sidebar (@ZaynJarvis)
-- **PR #9571** (2026-12-18): fix(server): increase worker healthcheck timeout to 120 seconds (@runyunzhou)
-- **PR #9569** (2026-12-18): fix(parse): bind Understanding resource attribution to account context (@runyunzhou)
+- **PR #9693** (2026-12-21): fix(superagent): pick the download source by measured speed, and do not let OV block an install (@krsish)
+- **PR #9685** (2026-12-21): perf(storage): retain PostgreSQL pool connections and default to 32 (@zhanglistar)
+- **PR #9682** (closed): Fix understandingapi account (@Riveru18)
+- **PR #9675** (2026-12-21): fix(memory): include the parser error in JSON extraction format retries (@Tong-bit-art)
+- **PR #9671** (2026-12-21): fix(config): preserve unset pgvector fields during resolution (@xixi-box)
+- **PR #9670** (2026-12-21): fix(superagent): handle large Lark message pages and add time and sender filters (@PapriKey)
 
 ---
 
@@ -1652,45 +1692,48 @@ Skip cache path work while disabled, use exact invalidation for single-file muta
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vikingfs): add opt-in instance-local content cache
+## X. privacy): take the credential revision lock under the caller's lease
 
 **RULE**:
-When implementing operations in `docs/en/operate/storage/storage-and-cache.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `openviking/privacy/sanitizer.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a94e6f3`: vikingfs): add opt-in instance-local content cache. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0e18f8b`: privacy): take the credential revision lock under the caller's lease. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/operate/storage/storage-and-cache.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/privacy/sanitizer.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-## VikingFS Content Body Cache
-
-`storage.agfs.content_cache` is an opt-in, process-local LRU+TTL cache for complete text bodies read through `VikingFS.read_file`. It runs only after URI resolution and ACL/namespace checks, so authorization and account results are never cached. Reads with `with_meta=True` or `max_bytes` always bypass it, and writes, deletes, copies, moves, snapshots, account cleanup, and direct AGFS mutations invalidate affected entries.
-
-| Field | Default | Meaning |
-| --- | --- | --- |
-| `enabled` | `false` | Enable the text-body cache for each `VikingFS` instance |
-| `ttl_seconds` | `600` | Cache entry lifetime in seconds (finite positive float) |
-| `max_entries` | `4096` | Maximum number of cached entries per instance |
-| `max_entry_bytes` | `262144` | Maximum UTF-8 body size eligible for caching |
-
-> **Single-process / single-writer only:** The cache lives in the current Python process and is never synchronized across processes or replicas. Enable it only for single-process, single-writer deployments without external writes that bypass OpenViking. Keep it disabled for multi-replica deployments or when writes must be immediately consistent everywhere.
-
----
-
+        lease_ref: dict[str, Any] | None = None,
+        matcher = await self._matcher(ctx, scope=scope, settings=settings, lease_ref=lease_ref)
+        lease_ref: dict[str, Any] | None = None,
+                content,
+                ctx=ctx,
+                uri=uri,
+                settings=settings,
+                fail_on_match_limit=False,
+                lease_ref=lease_ref,
+        lease_ref: dict[str, Any] | None = None,
+        cache_key, current = await self._matcher_state(
+            ctx, scope, settings_hash, snapshot, lease_ref
+        )
+        lease_ref: dict[str, Any] | None = None,
+                await self._privacy.credential_revision(ctx, owner_lease_ref=lease_ref),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        matcher = await self._matcher(ctx, scope=scope, settings=settings)
+                content, ctx=ctx, uri=uri, settings=settings, fail_on_match_limit=False
+        cache_key, current = await self._matcher_state(ctx, scope, settings_hash, snapshot)
+                await self._privacy.credential_revision(ctx),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a94e6f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0e18f8b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

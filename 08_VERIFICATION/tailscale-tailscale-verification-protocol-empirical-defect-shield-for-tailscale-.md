@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "3b4da244",
+  "source_version": "d8f26741",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-21T06:42:35.374Z",
+  "timestamp": "2026-12-21T22:21:47.859Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `3b4da244`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T06:42:35.374Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `d8f26741`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T22:21:47.859Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `3b4da244`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `d8f26741`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T06:42:32.633Z  
+> **Harvest Timestamp**: 2026-12-21T22:21:45.337Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41277 stars
+- **Stars / Engagement**: 41347 stars
 
 ---
 
@@ -814,8 +814,8 @@ export const sessionStateStorage: IPNStateStorage = {
 - **Issue #23344** (2026-12-20): **add `meta` attributes to tailscale packages in flake.nix**
   *Symptoms*: ### What is the issue?  Our flake doesn't provide meta attributes for the packages, which means that `getExe` doesn't work on packages built from it (`getExe` needs `meta.mainProgram`). `rex` relies on `getExe` in its config, so our flake is incompatible with the `rex` modules.  ### Steps to reproduce  add `rex` as input via https://pkgs.superlogical.com/rex/nix/preview.tar.gz  import the default nixosModule (flake-parts example below)  ```     imports = [ inputs.rex.nixosModules.default ];     services.rex.loginServer = {       enable = true;       accounts.shaver.principals = [ "tailscale:mike.shaver@gmail.com" ];       tailscaleServe.enable = true;     };     users.users.shaver.extraGroups = [ "rex" ]; ```  try to build the config  ```        error: getExe: Package tailscale does not have the meta.mainProgram attribute. If the package has a main program, please set `meta.mainProgram` in its definition to make this error go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' (prime) to specify the name to the program, such as lib.getExe' foo "bar". ```  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  nixos unstable (27.05pre)  ### Tailscale version  HEAD at 6f3a7a0da92249fbf42880a18bb4649567fda9cb  ### Other software  _No response_  ### Bug report  _No response_
 
-- **Issue #23307** (2026-12-19): **Funnel: one Tokyo ingress node (103.84.155.153 / 2403:2500:400:20::25a) slow or timing out, the other is fine (follow-up to #22576)**
-  *Symptoms*: ### What is the issue?  `<html> <body> <!--StartFragment--><p dir="ltr" data-ck-s="600" data-ck-e="1015" style="box-sizing: border-box; scrollbar-width: thin; app-region: initial; -electron-corner-smoothing: system-ui; border: 0px solid; margin: 0px; padding: 0px; text-wrap: pretty; margin-block: 10.005px 0px; padding-inline: 0px; min-width: 0px; text-rendering: optimizelegibility; unicode-bidi: plaintext; color: rgba(255, 255, 255, 0.93); font-family: ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, &quot;PingFang SC&quot;, &quot;PingFang TC&quot;, &quot;Hiragino Sans&quot;, &quot;Anthropic Ratio Fallback&quot;, &quot;Apple SD Gothic Neo&quot;, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space-collapse: collapse; background-color: rgb(25, 25, 25); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">My Funnel hostname resolves to four Tokyo ingress addresses: 103.84.155.153, 103.84.155.217, 2403:2500:400:20::25a and 2403:2500:400:20::e8e. Two of them (.153 and ::25a) are consistently slow and sometimes time out. The other two (.217 and ::e8e) are fast and steady. Real users (one of them in mainland China) see pages hang for several seconds about half the time, depen
+- **Issue #23336** (2026-12-21): **macOS: with an exit node, a secondary interface's local subnet is unreachable (routed via the primary interface's gateway, or into the tunnel)**
+  *Symptoms*: ### What is the issue?  With an exit node selected on macOS, a directly attached subnet on a non-primary interface (here a USB CDC-NCM network gadget) is unreachable, whichever way "Allow local network access" is set.  **LAN access ON.** Tailscale logs  ``` allowing exit node access to local IPs: [127.0.0.0/8 fe80::/64 10.0.0.0/24 192.168.30.0/24 fe80::/64] ```  and the routing table then has the gadget's subnet pointing at the primary interface's gateway, with the connected route demoted to scoped:  ``` 192.168.30         10.0.0.1           UGSc     en0 192.168.30         link#32            UCSI     en16 ```  TCP SYNs to 192.168.30.3 leave on en0 and get no reply (kernel `tcp_connection_summary`: `interface: en0`, `SYN in/out: 0/9`).  **LAN access OFF.** The subnet goes into the tunnel instead:  ``` 192.168.30         link#30            UCS      utun7 192.168.30         link#32            UCSI     en16 ```  **Exit node off.** The route is `192.168.30 link#32 UCS en16` and the peer answers in about 1 ms.  **Expected:** a subnet directly attached to a non-primary interface stays routed through that interface, at least with LAN access on.  **Workaround:** `sudo route -n add -host 192.168.30.3 -interface en16` restores reachability with the exit node still on (LAN and exit-node traffic unaffected). The route is lost when the interface detaches, so it has to be re-added after every replug.  (Addresses of the primary LAN are replaced with 10.0.0.x; 192.168.30.x are the gadget's ow
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -832,198 +832,153 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3b4da244` (2026-12-20)
-**Commit Message**: util/execqueue: return shutdown error from RunSync on closed queue
+### Incident Patch 1: `d8f26741` (2026-12-21)
+**Commit Message**: .policy.yml: add holiday freeze merge gate (#23315)
 
-Check q.closed under q.mu before calling initCtxLocked in RunSync so a never-used queue that was shut down via Shutdown or ShutdownAndWait returns errExecQueueShutdown immediately instead of allocating an uncanceled context and blocking forever. This also avoids two no-op Add calls on a closed queue and matches Wait by deterministically returning errExecQueueShutdown even when the caller context is already canceled.
+The freeze applies whenever this merges and is removed once we revert
+the change. Anyone in tailscale/dev can comment "allow merge during
+holiday freeze" on a PR to unblock it, as an explicit override.
 
-Fixes #21548
+Updates #cleanup
 
-Signed-off-by: hvboq <[REDACTED_EMAIL]>
+Signed-off-by: Andrew Lytvynov <[REDACTED_EMAIL]>
 
-**File**: `util/execqueue/execqueue.go` (modified, +4/-0)
+**File**: `.policy-tests.yml` (modified, +45/-1)
 ```diff
-@@ -40,6 +40,10 @@ func (q *ExecQueue) Add(f func()) {
- // It returns an error if the queue is closed before f is run or ctx expires.
- func (q *ExecQueue) RunSync(ctx context.Context, f func()) error {
- 	q.mu.Lock()
-+	if q.closed {
-+		q.mu.Unlock()
-+		return errExecQueueShutdown
-+	}
- 	q.initCtxLocked()
- 	shutdownCtx := q.ctx
- 	q.mu.Unlock()
+@@ -37,18 +37,53 @@ tests:
+         "tailcfg changes overridden by another tailscale/dev": skipped
+         "any tailscale/dev review": pending
+ 
+-  - name: non-tailcfg PR with dev review is approved
++  - name: non-tailcfg PR with dev review is pending during holiday freeze
+     pull_request:
+       author: carol
+       changed_files:
+         - README.md
+       reviews:
+         - user: dave
+           state: approved
++    expect:
++      status: pending
++      rules:
++        "any tailscale/dev review": approved
++        "holiday merge freeze": pending
++
++  - name: non-tailcfg PR with dev review is approved with holiday freeze override comment
++    pull_request:
++      author: carol
++      changed_files:
++        - README.md
++      reviews:
++        - user: dave
++          state: approved
++      comments:
++        - user: dave
++          body: "policybot-override: allow merge during holiday freeze"
+     expect:
+       status: approved
+       rules:
+         "any tailscale/dev review": approved
++        "holiday merge freeze": approved
++
++  - name: non-tailcfg PR with dev review is approved with holiday freeze override comment by author
++    pull_request:
++      author: carol
++      changed_files:
++        - README.md
++      reviews:
++        - user: dave
++          state: approved
++      comments:
++        - user: carol
++          body: "policybot-override: allow merge during holiday freeze"
++    expect:
++      status: approved
++      rules:
++        "any tailscale/dev review": approved
++        "holiday merge freeze": approved
+ 
+   - name: non-tailcfg PR with thumbs-up comment from dev is approved
+     pull_request:
+@@ -58,6 +93,8 @@ tests:
+       comments:
+         - user: dave
+           body: ":+1:"
++        - user: dave
++          body: "policybot-override: allow merge during holiday freeze"
+     expect:
+       status: approved
+       rules:
+@@ -111,6 +148,9 @@ tests:
+       reviews:
+         - user: alice
+           state: approved
++      comments:
++        - user: dave
++          body: "policybot-override: allow merge during holiday freeze"
+     expect:
+       status: approved
+       rules:
+@@ -171,6 +211,8 @@ tests:
+       comments:
+         - user: dave
+           body: "policybot-override: emergency rollback"
++        - user: dave
++          body: "policybot-override: allow merge during holiday freeze"
+       reviews:
+         - user: eve
+           state: approved
+@@ -186,6 +228,8 @@ tests:
+       comments:
+         - user: dave
+           body: "policybot-override: shipping a typo fix"
++        - user: dave
++          body: "policybot-override: allow merge during holiday freeze"
+       reviews:
+         - user: dave
+           state: approved
 ```
 
-**File**: `util/execqueue/execqueue_test.go` (modified, +146/-0)
+**File**: `.policy.yml` (modified, +18/-0)
 ```diff
-@@ -5,6 +5,8 @@ package execqueue
+@@ -27,6 +27,8 @@ policy:
+     # skipped" (which policy-bot treats as a failure) on non-tailcfg
+     # PRs.
+     - any tailscale/dev review
++    # A gate to enforce the merge freeze for 2026/12/21 - 2027/01/03
++    - holiday merge freeze
  
- import (
- 	"context"
-+	"errors"
-+	"sync"
- 	"sync/atomic"
- 	"testing"
- 	"testing/synctest"
-@@ -83,3 +85,147 @@ func TestShutdownAndWaitTimeout(t *testing.T) {
- 		close(release)
- 	})
- }
+ approval_rules:
+   - name: tailcfg changes approved by control-protocol-owners
+@@ -82,3 +84,19 @@ approval_rules:
+       count: 1
+       teams:
+         - "tailscale/dev"
 +
-+func TestRunSyncAfterShutdownNeverUsed(t *testing.T) {
-+	q := &ExecQueue{}
-+	q.Shutdown()
-+
-+	for i := range 2 {
-+		ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
-+		var ran atomic.Bool
-+		err := q.RunSync(ctx, func() { ran.Store(true) })
-+		cancel()
-+		if !errors.Is(err, errExecQueueShutdown) {
-+			t.Fatalf("attempt %d: RunSync = %v; want %v", i, err, errExecQueueShutdown)
-+		}
-+		if ran.Load() {
-+			t.Fatalf("attempt %d: function ran after Shutdown", i)
-+		}
-+		q.Shutdown() // idempotent
-+	}
-+}
-+
-+func TestRunSyncAfterShutdownAndWaitNeverUsed(t *testing.T) {
-+	q := &ExecQueue{}
-+	if err := q.ShutdownAndWait(context.Background()); err != nil {
-+		t.Fatalf("ShutdownAndWait: %v", err)
-+	}
-+
-+	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
-+	defer cancel()
-+	var ran atomic.Bool
-+	if err := q.RunSync(ctx, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
-+		t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
-+	}
-+	if ran.Load() {
-+		t.Fatal("function ran after ShutdownAndWait")
-+	}
-+}
-+
-+func TestRunSyncAfterShutdownCanceledCtx(t *testing.T) {
-+	canceled, cancel := context.WithCancel(context.Background())
-+	cancel()
-+
-+	t.Run("never_used", func(t *testing.T) {
-+		q := &ExecQueue{}
-+		q.Shutdown()
-+		var ran atomic.Bool
-+		if err := q.RunSync(canceled, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
-+			t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
-+		}
-+		if ran.Load() {
-+			t.Fatal("function ran after Shutdown")
-+		}
-+	})
-+
-+	t.Run("previously_used", func(t *testing.T) {
-+		q := &ExecQueue{}
-+		q.Add(func() {})
-+		if err := q.Wait(context.Background()); err != nil {
-+			t.Fatalf("Wait: %v", err)
-+		}
-+		q.Shutdown()
-+		var ran atomic.Bool
-+		if err := q.RunSync(canceled, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
-+			t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
-+		}
-+		if ran.Load() {
-+			t.Fatal("function ran after Shutdown")
-+		}
-+	})
-+}
-+
-+func TestRunSyncAfterShutdownPreviouslyUsed(t *testing.T) {
-+	q := &ExecQueue{}
-+	q.Add(func() {})
-+	if err := q.Wait(context.Background()); err != nil {
-+		t.Fatalf("Wait: %v", err)
-+	}
-+	q.Shutdown()
-+
-+	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
-+	defer cancel()
-+	var ran atomic.Bool
-+	if err := q.RunSync(ctx, func() { ran.Store(true) }); !errors.Is(err, errExecQueueShutdown) {
-+		t.Fatalf("RunSync = %v; want %v", err, errExecQueueShutdown)
-+	}
-+	if ran.Load() {
-+		t.Fatal("function ran after Shutdown")
-+	}
-+}
-+
-+func TestWaitAndAddAfterShutdownNeverUsed(t *testing.T) {
-+	q := &ExecQueue{}
-+	q.Shutdown()
-+
-+	var ran atomic.Bool
-+	q.Add(func() { ran.Store(true) })
-+	if err := q.Wait(context.Background()); !errors.Is(err, errExecQueueShutdown) {
-+		t.Fatalf("Wait(Background) = %v; want %v", err, errExecQueueShutdown)
-+	}
-+	canceled, cancel := context.WithCancel(context.Background())
-+	cancel()
-+	if err := q.Wait(canceled); !errors.Is(err, errExecQueueShutdown) {
-+		t.Fatalf("Wait(canceled) = %v; want %v", err, errExecQueueShutdown)
-+	}
-+	if ran.Load() {
-+		t.Fatal("function added after Shutdown ran")
-+	}
-+}
-+
-+func TestRunSyncShutdownConcurrent(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		shutdown func(q *ExecQueue)
-+	}{
-+		{name: "Shutdown", shutdown: func(q *ExecQueue) { q.Shutdown() }},
-+		{name: "ShutdownAndWait", shutdown: func(q *ExecQueue) { _ = q.ShutdownAndWait(context.Background()) }},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			for range 500 {
-+				q := &ExecQueue{}
-+				ctx, cancel := context.WithTimeout(context.Background(), time.Second)
-+				errs := make([]error, 2)
-+				var wg sync.WaitGroup
-+				wg.Add(3)
-+				go func() {
-+					defer wg.Done()
-+					tc.shutdown(q)
-+				}()
-+				for i := range 2 {
-+					go func() {
-+						defer wg.Done()
-+						errs[i] = q.RunSync(ctx, func() {})
-+					}()
-+				}
-+				wg.Wait()
-+				cancel()
-+				for i, err := range errs {
-+					if err != nil && !errors.Is(err, errExecQueueShutdown) {
-+						t.Fatalf("RunSync[%d] = %v; want nil or %v", i, err, errExecQueueShutdown)
-+					}
-+				}
-+			}
-+		})
-+	}
-+}
++  - name: holiday merge freeze
++    description: |
++      Members of @tailscale/dev must explicitly sign off to merge a PR during
++      holiday freeze with a comment "allow merge during holiday freeze".
++    requires:
++      count: 1
++      teams:
++        - "tailscale/dev"
++    options:
++      allow_author: true
++      methods:
++        github_review: false
++        comments: []
++        comment_patterns:
++          - "^policybot-override: allow merge during holiday freeze$"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23362** (2026-12-21): Backport new machine key types (@danderson)
 - **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
 - **PR #23332** (2026-12-21): util/execqueue: return shutdown error from RunSync on closed queue (@hvboq)
 - **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
+- **PR #23315** (2026-12-21): .policy.yml: add holiday freeze merge gate (@awly)
 - **PR #23313** (2026-12-18): ipn/store, feature/tpm: only update in-memory cache after WriteState … (@jwhited)
-- **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
-- **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
 
 ---
 
@@ -1043,34 +998,70 @@ Signed-off-by: hvboq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. util/execqueue: return shutdown error from RunSync on closed queue
+## X. .policy.yml: add holiday freeze merge gate
 
 **RULE**:
-When implementing operations in `util/execqueue/execqueue.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.policy-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3b4da244`: util/execqueue: return shutdown error from RunSync on closed queue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d8f26741`: .policy.yml: add holiday freeze merge gate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/execqueue/execqueue.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.policy-tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if q.closed {
-		q.mu.Unlock()
-		return errExecQueueShutdown
-	}
+  - name: non-tailcfg PR with dev review is pending during holiday freeze
+    expect:
+      status: pending
+      rules:
+        "any tailscale/dev review": approved
+        "holiday merge freeze": pending
+
+  - name: non-tailcfg PR with dev review is approved with holiday freeze override comment
+    pull_request:
+      author: carol
+      changed_files:
+        - README.md
+      reviews:
+        - user: dave
+          state: approved
+      comments:
+        - user: dave
+          body: "policybot-override: allow merge during holiday freeze"
+        "holiday merge freeze": approved
+
+  - name: non-tailcfg PR with dev review is approved with holiday freeze override comment by author
+    pull_request:
+      author: carol
+      changed_files:
+        - README.md
+      reviews:
+        - user: dave
+          state: approved
+      comments:
+        - user: carol
+          body: "policybot-override: allow merge during holiday freeze"
+    expect:
+      status: approved
+      rules:
+        "any tailscale/dev review": approved
+        "holiday merge freeze": approved
+        - user: dave
+          body: "policybot-override: allow merge during holiday freeze"
+      comments:
+        - user: d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  - name: non-tailcfg PR with dev review is approved
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3b4da244` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d8f26741` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

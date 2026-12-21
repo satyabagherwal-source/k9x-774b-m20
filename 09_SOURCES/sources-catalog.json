@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "4a94e6f3",
+    "sourceVersion": "41a2347c",
     "license": "AGPL-3.0",
-    "contentHash": "3fca19492ce68bb3d227b92e0b2d8eaee1b74752a843eb0d85d6bca3fb33ef44",
-    "lastHarvestedAt": "2026-12-20T14:59:48.057Z",
+    "contentHash": "d5c11c39818be8d5788e2e0ee9af08face7904796dca1b0d7580dfa2e199615e",
+    "lastHarvestedAt": "2026-12-21T22:21:50.157Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "3b4da244",
+    "sourceVersion": "d8f26741",
     "license": "BSD-3-Clause",
-    "contentHash": "e1c1444b15dfe786196f0de3ef8ff7eb14258c38c98b191297c5b68e0fae4964",
-    "lastHarvestedAt": "2026-12-21T06:42:34.863Z",
+    "contentHash": "876cf1ada1315c23f2e04868383dabd3386aaedc6d061a5442dd22fc2aa458ba",
+    "lastHarvestedAt": "2026-12-21T22:21:47.403Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "c3965b3f",
+    "sourceVersion": "02dcfb37",
     "license": "Apache-2.0",
-    "contentHash": "b28a1bf8e0b51bdea36744f782d7eb74e7f52ffd28ca484af16bcebcc85a8e17",
-    "lastHarvestedAt": "2026-12-20T18:00:09.683Z",
+    "contentHash": "4c0251a1e7d52ec1c41dd0cc2ae0530d0e9836a4d8255c0a93f3f0be25fc0d98",
+    "lastHarvestedAt": "2026-12-21T22:21:46.828Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "dbfbe94c",
+    "sourceVersion": "6241ba92",
     "license": "MIT",
-    "contentHash": "54d2329e750e29e90384a53c72801a2af7a60d6ec11d628ae928459de5281979",
-    "lastHarvestedAt": "2026-12-20T05:27:40.178Z",
+    "contentHash": "87b5e9986cdd8518433b162dc35b38a36bafb07f20c7a4f29721d76855b5a9f7",
+    "lastHarvestedAt": "2026-12-21T22:21:36.865Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
