@@ -4,22 +4,22 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "51cbe1ec",
+  "source_version": "21a23f2f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-20T07:48:13.800Z",
+  "timestamp": "2026-12-21T16:51:36.083Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `51cbe1ec`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-20T07:48:13.800Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `21a23f2f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T16:51:36.083Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `51cbe1ec`)
+- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `21a23f2f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T07:48:11.178Z  
+> **Harvest Timestamp**: 2026-12-21T16:51:33.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10703 stars
+- **Stars / Engagement**: 10705 stars
 
 ---
 
@@ -2254,14 +2254,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41327** (2026-12-19): **[BACKPORT 2025.2][PLAT-18691] YBA: Show warning message for non-rolling upgrade**
-  *Symptoms*: Summary: 1. Show Warning message when rolling upgrade is turned off.  2. Disable Non Rolling option for k8s Universe.  Original commit: d38c177743b3cf2e5208c6eda18325a9c7393c98 / D47298  Test Plan: Clean cherry-pick onto 2025.2; lint passes. Jenkins runs the tests. 
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41327) <!-- Reviewable:end --> 
-  > ## Merge conflicts  ### master --> 2025.2 No conflicts.  --- _automated · Claude Code (Opus 5.5)_ 
+- **Issue #41414** (2026-12-21): **[BACKPORT 2026.2][PLAT-23982] YBA: Check the universe key in KMS before tasks restart masters (#38559)**
+  *Symptoms*: ## Summary  **Problem:** a task that restarts masters pushes the universe key to the masters only after the restart. If YBA cannot get the key from KMS, a non-rolling run restarts every master and then fails. This happens when KMS access is lost and the YBA key cache is empty, for example after a YBA restart. No master then has the key, so a tserver that restarts after that cannot start.  **Fix:** a new precheck, `CheckUniverseKeyInKms`. It gets the active universe key from KMS directly, not from the YBA cache. If no key is active, YBA pushes no key, so it skips the check. If it cannot get the key, the task fails before any process stops. The error names the KMS config, the cause, and the runtime flag that turns the check off.  **Where the check runs** (only when the universe has EAR keys):  | Task | Check | |---|---| | VM and K8s upgrades that restart a master process (a node with `isMaster`) | Yes (4) | | `RollbackResizeNode`, `RollbackUpgrade` and `RollbackKubernetesUpgrade` | Yes (3) | | `SoftwareUpgradeYB` canary resume, and its YSQL major catalog upgrade path | Yes (1) | | Pause and Resume, VM and K8s | Yes (2) | | xCluster Pause and Resume | Yes, on both universes, before the source freezes | | K8s gflags upgrade, rolling | Yes, the master pass pushes the key even for a tserver-only change | | K8s gflags upgrade, non-rolling | Yes, because it deletes every pod | | K8s overrides, logging and telemetry upgrades | Yes, because they can roll master pods | | K8s edit that r
 
-- **Issue #41307** (2026-12-19): **[BACKPORT 2025.2][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774)**
-  *Symptoms*: ## Summary  Online `CREATE INDEX` waits, at both index state changes, until no backend of the database reports an older catalog version in `pg_stat_activity` (`WaitForYsqlBackendsCatalogVersion`), and fails if the wait times out. On 2025.2 this is the same with object locking on or off. A backend reports a version only while `has_version` is set in its pg_stat slot; otherwise `catalog_version` is NULL and the wait skips it.  Background workers got this wrong in both directions.  1. **Counted with an old version (#36450).** `pgstat_bestart` copies the previous process's slot and has not initialized `has_version` since the PG15 merge (the PG11 code set it at process start; it was lost when `postmaster/pgstat.c` was split). On PG15, client backends and background workers share pg_stat slots. A client that disconnects normally leaves `has_version = true`, so a background worker that later takes the slot reports the version it loaded at startup, forever. A pg_cron launcher in such a slot makes every catalog version wait in its database time out, so every `CREATE INDEX` there fails until the TServer restarts. Retrying does not help, and on an xCluster automatic-mode target DDL replication pauses after its retries. This happens, for example, when the cron database is created after the tservers start: the launcher retries until the database exists and then connects into a slot a client has used. 2. **Ignored while it holds an old catalog (#34820).** No background worker sets `has_ver
+- **Issue #41397** (2026-12-21): **[PLAT-23918] YBA: Look up v1 support bundles within the universe in the URL**
+  *Symptoms*: ## Summary  The v1 support bundle get, download and delete APIs now find the bundle by its UUID and the universe in the URL, as the v2 support bundle API already does.  - New `SupportBundle.getInUniverseOrBadRequest(universeUUID, bundleUUID)`. A bundle of   another universe gets the same 400 "Invalid Bundle UUID" as an unknown UUID, so the v1   responses do not change. - `SupportBundleController` get, download and delete use it through one private helper.   Delete now checks the customer and universe before the bundle lookup. - Download streams the bundle it already loaded, instead of two more lookups by UUID.  ## Test plan  - [x] `SupportBundleControllerTest`: 3 new tests (get, download and delete of a bundle that   belongs to another universe return 400; delete keeps the row and the file). All 17 tests   pass. The 3 new tests fail without the change. - [x] Local YBA: `yba universe support-bundle describe|download|delete` through another   universe return 400, and the bundle stays. Through its own universe, all three work. - [x] `javafmtAll`, `swaggerGen` (no generated changes), `lint-java.sh`.   me_kode_review:LGTM;Sagittarius3.0 
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41397) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2278,719 +2277,511 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51cbe1ec` (2026-12-19)
-**Commit Message**: [#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTabletServers (#36075)
+### Incident Patch 1: `3e12f0de` (2026-12-21)
+**Commit Message**: [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption (#41366)
 
 ## Summary
 
-Each tserver's connectivity poller called ListTabletServers on the
-master leader once a minute to learn the tserver list and to probe the
-master. At 2000 tservers that is 34 calls per second, each walking every
-registered tserver and taking over a second in the handler, on a master
-that already hears from every tserver every second.
+On a consistent stream the producer can't always move the checkpoint past a transaction it has already streamed, for example when a WAL op with a later hybrid time sits ahead of that transaction's APPLY. In that case it reports how far it got through `safe_hybrid_time`, `wal_segment_index` and `max_index_in_sort_window`, but the `GetChangeRecordCount` helper dropped these fields. As a result, every call restarted from checkpoint `1:2` and returned the first transaction again, until the duplicates added up to the expected 1000 records, so the acknowledged checkpoint never moved and no intent SST files were cleaned up. The helper now sends each tablet's three fields back on the next request, as `cdcsdk_virtual_wal.cc` does; the CSI log shows the same stuck `1:2` checkpoint, but the op that blocked it there is unknown, since the leader-change NO_OP seen locally did not happen in CI.
 
-The poller now reads what the heartbeater already has:
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
-- The tserver list comes from the heartbeat-fed list (previous PR in
-this stack); each known tserver is still pinged directly.
-- The master row comes from the heartbeater's recorded last success and
-last failure. It is alive if a heartbeat succeeded within half the
-connectivity interval, at least three heartbeat intervals. A dead row
-carries the recorded failure and `Poll()` returns `ServiceUnavailable`.
-- With no master RPC left, the poller runs on a `BackgroundTask` thread
-instead of the master-leader poll scheduler.
+## Test plan
 
-The row for a previous master leader stays in the state after a leader
-change; that is unchanged from before.
+./yb_build.sh asan --clang21 --cxx-test cdcsdk_ysql-test 
 
-Steady state on master-heartbeat-bench, 2000 tservers x 7
-
-**File**: `src/yb/integration-tests/CMakeLists.txt` (modified, +1/-0)
+**File**: `src/yb/integration-tests/cdcsdk_ysql_test_base.cc` (modified, +18/-0)
 ```diff
-@@ -184,6 +184,7 @@ ADD_YB_TEST(cdcsdk_gflag-test)
- ADD_YB_TEST(stateful_services/stateful_service-itest)
- ADD_YB_TEST(master_heartbeat-itest)
- ADD_YB_TEST(tier_migration-itest)
-+ADD_YB_TEST(connectivity_poller-itest)
- 
- # Tests which fail on purpose for checking Jenkins test failures reporting, disabled
- # (commented out) by default:
-```
-
-**File**: `src/yb/integration-tests/connectivity_poller-itest.cc` (added, +152/-0)
-```diff
-@@ -0,0 +1,152 @@
-+// Copyright (c) YugabyteDB, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
-+// in compliance with the License.  You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software distributed under the License
-+// is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
-+// or implied.  See the License for the specific language governing permissions and limitations
-+// under the License.
-+//
-+
-+#include <optional>
-+#include <string>
-+
-+#include <gtest/gtest.h>
-+
-+#include "yb/gutil/dynamic_annotations.h"
-+
-+#include "yb/integration-tests/mini_cluster.h"
-+#include "yb/integration-tests/yb_mini_cluster_test_base.h"
-+
-+#include "yb/master/mini_master.h"
-+
-+#include "yb/rpc/rpc_controller.h"
-+
-+#include "yb/tserver/mini_tablet_server.h"
-+#include "yb/tserver/tablet_server.h"
-+#include "yb/tserver/tserver_service.proxy.h"
-+
-+#include "yb/util/backoff_waiter.h"
-+#include "yb/util/flags.h"
-+#include "yb/util/format.h"
-+#include "yb/util/net/net_util.h"
-+#include "yb/util/test_macros.h"
-+#include "yb/util/tsan_util.h"
-+
-+using namespace std::literals;
-+
-+DECLARE_uint64(connectivity_check_interval_ms);
-+
-+namespace yb::integration_tests {
-+
-+class ConnectivityPollerITest : public YBMiniClusterTestBase<MiniCluster> {
-+ public:
-+  void SetUp() override {
-+    // Set before the tservers start so the poller runs at this interval from its first pass.
-+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_connectivity_check_interval_ms) = connectivity_interval_ms();
-+    YBMiniClusterTestBase::SetUp();
-+    MiniClusterOptions opts;
-+    opts.num_masters = num_masters();
-+    opts.num_tablet_servers = 1;
-+    cluster_ = std::make_unique<MiniCluster>(opts);
-+    ASSERT_OK(cluster_->Start());
-+  }
-+
-+  virtual size_t num_masters() { return 1; }
-+  virtual uint64_t connectivity_interval_ms() { return 6000; }
-+
-+  Result<std::optional<tserver::ConnectivityEntryPB>> GetConnectivityEntry(
-+      tserver::MiniTabletServer& ts, const std::string& uuid) {
-+    tserver::TabletServerServiceProxy proxy(
-+        &ts.server()->proxy_cache(), HostPort(ts.bound_rpc_addr()));
-+    tserver::ConnectivityStateRequestPB req;
-+    tserver::ConnectivityStateResponsePB resp;
-+    rpc::RpcController controller;
-+    controller.set_timeout(10s * kTimeMultiplier);
-+    RETURN_NOT_OK(proxy.ConnectivityState(req, &resp, &controller));
-+    for (const auto& entry : resp.entries()) {
-+      if (entry.uuid() == uuid) {
-+        return entry;
-+      }
-+    }
-+    return std::nullopt;
-+  }
-+
-+  Status WaitForMasterEntry(
-+      tserver::MiniTabletServer& ts, const std::string& uuid, bool alive, MonoDelta timeout) {
-+    return WaitFor(
-+        [&]() -> Result<bool> {
-+          auto entry = VERIFY_RESULT(GetConnectivityEntry(ts, uuid));
-+          if (!entry || entry->server_type() != tserver::ServerType::MASTER ||
-+              entry->alive() != alive) {
-+            return false;
-+          }
-+          // A live master carries no failure text; a dead one must say why.
-+          return entry->last_failure().empty() == alive;
-+        },
-+        timeout, Format("Wait for master $0 to be reported alive=$1", uuid, alive));
-+  }
-+};
-+
-+class ConnectivityPollerITest3Masters : public ConnectivityPollerITest {
-+ public:
-+  size_t num_masters() override { return 3; }
-+};
-+
-+// Half this interval is shorter than a heartbeat interval.
-+class ConnectivityPollerITestShortInterval : public ConnectivityPollerITest {
-+ public:
-+  uint64_t connectivity_interval_ms() override { return 1500; }
-+};
-+
-+TEST_F(ConnectivityPollerITest, MasterDown) {
-+  auto& ts = *cluster_->mini_tablet_server(0);
-+  auto* master = cluster_->mini_master();
-+  const auto master_uuid = master->permanent_uuid();
-+  ASSERT_OK(WaitForMasterEntry(ts, master_uuid, /*alive=*/true, 30s * kTimeMultiplier));
-+
-+  master->Shutdown();
-+  ASSERT_OK(WaitForMasterEntry(ts, master_uuid, /*alive=*/false, 30s * kTimeMultiplier));
-+
-+  ASSERT_OK(master->Start());
-+  ASSERT_OK(WaitForMasterEntry(ts, master_uuid, /*alive=*/true, 60s * kTimeMultiplier));
-+}
-+
-+TEST_F_EX(ConnectivityPollerITest, MasterLeaderChange, ConnectivityPollerITest3Masters) {
-+  auto& ts = *cluster_->mini_tablet_server(0);
-+  const auto old_leader = ASSERT_RESULT(cluster_->GetLeaderMiniMaster())->permanent_uuid();
-+  ASSERT_OK(WaitForMasterEntry(ts, old_leader, /*alive=*/true, 30s * kTimeMultiplier));
-+
-+  std::string new_leader;
-+  for (size_t i = 0; i < cluster_->num_masters(); ++i) {
-+    new_leader = cluster_->mini_master(i)->permanent_uuid();
-+    if (new_leader != old_leader) {
-+      break;
-+    }
-+  }
-+  ASSERT_EQ(ASSERT_RESULT(cluster_->StepDownMasterLeader(new_leader)), new_leader);
-+  ASSERT_OK(WaitForMasterEntry(ts, new_leader, /*alive=*/true, 60s * kTimeMultiplier));
-+  ASSERT_OK(WaitFor([&]() -> Result<bool> {
-+    return !
-```
-
-**File**: `src/yb/tserver/connectivity_poller.cc` (modified, +87/-81)
-```diff
-@@ -15,27 +15,34 @@
- 
- #include "yb/common/wire_protocol.h"
- 
--#include "yb/master/master_cluster.proxy.h"
--
- #include "yb/server/server_base.proxy.h"
- #include "yb/server/server_base.h"
- 
--#include "yb/tserver/master_leader_poller.h"
-+#include "yb/tserver/tablet_server.h"
- #include "yb/tserver/tserver_service.pb.h"
- 
-+#include "yb/util/background_task.h"
-+#include "yb/util/cgroups.h"
- #include "yb/util/physical_time.h"
-+#include "yb/util/status_format.h"
- #include "yb/util/status_log.h"
- 
- DEFINE_RUNTIME_uint64(connectivity_check_interval_ms, 60000,
-     "Milliseconds interval to check connectivity between cluster nodes");
- 
-+DECLARE_int32(heartbeat_interval_ms);
-+DECLARE_int32(heartbeat_rpc_timeout_ms);
-+
-+using namespace std::literals;
-+
- namespace yb::tserver {
- 
- namespace {
- 
- class ClusterState {
-  public:
--  void UpdateNode(const ConnectivityEntryPB& node_info) {
-+  // since_seen: how long ago the node was last heard from, for a row not built from a fresh reply.
-+  void UpdateNode(const ConnectivityEntryPB& node_info, MonoDelta since_seen = MonoDelta::kZero) {
-     VLOG(2) << Format("Update node $0", node_info);
-     auto now = WallClock()->Now();
-     if (!now.ok()) {
-@@ -45,11 +52,20 @@ class ClusterState {
-     std::lock_guard lock(mutex_);
-     auto& node_info_ref = nodes_[node_info.uuid()];
-     auto last_seen = node_info.last_failure().empty()
--        ? now->time_point : node_info_ref.last_seen_us_since_epoch();
-+        ? now->time_point - since_seen.ToMicroseconds() : node_info_ref.last_seen_us_since_epoch();
-     node_info_ref = node_info;
-     node_info_ref.set_last_seen_us_since_epoch(last_seen);
-   }
- 
-+  // The TServer hears only from the master leader, so the row of a previous leader is never
-+  // updated.
-+  void RemoveOtherMasters(const std::string& uuid) {
-+    std::lock_guard lock(mutex_);
-+    std::erase_if(nodes_, [&uuid](const auto& node) {
-+      return node.second.server_type() == ServerType::MASTER && node.first != uuid;
-+    });
-+  }
-+
-   ConnectivityStateResponsePB ToPB() {
-     ConnectivityStateResponsePB result;
-     std::lock_guard lock(mutex_);
-@@ -106,116 +122,110 @@ class PingRequest : public std::enable_shared_from_this<PingRequest> {
- 
- } // namespace
- 
--class ConnectivityPoller::Impl : public MasterLeaderPollerInterface {
-+class ConnectivityPoller::Impl {
-  public:
--  Impl(server::RpcServerBase& server, const std::string& uuid)
--      : uuid_(uuid),
-+  Impl(TabletServer& server, const std::string& uuid)
-+      : server_(server),
-+        uuid_(uuid),
-         cloud_info_(server.MakeCloudInfoPB()),
--        log_prefix_(server::MakeServerLogPrefix(uuid)),
--        finder_(server.messenger(), server.proxy_cache(), nullptr),
--        poll_scheduler_(finder_, *this) {
-+        log_prefix_(server::MakeServerLogPrefix(uuid)) {
-   }
- 
-   Status Start(Cgroup* cgroup = nullptr) {
--    return poll_scheduler_.Start(cgroup);
-+    cgroup_ = cgroup;
-+    const auto interval = std::chrono::milliseconds(FLAGS_connectivity_check_interval_ms);
-+    bg_task_ = std::make_unique<BackgroundTask>(
-+        [this] { Run(); }, "tserver", "connectivity", std::min(interval, 5000ms));
-+    return bg_task_->Init();
-   }
- 
-   void Shutdown() {
--    poll_scheduler_.Shutdown();
-+    if (bg_task_) {
-+      bg_task_->Shutdown();
-+    }
-   }
- 
--  void UpdateMasterAddresses(server::MasterAddressesPtr master_addresses) {
--    poll_scheduler_.UpdateMasterAddresses(std::move(master_addresses));
-+  ConnectivityStateResponsePB State() {
-+    return cluster_state_->ToPB();
-   }
- 
--  Status Poll() override {
--    auto timeout = IntervalToNextPoll(0);
--    if (!proxy_) {
--      proxy_ = VERIFY_RESULT(finder_.CreateProxy<master::MasterClusterProxy>(timeout));
-+ private:
-+  void Run() {
-+#ifdef __linux__
-+    if (cgroup_) {
-+      WARN_NOT_OK(
-+          cgroup_->MoveCurrentThreadToGroup(), "Failed to move connectivity thread to cgroup");
-+      cgroup_ = nullptr;
-     }
--
--    master::ListTabletServersRequestPB req;
--    master::ListTabletServersResponsePB resp;
--    rpc::RpcController rpc_controller;
--    rpc_controller.set_timeout(timeout);
--
--    {
--      auto start_time = MonoTime::Now();
--      RETURN_NOT_OK(proxy_->ListTabletServers(req, &resp, &rpc_controller));
--      auto ping = MonoTime::Now() - start_time;
--
--      if (resp.has_error()) {
--        return StatusFromPB(resp.error().status());
--      }
--
-+#endif
-+    WARN_NOT_OK(Poll(), LogPrefix() + "Connectivity poll failed");
-+    bg_task_->SetInterval(std::chrono::milliseconds(FLAGS_connectivity_check_interval_ms));
-+  }
-+
-+  Status Poll() {
-+    // Alive if a heartbeat succeeded within half the poll interval, and at least within the time
-+    // one heartbeat can take without a failure.
-+    Status result;
-+    const auto master = server_.GetMasterHeartbeatInfo();
-+    if (!master.uuid.empty()) {
-+      const auto since_heartbeat = MonoTime::Now() - master.time;
-+      const auto alive_window = MonoDelta::FromMilliseconds(std::max<uint64_t>(
-+  
-```
-
-**File**: `src/yb/tserver/connectivity_poller.h` (modified, +1/-3)
-```diff
-@@ -13,7 +13,6 @@
- 
- #pragma once
- 
--#include "yb/server/server_fwd.h"
- #include "yb/tserver/tserver_fwd.h"
- 
- namespace yb {
-@@ -24,14 +23,13 @@ namespace yb::tserver {
- 
- class ConnectivityPoller {
-  public:
--  explicit ConnectivityPoller(server::RpcServerBase& server, const std::string& uuid);
-+  explicit ConnectivityPoller(TabletServer& server, const std::string& uuid);
-   ~ConnectivityPoller();
- 
-   Status Start(Cgroup* cgroup = nullptr);
- 
-   void Shutdown();
- 
--  void UpdateMasterAddresses(server::MasterAddressesPtr master_addresses);
-   ConnectivityStateResponsePB State();
- 
-  private:
-```
-
-**File**: `src/yb/tserver/heartbeater.cc` (modified, +15/-0)
-```diff
-@@ -129,6 +129,7 @@ class HeartbeatPoller : public MasterLeaderPollerInterface {
-   const std::string& LogPrefix() const override;
- 
-  private:
-+  Status DoPoll();
-   Status TryHeartbeat();
-   Status SetupRegistration(master::TSRegistrationPB* reg);
-   void SetupCommonField(master::TSToMasterCommonPB* common);
-@@ -280,6 +281,14 @@ Status HeartbeatPoller::Poll() {
-     return Status::OK();
-   }
- 
-+  auto status = DoPoll();
-+  if (!status.ok()) {
-+    server_.SetMasterHeartbeatFailure(status);
-+  }
-+  return status;
-+}
-+
-+Status HeartbeatPoller::DoPoll() {
-   if (!proxy_) {
-     VLOG_WITH_PREFIX(1) << "No valid master proxy. Connecting...";
-     proxy_ = VERIFY_RESULT(finder_.CreateProxy<master::MasterHeartbeatProxy>(
-@@ -529,6 +538,12 @@ Status HeartbeatPoller::TryHeartbeat() {
-     // below (hence using the nested scope for resp until here).
-     last_hb_response_.Swap(&resp);
-     heartbeat_rtt_ = end_time.GetDeltaSince(start_time);
-+    server_.SetMasterHeartbeatInfo({
-+        .uuid = last_hb_response_.master_instance().permanent_uuid(),
-+        .host_port = finder_.get_master_leader_hostport(),
-+        .time = end_time,
-+        .rtt = heartbeat_rtt_,
-+        .last_failure = Status::OK()});
-   }
- 
-   // The master rejects ysql lease requests from a tablet server until it registers.
-```
-
-**File**: `src/yb/tserver/tablet_server.cc` (modified, +15/-1)
-```diff
-@@ -659,7 +659,6 @@ void TabletServer::DoUpdateMasterAddresses() {
-   auto new_master_addresses = opts_.GetMasterAddresses();
-   heartbeater_->set_master_addresses(new_master_addresses);
-   ysql_lease_manager_->UpdateMasterAddresses(new_master_addresses);
--  connectivity_poller_->UpdateMasterAddresses(new_master_addresses);
- }
- 
- Status TabletServer::Init() {
-@@ -1313,6 +1312,21 @@ std::vector<TabletServer::KnownTServer> TabletServer::GetKnownTServers() const {
-   return result;
- }
- 
-+void TabletServer::SetMasterHeartbeatInfo(MasterHeartbeatInfo info) {
-+  std::lock_guard l(live_tservers_mutex_);
-+  master_heartbeat_info_ = std::move(info);
-+}
-+
-+void TabletServer::SetMasterHeartbeatFailure(Status status) {
-+  std::lock_guard l(live_tservers_mutex_);
-+  master_heartbeat_info_.last_failure = std::move(status);
-+}
-+
-+TabletServer::MasterHeartbeatInfo TabletServer::GetMasterHeartbeatInfo() const {
-+  SharedLock l(live_tservers_mutex_);
-+  return master_heartbeat_info_;
-+}
-+
- Status TabletServer::GetLiveTServers(std::vector<master::TSInformationPB> *live_tservers) const {
-   SharedLock l(live_tservers_mutex_);
-   live_tservers->reserve(known_tservers_.size());
-```
-
-**File**: `src/yb/tserver/tablet_server.h` (modified, +16/-2)
-```diff
-@@ -262,6 +262,19 @@ class TabletServer : public DbServerBase, public TabletServerIf {
-       EXCLUDES(live_tservers_mutex_);
-   uint64_t tserver_list_version() const EXCLUDES(live_tservers_mutex_);
-   std::vector<KnownTServer> GetKnownTServers() const EXCLUDES(live_tservers_mutex_);
-+
-+  // The master leader as of the last successful heartbeat and the outcome of the last attempt;
-+  // the connectivity poller reports them.
-+  struct MasterHeartbeatInfo {
-+    std::string uuid;
-+    HostPort host_port;
-+    MonoTime time;
-+    MonoDelta rtt;
-+    Status last_failure;
+@@ -1863,6 +1863,13 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
+     std::map<TabletId, std::vector<CDCSDKProtoRecordPB>> records) {
+   std::vector<TabletId> tablet_ids;
+   std::map<TabletId, CDCSDKCheckpointPB> explicit_checkpoints;
++  // Per tablet: where the last response left off, echoed back like the virtual WAL does.
++  struct StreamPosition {
++    int64_t safe_hybrid_time = -1;
++    int32_t wal_segment_index = 0;
++    int64_t max_index_in_sort_window = 0;
 +  };
-+  void SetMasterHeartbeatInfo(MasterHeartbeatInfo info) EXCLUDES(live_tservers_mutex_);
-+  void SetMasterHeartbeatFailure(Status status) EXCLUDES(live_tservers_mutex_);
-+  MasterHeartbeatInfo GetMasterHeartbeatInfo() const EXCLUDES(live_tservers_mutex_);
-   Result<YSQLLeaseInfo> GetYSQLLeaseInfo() const override;
++  std::map<TabletId, StreamPosition> stream_positions;
+   for (int i = 0; i < tablets.size(); ++i) {
+     tablet_ids.push_back(tablets.Get(i).tablet_id());
+   }
+@@ -1889,6 +1896,12 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
+       }
+       // cdc_proxy_ is pinned to one tserver; let it forward to the leader if leadership moved.
+       change_req.set_serve_as_proxy(true);
++      // The checkpoint cannot always move past a streamed txn (e.g. a later-HT op precedes its
++      // APPLY in the WAL); these fields tell the producer, on any peer, what was already sent.
++      const auto& stream_pos = stream_positions[tablet_ids[i]];
++      change_req.set_safe_hybrid_time(stream_pos.safe_hybrid_time);
++      change_req.set_wal_segment_index(stream_pos.wal_segment_index);
++      change_req.set_max_index_in_sort_window(stream_pos.max_index_in_sort_window);
  
-   // Conditionally restart PG: while the persistence gate is enforced and this TServer holds no
-@@ -641,17 +654,18 @@ class TabletServer : public DbServerBase, public TabletServerIf {
-   int64_t master_config_index_;
+       // If the stream is configured for explicit checkpointing, then we will populate the
+       // explicit_cdc_sdk_checkpoint field as well.
+@@ -1938,6 +1951,11 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
  
-   // Tservers the master knows, keyed by uuid, at tserver_list_version_. The heartbeater sends
--  // the version and applies the delta.
-+  // the version and applies the delta; the connectivity poller reads the result.
-   std::unordered_map<std::string, KnownTServer> known_tservers_ GUARDED_BY(live_tservers_mutex_);
-   uint64_t tserver_list_version_ GUARDED_BY(live_tservers_mutex_) = 0;
-+  MasterHeartbeatInfo master_heartbeat_info_ GUARDED_BY(live_tservers_mutex_);
- 
-   // Map of 'RemoteTablerServer' shared ptrs keyed by the corresponding tsever uuid. This is used
-   // to obtain a proxy handle to the local/remote tserver. It holds the alive entries of
-   // 'known_tservers_' and is updated with it.
-   std::unordered_map<std::string, client::internal::RemoteTabletServerPtr>
-       remote_tservers_ GUARDED_BY(live_tservers_mutex_);
- 
--  // Protects known_tservers_, tserver_list_version_ and remote_tservers_.
-+  // Protects known_tservers_, tserver_list_version_, master_heartbeat_info_ and remote_tservers_.
-   mutable RWMutex live_tservers_mutex_{RWMutex::Priority::PREFER_WRITING};
- 
-   // Protects the members marked GUARDED_BY(lock_).
+         tablet_to_checkpoint[tablet_ids[i]] = change_resp.cdc_sdk_checkpoint();
+         explicit_checkpoints[tablet_ids[i]] = explicit_cp;
++        stream_positions[tablet_ids[i]] = {
++            .safe_hybrid_time =
++                change_resp.has_safe_hybrid_time() ? change_resp.safe_hybrid_time() : -1,
++            .wal_segment_index = change_resp.wal_segment_index(),
++            .max_index_in_sort_window = change_resp.max_index_in_sort_window()};
+       } else {
+         status = StatusFromPB(change_resp.error().status());
+         if (status.IsTabletSplit()) {
 ```
 
 ---
 
-### Incident Patch 2: `e76c5afb` (2026-12-19)
-**Commit Message**: [#37815] DocDB: Vector index: stop checking candidates at the read deadline (#41298)
+### Incident Patch 2: `957eb72c` (2026-12-20)
+**Commit Message**: [#41355] DocDB: Fix VectorLSMTest.ConcurrentSearchWhileInsertingAcrossSegments/kYbHnswHnswlibWithPayload starvation (#41356)
 
 ## Summary
 
-#37815 reported two problems with a vector index search at an old read time, for example in a long `REPEATABLE READ` transaction:
-1. The search was very slow when many vectors were written after the read time: each candidate check stepped over the entries of all the newer vectors. #39457 fixed this part by bounding each candidate lookup to the candidate's own key.
-2. When `statement_timeout` cancelled the query, the tablet server kept running the search to the end, because nothing in the search checks the read deadline. This PR fixes this part.
+The test runs with `FLAGS_TEST_vector_index_exact` set. In that mode `IndexWrapperBase` serialized inserts against searches with its own `std::shared_mutex` (`TEST_search_exact_mutex_`), which on glibc (gcc builds) prefers readers, so the test's overlapping exact scans kept the lock read-held, starved inserts, and the 60s wait for background inserts timed out, which is the hang CSI recorded. Exact mode now takes the existing starvation-free `search_insert_mutex_` (`TwoGroupMutex`) instead, and `TwoGroupMutex::StartPhase` now admits every parked waiter of the starting group into `active_` at once, because before that the first woken waiter could end the phase alone and a write phase could admit as few as one insert. The test change at HEAD, which runs 4 searchers instead of 2 and stops them through the `ThreadHolder` stop flag, only makes the failure reproduce more often and is not the fix.
 
-A search can still be slow for other reasons, for example on a tablet restored to an earlier time before its compaction runs, or with a `WHERE` clause that rejects almost every candidate on a large tablet. Under load, such searches pile up after their queries are cancelled and keep all cores busy.
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
-The fix checks the deadline before each candidate check, as scans do: `ysql_scan_deadline_margin_ms` before the read deadline, the search fails with `TimedOut`. A vector search page can't be cut short, so the search returns no partial result. The err
+## Test plan
 
-**File**: `src/yb/docdb/pgsql_operation.cc` (modified, +8/-6)
+./yb_
+
+**File**: `src/yb/ann_methods/vector_lsm-test.cc` (modified, +4/-4)
 ```diff
-@@ -159,6 +159,10 @@ bool ShouldYsqlPackRow(bool is_colocated) {
-          (!is_colocated || FLAGS_ysql_enable_packed_row_for_colocated_table);
- }
+@@ -3766,16 +3766,17 @@ TEST_P(VectorLSMTest, ConcurrentSearchWhileInsertingAcrossSegments) {
+   constexpr size_t kDimensions = 8;
+   constexpr size_t kNumEntries = 16384;
+   constexpr size_t kBatchSize = 64;
+-  constexpr size_t kNumSearchers = 2;
++  // Searches overlapping in the insert registry must not stall the completion of insert tasks.
++  constexpr size_t kNumSearchers = 4;
  
-+CoarseTimePoint StopScanTime(const ReadOperationData& data) {
-+  return data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+}
-+
- namespace {
+   ANNOTATE_UNPROTECTED_WRITE(FLAGS_vector_index_enable_compactions) = false;
  
- class DocKeyColumnPathBuilder {
-@@ -2252,7 +2256,7 @@ Result<std::tuple<size_t, bool>> PgsqlReadOperation::ExecuteSample() {
-   auto projection = CreateProjection(data_.doc_read_context.schema(), request_);
-   table_iter_ = VERIFY_RESULT(CreateIterator(data_, request_, projection, data_.doc_read_context));
-   bool scan_time_exceeded = false;
--  auto stop_scan = data_.read_operation_data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+  auto stop_scan = StopScanTime(data_.read_operation_data);
-   while (VERIFY_RESULT(table_iter_->FetchNext(nullptr))) {
-     samplerows++;
-     if (numrows < targrows) {
-@@ -2506,8 +2510,7 @@ Result<std::tuple<size_t, bool>> PgsqlReadOperation::DEPRECATED_ExecuteSampleBlo
-   table_iter_ = VERIFY_RESULT(CreateIterator(
-       data_, request_, projection, data_.doc_read_context, SkipSeek::kTrue));
+   FloatVectorLSM lsm;
+   ASSERT_OK(OpenVectorLSM(lsm, kDimensions, /* vectors_per_chunk = */ kNumEntries));
  
--  const auto stop_scan_time =
--      data_.read_operation_data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+  const auto stop_scan_time = StopScanTime(data_.read_operation_data);
+-  std::atomic<bool> stop{false};
+   std::atomic<size_t> num_searches{0};
+   ThreadHolder threads;
++  auto& stop = threads.stop_flag();
+   for (size_t i = 0; i != kNumSearchers; ++i) {
+     threads.AddThreadFunctor([&lsm, &stop, &num_searches] {
+       std::uniform_real_distribution<> distribution;
+@@ -3789,8 +3790,7 @@ TEST_P(VectorLSMTest, ConcurrentSearchWhileInsertingAcrossSegments) {
  
-   RETURN_NOT_OK(SampleRowsFromBlocks(
-       table_iter_.get(), sample_blocks, data_.doc_read_context.upperbound(), stop_scan_time,
-@@ -2591,8 +2594,7 @@ Result<std::tuple<size_t, bool>> PgsqlReadOperation::ExecuteSampleBlockBased() {
-     table_iter_ = VERIFY_RESULT(CreateIterator(
-         data_, request_, projection, data_.doc_read_context, SkipSeek::kTrue));
+   ASSERT_OK(InsertRandom(lsm, kDimensions, kNumEntries, kBatchSize));
+   ASSERT_OK(WaitForBackgroundInsertsDone(lsm));
+-  stop = true;
+-  threads.JoinAll();
++  threads.Stop();
+   LOG(INFO) << num_searches.load() << " searches ran concurrently with the inserts";
+   ASSERT_GT(num_searches.load(), 0);
  
--    const auto stop_scan_time =
--        data_.read_operation_data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+    const auto stop_scan_time = StopScanTime(data_.read_operation_data);
- 
-     RETURN_NOT_OK(SampleRowsFromBlocks(
-         table_iter_.get(), request_.sample_blocks(), data_.doc_read_context.upperbound(),
-@@ -2738,7 +2740,7 @@ Result<std::tuple<size_t, bool>> PgsqlReadOperation::ExecuteScalar() {
-   // The more rows we do per request, the less RPCs will be needed, but if client times out,
-   // efforts are wasted.
-   bool scan_time_exceeded = false;
--  auto stop_scan = data_.read_operation_data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+  auto stop_scan = StopScanTime(data_.read_operation_data);
-   size_t match_count = 0;
-   auto fetch_limit = FetchLimit::kNotReached;
-   dockv::PgTableRow row(doc_projection);
 ```
 
-**File**: `src/yb/docdb/pgsql_operation.h` (modified, +3/-0)
+**File**: `src/yb/util/two_group_mutex.cc` (modified, +7/-3)
 ```diff
-@@ -40,6 +40,9 @@ YB_STRONGLY_TYPED_BOOL(IsUpsert);
- 
- bool ShouldYsqlPackRow(bool has_cotable_id);
- 
-+// Returns the time a read should stop at: ysql_scan_deadline_margin_ms before its deadline.
-+CoarseTimePoint StopScanTime(const ReadOperationData& data);
-+
- class PgsqlWriteOperation :
-     public DocOperationBase<DocOperationType::PGSQL_WRITE_OPERATION, PgsqlWriteRequestMsg>,
-     public DocExprExecutor {
-```
-
-**File**: `src/yb/docdb/pgsql_vector_filter.cc` (modified, +11/-0)
-```diff
-@@ -48,6 +48,7 @@ namespace yb::docdb {
- 
- bool TEST_vector_index_filter_allowed = true;
- size_t TEST_vector_index_max_checked_entries = std::numeric_limits<size_t>::max();
-+uint64_t TEST_vector_index_filter_check_delay_ms = 0;
- 
- namespace {
- 
-@@ -368,6 +369,7 @@ PgsqlVectorFilter::~PgsqlVectorFilter() {
- 
- Result<bool> PgsqlVectorFilter::Init(const PgsqlReadOperationData& data) {
-   data_ = &data;
-+  stop_search_ = StopScanTime(data.read_operation_data);
-   const RequestFilter request_filter(FilteringIterator::NeedFilter(data.request));
-   // Read once, so this and the checker agree on it for the whole search.
-   const CheckEveryRow check_every_row(!FLAGS_vector_index_no_deletions_skip_filter_check);
-@@ -398,6 +400,15 @@ bool PgsqlVectorFilter::operator()(const vector_index::VectorId& vector_id, Slic
-   if (!status_.ok()) {
-     return false;
+@@ -33,9 +33,8 @@ void TwoGroupMutex::Lock(Side& mine, const Side& other) {
    }
-+  if (PREDICT_FALSE(TEST_vector_index_filter_check_delay_ms)) {
-+    SleepFor(MonoDelta::FromMilliseconds(TEST_vector_index_filter_check_delay_ms));
-+  }
-+  if (CoarseMonoClock::now() >= stop_search_) {
-+    status_ = STATUS_FORMAT(
-+        TimedOut, "Vector index search exceeded deadline after checking $0 vectors",
-+        num_checked_entries_);
-+    return false;
-+  }
-   ++num_checked_entries_;
- 
-   auto candidate = checker_->Resolve(vector_id, payload);
-```
-
-**File**: `src/yb/docdb/pgsql_vector_filter.h` (modified, +11/-2)
-```diff
-@@ -28,6 +28,7 @@
- #include "yb/dockv/pg_row.h"
- #include "yb/dockv/reader_projection.h"
- 
-+#include "yb/util/monotime.h"
- #include "yb/util/slice.h"
- #include "yb/util/status.h"
- #include "yb/util/strongly_typed_bool.h"
-@@ -73,25 +74,33 @@ class PgsqlVectorFilter {
-   class ReverseMappingOnlyChecker;
-   struct ResolvedCandidate;
- 
-+  Status InitRowRead();
-+
-   static std::unique_ptr<CandidateChecker> CreateCandidateChecker(
-       const PgsqlReadOperationData& data, RequestFilter request_filter,
-       CheckEveryRow check_every_row);
- 
--  Status InitRowRead();
--
-   const docdb::DocVectorIndexMetrics& metrics_;
-+
-   // Set by Init, outlives the search.
-   const PgsqlReadOperationData* data_ = nullptr;
-+
-   // Not table_iter_ of the read operation: ExecuteBatchKeys replaces that one, discarding its read
-   // restart data.
-   YQLRowwiseIteratorIf::UniPtr iter_holder_;
-+
-   FilteringIterator iter_;
-   const IntentRowKeys& intent_keys_;
-   dockv::ReaderProjection projection_;
-   // Set by Init.
-   std::unique_ptr<CandidateChecker> checker_;
-+
-   // Init decided that the search needs the filter.
-   bool active_ = false;
-+
-+  // After this time, the filter fails the search with TimedOut.
-+  CoarseTimePoint stop_search_ = CoarseTimePoint::max();
-+
-   Status status_;
-   size_t index_column_index_ = std::numeric_limits<size_t>::max();
-   std::optional<dockv::PgTableRow> row_;
-```
-
-**File**: `src/yb/yql/pgwrapper/pg_vector_index_single_server-test.cc` (modified, +37/-0)
-```diff
-@@ -35,6 +35,7 @@
- #include "yb/util/backoff_waiter.h"
- #include "yb/util/countdown_latch.h"
- #include "yb/util/env.h"
-+#include "yb/util/logging_test_util.h"
- #include "yb/util/metrics.h"
- #include "yb/util/path_util.h"
- #include "yb/util/power_loss_env.h"
-@@ -52,6 +53,7 @@ DECLARE_bool(allow_encryption_at_rest);
- DECLARE_bool(enable_automatic_tablet_splitting);
- DECLARE_bool(enable_table_owned_vector_reverse_mapping);
- DECLARE_bool(vector_index_enable_compactions);
-+DECLARE_bool(vector_index_dump_stats);
- DECLARE_bool(vector_index_no_deletions_skip_filter_check);
- DECLARE_bool(vector_index_store_payload);
- DECLARE_bool(TEST_simulate_abrupt_server_restart);
-@@ -70,6 +72,12 @@ DECLARE_int32(vector_index_files_number_compaction_trigger);
- DECLARE_uint32(vector_index_num_compactions_limit);
- DECLARE_uint64(vector_index_initial_chunk_size);
- 
-+namespace yb::docdb {
-+
-+extern uint64_t TEST_vector_index_filter_check_delay_ms;
-+
-+} // namespace yb::docdb
-+
- namespace yb::tablet {
- 
- extern bool TEST_fail_on_seq_scan_with_vector_indexes;
-@@ -324,6 +332,35 @@ TEST_P(PgVectorIndexSingleServerTest, SnapshotReadWithConcurrentDelete) {
-   ASSERT_OK(read_conn.CommitTransaction());
+   ++mine.waiting;
+   auto phase = mine.phase;
+-  mine.cond.wait(lock, [this, &mine, phase] { return mode_ == mine.mode && mine.phase != phase; });
+-  --mine.waiting;
+-  ++active_;
++  // StartPhase admits this request into active_, so the phase cannot end before it runs.
++  mine.cond.wait(lock, [&mine, phase] { return mine.phase != phase; });
  }
  
-+// The tablet server should stop a search soon after the statement timeout cancels it.
-+TEST_P(PgVectorIndexSingleServerTest, SearchStopsAtDeadline) {
-+  constexpr size_t kNumRows = 100;
+ void TwoGroupMutex::Unlock(Side& mine, Side& other) {
+@@ -65,6 +64,11 @@ void TwoGroupMutex::Unlock(Side& mine, Side& other) {
+ std::condition_variable& TwoGroupMutex::StartPhase(Side& side) {
+   mode_ = side.mode;
+   ++side.phase;
++  // Admits all the waiters at once. Counting each one only once it woke let the first one to wake
++  // end the phase while the others were still waking, so under steady contention a phase could
++  // admit a single request.
++  active_ += side.waiting;
++  side.waiting = 0;
+   return side.cond;
+ }
+ 
+```
+
+**File**: `src/yb/util/two_group_mutex.h` (modified, +8/-8)
+```diff
+@@ -79,25 +79,25 @@ class TwoGroupMutex {
+     explicit Side(Mode mode_value) : mode(mode_value) {}
+ 
+     std::condition_variable cond;
++    // Requests parked for this group's next phase, not yet admitted.
+     size_t waiting = 0;
+-    // Bumped each time this group's phase (re)starts, so a request that parked while its own group
+-    // was already active waits for the next phase instead of barging into the current one. With
+-    // several waiters queued for the same phase the bump can happen more than once: each waiter
+-    // wakes, takes its turn, and on unlock may itself start the next phase for the remaining
+-    // waiters, so the counter advances per active waiter rather than only when fresh requests park.
++    // Bumped each time this group's phase (re)starts, which admits every parked request at once. A
++    // request that parked while its own group was already active waits for the next phase instead
++    // of barging into the current one.
+     size_t phase = 0;
+     const Mode mode;
+   };
+ 
+   void Lock(Side& mine, const Side& other);
+   void Unlock(Side& mine, Side& other);
+-  // Sets the active mode to side.mode and advances its phase counter, returning the condition
+-  // variable that should be notified (by the caller, after releasing mutex_) to wake its waiters.
++  // Sets the active mode to side.mode, advances its phase counter and admits its waiters, returning
++  // the condition variable that should be notified (by the caller, after releasing mutex_) to wake
++  // them.
+   std::condition_variable& StartPhase(Side& side);
+ 
+   std::mutex mutex_;
+   Mode mode_ = Mode::kIdle;
+-  size_t active_ = 0;  // holders in the current phase
++  size_t active_ = 0;  // holders in the current phase, including admitted waiters not yet woken
+   Side read_{Mode::kRead};
+   Side write_{Mode::kWrite};
+ };
+```
+
+**File**: `src/yb/vector_index/index_wrapper_base.h` (modified, +5/-10)
+```diff
+@@ -17,7 +17,6 @@
+ #include <memory>
+ #include <mutex>
+ #include <optional>
+-#include <shared_mutex>
+ #include <utility>
+ 
+ #include "yb/rocksdb/util/heap.h"
+@@ -90,10 +89,6 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
+     if (immutable_) {
+       return STATUS_FORMAT(IllegalState, "Attempt to insert value to immutable vector");
+     }
+-    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
+-      std::unique_lock lock(TEST_search_exact_mutex_);
+-      return impl().DoInsert(vector_id, v, payload);
+-    }
+     // Take the write side: concurrent inserts run together (the backend coordinates them via its
+     // own per-node locks) but exclude searches, whose lock-free traversal must not observe a
+     // half-applied insert.
+@@ -175,16 +170,17 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
+   Result<std::vector<VectorWithDistance<DistanceResult>>> Search(
+       const Vector& query_vector, const SearchOptions& options)
+       const override {
+-    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
+-      std::shared_lock lock(TEST_search_exact_mutex_);
+-      return SearchExact(query_vector, options);
+-    }
+     // Take the read side while the index is still mutable, so searches never overlap an insert.
+     // Immutable (flushed/loaded) indexes have no writers and are searched lock-free.
+     std::optional<TwoGroupMutex::ReadLock> lock;
+     if (!immutable()) {
+       lock.emplace(search_insert_mutex_);
+     }
++    // Exact search shares this lock rather than using a std::shared_mutex, which prefers readers on
++    // glibc, so back-to-back exact scans could starve inserts indefinitely.
++    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
++      return SearchExact(query_vector, options);
++    }
+     return impl().DoSearch(query_vector, options);
+   }
+ 
+@@ -270,7 +266,6 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
+   // See SetSortedDeletions. An index has either these or deletions_.
+   VectorLSMDeletionList sorted_deletions_;
+   ScopedTrackedConsumption sorted_deletions_consumption_;
+-  mutable std::shared_mutex TEST_search_exact_mutex_;
+ 
+   // Block cache space reserved for this index's footprint (#32357). Held for the index's lifetime
+   // and released on destruction. Empty when no block cache is set or the feature is disabled.
+```
+
+---
+
+### Incident Patch 3: `c9d4d505` (2026-12-20)
+**Commit Message**: [#40386] YSQL: Fix CREATE PUBLICATION FOR ALL TABLES failing on a concurrent DROP TABLE (#40872)
+
+## Summary
+
+With object locking, `CREATE PUBLICATION ... FOR ALL TABLES` waited for
+a concurrent `DROP TABLE` and, once the drop committed, failed with
+`could not open relation with OID`. Both `GetAllPublicationRelations`
+and `yb_log_unsupported_publication_relations` called `table_open` on
+every table in `pg_class`, only to check for a primary key.
+
+- When `yb_cdcsdk_stream_tables_without_primary_key` is on (the
+default), the primary-key check is not needed, so no table is opened.
+`CREATE PUBLICATION` no longer waits for the drop, as in upstream
+PostgreSQL.
+- When it is off, `try_table_open` is used instead, and a table dropped
+while waiting for its lock is skipped.
+
+Listing the tables of such a publication (`pg_publication_tables`)
+failed the same way. It still waits for the drop, as in upstream, but
+now leaves out the dropped table.
+
+Both functions also now check `is_publishable_class` and the
+internal-table exclusion before opening a table, so system catalogs are
+no longer opened.
+
+## Test plan
+
+- [x] New isolation spec `yb.orig.create_publication_concurrent_drop` in
+`yb_isolation_
+
+**File**: `src/postgres/src/backend/catalog/pg_publication.c` (modified, +27/-8)
+```diff
+@@ -1138,12 +1138,23 @@ GetAllPublicationRelations(Oid pubid, char relkind, bool pubviaroot)
+ 
+ 		if (IsYugaByteEnabled())
+ 		{
+-			Relation	rel;
++			bool		publishable;
+ 
+-			rel = table_open(relid, AccessShareLock);
+-			if (yb_is_publishable_relation(rel))
++			publishable = (is_publishable_class(relid, relForm) &&
++						   !yb_is_internal_table_to_be_excluded_from_cdc(relid));
 +
-+  auto conn = ASSERT_RESULT(MakeIndexAndFill(kNumRows));
-+  // Marks the tablet as having vector deletions, so the search checks every candidate.
-+  ASSERT_OK(conn.ExecuteFormat("DELETE FROM test WHERE id = $0", kNumRows));
++			if (publishable && !yb_cdcsdk_stream_tables_without_primary_key)
++			{
++				Relation	rel = try_table_open(relid, AccessShareLock);
 +
-+  // The search checks at least 10 vectors, which takes at least 5s.
-+  ANNOTATE_UNPROTECTED_WRITE(docdb::TEST_vector_index_filter_check_delay_ms) = 500;
-+  auto reset_delay = ScopeExit([] {
-+    ANNOTATE_UNPROTECTED_WRITE(docdb::TEST_vector_index_filter_check_delay_ms) = 0;
-+  });
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_vector_index_dump_stats) = true;
-+  StringWaiterLogSink search_done("VI_STATS: PgsqlVectorFilter");
-+  ASSERT_OK(conn.Execute("SET statement_timeout = '1s'"));
-+  auto result = conn.Fetch(
-+      Format("SELECT * FROM test $0", IndexQuerySuffix("[0.0, 0.0, 0.0]", 10)));
-+  ASSERT_NOK(result);
-+  ASSERT_STR_CONTAINS(result.status().ToString(), "statement timeout");
-+  auto cancel_time = MonoTime::Now();
-+  ASSERT_OK(search_done.WaitFor(30s * kTimeMultiplier));
-+  auto search_time_after_cancel = MonoTime::Now() - cancel_time;
-+  LOG(INFO) << "Search kept running for " << search_time_after_cancel << " after the cancel";
-+  // The tablet server stops ysql_scan_deadline_margin_ms (1s) before the RPC deadline, which is
-+  // pg_client_extra_timeout_ms (2s) after the statement timeout, plus up to one check delay.
-+  ASSERT_LE(search_time_after_cancel, 3s * kTimeMultiplier);
++				/* NULL if a concurrent DROP TABLE deleted the table. */
++				publishable = (rel != NULL && YBRelationHasPrimaryKey(rel));
++				if (rel != NULL)
++					table_close(rel, AccessShareLock);
++			}
++
++			if (publishable)
+ 				result = lappend_oid(result, relid);
+-			table_close(rel, AccessShareLock);
+ 
+ 			/* Skip the below is_publishable_class call. */
+ 			continue;
+@@ -2036,6 +2047,9 @@ yb_log_unsupported_publication_relations(void)
+ 	TableScanDesc scan;
+ 	HeapTuple	tuple;
+ 
++	if (yb_cdcsdk_stream_tables_without_primary_key)
++		return;
++
+ 	classRel = table_open(RelationRelationId, AccessShareLock);
+ 
+ 	ScanKeyInit(&key[0],
+@@ -2051,11 +2065,16 @@ yb_log_unsupported_publication_relations(void)
+ 		Oid			relid = relForm->oid;
+ 		Relation	rel;
+ 
+-		rel = table_open(relid, AccessShareLock);
++		if (!is_publishable_class(relid, relForm) ||
++			yb_is_internal_table_to_be_excluded_from_cdc(relid))
++			continue;
++
++		/* NULL if a concurrent DROP TABLE deleted this table. */
++		rel = try_table_open(relid, AccessShareLock);
++		if (rel == NULL)
++			continue;
+ 
+-		if (is_publishable_class(RelationGetRelid(rel), relForm) &&
+-			!yb_cdcsdk_stream_tables_without_primary_key &&
+-			!YBRelationHasPrimaryKey(rel))
++		if (!YBRelationHasPrimaryKey(rel))
+ 		{
+ 			ereport(NOTICE,
+ 					(errmsg("tables without primary key will be skipped")));
+```
+
+**File**: `src/postgres/src/test/isolation/expected/yb.orig.create_publication_concurrent_drop.out` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
++Parsed test spec with 2 sessions
++
++starting permutation: s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
++step s1_commit: COMMIT;
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++
++tablename
++---------
++t_keep   
++t_no_pk  
++(2 rows)
++
++
++starting permutation: s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
++step s1_rollback: ROLLBACK;
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++
++tablename
++---------
++t_drop   
++t_keep   
++t_no_pk  
++(3 rows)
++
++
++starting permutation: s2_pk_required s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
++step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES; <waiting ...>
++step s1_commit: COMMIT;
++s2: NOTICE:  tables without primary key will be skipped
++step s2_create_pub: <... completed>
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++
++tablename
++---------
++t_keep   
++(1 row)
++
++
++starting permutation: s2_pk_required s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
++step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES; <waiting ...>
++step s1_rollback: ROLLBACK;
++s2: NOTICE:  tables without primary key will be skipped
++step s2_create_pub: <... completed>
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++
++tablename
++---------
++t_drop   
++t_keep   
++(2 rows)
++
++
++starting permutation: s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++ <waiting ...>
++step s1_commit: COMMIT;
++step s2_pub_tables: <... completed>
++tablename
++---------
++t_keep   
++t_no_pk  
++(2 rows)
++
++
++starting permutation: s2_pk_required s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
++step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
++s2: NOTICE:  tables without primary key will be skipped
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++ <waiting ...>
++step s1_commit: COMMIT;
++step s2_pub_tables: <... completed>
++tablename
++---------
++t_keep   
++(1 row)
++
+```
+
+**File**: `src/postgres/src/test/isolation/specs/yb.orig.create_publication_concurrent_drop.spec` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++# Creating a FOR ALL TABLES publication, or listing its tables, while a DROP
++# TABLE is in progress (GH #40386).
++#
++# Both used to open every table, which waited for the dropper's lock and then
++# failed with "could not open relation with OID" once the drop committed.
++#
++# With yb_cdcsdk_stream_tables_without_primary_key on (the default), no table
++# is opened, so CREATE PUBLICATION does not wait. With it off, each table is
++# opened to check for a primary key: CREATE PUBLICATION waits for the drop,
++# then skips the dropped table.
++#
++# Listing the tables waits for the drop in both cases, as in upstream, because
++# pg_get_publication_tables() opens each table it returns.
++
++setup
++{
++  CREATE TABLE t_drop (id int PRIMARY KEY);
++  CREATE TABLE t_keep (id int PRIMARY KEY);
++  CREATE TABLE t_no_pk (id int);
 +}
 +
- // Reproduces the "Vector not found" flake from PgVectorIndexSnapshotTest.SnapshotSchedule by
- // interleaving a committed DELETE's reverse-mapping apply with a vector search: sync points gate
- // the apply to run after the filter reads the live mapping (HandleApplying waits for
++teardown
++{
++  DROP PUBLICATION IF EXISTS p;
++  DROP TABLE IF EXISTS t_drop, t_keep, t_no_pk;
++}
++
++session s1
++step s1_begin		{ BEGIN ISOLATION LEVEL READ COMMITTED; }
++step s1_drop		{ DROP TABLE t_drop; }
++step s1_commit		{ COMMIT; }
++step s1_rollback	{ ROLLBACK; }
++
++session s2
++step s2_pk_required	{ SET yb_cdcsdk_stream_tables_without_primary_key = false; }
++step s2_create_pub	{ CREATE PUBLICATION p FOR ALL TABLES; }
++step s2_pub_tables
++{
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++}
++# Sessions are reused across permutations.
++teardown		{ RESET yb_cdcsdk_stream_tables_without_primary_key; }
++
++permutation s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
++permutation s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
++permutation s2_pk_required s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
++permutation s2_pk_required s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
++
++permutation s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
++permutation s2_pk_required s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
+```
+
+**File**: `src/postgres/src/test/isolation/yb_isolation_object_locking_schedule` (modified, +1/-0)
+```diff
+@@ -29,3 +29,4 @@ test: yb.orig.alter_partitioned_table_locks
+ test: yb.orig.rollback_to_savepoint_retains_table_locks
+ test: yb.orig.revoke_honored_in_txn_block
+ test: yb.orig.conflict_retry_retakes_object_locks
++test: yb.orig.create_publication_concurrent_drop
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41327** (2026-12-19): [BACKPORT 2025.2][PLAT-18691] YBA: Show warning message for non-rolling upgrade (@Lingeshwar)
-- **PR #41307** (2026-12-19): [BACKPORT 2025.2][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774) (@iSignal)
-- **PR #41306** (2026-12-19): [BACKPORT 2026.1][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774) (@iSignal)
-- **PR #41304** (closed): [#41303] DocDB: PgDistributedVectorIndexTest.CreateIndexWithLateTabletAcrossMasterRestarts/YbHnswHnswlibPackingV2 (@csi-fix)
-- **PR #41298** (2026-12-19): [#37815] DocDB: Vector index: stop checking candidates at the read deadline (@arybochkin)
-- **PR #41297** (closed): [#35203] DocDB: Remove database_oid from server-level metric labels (@neera-mital)
+- **PR #41414** (2026-12-21): [BACKPORT 2026.2][PLAT-23982] YBA: Check the universe key in KMS before tasks restart masters (#38559) (@Deepti-yb)
+- **PR #41397** (2026-12-21): [PLAT-23918] YBA: Look up v1 support bundles within the universe in the URL (@Deepti-yb)
+- **PR #41396** (2026-12-21): [PLAT-24640] YBA: Fix Edit Read Replica placement failing with "Cannot delete default partition" (@haikarthikssk)
+- **PR #41387** (2026-12-21): [PLAT-23724] YBA: User tag edits are not applied to the RR nodes (@Lingeshwar)
+- **PR #41385** (2026-12-21): [BACKPORT 2026.2][PLAT-17081] YBA: Alert when TServer follower lag grows at clock rate (#40609) (@Deepti-yb)
+- **PR #41366** (2026-12-21): [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption (@csi-fix)
 
 ---
 
@@ -3010,21 +2801,38 @@ The fix checks the deadline before each candidate check, as scans do: `ysql_scan
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTa
+## X. [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption
 
 **RULE**:
-When implementing operations in `src/yb/integration-tests/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/integration-tests/cdcsdk_ysql_test_base.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51cbe1ec`: [#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTabletServers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e12f0de`: [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/CMakeLists.txt`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/cdcsdk_ysql_test_base.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-ADD_YB_TEST(connectivity_poller-itest)
+  // Per tablet: where the last response left off, echoed back like the virtual WAL does.
+  struct StreamPosition {
+    int64_t safe_hybrid_time = -1;
+    int32_t wal_segment_index = 0;
+    int64_t max_index_in_sort_window = 0;
+  };
+  std::map<TabletId, StreamPosition> stream_positions;
+      // The checkpoint cannot always move past a streamed txn (e.g. a later-HT op precedes its
+      // APPLY in the WAL); these fields tell the producer, on any peer, what was already sent.
+      const auto& stream_pos = stream_positions[tablet_ids[i]];
+      change_req.set_safe_hybrid_time(stream_pos.safe_hybrid_time);
+      change_req.set_wal_segment_index(stream_pos.wal_segment_index);
+      change_req.set_max_index_in_sort_window(stream_pos.max_index_in_sort_window);
+        stream_positions[tablet_ids[i]] = {
+            .safe_hybrid_time =
+                change_resp.has_safe_hybrid_time() ? change_resp.safe_hybrid_time() : -1,
+            .wal_segment_index = change_resp.wal_segment_index(),
+            .max_index_in_sort_window = change_resp.max_index_in_sort_window()};
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3034,7 +2842,7 @@ ADD_YB_TEST(connectivity_poller-itest)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51cbe1ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e12f0de` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

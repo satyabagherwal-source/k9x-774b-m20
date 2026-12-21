@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T16:38:35.670Z",
+  "last_updated": "2026-12-21T16:51:46.254Z",
   "total_records": 4569,
   "domains": {
     "A": {
@@ -20219,8 +20219,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "74b92b620e64214664e1425abed31549f57aa78d184b2cc7577da72fb7446829",
-      "created_at": "2026-12-21T14:32:50.783Z"
+      "content_hash": "b4e316957643c60e66153450b25cac4bbe35a73927deedb23f07e73c193c01a8",
+      "created_at": "2026-12-21T16:51:46.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -28239,8 +28239,8 @@
       "title": "Technical Construction Intelligence: vitejs/vite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vitejs-vite-technical-construction-intelligence-vitejs-vite-core-invariants.md",
       "repository": "vitejs/vite",
-      "content_hash": "51ef742eb3ddd928393e069fe9588ed1ad5db2fe9c5921d5cc902c59ec5ffb29",
-      "created_at": "2026-12-15T21:21:57.897Z"
+      "content_hash": "a8dcd8c10fbb3bc3d92ed68743a58075363bc2fb7d17189367bbad7337ac86ba",
+      "created_at": "2026-12-21T16:51:25.314Z"
     },
     "domain_intelligence-technical-construction-intelligence-tauri-apps-tauri-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tauri-apps-tauri-core-invariants",
@@ -28266,8 +28266,8 @@
       "title": "Technical Construction Intelligence: vitejs-vite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vitejs-vite-learnings-technical-construction-intelligence-vitejs-vite-learnings-.md",
       "repository": "vitejs-vite-learnings",
-      "content_hash": "82397f1f0bfd153ca2a8545595dfd89cb8968ad267eebca8773ff2a49bee5ab9",
-      "created_at": "2026-12-15T21:22:09.825Z"
+      "content_hash": "b40a113b2087fd3d9a52c2401ddd83224c9be5bf445b733bb16a61983649cef6",
+      "created_at": "2026-12-21T16:51:40.738Z"
     },
     "domain_intelligence-technical-construction-intelligence-tauri-apps-tauri-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tauri-apps-tauri-learnings-core-invariants",
@@ -29520,8 +29520,8 @@
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "9e9434b15d54b45edca2dc9cd4f1e146f82582400a0d2459869cfe5297a9632b",
-      "created_at": "2026-12-17T19:30:18.720Z"
+      "content_hash": "c3914c7936403a1dee12a232b97089742e990f14271bc6abd9f1563a0b9181f6",
+      "created_at": "2026-12-21T16:51:36.400Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -33225,8 +33225,8 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-learnings-quality-verification-intelligence-yugabyte-yugaby.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "ef445d8aae4868c8b11ea4be3a50079c3e243e666200bf880d8cdf53c609aaf2",
-      "created_at": "2026-12-17T19:30:26.297Z"
+      "content_hash": "c1e815179cc49a820ef415e09d86e67cc741336e4ba18b5f63edcced062a5b67",
+      "created_at": "2026-12-21T16:51:43.174Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants",

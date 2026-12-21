@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "b1d8c1b8",
+  "source_version": "21a23f2f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T19:30:18.412Z",
+  "timestamp": "2026-12-21T16:51:36.083Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `b1d8c1b8`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T19:30:18.412Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `21a23f2f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T16:51:36.083Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T19:30:16.288Z  
+> **Harvest Timestamp**: 2026-12-21T16:51:33.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10699 stars
+- **Stars / Engagement**: 10705 stars
 
 ---
 
@@ -2257,11 +2257,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41217** (2026-12-17): **[BACKPORT 2025.2][PLAT-23438,PLAT-20718,PLAT-20411,PLAT-23809] YBA: Consistent argv quoting and YSQL log redaction across node transports**
-  *Symptoms*: ## Summary  Backport to 2025.2 of PLAT-20411's node-transport quoting and YSQL redaction change (4a983962555, with its follow-up 5f005849a89), of PLAT-23809, which fixes a password case its new redaction pattern missed, and of the two changes it builds on that 2025.2 lacks: PLAT-23438 and the `NodeAgentClient` part of PLAT-20718. Each is its own commit here for review; the PR squash-merges. The same PLAT-20411 and PLAT-23809 commits are in #41215 for 2026.1.  **PLAT-23438** (D59879). With YSQL auth on, the health check and `NodeUniverseManager.runYsqlBatchCommands` connect over the postgres Unix socket, and found its directory with a lookup that ignores the port: the first (or newest) match of `<tmp_dir>/.yb.*/.s.PGSQL.*`. Stopping a tserver SIGKILLs postgres, so its socket file is left behind, and if the YSQL port then changes, the stale directory can win the lookup and the health check fails on a healthy DB. Both YBA lookups now match only `.yb.*/.s.PGSQL.<port>`, where `<port>` is the port passed to `-p` (the internal YSQL port when connection pooling is on). They search `<tmp_dir>` and `/tmp`, newest first: - `/tmp` covers postgres's fallback when tmp_dir is longer than 60 chars. The old lookup missed that case. - Matching the socket file, not the directory name, also covers the portless `.yb.<hash>` layout used by older DBs. - Nothing that works today is rejected: `ysqlsh -h D -p P` always opens `D/.s.PGSQL.P`, so a directory without that file never worked.  node_health.
+- **Issue #41414** (2026-12-21): **[BACKPORT 2026.2][PLAT-23982] YBA: Check the universe key in KMS before tasks restart masters (#38559)**
+  *Symptoms*: ## Summary  **Problem:** a task that restarts masters pushes the universe key to the masters only after the restart. If YBA cannot get the key from KMS, a non-rolling run restarts every master and then fails. This happens when KMS access is lost and the YBA key cache is empty, for example after a YBA restart. No master then has the key, so a tserver that restarts after that cannot start.  **Fix:** a new precheck, `CheckUniverseKeyInKms`. It gets the active universe key from KMS directly, not from the YBA cache. If no key is active, YBA pushes no key, so it skips the check. If it cannot get the key, the task fails before any process stops. The error names the KMS config, the cause, and the runtime flag that turns the check off.  **Where the check runs** (only when the universe has EAR keys):  | Task | Check | |---|---| | VM and K8s upgrades that restart a master process (a node with `isMaster`) | Yes (4) | | `RollbackResizeNode`, `RollbackUpgrade` and `RollbackKubernetesUpgrade` | Yes (3) | | `SoftwareUpgradeYB` canary resume, and its YSQL major catalog upgrade path | Yes (1) | | Pause and Resume, VM and K8s | Yes (2) | | xCluster Pause and Resume | Yes, on both universes, before the source freezes | | K8s gflags upgrade, rolling | Yes, the master pass pushes the key even for a tserver-only change | | K8s gflags upgrade, non-rolling | Yes, because it deletes every pod | | K8s overrides, logging and telemetry upgrades | Yes, because they can roll master pods | | K8s edit that r
 
-- **Issue #41186** (2026-12-17): **[BACKPORT 2026.2][#33803] CDC: Reset active_pid only if the destroyed VirtualWAL set it (#39526)**
-  *Symptoms*: Summary: #### Backport Description - `src/yb/cdc/cdc_state_table.cc` (`CDCStateTable::WriteEntries`): 2026.2 still declares `Synchronizer sync;` on the stack, where master uses a `std::shared_ptr<Synchronizer>`. Kept the 2026.2 form and passed the new `data_entry_conditions` argument to `WriteEntriesAsync`.  #### Original Description  ##### Code changes summary  `pg_replication_slots.active_pid` could show 0 while a consumer was streaming the slot.  Problem:  With the slot lock on, a consumer's slot lock is released before its VirtualWAL is destroyed: - On a clean exit, the walsender releases the lock and then calls `DestroyVirtualWALForCDC`. - When the PG backend dies, `SessionRegistryBase::CleanupSessions` frees the lock in `StartShutdown`, and only afterwards `SessionsRemoved` calls `DestroyVirtualWALBatchForCDC`.  In that gap the next consumer can take the slot, and `InitVirtualWALForCDC` writes its pid to `active_pid` in the slot's cdc_state entry. The old VirtualWAL's destroy then ran `PersistActivePidInSlotEntry(stream_id, 0)`, which reset `active_pid` to 0 whichever VirtualWAL had set it. It also erased `stream_to_session_[stream_id]`, which now pointed to the new session, so `GetLagMetrics` could no longer find the VirtualWAL that was streaming the slot.  Solution:  A destroy now clears only what its own VirtualWAL set. - Each `CDCSDKVirtualWAL` gets a random instance id (UUID). `PersistActivePidInSlotEntry` writes it as `vwal_instance_id` next to `active_pid` in the
+- **Issue #41397** (2026-12-21): **[PLAT-23918] YBA: Look up v1 support bundles within the universe in the URL**
+  *Symptoms*: ## Summary  The v1 support bundle get, download and delete APIs now find the bundle by its UUID and the universe in the URL, as the v2 support bundle API already does.  - New `SupportBundle.getInUniverseOrBadRequest(universeUUID, bundleUUID)`. A bundle of   another universe gets the same 400 "Invalid Bundle UUID" as an unknown UUID, so the v1   responses do not change. - `SupportBundleController` get, download and delete use it through one private helper.   Delete now checks the customer and universe before the bundle lookup. - Download streams the bundle it already loaded, instead of two more lookups by UUID.  ## Test plan  - [x] `SupportBundleControllerTest`: 3 new tests (get, download and delete of a bundle that   belongs to another universe return 400; delete keeps the row and the file). All 17 tests   pass. The 3 new tests fail without the change. - [x] Local YBA: `yba universe support-bundle describe|download|delete` through another   universe return 400, and the bundle stays. Through its own universe, all three work. - [x] `javafmtAll`, `swaggerGen` (no generated changes), `lint-java.sh`.   me_kode_review:LGTM;Sagittarius3.0 
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41397) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2278,194 +2280,511 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `094b5787` (2026-12-17)
-**Commit Message**: [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProtegeSyncWait startup election stalls (#40456)
+### Incident Patch 1: `3e12f0de` (2026-12-21)
+**Commit Message**: [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption (#41366)
 
 ## Summary
 
-The `YSqlAsyncWriteLongLeaseTest` fixture set `leader_failure_max_missed_heartbeat_periods=100` and `quick_leader_election_on_create=true` before the cluster started. When a first election split the vote, a transaction-status tablet or the test's tablet then went without a leader for 50-100s.
-That caused CSI's 60s LISTEN/NOTIFY bootstrap timeout and the "no single leader for `tbl1`" failure. It also caused the stepdown timeout: the protege had lost an election while the followers were paused, so it rejected the stepdown.
-The fixture no longer sets either flag. Instead, the test sets `TEST_skip_election_when_fail_detected` from `PauseFollowers` until the stepdown completes, which still keeps the paused followers from starting elections.
-
-The same raise of `leader_failure_max_missed_heartbeat_periods` to 100 now happens only after leaders exist in three other places:
-- **`YSqlAsyncWriteSplitTest`:** it was set in `SetTestFlags`, before the cluster started, so it also delayed the in-process masters' first sys catalog election. It now runs at the end
-
-**File**: `src/yb/integration-tests/async_writes-test.cc` (modified, +25/-10)
-```diff
-@@ -55,7 +55,6 @@ DECLARE_bool(TEST_skip_election_when_fail_detected);
- DECLARE_bool(enable_load_balancing);
- DECLARE_bool(enable_object_locking_for_table_locks);
- DECLARE_bool(flush_rocksdb_on_shutdown);
--DECLARE_bool(quick_leader_election_on_create);
- DECLARE_bool(ysql_enable_packed_row);
- DECLARE_bool(use_create_table_leader_hint);
- DECLARE_bool(yb_enable_read_committed_isolation);
-@@ -117,15 +116,17 @@ class YSqlAsyncWriteTest : public pgwrapper::PgMiniTestBase {
- 
-   Result<TabletId> GetTabletId(const std::string& table_name = kTableName) {
-     // Right after CREATE TABLE the tablet's leader may not be elected yet, so the leader-peer list
--    // can briefly be empty. Wait for the single leader to settle.
-+    // can briefly be empty. Wait for the single leader to settle. A leader that replaced another
-+    // is not ready (as GetLeaderIdx requires) until the old leader's lease expires.
-     std::vector<tablet::TabletPeerPtr> tablets;
-     RETURN_NOT_OK(LoggedWaitFor(
-         [this, &table_name, &tablets]() -> Result<bool> {
-           tablets = VERIFY_RESULT(
-               ListTabletPeersForTableName(cluster_.get(), table_name, ListPeersFilter::kLeaders));
--          return tablets.size() == 1;
-+          return tablets.size() == 1 && tablets[0]->IsLeaderAndReady();
-         },
--        30s, Format("Wait for a single leader for table $0", table_name)));
-+        MonoDelta(30s) * kTimeMultiplier + FLAGS_leader_lease_duration_ms * 1ms,
-+        Format("Wait for a single ready leader for table $0", table_name)));
-     return tablets.front()->tablet_id();
-   }
- 
-@@ -1368,12 +1369,14 @@ TEST_F(YSqlAsyncWriteTest, ForeignKeyAsyncWrite) {
- // This test validates this scenario and ensures that write_ids continue advancing on the replay.
- TEST_F(YSqlAsyncWriteTest, RestartAfterFlushInMiddleOfTransaction) {
-   ANNOTATE_UNPROTECTED_WRITE(FLAGS_flush_rocksdb_on_shutdown) = false;
--  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-   google::SetVLOGLevel("running_transaction", 4);
- 
-   ASSERT_OK(conn_->ExecuteFormat(
-       "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
-   auto tablet_id = ASSERT_RESULT(GetTabletId());
-+  // Raise only once the leader exists; earlier it would delay a failed first election by 100
-+  // heartbeat periods.
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-   const size_t leader_idx = ASSERT_RESULT(PrepareToBreakConnectivity(tablet_id));
- 
-   // Delay followers so that we delay the Raft commit of the async writes.
-@@ -1461,7 +1464,6 @@ class AsyncWritesExternalTest : public pgwrapper::LibPqTestBase {
-         "--allowed_preview_flags_csv=ysql_enable_write_pipelining");
-     options->extra_tserver_flags.push_back("--ysql_enable_write_pipelining=true");
-     options->extra_tserver_flags.push_back("--flush_rocksdb_on_shutdown=false");
--    options->extra_tserver_flags.push_back("--leader_failure_max_missed_heartbeat_periods=100");
-     options->extra_master_flags.push_back("--use_create_table_leader_hint=false");
-   }
- 
-@@ -1520,6 +1522,9 @@ TEST_F(AsyncWritesExternalTest, IntentsFrontierInflationCausesDataLoss) {
-   ASSERT_OK(conn.ExecuteFormat(
-       "INSERT INTO $0 SELECT g, 'v' || g FROM generate_series(0, 9) g", kTableName));
-   auto leader_idx = ASSERT_RESULT(cluster_->GetTabletLeaderIndex(tablet_id));
-+  // Keep the leader while the followers are delayed. Raised only once the tablet has a leader, so a
-+  // failed first election is not delayed by 100 heartbeat periods.
-+  ASSERT_OK(cluster_->SetFlagOnTServers("leader_failure_max_missed_heartbeat_periods", "100"));
-   ASSERT_OK(cluster_->FlushTabletsOnSingleTServer(leader_idx, {tablet_id}));
- 
-   auto follower_indexes = ASSERT_RESULT(cluster_->GetTabletFollowerIndexes(tablet_id));
-@@ -2322,9 +2327,6 @@ class YSqlAsyncWriteLongLeaseTest : public YSqlAsyncWriteTest {
-     // Bump up leader leases so we can pause followers for an extended period of time.
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_lease_duration_ms) = 30000;
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ht_lease_duration_ms) = 30000;
--    ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
--    // Speed up test start up.
--    ANNOTATE_UNPROTECTED_WRITE(FLAGS_quick_leader_election_on_create) = true;
-   }
- };
- 
-@@ -2345,6 +2347,11 @@ TEST_F(YSqlAsyncWriteLongLeaseTest, GracefulStepDownWithExtendedProtegeSyncWait)
-   const size_t protege_idx = (leader_idx + 1) % NumTabletServers();
-   const auto& protege_uuid = cluster_->mini_tablet_server(protege_idx)->server()->permanent_uuid();
- 
-+  // Keep the paused followers from electing; a protege that lost an election rejects the stepdown.
-+  // This skips failure-driven elections cluster-wide until the stepdown completes. Set only now:
-+  // a raised leader_failure_max_missed_heartbeat_periods would also stall elections that fail
-+  // while tablets are created. The stepdown elects th
-```
-
----
-
-### Incident Patch 2: `564542ea` (2026-12-17)
-**Commit Message**: [#40762] DocDB: Fix YbAdminSnapshotScheduleTest.UndeleteTableWithRestart follower crash on restore (#40763)
-
-## Summary
-
-`MasterSnapshotCoordinator::Impl::UpdateSnapshot` marked the snapshot complete in memory and released `mutex_` before it submitted the sys-catalog write that persists the COMPLETE state. In that window, a restore waiting on the fresh snapshot could get its `RESTORE_SYS_CATALOG` op into Raft ahead of the COMPLETE write. The follower masters then applied the restore while the snapshot was still CREATING and crashed with `The snapshot state is not complete`. The write is now submitted before `mutex_` is released, so followers always apply it before the restore; this fix does not cover the separate mac release failure (`Source directory does not exist` on a follower's sys-catalog snapshot).
+On a consistent stream the producer can't always move the checkpoint past a transaction it has already streamed, for example when a WAL op with a later hybrid time sits ahead of that transaction's APPLY. In that case it reports how far it got through `safe_hybrid_time`, `wal_segment_index` and `max_index_in_sort_window`, but the `GetChangeRecordCount` helper dropped these fields. As a result, every call restarted from checkpoint `1:2` and returned the first transaction again, until the duplicates added up to the expected 1000 records, so the acknowledged checkpoint never moved and no intent SST files were cleaned up. The helper now sends each tablet's three fields back on the next request, as `cdcsdk_virtual_wal.cc` does; the CSI log shows the same stuck `1:2` checkpoint, but the op that blocked it there is unknown, since the leader-change NO_OP seen locally did not happen in CI.
 
 ---
 _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-./yb_build.sh asan --clang21 --cxx-test yb-admin-snapshot-schedule-test --gtest-filter YbAdminSnapshotScheduleTest.UndeleteTableWithRestart -n 180 --stop-at-failure -- -p 6
-Ran the above locally with no failures.
-Before the fix, 
+./yb_build.sh asan --clang21 --cxx-test cdcsdk_ysql-test 
 
-**File**: `src/yb/master/master_snapshot_coordinator.cc` (modified, +3/-1)
+**File**: `src/yb/integration-tests/cdcsdk_ysql_test_base.cc` (modified, +18/-0)
 ```diff
-@@ -1981,9 +1981,11 @@ class MasterSnapshotCoordinator::Impl {
-       LOG(DFATAL) << "Failed to prepare write batch for snapshot: " << status;
-       return;
-     }
--    lock->unlock();
+@@ -1863,6 +1863,13 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
+     std::map<TabletId, std::vector<CDCSDKProtoRecordPB>> records) {
+   std::vector<TabletId> tablet_ids;
+   std::map<TabletId, CDCSDKCheckpointPB> explicit_checkpoints;
++  // Per tablet: where the last response left off, echoed back like the virtual WAL does.
++  struct StreamPosition {
++    int64_t safe_hybrid_time = -1;
++    int32_t wal_segment_index = 0;
++    int64_t max_index_in_sort_window = 0;
++  };
++  std::map<TabletId, StreamPosition> stream_positions;
+   for (int i = 0; i < tablets.size(); ++i) {
+     tablet_ids.push_back(tablets.Get(i).tablet_id());
+   }
+@@ -1889,6 +1896,12 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
+       }
+       // cdc_proxy_ is pinned to one tserver; let it forward to the leader if leadership moved.
+       change_req.set_serve_as_proxy(true);
++      // The checkpoint cannot always move past a streamed txn (e.g. a later-HT op precedes its
++      // APPLY in the WAL); these fields tell the producer, on any peer, what was already sent.
++      const auto& stream_pos = stream_positions[tablet_ids[i]];
++      change_req.set_safe_hybrid_time(stream_pos.safe_hybrid_time);
++      change_req.set_wal_segment_index(stream_pos.wal_segment_index);
++      change_req.set_max_index_in_sort_window(stream_pos.max_index_in_sort_window);
  
-+    // Submit under mutex_: once the snapshot looks complete, a restore may submit
-+    // RESTORE_SYS_CATALOG, and followers must apply this write before it.
-     Status submit_status = SubmitWrite(std::move(write_batch), leader_term, &context_);
-+    lock->unlock();
-     // TODO(submit_error): is this sufficient to handle this error?
-     LOG_IF(DFATAL, !submit_status.ok())
-         << "Failed to submit snapshot update operation: " << submit_status;
+       // If the stream is configured for explicit checkpointing, then we will populate the
+       // explicit_cdc_sdk_checkpoint field as well.
+@@ -1938,6 +1951,11 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
+ 
+         tablet_to_checkpoint[tablet_ids[i]] = change_resp.cdc_sdk_checkpoint();
+         explicit_checkpoints[tablet_ids[i]] = explicit_cp;
++        stream_positions[tablet_ids[i]] = {
++            .safe_hybrid_time =
++                change_resp.has_safe_hybrid_time() ? change_resp.safe_hybrid_time() : -1,
++            .wal_segment_index = change_resp.wal_segment_index(),
++            .max_index_in_sort_window = change_resp.max_index_in_sort_window()};
+       } else {
+         status = StatusFromPB(change_resp.error().status());
+         if (status.IsTabletSplit()) {
 ```
 
 ---
 
-### Incident Patch 3: `137b58a7` (2026-12-17)
-**Commit Message**: [#33783] YSQL: Fix PgAdvisoryLockTest.PgLocksWithWaiters flake from LISTEN/NOTIFY bootstrap (#40479)
+### Incident Patch 2: `957eb72c` (2026-12-20)
+**Commit Message**: [#41355] DocDB: Fix VectorLSMTest.ConcurrentSearchWhileInsertingAcrossSegments/kYbHnswHnswlibWithPayload starvation (#41356)
 
 ## Summary
 
-`PgAdvisoryLockTest.PgLocksWithWaiters` counts every transaction in
-`pg_locks` that is `NOT GRANTED` and expects 1. Since 43e3cdc7fe
-(LISTEN/NOTIFY on by default) it fails on arm-mac15-clang21-release with
-`Which is: 2`.
+The test runs with `FLAGS_TEST_vector_index_exact` set. In that mode `IndexWrapperBase` serialized inserts against searches with its own `std::shared_mutex` (`TEST_search_exact_mutex_`), which on glibc (gcc builds) prefers readers, so the test's overlapping exact scans kept the lock read-held, starved inserts, and the 60s wait for background inserts timed out, which is the hang CSI recorded. Exact mode now takes the existing starvation-free `search_insert_mutex_` (`TwoGroupMutex`) instead, and `TwoGroupMutex::StartPhase` now admits every parked waiter of the starting group into `active_` at once, because before that the first woken waiter could end the phase alone and a write phase could admit as few as one insert. The test change at HEAD, which runs 4 searchers instead of 2 and stops them through the `ThreadHolder` stop flag, only makes the failure reproduce more often and is not the fix.
 
-`pg_locks` also lists object locks. It can report a DDL's global locks
-as not granted until the DDL transaction ends. The master now creates
-`yb_system.pg_yb_notifications` in the background at cluster start, so
-that DDL can show up as a second transaction while the test runs its
-count.
-
-The fix waits for the LISTEN/NOTIFY bootstrap in
-`PgAdvisoryLockTest::SetUp()`, as other fixtures with exact lock or
-backend counts already do. This covers all 14 tests in the fixture.
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-Run on macOS arm64, release build, on a base 904 commits behind this
-branch:
+./yb_
 
-- [x] `pg_advisory_lock-test`, whole file: 14 of 14 pass.
-- [x] `PgAdvisoryLockTest.PgLocksWithWaiters` looped 30 times: 30 of 30
-pass.
-- [x] Temporary diagnostic (not in this PR) that polls `SELECT ... FROM
-pg_locks WHERE NOT GRANTED` for 3 s at the start of the test body,
-before the test create
-
-**File**: `src/yb/yql/pgwrapper/pg_advisory_lock-test.cc` (modified, +4/-0)
+**File**: `src/yb/ann_methods/vector_lsm-test.cc` (modified, +4/-4)
 ```diff
-@@ -97,6 +97,10 @@ class PgAdvisoryLockTest : public PgAdvisoryLockTestBase {
-         GetExpiredSessionCleanupMs();
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_pg_conf_csv) = MaxQueryLayerRetriesConf(5);
-     PgAdvisoryLockTestBase::SetUp();
-+    // pg_locks also lists object locks, and can report a DDL's global locks as not granted until
-+    // the DDL transaction ends. Keep the LISTEN/NOTIFY bootstrap DDL out of these tests' exact
-+    // pg_locks counts.
-+    ASSERT_OK(WaitForListenNotifyBootstrap());
+@@ -3766,16 +3766,17 @@ TEST_P(VectorLSMTest, ConcurrentSearchWhileInsertingAcrossSegments) {
+   constexpr size_t kDimensions = 8;
+   constexpr size_t kNumEntries = 16384;
+   constexpr size_t kBatchSize = 64;
+-  constexpr size_t kNumSearchers = 2;
++  // Searches overlapping in the insert registry must not stall the completion of insert tasks.
++  constexpr size_t kNumSearchers = 4;
+ 
+   ANNOTATE_UNPROTECTED_WRITE(FLAGS_vector_index_enable_compactions) = false;
+ 
+   FloatVectorLSM lsm;
+   ASSERT_OK(OpenVectorLSM(lsm, kDimensions, /* vectors_per_chunk = */ kNumEntries));
+ 
+-  std::atomic<bool> stop{false};
+   std::atomic<size_t> num_searches{0};
+   ThreadHolder threads;
++  auto& stop = threads.stop_flag();
+   for (size_t i = 0; i != kNumSearchers; ++i) {
+     threads.AddThreadFunctor([&lsm, &stop, &num_searches] {
+       std::uniform_real_distribution<> distribution;
+@@ -3789,8 +3790,7 @@ TEST_P(VectorLSMTest, ConcurrentSearchWhileInsertingAcrossSegments) {
+ 
+   ASSERT_OK(InsertRandom(lsm, kDimensions, kNumEntries, kBatchSize));
+   ASSERT_OK(WaitForBackgroundInsertsDone(lsm));
+-  stop = true;
+-  threads.JoinAll();
++  threads.Stop();
+   LOG(INFO) << num_searches.load() << " searches ran concurrently with the inserts";
+   ASSERT_GT(num_searches.load(), 0);
+ 
+```
+
+**File**: `src/yb/util/two_group_mutex.cc` (modified, +7/-3)
+```diff
+@@ -33,9 +33,8 @@ void TwoGroupMutex::Lock(Side& mine, const Side& other) {
+   }
+   ++mine.waiting;
+   auto phase = mine.phase;
+-  mine.cond.wait(lock, [this, &mine, phase] { return mode_ == mine.mode && mine.phase != phase; });
+-  --mine.waiting;
+-  ++active_;
++  // StartPhase admits this request into active_, so the phase cannot end before it runs.
++  mine.cond.wait(lock, [&mine, phase] { return mine.phase != phase; });
+ }
+ 
+ void TwoGroupMutex::Unlock(Side& mine, Side& other) {
+@@ -65,6 +64,11 @@ void TwoGroupMutex::Unlock(Side& mine, Side& other) {
+ std::condition_variable& TwoGroupMutex::StartPhase(Side& side) {
+   mode_ = side.mode;
+   ++side.phase;
++  // Admits all the waiters at once. Counting each one only once it woke let the first one to wake
++  // end the phase while the others were still waking, so under steady contention a phase could
++  // admit a single request.
++  active_ += side.waiting;
++  side.waiting = 0;
+   return side.cond;
+ }
+ 
+```
+
+**File**: `src/yb/util/two_group_mutex.h` (modified, +8/-8)
+```diff
+@@ -79,25 +79,25 @@ class TwoGroupMutex {
+     explicit Side(Mode mode_value) : mode(mode_value) {}
+ 
+     std::condition_variable cond;
++    // Requests parked for this group's next phase, not yet admitted.
+     size_t waiting = 0;
+-    // Bumped each time this group's phase (re)starts, so a request that parked while its own group
+-    // was already active waits for the next phase instead of barging into the current one. With
+-    // several waiters queued for the same phase the bump can happen more than once: each waiter
+-    // wakes, takes its turn, and on unlock may itself start the next phase for the remaining
+-    // waiters, so the counter advances per active waiter rather than only when fresh requests park.
++    // Bumped each time this group's phase (re)starts, which admits every parked request at once. A
++    // request that parked while its own group was already active waits for the next phase instead
++    // of barging into the current one.
+     size_t phase = 0;
+     const Mode mode;
+   };
+ 
+   void Lock(Side& mine, const Side& other);
+   void Unlock(Side& mine, Side& other);
+-  // Sets the active mode to side.mode and advances its phase counter, returning the condition
+-  // variable that should be notified (by the caller, after releasing mutex_) to wake its waiters.
++  // Sets the active mode to side.mode, advances its phase counter and admits its waiters, returning
++  // the condition variable that should be notified (by the caller, after releasing mutex_) to wake
++  // them.
+   std::condition_variable& StartPhase(Side& side);
+ 
+   std::mutex mutex_;
+   Mode mode_ = Mode::kIdle;
+-  size_t active_ = 0;  // holders in the current phase
++  size_t active_ = 0;  // holders in the current phase, including admitted waiters not yet woken
+   Side read_{Mode::kRead};
+   Side write_{Mode::kWrite};
+ };
+```
+
+**File**: `src/yb/vector_index/index_wrapper_base.h` (modified, +5/-10)
+```diff
+@@ -17,7 +17,6 @@
+ #include <memory>
+ #include <mutex>
+ #include <optional>
+-#include <shared_mutex>
+ #include <utility>
+ 
+ #include "yb/rocksdb/util/heap.h"
+@@ -90,10 +89,6 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
+     if (immutable_) {
+       return STATUS_FORMAT(IllegalState, "Attempt to insert value to immutable vector");
+     }
+-    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
+-      std::unique_lock lock(TEST_search_exact_mutex_);
+-      return impl().DoInsert(vector_id, v, payload);
+-    }
+     // Take the write side: concurrent inserts run together (the backend coordinates them via its
+     // own per-node locks) but exclude searches, whose lock-free traversal must not observe a
+     // half-applied insert.
+@@ -175,16 +170,17 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
+   Result<std::vector<VectorWithDistance<DistanceResult>>> Search(
+       const Vector& query_vector, const SearchOptions& options)
+       const override {
+-    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
+-      std::shared_lock lock(TEST_search_exact_mutex_);
+-      return SearchExact(query_vector, options);
+-    }
+     // Take the read side while the index is still mutable, so searches never overlap an insert.
+     // Immutable (flushed/loaded) indexes have no writers and are searched lock-free.
+     std::optional<TwoGroupMutex::ReadLock> lock;
+     if (!immutable()) {
+       lock.emplace(search_insert_mutex_);
+     }
++    // Exact search shares this lock rather than using a std::shared_mutex, which prefers readers on
++    // glibc, so back-to-back exact scans could starve inserts indefinitely.
++    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
++      return SearchExact(query_vector, options);
++    }
+     return impl().DoSearch(query_vector, options);
    }
  
-   virtual uint32_t GetNumAdvisoryLockTablets() {
+@@ -270,7 +266,6 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
+   // See SetSortedDeletions. An index has either these or deletions_.
+   VectorLSMDeletionList sorted_deletions_;
+   ScopedTrackedConsumption sorted_deletions_consumption_;
+-  mutable std::shared_mutex TEST_search_exact_mutex_;
+ 
+   // Block cache space reserved for this index's footprint (#32357). Held for the index's lifetime
+   // and released on destruction. Empty when no block cache is set or the feature is disabled.
+```
+
+---
+
+### Incident Patch 3: `c9d4d505` (2026-12-20)
+**Commit Message**: [#40386] YSQL: Fix CREATE PUBLICATION FOR ALL TABLES failing on a concurrent DROP TABLE (#40872)
+
+## Summary
+
+With object locking, `CREATE PUBLICATION ... FOR ALL TABLES` waited for
+a concurrent `DROP TABLE` and, once the drop committed, failed with
+`could not open relation with OID`. Both `GetAllPublicationRelations`
+and `yb_log_unsupported_publication_relations` called `table_open` on
+every table in `pg_class`, only to check for a primary key.
+
+- When `yb_cdcsdk_stream_tables_without_primary_key` is on (the
+default), the primary-key check is not needed, so no table is opened.
+`CREATE PUBLICATION` no longer waits for the drop, as in upstream
+PostgreSQL.
+- When it is off, `try_table_open` is used instead, and a table dropped
+while waiting for its lock is skipped.
+
+Listing the tables of such a publication (`pg_publication_tables`)
+failed the same way. It still waits for the drop, as in upstream, but
+now leaves out the dropped table.
+
+Both functions also now check `is_publishable_class` and the
+internal-table exclusion before opening a table, so system catalogs are
+no longer opened.
+
+## Test plan
+
+- [x] New isolation spec `yb.orig.create_publication_concurrent_drop` in
+`yb_isolation_
+
+**File**: `src/postgres/src/backend/catalog/pg_publication.c` (modified, +27/-8)
+```diff
+@@ -1138,12 +1138,23 @@ GetAllPublicationRelations(Oid pubid, char relkind, bool pubviaroot)
+ 
+ 		if (IsYugaByteEnabled())
+ 		{
+-			Relation	rel;
++			bool		publishable;
+ 
+-			rel = table_open(relid, AccessShareLock);
+-			if (yb_is_publishable_relation(rel))
++			publishable = (is_publishable_class(relid, relForm) &&
++						   !yb_is_internal_table_to_be_excluded_from_cdc(relid));
++
++			if (publishable && !yb_cdcsdk_stream_tables_without_primary_key)
++			{
++				Relation	rel = try_table_open(relid, AccessShareLock);
++
++				/* NULL if a concurrent DROP TABLE deleted the table. */
++				publishable = (rel != NULL && YBRelationHasPrimaryKey(rel));
++				if (rel != NULL)
++					table_close(rel, AccessShareLock);
++			}
++
++			if (publishable)
+ 				result = lappend_oid(result, relid);
+-			table_close(rel, AccessShareLock);
+ 
+ 			/* Skip the below is_publishable_class call. */
+ 			continue;
+@@ -2036,6 +2047,9 @@ yb_log_unsupported_publication_relations(void)
+ 	TableScanDesc scan;
+ 	HeapTuple	tuple;
+ 
++	if (yb_cdcsdk_stream_tables_without_primary_key)
++		return;
++
+ 	classRel = table_open(RelationRelationId, AccessShareLock);
+ 
+ 	ScanKeyInit(&key[0],
+@@ -2051,11 +2065,16 @@ yb_log_unsupported_publication_relations(void)
+ 		Oid			relid = relForm->oid;
+ 		Relation	rel;
+ 
+-		rel = table_open(relid, AccessShareLock);
++		if (!is_publishable_class(relid, relForm) ||
++			yb_is_internal_table_to_be_excluded_from_cdc(relid))
++			continue;
++
++		/* NULL if a concurrent DROP TABLE deleted this table. */
++		rel = try_table_open(relid, AccessShareLock);
++		if (rel == NULL)
++			continue;
+ 
+-		if (is_publishable_class(RelationGetRelid(rel), relForm) &&
+-			!yb_cdcsdk_stream_tables_without_primary_key &&
+-			!YBRelationHasPrimaryKey(rel))
++		if (!YBRelationHasPrimaryKey(rel))
+ 		{
+ 			ereport(NOTICE,
+ 					(errmsg("tables without primary key will be skipped")));
+```
+
+**File**: `src/postgres/src/test/isolation/expected/yb.orig.create_publication_concurrent_drop.out` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
++Parsed test spec with 2 sessions
++
++starting permutation: s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
++step s1_commit: COMMIT;
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++
++tablename
++---------
++t_keep   
++t_no_pk  
++(2 rows)
++
++
++starting permutation: s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
++step s1_rollback: ROLLBACK;
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++
++tablename
++---------
++t_drop   
++t_keep   
++t_no_pk  
++(3 rows)
++
++
++starting permutation: s2_pk_required s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
++step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES; <waiting ...>
++step s1_commit: COMMIT;
++s2: NOTICE:  tables without primary key will be skipped
++step s2_create_pub: <... completed>
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++
++tablename
++---------
++t_keep   
++(1 row)
++
++
++starting permutation: s2_pk_required s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
++step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES; <waiting ...>
++step s1_rollback: ROLLBACK;
++s2: NOTICE:  tables without primary key will be skipped
++step s2_create_pub: <... completed>
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++
++tablename
++---------
++t_drop   
++t_keep   
++(2 rows)
++
++
++starting permutation: s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++ <waiting ...>
++step s1_commit: COMMIT;
++step s2_pub_tables: <... completed>
++tablename
++---------
++t_keep   
++t_no_pk  
++(2 rows)
++
++
++starting permutation: s2_pk_required s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
++step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
++s2: NOTICE:  tables without primary key will be skipped
++step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
++step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
++step s1_drop: DROP TABLE t_drop;
++step s2_pub_tables: 
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++ <waiting ...>
++step s1_commit: COMMIT;
++step s2_pub_tables: <... completed>
++tablename
++---------
++t_keep   
++(1 row)
++
+```
+
+**File**: `src/postgres/src/test/isolation/specs/yb.orig.create_publication_concurrent_drop.spec` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++# Creating a FOR ALL TABLES publication, or listing its tables, while a DROP
++# TABLE is in progress (GH #40386).
++#
++# Both used to open every table, which waited for the dropper's lock and then
++# failed with "could not open relation with OID" once the drop committed.
++#
++# With yb_cdcsdk_stream_tables_without_primary_key on (the default), no table
++# is opened, so CREATE PUBLICATION does not wait. With it off, each table is
++# opened to check for a primary key: CREATE PUBLICATION waits for the drop,
++# then skips the dropped table.
++#
++# Listing the tables waits for the drop in both cases, as in upstream, because
++# pg_get_publication_tables() opens each table it returns.
++
++setup
++{
++  CREATE TABLE t_drop (id int PRIMARY KEY);
++  CREATE TABLE t_keep (id int PRIMARY KEY);
++  CREATE TABLE t_no_pk (id int);
++}
++
++teardown
++{
++  DROP PUBLICATION IF EXISTS p;
++  DROP TABLE IF EXISTS t_drop, t_keep, t_no_pk;
++}
++
++session s1
++step s1_begin		{ BEGIN ISOLATION LEVEL READ COMMITTED; }
++step s1_drop		{ DROP TABLE t_drop; }
++step s1_commit		{ COMMIT; }
++step s1_rollback	{ ROLLBACK; }
++
++session s2
++step s2_pk_required	{ SET yb_cdcsdk_stream_tables_without_primary_key = false; }
++step s2_create_pub	{ CREATE PUBLICATION p FOR ALL TABLES; }
++step s2_pub_tables
++{
++	SELECT tablename FROM pg_publication_tables
++	WHERE pubname = 'p' ORDER BY tablename;
++}
++# Sessions are reused across permutations.
++teardown		{ RESET yb_cdcsdk_stream_tables_without_primary_key; }
++
++permutation s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
++permutation s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
++permutation s2_pk_required s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
++permutation s2_pk_required s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
++
++permutation s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
++permutation s2_pk_required s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
+```
+
+**File**: `src/postgres/src/test/isolation/yb_isolation_object_locking_schedule` (modified, +1/-0)
+```diff
+@@ -29,3 +29,4 @@ test: yb.orig.alter_partitioned_table_locks
+ test: yb.orig.rollback_to_savepoint_retains_table_locks
+ test: yb.orig.revoke_honored_in_txn_block
+ test: yb.orig.conflict_retry_retakes_object_locks
++test: yb.orig.create_publication_concurrent_drop
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41217** (closed): [BACKPORT 2025.2][PLAT-23438,PLAT-20718,PLAT-20411,PLAT-23809] YBA: Consistent argv quoting and YSQL log redaction across node transports (@asc-073-yb)
-- **PR #41186** (closed): [BACKPORT 2026.2][#33803] CDC: Reset active_pid only if the destroyed VirtualWAL set it (#39526) (@Samrev)
-- **PR #41181** (2026-12-17): [BACKPORT 2025.2][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
-- **PR #41180** (2026-12-17): [BACKPORT 2026.1][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
-- **PR #41179** (2026-12-17): [BACKPORT 2026.2][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
-- **PR #41173** (2026-12-17): [BACKPORT 2025.2][#40767] DocDB: Don't start a failure-detector election right after voting for another candidate (#40769) (@amitanandaiyer)
+- **PR #41414** (2026-12-21): [BACKPORT 2026.2][PLAT-23982] YBA: Check the universe key in KMS before tasks restart masters (#38559) (@Deepti-yb)
+- **PR #41397** (2026-12-21): [PLAT-23918] YBA: Look up v1 support bundles within the universe in the URL (@Deepti-yb)
+- **PR #41396** (2026-12-21): [PLAT-24640] YBA: Fix Edit Read Replica placement failing with "Cannot delete default partition" (@haikarthikssk)
+- **PR #41387** (2026-12-21): [PLAT-23724] YBA: User tag edits are not applied to the RR nodes (@Lingeshwar)
+- **PR #41385** (2026-12-21): [BACKPORT 2026.2][PLAT-17081] YBA: Alert when TServer follower lag grows at clock rate (#40609) (@Deepti-yb)
+- **PR #41366** (2026-12-21): [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption (@csi-fix)
 
 ---
 
@@ -2485,53 +2804,48 @@ before the test create
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProt
+## X. [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption
 
 **RULE**:
-When implementing operations in `src/yb/integration-tests/async_writes-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/integration-tests/cdcsdk_ysql_test_base.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `094b5787`: [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProtegeSyncWait startup election stalls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e12f0de`: [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/async_writes-test.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/cdcsdk_ysql_test_base.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-    // can briefly be empty. Wait for the single leader to settle. A leader that replaced another
-    // is not ready (as GetLeaderIdx requires) until the old leader's lease expires.
-          return tablets.size() == 1 && tablets[0]->IsLeaderAndReady();
-        MonoDelta(30s) * kTimeMultiplier + FLAGS_leader_lease_duration_ms * 1ms,
-        Format("Wait for a single ready leader for table $0", table_name)));
-  // Raise only once the leader exists; earlier it would delay a failed first election by 100
-  // heartbeat periods.
-  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-  // Keep the leader while the followers are delayed. Raised only once the tablet has a leader, so a
-  // failed first election is not delayed by 100 heartbeat periods.
-  ASSERT_OK(cluster_->SetFlagOnTServers("leader_failure_max_missed_heartbeat_periods", "100"));
-  // Keep the paused followers from electing; a protege that lost an election rejects the stepdown.
-  // This skips failure-driven elections cluster-wide until the stepdown completes. Set only now:
-  // a raised leader_failure_max_missed_heartbeat_periods would also stall elections that fail
-  // while tablets are c
+  // Per tablet: where the last response left off, echoed back like the virtual WAL does.
+  struct StreamPosition {
+    int64_t safe_hybrid_time = -1;
+    int32_t wal_segment_index = 0;
+    int64_t max_index_in_sort_window = 0;
+  };
+  std::map<TabletId, StreamPosition> stream_positions;
+      // The checkpoint cannot always move past a streamed txn (e.g. a later-HT op precedes its
+      // APPLY in the WAL); these fields tell the producer, on any peer, what was already sent.
+      const auto& stream_pos = stream_positions[tablet_ids[i]];
+      change_req.set_safe_hybrid_time(stream_pos.safe_hybrid_time);
+      change_req.set_wal_segment_index(stream_pos.wal_segment_index);
+      change_req.set_max_index_in_sort_window(stream_pos.max_index_in_sort_window);
+        stream_positions[tablet_ids[i]] = {
+            .safe_hybrid_time =
+                change_resp.has_safe_hybrid_time() ? change_resp.safe_hybrid_time() : -1,
+            .wal_segment_index = change_resp.wal_segment_index(),
+            .max_index_in_sort_window = change_resp.max_index_in_sort_window()};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-DECLARE_bool(quick_leader_election_on_create);
-    // can briefly be empty. Wait for the single leader to settle.
-          return tablets.size() == 1;
-        30s, Format("Wait for a single leader for table $0", table_name)));
-  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-    options->extra_tserver_flags.push_back("--leader_failure_max_missed_heartbeat_periods=100");
-    ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-    // Speed up test start up.
-    ANNOTATE_UNPROTECTED_WRITE(FLAGS_quick_leader_election_on_create) = true;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `094b5787` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e12f0de` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

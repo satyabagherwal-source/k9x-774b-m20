@@ -20823,3 +20823,5 @@ Every entry in this ledger must capture:
 | `learn-github-solidjs-solid` | `https://github.com/solidjs/solid` | `3ac4e7b6` | Multi-dimensional audit evidence | 2026-12-21T16:37:38.267Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `3f7f8622` | Multi-dimensional audit evidence | 2026-12-21T16:37:50.459Z |
 | `learn-dom-k-77496ed6` | `project://solidjs-solid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md` | 2026-12-21T16:38:27.088Z |
+| `learn-github-vitejs-vite` | `https://github.com/vitejs/vite` | `52ae00d4` | Multi-dimensional audit evidence | 2026-12-21T16:51:24.622Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `21a23f2f` | Multi-dimensional audit evidence | 2026-12-21T16:51:35.715Z |

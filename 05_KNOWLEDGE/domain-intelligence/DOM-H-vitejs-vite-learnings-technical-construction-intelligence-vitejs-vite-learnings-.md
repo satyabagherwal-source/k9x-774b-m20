@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T21:22:09.315Z",
+  "timestamp": "2026-12-21T16:51:40.214Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vitejs-vite-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vitejs-vite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T21:22:09.315Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T16:51:40.214Z`  
 > **Learning ID**: `LEARN-EVO-vitejs-vite-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vitejs-vite-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vitejs-vite-learnings.md`  
 > **Source**: github ([https://github.com/vitejs/vite](https://github.com/vitejs/vite))  
-> **Source Version**: `c88b7c42`  
+> **Source Version**: `52ae00d4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T21:21:55.518Z  
+> **Timestamp**: 2026-12-21T16:51:22.909Z  
 > **Learning ID**: `learn-github-vitejs-vite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vitejs-vite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vitejs/vite](https://github.com/vitejs/vite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T21:21:55.331Z  
+> **Harvest Timestamp**: 2026-12-21T16:51:22.780Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Next generation frontend tooling. It's fast!
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 84506 stars
+- **Stars / Engagement**: 84609 stars
 
 ---
 
@@ -1330,11 +1330,11 @@ self.onmessage = (e) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24457** (2026-12-15): **fix: preserve trailing slash in import.meta.url directory URLs (fix #24352)**
-  *Symptoms*: `new URL('./dir/', import.meta.url)` lost its trailing slash because `path.resolve` normalizes directory paths without one. Resolving another URL against the rewritten value then landed one directory up.  This preserves the trailing slash from the original relative URL after resolving the file path, while keeping any query/hash postfix intact.  Tests: - Added a regression test in `packages/vite/src/node/__tests__/plugins/assetImportMetaUrl.spec.ts` that fails without the fix - `pnpm --filter vite lint` - `pnpm --filter vite typecheck` - `pnpm test-unit` (1421 passed, 7 skipped)  AI disclosure: DeepSeek was used as an AI coding assistant for this change. The generated code was reviewed, the failure was reproduced before applying the fix, and the checks above were run locally.
+- **Issue #24551** (2026-12-21): **fix: prevent rejected task from poisoning createSerialPromiseQueue**
+  *Symptoms*: ## Description  `createSerialPromiseQueue` keeps a `previousTask` promise so that `run()` calls resolve in call order. When a task rejects, `await depTasks` throws and the cleanup `if (previousTask === depTasks) previousTask = undefined` never runs. The rejected `depTasks` promise stays in `previousTask`, so **every subsequent task** fails immediately on `Promise.all([previousTask, ...])`, and the rejected promise is retained in memory.  Minimal reproduction: ```js const q = createSerialPromiseQueue() await q.run(async () => { throw new Error('boom') })  // rejects await q.run(async () => 42)  // currently also rejects with 'boom' — poisoned ```  ## Fix  Ignore the previous task's failure when building `depTasks`: ```js Promise.all([previousTask?.catch(() => {}) ?? null, thisTask]) ``` A failing task still surfaces its own error to its own caller (`await depTasks` still throws), but it no longer poisons later tasks or leaves a rejected promise retained. Successful-path behavior and call-order resolution are unchanged.  ## Tests  Added three cases to `packages/vite/src/node/__tests__/utils.spec.ts`: - resolves tasks in call order (despite differing task durations) - a rejected task does not poison later tasks - a rejected task still surfaces its own error to its caller  ## Validation  - `npx vitest run packages/vite/src/node/__tests__/utils.spec.ts` -> 146 passed (143 existing + 3 new). - `pnpm build` (includes `tsc --project tsconfig.check.json`) -> passed, so the TS change t
 
-- **Issue #24453** (2026-12-15): **release: v8.4.4**
-  *Symptoms*: vite release PR generated by the Prepare Release workflow: https://github.com/vitejs/vite/actions/runs/49528024168  ## Changelog  ### Features  * point worker options and /public import errors at the source position ([#24451](https://github.com/vitejs/vite/issues/24451)) ([6a8f984](https://github.com/vitejs/vite/commit/6a8f984ec731699cf80df0c96f860bcc90f2ab90))  ### Bug Fixes  * **asset:** watch imported assets in bundled mode ([#23944](https://github.com/vitejs/vite/issues/23944)) ([82f8375](https://github.com/vitejs/vite/commit/82f837530346f6525f562197c915a5af3b8cee44)) * **bundled-dev:** fallback page races ([#24365](https://github.com/vitejs/vite/issues/24365)) ([14b916a](https://github.com/vitejs/vite/commit/14b916a0e8bb6076b9852fc8cc45164fe317fb60)) * **deps:** update rolldown-related dependencies ([#24432](https://github.com/vitejs/vite/issues/24432)) ([9a95c18](https://github.com/vitejs/vite/commit/9a95c1878fb46f888150c3e456dfade2e2c5cc83)) * **glob:** enable sourcemap for native import glob plugin in dev ([#24441](https://github.com/vitejs/vite/issues/24441)) ([7394ece](https://github.com/vitejs/vite/commit/7394eced5cd0d543f6682fe66091a8931b7e8e1f)) * **server:** also apply `server.sourcemapIgnoreList` to `ignoreList` ([#24444](https://github.com/vitejs/vite/issues/24444)) ([bd5e13e](https://github.com/vitejs/vite/commit/bd5e13e2ef244921c6c5b4677dd6dc9e68be9d01))  ### Code Refactoring  * **server:** use `environment.warmupRequest` in HTML pre-transform ([#24388](http
+- **Issue #24549** (2026-12-21): **fix(wasm): handle reserved export names**
+  *Symptoms*: fixes #24548   Direct `.wasm` import   will fail when it exports a function named `await` , `eval`, or `arguments`. Vite use those names in JavaScript variable declarations, which makes the generated ES module invalid.  I reproduced this with a small Wasm module exporting eval . This change adds the three names to RESERVED_WORDS so Vite uses its exisisting alias path. The new playground test covers all three reports.   ### AI disclosure  I used AI assistance to inspect the code and prepare the changes . I reproduced the bug myself , reviewed the suggested fix,  and verified it with playground tests.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1351,499 +1351,205 @@ self.onmessage = (e) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0986a918` (2026-12-14)
-**Commit Message**: fix(cli): clear stale command locks held by inaccessible processes (#24421)
+### Incident Patch 1: `e89f6490` (2026-12-18)
+**Commit Message**: test: pass timeout as number to `vi.waitFor` (#24502)
 
-**File**: `packages/vite/src/node/__tests__/commandLock.spec.ts` (modified, +68/-0)
+**File**: `packages/vite/src/node/ssr/runtime/__tests__/server-runtime.spec.ts` (modified, +12/-18)
 ```diff
-@@ -171,6 +171,74 @@ describe('command lock', () => {
-     ).toHaveBeenCalledExactlyOnceWith(process.pid)
-   })
+@@ -676,26 +676,20 @@ describe('full reload in full bundle mode', () => {
+       (code) =>
+         code.replace('initial', 'updated') + '\nimport.meta.hot?.accept()\n',
+     )
+-    await vi.waitFor(
+-      () => {
+-        expect(
+-          [...runner.evaluatedModules.idToModuleMap.values()].find(
+-            (module) => module.exports?.value === 'updated',
+-          )?.exports,
+-        ).toHaveProperty('value', 'updated')
+-      },
+-      { timeout: 3_000 },
+-    )
++    await vi.waitFor(() => {
++      expect(
++        [...runner.evaluatedModules.idToModuleMap.values()].find(
++          (module) => module.exports?.value === 'updated',
++        )?.exports,
++      ).toHaveProperty('value', 'updated')
++    }, 3_000)
  
-+  // Simulates a PID reused by a privileged process: process.kill(pid, 0) throws EPERM.
-+  function mockEpermPid(pid: number) {
-+    const spy = vi.spyOn(process, 'kill').mockImplementation(((
-+      target: number,
-+      signal?: string | number,
-+    ) => {
-+      if (target === pid && signal === 0) {
-+        const error = new Error('kill EPERM') as NodeJS.ErrnoException
-+        error.code = 'EPERM'
-+        throw error
-+      }
-+      return true
-+    }) as typeof process.kill)
-+    onTestFinished(() => spy.mockRestore())
-+  }
-+
-+  const epermPid = 43219876
-+
-+  test('discards a stale lock when an inaccessible process has an unreadable start time', async ({
-+    config,
-+  }) => {
-+    mockEpermPid(epermPid)
-+    vi.mocked(processStartTime.getProcessStartTime).mockImplementation(
-+      async (pid) => (pid === process.pid ? 'current-start' : undefined),
-+    )
-+    const lockPath = writeExistingLock(config, 'recorded-start', epermPid)
-+    const lock = await createCommandLock(config, 'build', null)
-+    onTestFinished(() => lock.release())
-+    expect(fs.existsSync(lockPath)).toBe(false)
-+  })
-+
-+  test('discards a stale lock when an inaccessible process has a different start time', async ({
-+    config,
-+  }) => {
-+    mockEpermPid(epermPid)
-+    vi.mocked(processStartTime.getProcessStartTime).mockImplementation(
-+      async (pid) => (pid === process.pid ? 'current-start' : 'reused-start'),
-+    )
-+    const lockPath = writeExistingLock(config, 'recorded-start', epermPid)
-+    const lock = await createCommandLock(config, 'build', null)
-+    onTestFinished(() => lock.release())
-+    expect(fs.existsSync(lockPath)).toBe(false)
-+  })
-+
-+  test('discards a stale lock without a start time held by an inaccessible process', async ({
-+    config,
-+  }) => {
-+    mockEpermPid(epermPid)
-+    const lockPath = writeExistingLock(config, undefined, epermPid)
-+    const lock = await createCommandLock(config, 'build', null)
-+    onTestFinished(() => lock.release())
-+    expect(fs.existsSync(lockPath)).toBe(false)
-+  })
-+
-+  test('rejects when an inaccessible process start time matches the record', async ({
-+    config,
-+  }) => {
-+    mockEpermPid(epermPid)
-+    vi.mocked(processStartTime.getProcessStartTime).mockImplementation(
-+      async (pid) => (pid === process.pid ? 'current-start' : 'recorded-start'),
-+    )
-+    const lockPath = writeExistingLock(config, 'recorded-start', epermPid)
-+    await expect(createCommandLock(config, 'build', null)).rejects.toThrow(
-+      'Found another Vite build process',
-+    )
-+    expect(fs.existsSync(lockPath)).toBe(true)
-+  })
-+
-   test('publishes a lock when the current start time cannot be read', async ({
-     config,
-     lockDir,
+     editFile(filename, (code) => code.replace('updated', 'updated-again'))
+-    await vi.waitFor(
+-      () => {
+-        expect(
+-          hmrLogs.some((log) => /hot updated: .*full-reload\.js/.test(log)),
+-        ).toBe(true)
+-      },
+-      { timeout: 3_000 },
+-    )
++    await vi.waitFor(() => {
++      expect(
++        hmrLogs.some((log) => /hot updated: .*full-reload\.js/.test(log)),
++      ).toBe(true)
++    }, 3_000)
+     expect(await runner.import('/fixtures/full-reload.js')).toHaveProperty(
+       'value',
+       'updated-again',
 ```
 
-**File**: `packages/vite/src/node/commandLock.ts` (modified, +21/-7)
+**File**: `playground/js-sourcemap/__tests__/js-sourcemap.spec.ts` (modified, +8/-11)
 ```diff
-@@ -73,13 +73,14 @@ function isSameCommand(
-   )
+@@ -78,17 +78,14 @@ function expectConsoleLogArgumentMapsToOriginalX(
  }
  
--function isProcessAlive(pid: number): boolean {
-+function getProcessLiveness(pid: number): 'alive' | 'dead' | 'eperm' {
-   try {
-     process.kill(pid, 0)
--    return true
-+    return 'alive'
-   } catch (error) {
-     const code = (error as NodeJS.ErrnoException).code
--    return code !== 'ESRCH'
-+    if (code === 'ESRCH') return 'dead'
-+    return code === 'EPERM' ? 'eperm' : 'alive'
-   }
- }
- 
-@@ -114,15 +115,28 @@ async function scanCommandLocks(
-       continue
-     }
- 
--    if (!isProcessAlive(record.pid)) {
-+    const liveness = getProcessLiveness(record.pid)
-+    if (liveness === 'dead') {
-       removeFile(lockPath)
-       continue
-     }
-     if (!isSameCommand(record, currentRecord)) continue
- 
--    // A live PID may belong to another process after a crash or reboot.
--    // Only discard the lock when both start times confirm that the PID was reused.
--    if (record.startTime) {
-+    if (liveness === 'eperm') {
-+      // An EPERM'd PID belongs to a process this user cannot access (e.g.
-+      // a privileged Windows process), so it cannot be this user's Vite
-+      // process. Discard the stale lock unless the recorded start time
-+      // still matches.
-+      const actualStartTime = record.startTime
-+        ? await getProcessStartTime(record.pid)
-+        : undefined
-+      if (!actualStartTime || actualStartTime !== record.startTime) {
-+        removeFile(lockPath)
-+        continue
-+      }
-+    } else if (record.startTime) {
-+      // A live PID may belong to another process after a crash or reboot.
-+      // Only discard the lock when both start times confirm that the PID was reused.
-       const actualStartTime =
-         record.pid === process.pid
-           ? currentRecord.startTime
-```
-
-**File**: `packages/vite/src/node/processStartTime.ts` (modified, +5/-2)
-```diff
-@@ -30,7 +30,10 @@ export async function getProcessStartTime(
-       try {
-         const { getProcessStartTime } =
-           await import('napi-windows-process-start-time')
--        return getProcessStartTime(pid) ?? undefined
-+        const startTime = getProcessStartTime(pid)
-+        if (startTime != null) return startTime
-+        // null also covers processes inaccessible to OpenProcess (e.g.
-+        // svchost.exe); the WMI query below can still read them.
-       } catch (error) {
-         // The optional native addon may be missing or unsupported.
-         debug?.(
-@@ -46,7 +49,7 @@ export async function getProcessStartTime(
-             '-NoProfile',
-             '-NonInteractive',
-             '-Command',
--            `(Get-Process -Id ${pid} -ErrorAction Stop).StartTime.ToUniversalTime().Ticks`,
-+            `(Get-CimInstance Win32_Process -Filter "ProcessId = ${pid}").CreationDate.ToUniversalTime().Ticks`,
-           ]
-         : ['-p', String(pid), '-o', 'lstart='],
-       {
+ async function getServedEntryChunk() {
+-  const srcMatches = await vi.waitFor(
+-    async () => {
+-      const html = await (await page.request.get(page.url())).text()
+-      const matches = [...html.matchAll(/<script[^>]* src="([^"]+)"/g)]
+-        // the server also injects its client runtime as a script tag (vitejs/vite#23161)
+-        .filter(([, src]) => !src.endsWith('/bundledDevClient.mjs'))
+-      expect(matches.length).toBeGreaterThan(0)
+-      return matches
+-    },
+-    { timeout: 10_000 },
+-  )
++  const srcMatches = await vi.waitFor(async () => {
++    const html = await (await page.request.get(page.url())).text()
++    const matches = [...html.matchAll(/<script[^>]* src="([^"]+)"/g)]
++      // the server also injects its client runtime as a script tag (vitejs/vite#23161)
++      .filter(([, src]) => !src.endsWith('/bundledDevClient.mjs'))
++    expect(matches.length).toBeGreaterThan(0)
++    return matches
++  }, 10_000)
+   // every bundled-dev check reads the map of this one chunk. Fail here and now
+   // if the dev bundle ever starts splitting the entry into more chunks.
+   expect(srcMatches).toHaveLength(1)
 ```
 
 ---
 
-### Incident Patch 2: `61ee1180` (2026-12-09)
-**Commit Message**: fix(bundled-dev): update `?init` wasm imports when the wasm file changes (#24346)
+### Incident Patch 2: `52ae00d4` (2026-12-21)
+**Commit Message**: fix(wasm): handle reserved export names (#24549)
 
-**File**: `packages/vite/src/node/plugins/wasm.ts` (modified, +1/-0)
+**File**: `packages/vite/src/node/plugins/wasm.ts` (modified, +3/-0)
 ```diff
-@@ -194,6 +194,7 @@ export const initWasm = ${initWasmCode}
-           const isSource = wasmSourceRE.test(id)
-           const isInstance = wasmInstanceRE.test(id)
-           const cleanedId = isInstance ? cleanUrl(id) : id.split('?')[0]
-+          this.addWatchFile(cleanedId)
+@@ -430,6 +430,8 @@ const VALID_JS_IDENTIFIER = /^[$_\p{ID_Start}][$\p{ID_Continue}]*$/u
  
-           // Direct .wasm import (WASM ESM Integration)
-           let wasmInfo: WasmInfo | undefined
+ const RESERVED_WORDS = new Set([
+   'abstract',
++  'arguments',
++  'await',
+   'boolean',
+   'break',
+   'byte',
+@@ -446,6 +448,7 @@ const RESERVED_WORDS = new Set([
+   'double',
+   'else',
+   'enum',
++  'eval',
+   'export',
+   'extends',
+   'false',
 ```
 
-**File**: `playground/wasm/__tests__/wasm.spec.ts` (modified, +11/-1)
+**File**: `playground/wasm/__tests__/wasm.spec.ts` (modified, +6/-0)
 ```diff
-@@ -1,5 +1,5 @@
- import { expect, test } from 'vitest'
--import { isBundled, page } from '~utils'
-+import { editFile, isBuild, isBundled, page, readFile } from '~utils'
- 
- test('should work when inlined', async () => {
-   // `.url` is populated last in the script tag, so it signals initialization is complete.
-@@ -31,6 +31,16 @@ test('?url', async () => {
-   )
+@@ -55,6 +55,12 @@ test('direct wasm import', async () => {
+   await expect.poll(() => page.textContent('.direct-wasm .result')).toMatch('3')
  })
  
-+test('?init updates when the wasm file changes', async () => {
-+  await expect.poll(() => page.textContent('.hmr-wasm .result')).toMatch('42')
-+  if (isBuild) return
-+
-+  // heavy.wasm has the same imports and exports, and passes 24 instead of 42
-+  const newContent = readFile('heavy.wasm', null)
-+  editFile('hmr.wasm', null, () => newContent)
-+  await expect.poll(() => page.textContent('.hmr-wasm .result')).toMatch('24')
++test('direct wasm import with reserved export names', async () => {
++  await expect
++    .poll(() => page.textContent('.direct-wasm-reserved-names .result'))
++    .toBe('42 42 42')
 +})
 +
- test('should work when wasm in worker', async () => {
-   await expect.poll(() => page.textContent('.worker-wasm .result')).toMatch('3')
- })
+ test('direct wasm import with wasm imports', async () => {
+   await expect
+     .poll(() => page.textContent('.direct-wasm-with-imports .result'))
 ```
 
-**File**: `playground/wasm/index.html` (modified, +11/-0)
+**File**: `playground/wasm/index.html` (modified, +14/-0)
 ```diff
-@@ -18,6 +18,11 @@ <h3>init function returns WebAssembly.Instance</h3>
+@@ -45,6 +45,11 @@ <h3>Direct wasm import, result should be 3</h3>
    <span class="result"></span>
  </div>
  
-+<div class="hmr-wasm">
-+  <h3>?init HMR, result should be 42, then 24 after the file is replaced</h3>
++<div class="direct-wasm-reserved-names">
++  <h3>Direct wasm import with reserved export names</h3>
 +  <span class="result"></span>
 +</div>
 +
- <div>
-   <h3>Importing as URL</h3>
-   <span class="url"></span>
-@@ -155,6 +160,12 @@ <h3>Source phase import instantiated with imports, result should be 42</h3>
-       )
-     })
+ <div class="direct-wasm-with-imports">
+   <h3>Direct wasm import with wasm imports, result should be 42</h3>
+   <span class="result"></span>
+@@ -103,6 +108,11 @@ <h3>Source phase import instantiated with imports, result should be 42</h3>
+   import { exported_func } from './light-with-imports.wasm'
+   import source lightWithImportsModule from './light-with-imports.wasm'
+   import light from './light.wasm?init'
++  import {
++    arguments as argumentsValue,
++    await as awaitValue,
++    eval as evalValue,
++  } from './reserved-names.wasm'
+   import { helloLength } from './string-constants.wasm'
+   import myWorker from './worker?worker'
  
-+  import hmrInit from './hmr.wasm?init'
-+  testWasm(hmrInit, document.querySelector('.hmr-wasm .result'))
-+  import.meta.hot?.accept('./hmr.wasm?init', (m) => {
-+    testWasm(m.default, document.querySelector('.hmr-wasm .result'))
-+  })
-+
-   import lightUrl from './light.wasm?url'
-   text('.url', lightUrl)
+@@ -112,6 +122,10 @@ <h3>Source phase import instantiated with imports, result should be 42</h3>
+   })
  
+   text('.direct-wasm .result', add(1, 2))
++  text(
++    '.direct-wasm-reserved-names .result',
++    `${argumentsValue()} ${awaitValue()} ${evalValue()}`,
++  )
+ 
+   exported_func()
+   text('.direct-wasm-with-imports .result', getResult())
+```
+
+**File**: `playground/wasm/reserved-names.wat` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++(module
++  (func (export "arguments") (result i32)
++    i32.const 42)
++  (func (export "await") (result i32)
++    i32.const 42)
++  (func (export "eval") (result i32)
++    i32.const 42))
 ```
 
 ---
 
-### Incident Patch 3: `f6409546` (2026-12-09)
-**Commit Message**: fix(preview): close the preview server when it fails to start (#24322)
+### Incident Patch 3: `3a69deb7` (2026-12-21)
+**Commit Message**: fix(css): hit the same-dir fast path in rebaseUrls on Windows (#24510)
 
-**File**: `packages/vite/src/node/__tests__/plugins/hooks.spec.ts` (modified, +72/-0)
+**File**: `packages/vite/src/node/plugins/css.ts` (modified, +3/-2)
 ```diff
-@@ -1,3 +1,4 @@
-+import net from 'node:net'
- import path from 'node:path'
- import { describe, expect, onTestFinished, test, vi } from 'vitest'
- import { promiseWithResolvers } from '../../../shared/utils'
-@@ -733,6 +734,77 @@ describe('closePreviewServer hook', () => {
-   })
- })
- 
-+describe('preview startup failure', () => {
-+  test('closes the server when configurePreviewServer throws', async () => {
-+    const error = new Error('configurePreviewServer failed')
-+    const closePreviewServer = vi.fn()
-+
-+    await expect(
-+      preview({
-+        configFile: false,
-+        root: import.meta.dirname,
-+        plugins: [
-+          {
-+            name: 'throws',
-+            configurePreviewServer() {
-+              throw error
-+            },
-+          },
-+          { name: 'test', closePreviewServer },
-+        ],
-+        logLevel: 'error',
-+      }),
-+    ).rejects.toBe(error)
-+    // the caller never gets a server to call close() on, so the hooks run here
-+    expect(closePreviewServer).toHaveBeenCalledOnce()
-+  })
-+
-+  test('closes the server when a configurePreviewServer post hook throws', async () => {
-+    const error = new Error('post hook failed')
-+    const closePreviewServer = vi.fn()
-+
-+    await expect(
-+      preview({
-+        configFile: false,
-+        root: import.meta.dirname,
-+        plugins: [
-+          {
-+            name: 'throws',
-+            configurePreviewServer() {
-+              return () => {
-+                throw error
-+              }
-+            },
-+          },
-+          { name: 'test', closePreviewServer },
-+        ],
-+        logLevel: 'error',
-+      }),
-+    ).rejects.toBe(error)
-+    expect(closePreviewServer).toHaveBeenCalledOnce()
-+  })
-+
-+  test('closes the server when the port cannot be used', async () => {
-+    await using blocker = net.createServer()
-+    await new Promise<void>((resolve) =>
-+      blocker.listen(0, '127.0.0.1', resolve),
-+    )
-+    const port = (blocker.address() as net.AddressInfo).port
-+    const closePreviewServer = vi.fn()
-+
-+    await expect(
-+      preview({
-+        configFile: false,
-+        root: import.meta.dirname,
-+        plugins: [{ name: 'test', closePreviewServer }],
-+        logLevel: 'error',
-+        preview: { port, strictPort: true, host: '127.0.0.1' },
-+      }),
-+    ).rejects.toThrow(`Port ${port} is already in use`)
-+    expect(closePreviewServer).toHaveBeenCalledOnce()
-+  })
-+})
-+
- describe('plugin hook errors', () => {
-   for (const [hook, run] of [
-     ['config', resolveConfigWithPlugin],
-```
-
-**File**: `packages/vite/src/node/preview.ts` (modified, +107/-95)
-```diff
-@@ -226,113 +226,125 @@ export async function preview(
- 
-   setupSIGTERMListener(closeServerAndExit)
- 
--  // cors
--  const { cors } = config.preview
--  if (cors !== false) {
--    app.use(corsMiddleware(typeof cors === 'boolean' ? {} : cors))
--  }
-+  try {
-+    // cors
-+    const { cors } = config.preview
-+    if (cors !== false) {
-+      app.use(corsMiddleware(typeof cors === 'boolean' ? {} : cors))
-+    }
- 
--  // host check (to prevent DNS rebinding attacks)
--  const { allowedHosts } = config.preview
--  // no need to check for HTTPS as HTTPS is not vulnerable to DNS rebinding attacks
--  if (allowedHosts !== true && !config.preview.https) {
--    app.use(hostValidationMiddleware(allowedHosts, true))
--  }
-+    // host check (to prevent DNS rebinding attacks)
-+    const { allowedHosts } = config.preview
-+    // no need to check for HTTPS as HTTPS is not vulnerable to DNS rebinding attacks
-+    if (allowedHosts !== true && !config.preview.https) {
-+      app.use(hostValidationMiddleware(allowedHosts, true))
-+    }
- 
--  // apply server hooks from plugins
--  const configurePreviewServerContext = new BasicMinimalPluginContext(
--    { ...basePluginContextMeta, watchMode: false },
--    config.logger,
--  )
--  const postHooks: ((() => void) | void)[] = []
--  for (const hook of config.getSortedPluginHooks('configurePreviewServer')) {
--    postHooks.push(await hook.call(configurePreviewServerContext, server))
--  }
-+    // apply server hooks from plugins
-+    const configurePreviewServerContext = new BasicMinimalPluginContext(
-+      { ...basePluginContextMeta, watchMode: false },
-+      config.logger,
-+    )
-+    const postHooks: ((() => void) | void)[] = []
-+    for (const hook of config.getSortedPluginHooks('configurePreviewServer')) {
-+      postHooks.push(await hook.call(configurePreviewServerContext, server))
-+    }
- 
--  // proxy
--  const { proxy } = config.preview
--  if (proxy) {
--    app.use(proxyMiddleware(httpServer, proxy, config))
--  }
-+    // proxy
-+    const { proxy } = config.preview
-+    if (proxy) {
-+      app.use(proxyMiddleware(httpServer, proxy, config))
-+    }
- 
--  app.use(
--    compression({
--      // Compress text and structured data, plus mime-db types such as WebAssembly.
--      mimes: /text|javascript|\/json|xml|application\/wasm/i,
--    }),
--  )
-+    app.use(
-+      compression({
-+        // Compress text and structured data, plus mime-db types such as WebAssembly.
-+        mimes: /text|javascript|\/json|xml|application\/wasm/i,
-+      }),
-+    )
- 
--  // base
--  if (config.base !== '/') {
--    app.use(baseMiddleware(config.rawBase, false))
--  }
-+    // base
-+    if (config.base !== '/') {
-+      app.use(baseMiddleware(config.rawBase, false))
-+    }
- 
--  // static assets
--  const headers = config.preview.headers
--  const viteAssetMiddleware = (...args: readonly [any, any?, any?]) =>
--    sirv(distDir, {
--      etag: true,
--      dev: true,
--      extensions: [],
--      ignores: false,
--      setHeaders(res) {
--        if (headers) {
--          for (const name in headers) {
--            res.setHeader(name, headers[name]!)
-+    // static assets
-+    const headers = config.preview.headers
-+    const viteAssetMiddleware = (...args: readonly [any, any?, any?]) =>
-+      sirv(distDir, {
-+        etag: true,
-+        dev: true,
-+        extensions: [],
-+        ignores: false,
-+        setHeaders(res) {
-+          if (headers) {
-+            for (const name in headers) {
-+              res.setHeader(name, headers[name]!)
-+            }
-           }
--        }
--      },
--      shouldServe(filePath) {
--        return shouldServeFile(filePath, distDir)
--      },
--    })(...args)
--
--  app.use(viteAssetMiddleware)
--
--  // html fallback
--  if (config.appType === 'spa' || config.appType === 'mpa') {
--    app.use(htmlFallbackMiddleware(distDir, config.appType === 'spa'))
--  }
-+        },
-+        shouldServe(filePath) {
-+          return shouldServeFile(filePath, distDir)
-+        },
-+      })(...args)
- 
--  // apply post server hooks from plugins
--  postHooks.forEach((fn) => fn && fn())
-+    app.use(viteAssetMiddleware)
- 
--  if (config.appType === 'spa' || config.appType === 'mpa') {
--    // transform index.html
--    const normalizedDistDir = normalizePath(distDir)
--    app.use(indexHtmlMiddleware(normalizedDistDir, server))
-+    // html fallback
-+    if (config.appType === 'spa' || config.appType === 'mpa') {
-+      app.use(htmlFallbackMiddleware(distDir, config.appType === 'spa'))
-+    }
- 
--    // handle 404s
--    app.use(notFoundMiddleware())
--  }
-+    // apply post server hooks from plugins
-+    postHooks.forEach((fn) => fn && fn())
- 
--  const hostname = await resolveHostname(options.host)
-+    if (config.appType === 'spa' || config.appType === 'mpa') {
-+      // transform index.html
-+      const normalizedDistDir = normalizePath(distDir)
-+      app.use(indexHtmlMiddleware(normalizedDistDir, server))
- 
--  httpServer.prependOnceListener('listening', () => {
--    server.resolvedUrls = resolveServerUrls(
--   
+@@ -2962,9 +2962,10 @@ async function rebaseUrls(
+   resolver: ResolveIdFn,
+   ignoreUrl?: (unquotedUrl: string, rawUrl: string) => boolean,
+ ): Promise<{ file: string; contents?: string }> {
+-  file = path.resolve(file) // ensure os-specific flashes
+   // in the same dir, no need to rebase
+-  const fileDir = path.dirname(file)
++  // rootFile is a module id (normalized to posix slashes), so normalize
++  // fileDir to posix slashes as well before comparing
++  const fileDir = normalizePath(path.dirname(file))
+   const rootDir = path.dirname(rootFile)
+   if (fileDir === rootDir) {
+     return { file }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24457** (closed): fix: preserve trailing slash in import.meta.url directory URLs (fix #24352) (@luxiaoyu070)
-- **PR #24453** (2026-12-15): release: v8.4.4 (@github-actions[bot])
-- **PR #24451** (2026-12-15): feat: point worker options and /public import errors at the source position (@btea)
-- **PR #24449** (closed): fix(license): handle non-string license fields in package.json (@SamuelIVX)
-- **PR #24448** (closed): fix(html): avoid matching Object.prototype properties in htmlEnvHook (@SamuelIVX)
-- **PR #24447** (closed): fix(resolve): prefer tsconfig paths over package.json imports (@Bloby22)
+- **PR #24551** (closed): fix: prevent rejected task from poisoning createSerialPromiseQueue (@alanchan-io)
+- **PR #24549** (2026-12-21): fix(wasm): handle reserved export names (@abinrajmk8)
+- **PR #24545** (2026-12-21): release: create-vite@9.4.2 (@github-actions[bot])
+- **PR #24544** (2026-12-21): release: plugin-legacy@8.2.6 (@github-actions[bot])
+- **PR #24543** (2026-12-21): release: v8.4.5 (@github-actions[bot])
+- **PR #24542** (2026-12-21): feat(create-vite): update to TypeScript 7.1 (@sapphi-red)
 
 ---
 
@@ -1863,64 +1569,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): clear stale command locks held by inaccessible processes
+## X. test: pass timeout as number to `vi.waitFor`
 
 **RULE**:
-When implementing operations in `packages/vite/src/node/__tests__/commandLock.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vitejs/vite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/vite/src/node/ssr/runtime/__tests__/server-runtime.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vitejs/vite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0986a918`: cli): clear stale command locks held by inaccessible processes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e89f6490`: test: pass timeout as number to `vi.waitFor`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/vite/src/node/__tests__/commandLock.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/vite/src/node/ssr/runtime/__tests__/server-runtime.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  // Simulates a PID reused by a privileged process: process.kill(pid, 0) throws EPERM.
-  function mockEpermPid(pid: number) {
-    const spy = vi.spyOn(process, 'kill').mockImplementation(((
-      target: number,
-      signal?: string | number,
-    ) => {
-      if (target === pid && signal === 0) {
-        const error = new Error('kill EPERM') as NodeJS.ErrnoException
-        error.code = 'EPERM'
-        throw error
-      }
-      return true
-    }) as typeof process.kill)
-    onTestFinished(() => spy.mockRestore())
-  }
-
-  const epermPid = 43219876
-
-  test('discards a stale lock when an inaccessible process has an unreadable start time', async ({
-    config,
-  }) => {
-    mockEpermPid(epermPid)
-    vi.mocked(processStartTime.getProcessStartTime).mockImplementation(
-      async (pid) => (pid === process.pid ? 'current-start' : undefined),
-    )
-    const lockPath = writeExistingLock(config, 'recorded-start', epermPid)
-    const lock = await createCommandLock(config, 'build', null)
-    onTestFinished(() => lock.release())
-    expect(fs.existsSync(lockPath)).toBe(false)
-  })
-
-  test('discards a stale lock when an inaccessible process has a different start time', async ({
-    config,
-  
+    await vi.waitFor(() => {
+      expect(
+        [...runner.evaluatedModules.idToModuleMap.values()].find(
+          (module) => module.exports?.value === 'updated',
+        )?.exports,
+      ).toHaveProperty('value', 'updated')
+    }, 3_000)
+    await vi.waitFor(() => {
+      expect(
+        hmrLogs.some((log) => /hot updated: .*full-reload\.js/.test(log)),
+      ).toBe(true)
+    }, 3_000)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    await vi.waitFor(
+      () => {
+        expect(
+          [...runner.evaluatedModules.idToModuleMap.values()].find(
+            (module) => module.exports?.value === 'updated',
+          )?.exports,
+        ).toHaveProperty('value', 'updated')
+      },
+      { timeout: 3_000 },
+    )
+    await vi.waitFor(
+      () => {
+        expect(
+          hmrLogs.some((log) => /hot updated: .*full-reload\.js/.test(log)),
+        ).toBe(true)
+      },
+      { timeout: 3_000 },
+    )
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0986a918` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e89f6490` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

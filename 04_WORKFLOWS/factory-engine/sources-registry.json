@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T16:37:54.336Z",
-    "lastVerified": "2026-12-21T16:37:54.336Z",
+    "lastChecked": "2026-12-21T16:51:39.497Z",
+    "lastVerified": "2026-12-21T16:51:39.498Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -242,9 +242,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T15:57:43.921Z",
+    "lastChecked": "2026-12-21T16:51:29.635Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T15:57:43.921Z"
+    "lastVerified": "2026-12-21T16:51:29.635Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -310,8 +310,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T07:59:11.251Z",
-    "lastVerified": "2026-12-21T07:59:11.251Z",
+    "lastChecked": "2026-12-21T16:51:24.646Z",
+    "lastVerified": "2026-12-21T16:51:24.646Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -2938,9 +2938,9 @@
   "xampprocky-tokei": {
     "name": "tokei",
     "officialUrl": "https://github.com/XAMPPRocky/tokei",
-    "lastChecked": "2026-12-19T23:41:53.109Z",
+    "lastChecked": "2026-12-21T16:51:14.626Z",
     "revisionIdentifier": "c14f7447",
-    "lastVerified": "2026-12-19T23:41:53.109Z"
+    "lastVerified": "2026-12-21T16:51:14.626Z"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
     "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -3598,8 +3598,8 @@
     "officialUrl": "https://github.com/dragonflyoss/dragonfly",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T11:34:57.463Z",
-    "lastVerified": "2026-12-20T11:34:57.463Z",
+    "lastChecked": "2026-12-21T16:51:22.180Z",
+    "lastVerified": "2026-12-21T16:51:22.180Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflyoss-dragonfly",
@@ -6200,14 +6200,14 @@
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-20T07:48:11.178Z",
-    "lastVerified": "2026-12-20T07:48:11.178Z",
+    "lastChecked": "2026-12-21T16:51:33.925Z",
+    "lastVerified": "2026-12-21T16:51:33.925Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "fdd674730241052df82fac448dadba04a4b1dc92edfec38f2907e1d0b8956dc9",
+    "contentHash": "7f744e4691280c8293c125cd8e9c08aff5b9023cbac73380c62e546a2a386529",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9747,9 +9747,9 @@
   "vinceglb-filekit": {
     "name": "FileKit",
     "officialUrl": "https://github.com/vinceglb/FileKit",
-    "lastChecked": "2026-12-18T04:28:22.655Z",
+    "lastChecked": "2026-12-21T16:51:19.623Z",
     "revisionIdentifier": "701e8f81",
-    "lastVerified": "2026-12-18T04:28:22.655Z"
+    "lastVerified": "2026-12-21T16:51:19.623Z"
   },
   "booltools-booltools-seo-crawler": {
     "name": "booltools-seo-crawler",
@@ -11724,14 +11724,14 @@
     "officialUrl": "https://github.com/vitejs/vite",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T21:21:55.331Z",
-    "lastVerified": "2026-12-15T21:21:55.331Z",
+    "lastChecked": "2026-12-21T16:51:22.780Z",
+    "lastVerified": "2026-12-21T16:51:22.780Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vitejs-vite",
-    "contentHash": "4c9f7ff003d7b39766cd5bf9ae6f5987ce90f5e92d0e927f1a015c8db24f71c0",
+    "contentHash": "a12a64dd81fdaf9d58a916a94da8c9655ef6fb64c806cd1d6f1ffb458cd4d728",
     "promotedRulesCount": 1,
-    "recentFixesCount": 21,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

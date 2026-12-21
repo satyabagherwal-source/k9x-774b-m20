@@ -20790,3 +20790,5 @@
 | `CYCLE-20261221-0AXG` | `2026-12-21T16:37:38.260Z` | `solidjs/solid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15295` | Yes (`bdfc6379...`) |
 | `CYCLE-20261221-0KC5` | `2026-12-21T16:37:50.453Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15296` | Yes (`637d8b6e...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T16:38:27.088Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-77496ED6` [Domain K] | Yes (`6921f9f1...`) |
+| `CYCLE-20261221-I0JR` | `2026-12-21T16:51:24.615Z` | `vitejs/vite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15297` | Yes (`a12a64dd...`) |
+| `CYCLE-20261221-I93W` | `2026-12-21T16:51:35.708Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15298` | Yes (`7f744e46...`) |

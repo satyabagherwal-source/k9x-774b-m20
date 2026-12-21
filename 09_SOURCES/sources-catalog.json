@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "51cbe1ec",
+    "sourceVersion": "21a23f2f",
     "license": "NOASSERTION",
-    "contentHash": "fdd674730241052df82fac448dadba04a4b1dc92edfec38f2907e1d0b8956dc9",
-    "lastHarvestedAt": "2026-12-20T07:48:13.296Z",
+    "contentHash": "7f744e4691280c8293c125cd8e9c08aff5b9023cbac73380c62e546a2a386529",
+    "lastHarvestedAt": "2026-12-21T16:51:35.715Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -9993,10 +9993,10 @@
     "repository": "vitejs/vite",
     "platform": "github",
     "sourceUrl": "https://github.com/vitejs/vite",
-    "sourceVersion": "c88b7c42",
+    "sourceVersion": "52ae00d4",
     "license": "MIT",
-    "contentHash": "4c9f7ff003d7b39766cd5bf9ae6f5987ce90f5e92d0e927f1a015c8db24f71c0",
-    "lastHarvestedAt": "2026-12-15T21:21:57.237Z",
+    "contentHash": "a12a64dd81fdaf9d58a916a94da8c9655ef6fb64c806cd1d6f1ffb458cd4d728",
+    "lastHarvestedAt": "2026-12-21T16:51:24.622Z",
     "learningId": "learn-github-vitejs-vite"
   },
   "keyboardkit-keyboardkit": {

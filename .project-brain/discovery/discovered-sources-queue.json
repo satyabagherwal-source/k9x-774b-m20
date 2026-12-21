@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T16:38:32.039Z",
+  "updated_at": "2026-12-21T16:51:42.231Z",
   "stats": {
-    "total_discovered": 21276,
-    "approved_pending_harvest": 20241,
+    "total_discovered": 21277,
+    "approved_pending_harvest": 20242,
     "harvested_count": 0,
     "rejected_count": 1035,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20213,
+      "COMMUNITY_AND_EXPERT": 20214,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -460858,6 +460858,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-9902DCEA22C8": {
+      "id": "SRC-9902DCEA22C8",
+      "url": "https://reviewable.io/reviews/yugabyte/yugabyte-db/41397",
+      "title": "https://reviewable.io/reviews/yugabyte/yugabyte-db/41397",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T16:51:42.231Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
+        "fileName": "yugabyte-yugabyte-db-learnings.md"
       }
     }
   }
