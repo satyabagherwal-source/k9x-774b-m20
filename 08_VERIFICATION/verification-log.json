@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-3715",
-    "timestamp": "2026-12-19T09:36:38.489Z",
-    "repository": "yyjeqhc/webcodex",
-    "learningId": "learn-github-yyjeqhc-webcodex",
-    "contentHash": "5044d8bb31f006632b3cf6662fbde883477a79870c68aab76c4aa4952344ea72",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-3DP2",
-    "timestamp": "2026-12-19T09:36:47.126Z",
-    "repository": "Mintplex-Labs/anything-llm",
-    "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "bf4e0f5388205ba23c784ee13e17fe1803db9bfc450dd81d095630096bec62a5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-4SFN",
     "timestamp": "2026-12-19T09:37:52.883Z",
     "repository": "Qwen/Qwen3.8-Flash-Next",
@@ -7492,6 +7462,36 @@
     "contentHash": "4011ab135120226b3b2fd0c8a7b0f5a8b921da55bf6c21cbe7abcaf25e234326",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ARG3",
+    "timestamp": "2026-12-21T22:49:41.235Z",
+    "repository": "stencil-hq/tern",
+    "learningId": "learn-github-stencil-hq-tern",
+    "contentHash": "7e70c4d46ae023c79f90a30e0160d2d06d5a25ea465f37db2d061f93f96107d3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-AXT0",
+    "timestamp": "2026-12-21T22:49:49.476Z",
+    "repository": "aws/aws-cdk",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "e88cb8fecaf6a5b02da2f03378d45e7822f149dc80edc79b93c8ce5e58a04c1f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

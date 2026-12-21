@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T22:36:58.300Z",
-  "total_cycles_completed": 19582,
-  "total_learnings_persisted": 19582,
+  "last_updated": "2026-12-21T22:49:49.492Z",
+  "total_cycles_completed": 19584,
+  "total_learnings_persisted": 19584,
   "total_rules_promoted": 16595,
   "history": [
-    {
-      "timestamp": "2026-12-20T21:55:32.536Z",
-      "repository": "pamburus/hl",
-      "learningId": "learn-github-pamburus-hl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T21:55:37.408Z",
-      "repository": "kotest/kotest",
-      "learningId": "learn-github-kotest-kotest",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T22:06:47.497Z",
       "repository": "alibaba/zvec",
@@ -1403,6 +1389,20 @@
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T22:49:41.426Z",
+      "repository": "stencil-hq/tern",
+      "learningId": "learn-github-stencil-hq-tern",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T22:49:49.492Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

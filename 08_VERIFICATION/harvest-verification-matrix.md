@@ -20855,3 +20855,6 @@
 | `CYCLE-20261221-AY13` | `2026-12-21T22:21:50.151Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15345` | Yes (`d5c11c39...`) |
 | `CYCLE-20261221-U8ZE` | `2026-12-21T22:36:50.810Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15346` | Yes (`ea262ba9...`) |
 | `CYCLE-20261221-UER1` | `2026-12-21T22:36:58.285Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15347` | Yes (`4011ab13...`) |
+| `CYCLE-20261221-ARG3` | `2026-12-21T22:49:41.235Z` | `stencil-hq/tern` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/stencil-hq-tern-learnings.md` | Yes (`7e70c4d4...`) |
+| `CYCLE-20261221-AXT0` | `2026-12-21T22:49:49.476Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | Yes (`e88cb8fe...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T22:50:23.133Z` | `aws-aws-cdk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A98CA79D` [Domain D] | Yes (`756dc5e5...`) |

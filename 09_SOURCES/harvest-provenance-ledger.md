@@ -20888,3 +20888,6 @@ Every entry in this ledger must capture:
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `41a2347c` | Multi-dimensional audit evidence | 2026-12-21T22:21:50.157Z |
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `cac28b27` | Multi-dimensional audit evidence | 2026-12-21T22:36:50.817Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `e4564621` | Multi-dimensional audit evidence | 2026-12-21T22:36:58.291Z |
+| `learn-github-stencil-hq-tern` | `https://github.com/stencil-hq/tern` | `0ee5ab28` | Multi-dimensional audit evidence | 2026-12-21T22:49:41.250Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `cb24fcbd` | Multi-dimensional audit evidence | 2026-12-21T22:49:49.486Z |
+| `learn-dom-d-a98ca79d` | `project://aws-aws-cdk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | 2026-12-21T22:50:23.133Z |

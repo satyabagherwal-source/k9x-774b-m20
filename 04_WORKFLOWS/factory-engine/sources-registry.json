@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T22:37:02.607Z",
-    "lastVerified": "2026-12-21T22:37:02.607Z",
+    "lastChecked": "2026-12-21T22:49:52.892Z",
+    "lastVerified": "2026-12-21T22:49:52.892Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,8 +337,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T21:50:43.661Z",
-    "lastVerified": "2026-12-21T21:50:43.661Z",
+    "lastChecked": "2026-12-21T22:49:51.535Z",
+    "lastVerified": "2026-12-21T22:49:51.535Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2409,12 +2409,12 @@
     "revisionIdentifier": "2b748185"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T16:11:47.784Z",
-    "lastVerified": "2026-12-21T16:11:47.784Z",
+    "lastChecked": "2026-12-21T22:49:46.403Z",
+    "lastVerified": "2026-12-21T22:49:46.403Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2423,7 +2423,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6333e041"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -5200,14 +5201,14 @@
     "officialUrl": "https://github.com/aws/aws-cdk",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T18:24:33.868Z",
-    "lastVerified": "2026-12-20T18:24:33.868Z",
+    "lastChecked": "2026-12-21T22:49:48.684Z",
+    "lastVerified": "2026-12-21T22:49:48.684Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "contentHash": "e88cb8fecaf6a5b02da2f03378d45e7822f149dc80edc79b93c8ce5e58a04c1f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7848,9 +7849,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-20T15:34:20.708Z",
+    "lastChecked": "2026-12-21T22:49:48.873Z",
     "revisionIdentifier": "72d4da36",
-    "lastVerified": "2026-12-20T15:34:20.708Z"
+    "lastVerified": "2026-12-21T22:49:48.873Z"
   },
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
@@ -10215,9 +10216,9 @@
   "zoontek-react-native-permissions": {
     "name": "react-native-permissions",
     "officialUrl": "https://github.com/zoontek/react-native-permissions",
-    "lastChecked": "2026-12-18T10:37:37.466Z",
+    "lastChecked": "2026-12-21T22:49:41.589Z",
     "revisionIdentifier": "082e63e6",
-    "lastVerified": "2026-12-18T10:37:37.466Z"
+    "lastVerified": "2026-12-21T22:49:41.589Z"
   },
   "crawlcove-crawlcove-hreflang-checker": {
     "name": "crawlcove-hreflang-checker",
@@ -12389,9 +12390,9 @@
   "syntax-tree-mdast": {
     "name": "mdast",
     "officialUrl": "https://github.com/syntax-tree/mdast",
-    "lastChecked": "2026-12-16T02:42:30.358Z",
+    "lastChecked": "2026-12-21T22:49:38.902Z",
     "revisionIdentifier": "c034ec9d",
-    "lastVerified": "2026-12-16T02:42:30.358Z"
+    "lastVerified": "2026-12-21T22:49:38.902Z"
   },
   "shiguangschedule-shiguangschedule": {
     "name": "shiguangschedule",
@@ -17474,6 +17475,23 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "stencil-hq-tern": {
+    "name": "stencil-hq/tern",
+    "officialUrl": "https://github.com/stencil-hq/tern",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-21T22:49:40.327Z",
+    "lastVerified": "2026-12-21T22:49:40.327Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-stencil-hq-tern",
+    "contentHash": "7e70c4d46ae023c79f90a30e0160d2d06d5a25ea465f37db2d061f93f96107d3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 23,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

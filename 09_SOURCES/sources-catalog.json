@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "247af66b",
+    "sourceVersion": "cb24fcbd",
     "license": "Apache-2.0",
-    "contentHash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
-    "lastHarvestedAt": "2026-12-20T18:24:35.707Z",
+    "contentHash": "e88cb8fecaf6a5b02da2f03378d45e7822f149dc80edc79b93c8ce5e58a04c1f",
+    "lastHarvestedAt": "2026-12-21T22:49:49.486Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -15258,5 +15258,15 @@
     "contentHash": "b72e4b34404d93046cdd16f845e6044ad342c3be950ac2a26ffaa16ca57b6ae9",
     "lastHarvestedAt": "2026-12-21T07:59:02.456Z",
     "learningId": "learn-huggingface-systran-faster-whisper-small"
+  },
+  "stencil-hq-tern": {
+    "repository": "stencil-hq/tern",
+    "platform": "github",
+    "sourceUrl": "https://github.com/stencil-hq/tern",
+    "sourceVersion": "0ee5ab28",
+    "license": "MIT",
+    "contentHash": "7e70c4d46ae023c79f90a30e0160d2d06d5a25ea465f37db2d061f93f96107d3",
+    "lastHarvestedAt": "2026-12-21T22:49:41.250Z",
+    "learningId": "learn-github-stencil-hq-tern"
   }
 }

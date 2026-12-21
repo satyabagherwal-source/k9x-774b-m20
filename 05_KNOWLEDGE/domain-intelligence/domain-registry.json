@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T22:37:14.846Z",
-  "total_records": 4579,
+  "last_updated": "2026-12-21T22:50:30.094Z",
+  "total_records": 4582,
   "domains": {
     "A": {
       "total": 55,
@@ -137,7 +137,7 @@
       ]
     },
     "D": {
-      "total": 1478,
+      "total": 1479,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1616,7 +1616,8 @@
         "DOM-D-8169595B",
         "DOM-D-41FD5AC3",
         "DOM-D-48E56E8B",
-        "DOM-D-3526EDA1"
+        "DOM-D-3526EDA1",
+        "DOM-D-A98CA79D"
       ]
     },
     "E": {
@@ -1850,7 +1851,7 @@
       ]
     },
     "G": {
-      "total": 694,
+      "total": 696,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2545,7 +2546,9 @@
         "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-olric-data-olric-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants",
-        "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-stencil-hq-tern-core-invariants",
+        "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants"
       ]
     },
     "H": {
@@ -20091,8 +20094,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "a0af98f7799e20ffff1fbf3a90118180ccd0c07d9989efa0aa6f698f42fe39c6",
-      "created_at": "2026-12-20T18:24:36.411Z"
+      "content_hash": "2cbb56fd4d258395c133341ab8d3d1cb2e5ecb20429824817df5f07a15d45501",
+      "created_at": "2026-12-21T22:49:49.841Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -20160,8 +20163,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "742a81320f8bb97beba0f47e2ccd4ed60a5b9d6ff3846894b623178b99375b90",
-      "created_at": "2026-12-20T18:24:51.691Z"
+      "content_hash": "3b0ad40c27f158dc06f471d30b56b696f7a99c70d0ac6844ac133d1e03ac1013",
+      "created_at": "2026-12-21T22:50:27.207Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -55368,8 +55371,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "76d60602f7e324d7b642efc8859bf3213470c98331ee28bb045c88d7e7600948",
-      "created_at": "2026-12-21T22:06:22.416Z"
+      "content_hash": "710d70a15412120eb05982c518e42651fccfab6200a1db86f240f6e1f2ed1484",
+      "created_at": "2026-12-21T22:50:30.094Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
@@ -82692,6 +82695,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T22:06:11.586Z"
+    },
+    "domain_intelligence-architecture-intelligence-stencil-hq-tern-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-stencil-hq-tern-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: stencil-hq/tern Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-architecture-intelligence-stencil-hq-tern-core-invariants.md",
+      "repository": "stencil-hq/tern",
+      "content_hash": "3783480f9c3d012311dfaf0ccef21a1e8bc58a30c964c03bc1adad62a06d5181",
+      "created_at": "2026-12-21T22:49:42.097Z"
+    },
+    "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: stencil-hq-tern-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-learnings-architecture-intelligence-stencil-hq-tern-learnings-co.md",
+      "repository": "stencil-hq-tern-learnings",
+      "content_hash": "2e79ae3dbff31324fef70e1d7e57b94e3ebc1d98ae9bf1bc8525f07f1cb75566",
+      "created_at": "2026-12-21T22:49:54.288Z"
+    },
+    "DOM-D-A98CA79D": {
+      "record_id": "DOM-D-A98CA79D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): aws/aws-cdk",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  \n> **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  \n> **Source Version**: `cb24fcbd`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **T",
+      "content_hash": "756dc5e529b655b62e670830e750f5aa66ba3efb3800f8f799862a9903e7dc0a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  \n> **Source**: github ([https://github.com/aws/aws-cdk](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  \n> **Source**: github ([https://github.com/aws/aws-cdk](h",
+      "provenance": {
+        "source_uri": "project://aws-aws-cdk/aws-aws-cdk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T22:49:54.802Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aws-aws-cdk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aws-aws-cdk"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T22:50:23.070Z"
     }
   }
 }

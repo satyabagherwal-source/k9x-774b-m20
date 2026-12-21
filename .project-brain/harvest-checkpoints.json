@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T22:36:58.304Z",
+  "last_updated": "2026-12-21T22:49:49.495Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
-      "verified_at": "2026-12-20T18:24:35.717Z",
+      "content_hash": "e88cb8fecaf6a5b02da2f03378d45e7822f149dc80edc79b93c8ce5e58a04c1f",
+      "verified_at": "2026-12-21T22:49:49.495Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T18:24:35.717Z"
+      "last_updated": "2026-12-21T22:49:49.495Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -23099,6 +23099,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-21T07:59:02.476Z"
+    },
+    "stencil-hq/tern": {
+      "repository": "stencil-hq/tern",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-stencil-hq-tern",
+      "content_hash": "7e70c4d46ae023c79f90a30e0160d2d06d5a25ea465f37db2d061f93f96107d3",
+      "verified_at": "2026-12-21T22:49:41.430Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-21T22:49:41.430Z"
     }
   },
   "repos": {

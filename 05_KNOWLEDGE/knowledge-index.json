@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T22:37:14.846Z",
-  "total_verified_learnings": 9379,
+  "last_updated": "2026-12-21T22:50:30.689Z",
+  "total_verified_learnings": 9380,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39355,
+  "total_items": 39361,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1ec0aaf02cf7d1e2ba7be9a6e4616fd6559187164bd35f3a570792cd9c98779",
+      "content_hash": "e09ff1ee8e006061df51e551729ce0023cc485a0ae6806ede8b082bb853ec2f1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T22:06:22.829Z"
+      "persisted_at": "2026-12-21T22:50:30.405Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bd962b9b7e3addf7e295e20701de2337cacc2df60bfbb6588d68ce89d3d216f",
+      "content_hash": "37e559dfd7f44065ca6e7dbca401fccb0e8e5076c9bb32611baed75cbe43f6cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T22:06:23.277Z"
+      "persisted_at": "2026-12-21T22:50:30.689Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -250269,8 +250269,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "247af66b",
-      "content_hash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
+      "source_version": "cb24fcbd",
+      "content_hash": "e88cb8fecaf6a5b02da2f03378d45e7822f149dc80edc79b93c8ce5e58a04c1f",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -250435,7 +250435,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T18:24:35.253Z",
+      "verified_at": "2026-12-21T22:49:49.116Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250477,10 +250477,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "247af66b",
-      "content_hash": "a0af98f7799e20ffff1fbf3a90118180ccd0c07d9989efa0aa6f698f42fe39c6",
+      "source_version": "cb24fcbd",
+      "content_hash": "2cbb56fd4d258395c133341ab8d3d1cb2e5ecb20429824817df5f07a15d45501",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:24:36.411Z"
+      "persisted_at": "2026-12-21T22:49:49.841Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -250565,9 +250565,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "742a81320f8bb97beba0f47e2ccd4ed60a5b9d6ff3846894b623178b99375b90",
+      "content_hash": "3b0ad40c27f158dc06f471d30b56b696f7a99c70d0ac6844ac133d1e03ac1013",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:24:51.691Z"
+      "persisted_at": "2026-12-21T22:50:27.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -415637,9 +415637,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "76d60602f7e324d7b642efc8859bf3213470c98331ee28bb045c88d7e7600948",
+      "content_hash": "710d70a15412120eb05982c518e42651fccfab6200a1db86f240f6e1f2ed1484",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T22:06:22.416Z"
+      "persisted_at": "2026-12-21T22:50:30.094Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -440971,10 +440971,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/aws-aws-cdk-agent-contract-aws-aws-cdk-autonomous-specialist-persona.md",
       "title": "Agent Contract: aws/aws-cdk Autonomous Specialist Persona",
       "repository": "aws/aws-cdk",
-      "source_version": "247af66b",
-      "content_hash": "de81265b66bd29f665cad7e08a45696122e8646725b3c0e659413c200fcabe14",
+      "source_version": "cb24fcbd",
+      "content_hash": "84a268c45f3252caa5e24ac246da8c871222563812ed31100ab7b6e4f44881cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:24:36.723Z"
+      "persisted_at": "2026-12-21T22:49:50.112Z"
     },
     "learn-github-uzairansaruzi-hermex": {
       "learning_id": "learn-github-uzairansaruzi-hermex",
@@ -441178,9 +441178,9 @@
       "title": "Agent Contract: aws-aws-cdk-learnings Autonomous Specialist Persona",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e27e4eb4e98d5bafa1734f65f81bf64d826c9441add43f7a19638f5c05164d4",
+      "content_hash": "e05d4e6bbd9492e03effdd6be96d28d724012267d4af3bc292b5ed95a419fc04",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:24:51.985Z"
+      "persisted_at": "2026-12-21T22:50:27.527Z"
     },
     "rule-12385": {
       "learning_id": "rule-12385",
@@ -536044,13 +536044,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-R1QH-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BSVJ-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bda1a975237901098d2bba40548ccbbc2f18c279d9324f2fc715740e51f20faa",
+      "content_hash": "dd9afa6cbca65088e9fa479deebfeecd9ace5e8835532da1c688c2ec3acc485a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T22:06:21.834Z"
+      "persisted_at": "2026-12-21T22:50:29.744Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -553016,6 +553016,93 @@
       "content_hash": "1cc5667f0c7c4d5bc64e08527947be41691b942eb4c6a072562bd265a20b626f",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T22:37:07.608Z"
+    },
+    "learn-github-stencil-hq-tern": {
+      "learning_id": "learn-github-stencil-hq-tern",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "stencil-hq/tern",
+      "repository": "stencil-hq/tern",
+      "slug": "stencil-hq-tern",
+      "platform": "github",
+      "source_url": "https://github.com/stencil-hq/tern",
+      "source_version": "0ee5ab28",
+      "content_hash": "7e70c4d46ae023c79f90a30e0160d2d06d5a25ea465f37db2d061f93f96107d3",
+      "dossier_path": "07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-21T22:49:40.875Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "candidate_directive-docs-changelog-noted-the-binary-ninja-backend-open-fix": {
+      "item_id": "candidate_directive-docs-changelog-noted-the-binary-ninja-backend-open-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B19N-docs-changelog-noted-the-binary-ninja-backend-open-fix.md",
+      "title": "docs(changelog): noted the binary ninja backend open fix",
+      "repository": "stencil-hq-tern-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d2fc3d60bc7505ee649e68bbeaedffc0128e4e8414beb7ca2cc343d73afe36ed",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T22:49:53.966Z"
+    },
+    "domain_intelligence-architecture-intelligence-stencil-hq-tern-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-stencil-hq-tern-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-architecture-intelligence-stencil-hq-tern-core-invariants.md",
+      "title": "Architecture Intelligence: stencil-hq/tern Core Invariants",
+      "repository": "stencil-hq/tern",
+      "source_version": "0ee5ab28",
+      "content_hash": "3783480f9c3d012311dfaf0ccef21a1e8bc58a30c964c03bc1adad62a06d5181",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T22:49:42.097Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/stencil-hq-tern-verification-protocol-empirical-defect-shield-for-stencil-hq-ter.md",
+      "title": "Verification Protocol: Empirical Defect Shield for stencil-hq/tern",
+      "repository": "stencil-hq/tern",
+      "source_version": "0ee5ab28",
+      "content_hash": "0c350f4981dbfb7e6b17a7273e1eec624b6e3cded94c184b84b8e26952197f0c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T22:49:42.376Z"
+    },
+    "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-learnings-architecture-intelligence-stencil-hq-tern-learnings-co.md",
+      "title": "Architecture Intelligence: stencil-hq-tern-learnings Core Invariants",
+      "repository": "stencil-hq-tern-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e79ae3dbff31324fef70e1d7e57b94e3ebc1d98ae9bf1bc8525f07f1cb75566",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T22:49:54.288Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/stencil-hq-tern-learnings-verification-protocol-empirical-defect-shield-for-sten.md",
+      "title": "Verification Protocol: Empirical Defect Shield for stencil-hq-tern-learnings",
+      "repository": "stencil-hq-tern-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5f1e3d2ed700839e4cc268193a1d1bb269c00282b985071b6c8cb0d3ab422934",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T22:49:54.565Z"
     }
   },
   "ai-builder-brain": {

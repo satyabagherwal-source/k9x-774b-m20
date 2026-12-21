@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T18:24:51.173Z",
+  "timestamp": "2026-12-21T22:50:27.019Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T18:24:51.173Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T22:50:27.019Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws-aws-cdk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `247af66b`  
+> **Source Version**: `cb24fcbd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T18:24:33.874Z  
+> **Timestamp**: 2026-12-21T22:49:48.688Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:24:33.868Z  
+> **Harvest Timestamp**: 2026-12-21T22:49:48.684Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13007 stars
+- **Stars / Engagement**: 13008 stars
 
 ---
 
@@ -1230,189 +1230,529 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `247af66b` (2026-12-20)
-**Commit Message**: docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (#40232)
+### Incident Patch 1: `cb24fcbd` (2026-12-21)
+**Commit Message**: fix: remove the AWS::CDK L1 module that CDK metadata already covers (#40244)
 
 ### Issue # (if applicable)
 
-Related to #31893
+None. This fixes the broken `main` build.
 
 ### Reason for this change
 
-Two doc comments link to `packages/@aws-cdk/cx-api/FEATURE_FLAGS.md`, which no longer exists. The file now lives at `packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md`, as confirmed in the [issue thread](https://github.com/aws/aws-cdk/issues/31893) by a maintainer.
+`AWS::CDK::Metadata` was recently made a fully registered CloudFormation resource, so it now shows up in the CloudFormation spec. The L1 update in #40239 bumped `@aws-cdk/aws-service-spec` to 0.1.244 and picked it up as a new `AWS::CDK` service. Codegen then created an `aws-cdk` submodule in `aws-cdk-lib` and `@aws-cdk/cfn-property-mixins`. We missed this in the review of #40239.
 
-### Description of changes
+CDK already adds this resource to every stack through its own metadata code, so it does not need a separate L1 service module. Its Python module name would also be `aws_cdk.aws_cdk`.
 
-Updated the path in the `@see` links in `aws-codedeploy/lib/private/utils.ts` and `aws-dynamodb/lib/table-v2.ts`. No other comment on main uses the old path. The `#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup` anchor still exists in the new file. Source: [FEATURE_FLAGS.md on main](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md).
+We found this through the rosetta step of the `main` build. The generated example for `CfnMetadataPropsMixin` imports `aws_cdk as cdk` from `@aws-cdk/cfn-property-mixins` next to `* as cdk` from `aws-cdk-lib`. `jsii-rosetta extract` fails on it in strict mode, so `pack.sh` fails:
 
-### Description of how you validated changes
+```
+@aws-cdk.cfn-property-mixins.aws_cdk.CfnMetadataPropsMixin-example.ts:5:21 - error TS2300: Duplicate identifier 'cdk'.
+@aws-cdk.cfn-property-mixins.aws_cdk.CfnMetadataP
 
-Comment-only change. Checked that the new URL returns HTTP 200 and that the anchor exists in the file.
+**File**: `packages/@aws-cdk/cfn-property-mixins/package.json` (modified, +0/-1)
+```diff
+@@ -59,7 +59,6 @@
+     "./aws-budgets": "./lib/services/aws-budgets/index.js",
+     "./aws-cases": "./lib/services/aws-cases/index.js",
+     "./aws-cassandra": "./lib/services/aws-cassandra/index.js",
+-    "./aws-cdk": "./lib/services/aws-cdk/index.js",
+     "./aws-ce": "./lib/services/aws-ce/index.js",
+     "./aws-certificatemanager": "./lib/services/aws-certificatemanager/index.js",
+     "./aws-chatbot": "./lib/services/aws-chatbot/index.js",
+```
 
-### Checklist
-- [x] My code adheres to the [CONTRIBUTING GUIDE](https://github.com/aws/aws-cdk/blob/main/CONTRIBUTING.md) and [DESIGN GUIDELINES](https://github.com/aws/aws-cdk/blob/main/docs/DESIGN_GUIDELINES.md)
+**File**: `packages/aws-cdk-lib/aws-cdk/.jsiirc.json` (removed, +0/-13)
+```diff
+@@ -1,13 +0,0 @@
+-{
+-  "targets": {
+-    "java": {
+-      "package": "software.amazon.awscdk.services.cdk"
+-    },
+-    "dotnet": {
+-      "namespace": "Amazon.CDK.AWS.CDK"
+-    },
+-    "python": {
+-      "module": "aws_cdk.aws_cdk"
+-    }
+-  }
+-}
+```
+
+**File**: `packages/aws-cdk-lib/aws-cdk/README.md` (removed, +0/-39)
+```diff
+@@ -1,39 +0,0 @@
+-# AWS::CDK Construct Library
+-<!--BEGIN STABILITY BANNER-->
+-
+----
+-
+-![cfn-resources: Stable](https://img.shields.io/badge/cfn--resources-stable-success.svg?style=for-the-badge)
+-
+-> All classes with the `Cfn` prefix in this module ([CFN Resources]) are always stable and safe to use.
+->
+-> [CFN Resources]: https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_lib
+-
+----
+-
+-<!--END STABILITY BANNER-->
+-
+-This module is part of the [AWS Cloud Development Kit](https://github.com/aws/aws-cdk) project.
+-
+-```ts nofixture
+-import * as cdk from 'aws-cdk-lib/aws-cdk';
+-```
+-
+-<!--BEGIN CFNONLY DISCLAIMER-->
+-
+-There are no official hand-written ([L2](https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_lib)) constructs for this service yet. Here are some suggestions on how to proceed:
+-
+-- Search [Construct Hub for CDK construct libraries](https://constructs.dev/search?q=cdk)
+-- Use the automatically generated [L1](https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_l1_using) constructs, in the same way you would use [the CloudFormation AWS::CDK resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_CDK.html) directly.
+-
+-
+-<!--BEGIN CFNONLY DISCLAIMER-->
+-
+-There are no hand-written ([L2](https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_lib)) constructs for this service yet. 
+-However, you can still use the automatically generated [L1](https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_l1_using) constructs, and use this service exactly as you would using CloudFormation directly.
+-
+-For more information on the resources and properties available for this service, see the [CloudFormation documentation for AWS::CDK](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_CDK.html).
+-
+-(Read the [CDK Contributing Guide](https://github.com/aws/aws-cdk/blob/main/CONTRIBUTING.md) and submit an RFC if you are interested in contributing to this construct library.)
+-
+-<!--END CFNONLY DISCLAIMER-->
+```
+
+**File**: `packages/aws-cdk-lib/aws-cdk/index.ts` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+-export * from './lib';
+```
+
+**File**: `packages/aws-cdk-lib/aws-cdk/lib/index.ts` (removed, +0/-2)
+```diff
+@@ -1,2 +0,0 @@
+-// AWS::CDK Cloudformation Resources
+-export * from './cdk.generated';
+```
+
+**File**: `packages/aws-cdk-lib/index.ts` (modified, +0/-1)
+```diff
+@@ -53,7 +53,6 @@ export * as aws_braket from './aws-braket';
+ export * as aws_budgets from './aws-budgets';
+ export * as aws_cases from './aws-cases';
+ export * as aws_cassandra from './aws-cassandra';
+-export * as aws_cdk from './aws-cdk';
+ export * as aws_ce from './aws-ce';
+ export * as aws_certificatemanager from './aws-certificatemanager';
+ export * as aws_chatbot from './aws-chatbot';
+```
+
+**File**: `packages/aws-cdk-lib/package.json` (modified, +0/-1)
+```diff
+@@ -266,7 +266,6 @@
+     "./aws-budgets": "./aws-budgets/index.js",
+     "./aws-cases": "./aws-cases/index.js",
+     "./aws-cassandra": "./aws-cassandra/index.js",
+-    "./aws-cdk": "./aws-cdk/index.js",
+     "./aws-ce": "./aws-ce/index.js",
+     "./aws-certificatemanager": "./aws-certificatemanager/index.js",
+     "./aws-chatbot": "./aws-chatbot/index.js",
+```
+
+**File**: `packages/aws-cdk-lib/scripts/scope-map.json` (modified, +0/-7)
+```diff
+@@ -374,13 +374,6 @@
+       }
+     ]
+   },
+-  "aws-cdk": {
+-    "scopes": [
+-      {
+-        "namespace": "AWS::CDK"
+-      }
+-    ]
+-  },
+   "aws-ce": {
+     "scopes": [
+       {
+```
+
+---
+
+### Incident Patch 2: `e3c4bdb8` (2026-12-21)
+**Commit Message**: fix: external symlinks are not blocked during publishing (#40202)
+
+This is a follow-up to https://github.com/aws/aws-cdk-cli/pull/2177 and an alternative solution to https://github.com/aws/aws-cdk/pull/40189.
+
+The root problem is that symlinks are followed at publish time, which the CLI now allows switching off. Disallow external symlinks in publishing by default, with an option to turn it back on.
+
+Also in this PR:
+
+- Upgrades `cloud-assembly-schema` and `cloud-assembly-api`, update some code to match new API shapes.
 
 ----
 
-*By submi
+*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
 
-**File**: `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts` (modified, +1/-1)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -42,7 +42,7 @@ export interface renderAlarmConfigProps {
+@@ -18,7 +18,7 @@
+     "synthetic-examples": "cdk-generate-synthetic-examples"
+   },
+   "devDependencies": {
+-    "@aws-cdk/cloud-assembly-schema": "^55.7.0",
++    "@aws-cdk/cloud-assembly-schema": "^56",
+     "@nx/workspace": "^24",
+     "@types/node": "^20",
+     "@types/prettier": "2.6.0",
+```
+
+**File**: `packages/@aws-cdk/app-staging-synthesizer-alpha/test/app-staging-synthesizer.test.ts` (modified, +1/-0)
+```diff
+@@ -246,6 +246,7 @@ describe(AppStagingSynthesizer, () => {
+         source: {
+           packaging: 'zip',
+           path: `asset.${assetHash}`,
++          symlinks: 'FOLLOW_INTERNAL_REJECT_EXTERNAL' as cxschema.FileAssetSymlinks,
+         },
+         destinations: {
+           '000000000000-us-east-1-daac07d9': {
+```
+
+**File**: `packages/@aws-cdk/aws-ec2-alpha/README.md` (modified, +3/-3)
+```diff
+@@ -251,7 +251,7 @@ const subnet = new SubnetV2(this, 'Subnet', {
+   vpc: myVpc,
+   availabilityZone: 'eu-west-2a',
+   ipv4CidrBlock: new IpCidr('10.0.0.0/24'),
+-  subnetType: SubnetType.PRIVATE });
++  subnetType: SubnetType.PRIVATE_WITH_EGRESS });
  
-   /**
-    * When no alarms are provided on an update, removes previously existing alarms from the construct.
--   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
-+   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
-    *
-    * @default true
-    */
+ const dynamoEndpoint = new ec2.GatewayVpcEndpoint(this, 'DynamoEndpoint', {
+   service: ec2.GatewayVpcEndpointAwsService.DYNAMODB,
+@@ -442,10 +442,10 @@ const subnet = new SubnetV2(this, 'Subnet', {
+   availabilityZone: 'eu-west-2a',
+   ipv4CidrBlock: new IpCidr('10.0.0.0/24'),
+   ipv6CidrBlock: new IpCidr('2001:db8:1::/64'),
+-  subnetType: SubnetType.PRIVATE });
++  subnetType: SubnetType.PRIVATE_WITH_EGRESS });
+ 
+ myVpc.addEgressOnlyInternetGateway({
+-  subnets: [{subnetType: SubnetType.PRIVATE}],
++  subnets: [{subnetType: SubnetType.PRIVATE_WITH_EGRESS}],
+   destination: '::/60',
+ })
+ ```
 ```
 
-**File**: `packages/aws-cdk-lib/aws-dynamodb/lib/table-v2.ts` (modified, +1/-1)
+**File**: `packages/@aws-cdk/aws-kinesisanalytics-flink-alpha/README.md` (modified, +13/-2)
 ```diff
-@@ -1043,7 +1043,7 @@ export class TableV2 extends TableBaseV2 {
-     /*
-     * Feature flag set as the following may be a breaking change.
-     * @see https://github.com/aws/aws-cdk/pull/31097
--    * @see https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md
-+    * @see https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md
-     */
-     const resourcePolicy = FeatureFlags.of(this).isEnabled(cxapi.DYNAMODB_TABLEV2_RESOURCE_POLICY_PER_REPLICA)
-       ? (props.region === this.region ? this.resourcePolicy : props.resourcePolicy) || undefined
+@@ -24,12 +24,23 @@ guide](https://docs.aws.amazon.com/kinesisanalytics/latest/java/).
+ 
+ To create a new Flink application, use the `Application` construct:
+ 
+-[simple flink application](test/integ.application.lit.ts)
++```ts
++const flinkApp = new flink.Application(this, 'Application', {
++  code: flink.ApplicationCode.fromAsset(path.join(__dirname, 'code-asset')),
++  runtime: flink.Runtime.FLINK_2_2,
++});
++```
+ 
+ The `code` property can use `fromAsset` as shown above to reference a local jar
+ file in s3 or `fromBucket` to reference a file in s3.
+ 
+-[flink application using code from bucket](test/integ.application-code-from-bucket.lit.ts)
++```ts
++declare const bucket: s3.Bucket;
++new flink.Application(this, 'App', {
++  code: flink.ApplicationCode.fromBucket(bucket, 'my-app.jar'),
++  runtime: flink.Runtime.FLINK_2_2,
++});
++```
+ 
+ The `propertyGroups` property provides a way of passing arbitrary runtime
+ properties to your Flink application. You can use the
+```
+
+**File**: `packages/@aws-cdk/aws-kinesisanalytics-flink-alpha/rosetta/default.ts-fixture` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ // Fixture with packages imported, but nothing else
++import * as path from 'path';
+ import { Construct } from 'constructs';
+ import { Duration, Stack } from 'aws-cdk-lib';  
+ import * as ec2 from 'aws-cdk-lib/aws-ec2';
+```
+
+**File**: `packages/@aws-cdk/cx-api/package.json` (modified, +3/-3)
+```diff
+@@ -86,15 +86,15 @@
+   },
+   "dependencies": {
+     "semver": "^7.8.6",
+-    "@aws-cdk/cloud-assembly-api": "^2.5.0"
++    "@aws-cdk/cloud-assembly-api": "^3.1.1"
+   },
+   "peerDependencies": {
+-    "@aws-cdk/cloud-assembly-schema": ">=54.24.0"
++    "@aws-cdk/cloud-assembly-schema": ">=56.0.0"
+   },
+   "license": "Apache-2.0",
+   "devDependencies": {
+     "@aws-cdk/cdk-build-tools": "0.0.0",
+-    "@aws-cdk/cloud-assembly-schema": "^55.7.0",
++    "@aws-cdk/cloud-assembly-schema": "^56.0.0",
+     "@aws-cdk/pkglint": "0.0.0",
+     "@types/jest": "^29.5.14",
+     "@types/mock-fs": "^4.13.4",
+```
+
+**File**: `packages/aws-cdk-lib/NOTICE` (modified, +0/-23)
+```diff
+@@ -264,29 +264,6 @@ SOFTWARE.
+ 
+ ----------------
+ 
+-** json-source-map - https://www.npmjs.com/package/json-source-map
+-Copyright (c) 2017 Evgeny Poberezkin
+-
+-Permission is hereby granted, free of charge, to any person obtaining a copy
+-of this software and associated documentation files (the "Software"), to deal
+-in the Software without restriction, including without limitation the rights
+-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+-copies of the Software, and to permit persons to whom the Software is
+-furnished to do so, subject to the following conditions:
+-
+-The above copyright notice and this permission notice shall be included in all
+-copies or substantial portions of the Software.
+-
+-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+-SOFTWARE.
+-
+-----------------
+-
+ ** punycode - https://www.npmjs.com/package/punycode
+ Copyright Mathias Bynens <https://mathiasbynens.be/>
+ 
+```
+
+**File**: `packages/aws-cdk-lib/aws-elasticloadbalancingv2/README.md` (modified, +1/-1)
+```diff
+@@ -543,7 +543,7 @@ declare const vpc: ec2.Vpc;
+ const lb = new elbv2.NetworkLoadBalancer(this, 'LB', {
+   vpc,
+   vpcSubnets: {
+-    subnetType: ec2.SubnetType.PRIVATE,
++    subnetType: ec2.SubnetType.PRIVATE_WITH_EGRESS,
+   },
+ });
+ ```
 ```
 
 ---
 
-### Incident Patch 2: `84a96836` (2026-12-20)
-**Commit Message**: docs(ecs): fix root directory note in accessPointId doc (#40227)
+### Incident Patch 3: `fae9c733` (2026-12-21)
+**Commit Message**: fix(s3-deployment): "unable to calculate hash" when copying cross-region (#40208)
 
 ### Issue # (if applicable)
 
-Related to #10683 (point 4 only; the other points are feature requests).
+None
 
 ### Reason for this change
 
-The doc comment of `AuthorizationConfig.accessPointId` said: "If an access point is specified, the root directory value will be relative to the directory set for the access point." That is wrong. When an access point is used, Amazon ECS rejects a root directory other than `/` with: "When using an EFS access point, the root directory must either be set to "/" or be omitted." The published API reference therefore tells users to do something that fails at deploy time.
+The Node.js `BucketDeployment` handler (`@aws-cdk/aws-s3-deployment:modernResource`, introduced in #39435) fails whenever the destination bucket is in a different region than the handler's Lambda function:
+
+```
+Error: Unable to calculate hash for flowing readable stream
+```
+
+The handler addressed every bucket with one S3 client in its own region, created with `followRegionRedirects: true`. That option recovers from a request sent to the wrong region by sending it again to the region named in S3's 301 response. A streamed `PutObject` can't be sent again, because the first attempt has already consumed the body, so the SDK can't hash it for the retry.
+
+Both upload paths stream: an object deployed whole (`extract: false`), and each entry of an extracted archive. So every deployment to a bucket in another region fails. One example is a StackSet that copies its assets to a bucket in each target region.
+
+The existing integ tests didn't catch it, because they all deploy to a bucket in the same region as the handler.
 
 ### Description of changes
 
-Doc comment only. The wrong sentence is replaced with the matching sentence from the official Amazon ECS API reference for `EFSAuthorizationConfig.accessPointId`, copied verbatim: "If an access point is specified, the root directory value specified in the `EFSVolumeConfiguration` must either be omitted or set to `/` which will enforce the path set on the EFS access point." The existing transit encryption sentence and `@default` are kept.
+-
 
-Sources (wording copied from the first):
-- https://docs.aws.a
-
-**File**: `packages/aws-cdk-lib/aws-ecs/lib/base/task-definition.ts` (modified, +3/-2)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/CdkPipelineCfnActionStack.assets.json` (modified, +7/-7)
 ```diff
-@@ -1284,8 +1284,9 @@ export interface DockerVolumeConfiguration {
- export interface AuthorizationConfig {
-   /**
-    * The access point ID to use.
--   * If an access point is specified, the root directory value will be
--   * relative to the directory set for the access point.
-+   * If an access point is specified, the root directory value specified in the
-+   * EFSVolumeConfiguration must either be omitted or set to `/` which will enforce
-+   * the path set on the EFS access point.
-    * If specified, transit encryption must be enabled in the EFSVolumeConfiguration.
-    *
-    * @default No id
+@@ -16,16 +16,16 @@
+         }
+       }
+     },
+-    "5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a": {
++    "c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3": {
+       "displayName": "Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Code",
+       "source": {
+-        "path": "asset.5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a",
++        "path": "asset.c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3",
+         "packaging": "zip"
+       },
+       "destinations": {
+-        "12345678-test-region-f476d5cb": {
++        "12345678-test-region-220a0dfe": {
+           "bucketName": "cdk-hnb659fds-assets-12345678-test-region",
+-          "objectKey": "5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a.zip",
++          "objectKey": "c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3.zip",
+           "region": "test-region",
+           "assumeRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-file-publishing-role-12345678-test-region"
+         }
+@@ -46,16 +46,16 @@
+         }
+       }
+     },
+-    "ea469433bf4344be7d2c38a5f10eb3d54a4ae07472a892eb26e3fb78a46d50fd": {
++    "24d4d9ba42fd9ba21b103ddf6be70c1d80ec10dc4c58ce8950e881aba194a709": {
+       "displayName": "CdkPipelineCfnActionStack Template",
+       "source": {
+         "path": "CdkPipelineCfnActionStack.template.json",
+         "packaging": "file"
+       },
+       "destinations": {
+-        "12345678-test-region-98c782f0": {
++        "12345678-test-region-fb403441": {
+           "bucketName": "cdk-hnb659fds-assets-12345678-test-region",
+-          "objectKey": "ea469433bf4344be7d2c38a5f10eb3d54a4ae07472a892eb26e3fb78a46d50fd.json",
++          "objectKey": "24d4d9ba42fd9ba21b103ddf6be70c1d80ec10dc4c58ce8950e881aba194a709.json",
+           "region": "test-region",
+           "assumeRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-file-publishing-role-12345678-test-region"
+         }
 ```
 
----
-
-### Incident Patch 3: `0f2f0f62` (2026-12-20)
-**Commit Message**: docs(cloudwatch): correct the prefix for relative start values (#40229)
-
-### Issue # (if applicable)
-
-Related to #33754.
-
-### Reason for this change
-
-The doc comment for `start` says a relative value "must begin with -P". The CloudWatch Dashboard Body Structure page says it must begin with `-PT` for minutes or hours, and `-P` for days, weeks or months. The CDK text is wrong for minutes and hours.
-
-### Description of changes
-
-Replaced the sentence in the `start` doc comment with the wording from the official page, in `DashboardProps` and in the widget props of `GraphWidget`, `GaugeWidget`, `TableWidget` and `SingleValueWidget`. Only doc comments changed. The rest of the comment is unchanged, including the `M, H, D, W and M` sentence, which the official page also contains.
-
-Source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/CloudWatch-Dashboard-Body-Structure.html (see the `start` property).
-
-### Describe any new or updated permissions being added
-
-None.
-
-### Description of how you validated changes
-
-Doc comments only. No code or tests changed. I compared the new text with the official page.
-
-### Checklist
-- [x] My code adheres to the [CONTRIBUTING GUIDE](https:
-
-**File**: `packages/aws-cdk-lib/aws-cloudwatch/lib/dashboard.ts` (modified, +2/-1)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/CdkPipelineCfnActionStack.metadata.json` (modified, +0/-8)
 ```diff
-@@ -52,7 +52,8 @@ export interface DashboardProps {
-   /**
-    * The start of the time range to use for each widget on the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
+@@ -836,14 +836,6 @@
+         ]
+       }
+     },
+-    {
+-      "type": "aws:cdk:analytics:method",
+-      "data": {
+-        "addToPolicy": [
+-          {}
+-        ]
+-      }
+-    },
+     {
+       "type": "aws:cdk:analytics:method",
+       "data": {
 ```
 
-**File**: `packages/aws-cdk-lib/aws-cloudwatch/lib/graph.ts` (modified, +8/-4)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/CdkPipelineCfnActionStack.template.json` (modified, +1/-1)
 ```diff
-@@ -224,7 +224,8 @@ export interface GaugeWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -424,7 +425,8 @@ export interface GraphWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -752,7 +754,8 @@ export interface TableWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -884,7 +887,8 @@ export interface SingleValueWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
+@@ -361,7 +361,7 @@
+     ],
+     "Code": {
+      "S3Bucket": "cdk-hnb659fds-assets-12345678-test-region",
+-     "S3Key": "5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a.zip"
++     "S3Key": "c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3.zip"
+     },
+     "Environment": {
+      "Variables": {
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/asset.5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a/index.js` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+-"use strict";var Rt=Object.create;var F=Object.defineProperty;var It=Object.getOwnPropertyDescriptor;var Lt=Object.getOwnPropertyNames;var Pt=Object.getPrototypeOf,At=Object.prototype.hasOwnProperty;var C=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},kt=(t,e)=>{for(var r in e)F(t,r,{get:e[r],enumerable:!0})},le=(t,e,r,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of Lt(e))!At.call(t,i)&&i!==r&&F(t,i,{get:()=>e[i],enumerable:!(n=It(e,i))||n.enumerable});return t};var h=(t,e,r)=>(r=t!=null?Rt(Pt(t)):{},le(e||!t||!t.__esModule?F(r,"default",{value:t,enumerable:!0}):r,t)),Ot=t=>le(F({},"__esModule",{value:!0}),t);var ke=C(($r,Ae)=>{"use strict";var Z=class{constructor(e){this.value=e,this.next=void 0}},G=class{constructor(){this.clear()}enqueue(e){let r=new Z(e);this._head?(this._tail.next=r,this._tail=r):(this._head=r,this._tail=r),this._size++}dequeue(){let e=this._head;if(e)return this._head=this._head.next,this._size--,e.value}clear(){this._head=void 0,this._tail=void 0,this._size=0}get size(){return this._size}*[Symbol.iterator](){let e=this._head;for(;e;)yield e.value,e=e.next}};Ae.exports=G});var ze=C((jr,Oe)=>{"use strict";var Ht=ke(),Jt=t=>{if(!((Number.isInteger(t)||t===1/0)&&t>0))throw new TypeError("Expected `concurrency` to be a number from 1 and up");let e=new Ht,r=0,n=()=>{r--,e.size>0&&e.dequeue()()},i=async(s,c,...u)=>{r++;let d=(async()=>s(...u))();c(d);try{await d}catch{}n()},a=(s,c,...u)=>{e.enqueue(i.bind(null,s,c,...u)),(async()=>(await Promise.resolve(),r<t&&e.size>0&&e.dequeue()()))()},o=(s,...c)=>new Promise(u=>{a(s,u,...c)});return Object.defineProperties(o,{activeCount:{get:()=>r},pendingCount:{get:()=>e.size},clearQueue:{value:()=>{e.clear()}}}),o};Oe.exports=Jt});var Be=C((Wr,qe)=>{"use strict";qe.exports=N;function N(){this.pending=0,this.max=1/0,this.listeners=[],this.waiting=[],this.error=null}N.prototype.go=function(t){this.pending<this.max?_e(this,t):this.waiting.push(t)};N.prototype.wait=function(t){this.pending===0?t(this.error):this.listeners.push(t)};N.prototype.hold=function(){return je(this)};function je(t){t.pending+=1;var e=!1;return r;function r(i){if(e)throw new Error("callback called twice");if(e=!0,t.error=t.error||i,t.pending-=1,t.waiting.length>0&&t.pending<t.max)_e(t,t.waiting.shift());else if(t.pending===0){var a=t.listeners;t.listeners=[],a.forEach(n)}}function n(i){i(t.error)}}function _e(t,e){e(je(t))}});var He=C(ee=>{"use strict";var Q=require("fs"),X=require("util"),Ke=require("stream"),We=Ke.Readable,tr=Ke.PassThrough,rr=Be(),$=require("events").EventEmitter;ee.BufferSlicer=I;ee.FdSlicer=R;X.inherits(R,$);function R(t){$.call(this),this.fd=t,this.pend=new rr,this.pend.max=1,this.refCount=0}R.prototype.read=function(t,e,r,n,i){var a=this;a.pend.go(function(o){Q.read(a.fd,t,e,r,n,function(s,c,u){o(),i(s,c,u)})})};R.prototype.createReadStream=function(t){return new z(this,t)};R.prototype.ref=function(){this.refCount+=1};R.prototype.unref=function(){var t=this;if(t.refCount-=1,t.refCount<0)throw new Error("invalid unref");if(t.refCount>0)return;Q.close(t.fd,e);function e(r){r?t.emit("error",r):t.emit("close")}};X.inherits(z,We);function z(t,e){e=e||{},We.call(this,e),this.context=t,this.context.ref(),this.start=e.start||0,this.endOffset=e.end,this.pos=this.start}z.prototype._read=function(t){var e=this,r=Math.min(e._readableState.highWaterMark,t);if(e.endOffset!=null&&(r=Math.min(r,e.endOffset-e.pos)),r<=0){e.push(null),this._cleanup();return}e.context.pend.go(function(n){var i=Buffer.allocUnsafe(r);Q.read(e.context.fd,i,0,r,e.pos,function(a,o){a?e.destroy(a):o===0?(e.push(null),e._cleanup()):(e.pos+=o,e.push(i.slice(0,o))),n()})})};z.prototype._destroy=function(t,e){this._cleanup(),e(t)};z.prototype._cleanup=function(){this.context!=null&&(this.context.unref(),this.context=null)};X.inherits(I,$);function I(t){$.call(this),this.refCount=0,this.buffer=t}I.prototype.read=function(t,e,r,n,i){if(!(0<=e&&e<=t.length))throw new RangeError("offset outside buffer: 0 <= "+e+" <= "+t.length);if(n<0)throw new RangeError("position is negative: "+n);if(e+r>t.length&&(r=t.length-e),n+r>this.buffer.length&&(r=this.buffer.length-n),r<=0){setImmediate(function(){i(null,0)});return}this.buffer.copy(t,e,n,n+r),setImmediate(function(){i(null,r)})};I.prototype.createReadStream=function(t){t=t||{};var e=new tr(t);e.start=t.start||0,e.endOffset=t.end,e.pos=e.endOffset||this.buffer.length;for(var r=this.buffer.slice(e.start,e.pos),n=65536,i=0;;){var a=i+n;if(a>=r.length){i<r.length&&e.write(r.slice(i,r.length));break}e.write(r.slice(i,a)),i=a}return e.end(),e};I.prototype.ref=function(){this.refCount+=1};I.prototype.unref=function(){if(this.refCount-=1,this.refCount<0)throw new Error("invalid unref")}});var Ve=C((Jr,Je)=>{"use strict";var nr=new Int32Array([0,1996959894,3993919788,2567524794,124634137,1886057615,3915621685,2657392035,249268274,2044508324,3772115230,2547177864,162941995,2125561021,3887607047,242
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/asset.c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3/index.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++"use strict";var Rt=Object.create;var F=Object.defineProperty;var It=Object.getOwnPropertyDescriptor;var Lt=Object.getOwnPropertyNames;var Pt=Object.getPrototypeOf,At=Object.prototype.hasOwnProperty;var C=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},kt=(t,e)=>{for(var r in e)F(t,r,{get:e[r],enumerable:!0})},pe=(t,e,r,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of Lt(e))!At.call(t,i)&&i!==r&&F(t,i,{get:()=>e[i],enumerable:!(n=It(e,i))||n.enumerable});return t};var x=(t,e,r)=>(r=t!=null?Rt(Pt(t)):{},pe(e||!t||!t.__esModule?F(r,"default",{value:t,enumerable:!0}):r,t)),Ot=t=>pe(F({},"__esModule",{value:!0}),t);var Oe=C((Nr,ke)=>{"use strict";var Z=class{constructor(e){this.value=e,this.next=void 0}},G=class{constructor(){this.clear()}enqueue(e){let r=new Z(e);this._head?(this._tail.next=r,this._tail=r):(this._head=r,this._tail=r),this._size++}dequeue(){let e=this._head;if(e)return this._head=this._head.next,this._size--,e.value}clear(){this._head=void 0,this._tail=void 0,this._size=0}get size(){return this._size}*[Symbol.iterator](){let e=this._head;for(;e;)yield e.value,e=e.next}};ke.exports=G});var De=C((jr,ze)=>{"use strict";var Ht=Oe(),Jt=t=>{if(!((Number.isInteger(t)||t===1/0)&&t>0))throw new TypeError("Expected `concurrency` to be a number from 1 and up");let e=new Ht,r=0,n=()=>{r--,e.size>0&&e.dequeue()()},i=async(s,c,...u)=>{r++;let d=(async()=>s(...u))();c(d);try{await d}catch{}n()},a=(s,c,...u)=>{e.enqueue(i.bind(null,s,c,...u)),(async()=>(await Promise.resolve(),r<t&&e.size>0&&e.dequeue()()))()},o=(s,...c)=>new Promise(u=>{a(s,u,...c)});return Object.defineProperties(o,{activeCount:{get:()=>r},pendingCount:{get:()=>e.size},clearQueue:{value:()=>{e.clear()}}}),o};ze.exports=Jt});var Ke=C((Wr,Be)=>{"use strict";Be.exports=$;function $(){this.pending=0,this.max=1/0,this.listeners=[],this.waiting=[],this.error=null}$.prototype.go=function(t){this.pending<this.max?qe(this,t):this.waiting.push(t)};$.prototype.wait=function(t){this.pending===0?t(this.error):this.listeners.push(t)};$.prototype.hold=function(){return _e(this)};function _e(t){t.pending+=1;var e=!1;return r;function r(i){if(e)throw new Error("callback called twice");if(e=!0,t.error=t.error||i,t.pending-=1,t.waiting.length>0&&t.pending<t.max)qe(t,t.waiting.shift());else if(t.pending===0){var a=t.listeners;t.listeners=[],a.forEach(n)}}function n(i){i(t.error)}}function qe(t,e){e(_e(t))}});var Je=C(ee=>{"use strict";var Q=require("fs"),X=require("util"),We=require("stream"),He=We.Readable,tr=We.PassThrough,rr=Ke(),N=require("events").EventEmitter;ee.BufferSlicer=I;ee.FdSlicer=R;X.inherits(R,N);function R(t){N.call(this),this.fd=t,this.pend=new rr,this.pend.max=1,this.refCount=0}R.prototype.read=function(t,e,r,n,i){var a=this;a.pend.go(function(o){Q.read(a.fd,t,e,r,n,function(s,c,u){o(),i(s,c,u)})})};R.prototype.createReadStream=function(t){return new z(this,t)};R.prototype.ref=function(){this.refCount+=1};R.prototype.unref=function(){var t=this;if(t.refCount-=1,t.refCount<0)throw new Error("invalid unref");if(t.refCount>0)return;Q.close(t.fd,e);function e(r){r?t.emit("error",r):t.emit("close")}};X.inherits(z,He);function z(t,e){e=e||{},He.call(this,e),this.context=t,this.context.ref(),this.start=e.start||0,this.endOffset=e.end,this.pos=this.start}z.prototype._read=function(t){var e=this,r=Math.min(e._readableState.highWaterMark,t);if(e.endOffset!=null&&(r=Math.min(r,e.endOffset-e.pos)),r<=0){e.push(null),this._cleanup();return}e.context.pend.go(function(n){var i=Buffer.allocUnsafe(r);Q.read(e.context.fd,i,0,r,e.pos,function(a,o){a?e.destroy(a):o===0?(e.push(null),e._cleanup()):(e.pos+=o,e.push(i.slice(0,o))),n()})})};z.prototype._destroy=function(t,e){this._cleanup(),e(t)};z.prototype._cleanup=function(){this.context!=null&&(this.context.unref(),this.context=null)};X.inherits(I,N);function I(t){N.call(this),this.refCount=0,this.buffer=t}I.prototype.read=function(t,e,r,n,i){if(!(0<=e&&e<=t.length))throw new RangeError("offset outside buffer: 0 <= "+e+" <= "+t.length);if(n<0)throw new RangeError("position is negative: "+n);if(e+r>t.length&&(r=t.length-e),n+r>this.buffer.length&&(r=this.buffer.length-n),r<=0){setImmediate(function(){i(null,0)});return}this.buffer.copy(t,e,n,n+r),setImmediate(function(){i(null,r)})};I.prototype.createReadStream=function(t){t=t||{};var e=new tr(t);e.start=t.start||0,e.endOffset=t.end,e.pos=e.endOffset||this.buffer.length;for(var r=this.buffer.slice(e.start,e.pos),n=65536,i=0;;){var a=i+n;if(a>=r.length){i<r.length&&e.write(r.slice(i,r.length));break}e.write(r.slice(i,a)),i=a}return e.end(),e};I.prototype.ref=function(){this.refCount+=1};I.prototype.unref=function(){if(this.refCount-=1,this.refCount<0)throw new Error("invalid unref")}});var Ye=C((Jr,Ve)=>{"use strict";var nr=new Int32Array([0,1996959894,3993919788,2567524794,124634137,1886057615,3915621685,2657392035,249268274,2044508324,3772115230,2547177864,162941995,2125561021,3887607047,242
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/cross-account-support-stack-234567890123.metadata.json` (modified, +0/-16)
+```diff
+@@ -24,14 +24,6 @@
+         ]
+       }
+     },
+-    {
+-      "type": "aws:cdk:analytics:method",
+-      "data": {
+-        "addToPolicy": [
+-          {}
+-        ]
+-      }
+-    },
+     {
+       "type": "aws:cdk:analytics:method",
+       "data": {
+@@ -72,14 +64,6 @@
+         ]
+       }
+     },
+-    {
+-      "type": "aws:cdk:analytics:method",
+-      "data": {
+-        "addToPolicy": [
+-          {}
+-        ]
+-      }
+-    },
+     {
+       "type": "aws:cdk:analytics:method",
+       "data": {
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/manifest.json` (modified, +15/-1)
+```diff
+@@ -18,7 +18,7 @@
+         "validateOnSynth": false,
+         "assumeRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-deploy-role-12345678-test-region",
+         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-cfn-exec-role-12345678-test-region",
+-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-12345678-test-region/ea469433bf4344be7d2c38a5f10eb3d54a4ae07472a892eb26e3fb78a46d50fd.json",
++        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-12345678-test-region/24d4d9ba42fd9ba21b103ddf6be70c1d80ec10dc4c58ce8950e881aba194a709.json",
+         "requiresBootstrapStackVersion": 6,
+         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+         "additionalDependencies": [
+@@ -677,6 +677,20 @@
+           "@aws-cdk/aws-iam:importedUserAndGroupStackSafeDefaultPolicyName": {
+             "recommendedValue": true,
+             "explanation": "When enabled, the default policy of an imported user or group gets a name that includes the stack name"
++          },
++          "@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction": {
++            "recommendedValue": true,
++            "explanation": "When enabled, each CallAwsServiceCrossRegion task gets its own Lambda function and execution role",
++            "unconfiguredBehavesLike": {
++              "v2": true
++            }
++          },
++          "@aws-cdk/aws-events-targets:awsApiDedicatedFunction": {
++            "recommendedValue": true,
++            "explanation": "When enabled, each AwsApi event rule target gets its own Lambda function and execution role",
++            "unconfiguredBehavesLike": {
++              "v2": true
++            }
+           }
+         }
+       }
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/tree.json` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"version":"tree-0.1","tree":{"id":"App","path":"","constructInfo":{"fqn":"aws-cdk-lib.App","version":"0.0.0"},"children":{"CdkPipelineCfnActionStack":{"id":"CdkPipelineCfnActionStack","path":"CdkPipelineCfnActionStack","constructInfo":{"fqn":"aws-cdk-lib.Stack","version":"0.0.0"},"children":{"SourceBucketKey":{"id":"SourceBucketKey","path":"CdkPipelineCfnActionStack/SourceBucketKey","constructInfo":{"fqn":"aws-cdk-lib.aws_kms.Key","version":"0.0.0"},"children":{"Resource":{"id":"Resource","path":"CdkPipelineCfnActionStack/SourceBucketKey/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_kms.CfnKey","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::KMS::Key","aws:cdk:cloudformation:logicalId":"SourceBucketKey79929454","aws:cdk:cloudformation:props":{"keyPolicy":{"Statement":[{"Action":"kms:*","Effect":"Allow","Principal":{"AWS":{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":iam::12345678:root"]]}},"Resource":"*"}],"Version":"2012-10-17"}}}}}},"SourceBucket":{"id":"SourceBucket","path":"CdkPipelineCfnActionStack/SourceBucket","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.Bucket","version":"0.0.0"},"children":{"Resource":{"id":"Resource","path":"CdkPipelineCfnActionStack/SourceBucket/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.CfnBucket","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::S3::Bucket","aws:cdk:cloudformation:logicalId":"SourceBucketDDD2130A","aws:cdk:cloudformation:props":{"bucketEncryption":{"serverSideEncryptionConfiguration":[{"serverSideEncryptionByDefault":{"sseAlgorithm":"aws:kms","kmsMasterKeyId":{"Fn::GetAtt":["SourceBucketKey79929454","Arn"]}}}]},"tags":[{"key":"aws-cdk:auto-delete-objects","value":"true"},{"key":"aws-cdk:cr-owned:fae52604","value":"true"}],"versioningConfiguration":{"status":"Enabled"}}}},"Policy":{"id":"Policy","path":"CdkPipelineCfnActionStack/SourceBucket/Policy","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.BucketPolicy","version":"0.0.0"},"children":{"Resource":{"id":"Resource","path":"CdkPipelineCfnActionStack/SourceBucket/Policy/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.CfnBucketPolicy","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::S3::BucketPolicy","aws:cdk:cloudformation:logicalId":"SourceBucketPolicy703DFBF9","aws:cdk:cloudformation:props":{"bucket":{"Ref":"SourceBucketDDD2130A"},"policyDocument":{"Statement":[{"Action":["s3:DeleteObject*","s3:GetBucket*","s3:List*","s3:PutBucketPolicy"],"Effect":"Allow","Principal":{"AWS":{"Fn::GetAtt":["CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092","Arn"]}},"Resource":[{"Fn::GetAtt":["SourceBucketDDD2130A","Arn"]},{"Fn::Join":["",[{"Fn::GetAtt":["SourceBucketDDD2130A","Arn"]},"/*"]]}]}],"Version":"2012-10-17"}}}}}},"AutoDeleteObjectsCustomResource":{"id":"AutoDeleteObjectsCustomResource","path":"CdkPipelineCfnActionStack/SourceBucket/AutoDeleteObjectsCustomResource","constructInfo":{"fqn":"aws-cdk-lib.CustomResource","version":"0.0.0"},"children":{"Default":{"id":"Default","path":"CdkPipelineCfnActionStack/SourceBucket/AutoDeleteObjectsCustomResource/Default","constructInfo":{"fqn":"aws-cdk-lib.CfnResource","version":"0.0.0"}}}}}},"Custom::S3AutoDeleteObjectsCustomResourceProvider":{"id":"Custom::S3AutoDeleteObjectsCustomResourceProvider","path":"CdkPipelineCfnActionStack/Custom::S3AutoDeleteObjectsCustomResourceProvider","constructInfo":{"fqn":"aws-cdk-lib.CustomResourceProviderBase","version":"0.0.0"},"children":{"Staging":{"id":"Staging","path":"CdkPipelineCfnActionStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Staging","constructInfo":{"fqn":"aws-cdk-lib.AssetStaging","version":"0.0.0"}},"Role":{"id":"Role","path":"CdkPipelineCfnActionStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role","constructInfo":{"fqn":"aws-cdk-lib.CfnResource","version":"0.0.0"}},"Handler":{"id":"Handler","path":"CdkPipelineCfnActionStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler","constructInfo":{"fqn":"aws-cdk-lib.CfnResource","version":"0.0.0"}}}},"BucketDeployment":{"id":"BucketDeployment","path":"CdkPipelineCfnActionStack/BucketDeployment","constructInfo":{"fqn":"aws-cdk-lib.aws_s3_deployment.BucketDeployment","version":"0.0.0"},"children":{"CustomResourceHandler":{"id":"CustomResourceHandler","path":"CdkPipelineCfnActionStack/BucketDeployment/CustomResourceHandler","constructInfo":{"fqn":"aws-cdk-lib.aws_lambda.SingletonFunction","version":"0.0.0"}},"Asset1":{"id":"Asset1","path":"CdkPipelineCfnActionStack/BucketDeployment/Asset1","constructInfo":{"fqn":"aws-cdk-lib.aws_s3_assets.Asset","version":"0.0.0"},"children":{"Stage":{"id":"Stage","path":"CdkPipelineCfnActionStack/BucketDeployment/Asset1/Stage","constructInfo":{"fqn":"aws-cdk-lib.AssetStaging","version":"0.0.0"}},"AssetBucket":{"id":"AssetBucket","path":"CdkPipelineCfnActionStack/BucketDeployment/Asset1/AssetBucket","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.BucketBase","version":"0.0.0"}}}},"CustomResource":{"id":"CustomResource","path":"CdkP
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40244** (2026-12-21): fix: remove the AWS::CDK L1 module that CDK metadata already covers (@abidhasan-aws)
+- **PR #40242** (2026-12-21): chore(ci): regenerate metrics facades in the spec update workflow (@abidhasan-aws)
+- **PR #40241** (2026-12-21): chore(apigateway): warn when authorizationType is NONE from defaultMethodOptions or empty (@abidhasan-aws)
+- **PR #40239** (2026-12-21): feat: update L1 CloudFormation resource definitions (@aws-cdk-automation)
+- **PR #40238** (2026-12-21): feat(core): add `CustomResourceProviderRuntime.NODEJS_26_X` (@cdk-experimental-bot)
 - **PR #40232** (2026-12-20): docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (@stacks-the-beaver)
-- **PR #40231** (2026-12-20): docs(apigateway): correct parent prop doc for resource (@stacks-the-beaver)
-- **PR #40230** (2026-12-20): docs(ecs-patterns): remove misleading taskDefinition text from scheduled task definition options (@stacks-the-beaver)
-- **PR #40229** (2026-12-20): docs(cloudwatch): correct the prefix for relative start values (@stacks-the-beaver)
-- **PR #40228** (2026-12-20): docs(s3): remove claim that object lock cannot be enabled on existing buckets (@stacks-the-beaver)
-- **PR #40227** (2026-12-20): docs(ecs): fix root directory note in accessPointId doc (@stacks-the-beaver)
 
 ---
 
@@ -1426,37 +1766,6 @@ Doc comments only. No code or tests changed. I compared the new text with the of
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments
-
-**RULE**:
-When implementing operations in `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `247af66b`: docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `247af66b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

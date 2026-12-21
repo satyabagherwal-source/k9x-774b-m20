@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T22:37:11.473Z",
+  "last_updated": "2026-12-21T22:50:29.744Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166096,11 +166096,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-R1QH",
+      "id": "CD-BSVJ",
       "directive_title": "benchmarks): remove AACR from retrieval-only runs",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-R1QH-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BSVJ-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -177352,6 +177352,35 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-934D73-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-B19N",
+      "directive_title": "docs(changelog): noted the binary ninja backend open fix",
+      "source_repo": "stencil-hq-tern-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B19N-docs-changelog-noted-the-binary-ninja-backend-open-fix.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-FA5E42",
+      "directive_title": "docs(changelog): noted the binary ninja backend open fix",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "stencil-hq-tern",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FA5E42-docs-changelog-noted-the-binary-ninja-ba.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-086361",
+      "directive_title": "benchmarks): remove AACR from retrieval-only runs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-086361-benchmarks-remove-aacr-from-retrieval-on.md",
       "staged_date": "2026-12-21"
     }
   ]

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T22:37:06.973Z",
+  "updated_at": "2026-12-21T22:50:26.731Z",
   "stats": {
-    "total_discovered": 21455,
-    "approved_pending_harvest": 20408,
+    "total_discovered": 21467,
+    "approved_pending_harvest": 20420,
     "harvested_count": 0,
     "rejected_count": 1047,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20390,
-      "OFFICIAL_DOCUMENTATION": 613,
+      "COMMUNITY_AND_EXPERT": 20400,
+      "OFFICIAL_DOCUMENTATION": 615,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 166,
@@ -464712,6 +464712,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
         "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-B72C4D656B73": {
+      "id": "SRC-B72C4D656B73",
+      "url": "https://github.com/stencil-hq/tern",
+      "title": "https://github.com/stencil-hq/tern",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:49:53.212Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
+        "fileName": "stencil-hq-tern-learnings.md"
+      }
+    },
+    "SRC-088167CD0D28": {
+      "id": "SRC-088167CD0D28",
+      "url": "https://github.com/stencil-hq/tern/blob/c7cba00fcf518f2770845c699380237fb2b7eb81/app/tern-surface/src/icons.rs",
+      "title": "https://github.com/stencil-hq/tern/blob/c7cba00fcf518f2770845c699380237fb2b7eb81/app/tern-surface/src/icons.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:49:53.370Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
+        "fileName": "stencil-hq-tern-learnings.md"
+      }
+    },
+    "SRC-D47C7E30F18D": {
+      "id": "SRC-D47C7E30F18D",
+      "url": "https://github.com/stencil-hq/tern/blob/c7cba00fcf518f2770845c699380237fb2b7eb81/app/tern-icons/svg",
+      "title": "https://github.com/stencil-hq/tern/blob/c7cba00fcf518f2770845c699380237fb2b7eb81/app/tern-icons/svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:49:53.532Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
+        "fileName": "stencil-hq-tern-learnings.md"
+      }
+    },
+    "SRC-FCF0E92511D0": {
+      "id": "SRC-FCF0E92511D0",
+      "url": "https://img.shields.io/badge/cfn--resources-stable-success.svg?style=for-the-badge",
+      "title": "https://img.shields.io/badge/cfn--resources-stable-success.svg?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:23.849Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-AFD81FD3A4FB": {
+      "id": "SRC-AFD81FD3A4FB",
+      "url": "https://constructs.dev/search?q=cdk",
+      "title": "https://constructs.dev/search?q=cdk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:24.129Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-22828EC195C7": {
+      "id": "SRC-22828EC195C7",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_CDK.html",
+      "title": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_CDK.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:24.337Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-60649C823E37": {
+      "id": "SRC-60649C823E37",
+      "url": "https://github.com/aws/aws-cdk-cli/pull/2177",
+      "title": "https://github.com/aws/aws-cdk-cli/pull/2177",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:24.928Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-FCC15C6D5CA3": {
+      "id": "SRC-FCC15C6D5CA3",
+      "url": "https://github.com/aws/aws-cdk/pull/40189",
+      "title": "https://github.com/aws/aws-cdk/pull/40189",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:25.931Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-FFD80C019BFF": {
+      "id": "SRC-FFD80C019BFF",
+      "url": "https://docs.aws.amazon.com/kinesisanalytics/latest/java",
+      "title": "https://docs.aws.amazon.com/kinesisanalytics/latest/java",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:26.147Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-7E0C17E11E4B": {
+      "id": "SRC-7E0C17E11E4B",
+      "url": "https://www.npmjs.com/package/json-source-map",
+      "title": "https://www.npmjs.com/package/json-source-map",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:26.346Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-9E992FAC99E9": {
+      "id": "SRC-9E992FAC99E9",
+      "url": "https://www.npmjs.com/package/punycode",
+      "title": "https://www.npmjs.com/package/punycode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:26.542Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-B5D961F57971": {
+      "id": "SRC-B5D961F57971",
+      "url": "https://mathiasbynens.be/",
+      "title": "https://mathiasbynens.be/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T22:50:26.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
       }
     }
   }
