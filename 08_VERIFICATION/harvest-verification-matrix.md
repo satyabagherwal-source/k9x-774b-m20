@@ -20661,3 +20661,6 @@
 | `CYCLE-20261221-9W0F` | `2026-12-21T00:53:18.543Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15195` | Yes (`a59f42e2...`) |
 | `CYCLE-20261221-A1U2` | `2026-12-21T00:53:26.090Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15196` | Yes (`9940e011...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T00:54:03.459Z` | `caviraoss-longmemory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-0BF1FFD9` [Domain I] | Yes (`94b1f464...`) |
+| `CYCLE-20261221-9S7U` | `2026-12-21T01:49:12.858Z` | `joreilly/PeopleInSpace` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15197` | Yes (`f948f9b6...`) |
+| `CYCLE-20261221-9TZO` | `2026-12-21T01:49:15.156Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15198` | Yes (`ce54beea...`) |
+| `CYCLE-20261221-A06K` | `2026-12-21T01:49:23.180Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15199` | Yes (`f297b49d...`) |

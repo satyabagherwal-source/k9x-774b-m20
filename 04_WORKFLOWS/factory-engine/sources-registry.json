@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-21T00:12:48.212Z",
-    "lastVerified": "2026-12-21T00:12:48.212Z",
+    "lastChecked": "2026-12-21T01:49:21.446Z",
+    "lastVerified": "2026-12-21T01:49:21.446Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "ff22668dbfb2019bd5ef2e9462117f69f2479c002caf7e5ad5bd032a7f456138",
+    "contentHash": "f297b49d5ff17cabaf9527c533c72acf414f0e44cde5fe69c99b6f5f15ba8d63",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e7cac06e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T00:53:29.884Z",
-    "lastVerified": "2026-12-21T00:53:29.884Z",
+    "lastChecked": "2026-12-21T01:49:27.013Z",
+    "lastVerified": "2026-12-21T01:49:27.013Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -509,8 +508,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T18:12:10.441Z",
-    "lastVerified": "2026-12-20T18:12:10.441Z",
+    "lastChecked": "2026-12-21T01:49:11.380Z",
+    "lastVerified": "2026-12-21T01:49:11.380Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -2713,12 +2712,12 @@
     "lastVerified": "2026-12-20T07:03:43.871Z"
   },
   "crate-crate": {
-    "name": "crate/crate",
+    "name": "crate",
     "officialUrl": "https://github.com/crate/crate",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-19T19:06:50.077Z",
-    "lastVerified": "2026-12-19T19:06:50.077Z",
+    "lastChecked": "2026-12-21T01:49:14.361Z",
+    "lastVerified": "2026-12-21T01:49:14.361Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-crate",
@@ -2727,7 +2726,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "02a7eea3"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -6942,12 +6942,12 @@
     "officialUrl": "https://github.com/kubeshark/kubeshark",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T21:33:32.705Z",
-    "lastVerified": "2026-12-19T21:33:32.705Z",
+    "lastChecked": "2026-12-21T01:49:13.179Z",
+    "lastVerified": "2026-12-21T01:49:13.179Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubeshark-kubeshark",
-    "contentHash": "6946808180af692e66cdb700a978e09e21450a058a1116185dc3c9d1cdaad19f",
+    "contentHash": "ce54beea2498b61ef11e8f2932bca346902cd77a357efa813ca8e6f5158d0d73",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -7711,22 +7711,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "joreilly-peopleinspace": {
-    "name": "PeopleInSpace",
+    "name": "joreilly/PeopleInSpace",
     "officialUrl": "https://github.com/joreilly/PeopleInSpace",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-17T15:27:12.179Z",
-    "lastVerified": "2026-12-17T15:27:12.179Z",
+    "lastChecked": "2026-12-21T01:49:10.917Z",
+    "lastVerified": "2026-12-21T01:49:10.917Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-joreilly-peopleinspace",
-    "contentHash": "33b55723bb632a3d92810fd94b71735cef434a3577e968e4ead2f55a57d723d1",
+    "contentHash": "f948f9b67c39867b9f3d9ad16ea4d93983704e9ef635c4fb92148e40495fdc35",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "42f3d94e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "volcengine-openviking": {
     "name": "volcengine/OpenViking",
@@ -8599,12 +8598,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "pola-rs-polars": {
-    "name": "pola-rs/polars",
+    "name": "polars",
     "officialUrl": "https://github.com/pola-rs/polars",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T06:58:06.841Z",
-    "lastVerified": "2026-12-19T06:58:06.841Z",
+    "lastChecked": "2026-12-21T01:49:01.457Z",
+    "lastVerified": "2026-12-21T01:49:01.457Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pola-rs-polars",
@@ -8613,7 +8612,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4d5208aa"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B",
@@ -10512,9 +10512,9 @@
   "melihandic-deep-in-gsc": {
     "name": "deep-in-gsc",
     "officialUrl": "https://github.com/melihandic/deep-in-gsc",
-    "lastChecked": "2026-12-15T06:35:55.464Z",
+    "lastChecked": "2026-12-21T01:49:03.837Z",
     "revisionIdentifier": "bf8cb859",
-    "lastVerified": "2026-12-15T06:35:55.464Z"
+    "lastVerified": "2026-12-21T01:49:03.837Z"
   },
   "chrisbanes-skills": {
     "name": "chrisbanes/skills",

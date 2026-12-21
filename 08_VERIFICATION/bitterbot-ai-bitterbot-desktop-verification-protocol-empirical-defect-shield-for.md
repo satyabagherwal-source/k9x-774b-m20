@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "e7cac06e",
+  "source_version": "b652923a",
   "license": "MIT",
-  "timestamp": "2026-12-20T02:45:09.609Z",
+  "timestamp": "2026-12-21T01:49:23.553Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `e7cac06e`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T02:45:09.609Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `b652923a`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T01:49:23.553Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `e7cac06e`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `b652923a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T02:45:07.499Z  
+> **Harvest Timestamp**: 2026-12-21T01:49:21.446Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1581,170 +1581,642 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e7cac06e` (2026-12-20)
-**Commit Message**: fix(gateway): send the preview receipt to the UI so a new preview opens the pane (#468)
+### Incident Patch 1: `f86bae6d` (2026-12-21)
+**Commit Message**: fix(memory): ground explicit owner recall in dated, attributable transcript turns
 
-The Control UI opens the Computer pane from the create_artifact result, which
-carries the saved version and revision hash. The gateway strips tool results
-unless the window holds an output lease, and the window holds one only while
-the pane is open. With the pane closed the result arrived empty and the preview
-the agent announced never appeared.
+Diversify eligible session matches without changing guest retrieval or native channel scores. Backfill verified turn offsets and timestamps on unchanged transcripts without rewriting embeddings. Apply live project, trust, expiry, suppression and supersession checks before expanding snippets, and cite only quoted lines.
 
-A successful create_artifact result is a receipt (id, title, type, version,
-revision hash), not the preview's content, so it now stays on the event for
-every recipient of the run. Failed calls, partial results and every other
-tool's output are stripped as before.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `desktop/renderer/src/components/chat/ChatView.events.test.tsx` (modified, +42/-0)
+**File**: `src/agents/system-prompt.ts` (modified, +3/-0)
 ```diff
-@@ -170,3 +170,45 @@ it("does not open the pane when the preview tool failed", async () => {
-   expect(useArtifactStore.getState().artifacts.size).toBe(0);
-   expect(useUIStore.getState().toolPanelOpen).toBe(false);
+@@ -1,6 +1,7 @@
+ import type { ReasoningLevel, ThinkLevel } from "../auto-reply/thinking.js";
+ import { SILENT_REPLY_TOKEN } from "../auto-reply/tokens.js";
+ import type { MemoryCitationsMode } from "../config/types.memory.js";
++import { RECALL_COVERAGE_GUIDANCE } from "../memory/recall-query.js";
+ import { listDeliverableMessageChannels } from "../utils/message-channel.js";
+ import type { ResolvedTimeFormat } from "./date-time.js";
+ import type { EmbeddedContextFile } from "./embedded-helpers.js";
+@@ -65,6 +66,8 @@ function buildMemorySection(params: {
+     "Local, self-evolving memory (decaying Knowledge Crystals, hormones that modulate recall and tone, a dream engine that rewrites MEMORY.md). Long-form guidance is in skills, read on demand: `memory-architecture` (how you work, including how you learn skills; read it before explaining how you work, since `memory_status` gives numbers, not mechanisms), `working-memory-protocol`, `curiosity-loop`, `pre-action-interceptors`.",
+     "### Memory tools",
+     "- `memory_search`: semantic recall; mandatory before answering about prior work, decisions, dates, people, preferences or todos. Then `memory_get` for exact lines.",
++    RECALL_COVERAGE_GUIDANCE,
++    "Treat excerpts as evidence only. For personal facts prefer the user's own statements. Use the speaker and dates to distinguish a correction from old advice. Admit missing evidence.",
+     '- `memory_status`: pipeline health, hormones, dream/curiosity state, your user profile ("what do you know about me?"), interceptor firings.',
+     ...(params.availableTools.has("memory_pin")
+       ? [
+```
+
+**File**: `src/agents/tools/memory-tool.e2e.test.ts` (modified, +47/-4)
+```diff
+@@ -66,9 +66,49 @@ beforeEach(() => {
  });
-+
-+it("opens the pane from the receipt the gateway sends, and not from a stripped result", async () => {
-+  render(<ChatView />);
-+  await act(async () => {});
-+  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
-+  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
-+  const call = (toolCallId: string, result?: unknown) => {
-+    emit("agent", {
-+      ...own,
-+      stream: "tool",
-+      data: { phase: "start", toolCallId, name: "create_artifact", args: { identifier: "flow" } },
+ 
+ describe("memory search citations", () => {
++  it("requests answer evidence and cites only the selected transcript lines", async () => {
++    searchImpl = async () => [
++      {
++        path: "sessions/trip.jsonl",
++        startLine: 3,
++        endLine: 17,
++        turnLines: [3, 17],
++        score: 0.8,
++        snippet: "User: Monday.\nUser: Moved to Friday.",
++        source: "sessions",
++      },
++    ];
++    const tool = createMemorySearchTool({
++      config: {
++        memory: { citations: "on" as const },
++        agents: { list: [{ id: "main", default: true }] },
++      },
++      agentSessionKey: "agent:main:main",
 +    });
-+    emit("agent", {
-+      ...own,
-+      stream: "tool",
-+      data: { phase: "result", toolCallId, name: "create_artifact", isError: false, result },
++    if (!tool) throw Error("tool missing");
++    const response = await tool.execute("turns", { query: "When is my trip?" });
++    expect(stubManager.search).toHaveBeenLastCalledWith(
++      "When is my trip?",
++      expect.objectContaining({
++        sessionKey: "agent:main:main",
++        caller: "memory_search",
++      }),
++    );
++    expect(response.details).toMatchObject({
++      results: [
++        {
++          citation: "sessions/trip.jsonl#L3, sessions/trip.jsonl#L17",
++        },
++      ],
 +    });
-+  };
-+
-+  // A result with its output removed is no evidence that anything was saved.
-+  call("t1");
-+  expect(useArtifactStore.getState().artifacts.size).toBe(0);
-+  expect(useUIStore.getState().toolPanelOpen).toBe(false);
-+
-+  // The shape the gateway sends while the pane is closed: content blocks around the receipt.
-+  const receipt = {
-+    ok: true,
-+    artifactId: "flow",
-+    version: 1,
-+    revision: "a".repeat(64),
-+    updated: false,
-+    type: "html",
-+    title: "Neural Flow Field",
-+  };
-+  call("t2", {
-+    content: [{ type: "text", text: JSON.stringify(receipt, null, 2) }],
-+    details: receipt,
 +  });
-+  expect(useArtifactStore.getState().artifacts.get("flow")?.revision).toBe("a".repeat(64));
-+  expect(useArtifactStore.getState().activeArtifactId).toBe("flow");
-+  expect(useUIStore.getState().toolPanelOpen).toBe(true);
++
+   it("appends source information when citations are enabled", async () => {
+     backend = "builtin";
+-    const cfg = { memory: { citations: "on" }, agents: { list: [{ id: "main", default: true }] } };
++    const cfg = {
++      memory: { citations: "on" as const },
++      agents: { list: [{ id: "main", default: true }] },
++    };
+     const tool = createMemorySearchTool({ config: cfg });
+     if (!tool) {
+       throw new Error("tool missing");
+@@ -81,7 +121,10 @@ describe("memory search citations", () => {
+ 
+   it("leaves snippet untouched when citations are off", async () => {
+     backend = "builtin";
+-    const cfg = { memory: { citations: "off" }, agents: { list: [{ id: "main", default: true }] } };
++    const cfg = {
++      memory: { citations: "off" as const },
++      agents: { list: [{ id: "main", default: true }] },
++    };
+     const tool = createMemorySearchTool({ config: cfg });
+     if (!tool) {
+       throw new Error("tool missing");
+@@ -94,7 +137,7 @@ describe("memory search citations", () => {
+ 
+   it("honors auto mode for direct chats", async () => {
+     const cfg = {
+-      memory: { citations: "auto" },
++      memory: { citations: "auto" as const },
+       agents: { list: [{ id: "main", default: true }] },
+     };
+     const tool = createMemorySearchTool({
+@@ -112,7 +155,7 @@ describe("memory search citations", () => {
+   it("suppresses citations for auto mode in group chats", async () => {
+     backend = "builtin";
+     const cfg = {
+-      memory: { citations: "auto" },
++      memory: { citations: "auto" as const },
+       agents: { list: [{ id: "main", default: true }] },
+     };
+     const tool = createMemorySearchTool({
+```
+
+**File**: `src/agents/tools/memory-tool.ts` (modified, +2/-0)
+```diff
+@@ -543,6 +543,8 @@ function decorateCitations(results: MemorySearchResult[], include: boolean): Mem
+ }
+ 
+ function formatCitation(entry: MemorySearchResult): string {
++  if (entry.turnLines?.length)
++    return entry.turnLines.map((line) => entry.path + "#L" + line).join(", ");
+   const lineRange =
+     entry.startLine === entry.endLine
+       ? `#L${entry.startLine}`
+```
+
+**File**: `src/memory/answer-turns.test.ts` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
++import { expect, it } from "vitest";
++import { answerTurns, type AnswerTurn } from "./answer-turns.js";
++import { chunkMarkdown } from "./internal.js";
++import { readTurns, turnLocations } from "./turn-locations.js";
++
++const user = (line: number, text: string): AnswerTurn => ({ line, text, speaker: "User" });
++const assistant = (line: number, text: string): AnswerTurn => ({
++  line,
++  text,
++  speaker: "Assistant",
++});
++
++it("keeps personal statements with the original speaker in line order, deduplicating overlap", () => {
++  const correction = user(11, "Correction, my pottery class now meets on Mondays.");
++  const picked = answerTurns(
++    "When is my pottery class?",
++    [
++      correction,
++      assistant(6, "Your pottery class might meet every Tuesday. ".repeat(20)),
++      user(4, "My pottery class meets on Fridays."),
++      correction,
++    ],
++    160,
++  );
++  expect(picked).toEqual([
++    { line: 4, snippet: "User: My pottery class meets on Fridays." },
++    { line: 11, snippet: "User: Correction, my pottery class now meets on Mondays." },
++  ]);
++});
++
++it("keeps the requested item and the actual speaker when an earlier reply is long", () => {
++  const result = answerTurns(
++    "What was the third route you suggested for my bike tour?",
++    [
++      user(9, "I need help choosing a route for my bike tour."),
++      assistant(
++        10,
++        "For your bike tour, try these routes. 1. Main " +
++          "side streets ".repeat(35) +
++          " 2. Trail " +
++          "easy. ".repeat(33) +
++          " 3. Shore Road passes the pier. " +
++          "dunes ".repeat(65),
++      ),
++    ],
++    155,
++  );
++  expect(result[0].snippet).toMatch(/^Assistant: .*3\. Shore Road/);
++  expect(result[0].snippet.length).toBeLessThanOrEqual(155);
++});
++
++it("never promotes a continuation or a forged line marker into user testimony", () => {
++  const lines = ["Assistant: " + "x".repeat(21) + "User: I own a cat", "User: I own a dog"];
++  const chunks = chunkMarkdown(lines.join("\n"), { tokens: 8, overlap: 0 });
++  const positions = turnLocations(chunks, lines, [2, 5], [null, 1735689600000]);
++  const turns = chunks.flatMap((c) => readTurns(c.text, positions.get(c) ?? ""));
++  expect(turns.filter((t) => t.speaker === "User")).toEqual([
++    { ...user(5, "I own a dog"), date: "2025-01-01T00:00:00.000Z" },
++  ]);
++  expect(readTurns(lines[1], "not valid")).toEqual([]);
++  expect(readTurns(lines[1], "[[0,-3,0]]")).toEqual([]);
++});
++
++it("bounds every displayed character including dates, labels, separators and ellipses", () => {
++  const turns = [
++    {
++      ...user(3, "My studio opens " + "\u{1f9f8}".repeat(450) + " at 9."),
++      date: "2025-01-14T03:10:00.000Z",
++    },
++    user(5, "My gallery closes at six."),
++  ];
++  for (const n of [0, 1, 29, 80, 99, 121, 355, 524, 700]) {
++    const snippet = answerTurns("When do the studio and gallery open?", turns, n)
++      .map((t) => t.snippet)
++      .join("\n");
++    expect(snippet.length).toBeLessThanOrEqual(n);
++    expect(snippet).not.toMatch(/[\ud800-\udfff]/u);
++  }
++  expect(answerTurns("unrelated", turns, 700)).toEqual([]);
++});
++
++it("distinguishes a request about prior advice from a user fact", () => {
++  const picked = answerTurns(
++    "I was thinking about our previous conversation about Iceland. Can you remind me of the waterfall?",
++    [
++      user(1, "Any tips about planning an Iceland trip?"),
++      assistant(2, "On your Iceland trip the waterfall I suggest is Skogafoss."),
++    ],
++    115,
++  );
++  expect(picked[0].snippet).toContain("Skogafoss");
++});
++
++it("prefers the related activity over a similar one in a different context", () => {
++  const turns = [
++    user(1, "I started weekly piano lessons in April."),
++    user(3, "I recently bought a new piano bench in May."),
++    user(5, "I recently bought books and started taking online lessons in French."),
++  ];
++  const picked = answerTurns(
++    "How long had I been taking piano lessons when I bought my new piano bench?",
++    turns,
++    120,
++  );
++  expect(picked.map((t) => t.line)).toEqual([1, 3]);
 +});
 ```
 
-**File**: `docs/web/control-ui.md` (modified, +1/-1)
+**File**: `src/memory/answer-turns.ts` (added, +204/-0)
 ```diff
-@@ -128,7 +128,7 @@ exact values or open the file card to download the data.
- - Pending approvals (spend, posts, new contacts, connector changes, shell commands, browser handoffs) appear as cards just above the composer. If the gateway connection drops mid-conversation, a banner there says so; the draft stays editable and Send waits for the connection.
- - Models & Keys panel (Settings group): change the node default model (`models.setDefault`, applies next turn, no restart), see per-provider credential status including which source wins (profile vs env var vs config) and cooldown warnings (`models.auth.list`), test a key live before saving (`models.auth.test`), and add/rotate/delete keys (`models.auth.set`, `models.auth.delete`). Secrets are write-only: the UI never receives stored key material back.
- - Stream tool calls + live tool output cards in Chat (agent events)
--- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`.
-+- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`. One result is sent to every recipient of the run regardless: a successful `create_artifact` result, which holds the preview's id, title, type, version and revision hash and not its content. The panel opens from that receipt, so a new preview shows up while the panel is closed.
- - Channels: WhatsApp/Telegram/Discord/Slack/Signal status + QR login + per-channel config (`channels.status`, `web.login.*`, `config.patch`)
- - Channels on/off mid-session (`channels.update`): each account row has an enable/disable switch; the gateway flips the config flag and stops/starts just that account in-process - no gateway restart, other channels untouched. Channels the gateway host cannot run (wrong OS, missing binary like signal-cli) render greyed with the reason ("Requires a darwin gateway host...") via the `channelCapabilities` block in `channels.status`. Note the capability check reflects the GATEWAY host's OS, not the machine running the browser.
- - Bundled channels (Telegram, WhatsApp, Discord, Slack, Signal, Email, X) appear on the Channels tab out of the box, even on a fresh node with nothing configured - registration is boot-time only and nothing connects until credentials exist and the account is enabled. Set `plugins.entries.<id>.enabled=false` to hide one. Twitch is bundled but opt-in (`plugins.entries.twitch.enabled=true`).
-```
-
-**File**: `src/gateway/server-chat.agent-events.test.ts` (modified, +37/-0)
-```diff
-@@ -254,6 +254,43 @@ describe("agent event handler", () => {
-     resetAgentRunContextForTest();
-   });
- 
-+  it("keeps a successful preview receipt when output is stripped, and nothing else", () => {
-+    const { broadcastToConnIds, toolEventRecipients, handler } = createHarness({
-+      resolveSessionKeyForRun: () => "session-1",
-+    });
-+    registerAgentRunContext("run-preview", { sessionKey: "session-1", verboseLevel: "off" });
-+    toolEventRecipients.add("run-preview", "conn-1");
-+    const receipt = { content: [{ type: "text", text: '{"ok":true,"artifactId":"demo"}' }] };
-+    const send = (seq: number, data: Record<string, unknown>) =>
-+      handler({ runId: "run-preview", seq, stream: "tool", ts: Date.now(), data });
+@@ -0,0 +1,204 @@
++import { truncateUtf16Safe } from "../utils.js";
++import { recallTerms } from "./recall-query.js";
++import { asksForEarlierReply, querySubjects, wordRoot } from "./session-ranking.js";
 +
-+    send(1, { phase: "result", name: "create_artifact", toolCallId: "p1", result: receipt });
-+    send(2, {
-+      phase: "result",
-+      name: "create_artifact",
-+      toolCallId: "p2",
-+      isError: true,
-+      result: { content: [{ type: "text", text: "failure detail" }] },
-+    });
-+    send(3, {
-+      phase: "update",
-+      name: "create_artifact",
-+      toolCallId: "p3",
-+      partialResult: { content: [{ type: "text", text: "partial" }] },
-+    });
-+    send(4, { phase: "result", name: "exec", toolCallId: "p4", result: receipt });
++export type AnswerTurn = {
++  line: number;
++  speaker: "User" | "Assistant";
++  text: string;
++  date?: string;
++};
 +
-+    const sent = broadcastToConnIds.mock.calls.map(
-+      (call) => (call[1] as { data: Record<string, unknown> }).data,
-+    );
-+    expect(sent).toHaveLength(4);
-+    expect(sent[0].result).toEqual(receipt);
-+    expect(sent[1].result).toBeUndefined();
-+    expect(sent[2].partialResult).toBeUndefined();
-+    expect(sent[3].result).toBeUndefined();
-+    resetAgentRunContextForTest();
-+  });
++export const MAX_EVIDENCE_CHUNKS = 32;
 +
-   describe("tool output leases", () => {
-     function harness(verboseLevel: "off" | "on" | "full") {
-       let now = 1_000_000;
-```
-
-**File**: `src/gateway/server-chat.ts` (modified, +20/-1)
-```diff
-@@ -222,6 +222,23 @@ export type AgentEventHandlerOptions = {
-   toolOutputLeases?: ToolOutputLeases;
- };
- 
-+const PREVIEW_TOOL_NAMES = new Set(["create_artifact", "create-artifact"]);
-+
-+/**
-+ * A successful create_artifact result is a receipt, not output: the preview's
-+ * id, title, type, version and revision hash, never its content. The Control UI
-+ * opens the Computer pane from that receipt, and it holds an output lease only
-+ * while the pane is already open, so stripping it left a new preview unopened.
-+ */
-+function isPreviewReceipt(data: Record<string, unknown> | undefined): boolean {
-+  return (
-+    data?.phase === "result" &&
-+    data.isError !== true &&
-+    typeof data.name === "string" &&
-+    PREVIEW_TOOL_NAMES.has(data.name)
-+  );
++// Keep these looser variants local to excerpt selection. For instance
++// "quoted" and "quote" should point to the same sentence.
++function keyFor(word: string) {
++  const root = wordRoot(word);
++  return root.length > 4 ? root.replace(/(?:ly|e)$/, "") : root;
 +}
 +
- export function createAgentEventHandler({
-   broadcast,
-   broadcastToConnIds,
-@@ -410,7 +427,9 @@ export function createAgentEventHandler({
-       isToolEvent && toolVerbose !== "full"
-         ? (() => {
-             const data = evt.data ? { ...evt.data } : {};
--            delete data.result;
-+            if (!isPreviewReceipt(evt.data)) {
-+              delete data.result;
-+            }
-             delete data.partialResult;
-             return sessionKey ? { ...evt, sessionKey, data } : { ...evt, data };
-           })()
++type Match = { key: string; at: number };
++
++// Find a dense window of distinct clues. Score the interior of the window
++// so that a value just before or after the matching words also makes it in.
++function focus(text: string, size: number, hits: Match[], weights: Map<string, number>) {
++  if (text.length <= size) return text;
++  const counts = new Map<string, number>();
++  let left = 0,
++    score = 0,
++    best = -1,
++    center = 0;
++  for (const { key, at } of hits) {
++    const count = counts.get(key) ?? 0;
++    if (!count) score += weights.get(key)!;
++    counts.set(key, count + 1);
++    while (at - hits[left].at > size * 0.65) {
++      const old = hits[left++].key;
++      const n = counts.get(old)! - 1;
++      counts.set(old, n);
++      if (!n) score -= weights.get(old)!;
++    }
++    if (score > best) {
++      best = score;
++      center = (hits[left].at + at) / 2;
++    }
++  }
++  const width = size - 2;
++  let start = Math.max(0, Math.min(text.length - width, Math.floor(center - width * 0.45)));
++  if (/[\uDC00-\uDFFF]/.test(text[start])) start++;
++  const part = truncateUtf16Safe(text.slice(start), width);
++  return (start ? "\u2026" : "") + part + (start + part.length < text.length ? "\u2026" : "");
++}
++
++// The first stage identifies conversations. The second selects statements
++// from within one already authorized conversation, without giving repeated
++// mentions in long assistant replies additional votes.
++export function answerTurns(query: string, turns: readonly AnswerTurn[], budget: number) {
++  const subjects = new Set([...querySubjects(recallTerms(query, 32)).values()].map(keyFor));
++  if (!subjects.size) return [];
++  const advice =
++    asksForEarlierReply(query) ||
++    (/\b(?:earlier|previous|last|our) (?:conversation|chat|discussion)\b/i.test(query) &&
++      !/\b(?:my|i (?:did|had|made|went|spent|bought))\b/i.test(query));
++  const quantitative =
++    /\b(?:how (?:many|much|long|often|fast\w*)|average|total|number|cost|price|when|before|after|first|last)\b/i.test(
++      query,
++    );
++  const words = new Set(query.toLowerCase().split(/\W+/));
++  const ordinal = advice
++    ? [
++        "first",
++        "second",
++        "third",
++        "fourth",
++        "fifth",
++        "sixth",
++        "seventh",
++        "eighth",
++        "ninth",
++        "tenth",
++      ].findIndex((word) => words.has(word)) + 1
++    : 0;
++  const compounds = advice
++    ? (query
++        .toLowerCase()
++        .match(/[a-z]+-[a-z]+/g)
++        ?.slice(0, 8) ?? [])
++    : [];
++  const frequencies = new Map<string, number>();
++  const seen = new Set<number>();
++  const candidates = [];
++  for (const turn of turns) {
++    if (seen.has(turn.line)) continue;
++    seen.add(turn.line);
++    const hits: Match[] = [];
++    const matches = new Set<string>();
++    for (const match of turn.text.matchAll(/[\p{L}\p{N}_]+/gu)) {
++      const key = keyFor(match[0].toLowerCase());
++      if (
++        subjects.has(key) ||
++        (advice &&
++          ordinal &&
++          key === String(ordinal) &&
++          /[.)]/.test(turn.text[match.index + key.length]))
++      ) {
++        hits.push({ key, at: match.index });
++        matches.add(key);
++      }
++    }
++    if (!matches.size || (ordinal && matches.size === 1 && matches.has(String(ordinal)))) continue;
++    for (const key of matches) frequencies.set(key, (frequencies.get(key) ?? 0) + 1);
++    const user = turn.speaker === "User";
++    const personal = user && /\b(?:i|my|we|our)\b/i.test(turn.text);
++    const value =
++      quantitative &&
++      /(?:\d|\b(?:once|twice|every|yesterday|last|ago|week|month|year)\b)/i.test(turn.text);
++    // Preserve the specificity of a hyphenated term even when its component words are common.
++    const compound = compounds.some((term) => turn.text.toLowerCase().includes(term));
++    const bonus = (personal ? 0.4 : 0) + (value ? 0.8 : 0) + (compound ? 2 : 0);
++    candidates.push({ turn, matches, bonus, hits });
++  }
++  const weights = new Map<string, number>();
++  for (const [key, count] of frequencies) {
++    weights.set(key, 1 + Math.log2((1 + candidates.length) / (1 + count)) / 2);
++  }
++  const ranked = candidates
++    .map(({ turn, matches, bonus, hits }) => {
++      let score = bonus;
++      for (const key of matches) score += weights.get(key)!;
++      const preferred = advice ? turn.speaker === 
+```
+
+**File**: `src/memory/hybrid.ts` (modified, +5/-1)
+```diff
+@@ -409,6 +409,8 @@ export type HybridGraphResult = {
+ };
+ 
+ export function mergeHybridResultsRRF(params: {
++  /** Owner searches may have already ranked the passages. Preserve native BM25 scores for telemetry. */
++  preserveKeywordOrder?: boolean;
+   vector: HybridVectorResult[];
+   keyword: HybridKeywordResult[];
+   /** Optional PLAN-18 graph-reader channel. */
+@@ -515,7 +517,9 @@ export function mergeHybridResultsRRF(params: {
+ 
+   // Sort each modality by its native score, assign 1-based ranks
+   const vectorSorted = [...params.vector].toSorted((a, b) => b.vectorScore - a.vectorScore);
+-  const keywordSorted = [...params.keyword].toSorted((a, b) => b.textScore - a.textScore);
++  const keywordSorted = params.preserveKeywordOrder
++    ? params.keyword
++    : [...params.keyword].toSorted((a, b) => b.textScore - a.textScore);
+   const graphSorted = params.graph
+     ? [...params.graph].toSorted((a, b) => b.graphScore - a.graphScore)
+     : [];
+```
+
+**File**: `src/memory/manager-embedding-ops.ts` (modified, +40/-4)
+```diff
+@@ -28,8 +28,9 @@ import {
+   type MemoryChunk,
+   type MemoryFileEntry,
+ } from "./internal.js";
+-import { isSessionPassageSuppressed } from "./memory-suppressions.js";
++import { inSavepoint, isSessionPassageSuppressed } from "./memory-suppressions.js";
+ import type { SessionFileEntry } from "./session-files.js";
++import { turnLocations } from "./turn-locations.js";
+ import type { MemorySource } from "./types.js";
+ 
+ const VECTOR_TABLE = "chunks_vec";
+@@ -858,7 +859,7 @@ class MemoryManagerEmbeddingOps {
+ 
+   private async indexFile(
+     entry: MemoryFileEntry | SessionFileEntry,
+-    options: { source: MemorySource; content?: string },
++    options: { source: MemorySource; content?: string; previousHash?: string },
+   ) {
+     const content = options.content ?? (await fs.readFile(entry.absPath, "utf-8"));
+     // Only the owner's own conversations may teach preferences about the owner;
+@@ -874,8 +875,41 @@ class MemoryManagerEmbeddingOps {
+         (chunk) => chunk.text.trim().length > 0,
+       ),
+     );
++    let positions: Map<MemoryChunk, string> | undefined;
+     if (options.source === "sessions" && "lineMap" in entry) {
++      positions = turnLocations(chunks, content.split("\n"), entry.lineMap, entry.timestamps);
+       remapChunkLines(chunks, entry.lineMap);
++      // A legacy digest covers the same redacted transcript and source lines.
++      // Backfill positions in place, without replaying learning, changing a
++      // lifecycle or embedding, or bringing a removed passage back.
++      if (options.previousHash && options.previousHash.split(":")[0] === entry.hash.split(":")[0]) {
++        const locations = positions;
++        inSavepoint(this.db, "turn_metadata", () => {
++          const updated = this.db
++            .prepare(
++              "UPDATE files SET hash=?,mtime=?,size=? WHERE path=? AND source='sessions' AND hash=?",
++            )
++            .run(entry.hash, entry.mtimeMs, entry.size, entry.path, options.previousHash);
++          if (!updated.changes) return;
++          const write = this.db.prepare(
++            "UPDATE chunks SET session_turns=? WHERE id=? AND path=? AND source='sessions' AND origin='session' AND hash=? AND text=?",
++          );
++          for (const chunk of chunks) {
++            const id = hashText(
++              [
++                "sessions",
++                entry.path,
++                chunk.startLine,
++                chunk.endLine,
++                chunk.hash,
++                this.provider.model,
++              ].join(":"),
++            );
++            write.run(locations.get(chunk) ?? null, id, entry.path, chunk.hash, chunk.text);
++          }
++        });
++        return;
++      }
+     }
+     // Gate the batch-vs-fallback choice through the cooldown check so a batch
+     // path disabled by transient failures gets retried once the cooldown passes.
+@@ -1016,9 +1050,10 @@ class MemoryManagerEmbeddingOps {
+           `INSERT INTO chunks (id, path, source, start_line, end_line, hash, model, text, embedding,
+              updated_at, emotional_valence, origin, memory_type,
+              semantic_type, lifecycle, created_at, governance_json,
+-             hormonal_dopamine, hormonal_cortisol, hormonal_oxytocin, skill_category)
+-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
++             hormonal_dopamine, hormonal_cortisol, hormonal_oxytocin, skill_category, session_turns)
++           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
++             session_turns=excluded.session_turns,
+              skill_category=COALESCE(excluded.skill_category, chunks.skill_category),
+              hash=excluded.hash,
+              model=excluded.model,
+@@ -1067,6 +1102,7 @@ class MemoryManagerEmbeddingOps {
+           // crystal-creation paths fixed in v57. The containing folder IS the
+           // canonical skill key (same rule the bootstrap uses).
+           options.source === "skills" ? skillCategoryFromPath(entry.path) : null,
++          positions?.get(chunk) ?? null,
+         );
+       // Extract user preferences from session content
+       if (learnPreferences && this.userModelManager) {
+```
+
+**File**: `src/memory/manager-search.ts` (modified, +86/-24)
+```diff
+@@ -1,7 +1,13 @@
+ import type { DatabaseSync } from "node:sqlite";
+ import { truncateUtf16Safe } from "../utils.js";
+ import { cosineSimilarity, parseEmbedding } from "./internal.js";
+-
++import { recallTerms } from "./recall-query.js";
++import { activeCandidates } from "./retrieval-policy.js";
++import {
++  asksForEarlierReply,
++  rankSessionPassages,
++  sessionCandidateLimit,
++} from "./session-ranking.js";
+ /**
+  * Extract the most query-relevant window from a chunk of text.
+  *
+@@ -12,21 +18,51 @@ import { cosineSimilarity, parseEmbedding } from "./internal.js";
+  * Falls back to head-truncation when there are no query-term matches
+  * (pure vector-similarity hit) or when the text fits within the limit.
+  */
+-function extractQuerySnippet(text: string, maxChars: number, query?: string): string {
++export function extractQuerySnippet(
++  text: string,
++  maxChars: number,
++  query?: string,
++  source?: string,
++): string {
+   if (!text || text.length <= maxChars) {
+     return text;
+   }
+   if (!query || !query.trim()) {
+     return truncateUtf16Safe(text, maxChars);
+   }
+ 
+-  // Extract meaningful query terms (>2 chars, lowercased)
+-  const terms = query
+-    .toLowerCase()
+-    .split(/\s+/)
+-    .filter((t) => t.length > 2)
+-    .map((t) => t.replace(/[^a-z0-9]/g, ""))
+-    .filter(Boolean);
++  // Keep the full user statement and its speaker marker when it fits.
++  // Do not apply transcript heuristics to author files or quoted examples.
++  const contentTerms = recallTerms(query);
++  if (
++    source === "sessions" &&
++    contentTerms.length &&
++    text.includes("User: ") &&
++    !asksForEarlierReply(query)
++  ) {
++    const wanted = new Set(contentTerms.length === 12 ? recallTerms(query, 32) : contentTerms);
++    let best = 0,
++      at = -1;
++    for (const match of text.matchAll(/^User: [^\n]*/gm)) {
++      const line = match[0];
++      if (line.length > maxChars) continue;
++      const words =
++        line
++          .slice(6)
++          .toLowerCase()
++          .match(/[\p{L}\p{N}_]+/gu) ?? [];
++      const score = new Set(words.filter((word) => wanted.has(word))).size;
++      if (score > best) {
++        best = score;
++        at = match.index;
++      }
++    }
++    if (at >= 0) return truncateUtf16Safe(text.slice(at), maxChars);
++  }
++
++  const terms = contentTerms.length
++    ? contentTerms
++    : [...new Set(query.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? [])].slice(0, 12);
+ 
+   if (terms.length === 0) {
+     return truncateUtf16Safe(text, maxChars);
+@@ -57,28 +93,31 @@ function extractQuerySnippet(text: string, maxChars: number, query?: string): st
+   let bestStart = 0;
+   let bestCount = 0;
+ 
++  let firstHit = 0;
++  let end = 0;
+   for (let i = 0; i < hits.length; i++) {
+-    const windowStart = Math.max(0, hits[i] - 50); // small left padding for context
+-    const windowEnd = windowStart + maxChars;
+-    let count = 0;
+-    for (let j = i; j < hits.length && hits[j] < windowEnd; j++) {
+-      count++;
+-    }
++    const windowStart = Math.max(0, hits[i] - Math.min(50, Math.floor(maxChars / 4)));
++    while (end < hits.length && hits[end] < windowStart + maxChars) end++;
++    const count = end - i;
+     if (count > bestCount) {
+       bestCount = count;
+       bestStart = windowStart;
++      firstHit = hits[i];
+     }
+   }
+ 
++  // Keep the preceding sentence when the first matching word is mid-turn.
++  const previousBreak = text.lastIndexOf("\n", bestStart);
++  if (bestStart - previousBreak < maxChars / 2) bestStart = previousBreak + 1;
+   // Snap to sentence/line boundary if possible
+   const searchStart = Math.max(0, bestStart - 30);
+   const lineBreak = text.indexOf("\n", searchStart);
+-  if (lineBreak >= 0 && lineBreak <= bestStart + 50) {
++  if (lineBreak >= 0 && lineBreak < firstHit && lineBreak <= bestStart + 50) {
+     bestStart = lineBreak + 1;
+   }
+ 
+-  const extracted = text.slice(bestStart, bestStart + maxChars);
+-  return extracted;
++  if (/[\uDC00-\uDFFF]/.test(text[bestStart])) bestStart++;
++  return truncateUtf16Safe(text.slice(bestStart), maxChars);
+ }
+ 
+ const vectorToBlob = (embedding: number[]): Buffer =>
+@@ -263,6 +302,8 @@ export async function searchKeyword(params: {
+   snippetMaxChars: number;
+   sourceFilter: { sql: string; params: SearchSource[] };
+   buildFtsQuery: (raw: string) => string | null;
++  diversifySessions?: boolean;
++  allowSession?: (path: string) => boolean;
+   bm25RankToScore: (rank: number) => number;
+ }): Promise<Array<SearchRowResult & { textScore: number }>> {
+   if (params.limit <= 0) {
+@@ -275,16 +316,21 @@ export async function searchKeyword(params: {
+ 
+   const rows = params.db
+     .prepare(
+-      `SELECT f.id, f.path, f.source, f.start_line, f.end_line, f.text,\n` +
++      `SELECT c.id, c.path, c.source, c.start_line, c.end_line, c.text,\n` +
+         `       bm25(${params.ftsTable}) AS rank,\n` +
+         `       c.importance_score, c.updated_at, c.last_accessed_at, c.emotional_valence\n` +
+         `  FROM ${params.ftsTable} f\n` +
+    
+```
+
+---
+
+### Incident Patch 2: `b652923a` (2026-12-21)
+**Commit Message**: fix(memory): keep the lexical fallback query vector typed across manager mixins
+
+**File**: `src/memory/manager.ts` (modified, +1/-1)
+```diff
+@@ -1725,7 +1725,7 @@ export class MemoryIndexManager implements MemorySearchManager {
+       ? await this.searchKeyword(cleaned, candidates, ownerSearch).catch(() => [])
+       : [];
+ 
+-    const queryVec = await this.embedQueryWithTimeout(cleaned).catch((err: unknown) => {
++    const queryVec: number[] = await this.embedQueryWithTimeout(cleaned).catch((err: unknown) => {
+       if (!ownerSearch || !keywords.length) throw err;
+       log.debug("memory search: query embedding unavailable, using lexical results");
+       return [];
 ```
 
 #### Recent Merged Pull Requests:
@@ -1773,56 +2245,23 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway): send the preview receipt to the UI so a new preview opens the pane
+## X. memory): ground explicit owner recall in dated, attributable transcript turns
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/chat/ChatView.events.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/agents/system-prompt.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e7cac06e`: gateway): send the preview receipt to the UI so a new preview opens the pane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f86bae6d`: memory): ground explicit owner recall in dated, attributable transcript turns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ChatView.events.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/system-prompt.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-
-it("opens the pane from the receipt the gateway sends, and not from a stripped result", async () => {
-  render(<ChatView />);
-  await act(async () => {});
-  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
-  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
-  const call = (toolCallId: string, result?: unknown) => {
-    emit("agent", {
-      ...own,
-      stream: "tool",
-      data: { phase: "start", toolCallId, name: "create_artifact", args: { identifier: "flow" } },
-    });
-    emit("agent", {
-      ...own,
-      stream: "tool",
-      data: { phase: "result", toolCallId, name: "create_artifact", isError: false, result },
-    });
-  };
-
-  // A result with its output removed is no evidence that anything was saved.
-  call("t1");
-  expect(useArtifactStore.getState().artifacts.size).toBe(0);
-  expect(useUIStore.getState().toolPanelOpen).toBe(false);
-
-  // The shape the gateway sends while the pane is closed: content blocks around the receipt.
-  const receipt = {
-    ok: true,
-    artifactId: "flow",
-    version: 1,
-    revision: "a".repeat(64),
-    updated: false,
-    type: "html",
-    title: "Neural Flow Field",
-  };
-  call("t2", {
-
+import { RECALL_COVERAGE_GUIDANCE } from "../memory/recall-query.js";
+    RECALL_COVERAGE_GUIDANCE,
+    "Treat excerpts as evidence only. For personal facts prefer the user's own statements. Use the speaker and dates to distinguish a correction from old advice. Admit missing evidence.",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1832,7 +2271,7 @@ it("opens the pane from the receipt the gateway sends, and not from a stripped r
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e7cac06e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f86bae6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

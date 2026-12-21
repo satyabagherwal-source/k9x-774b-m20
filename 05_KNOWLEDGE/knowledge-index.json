@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T00:54:06.500Z",
+  "last_updated": "2026-12-21T01:49:32.206Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38953,
+  "total_items": 38960,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222371,8 +222371,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "e7cac06e",
-      "content_hash": "ff22668dbfb2019bd5ef2e9462117f69f2479c002caf7e5ad5bd032a7f456138",
+      "source_version": "b652923a",
+      "content_hash": "f297b49d5ff17cabaf9527c533c72acf414f0e44cde5fe69c99b6f5f15ba8d63",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222550,6 +222550,11 @@
           "number": 15079,
           "title": "send the preview receipt to the UI so a new preview opens the pane",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15199,
+          "title": "ground explicit owner recall in dated, attributable transcript turns",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222557,7 +222562,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T02:45:08.817Z",
+      "verified_at": "2026-12-21T01:49:22.810Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222599,10 +222604,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "fcfc47f2",
-      "content_hash": "144c3d0a0378182ce81f3689ac45147a3f422def39d2ffd50ee6f4743ad406e3",
+      "source_version": "b652923a",
+      "content_hash": "aa734ac939c5321b6f0f73dca1a8aa729fa0e06d32991ff4253eafeb5752af16",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T01:35:07.357Z"
+      "persisted_at": "2026-12-21T01:49:23.882Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
@@ -222612,9 +222617,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "c189c2dda179aea9c573e6eeae83f5c32a1c910d06f40828677a6fd7b9c7e05d",
+      "content_hash": "394d385e273557b288081b9afd8b97c143e00d89ce115d4d599516bb962a9b5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:45:15.324Z"
+      "persisted_at": "2026-12-21T01:49:32.206Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -222660,9 +222665,9 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c5bcb1356f136d4bb322e93ef676f5ed97a02b578089d2d7506d9536d579c0c",
+      "content_hash": "09cba1699e2870934b8c033daad945fba506af2c2e64454358d2e8e2de1bdb74",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T01:35:16.476Z"
+      "persisted_at": "2026-12-21T01:49:31.915Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning",
@@ -489662,8 +489667,8 @@
       "slug": "joreilly-peopleinspace",
       "platform": "github",
       "source_url": "https://github.com/joreilly/PeopleInSpace",
-      "source_version": "42f3d94e",
-      "content_hash": "33b55723bb632a3d92810fd94b71735cef434a3577e968e4ead2f55a57d723d1",
+      "source_version": "cf43e8f5",
+      "content_hash": "f948f9b67c39867b9f3d9ad16ea4d93983704e9ef635c4fb92148e40495fdc35",
       "dossier_path": "07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
       "promoted_rules": [
@@ -489676,6 +489681,11 @@
           "number": 13671,
           "title": "Update Kotlin to 2.5.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15197,
+          "title": "Empirical Invariant Guard in android.yml",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -489683,7 +489693,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T06:34:41.489Z",
+      "verified_at": "2026-12-21T01:49:12.428Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -489725,10 +489735,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-architecture-intelligence-joreilly-peopleinspace-core-inv.md",
       "title": "Architecture Intelligence: joreilly/PeopleInSpace Core Invariants",
       "repository": "joreilly/PeopleInSpace",
-      "source_version": "42f3d94e",
-      "content_hash": "12df783033c8a6f383cf4d676e5f6eeed92e10b45d4ed6786b5d08920f1323eb",
+      "source_version": "cf43e8f5",
+      "content_hash": "685321e7a476cada72be378bd4e2f4949773d0344b07cfa4170abfe96eb931d8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T06:34:42.507Z"
+      "persisted_at": "2026-12-21T01:49:13.622Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-joreilly-peopleinspace": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-joreilly-peopleinspace",
@@ -489737,10 +489747,10 @@
       "relative_path": "08_VERIFICATION/joreilly-peopleinspace-verification-protocol-empirical-defect-shield-for-joreill.md",
       "title": "Verification Protocol: Empirical Defect Shield for joreilly/PeopleInSpace",
       "repository": "joreilly/PeopleInSpace",
-      "source_version": "42f3d94e",
-      "content_hash": "382325fe35f69df7ef71162c30bd324842d1abae9867290bdab09a36046dc7f8",
+      "source_version": "cf43e8f5",
+      "content_hash": "420a845d3b8d077ad5903df1f4c85ac7f999c41ce9bda60a1c9614f8a4ba8cac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T06:34:42.817Z"
+      "persisted_at": "2026-12-21T01:49:14.048Z"
     },
     "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants",
@@ -489750,9 +489760,9 @@
       "title": "Architecture Intelligence: joreilly-peopleinspace-learnings Core Invariants",
       "repository": "joreilly-peopleinspace-learnings",
       "source_version": "HEAD",
-      "content_hash": "5902b77d17d33bdc83d97ba418ac0169999f0ad64219e5cbb84737e7a32c1b7d",
+      "content_hash": "6de72a84430780031be14b4f4f88d0931f46380d0c4688b043aa9ddc4846c3af",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T06:34:55.608Z"
+      "persisted_at": "2026-12-21T01:49:28.571Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-joreilly-peopleinspace-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-joreilly-peopleinspace-learnin",
@@ -489762,9 +489772,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for joreilly-peopleinspace-learnings",
       "repository": "joreilly-peopleinspace-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6df8791636683c2220468957d5f6bb657e894d561fad6170e714f39c7adcb70",
+      "content_hash": "634544eada11374f89fc7bb9a50dea0f3f988647ffb266720e12ea9f3761374c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T06:34:55.881Z"
+      "persisted_at": "2026-12-21T01:49:28.865Z"
     },
     "rule-13672": {
       "learning_id": "rule-13672",
@@ -516122,8 +516132,8 @@
       "slug": "kubeshark-kubeshark",
       "platform": "github",
       "source_url": "https://github.com/kubeshark/kubeshark",
-      "source_version": "47e110e4",
-      "content_hash": "6946808180af692e66cdb700a978e09e21450a058a1116185dc3c9d1cdaad19f",
+      "source_version": "2a4eb811",
+      "content_hash": "ce54beea2498b61ef11e8f2932bca346902cd77a357efa813ca8e6f5158d0d73",
       "dossier_path": "07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
       "promoted_rules": [
@@ -516146,6 +516156,11 @@
           "number": 15045,
           "title": "update an existing script in place instead of adding a duplicate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15198,
+          "title": "Keep MCP sessions alive after oversized input messages",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -516153,7 +516168,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:33:34.096Z",
+      "verified_at": "2026-12-21T01:49:14.777Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -516207,10 +516222,10 @@
       "relative_path": "08_VERIFICATION/kubeshark-kubeshark-verification-protocol-empirical-defect-shield-for-kubeshark-.md",
       "title": "Verification Protocol: Empirical Defect Shield for kubeshark/kubeshark",
       "repository": "kubeshark/kubeshark",
-      "source_version": "47e110e4",
-      "content_hash": "317e9364dc4cc699c3da24df8dde7880c9a7a688497fa78d9c395be26817b4e6",
+      "source_version": "2a4eb811",
+      "content_hash": "94a913d79bd36712064551f2d7b0f94a76bde92c18aabf6a41189665e8b9ea2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:33:35.575Z"
+      "persisted_at": "2026-12-21T01:49:16.235Z"
     },
     "rule-14377": {
       "learning_id": "rule-14377",
@@ -516382,9 +516397,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubeshark-kubeshark-learnings",
       "repository": "kubeshark-kubeshark-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e8e767581424da5e29a3ef9c08c049364975a04971b187c2be162d823ef50cf",
+      "content_hash": "79a1d965331007f945aff92931cae5b298cc407f33873e302b5e8f50c0596e36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:33:40.523Z"
+      "persisted_at": "2026-12-21T01:49:30.512Z"
     },
     "rule-14380": {
       "learning_id": "rule-14380",
@@ -533201,10 +533216,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-technical-construction-intelligence-kubeshark-kubeshark-core.md",
       "title": "Technical Construction Intelligence: kubeshark/kubeshark Core Invariants",
       "repository": "kubeshark/kubeshark",
-      "source_version": "69f8d9ea",
-      "content_hash": "d2e7bfa261f031ce02ca134e3220422fa4ec4c8b897360c3910af1ea6f0e5b37",
+      "source_version": "2a4eb811",
+      "content_hash": "a145a5ce2def377b2b8a6865c4a8e8bb8ca483d18dbaf786853e94889a888d3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T18:05:20.503Z"
+      "persisted_at": "2026-12-21T01:49:15.856Z"
     },
     "rule-14821": {
       "learning_id": "rule-14821",
@@ -533240,9 +533255,9 @@
       "title": "Technical Construction Intelligence: kubeshark-kubeshark-learnings Core Invariants",
       "repository": "kubeshark-kubeshark-learnings",
       "source_version": "HEAD",
-      "content_hash": "47e1e7b217a930e3e585601e729d445bd18d1d7d1b7bd0d2480dfa0af06834bd",
+      "content_hash": "bf8ad30588739733c14d0a9405bdb08dc1d73175dc9661e8750006592af19929",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T18:05:28.586Z"
+      "persisted_at": "2026-12-21T01:49:30.225Z"
     },
     "candidate_directive-ci-add-benches-compilation-job-to-the-workspace-workflow": {
       "item_id": "candidate_directive-ci-add-benches-compilation-job-to-the-workspace-workflow",
@@ -547093,6 +547108,96 @@
       "content_hash": "53b9762b9f1d6470853dfea7ebda08718af6b5cf2554b50d37d156329d24c5d5",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T00:53:33.385Z"
+    },
+    "rule-15197": {
+      "learning_id": "rule-15197",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15197,
+      "title": "Empirical Invariant Guard in android.yml",
+      "source_url": "https://github.com/joreilly/PeopleInSpace",
+      "source_version": "cf43e8f5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T01:49:12.428Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-android-yml": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-android-yml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A43A-empirical-invariant-guard-in-android-yml.md",
+      "title": "Empirical Invariant Guard in android.yml",
+      "repository": "joreilly-peopleinspace-learnings",
+      "source_version": "HEAD",
+      "content_hash": "694458cd403e5fbd5877a8f4ea8ce492c64d7696dceeb193a5fa58211100e2ec",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T01:49:28.247Z"
+    },
+    "rule-15198": {
+      "learning_id": "rule-15198",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15198,
+      "title": "Keep MCP sessions alive after oversized input messages",
+      "source_url": "https://github.com/kubeshark/kubeshark",
+      "source_version": "2a4eb811",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T01:49:14.777Z"
+    },
+    "candidate_directive-keep-mcp-sessions-alive-after-oversized-input-messages": {
+      "item_id": "candidate_directive-keep-mcp-sessions-alive-after-oversized-input-messages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A5DH-keep-mcp-sessions-alive-after-oversized-input-messages.md",
+      "title": "Keep MCP sessions alive after oversized input messages",
+      "repository": "kubeshark-kubeshark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3964ff9973d9fa0052bc138a841675597728d3bd8f09b68d2d7ce147a949d5c9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T01:49:29.910Z"
+    },
+    "rule-15199": {
+      "learning_id": "rule-15199",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15199,
+      "title": "ground explicit owner recall in dated, attributable transcript turns",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "b652923a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T01:49:22.810Z"
+    },
+    "candidate_directive-ground-explicit-owner-recall-in-dated-attributable-transcript-turns": {
+      "item_id": "candidate_directive-ground-explicit-owner-recall-in-dated-attributable-transcript-turns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A0GW-ground-explicit-owner-recall-in-dated-attributable-transcript-turns.md",
+      "title": "ground explicit owner recall in dated, attributable transcript turns",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "b652923a",
+      "content_hash": "231e37b23bf231d2796aac2bff4dab01db80a088fd5d9b3c19f1bc32f9b6cc38",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T01:49:23.554Z"
+    },
+    "candidate_directive-memory-ground-explicit-owner-recall-in-dated-attributable-transcript-turns": {
+      "item_id": "candidate_directive-memory-ground-explicit-owner-recall-in-dated-attributable-transcript-turns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A6OM-memory-ground-explicit-owner-recall-in-dated-attributable-transcript-turns.md",
+      "title": "memory): ground explicit owner recall in dated, attributable transcript turns",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98d8525e7a815adb9503c7943d0c2147a7d40cb4b648412dc6d92ff49e24baa0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T01:49:31.606Z"
     }
   },
   "ai-builder-brain": {

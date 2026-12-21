@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T00:54:05.337Z",
+  "updated_at": "2026-12-21T01:49:29.453Z",
   "stats": {
-    "total_discovered": 20954,
-    "approved_pending_harvest": 19937,
+    "total_discovered": 20956,
+    "approved_pending_harvest": 19939,
     "harvested_count": 0,
     "rejected_count": 1017,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19903,
+      "COMMUNITY_AND_EXPERT": 19905,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -453899,6 +453899,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
         "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-42A3DBABFAA8": {
+      "id": "SRC-42A3DBABFAA8",
+      "url": "https://claude.ai/code/session_01XcDRQpcDSxeinBkKkEuXgR",
+      "title": "https://claude.ai/code/session_01XcDRQpcDSxeinBkKkEuXgR",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T01:49:27.703Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
+        "fileName": "joreilly-peopleinspace-learnings.md"
+      }
+    },
+    "SRC-BE0F2BE301F8": {
+      "id": "SRC-BE0F2BE301F8",
+      "url": "https://kubeshark.example.com/",
+      "title": "https://kubeshark.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T01:49:29.453Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
       }
     }
   }

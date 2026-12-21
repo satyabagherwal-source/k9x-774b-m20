@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T00:54:06.170Z",
+  "last_updated": "2026-12-21T01:49:31.915Z",
   "total_records": 4542,
   "domains": {
     "A": {
@@ -13837,8 +13837,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "144c3d0a0378182ce81f3689ac45147a3f422def39d2ffd50ee6f4743ad406e3",
-      "created_at": "2026-12-18T01:35:07.357Z"
+      "content_hash": "aa734ac939c5321b6f0f73dca1a8aa729fa0e06d32991ff4253eafeb5752af16",
+      "created_at": "2026-12-21T01:49:23.882Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -13855,8 +13855,8 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-learnings-technical-construction-intelligence-bit.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "4c5bcb1356f136d4bb322e93ef676f5ed97a02b578089d2d7506d9536d579c0c",
-      "created_at": "2026-12-18T01:35:16.476Z"
+      "content_hash": "09cba1699e2870934b8c033daad945fba506af2c2e64454358d2e8e2de1bdb74",
+      "created_at": "2026-12-21T01:49:31.915Z"
     },
     "DOM-D-62BFCC58": {
       "record_id": "DOM-D-62BFCC58",
@@ -69534,8 +69534,8 @@
       "title": "Architecture Intelligence: joreilly/PeopleInSpace Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-architecture-intelligence-joreilly-peopleinspace-core-inv.md",
       "repository": "joreilly/PeopleInSpace",
-      "content_hash": "12df783033c8a6f383cf4d676e5f6eeed92e10b45d4ed6786b5d08920f1323eb",
-      "created_at": "2026-12-14T06:34:42.507Z"
+      "content_hash": "685321e7a476cada72be378bd4e2f4949773d0344b07cfa4170abfe96eb931d8",
+      "created_at": "2026-12-21T01:49:13.622Z"
     },
     "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants",
@@ -69543,8 +69543,8 @@
       "title": "Architecture Intelligence: joreilly-peopleinspace-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-learnings-architecture-intelligence-joreilly-peopleinspac.md",
       "repository": "joreilly-peopleinspace-learnings",
-      "content_hash": "5902b77d17d33bdc83d97ba418ac0169999f0ad64219e5cbb84737e7a32c1b7d",
-      "created_at": "2026-12-14T06:34:55.608Z"
+      "content_hash": "6de72a84430780031be14b4f4f88d0931f46380d0c4688b043aa9ddc4846c3af",
+      "created_at": "2026-12-21T01:49:28.571Z"
     },
     "DOM-H-ED8ECAA8": {
       "record_id": "DOM-H-ED8ECAA8",
@@ -78869,8 +78869,8 @@
       "title": "Technical Construction Intelligence: kubeshark/kubeshark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-technical-construction-intelligence-kubeshark-kubeshark-core.md",
       "repository": "kubeshark/kubeshark",
-      "content_hash": "d2e7bfa261f031ce02ca134e3220422fa4ec4c8b897360c3910af1ea6f0e5b37",
-      "created_at": "2026-12-18T18:05:20.503Z"
+      "content_hash": "a145a5ce2def377b2b8a6865c4a8e8bb8ca483d18dbaf786853e94889a888d3b",
+      "created_at": "2026-12-21T01:49:15.856Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant",
@@ -78878,8 +78878,8 @@
       "title": "Technical Construction Intelligence: kubeshark-kubeshark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-learnings-technical-construction-intelligence-kubeshark-kube.md",
       "repository": "kubeshark-kubeshark-learnings",
-      "content_hash": "47e1e7b217a930e3e585601e729d445bd18d1d7d1b7bd0d2480dfa0af06834bd",
-      "created_at": "2026-12-18T18:05:28.586Z"
+      "content_hash": "bf8ad30588739733c14d0a9405bdb08dc1d73175dc9661e8750006592af19929",
+      "created_at": "2026-12-21T01:49:30.225Z"
     },
     "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants",

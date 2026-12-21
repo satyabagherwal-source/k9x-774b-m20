@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "e7cac06e",
+    "sourceVersion": "b652923a",
     "license": "MIT",
-    "contentHash": "ff22668dbfb2019bd5ef2e9462117f69f2479c002caf7e5ad5bd032a7f456138",
-    "lastHarvestedAt": "2026-12-20T02:45:09.240Z",
+    "contentHash": "f297b49d5ff17cabaf9527c533c72acf414f0e44cde5fe69c99b6f5f15ba8d63",
+    "lastHarvestedAt": "2026-12-21T01:49:23.186Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -6163,10 +6163,10 @@
     "repository": "kubeshark/kubeshark",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeshark/kubeshark",
-    "sourceVersion": "47e110e4",
+    "sourceVersion": "2a4eb811",
     "license": "Apache-2.0",
-    "contentHash": "6946808180af692e66cdb700a978e09e21450a058a1116185dc3c9d1cdaad19f",
-    "lastHarvestedAt": "2026-12-19T21:33:34.506Z",
+    "contentHash": "ce54beea2498b61ef11e8f2932bca346902cd77a357efa813ca8e6f5158d0d73",
+    "lastHarvestedAt": "2026-12-21T01:49:15.162Z",
     "learningId": "learn-github-kubeshark-kubeshark"
   },
   "duckdb-duckdb": {
@@ -7193,10 +7193,10 @@
     "repository": "joreilly/PeopleInSpace",
     "platform": "github",
     "sourceUrl": "https://github.com/joreilly/PeopleInSpace",
-    "sourceVersion": "42f3d94e",
+    "sourceVersion": "cf43e8f5",
     "license": "Apache-2.0",
-    "contentHash": "33b55723bb632a3d92810fd94b71735cef434a3577e968e4ead2f55a57d723d1",
-    "lastHarvestedAt": "2026-12-14T06:34:41.853Z",
+    "contentHash": "f948f9b67c39867b9f3d9ad16ea4d93983704e9ef635c4fb92148e40495fdc35",
+    "lastHarvestedAt": "2026-12-21T01:49:12.865Z",
     "learningId": "learn-github-joreilly-peopleinspace"
   },
   "valeriansaliou-sonic": {

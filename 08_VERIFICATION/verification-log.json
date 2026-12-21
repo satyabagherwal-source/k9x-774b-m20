@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-9EG6",
-    "timestamp": "2026-12-18T19:41:39.558Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "da1fc417a448561b37ed220b053b8870e2c40692e0bbe427352ba813c4a56736",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-9EST",
-    "timestamp": "2026-12-18T19:41:40.013Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "cf5c4f9e0a047923cf451df954add83bbe1d7ae64821cf147aae4a3c7956312e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-PU2S",
-    "timestamp": "2026-12-18T19:54:26.308Z",
-    "repository": "sentence-transformers/all-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-    "contentHash": "8a04f6f7ae51de97b7d46fd2cf72d475c738e810ac319b54c343f76ead77fa3d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-Q42Y",
     "timestamp": "2026-12-18T19:54:39.274Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7445,51 @@
     "repository": "CaviraOSS/LongMemory",
     "learningId": "learn-github-caviraoss-longmemory",
     "contentHash": "9940e011d674b686f552632933d5f5baf2f278640450e27bde49f204325ed126",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9S7U",
+    "timestamp": "2026-12-21T01:49:12.858Z",
+    "repository": "joreilly/PeopleInSpace",
+    "learningId": "learn-github-joreilly-peopleinspace",
+    "contentHash": "f948f9b67c39867b9f3d9ad16ea4d93983704e9ef635c4fb92148e40495fdc35",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9TZO",
+    "timestamp": "2026-12-21T01:49:15.156Z",
+    "repository": "kubeshark/kubeshark",
+    "learningId": "learn-github-kubeshark-kubeshark",
+    "contentHash": "ce54beea2498b61ef11e8f2932bca346902cd77a357efa813ca8e6f5158d0d73",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-A06K",
+    "timestamp": "2026-12-21T01:49:23.180Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "f297b49d5ff17cabaf9527c533c72acf414f0e44cde5fe69c99b6f5f15ba8d63",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

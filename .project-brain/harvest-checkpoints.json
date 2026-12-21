@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T00:53:26.105Z",
+  "last_updated": "2026-12-21T01:49:23.195Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "ff22668dbfb2019bd5ef2e9462117f69f2479c002caf7e5ad5bd032a7f456138",
-      "verified_at": "2026-12-20T02:45:09.249Z",
+      "content_hash": "f297b49d5ff17cabaf9527c533c72acf414f0e44cde5fe69c99b6f5f15ba8d63",
+      "verified_at": "2026-12-21T01:49:23.195Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T02:45:09.249Z"
+      "last_updated": "2026-12-21T01:49:23.195Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -9366,14 +9366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubeshark-kubeshark",
-      "content_hash": "6946808180af692e66cdb700a978e09e21450a058a1116185dc3c9d1cdaad19f",
-      "verified_at": "2026-12-19T21:33:34.516Z",
+      "content_hash": "ce54beea2498b61ef11e8f2932bca346902cd77a357efa813ca8e6f5158d0d73",
+      "verified_at": "2026-12-21T01:49:15.171Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:33:34.516Z"
+      "last_updated": "2026-12-21T01:49:15.171Z"
     },
     "duckdb/duckdb": {
       "repository": "duckdb/duckdb",
@@ -10836,14 +10836,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-joreilly-peopleinspace",
-      "content_hash": "33b55723bb632a3d92810fd94b71735cef434a3577e968e4ead2f55a57d723d1",
-      "verified_at": "2026-12-14T06:34:41.862Z",
+      "content_hash": "f948f9b67c39867b9f3d9ad16ea4d93983704e9ef635c4fb92148e40495fdc35",
+      "verified_at": "2026-12-21T01:49:12.874Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T06:34:41.862Z"
+      "last_updated": "2026-12-21T01:49:12.874Z"
     },
     "valeriansaliou/sonic": {
       "repository": "valeriansaliou/sonic",

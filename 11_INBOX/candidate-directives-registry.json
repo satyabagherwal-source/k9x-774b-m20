@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T00:54:05.816Z",
+  "last_updated": "2026-12-21T01:49:31.606Z",
   "directives": [
     {
       "id": "CD-001",
@@ -63296,14 +63296,14 @@
       "staged_date": "2026-11-26"
     },
     {
-      "id": "CD-9U9V",
-      "directive_title": "build(deps): bump the dependencies group across 2 directories with 8 updates",
-      "source_repo": "open-policy-agent-opa-learnings",
+      "id": "CD-A5DH",
+      "directive_title": "Keep MCP sessions alive after oversized input messages",
+      "source_repo": "kubeshark-kubeshark-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9U9V-build-deps-bump-the-dependencies-group-across-2-directories-with-8-updates.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-A5DH-keep-mcp-sessions-alive-after-oversized-input-messages.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-26",
+      "date_staged": "2026-12-21",
       "domain_letter": "H"
     },
     {
@@ -161157,15 +161157,15 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-9SID",
-      "directive_title": "columnar element_at for Long.MIN_VALUE index",
-      "source_repo": "trinodb/trino",
-      "source_commit": "997d6bfc",
-      "staged_file": "11_INBOX/candidate-directives/CD-9SID-columnar-element_at-for-long-min_value-index.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-17",
-      "domain_letter": "G"
+      "id": "CD-A43A",
+      "directive_title": "Empirical Invariant Guard in android.yml",
+      "source_repo": "joreilly-peopleinspace-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A43A-empirical-invariant-guard-in-android-yml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "D"
     },
     {
       "id": "CD-REV-FC6D9A",
@@ -173546,6 +173546,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-A0GW",
+      "directive_title": "ground explicit owner recall in dated, attributable transcript turns",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "b652923a",
+      "staged_file": "11_INBOX/candidate-directives/CD-A0GW-ground-explicit-owner-recall-in-dated-attributable-transcript-turns.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F44D21",
+      "directive_title": "Empirical Invariant Guard in android.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "joreilly-peopleinspace",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F44D21-empirical-invariant-guard-in-android-yml.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-21A416",
+      "directive_title": "Keep MCP sessions alive after oversized input messages",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubeshark-kubeshark",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-21A416-keep-mcp-sessions-alive-after-oversized-.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-A6OM",
+      "directive_title": "memory): ground explicit owner recall in dated, attributable transcript turns",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A6OM-memory-ground-explicit-owner-recall-in-dated-attributable-transcript-turns.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
     }
   ]
 }

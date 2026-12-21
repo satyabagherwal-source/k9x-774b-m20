@@ -20694,3 +20694,6 @@ Every entry in this ledger must capture:
 | `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `80ea8e53` | Multi-dimensional audit evidence | 2026-12-21T00:53:18.549Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `26595889` | Multi-dimensional audit evidence | 2026-12-21T00:53:26.096Z |
 | `learn-dom-i-0bf1ffd9` | `project://caviraoss-longmemory` | `26595889` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | 2026-12-21T00:54:03.459Z |
+| `learn-github-joreilly-peopleinspace` | `https://github.com/joreilly/PeopleInSpace` | `cf43e8f5` | Multi-dimensional audit evidence | 2026-12-21T01:49:12.865Z |
+| `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `2a4eb811` | Multi-dimensional audit evidence | 2026-12-21T01:49:15.162Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b652923a` | Multi-dimensional audit evidence | 2026-12-21T01:49:23.186Z |

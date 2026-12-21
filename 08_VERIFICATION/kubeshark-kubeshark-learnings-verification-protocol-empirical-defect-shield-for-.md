@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T21:33:39.684Z",
+  "timestamp": "2026-12-21T01:49:29.718Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubeshark-kubeshark-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubeshark-kubeshark-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T21:33:39.684Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T01:49:29.718Z`  
 > **Learning ID**: `LEARN-EVO-kubeshark-kubeshark-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source**: github ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
-> **Source Version**: `47e110e4`  
+> **Source Version**: `2a4eb811`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T21:33:32.710Z  
+> **Timestamp**: 2026-12-21T01:49:13.184Z  
 > **Learning ID**: `learn-github-kubeshark-kubeshark`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:33:32.705Z  
+> **Harvest Timestamp**: 2026-12-21T01:49:13.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12177 stars
+- **Stars / Engagement**: 12176 stars
 
 ---
 
@@ -719,128 +719,225 @@ func Diff(a, b []string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47e110e4` (2026-12-19)
-**Commit Message**: cli: update an existing script in place instead of adding a duplicate (#1983)
+### Incident Patch 1: `2a4eb811` (2026-12-20)
+**Commit Message**: Keep MCP sessions alive after oversized input messages (#1988)
 
-createScript chose the key for a script by walking the scripts map,
-moving the index past every key it saw and setting it back when a title
-matched. Map iteration order is random, so whenever a higher key was
-visited after the matching one, the index moved past the match again and
-the script was stored under a new key, leaving a duplicate in the
-ConfigMap. Scripts titled "New Script" were always written to key 0 and
-replaced whatever was stored there.
+* Keep MCP sessions alive after oversized input messages
 
-Move the choice into scriptIndex: reuse the lowest key whose title
-matches, otherwise use the key after the highest one in use, and never
-match the "New Script" title.
+* Count bare carriage returns in unterminated MCP messages
+
+---------
 
 Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 
-**File**: `cmd/scripts.go` (modified, +22/-11)
+**File**: `cmd/mcpRunner.go` (modified, +30/-19)
 ```diff
-@@ -88,6 +88,27 @@ func runScripts() {
- 
+@@ -398,30 +398,41 @@ func writeErrorToStderr(format string, args ...any) {
+ 	fmt.Fprintf(os.Stderr, format+"\n", args...)
  }
  
-+// scriptIndex returns the key to store a script titled title under: the key of
-+// the existing script with that title, so that syncing updates it in place, or
-+// otherwise the key after the highest one in use. A script titled "New Script"
-+// is never matched against existing ones and always gets a fresh key.
-+func scriptIndex(scripts map[int64]misc.ConfigMapScript, title string) int64 {
-+	var next, match int64
-+	found := false
-+	for i, v := range scripts {
-+		if i >= next {
-+			next = i + 1
-+		}
-+		if title != "New Script" && v.Title == title && (!found || i < match) {
-+			match, found = i, true
-+		}
-+	}
-+	if found {
-+		return match
-+	}
-+	return next
-+}
++const maxMCPMessageSize = 1024 * 1024
 +
- func createScript(provider *kubernetes.Provider, script misc.ConfigMapScript) (index int64, err error) {
- 	const maxRetries = 5
- 	var scripts map[int64]misc.ConfigMapScript
-@@ -98,17 +119,7 @@ func createScript(provider *kubernetes.Provider, script misc.ConfigMapScript) (i
- 			return
+ func (s *mcpServer) run() {
+-	scanner := bufio.NewScanner(s.stdin)
+-	// Increase buffer size for large messages
+-	buf := make([]byte, 1024*1024)
+-	scanner.Buffer(buf, len(buf))
+-
+-	for scanner.Scan() {
+-		line := scanner.Text()
+-		if line == "" {
+-			continue
++	reader := bufio.NewReaderSize(s.stdin, maxMCPMessageSize+2)
++	for {
++		line, err := reader.ReadSlice('\n')
++		oversized := err == bufio.ErrBufferFull
++		if oversized {
++			// Drain the whole frame without retaining it or parsing its tail as a request.
++			for err == bufio.ErrBufferFull {
++				_, err = reader.ReadSlice('\n')
++			}
++		} else if bytes.HasSuffix(line, []byte("\n")) {
++			line = line[:len(line)-1]
++			line = bytes.TrimSuffix(line, []byte("\r"))
  		}
- 		script.Active = kubernetes.IsActiveScript(provider, script.Title)
--		index = 0
--		if script.Title != "New Script" {
--			for i, v := range scripts {
--				if index <= i {
--					index = i + 1
--				}
--				if v.Title == script.Title {
--					index = int64(i)
--				}
--			}
--		}
-+		index = scriptIndex(scripts, script.Title)
- 		scripts[index] = script
  
- 		log.Info().Str("title", script.Title).Bool("Active", script.Active).Int64("Index", index).Msg("Creating script")
+-		var req jsonRPCRequest
+-		if err := json.Unmarshal([]byte(line), &req); err != nil {
+-			s.sendError(nil, -32700, "Parse error", err.Error())
+-			continue
++		switch {
++		case oversized || len(line) > maxMCPMessageSize:
++			s.sendError(nil, -32600, "Invalid Request", fmt.Sprintf("Message exceeds %d-byte limit", maxMCPMessageSize))
++		case len(line) > 0:
++			var req jsonRPCRequest
++			if parseErr := json.Unmarshal(line, &req); parseErr != nil {
++				s.sendError(nil, -32700, "Parse error", parseErr.Error())
++			} else {
++				s.handleRequest(&req)
++			}
+ 		}
+ 
+-		s.handleRequest(&req)
+-	}
+-
+-	// Check for scanner errors (e.g., stdin closed, read errors)
+-	if err := scanner.Err(); err != nil {
+-		writeErrorToStderr("[kubeshark-mcp] Scanner error: %v", err)
++		if err != nil {
++			if err != io.EOF {
++				writeErrorToStderr("[kubeshark-mcp] Input error: %v", err)
++			}
++			return
++		}
+ 	}
+ }
+ 
 ```
 
-**File**: `cmd/scripts_test.go` (added, +42/-0)
+**File**: `cmd/mcp_test.go` (modified, +99/-0)
 ```diff
-@@ -0,0 +1,42 @@
-+package cmd
-+
-+import (
-+	"testing"
-+
-+	"github.com/kubeshark/kubeshark/misc"
-+)
-+
-+func TestScriptIndex(t *testing.T) {
-+	scripts := map[int64]misc.ConfigMapScript{
-+		0: {Title: "alpha"},
-+		1: {Title: "beta"},
-+		2: {Title: "gamma"},
-+	}
-+
-+	tests := []struct {
-+		name    string
-+		scripts map[int64]misc.ConfigMapScript
-+		title   string
-+		want    int64
+@@ -3,6 +3,7 @@ package cmd
+ import (
+ 	"bytes"
+ 	"encoding/json"
++	"io"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"os"
+@@ -377,6 +378,104 @@ func TestMCP_RunLoop_EmptyLines(t *testing.T) {
+ 	}
+ }
+ 
++func TestMCP_RunLoop_MessageSize(t *testing.T) {
++	const limit = 1024 * 1024
++	sizes := []struct {
++		name string
++		size int
 +	}{
-+		{"no scripts yet", map[int64]misc.ConfigMapScript{}, "alpha", 0},
-+		{"existing title at the lowest key", scripts, "alpha", 0},
-+		{"existing title in the middle", scripts, "beta", 1},
-+		{"existing title at the highest key", scripts, "gamma", 2},
-+		{"new title goes after the highest key", scripts, "delta", 3},
-+		{"deleted scripts leave a gap", map[int64]misc.ConfigMapScript{0: {Title: "alpha"}, 4: {Title: "beta"}}, "delta", 5},
-+		{"placeholder title is never matched", map[int64]misc.ConfigMapScript{0: {Title: "New Script"}, 1: {Title: "beta"}}, "New Script", 2},
-+		{"duplicate titles resolve to the lowest key", map[int64]misc.ConfigMapScript{3: {Title: "alpha"}, 1: {Title: "alpha"}, 2: {Title: "beta"}}, "alpha", 1},
++		{"below limit", limit - 1},
++		{"at limit", limit},
++		{"over limit", limit + 1},
++		{"multiple buffers", 4*limit + 17},
 +	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			// Map iteration order is random, so repeat to catch order-dependent results.
-+			for range 50 {
-+				if got := scriptIndex(tt.scripts, tt.title); got != tt.want {
-+					t.Fatalf("scriptIndex(%q) = %d, want %d", tt.title, got, tt.want)
++	endings := []struct {
++		name string
++		text string
++	}{
++		{"LF", "\n"},
++		{"CRLF", "\r\n"},
++		{"EOF", ""},
++		{"bare CR at EOF", "\r"},
++	}
++	for _, size := range sizes {
++		for _, ending := range endings {
++			t.Run(size.name+"/"+ending.name, func(t *testing.T) {
++				prefix := `{"jsonrpc":"2.0","id":1,"method":"ping","params":"`
++				suffix := `"}`
++				input := prefix + strings.Repeat("A", size.size-len(prefix)-len(suffix)) + suffix + ending.text
++				terminated := strings.HasSuffix(ending.text, "\n")
++				messageSize := size.size
++				if !terminated {
++					messageSize += len(ending.text)
 +				}
-+			}
-+		})
++				if terminated {
++					input += `{"jsonrpc":"2.0","id":2,"method":"ping"}` + "\n"
++				}
++				output := &bytes.Buffer{}
++				s := &mcpServer{stdin: strings.NewReader(input), stdout: output}
++				s.run()
++
++				decoder := json.NewDecoder(output)
++				var first jsonRPCResponse
++				if err := decoder.Decode(&first); err != nil {
++					t.Fatalf("missing first response: %v", err)
++				}
++				if messageSize > limit {
++					if first.JSONRPC != "2.0" || first.ID != nil || first.Error == nil || first.Error.Code != -32600 {
++						t.Fatalf("expected oversized-message error with null ID, got %+v", first)
++					}
++				} else if first.ID != float64(1) || first.Error != nil || first.Result == nil {
++					t.Fatalf("valid boundary-sized ping failed: %+v", first)
++				}
++				if terminated {
++					var next jsonRPCResponse
++					if err := decoder.Decode(&next); err != nil {
++						t.Fatalf("missing response to subsequent ping: %v", err)
++					}
++					if next.ID != float64(2) || next.Error != nil || next.Result == nil {
++						t.Fatalf("subsequent ping failed: %+v", next)
++					}
++				}
++				var extra jsonRPCResponse
++				if err := decoder.Decode(&extra); err != io.EOF {
++					t.Fatalf("unexpected extra response: %+v, error: %v", extra, err)
++				}
++			})
++		}
 +	}
 +}
++
++func TestMCP_RunLoop_RepeatedOversizedMessages(t *testing.T) {
++	oversized := strings.Repeat("A", 4*1024*1024) + "\n"
++	input := oversized + oversized + "invalid\n" + `{"jsonrpc":"2.0","id":3,"method":"ping"}` + "\n"
++	output := &bytes.Buffer{}
++	s := &mcpServer{stdin: strings.NewReader(input), stdout: output}
++	s.run()
++
++	decoder := json.NewDecoder(output)
++	for _, code := range []int{-32600, -32600, -32700} {
++		var response jsonRPCResponse
++		if err := decoder.Decode(&response); err != nil {
++			t.Fatalf("missing error response: %v", err)
++		}
++		if response.ID != nil || response.Error == nil || response.Error.Code != code {
++			t.Fatalf("expected error code %d with null ID, got %+v", code, response)
++		}
++	}
++	var pong jsonRPCResponse
++	if err := decoder.Decode(&pong); err != nil {
++		t.Fatalf("missing response to subsequent ping: %v", err)
++	}
++	if pong.ID != float64(3) || pong.Error != nil || pong.Result == nil {
++		t.Fatalf("subsequent ping failed: %+v", pong)
++	}
++	var extra jsonRPCResponse
++	if err := decoder.Decode(&extra); err != io.EOF {
++		t.Fatalf("unexpected extra response: %+v, error: %v", extra, err)
++	}
++}
++
+ func TestMCP_ResponseFormat(t *testing.T) {
+ 	s := newTestMCPServer()
+ 	// Numeric ID
+```
+
+**File**: `mcp/README.md` (modified, +8/-0)
+```diff
+@@ -133,6 +133,14 @@ Use the CLI to generate configuration:
+ kubeshark mcp --mcp-config --url https://kubeshark.example.com
+ ```
+ 
++## Stdio message limits
++
++Each JSON-RPC message must fit on one line, with at most 1 MiB (1,048,576 bytes)
++excluding its LF or CRLF terminator. An oversized line is discarded through its
++terminator (or EOF) using bounded memory. The server returns an `Invalid Request`
++error (`-32600`) with a null ID, then continues accepting subsequent messages.
++EOF and input read errors still end the session.
++
+ ## Available Tools
+ 
+ ### Traffic Analysis (All Modes)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1994** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
 - **PR #1992** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
+- **PR #1988** (2026-12-20): Keep MCP sessions alive after oversized input messages (@corest)
 - **PR #1983** (2026-12-19): cli: update an existing script in place instead of adding a duplicate (@harshit3355)
 - **PR #1982** (2026-12-18): Bump klauspost/compress and grpc for security fixes (@corest)
 - **PR #1980** (2026-12-17): helm: default PVC volumeMode to Filesystem (@sarankumar1325)
-- **PR #1979** (2026-12-17): Fix dead install script and doc links (@sarankumar1325)
 
 ---
 
@@ -860,62 +957,78 @@ Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli: update an existing script in place instead of adding a duplicate
+## X. Keep MCP sessions alive after oversized input messages
 
 **RULE**:
-When implementing operations in `cmd/scripts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/mcpRunner.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47e110e4`: cli: update an existing script in place instead of adding a duplicate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a4eb811`: Keep MCP sessions alive after oversized input messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/scripts.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/mcpRunner.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// scriptIndex returns the key to store a script titled title under: the key of
-// the existing script with that title, so that syncing updates it in place, or
-// otherwise the key after the highest one in use. A script titled "New Script"
-// is never matched against existing ones and always gets a fresh key.
-func scriptIndex(scripts map[int64]misc.ConfigMapScript, title string) int64 {
-	var next, match int64
-	found := false
-	for i, v := range scripts {
-		if i >= next {
-			next = i + 1
-		}
-		if title != "New Script" && v.Title == title && (!found || i < match) {
-			match, found = i, true
-		}
-	}
-	if found {
-		return match
-	}
-	return next
-}
+const maxMCPMessageSize = 1024 * 1024
 
-		index = scriptIndex(scripts, script.Title)
+	reader := bufio.NewReaderSize(s.stdin, maxMCPMessageSize+2)
+	for {
+		line, err := reader.ReadSlice('\n')
+		oversized := err == bufio.ErrBufferFull
+		if oversized {
+			// Drain the whole frame without retaining it or parsing its tail as a request.
+			for err == bufio.ErrBufferFull {
+				_, err = reader.ReadSlice('\n')
+			}
+		} else if bytes.HasSuffix(line, []byte("\n")) {
+			line = line[:len(line)-1]
+			line = bytes.TrimSuffix(line, []byte("\r"))
+		switch {
+		case oversized || len(line) > maxMCPMessageSize:
+			s.sendError(nil, -32600, "Invalid Request", fmt.Sprintf("Message exceeds %d-byte limit", maxMCPMessageSize))
+		case len(line) > 0:
+			var req jsonRPCRequest
+			if parseErr := json.Unmarshal(line, &req); parseErr != nil {
+				s.sendError(nil, -32700, "Parse error", parseErr.Error())
+			} else {
+				s.handleRequest(&req)
+			}
+		if err != nil {
+			if err != io.EOF {
+				writeErrorToStderr("[kubeshark-mcp] Input error: %v", err)
+			}
+			return
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		index = 0
-		if script.Title != "New Script" {
-			for i, v := range scripts {
-				if index <= i {
-					index = i + 1
-				}
-				if v.Title == script.Title {
-					index = int64(i)
-				}
-			}
-		}
+	scanner := bufio.NewScanner(s.stdin)
+	// Increase buffer size for large messages
+	buf := make([]byte, 1024*1024)
+	scanner.Buffer(buf, len(buf))
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		if line == "" {
+			continue
+		var req jsonRPCRequest
+		if err := json.Unmarshal([]byte(line), &req); err != nil {
+			s.sendError(nil, -32700, "Parse error", err.Error())
+			continue
+		s.handleRequest(&req)
+	}
+
+	// Check for scanner errors (e.g., stdin closed, read errors)
+	if err := scanner.Err(); err != nil {
+		writeErrorToStderr("[kubeshark-mcp] Scanner error: %v", err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47e110e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a4eb811` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

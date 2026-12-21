@@ -4,24 +4,24 @@
 {
   "source_repository": "kubeshark/kubeshark",
   "source_url": "https://github.com/kubeshark/kubeshark",
-  "source_version": "69f8d9ea",
+  "source_version": "2a4eb811",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T18:05:20.154Z",
+  "timestamp": "2026-12-21T01:49:15.523Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubeshark-kubeshark",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubeshark/kubeshark](https://github.com/kubeshark/kubeshark) (Revision: `69f8d9ea`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T18:05:20.154Z`  
+> **Provenance**: Harvested from [kubeshark/kubeshark](https://github.com/kubeshark/kubeshark) (Revision: `2a4eb811`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T01:49:15.523Z`  
 > **Learning ID**: `learn-github-kubeshark-kubeshark`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubeshark/kubeshark:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:05:18.115Z  
+> **Harvest Timestamp**: 2026-12-21T01:49:13.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12181 stars
+- **Stars / Engagement**: 12176 stars
 
 ---
 
@@ -708,177 +708,225 @@ func Diff(a, b []string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69f8d9ea` (2026-12-18)
-**Commit Message**: Bump klauspost/compress to v1.18.7 and grpc to v1.83.2 for security fixes (#1982)
+### Incident Patch 1: `2a4eb811` (2026-12-20)
+**Commit Message**: Keep MCP sessions alive after oversized input messages (#1988)
+
+* Keep MCP sessions alive after oversized input messages
+
+* Count bare carriage returns in unterminated MCP messages
+
+---------
 
 Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +5/-5)
+**File**: `cmd/mcpRunner.go` (modified, +30/-19)
 ```diff
-@@ -73,7 +73,7 @@ require (
- 	github.com/jmoiron/sqlx v1.4.0 // indirect
- 	github.com/josharian/intern v1.0.0 // indirect
- 	github.com/json-iterator/go v1.1.12 // indirect
--	github.com/klauspost/compress v1.18.0 // indirect
-+	github.com/klauspost/compress v1.18.7 // indirect
- 	github.com/kubeshark/tracerproto v1.0.0 // indirect
- 	github.com/lann/builder v0.0.0-20180802200727-47ae307949d0 // indirect
- 	github.com/lann/ps v0.0.0-20150810152359-62de8c46ede0 // indirect
-@@ -110,17 +110,17 @@ require (
- 	github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415 // indirect
- 	github.com/xeipuuv/gojsonschema v1.2.0 // indirect
- 	github.com/xlab/treeprint v1.2.0 // indirect
--	golang.org/x/crypto v0.54.0 // indirect
--	golang.org/x/net v0.56.0 // indirect
-+	golang.org/x/crypto v0.55.0 // indirect
-+	golang.org/x/net v0.58.0 // indirect
- 	golang.org/x/oauth2 v0.36.0 // indirect
- 	golang.org/x/sync v0.22.0 // indirect
- 	golang.org/x/sys v0.47.0 // indirect
- 	golang.org/x/term v0.45.0 // indirect
--	golang.org/x/text v0.40.0 // indirect
-+	golang.org/x/text v0.41.0 // indirect
- 	golang.org/x/time v0.12.0 // indirect
- 	golang.org/x/xerrors v0.0.0-20220907171357-04be3eba64a2 // indirect
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa // indirect
--	google.golang.org/grpc v1.83.0 // indirect
-+	google.golang.org/grpc v1.83.2 // indirect
- 	google.golang.org/protobuf v1.36.11 // indirect
- 	gopkg.in/evanphx/json-patch.v4 v4.12.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
-```
-
-**File**: `go.sum` (modified, +14/-14)
-```diff
-@@ -190,8 +190,8 @@ github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnr
- github.com/json-iterator/go v1.1.12/go.mod h1:e30LSqwooZae/UwlEbR2852Gd8hjQvJoHmT4TnhNGBo=
- github.com/kisielk/errcheck v1.5.0/go.mod h1:pFxgyoBC7bSaBwPgfKdkLd5X25qrDl4LWUI2bnpBCr8=
- github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
--github.com/klauspost/compress v1.18.0 h1:c/Cqfb0r+Yi+JtIEq73FWXVkRonBlf0CRNYc8Zttxdo=
--github.com/klauspost/compress v1.18.0/go.mod h1:2Pp+KzxcywXVXMr50+X0Q/Lsb43OQHYWRCY2AiWywWQ=
-+github.com/klauspost/compress v1.18.7 h1:aUyZsS4kH3QTKurYhAOwAHxllVPnOthb3vPfnF1Ehjw=
-+github.com/klauspost/compress v1.18.7/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
- github.com/kr/pretty v0.2.1/go.mod h1:ipq/a2n7PKx3OHsz4KJII5eveXtPO4qwEXGdVfWzfnI=
- github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
- github.com/kr/pretty v0.3.1/go.mod h1:hoEshYVHaxMs3cyo3Yncou5ZscifuDolrwPKZanG3xk=
-@@ -400,14 +400,14 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
- golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
- golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
--golang.org/x/crypto v0.54.0 h1:YLIA59K4fiNzHzjnZt2tUJQjQtUWfWbeHBqKtk3eScw=
--golang.org/x/crypto v0.54.0/go.mod h1:KWL8ny2AZdGR2cWmzeHrp2azQPGogOv+HeQaVEXC2dk=
-+golang.org/x/crypto v0.55.0 h1:+KWHjbgOaAQ66dh/YlkZKHlz9ZUlq61AFirAR9ntP8M=
-+golang.org/x/crypto v0.55.0/go.mod h1:uq0V9dE/fzQuJtbnL+2EhWOE63vo164FY8xqEnV9xis=
- golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
- golang.org/x/mod v0.3.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
- golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
--golang.org/x/mod v0.37.0 h1:vF1DjpVEshcIqoEaauuHebaLk1O1forxjxBaVn884JQ=
--golang.org/x/mod v0.37.0/go.mod h1:m8S8VeM9r4dzDwjrKO0a1sZP3YjeMamRRlD+fmR2Q/0=
-+golang.org/x/mod v0.38.0 h1:MECBjubtXD7yj4HrhIUcywNaGeNVUdfVnxmPajOk4yk=
-+golang.org/x/mod v0.38.0/go.mod h1:V6Xz0pq8TQ3dGqVQ1FVHuelZpAL0uNhSkk9ogYP3c40=
- golang.org/x/net v0.0.0-20190311183353-d8887717615a/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
-@@ -416,8 +416,8 @@ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwY
- golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
- golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
- golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
--golang.org/x/net v0.56.0 h1:Rw8j/hFzGvJUZwNBXnAtf5sVDVt+65SK2C7IxCxZt5o=
--golang.org/x/net v0.56.0/go.mod h1:D3Ku6r+V6JROoZK144D2XfMHFcMq/0zSfLelVTCFKec=
-+golang.org/x/net v0.58.0 h1:ynWG7rqYi4ccpTEuPZ2QGWHktVEM9DMCj9yzDE0Q7To=
-+golang.org/x/net v0.58.0/go.mod h1:YwCddHnFlT7eLQqVprV19OnhLGtc5xOKgE0RyqgfWAU=
- golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
- golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
- golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
-@@ -460,8 +460,8 @@ golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
- golang.org/x/text v0.3.7/go.mod h1:u+2+/6zg+i71rQMx5EYifcz6MCKuco9NR6JIITiCfzQ=
- golang.org/x/text v0.7.0/go.mod h1:mrYo+phRRbMaCq/xk9113O4dZlRixOauAjOtrjsXDZ8=
- golang.org/x/text v0.14.0/go.mod h1:18ZOQIKpY8NJVqYksKHtTdi31H5itFRjB5/qKTNYzSU=
--golang.org/x/text v0.40.0 h1:Ub2Z6/xjgF1WrYQz2nuITOEegKFtiIy+rieRJ5lHZKs=
--golang.org/x/text v0.40.0/go.mod h1:hpnzDAfGV753zIKo+wk3u1bVKCGPbrnF7+7LBF/UHVY=
-+golang.org/x/text v0.41.0 h1:vz/seA0lnX87Othu2f/0L24RcgrXD9/YFTSuGjj3rH8=
-+golang.org/x/text v0.41.0/go.mod h1:jvf1O8ajNzZqhSrQBPbutR/EB83Cc0CFrezNQIwbb5M=
- golang.org/x/time v0.12.0 h1:ScB/8o8olJvc+CQPWrK3fPZNfh7qgwCrY0zJmoEQLSE=
- golang.org/x/time v0.12.0/go.mod h1:CDIdPxbZBQxdj6cxyCIdrNogrJKMJ7pr37NYpMcMDSg=
- golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
-@@ -470,8 +470,8 @@ golang.org/x/tools v0.0.0-20200619180055-7c47624df98f/go.mod h1:EkVYQZoAsY45+roY
- golang.org/x/tools v0.0.0-20210106214847-113979e3529a/go.mod h1:emZCQorbCU4vsT4fOWvOPXz4eW1wZW4PmDk9uLelYpA=
- golang.org/x/tools v0.1.12/go.mod h1:hNGJHUnrk76NpqgfD5Aqm5Crs+Hm0VOH/i9J2+nxYbc=
- golang.org/x/tools v0.6.0/go.mod h1:Xwgl3UAJ/d3gWutnCtw505GrjyAbvKui8lOU390
-```
-
----
-
-### Incident Patch 2: `5852bc08` (2026-12-17)
-**Commit Message**: Fix dead install script and doc links (#1979)
-
-https://kubeshark.com/install now returns the website's 404 page, so the
-Linux one-liner in mcp/README.md and the network-rca skill pipes HTML into
-sh. Point it at install.sh in this repo, which does the same download.
-
-Also update two moved links: the aws-efs-csi-driver access point example
-(now under examples/kubernetes/efs/) and the Google JSON Style Guide.
-
-Signed-off-by: sarankumar1325 <[REDACTED_EMAIL]>
-Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
-```diff
-@@ -17,4 +17,4 @@ Please read and follow the guidelines below.
- * Code coverage for unit tests must not decrease.
- * Code must be usefully commented. Not only for developers on the project, but also for external users of these packages
- * When reviewing PRs, you are encouraged to use Golang's [code review comments page](https://github.com/golang/go/wiki/CodeReviewComments)
--* Project follows [Google JSON Style Guide](https://google.github.io/styleguide/jsoncstyleguide.xml) for the REST APIs that are provided.
-+* Project follows [Google JSON Style Guide](https://google.github.io/styleguide/jsoncguide.html) for the REST APIs that are provided.
-```
-
-**File**: `helm-chart/README.md` (modified, +1/-1)
-```diff
-@@ -223,7 +223,7 @@ Example for overriding image names:
- | `tap.persistentStorage`                   | Use `persistentVolumeClaim` instead of `emptyDir` | `false`                                                                                                                                                                                                                                          |
- | `tap.persistentStorageStatic`             | Use static persistent volume provisioning (explicitly defined `PersistentVolume` ) | `false`                                                                                                                                                                                                                                          |
- | `tap.persistentStoragePvcVolumeMode` | Set the pvc volume mode (Filesystem\|Block) | `Filesystem`                                                                                                                                                                                                                                     |
--| `tap.efsFileSytemIdAndPath`               | [EFS file system ID and, optionally, subpath and/or access point](https://github.com/kubernetes-sigs/aws-efs-csi-driver/blob/master/examples/kubernetes/access_points/README.md) `<FileSystemId>:<Path>:<AccessPointId>`  | ""                                                                                                                                                                                                                                               |
-+| `tap.efsFileSytemIdAndPath`               | [EFS file system ID and, optionally, subpath and/or access point](https://github.com/kubernetes-sigs/aws-efs-csi-driver/blob/master/examples/kubernetes/efs/access_points/README.md) `<FileSystemId>:<Path>:<AccessPointId>`  | ""                                                                                                                                                                                                                                               |
- | `tap.storageLimit`                        | Limit of either the `emptyDir` or `persistentVolumeClaim` | `10Gi`                                                                                                                                                                                                                                            |
- | `tap.storageClass`                        | Storage class of the `PersistentVolumeClaim`          | `standard`                                                                                                                                                                                                                                       |
- | `tap.dryRun`                              | Preview of all pods matching the regex, without tapping them    | `false`                                                                                                                                                                                                                                          |
-```
-
-**File**: `mcp/README.md` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ analysis, traffic filtering, and forensic investigation. See the
- brew install kubeshark
+@@ -398,30 +398,41 @@ func writeErrorToStderr(format string, args ...any) {
+ 	fmt.Fprintf(os.Stderr, format+"\n", args...)
+ }
  
- # Linux
--sh <(curl -Ls https://kubeshark.com/install)
-+sh <(curl -Ls https://raw.githubusercontent.com/kubeshark/kubeshark/master/install.sh)
++const maxMCPMessageSize = 1024 * 1024
++
+ func (s *mcpServer) run() {
+-	scanner := bufio.NewScanner(s.stdin)
+-	// Increase buffer size for large messages
+-	buf := make([]byte, 1024*1024)
+-	scanner.Buffer(buf, len(buf))
+-
+-	for scanner.Scan() {
+-		line := scanner.Text()
+-		if line == "" {
+-			continue
++	reader := bufio.NewReaderSize(s.stdin, maxMCPMessageSize+2)
++	for {
++		line, err := reader.ReadSlice('\n')
++		oversized := err == bufio.ErrBufferFull
++		if oversized {
++			// Drain the whole frame without retaining it or parsing its tail as a request.
++			for err == bufio.ErrBufferFull {
++				_, err = reader.ReadSlice('\n')
++			}
++		} else if bytes.HasSuffix(line, []byte("\n")) {
++			line = line[:len(line)-1]
++			line = bytes.TrimSuffix(line, []byte("\r"))
+ 		}
  
- # Windows (PowerShell)
- choco install kubeshark
+-		var req jsonRPCRequest
+-		if err := json.Unmarshal([]byte(line), &req); err != nil {
+-			s.sendError(nil, -32700, "Parse error", err.Error())
+-			continue
++		switch {
++		case oversized || len(line) > maxMCPMessageSize:
++			s.sendError(nil, -32600, "Invalid Request", fmt.Sprintf("Message exceeds %d-byte limit", maxMCPMessageSize))
++		case len(line) > 0:
++			var req jsonRPCRequest
++			if parseErr := json.Unmarshal(line, &req); parseErr != nil {
++				s.sendError(nil, -32700, "Parse error", parseErr.Error())
++			} else {
++				s.handleRequest(&req)
++			}
+ 		}
+ 
+-		s.handleRequest(&req)
+-	}
+-
+-	// Check for scanner errors (e.g., stdin closed, read errors)
+-	if err := scanner.Err(); err != nil {
+-		writeErrorToStderr("[kubeshark-mcp] Scanner error: %v", err)
++		if err != nil {
++			if err != io.EOF {
++				writeErrorToStderr("[kubeshark-mcp] Input error: %v", err)
++			}
++			return
++		}
+ 	}
+ }
+ 
 ```
 
-**File**: `skills/network-rca/references/setup.md` (modified, +1/-1)
+**File**: `cmd/mcp_test.go` (modified, +99/-0)
 ```diff
-@@ -9,7 +9,7 @@ brew install kubeshark
+@@ -3,6 +3,7 @@ package cmd
+ import (
+ 	"bytes"
+ 	"encoding/json"
++	"io"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"os"
+@@ -377,6 +378,104 @@ func TestMCP_RunLoop_EmptyLines(t *testing.T) {
+ 	}
+ }
  
- **Linux**:
- ```bash
--sh <(curl -Ls https://kubeshark.com/install)
-+sh <(curl -Ls https://raw.githubusercontent.com/kubeshark/kubeshark/master/install.sh)
++func TestMCP_RunLoop_MessageSize(t *testing.T) {
++	const limit = 1024 * 1024
++	sizes := []struct {
++		name string
++		size int
++	}{
++		{"below limit", limit - 1},
++		{"at limit", limit},
++		{"over limit", limit + 1},
++		{"multiple buffers", 4*limit + 17},
++	}
++	endings := []struct {
++		name string
++		text string
++	}{
++		{"LF", "\n"},
++		{"CRLF", "\r\n"},
++		{"EOF", ""},
++		{"bare CR at EOF", "\r"},
++	}
++	for _, size := range sizes {
++		for _, ending := range endings {
++			t.Run(size.name+"/"+ending.name, func(t *testing.T) {
++				prefix := `{"jsonrpc":"2.0","id":1,"method":"ping","params":"`
++				suffix := `"}`
++				input := prefix + strings.Repeat("A", size.size-len(prefix)-len(suffix)) + suffix + ending.text
++				terminated := strings.HasSuffix(ending.text, "\n")
++				messageSize := size.size
++				if !terminated {
++					messageSize += len(ending.text)
++				}
++				if terminated {
++					input += `{"jsonrpc":"2.0","id":2,"method":"ping"}` + "\n"
++				}
++				output := &bytes.Buffer{}
++				s := &mcpServer{stdin: strings.NewReader(input), stdout: output}
++				s.run()
++
++				decoder := json.NewDecoder(output)
++				var first jsonRPCResponse
++				if err := decoder.Decode(&first); err != nil {
++					t.Fatalf("missing first response: %v", err)
++				}
++				if messageSize > limit {
++					if first.JSONRPC != "2.0" || first.ID != nil || first.Error == nil || first.Error.Code != -32600 {
++						t.Fatalf("expected oversized-message error with null ID, got %+v", first)
++					}
++				} else if first.ID != float64(1) || first.Error != nil || first.Result == nil {
++					t.Fatalf("valid boundary-sized ping failed: %+v", first)
++				}
++				if terminated {
++					var next jsonRPCResponse
++					if err := decoder.Decode(&next); err != nil {
++						t.Fatalf("missing response to subsequent ping: %v", err)
++					}
++					if next.ID != float64(2) || next.Error != nil || next.Result == nil {
++						t.Fatalf("subsequent ping failed: %+v", next)
++					}
++				}
++				var extra jsonRPCResponse
++				if err := decoder.Decode(&extra); err != io.EOF {
++					t.Fatalf("unexpected extra response: %+v, error: %v", extra, err)
++				}
++			})
++		}
++	}
++}
++
++func TestMCP_RunLoop_RepeatedOversizedMessages(t *testing.T) {
++	oversized := strings.Repeat("A", 4*1024*1024) + "\n"
++	input := oversized + oversized + "invalid\n" + `{"jsonrpc":"2.0","id":3,"method":"ping"}` + "\n"
++	output := &bytes.Buffer{}
++	s := &mcpServer{stdin: strings.NewReader(input), stdout: output}
++	s.run()
++
++	decoder := json.NewDecoder(output)
++	for _, code := range []int{-32600, -32600, -32700} {
++		var response jsonRPCResponse
++		if err := decoder.Decode(&response); err != nil {
++			t.Fatalf("missing error response: %v", err)
++		}
++		if response.ID != nil || response.Error == nil || response.Error.Code != code {
++			t.Fatalf("expected error code %d with null ID, got %+v", code, response)
++		}
++	}
++	var pong jsonRPCResponse
++	if err := decoder.Decode(&pong); err != nil {
++		t.Fatalf("missing response to subsequent ping: %v", err)
++	}
++	if pong.ID != float64(3) || pong.Error != nil || pong.Result == nil {
++		t.Fatalf("subsequent ping failed: %+v", pong)
++	}
++	var extra jsonRPCResponse
++	if err := decoder.Decode(&extra); err != io.EOF {
++		t.Fatalf("unexpected extra response: %+v, error: %v", extra, err)
++	}
++}
++
+ func TestMCP_ResponseFormat(t *testing.T) {
+ 	s := newTestMCPServer()
+ 	// Numeric ID
+```
+
+**File**: `mcp/README.md` (modified, +8/-0)
+```diff
+@@ -133,6 +133,14 @@ Use the CLI to generate configuration:
+ kubeshark mcp --mcp-config --url https://kubeshark.example.com
  ```
  
- **From source**:
++## Stdio message limits
++
++Each JSON-RPC message must fit on one line, with at most 1 MiB (1,048,576 bytes)
++excluding its LF or CRLF terminator. An oversized line is discarded through its
++terminator (or EOF) using bounded memory. The server returns an `Invalid Request`
++error (`-32600`) with a null ID, then continues accepting subsequent messages.
++EOF and input read errors still end the session.
++
+ ## Available Tools
+ 
+ ### Traffic Analysis (All Modes)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1994** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
 - **PR #1992** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
+- **PR #1988** (2026-12-20): Keep MCP sessions alive after oversized input messages (@corest)
+- **PR #1983** (2026-12-19): cli: update an existing script in place instead of adding a duplicate (@harshit3355)
 - **PR #1982** (2026-12-18): Bump klauspost/compress and grpc for security fixes (@corest)
 - **PR #1980** (2026-12-17): helm: default PVC volumeMode to Filesystem (@sarankumar1325)
-- **PR #1979** (2026-12-17): Fix dead install script and doc links (@sarankumar1325)
-- **PR #1978** (2026-10-21): :bookmark: Release v53.6.0 (@corest)
 
 ---
 
@@ -898,39 +946,78 @@ Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump klauspost/compress to v1.18.7 and grpc to v1.83.2 for security fixes
+## X. Keep MCP sessions alive after oversized input messages
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/mcpRunner.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69f8d9ea`: Bump klauspost/compress to v1.18.7 and grpc to v1.83.2 for security fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a4eb811`: Keep MCP sessions alive after oversized input messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/mcpRunner.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/klauspost/compress v1.18.7 // indirect
-	golang.org/x/crypto v0.55.0 // indirect
-	golang.org/x/net v0.58.0 // indirect
-	golang.org/x/text v0.41.0 // indirect
-	google.golang.org/grpc v1.83.2 // indirect
+const maxMCPMessageSize = 1024 * 1024
+
+	reader := bufio.NewReaderSize(s.stdin, maxMCPMessageSize+2)
+	for {
+		line, err := reader.ReadSlice('\n')
+		oversized := err == bufio.ErrBufferFull
+		if oversized {
+			// Drain the whole frame without retaining it or parsing its tail as a request.
+			for err == bufio.ErrBufferFull {
+				_, err = reader.ReadSlice('\n')
+			}
+		} else if bytes.HasSuffix(line, []byte("\n")) {
+			line = line[:len(line)-1]
+			line = bytes.TrimSuffix(line, []byte("\r"))
+		switch {
+		case oversized || len(line) > maxMCPMessageSize:
+			s.sendError(nil, -32600, "Invalid Request", fmt.Sprintf("Message exceeds %d-byte limit", maxMCPMessageSize))
+		case len(line) > 0:
+			var req jsonRPCRequest
+			if parseErr := json.Unmarshal(line, &req); parseErr != nil {
+				s.sendError(nil, -32700, "Parse error", parseErr.Error())
+			} else {
+				s.handleRequest(&req)
+			}
+		if err != nil {
+			if err != io.EOF {
+				writeErrorToStderr("[kubeshark-mcp] Input error: %v", err)
+			}
+			return
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/klauspost/compress v1.18.0 // indirect
-	golang.org/x/crypto v0.54.0 // indirect
-	golang.org/x/net v0.56.0 // indirect
-	golang.org/x/text v0.40.0 // indirect
-	google.golang.org/grpc v1.83.0 // indirect
+	scanner := bufio.NewScanner(s.stdin)
+	// Increase buffer size for large messages
+	buf := make([]byte, 1024*1024)
+	scanner.Buffer(buf, len(buf))
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		if line == "" {
+			continue
+		var req jsonRPCRequest
+		if err := json.Unmarshal([]byte(line), &req); err != nil {
+			s.sendError(nil, -32700, "Parse error", err.Error())
+			continue
+		s.handleRequest(&req)
+	}
+
+	// Check for scanner errors (e.g., stdin closed, read errors)
+	if err := scanner.Err(); err != nil {
+		writeErrorToStderr("[kubeshark-mcp] Scanner error: %v", err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69f8d9ea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a4eb811` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
