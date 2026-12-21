@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T23:27:08.324Z",
+  "last_updated": "2026-12-21T00:13:03.833Z",
   "total_records": 4541,
   "domains": {
     "A": {
@@ -11274,8 +11274,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6fa05a5b8a610ca5d3bdecc186747d68e850102f190a227e23c2868509ab9e51",
-      "created_at": "2026-12-20T23:27:08.324Z"
+      "content_hash": "e394fee45061f112f7b27ec4ad8f21a3f35559f737bfc05021c8911e2a3b09b9",
+      "created_at": "2026-12-21T00:13:03.833Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -23357,8 +23357,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "25269280cd777cb995ee9707db3e6307bea965137777d28092e61f897cdcd710",
-      "created_at": "2026-12-18T09:42:51.122Z"
+      "content_hash": "c34da1ade4d841df915f6e8090cb9984e5fd5997b1508e139dc6900379f67306",
+      "created_at": "2026-12-21T00:12:52.533Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -26240,8 +26240,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "79de2d3b18405a3f7614ea78682278009f1f0d18a7837dd9d7d24b6b95298318",
-      "created_at": "2026-12-19T06:04:35.740Z"
+      "content_hash": "e63fd3795d6c90ac488842f8f4a5c4ae1e50f425ed314f98ebb64c43af2b31b1",
+      "created_at": "2026-12-21T00:12:40.341Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -26249,8 +26249,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "64dff2dcc0865b158053df7c5942ddb2c271e5643797acf6e7b5cf131ac29dda",
-      "created_at": "2026-12-19T06:04:55.885Z"
+      "content_hash": "a52e73deb643b86ab74d42bb7ad3bf3b75b596eea176216163765aa1e5971afa",
+      "created_at": "2026-12-21T00:12:58.185Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -27129,8 +27129,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "a0abb09e4b01bc428d747af827e44e6c266d9fa5bf7458c591b7806306edfa37",
-      "created_at": "2026-12-18T09:46:28.403Z"
+      "content_hash": "7c3699c3f9e984b8935418f39fa3700e8965bbce38d3d949e2da41c362addaec",
+      "created_at": "2026-12-21T00:13:01.092Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",

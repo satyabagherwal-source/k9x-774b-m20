@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T23:26:59.569Z",
+  "last_updated": "2026-12-21T00:12:51.532Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "b0cff3c66e3df997041cfa68cb71292f65ff7692cce005fa9a58d583f030e87b",
-      "verified_at": "2026-12-19T18:09:40.518Z",
+      "content_hash": "d9ad9eed8c3cf5a95bc7fcb453707f48c75b4c5cb9a8f29181e2e33d423d854e",
+      "verified_at": "2026-12-21T00:12:51.531Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T18:09:40.518Z"
+      "last_updated": "2026-12-21T00:12:51.531Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "66cb40225bc92a1ae1cba10943a34f961fd12bdb9248c5bd46feeccf060ddb8e",
-      "verified_at": "2026-12-19T06:04:35.052Z",
+      "content_hash": "d8b55cdcf561d695e48e8d308f6d238f7ee33132372044c66c8057e77bcece3b",
+      "verified_at": "2026-12-21T00:12:39.348Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:04:35.052Z"
+      "last_updated": "2026-12-21T00:12:39.348Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",

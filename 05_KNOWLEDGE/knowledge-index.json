@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T23:27:08.609Z",
+  "last_updated": "2026-12-21T00:13:04.238Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38931,
+  "total_items": 38936,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fa05a5b8a610ca5d3bdecc186747d68e850102f190a227e23c2868509ab9e51",
+      "content_hash": "e394fee45061f112f7b27ec4ad8f21a3f35559f737bfc05021c8911e2a3b09b9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T23:27:08.324Z"
+      "persisted_at": "2026-12-21T00:13:03.833Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "06ea73a40c6cd890c7be4d9813b071357aaa870bceab3823580fe36e1aeea9cd",
+      "content_hash": "c784b07676ee2fee8b1587873486e0b091145b54e51a46a0da9119cac9f45bff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:27:08.609Z"
+      "persisted_at": "2026-12-21T00:13:04.238Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221318,8 +221318,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "3efd6f7b",
-      "content_hash": "b0cff3c66e3df997041cfa68cb71292f65ff7692cce005fa9a58d583f030e87b",
+      "source_version": "8701b90d",
+      "content_hash": "d9ad9eed8c3cf5a95bc7fcb453707f48c75b4c5cb9a8f29181e2e33d423d854e",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -221472,6 +221472,11 @@
           "number": 15021,
           "title": "update Wolfi base for glibc security fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15189,
+          "title": "warn with a hint when a vector ORDER BY falls back to a Postgres sort",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221479,7 +221484,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T18:09:40.026Z",
+      "verified_at": "2026-12-21T00:12:51.023Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221533,10 +221538,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "3efd6f7b",
-      "content_hash": "cdf367c9776c98aa59057059037da9cbcf1f8f2b7d808fb4fc25756188ddcfa2",
+      "source_version": "8701b90d",
+      "content_hash": "e2e29b3c39c38e615d5487039209ffd4bb1fc143cd8b427ba3d26391c64270db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:09:41.861Z"
+      "persisted_at": "2026-12-21T00:12:52.944Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -244508,8 +244513,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "1e93324a",
-      "content_hash": "66cb40225bc92a1ae1cba10943a34f961fd12bdb9248c5bd46feeccf060ddb8e",
+      "source_version": "0193141f",
+      "content_hash": "d8b55cdcf561d695e48e8d308f6d238f7ee33132372044c66c8057e77bcece3b",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -244622,6 +244627,11 @@
           "number": 14908,
           "title": "Use shared actions to sync ruff-dev and ruff-security",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15188,
+          "title": "[ty] Fix flaky shared-script search path file-watching test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244629,7 +244639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:04:34.661Z",
+      "verified_at": "2026-12-21T00:12:38.764Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244683,10 +244693,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "1e93324a",
-      "content_hash": "989126b18b7396ea794c696196040ee8c7a4f3cf7e3ac34f6b5fbf7c020fbbe4",
+      "source_version": "0193141f",
+      "content_hash": "f199f552b6b42fb5eac4d8443c5c31ebd6e77be28eaf045c583af6b56bc99244",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:04:36.077Z"
+      "persisted_at": "2026-12-21T00:12:40.780Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -244801,9 +244811,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "233ebe6c49fc9da0ed581d573fb3065cfd2dcc82dcbe5ff97527bc780defcf2d",
+      "content_hash": "ad4c0570354df9a8ee0d4aa4ce94ebd3faeb5030aa21c2a682503209bb992f52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:04:56.166Z"
+      "persisted_at": "2026-12-21T00:12:58.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -264052,10 +264062,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "21448bf0",
-      "content_hash": "25269280cd777cb995ee9707db3e6307bea965137777d28092e61f897cdcd710",
+      "source_version": "8701b90d",
+      "content_hash": "c34da1ade4d841df915f6e8090cb9984e5fd5997b1508e139dc6900379f67306",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T09:42:51.122Z"
+      "persisted_at": "2026-12-21T00:12:52.533Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -276061,10 +276071,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "1e93324a",
-      "content_hash": "79de2d3b18405a3f7614ea78682278009f1f0d18a7837dd9d7d24b6b95298318",
+      "source_version": "0193141f",
+      "content_hash": "e63fd3795d6c90ac488842f8f4a5c4ae1e50f425ed314f98ebb64c43af2b31b1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:04:35.740Z"
+      "persisted_at": "2026-12-21T00:12:40.341Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -276074,9 +276084,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "64dff2dcc0865b158053df7c5942ddb2c271e5643797acf6e7b5cf131ac29dda",
+      "content_hash": "a52e73deb643b86ab74d42bb7ad3bf3b75b596eea176216163765aa1e5971afa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:04:55.885Z"
+      "persisted_at": "2026-12-21T00:12:58.185Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -282065,9 +282075,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0abb09e4b01bc428d747af827e44e6c266d9fa5bf7458c591b7806306edfa37",
+      "content_hash": "7c3699c3f9e984b8935418f39fa3700e8965bbce38d3d949e2da41c362addaec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T09:46:28.403Z"
+      "persisted_at": "2026-12-21T00:13:01.092Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -282077,9 +282087,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ca1a91ce34ea97ae3a495d011650daf1ab5ec363f9c1de8b7bea9c78a1e987c",
+      "content_hash": "c7661a03e8064b15a8624c44482afd18cc0356ef5dc1b34f813de6d1172192a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T09:46:28.833Z"
+      "persisted_at": "2026-12-21T00:13:01.490Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -542519,13 +542529,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-72CT-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U4GI-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "80e1ee86d60417d5760f4b27a28ea5281e800b27f348e68eb2bb47dee45357a4",
+      "content_hash": "262b051510430498973b77a2416b70626e6c644eb1b40349c1e5206e998a8eff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T23:27:07.958Z"
+      "persisted_at": "2026-12-21T00:13:03.379Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -546766,6 +546776,70 @@
       "content_hash": "54685a5ec0094aa74fa080316c860764d936bd3339936330745b9ea746a50b1b",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T23:27:06.154Z"
+    },
+    "rule-15188": {
+      "learning_id": "rule-15188",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15188,
+      "title": "[ty] Fix flaky shared-script search path file-watching test",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "0193141f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:12:38.764Z"
+    },
+    "candidate_directive-ty-fix-flaky-shared-script-search-path-file-watching-test": {
+      "item_id": "candidate_directive-ty-fix-flaky-shared-script-search-path-file-watching-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U03J-ty-fix-flaky-shared-script-search-path-file-watching-test.md",
+      "title": "[ty] Fix flaky shared-script search path file-watching test",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f3d26b6f14beced4473162dd2e1c9bbb9f5457308d4496b18284f76d6ecc017",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-21T00:12:57.728Z"
+    },
+    "rule-15189": {
+      "learning_id": "rule-15189",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15189,
+      "title": "warn with a hint when a vector ORDER BY falls back to a Postgres sort",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "8701b90d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:12:51.023Z"
+    },
+    "candidate_directive-warn-with-a-hint-when-a-vector-order-by-falls-back-to-a-postgres-sort": {
+      "item_id": "candidate_directive-warn-with-a-hint-when-a-vector-order-by-falls-back-to-a-postgres-sort",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TVQY-warn-with-a-hint-when-a-vector-order-by-falls-back-to-a-postgres-sort.md",
+      "title": "warn with a hint when a vector ORDER BY falls back to a Postgres sort",
+      "repository": "paradedb/paradedb",
+      "source_version": "8701b90d",
+      "content_hash": "5f45a81340e436ac6963474cb5e8761f8049a942aad89338933c733d6167a427",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T00:12:52.092Z"
+    },
+    "candidate_directive-vector-warn-with-a-hint-when-a-vector-order-by-falls-back-to-a-postgres-sort": {
+      "item_id": "candidate_directive-vector-warn-with-a-hint-when-a-vector-order-by-falls-back-to-a-postgres-sort",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U2CP-vector-warn-with-a-hint-when-a-vector-order-by-falls-back-to-a-postgres-sort.md",
+      "title": "vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e0c52c82bb9e19ca4e953dfb650efdf336438d612a9301540fa3ae6bb2b82921",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T00:13:00.651Z"
     }
   },
   "ai-builder-brain": {

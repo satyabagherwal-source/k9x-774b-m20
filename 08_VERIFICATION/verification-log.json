@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-8IZR",
-    "timestamp": "2026-12-18T19:12:59.175Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "b5bc013b8f401a8e3a22ba6df4a214b551682c3e171ebadf7d89ce41c2604a2c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-8JFN",
-    "timestamp": "2026-12-18T19:12:59.747Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "1330eae162f26967e6d3f98076fb0ba94e2520b2a0e95d973568a3dc6a9d3796",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-SMZD",
     "timestamp": "2026-12-18T19:28:37.465Z",
     "repository": "Edge0/Audio8-ASR-Infinite",
@@ -7490,6 +7460,36 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "5968166e449acb5a83e337374c4d91eec87440b10afdfdfeb9f8b07467c7f981",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-TLWG",
+    "timestamp": "2026-12-21T00:12:39.328Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "d8b55cdcf561d695e48e8d308f6d238f7ee33132372044c66c8057e77bcece3b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-TVAW",
+    "timestamp": "2026-12-21T00:12:51.512Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "d9ad9eed8c3cf5a95bc7fcb453707f48c75b4c5cb9a8f29181e2e33d423d854e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

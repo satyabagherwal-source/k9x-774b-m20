@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "3efd6f7b",
+    "sourceVersion": "8701b90d",
     "license": "AGPL-3.0",
-    "contentHash": "b0cff3c66e3df997041cfa68cb71292f65ff7692cce005fa9a58d583f030e87b",
-    "lastHarvestedAt": "2026-12-19T18:09:40.509Z",
+    "contentHash": "d9ad9eed8c3cf5a95bc7fcb453707f48c75b4c5cb9a8f29181e2e33d423d854e",
+    "lastHarvestedAt": "2026-12-21T00:12:51.518Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "1e93324a",
+    "sourceVersion": "0193141f",
     "license": "MIT",
-    "contentHash": "66cb40225bc92a1ae1cba10943a34f961fd12bdb9248c5bd46feeccf060ddb8e",
-    "lastHarvestedAt": "2026-12-19T06:04:35.043Z",
+    "contentHash": "d8b55cdcf561d695e48e8d308f6d238f7ee33132372044c66c8057e77bcece3b",
+    "lastHarvestedAt": "2026-12-21T00:12:39.335Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {

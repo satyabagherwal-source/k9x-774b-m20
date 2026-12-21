@@ -20651,3 +20651,5 @@
 | `CYCLE-20261220-SHHZ` | `2026-12-20T23:15:47.735Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15185` | Yes (`bcbb8ce6...`) |
 | `CYCLE-20261220-6M7J` | `2026-12-20T23:26:47.023Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15186` | Yes (`5a5e3601...`) |
 | `CYCLE-20261220-6VVO` | `2026-12-20T23:26:59.556Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15187` | Yes (`5968166e...`) |
+| `CYCLE-20261221-TLWG` | `2026-12-21T00:12:39.328Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15188` | Yes (`d8b55cdc...`) |
+| `CYCLE-20261221-TVAW` | `2026-12-21T00:12:51.512Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15189` | Yes (`d9ad9eed...`) |

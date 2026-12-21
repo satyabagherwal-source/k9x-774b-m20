@@ -4,22 +4,22 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "3efd6f7b",
+  "source_version": "8701b90d",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-19T18:09:40.955Z",
+  "timestamp": "2026-12-21T00:12:52.091Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `3efd6f7b`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-19T18:09:40.955Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `8701b90d`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-21T00:12:52.091Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `paradedb/paradedb` (Commit: `3efd6f7b`)
+- **Target Repository**: `paradedb/paradedb` (Commit: `8701b90d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T18:09:38.618Z  
+> **Harvest Timestamp**: 2026-12-21T00:12:49.209Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9624 stars
+- **Stars / Engagement**: 9623 stars
 
 ---
 
@@ -2373,8 +2373,8 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 - **Issue #7994** (2026-12-16): **SanityCheckPlan failure: deferred fetch/decode loses join-key tie-breaker ordering after ProjectionPushdown**
   *Symptoms*: ### What happens?  A three-way join that is ordered by a vector distance with a primary-key tie-breaker fails at planning time instead of running:  ``` ERROR:  Failed to create execution plan: Context("SanityCheckPlan: order and distribution requirements stopped holding after physical optimizer rule 'ProjectionPushdown'", ... does not satisfy order requirements: [pdb.vector_score(users)@2 DESC NULLS LAST, id@1 ASC NULLS LAST]. Child-0 order: [[pdb.vector_score(users)@2 DESC NULLS LAST]] ```  The plan's output really is in the required order. The probe-side scan is sorted by `(vector_score DESC, users.id ASC)` and both hash joins keep that order, but the planner loses track of the `users.id` tie-breaker. This came up as a qgen proptest failure (`generated_rank_join`). It is in the baseline HashJoin path, not RankJoin: it fails with `paradedb.enable_rank_join = off` as well.  ### To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  DROP TABLE IF EXISTS users, products, orders; CREATE TABLE users    (id BIGINT PRIMARY KEY, name TEXT, age INT, embedding vector(3)); CREATE TABLE products (id BIGINT PRIMARY KEY, age INT); CREATE TABLE orders   (id BIGINT PRIMARY KEY);  INSERT INTO users    SELECT i, 'bob', i, format('[1,1,%s]', i)::vector FROM generate_series(1, 10) i; INSERT INTO products SELECT i, i + 1 FROM generate_series(1, 10) i; INSERT INTO orders   SELECT i FROM generate_series(1, 10) i;  CREATE INDEX ON users    USING parad
 
-- **Issue #7773** (2026-12-12): **A vector Top K scan with a large `LIMIT` takes minutes, ignores cancels, and ends a rank join early**
-  *Symptoms*: # What happens?  A vector `ORDER BY ... LIMIT n` scan has three problems when `n` is in the thousands. I found them with the Stack Overflow vector benchmark (#7742) on real embeddings. The single-table part of all three reproduces on synthetic data. The rank join part needs the benchmark data.  1. The time grows with about `n` squared. On 100,000 rows of 1,024 dimensions, `LIMIT 2000` takes 0.8 s and `LIMIT 40000` takes 195 s. 2. The scan does not check for interrupts. With `statement_timeout = '10s'`, a scan that takes 33 s stops after 33 s. 3. The scan reaches only the rows of the clusters that the `paradedb.vector_cluster_max_probe` budget pays for, and then it returns fewer rows than `LIMIT`. A rank join takes the short window as the end of the index, so a join with a selective filter on the other table returns too few rows.  For a single-table scan, the third point may be the documented approximation. For a rank join it is a wrong result. The `SA` side has no filter, so the budget does not grow. Then `execute_sa_window` (`scan/src/scan/lazy_sort.rs`) marks the scan exhausted when `results.len() < limit`.  ## To Reproduce  Setup (about 90 s on a debug build):  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  SELECT setseed(0.42); CREATE TABLE centers AS SELECT c, array_agg(random() - 0.5) AS v FROM generate_series(1, 300) c, generate_series(1, 1024) d GROUP BY c;  -- Each vector is one of 300 centers plus noise. CREATE TABLE items (
+- **Issue #7976** (2026-12-19): **Push down vector Top K ordering with an uncorrelated scalar subquery**
+  *Symptoms*: ### What happens?  `ORDER BY emb <=> (SELECT emb FROM docs WHERE id = 1) LIMIT 5` falls back to computing distances and sorting outside the ParadeDB scan. PostgreSQL plans the uncorrelated scalar subquery as an `InitPlan`, so the query vector is computed once. The same vector supplied as a literal or a prepared parameter uses indexed Top K, including with a forced generic plan.  Adding `WHERE id @@@ pdb.all()` uses the ParadeDB index for filtering but still sorts separately. The planner warning says “Ensure ORDER BY columns are included in the ParadeDB index” even though `emb` is already indexed.  ### To reproduce  Verified on `paradedb/paradedb:0.28.0-pg18` with PostgreSQL 18.7 on Linux arm64.  ```sql CREATE EXTENSION IF NOT EXISTS pg_search; SET search_path TO public, pdb; SET paradedb.planner_warnings = 'Warning';  CREATE TABLE docs (id int PRIMARY KEY, emb pdb.vector(3)); INSERT INTO docs SELECT i, ARRAY[1, i % 541 + 0.1, i / 541 + 0.2]::real[]::pdb.vector FROM generate_series(1, 10000) AS g(i); CREATE INDEX docs_search ON docs USING paradedb (id, emb pdb.vector_cosine_ops); ANALYZE docs;  -- InitPlan, sequential scan of 10,000 rows, top-N sort, no warning EXPLAIN (ANALYZE, COSTS OFF) SELECT id FROM docs ORDER BY emb <=> (SELECT emb FROM docs WHERE id = 1) LIMIT 5;  -- NormalScanExecState, separate sort, misleading warning EXPLAIN (COSTS OFF) SELECT id FROM docs WHERE id @@@ pdb.all() ORDER BY emb <=> (SELECT emb FROM docs WHERE id = 1) LIMIT 5;  -- TopKScanExecState usin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2391,916 +2391,644 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `37b9c601` (2026-12-18)
-**Commit Message**: fix(stressgres): update Wolfi base for glibc security fixes (#8136)
-
-## What
-
-Bump the Stressgres runtime base digest to pick up glibc 2.44-r37.
-
-## Why
-
-Docker Scout flagged CVE-2026-136270 and CVE-2026-146838 in
-stressgres:latest. [Wolfi](https://packages.wolfi.dev/os/security.json)
-lists both as fixed in 2.44-r34. Run Publish Stressgres (Docker) on main
-after merge to refresh latest.
-
-## Tests
-
-Ran the runtime apk upgrade and install commands on linux/amd64 and
-linux/arm64. Both had glibc 2.44-r37 before and after installation.
-Verified psql 19.0 and flock 2.42.4 on both.
-
-**File**: `docker/Dockerfile.stressgres` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ RUN cargo fetch --manifest-path /home/app/Cargo.toml && \
- # out of the image that actually runs. Besides making the image much smaller,
- # this avoids reporting build-only packages such as linux-libc-dev as runtime
- # vulnerabilities.
--FROM cgr.dev/chainguard/wolfi-base@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS runtime
-+FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runtime
- 
- # Keep psql and flock for DST. Install the native client through apk so
- # its version and dependencies are included in the runtime package inventory.
-```
-
----
-
-### Incident Patch 2: `3efd6f7b` (2026-12-19)
-**Commit Message**: fix: read and write Join Scan values of type name as NameData (#8138)
+### Incident Patch 1: `e598dc81` (2026-12-19)
+**Commit Message**: fix(vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort (#8015)
 
 # Ticket(s) Closed
 
-- Closes #7691
+- N/A
 
 ## What
 
-Join Scan (select list and join filters) and Aggregate Scan (join
-filters) now handle values of type `name` (`current_user`,
-`current_schema`, `col::name`, …). Before, these could error
-(`compressed pglz data is corrupt`, `Unsupported OID for Utf8 Arrow
-type`) or crash the backend, for `current_user` and `current_schema`
-already at `EXPLAIN`.
+When a vector `ORDER BY ... LIMIT` on the indexed vector column falls
+back to a PostgreSQL sort, the planner raises one warning. Base Scan and
+Join Scan produce the same text:
 
-## Why
-
-`PgExprUdf` read a `name` with `String::from_datum`, which expects a
-varlena header, but a `name` is a fixed 64-byte `NameData`. On the way
-back, `arrow_array_to_datum` had no `NAMEOID` case for `Utf8`.
-
-## How
-
-- `pg_expr_udf.rs`: a `NAMEOID` arm reads the value with
-`pgrx::name_data_to_str`.
-- `types_arrow.rs`: the `Utf8` arm builds a `name` datum like `namein`
-does (zero-padded `NAMEDATALEN` buffer, at most 63 bytes, cut on a
-character boundary), with one `palloc0` per value.
-
-`name` is the only fixed-length by-reference type the UDF accepts;
-`uuid`, `interval` and the like are already projected by Postgres.
-
-## Tests
-
-Added regress test `issue_7691`, which compares `label::name` and
-`current_schema` results against J
-
-**File**: `common/src/postgres/types_arrow.rs` (modified, +10/-0)
-```diff
-@@ -115,6 +115,16 @@ pub fn arrow_array_to_datum(
-             match &oid {
-                 PgOid::BuiltIn(PgBuiltInOids::TEXTOID)
-                 | PgOid::BuiltIn(PgBuiltInOids::VARCHAROID) => s.into_datum(),
-+                PgOid::BuiltIn(PgBuiltInOids::NAMEOID) => {
-+                    // Like `namein`: at most NAMEDATALEN - 1 bytes, cut on a character
-+                    // boundary, zero-padded to NAMEDATALEN.
-+                    let len = s.floor_char_boundary(pg_sys::NAMEDATALEN as usize - 1);
-+                    unsafe {
-+                        let name = pg_sys::palloc0(pg_sys::NAMEDATALEN as usize).cast::<u8>();
-+                        name.copy_from_nonoverlapping(s.as_ptr(), len);
-+                        Some(pg_sys::Datum::from(name))
-+                    }
-+                }
-                 PgOid::BuiltIn(PgBuiltInOids::JSONOID) => {
-                     pgrx::Json(serde_json::Value::String(s.to_string())).into_datum()
-                 }
+```
+WARNING:  ORDER BY on "vec" does not use the ParadeDB index because the distance is sorted DESC, so PostgreSQL sorts every matching row (table: vsw)
+HINT:  Remove DESC: ORDER BY vec <=> <query vector> returns the nearest rows first. Farthest-first search is not supported yet. To request support for this feature, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml
 ```
 
-**File**: `docs/project/changelog/unreleased/8138.bugfix.mdx` (added, +5/-0)
+The message holds the cause and the cost. The HINT holds the fix or, for
+a shape that is not supported yet, the query that works today and the
+feature-request link the V1 warnings use (#7628). Nothing in the message
+repeats the HINT.
+
+| Cause (after "because") | HINT |
+| --- | --- |
+| `vec <=> <query vector>` is not its first key | Use `ORDER BY vec <=>
+<query vector>`, followed by sortable index columns as tiebreakers. |
+| the dista
+
+**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +94/-84)
+```diff
+@@ -91,6 +91,7 @@ use crate::postgres::customscan::qual_inspect::{
+     optimize_quals_with_heap_expr,
+ };
+ use crate::postgres::customscan::solve_expr::SolvePostgresExpressions;
++use crate::postgres::customscan::vector_sort::{VectorSortDecline, VectorSortReason};
+ use crate::postgres::customscan::{
+     self, CustomScan, CustomScanState, RelPathlistHookArgs, range_table,
+ };
+@@ -948,27 +949,25 @@ impl CustomScan for BaseScan {
+                 });
+             let has_vector_orderby = raw_limit_offset.is_some() && ascending_vector_field.is_some();
+ 
++            #[cfg(feature = "pg15")]
++            let baserels = (*builder.args().root).all_baserels;
++            #[cfg(not(feature = "pg15"))]
++            let baserels = (*builder.args().root).all_query_rels;
++
++            let vector_decline = match &topk_pathkey_info {
++                PathKeyInfo::Unusable(UnusableReason::Vector(decline))
++                    if raw_limit_offset.is_some() =>
++                {
++                    Some(decline)
++                }
++                _ => None,
++            };
+             if matches!(ri_type, RestrictInfoType::None)
+                 && !has_window_aggs
+                 && !whole_where_folded_away
+                 && !has_vector_orderby
++                && vector_decline.is_none()
+             {
+-                if let (
+-                    Some(limit_offset),
+-                    PathKeyInfo::Unusable(UnusableReason::VectorMetricMismatch {
+-                        field_metric,
+-                        op_metric,
+-                    }),
+-                ) = (&raw_limit_offset, &topk_pathkey_info)
+-                {
+-                    warn_vector_metric_mismatch(
+-                        limit_offset,
+-                        *field_metric,
+-                        *op_metric,
+-                        "PostgreSQL",
+-                        source_context.heaprel.name(),
+-                    );
+-                }
+                 return None;
+             }
+ 
+@@ -1020,6 +1019,7 @@ impl CustomScan for BaseScan {
+             };
+             let extract_scan_quals =
+                 |builder: &mut CustomPathBuilder<BaseScan>,
++                 has_vector_orderby: bool,
+                  provisional_null_tests: &[*mut pg_sys::Node],
+                  deferred_plan_quals: &mut Vec<String>| {
+                     Self::extract_all_possible_quals(
+@@ -1036,7 +1036,12 @@ impl CustomScan for BaseScan {
+                         deferred_plan_quals,
+                     )
+                 };
+-            let quals = extract_scan_quals(&mut builder, &ann_null_tests, &mut deferred_plan_quals);
++            let quals = extract_scan_quals(
++                &mut builder,
++                has_vector_orderby,
++                &ann_null_tests,
++                &mut deferred_plan_quals,
++            );
+             // Computed after extraction, which may defer clauses of its own.
+             let has_deferred_quals = !deferred_plan_quals.is_empty();
+ 
+@@ -1049,40 +1054,32 @@ impl CustomScan for BaseScan {
+                 pgrx::error!("Cannot execute window aggregate: {}", reason.message);
+             }
+ 
++            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
++                return None;
++            }
++
+             // Resolve quals for the custom scan path:
+             // - `Some(q)`: Use extracted pushdown or HeapExpr quals.
+             // - `None` with `has_window_aggs`: No quals were extracted (e.g., no WHERE clause),
+             //   but pdb.agg() window functions require ParadeDB custom scan execution, so default to Qual::All.
+             // - `None` without `has_window_aggs`: Neither quals nor window aggs exist; decline custom path.
+-            let mut quals = match quals {
+-                Some(q) => q,
+-                None if has_window_aggs => Qual::All,
++            let (mut quals, warn_only) = match quals {
++                Some(q) => (q, None),
++                None if has_window_aggs => (Qual::All, None),
+                 None if whole_where_folded_away => {
+                     warn_search_operator_simplified_away(builder.args().rte());
+-                    Qual::All
++                    (Qual::All, None)
++                }
++                None => {
++                    let decline = vector_decline?;
++                    // A supported vector order enables plain SQL filters even without @@@.
++                    // Recheck those filters only to decide whether to warn.
++                    let candidate =
++                        extract_scan_quals(&mut builder, true, &[], &mut deferred_plan_quals)?;
++                    (candidate, Some(decline))
+                 }
+-                None => return None,
+             };
+ 
+-            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
+-                return None;
+-            }
+-
+-            //
+-            // ===================
+-            // If we make it this far, we're going to
+```
+
+**File**: `common/src/postgres/planner_warnings.rs` (modified, +87/-21)
+```diff
+@@ -27,6 +27,35 @@ use crate::api::HashMap;
+ pub const JOIN_SCAN_NAME: &std::ffi::CStr = c"ParadeDB Join Scan";
+ pub const AGGREGATE_SCAN_NAME: &std::ffi::CStr = c"ParadeDB Aggregate Scan";
+ 
++/// A planner warning's primary message and HINT.
++#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
++pub struct WarningText {
++    pub message: String,
++    pub hint: Option<String>,
++}
++
++impl From<String> for WarningText {
++    fn from(message: String) -> Self {
++        Self {
++            message,
++            hint: None,
++        }
++    }
++}
++
++impl From<&str> for WarningText {
++    fn from(message: &str) -> Self {
++        Self::from(message.to_string())
++    }
++}
++
++/// The sentence that asks for a feature ParadeDB does not support, ending a HINT.
++pub fn feature_request(features: &str) -> String {
++    format!(
++        "To request support for {features}, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml"
++    )
++}
++
+ #[derive(Default)]
+ pub struct WarningData {
+     pub contexts: BTreeSet<String>,
+@@ -36,8 +65,8 @@ pub struct WarningData {
+ 
+ #[derive(Default)]
+ struct PlannerWarningState {
+-    /// Maps Category -> Generic warning message -> WarningData
+-    warnings: HashMap<String, HashMap<String, WarningData>>,
++    /// Maps Category -> Generic warning text -> WarningData
++    warnings: HashMap<String, HashMap<WarningText, WarningData>>,
+     /// Contexts (e.g., table aliases) that have successfully been planned in the current query planning phase.
+     /// If a context is in this set, we suppress any future warnings for it across all categories.
+     successful_contexts: BTreeSet<String>,
+@@ -93,15 +122,16 @@ impl ToWarningContexts for Vec<String> {
+ ///
+ /// # Arguments
+ /// * `category` - The category of the warning (e.g., Join, Top K)
+-/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause")
++/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause"),
++///   with an optional HINT
+ /// * `contexts` - Contexts (e.g., table aliases) to associate with this warning.
+ ///   Supported types:
+ ///   - `()`: No context (global warning)
+ ///   - `&str`: Single context
+ ///   - `&Vec<String>`: List of contexts
+-pub fn add_planner_warning<S1: Into<String>, S2: Into<String>, C: ToWarningContexts>(
++pub fn add_planner_warning<S1: Into<String>, C: ToWarningContexts>(
+     category: S1,
+-    message: S2,
++    message: impl Into<WarningText>,
+     contexts: C,
+ ) {
+     add_detailed_planner_warning(category, message, contexts, Vec::<String>::new())
+@@ -111,23 +141,23 @@ pub fn add_planner_warning<S1: Into<String>, S2: Into<String>, C: ToWarningConte
+ ///
+ /// # Arguments
+ /// * `category` - The category of the warning (e.g., Join, Top K)
+-/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause")
++/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause"),
++///   with an optional HINT
+ /// * `contexts` - Contexts (e.g., table aliases) to associate with this warning.
+ /// * `details` - Additional details (e.g. types) to union for this warning.
+ pub fn add_detailed_planner_warning<
+     S1: Into<String>,
+-    S2: Into<String>,
+     C: ToWarningContexts,
+     D: IntoIterator<Item = String>,
+ >(
+     category: S1,
+-    message: S2,
++    message: impl Into<WarningText>,
+     contexts: C,
+     details: D,
+ ) {
+     let ctxs = contexts.to_warning_contexts();
+     let category_str = category.into();
+-    let message_str = message.into();
++    let message_text = message.into();
+     let had_contexts = !ctxs.is_empty();
+ 
+     let details_vec: Vec<String> = details.into_iter().collect();
+@@ -148,7 +178,7 @@ pub fn add_detailed_planner_warning<
+         }
+ 
+         let category_entry = state.warnings.entry(category_str).or_default();
+-        let entry = category_entry.entry(message_str).or_default();
++        let entry = category_entry.entry(message_text).or_default();
+         if !filtered_ctxs.is_empty() {
+             entry.has_contexts = true;
+         }
+@@ -390,8 +420,8 @@ pub fn emit_planner_warnings() {
+ 
+         // Flatten the map to iterate over all messages regardless of category
+         for category_warnings in state.warnings.values() {
+-            for (message, warning_data) in category_warnings.iter() {
+-                let mut output = message.clone();
++            for (text, warning_data) in category_warnings.iter() {
++                let mut output = text.message.clone();
+ 
+                 if !warning_data.details.is_empty() {
+                     let details_label = if warning_data.details.len() > 1 {
+@@ -408,9 +438,7 @@ pub fn emit_planner_warnings() {
+                     output = format!("{output} ({details_label}: {details_str})");
+                 }
+ 
+-                if warning_data.contexts.is_empty() {
+-            
+```
+
+**File**: `common/src/vector/metric.rs` (modified, +20/-6)
+```diff
+@@ -76,6 +76,25 @@ impl VectorMetric {
+         }
+     }
+ 
++    /// The metric of a distance operator symbol. Inverse of [`Self::operator`].
++    pub fn from_operator_name(name: &str) -> Option<Self> {
++        match name {
++            "<->" => Some(Self::L2),
++            "<=>" => Some(Self::Cosine),
++            "<#>" => Some(Self::InnerProduct),
++            _ => None,
++        }
++    }
++
++    /// What the distance operator computes, as said in planner warnings.
++    pub fn description(self) -> &'static str {
++        match self {
++            VectorMetric::L2 => "L2 distance",
++            VectorMetric::Cosine => "cosine distance",
++            VectorMetric::InnerProduct => "negative inner product",
++        }
++    }
++
+     /// The pgvector distance a tantivy similarity score stands for, as `float8`.
+     ///
+     /// Each mapping is strictly decreasing in the score, so the highest score is the nearest row.
+@@ -122,12 +141,7 @@ impl VectorMetric {
+             {
+                 return None;
+             }
+-            match pgrx::name_data_to_str(&operator.oprname) {
+-                "<->" => Some(Self::L2),
+-                "<=>" => Some(Self::Cosine),
+-                "<#>" => Some(Self::InnerProduct),
+-                _ => None,
+-            }
++            Self::from_operator_name(pgrx::name_data_to_str(&operator.oprname))
+         }
+     }
+ 
+```
+
+**File**: `docs/project/changelog/unreleased/8015.bugfix.mdx` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +header: stability
 +---
 +
-+- Fixed Join Scans and Aggregate Scans reading values of type `name`, such as `current_user`, `current_schema`, or a cast to `name`, as text, which could cause errors like `compressed pglz data is corrupt` or crash the server.
++- A vector `ORDER BY ... LIMIT` that falls back to a PostgreSQL sort raises one warning that names the cause, with a HINT that gives the fix, in both single-table queries and joins. For a shape that is not supported yet, the HINT gives the query that works today and links to a feature request. Two shapes that returned wrong results now fall back to a PostgreSQL sort: `pdb.score()` selected beside a vector `ORDER BY`, which returned the vector similarity as the BM25 score, and `NULLS FIRST` on the distance in a join, which dropped the rows with a `NULL` vector.
 ```
 
-**File**: `joinscan/src/postgres/customscan/pg_expr_udf.rs` (modified, +4/-1)
+**File**: `docs/reference/vector/querying.mdx` (modified, +20/-11)
 ```diff
-@@ -481,10 +481,13 @@ impl ScalarUDFImpl for PgExprUdf {
-                 pg_sys::INT8OID   => |d: pg_sys::Datum| d.value() as isize as i64         => Int64Builder::with_capacity(n),
-                 pg_sys::FLOAT4OID => |d: pg_sys::Datum| f32::from_bits(d.value() as u32)  => Float32Builder::with_capacity(n),
-                 pg_sys::FLOAT8OID => |d: pg_sys::Datum| f64::from_bits(d.value() as u64)  => Float64Builder::with_capacity(n),
--                pg_sys::TEXTOID | pg_sys::VARCHAROID | pg_sys::NAMEOID => |d: pg_sys::Datum| {
-+                pg_sys::TEXTOID | pg_sys::VARCHAROID => |d: pg_sys::Datum| {
-                     use pgrx::FromDatum;
-                     String::from_datum(d, false).expect("non-null TEXT datum")
-                 } => StringBuilder::with_capacity(n, n * 32),
-+                pg_sys::NAMEOID => |d: pg_sys::Datum| {
-+                    pgrx::name_data_to_str(&*d.cast_mut_ptr::<pg_sys::NameData>())
-+                } => StringBuilder::with_capacity(n, n * 32),
-             );
+@@ -355,7 +355,7 @@ ORDER BY m.embedding <=> '[1, 2, 3, 4, 5, 6, 7, 8]', m.id
+ LIMIT 5;
+ ```
  
-             Ok(ColumnarValue::Array(arrow_array))
+-Tiebreakers must come from the same table as the vector column. When a join cannot be pushed down, ParadeDB raises a warning beginning with `JoinScan not used:` that states the reason.
++Tiebreakers must come from the same table as the vector column. When the vector index cannot serve the join's `ORDER BY`, ParadeDB raises the same [warning](/reference/vector/troubleshooting#a-query-does-not-use-the-vector-index) as for a single table, naming every table in the join. A join that cannot be pushed down for another reason raises a warning beginning with `JoinScan not used:` that states the reason.
+ 
+ ## Exact Search
+ 
+@@ -379,9 +379,10 @@ COMMIT;
+ A query uses the vector index when all of these hold. Otherwise it returns correct results, but Postgres sorts the rows itself.
+ 
+ - The query has a `LIMIT`.
+-- The distance is the first `ORDER BY` key, ascending, on the indexed column itself.
++- The distance is the first `ORDER BY` key, ascending with `NULLS LAST`, on the indexed column itself.
+ - The distance operator [matches the index](#distance-operators).
+-- The [query vector](#the-query-vector) is a literal or a parameter.
++- The query does not compute `pdb.score()` of the table ordered by distance.
++- The [query vector](#the-query-vector) is a literal, a parameter, or a scalar subquery that does not reference the outer query. In a join, it is a literal or a parameter.
+ 
+ <Warning>
+   A query with no `LIMIT` raises no warning. Check new queries with
+@@ -396,14 +397,22 @@ Click a highlighted part of the query to see how changing it affects the `EXPLAI
+ 
+ ### Unsupported Query Shapes
+ 
+-These shapes are not supported together with a ParadeDB search operator:
+-
+-| Query shape                                                                   | What happens                                          |
+-| ----------------------------------------------------------------------------- | ----------------------------------------------------- |
+-| Descending distance, as in `ORDER BY embedding <=> '...' DESC`                | The query returns the nearest rows, not the farthest. |
+-| Distance after another sort key, as in `ORDER BY rating, embedding <=> '...'` | The query fails with an error.                        |
+-| `pdb.score()` in the `SELECT` list                                            | The value is not a text relevance score.              |
+-| `pdb.score()` as a tiebreaker                                                 | The query fails with an error.                        |
++These shapes don't use the vector index: PostgreSQL computes the distance for every matching row and sorts them, and the planner raises a [warning](/reference/vector/troubleshooting#a-query-does-not-use-the-vector-index) that names the reason:
++
++| Shape                                            | Example                                                                      |
++| ------------------------------------------------ | ---------------------------------------------------------------------------- |
++| Descending distance                              | `ORDER BY embedding <=> '...' DESC`                                          |
++| `NULLS FIRST`                                    | `ORDER BY embedding <=> '...' NULLS FIRST`                                   |
++| Distance after another sort key                  | `ORDER BY rating, embedding <=> '...'`                                       |
++| A tiebreaker that is not a sortable index column | `ORDER BY embedding <=> '...', description`                                  |
++| More than four tiebreakers                       | `ORDER BY embedding <=> '...', a, b, c, d, e`                                |
++| `pdb.score()` as a tiebreaker                    | `ORDER BY embedding <=> '...', pdb.score(id)`                                |
++| `pdb.score()` in the `SELECT` list               | `SELECT id, pdb.score(id) ... ORDER BY embedding <=> '...'`                  |
++| A similarity expression                          | `ORDER BY 1 - (embedding <=> '...') DESC`                                    |
++| Distance on a cast or a function of the column   | `ORDER BY embedding::halfvec(8) <=> '...'::halfvec(8)`                       |
++| A query vector from each outer row               | `CROSS JOIN LATERAL (... ORDER BY embedding <=> o.embedding LIMIT 5)`        |
++| A volatile query vector                          | `ORDER BY embedding <=> embed('running shoes')`, where `embed` is `VOLATILE` |
++| A subquery query vector in a join                | `ORDER BY m.embedding <=> (SELECT embedding FROM mock_items WHERE id = 3)`   |
+ 
+ To rank by both text relevance and vector distance, see [Hybrid Search](/reference/hybrid/overview).
+ 
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/issue_7691.out` (added, +117/-0)
+**File**: `docs/reference/vector/troubleshooting.mdx` (modified, +24/-16)
 ```diff
-@@ -0,0 +1,117 @@
-+-- A Join Scan that evaluates an expression of type `name` (a cast to name,
-+-- current_schema, current_user, ...) must return Postgres's value. A name is a
-+-- fixed-size 64-byte value, not text (#7691).
-+\i common/common_setup.sql
-+CREATE EXTENSION IF NOT EXISTS pg_search;
-+-- Disable parallel workers to avoid differences in plans
-+SET max_parallel_workers_per_gather = 0;
-+SET enable_indexscan to OFF;
-+SET paradedb.enable_columnar_exec = true;
-+CREATE TABLE issue_7691_a (id int PRIMARY KEY, label text, val text);
-+CREATE TABLE issue_7691_b (id int PRIMARY KEY, a_id int);
-+INSERT INTO issue_7691_a VALUES
-+    (1, 'apple', 'val one'),
-+    (2, 'banana', 'val two'),
-+    (3, 'cherry', 'val three'),
-+    (4, 'date', 'val four'),
-+    (5, repeat('x', 70), 'val five');
-+INSERT INTO issue_7691_b VALUES (11, 1), (12, 2), (13, 3), (14, 4), (15, 5);
-+CREATE INDEX issue_7691_a_idx ON issue_7691_a
-+USING paradedb (id, (label::pdb.literal), val);
-+CREATE INDEX issue_7691_b_idx ON issue_7691_b
-+USING paradedb (id, a_id);
-+ANALYZE issue_7691_a;
-+ANALYZE issue_7691_b;
-+-- Postgres's rows. A name keeps the first 63 bytes of row 5's label.
-+SET paradedb.enable_join_custom_scan = off;
-+SELECT a.id, a.label::name AS label_name, current_schema AS schema_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+ id |                           label_name                            | schema_name 
-+----+-----------------------------------------------------------------+-------------
-+  1 | apple                                                           | public
-+  2 | banana                                                          | public
-+  3 | cherry                                                          | public
-+  4 | date                                                            | public
-+  5 | xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | public
-+(5 rows)
+@@ -9,18 +9,32 @@ If a vector query is slow or returns unexpected rows, start with `EXPLAIN`.
+ 
+ ## A Query Does Not Use the Vector Index
+ 
+-Look for `Exec Method: TopKScanExecState` and check whether the plan has a `Sort` node. Use the table below to diagnose queries that fall back to a sort.
++Look for `Exec Method: TopKScanExecState` and check whether the plan has a `Sort` node. When the index cannot serve a vector `ORDER BY ... LIMIT`, Postgres sorts the rows and ParadeDB raises a warning that names the vector column and the cause. Its `HINT` gives the fix or, for a shape that is not supported yet, the query that works today and a link to request the shape:
+ 
+-| What you see                                                                                                    | Cause                                                                                                                        | Fix                                                                                                                             |
+-| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+-| `Sort`, no warning.                                                                                             | The query has no `LIMIT`.                                                                                                    | Add a `LIMIT`.                                                                                                                  |
+-| `ORDER BY uses the <=> (Cosine) operator but the index attribute was built with the vector_l2_ops opclass (L2)` | The distance operator does not match the index's metric.                                                                     | Use the operator for the index's metric, or drop the index and create it with the operator class you want.                      |
+-| `ORDER BY columns cannot be pushed down to the index`                                                           | The query vector depends on the row, the distance uses a computed expression, or its sort specifies `DESC` or `NULLS FIRST`. | Use the indexed vector with a [supported query vector](/reference/vector/querying#the-query-vector) and `ASC NULLS LAST`.       |
+-| `only partial prefix of ORDER BY can be pushed down`                                                            | A tiebreaker column is not in the index or is not sortable.                                                                  | Add the column to the index. Text tiebreakers need the [literal tokenizer](/reference/tokenizers/available-tokenizers/literal). |
+-| `ORDER BY has 6 columns but Top K supports maximum 5`                                                           | Too many `ORDER BY` keys.                                                                                                    | Use the distance plus at most four tiebreakers.                                                                                 |
+-| `JoinScan not used: ...`                                                                                        | A join ordered by vector distance could not be pushed down.                                                                  | The warning states the reason.                                                                                                  |
++```csv
++WARNING:  ORDER BY on "embedding" does not use the ParadeDB index because the distance is sorted DESC, so PostgreSQL sorts every matching row (table: mock_items)
++HINT:  Remove DESC: ORDER BY embedding <=> <query vector> returns the nearest rows first. Farthest-first search is not supported yet. To request support for this feature, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml
++```
+ 
+-The warnings arrive inside a longer message that starts with `Query has LIMIT N but is not using Top K scan`.
++If your client shows only the `WARNING` line, run `\set VERBOSITY default` in `psql` to see the `HINT`.
 +
-+SET paradedb.enable_join_custom_scan = on;
-+EXPLAIN (COSTS OFF)
-+SELECT a.id, a.label::name AS label_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+                                                                                                                            QUERY PLAN                                                                                                                             
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Custom Scan (ParadeDB Join Scan)
-+   Relation Tree: a INNER b
-+   Join Cond: b.a_id = a.id
-+   Limit: 10
-+   Order By: b.a_id asc
-+   DataFusion Physical Plan: 
-+     : ProjectionExec: expr=[id@1 as col_1, pdb_eval_expr_funcexpr_ab62cbda(label@2) as col_2, ctid_0@0 as ctid_0]
-+     :   SortExec: TopK(fetch=10), expr=[id@1 ASC NULLS LAST], preserve_partitioning=[false]
-+     :     VisibilityFilterExec: tables=[a, b], pruned=[b]
-+     :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, a_id@0)]
-+     :         CooperativeExec
-+     :           PgSearchScan: table=a, segments=1, eager=[label], dynamic_filters=1, query={"with_index":{"query":{"match":{"field":"val","value":"val","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
-+     :         CooperativeExec
-+     :           PgSearchScan: table=b, segments=1, dynamic_filters=2, query="all"
-+(14 rows)
-+
-+SELECT a.id, a.label::name AS label_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+ id |                           label_name                            
-+----+-----------------------------------------------------------------
-+  1 | apple
-+  2 | banana
-+  3 | cherry
-+  4 | date
-+  5 | xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-+(5 rows)
-+
-+-- A function without arguments is evaluated while the query is planned, so
-+-- EXPLAIN evaluates it too.
-+EXPLAIN (COSTS OFF)
-+SELECT a.id, current_schema AS schema_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+                                                                                                                     QUERY PLAN                                                                                                                     
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Custom Scan (ParadeDB Join Scan)
-+   Relation Tree: a INNER b
-+   Join Cond: b.a_id = a.id
-+   Limit: 10
-+   Order By: b.a_id asc
-+   DataFusion Physical Plan:
++| Cause in the warning                                                 | What to do                                                                                                                                                                                                                       |
++| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| `embedding <=> <query vector>
 ```
 
-**File**: `pg_search/tests/pg_regress/sql/issue_7691.sql` (added, +57/-0)
+**File**: `docs/snippets/vector-query-shape.jsx` (modified, +8/-1)
 ```diff
-@@ -0,0 +1,57 @@
-+-- A Join Scan that evaluates an expression of type `name` (a cast to name,
-+-- current_schema, current_user, ...) must return Postgres's value. A name is a
-+-- fixed-size 64-byte value, not text (#7691).
-+
-+\i common/common_setup.sql
-+
-+CREATE TABLE issue_7691_a (id int PRIMARY KEY, label text, val text);
-+CREATE TABLE issue_7691_b (id int PRIMARY KEY, a_id int);
-+INSERT INTO issue_7691_a VALUES
-+    (1, 'apple', 'val one'),
-+    (2, 'banana', 'val two'),
-+    (3, 'cherry', 'val three'),
-+    (4, 'date', 'val four'),
-+    (5, repeat('x', 70), 'val five');
-+INSERT INTO issue_7691_b VALUES (11, 1), (12, 2), (13, 3), (14, 4), (15, 5);
-+CREATE INDEX issue_7691_a_idx ON issue_7691_a
-+USING paradedb (id, (label::pdb.literal), val);
-+CREATE INDEX issue_7691_b_idx ON issue_7691_b
-+USING paradedb (id, a_id);
-+ANALYZE issue_7691_a;
-+ANALYZE issue_7691_b;
-+
-+-- Postgres's rows. A name keeps the first 63 bytes of row 5's label.
-+SET paradedb.enable_join_custom_scan = off;
-+SELECT a.id, a.label::name AS label_name, current_schema AS schema_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+
-+SET paradedb.enable_join_custom_scan = on;
-+
-+EXPLAIN (COSTS OFF)
-+SELECT a.id, a.label::name AS label_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+SELECT a.id, a.label::name AS label_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+
-+-- A function without arguments is evaluated while the query is planned, so
-+-- EXPLAIN evaluates it too.
-+EXPLAIN (COSTS OFF)
-+SELECT a.id, current_schema AS schema_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+SELECT a.id, current_schema AS schema_name
-+FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
-+WHERE a.val ||| 'val'
-+ORDER BY a.id LIMIT 10;
-+
-+RESET paradedb.enable_join_custom_scan;
-+
-+DROP TABLE issue_7691_a;
-+DROP TABLE issue_7691_b;
+@@ -42,7 +42,8 @@ export const VectorQueryShape = () => {
+       verdict: "Postgres sort",
+       line: "The index was built for cosine distance. This operator asks for L2.",
+       warning:
+-        "ORDER BY uses the <-> (L2) operator but the index attribute was built with the vector_cosine_ops opclass (Cosine)",
++        'ORDER BY on "embedding" does not use the ParadeDB index because it uses <-> (L2 distance) and the index stores "embedding" with vector_cosine_ops (cosine distance), so PostgreSQL sorts every matching row',
++      hint: "Use ORDER BY embedding <=> <query vector>, or rebuild the index with embedding vector_l2_ops in its column list.",
+       plan: ["Limit", "  ->  *Sort", "        ->  Seq Scan on mock_items"],
+     },
+     vector: {
+@@ -150,6 +151,12 @@ export const VectorQueryShape = () => {
+           {shown.warning ? (
+             <p className="vf-warning">
+               <b>WARNING</b> {shown.warning}
++              {shown.hint ? (
++                <>
++                  <br />
++                  <b>HINT</b> {shown.hint}
++                </>
++              ) : null}
+             </p>
+           ) : null}
+           <p className="vf-note">
+```
+
+**File**: `index_read/src/index/reader/index.rs` (modified, +5/-3)
+```diff
+@@ -2816,8 +2816,8 @@ impl SearchIndexReader {
+                 ..
+             } => {
+                 if orderby_info[1..].iter().any(|o| o.is_score()) {
+-                    panic!(
+-                        "pdb.score() cannot tie-break a vector distance ORDER BY: no score is computed when ordering by a vector field"
++                    unreachable!(
++                        "the planner declines pdb.score() as a tiebreaker of a vector distance ORDER BY"
+                     );
+                 }
+                 // Only the field ID is needed; constructing a SearchField loads PostgreSQL
+@@ -3874,7 +3874,9 @@ impl SearchIndexReader {
+                     feature: OrderByFeature::VectorDistance { .. },
+                     ..
+                 } => {
+-                    unimplemented!("Vector distance ORDER BY can only be the primary sort key")
++                    unreachable!(
++                        "the planner declines a vector distance ORDER BY that is not the first key"
++                    )
+                 }
+             }
+         }
 ```
 
 ---
 
-### Incident Patch 3: `ce20225c` (2026-12-18)
-**Commit Message**: perf(build): stream batched XLOG_FPI WAL inline during CREATE INDEX (#8020) (#8031)
-
-# Ticket(s) Closed
-
-- Closes #8020
-- Standalone PR targeting `main` (originally benchmarked on top of
-#8030; full benchmark progression tracked in #7926)
+### Incident Patch 2: `8701b90d` (2026-12-20)
+**Commit Message**: fix: Default the sample table to paradedb_test_table (#8152)
 
 ## What
 
-Replaces the single-threaded leader `pg_sys::log_newpage_range()` WAL
-pass at the end of `CREATE INDEX` with concurrent, inline 32-page
-`XLOG_FPI` WAL batching while segment pages are still pinned and hot in
-`shared_buffers`.
+Change the default table created by `CALL
+pdb.create_paradedb_test_table()` from `paradedb.bm25_test_table` to
+`paradedb.paradedb_test_table`. The deprecated `paradedb` procedure uses
+the same default.
 
 ## Why
 
-On `cohere-10m-paradedb` (~45 GB index in a 32 GiB container with
-`shared_buffers = 8GB`), `ambuild` suppressed WAL during parallel
-segment writes (`index_relation.set_need_wal(false)`) and then ran a
-single-threaded `log_newpage_range` pass in the leader at the end.
-Because the index exceeded `shared_buffers`, that tail re-read ~35 GB of
-evicted pages off NVMe, re-dirtied them, and took ~102 s (35.7% of the
-285.86 s build) at ~59.5% CPU.
-
-With `BuildDirectory`, intermediate segments already go to Postgres temp
-files (`BufFile`), so only final segment outputs enter the index
-relation — meaning inline WAL wastes zero bytes on intermediate
-segments.
+The old default still used the V1 index name. Callers that query the old
+name can pass `table_name => 'bm25_test_table'` explicitly. Existing
+tables and the tutorial's explicit `public.mock_items` are unaffected.
 
 ## How
 
-- **`storage/src/postgres/storage/xlog.rs`**: Added
+- Update both SQL defaults and the Rust fallback for explicit NULL.
+- Use `USING paradedb` in the semijoin test and update stale index
+terminology in the Citus guide and test comments.
+- Keep BM25 scoring terminology, V1 compatibility coverage and
+benchmarks that run against older releases.
 
-**File**: `index_write/src/postgres/build.rs` (modified, +0/-27)
-```diff
-@@ -129,13 +129,6 @@ pub extern "C-unwind" fn ambuild(
-     let mut index_relation = unsafe { PgSearchRelation::from_pg(indexrel) };
-     index_relation.set_is_create_index();
- 
--    // Capture the relation's inherent WAL-needed flag before suppressing WAL during build.
--    let needs_wal = index_relation.need_wal();
--
--    // Do not emit WAL records inside the tuple insertion/page building loop.
--    // Instead, log all pages to the WAL at the end of the build via log_newpage_range.
--    index_relation.set_need_wal(false);
--
-     unsafe {
-         build_empty(&index_relation);
-     }
-@@ -155,26 +148,6 @@ pub extern "C-unwind" fn ambuild(
-     let heap_tuples = build.reltuples();
- 
-     build.leader.enter(BuildPhase::Finalizing);
--    pgrx::debug1!("build_index: flushing buffers");
--
--    // At the conclusion of the build, log all pages to the WAL if required.
--    if needs_wal {
--        let nblocks = unsafe {
--            pg_sys::RelationGetNumberOfBlocksInFork(indexrel, pg_sys::ForkNumber::MAIN_FORKNUM)
--        };
--
--        pgrx::debug1!(
--            "{heap_tuples} rows indexed.  Sending the newly created index to the WAL, totaling {nblocks} blocks, or about {} bytes",
--            nblocks as usize * pg_sys::BLCKSZ as usize
--        );
--
--        unsafe {
--            pg_sys::log_newpage_range(indexrel, pg_sys::ForkNumber::MAIN_FORKNUM, 0, nblocks, true)
--        };
--    }
--
--    // `emit_init_record` checks `need_wal`; restore the flag suppressed above.
--    index_relation.set_need_wal(needs_wal);
-     custom_rmgr::emit_init_record(&index_relation);
-     build.finish(index_relation.name()).report();
- 
-```
+## Tests
 
-**File**: `storage/src/index/writer/segment_component.rs` (modified, +10/-3)
+- Checked both no-argument calls on PostgreSQL 19 and verified that an
+existing table retained all 41 rows after applying the new procedure
+definitions.
+- Ran `cargo fmt --all -- --check` and `git diff --check`.
+- Built pg_search and ran SchemaBot against both procedure definitions.
+All five targeted PostgreSQL 19 regression tests passed.
+- Staged the fragment as a local extension update fr
+
+**File**: `benchmarks/src/main.rs` (modified, +2/-2)
 ```diff
-@@ -17,8 +17,8 @@
- #![allow(clippy::missing_safety_doc, unsafe_op_in_unsafe_fn)]
- 
- use crate::postgres::rel::PgSearchRelation;
--use crate::postgres::storage::block::{FileEntry, SegmentFileDetails};
--use crate::postgres::storage::{LinkedBytesList, LinkedBytesListWriter};
-+use crate::postgres::storage::block::{FileEntry, SegmentFileDetails, bm25_max_free_space};
-+use crate::postgres::storage::{LinkedBytesList, LinkedBytesListWriter, XLOG_FPI_BATCH_SIZE};
- use pgrx::pg_sys;
- use std::io::{BufWriter, Result, Write};
- use std::path::{Path, PathBuf};
-@@ -162,10 +162,17 @@ struct PanicSafeBufWriter<W: Write> {
-     inner: Option<BufWriter<W>>,
- }
- 
-+/// Buffer one full `LinkedBytesListWriter::write()` chunk (`XLOG_FPI_BATCH_SIZE - 1` new pages)
-+/// so small/streaming writes from Tantivy component writers flush as 32-page `XLOG_FPI` batches.
-+const SEGMENT_COMPONENT_BUF_CAPACITY: usize = (XLOG_FPI_BATCH_SIZE - 1) * bm25_max_free_space();
-+
- impl<W: Write> PanicSafeBufWriter<W> {
-     fn new(writer: W) -> Self {
-         Self {
--            inner: Some(BufWriter::new(writer)),
-+            inner: Some(BufWriter::with_capacity(
-+                SEGMENT_COMPONENT_BUF_CAPACITY,
-+                writer,
-+            )),
+@@ -443,7 +443,7 @@ enum IndexCreationResult {
+         index_size: i64,
+         segment_count: i64,
+     },
+-    /// Non-bm25 access methods have no segments.
++    /// Only ParadeDB indexes report segment counts.
+     Other {
+         duration_min_ms: f64,
+         index_name: String,
+@@ -475,7 +475,7 @@ impl IndexCreationResult {
          }
      }
  
+-    /// Segment count, or `None` for access methods without segments (non-bm25).
++    /// Segment count, or `None` for access methods without segments.
+     fn segment_count(&self) -> Option<i64> {
+         match self {
+             Self::Bm25 { segment_count, .. } => Some(*segment_count),
 ```
 
-**File**: `storage/src/postgres/storage/blocklist.rs` (modified, +107/-42)
+**File**: `docs/project/changelog/unreleased/8152.breaking.mdx` (added, +5/-0)
 ```diff
-@@ -86,9 +86,12 @@ fn chunk_size(bytes: &[u8]) -> (ChunkBlockCount, ChunkByteLength) {
- pub mod builder {
-     use super::tree::Entry;
-     use super::{Directory, chunk_size};
--    use crate::postgres::storage::block::BM25PageSpecialData;
-+    use crate::postgres::storage::block::{BM25PageSpecialData, bm25_max_free_space};
-     use crate::postgres::storage::blocklist::ChunkStyleTag;
--    use crate::postgres::storage::buffer::BufferManager;
-+    use crate::postgres::storage::buffer::{BufferManager, BufferMut};
-+    use crate::postgres::storage::xlog::{
-+        XLOG_FPI_BATCH_SIZE, ensure_newpage_wal_space, log_newpage_buffers,
-+    };
-     use bitpacking::{BitPacker, BitPacker1x, BitPacker4x, BitPacker8x};
-     use pgrx::pg_sys;
-     use std::fmt::{Debug, Formatter};
-@@ -302,52 +305,114 @@ pub mod builder {
-                 }
-             }
- 
--            let mut chunks = std::mem::take(&mut self.chunks).into_iter();
--            let mut chunk = chunks.next()?;
--            let mut block = bman.new_buffer();
--            block.init_page();
-+            let chunks = std::mem::take(&mut self.chunks);
-+            if chunks.is_empty() {
-+                return None;
-+            }
- 
--            let starting_blockno = block.number();
-+            // Pre-encode chunks and group them into page-sized slices before acquiring
-+            // any buffer pins or locks so no fallible PG call runs while holding buffer
-+            // locks and batches can be WAL-logged in reverse (#5090) order.
-+            let page_capacity = bm25_max_free_space();
-+            let mut encoded_chunks: Vec<Vec<u8>> = Vec::with_capacity(chunks.len());
-+            let mut page_groups: Vec<(u32, std::ops::Range<usize>)> = Vec::new();
-+            let mut page_start_idx = 0usize;
-+            let mut page_start_ordinal = 0u32;
-+            let mut page_used = 0usize;
-             let mut ordinal = 0u32;
--            let mut entries = vec![Entry {
--                start: ordinal,
--                address: starting_blockno,
--            }];
--            loop {
--                let mut page = block.page_mut();
--
--                if page.can_fit(chunk.byte_len()) {
--                    // this chunk fits on this page, so write it there
--                    // TODO:  can probably write directly to the slice rather than going through a Vec<u8>
--                    let bytes = chunk.to_bytes();
--                    page.append_bytes(&bytes);
--                    ordinal = ordinal
--                        .checked_add(chunk_size(&bytes).0 as u32)
--                        .expect("too many blocks in component");
--
--                    chunk = match chunks.next() {
--                        Some(chunk) => chunk,
--                        None => break,
+@@ -0,0 +1,5 @@
++---
++header: breaking
++---
 +
-+            for chunk in &chunks {
-+                let bytes = chunk.to_bytes();
-+                let byte_len = bytes.len();
-+                debug_assert_eq!(byte_len, chunk.byte_len());
-+                assert!(
-+                    byte_len <= page_capacity,
-+                    "blocklist chunk ({byte_len} bytes) exceeds page capacity ({page_capacity})"
-+                );
-+
-+                if page_used > 0 && page_used + byte_len > page_capacity {
-+                    page_groups.push((page_start_ordinal, page_start_idx..encoded_chunks.len()));
-+                    page_start_idx = encoded_chunks.len();
-+                    page_start_ordinal = ordinal;
-+                    page_used = 0;
-+                }
-+
-+                ordinal = ordinal
-+                    .checked_add(chunk_size(&bytes).0 as u32)
-+                    .expect("too many blocks in component");
-+                page_used += byte_len;
-+                encoded_chunks.push(bytes);
-+            }
-+            page_groups.push((page_start_ordinal, page_start_idx..encoded_chunks.len()));
-+
-+            let rel = bman.buffer_access().rel().clone();
-+            unsafe {
-+                ensure_newpage_wal_space(&rel, page_groups.len());
-+            }
-+            let mut entries = vec![
-+                Entry {
-+                    start: 0,
-+                    address: pg_sys::InvalidBlockNumber,
-+                };
-+                page_groups.len()
-+            ];
-+            let mut pending_wal = Vec::with_capacity(XLOG_FPI_BATCH_SIZE);
-+            let mut next_batch_blockno = pg_sys::InvalidBlockNumber;
-+
-+            // Allocate, populate, and WAL-log mapping pages in reverse batch order (tail
-+            // batch first) so every `next_blockno` points to an already-logged page.
-+            let mut batch_end = page_groups.len();
-+            while batch_end > 0 {
-+                pgrx::check_for_interrupts();
-+                let batch_start = batch_end.saturating_sub(XLOG_FPI_BATCH_SIZE);
-+                let batch_len = batch_end - batch_start;
-+
-+                let mut batch_buffers = bman.new_buffers_deferred_wal(batch_len);
-+                let mut prev_block: Option<BufferMut> = None;
-+
-+                for p
++Changed the default table name created by `pdb.create_paradedb_test_table()` from `bm25_test_table` to `paradedb_test_table`.
 ```
 
-**File**: `storage/src/postgres/storage/buffer.rs` (modified, +140/-60)
+**File**: `docs/reference/sharding/citus.mdx` (modified, +1/-1)
 ```diff
-@@ -1056,67 +1056,23 @@ impl BufferManager {
-             return Box::new(std::iter::once(self.new_buffer()));
-         }
+@@ -190,7 +190,7 @@ Sort  (cost=12067.32..12317.32 rows=100000 width=64)
+ Key indicators:
  
--        let buffer_access = self.buffer_access().clone();
--        let rel = buffer_access.rel().clone();
--
--        let mut fsm_blocknos = self.fsm().drain(self, npages).map(move |blockno| {
--            block_tracker::track!(Write, blockno);
--            let pg_buffer = buffer_access.get_buffer_extended(
--                blockno,
--                std::ptr::null_mut(),
--                pg_sys::ReadBufferMode::RBM_ZERO_AND_LOCK,
--                None,
--            );
--            BufferMut {
--                // one might think that XlogFlag::ExistingBuffer would be the right style here.
--                // However, it's really not.
--                //
--                // ExistingBuffer asks Postgres to generate diffs for the page but since we're
--                // returning this existing buffer from the FSM in response to the caller asking for
--                // "new buffers", they're most likely going to change every byte on the page anyway,
--                // so we avoid the diff calculation by using NewBuffer
--                style: XlogFlag::NewBuffer.into_style(&rel),
--                dirty: false,
--                inner: Buffer::new(pg_buffer),
--            }
--        });
--
--        let bman = self.clone();
--        let mut remaining_from_fsm = npages;
--        let mut new_buffers = None;
--        let buffers = std::iter::from_fn(move || {
--            if remaining_from_fsm == 0 {
--                // got all we wanted from the fsm
--                return None;
--            }
--
--            if let Some(from_fsm) = fsm_blocknos.next() {
--                remaining_from_fsm -= 1;
--                return Some(from_fsm);
--            }
--
--            if new_buffers.is_none() {
--                // the fsm didn't give us all the buffers we asked for, so we need to get the rest
--                // by extending the relation with brand new buffers
--                let rel = bman.buffer_access().rel().clone();
--                new_buffers = Some(bman.buffer_access().new_buffers(remaining_from_fsm).map(
--                    move |pg_buffer| {
--                        block_tracker::track!(Write, unsafe {
--                            pg_sys::BufferGetBlockNumber(pg_buffer)
--                        });
--                        BufferMut {
--                            style: XlogFlag::NewBuffer.into_style(&rel),
--                            dirty: false,
--                            inner: Buffer::new(pg_buffer),
--                        }
--                    },
--                ));
-+        let mut bman = self.clone();
-+        let mut remaining = npages;
-+        let mut batch: Option<NewBufferBatch> = None;
-+
-+        Box::new(std::iter::from_fn(move || {
-+            loop {
-+                if let Some(buf) = batch.as_mut().and_then(Iterator::next) {
-+                    return Some(buf);
-+                }
-+                if remaining == 0 {
-+                    return None;
-+                }
-+                let take = remaining.min(crate::postgres::storage::xlog::XLOG_FPI_BATCH_SIZE);
-+                remaining -= take;
-+                batch = Some(bman.new_buffers_batch(take, false));
-             }
--
--            new_buffers.as_mut().unwrap().next()
--        });
--
--        Box::new(buffers)
-+        }))
-     }
+ - `Nested Loop` shows efficient JOIN execution on each shard
+-- `Custom Scan (ParadeDB Base Scan)` on the outer side of the JOIN uses BM25 for filtering
++- `Custom Scan (ParadeDB Base Scan)` on the outer side of the JOIN uses the ParadeDB index for filtering
+ - `Index Scan` on authors table uses the primary key for lookups
+ - JOINs execute **locally on each shard** for optimal performance
  
-     pub fn pinned_buffer(&self, blockno: pg_sys::BlockNumber) -> PinnedBuffer {
-@@ -1159,6 +1115,76 @@ impl BufferManager {
-         }
-     }
- 
-+    /// Acquires an exclusive lock on `blockno` with deferred WAL logging. Callers must WAL-log
-+    /// any modifications with [`crate::postgres::storage::xlog::log_newpage_buffers`] before
-+    /// releasing the buffer.
-+    pub(crate) fn get_buffer_mut_deferred_wal(
-+        &mut self,
-+        blockno: pg_sys::BlockNumber,
-+    ) -> BufferMut {
-+        let pg_buffer = self
-+            .rbufacc
-+            .get_buffer(blockno, Some(pg_sys::BUFFER_LOCK_EXCLUSIVE));
-+
-+        block_tracker::track!(Write, blockno);
-+        BufferMut {
-+            style: XlogStyle::Unlogged,
-+            dirty: false,
-+            inner: Buffer::new(pg_buffer),
-+        }
-+    }
-+
-+    /// Pins up to `XLOG_FPI_BATCH_SIZE` fresh buffers (from the FSM and/or bulk relation
-+    /// extension) without holding any buffer content locks across FSM lookups, `ReadBuffer`,
-+    /// or relation extension. Callers acquire locks only via [`DeferredWalBufferBatch::next`] and
-+    /// must WAL-log every mutated buffer with [`crate::postgres::storage::xlog::log_newpage_buffers`]
-+    /// before releasing it.
-+    pub(crate) fn new_buffers_deferred_wal(&mut self, npages: usize) -> DeferredWalBufferBatch {
-+        DeferredWalBufferBatch(self.new_buffers_batch(npages, true))
-+    }
-+
-+    fn new_buffers_batch(&mut self, npages: usize, deferred_wal: bool) -> NewBufferBatch {
-+        const MAX_BATCH: usize = crate::postgres::storage::xlog::XLOG_FPI_BATCH_SIZ
 ```
 
-**File**: `storage/src/postgres/storage/linked_bytes.rs` (modified, +178/-59)
+**File**: `pg_search/sql/unreleased/8152.test_table_default.sql` (added, +4/-0)
 ```diff
-@@ -19,7 +19,7 @@
- use std::cmp::min;
- use std::collections::VecDeque;
- use std::fmt::Debug;
--use std::io::{Cursor, Read, Write};
-+use std::io::Write;
- use std::ops::Range;
- use std::sync::{Arc, OnceLock};
- 
-@@ -28,6 +28,9 @@ use crate::postgres::rel::PgSearchRelation;
- use crate::postgres::storage::blocklist;
- use crate::postgres::storage::buffer::{BufferManager, PageHeaderMethods, init_new_buffer};
- use crate::postgres::storage::fsm::FreeSpaceManager;
-+use crate::postgres::storage::xlog::{
-+    XLOG_FPI_BATCH_SIZE, ensure_newpage_wal_space, log_newpage_buffers,
-+};
- 
- use std::cell::UnsafeCell;
- 
-@@ -141,57 +144,77 @@ pub struct LinkedBytesListWriter {
- }
- 
- impl LinkedBytesListWriter {
--    pub unsafe fn write(&mut self, bytes: &[u8]) -> Result<()> {
--        let mut data_cursor = Cursor::new(bytes);
--        let mut bytes_written = 0;
--
--        let new_buffers_needed = {
--            let buffer = self.list.bman.get_buffer(self.last_blockno);
--            let page = buffer.page();
--            let free_space = page.header().free_space();
--            ((bytes.len().saturating_sub(free_space)) as f64 / bm25_max_free_space() as f64).ceil()
--                as usize
--        };
--        let mut new_buffers = self.list.bman.new_buffers(new_buffers_needed);
-+    pub unsafe fn write(&mut self, mut bytes: &[u8]) -> Result<()> {
-+        if bytes.is_empty() {
-+            return Ok(());
-+        }
-+        let rel = self.list.bman.buffer_access().rel().clone();
-+        ensure_newpage_wal_space(&rel, XLOG_FPI_BATCH_SIZE);
-+        let mut pending_wal = Vec::with_capacity(XLOG_FPI_BATCH_SIZE);
-+        let max_new_per_chunk = XLOG_FPI_BATCH_SIZE - 1;
- 
--        while bytes_written < bytes.len() {
-+        while !bytes.is_empty() {
-             check_for_interrupts();
--            self.blocklist_builder.push(self.last_blockno);
--
--            let mut buffer = self.list.bman.get_buffer_mut(self.last_blockno);
--            let mut page = buffer.page_mut();
--            let free_space = page.header().free_space();
--            assert!(free_space <= bm25_max_free_space());
--
--            let bytes_to_write = min(free_space, bytes.len() - bytes_written);
--            if bytes_to_write == 0 {
--                let mut new_buffer = new_buffers.next().unwrap_or_else(|| {
--                    panic!(
--                        "{} buffers was not enough for {} bytes",
--                        new_buffers_needed,
--                        bytes.len()
--                    )
--                });
--
--                // Set next blockno
--                let new_blockno = new_buffer.number();
--                let special = page.special_mut::<BM25PageSpecialData>();
--                special.next_blockno = new_blockno;
--
--                // Initialize new page
--                new_buffer.init_page();
--
--                self.last_blockno = new_blockno;
--                continue;
--            }
- 
--            let page_slice = page
--                .free_space_slice_mut(bytes_to_write)
--                .expect("page is full");
--            data_cursor.read_exact(page_slice)?;
--            bytes_written += bytes_to_write;
-+            let first_free = {
-+                let buffer = self.list.bman.get_buffer(self.last_blockno);
-+                let free = buffer.page().header().free_space();
-+                assert!(free <= bm25_max_free_space());
-+                free
-+            };
-+
-+            let max_chunk_bytes = first_free + max_new_per_chunk * bm25_max_free_space();
-+            let chunk_len = bytes.len().min(max_chunk_bytes);
-+            let (mut chunk, rest) = bytes.split_at(chunk_len);
-+            bytes = rest;
-+
-+            let new_buffers_needed = chunk_len
-+                .saturating_sub(first_free)
-+                .div_ceil(bm25_max_free_space());
-+            let mut new_buffers = self.list.bman.new_buffers_deferred_wal(new_buffers_needed);
-+
-+            let last_blockno = self.last_blockno;
-+            let mut cur_buf = self.list.bman.get_buffer_mut_deferred_wal(last_blockno);
-+            self.blocklist_builder.push(last_blockno);
-+
-+            while !chunk.is_empty() {
-+                let free_space = cur_buf.page().header().free_space();
-+                assert!(free_space <= bm25_max_free_space());
-+
-+                let bytes_to_write = min(free_space, chunk.len());
-+                if bytes_to_write == 0 {
-+                    let mut new_buf = new_buffers.next().unwrap_or_else(|| {
-+                        panic!("{new_buffers_needed} buffers was not enough for {chunk_len} bytes")
-+                    });
-+
-+                    let new_blockno = new_buf.number();
-+                    cur_buf
-+                        .page_mut()
-+                        .special_mut::<BM25PageSpecialData>()
-+                        .next_blockno = new_blockno;
- 
--            page.header_mut().pd_lower += bytes_to_write as u16;
-+                    new_buf.init_page();
-+
-+                    pending_wal.push(cur_buf);
-+
-+ 
+@@ -0,0 +1,4 @@
++CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
++LANGUAGE c AS 'MODULE_PATHNAME', 'create_paradedb_test_table_wrapper';
++CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
++LANGUAGE c AS 'MODULE_PATHNAME', 'create_paradedb_test_table_wrapper';
 ```
 
-**File**: `storage/src/postgres/storage/mod.rs` (modified, +1/-0)
+**File**: `pg_search/src/bootstrap/test_table.rs` (modified, +3/-3)
 ```diff
-@@ -121,4 +121,5 @@ mod xlog;
- pub use self::linked_bytes::{LinkedBytesList, LinkedBytesListWriter};
- pub use self::linked_items::LinkedItemList;
- pub use self::utils::MAX_BUFFERS_TO_EXTEND_BY;
-+pub(crate) use self::xlog::XLOG_FPI_BATCH_SIZE;
- pub use self::xlog::log_snapshot_conflict;
+@@ -64,17 +64,17 @@ type MockDeliveryRow = (
+ 
+ // The V1 API has this procedure in the `paradedb` schema. The second statement keeps that name.
+ #[pg_extern(sql = "
+-CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'bm25_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
++CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
+ LANGUAGE c AS 'MODULE_PATHNAME', '@FUNCTION_NAME@';
+-CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'bm25_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
++CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
+ LANGUAGE c AS 'MODULE_PATHNAME', '@FUNCTION_NAME@';
+ ", requires = [ TestTable ])]
+ fn create_paradedb_test_table(
+     table_name: Option<&str>,
+     schema_name: Option<&str>,
+     table_type: Option<TestTable>,
+ ) -> Result<()> {
+-    let table_name = table_name.unwrap_or("bm25_test_table");
++    let table_name = table_name.unwrap_or("paradedb_test_table");
+     let schema_name = schema_name.unwrap_or("paradedb");
+     let table_type = table_type.unwrap_or(TestTable::Items);
+     let full_table_name = format!("{schema_name}.{table_name}");
 ```
 
-**File**: `storage/src/postgres/storage/utils.rs` (modified, +19/-0)
+**File**: `pg_search/tests/pg_regress/expected/create_paradedb_test_table.out` (added, +12/-0)
 ```diff
-@@ -166,6 +166,25 @@ impl RelationBufferAccess {
-         }
-     }
- 
-+    pub(crate) fn bulk_extend_pinned(
-+        &self,
-+        npages: usize,
-+    ) -> ([pg_sys::Buffer; MAX_BUFFERS_TO_EXTEND_BY], usize) {
-+        assert!(
-+            npages <= MAX_BUFFERS_TO_EXTEND_BY,
-+            "bulk_extend_pinned: npages={npages} exceeds MAX_BUFFERS_TO_EXTEND_BY ({MAX_BUFFERS_TO_EXTEND_BY})"
-+        );
-+        if npages == 0 {
-+            return (
-+                [pg_sys::InvalidBuffer as pg_sys::Buffer; MAX_BUFFERS_TO_EXTEND_BY],
-+                0,
-+            );
-+        }
-+        let buffers =
-+            unsafe { bulk_extend_relation(self.rel.as_ptr(), npages, self.rel.fork_number()) };
-+        (buffers, npages)
-+    }
-+
-     /// Retrieve an existing [`pg_sys::Buffer`] by its number.  The returned buffer is always pinned
-     /// and if `lock` is `Some`, it'll be locked with that lock level.
-     pub fn get_buffer(&self, blockno: pg_sys::BlockNumber, lock: Option<u32>) -> pg_sys::Buffer {
+@@ -0,0 +1,12 @@
++BEGIN;
++SET LOCAL paradedb.planner_warnings = off;
++\pset format unaligned
++\pset tuples_only on
++CALL pdb.create_paradedb_test_table();
++SELECT count(*) > 0 FROM paradedb.paradedb_test_table;
++t
++DROP TABLE paradedb.paradedb_test_table;
++CALL paradedb.create_paradedb_test_table();
++SELECT count(*) > 0 FROM paradedb.paradedb_test_table;
++t
++ROLLBACK;
 ```
 
-**File**: `storage/src/postgres/storage/xlog.rs` (modified, +85/-0)
+**File**: `pg_search/tests/pg_regress/expected/custom-agg.out` (modified, +2/-2)
 ```diff
-@@ -21,6 +21,8 @@ use crate::postgres::storage::buffer::BufferMut;
- use pgrx::pg_sys;
- use std::ptr::NonNull;
- 
-+pub(crate) const XLOG_FPI_BATCH_SIZE: usize = pg_sys::XLR_MAX_BLOCK_ID as usize;
-+
- #[derive(Debug, Copy, Clone, Default)]
- #[repr(i32)]
- pub enum XlogFlag {
-@@ -138,6 +140,89 @@ pub unsafe fn finish_xlog(buffer: &mut BufferMut) {
-     }
- }
- 
-+#[inline]
-+unsafe fn page_set_lsn(pg_page: pg_sys::Page, lsn: pg_sys::XLogRecPtr) {
-+    #[cfg(feature = "pg15")]
-+    {
-+        let header = &mut *(pg_page as *mut pg_sys::PageHeaderData);
-+        header.pd_lsn = pg_sys::PageXLogRecPtr {
-+            xlogid: (lsn >> 32) as u32,
-+            xrecoff: lsn as u32,
-+        };
-+    }
-+    #[cfg(not(feature = "pg15"))]
-+    {
-+        pg_sys::PageSetLSN(pg_page, lsn);
-+    }
-+}
-+
-+/// Pre-allocates PostgreSQL's WAL registration scratch space for up to `max_buffers` buffers
-+/// (capped at [`XLOG_FPI_BATCH_SIZE`]) in a single `XLOG_FPI` record.
-+///
-+/// Must be called before modifying any page that will later be logged with
-+/// [`log_newpage_buffers`], because `XLogEnsureRecordSpace` can allocate and `ERROR` when
-+/// registering more than `XLR_NORMAL_MAX_BLOCK_ID + 1` (5) buffers.
-+pub(crate) unsafe fn ensure_newpage_wal_space(rel: &PgSearchRelation, max_buffers: usize) {
-+    if rel.need_wal() && max_buffers > 0 {
-+        pg_sys::XLogEnsureRecordSpace((max_buffers.min(XLOG_FPI_BATCH_SIZE) - 1) as _, 0);
-+    }
-+}
-+
-+/// WAL-logs all `buffers` as batched `XLOG_FPI` full-page images and releases them.
-+///
-+/// Callers must have called [`ensure_newpage_wal_space`] before mutating any page when
-+/// `buffers.len() > XLR_NORMAL_MAX_BLOCK_ID + 1` (5).
-+pub(crate) unsafe fn log_newpage_buffers(rel: &PgSearchRelation, buffers: &mut Vec<BufferMut>) {
-+    if buffers.is_empty() {
-+        return;
-+    }
-+
-+    if rel.need_wal() {
-+        debug_assert!(
-+            pg_sys::XLogInsertAllowed(),
-+            "log_newpage_buffers: xlog insert is not allowed"
-+        );
-+        for buf in buffers.iter() {
-+            debug_assert!(
-+                matches!(buf.style, XlogStyle::Unlogged),
-+                "log_newpage_buffers requires XlogStyle::Unlogged buffers"
-+            );
-+        }
-+        #[cfg(debug_assertions)]
-+        for i in 0..buffers.len() {
-+            for j in (i + 1)..buffers.len() {
-+                debug_assert_ne!(
-+                    buffers[i].inner.pg_buffer, buffers[j].inner.pg_buffer,
-+                    "log_newpage_buffers: duplicate buffer in batch"
-+                );
-+            }
-+        }
-+        let flags = (pg_sys::REGBUF_FORCE_IMAGE | pg_sys::REGBUF_STANDARD) as u8;
-+        // Log chunks and buffers in reverse order so xlog_redo restores newer/tail
-+        // pages before earlier pages whose `next_blockno` points to them (#5090).
-+        for chunk in buffers.rchunks_mut(XLOG_FPI_BATCH_SIZE) {
-+            pg_sys::CritSectionCount += 1;
-+            pg_sys::XLogBeginInsert();
-+            for (i, buf) in chunk.iter().rev().enumerate() {
-+                pg_sys::MarkBufferDirty(buf.inner.pg_buffer);
-+                pg_sys::XLogRegisterBuffer(i as u8, buf.inner.pg_buffer, flags);
-+            }
-+            let recptr = pg_sys::XLogInsert(
-+                pg_sys::RmgrIds::RM_XLOG_ID as pg_sys::RmgrId,
-+                pg_sys::XLOG_FPI as u8,
-+            );
-+            for buf in chunk.iter_mut() {
-+                let pg_page = pgrx::BufferGetPage!(buf.inner.pg_buffer).get();
-+                page_set_lsn(pg_page, recptr);
-+                buf.dirty = false;
-+            }
-+            pg_sys::CritSectionCount -= 1;
-+        }
-+    }
-+
-+    buffers.clear();
-+}
-+
- /// Log a snapshot conflict before publishing index contents that omit dead heap versions.
- ///
- /// # Safety
+@@ -2437,8 +2437,8 @@ SELECT 1 AS backend_still_alive;
+ DEALLOCATE agg_param_g;
+ RESET plan_cache_mode;
+ DROP TABLE agg_param_test;
+-\echo '--- pdb.agg inside CTE with outer GROUP BY on non-BM25 table ---'
+---- pdb.agg inside CTE with outer GROUP BY on non-BM25 table ---
++\echo '--- pdb.agg inside CTE with outer GROUP BY on table without a ParadeDB index ---'
++--- pdb.agg inside CTE with outer GROUP BY on table without a ParadeDB index ---
+ CREATE TABLE cte_bm25_logs (id INT, description TEXT, category TEXT);
+ INSERT INTO cte_bm25_logs VALUES (1, 'error event', 'cat1'), (2, 'warning event', 'cat2');
+ CREATE INDEX cte_bm25_logs_idx ON cte_bm25_logs USING paradedb (id, description, (category::pdb.unicode_words('columnar=true')));
+```
+
+**File**: `pg_search/tests/pg_regress/expected/limit_pushdown_basescan.out` (modified, +3/-3)
+```diff
+@@ -279,10 +279,10 @@ LIMIT 50;
+ -- Test 6b: Non-preserved joins alongside LEFT JOIN LATERAL
+ -- ============================================================
+ -- Even when the query contains a LEFT JOIN LATERAL and top-level WHERE
+--- quals only reference the BM25 table (for example after PG 18.7 strips
++-- quals only reference the indexed table (for example after PG 18.7 strips
+ -- redundant IS NULL quals on an anti-join, or via NOT EXISTS / INNER JOIN,
+--- or when the BM25 table sits on the nullable RHS of a LEFT JOIN), BaseScan
+--- must not push LIMIT into the non-preserved or inner BM25 scan.
++-- or when the indexed table sits on the nullable RHS of a LEFT JOIN), BaseScan
++-- must not push LIMIT into the non-preserved or inner ParadeDB scan.
+ SELECT 'anti_is_null' AS shape, count(*) AS cnt FROM (
+     SELECT i.id
+     FROM lp_items i
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8138** (2026-12-19): fix: read and write Join Scan values of type name as NameData (@dayan02dev)
-- **PR #8136** (2026-12-18): fix(stressgres): update Wolfi base for glibc security fixes (@philippemnoel)
-- **PR #8134** (2026-12-18): perf: cache last-read block in BuildFileReader (@barbarj)
-- **PR #8133** (closed): perf: bump Tantivy for block-max pruning of nested disjunctions (@paradedb-github-bot[bot])
-- **PR #8132** (2026-12-18): perf: bump Tantivy for block-max pruning of nested disjunctions (@rebasedming)
-- **PR #8131** (2026-12-18): test: add proptests for immutable b-tree (@barbarj)
+- **PR #8153** (2026-12-20): fix: Default the sample table to paradedb_test_table (@paradedb-github-bot[bot])
+- **PR #8152** (2026-12-20): fix: Default the sample table to paradedb_test_table (@philippemnoel)
+- **PR #8147** (2026-12-20): chore: Generate Dockerfiles for v0.28.3 (@paradedb-github-bot[bot])
+- **PR #8146** (2026-12-20): chore: Generate Dockerfiles for v0.28.3 (@paradedb-github-bot[bot])
+- **PR #8144** (2026-12-20): fix(vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort (@paradedb-github-bot[bot])
+- **PR #8143** (2026-12-19): docs: update footer links and page actions (@philippemnoel)
 
 ---
 
@@ -3320,31 +3048,88 @@ segments.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stressgres): update Wolfi base for glibc security fixes
+## X. vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort
 
 **RULE**:
-When implementing operations in `docker/Dockerfile.stressgres`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `basescan/src/postgres/customscan/basescan/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `37b9c601`: stressgres): update Wolfi base for glibc security fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e598dc81`: vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/Dockerfile.stressgres`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `basescan/src/postgres/customscan/basescan/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runtime
+use crate::postgres::customscan::vector_sort::{VectorSortDecline, VectorSortReason};
+            #[cfg(feature = "pg15")]
+            let baserels = (*builder.args().root).all_baserels;
+            #[cfg(not(feature = "pg15"))]
+            let baserels = (*builder.args().root).all_query_rels;
+
+            let vector_decline = match &topk_pathkey_info {
+                PathKeyInfo::Unusable(UnusableReason::Vector(decline))
+                    if raw_limit_offset.is_some() =>
+                {
+                    Some(decline)
+                }
+                _ => None,
+            };
+                && vector_decline.is_none()
+                 has_vector_orderby: bool,
+            let quals = extract_scan_quals(
+                &mut builder,
+                has_vector_orderby,
+                &ann_null_tests,
+                &mut deferred_plan_quals,
+            );
+            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
+                return None;
+            }
+
+            let (mut quals, warn_only) = match quals {
+                Some(q) => (q, None),
+                None if has_window_aggs => (Qual::All, None),
+                    (Qual::All,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-FROM cgr.dev/chainguard/wolfi-base@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS runtime
+                if let (
+                    Some(limit_offset),
+                    PathKeyInfo::Unusable(UnusableReason::VectorMetricMismatch {
+                        field_metric,
+                        op_metric,
+                    }),
+                ) = (&raw_limit_offset, &topk_pathkey_info)
+                {
+                    warn_vector_metric_mismatch(
+                        limit_offset,
+                        *field_metric,
+                        *op_metric,
+                        "PostgreSQL",
+                        source_context.heaprel.name(),
+                    );
+                }
+            let quals = extract_scan_quals(&mut builder, &ann_null_tests, &mut deferred_plan_quals);
+            let mut quals = match quals {
+                Some(q) => q,
+                None if has_window_aggs => Qual::All,
+                    Qual::All
+                None => return None,
+            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
+                return None;
+            }
+
+            //
+            // ===================
+            // If we make it this far, we're going to
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `37b9c601` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e598dc81` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
