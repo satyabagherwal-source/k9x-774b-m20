@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md`  
 > **Source**: github ([https://github.com/QwikDev/qwik](https://github.com/QwikDev/qwik))  
-> **Source Version**: `06cb7ae7`  
+> **Source Version**: `ec8a2d35`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T23:08:21.163Z  
+> **Timestamp**: 2026-12-21T18:39:52.902Z  
 > **Learning ID**: `learn-github-qwikdev-qwik`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/QwikDev/qwik](https://github.com/QwikDev/qwik))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T23:08:21.038Z  
+> **Harvest Timestamp**: 2026-12-21T18:39:52.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Instant-loading web apps, without effort
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 22083 stars
+- **Stars / Engagement**: 22087 stars
 
 ---
 
@@ -1409,663 +1409,186 @@ export const EventsLifecycle = component$(() => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `050f12e6` (2026-12-14)
-**Commit Message**: fix(qwikloader): keep pending handlers from delaying other clicks (#9754)
+### Incident Patch 1: `2307131a` (2026-12-19)
+**Commit Message**: Merge pull request #9737 from JuicyBenjamin/fix/event-attributes-once
 
-* fix(qwikloader): keep pending handlers from delaying other clicks
+fix(core): write event loader attributes once per element
 
-Keep deferred events in order while chunks load. Once a handler starts, only later handlers in the same dispatch need to wait for its result.
-
-* fix(testing): preserve ready handler order during event propagation
-
-Awaiting every resolved QRL let a parent read child state between two synchronous handlers. Defer the first chunk lookup and await later lookups only when they are pending.
-
-* docs(agents): clarify when to rebuild core for router tests
-
-* fix(testing): preserve microtasks between lazy event handlers
-
-Resolve chunks in propagation order so trigger() matches loader timing without blocking other elements on pending handler results.
-
-* test(qwikloader): clarify the event order test name
-
-* test(qwikloader): distinguish repeated clicks from handlers within one click
-
-**File**: `.agents/skills/qwik-core-development/SKILL.md` (modified, +3/-1)
-```diff
-@@ -13,7 +13,9 @@ Use this skill for `packages/qwik/**` work. Keep the normal repo-wide instructio
- 2. Read the smallest relevant source and tests before making changes.
- 3. Find the invariant that must stay true across SSR, resume, client render, and serialization when
-    the touched code crosses those boundaries.
--4. After implementation changes, immediately run the closest focused Vitest file with `pnpm vitest run <path>`. Do not use `pnpm test.unit`.
-+4. Run the closest focused Vitest file with `pnpm vitest run <path>`. After editing
-+   `packages/qwik/src/testing/`, run `pnpm build.core.dev` before testing Router consumers.
-+   Core tests resolve `@qwik.dev/core/testing` to source, but Router tests use the last build.
- 5. If touching Rust optimizer code, load `qwik-optimizer-development` instead of treating the change as TypeScript-only.
- 
- ## When to Load Detailed Notes
-```
-
-**File**: `.agents/skills/qwik-core-development/references/core-notes.md` (modified, +1/-1)
-```diff
-@@ -309,7 +309,7 @@ Use e2e only when unit/spec tests cannot cover the behavior, such as real browse
- streaming, navigation, or integration with fixture apps. For Qwik e2e, load
- `qwik-e2e-verification`.
- 
--Never use `pnpm test.unit` for agent verification in this repo.
-+Reserve `pnpm test.unit` for the PR checks in `AGENTS.md`.
- 
- ## Catch (experimental `catchBoundary`)
- 
-```
-
-**File**: `.changeset/independent-click-handlers.md` (added, +5/-0)
+**File**: `.changeset/quiet-attrs-stay.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'@qwik.dev/core': patch
 +---
 +
-+fix: prevent pending async handlers from delaying clicks and link navigation on other elements
++fix: an element rendering again no longer rewrites its document and window event attributes or fires qinit and qidle again
 ```
 
-**File**: `e2e/qwik-e2e/apps/e2e/src/components/events/events.tsx` (modified, +1/-4)
+**File**: `e2e/qwik-e2e/apps/e2e/src/components/qvisible/qvisible.tsx` (modified, +22/-0)
 ```diff
-@@ -109,10 +109,7 @@ const EventsParent = component$(() => {
+@@ -5,6 +5,8 @@ export const QVisibleRoot = component$(() => {
+   const showClientTaskSentinel = useSignal(false);
+   const log = useSignal('');
+   const taskRuns = useSignal(0);
++  const showQInit = useSignal(false);
++  const qinits = useSignal(0);
+   return (
+     <div>
+       <p id="log" style={{ position: 'fixed', top: 0, right: 0 }}>
+@@ -19,6 +21,11 @@ export const QVisibleRoot = component$(() => {
+       <button id="show-task" onClick$={() => (showClientTaskSentinel.value = true)}>
+         Show client task sentinel
+       </button>
++      <button id="show-qinit" onClick$={() => (showQInit.value = true)}>
++        Show qinit element
++      </button>
++      <p id="qinits">{qinits.value}</p>
++      {showQInit.value && <QInitElement inits={qinits} />}
+       {showClientSentinel.value && (
          <div
-           id="hover-order-red"
-           style="width:80px;height:80px;background:#d44"
--          onMouseLeave$={$(async () => {
--            await new Promise<void>((resolve) => {
--              setTimeout(resolve, 60);
--            });
-+          onMouseLeave$={$(() => {
-             store.hoverOrderLog = store.hoverOrderLog
-               ? `${store.hoverOrderLog}|red mouse out`
-               : 'red mouse out';
-```
-
-**File**: `e2e/qwik-e2e/tests/qwikrouter/nav.e2e.ts` (modified, +21/-0)
-```diff
-@@ -1,4 +1,5 @@
- import { expect, test, type Locator, type Page } from '@playwright/test';
-+import { waitForQwikloader } from '../e2e-helpers';
- import {
-   assertPage,
-   getScrollHeight,
-@@ -81,6 +82,26 @@ test.describe('nav', () => {
-       await expect(increment).toHaveText('Click me 1');
-     });
- 
-+    test('a Link navigates while another button is still fetching data', async ({ page }) => {
-+      await page.goto('/qwikrouter-test/products/hat/');
-+      await waitForQwikloader(page);
-+      let release!: () => void;
-+      const pending = new Promise<void>((resolve) => (release = resolve));
-+      await page.route('**/products/hat/', async (route) => {
-+        await pending;
-+        await route.continue();
-+      });
-+      try {
-+        const request = page.waitForRequest('**/products/hat/');
-+        await page.getByRole('button', { name: /fetch/ }).click();
-+        await request;
-+        await page.locator('[data-test-link="products-jacket"]').click();
-+        await expect(page.locator('h1')).toHaveText('Product: jacket', { timeout: 5000 });
-+      } finally {
-+        release();
-+      }
-+    });
+           id="csr-sentinel"
+@@ -59,3 +66,18 @@ export const VisibleTaskSentinel = component$<{
+     </div>
+   );
+ });
 +
-     test('should update history and render immediately during SPA nav', async ({ page }) => {
-       let releaseRoute!: () => void;
-       let markRouteRequested!: () => void;
++export const QInitElement = component$<{ inits: Signal<number> }>(({ inits }) => {
++  const renders = useSignal(0);
++  const n = renders.value;
++  return (
++    <button
++      id="qinit-element"
++      data-renders={n}
++      onClick$={() => renders.value++}
++      document:onQInit$={() => inits.value++}
++    >
++      Render again
++    </button>
++  );
++});
 ```
 
-**File**: `packages/qwik/src/core/tests/events.spec.tsx` (modified, +83/-72)
+**File**: `e2e/qwik-e2e/tests/qvisible.e2e.ts` (modified, +16/-1)
 ```diff
-@@ -1,26 +1,11 @@
- import { domRender, ssrRenderToDom, trigger } from '@qwik.dev/core/testing';
- import { describe, expect, it, onTestFinished } from 'vitest';
--import {
--  $,
--  component$,
--  Fragment as Component,
--  inlinedQrl,
--  useSignal,
--  type QRL,
--} from '@qwik.dev/core';
-+import { $, component$, Fragment as Component, useSignal } from '@qwik.dev/core';
- import { ErrorProvider } from '../../testing/rendering.unit-util';
+@@ -1,9 +1,11 @@
+ import { expect, test } from '@playwright/test';
++import { waitForQwikloader } from './e2e-helpers';
  
- const debug = false; //true;
- Error.stackTraceLimit = 100;
- 
--const delayQrl = <T extends Function>(qrl: QRL<T>): QRL<T> => {
--  return inlinedQrl(
--    Promise.resolve((qrl as any).resolve()),
--    'd_' + (qrl as any).$symbol$,
--    (qrl as any).$captures$ as any
--  ) as any;
--};
--
- const settlesWithin = (promise: Promise<unknown>, ms = 50) =>
-   Promise.race([
-     promise.then(() => 'settled'),
-@@ -387,7 +372,7 @@ describe.each([
-     expect(await settlesWithin(trigger(document.body, '#no-handler', 'click'))).toBe('settled');
+ test.describe('qvisible', () => {
+   test.beforeEach(async ({ page }) => {
+-    await page.goto('/e2e/qvisible');
+     page.on('pageerror', (err) => expect(err).toEqual(undefined));
++    await page.goto('/e2e/qvisible');
++    await waitForQwikloader(page);
    });
  
--  it("a deferred handler keeps event order: a click's second handler runs after an earlier click's pending handler", async () => {
-+  it('a second button runs both click handlers while the first button is still pending', async () => {
-     (globalThis as any).logs = [];
-     holdPendingClick();
-     const Cmp = component$(() => {
-@@ -403,7 +388,9 @@ describe.each([
-           <button
-             id="deferred"
-             onClick$={[
--              $(async () => {}),
-+              $(async () => {
-+                (globalThis as any).logs.push('first');
-+              }),
-               $(() => {
-                 (globalThis as any).logs.push('deferred');
-               }),
-@@ -417,69 +404,93 @@ describe.each([
-     const pending = trigger(document.body, '#pending', 'click');
-     const deferred = trigger(document.body, '#deferred', 'click');
+   test('should fire onQVisible$ when a server-rendered element scrolls into view', async ({
+@@ -49,4 +51,17 @@ test.describe('qvisible', () => {
+     await expect(log).toContainText('csr-task;');
+     await expect(taskRuns).toHaveText('1');
+   });
++
++  test('should fire onQInit$ once for a client-rendered element, however often it renders', async ({
++    page,
++  }) => {
++    const qinits = page.locator('#qinits');
++    await page.locator('#show-qinit').click();
++    const element = page.locator('#qinit-element');
++    await expect(qinits).toHaveText('1');
++    await element.click();
++    await element.click();
++    await expect(element).toHaveAttribute('data-renders', '2');
++    await expect(qinits).toHaveText('1');
++  });
+ });
+```
+
+**File**: `packages/qwik/src/core/client/vnode-diff.ts` (modified, +4/-1)
+```diff
+@@ -1212,8 +1212,11 @@ function registerEventHandlers(
  
--    expect(await settlesWithin(deferred)).toBe('still pending');
--    expect((globalThis as any).logs).toEqual([]);
-+    expect(await settlesWithin(deferred)).toBe('settled');
-+    expect((globalThis as any).logs).toEqual(['first', 'deferred']);
- 
-     (globalThis as any).releasePendingClick();
--    await Promise.all([pending, deferred]);
--    expect((globalThis as any).logs).toEqual(['pending', 'deferred']);
-+    await pending;
-+    expect((globalThis as any).logs).toEqual(['first', 'deferred', 'pending']);
+   const isQVisible = scopedKebabName === QwikLoaderScanEvent.qvisible;
+   // window, document and qvisible events need attrs so qwik loader can find them
+-  // TODO only do these when not already present
+   if (key.charAt(2) !== 'e' || isQVisible) {
++    // Write once a handler exists: rewriting re-fires qinit/qidle.
++    if (vnode_getProp(vnode, key, null) !== null || !element._qDispatch?.[scopedKebabName]) {
++      return;
++    }
+     vnode_setAttr(diffContext.$journal$, vnode, key, '');
+   }
+   if (
+```
+
+**File**: `packages/qwik/src/core/tests/events.spec.tsx` (modified, +51/-0)
+```diff
+@@ -336,6 +336,57 @@ describe.each([
      (globalThis as any).logs = undefined;
    });
--});
--
--// delayed handlers can be only for ssr
--it('preserves mouseleave and mouseover execution order when delayed qrls resolve out of order', async () => {
--  (globalThis as any).logs = [];
--  (globalThis as any).leavePromise = new Promise<void>((resolve) => {
--    (globalThis as any).resolveLeave = resolve;
--  });
--  (globalThis as any).overPromise = new Promise<void>((resolve) => {
--    (globalThis as any).resolveOver = resolve;
--  });
  
--  const leaveQrl = delayQrl(
--    $(async () => {
--      await (globalThis as any).leavePromise;
--      (globalThis as any).logs.push('red mouse out');
--    })
--  );
--  const overQrl = delayQrl(
--    $(async () => {
--      await (globalThis as any).overPromise;
--      (globalThis as any).logs.push('blue mouse in');
--    })
--  );
--
--  const Cmp = component$(() => {
--    return (
--      <div>
--        <div onMouseLeave$={leaveQrl}></div>
--        <div onMouseOver$={overQrl}></div>
-+  it('awaits handlers in the same onClick$ array in order', async () => {
-+    holdPendingClick();
-+    const Cmp = component$(() => (
-+      <div
-+        onClick$={(_, parent) => {
-+          parent.setAttribute('seen', 'true');
-+        }}
-+      >
++  it('a document event attribute is written once: a component rendering again keeps its new handler and leaves the attribute as the loader left it', async () => {
++    (globalThis as any).logs = [];
++    const Cmp = component$(() => {
++      const count = useSignal(0);
++      const n = count.value;
++      return (
 +        <button
-+          onClick$={[
-+            $(() => (globalThis as any).pendingClick),
-+            $((_, button) => {
-+              button.textContent = 'done';
-+            }),
-+          ]}
-+        />
-       </div>
--    );
-+    ));
++          data-n={n}
++          onClick$={() => count.value++}
++          document:onCustom$={() => {
++            (globalThis as any).logs.push(n);
++          }}
++        ></button>
++      );
++    });
 +
 +    const { document } = await render(<Cmp />, { debug });
 +    const button = document.querySelector('button')!;
-+    const click = trigger(document.body, button, 'click');
-+    await expect.poll(() => button.parentElement!.getAttribute('seen')).toBe('true');
-+    expect(await settlesWithin(click)).toBe('still pending');
-+    expect(button.textContent).toBe('');
++    await trigger(document.body, 'button', 'click');
++    await trigger(document.body, null, 'd:custom');
++    expect((globalThis as any).logs).toEqual([1]);
 +
-+    (globalThis as any).releasePendingClick();
-+    await click;
-+    expect(button.textContent).toBe('done');
-   });
-+});
++    // The loader removes the attributes of events it scans for, like qinit.
++    button.removeAttribute('q-d:custom');
++    await trigger(document.body, 'button', 'click');
 +
-+it('runs both synchronous child click handlers before the parent reads their result', async () => {
-+  const Cmp = component$(() => (
-+    <div
-+      onClick$={(event, parent) => {
-+        parent.setAttribute('seen', (event.target as Element).textContent!);
-+      }}
-+    >
-+      <button
-+        onClick$={[
-+          $((_, button) => {
-+            button.textContent = 'first';
-+          }),
-+          $((_, button) => {
-+            button.textContent += ' second';
-+          }),
-+        ]}
-+      />
-+    </div>
-+  ));
++    expect(button.getAttribute('data-n')).toBe('2');
++    expect(button.hasAttribute('q-d:custom')).toBe(false);
++    (globalThis as any).logs = undefined;
++  });
 +
-+  const { document } = await ssrRenderToDom(<Cmp />, { debug });
-+  expect(document.querySelector('button')!.getAttribute('q-e:c
-```
-
-**File**: `packages/qwik/src/core/tests/use-resource.spec.tsx` (modified, +17/-18)
-```diff
-@@ -370,24 +370,23 @@ describe.each([
-       </Component>
-     );
-     await trigger(container.element, 'button', 'click');
--    await waitForDrain(container);
--    await waitForDrain(container);
--
--    expect(vNode).toMatchVDOM(
--      <Component ssr-required>
--        <Fragment ssr-required>
--          <button>
--            <Signal ssr-required>1</Signal>
--          </button>
--          <InlineComponent ssr-required>
--            <Fragment ssr-required>
--              <div>11</div>
--              <input value="11" />
--            </Fragment>
--          </InlineComponent>
--        </Fragment>
--      </Component>
--    );
-+    await expect
-+      .poll(() => vNode)
-+      .toMatchVDOM(
-+        <Component ssr-required>
-+          <Fragment ssr-required>
-+            <button>
-+              <Signal ssr-required>1</Signal>
-+            </button>
-+            <InlineComponent ssr-required>
-+              <Fragment ssr-required>
-+                <div>11</div>
-+                <input value="11" />
-+              </Fragment>
-+            </InlineComponent>
-+          </Fragment>
-+        </Component>
++  it('a document event handler added on a later render gets its attribute, so the loader finds it', async () => {
++    const Cmp = component$(() => {
++      const count = useSignal(0);
++      return (
++        <button
++          onClick$={() => count.value++}
++          document:onCustom$={count.value ? [$(() => {})] : []}
++        ></button>
 +      );
-   });
- 
-   it('should track subscription', async () => {
-```
-
-**File**: `packages/qwik/src/qwikloader.behavior.unit.ts` (modified, +117/-41)
-```diff
-@@ -49,7 +49,9 @@ function createEventTarget() {
-   };
- }
- 
--function bootLoader(document: any, window: any) {
-+const importHandler = (href: string) => import(/* @vite-ignore */ href.replace('%2C', ','));
-+
-+function bootLoader(document: any, window: any, load: typeof importHandler) {
-   const loaderScript = qwikLoader.replace(/\bimport\(/g, '__import__(');
-   const CustomEventImpl = class<T = unknown> {
-     type: string;
-@@ -84,18 +86,10 @@ function bootLoader(document: any, window: any) {
-     'performance',
-     '__import__',
-     loaderScript
--  )(
--    window,
--    document,
--    CustomEventImpl,
--    IntersectionObserverImpl,
--    CSSImpl,
--    { now: () => 1 },
--    (href: string) => import(/* @vite-ignore */ href.replace('%2C', ','))
--  );
-+  )(window, document, CustomEventImpl, IntersectionObserverImpl, CSSImpl, { now: () => 1 }, load);
- }
- 
--function createLoaderEnvironment(initialEvents: QwikEventItem[]) {
-+function createLoaderEnvironment(initialEvents: QwikEventItem[], load = importHandler) {
-   const doc = createEventTarget() as any;
-   doc.readyState = 'loading';
-   doc.baseURI = 'http://qwik.dev/';
-@@ -107,7 +101,7 @@ function createLoaderEnvironment(initialEvents: QwikEventItem[]) {
-   win.requestIdleCallback = undefined;
-   win.setTimeout = vi.fn();
- 
--  bootLoader(doc, win);
-+  bootLoader(doc, win, load);
- 
-   return { doc, win };
- }
-@@ -1053,39 +1047,121 @@ describe('qwikloader behavior', () => {
-     }
-   });
- 
--  test('keeps browser event order while an earlier async click handler is still running', async () => {
--    const { doc } = createLoaderEnvironment(['e:click']);
-+  test('preserves event order when chunks load out of order', async () => {
-     const logs: string[] = [];
--    const previousLogs = (globalThis as any).__qwikLoaderStopLogs;
--    let finishFirst!: () => void;
-+    let loadLeave!: () => void;
-+    const leave = new Promise<void>((resolve) => (loadLeave = resolve));
-+    let finishLeave!: () => void;
-+    const pending = new Promise<void>((resolve) => (finishLeave = resolve));
-+    const load = vi.fn(async (href: string) => {
-+      if (href.endsWith('leave.js')) {
-+        await leave;
-+        return {
-+          run: async () => {
-+            logs.push('leave');
-+            await pending;
-+            logs.push('finished');
-+          },
-+        };
-+      }
-+      return { run: () => logs.push('over') };
 +    });
-+    const { doc } = createLoaderEnvironment(['e:mouseleave', 'e:mouseover'], load);
-     const container = createMockElement(null, { 'q:container': 'resumed', 'q:base': './' });
--    const first = createMockElement(
--      container,
--      {},
--      () =>
--        new Promise<void>((resolve) => {
--          finishFirst = () => {
--            logs.push('first');
--            resolve();
--          };
--        }),
--      'e:click'
--    );
--    const second = createMockElement(container, { 'q-e:click': stopLogHandlerQrl('second') });
-+    const red = createMockElement(container, { 'q-e:mouseleave': 'leave.js#run#' });
-+    const blue = createMockElement(container, { 'q-e:mouseover': 'over.js#run#' });
- 
--    (globalThis as any).__qwikLoaderStopLogs = logs;
--    try {
--      getSingleListener(doc, 'click').handler(createMockEvent(first));
--      getSingleListener(doc, 'click').handler(createMockEvent(second));
--      await new Promise((resolve) => setTimeout(resolve, 50));
--      expect(logs).toEqual([]);
-+    getSingleListener(doc, 'mouseleave').handler(createMockEvent(red, 'mouseleave'));
-+    getSingleListener(doc, 'mouseover').handler(createMockEvent(blue, 'mouseover'));
-+    await flushQueuedTasks();
-+    expect(load).toHaveBeenCalledTimes(2);
-+    expect(logs).toEqual([]);
- 
--      finishFirst();
--      await vi.waitFor(() => {
--        expect(logs).toEqual(['first', 'second']);
-+    loadLeave();
-+    await vi.waitFor(() => expect(logs).toEqual(['leave', 'over']));
-+    finishLeave();
-+    await vi.waitFor(() => expect(logs).toEqual(['leave', 'over', 'finished']));
++
++    const { document } = await render(<Cmp />, { debug });
++    const button = document.querySelector('button')!;
++    // The loader removes the attributes of events it scans for, like qinit.
++    button.removeAttribute('q-d:custom');
++    await trigger(document.body, 'button', 'click');
++
++    expect(button.hasAttribute('q-d:custom')).toBe(true);
 +  });
 +
-+  test('a second click on the same button can finish before the first click', async () => {
-+    const { doc } = createLoaderEnvironment(['e:click']);
-+    let finish!: () => void;
-+    const pending = new Promise<void>((resolve) => (finish = resolve));
-+    const completed: number[] = [];
-+    const button = createMockElement(null, {});
-+    button._qDispatch = {
-+      'e:click': [
-+        async (event: MouseEvent) => {
-+          if (event.detail === 1) {
-+            await pending;
-+          }
-+        },
-+        (event: MouseEvent) => completed.push(event.detail),
-+      ],
-+    };
-+    const click = getSingleListener(doc, 'click').handler;
-+
-+    click(createMockEvent(button, 'click', { detail: 1 }));
-+    click(createMockEvent(button, 'click', { detail: 2 }));
-+    await flushQueuedTasks();
-+    expect(completed).toEqual([2]);
-+
-+    finish();
-+    await flushQueuedTasks();
-+    expect(completed).toEqual([2, 1]);
-+  });
-+
-+  test('sync$ can prevent default while anoth
-```
-
----
-
-### Incident Patch 2: `09b4f6ae` (2026-12-13)
-**Commit Message**: perf(docs): reuse the REPL's transform of unchanged core between builds
-
-Core became a Qwik library, so every REPL build ran the optimizer over it
-again, adding about 2.5s to each edit.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017cSLFeJ8yAcbfRq8QbpJuk
-
-**File**: `packages/docs/src/repl/bundler/repl-bundler-worker.ts` (modified, +2/-0)
-```diff
-@@ -11,6 +11,7 @@ import * as pathe from 'pathe';
- import type { PkgUrls, ReplInputOptions, ReplModuleOutput, ReplResult } from '../types';
- import { replCss, replMinify, replResolver, replWorkerQrlChunks } from './rolldown-plugins';
- import { QWIK_PKG_NAME_V1 } from '../repl-constants';
-+import { cacheTransforms } from './transform-cache';
- 
- // Worker message types
- interface MessageBase {
-@@ -212,6 +213,7 @@ async function loadOptimizer(rustOptimizer: boolean) {
- 
-     qwikOptimizerModule = await import(/* @vite-ignore */ optimizerDeps['/dist/index.mjs']);
-   }
-+  qwikOptimizerModule = cacheTransforms(qwikOptimizerModule!);
- 
-   // A worker has no import map, so shim the entry's bare imports.
-   const optimizerEntryUrl = qwikDeps['/dist/optimizer.mjs'];
-```
-
-**File**: `packages/docs/src/repl/bundler/transform-cache.ts` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+import type { TransformOutput } from '@qwik.dev/optimizer';
-+
-+type OptimizerModule = typeof import('@qwik.dev/optimizer');
-+
-+const MIN_CACHED_LENGTH = 50_000;
-+
-+/**
-+ * Every build transforms core again, which takes seconds, so reuse transforms of unchanged input.
-+ * The optimizer's output depends only on its options, which include the code.
-+ */
-+export const cacheTransforms = (optimizerModule: OptimizerModule, maxSize = 8): OptimizerModule => {
-+  const cache = new Map<string, TransformOutput>();
-+  return {
-+    ...optimizerModule,
-+    createOptimizer: async (...args) => {
-+      const optimizer = await optimizerModule.createOptimizer(...args);
-+      const transformModules = optimizer.transformModules.bind(optimizer);
-+      optimizer.transformModules = async (opts) => {
-+        // App files transform in milliseconds; caching them would crowd out core.
-+        if (opts.input.every((input) => input.code.length < MIN_CACHED_LENGTH)) {
-+          return transformModules(opts);
-+        }
-+        const key = JSON.stringify(opts);
-+        let output = cache.get(key);
-+        if (output) {
-+          cache.delete(key);
-+        } else {
-+          output = await transformModules(opts);
-+          if (cache.size >= maxSize) {
-+            cache.delete(cache.keys().next().value!);
-+          }
-+        }
-+        cache.set(key, output);
-+        // The plugin may change the modules it gets.
-+        return structuredClone(output);
-+      };
-+      return optimizer;
-+    },
-+  };
-+};
-```
-
-**File**: `packages/docs/src/repl/bundler/transform-cache.unit.ts` (added, +81/-0)
-```diff
-@@ -0,0 +1,81 @@
-+import { describe, expect, test, vi } from 'vitest';
-+import type { TransformModulesOptions, TransformOutput } from '@qwik.dev/optimizer';
-+import { cacheTransforms } from './transform-cache';
-+
-+// Inputs as large as core; app files are small enough to transform every time.
-+const core = 'core'.padEnd(60_000);
-+const edit = (n: number) => `edit ${n}`.padEnd(60_000);
-+
-+const transformOpts = (code: string, isServer = false) =>
-+  ({ input: [{ path: 'core.qwik.mjs', code }], isServer }) as TransformModulesOptions;
-+
-+const createOptimizerModule = () => {
-+  const transformModules = vi.fn(
-+    async (opts: TransformModulesOptions) =>
-+      ({ modules: [{ code: `out:${opts.input[0].code.trim()}` }] }) as unknown as TransformOutput
-+  );
-+  const optimizerModule = {
-+    createOptimizer: async () => ({ sys: {}, transformModules }),
-+  } as unknown as typeof import('@qwik.dev/optimizer');
-+  return { optimizerModule, transformModules };
-+};
-+
-+describe('cacheTransforms', () => {
-+  test('reuses a transform across optimizers: a second build of unchanged core skips the optimizer', async () => {
-+    const { optimizerModule, transformModules } = createOptimizerModule();
-+    const cached = cacheTransforms(optimizerModule);
-+
-+    const first = await (await cached.createOptimizer({})).transformModules(transformOpts(core));
-+    const second = await (await cached.createOptimizer({})).transformModules(transformOpts(core));
-+
-+    expect(transformModules).toHaveBeenCalledTimes(1);
-+    expect(second).toEqual(first);
-+  });
-+
-+  test('transforms again when the input changes: edited code or another target', async () => {
-+    const { optimizerModule, transformModules } = createOptimizerModule();
-+    const optimizer = await cacheTransforms(optimizerModule).createOptimizer({});
-+
-+    await optimizer.transformModules(transformOpts(edit(1)));
-+    await optimizer.transformModules(transformOpts(edit(2)));
-+    await optimizer.transformModules(transformOpts(edit(2), true));
-+
-+    expect(transformModules).toHaveBeenCalledTimes(3);
-+  });
-+
-+  test('hands out copies: changing a returned module leaves the cached one intact', async () => {
-+    const { optimizerModule } = createOptimizerModule();
-+    const optimizer = await cacheTransforms(optimizerModule).createOptimizer({});
-+
-+    const first = await optimizer.transformModules(transformOpts(core));
-+    first.modules[0].code = 'changed';
-+    const second = await optimizer.transformModules(transformOpts(core));
-+
-+    expect(second.modules[0].code).toBe('out:core');
-+  });
-+
-+  test('transforms small inputs every time: an app file skips the cache', async () => {
-+    const { optimizerModule, transformModules } = createOptimizerModule();
-+    const optimizer = await cacheTransforms(optimizerModule).createOptimizer({});
-+
-+    await optimizer.transformModules(transformOpts('export const app = 1;'));
-+    await optimizer.transformModules(transformOpts('export const app = 1;'));
-+
-+    expect(transformModules).toHaveBeenCalledTimes(2);
-+  });
-+
-+  test('keeps a bounded number of transforms: the least recently used one is dropped', async () => {
-+    const { optimizerModule, transformModules } = createOptimizerModule();
-+    const optimizer = await cacheTransforms(optimizerModule, 2).createOptimizer({});
-+
-+    await optimizer.transformModules(transformOpts(core));
-+    await optimizer.transformModules(transformOpts(edit(1)));
-+    await optimizer.transformModules(transformOpts(core));
-+    await optimizer.transformModules(transformOpts(edit(2)));
-+    await optimizer.transformModules(transformOpts(core));
-+    expect(transformModules).toHaveBeenCalledTimes(3);
-+
-+    await optimizer.transformModules(transformOpts(edit(1)));
-+    expect(transformModules).toHaveBeenCalledTimes(4);
-+  });
-+});
-```
-
----
-
-### Incident Patch 3: `81dea0fe` (2026-12-13)
-**Commit Message**: fix(docs): build input that changes while a REPL build runs
-
-A build request made during SSR found the build running and was dropped;
-only the preview reload happened to pick it up.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017cSLFeJ8yAcbfRq8QbpJuk
-
-**File**: `packages/docs/src/repl/repl-instance.ts` (modified, +4/-4)
-```diff
-@@ -87,10 +87,6 @@ export class ReplInstance {
-           isLoading: false,
-         };
-       });
--
--      if (this.dirtyBundle) {
--        setTimeout(() => this.ensureBuilt(), 50);
--      }
-     }
-   }
- 
-@@ -132,6 +128,10 @@ export class ReplInstance {
-         })
-         .finally(() => {
-           this.buildPromise = null;
-+          // Requests made during the build found it running and were dropped.
-+          if (this.dirtyBundle && this.input.version) {
-+            setTimeout(() => this.ensureBuilt(), 50);
-+          }
-           clearTimeout(showLoader);
-           this.store.isLoading = false;
-           console.log(
+   it('a lifecycle event has no target, as the loader never dispatches it: a qvisible gives null', async () => {
+     (globalThis as any).logs = [];
+     const Cmp = component$(() => {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9798** (2026-12-20): docs(agents): fold test trees in PR descriptions (@maiieul)
+- **PR #9781** (2026-12-20): docs(agents): update the PR description after every push (@maiieul)
 - **PR #9775** (2026-12-15): ci: give the triage token write access to pull requests (@maiieul)
 - **PR #9773** (2026-12-15): fix(qwik-vite): hide the Click-to-Source notice from screen readers (@rapporian)
 - **PR #9769** (2026-12-15): docs(agents): title, label and group a tracker (@maiieul)
 - **PR #9768** (2026-12-14): docs(agents): mark a tracked issue with its tracker (@maiieul)
-- **PR #9759** (2026-12-14): docs(agents): lay out trackers in the issues skill (@maiieul)
-- **PR #9758** (2026-12-14): ci: triage new issues and fork PRs in a workflow (@maiieul)
 
 ---
 
@@ -2085,30 +1608,32 @@ Claude-Session: https://claude.ai/code/session_017cSLFeJ8yAcbfRq8QbpJuk
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. qwikloader): keep pending handlers from delaying other clicks
+## X. Empirical Invariant Guard in quiet-attrs-stay.md
 
 **RULE**:
-When implementing operations in `.agents/skills/qwik-core-development/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/quiet-attrs-stay.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `050f12e6`: qwikloader): keep pending handlers from delaying other clicks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2307131a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/qwik-core-development/SKILL.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-attrs-stay.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-4. Run the closest focused Vitest file with `pnpm vitest run <path>`. After editing
-   `packages/qwik/src/testing/`, run `pnpm build.core.dev` before testing Router consumers.
-   Core tests resolve `@qwik.dev/core/testing` to source, but Router tests use the last build.
+---
+'@qwik.dev/core': patch
+---
+
+fix: an element rendering again no longer rewrites its document and window event attributes or fires qinit and qidle again
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-4. After implementation changes, immediately run the closest focused Vitest file with `pnpm vitest run <path>`. Do not use `pnpm test.unit`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `050f12e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2307131a` are properly handled with clean fallback behavior.

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-IN41",
-    "timestamp": "2026-12-19T06:04:42.241Z",
-    "repository": "kumahq/kuma",
-    "learningId": "learn-github-kumahq-kuma",
-    "contentHash": "0444205ba94d0b5813885da6b923a304075be80b96a83f5a351a9febf8f68b6f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-IREU",
-    "timestamp": "2026-12-19T06:04:47.814Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "6a09193461d4c0a2fd9e9f853c1f1345a1392e7ba573dce60b7c4b152f95afda",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-IS90",
-    "timestamp": "2026-12-19T06:04:48.900Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "5d8462e35959f01203627d119a096f36bf7a627b512bf22e87e77d07f52cfa1a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-0QB4",
-    "timestamp": "2026-12-19T06:18:46.192Z",
-    "repository": "BAAI/bge-m3",
-    "learningId": "learn-huggingface-baai-bge-m3",
-    "contentHash": "29686b5e41bb21990dd8e398c0433f3245d14431f67fcdfe99c64a6634bde7cd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-0S41",
     "timestamp": "2026-12-19T06:18:48.529Z",
     "repository": "tokio-rs/tokio",
@@ -7490,6 +7430,66 @@
     "repository": "preactjs/preact",
     "learningId": "learn-github-preactjs-preact",
     "contentHash": "2893f1fcb8cb0e8bfd8e1b44558f94244a28af1e8574d7e0ec4727e15c22f6ae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-DJ6O",
+    "timestamp": "2026-12-21T18:39:53.952Z",
+    "repository": "buresdv/Cork",
+    "learningId": "learn-github-buresdv-cork",
+    "contentHash": "a6351a81bf6514c354c9ea16ea981145e9326e488a9b1c1bf9c85b7af8dd35fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-DJNR",
+    "timestamp": "2026-12-21T18:39:54.567Z",
+    "repository": "QwikDev/qwik",
+    "learningId": "learn-github-qwikdev-qwik",
+    "contentHash": "510badbf64bd18f6b22e2b87bc6f488335259255424cd15eafec74fbe723be11",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-DND2",
+    "timestamp": "2026-12-21T18:39:59.366Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "79ea8766a516da2c45d36b1fe8eeddedaed8d93fa613cd316f9f6acb69b3fc6f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-DPWC",
+    "timestamp": "2026-12-21T18:40:02.652Z",
+    "repository": "StarTrail-org/LEANN",
+    "learningId": "learn-github-startrail-org-leann",
+    "contentHash": "7c7eac2247564319fdf9d756f0d42e4e553a16832eb0c20da75a710bd87024aa",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

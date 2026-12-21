@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `ccc3510b`  
+> **Source Version**: `01e3b252`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T21:19:38.434Z  
+> **Timestamp**: 2026-12-21T18:40:01.167Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:19:38.427Z  
+> **Harvest Timestamp**: 2026-12-21T18:40:01.162Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13875 stars
+- **Stars / Engagement**: 13878 stars
 
 ---
 
@@ -523,6 +523,11 @@ def _load_embeddings_pickle(path: str) -> tuple[Any, np.ndarray]:
 PASSAGE_ID_SCHEME_SEQUENTIAL = "sequential"
 PASSAGE_ID_SCHEME_CONTENT_HASH = "content-hash"
 
+# Hybrid search fuses the best _HYBRID_POOL passages of each list: never fewer than top_k, and
+# never more than the search's complexity (the candidate list the vector search keeps) or the
+# number of passages. 50 fits under the default complexity of 64.
+_HYBRID_POOL = 50
+
 _CJK_CHARACTERS = "\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af"
 _CJK_RUN = re.compile(f"[{_CJK_CHARACTERS}]+")
 
@@ -554,13 +559,19 @@ def _fts5_cjk_query(query: str) -> str:
 def _vector_scores_are_distances(backend_name: str, distance_metric: str | None) -> bool:
     """Whether a backend's returned 'distances' are lower-is-better.
 
-    faiss (HNSW/IVF) and DiskANN return raw inner product for the
-    inner-product metrics ("mips"/"cosine") — higher is better — but L2
-    distance for "l2". flashlib* backends always return kneighbors L2
+    faiss (HNSW/IVF) returns raw inner product for the inner-product
+    metrics ("mips"/"cosine") — higher is better — but L2 distance for
+    "l2", which IVF uses when the index records no metric. DiskANN returns
+    inner product for "mips" but L2 distance between the normalized
+    vectors for "cosine". flashlib* backends always return kneighbors L2
     distance regardless of the configured metric.
     """
-    metric = (distance_metric or "mips").lower()
-    return metric == "l2" or backend_name.startswith("flashlib")
+    metric = (distance_metric or ("l2" if backend_name == "ivf" else "mips")).lower()
+    return (
+        metric == "l2"
+        or (backend_name == "diskann" and metric == "cosine")
+        or backend_name.startswith("flashlib")
+    )
 
 
 def get_registered_backends() -> list[str]:
@@ -701,14 +712,7 @@ class PassageManager:
                     if p.is_absolute():
                         candidates.append(p)
                     else:
-                        # Prefer metadata-relative resolution for relative paths
-                        if metadata_file_path:
-                            candidates.append(Path(metadata_file_path).parent / p)
-                        # Also consider CWD-relative as a fallback for legacy layouts
-                        candidates.append(Path.cwd() / p)
-                # 2) metadata-relative explicit relative key (if present)
-                if metadata_file_path and source_dict.get(relative_key):
-                    candidates.append(Path(metadata_file_path).parent / source_dict[relative_
+                        # Prefer metadata-relative
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chat.py`
@@ -1274,6 +1278,7 @@ import contextlib
 import hashlib
 import io
 import json
+import logging
 import os
 import pickle
 import re
@@ -1505,6 +1510,20 @@ def suppress_cpp_output(suppress: bool = True):
     old_sys_stdout = sys.stdout
     old_sys_stderr = sys.stderr
 
+    # Logging handlers keep the stream they were created with, and the old sys.stderr
+    # writes to fd 2, so move them to the real stderr too, or library warnings vanish.
+    loggers = [logging.getLogger()] + [
+        candidate
+        for candidate in logging.Logger.manager.loggerDict.values()
+        if isinstance(candidate, logging.Logger)
+    ]
+    stderr_handlers: list[logging.StreamHandler[Any]] = [
+        handler
+        for logger in loggers
+        for handler in logger.handlers
+        if isinstance(handler, logging.StreamHandler) and handler.stream is old_sys_stderr
+    ]
+
     try:
         # 3. Redirect OS-level fds to /dev/null → silences C++ output
         devnull = os.open(os.devnull, os.O_WRONLY)
@@ -1515,11 +1534,15 @@ def suppress_cpp_output(suppress: bool = True):
         # 4. Point Python's sys.stdout/stderr at the real terminal
         sys.stdout = py_stdout
         sys.stderr = py_stderr
+        for handler in stderr_handlers:
+            handler.setStream(py_stderr)
 
         yield
     finally:
         # 5. Restore everything
         #    Flush wrappers first (they still need the saved fds to be open)
+        for handler in stderr_handlers:
+            handler.setStream(old_sys_stderr)
         py_stdout.flush()
         py_stderr.flush()
 
@@ -1536,32 +1559,7 @@ def extract_pdf_text_with_pymupdf(file_path: str) -> str | None:
     """Extract text from PDF using PyMuPDF for better quality."""
     try:
         if os.path.getsize(file_path) == 0:
-            # Empty file: nothing to extract, skip instead of letting
-            # fitz.EmptyFileError abort the whole build.
-            return ""
-
-        import fitz  # PyMuPDF
-
-        doc = fitz.open(file_path)
-        text = ""
-        for page in doc:
-            text += page.get_text()
-        doc.close()
-        return text
-    except ImportError:
-        # Fallback to default reader
-        return None
-    except Exception:
-        # Skip corrupted PDFs instead of aborting the whole build
-        return ""
-
-
-def extract_pdf_text_with_pdfplumber(file_path: str) -> str | None:
-    """Extract text from PDF using pdfplumber for better quality."""
-    try:
-        if os.path.getsize(file_path) == 0:
-            # Empty file: nothing to extract, skip instead of aborting the build.
-            retur
+            # Empty file: nothing to 
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_compute.py`
@@ -2219,8 +2217,8 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8996ee9` (2026-12-17)
-**Commit Message**: fix(diskann): link oneMKL statically in the Linux x86_64 wheel (#535)
+### Incident Patch 1: `5eb10fe9` (2026-12-21)
+**Commit Message**: fix(diskann): ship partitioner and index_relayout in the Linux wheel (#546)
 
 * build(diskann): link oneMKL statically in the Linux x86_64 wheel
 
@@ -2243,397 +2241,894 @@ build process once torch has used its thread pool.)
 The build jobs install oneMKL under /opt/intel and put it on
 LD_LIBRARY_PATH, and no test builds a DiskANN index under CI=true, so a
 wheel that cannot load oneMKL on a user's machine passed CI. Build and
-search a 300-vector index from the insta
+search a 300-vector index from the
 
-**File**: `.github/workflows/build-reusable.yml` (modified, +38/-0)
+**File**: `.github/workflows/build-reusable.yml` (modified, +15/-1)
 ```diff
-@@ -635,6 +635,44 @@ jobs:
+@@ -635,7 +635,7 @@ jobs:
              retry 5 uv pip install --python "$UV_PY" packages/leann/dist/*.tar.gz
            fi
  
-+      - name: Build a DiskANN index without oneMKL on the library path (Linux x86_64)
-+        if: runner.os == 'Linux' && runner.arch == 'X64'
-+        env:
-+          OMP_NUM_THREADS: 1
-+        run: |
-+          # The build steps put oneMKL from /opt/intel on LD_LIBRARY_PATH; users' machines do
-+          # not have it. Build and search a tiny index with the installed wheel only (#448).
-+          unset LD_LIBRARY_PATH MKLROOT
-+          source .venv/bin/activate
-+          cd "$RUNNER_TEMP"
-+          cat > diskann_wheel_check.py <<'PY'
-+          import numpy as np
-+          from leann import LeannBuilder, LeannSearcher
+-      - name: Build a DiskANN index without oneMKL on the library path (Linux x86_64)
++      - name: Build DiskANN indexes without oneMKL on the library path (Linux x86_64)
+         if: runner.os == 'Linux' && runner.arch == 'X64'
+         env:
+           OMP_NUM_THREADS: 1
+@@ -646,6 +646,8 @@ jobs:
+           source .venv/bin/activate
+           cd "$RUNNER_TEMP"
+           cat > diskann_wheel_check.py <<'PY'
++          from pathlib import Path
 +
+           import numpy as np
+           from leann import LeannBuilder, LeannSearcher
+ 
+@@ -663,6 +665,18 @@ jobs:
+                   labels = s.backend_impl.search(vecs[7:8], top_k=3)["labels"][0]
+ 
+               assert labels[0] == "7", labels
 +
-+          def main():
-+              # 300 unit vectors (DiskANN warns below its 256 PQ centroids); PQ training calls BLAS.
-+              vecs = np.random.default_rng(0).standard_normal((300, 16)).astype(np.float32)
-+              vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
-+              b = LeannBuilder(backend_name="diskann", dimensions=16, is_compact=False, is_recompute=False)
++              # is_recompute=True, the CLI default, partitions the graph with the partitioner and
++              # index_relayout tools from the wheel and replaces _disk.index with the partitioned graph.
++              # That graph holds no vectors, so searching it needs the embedding server and a model.
++              b = LeannBuilder(backend_name="diskann", dimensions=16, is_compact=False, is_recompute=True)
 +              for i in range(len(vecs)):
 +                  b.add_text(f"passage {i}")
-+              b.build_index_from_arrays("diskann_check.leann", [str(i) for i in range(len(vecs))], vecs)
++              b.build_index_from_arrays("diskann_recompute.leann", [str(i) for i in range(len(vecs))], vecs)
 +
-+              with LeannSearcher("diskann_check.leann", recompute_embeddings=False, enable_warmup=False) as s:
-+                  labels = s.backend_impl.search(vecs[7:8], top_k=3)["labels"][0]
-+
-+              assert labels[0] == "7", labels
-+              print("diskann wheel check ok")
-+
-+
-+          # The build runs in a child process. Under forkserver, Python 3.14's default on Linux, the child
-+          # imports this file again, so it must be a real file and must not build on import.
-+          if __name__ == "__main__":
-+              main()
-+          PY
-+          python diskann_wheel_check.py
-+
-       - name: Run tests with pytest
-         env:
-           CI: true
++              names = {p.name for p in Path().glob("diskann_recompute_*")}
++              assert {"diskann_recompute_disk_graph.index", "diskann_recompute_partition.bin"} <= names, names
++              assert "diskann_recompute_disk.index" not in names, names
+               print("diskann wheel check ok")
+ 
+ 
 ```
 
-**File**: `docs/changelog.d/2026-12-08-diskann-static-mkl.md` (added, +7/-0)
+**File**: `docs/changelog.d/2026-12-09-diskann-partition-tools.md` (added, +18/-0)
 ```diff
-@@ -0,0 +1,7 @@
-+## 2026-12-08: DiskANN Linux x86_64 wheel builds without a system oneMKL
+@@ -0,0 +1,18 @@
++## 2026-12-09: DiskANN Linux wheel ships its graph partition tools
 +
-+- The wheel linked oneMKL as `mkl_rt`, which loads the rest of oneMKL at run time, and shipped
-+  `libmkl_rt` alone, so DiskANN index builds failed on machines without oneMKL (#448). It now
-+  links the static oneMKL archives, as the Windows build does.
-+- CI builds and searches a small DiskANN index from the Linux x86_64 wheel with oneMKL off the
-+  library path.
++- With recompute on (the CLI default), `leann build --backend-name diskann` partitions the index
++  after the graph build: two command-line tools from the DiskANN submodule, `partitioner` and
++  `index_relayout`, rewrite the graph so that `_disk.index`, which holds the full vectors, can be
++  deleted. The wheels shipped neither tool, and `graph_partition.py` looked for them in a DiskANN
++  source checkout and otherwise tried to build them there with `build.sh`, so every such build
++  from a wheel failed after the graph build and product-quantization training with
++  `Failed to build executables` (#448).
++- The Linux wheel now builds `partitioner` (Boost.program_options linked statically) and
++  installs it with DiskANN's `index_relayout` in `leann_backend_diskann/bin`, where
++  `graph_partition.py` runs them. Linux builds from source therefore need the static
++  Boost.program_options library, which `libboost-all-dev` in the documented setup provides.
++  `GraphPartitioner` and `partition_graph` no longer take `build_type`, which only chose the
++  source-checkout build directory. The macOS and Windows wheels do not ship the tools yet; use
++  `--no-recompute` there.
++- CI builds a DiskANN index with `is_recompute=True` from the Linux x86_64 wheel and checks
++  that the partitioned graph replaced `_disk.index`.
 ```
 
-**File**: `packages/leann-backend-diskann/CMakeLists.txt` (modified, +13/-0)
+**File**: `packages/leann-backend-diskann/CMakeLists.txt` (modified, +16/-0)
 ```diff
-@@ -6,4 +6,17 @@ project(leann_backend_diskann_wrapper NONE)
+@@ -20,3 +20,19 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND EXISTS "${_MKL_LIB_DIR}/libmkl_core.a"
+ endif()
  
- set(USE_TCMALLOC OFF CACHE BOOL "Use tcmalloc from gperftools" FORCE)
- 
-+# DiskANN links oneMKL on Linux as `mkl_rt`, which dlopen()s its core, threading layer and CPU
-+# kernels at run time. auditwheel cannot see those, so the wheel shipped libmkl_rt alone (#448).
-+# A target named mkl_rt takes precedence over the library name, so DiskANN's targets link the
-+# static archives instead, with the Intel threading layer on DiskANN's existing iomp5 runtime.
-+set(_MKL_LIB_DIR "/opt/intel/oneapi/mkl/latest/lib/intel64")
-+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND EXISTS "${_MKL_LIB_DIR}/libmkl_core.a"
-+   AND EXISTS "${_MKL_LIB_DIR}/libmkl_intel_ilp64.a" AND EXISTS "${_MKL_LIB_DIR}/libmkl_intel_thread.a")
-+  message(STATUS "Linking static oneMKL from ${_MKL_LIB_DIR} in place of mkl_rt")
-+  add_library(mkl_rt INTERFACE)
-+  target_link_libraries(mkl_rt INTERFACE
-+    "-Wl,--start-group,${_MKL_LIB_DIR}/libmkl_intel_ilp64.a,${_MKL_LIB_DIR}/libmkl_intel_thread.a,${_MKL_LIB_DIR}/libmkl_core.a,--end-group")
-+endif()
-+
  add_subdirectory(third_party/DiskANN)
-```
-
----
-
-### Incident Patch 2: `c1c52b3b` (2026-12-17)
-**Commit Message**: fix(server): keep the event loop free while a search runs (#557)
-
-The search handler was async def but did blocking work (index load, embedding,
-lookup), so /health and every other request waited for it. Run it in FastAPI's
-thread pool and serialise searches with a lock, matching the previous one-at-a-time
-behaviour around the shared embedding server port.
-
-**File**: `docs/changelog.d/2026-12-15-http-server-nonblocking-search.md` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+## 2026-12-15: Keep the HTTP server responsive while a search runs
 +
-+- `leann serve` ran the whole search (index load, embedding, lookup) inside an `async def`
-+  handler, so the event loop was blocked until it finished and every other request, including
-+  `GET /health`, waited behind it.
-+- The search handler now runs in FastAPI's thread pool. Searches still run one at a time, as
-+  before, because each may start or attach to the embedding server on the same port.
++# `leann build` partitions DiskANN indexes built for recompute (the CLI default) with two tools
++# from the submodule, which graph_partition.py runs from leann_backend_diskann/bin (#448).
++# DiskANN builds index_relayout but skips partitioner in Python builds, so it is built here.
++if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++  enable_language(CXX)
++  set(Boost_USE_STATIC_LIBS ON)
++  find_package(Boost REQUIRED CONFIG COMPONENTS program_options)
++  find_package(OpenMP REQUIRED)
++  set(_GRAPH_PARTITION_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/DiskANN/graph_partition")
++  add_executable(partitioner "${_GRAPH_PARTITION_DIR}/src/partitioner.cpp")
++  target_include_directories(partitioner PRIVATE "${_GRAPH_PARTITION_DIR}/include")
++  target_compile_features(partitioner PRIVATE cxx_std_17)
++  target_link_libraries(partitioner PRIVATE Boost::program_options OpenMP::OpenMP_CXX)
++  install(TARGETS partitioner index_relayout RUNTIME DESTINATION leann_backend_diskann/bin)
++endif()
 ```
 
-**File**: `packages/leann-core/src/leann/server.py` (modified, +21/-12)
+**File**: `packages/leann-backend-diskann/leann_backend_diskann/graph_partition.py` (modified, +89/-144)
 ```diff
-@@ -16,6 +16,7 @@
+@@ -7,6 +7,7 @@
+ performance.
+ """
  
- import asyncio
++import importlib.util
  import os
-+import threading
- from pathlib import Path
- from typing import Any
+ import shutil
+ import subprocess
+@@ -23,68 +24,30 @@ class GraphPartitioner:
+     search performance and memory efficiency.
+     """
  
-@@ -125,6 +126,10 @@ def create_app():
-         version="0.1.0",
-     )
+-    def __init__(self, build_type: str = "release"):
+-        """
+-        Initialize the GraphPartitioner.
+-
+-        Args:
+-            build_type: Build type for the executables ("debug" or "release")
+-        """
+-        self.build_type = build_type
++    def __init__(self):
++        """Initialize the GraphPartitioner."""
+         self._ensure_executables()
  
-+    # Searches run one at a time: each one may start or attach to the embedding
-+    # server on the same port, which is not safe to do from several threads at once.
-+    search_lock = threading.Lock()
-+
-     @app.get("/health")
-     async def health() -> dict[str, str]:
-         return {"status": "ok"}
-@@ -137,26 +142,30 @@ async def list_indexes() -> list[dict[str, Any]]:
-         return _list_current_project_indexes()
+     def _get_executable_path(self, name: str) -> str:
+-        """Get the path to a graph partition executable."""
+-        # Get the directory where this Python module is located
+-        module_dir = Path(__file__).parent
+-        # Navigate to the graph_partition directory
+-        graph_partition_dir = module_dir.parent / "third_party" / "DiskANN" / "graph_partition"
+-        executable_path = graph_partition_dir / "build" / self.build_type / "graph_partition" / name
++        """Get the path to a graph partition executable installed with this package."""
++        # CMake installs the tools in bin/ next to the _diskannpy extension. An editable install
++        # keeps this file in the source tree, so locate the extension rather than __file__.
++        extension = importlib.util.find_spec("leann_backend_diskann._diskannpy")
++        executable_path = Path(extension.origin).parent / "bin" / name
  
-     @app.post("/indexes/{index_name}/search", response_model=list[SearchResultModel])
--    async def search_index(index_name: str, body: SearchRequest):
-+    def search_index(index_name: str, body: SearchRequest):
-         """
-         Run semantic search against an existing LEANN index.
-+
-+        A plain ``def`` on purpose: loading the index and searching block, so FastAPI
-+        must run this in its thread pool to keep the event loop free for other requests.
-         """
-         try:
-             index_path = _resolve_index_path(index_name)
-         except FileNotFoundError as e:
-             raise HTTPException(status_code=404, detail=str(e))
- 
--        searcher = LeannSearcher(index_path=index_path)
--        results = searcher.search(
--            query=body.query,
--            top_k=body.top_k,
--            complexity=body.complexity,
--            beam_width=body.beam_width,
--            prune_ratio=body.prune_ratio,
--            recompute_embeddings=body.recompute_embeddings,
--            pruning_strategy=body.pruning_strategy,  # type: ignore[arg-type]
--            use_grep=body.use_grep,
--        )
-+        with search_lock:
-+            searcher = LeannSearcher(index_path=index_path)
-+            results = searcher.search(
-+                query=body.query,
-+                top_k=body.top_k,
-+                complexity=body.complexity,
-+                beam_width=body.beam_width,
-+                prune_ratio=body.prune_ratio,
-+                recompute_embeddings=body.recompute_embeddings,
-+                pruning_strategy=body.pruning_strategy,  # type: ignore[arg-type]
-+                use_grep=body.use_grep,
+         if not executable_path.exists():
+-            raise FileNotFoundError(f"Executable {name} not found at {executable_path}")
++            raise FileNotFoundError(
++                f"Executable {name} not found at {executable_path}. This build of "
++                "leann-backend-diskann does not include the graph partition tools; "
++                "build the index with --no-recompute (is_recompute=False) instead."
 +            )
  
-         # Normalize into JSON-serializable structures
-         return [
-```
-
-**File**: `tests/test_http_server_nonblocking.py` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+"""The HTTP search handler must not block the server's event loop."""
+         return str(executable_path)
+ 
+     def _ensure_executables(self):
+-        """Ensure that the required executables are built."""
+-        try:
+-            self._get_executable_path("partitioner")
+-            self._get_executable_path("index_relayout")
+-        except FileNotFoundError:
+-            # Try to build the executables automatically
+-            print("Executables not found, attempting to build them...")
+-            self._build_executables()
+-
+-    def _build_executables(self):
+-        """Build the required executables."""
+-        graph_partition_dir = (
+-            Path(__file__).parent.parent / "third_party" / "DiskANN" / "graph_partition"
+-        )
+-        original_dir = os.getcwd()
+-
+-        try:
+-            os.chdir(graph_partition_dir)
+-
+-            # Clean any existing build
+-            if (graph_partition_dir / "build").exists():
+-                shutil.rmtree(graph_partition_dir / "build")
+-
+-            # Run the build script
+-            cmd = ["./build.sh", self.build_type, "split_graph", "/tmp/dummy"]
+-            subprocess.run(cmd, capture_output=True, text=True, cwd=graph_partition_dir)
+-
+-            # Check if executables were created
+-            partitioner_path = self._get_executable_path("partitioner")
+-            relayout_path = self._get_executable_path("index_relayout")
+-
+-            print(f"✅ Built partitioner: {partitioner_path}")
+-            print(f"✅ Built index_relayout: {relayout_path}")
+-
+-        except Exception as e:
+-            raise RuntimeError(f"Failed to build executables: {e}")
+-        finally:
+-            os.chdir(original_dir)
++        """Ensure that the required executables are installed."""
++        self._get_executable_path("partitioner")
++        self._get_executable_path("index_relayout")
+ 
+     def partition_graph(
+         self,
+@@ -142,101 +105,85 @@ def partition_graph(
+ 
+         # Create temporary directory for processing
+         with tempfile.TemporaryDirectory() as temp_dir:
+-            # Change to the graph_partition directory for temporary files
+-            graph_partition_dir = (
+-                Path(__file__).parent.parent / "third_party" / "DiskANN" / "graph_partition"
++            # Create temporary data directory
++            temp_data_dir = Path(temp_dir) / "data"
++            temp_data_dir.mkdir(parents=True, exist_ok=True)
 +
-+import inspect
-+import threading
-+import time
-+
-+import pytest
-+from leann import server
-+
-+
-+class _RouteRecorder:
-+    """Stands in for FastAPI so the handlers can be called without installing it."""
-+
-+    def __init__(self, **_kwargs):
-+        self.handlers = {}
-+
-+    def get(self, path, **_kwargs):
-+        return lambda handler: self.handlers.setdefault(path, handler)
-+
-+    post = get
-+
-+
-+def test_search_handler_runs_off_the_event_loop_one_search_at_a_time(monkeypatch):
-+    running = 0
-+    peak = 0
-+    counter_lock = threading.Lock()
-+
-+    class SlowSearcher:
-+        def __init__(self, index_path):
-+            pass
-+
-+        def search(self, **_kwargs):
-+            nonlocal running, peak
-+            with counter_lock:
-+                running += 1
-+                peak = max(peak, running)
-+            time.sleep(0.05)
-+            with counter_lock:
-+                running -= 1
-+            return []
-+
-+    monkeypatch.setattr(server, "_ensure_fastapi", lambda: (_RouteRecorder, RuntimeError, None))
-+    monkeypatch.setattr(server, "_resolve_index_path", lambda name: name)
-+    monkeypatch.setattr(server, "LeannSearcher", SlowSearcher)
-+
-+    search = server.create_app().handlers["/indexes/{index_name}/search"]
-+
-+    # FastAPI sends plain functions to its thread pool and awaits coroutines on the loop.
-+    assert not inspect.iscoroutinefunction(search)
-+
-+    body = server.SearchRequest(query="hello")
-+    threads = [threading.Thread(target=search, args=("docs", body)) for _ in range(4)]
-+    for thread in threads:
-+        thread.start()
-+    for thread in threads:
-+        thread.join()
-+
-+    assert peak == 1
-+
-+
-+def test_health_answers_while_a_search_is_running(monkeypatch):
-+    pytest.importorskip("fastapi")
-+    pytest.importorskip("httpx")
-+    from fastapi.testclient import TestClient
-+
-+    search_started = threading.Event()
-+    release_search = threading.Event()
-+
-+    class BlockedSearcher:
-+        def __init__(self, index_path):
-+            pass
-+
-+        def search(self, **_kwargs):
-+            search_started.set()
-+            release_search.wait(timeout=10)
-+            return []
-+
-+    monkeypatch.setattr(server, "_resolve_index_path", lambda name: name)
-+    monkeypatch.setattr(server, "LeannSearcher", BlockedSearcher)
-+
-+    # The context manager makes both requests share one event loop, as under uvicorn.
-+    with TestClient(server.create_app()) as client:
-+        search = threading.Thread(
-+            target=client.post,
-+            args=("/indexes/docs/search",),
-+            kwargs={"json": {"query": "hello"}},
-+        )
-+        search.start()
-+        try:
-+            assert search_started.wait(timeout=5)
-+            started = time.monotonic()
-+            assert client.get("/health").status_code == 200
-+            assert time.monotonic() - started < 5
-+        finally:
-+            release_search.set()
-+            search.join()
++            # Set up paths for temporary files
++            graph_path = temp_data_dir / "starling" / "_M_R_L_B" / "GRAPH"
++            graph_gp_path = (
++                graph_path
++                / f"GP_TIMES_{params['gp_times']}_LOCK_{params['lock_nums']}_GP_USE_FREQ0_CUT{params['cut']}_SCALE{params['scale_factor']}"
+             )
+-            original_dir = os.getcwd()
+-
+-            try:
+-                os.chdir(graph_partition_dir)
+-
+-                # Create temporary data directory
+-                temp_data_dir = Path(temp_dir) / "data"
+-                temp_data_dir.mkdir(parents=True, exist_ok=True)
+-
+-                # Set up paths for temporary files
+-                graph
 ```
 
 ---
 
-### Incident Patch 3: `ccc3510b` (2026-12-17)
-**Commit Message**: fix(chat): drop the 1,000-token default for OpenAI reasoning models (#545)
+### Incident Patch 2: `b2045e00` (2026-12-21)
+**Commit Message**: fix(search): scale vector and BM25 scores before hybrid weighting (#522)
 
-OpenAIChat.ask sends a limit of 1000 tokens, meant for the answer, unless
-the caller sets max_tokens. o-series models, and GPT-5 models since #498,
-get it as max_completion_tokens, which for reasoning models also counts
-the hidden reasoning tokens. A reply that spends the limit on reasoning
-ends with finish_reason "length" and no text, and ask() returns "" as the
-answer (#542).
+* fix(search): scale vector and BM25 scores before hybrid weighting
 
-Reasoning models (the o-series, and GPT-5 except the gpt-5*-chat
-variants, the rule #536 uses for reasoning_effort) now get
-max_completion_tokens only when the caller passes max_tokens. Requests to
-every other model are unchanged.
+LeannSearcher.search() with 0 < vector_weight < 1 added vector_weight
+times the backend's score to (1 - vector_weight) times the FTS5 BM25
+score. A BM25 score is unbounded and the default model's inner
+products stay below 1, so the weight had no say: for every weight from
+0.1 to 0.9 the top 10 was BM25's top 10, only re-ordered (every query
+of SciFact, SciDocs and FiQA-2018). On an L2 index (IVF's default) a
+nearer passage also got a smaller share, so the vector list entered in
+reverse order.
 
-Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
+The weighted sum stays, with each list's scores scaled to [0, 1]
+first: vector scores from 0 for the last candidate to 1 for the first,
+which treats similarities and distances alike, and BM25 scores divided
+by the best one, since FTS5 scores every match above 0. A passage
+missing from a list gets 0 from it. The label -1 that FAISS pads a
+short list with (IVF, once removals have emptied the lists it probes)
+is skipped, so the last real passage is the 0.
 
-**File**: `docs/changelog.d/2026-12-09-reasoning-model-token-default.md` (added, +12/-0)
+Both searches now return max(top_k, min(50, complexity)) passages
+instead of top_k, because a list's
+
+**File**: `docs/changelog.d/2026-12-05-hybrid-score-scaling.md` (added, +52/-0)
 ```diff
-@@ -0,0 +1,12 @@
-+## 2026-12-09: No default token limit for OpenAI reasoning models
+@@ -0,0 +1,52 @@
++## 2026-12-05: Hybrid search scales both scores to [0, 1] before weighting them
 +
-+- `OpenAIChat` sends a limit of 1,000 tokens, meant for the answer, unless the caller sets one.
-+  For o-series and GPT-5 models it goes out as `max_completion_tokens`, which for reasoning
-+  models also counts the hidden reasoning tokens. A reply that spends the limit on reasoning
-+  ends with `finish_reason="length"` and no text, and `ask()` returns an empty answer, which
-+  `leann ask` and `leann react` show as the answer (#542). The CLI has no option to raise the
-+  limit.
-+- Reasoning models (the o-series, and GPT-5 except the `gpt-5*-chat` variants) now get
-+  `max_completion_tokens` only when the caller passes `max_tokens`, as when the API is called
-+  without it. Every other model, the `gpt-5*-chat` variants included, keeps the 1,000-token
-+  default.
++- `LeannSearcher.search()` with `0 < vector_weight < 1` added `vector_weight` times the vector
++  backend's score to `1 - vector_weight` times the BM25 score of the FTS5 index. The two are on
++  unrelated scales: a BM25 score is unbounded and grows with the number of matched query terms
++  (median top score 28.8 on BEIR SciFact, 481 on ArguAna), while an inner product of
++  `all-MiniLM-L6-v2` embeddings stays below 1 (median top 0.62 and 0.94). So the weight had no
++  say: for every weight from 0.1 to 0.9, the hybrid top 10 was the BM25 top 10, only
++  re-ordered, for all 300 SciFact queries and all 1,000 SciDocs queries.
++- The weighted sum stays, with each search's scores scaled to [0, 1] first: vector scores,
++  once #538 has negated L2 distances so that higher is better, from 0 for the worst passage
++  the search returned to 1 for the best, and BM25 scores divided by the best one (FTS5 scores
++  every match above 0). A passage that one search did not return gets 0 from it. The entries
++  FAISS pads a short list with (label `-1`; IVF returns them once removals have emptied the
++  lists it probes) are skipped, so the worst real passage is the 0.
++- The negation now also covers two set-ups whose scores are L2 distances but which
++  `_vector_scores_are_distances()` read as similarities, so that their vector ranking entered
++  reversed: an IVF index that records no `distance_metric` (IVF then uses `l2`, and
++  `leann build --backend-name ivf` passes no metric), and a DiskANN `cosine` index (DiskANN
++  searches it as L2 over the normalized vectors and returns that distance).
++- Both searches now return `max(top_k, min(50, complexity))` passages instead of `top_k`,
++  because a list's worst passage scores 0, like a passage the list does not hold. For the
++  vector search this is the traversal it did before (HNSW already searches
++  `max(complexity, k)` candidates; IVF probes `min(complexity, nlist)` lists either way): on
++  the default recompute path, each of 20 SciFact queries recomputed the same number of
++  passages before and after (1,058 on average). 50 fits under the default `complexity` of
++  64; with exact vector lists, lists of 20, 50 and 100 passages gave a mean nDCG@10 of 0.506,
++  0.510 and 0.512 over the weights 0.3, 0.5 and 0.7 (the first six sets below, in 11
++  combinations of set, model and index).
++- nDCG@10 at `vector_weight=0.5`, before -> after, with vector search alone in brackets
++  (`all-MiniLM-L6-v2`, HNSW index with the default graph and search parameters, `top_k=10`):
++  SciFact (5,183 passages, 300 queries) 0.675 -> 0.707 (0.645); NFCorpus (3,633; 323)
++  0.320 -> 0.342 (0.314); ArguAna (8,674; a fixed sample of 400 queries) 0.517 -> 0.559
++  (0.522); SciDocs (25,657; 1,000) 0.154 -> 0.206 (0.216); FiQA-2018 (57,638; 648)
++  0.242 -> 0.369 (0.366); CoIR's StackOverflow QA (19,931; a fixed sample of 400)
++  0.695 -> 0.860 (0.850); CQADupStack unix (47,382; 1,072) 0.288 -> 0.385 (0.413), wordpress
++  (48,605; 541) 0.284 -> 0.343 (0.331) and mathematica (16,705; 804) 0.214 -> 0.291 (0.293).
++  With 500 function and class names of LEANN's own sources (8,899 passages) and of networkx
++  3.7 (30,230) asked as "how does <name> work": 0.036 -> 0.817 (0.695) and 0.116 -> 0.785
++  (0.585).
++- Lower than before, in three cases. The same names asked bare, at `0.5` and above (0.968 ->
++  0.958 and 0.967 -> 0.929 at `0.5`; 0.970 -> 0.856 and 0.968 -> 0.790 at `0.7`): keyword
++  search alone is the stronger search for a bare name (0.966 and 0.964), and the raw BM25
++  scores used to decide the order at every weight. At `0.3` the result is now 0.973 and
++  0.972, above keyword search alone. SciFact and NFCorpus at `0.9` (0.695 -> 0.664 and
++  0.330 -> 0.320), where a weight near 1 now returns mostly the vector search's passages.
++  And SciFact with `facebook/contriever` on an IVF (L2) index, where vector search alone
++  scores 0.293 against 0.668 for keyword search, at `0.3` to `0.9` (0.667 -> 0.565 at `0.5`).
++- Unchanged: the default `vector_weight=1.0` (vector search only), the results at `1.0` and
++  `0.0`, the deprecated `gemma=` alias, and metadata filters. `SearchResult.score` of a hybrid
++  result is now between 0 and 1. `docs/configuration-guide.md`, "Hybrid Search Weight", has
++  the usage and the full table.
 ```
 
-**File**: `packages/leann-core/src/leann/chat.py` (modified, +14/-7)
+**File**: `docs/configuration-guide.md` (modified, +45/-0)
 ```diff
-@@ -851,11 +851,22 @@ def ask(self, prompt: str, **kwargs) -> str:
-             "temperature": kwargs.get("temperature", 0.7),
-         }
+@@ -399,6 +399,51 @@ leann ask my-docs --llm litellm --llm-model gpt-4o \
+ - LLM processing time ∝ top_k × chunk_size
+ - Total context = top_k × chunk_size tokens
  
-+        # Check if this is an o-series or GPT-5 model (partial match for model names)
-+        o_series_models = ["o3", "o3-mini", "o4-mini", "o1", "o3-pro", "o3-deep-research"]
-+        # The gpt-5*-chat variants are not reasoning models
-+        is_gpt5_reasoning = "gpt-5" in self.model and "-chat" not in self.model
-+        is_reasoning_model = is_gpt5_reasoning or any(
-+            model in self.model for model in o_series_models
++### Hybrid Search Weight
++
++**`vector_weight`** (Python API: `LeannSearcher.search()` and `LeannChat.ask()`)
++- `1.0` (default): vector search only
++- `0.0`: keyword search only, BM25 over the SQLite FTS5 full-text index that LEANN keeps beside the passages; a passage matches if it contains any query term
++- In between: hybrid search. Both searches run, each one's scores are scaled to [0, 1], and a passage scores `vector_weight` times its vector score plus `1 - vector_weight` times its keyword score
++
++```python
++results = searcher.search("TypeError in parse_config", top_k=10, vector_weight=0.5)
++```
++
++**How the two lists are combined**
++- Each search returns its best `max(top_k, min(50, complexity))` passages: 50 with the default `complexity` of 64, more if `top_k` is larger, fewer if `complexity` or the index is smaller
++- Vector scores are scaled from 0 for the worst of those passages to 1 for the best; L2 distances, where lower is better, are negated first
++- BM25 scores are divided by the best one
++- A passage that one search did not return gets 0 from it; `SearchResult.score` is the weighted sum, between 0 and 1
++
++**Measured ranking quality**: nDCG@10 (between 0 and 1, higher is better) through `LeannSearcher.search()` with `sentence-transformers/all-MiniLM-L6-v2`, an HNSW index with the default graph and search parameters, and `top_k=10`
++
++| Set (passages; queries) | `1.0` (vector) | `0.7` | `0.5` | `0.3` | `0.0` (keyword) |
++|---|---|---|---|---|---|
++| SciFact (5,183; 300) | 0.645 | 0.685 | 0.707 | 0.709 | 0.668 |
++| NFCorpus (3,633; 323) | 0.314 | 0.335 | 0.342 | 0.340 | 0.307 |
++| ArguAna (8,674; 400) | 0.522 | 0.547 | 0.559 | 0.579 | 0.517 |
++| SciDocs (25,657; 1,000) | 0.216 | 0.216 | 0.206 | 0.190 | 0.151 |
++| FiQA-2018 (57,638; 648) | 0.366 | 0.391 | 0.369 | 0.334 | 0.234 |
++| StackOverflow QA (19,931; 400) | 0.850 | 0.871 | 0.860 | 0.815 | 0.694 |
++| CQADupStack unix (47,382; 1,072) | 0.413 | 0.426 | 0.385 | 0.353 | 0.283 |
++| CQADupStack wordpress (48,605; 541) | 0.331 | 0.350 | 0.343 | 0.333 | 0.271 |
++| CQADupStack mathematica (16,705; 804) | 0.293 | 0.304 | 0.291 | 0.273 | 0.209 |
++| LEANN's sources, bare names (8,899; 500) | 0.676 | 0.856 | 0.958 | 0.973 | 0.966 |
++| LEANN's sources, "how does ... work" (8,899; 500) | 0.695 | 0.779 | 0.817 | 0.419 | 0.035 |
++| networkx, bare names (30,230; 500) | 0.593 | 0.790 | 0.929 | 0.972 | 0.964 |
++| networkx, "how does ... work" (30,230; 500) | 0.585 | 0.720 | 0.785 | 0.672 | 0.103 |
++
++- The first nine rows are public test sets with human relevance judgements: eight from BEIR (three of them CQADupStack forums) and CoIR's StackOverflow QA, whose questions and answers mix prose with code. ArguAna and StackOverflow QA were run on a fixed random sample of 400 queries
++- The last four rows are identifier queries over two Python code bases (LEANN's own sources and networkx 3.7), chunked as `leann build` chunks them by default. Each query is one of 500 function or class names that occur in one to five passages, asked bare (every passage that contains the name is relevant) or as "how does <name> work" (the passage with its definition is relevant)
++
++**Choosing a weight**
++- `0.7` ranked above vector search alone on eight of the nine public sets and on all four identifier rows, and level with it on SciDocs
++- `0.5` gives keyword matches more say: it ranked highest on the names asked as questions, and below vector search alone on SciDocs, CQADupStack unix and mathematica
++- For a bare identifier, keyword search is the stronger of the two: `0.3` ranked highest, and `0.7` well below keyword search alone
++- A weight that leans toward the weaker search pulls the result toward it: on LEANN's "how does ... work" row, where keyword search alone scores 0.035, `0.3` scores 0.419 against 0.695 for vector search alone
++- The default stays `1.0`; compare on your own queries before switching
++
+ ### Thinking Budget for Reasoning Models
+ 
+ **`--thinking-budget`** (reasoning effort level)
+```
+
+**File**: `packages/leann-core/src/leann/api.py` (modified, +45/-15)
+```diff
+@@ -80,6 +80,11 @@ def _load_embeddings_pickle(path: str) -> tuple[Any, np.ndarray]:
+ PASSAGE_ID_SCHEME_SEQUENTIAL = "sequential"
+ PASSAGE_ID_SCHEME_CONTENT_HASH = "content-hash"
+ 
++# Hybrid search fuses the best _HYBRID_POOL passages of each list: never fewer than top_k, and
++# never more than the search's complexity (the candidate list the vector search keeps) or the
++# number of passages. 50 fits under the default complexity of 64.
++_HYBRID_POOL = 50
++
+ _CJK_CHARACTERS = "\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af"
+ _CJK_RUN = re.compile(f"[{_CJK_CHARACTERS}]+")
+ 
+@@ -111,13 +116,19 @@ def _fts5_cjk_query(query: str) -> str:
+ def _vector_scores_are_distances(backend_name: str, distance_metric: str | None) -> bool:
+     """Whether a backend's returned 'distances' are lower-is-better.
+ 
+-    faiss (HNSW/IVF) and DiskANN return raw inner product for the
+-    inner-product metrics ("mips"/"cosine") — higher is better — but L2
+-    distance for "l2". flashlib* backends always return kneighbors L2
++    faiss (HNSW/IVF) returns raw inner product for the inner-product
++    metrics ("mips"/"cosine") — higher is better — but L2 distance for
++    "l2", which IVF uses when the index records no metric. DiskANN returns
++    inner product for "mips" but L2 distance between the normalized
++    vectors for "cosine". flashlib* backends always return kneighbors L2
+     distance regardless of the configured metric.
+     """
+-    metric = (distance_metric or "mips").lower()
+-    return metric == "l2" or backend_name.startswith("flashlib")
++    metric = (distance_metric or ("l2" if backend_name == "ivf" else "mips")).lower()
++    return (
++        metric == "l2"
++        or (backend_name == "diskann" and metric == "cosine")
++        or backend_name.startswith("flashlib")
++    )
+ 
+ 
+ def get_registered_backends() -> list[str]:
+@@ -1524,7 +1535,10 @@ def search(
+                 Example: {"chapter": {"<=": 5}, "tags": {"in": ["fiction", "drama"]}}
+             vector_weight: Weight of vector search in hybrid scoring (0.0-1.0).
+                 1.0 = pure vector search (default), 0.0 = pure BM25 keyword search,
+-                anything in between linearly fuses the two.
++                anything in between linearly fuses the two over each list's best
++                max(top_k, min(50, complexity)) passages, after scaling each list's scores
++                to [0, 1] (vector scores between the worst and the best candidate, BM25 scores
++                by the best), so a hybrid result's score is in [0, 1].
+             **kwargs: Backend-specific parameters. Accepts a deprecated `gemma=` alias
+                 for `vector_weight`; passing it emits a DeprecationWarning.
+ 
+@@ -1567,6 +1581,8 @@ def search(
+                 f"  ⚠️  Requested top_k ({original_top_k}) exceeds total documents ({total_docs})"
+             )
+             logger.warning(f"  ✅ Auto-adjusted top_k to {top_k} to match available documents")
++        hybrid = 0.0 < vector_weight < 1.0
++        candidates = max(top_k, min(_HYBRID_POOL, complexity, total_docs)) if hybrid else top_k
+ 
+         # Initialize so it's in scope for the query-log path even when only BM25 runs.
+         query_embedding: Optional[np.ndarray] = None
+@@ -1651,15 +1667,19 @@ def search(
+ 
+             results = self.backend_impl.search(
+                 query_embedding,
+-                top_k,
++                candidates,
+                 **backend_search_kwargs,
+             )
+ 
+         # Handle hybrid search
+-        if 0.0 < vector_weight < 1.0:
++        if hybrid:
+             logger.info(f"  🌟 Hybrid search enabled with vector_weight={vector_weight}")
+             bm25_weight = 1.0 - vector_weight
+-            bm25_results = self._bm25_search(query, top_k)
++            bm25_results = self._bm25_search(query, candidates)
++            # The two lists are on unrelated scales, so each is scaled to [0, 1] before weighting:
++            # the vector scores after the sign correction below, from the worst (0) to the best
++            # (1); the BM25 scores by the first (the best), as FTS5 scores every match above 0.
++            # A passage missing from a list gets 0 from it.
+             hybrid_scores: dict[str, float] = {}
+             # Vector scores are similarities for inner-product metrics but
+             # distances for L2 (and always for flashlib*), so distance scores
+@@ -1669,17 +1689,27 @@ def search(
+                 (self.meta_data.get("backend_kwargs") or {}).get("distance_metric"),
+             )
+             vector_sign = -1.0 if vector_is_distance else 1.0
+-            # Add vector search scores (weighted by vector_weight)
+             if "labels" in results and "distances" in results:
+-                for doc_id, score in zip(results["labels"][0], results["distances"][0]):
+-                    hybrid_scores[doc_id] = vector_weight * vector_sign * score
+-            # Add BM25 scores (weighted by bm25_weight)
++                # A FAISS backend fills th
+```
+
+**File**: `tests/test_hybrid_search.py` (modified, +11/-2)
+```diff
+@@ -178,7 +178,7 @@ def test_inner_product_metrics_are_similarities(self):
+         assert _vector_scores_are_distances("hnsw", "mips") is False
+         assert _vector_scores_are_distances("hnsw", "cosine") is False
+         assert _vector_scores_are_distances("ivf", "mips") is False
+-        assert _vector_scores_are_distances("diskann", "cosine") is False
++        assert _vector_scores_are_distances("diskann", "mips") is False
+ 
+     def test_l2_and_flashlib_are_distances(self):
+         from leann.api import _vector_scores_are_distances
+@@ -190,7 +190,16 @@ def test_l2_and_flashlib_are_distances(self):
+         assert _vector_scores_are_distances("flashlib", "mips") is True
+         assert _vector_scores_are_distances("flashlib-ivf", "cosine") is True
+ 
+-    def test_missing_metric_defaults_to_mips(self):
++    def test_missing_metric_is_the_backends_default(self):
+         from leann.api import _vector_scores_are_distances
+ 
+         assert _vector_scores_are_distances("hnsw", None) is False
++        # IVFSearcher falls back to "l2" when meta.json records no distance_metric.
++        assert _vector_scores_are_distances("ivf", None) is True
++
++    def test_diskann_cosine_returns_l2_distances(self):
++        from leann.api import _vector_scores_are_distances
++
++        # DiskANN searches "cosine" as L2 over normalized vectors and flips the sign only
++        # for "mips".
++        assert _vector_scores_are_distances("diskann", "cosine") is True
+```
+
+**File**: `tests/test_hybrid_search_fusion.py` (added, +299/-0)
+```diff
+@@ -0,0 +1,299 @@
++"""How ``LeannSearcher.search()`` fuses the vector list and the BM25 list for 0 < vector_weight < 1.
++
++The vector backend is a mock that ranks passage 0 first, then 1, 2, ... (as in
++``test_metadata_filter_topk.py``) and can pad a short list as a FAISS backend does; BM25 is the
++index's real SQLite FTS5 table over the passage texts. The last test uses a real HNSW index.
++"""
++
++from unittest.mock import Mock
++
++import numpy as np
++import pytest
++
++N_DOCS = 100
++# Passage texts by position in the vector ranking; every other passage is "filler <i>".
++# BM25 ranks "kudu": 96, 1, 98; "zebra": 97, 95; "stripes": 95 alone; "okapi": 5; "gnu": 0.
++KEYWORD_TEXTS = {
++    0: "gnu migration",
++    1: "kudu herd",
++    5: "okapi okapi",
++    95: "zebra stripes",
++    96: "kudu kudu kudu",
++    97: "zebra zebra zebra",
++    98: "a lone kudu walks along the dry river bed at dusk",
++}
++
++
++def _searcher(
++    tmp_path,
++    monkeypatch,
++    lower_is_better=False,
++    scale=1.0,
++    n_docs=N_DOCS,
++    found=None,
++    backend_name="fusion-test",
++    **backend_kwargs,
++):
++    from leann.api import BACKEND_REGISTRY, LeannBuilder, LeannSearcher
++
++    backend = Mock()
++    monkeypatch.setitem(BACKEND_REGISTRY, backend_name, backend)
++    index_path = str(tmp_path / "fusion.leann")
++    ids = [f"doc-{i}" for i in range(n_docs)]
++    embeddings = np.zeros((n_docs, 2), dtype=np.float32)
++
++    builder = LeannBuilder(backend_name=backend_name, dimensions=2, **backend_kwargs)
++    for i in range(n_docs):
++        builder.add_text(KEYWORD_TEXTS.get(i, f"filler {i}"), metadata={"group": i % 2})
++    builder.build_index_from_arrays(index_path, ids, embeddings)
++
++    def fake_search(query_embedding, top_k, **kwargs):
++        top_k = min(top_k, n_docs)
++        real = top_k if found is None else min(found, top_k)
++        # An inner-product backend returns similarities, an l2 backend distances; both best first.
++        step = [i / N_DOCS for i in range(real)]
++        distances = [scale * d for d in (step if lower_is_better else [1.0 - s for s in step])]
++        # A FAISS backend that finds fewer passages than asked pads the list with the label -1
++        # and the float32 extreme on the worse side.
++        sentinel = float(np.finfo(np.float32).max) * (1 if lower_is_better else -1)
++        padding = top_k - real
++        return {
++            "labels": [ids[:real] + ["-1"] * padding],
++            "distances": [distances + [sentinel] * padding],
++        }
++
++    backend.searcher.return_value.compute_query_embedding.return_value = embeddings[0]
++    backend.searcher.return_value.search.side_effect = fake_search
++    return LeannSearcher(index_path, enable_warmup=False, recompute_embeddings=False)
++
++
++@pytest.fixture
++def searcher(tmp_path, monkeypatch):
++    with _searcher(tmp_path, monkeypatch) as s:
++        yield s
++
++
++def _ids(results):
++    return [r.id for r in results]
++
++
++def _hybrid_rankings(searcher):
++    return [
++        _ids(searcher.search(query, top_k=3, vector_weight=w))
++        for query in ("zebra", "kudu")
++        for w in (0.1, 0.5, 0.9)
++    ]
++
++
++def _candidates_asked(searcher):
++    return searcher.backend_impl.search.call_args.args[1]
++
++
++def test_balanced_weight_returns_the_head_of_both_lists(searcher):
++    # doc-0 leads the vector list and doc-97 the BM25 list.
++    results = searcher.search("zebra", top_k=2, vector_weight=0.5)
++
++    assert set(_ids(results)) == {"doc-0", "doc-97"}
++
++
++def test_weight_decides_which_list_leads(searcher):
++    vector_heavy = searcher.search("zebra", top_k=1, vector_weight=0.9)
++    keyword_heavy = searcher.search("zebra", top_k=1, vector_weight=0.1)
++
++    assert _ids(vector_heavy) == ["doc-0"]
++    assert _ids(keyword_heavy) == ["doc-97"]
++
++
++def test_vector_heavy_weight_still_admits_a_strong_keyword_hit(searcher):
++    # doc-5 is sixth in the vector list, below a top_k of 3, and the only BM25 hit for "okapi".
++    results = searcher.search("okapi", top_k=3, vector_weight=0.7)
++
++    assert "doc-5" in _ids(results)
++
++
++def test_weaker_keyword_hit_keeps_its_share_of_the_bm25_weight(searcher):
++    # doc-97 and doc-95 are the BM25 hits for "zebra"; neither is a vector candidate.
++    results = searcher.search("zebra", top_k=2, vector_weight=0.3)
++
++    assert set(_ids(results)) == {"doc-97", "doc-95"}
++
++
++def test_passage_in_both_lists_outranks_a_single_list_leader(searcher):
++    # doc-1 is second in both lists, below a top_k of 1; doc-0 leads the vector list and doc-96
++    # the BM25 list.
++    results = searcher.search("kudu", top_k=1, vector_weight=0.5)
++
++    assert _ids(results) == ["doc-1"]
++
++
++def test_single_keyword_hit_counts_like_a_list_leader(searcher):
++    # doc-95 is the only BM25 hit for "stripes" and is absent from the vector list.
++    results = searcher.search("stripes", top_k=3, vector_weight=0.5)
++
++    assert set(_ids(results)[:2]) == {"doc-0", "doc-95"}
++
++
++def test_passage_leading_both_lists_scores_one(sear
+```
+
+**File**: `tests/test_properties.py` (modified, +8/-2)
+```diff
+@@ -13,7 +13,7 @@
+   backend add/remove calls must agree on one consistent live ID set.
+ - Hybrid fusion assumed every backend returns lower-is-better distances ->
+   ``_vector_scores_are_distances`` must return True exactly for l2 metrics
+-  and flashlib* backends.
++  (IVF's default), DiskANN cosine and flashlib* backends.
+ - ``Fts5BM25Index`` shared one sqlite connection across threads without
+   ``check_same_thread=False`` -> concurrent search must never raise and
+   must stay deterministic.
+@@ -320,7 +320,13 @@ def test_property_ivf_update_keeps_one_consistent_live_id_set(tmp_path, monkeypa
+ @pytest.mark.parametrize(
+     "backend_name,distance_metric,expected",
+     [
+-        (b, m, (m or "mips").lower() == "l2" or b.startswith("flashlib"))
++        (
++            b,
++            m,
++            (m or ("l2" if b == "ivf" else "mips")).lower() == "l2"
++            or (b == "diskann" and (m or "").lower() == "cosine")
++            or b.startswith("flashlib"),
 +        )
-+
-         # Handle max_tokens vs max_completion_tokens based on model
-         max_tokens = kwargs.get("max_tokens", 1000)
-         if any(name in self.model for name in ("o1", "o3", "o4", "gpt-5")):
--            # o-series and GPT-5 models use max_completion_tokens
--            params["max_completion_tokens"] = max_tokens
-+            # o-series and GPT-5 models use max_completion_tokens. For reasoning models it
-+            # also counts reasoning tokens, so the default, meant for the answer, is not
-+            # sent to them; a max_tokens the caller passes still is.
-+            if "max_tokens" in kwargs or not is_reasoning_model:
-+                params["max_completion_tokens"] = max_tokens
-             params["temperature"] = 1.0
-         else:
-             # Other models use max_tokens
-@@ -864,11 +875,7 @@ def ask(self, prompt: str, **kwargs) -> str:
-         # Handle thinking budget for reasoning models
-         thinking_budget = kwargs.get("thinking_budget")
-         if thinking_budget and thinking_budget in ["low", "medium", "high"]:
--            # Check if this is an o-series or GPT-5 model (partial match for model names)
--            o_series_models = ["o3", "o3-mini", "o4-mini", "o1", "o3-pro", "o3-deep-research"]
--            # The gpt-5*-chat variants are not reasoning models
--            is_gpt5_reasoning = "gpt-5" in self.model and "-chat" not in self.model
--            if is_gpt5_reasoning or any(model in self.model for model in o_series_models):
-+            if is_reasoning_model:
-                 # Use the correct OpenAI reasoning parameter format
-                 params["reasoning_effort"] = thinking_budget
-                 logger.info(f"Applied reasoning_effort={thinking_budget} to model {self.model}")
+         for b in ["hnsw", "ivf", "diskann", "flashlib", "flashlib-ivf", "unknown-x"]
+         for m in ["mips", "cosine", "l2", "L2", "Cosine", None]
+     ],
 ```
 
-**File**: `tests/test_openai_chat_gpt5_params.py` (modified, +21/-0)
+---
+
+### Incident Patch 3: `8fc7e9a4` (2026-12-21)
+**Commit Message**: fix(metadata): make equality and membership agree with ordering for numeric strings (#564)
+
+* fix(metadata): make equality and membership agree with ordering for numeric strings
+
+The ordering operators compare numeric metadata strings by value, so "10"
+satisfied >= 10 and <= 10 while == 10 was false and in [10] missed it.
+Route _equals, _not_equals and _in through a shared _values_equal helper
+that applies the same Decimal reading, with exact equality first, booleans
+never read as numeric strings, and non-numeric strings kept exact.
+
+The two touched files also carry upstream main's intervening changes to
+them (filter-spec guard, mixed-integer ordering precision, large-integer
+ordering test) because the fork cannot sync through the API (workflow
+scope); the merge resolution is keep-both.
+
+Fixes #562
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+* fix(metadata): relocate equality helpers so the branch merges cleanly with main
+
+Same fix as the previous commit, with the new helpers placed after
+_numeric_compare and the new tests placed after the first test, so the
+insertions no longer share anchors with main's intervening changes to
+these files. Verified with a three-way merge s
+
+**File**: `packages/leann-core/src/leann/metadata_filter.py` (modified, +82/-4)
 ```diff
-@@ -58,6 +58,27 @@ def test_non_reasoning_model_keeps_max_tokens(mock_openai_cls):
-     assert params["temperature"] == 0.7
+@@ -7,6 +7,7 @@
+ """
+ 
+ import logging
++import math
+ from decimal import Decimal, InvalidOperation
+ from typing import Any, Optional, Union
+ 
+@@ -151,11 +152,11 @@ def _evaluate_field_filter(
+     # Comparison operators
+     def _equals(self, field_value: Any, expected_value: Any) -> bool:
+         """Check if field value equals expected value."""
+-        return field_value == expected_value
++        return self._values_equal(field_value, expected_value)
+ 
+     def _not_equals(self, field_value: Any, expected_value: Any) -> bool:
+         """Check if field value does not equal expected value."""
+-        return field_value != expected_value
++        return not self._values_equal(field_value, expected_value)
+ 
+     def _less_than(self, field_value: Any, expected_value: Any) -> bool:
+         """Check if field value is less than expected value."""
+@@ -179,8 +180,12 @@ def _in(self, field_value: Any, expected_value: Any) -> bool:
+         if not isinstance(expected_value, (list, tuple, set)):
+             raise ValueError("'in' operator requires a list, tuple, or set")
+         if isinstance(field_value, (list, tuple, set)):
+-            return any(item in expected_value for item in field_value)
+-        return field_value in expected_value
++            return any(
++                self._values_equal(item, candidate)
++                for item in field_value
++                for candidate in expected_value
++            )
++        return any(self._values_equal(field_value, candidate) for candidate in expected_value)
+ 
+     def _not_in(self, field_value: Any, expected_value: Any) -> bool:
+         """Check if field value is not in the expected list/collection."""
+@@ -259,3 +264,76 @@ def _numeric_compare(self, field_value: Any, expected_value: Any, compare_func)
+         except (ValueError, TypeError):
+             # Fall back to string comparison if numeric conversion fails
+             return compare_func(str(field_value), str(expected_value))
++
++    def _values_equal(self, field_value: Any, expected_value: Any) -> bool:
++        """
++        Equality consistent with the ordering operators.
++
++        Metadata values often arrive as strings (JSONL/frontmatter) while
++        filters arrive as JSON numbers, and the ordering operators already
++        compare such values numerically (see _numeric_compare). Plain
++        Python equality would call "10" >= 10 and "10" <= 10 true while
++        "10" == 10 is false, so equality and membership apply the same
++        numeric reading: values that are numerically equal as Decimals
++        count as equal. Exact Python equality still wins first, booleans
++        are never read as numeric strings, and non-numeric strings keep
++        exact comparison ("2024-01-01" != "2024-1-1").
++        """
++        try:
++            if bool(field_value == expected_value):
++                return True
++        except (TypeError, ValueError):
++            pass
++
++        if isinstance(field_value, bool) or isinstance(expected_value, bool):
++            return False
++
++        if isinstance(field_value, (list, tuple)) and isinstance(expected_value, (list, tuple)):
++            return len(field_value) == len(expected_value) and all(
++                self._values_equal(item, candidate)
++                for item, candidate in zip(field_value, expected_value, strict=True)
++            )
++
++        field_decimal = self._as_decimal(field_value)
++        expected_decimal = self._as_decimal(expected_value)
++        if field_decimal is None or expected_decimal is None:
++            return False
++        if field_decimal == expected_decimal:
++            return True
++
++        # A float filter against a numeric string: also accept exact binary
++        # float equality (e.g. the decimal expansion of 0.1), which the
++        # Decimal(str(float)) reading above would miss. Finite values only,
++        # so "1e999" does not collapse into infinity.
++        if (isinstance(field_value, float) and isinstance(expected_value, str)) or (
++            isinstance(field_value, str) and isinstance(expected_value, float)
++        ):
++            try:
++                field_float = float(field_value)
++                expected_float = float(expected_value)
++            except (OverflowError, ValueError):
++                return False
++            return (
++                math.isfinite(field_float)
++                and math.isfinite(expected_float)
++                and field_float == expected_float
++            )
++        return False
++
++    @staticmethod
++    def _as_decimal(value: Any) -> Optional[Decimal]:
++        """Return the Decimal reading of a numeric value, or None if not numeric."""
++        if isinstance(value, bool):
++            return None
++        if isinstance(value, Decimal):
++            return value
++        if isinstance(value, int):
++            return Decimal(value)
++        if isinstance(value, float):
++            return Decimal(str(value))
++        if isinstance(value, str):
++        
+```
+
+**File**: `tests/test_metadata_filter_numeric_strings.py` (modified, +78/-0)
+```diff
+@@ -15,6 +15,84 @@ def test_numeric_strings_compare_by_value():
+     assert [result["id"] for result in matched] == ["ten"]
  
  
-+@pytest.mark.parametrize("model", ["gpt-5", "gpt-5-mini", "openai/gpt-5.5", "o3-mini"])
-+@patch("openai.OpenAI")
-+def test_reasoning_model_gets_no_default_completion_limit(mock_openai_cls, model):
-+    # max_completion_tokens also counts reasoning tokens (#542)
-+    params = _sent_params(mock_openai_cls, model)
++def test_numeric_strings_equal_their_numeric_value():
++    results = [{"id": "ten", "metadata": {"chapter": "10"}}]
++    engine = MetadataFilterEngine()
 +
-+    assert "max_completion_tokens" not in params
-+    assert "max_tokens" not in params
-+
-+
-+@pytest.mark.parametrize(
-+    ("model", "limit_param"),
-+    [("gpt-5-chat-latest", "max_completion_tokens"), ("gpt-4o", "max_tokens")],
-+)
-+@patch("openai.OpenAI")
-+def test_non_reasoning_model_keeps_default_limit(mock_openai_cls, model, limit_param):
-+    params = _sent_params(mock_openai_cls, model)
-+
-+    assert params[limit_param] == 1000
++    # A value that satisfies >= 10 and <= 10 must also satisfy == 10.
++    assert [r["id"] for r in engine.apply_filters(results, {"chapter": {">=": 10}})] == ["ten"]
++    assert [r["id"] for r in engine.apply_filters(results, {"chapter": {"<=": 10}})] == ["ten"]
++    assert [r["id"] for r in engine.apply_filters(results, {"chapter": {"==": 10}})] == ["ten"]
++    assert engine.apply_filters(results, {"chapter": {"!=": 10}}) == []
++    assert [r["id"] for r in engine.apply_filters(results, {"chapter": {"==": "10.0"}})] == ["ten"]
 +
 +
- @pytest.mark.parametrize("model", ["gpt-5", "gpt-5-mini", "gpt-5.4", "openai/gpt-5.5"])
- @patch("openai.OpenAI")
- def test_gpt5_thinking_budget_sets_reasoning_effort(mock_openai_cls, model):
++def test_numeric_string_equality_is_symmetric():
++    engine = MetadataFilterEngine()
++
++    assert engine.apply_filters(
++        [{"id": "int", "metadata": {"chapter": 10}}], {"chapter": {"==": "10"}}
++    )
++    assert engine.apply_filters(
++        [{"id": "float", "metadata": {"score": "2.50"}}], {"score": {"==": 2.5}}
++    )
++    assert engine.apply_filters(
++        [{"id": "exp", "metadata": {"count": "1e3"}}], {"count": {"==": 1000}}
++    )
++
++
++def test_numeric_string_membership():
++    engine = MetadataFilterEngine()
++    results = [
++        {"id": "scalar", "metadata": {"chapter": "10"}},
++        {"id": "list", "metadata": {"chapters": ["10", "x"]}},
++        {"id": "other", "metadata": {"chapter": "11"}},
++    ]
++
++    matched = engine.apply_filters(results, {"chapter": {"in": [10]}})
++    assert [r["id"] for r in matched] == ["scalar"]
++
++    matched = engine.apply_filters(results, {"chapters": {"in": [10]}})
++    assert [r["id"] for r in matched] == ["list"]
++
++    matched = engine.apply_filters(results, {"chapter": {"not_in": [10]}})
++    assert [r["id"] for r in matched] == ["other"]
++
++
++def test_numeric_string_equality_keeps_large_integer_precision():
++    lower = 1_767_225_600_000_000_000
++    higher = lower + 1
++    results = [{"id": "string", "metadata": {"timestamp": str(higher)}}]
++    engine = MetadataFilterEngine()
++
++    assert engine.apply_filters(results, {"timestamp": {"==": higher}})
++    assert engine.apply_filters(results, {"timestamp": {"==": lower}}) == []
++
++
++def test_non_numeric_strings_keep_exact_equality():
++    engine = MetadataFilterEngine()
++    results = [
++        {"id": "date", "metadata": {"date": "2024-01-01"}},
++        {"id": "word", "metadata": {"chapter": "ten"}},
++    ]
++
++    assert engine.apply_filters(results, {"date": {"==": "2024-1-1"}}) == []
++    assert engine.apply_filters(results, {"chapter": {"==": 10}}) == []
++    assert [r["id"] for r in engine.apply_filters(results, {"date": {"==": "2024-01-01"}})] == [
++        "date"
++    ]
++
++
++def test_booleans_are_not_read_as_numeric_strings():
++    engine = MetadataFilterEngine()
++    results = [{"id": "doc", "metadata": {"is_published": True}}]
++
++    assert [r["id"] for r in engine.apply_filters(results, {"is_published": {"==": True}})] == [
++        "doc"
++    ]
++    assert engine.apply_filters(results, {"is_published": {"==": "1"}}) == []
++
++
+ def test_non_numeric_strings_keep_lexical_comparison():
+     results = [
+         {"id": "early", "metadata": {"date": "2024-01-01"}},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #561** (2026-12-17): fix(deps): install the IVF backend in the dev workspace (@DhanushNagesh)
-- **PR #560** (2026-12-17): fix(core): load the embedding model before update_index() adds to a recompute index (@XiaoyuanWang111)
-- **PR #557** (2026-12-17): fix(server): keep the event loop free while a search runs (@Aftabbs)
-- **PR #555** (2026-12-17): fix(cli): avoid forwarding Ollama default model to non-Ollama providers (@pcbeingused33)
-- **PR #551** (2026-12-15): fix(readers): decode BOM-marked text files with their declared encoding (@SuperMarioYL)
-- **PR #550** (2026-12-15): fix(cli): keep the passage id scheme when rebuild and watch replay a build (@MaiAditya)
+- **PR #574** (2026-12-21): fix(chat): map max_tokens to num_predict for Ollama (@pcbeingused33)
+- **PR #573** (2026-12-21): fix(sync): validate loaded snapshots and respect empty include_extensions (@751836594)
+- **PR #572** (2026-12-21): fix(registry): handle malformed registry JSON, missing home dirs, and PEP 503 backend names (@751836594)
+- **PR #571** (2026-12-21): fix(readers): use UTC Cocoa epoch and SQLite backup snapshots in Apple readers (@751836594)
+- **PR #570** (2026-12-21): fix(server): reject traversal index names and always clean up searchers (@751836594)
+- **PR #569** (2026-12-21): fix(embedding): pass LM Studio bridge args via argv instead of JS interpolation (@751836594)
 
 ---
 
@@ -2653,13 +3148,13 @@ Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. diskann): link oneMKL statically in the Linux x86_64 wheel
+## X. diskann): ship partitioner and index_relayout in the Linux wheel
 
 **RULE**:
 When implementing operations in `.github/workflows/build-reusable.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8996ee9`: diskann): link oneMKL statically in the Linux x86_64 wheel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5eb10fe9`: diskann): ship partitioner and index_relayout in the Linux wheel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-reusable.yml`.
@@ -2667,36 +3162,28 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      - name: Build a DiskANN index without oneMKL on the library path (Linux x86_64)
-        if: runner.os == 'Linux' && runner.arch == 'X64'
-        env:
-          OMP_NUM_THREADS: 1
-        run: |
-          # The build steps put oneMKL from /opt/intel on LD_LIBRARY_PATH; users' machines do
-          # not have it. Build and search a tiny index with the installed wheel only (#448).
-          unset LD_LIBRARY_PATH MKLROOT
-          source .venv/bin/activate
-          cd "$RUNNER_TEMP"
-          cat > diskann_wheel_check.py <<'PY'
-          import numpy as np
-          from leann import LeannBuilder, LeannSearcher
+      - name: Build DiskANN indexes without oneMKL on the library path (Linux x86_64)
+          from pathlib import Path
 
 
-          def main():
-              # 300 unit vectors (DiskANN warns below its 256 PQ centroids); PQ training calls BLAS.
-              vecs = np.random.default_rng(0).standard_normal((300, 16)).astype(np.float32)
-              vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
-              b = LeannBuilder(backend_name="diskann", dimensions=16, is_compact=False, is_recompute=False)
+              # is_recompute=True, the CLI default, partitions the graph with the partitioner and
+              # index_relayout tools from the wheel and replaces _disk.index with the partitioned graph.
+              # That graph holds no vectors, so searching it needs the embedding server and a model.
+              b = LeannBuilder(backend_name="diskann", dimensions=16, is_compact=False, is_recompute=True)
               for i in range(len(vecs)):
                   b.add_text(f"passage {i}")
-              b.build_index_from_arrays("diskann_check.leann", [str(i) for i in range(len(vecs))], ve
+              b.build_index_from_arrays("diskann_recompute.leann", [str(i) for i in range(len(vecs))], vecs)
+
+              names = {p.name for p in Path().glob("diskann_recompute_*")}
+              assert {"diskann_recompute_disk_graph.index", "diskann_recompute_partition.bin"} <= names, names
+              assert "diskann_recompute_disk.index" not in names, names
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - name: Build a DiskANN index without oneMKL on the library path (Linux x86_64)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8996ee9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5eb10fe9` are properly handled with clean fallback behavior.

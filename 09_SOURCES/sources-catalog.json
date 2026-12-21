@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "c500baff",
+    "sourceVersion": "2081d04d",
     "license": "MIT",
-    "contentHash": "a06e39b2747175a596c29e450dfaf97b432d7d9a225652bc81f8b926b7e16983",
-    "lastHarvestedAt": "2026-11-06T22:56:06.065Z",
+    "contentHash": "79ea8766a516da2c45d36b1fe8eeddedaed8d93fa613cd316f9f6acb69b3fc6f",
+    "lastHarvestedAt": "2026-12-21T18:39:59.370Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "ccc3510b",
+    "sourceVersion": "01e3b252",
     "license": "MIT",
-    "contentHash": "66acf910963ca7d547548e8028f49e482c5eb60da7c227ba961c795c09a16fc0",
-    "lastHarvestedAt": "2026-12-17T21:19:40.127Z",
+    "contentHash": "7c7eac2247564319fdf9d756f0d42e4e553a16832eb0c20da75a710bd87024aa",
+    "lastHarvestedAt": "2026-12-21T18:40:02.656Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -8253,10 +8253,10 @@
     "repository": "buresdv/Cork",
     "platform": "github",
     "sourceUrl": "https://github.com/buresdv/Cork",
-    "sourceVersion": "3db58136",
+    "sourceVersion": "a67a3e2a",
     "license": "NOASSERTION",
-    "contentHash": "bab3321ead7d5001e53e4b3fdf0315cc1cc1fb67cd3ab6264f04a5275300149c",
-    "lastHarvestedAt": "2026-12-13T00:13:22.609Z",
+    "contentHash": "a6351a81bf6514c354c9ea16ea981145e9326e488a9b1c1bf9c85b7af8dd35fe",
+    "lastHarvestedAt": "2026-12-21T18:39:53.957Z",
     "learningId": "learn-github-buresdv-cork"
   },
   "productdevbook-port-killer": {
@@ -10093,10 +10093,10 @@
     "repository": "QwikDev/qwik",
     "platform": "github",
     "sourceUrl": "https://github.com/QwikDev/qwik",
-    "sourceVersion": "06cb7ae7",
+    "sourceVersion": "ec8a2d35",
     "license": "MIT",
-    "contentHash": "66f8b592b81c390e14c675910150dd7f43094c1ab2ab540856fd5d483f4dffeb",
-    "lastHarvestedAt": "2026-12-15T23:08:23.332Z",
+    "contentHash": "510badbf64bd18f6b22e2b87bc6f488335259255424cd15eafec74fbe723be11",
+    "lastHarvestedAt": "2026-12-21T18:39:54.572Z",
     "learningId": "learn-github-qwikdev-qwik"
   },
   "typewhisper-typewhisper-mac": {

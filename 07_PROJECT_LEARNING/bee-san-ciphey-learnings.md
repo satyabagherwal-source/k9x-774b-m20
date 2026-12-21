@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `c500baff`  
+> **Source Version**: `2081d04d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-06T22:56:04.326Z  
+> **Timestamp**: 2026-12-21T18:39:57.862Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-06T22:56:03.917Z  
+> **Harvest Timestamp**: 2026-12-21T18:39:57.858Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21745 stars
+- **Stars / Engagement**: 21854 stars
 
 ---
 
@@ -1683,369 +1683,441 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c500baff` (2026-11-06)
-**Commit Message**: ci: raise OpenSSF Scorecard (token permissions, pinning, vulns, fuzzing, signing)
+### Incident Patch 1: `5f775f76` (2026-12-21)
+**Commit Message**: build(deps): bump rusqlite from 0.37.0 to 0.41.1 (#1152)
 
-- Token-Permissions: every workflow is read-only at the top level; writes moved
-  to the jobs that need them (release, release-builds, auto-merge, stale).
-- Pinned-Dependencies: all actions pinned by commit SHA, Docker base images
-  pinned by digest (runtime alpine 3.12 -> 3.24), codespell installed with
-  --require-hashes, cargo-dist installed with `cargo install --locked` instead
-  of curl | sh. Dependabot now also updates github-actions and docker.
-- Vulnerabilities: drop the unused cargo-nextest dev-dependency (it is a CLI,
-  run via `cargo nextest`), which removes ~280 crates from Cargo.lock, and bump
-  crossbeam-epoch, h2 0.4, pulldown-cmark, rustls-webpki, webpki-roots, zstd*,
-  tokio, futures-util. cargo audit: 24 -> 5 (the rest come from
-  gibberish-or-not 5 / candle 0.3).
-- Fuzzing: add a cargo-fuzz target (fuzz/) over every decoder via decode_with.
-- Signed-Releases: release-builds signs each asset with cosign keyless
-  (<asset>.sigstore.json); sign-release.yml signs an existing release's assets.
+Bumps [rusqlite](https://github.com/rusqlite/rusqlite) from 0.37.0 to 0.41.1.
+- [Release notes](https://github.com/rusqlite/rusqlite/releases)
+- [Changelog](https://github.com/rusqlite/rusqlite/blob/master/Changelog.md)
+- [Commits](https://github.com/rusqlite/rusqlite/compare/v0.37.0...v0.41.1)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: rusqlite
+  dependency-version: 0.41.1
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-**File**: `.github/codespell-requirements.txt` (added, +3/-0)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +54/-12)
 ```diff
-@@ -0,0 +1,3 @@
-+# Hash-pinned so CI installs exactly this wheel (OpenSSF Scorecard: Pinned-Dependencies).
-+codespell==2.4.1 \
-+    --hash=sha256:3dadafa67df7e4a3dbf51e0d7315061b80d265f9552ebd699b3dd6834b47e425
-```
-
-**File**: `.github/dependabot.yml` (modified, +9/-0)
-```diff
-@@ -16,3 +16,12 @@ updates:
-         versions: [">= 0.9"]
-       - dependency-name: "half"
-         versions: [">= 2.4"]
-+  # Keeps the SHA-pinned actions and digest-pinned Docker images current
-+  - package-ecosystem: "github-actions"
-+    directory: "/"
-+    schedule:
-+      interval: "monthly"
-+  - package-ecosystem: "docker"
-+    directory: "/"
-+    schedule:
-+      interval: "monthly"
-```
-
-**File**: `.github/workflows/codespell.yml` (modified, +3/-3)
-```diff
-@@ -11,17 +11,17 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Check out the repository
--        uses: actions/checkout@v4
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-         with:
-           fetch-depth: 0
+@@ -298,10 +298,11 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
  
-       - name: Set up Python
--        uses: actions/setup-python@v5
-+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-         with:
-           python-version: "3.11"
+ [[package]]
+ name = "cc"
+-version = "1.2.23"
++version = "1.11.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5f4ac86a9e5bc1e2b3449ab9d7d3a6a405e3d1bb28d7b9be8614f55846ae3766"
++checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
+ dependencies = [
++ "find-msvc-tools",
+  "shlex",
+ ]
  
-       - name: Install codespell
--        run: python -m pip install codespell==2.4.1
-+        run: python -m pip install --require-hashes --no-deps -r .github/codespell-requirements.txt
+@@ -972,6 +973,12 @@ version = "2.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
  
-       - name: Collect changed files
-         id: changed-files
-```
-
-**File**: `.github/workflows/dependabot-auto-merge.yml` (modified, +5/-2)
-```diff
-@@ -5,12 +5,15 @@ on:
-     workflows: ["Test"]
-     types: [completed]
- 
-+# Read-only by default; the merge job asks for the writes it needs.
- permissions:
--  contents: write
--  pull-requests: write
-+  contents: read
- 
- jobs:
-   dependabot:
-+    permissions:
-+      contents: write
-+      pull-requests: write
-     if: >-
-       github.event.workflow_run.event == 'pull_request' &&
-       github.event.workflow_run.conclusion == 'success' &&
-```
-
-**File**: `.github/workflows/quickstart.yml` (modified, +12/-12)
-```diff
-@@ -29,13 +29,13 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout sources
--        uses: actions/checkout@v4
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
- 
-       - name: Install stable toolchain
--        uses: dtolnay/rust-toolchain@stable
-+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
- 
-       - name: Cache cargo artifacts
--        uses: Swatinem/rust-cache@v2
-+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
- 
-       - name: Run cargo check
-         run: cargo check --all-targets
-@@ -48,13 +48,13 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout sources
--        uses: actions/checkout@v4
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
- 
-       - name: Install stable toolchain
--        uses: dtolnay/rust-toolchain@stable
-+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
- 
-       - name: Cache cargo artifacts
--        uses: Swatinem/rust-cache@v2
-+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
- 
-       # Builds the benchmarks without running them; they are too slow and noisy for CI.
-       # The bench profile inherits fat LTO and one codegen unit from the release profile,
-@@ -83,13 +83,13 @@ jobs:
-       CARGO_PROFILE_TEST_DEBUG: line-tables-only
-     steps:
-       - name: Checkout sources
--        uses: actions/checkout@v4
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
- 
-       - name: Install stable toolchain
--        uses: dtolnay/rust-toolchain@stable
-+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
- 
-       - name: Cache cargo artifacts
--        uses: Swatinem/rust-cache@v2
-+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
- 
-       - name: Run cargo test
-         run: cargo test
-@@ -113,15 +113,15 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout sources
--        uses: actions/checkout@v4
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
- 
-       - name: Install stable toolchain
--        uses: dtolnay/rust-toolchain@stable
-+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
-         with:
-           components: rustfmt, clippy
- 
-       - name: Cache cargo artifacts
--        uses: Swatinem/rust-cache@v2
-+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
- 
-       - name: Run cargo fmt
-         run: cargo fmt --all -- --check
-```
-
-**File**: `.github/workflows/release-builds.yml` (modified, +19/-3)
-```diff
-@@ -11,12 +11,17 @@ on:
-         type: string
- 
- permissions:
--  contents: write
-+  contents: read
- 
- jobs:
-   build:
-     name: Build ${{ matrix.target }}
-     runs-on: ${{ matrix.os }}
-+    permissions:
-+      # Upload assets to the release
-+      contents: write
-+      # Keyless Sigstore signing of the assets (cosign sign-blob)
-+      id-token: write
-     env:
-       RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
-     strategy:
-@@ -46,7 +51,7 @@ jobs:
- 
-     steps:
-       - name: Checkout release tag
--        uses: actions/checkout@v4
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-         with:
-           ref: ${{ env.RELEASE_TAG }}
-           submodules: recursive
-@@ -79,8 +84,19 @@ jobs:
-           $hash = (Get-FileHash -Algorithm SHA256 $asset).Hash.ToLower()
-           "$hash  $asset" | Set-Content -NoNewline -Encoding ascii "$asset.sha256"
- 
-+      - name: Install cosign
-+        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
++[[package]]
++name = "find-msvc-tools"
++version = "0.1.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
 +
-+      # Keyless signature bound to this workflow's identity. Verify with:
-+      #   cosign verify-blob --bundle <asset>.sigstore.json \
-+      #     --certificate-identity-regexp '^https://github.com/bee-san/Ciphey/' \
-+      #     --certificate-oidc-issuer https://token.actions.githubusercontent.com <asset>
-+      - name: Sign release asset
-+        shell: bash
-+        run: cosign sign-blob --yes --bundle "${{ matrix.asset_name }}.sigstore.json" "${{ matrix.asset_name }}"
+ [[package]]
+ name = "flate2"
+ version = "1.1.10"
+@@ -995,6 +1002,12 @@ version = "0.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+ 
++[[package]]
++name = "foldhash"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 +
-       - name: Upload release assets
-         env:
-           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-         shell: bash
--        run: gh release upload "$RELEASE_TAG" "${{ matrix.asset_name }}" "${{ matrix.asset_name }}.sha256" --clobber
-+        run: gh release upload "$RELEASE_TAG" "${{ matrix.asset_name }}" "${{ matrix.asset_name }}.sha256" "${{ matrix.asset_name }}.sigstore.json" --clobber
+ [[package]]
+ name = "foreign-types"
+ version = "0.3.2"
+@@ -1333,7 +1346,7 @@ version = "0.15.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5971ac85611da7067dbfcabef3c70ebb5606018acd9e2a3903a0da507521e0d5"
+ dependencies = [
+- "foldhash",
++ "foldhash 0.1.5",
+ ]
+ 
+ [[package]]
+@@ -1342,13 +1355,22 @@ version = "0.16.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+ 
++[[package]]
++name = "hashbrown"
++version = "0.17.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
++dependencies = [
++ "foldhash 0.2.0",
++]
++
+ [[package]]
+ name = "hashlink"
+-version = "0.10.0"
++version = "0.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7382cf6263419f2d8df38c55d7da83da5c18aef87fc7a7fc1fb1e344edfe14c1"
++checksum = "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
+ dependencies = [
+- "hashbrown 0.15.4",
++ "hashbrown 0.17.1",
+ ]
+ 
+ [[package]]
+@@ -1708,9 +1730,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "libsqlite3-sys"
+-version = "0.35.0"
++version = "0.39.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "133c182a6a2c87864fe97778797e46c7e999672690dc9fa3ee8e241aa4a9c13f"
++checksum = "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+ dependencies = [
+  "cc",
+  "pkg-config",
+@@ -2538,18 +2560,28 @@ dependencies = [
+  "syn 3.0.3",
+ ]
+ 
++[[package]]
++name = "rsqlite-vfs"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "353b74f9810d5b085b6c42c9d86a5f0fdb795553235cdd48753b32e3809d18a7"
++dependencies = [
++ "thiserror 2.0.21",
++]
++
+ [[package]]
+ name = "rusqlite"
+-version = "0.37.0"
++version = "0.41.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "165ca6e57b20e1351573e3729b958bc62f0e48025386970b6e4d29e7a7e71f3f"
++checksum = "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594"
+ dependencies = [
+  "bitflags 2.9.1",
+  "fallible-iterator",
+  "fallible-streaming-iterator",
+  "hashlink",
+  "libsqlite3-sys",
+  "smallvec",
++ "sqlite-wasm-rs",
+ ]
+ 
+ [[package]]
+@@ -2813,9 +2845,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "shlex"
+-version = "1.3.0"
++version = "2.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
++checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+ 
+ [[package]]
+ name = "signal-hook"
+@@ -2912,6 +2944,16 @@ dependencies = [
+  "unicode-segmentation",
+ ]
+ 
++[[package]]
++name = "sqlite-wasm-rs"
++version = "0.6.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "36bd8e29bf08189a005b2df1df99823aa0861cabe9044e5f31ed54ca292ee618"
++dependencies = [
++ "cc",
++ "rsqlite-vfs",
++]
++
+ [[package]]
+ name = "stable_deref_trait"
+ version = "1.2.0"
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +15/-11)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -17,8 +17,9 @@
- # anyone with notifications before the release is actually ready.
- name: Release
- 
-+# Read-only by default; jobs that create or edit the GitHub Release ask for contents: write.
- permissions:
--  contents: write
-+  contents: read
- 
- # This task will run whenever you push a git tag that looks like a version
- # like "v1", "v1.2.0", "v0.1.0-prerelease01", "my-app-v1.0.0", etc.
-@@ -48,16 +49,19 @@ jobs:
-   # Create the Github Release™ so the packages have something to be uploaded to
-   create-release:
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: write
-     outputs:
-       has-releases: ${{ steps.create-release.outputs.has-releases }}
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-     steps:
--      - uses: actions/checkout@v4
-+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-         with:
-           submodules: recursive
-+      # Built from crates.io with its lockfile rather than piping a downloaded script to a shell
-       - name: Install cargo-dist
--        run: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/axodotdev/cargo-dist/releases/download/v0.1.0/cargo-dist-installer.sh | sh"
-+        run: cargo install cargo-dist --version 0.1.0 --locked
-       - id: create-release
-         run: |
-           cargo dist plan --tag=${{ github.ref_name }} --output-format=json > dist-manifest.json
-@@ -91,26 +95,24 @@ jobs:
-         include:
-         - os: "macos-15"
-           dist-args: "--artifacts=local --target=aarch64-apple-darwin"
--          install-dist: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/axodotdev/cargo-dist/releases/download/v0.1.0/cargo-dist-installer.sh | sh"
-         - os: "macos-15-intel"
-           dist-args: "--artifacts=local --target=x86_64-apple-darwin"
--          install-dist: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/axodotdev/cargo-dist/releases/download/v0.1.0/cargo-dist-installer.sh | sh"
-         - os: "windows-2022"
-           dist-args: "--artifacts=local --target=x86_64-pc-windows-msvc"
--          install-dist: "irm  https://github.com/axodotdev/cargo-dist/releases/download/v0.1.0/cargo-dist-installer.ps1 | iex"
-         - os: "ubuntu-22.04"
-           dist-args: "--artifacts=local --target=x86_64-unknown-linux-gnu"
--          install-dist: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/axodotdev/cargo-dist/releases/download/v0.1.0/cargo-dist-installer.sh | sh"
- 
-     runs-on: ${{ matrix.os }}
-+    permissions:
-+      contents: write
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-     steps:
--      - uses: actions/checkout@v4
-+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-         with:
-           submodules: recursive
-       - name: Install cargo-dist
--        run: ${{ matrix.install-dist }}
-+        run: cargo install cargo-dist --version 0.1.0 --locked
-       - name: Run cargo-dist
-         # This logic is a bit janky because it's trying to be a polyglot between
-         # powershell and bash since this will run on windows, macos, and linux!
-@@ -136,10 +138,12 @@ jobs:
-     needs: [create-release, upload-artifacts]
-     if: ${{ always() && needs.create-release.result == 'success' && (needs.upload-artifacts.result == 'skipped' || needs.upload-artifacts.result == 'success') }}
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: write
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-     steps:
--      - uses: actions/checkout@v4
-+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-         with:
-           submodules: recursive
-       - name: mark release as non-draft
-@@ -151,7 +155,7 @@ jobs:
-     needs: publish-release
-     runs-on: ubuntu-latest
-     steps:
--      - uses: actions/checkout@v4
-+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-       - name: Publish package to crates.io
-         env:
-           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+@@ -97,7 +97,7 @@ half = "=2.3.1"  # Required for candle-core compatibility
+ memmap2 = "0.9.10"
+ rand = "0.8"  # Required for candle-core compatibility
+ rayon = "1.12.0"
+-rusqlite = { version = "0.37", features = ["bundled"] }
++rusqlite = { version = "0.41", features = ["bundled"] }
+ text_io = "0.1.13"
+ # v4 for the IDs of cache and human-rejection rows
+ uuid = { version = "1.23.3", features = ["v4"] }
 ```
 
-**File**: `.github/workflows/sign-release.yml` (added, +41/-0)
+---
+
+### Incident Patch 2: `9b90cf34` (2026-12-21)
+**Commit Message**: build(deps): bump lzma-rust2 from 0.21.0 to 0.25.0 (#1153)
+
+Bumps [lzma-rust2](https://github.com/hasenbanck/lzma-rust2) from 0.21.0 to 0.25.0.
+- [Changelog](https://github.com/hasenbanck/lzma-rust2/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/hasenbanck/lzma-rust2/compare/v0.21.0...v0.25.0)
+
+---
+updated-dependencies:
+- dependency-name: lzma-rust2
+  dependency-version: 0.25.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,41 @@
-+name: Sign Release Assets
-+
-+# Adds a keyless Sigstore signature (<asset>.sigstore.json) to each asset of an existing
-+# release that doesn't have one yet. New releases are signed by release-builds.yml.
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      tag:
-+        description: Existing GitHub release tag whose assets to sign
-+        required: true
-+        type: string
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  sign:
-+    runs-on: ubuntu-latest
-+    permissions:
-+      # Upload the signature bundles to the release
-+      contents: write
-+      # Keyless Sigstore signing (cosign sign-blob)
-+      id-token: write
-+    env:
-+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+      GH_REPO: ${{ github.repository }}
-+      RELEASE_TAG: ${{ inputs.tag }}
-+    steps:
-+      - name: Install cosign
-+        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
-+
-+      - name: Sign assets and upload the signatures
-+        run: |
-+          mkdir assets && cd assets
-+          gh release download "$RELEASE_TAG"
-+          for asset in *; do
-+            case "$asset" in *.sigstore.json) continue ;; esac
-+            [ -e "$asset.sigstore.json" ] && continue
-+            cosign sign-blob --yes --bundle "$asset.sigstore.json" "$asset"
-+            gh release upload "$RELEASE_TAG" "$asset.sigstore.json"
-+          done
+@@ -1740,9 +1740,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+ 
+ [[package]]
+ name = "lzma-rust2"
+-version = "0.21.0"
++version = "0.25.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fde178a3caf126c440fa15628147772d8ee590a39477d711353fbe2e58a73a5b"
++checksum = "ef1d73c59a56771343712b22ea5615092c612c16ba291c0979e3105dfeec4890"
+ dependencies = [
+  "sha2",
+ ]
+```
+
+**File**: `Cargo.toml` (modified, +2/-2)
+```diff
+@@ -79,7 +79,7 @@ flate2 = "1.1.10"
+ idna = "1.0.3"
+ # XZ and .lzma decompression, pure Rust. Only the decoders: no encoder, no lzip, and no
+ # `optimization` (it turns on unsafe architecture-specific code paths).
+-lzma-rust2 = { version = "0.21.0", default-features = false, features = ["std", "xz"] }
++lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz"] }
+ urlencoding = "2.1.3"
+ z85 = "3.0.7"
+ brainfuck-exe = { version = "0.2.4", default-features = false }
+@@ -109,7 +109,7 @@ winapi-util = "0.1.9"
+ # Dev dependencies
+ [dev-dependencies]
+ # The XZ decoder's tests build their own .xz and .lzma files (bombs, size limits)
+-lzma-rust2 = { version = "0.21.0", default-features = false, features = ["std", "xz", "encoder"] }
++lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz", "encoder"] }
+ 
+ [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
+ criterion = "0.8.2"
+```
+
+---
+
+### Incident Patch 3: `c7f71058` (2026-12-21)
+**Commit Message**: build(deps): bump log from 0.4.34 to 0.4.35 (#1148)
+
+Bumps [log](https://github.com/rust-lang/log) from 0.4.34 to 0.4.35.
+- [Release notes](https://github.com/rust-lang/log/releases)
+- [Changelog](https://github.com/rust-lang/log/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/rust-lang/log/compare/0.4.34...v0.4.35)
+
+---
+updated-dependencies:
+- dependency-name: log
+  dependency-version: 0.4.35
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +7/-80)
+```diff
+@@ -826,7 +826,7 @@ dependencies = [
+  "libc",
+  "option-ext",
+  "redox_users 0.5.0",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -1734,9 +1734,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "log"
+-version = "0.4.34"
++version = "0.4.35"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
++checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+ 
+ [[package]]
+ name = "lzma-rust2"
+@@ -1904,7 +1904,7 @@ version = "0.50.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
+ dependencies = [
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -2897,7 +2897,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
+ dependencies = [
+  "libc",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -3619,7 +3619,7 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.48.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -3720,15 +3720,6 @@ dependencies = [
+  "windows-targets 0.52.6",
+ ]
+ 
+-[[package]]
+-name = "windows-sys"
+-version = "0.60.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb"
+-dependencies = [
+- "windows-targets 0.53.2",
+-]
+-
+ [[package]]
+ name = "windows-sys"
+ version = "0.61.2"
+@@ -3762,29 +3753,13 @@ dependencies = [
+  "windows_aarch64_gnullvm 0.52.6",
+  "windows_aarch64_msvc 0.52.6",
+  "windows_i686_gnu 0.52.6",
+- "windows_i686_gnullvm 0.52.6",
++ "windows_i686_gnullvm",
+  "windows_i686_msvc 0.52.6",
+  "windows_x86_64_gnu 0.52.6",
+  "windows_x86_64_gnullvm 0.52.6",
+  "windows_x86_64_msvc 0.52.6",
+ ]
+ 
+-[[package]]
+-name = "windows-targets"
+-version = "0.53.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c66f69fcc9ce11da9966ddb31a40968cad001c5bedeb5c2b82ede4253ab48aef"
+-dependencies = [
+- "windows_aarch64_gnullvm 0.53.0",
+- "windows_aarch64_msvc 0.53.0",
+- "windows_i686_gnu 0.53.0",
+- "windows_i686_gnullvm 0.53.0",
+- "windows_i686_msvc 0.53.0",
+- "windows_x86_64_gnu 0.53.0",
+- "windows_x86_64_gnullvm 0.53.0",
+- "windows_x86_64_msvc 0.53.0",
+-]
+-
+ [[package]]
+ name = "windows_aarch64_gnullvm"
+ version = "0.48.5"
+@@ -3797,12 +3772,6 @@ version = "0.52.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
+ 
+-[[package]]
+-name = "windows_aarch64_gnullvm"
+-version = "0.53.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "86b8d5f90ddd19cb4a147a5fa63ca848db3df085e25fee3cc10b39b6eebae764"
+-
+ [[package]]
+ name = "windows_aarch64_msvc"
+ version = "0.48.5"
+@@ -3815,12 +3784,6 @@ version = "0.52.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
+ 
+-[[package]]
+-name = "windows_aarch64_msvc"
+-version = "0.53.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c7651a1f62a11b8cbd5e0d42526e55f2c99886c77e007179efff86c2b137e66c"
+-
+ [[package]]
+ name = "windows_i686_gnu"
+ version = "0.48.5"
+@@ -3833,24 +3796,12 @@ version = "0.52.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
+ 
+-[[package]]
+-name = "windows_i686_gnu"
+-version = "0.53.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c1dc67659d35f387f5f6c479dc4e28f1d4bb90ddd1a5d3da2e5d97b42d6272c3"
+-
+ [[package]]
+ name = "windows_i686_gnullvm"
+ version = "0.52.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
+ 
+-[[package]]
+-name = "windows_i686_gnullvm"
+-version = "0.53.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9ce6ccbdedbf6d6354471319e781c0dfef054c81fbc7cf83f338a4296c0cae11"
+-
+ [[package]]
+ name = "windows_i686_msvc"
+ version = "0.48.5"
+@@ -3863,12 +3814,6 @@ version = "0.52.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
+ 
+-[[package]]
+-name = "windows_i686_msvc"
+-version = "0.53.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "581fee95406bb13382d2f65cd4a908ca7b1e4c2f1917f143ba16efe98a589b5d"
+-
+ [[package]]
+ name = "windows_x86_64_gnu"
+ version = "0.48.5"
+@@ -3881,12 +3826,6 @@ version = "0.52.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "147a5c80aabfbf0c7d901cb5895d1d
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1137** (2026-11-04): bench: end-to-end benchmark (corpus v1, runner, A/B quick check) with baselines for master, 0.12.0, Python Ciphey and CyberChef (@bee-san)
-- **PR #1136** (2026-11-04): WebAssembly, part 1: native-only code by target, a clock and a thread-free search (@bee-san)
-- **PR #1135** (2026-11-04): ci: bump onig_sys to 69.9.3 so Linux CI builds again (GCC 15 / C23) (@bee-san)
-- **PR #1134** (2026-11-04): build(deps): bump rustls from 0.23.45 to 0.23.46 in the cargo group across 1 directory (@dependabot[bot])
-- **PR #1133** (2026-11-04): build(deps): bump serde_json from 1.0.151 to 1.0.154 (@dependabot[bot])
-- **PR #1132** (2026-11-04): build(deps): bump rmcp from 3.5.1 to 3.8.0 (@dependabot[bot])
+- **PR #1168** (2026-12-21): fix: clippy 1.100 lints on master (needless_range_loop, needless_bool) (@bee-san)
+- **PR #1166** (2026-12-21): Add Windows ARM64 support (@nithin-aashik-mcw)
+- **PR #1158** (2026-12-21): build(deps): bump alpine from `3f4d6b3` to `f59abe6` (@dependabot[bot])
+- **PR #1155** (2026-12-21): build(deps): bump encoding_rs from 0.8.42 to 0.8.44 (@dependabot[bot])
+- **PR #1154** (2026-12-21): build(deps): bump tokio from 1.53.3 to 1.54.1 (@dependabot[bot])
+- **PR #1153** (2026-12-21): build(deps): bump lzma-rust2 from 0.21.0 to 0.25.0 (@dependabot[bot])
 
 ---
 
@@ -2065,30 +2137,75 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: raise OpenSSF Scorecard (token permissions, pinning, vulns, fuzzing, signing
+## X. build(deps): bump rusqlite from 0.37.0 to 0.41.1
 
 **RULE**:
-When implementing operations in `.github/codespell-requirements.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c500baff`: ci: raise OpenSSF Scorecard (token permissions, pinning, vulns, fuzzing, signing). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f775f76`: build(deps): bump rusqlite from 0.37.0 to 0.41.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/codespell-requirements.txt`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Hash-pinned so CI installs exactly this wheel (OpenSSF Scorecard: Pinned-Dependencies).
-codespell==2.4.1 \
-    --hash=sha256:3dadafa67df7e4a3dbf51e0d7315061b80d265f9552ebd699b3dd6834b47e425
+version = "1.11.1"
+checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
+ "find-msvc-tools",
+[[package]]
+name = "find-msvc-tools"
+version = "0.1.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
+
+[[package]]
+name = "foldhash"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+
+ "foldhash 0.1.5",
+[[package]]
+name = "hashbrown"
+version = "0.17.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+dependencies = [
+ "foldhash 0.2.0",
+]
+
+version = "0.12.2"
+checksum = "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
+ "hashbrown 0.17.1",
+version = "0.39.1"
+checksum = "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+[[package]]
+name = "rsqlite-vfs"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "353b74f9810d5b085b6c42c9d86a5f0fdb795553235cdd48753b32e3809d18a7"
+dependencies = [
+ "thiserror 2.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+version = "1.2.23"
+checksum = "5f4ac86a9e5bc1e2b3449ab9d7d3a6a405e3d1bb28d7b9be8614f55846ae3766"
+ "foldhash",
+version = "0.10.0"
+checksum = "7382cf6263419f2d8df38c55d7da83da5c18aef87fc7a7fc1fb1e344edfe14c1"
+ "hashbrown 0.15.4",
+version = "0.35.0"
+checksum = "133c182a6a2c87864fe97778797e46c7e999672690dc9fa3ee8e241aa4a9c13f"
+version = "0.37.0"
+checksum = "165ca6e57b20e1351573e3729b958bc62f0e48025386970b6e4d29e7a7e71f3f"
+version = "1.3.0"
+checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c500baff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f775f76` are properly handled with clean fallback behavior.

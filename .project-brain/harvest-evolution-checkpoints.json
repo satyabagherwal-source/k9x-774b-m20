@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T18:29:08.713Z",
+  "last_updated": "2026-12-21T18:40:14.407Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T11:13:57.818Z",
@@ -1013,9 +1013,9 @@
       "staged_for_review": 0
     },
     "buresdv-cork-learnings.md": {
-      "processed_at": "2026-12-13T00:13:27.912Z",
+      "processed_at": "2026-12-21T18:40:08.123Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "aws-aws-cdk-learnings.md": {
       "processed_at": "2026-12-20T18:24:48.818Z",
@@ -1173,7 +1173,7 @@
       "staged_for_review": 1
     },
     "qwikdev-qwik-learnings.md": {
-      "processed_at": "2026-12-15T23:08:29.811Z",
+      "processed_at": "2026-12-21T18:40:06.740Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5166,9 +5166,14 @@
       "processed_at": "2026-12-21T17:48:11.536Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "bee-san-ciphey-learnings.md": {
+      "processed_at": "2026-12-21T18:40:09.571Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12726,
+  "total_dossiers_evaluated": 12729,
   "total_canonical_promoted": 1133,
-  "total_staged_for_review": 9435
+  "total_staged_for_review": 9438
 }

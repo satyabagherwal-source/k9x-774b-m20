@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T18:29:07.595Z",
+  "last_updated": "2026-12-21T18:40:13.333Z",
   "directives": [
     {
       "id": "CD-001",
@@ -176562,6 +176562,77 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-20B1A2-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-DUJJ",
+      "directive_title": "~ Version bump",
+      "source_repo": "buresdv-cork-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DUJJ-version-bump.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-DTF9",
+      "directive_title": "Empirical Invariant Guard in quiet-attrs-stay.md",
+      "source_repo": "qwikdev-qwik-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DTF9-empirical-invariant-guard-in-quiet-attrs-stay-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-DY4Z",
+      "directive_title": "build(deps): bump rusqlite from 0.37.0 to 0.41.1",
+      "source_repo": "bee-san-ciphey-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DY4Z-build-deps-bump-rusqlite-from-0-37-0-to-0-41-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-DQ5Y",
+      "directive_title": "ship partitioner and index_relayout in the Linux wheel",
+      "source_repo": "StarTrail-org/LEANN",
+      "source_commit": "01e3b252",
+      "staged_file": "11_INBOX/candidate-directives/CD-DQ5Y-ship-partitioner-and-index_relayout-in-the-linux-wheel.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-079FFC",
+      "directive_title": "Empirical Invariant Guard in quiet-attrs-stay.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "qwikdev-qwik",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-079FFC-empirical-invariant-guard-in-quiet-attrs.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-D4E2E0",
+      "directive_title": "~ Version bump",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "buresdv-cork",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D4E2E0--version-bump.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-B4E2F5",
+      "directive_title": "build(deps): bump rusqlite from 0.37.0 to 0.41.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bee-san-ciphey",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B4E2F5-build-deps-bump-rusqlite-from-0-37-0-to-.md",
       "staged_date": "2026-12-21"
     }
   ]

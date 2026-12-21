@@ -20844,3 +20844,7 @@ Every entry in this ledger must capture:
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `b2c84cff` | Multi-dimensional audit evidence | 2026-12-21T18:15:34.302Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `d8c3b330` | Multi-dimensional audit evidence | 2026-12-21T18:15:39.006Z |
 | `learn-github-preactjs-preact` | `https://github.com/preactjs/preact` | `de320a8d` | Multi-dimensional audit evidence | 2026-12-21T18:28:53.738Z |
+| `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `a67a3e2a` | Multi-dimensional audit evidence | 2026-12-21T18:39:53.957Z |
+| `learn-github-qwikdev-qwik` | `https://github.com/QwikDev/qwik` | `ec8a2d35` | Multi-dimensional audit evidence | 2026-12-21T18:39:54.572Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `2081d04d` | Multi-dimensional audit evidence | 2026-12-21T18:39:59.370Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `01e3b252` | Multi-dimensional audit evidence | 2026-12-21T18:40:02.656Z |

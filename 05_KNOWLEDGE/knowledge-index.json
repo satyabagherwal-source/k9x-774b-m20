@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T18:29:08.417Z",
-  "total_verified_learnings": 9378,
+  "last_updated": "2026-12-21T18:40:13.956Z",
+  "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39274,
+  "total_items": 39284,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -59247,15 +59247,15 @@
       "learning_id": "rule-3495",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 3495,
-      "title": "~ Version Bump",
+      "title": "~ Version bump",
       "source_url": "https://github.com/buresdv/Cork",
-      "source_version": "e20ffaec",
+      "source_version": "a67a3e2a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T06:26:03.698Z"
+      "verified_at": "2026-12-21T18:39:53.511Z"
     },
     "rule-3496": {
       "learning_id": "rule-3496",
@@ -290512,10 +290512,10 @@
       "relative_path": "08_VERIFICATION/qwikdev-qwik-verification-protocol-empirical-defect-shield-for-qwikdev-qwik.md",
       "title": "Verification Protocol: Empirical Defect Shield for QwikDev/qwik",
       "repository": "QwikDev/qwik",
-      "source_version": "06cb7ae7",
-      "content_hash": "6d5a486ccfd2193eb4bfebbf4ec4211f4f817ec5b836933f97299984b0a55334",
+      "source_version": "ec8a2d35",
+      "content_hash": "725b55ca8e779bc3c02472038d65deb723782f2bfd503bd3db0d914a4c3919d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:08:24.793Z"
+      "persisted_at": "2026-12-21T18:39:55.812Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-learnings-core-invariants",
@@ -290537,9 +290537,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for qwikdev-qwik-learnings",
       "repository": "qwikdev-qwik-learnings",
       "source_version": "HEAD",
-      "content_hash": "3af25a99f33a2337bceb124c42f4db60d3d370dd6e04e2f8356bd89295b59464",
+      "content_hash": "9deafd5cddb90b04b9511fa856e570adb95840c256ca1e8d8e25b4ef3fc3c3ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:08:31.796Z"
+      "persisted_at": "2026-12-21T18:40:07.822Z"
     },
     "candidate_directive-github-notify-only-when-reconciled-pr-associations-change": {
       "item_id": "candidate_directive-github-notify-only-when-reconciled-pr-associations-change",
@@ -296546,8 +296546,8 @@
       "slug": "startrail-org-leann",
       "platform": "github",
       "source_url": "https://github.com/StarTrail-org/LEANN",
-      "source_version": "ccc3510b",
-      "content_hash": "66acf910963ca7d547548e8028f49e482c5eb60da7c227ba961c795c09a16fc0",
+      "source_version": "01e3b252",
+      "content_hash": "7c7eac2247564319fdf9d756f0d42e4e553a16832eb0c20da75a710bd87024aa",
       "dossier_path": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "promoted_rules": [
@@ -296585,6 +296585,11 @@
           "number": 14672,
           "title": "link oneMKL statically in the Linux x86_64 wheel",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15318,
+          "title": "ship partitioner and index_relayout in the Linux wheel",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -296592,7 +296597,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T21:19:39.781Z",
+      "verified_at": "2026-12-21T18:40:02.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296632,10 +296637,10 @@
       "relative_path": "08_VERIFICATION/startrail-org-leann-verification-protocol-empirical-defect-shield-for-startrail-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarTrail-org/LEANN",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "ccc3510b",
-      "content_hash": "1b20e2cd92875ed3b3dd0ac0bcd9989460eadc5d1b96e586649f1181870e227e",
+      "source_version": "01e3b252",
+      "content_hash": "f0cc42c3d49287c35a30dbe71dbad5a736497431b15144f81f183b7bb811d994",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T21:19:41.108Z"
+      "persisted_at": "2026-12-21T18:40:03.648Z"
     },
     "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title": {
       "item_id": "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title",
@@ -348584,14 +348589,14 @@
       "slug": "buresdv-cork",
       "platform": "github",
       "source_url": "https://github.com/buresdv/Cork",
-      "source_version": "3db58136",
-      "content_hash": "bab3321ead7d5001e53e4b3fdf0315cc1cc1fb67cd3ab6264f04a5275300149c",
+      "source_version": "a67a3e2a",
+      "content_hash": "a6351a81bf6514c354c9ea16ea981145e9326e488a9b1c1bf9c85b7af8dd35fe",
       "dossier_path": "07_PROJECT_LEARNING/buresdv-cork-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/buresdv-cork-learnings.md",
       "promoted_rules": [
         {
           "number": 3495,
-          "title": "~ Version Bump",
+          "title": "~ Version bump",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -348615,7 +348620,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T00:13:22.076Z",
+      "verified_at": "2026-12-21T18:39:53.511Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -348657,10 +348662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-architecture-intelligence-buresdv-cork-core-invariants.md",
       "title": "Architecture Intelligence: buresdv/Cork Core Invariants",
       "repository": "buresdv/Cork",
-      "source_version": "3db58136",
-      "content_hash": "3f20404a7adcab716c9aa44995eba030d5cb386831dc476eed7c4c2528db263d",
+      "source_version": "a67a3e2a",
+      "content_hash": "7b7a19022456d4847c4e1cb606e5633a75213ac7c0573a441c7f8acd452242ed",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T00:13:23.041Z"
+      "persisted_at": "2026-12-21T18:39:54.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork",
@@ -348669,10 +348674,10 @@
       "relative_path": "08_VERIFICATION/buresdv-cork-verification-protocol-empirical-defect-shield-for-buresdv-cork.md",
       "title": "Verification Protocol: Empirical Defect Shield for buresdv/Cork",
       "repository": "buresdv/Cork",
-      "source_version": "441c8b28",
-      "content_hash": "c9354c4bd4cae8616c2cc785196dc70f733533105f38027b910215166c70940d",
+      "source_version": "a67a3e2a",
+      "content_hash": "6e9664ae75cf4dc91874aa80c0703a903e38c8187c7781b03df1d05f9f342592",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:31:13.809Z"
+      "persisted_at": "2026-12-21T18:39:55.075Z"
     },
     "rule-10009": {
       "learning_id": "rule-10009",
@@ -348732,9 +348737,9 @@
       "title": "Architecture Intelligence: buresdv-cork-learnings Core Invariants",
       "repository": "buresdv-cork-learnings",
       "source_version": "HEAD",
-      "content_hash": "1770f2b41c8e41240b454d428af3e1dcb519742a0922bbd70e68db77a714f4d3",
+      "content_hash": "a915648368a4159a684e4d798ff7915d3b70801acf48de03d8cdfd9b6ee43a9d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T00:13:28.540Z"
+      "persisted_at": "2026-12-21T18:40:09.020Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork-learnings",
@@ -348744,9 +348749,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for buresdv-cork-learnings",
       "repository": "buresdv-cork-learnings",
       "source_version": "HEAD",
-      "content_hash": "74c1a5ff721f22fc4e2a44c268b2ee12aca13e90b726e26a1dd0053a4ac7f83d",
+      "content_hash": "3e2c62646c7895c2e98e17814a0d5d3d2436d8a90659263b5189b580fa485c76",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:31:25.302Z"
+      "persisted_at": "2026-12-21T18:40:09.274Z"
     },
     "rule-10010": {
       "learning_id": "rule-10010",
@@ -365153,10 +365158,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qwikdev-qwik-architecture-intelligence-qwikdev-qwik-core-invariants.md",
       "title": "Architecture Intelligence: QwikDev/qwik Core Invariants",
       "repository": "QwikDev/qwik",
-      "source_version": "ac0b8652",
-      "content_hash": "468d52a0fa8968a4fffe6311f088fab7d4302bf9b7007b5b6c2a21a1563c87fc",
+      "source_version": "ec8a2d35",
+      "content_hash": "857808c8c5c34d7acb166336ea110fdaca66c20f0fe4514a5c8b470214c514f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T17:07:43.337Z"
+      "persisted_at": "2026-12-21T18:39:55.414Z"
     },
     "rule-10400": {
       "learning_id": "rule-10400",
@@ -365218,9 +365223,9 @@
       "title": "Architecture Intelligence: qwikdev-qwik-learnings Core Invariants",
       "repository": "qwikdev-qwik-learnings",
       "source_version": "HEAD",
-      "content_hash": "f31150f90429f5b3c435a07685f57f0135cf01c0d301ce729637a991ab27f5e8",
+      "content_hash": "3e70279910b68e546ed6f11310255228dff8a331f9ed07778efdcbdaebff0ef4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T17:07:57.697Z"
+      "persisted_at": "2026-12-21T18:40:07.565Z"
     },
     "candidate_directive-tests-remove-ability-to-define-mocked-inputs-via-a-slice-argument": {
       "item_id": "candidate_directive-tests-remove-ability-to-define-mocked-inputs-via-a-slice-argument",
@@ -369785,10 +369790,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-search-distribution-intelligence-startrail-org-leann-core-in.md",
       "title": "Search & Distribution Intelligence: StarTrail-org/LEANN Core Invariants",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "ccc3510b",
-      "content_hash": "6c1f7d23fc194bb4bd6cd72e64e9f28e7a5bc11ba9b8d16226180722619db2dd",
+      "source_version": "01e3b252",
+      "content_hash": "6c7660972b43d1f62221585667fa1cf705fc1c83baecb7da16c3aaf831de9979",
       "domain_letter": "J",
-      "persisted_at": "2026-12-17T21:19:40.768Z"
+      "persisted_at": "2026-12-21T18:40:03.298Z"
     },
     "candidate_directive-chat-join-text-blocks-in-anthropicchat-ask-instead-of-reading-content-0": {
       "item_id": "candidate_directive-chat-join-text-blocks-in-anthropicchat-ask-instead-of-reading-content-0",
@@ -408565,13 +408570,13 @@
       "item_id": "candidate_directive-version-bump",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-D2N0-version-bump.md",
-      "title": "~ Version Bump",
+      "relative_path": "11_INBOX/candidate-directives/CD-DUJJ-version-bump.md",
+      "title": "~ Version bump",
       "repository": "buresdv-cork-learnings",
       "source_version": "HEAD",
-      "content_hash": "e67a66aa202110cc54558be96f759b63521688762cebf98064e8f4b9dd7d1bdd",
+      "content_hash": "9483f42b4477832c6fc0b1ff54d8261ab56b42877fe30a0bcbeb32ebf07f0c46",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T06:26:17.629Z"
+      "persisted_at": "2026-12-21T18:40:08.671Z"
     },
     "rule-11522": {
       "learning_id": "rule-11522",
@@ -551820,6 +551825,151 @@
       "content_hash": "cfd41717f0230c0cc8e7239fa48d43b2c5b6e25ce1b7f8783749987c82467bee",
       "domain_letter": "D",
       "persisted_at": "2026-12-21T18:29:02.033Z"
+    },
+    "learn-github-bee-san-ciphey": {
+      "learning_id": "learn-github-bee-san-ciphey",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "bee-san/Ciphey",
+      "repository": "bee-san/Ciphey",
+      "slug": "bee-san-ciphey",
+      "platform": "github",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "2081d04d",
+      "content_hash": "79ea8766a516da2c45d36b1fe8eeddedaed8d93fa613cd316f9f6acb69b3fc6f",
+      "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15317,
+          "title": "build(deps): bump rusqlite from 0.37.0 to 0.41.1",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-21T18:39:59.008Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15317": {
+      "learning_id": "rule-15317",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15317,
+      "title": "build(deps): bump rusqlite from 0.37.0 to 0.41.1",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "2081d04d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T18:39:59.008Z"
+    },
+    "candidate_directive-build-deps-bump-rusqlite-from-0-37-0-to-0-41-1": {
+      "item_id": "candidate_directive-build-deps-bump-rusqlite-from-0-37-0-to-0-41-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DY4Z-build-deps-bump-rusqlite-from-0-37-0-to-0-41-1.md",
+      "title": "build(deps): bump rusqlite from 0.37.0 to 0.41.1",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45fd0d5570ee64f52112d4c106d5a8ca359e93375d4ba4424841c330c854cf15",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T18:40:13.333Z"
+    },
+    "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
+      "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
+      "repository": "bee-san/Ciphey",
+      "source_version": "2081d04d",
+      "content_hash": "c624eabbe7e407bfb1d59640fe7087bf6adbbfe99393a93bce07dc4764ee6c20",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T18:40:00.000Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
+      "repository": "bee-san/Ciphey",
+      "source_version": "2081d04d",
+      "content_hash": "888a0e911745c9d005bb729cc345f34ac3a2e84668bc4fe5c108760799077db2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T18:40:00.329Z"
+    },
+    "rule-15318": {
+      "learning_id": "rule-15318",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15318,
+      "title": "ship partitioner and index_relayout in the Linux wheel",
+      "source_url": "https://github.com/StarTrail-org/LEANN",
+      "source_version": "01e3b252",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T18:40:02.286Z"
+    },
+    "candidate_directive-ship-partitioner-and-index_relayout-in-the-linux-wheel": {
+      "item_id": "candidate_directive-ship-partitioner-and-index_relayout-in-the-linux-wheel",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQ5Y-ship-partitioner-and-index_relayout-in-the-linux-wheel.md",
+      "title": "ship partitioner and index_relayout in the Linux wheel",
+      "repository": "StarTrail-org/LEANN",
+      "source_version": "01e3b252",
+      "content_hash": "dbad6893022931d166a6c694a2c566d30eacd963a3c6c9a55114f8409839ea43",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-21T18:40:03.000Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-quiet-attrs-stay-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-quiet-attrs-stay-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DTF9-empirical-invariant-guard-in-quiet-attrs-stay-md.md",
+      "title": "Empirical Invariant Guard in quiet-attrs-stay.md",
+      "repository": "qwikdev-qwik-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d8a2018509d1b5823cb974815286b72d04efba6100a2c87bf3808c5c7cf1aacd",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T18:40:07.222Z"
+    },
+    "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
+      "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e8b505e4c34ec481128c7eb9c042d3b0208b394d0cbe25ccd73606ac08fc7587",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T18:40:13.688Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/bee-san-ciphey-learnings-verification-protocol-empirical-defect-shield-for-bee-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bee-san-ciphey-learnings",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e0bd80a79666f9af2ccf6f6695560e5f79f9be41f22f8e735a53a671e33715f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T18:40:13.956Z"
     }
   },
   "ai-builder-brain": {

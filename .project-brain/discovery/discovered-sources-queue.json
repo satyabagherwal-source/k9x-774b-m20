@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T18:15:50.223Z",
+  "updated_at": "2026-12-21T18:40:12.919Z",
   "stats": {
-    "total_discovered": 21310,
-    "approved_pending_harvest": 20269,
+    "total_discovered": 21329,
+    "approved_pending_harvest": 20288,
     "harvested_count": 0,
     "rejected_count": 1041,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20247,
+      "COMMUNITY_AND_EXPERT": 20264,
       "OFFICIAL_DOCUMENTATION": 613,
-      "STANDARDS_AND_SPECIFICATIONS": 250,
+      "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 166,
       "LEGAL_AND_REGULATORY": 5,
@@ -461564,6 +461564,424 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
         "fileName": "ytsaurus-ytsaurus-learnings.md"
+      }
+    },
+    "SRC-47DD063BD530": {
+      "id": "SRC-47DD063BD530",
+      "url": "https://github.com/bee-san/Ciphey",
+      "title": "https://github.com/bee-san/Ciphey",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:09.641Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-56B526436132": {
+      "id": "SRC-56B526436132",
+      "url": "https://github.com/sym233/core-values-encoder/blob/a419ea532629782ebe7442a8682b72bb5ae3eab5/src/index.js",
+      "title": "https://github.com/sym233/core-values-encoder/blob/a419ea532629782ebe7442a8682b72bb5ae3eab5/src/index.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:09.807Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-35ED4A8A8D50": {
+      "id": "SRC-35ED4A8A8D50",
+      "url": "https://sym233.github.io/core-values-encoder",
+      "title": "https://sym233.github.io/core-values-encoder",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:09.987Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-567188C7075C": {
+      "id": "SRC-567188C7075C",
+      "url": "https://github.com/sym233/core-values-encoder",
+      "title": "https://github.com/sym233/core-values-encoder",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:10.151Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-9E3B98FBD417": {
+      "id": "SRC-9E3B98FBD417",
+      "url": "https://www.crockford.com/base32.html",
+      "title": "https://www.crockford.com/base32.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:10.325Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-1240B9D2DE54": {
+      "id": "SRC-1240B9D2DE54",
+      "url": "https://philzimmermann.com/docs/human-oriented-base-32-encoding.txt",
+      "title": "https://philzimmermann.com/docs/human-oriented-base-32-encoding.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:10.485Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-39BA967F45A8": {
+      "id": "SRC-39BA967F45A8",
+      "url": "https://rfc.zeromq.org/spec/32",
+      "title": "https://rfc.zeromq.org/spec/32",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:10.645Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-0E73380337DE": {
+      "id": "SRC-0E73380337DE",
+      "url": "https://github.com/user-attachments/assets/773847dd-e2ce-4467-b78d-d3cb3c0cbc0f",
+      "title": "https://github.com/user-attachments/assets/773847dd-e2ce-4467-b78d-d3cb3c0cbc0f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:10.823Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-70CA2C75569F": {
+      "id": "SRC-70CA2C75569F",
+      "url": "https://github.com/rusqlite/rusqlite",
+      "title": "https://github.com/rusqlite/rusqlite",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:10.982Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-72B8DEB4C53C": {
+      "id": "SRC-72B8DEB4C53C",
+      "url": "https://github.com/rusqlite/rusqlite/releases",
+      "title": "https://github.com/rusqlite/rusqlite/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:11.148Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-341AC7CAF1F4": {
+      "id": "SRC-341AC7CAF1F4",
+      "url": "https://github.com/rusqlite/rusqlite/blob/master/Changelog.md",
+      "title": "https://github.com/rusqlite/rusqlite/blob/master/Changelog.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:11.321Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-427BD0B00471": {
+      "id": "SRC-427BD0B00471",
+      "url": "https://github.com/rusqlite/rusqlite/compare/v0.37.0...v0.41.1",
+      "title": "https://github.com/rusqlite/rusqlite/compare/v0.37.0...v0.41.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:11.478Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-0025C790018F": {
+      "id": "SRC-0025C790018F",
+      "url": "https://github.com/hasenbanck/lzma-rust2/compare/v0.21.0...v0.25.0",
+      "title": "https://github.com/hasenbanck/lzma-rust2/compare/v0.21.0...v0.25.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:11.850Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-A2BCF4B2A461": {
+      "id": "SRC-A2BCF4B2A461",
+      "url": "https://github.com/rust-lang/log",
+      "title": "https://github.com/rust-lang/log",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:12.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-803484D4A294": {
+      "id": "SRC-803484D4A294",
+      "url": "https://github.com/rust-lang/log/releases",
+      "title": "https://github.com/rust-lang/log/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:12.186Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-697ED3000F73": {
+      "id": "SRC-697ED3000F73",
+      "url": "https://github.com/rust-lang/log/blob/main/CHANGELOG.md",
+      "title": "https://github.com/rust-lang/log/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:12.346Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-BD0109E58DFF": {
+      "id": "SRC-BD0109E58DFF",
+      "url": "https://github.com/rust-lang/log/compare/0.4.34...v0.4.35",
+      "title": "https://github.com/rust-lang/log/compare/0.4.34...v0.4.35",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:12.520Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-C7CBE1A1D647": {
+      "id": "SRC-C7CBE1A1D647",
+      "url": "https://www.rfc-editor.org/rfc/rfc9285",
+      "title": "IETF RFC 9285",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:12.744Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-3C5511847150": {
+      "id": "SRC-3C5511847150",
+      "url": "https://www.rfc-editor.org/rfc/rfc1924",
+      "title": "IETF RFC 1924",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:40:12.919Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
       }
     }
   }

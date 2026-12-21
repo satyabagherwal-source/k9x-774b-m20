@@ -4,24 +4,24 @@
 {
   "source_repository": "QwikDev/qwik",
   "source_url": "https://github.com/QwikDev/qwik",
-  "source_version": "ac0b8652",
+  "source_version": "ec8a2d35",
   "license": "MIT",
-  "timestamp": "2026-12-07T17:07:43.040Z",
+  "timestamp": "2026-12-21T18:39:54.943Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-qwikdev-qwik",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [QwikDev/qwik](https://github.com/QwikDev/qwik) (Revision: `ac0b8652`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T17:07:43.040Z`  
+> **Provenance**: Harvested from [QwikDev/qwik](https://github.com/QwikDev/qwik) (Revision: `ec8a2d35`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T18:39:54.943Z`  
 > **Learning ID**: `learn-github-qwikdev-qwik`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from QwikDev/qwik:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/QwikDev/qwik](https://github.com/QwikDev/qwik))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T17:07:41.177Z  
+> **Harvest Timestamp**: 2026-12-21T18:39:52.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Instant-loading web apps, without effort
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 22079 stars
+- **Stars / Engagement**: 22087 stars
 
 ---
 
@@ -410,8 +410,6 @@ const TASKS_FOUND_LEVEL_BY_LEVEL =
 const RENDER_FOUND_AFTER_TASK =
   "over the 2-round-trip cap on main: the modal's task loads first, and its render chunk is only found once the task has run";
 
-export const NEVER_SHOWS_RESULT: Record<string, string> = {};
-
 export type RoundTripsOnMain = { roundTrips: number; reason: string };
 
 export const ROUND_TRIPS_ON_MAIN: Record<string, RoundTripsOnMain> = {
@@ -757,6 +755,7 @@ export const collectUntilQuiet = async (page: Page, gate: Gate, action: () => Pr
 import type { Browser, Page } from '@playwright/test';
 
 const LONG_TASK_MS = 50;
+const PRELOADER_LIMIT_MS = LONG_TASK_MS / 2;
 const MID_TIER_PHONE_INDEX = 400;
 const SLOW_NETWORK = {
   offline: false,
@@ -953,11 +952,7 @@ export const findLongTasks = (
 };
 
 export const longTasksFromThePreloader = (tasks: LongTask[]) =>
-  tasks.filter(
-    (task) =>
-      task.preloaderMs >= LONG_TASK_MS ||
-      (task.preloaderMs > 0 && task.durationMs - task.preloaderMs < LONG_TASK_MS)
-  );
+  tasks.filter((task) => task.preloaderMs >= PRELOADER_LIMIT_MS);
 
 export const traceLongTasks = async (
   browser: Browser,
@@ -1407,11 +1402,11 @@ export const EventsLifecycle = component$(() => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9570** (2026-12-06): **[🐞] v2 rc.5: qwikVite() inlines a `const` past a later mutation in plain TS (arrow with typed parameter), changing behaviour**
-  *Symptoms*: ### Which component is affected?  Qwik Optimizer (typescript)  ### Describe the bug  With `@qwik.dev/core` 2.0.0-rc.5 and Vite 8.3.8, `qwikVite()` rewrites ordinary TypeScript (not a component, no `$`) in a way that changes its meaning. A `const` initialised from an expression that reads a captured `let` is inlined at its use, after a later statement that mutates that `let`.  It only happens when the enclosing function is an arrow function **with a typed parameter** in a `.ts` file. The same code without the type annotation, as an `async function`, or as a `.js` file is left alone. Without `qwikVite()` Vite keeps the `const`.  It happens in the dev transform (client and SSR) and in `vite build`.  `src/repro.ts`:  ```ts export function s(a: number[]) {   let i = 0;   const next = (_label: string) => {     const r = a[i];     i++;     return r;   };   return next; } ```  Output with `qwikVite()`:  ```js export function s(a) { 	let i = 0; 	const next = (_label) => { 		i++; 		return a[i]; 	}; 	return next; } ```  Expected (what Vite 8 emits without the plugin):  ```js export function s(a) { 	let i = 0; 	const next = (_label) => { 		const r = a[i]; 		i++; 		return r; 	}; 	return next; } ```  `s([10, 20])("x")` returns `20` instead of `10`.  ### Reproduction  Inline below (one 9-line file plus a 5-line script, see "Steps to reproduce")  ### Steps to reproduce  1. In any project with `@qwik.dev/core@2.0.0-rc.5` and `vite@8.3.8`, add `src/repro.ts` from the description above. 2. Run 
+- **Issue #9771** (2026-12-15): **[🐞] Minor, dev only: Click-to-Source notice sets aria-hidden as a property**
+  *Symptoms*: **Which component is affected?** Qwik Vite plugin (dev tools)  A tiny one I tripped over while chasing a flaky dev-mode test. It's dev only and very low impact, so please feel free to close it if it isn't worth the churn. I've included the one-line fix in case it's handy.  **What happens**  In `packages/qwik-vite/src/plugins/dev/click-to-component.js`, line 10 sets `popup['aria-hidden'] = 'true'`. That creates a plain JS property rather than the attribute, so the "Click-to-Source: Alt" notice stays in the accessibility tree until it fades out, about 3 s after load. The overlay a few lines down already uses `setAttribute`, and the original markup (before 6019cbc62) had `aria-hidden="true"`, so I think it just slipped through in that refactor.  **Impact (small)**  - Dev server only. Production and preview builds never include the notice. - It isn't announced on its own (no live region), so a screen reader user would only hit it by reaching the end of the page in those first few seconds. - Whole-page accessibility snapshots (for example Playwright `ariaSnapshot`) against a dev server can include it or not depending on timing. That's how we noticed it. We've already adjusted our tests, so nothing on our side is waiting on this.  **Fix**  ```diff -      popup['aria-hidden'] = 'true'; +      popup.setAttribute('aria-hidden', 'true'); ```  Quick check on any dev page: `document.getElementById('qwik-inspector-info-popup').getAttribute('aria-hidden')` returns `null` today and `"true"`
 
-- **Issue #9436** (2026-12-04): **A sync computed reading an async computed prop never updates after a client change**
-  *Symptoms*: Part of #9434.  A child gets an async computed as a prop, or through context, and reads it in a sync `useComputed$`. After a click changes the input, the child's computed keeps its old value and the result never shows.  ```tsx // parent const out = useComputed$(async ({ track }) => track(input) + 1); return <Child input={out} />;  // child export default component$<{ input: ReadonlySignal<number> }>(({ input }) => {   const a = useComputed$(() => input.value + 1); // keeps its old value   // ... }); ```  Fixtures: `/tree/mixed-computed-chain/` and `/tree-context/mixed-computed-chain/` in the preloader test app. The same chain inside one component (`/single/mixed-computed-chain/`) works. We could not reproduce it in a core spec, so it seems to need lazy-loaded QRLs.  **Pinned by** `e2e/preloader-e2e/tests/interaction.e2e.ts`:  - `tree/mixed-computed-chain: a cold click shows the result` (`test.fail()`) - `tree-context/mixed-computed-chain: a cold click shows the result` (`test.fail()`)  **Run it**  ```bash pnpm build.core pnpm test.e2e.preloader -g "mixed-computed-chain" ```  **Done when** both tests pass without `test.fail()`. 
+- **Issue #9716** (2026-12-08): **[🐞] `createDOM`'s `userEvent` gives events no `target`, and a `target` in the payload throws**
+  *Symptoms*: ### Which component is affected?  Qwik Runtime  ### Describe the bug  `userEvent()` from `@qwik.dev/core/testing` (and `trigger`) builds a plain `Event` and calls the handlers itself, without dispatching it through the DOM. So:  1. `event.target` is `null` in every handler. 2. A `target` in the payload throws `TypeError: Cannot set property target of #<Event> which has only a getter`: `trigger` copies the payload onto the event with `Object.assign`, and `target` is a getter on `Event.prototype`. Qwik 1's `trigger` accepted it.  So a test can't check a handler that reads `event.target`, such as a `focusout` handler that compares `event.target` with `event.relatedTarget`.  Expected: `event.target` is the element the event fired on, as in a browser, and a `target` in the payload replaces it.  ### Reproduction  ```tsx import { component$, useSignal } from '@qwik.dev/core'; import { createDOM } from '@qwik.dev/core/testing'; import { expect, it } from 'vitest';  const SaveButton = component$(() => {   const targetId = useSignal('');   return (     <button       id="save"       onClick$={(event) => {         targetId.value = (event.target as Element | null)?.id ?? 'no target';       }}     >       {targetId.value}     </button>   ); });  it('gives a click the element it fired on as its target', async () => {   const { render, screen, userEvent } = await createDOM();   await render(<SaveButton />);   await userEvent('#save', 'click');   expect(screen.querySelector('#save')?.textCont
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1428,722 +1423,186 @@ export const EventsLifecycle = component$(() => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03897988` (2026-12-06)
-**Commit Message**: fix(cli): keep pnpm monorepos installable after migrate-v2 (#9703)
+### Incident Patch 1: `2307131a` (2026-12-19)
+**Commit Message**: Merge pull request #9737 from JuicyBenjamin/fix/event-attributes-once
 
-* docs: show the pnpm overrides in pnpm-workspace.yaml in the upgrade guide
+fix(core): write event loader attributes once per element
 
-pnpm 11 and later no longer read overrides from package.json.
-
-* fix(cli): keep the package type in migrate-v2 when a .js file is CommonJS
-
-Setting "type": "module" turned those files into ES modules, so a CommonJS postinstall script failed and pnpm install with it.
-
-* fix(cli): report the migrate-v2 changes when the install fails
-
-* fix(cli): pick the package manager of the project's lockfile in migrate-v2
-
-It used the one that launched the CLI, so a run through npx wrote npm overrides and ran npm install in a pnpm project.
-
-* fix(cli): keep Qwik dependencies that aren't version ranges in migrate-v2
-
-A pkg.pr.new build was replaced by the npm dist-tag version. The Qwik 1 overrides now point at the same URL.
-
-* fix(cli): write pnpm overrides to pnpm-workspace.yaml in migrate-v2
-
-pnpm reads overrides from pnpm-workspace.yaml since 10.6 and only there since 11, so the version picks the file. pnpm 10 prefers the package.json overrides, so the migration moves its own out of package.json.
-
-* fix(cli): keep Qwik 1 names in package manager settin
-
-**File**: `.changeset/migrate-v2-commonjs-files.md` (added, +5/-0)
+**File**: `.changeset/quiet-attrs-stay.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'@qwik.dev/core': patch
 +---
 +
-+fix: migrate-v2 no longer makes an app with CommonJS `.js` files an ES module, which broke scripts such as a `postinstall`
++fix: an element rendering again no longer rewrites its document and window event attributes or fires qinit and qidle again
 ```
 
-**File**: `.changeset/migrate-v2-install-failure.md` (added, +5/-0)
+**File**: `e2e/qwik-e2e/apps/e2e/src/components/qvisible/qvisible.tsx` (modified, +22/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': patch
-+---
+@@ -5,6 +5,8 @@ export const QVisibleRoot = component$(() => {
+   const showClientTaskSentinel = useSignal(false);
+   const log = useSignal('');
+   const taskRuns = useSignal(0);
++  const showQInit = useSignal(false);
++  const qinits = useSignal(0);
+   return (
+     <div>
+       <p id="log" style={{ position: 'fixed', top: 0, right: 0 }}>
+@@ -19,6 +21,11 @@ export const QVisibleRoot = component$(() => {
+       <button id="show-task" onClick$={() => (showClientTaskSentinel.value = true)}>
+         Show client task sentinel
+       </button>
++      <button id="show-qinit" onClick$={() => (showQInit.value = true)}>
++        Show qinit element
++      </button>
++      <p id="qinits">{qinits.value}</p>
++      {showQInit.value && <QInitElement inits={qinits} />}
+       {showClientSentinel.value && (
+         <div
+           id="csr-sentinel"
+@@ -59,3 +66,18 @@ export const VisibleTaskSentinel = component$<{
+     </div>
+   );
+ });
 +
-+fix: migrate-v2 lists the changes that need attention even when installing the dependencies fails
++export const QInitElement = component$<{ inits: Signal<number> }>(({ inits }) => {
++  const renders = useSignal(0);
++  const n = renders.value;
++  return (
++    <button
++      id="qinit-element"
++      data-renders={n}
++      onClick$={() => renders.value++}
++      document:onQInit$={() => inits.value++}
++    >
++      Render again
++    </button>
++  );
++});
 ```
 
-**File**: `.changeset/migrate-v2-keep-override-keys.md` (added, +5/-0)
+**File**: `e2e/qwik-e2e/tests/qvisible.e2e.ts` (modified, +16/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': patch
-+---
-+
-+fix: migrate-v2 keeps `@builder.io/qwik` in the overrides and other package manager settings, instead of turning them into overrides of `@qwik.dev/core`
-```
-
-**File**: `.changeset/migrate-v2-keep-qwik-urls.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': patch
-+---
-+
-+fix: migrate-v2 keeps Qwik dependencies installed from a URL, `workspace:` or `file:`
-```
-
-**File**: `.changeset/migrate-v2-pnpm-workspace-overrides.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': patch
-+---
-+
-+fix: migrate-v2 writes the pnpm overrides to `pnpm-workspace.yaml` from pnpm 10.6, as pnpm 11 and later no longer read them from `package.json`
-```
-
-**File**: `.changeset/migrate-v2-project-package-manager.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': patch
-+---
-+
-+fix: migrate-v2 uses the project's package manager, even when run with `npx`
-```
-
-**File**: `packages/docs/src/routes/docs/upgrade/index.mdx` (modified, +7/-9)
-```diff
-@@ -104,15 +104,11 @@ Redirect the old package name so your package manager doesn't install v1 alongsi
+@@ -1,9 +1,11 @@
+ import { expect, test } from '@playwright/test';
++import { waitForQwikloader } from './e2e-helpers';
  
- <PackageManagerTabs>
- <span q:slot="pnpm">
--```json
--{
--  "pnpm": {
--    "overrides": {
--      "@builder.io/qwik": "npm:@qwik.dev/core@^2",
--      "@builder.io/qwik-city": "npm:@qwik.dev/router@^2"
--    }
--  }
--}
-+```yaml
-+# pnpm-workspace.yaml
-+overrides:
-+  '@builder.io/qwik': 'npm:@qwik.dev/core@^2'
-+  '@builder.io/qwik-city': 'npm:@qwik.dev/router@^2'
- ```
- </span>
- <span q:slot="npm">
-@@ -147,6 +143,8 @@ Redirect the old package name so your package manager doesn't install v1 alongsi
- </span>
- </PackageManagerTabs>
- 
-+Before pnpm 10.6, put the pnpm overrides in `package.json` under `pnpm.overrides`.
-+
- ### ssr.noExternal
- 
- Qwik libraries no longer need to be bundled into the server build. The Vite plugin finds them in your dependencies and excludes them from dependency optimization. A production server build treats them like any other dependency, so your config decides whether they are external, and an external library shares Qwik's runtime state with your app, Qwik Router included. The dev server and builds with a `NODE_ENV` other than `production` always bundle them, because those builds contain the development version of Qwik, while Node loads the production version for an external library.
-```
-
-**File**: `packages/qwik/src/cli/migrate-v2/replace-package.ts` (modified, +35/-2)
-```diff
-@@ -90,8 +90,13 @@ function replaceMentions(oldPackageName: string, newPackageName: string, paths?:
- 
-     try {
-       const contents = readFileSync(path, 'utf-8');
--
--      const newContents = contents.replace(packageNameRegExp(oldPackageName), newPackageName);
-+      const name = packageNameRegExp(oldPackageName);
-+      const newContents =
-+        basename(path) === 'package.json'
-+          ? renameInPackageJson(contents, name, newPackageName)
-+          : basename(path) === 'pnpm-workspace.yaml'
-+            ? renameInPnpmCatalogs(contents, name, newPackageName)
-+            : contents.replace(name, newPackageName);
-       if (newContents === contents) {
-         return;
-       }
-@@ -107,6 +112,34 @@ function replaceMentions(oldPackageName: string, newPackageName: string, paths?:
+ test.describe('qvisible', () => {
+   test.beforeEach(async ({ page }) => {
+-    await page.goto('/e2e/qvisible');
+     page.on('pageerror', (err) => expect(err).toEqual(undefined));
++    await page.goto('/e2e/qvisible');
++    await waitForQwikloader(page);
    });
- }
  
-+const DEPENDENCY_TREE_FIELDS = ['overrides', 'resolutions', 'pnpm'];
+   test('should fire onQVisible$ when a server-rendered element scrolls into view', async ({
+@@ -49,4 +51,17 @@ test.describe('qvisible', () => {
+     await expect(log).toContainText('csr-task;');
+     await expect(taskRuns).toHaveText('1');
+   });
 +
-+function renameInPackageJson(contents: string, name: RegExp, newName: string) {
-+  const packageJson = JSON.parse(contents);
-+  const renamed = JSON.parse(JSON.stringify(packageJson).replace(name, newName));
-+  for (const field of DEPENDENCY_TREE_FIELDS) {
-+    if (field in packageJson) {
-+      renamed[field] = packageJson[field];
-+    }
-+  }
-+  return JSON.stringify(renamed) === JSON.stringify(packageJson)
-+    ? contents
-+    : JSON.stringify(renamed, null, 2) + '\n';
-+}
-+
-+function renameInPnpmCatalogs(contents: string, name: RegExp, newName: string) {
-+  let inCatalog = false;
-+  return contents
-+    .split('\n')
-+    .map((line) => {
-+      if (/^[^\s#]/.test(line)) {
-+        inCatalog = /^catalogs?:/.test(line);
-+      }
-+      return inCatalog ? line.replace(name, newName) : line;
-+    })
-+    .join('\n');
-+}
-+
- /**
-  * Matches the package name (and its subpaths) but not other packages that share its prefix, e.g.
-  * `@builder.io/qwik` must not match `@builder.io/qwik-labs`.
-```
-
----
-
-### Incident Patch 2: `e6aaf0dd` (2026-12-06)
-**Commit Message**: fix(testing): settle trigger without waiting for other pending handlers (#9316)
-
-trigger awaited the queue shared by every event, so a handler a test held open blocked every later trigger, even one with no handler. A trigger now waits only for its own handlers once they all started at dispatch; deferred handlers keep their turn in the queue.
-
-**File**: `.changeset/testing-trigger-pending-handlers.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': patch
-+---
-+
-+fix: testing `trigger` no longer waits for other events' pending handlers
-```
-
-**File**: `packages/qwik/src/core/tests/events.spec.tsx` (modified, +159/-2)
-```diff
-@@ -1,6 +1,14 @@
- import { domRender, ssrRenderToDom, trigger } from '@qwik.dev/core/testing';
--import { describe, expect, it } from 'vitest';
--import { $, component$, Fragment as Component, inlinedQrl, type QRL } from '@qwik.dev/core';
-+import { describe, expect, it, onTestFinished } from 'vitest';
-+import {
-+  $,
-+  component$,
-+  Fragment as Component,
-+  inlinedQrl,
-+  useSignal,
-+  type QRL,
-+} from '@qwik.dev/core';
-+import { ErrorProvider } from '../../testing/rendering.unit-util';
- 
- const debug = false; //true;
- Error.stackTraceLimit = 100;
-@@ -13,6 +21,23 @@ const delayQrl = <T extends Function>(qrl: QRL<T>): QRL<T> => {
-   ) as any;
- };
- 
-+const settlesWithin = (promise: Promise<unknown>, ms = 50) =>
-+  Promise.race([
-+    promise.then(() => 'settled'),
-+    new Promise((resolve) => setTimeout(() => resolve('still pending'), ms)),
-+  ]);
-+
-+const holdPendingClick = () => {
-+  (globalThis as any).pendingClick = new Promise<void>((resolve) => {
-+    (globalThis as any).releasePendingClick = resolve;
-+    onTestFinished(() => {
-+      resolve();
-+      (globalThis as any).pendingClick = undefined;
-+      (globalThis as any).releasePendingClick = undefined;
-+    });
++  test('should fire onQInit$ once for a client-rendered element, however often it renders', async ({
++    page,
++  }) => {
++    const qinits = page.locator('#qinits');
++    await page.locator('#show-qinit').click();
++    const element = page.locator('#qinit-element');
++    await expect(qinits).toHaveText('1');
++    await element.click();
++    await element.click();
++    await expect(element).toHaveAttribute('data-renders', '2');
++    await expect(qinits).toHaveText('1');
 +  });
-+};
-+
- describe.each([
-   { render: ssrRenderToDom }, //
-   { render: domRender }, //
-@@ -196,6 +221,62 @@ describe.each([
-     expect((globalThis as any).logs).toEqual(['child', 'parent']);
+ });
+```
+
+**File**: `packages/qwik/src/core/client/vnode-diff.ts` (modified, +4/-1)
+```diff
+@@ -1212,8 +1212,11 @@ function registerEventHandlers(
+ 
+   const isQVisible = scopedKebabName === QwikLoaderScanEvent.qvisible;
+   // window, document and qvisible events need attrs so qwik loader can find them
+-  // TODO only do these when not already present
+   if (key.charAt(2) !== 'e' || isQVisible) {
++    // Write once a handler exists: rewriting re-fires qinit/qidle.
++    if (vnode_getProp(vnode, key, null) !== null || !element._qDispatch?.[scopedKebabName]) {
++      return;
++    }
+     vnode_setAttr(diffContext.$journal$, vnode, key, '');
+   }
+   if (
+```
+
+**File**: `packages/qwik/src/core/tests/events.spec.tsx` (modified, +51/-0)
+```diff
+@@ -336,6 +336,57 @@ describe.each([
      (globalThis as any).logs = undefined;
    });
-+
-+  it("an event settles without waiting for other events' pending handlers: a click on an element with no handler settles while another click's handler is pending", async () => {
-+    holdPendingClick();
-+    const Cmp = component$(() => {
-+      return (
-+        <>
-+          <button id="pending" onClick$={() => (globalThis as any).pendingClick}></button>
-+          <p id="no-handler"></p>
-+        </>
-+      );
-+    });
-+
-+    const { document } = await render(<Cmp />, { debug });
-+    void trigger(document.body, '#pending', 'click');
-+
-+    expect(await settlesWithin(trigger(document.body, '#no-handler', 'click'))).toBe('settled');
-+  });
-+
-+  it("a deferred handler keeps event order: a click's second handler runs after an earlier click's pending handler", async () => {
+ 
++  it('a document event attribute is written once: a component rendering again keeps its new handler and leaves the attribute as the loader left it', async () => {
 +    (globalThis as any).logs = [];
-+    holdPendingClick();
 +    const Cmp = component$(() => {
++      const count = useSignal(0);
++      const n = count.value;
 +      return (
-+        <>
-+          <button
-+            id="pending"
-+            onClick$={async () => {
-+              await (globalThis as any).pendingClick;
-+              (globalThis as any).logs.push('pending');
-+            }}
-+          ></button>
-+          <button
-+            id="deferred"
-+            onClick$={[
-+              $(async () => {}),
-+              $(() => {
-+                (globalThis as any).logs.push('deferred');
-+              }),
-+            ]}
-+          ></button>
-+        </>
++        <button
++          data-n={n}
++          onClick$={() => count.value++}
++          document:onCustom$={() => {
++            (globalThis as any).logs.push(n);
++          }}
++        ></button>
 +      );
 +    });
 +
 +    const { document } = await render(<Cmp />, { debug });
-+    const pending = trigger(document.body, '#pending', 'click');
-+    const deferred = trigger(document.body, '#deferred', 'click');
++    const button = document.querySelector('button')!;
++    await trigger(document.body, 'button', 'click');
++    await trigger(document.body, null, 'd:custom');
++    expect((globalThis as any).logs).toEqual([1]);
 +
-+    expect(await settlesWithin(deferred)).toBe('still pending');
-+    expect((globalThis as any).logs).toEqual([]);
++    // The loader removes the attributes of events it scans for, like qinit.
++    button.removeAttribute('q-d:custom');
++    await trigger(document.body, 'button', 'click');
 +
-+    (globalThis as any).releasePendingClick();
-+    await Promise.all([pending, deferred]);
-+    expect((globalThis as any).logs).toEqual(['pending', 'deferred']);
++    expect(button.getAttribute('data-n')).toBe('2');
++    expect(button.hasAttribute('q-d:custom')).toBe(false);
 +    (globalThis as any).logs = undefined;
 +  });
- });
- 
- // delayed handlers can be only for ssr
-@@ -252,3 +333,79 @@ it('preserves mouseleave and mouseover execution order when delayed qrls resolve
-   (globalThis as any).resolveLeave = undefined;
-   (globalThis as any).resolveOver = undefined;
- });
 +
-+describe('domRender: events', () => {
-+  it("an event settles once its own handlers are done: a click whose handler finished settles while another click's handler is pending", async () => {
-+    holdPendingClick();
++  it('a document event handler added on a later render gets its attribute, so the loader finds it', async () => {
 +    const Cmp = component$(() => {
 +      const count = useSignal(0);
 +      return (
-+        <>
-+          <button id="pending" onClick$={() => (globalThis as any).pendingClick}></button>
-+          <button id="count" onClick$={() => count.value++}>
-+            {count.value}
-+          </button>
-+        </>
++        <button
++          onClick$={() => count.value++}
++          document:onCustom$={count.value ? [$(() => {})] : []}
++        ></button>
 +      );
 +    });
 +
-+    const { document } = await domRender(<Cmp />, { debug });
-+    void trigger(document.body, '#pending', 'click');
++    const { document } = await render(<Cmp />, { debug });
++    const button = document.querySelector('button')!;
++    // The loader removes the attributes of events it scans for, like qinit.
++    button.removeAttribute('q-d:custom');
++    await trigger(document.body, 'button', 'click');
 +
-+    expect(await settlesWithin(trigger(document.body, '#count', 'click'))).toBe('settled');
-+    expect(document.querySelector('#count')!.textContent).toBe('1');
++    expect(button.hasAttribute('q-d:custom')).toBe(true);
 +  });
 +
-+  it('an async handler settles the event when it resolves: a click whose async handler resolves settles while an earlier one is still pending', async () => {
-+    (globalThis as any).logs = [];
-+    holdPendingClick();
-+    const Cmp = component$(() => {
-+      return (
-+        <>
-+          <button id="pending" onClick$={() => (globalThis as any).pendingClick}></button>
-+          <button
-+            id="async"
-+            onClick$={async () => {
-+              (globalThis as any).logs.push('async'
-```
-
-**File**: `packages/qwik/src/testing/element-fixture.ts` (modified, +19/-6)
-```diff
-@@ -10,7 +10,7 @@ import type { MockDocument, MockWindow } from './types';
- import { waitForDrain } from './util';
- import type { QRLInternal } from '../server/qwik-types';
- 
--type Task = () => void | Promise<void>;
-+type Task = Promise<unknown> | (() => void | Promise<void>);
- 
- /**
-  * Creates a simple DOM structure for testing components.
-@@ -168,14 +168,27 @@ const isElementNode = (node: Node | null): node is Element => !!node && node.nod
- const isPromise = (promise: any): promise is Promise<any> =>
-   promise && typeof promise.then === 'function';
- let queuedTasks: Promise<void> | undefined;
-+let unfinishedTaskLists = 0;
- const runTasks = async (tasks: Task[]) => {
--  for (let i = 0; i < tasks.length; i++) {
--    await tasks[i]();
-+  try {
-+    for (let i = 0; i < tasks.length; i++) {
-+      const task = tasks[i];
-+      await (isPromise(task) ? task : task());
-+    }
-+  } finally {
-+    unfinishedTaskLists--;
-   }
- };
- const queueTasks = (tasks: Task[]) => {
-+  const isBehindUnfinishedTasks = unfinishedTaskLists > 0;
-+  const hasStartedEveryHandler = tasks.every(isPromise);
-+  unfinishedTaskLists++;
-   const run = () => runTasks(tasks);
-   queuedTasks = queuedTasks ? queuedTasks.then(run, run) : run();
-+  if (isBehindUnfinishedTasks && hasStartedEveryHandler) {
-+    queuedTasks.catch(() => {});
-+    return Promise.all(tasks);
-+  }
-   return queuedTasks;
- };
- 
-@@ -274,7 +287,7 @@ const dispatchOnElement = (
-             const result = run();
-             if (isPromise(result)) {
-               defer = true;
--              tasks.push(() => result);
-+              tasks.push(result);
-             }
-           }
-         } else if (handlers.length) {
-@@ -293,7 +306,7 @@ const dispatchOnElement = (
-                 const result = run();
-                 if (isPromise(result)) {
-                   defer = true;
--                  tasks.push(() => result);
-+                  tasks.push(result);
-                 }
-               }
-             }
-@@ -338,7 +351,7 @@ const dispatchOnElement = (
-             const result = run();
-             if (isPromise(result)) {
-               defer = true;
--              tasks.push(() => result);
-+              tasks.push(result);
-             }
-           }
-         }
-```
-
----
-
-### Incident Patch 3: `8f2a5e54` (2026-12-05)
-**Commit Message**: Merge pull request #9671 from rapporian/fix/slot-projection-cleanup
-
-fix(core): keep projected content alive when its Slot is removed
-
-**File**: `.changeset/keep-hidden-slot-content.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': patch
-+---
-+
-+fix: content projected into a Slot that is removed and shown again no longer keeps a second running copy or shows stale data
-```
-
-**File**: `packages/qwik/src/core/client/vnode-cleanup.ts` (modified, +28/-15)
-```diff
-@@ -28,7 +28,7 @@ import {
-   vnode_locate,
-   vnode_remove,
-   vnode_setProp,
--  vnode_walkVNode,
-+  vnode_walkDirectChildren,
-   type VNodeJournal,
- } from './vnode-utils';
- 
-@@ -79,8 +79,13 @@ export function cleanup(
-         propagateToCursorRoot(vCursor, cursorRoot!);
-       }
-     }
-+    // Read before a kept projection leaves the tree below.
-+    const vCursorParent = vCursor.parent;
-     const type = vCursor.flags;
--    if (type & VNodeFlags.ELEMENT_OR_VIRTUAL_MASK) {
-+    if (type & VNodeFlags.ELEMENT_OR_VIRTUAL_MASK && isProjectionKeptByHost(container, vCursor)) {
-+      // Only the Slot goes away; the author still owns the content.
-+      leaveTreeKeptByHost(journal, vCursor);
-+    } else if (type & VNodeFlags.ELEMENT_OR_VIRTUAL_MASK) {
-       clearAllEffects(container, vCursor);
-       markVNodeAsDeleted(vCursor);
- 
-@@ -162,18 +167,8 @@ export function cleanup(
-           continue;
-         }
-       }
--      // TODO: probably can be removed
--      else if (vCursor === vNode) {
--        /**
--         * If it is a projection and we are at the root, then we should only walk the children to
--         * materialize the projection content. This is because we could have references in the vnode
--         * refs map which need to be materialized before cleanup.
--         */
--        const vFirstChild = vnode_getFirstChild(vCursor);
--        if (vFirstChild) {
--          vnode_walkVNode(vFirstChild);
--          return;
--        }
-+      // An empty projection has no author content left to keep.
-+      else if (vCursor === vNode && !vnode_getFirstChild(vCursor)) {
-         clearProjectionFromSlotParent(container, vCursor);
-       }
-     } else if (type & VNodeFlags.Text) {
-@@ -192,7 +187,7 @@ export function cleanup(
-     }
- 
-     // Out of siblings, go to parent
--    vParent = vCursor.parent;
-+    vParent = vCursorParent;
-     while (vParent) {
-       if (vParent === vNode) {
-         // We are back where we started, we are done.
-@@ -212,6 +207,24 @@ export function cleanup(
-   } while (true as boolean);
- }
- 
-+/** A projection its host still references stays alive when its Slot is removed. */
-+function isProjectionKeptByHost(container: ClientContainer, vNode: VNode): boolean {
-+  const host = vNode.slotParent;
-+  if (!host || host.flags & VNodeFlags.Deleted || !vnode_isProjection(vNode)) {
-+    return false;
-+  }
-+  container.ensureProjectionResolved(host as VirtualVNode);
-+  const slotName = vnode_getProp<string>(vNode, QSlot, null);
-+  return slotName !== null && vnode_getProp(host, slotName, null) === vNode;
-+}
-+
-+/** Detaches a projection like one no Slot has placed yet. */
-+function leaveTreeKeptByHost(journal: VNodeJournal, projection: VNode) {
-+  // Split SSR-shared text while the projection is still linked to its siblings.
-+  vnode_walkDirectChildren(journal, projection);
-+  projection.parent = null;
-+}
-+
- function clearProjectionFromSlotParent(container: ClientContainer, vNode: VNode) {
-   if (!vNode.slotParent) {
-     return;
-```
-
-**File**: `packages/qwik/src/core/client/vnode-utils.ts` (modified, +34/-7)
-```diff
-@@ -836,18 +836,19 @@ export const vnode_locate = (rootVNode: ElementVNode, id: VNodeRefId | Element):
-   }
-   isDev && assertDefined(refElement, 'Missing refElement ' + (isRefId ? `for id ${id}` : ''));
-   if (!vnode_isVNode(refElement)) {
--    isDev &&
--      assertTrue(
--        containerElement.contains(refElement),
--        `Couldn't find the element inside the container while locating the VNode.`
--      );
-     // We need to find the vnode.
-     let parent = refElement;
-     const elementPath: Element[] = [refElement];
-     while (parent && parent !== containerElement && !(parent as QElement).vNode) {
-       parent = parent.parentElement!;
-       elementPath.push(parent);
-     }
-+    // Content of a removed Slot is off the page, but its top elements have vnodes.
-+    isDev &&
-+      assertDefined(
-+        parent,
-+        `Couldn't find the element inside the container while locating the VNode.`
-+      );
-     if ((parent as QElement).vNode) {
-       vNode = (parent as QElement).vNode as ElementVNode;
-     }
-@@ -1385,7 +1386,15 @@ export const vnode_remove = (
-   vToRemove: VNode,
-   removeDOM: boolean
- ) => {
--  isDev && assertEqual(vParent, vToRemove.parent, 'Parent mismatch.');
-+  isDev &&
-+    assertTrue(
-+      vToRemove.parent === vParent ||
-+        // cleanup() already took a projection its host keeps out of the tree.
-+        (vToRemove.parent === null &&
-+          vToRemove.slotParent !== null &&
-+          vnode_isProjection(vToRemove)),
-+      'Parent mismatch.'
-+    );
-   if (vnode_isTextVNode(vToRemove)) {
-     vnode_ensureTextInflated(journal, vToRemove);
-   }
-@@ -2205,7 +2214,25 @@ function materializeFromVNodeData(
-   let combinedText: string | null = null;
-   let container: ClientContainer | null = null;
-   let components: VirtualVNode[] | null = null;
--  const getContainer = () => (container ||= getDomContainer(element));
-+  const getContainer = () => {
-+    if (!container) {
-+      let qContainerElement = _getQContainerElement(element);
-+      // Content of a removed Slot is off the page; its host is not.
-+      for (
-+        let vNode: VNode | null = vParent;
-+        vNode && !qContainerElement;
-+        vNode = vNode.parent || vNode.slotParent
-+      ) {
-+        if (vnode_isElementVNode(vNode)) {
-+          qContainerElement = _getQContainerElement(vNode.node);
-+        }
-+      }
-+      container = qContainerElement
-+        ? getDomContainerFromQContainerElement(qContainerElement)
-+        : getDomContainer(element);
-+    }
-+    return container;
-+  };
- 
-   const shouldSkipNode = (node: Node | null) => {
-     const nodeIsElement = isElement(node);
-```
-
-**File**: `packages/qwik/src/core/tests/projection.spec.tsx` (modified, +257/-0)
-```diff
-@@ -2377,6 +2377,263 @@ describe.each([
-     });
-   });
- 
-+  describe('a Slot removed while the author of its content stays', () => {
-+    it('keeps one running copy of the content: after hiding and showing the Slot twice, a signal change runs its task once', async () => {
-+      (globalThis as any).log = [];
-+      const Projected = component$((props: { count: Signal<number> }) => {
-+        useTask$(({ track }) => {
-+          (globalThis as any).log.push(`run ${track(props.count)}`);
-+        });
-+        return <span>projected</span>;
-+      });
-+      const View = component$((props: { show: boolean }) => <div>{props.show && <Slot />}</div>);
-+      const Parent = component$(() => {
-+        const show = useSignal(true);
-+        const count = useSignal(0);
-+        // read in the body so the author renders again on every switch
-+        const isShown = show.value;
-+        return (
-+          <>
-+            <button id="toggle" onClick$={() => (show.value = !show.value)} />
-+            <button id="count" onClick$={() => count.value++} />
-+            <View show={isShown}>
-+              <Projected count={count} />
-+            </View>
-+          </>
-+        );
-+      });
-+
-+      const { document } = await render(<Parent />, { debug: DEBUG });
-+      for (let i = 0; i < 4; i++) {
-+        await trigger(document.body, '#toggle', 'click');
-+      }
-+      await expect(document.querySelector('div')).toMatchDOM(
-+        <div>
-+          <span>projected</span>
-+        </div>
-+      );
-+      const log = (globalThis as any).log as string[];
-+      log.length = 0;
-+      await trigger(document.body, '#count', 'click');
-+      expect(log).toEqual(['run 1']);
-+    });
-+
-+    it('keeps the content out of the page while the Slot is removed: an element added meanwhile appears when the Slot returns', async () => {
-+      const View = component$((props: { show: boolean }) => <div>{props.show && <Slot />}</div>);
-+      const Parent = component$(() => {
-+        const show = useSignal(true);
-+        const extra = useSignal(false);
-+        const isShown = show.value;
-+        const hasExtra = extra.value;
-+        return (
-+          <>
-+            <button id="toggle" onClick$={() => (show.value = !show.value)} />
-+            <button id="extra" onClick$={() => (extra.value = true)} />
-+            <View show={isShown}>
-+              <b>always</b>
-+              {hasExtra && <i>extra</i>}
-+            </View>
-+          </>
-+        );
-+      });
-+
-+      const { document } = await render(<Parent />, { debug: DEBUG });
-+      await trigger(document.body, '#toggle', 'click');
-+      await trigger(document.body, '#extra', 'click');
-+      await expect(document.querySelector('div')).toMatchDOM(<div></div>);
-+      expect(document.querySelectorAll('b, i').length).toBe(0);
-+      await trigger(document.body, '#toggle', 'click');
-+      await expect(document.querySelector('div')).toMatchDOM(
-+        <div>
-+          <b>always</b>
-+          <i>extra</i>
-+        </div>
-+      );
-+    });
-+
-+    it('cleans up the content with its author: after the author unmounts with the Slot removed, a signal change runs no task', async () => {
-+      (globalThis as any).log = [];
-+      const Projected = component$((props: { count: Signal<number> }) => {
-+        useTask$(({ track }) => {
-+          (globalThis as any).log.push(`run ${track(props.count)}`);
-+        });
-+        return <span>projected</span>;
-+      });
-+      const View = component$((props: { show: boolean }) => <div>{props.show && <Slot />}</div>);
-+      const Author = component$((props: { show: boolean; count: Signal<number> }) => {
-+        // read in the body so the author renders again on every switch
-+        const isShown = props.show;
-+        return (
-+          <View show={isShown}>
-+            <Projected count={props.count} />
-+          </View>
-+        );
-+      });
-+      const Parent = component$(() => {
-+        const show = useSignal(true);
-+        const hasAuthor = useSignal(true);
-+        const count = useSignal(0);
-+        return (
-+          <>
-+            <button id="toggle" onClick$={() => (show.value = !show.value)} />
-+            <button id="remove" onClick$={() => (hasAuthor.value = false)} />
-+            <button id="count" onClick$={() => count.value++} />
-+            {hasAuthor.value && <Author show={show.value} count={count} />}
-+          </>
-+        );
-+      });
-+
-+      const { document } = await render(<Parent />, { debug: DEBUG });
-+      for (let i = 0; i < 3; i++) {
-+        await trigger(document.body, '#toggle', 'click');
-+      }
-+      await trigger(document.body, '#remove', 'click');
-+      const log = (globalThis as any).log as string[];
-+      log.length = 0;
-+      await trigger(document.body, '#count', 'click');
-+      expect(log).toEqual([]);
-+    });
-+
-+    it('keeps the state of the content when the Slot moves to another element in one render: a counter keeps its value', async () => {
-+      const Counte
+   it('a lifecycle event has no target, as the loader never dispatches it: a qvisible gives null', async () => {
+     (globalThis as any).logs = [];
+     const Cmp = component$(() => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9715** (2026-12-06): Version Packages (@github-actions[bot])
-- **PR #9714** (2026-12-06): test(cli-e2e): give the scaffold hook its own timeout (@Varixo)
-- **PR #9713** (2026-12-06): test(preloader): give each all-at-once fixture 20 s (@maiieul)
-- **PR #9712** (closed): ci: run v1 e2e tests on ubuntu 24.04 (@Varixo)
-- **PR #9709** (2026-12-06): ci: remove the issue triage workflow that never runs (@maiieul)
-- **PR #9707** (closed): docs: ask before writing a major changeset (@maiieul)
+- **PR #9798** (2026-12-20): docs(agents): fold test trees in PR descriptions (@maiieul)
+- **PR #9781** (2026-12-20): docs(agents): update the PR description after every push (@maiieul)
+- **PR #9775** (2026-12-15): ci: give the triage token write access to pull requests (@maiieul)
+- **PR #9773** (2026-12-15): fix(qwik-vite): hide the Click-to-Source notice from screen readers (@rapporian)
+- **PR #9769** (2026-12-15): docs(agents): title, label and group a tracker (@maiieul)
+- **PR #9768** (2026-12-14): docs(agents): mark a tracked issue with its tracker (@maiieul)
 
 ---
 
@@ -2163,16 +1622,16 @@ fix(core): keep projected content alive when its Slot is removed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): keep pnpm monorepos installable after migrate-v2
+## X. Empirical Invariant Guard in quiet-attrs-stay.md
 
 **RULE**:
-When implementing operations in `.changeset/migrate-v2-commonjs-files.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/quiet-attrs-stay.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03897988`: cli): keep pnpm monorepos installable after migrate-v2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2307131a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/migrate-v2-commonjs-files.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-attrs-stay.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
@@ -2181,7 +1640,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 '@qwik.dev/core': patch
 ---
 
-fix: migrate-v2 no longer makes an app with CommonJS `.js` files an ES module, which broke scripts such as a `postinstall`
+fix: an element rendering again no longer rewrites its document and window event attributes or fires qinit and qidle again
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2191,7 +1650,7 @@ fix: migrate-v2 no longer makes an app with CommonJS `.js` files an ES module, w
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03897988` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2307131a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T18:28:53.746Z",
-  "total_cycles_completed": 19542,
-  "total_learnings_persisted": 19542,
-  "total_rules_promoted": 16559,
+  "last_updated": "2026-12-21T18:40:02.662Z",
+  "total_cycles_completed": 19546,
+  "total_learnings_persisted": 19546,
+  "total_rules_promoted": 16563,
   "history": [
-    {
-      "timestamp": "2026-12-20T13:27:23.866Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T13:45:29.857Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T14:03:34.120Z",
-      "repository": "kokonut-labs/kokonutui",
-      "learningId": "learn-github-kokonut-labs-kokonutui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T14:03:42.451Z",
-      "repository": "ZSeven-W/op-studio",
-      "learningId": "learn-github-zseven-w-op-studio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T14:03:49.157Z",
       "repository": "Open-Source-Legal/OpenContracts",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-21T18:28:53.746Z",
       "repository": "preactjs/preact",
       "learningId": "learn-github-preactjs-preact",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T18:39:53.962Z",
+      "repository": "buresdv/Cork",
+      "learningId": "learn-github-buresdv-cork",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T18:39:54.577Z",
+      "repository": "QwikDev/qwik",
+      "learningId": "learn-github-qwikdev-qwik",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T18:39:59.375Z",
+      "repository": "bee-san/Ciphey",
+      "learningId": "learn-github-bee-san-ciphey",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T18:40:02.662Z",
+      "repository": "StarTrail-org/LEANN",
+      "learningId": "learn-github-startrail-org-leann",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

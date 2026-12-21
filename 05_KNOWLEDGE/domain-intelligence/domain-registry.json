@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T18:29:08.060Z",
-  "total_records": 4570,
+  "last_updated": "2026-12-21T18:40:13.688Z",
+  "total_records": 4572,
   "domains": {
     "A": {
       "total": 55,
@@ -1847,7 +1847,7 @@
       ]
     },
     "G": {
-      "total": 692,
+      "total": 694,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2540,7 +2540,9 @@
         "domain_intelligence-architecture-intelligence-callstack-agent-device-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-core-invariants",
         "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-olric-data-olric-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-olric-data-olric-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants",
+        "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants"
       ]
     },
     "H": {
@@ -42346,8 +42348,8 @@
       "title": "Architecture Intelligence: buresdv/Cork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-architecture-intelligence-buresdv-cork-core-invariants.md",
       "repository": "buresdv/Cork",
-      "content_hash": "3f20404a7adcab716c9aa44995eba030d5cb386831dc476eed7c4c2528db263d",
-      "created_at": "2026-12-13T00:13:23.041Z"
+      "content_hash": "7b7a19022456d4847c4e1cb606e5633a75213ac7c0573a441c7f8acd452242ed",
+      "created_at": "2026-12-21T18:39:54.681Z"
     },
     "domain_intelligence-human-need-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-skyhook-io-radar-core-invariants",
@@ -42364,8 +42366,8 @@
       "title": "Architecture Intelligence: buresdv-cork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-learnings-architecture-intelligence-buresdv-cork-learnings-core-inv.md",
       "repository": "buresdv-cork-learnings",
-      "content_hash": "1770f2b41c8e41240b454d428af3e1dcb519742a0922bbd70e68db77a714f4d3",
-      "created_at": "2026-12-13T00:13:28.540Z"
+      "content_hash": "a915648368a4159a684e4d798ff7915d3b70801acf48de03d8cdfd9b6ee43a9d",
+      "created_at": "2026-12-21T18:40:09.020Z"
     },
     "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-core-invariants",
@@ -45706,8 +45708,8 @@
       "title": "Architecture Intelligence: QwikDev/qwik Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qwikdev-qwik-architecture-intelligence-qwikdev-qwik-core-invariants.md",
       "repository": "QwikDev/qwik",
-      "content_hash": "468d52a0fa8968a4fffe6311f088fab7d4302bf9b7007b5b6c2a21a1563c87fc",
-      "created_at": "2026-12-07T17:07:43.337Z"
+      "content_hash": "857808c8c5c34d7acb166336ea110fdaca66c20f0fe4514a5c8b470214c514f0",
+      "created_at": "2026-12-21T18:39:55.414Z"
     },
     "domain_intelligence-architecture-intelligence-qwikdev-qwik-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qwikdev-qwik-learnings-core-invariants",
@@ -45715,8 +45717,8 @@
       "title": "Architecture Intelligence: qwikdev-qwik-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qwikdev-qwik-learnings-architecture-intelligence-qwikdev-qwik-learnings-core-inv.md",
       "repository": "qwikdev-qwik-learnings",
-      "content_hash": "f31150f90429f5b3c435a07685f57f0135cf01c0d301ce729637a991ab27f5e8",
-      "created_at": "2026-12-07T17:07:57.697Z"
+      "content_hash": "3e70279910b68e546ed6f11310255228dff8a331f9ed07778efdcbdaebff0ef4",
+      "created_at": "2026-12-21T18:40:07.565Z"
     },
     "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-core-invariants",
@@ -46648,8 +46650,8 @@
       "title": "Search & Distribution Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-search-distribution-intelligence-startrail-org-leann-core-in.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "6c1f7d23fc194bb4bd6cd72e64e9f28e7a5bc11ba9b8d16226180722619db2dd",
-      "created_at": "2026-12-17T21:19:40.768Z"
+      "content_hash": "6c7660972b43d1f62221585667fa1cf705fc1c83baecb7da16c3aaf831de9979",
+      "created_at": "2026-12-21T18:40:03.298Z"
     },
     "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants",
@@ -82464,6 +82466,24 @@
       "repository": "olric-data-olric-learnings",
       "content_hash": "4e0e66cbe036b6e18c3b5bcf12cb5b7a51d62d6fe3d9e22d2eeac67fd3cea37a",
       "created_at": "2026-12-21T17:48:13.613Z"
+    },
+    "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
+      "repository": "bee-san/Ciphey",
+      "content_hash": "c624eabbe7e407bfb1d59640fe7087bf6adbbfe99393a93bce07dc4764ee6c20",
+      "created_at": "2026-12-21T18:40:00.000Z"
+    },
+    "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
+      "repository": "bee-san-ciphey-learnings",
+      "content_hash": "e8b505e4c34ec481128c7eb9c042d3b0208b394d0cbe25ccd73606ac08fc7587",
+      "created_at": "2026-12-21T18:40:13.688Z"
     }
   }
 }

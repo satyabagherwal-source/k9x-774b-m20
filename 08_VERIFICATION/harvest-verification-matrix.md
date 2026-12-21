@@ -20811,3 +20811,7 @@
 | `CYCLE-20261221-I8WP` | `2026-12-21T18:15:34.297Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12102` | Yes (`4168b156...`) |
 | `CYCLE-20261221-ICJD` | `2026-12-21T18:15:39.001Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15314` | Yes (`000875c7...`) |
 | `CYCLE-20261221-ZDQM` | `2026-12-21T18:28:53.710Z` | `preactjs/preact` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15315` | Yes (`2893f1fc...`) |
+| `CYCLE-20261221-DJ6O` | `2026-12-21T18:39:53.952Z` | `buresdv/Cork` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3495` | Yes (`a6351a81...`) |
+| `CYCLE-20261221-DJNR` | `2026-12-21T18:39:54.567Z` | `QwikDev/qwik` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15316` | Yes (`510badbf...`) |
+| `CYCLE-20261221-DND2` | `2026-12-21T18:39:59.366Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15317` | Yes (`79ea8766...`) |
+| `CYCLE-20261221-DPWC` | `2026-12-21T18:40:02.652Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15318` | Yes (`7c7eac22...`) |

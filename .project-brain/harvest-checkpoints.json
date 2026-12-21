@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T18:28:53.750Z",
+  "last_updated": "2026-12-21T18:40:02.665Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "a06e39b2747175a596c29e450dfaf97b432d7d9a225652bc81f8b926b7e16983",
-      "verified_at": "2026-11-06T22:56:06.078Z",
+      "content_hash": "79ea8766a516da2c45d36b1fe8eeddedaed8d93fa613cd316f9f6acb69b3fc6f",
+      "verified_at": "2026-12-21T18:39:59.378Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-06T22:56:06.078Z"
+      "last_updated": "2026-12-21T18:39:59.378Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "66acf910963ca7d547548e8028f49e482c5eb60da7c227ba961c795c09a16fc0",
-      "verified_at": "2026-12-17T21:19:40.135Z",
+      "content_hash": "7c7eac2247564319fdf9d756f0d42e4e553a16832eb0c20da75a710bd87024aa",
+      "verified_at": "2026-12-21T18:40:02.664Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:19:40.135Z"
+      "last_updated": "2026-12-21T18:40:02.664Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -12411,14 +12411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-buresdv-cork",
-      "content_hash": "bab3321ead7d5001e53e4b3fdf0315cc1cc1fb67cd3ab6264f04a5275300149c",
-      "verified_at": "2026-12-13T00:13:22.623Z",
+      "content_hash": "a6351a81bf6514c354c9ea16ea981145e9326e488a9b1c1bf9c85b7af8dd35fe",
+      "verified_at": "2026-12-21T18:39:53.965Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T00:13:22.623Z"
+      "last_updated": "2026-12-21T18:39:53.965Z"
     },
     "productdevbook/port-killer": {
       "repository": "productdevbook/port-killer",
@@ -15186,14 +15186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-qwikdev-qwik",
-      "content_hash": "66f8b592b81c390e14c675910150dd7f43094c1ab2ab540856fd5d483f4dffeb",
-      "verified_at": "2026-12-15T23:08:23.344Z",
+      "content_hash": "510badbf64bd18f6b22e2b87bc6f488335259255424cd15eafec74fbe723be11",
+      "verified_at": "2026-12-21T18:39:54.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T23:08:23.344Z"
+      "last_updated": "2026-12-21T18:39:54.579Z"
     },
     "TypeWhisper/typewhisper-mac": {
       "repository": "TypeWhisper/typewhisper-mac",
