@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-SD94",
-    "timestamp": "2026-12-18T21:20:23.320Z",
-    "repository": "moonshotai/Kimi-K3",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3",
-    "contentHash": "7882c3dc9a60e6ada527a36e1bce34de108fd5e42a023be02461babdc045a412",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-SK97",
     "timestamp": "2026-12-18T21:20:32.395Z",
     "repository": "nginx/kubernetes-ingress",
@@ -7490,6 +7475,21 @@
     "repository": "tuist/tuist",
     "learningId": "learn-github-tuist-tuist",
     "contentHash": "c2b97b4c6175e248ffebc4ce16f1606158c78dc2ccd0363836e00c4f1b82581d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-OSDZ",
+    "timestamp": "2026-12-21T04:20:50.999Z",
+    "repository": "vasu-devs/JustHireMe",
+    "learningId": "learn-github-vasu-devs-justhireme",
+    "contentHash": "c486dd8279af1e5e3ded941ec54b26884216d34540d6004e5a22e77da8f05280",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

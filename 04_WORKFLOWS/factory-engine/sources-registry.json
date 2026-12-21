@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T04:07:48.514Z",
-    "lastVerified": "2026-12-21T04:07:48.514Z",
+    "lastChecked": "2026-12-21T04:20:55.359Z",
+    "lastVerified": "2026-12-21T04:20:55.359Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -202,9 +202,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-20T00:13:20.326Z",
+    "lastChecked": "2026-12-21T04:20:39.760Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-20T00:13:20.326Z"
+    "lastVerified": "2026-12-21T04:20:39.760Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -337,8 +337,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T03:22:21.030Z",
-    "lastVerified": "2026-12-21T03:22:21.030Z",
+    "lastChecked": "2026-12-21T04:20:47.203Z",
+    "lastVerified": "2026-12-21T04:20:47.203Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1384,9 +1384,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-20T20:48:00.824Z",
+    "lastChecked": "2026-12-21T04:20:42.202Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-20T20:48:00.824Z"
+    "lastVerified": "2026-12-21T04:20:42.202Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3410,11 +3410,21 @@
     "revisionIdentifier": "e40278b7"
   },
   "vasu-devs-justhireme": {
-    "name": "JustHireMe",
+    "name": "vasu-devs/JustHireMe",
     "officialUrl": "https://github.com/vasu-devs/JustHireMe",
-    "lastChecked": "2026-12-19T21:33:34.825Z",
-    "revisionIdentifier": "dfa993c9",
-    "lastVerified": "2026-12-19T21:33:34.825Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-21T04:20:48.740Z",
+    "lastVerified": "2026-12-21T04:20:48.740Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vasu-devs-justhireme",
+    "contentHash": "c486dd8279af1e5e3ded941ec54b26884216d34540d6004e5a22e77da8f05280",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuberwastaken-claurst": {
     "name": "claurst",
@@ -8332,9 +8342,9 @@
   "louiscad-splitties": {
     "name": "Splitties",
     "officialUrl": "https://github.com/LouisCAD/Splitties",
-    "lastChecked": "2026-12-17T18:14:06.768Z",
+    "lastChecked": "2026-12-21T04:20:37.197Z",
     "revisionIdentifier": "1ed56ba2",
-    "lastVerified": "2026-12-17T18:14:06.768Z"
+    "lastVerified": "2026-12-21T04:20:37.197Z"
   },
   "oxc-project-oxc": {
     "name": "oxc-project/oxc",
@@ -9141,9 +9151,9 @@
   "folkbench-folkbench": {
     "name": "folkbench",
     "officialUrl": "https://github.com/Folkbench/folkbench",
-    "lastChecked": "2026-12-19T10:47:52.317Z",
+    "lastChecked": "2026-12-21T04:20:32.075Z",
     "revisionIdentifier": "9474530f",
-    "lastVerified": "2026-12-19T10:47:52.317Z"
+    "lastVerified": "2026-12-21T04:20:32.075Z"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -10756,9 +10766,9 @@
   "scrapy-plugins-scrapy-zyte-api": {
     "name": "scrapy-zyte-api",
     "officialUrl": "https://github.com/scrapy-plugins/scrapy-zyte-api",
-    "lastChecked": "2026-12-15T09:31:45.043Z",
+    "lastChecked": "2026-12-21T04:20:34.719Z",
     "revisionIdentifier": "4ac4958b",
-    "lastVerified": "2026-12-15T09:31:45.043Z"
+    "lastVerified": "2026-12-21T04:20:34.719Z"
   },
   "shubham0812-swiftui-animations": {
     "name": "SwiftUI-Animations",

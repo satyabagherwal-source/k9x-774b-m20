@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T04:07:53.925Z",
+  "last_updated": "2026-12-21T04:21:04.144Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39005,
+  "total_items": 39009,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "767267a7b99b92d1776e01724d3b805cca6df6f20f6682d847dc87df716ea495",
+      "content_hash": "51b6fe6b86d1ca24bc11a2b99533029f4160bbf77df8451be1021d52c082ee0f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T02:53:44.255Z"
+      "persisted_at": "2026-12-21T04:21:03.680Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9ad0a9cc0e55d3afb9d29a0ea0fac08577fe5c25565c8fecf5a898abeb06c48",
+      "content_hash": "1112fa47aea1aaa41e5669cac913dad8bf78cf04b07a2555e18b15427ebffaf4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:53:44.658Z"
+      "persisted_at": "2026-12-21T04:21:04.144Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb582b2e95c386eac2b63215f49338e78f764784535c6545ead52940022bbbb1",
+      "content_hash": "95305e7abd8ad6dd4a05c1c3f2348dac6918b8f5bdb4ca7c8927f037889cc6f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T02:26:58.025Z"
+      "persisted_at": "2026-12-21T04:21:00.829Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9f5c571d78b32ff7c127a15e517d4ad3a939c715640c7d5989b2395864b6076",
+      "content_hash": "7adb22ab4ffd42bdf2ed2e4d5b0dc169b5771cf200a3e1b5255665d31de4c2d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:26:58.413Z"
+      "persisted_at": "2026-12-21T04:21:01.286Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -493438,14 +493438,19 @@
       "slug": "vasu-devs-justhireme",
       "platform": "github",
       "source_url": "https://github.com/vasu-devs/JustHireMe",
-      "source_version": "dfa993c9",
-      "content_hash": "678f662fbac6a035d8523c6d406f06de5622e442a67f91f823a21fa5971cdfa7",
+      "source_version": "70d811de",
+      "content_hash": "c486dd8279af1e5e3ded941ec54b26884216d34540d6004e5a22e77da8f05280",
       "dossier_path": "07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
       "promoted_rules": [
         {
           "number": 13762,
           "title": "Add a paid agent work contact in the maintainer section",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15217,
+          "title": "AI scoring for every non-Anthropic provider; validate the Apify actor id",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -493454,7 +493459,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T22:06:17.713Z",
+      "verified_at": "2026-12-21T04:20:50.412Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -493520,10 +493525,10 @@
       "relative_path": "08_VERIFICATION/vasu-devs-justhireme-verification-protocol-empirical-defect-shield-for-vasu-devs.md",
       "title": "Verification Protocol: Empirical Defect Shield for vasu-devs/JustHireMe",
       "repository": "vasu-devs/JustHireMe",
-      "source_version": "dfa993c9",
-      "content_hash": "7c5090b439fece35255c178d2ec992be6096830904b2f305823a5057a147a090",
+      "source_version": "70d811de",
+      "content_hash": "786733f21dcb920f3c35c1971a97dc998d05d383e36b94d83b6a82f7a54f35ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:06:19.571Z"
+      "persisted_at": "2026-12-21T04:20:52.369Z"
     },
     "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-learnings-core-invarian",
@@ -493557,9 +493562,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vasu-devs-justhireme-learnings",
       "repository": "vasu-devs-justhireme-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2e8249d9965e7bdfccfab0fd42130ff9f6662f0a9a379084e111d5d903b3323",
+      "content_hash": "e832ffec472fbbff21e05ea5b3ecf9d30ffbaf67aad5b035663b7eb899fab76c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:06:25.496Z"
+      "persisted_at": "2026-12-21T04:20:58.552Z"
     },
     "rule-13763": {
       "learning_id": "rule-13763",
@@ -542322,13 +542327,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KR0X-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P1RK-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9be51d9b118dab09c22b50945689b8ff67715d1fd27ac5bc89fd414f644e6a85",
+      "content_hash": "12512ca11e5753b9c1c673d63a49d752f517bc48334a97b3f49914bf823b7104",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:53:43.761Z"
+      "persisted_at": "2026-12-21T04:21:03.152Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -542664,13 +542669,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6VW8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OZLB-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "30d408ec494c010ff716ca4df362182518ca75bce8b88c980097bc2ffb1b167b",
+      "content_hash": "be7677ed980a931f1861571a852dbb1b99cb22db875a19fd2831339e7517515e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T03:38:56.120Z"
+      "persisted_at": "2026-12-21T04:21:00.336Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -547857,6 +547862,56 @@
       "content_hash": "3ef834e733b8baf23507007fcc12a2f59ed534d1697be2e6f73879eee7cf31bc",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T04:07:53.304Z"
+    },
+    "rule-15217": {
+      "learning_id": "rule-15217",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15217,
+      "title": "AI scoring for every non-Anthropic provider; validate the Apify actor id",
+      "source_url": "https://github.com/vasu-devs/JustHireMe",
+      "source_version": "70d811de",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:20:50.412Z"
+    },
+    "candidate_directive-ai-scoring-for-every-non-anthropic-provider-validate-the-apify-actor-id": {
+      "item_id": "candidate_directive-ai-scoring-for-every-non-anthropic-provider-validate-the-apify-actor-id",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OXIP-ai-scoring-for-every-non-anthropic-provider-validate-the-apify-actor-id.md",
+      "title": "AI scoring for every non-Anthropic provider; validate the Apify actor id",
+      "repository": "vasu-devs-justhireme-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db3364314c7e8423e2c5e51ef3070562f74e7325dc70ece6db9b830602e0dd4f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T04:20:57.650Z"
+    },
+    "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-architecture-intelligence-vasu-devs-justhireme-core-invaria.md",
+      "title": "Architecture Intelligence: vasu-devs/JustHireMe Core Invariants",
+      "repository": "vasu-devs/JustHireMe",
+      "source_version": "70d811de",
+      "content_hash": "45a23ffd7a7f97038c9ae3359a112994f5e50a530e3d40807e32c3f064530468",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T04:20:51.912Z"
+    },
+    "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-learnings-architecture-intelligence-vasu-devs-justhireme-le.md",
+      "title": "Architecture Intelligence: vasu-devs-justhireme-learnings Core Invariants",
+      "repository": "vasu-devs-justhireme-learnings",
+      "source_version": "HEAD",
+      "content_hash": "915eab70d40d8740279cb45d9e88112c4323cce75ffbebb156c660eff35564bc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T04:20:58.110Z"
     }
   },
   "ai-builder-brain": {

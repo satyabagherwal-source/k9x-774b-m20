@@ -20717,3 +20717,4 @@ Every entry in this ledger must capture:
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `82ed0828` | Multi-dimensional audit evidence | 2026-12-21T04:02:48.074Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `fd4591dd` | Multi-dimensional audit evidence | 2026-12-21T04:02:53.259Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `46080161` | Multi-dimensional audit evidence | 2026-12-21T04:07:44.724Z |
+| `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `70d811de` | Multi-dimensional audit evidence | 2026-12-21T04:20:51.005Z |

@@ -2933,10 +2933,10 @@
     "repository": "vasu-devs/JustHireMe",
     "platform": "github",
     "sourceUrl": "https://github.com/vasu-devs/JustHireMe",
-    "sourceVersion": "dfa993c9",
+    "sourceVersion": "70d811de",
     "license": "AGPL-3.0",
-    "contentHash": "678f662fbac6a035d8523c6d406f06de5622e442a67f91f823a21fa5971cdfa7",
-    "lastHarvestedAt": "2026-12-12T22:06:18.159Z",
+    "contentHash": "c486dd8279af1e5e3ded941ec54b26884216d34540d6004e5a22e77da8f05280",
+    "lastHarvestedAt": "2026-12-21T04:20:51.005Z",
     "learningId": "learn-github-vasu-devs-justhireme"
   },
   "hunvreus-basecoat": {

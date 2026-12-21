@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source**: github ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
-> **Source Version**: `dfa993c9`  
+> **Source Version**: `70d811de`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T22:06:16.407Z  
+> **Timestamp**: 2026-12-21T04:20:48.916Z  
 > **Learning ID**: `learn-github-vasu-devs-justhireme`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T22:06:16.273Z  
+> **Harvest Timestamp**: 2026-12-21T04:20:48.740Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2288 stars
+- **Stars / Engagement**: 2292 stars
 
 ---
 
@@ -67,7 +67,10 @@ company-direct structured postings on top, strongest for tech.
 
 from __future__ import annotations
 
+import json
 import re
+
+from pathlib import Path
 
 # --- Field classification -----------------------------------------------------
 
@@ -161,21 +164,44 @@ def detect_region(profile: dict) -> str:
 # aggregator for breadth and add a few cross-industry names here.
 
 _TECH_SEEDS: tuple[tuple[str, str], ...] = (
+    # Greenhouse — the widest keyless board. Slugs verified against
+    # boards-api.greenhouse.io/v1/boards/<slug>/jobs.
     ("greenhouse", "stripe"), ("greenhouse", "airbnb"), ("greenhouse", "dropbox"),
     ("greenhouse", "coinbase"), ("greenhouse", "databricks"), ("greenhouse", "gitlab"),
     ("greenhouse", "cloudflare"), ("greenhouse", "robinhood"), ("greenhouse", "doordash"),
     ("greenhouse", "instacart"), ("greenhouse", "pinterest"), ("greenhouse", "reddit"),
     ("greenhouse", "discord"), ("greenhouse", "twitch"), ("greenhouse", "roblox"),
     ("greenhouse", "samsara"), ("greenhouse", "affirm"), ("greenhouse", "asana"),
+    ("greenhouse", "figma"), ("greenhouse", "elastic"), ("greenhouse", "hashicorp"),
+    ("greenhouse", "datadog"), ("greenhouse", "mongodb"), ("greenhouse", "twilio"),
+    ("greenhouse", "brex"), ("greenhouse", "flexport"), ("greenhouse", "benchling"),
+    ("greenhouse", "airtable"), ("greenhouse", "sentry"), ("greenhouse", "postman"),
+    ("greenhouse", "grafanalabs"), ("greenhouse", "sourcegraph"), ("greenhouse", "chime"),
+    ("greenhouse", "duolingo"), ("greenhouse", "lyft"), ("greenhouse", "wise"),
+    ("greenhouse", "monzo"), ("greenhouse", "deliveroo"), ("greenhouse", "starlingbank"),
+    # Ashby — heavily used by newer/AI companies.
     ("ashby", "ramp"), ("ashby", "vercel"), ("ashby", "linear"), ("ashby", "openai"),
     ("ashby", "notion"), ("ashby", "mercury"), ("ashby", "replicate"),
-    ("lever", "netflix"), ("lever", "plaid"),
+    ("ashby", "anthropic"), ("ashby", "perplexityai"), ("ashby", "huggingface"),
+    ("ashby", "cursor"), ("ashby", "modal"), ("ashby", "supabase"), ("ashby", "railway"),
+    ("ashby", "deel"), ("ashby", "loom"), ("ashby", "clerk"),
+    # Probed live before adding — a guessed slug just 404s and wastes a scan slot.
+    ("ashby", "elevenlabs"), ("ashby", "decagon"), ("ashby", "abridge"),
+    # Lever
+    ("lever", "plaid"), ("lever", "attentive"), ("lever", "gopuff"),
+    ("lever", "shieldai"), ("lever", "voleon"), ("lever", "wealthfront"),
+    # Workable / SmartRecruiters / Recruitee / Personio broaden geography.
+    ("workable", "wearedevelopers"), ("smartrecruiters", "Visa"),
+    ("smartrecruiters", "Bosch"), ("personio", "personio"),
 )
 
 # Cross-industry / non-tech names on keyless ATSs (kept small; aggregator carries breadth).
 _GENERAL_SEEDS: tuple[tuple[str, str], ...] = (
     ("greenhouse", "wayfair"), ("greenhouse", "warbyparker"), ("greenhouse", "peloton"),
-    ("greenhouse", "sofi"), ("greenhouse", "betterment"),
+    ("greenhouse", "sofi"), ("greenhouse", "betterment"), ("greenhouse", "wework"),
+    ("greenhouse", "cargurus"), ("greenhouse", "zillow"), ("greenhouse", "eventbrite"),
+    ("smartrecruiters", "Visa"), ("smartrecruiters", "Bosch"),
+    ("smartrecruiters", "McDonalds"), ("smartrecruiters", "Ubisoft"),
 )
 
 # field -> the seed pools to draw from (in priority order).
@@ -187,33 +213,38 @@ _FIELD_SEEDS: dict[str, tuple[tuple[tuple[str, str], ...], ...]] = {
     "finance": (_GENERAL_SEEDS, _TECH_SEEDS),
     "marketing": (_GENERAL_SEEDS, _TECH_SEEDS),
     "sales": (_GENERAL_SEEDS, _TECH_SEEDS),
+    # Previously these returned [] and the ATS backbone never fired for them.
+    # Large employers on keyless ATSs hire across every function, so a general
+    # pool beats no pool; the aggregator still carries field-specific breadth.
+    "general": (_GENERAL_SEEDS,),
 }
 
 
-def ats_seed_targets(profile: dict, limit: int = 8) -> list[str]:
-    """``ats:<provider>:<slug>`` targets for the candidate's detected field/region.
+def _load_workday_boards() -> list[dict]:
+    """Live Workday boards discovered by ``scripts/probe_workday.py``.
 
-    Returns [] for fields where curated ATS slugs would be unreliable (healthcare,
-    trades, education, hospitality, legal, general) — the keyless aggregator + HN/RSS
-    sources cover those, and a wrong guess would only waste scan slots.
+    Kept as data rather than a literal because tenant/host/site slugs are not
+    guessable and do drift — re-running the probe refreshes this file without a
+    code change.
     """
-    field = detect_field(profile)
-    pools = _FIELD_SEEDS.get(field)
-    if not pools:
+    path = Path(__file__).resolve().parent / "workday_seeds.json"
+    try:
+        boards = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return []
-    seen: set[str] = set()
-    targets: list[str] = []
-    for pool in pools:
-        for provider, slug in pool:
-            key = f"{provider}:{slug}"
-            if key in seen:
-                continue
-            seen.add(key)
-            targets.append(f"ats:{provider}:{slug}")
-            if len(targets) >= max(1, limit):
-                return targets
-    return targets
+    return [b for b in boards if isinstance(b, dict) and b.get("tenant") and b.get("site")]
 
+
+def workday_seed_targets(profile: dict, limit: int = 12) -> list[str]:
+    """``ats:workday:...`` targets, one per live enterprise board.
+
+    Workday hosts the employers the Greenhouse/Ashby startup pool structurally
+    misses — insurers, banks, IT consultancies, healthcare and retail IT — which
+    is where .NET, SQL Server and enterprise-cloud roles are actually posted.
+
+    Unlike every other seed source these are *search* targets: Workday's list
+    endpoint takes a keyword, so the candidate's own headline drives the query
+    instead of pulling whole boards and discarding most of them. The ke
 ```
 
 ### Core Architecture Module: `backend/core/config.py`
@@ -221,32 +252,25 @@ def ats_seed_targets(profile: dict, limit: int = 8) -> list[str]:
 from __future__ import annotations
 import logging
 
-import os
 import re
 
-from .company_seeds import ats_seed_targets
+from . import env
+from .company_seeds import ats_seed_targets, workday_seed_targets
 
 
 DEFAULT_JOB_TARGETS = [
+    # Direct feeds and APIs only. `site:` entries were removed: they require a
+    # paid search API, and keyless they returned nothing while still consuming a
+    # scan slot each — which is why greenhouse/lever/ashby/LinkedIn produced zero
+    # leads despite the connectors working. Company-direct ATS boards now arrive
+    # from core.company_seeds.ats_seed_targets(profile).
     "hn-hiring",
     "https://remoteok.com/api",
     "https://remotive.com/api/remote-jobs",
     "https://jobicy.com/api/v2/remote-jobs?count=50",
     "https://jobicy.com/feed/newjobs",
     "https://weworkremotely.com/remote-jobs.rss",
-    "site:boards.greenhouse.io",
-    "site:jobs.lever.co",
-    "site:jobs.ashbyhq.com",
-    "site:apply.workable.com",
-    "site:wellfound.com/jobs",
-    "site:linkedin.com/jobs",
-    "site:indeed.com/jobs",
-    "site:glassdoor.com/Job",
-    "site:jobs.smartrecruiters.com",
-    "site:workdayjobs.com",
-    "site:naukri.com",
-    "site:instahyre.com",
-    "site:cutshort.io/jobs",
+    "https://www.arbeitnow.com/api/job-board-api",
 ]
 
 INDIA_JOB_TARGETS = [
@@ -488,22 +512,232 @@ def has_profile_discovery_signal(profile: dict | None) -> bool:
             return True
     for project in profile.get("projects", []) or []:
         if not isinstance(project, dict):
-            continue
-        stack = project.get("stack") or []
-        stack_i
+```
+
+### Core Architecture Module: `backend/core/env.py`
+```
+"""The Common layer's environment registry — the one place env vars are read.
+
+Every environment variable the application understands is declared here with its
+name, type and default, and is reached through a named accessor. Nothing else in
+the codebase calls ``os.environ`` / ``os.getenv``; that is enforced by
+``tests/unit/architecture/test_import_boundaries.py::test_environment_is_read_only_through_core_env``.
+
+Why it matters: env reads scattered across twelve modules meant the real
+configuration surface was undiscoverable — you could not answer "what can be
+configured?" without grepping, defaults drifted between call sites, and
+``.env.example`` had no mechanical relationship to the code.
+
+Reads are intentionally **live** (not captured at import): tests monkeypatch
+these variables, and the sidecar's app-data directory is set by the shell after
+some modules are already imported.
+"""
+
+from __future__ import annotations
+
+import os
+
+FALSEY = frozenset({"0", "false", "no", "off", ""})
+TRUTHY = frozenset({"1", "true", "yes", "on"})
+
+
+# --------------------------------------------------------------------------- names
+# Grouped by purpose. Keep in sync with .env.example — test_env_example_documents_
+# every_supported_variable fails if a JHM_* variable here is undocumented.
+
+# Paths / runtime layout
+APP_DATA_DIR = "JHM_APP_DATA_DIR"
+APP_DATA_BASE_DIR = "JHM_APP_DATA_BASE_DIR"
+APP_VERSION = "JHM_APP_VERSION"
+LOG_LEVEL = "JHM_LOG_LEVEL"
+LOCAL_APP_DATA = "LOCALAPPDATA"
+ROAMING_APP_DATA = "APPDATA"
+XDG_DATA_HOME = "XDG_DATA_HOME"
+
+# Feature switches
+AUTO_APPLY = "JHM_AUTO_APPLY"
+FIT_ENGINE = "JHM_FIT_ENGINE"
+PORTFOLIO_LLM = "JHM_PORTFOLIO_LLM"
+LOCAL_ERROR_TELEMETRY = "JHM_LOCAL_ERROR_TELEMETRY"
+
+# Optional runtime pack
+RUNTIME_PACK_URL = "JHM_RUNTIME_PACK_URL"
+BUNDLED_RUNTIME_PACK_URL = "JHM_BUNDLED_RUNTIME_PACK_URL"
+RUNTIME_PACK_VERSION = "JHM_RUNTIME_PACK_VERSION"
+VECTOR_RUNTIME_DIR = "JHM_VECTOR_RUNTIME_DIR"
+VECTOR_RUNTIME_URL = "JHM_VECTOR_RUNTIME_URL"
+RELEASE_RUNTIME_PACK_URL = "JHM_RELEASE_RUNTIME_PACK_URL"
+BROWSER_RUNTIME_DIR = "JHM_BROWSER_RUNTIME_DIR"
+BROWSER_RUNTIME_URL = "JHM_BROWSER_RUNTIME_URL"
+PLAYWRIGHT_BROWSERS_PATH = "PLAYWRIGHT_BROWSERS_PATH"
+PLAYWRIGHT_CHROMIUM_EXECUTABLE = "PLAYWRIGHT_CHROMIUM_EXECUTABLE"
+
+# Third-party credentials (settings take precedence; env is the fallback)
+OPENAI_API_KEY = "OPENAI_API_KEY"
+GOOGLE_API_KEY = "GOOGLE_API_KEY"
+AZURE_OPENAI_ENDPOINT = "AZURE_OPENAI_ENDPOINT"
+OPENAI_COMPAT_BASE_URL = "OPENAI_COMPAT_BASE_URL"
+HUNTER_API_KEY = "HUNTER_API_KEY"
+PROXYCURL_API_KEY = "PROXYCURL_API_KEY"
+X_BEARER_TOKEN = "X_BEARER_TOKEN"
+TWITTER_BEARER_TOKEN = "TWITTER_BEARER_TOKEN"
+CLAUDE_CODE_OAUTH_TOKEN = "CLAUDE_CODE_OAUTH_TOKEN"
+CODEX_REASONING = "JHM_CODEX_REASONING"
+ERRORS_JSONL = "JHM_ERRORS_JSONL"
+GEMINI_API_KEY = "GEMINI_API_KEY"
+COPILOT_TOKEN_NAMES = ("COPILOT_GITHUB_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+
+
+# ---------------------------------------------------------------------- accessors
+
+def get(name: str, default: str = "") -> str:
+    """Raw value for a variable whose name is only known at runtime.
+
+    Used for the provider-keyed lookups (`_ENV_NAMES[provider]`) where the name
+    is data, not a constant.
+    """
+    return os.environ.get(name, default) or default
+
+
+def text(name: str, default: str = "") -> str:
+    return str(os.environ.get(name, default) or default).strip()
+
+
+def flag(name: str, default: bool = False) -> bool:
+    """Truthy check with the app's shared vocabulary (1/true/yes/on)."""
+    raw = str(os.environ.get(name, "")).strip().lower()
+    if not raw:
+        return default
+    return raw in TRUTHY
+
+
+def first(*names: str, default: str = "") -> str:
+    """First variable in `names` that has a value — for aliased vars."""
+    for name in names:
+        value = os.environ.get(name)
+        if value:
+            return value
+    return default
+
+
+def is_set(name: str) -> bool:
+    return bool(os.environ.get(name))
+
+
+def snapshot() -> dict[str, str]:
+    """A copy of the whole environment, for handing to a subprocess."""
+    return dict(os.environ)
+
+
+def set_value(name: str, value: str) -> None:
+    """Set a variable for child processes (Playwright's browser path)."""
+    os.environ[name] = value
+
+
+# ------------------------------------------------------------ named conveniences
+
+def log_level() -> str:
+    return text(LOG_LEVEL, "INFO")
+
+
+def auto_apply_enabled() -> bool:
+    return flag(AUTO_APPLY, False)
+
+
+def fit_engine() -> str:
+    return text(FIT_ENGINE).lower()
+
+
+def portfolio_llm_disabled() -> bool:
+    """JHM_PORTFOLIO_LLM opts *out*: unset means enabled."""
+    return text(PORTFOLIO_LLM).lower() in FALSEY - {""}
+
+
+def openai_api_key() -> str:
+    return text(OPENAI_API_KEY)
+
+
+def google_api_key() -> str:
+    return text(GOOGLE_API_KEY)
+
+
+def azure_openai_endpoint() -> str:
+    return text(AZURE_OPENAI_ENDPOINT)
+
+
+def hunter_api_key() -> str:
+    return text(HUNTER_API_KEY)
+
+
+def proxycurl_api_key() -> str:
+    return text(PROXYCURL_API_KEY)
+
+
+def local_error_telemetry_enabled() -> bool:
+    return flag(LOCAL_ERROR_TELEMETRY, False)
+
+
+def codex_reasoning(default: str = "low") -> str:
+    return text(CODEX_REASONING) or default
+
+
+def openai_compat_base_url() -> str:
+    return text(OPENAI_COMPAT_BASE_URL)
+
+
+def any_set(*names: str) -> bool:
+    return any(os.environ.get(name) for name in names)
+
+
+def x_bearer_token() -> str:
+    """X/Twitter accepts either name; X_BEARER_TOKEN wins."""
+    return first(X_BEARER_TOKEN, TWITTER_BEARER_TOKEN)
+
+
+#: Every JHM_* variable, for documentation checks and diagnostics.
+JHM_VARIABLES = tuple(sorted(
+    value for name, value in list(globals().items())
+    if name.isupper() and isinstance(value, str) and value.startswith("JHM_")
+))
+
 ```
 
 ### Core Architecture Module: `backend/core/errors.py`
 ```
+"""Domain errors.
+
+The business layer raises these; it never imports ``fastapi`` or constructs an
+``HTTPException``. The API layer translates them to status codes in exactly one
+place — ``api.app.register_domain_error_handlers`` — which is what keeps the
+transport boundary visible and keeps HTTP semantics out of the domain.
+"""
+
+
 class JustHireMeError(Exception):
     """Base class for domain-level errors."""
 
 
-class LeadNotFoundError(JustHireMeError):
+class NotFoundError(JustHireMeError):
+    """The requested entity does not exist. -> 404"""
+
+
+class ValidationError(JustHireMeError):
+    """The request is malformed or missing required input. -> 400"""
+
+
+class UnprocessableError(JustHireMeError):
+    """Well-formed, but the domain refuses it (wrong kind, unmet precondition). -> 422"""
+
+
+class ConflictError(JustHireMeError):
+    """The entity is in a state that forbids this operation. -> 409"""
+
+
+class LeadNotFoundError(NotFoundError):
     pass
 
 
-class ProfileNotFoundError(JustHireMeError):
+class ProfileNotFoundError(NotFoundError):
     pass
 
 
@@ -527,6 +761,22 @@ class ConfigurationError(JustHireMeError):
     pass
 
 
+#: Domain error -> HTTP status. The API layer owns this mapping, not the domain.
+HTTP_STATUS_BY_ERROR: dict[type[JustHireMeError], int] = {
+    NotFoundError: 404,
+    ValidationError: 400,
+    UnprocessableError: 422,
+    ConflictError: 409,
+}
+
+
+def http_status_for(error: BaseException) -> int:
+    """Best-matching status for a domain error; 500 for anything unmapped."""
+    for error_type in type(error).__mro__:
+        if error_type in HTTP_STATUS_BY_ERROR:
+            return HTTP_STATUS_BY_ERROR[error_type]
+    return 500
+
 ```
 
 ### Core Architecture Module: `backend/core/events.py`
@@ -539,7 +789,7 @@ from collections.abc import Awaitable, Callable
 from typing import Any, Protocol
 
 
-EventHandler = Callable[[str, dict[str, Any]], None | Awaitable[None]]
+EventHandler = Callable[[str, dict[str, Any]], Awaitable[None] | None]
 
 SCAN_STARTED = "scan_started"
 SCAN_PROGRESS = "scan_progress"
@@ -632,13 +882,13 @@ def lead_generation_blocker(lead: dict) -> str:
 ### Core Architecture Module: `backend/core/logging.py`
 ```
 import logging
-import os
 import sys
 import json
 import time
 import functools
 import re
 from collections.abc import Mapping
+from . import env
 
 
 SENSITIVE_KEY_RE = re.compile(
@@ -712,7 +962,7 @@ def get_logger(name: str) -> logging.Logger:
     if logger.handlers:
         return logger
 
-    level_str = os.environ.get("JHM_LOG_LEVEL", "INFO").upper()
+    level_str = env.log_level().upper()
     level = getattr(logging, level_str, logging.INFO)
     logger.setLevel(level)
 
@@ -811,27 +1061,43 @@ OCCUPATION_TERMS: tuple[str, ...] = (
 ```
 from __future__ import annotations
 
-import os
 import platform
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+from . import env
+
+if TYPE_CHECKING:  # avoids a cycle: tenancy is pure, paths is imported very early
+    from .tenancy import TenantContext
 
 APP_DIR_NAME = "JustHireMe"
+TAURI_IDENTIFIER = "com.vasudev-siddh.justhireme"
+
+# NOTE on JHM_APP_DATA_DIR defaulting: app_data_dir() below is deliberately a
+# *pure* function of the environment (unit tests mock exactly these env vars
+# and expect deterministic output — see tests/unit/common/test_app_data_paths.py).
+# The "guess the real Tauri directory" fix for a bare `python main.py` (no
+# JHM_APP_DATA_DIR from the Rust shell) lives in main.py instead, as a
+# one-time startup step that sets JHM_APP_DATA_DIR itself before any other
+# module reads it — see main.py's _adopt_tauri_app_data_dir_if_unset(). That
+# keeps this module side-effect-free and keeps probing the disk for a
+# hardcoded personal path out of a function every test in this file mocks.
 
 
 def app_data_base_dir() -> Path:
-    configured = os.environ.get("JHM_APP_DATA_BASE_DIR")
+    configured = env.text(env.APP_DATA_BASE_DIR)
     if configured:
         return Path(configured).expanduser()
     system = platform.system().lower()
     if system == "windows":
-        return Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local").expanduser()
+        return Path(env.text(env.LOCAL_APP_DATA) or Path.home() / "AppData" / "Local").expanduser()
     if system == "darwin":
         return Path.home() / "Library" / "Application Support"
-    return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share").expanduser()
+    return Path(env.text(env.XDG_DATA_HOME) or Path.home() / ".local" / "share").expanduser()
 
 
 def app_data_dir() -> Path:
-    configured = os.environ.get("JHM_APP_DATA_DIR")
+    configured = env.text(env.APP_DATA_DIR)
     if configured:
         return Path(configured).expanduser()
     return app_data_base_dir() / APP_DIR_NAME
@@ -840,184 +1106,52 @@ def app_data_dir() -> Path:
 def app_data_path(*parts: str) -> Path:
     return app_data_dir().joinpath(*parts)
 
-```
 
-### Core Architecture Module: `backend/core/taxonomy.py`
-```
-from __future__ import annotations
+def adopt_tauri_app_data_dir_if_unset() -> Path | None:
+    """Adopt an existing desktop data root for standalone backend tooling.
 
-TECH_TAXONOMY: dict[str, tuple[str, ...]] = {
-    "Python": ("python",),
-    "TypeScript": ("typescript",),
-    "JavaScript": ("javascript",),
-    "C++": ("c++", "cpp"),
-    "C#": ("c#", "c sharp"),
-    "Java": ("java",),
-    "PHP": ("php",),
-    "Ruby": ("ruby",),
-    "Go": ("golang", "go lang"),
-    "Rust": ("rust",),
-    "SQL": ("sql",),
-    "React": ("react", "react.js", "reactjs"),
-    "Next.js": ("next.js", "nextjs", "next js"),
-    "Vite": ("vite",),
-    "Tailwind": ("tailwind", "tailwindcss", "tailwind css"),
-    "HTML": ("html",),
-    "CSS": ("css",),
-    "Vue": ("vue", "vue.js", "vuejs"),
-    "Angular": ("angular",),
-    "Svelte": ("svelte",),
-    "Flutter": ("flutter",),
-    "Swift": ("swift",),
-    "Kotlin": ("kotlin",),
-    "Android": ("android",),
-    "iOS": ("ios", "i os"),
-    "Node.js": ("node.js", "nodejs", "node js"),
-    "Express": ("express", "express.js", "expressjs"),
-    "NestJS": ("nestjs", "nest.js", "nest js"),
-    "FastAPI": ("fastapi", "fast api"),
-    "Django": ("django",),
-    "Flask": ("flask",),
-    "Laravel": ("laravel",),
-    "Ruby on Rails": ("ruby on rails", "rails"),
-    "WordPress": ("wordpress", "wp"),
-    "REST API": ("rest api", "restful api", "restful", "rest endpoints", "api endpoint", "api endpoints"),
-    "GraphQL": ("graphql", "graph ql"),
-    "PostgreSQL": ("postgresql", "postgres", "neon postgres", "neon"),
-    "MySQL": ("mysql",),
-    "MongoDB": ("mongodb", "mongo"),
-    "Redis": ("redis",),
-    "Prisma": ("prisma",),
-    "Drizzle": ("drizzle", "drizzle orm"),
-    "Supabase": ("supabase",),
-    "Qdrant": ("qdrant",),
-    "Pinecone": ("pinecone",),
-    "ChromaDB": ("chromadb", "chroma"),
-    "Vector DB": ("vector database", "vector db", "vector store"),
-    "RAG": ("rag", "retrieval augmented generation", "retrieval-augmented generation"),
-    "LLM": ("llm", "large language model", "language model"),
-    "AI Agents": ("ai agent", "ai agents", "agentic", "multi-agent", "multi agent"),
-    "OpenAI": ("openai", "gpt", "chatgpt"),
-    "Anthropic": ("anthropic", "claude"),
-    "LangChain": ("langchain", "lang chain"),
-    "LangGraph": ("langgraph", "lang graph"),
-    "Machine Learning": ("machine learning", "ml engineer", "ml engineering", "ml ops", "mlops", "ml model", "ml pipeline", "ai/ml"),
-    "NLP": ("nlp", "natural language processing"),
-    "Computer Vision": ("computer vision", "vision model", "object detection", "image segmentation"),
-    "PyTorch": ("pytorch", "torch"),
-    "TensorFlow": ("tensorflow",),
-    "Automation": ("automation", "workflow automation", "zapier", "n8n"),
-    "Docker": ("docker", "container"),
-    "Kubernetes": ("kubernetes", "k8s"),
-    "Terraform": ("terraform",),
-    "AWS": ("aws", "amazon web services"),
-    "GCP": ("gcp", "google cloud"),
-    "Azure": ("azure",),
-    "Vercel": ("vercel",),
-    "CI/CD": ("ci/cd", "cicd", "github actions"),
-    "Linux": ("linux",),
-    "WebSockets": ("websocket", "websockets", "socket.io"),
-    "LiveKit": ("livekit", "livekit agents"),
-    "Deepgram": ("deepgram",),
-    "Groq": ("groq",),
-    "Stripe": ("stripe",),
-    "Firebase": ("firebase",),
-    "Tauri": ("tauri",),
-    "Electron": ("electron",),
-    "Playwright": ("playwright",),
-    "Data Pipeline": ("data pipeline", "etl", "data engineering"),
-    "SAP": ("sap",),
-    "ABAP": ("abap",),
-    "Salesforce": ("salesforce", "apex"),
-    "ServiceNow": ("servicenow", "service now"),
-}
+    Tauri passes ``JHM_APP_DATA_DIR`` to the sidecar. Standalone scripts do not,
+    so without this explicit one-time adoption they can silently target the
+    fallback Local-AppData database instead of the installed desktop database.
+    ``app_data_dir`` itself stays a pure function of the environment.
+    """
+    if configured := env.text(env.APP_DATA_DIR):
+        return Path(configured).expanduser()
+    system = platform.system().lower()
+    if system == "windows":
+        base = Path(
+            env.text(env.ROAMING_APP_DATA) or Path.home() / "AppData" / "Roaming"
+        )
+    elif system == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = Path(env.text(env.XDG_DATA_HOME) or Path.home() / ".local" / "share")
+    candidate = base.expanduser() / TAURI_IDENTIFIER
+    if not (candidate / "crm.db").exists():
+        return None
+    env.set_value(env.APP_DATA_DIR, str(candidate))
+    return candidate
 
 
-TECH_CATEGORY: dict[str, str] = {
-    "Python": "language",
-    "TypeScript": "language",
-    "JavaScript": "language",
-    "C++": "language",
-    "C#": "language",
-    "Java": "language",
-    "PHP": "language",
-    "Ruby": "language",
-    "Go": "language",
-    "Rust": "language",
-    "SQL": "data",
-    "React": "frontend",
-    "Next.js": "frontend",
-    "Vite": "frontend",
-    "Tailwind": "frontend",
-    "HTML": "frontend",
-    "CSS": "frontend",
-    "Vue": "frontend",
-    "Angular": "frontend",
-    "Svelte": "frontend",
-    "Flutter": "mobile",
-    "Swift": "mobile",
-    "Kotlin": "mobile",
-    "Android": "mobile",
-    "iOS": "mobile",
-    "Node.js": "backend",
-    "Express": "backend",
-    "NestJS": "backend",
-    "FastAPI": "backend",
-    "Django": "backend",
-    "Flask": "backend",
-    "Laravel": "backend",
-    "Ruby on Rails": "backend",
-    "WordPress": "cms",
-    "REST API": "backend",
-    "GraphQL": "backend",
-    "PostgreSQL": "data",
-    "MySQL": "data",
-    "MongoDB": "data",
-    "Redis": "data",
-    "Prisma": "data",
-    "Drizzle": "data",
-    "Supabase": "data",
-    "Qdrant": "ai",
-    "Pinecone": "ai",
-    "ChromaDB": "ai",
-    "Vector DB": "ai",
-    "RAG": "ai",
-    "LLM": "ai",
-    "AI Agents": "ai",
-    "OpenAI": "ai",
-    "Anthropic": "ai",
-    "LangChain": "ai",
-    "LangGraph": "ai",
-    "Machine Learning": "ai",
-    "NLP": "ai",
-    "Computer Vision": "ai",
-    "PyTorch": "ai",
-    "TensorFlow": "ai",
-    "Automation": "automation",
-    "Docker": "infra",
-    "Kubernetes": "infra",
-    "Terraform": "infra",
-    "AWS": "infra",
-    "GCP": "infra",
-    "Azure": "infra",
-    "Vercel": "infra",
-    "CI/CD": "infra",
-    "Linux": "infra",
-    "WebSockets": "backend",
-    "LiveKit": "realtime",
-    "Deepgram": "realtime",
-    "Groq": "ai",
-    "Stripe": "product",
-    "Firebase": "backend",
-    "Tauri": "desktop",
-    "Electron": "desktop",
-    "Playwright": "testing",
-    "Data Pipeline": "data",
-    "SAP": "enterprise",
-    "ABAP": "enterprise",
-    "Salesforce": "enterprise",
-    "ServiceNow": "enterprise",
-}
+def tenant_data_dir(tenant: TenantContext | None = None) -> Path:
+    """Root for stores that isolate by namespace rather than by row.
+
+    Kùzu and LanceDB have no row-level security, so each tenant gets its own
+    directory. This is the ONLY place that mapping is made — a path built by
+    hand somewhere else is how one tenant ends up reading another's graph.
+
+    The desktop build (single tenant) keeps using the flat app-data directory so
+    existing installs are untouched; only the hosted build namespaces.
+    """
+    from .tenancy import LOCAL_TENANT_ID
+
+    if tenant is None or tenant.tenant_id == LOCAL_TENANT_ID:
+        return app_data_dir()
+    return app_data_dir() / "tenants" / tenant.namespace
+
+
+def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
+    return tenant_data_dir(tenant).joinpath(*parts)
 
 ```
 
@@ -1048,47 +1182,212 @@ TECH_CATEGORY: dict[str, str] = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dfa993c9` (2026-12-12)
-**Commit Message**: Add a paid agent work contact in the maintainer section
+### Incident Patch 1: `9e80353b` (2026-12-19)
+**Commit Message**: Fix AI scoring for every non-Anthropic provider; validate the Apify actor id (#200)
 
-**File**: `README.md` (modified, +2/-0)
+* fix(llm): stop the cache marker from disabling non-Anthropic scoring
+
+Stripping the evaluator's \x1e cache marker was written as the head of
+the provider if/elif chain. Every marked prompt (every evaluator call)
+skipped all non-Anthropic branches and _call_llm_once returned None, so
+LLM scoring silently fell back to the deterministic baseline for Groq,
+Gemini, OpenAI, DeepSeek, Ollama and the CLI providers since 2026-07-20.
+
+Also run Groq in instructor JSON mode; its tool calling rejects many
+response schemas (from community PR #32 by @siavashh).
+
+* fix(discovery): validate the Apify actor id before building its URL
+
+The configured actor goes into the acts/... URL path. Accept only
+owner/name or owner~name slugs, so a bad value can't reshape the URL,
+and skip Apify (keeping other leads) instead of failing the whole scan.
+From community PR #163 by @chakkiyar102.
+
+**File**: `backend/automation/scout.py` (modified, +8/-1)
 ```diff
-@@ -58,6 +58,8 @@ JustHireMe is an AGPL-licensed, local-first desktop workbench for people who are
- 
- JustHireMe is built and maintained by Vasudev Siddh - full-stack AI engineer, open-source builder, and the person who got tired of bad job boards and built something better.
- 
-+I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
-+
- **Sponsor the project** - Sponsorship keeps JustHireMe actively maintained, funds source adapter coverage, and supports the local-first architecture that makes this different from every cloud-first alternative.
- 
- ## Current Status
+@@ -551,7 +551,14 @@ def run(
+             if target.lower().startswith("site:")
+         ]
+         if actor_queries:
+-            raw = asyncio.run(apify(apify_actor, {"queries": actor_queries}, apify_token))
++            try:
++                raw = asyncio.run(apify(apify_actor, {"queries": actor_queries}, apify_token))
++            except ValueError as exc:
++                # A malformed actor id is a settings problem: skip Apify, keep the
++                # leads the other sources already found.
++                _log.warning("apify skipped: %s", exc)
++                usage["errors"] += 1
++                raw = []
+             for item in raw:
+                 processed_leads.append({
+                     "title": item.get("title", ""),
 ```
 
----
-
-### Incident Patch 2: `6fdcbb14` (2026-12-12)
-**Commit Message**: Docs: link the standalone v1.7.0 quality gate demo with synthetic job postings
-
-**File**: `README.md` (modified, +2/-0)
+**File**: `backend/discovery/sources/apify.py` (modified, +17/-0)
 ```diff
-@@ -532,6 +532,8 @@ It checks:
- | Red flags | Penalize unpaid, commission-only, no-budget, homework, or exposure posts |
- | Company/context | Penalize missing company or unclear source context |
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
  
-+[Try the separate v1.7.0 quality gate demo](https://www.siddhvasudev.com/lab/gate) with synthetic job postings to see how each check affects the score.
+ import asyncio
++import re
+ from collections.abc import Callable
+ from dataclasses import dataclass, field
+ 
+@@ -10,6 +11,21 @@
+ from discovery.sources.common import retry_after_seconds
+ 
+ 
++# Apify actor ids are "<owner>/<name>" or "<owner>~<name>" slugs. The id goes
++# into the acts/... URL path, so constrain it: a configured actor must not be
++# able to reshape the URL ("..", extra slashes, query or fragment characters).
++# Idea from community PR #163 by @chakkiyar102.
++_SEGMENT = r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?"
++_ACTOR_RE = re.compile(rf"{_SEGMENT}(?:[/~]{_SEGMENT})?")
 +
- ### Ranking
++
++def validate_actor(actor: str) -> str:
++    actor = str(actor or "").strip()
++    if not _ACTOR_RE.fullmatch(actor):
++        raise ValueError(f"APIFY_ACTOR_INVALID: {actor[:80]!r}")
++    return actor
++
++
+ @dataclass
+ class BoardScanResult:
+     leads: list[dict] = field(default_factory=list)
+@@ -24,6 +40,7 @@ class BoardScanResult:
+     reraise=True,
+ )
+ async def run_actor(actor: str, inp: dict, token: str) -> list:
++    actor = validate_actor(actor)
+     async with httpx.AsyncClient(timeout=60) as cx:
+         response = await cx.post(
+             f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items",
+```
+
+**File**: `backend/llm/client.py` (modified, +9/-4)
+```diff
+@@ -462,16 +462,21 @@ def _call_llm_once(s: str, u: str, m: type[BaseModel], step: str | None = None):
+         )
+         return r.parsed_output
  
- Ranking combines:
+-    if CACHE_BOUNDARY in u:
+-        u = u.replace(CACHE_BOUNDARY, "")
++    # Every other provider gets the marker stripped. This must stay a plain
++    # statement, not the head of the provider chain below: as `if ...:` it made
++    # every marked (evaluator) prompt skip all branches and return None.
++    u = u.replace(CACHE_BOUNDARY, "")
+ 
+-    elif p == "groq":
++    if p == "groq":
+         if not k:
+             _log.warning("groq — no key (step=%s) — falling back", step)
+             return _parse_fallback(u, m)
+         groq_client = instructor.from_openai(
+             _openai(base_url="https://api.groq.com/openai/v1", api_key=k,
+-                    timeout=_TIMEOUT, max_retries=0)
++                    timeout=_TIMEOUT, max_retries=0),
++            # Groq's tool calling rejects many response schemas; JSON mode is
++            # reliable. From community PR #32 by @siavashh.
++            mode=instructor.Mode.JSON,
+         )
+         return groq_client.chat.completions.create(
+             model=model,
+```
+
+**File**: `backend/tests/unit/adapter/test_apify_actor_validation.py` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++import asyncio
++
++import pytest
++
++from discovery.sources.apify import run_actor, validate_actor
++
++
++@pytest.mark.parametrize("actor", ["apify/web-scraper", "apify~web-scraper", "owner.name/actor_v2", "solo-actor"])
++def test_valid_actor_ids_pass(actor):
++    assert validate_actor(actor) == actor
++
++
++@pytest.mark.parametrize(
++    "actor",
++    ["", "..", "../x", "apify/", "/apify", "a/b/c", "apify/x?token=y", "apify/x#frag", "apify/../../users/me", "a b"],
++)
++def test_url_reshaping_actor_ids_are_rejected(actor):
++    with pytest.raises(ValueError, match="APIFY_ACTOR_INVALID"):
++        validate_actor(actor)
++
++
++def test_run_actor_rejects_before_any_request():
++    # A bad id must fail fast with ValueError, never reach httpx (no retry, no network).
++    with pytest.raises(ValueError, match="APIFY_ACTOR_INVALID"):
++        asyncio.run(run_actor("../../v2/users/me", {}, "token"))
+```
+
+**File**: `backend/tests/unit/adapter/test_llm_marker_routing.py` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++"""The evaluator's cache marker must not knock non-Anthropic providers out.
++
++Regression: stripping the \\x1e marker was written as `if ...: strip` followed by
++the provider `elif` chain, so any marked prompt (every evaluator call) skipped
++every non-Anthropic branch and _call_llm_once returned None without a request.
++"""
++from types import SimpleNamespace
++
++import instructor
++import pytest
++from pydantic import BaseModel
++
++import llm.client as c
++
++
++class _Out(BaseModel):
++    answer: str
++
++
++def _fake_instructor(captured):
++    def from_openai(client, mode=None, **kw):
++        captured["mode"] = mode
++
++        def create(**kwargs):
++            captured["messages"] = kwargs["messages"]
++            return _Out(answer="ok")
++
++        return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
++
++    return from_openai
++
++
++@pytest.mark.parametrize("provider", ["groq", "ollama"])
++def test_marked_prompt_still_reaches_the_provider(monkeypatch, provider):
++    captured = {}
++    monkeypatch.setattr(c, "_resolve", lambda step: (provider, "k", "some-model"))
++    monkeypatch.setattr(c.instructor, "from_openai", _fake_instructor(captured))
++    out = c._call_llm_once("sys", "PROFILE" + c.CACHE_BOUNDARY + "JD", _Out, step="evaluator")
++    assert out is not None and out.answer == "ok"
++    sent = captured["messages"][1]["content"]
++    assert c.CACHE_BOUNDARY not in sent and sent == "PROFILEJD"
++
++
++def test_groq_uses_json_mode(monkeypatch):
++    # Groq's tool calling rejects many structured-output schemas; JSON mode is
++    # the reliable path. Idea from community PR #32 by @siavashh.
++    captured = {}
++    monkeypatch.setattr(c, "_resolve", lambda step: ("groq", "k", "llama-3.3-70b-versatile"))
++    monkeypatch.setattr(c.instructor, "from_openai", _fake_instructor(captured))
++    c._call_llm_once("sys", "plain prompt", _Out, step="evaluator")
++    assert captured["mode"] == instructor.Mode.JSON
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #194** (closed): chore(deps): bump the npm-minor-and-patch group across 1 directory with 15 updates (@dependabot[bot])
-- **PR #193** (closed): chore(deps): bump the cargo-minor-and-patch group across 1 directory with 7 updates (@dependabot[bot])
-- **PR #192** (closed): chore(deps): bump the npm-minor-and-patch group across 1 directory with 14 updates (@dependabot[bot])
-- **PR #191** (closed): chore(deps): bump the cargo-minor-and-patch group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #190** (closed): fix(scripts): create sidecar-manifest.json stub in prepare-sidecar-placeholder (@JimmyNewtron711)
-- **PR #188** (closed): chore(deps): bump the npm-minor-and-patch group across 1 directory with 13 updates (@dependabot[bot])
+- **PR #203** (2026-12-20): Restore offline semantic matching and verify the runtime pack for v1.7.2 (@vasu-devs)
+- **PR #202** (2026-12-20): Remove unused job cards and prepare JustHireMe v1.7.1 (@vasu-devs)
+- **PR #201** (2026-12-20): Update all dependencies to today's latest (supersedes 13 Dependabot PRs) (@vasu-devs)
+- **PR #200** (2026-12-19): Fix AI scoring for every non-Anthropic provider; validate the Apify actor id (@vasu-devs)
+- **PR #198** (2026-12-19): Tidy the repo: lighter root, grouped docs, no unused files (@vasu-devs)
+- **PR #197** (2026-12-19): Bring main up to the released v1.7.0 code (@vasu-devs)
 
 ---
 
@@ -1108,29 +1407,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a paid agent work contact in the maintainer section
+## X. AI scoring for every non-Anthropic provider; validate the Apify actor id
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/automation/scout.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dfa993c9`: Add a paid agent work contact in the maintainer section. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e80353b`: AI scoring for every non-Anthropic provider; validate the Apify actor id. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/automation/scout.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
-
+            try:
+                raw = asyncio.run(apify(apify_actor, {"queries": actor_queries}, apify_token))
+            except ValueError as exc:
+                # A malformed actor id is a settings problem: skip Apify, keep the
+                # leads the other sources already found.
+                _log.warning("apify skipped: %s", exc)
+                usage["errors"] += 1
+                raw = []
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            raw = asyncio.run(apify(apify_actor, {"queries": actor_queries}, apify_token))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dfa993c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e80353b` are properly handled with clean fallback behavior.
