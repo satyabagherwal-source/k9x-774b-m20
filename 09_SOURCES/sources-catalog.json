@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "12d0fd89",
+    "sourceVersion": "3649b7a1",
     "license": "NOASSERTION",
-    "contentHash": "2824520771d2a8abd2ef24a59051f4c689b860a73c1bce701c44f58028d6b217",
-    "lastHarvestedAt": "2026-12-19T21:09:11.540Z",
+    "contentHash": "2b5f019e3ec8fead48f94012f24b8707f09793abbc089f0521e6f01c1180c77e",
+    "lastHarvestedAt": "2026-12-21T03:50:21.283Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "e3eeabde",
+    "sourceVersion": "7e290f2b",
     "license": "NOASSERTION",
-    "contentHash": "f65012c4c4563e0f79aa6dfeebabc39b5d1d108ca6fbf29fd3450f6649bea6e4",
-    "lastHarvestedAt": "2026-12-17T17:40:39.800Z",
+    "contentHash": "83b4a5f08b5b88536c46d3d45604e336b6659f742f7656603f979e9eaa938422",
+    "lastHarvestedAt": "2026-12-21T03:50:12.466Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "24424f17",
+    "sourceVersion": "7f7229e9",
     "license": "Apache-2.0",
-    "contentHash": "f937492a5d2dc043680b9262b53da889d428cefeeb6714ba2525d386ee555f03",
-    "lastHarvestedAt": "2026-12-19T23:42:08.100Z",
+    "contentHash": "84ddb64ca4e8d59ce338c131f0279d14af460193ea7e00381fe11fd5b41fbad0",
+    "lastHarvestedAt": "2026-12-21T03:50:14.770Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

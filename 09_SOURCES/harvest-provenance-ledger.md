@@ -20711,3 +20711,6 @@ Every entry in this ledger must capture:
 | `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `9c83eff0` | Multi-dimensional audit evidence | 2026-12-21T03:22:16.175Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `fa0a10f2` | Multi-dimensional audit evidence | 2026-12-21T03:22:19.303Z |
 | `learn-dom-d-9895a721` | `project://linkwarden-linkwarden` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md` | 2026-12-21T03:23:03.185Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `7e290f2b` | Multi-dimensional audit evidence | 2026-12-21T03:50:12.466Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `7f7229e9` | Multi-dimensional audit evidence | 2026-12-21T03:50:14.770Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `3649b7a1` | Multi-dimensional audit evidence | 2026-12-21T03:50:21.283Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `12d0fd89`  
+> **Source Version**: `3649b7a1`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T21:09:09.317Z  
+> **Timestamp**: 2026-12-21T03:50:19.686Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:09:09.310Z  
+> **Harvest Timestamp**: 2026-12-21T03:50:19.681Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2487 stars
+- **Stars / Engagement**: 2488 stars
 
 ---
 
@@ -1785,13 +1785,14 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #744** (2026-12-19): **fix(plugins): 统一补齐插件 configSchema 配置契约与文档对齐，修复管理面板描述解析及 JEV 跨仓单测**
-  *Symptoms*: Closes #692 Closes #695 Closes #696 Closes #697 Closes #698  ## 一、动机与背景  近期仓库积累了若干围绕「插件配置契约与文档一致性」及「跨仓 JEV 生态单测契约漂移」的反馈（#692、#695、#696、#697、#698），经逐项穿透宿主 `Plugin.js`、`AdminPanel-Vue` 与各插件源码后，归纳出三类核心工程痛点：  1. **宿主 `configSchema` 白名单下的漏登断路与模板死键并存（#695、#696、#697、#698）**：    - `Plugin.js` 的 `_getPluginConfig()` 基于安全隔离设计，仅遍历并转型 `manifest.configSchema` 中显式声明的配置项后注入常驻插件 `initialConfig` 或子进程 `envForProcess`。    - 部分插件（如 `OneRing`、`PlaceholderExplorerCommand` 及其孪生静态插件 `PlaceholderExplorer`、`FileListGenerator`、`VSearch`、`FlashDeepSearch`、`FileOperator`、`PaperReader`）在代码或 `config.env.example` 中定义了真实生效的配置键，却漏登记于 `configSchema`，导致根配置继承、管理面板可视化配置乃至常驻预处理器/静态扫描子进程的环境注入静默失效。    - 另有部分插件（`FileOperator`、`VCPLog`、`CapturePreprocessor`、`AgnesVideoGen`、`FlashDeepSearch`）在 `config.env.example`（及历史跟踪的 `FileOperator/config.env`）中残留了代码从未读取的死键（如虚假的自动备份开关 `CREATE_BACKUPS`、未实现的 Gotify 推送与截图分析模式、已迁入 VCPSafe 信任库的明文 `VCP_Key`），或存在多处默认值矛盾（`FileOperator` 的 `MAX_FILE_SIZE` 在模板、README 与代码中分别为 `20485760`、`10485760`、`20971520`）及跨平台不可移植路径（`AICodeWorker` 的 `AGY_BIN` 硬编码 Linux 家目录）。 2. **`AdminPanel-Vue` 对对象式 `configSchema.description` 的展示盲区**：    - 仓库内已有 80 余个插件采用 `{ "type": "...", "description": "...", "default": ... }` 的对象式 `configSchema` 结构，但 `AdminPanel-Vue/src/stores/pluginConfig.ts` 的 `getSchemaDescription(key)` 仅读取旧版顶层 `configSchemaDescriptions?.[key]`，导致绝大多数插件在配置页退化显示为 `Schema 定义: <KEY>`，无法呈现配置优先级与边界说明。 3. **双仓联调环境下的 JEV 生态单测契约过期（#692）**：    - `VCPChat` 侧 `TopicSponsor` 自 v2.2.0 起已移除 `ListUnlockedTopics` 等历
+- **Issue #750** (2026-12-21): **docs(Agent): 升级 Kerr 提示词对齐 ProjectForge V5 并移除硬编码盘符路径**
+  *Symptoms*: ﻿## 动机与背景  `Agent/Kerr.txt` 内嵌的 `ProjectForge` 操作手册仍停留在早期 V3 版本（仅列出 5 门语言与基础读写命令，缺失 `References`、`Query` 十二原语与 `q.stageEdit` 批量结构重构、联邦多仓挂载与协议波及、跨文件 `files` 原子事务、`Bash` 真值回执及默认语法/契约守卫），且第 1 节「路径与操作入口」中残留了特定机器的硬编码绝对盘符路径（`H:\VCP\VCPMain` / `H:\MCP\VCPChat`）。  ## 架构与解决方案  1. **路径去硬编码与相对化**：移除 `Agent/Kerr.txt` 中硬编码的个人盘符路径，统一改为通过 `ProjectForge` `ListWorkspaces()` 确认已启用工作区根目录、工程内使用工程根相对路径（联邦跨仓只读使用 `@别名/相对路径`）、用户笔记使用客户端根相对路径 `VCPChat/AppData/Notemodules` 的通用可移植表述； 2. **紧凑对齐 ProjectForge V5 全能力**：同步升级工具路由表与第 5 节 `ProjectForge (V5)` 速查说明，覆盖 12 门语言 AST 寻址、联邦多仓 4 命令（`MountRepo / ListMounts / RemoveMount / FederatedImpact`）、`References` 引用置信度三层排序、`Query` 十二原语（含 `q.unit / q.unitCallers / q.slice`、`.meta` 覆盖率三态、`format` 输出控制）与跨多文件批量同类重构直写（`q.stageEdit` + `commit=true`）、`EditCode` 符号窗口/`edits`/`files` 原子事务/胶囊提交与默认语法契约守卫，以及 `Bash` 测试真值回执，整体篇幅较旧版更精炼紧凑（净减 29 行）。  ## 测试与验证结果  - 逐行核对全文 `git diff`，确认元思维首尾标记与其余工具章节完好无损，全文零硬编码盘符与零私人环境信息； - 命令签名与最新 `ProjectForge` V5 `plugin-manifest.json` 逐项核验一致。 
 
-- **Issue #743** (2026-12-19): **fix(ImageProcessor): 合并同图并发转写，兼容上游返回的 SSE**
-  *Symptoms*: ## 问题  同一张图在首轮转写结束前，又随工具续轮或上下文预览到达时，几次请求都会查到 SQLite 缓存为空，各自调用多模态模型。部分网关还会返回 `data:` 开头的 SSE，原来的 `response.json()` 会把成功回包当成解析失败再试。实际排查中，同一张图出现过 3 组重叠转写，每组各尝试 3 次。  ## 修改  - 在同一插件进程内按现有媒体缓存键共享进行中的转写及重试。各调用方独立生成媒体编号与聊天／召回格式，最后一个等待者取消时才中止上游请求。 - 普通转写和手动重新识别都显式请求 `stream: false`。若网关仍返回 SSE，按正文解析并拼接首个候选的内容，兼容响应头误标为 JSON 的情况。 - 流缺少结束标记且没有 `finish_reason` 时按失败处理，避免把半截描述写入缓存。沿用现有 SQLite 表和缓存键。 - 普通转写和手动重识别每次尝试最多等待 60 秒，超时后按原重试策略处理。识别 JSON 和 SSE 错误、异常结束原因及数组文本块，保留空末帧之前的增量正文。  ## 验证  使用本地 HTTP 模拟上游和独立 SQLite 数据库。三个独立请求同时引用同一张图片只发出一次上游请求；首个调用取消后，其余调用仍能拿到结果；流中断后同图可重试并正常缓存。  ```sh node --test --test-force-exit tests/imageProcessorUpstream.test.js tests/vcpContextBridge.test.js ```  15 项通过。 
+- **Issue #749** (2026-12-21): **[建议] RiverMemo 仅在发给模型的日记块中过滤动态 k，减少相同召回内容的前缀缓存失效**
+  *Symptoms*: ### 现象  使用 `[[测试日记本::RiverMemo::Base64Memo]]` 时，前后两轮召回的正文、顺序及图片均相同，发给模型的 system 消息仍有一处差异。日记块开头的 HTML 注释带有动态检索配额 `k`，上游也会收到这段注释。  下面是精简后的差异，省略了相同字段。  ```diff - <!-- VCP_RAG_BLOCK_START {"dbName":"测试","k":7} --> + <!-- VCP_RAG_BLOCK_START {"dbName":"测试","k":6} --> ```  ### 复现及对照  1. 用稳定的长 system 前缀和只含一篇测试日记的日记本，发起一次检索再追问。保留两次发给上游的请求体，确认动态 k 发生变化，但检索结果相同。动态 k 不一定每轮都变，也可用固定夹具模拟这两种取值。 2. 比较追问请求与前一轮已有的消息，排除其他动态占位符和附件变化。用新的请求 ID，避免命中本地响应回放。 3. 在本地定制部署的 Gemini Hydrogen 路径上重放上述请求。两份追问输入均为 8,776 tokens。保留 `7 → 6` 的变化时，上游报告缓存 0 tokens；仅把追问的 `k` 恢复为 7，报告命中 6,684 tokens。另一组从首轮就保持 7 的对照，首次追问命中 6,682 tokens。  具体命中量依赖服务端缓存策略。可以用“正文和其他字段相同，仅内部 k 不同，两份出站日记块应字节一致”作为确定性的回归用例。  ### 建议  保留动态检索和内部完整 metadata。在首轮、流式与非流式工具续发共用的出站处理阶段，仅从发给模型的副本中过滤真实日记块头的 `k`。保留日记正文、附件、区块边界及普通文本里的同名字段。避免改写内部消息，工具循环刷新还要读取原配额。  在 main 上核对到以下位置。  - [RAGResultFormatter.js](https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/Plugin/RAGDiaryPlugin/RAGResultFormatter.js#L26-L36) 将 metadata 序列化到日记块。 - [RAGDiaryPlugin.js](https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/Plugin/RAGDiaryPlugin/RAGDiaryPlugin.js#L2837-L2849) 刷新时读取原 k，缺失时回退为 5。 - [toolResultBatch.js](https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/modules/toolResultBatch.js#L110) 是可以考虑的出站处理点。 
   **Post-Mortem & Fix Analysis**:
-  > 唯一一处行为取舍备忘（非 Bug，知悉即可） 'length' 与 'max_tokens' 也放进了 ABNORMAL_FINISH： 在默认 MultiModalModelOutputMaxTokens = 50000 下这很合理（比如推理型视觉模型思考耗尽预算导致正文被腰斩时，拒绝把半截描述写进永久 SQLite 缓存，完全契合本 PR“防半截入库”的目标）； 唯一边界是如果管理员在面板里特意把 MultiModalModelOutputMaxTokens 调得很小（比如 200~300）想靠硬截断省 token，撞上限会被当作异常结束重试后报错。只要保持正常的输出上限配置就不会触发。 总之并无问题，merge了
+  > 这个怎么破坏缓存啊？这个不还是在托盘里吗？
+  > 可能是破坏这个块的缓存吧（
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1808,986 +1809,338 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `12d0fd89` (2026-12-19)
-**Commit Message**: fix: Loop Compaction 请求入口阻塞等待期间提前建立 SSE 并持续保活 (#742)
+### Incident Patch 1: `5866912f` (2026-12-20)
+**Commit Message**: Merge pull request #746 from Tallyclone/fix/loop-compaction-dispatcher-timeouts
 
-* fix: keep streaming clients alive during blocking request-start loop compaction
+fix(loop): 断点压缩使用独立 Dispatcher，避免底层默认 300 秒超时提前截断
 
-* fix(vcpLoop): 收敛入口压缩早建流的中止守卫、活性续期与 JSON 回退协议细节
-
-提前声明 touchRequestActivity 并在保活脉冲中刷新活跃时间戳；将 throwIfRequestAborted 提至 atRequestStart 之后无条件执行以避免中止时误触出站预算错误；补齐首包连接失败与非流式回退期间的保活交接、vcp_checkpoint 通知下发及并行 tool_calls.index 规范化；抽离 createCompactionKeepAlive 并补充 Handler 集成分支单测。
-
----------
-
-Co-authored-by: infinite-vector <[REDACTED_EMAIL]>
-
-**File**: `modules/chatCompletionHandler.js` (modified, +113/-28)
+**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +43/-5)
 ```diff
-@@ -64,6 +64,58 @@ function normalizeClientIp(ip) {
-   return ip || 'unknown';
- }
+@@ -9,6 +9,22 @@ const { createHash, randomUUID } = require('node:crypto');
+ const { estimateBodyTokens, isRealUserMessage, promptTokensFromUsage } = require('../contextBudget');
+ const { CHECKPOINT_PROMPT, validateCheckpoint, continuationMessage } = require('./breakpointCompactionPrompt');
  
-+function createCompactionKeepAlive({
-+  res,
-+  signal,
-+  stream,
-+  isAborted = () => Boolean(signal?.aborted),
-+  onPulse = null,
-+  intervalMs = 10000,
-+  setIntervalFn = setInterval,
-+  clearIntervalFn = clearInterval,
-+}) {
-+  let compactionTimer = null;
-+  const stop = () => {
-+    if (compactionTimer !== null) {
-+      clearIntervalFn(compactionTimer);
-+      compactionTimer = null;
-+    }
-+    signal?.removeEventListener?.('abort', stop);
-+    res?.off?.('close', stop);
-+    res?.off?.('finish', stop);
-+  };
-+  const start = () => {
-+    if (!stream || compactionTimer !== null || res.headersSent ||
-+        res.writableEnded || res.destroyed || isAborted()) return;
-+    res.status(200);
-+    res.setHeader('Content-Type', 'text/event-stream');
-+    res.setHeader('Cache-Control', 'no-cache, no-transform');
-+    res.setHeader('X-Accel-Buffering', 'no');
-+    res.flushHeaders?.();
-+    const pulse = () => {
-+      if (res.writableEnded || res.destroyed || isAborted()) {
-+        stop();
-+        return;
-+      }
-+      onPulse?.();
-+      if (res.writableNeedDrain) return;
-+      try {
-+        res.write(': vcp-compaction-keepalive\n\n');
-+        res.flush?.();
-+      } catch (_) {
-+        stop();
-+      }
-+    };
-+    compactionTimer = setIntervalFn(pulse, intervalMs);
-+    compactionTimer.unref?.();
-+    signal?.addEventListener?.('abort', stop, { once: true });
-+    res.once?.('close', stop);
-+    res.once?.('finish', stop);
-+    pulse();
-+  };
-+  return { start, stop };
-+}
++const { Agent } = require('undici');
 +
- class ResponseReplayCache {
-   constructor({ enabled = false, maxEntries = 100, debugMode = false } = {}) {
-     this.enabled = enabled;
-@@ -895,6 +947,25 @@ class ChatCompletionHandler {
- 
-     let clientDisconnectedAbortReason = null;
-     let cleanupClientDisconnectListeners = () => {};
-+    let lastActivityTouchMs = 0;
-+    const touchRequestActivity = () => {
-+      if (!id) return;
-+      const now = Date.now();
-+      if (now - lastActivityTouchMs < 1000) return;
-+      lastActivityTouchMs = now;
-+      const reqEntry = activeRequests?.get?.(id);
-+      if (reqEntry) reqEntry.lastActivityAt = now;
-+    };
-+    // Blocking request-start compaction can outlast the client's HTTP headers timeout.
-+    // Keep the downstream stream alive until the normal response handler takes over.
-+    const { start: startCompactionKeepAlive, stop: stopCompactionKeepAlive } = createCompactionKeepAlive({
-+      res,
-+      signal: abortController.signal,
-+      stream: isOriginalRequestStreaming,
-+      isAborted: () => Boolean(abortController.signal.aborted || activeRequests?.get?.(id)?.aborted),
-+      onPulse: touchRequestActivity,
-+    });
-+    let responseHandlerStarted = false;
-     let finalizeResponseCacheRecorder = () => {};
-     let interactionCompletion = null;
-     let interactionOutcomeAccepted = false;
-@@ -1396,11 +1467,13 @@ class ChatCompletionHandler {
-       originalBody = nativeTools.body;
-       let finalUpstreamBody = projectToolBatchForUpstream({ ...originalBody, stream: willStreamResponse });
-       // 断点压缩：新的一句也是断点。过压缩线就和首轮一起发存档；过等待线先等存档拼好再发，消息改了就重建首轮请求。
--      if (await loopCompaction?.atRequestStart({
-+      const compactedAtStart = await loopCompaction?.atRequestStart({
-         body: finalUpstreamBody, messages: originalBody.messages,
-+        onWait: startCompactionKeepAlive,
-         upstream: { apiUrl, apiKey, signal: abortController.signal },
--      })) {
--        throwIfRequestAborted();
-+      });
-+      throwIfRequestAborted();
-+      if (compactedAtStart) {
-         finalUpstreamBody = projectToolBatchForUpstream({ ...originalBody, stream: willStreamResponse });
-       }
- 
-@@ -1469,16 +1542,19 @@ class ChatCompletionHandler {
-       const isUpstreamStreaming =
-         willStreamResponse && firstAiAPIResponse.headers.get('content-type')?.includes('text/event-stream');
- 
--      if (!res.headersSent) {
-+      throwIfRequestAborted();
-+      if (!res.headersSent || (isOriginalRequestStreaming && firstAiAPIResponse.status !== 200)) {
-         const upstreamStatus = firstAiAPIResponse.status;
- 
-         if (isOriginalRequestStreaming && upstreamStatus !== 200) {
-           // If streaming was requested, but upstream returned a non-200 status (e.g., 400, 401, 502, 504),
-           // we must return 200 OK and stream the error as an SSE chunk to prevent client listener termination.
--          res.status(200);
--          res.setHeader('Content-Type', 'text/event-stream');
--          res.setHeader('Cache-Control', 'no-cache');
--          res.setHeader('Connection', 'keep-alive');
-+          if (!res.headersSent) {
-+            res.status(200);
-+            res.setHeader('Content-Type', 'text/event-stream');
-+            res.setHeader('Cache-Control', 'no-cache');
-+            res.setHeader('Connection', 'keep-ali
-```
-
-**File**: `modules/handlers/nonStreamHandler.js` (modified, +37/-1)
-```diff
-@@ -940,7 +940,43 @@ class NonStreamHandler {
-     if (writeChatLog) writeChatLog(originalBody, chatLogs);
-     // OneRing 由主流程在整轮完成且响应发送完成后提交。
-     if (!res.writableEnded && !res.destroyed) {
--      res.send(Buffer.from(JSON.stringify(finalJsonResponse)));
-+      // A blocking checkpoint may have already opened SSE before an upstream JSON fallback.
-+      if (res.headersSent && String(res.getHeader?.('Content-Type')).includes('text/event-stream')) {
-+        try {
-+          this.context.loopCompaction?.sendNoticeOnce?.(vcp_checkpoint => {
-+            res.write(`data: ${JSON.stringify({
-+              object: 'chat.completion.chunk',
-+              model: originalBody.model,
-+              choices: [{ index: 0, delta: {}, finish_reason: null }],
-+              vcp_checkpoint,
-+            })}\n\n`);
-+          });
-+        } catch { /* 通知失败不影响正文，接续时可重试 */ }
-+        const toStreamDelta = message => {
-+          if (!message || typeof message !== 'object') return undefined;
-+          if (!Array.isArray(message.tool_calls)) return message;
-+          return {
-+            ...message,
-+            tool_calls: message.tool_calls.map((toolCall, toolIndex) => (
-+              toolCall && typeof toolCall === 'object'
-+                ? { ...toolCall, index: toolCall.index ?? toolIndex }
-+                : toolCall
-+            )),
-+          };
-+        };
-+        const chunk = {
-+          ...finalJsonResponse,
-+          object: 'chat.completion.chunk',
-+          choices: (finalJsonResponse.choices ?? []).map(({ message, ...choice }, index) => ({
-+            ...choice,
-+            index: choice.index ?? index,
-+            delta: toStreamDelta(message) ?? choice.delta ?? {},
-+          })),
-+        };
-+        res.end(`data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`);
-+      } else {
-+        res.send(Buffer.from(JSON.stringify(finalJsonResponse)));
-+      }
-     }
-     return {
-       completed: completed && !abortController?.signal.aborted && !res.destroyed,
-```
-
-**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +3/-1)
-```diff
-@@ -879,7 +879,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
-         },
-         // 新的一句也是断点：发首轮之前按用量判断。过压缩线就和首轮一起发存档（同一份请求加一句指令，命中缓存）；
-         // 过等待线就先等存档回来、拼好再发。有现成的存档直接拼，不用等。返回 true 表示 messages 改了，调用方要重建首轮请求。
--        async atRequestStart({ body, messages, upstream: target = null }) {
-+        async atRequestStart({ body, messages, upstream: target = null, onWait }) {
-             if (!splices || !Array.isArray(messages) || !body) return false;
-             if (target) upstream = target;
-             const heads = leadingSystems(messages).map(fingerprint);
-@@ -889,6 +889,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
-             let changed = false;
-             if (pending && used >= W) {
-                 const startedAt = now();
-+                onWait?.();
-                 await untilStopped(pending);
-                 emit('wait', { k: 0, used, H, W, waitedMs: now() - startedAt, ready: ready !== null });
-             }
-@@ -910,6 +911,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
-             launch(0, messages.length, { body, loopCount: messages.length }, messages.length, anchorAt(0, messages, messages.length));
-             if (used >= W) {
-                 const startedAt = now();
-+                onWait?.();
-                 await untilStopped(pending);
-                 emit('wait', { k: 0, used, H, W, waitedMs: now() - startedAt, ready: ready !== null });
-                 if (ready && applySplice(messages, 0, used)) changed = true;
-```
-
-**File**: `tests/breakpointCompactionCarry.test.js` (modified, +27/-1)
-```diff
-@@ -309,7 +309,9 @@ test('接过来的存档失败了：这一句马上自己重发，不停在“
-     gate.resolve();
-     // 用量过等待线：先等接过来的那份（失败），再自己发一份、等它回来拼上
-     const big = { model: 'm', messages: [{ role: 'user', content: '字'.repeat(60000) }] };
--    assert.equal(await loop.atRequestStart({ body: big, messages }), true);
-+    let waits = 0;
-+    assert.equal(await loop.atRequestStart({ body: big, messages, onWait: () => { waits++; } }), true);
-+    assert.equal(waits, 2); // First wait for the carried job, then for its replacement.
-     assert.equal(n, 3);
-     const starts = t.rows.filter(row => row.type === 'breakpoint' && row.kind === 'request_in');
-     assert.equal(starts.at(-1).decision, 'would_start');
-@@ -425,3 +427,27 @@ test('契约点之后又有几条长回复（上百个批次）：照样找到
-     assert.equal(t.rows.find(row => row.type === 'carry').anchor, 'A1');
-     assert.deepEqual(messages.slice(-3), later.slice(-3));
- });
-+
-+test('request-start wait notification precedes checkpoint completion and is absent below the threshold', { timeout: 5000 }, async () => {
-+    const gate = deferred();
-+    const t = setup({ fetch: () => gate.promise.then(() => archiveStream()) });
-+    const loop = t.make();
-+    const messages = [SYSTEM, { role: 'user', content: 'previous' },
-+        { role: 'assistant', content: '字'.repeat(60000) }, { role: 'user', content: 'next' }];
-+    loop.noteRequestIn(messages);
-+    let waits = 0;
-+    const pending = loop.atRequestStart({ body: { model: 'm', messages }, messages,
-+        onWait: () => { waits++; } });
-+    assert.equal(waits, 1);
-+    assert.equal(t.rows.some(row => row.type === 'checkpoint'), false);
-+    gate.resolve();
-+    await pending;
-+    assert.equal(waits, 1);
-+    assert.equal(t.rows.findLast(row => row.type === 'wait').ready, true);
-+
-+    const small = [SYSTEM, { role: 'user', content: 'short' }];
-+    const next = t.make();
-+    next.noteRequestIn(small);
-+    assert.equal(await next.atRequestStart({ body: { model: 'm', messages: small }, messages: small,
-+        onWait: () => assert.fail('short requests must not open SSE early') }), false);
++// 仅供断点压缩复用，不修改全局 Dispatcher。
++// 响应头等待和 SSE 读取共用 sendCheckpoint 的单次总时限，避免默认 300 秒提前截断。
++const checkpointDispatcher = new Agent({
++    headersTimeout: 0,
++    bodyTimeout: 0,
++    connect: { timeout: 15_000 },
 +});
-```
-
-**File**: `tests/breakpointCompactionKeepAlive.test.js` (added, +444/-0)
-```diff
-@@ -0,0 +1,444 @@
-+'use strict';
 +
-+const test = require('node:test');
-+const assert = require('node:assert/strict');
-+const { EventEmitter, getEventListeners } = require('node:events');
-+const fs = require('node:fs');
-+const http = require('node:http');
-+const os = require('node:os');
-+const path = require('node:path');
-+const ChatCompletionHandler = require('../modules/chatCompletionHandler');
-+const { CHECKPOINT_PROMPT } = require('../modules/vcpLoop/breakpointCompactionPrompt');
-+
-+const { createCompactionKeepAlive } = ChatCompletionHandler;
-+const CHECKPOINT = '<context_checkpoint>\n### 1. 目标\n- 继续处理请求\n</context_checkpoint>';
-+
-+function deferred() {
-+    let resolve;
-+    const promise = new Promise(r => { resolve = r; });
-+    return { promise, resolve };
++// 只保留异常类型和机器错误码，不记录原始异常消息、请求正文、URL 或凭据。
++function checkpointErrorTag(value) {
++    return typeof value === 'string' && /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(value)
++        ? value : null;
 +}
 +
-+function setup(stream = true) {
-+    const res = new EventEmitter();
-+    const controller = new AbortController();
-+    const headers = new Map();
-+    const writes = [];
-+    const timers = new Set();
-+    let pulses = 0;
-+    let externallyAborted = false;
-+    res.status = code => { res.statusCode = code; return res; };
-+    res.setHeader = (key, value) => {
-+        assert.ok(!res.headersSent);
-+        headers.set(key.toLowerCase(), value);
-+    };
-+    res.flushHeaders = () => { res.headersSent = true; };
-+    res.write = value => { writes.push(value); return true; };
-+    const keepAlive = createCompactionKeepAlive({
-+        res,
-+        signal: controller.signal,
-+        stream,
-+        isAborted: () => Boolean(controller.signal.aborted || externallyAborted),
-+        onPulse: () => { pulses++; },
-+        setIntervalFn(fn, ms) {
-+            assert.equal(ms, 10000);
-+            const timer = { fn, unref() {} };
-+            timers.add(timer);
-+            return timer;
-+        },
-+        clearIntervalFn(timer) { timers.delete(timer); },
-+    });
-+    return {
-+        res, headers, controller, writes, timers,
-+        get pulses() { return pulses; },
-+        markExternallyAborted() { externallyAborted = true; },
-+        begin: keepAlive.start,
-+        stop: keepAlive.stop,
-+        tick: () => { for (const timer of timers) timer.fn(); },
-+    };
-+}
-+
-+function createMockSseResponse() {
-+    const res = new EventEmitter();
-+    const headers = new Map();
-+    const chunks = [];
-+    res.headersSent = false;
-+    res.writableEnded = false;
-+    res.destroyed = false;
-+    res.statusCode = 200;
-+    res.status = code => { res.statusCode = code; return res; };
-+    res.setHeader = (key, value) => {
-+        assert.ok(!res.headersSent, `setHeader(${key}) called after headersSent`);
-+        headers.set(String(key).toLowerCase(), value);
-+    };
-+    res.getHeader = key => headers.get(String(key).toLowerCase());
-+    res.getHeaders = () => Object.fromEntries(headers);
-+    res.flushHeaders = () => { res.headersSent = true; };
-+    res.write = (chunk, encoding, callback) => {
-+        res.headersSent = true;
-+        chunks.push(Buffer.isBuffer(chunk) ? chunk.toString('utf8') : String(chunk));
-+        const cb = typeof encoding === 'function' ? encoding : callback;
-+        cb?.();
-+        return true;
-+    };
-+    res.end = (chunk, encoding, callback) => {
-+        if (chunk !== undefined && chunk !== null) {
-+            chunks.push(Buffer.isBuffer(chunk) ? chunk.toString('utf8') : String(chunk));
-+        }
-+        res.headersSent = true;
-+        res.writableEnded = true;
-+        const cb = typeof encoding === 'function' ? encoding : callback;
-+        cb?.();
-+        res.emit('finish');
-+    };
-+    res.send = payload => {
-+        res.end(payload);
-+        return res;
-+    };
-+    res.json = payload => {
-+        res.setHeader('Content-Type', 'application/json');
-+        res.end(JSON.stringify(payload));
-+        return res;
-+    };
-+    return { res, headers, chunks };
-+}
-+
-+async function setupHandlerHarness(t, onMainRequest) {
-+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vcp-keepalive-handler-'));
-+    const prevDir = process.env.LoopCompactionDir;
-+    const prevGuard = process.env.ContextBudgetGuard;
-+    process.env.LoopCompactionDir = dir;
-+    process.env.ContextBudgetGuard = 'enforce';
-+
-+    const checkpointGate = deferred();
-+    const checkpointArrived = deferred();
-+    let checkpointRequests = 0;
-+    let mainRequests = 0;
-+
-+    const server = http.createServer(async (req, res) => {
-+        let raw = '';
-+        for await (const chunk of req) raw += chunk;
-+        const body = JSON.parse(raw);
-+        const lastContent = body.messages?.at(-1)?.content;
-+        if (lastContent === CHECKPOINT_PROMPT) {
-+            checkpointRequests++;
-+            checkpointArrived.resolve();
-+            await checkpointGate.promise;
-+            res.writeHead(200, { 'Content-Type': 'text/event-stream' });
-+            res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: CHECKPOINT }, finish_reason: null }] })}\n\n`);
-+            res.end(`data: ${JSON.stringify({ choices: [{ ind
-```
-
----
-
-### Incident Patch 2: `881d956b` (2026-12-19)
-**Commit Message**: fix(plugins): 统一补齐插件 configSchema 配置契约与文档对齐，修复管理面板描述解析及 JEV 跨仓单测 (#692 #695 #696 #697 #698) (#744)
-
-**File**: `AdminPanel-Vue/src/stores/pluginConfig.ts` (modified, +9/-1)
-```diff
-@@ -181,7 +181,15 @@ export const usePluginConfigStore = defineStore('plugin-config', () => {
-   }
+ const CHAT_CHECKPOINT = '[系统提示:][VCHAT上下文智能压缩块]';
+ const CHECKPOINT_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+ const warned = new Set();
+@@ -383,12 +399,14 @@ async function sendCheckpoint(upstream, body, { timeoutMs, idleMs = timeoutMs },
+         armIdle();
+     };
+     armIdle();
+-    const fail = result => ({ result, chars: progress.chars, firstByteMs: progress.firstByteMs });
++    let phase = 'await_headers';
++    const fail = result => ({ result, phase, chars: progress.chars, firstByteMs: progress.firstByteMs });
  
-   function getSchemaDescription(key: string): string {
--    return pluginData.value?.manifest.configSchemaDescriptions?.[key] || `Schema 定义: ${key}`
-+    const explicitDesc = pluginData.value?.manifest.configSchemaDescriptions?.[key]
-+    if (explicitDesc) {
-+      return explicitDesc
-+    }
-+    const schemaEntry = pluginData.value?.manifest.configSchema?.[key]
-+    if (schemaEntry && typeof schemaEntry === 'object' && typeof schemaEntry.description === 'string' && schemaEntry.description.trim()) {
-+      return schemaEntry.description.trim()
-+    }
-+    return `Schema 定义: ${key}`
-   }
+     try {
+         signal.throwIfAborted();
+         const response = await fetchCheckpoint(upstream.apiUrl + '/v1/chat/completions', {
+             method: 'POST',
++            dispatcher: checkpointDispatcher,
+             headers: {
+                 'Content-Type': 'application/json',
+                 Authorization: 'Bearer ' + upstream.apiKey,
+@@ -399,14 +417,21 @@ async function sendCheckpoint(upstream, body, { timeoutMs, idleMs = timeoutMs },
+         if (!response.ok) {
+             await response.body?.cancel().catch(() => {});
+             signal.throwIfAborted();
++            phase = 'http_status';
+             return fail('http_' + response.status);
+         }
  
-   async function removeCustomField(key: string) {
-```
-
-**File**: `AdminPanel-Vue/src/types/api.plugin.ts` (modified, +8/-1)
-```diff
-@@ -53,14 +53,21 @@ export interface PluginJevDeclaration {
-   }>;
- }
- 
-+export interface PluginConfigSchemaEntry {
-+  type?: string;
-+  description?: string;
-+  default?: string | number | boolean;
-+  group?: string;
-+}
-+
- export interface PluginManifest {
-   jev?: PluginJevDeclaration;
-   name: string;
-   pluginType?: string;
-   displayName?: string;
-   description?: string;
-   version?: string;
--  configSchema?: Record<string, string>;
-+  configSchema?: Record<string, string | PluginConfigSchemaEntry>;
-   configSchemaDescriptions?: Record<string, string>;
-   defaults?: Record<string, string>;
-   icon?: string;
-```
-
-**File**: `AdminPanel-Vue/tests/stores/pluginConfig.test.ts` (modified, +56/-0)
-```diff
-@@ -236,4 +236,60 @@ describe("plugin config store", () => {
-     expect(saveCall[1]).not.toContain("HTTP_PROXY=");
-     expect(saveCall[1]).not.toContain("DebugMode=");
-   });
-+
-+  it("resolves schema descriptions from configSchemaDescriptions and object-form configSchema without persisting unset object defaults", async () => {
-+    const store = usePluginConfigStore();
-+
-+    mockGetPlugins.mockResolvedValue([
-+      {
-+        manifest: {
-+          name: "VSearch",
-+          configSchema: {
-+            VSearchKey: {
-+              type: "string",
-+              description: "用于访问大模型服务的API Key。",
-+            },
-+            SearchMode: {
-+              type: "string",
-+              description: "默认搜索模式说明",
-+            },
-+            USE_PUBLIC_URL: {
-+              type: "boolean",
-+              description: "公网链接开关",
-+              default: false,
-+            },
-+            EMPTY_DESC: {
-+              type: "string",
-+              description: "   ",
-+            },
-+          },
-+          configSchemaDescriptions: {
-+            VSearchKey: "顶层覆盖描述优先",
-+          },
-+        },
-+        enabled: true,
-+        configEnvContent: "VSearchKey=sk-demo",
-+      },
-+    ]);
-+    mockSavePluginConfig.mockResolvedValueOnce(undefined);
-+    mockParseEnvToList.mockReturnValue([
-+      {
-+        key: "VSearchKey",
-+        value: "sk-demo",
-+        isCommentOrEmpty: false,
-+        isMultilineQuoted: false,
-+      },
-+    ]);
-+
-+    await store.loadPluginConfig("VSearch");
-+
-+    expect(store.getSchemaDescription("VSearchKey")).toBe("顶层覆盖描述优先");
-+    expect(store.getSchemaDescription("SearchMode")).toBe("默认搜索模式说明");
-+    expect(store.getSchemaDescription("EMPTY_DESC")).toBe("Schema 定义: EMPTY_DESC");
-+
-+    await store.savePluginConfig("VSearch");
-+    const saveCall = mockSavePluginConfig.mock.calls[0] as [string, string];
-+    expect(saveCall[1]).toContain("VSearchKey=sk-demo");
-+    expect(saveCall[1]).not.toContain("USE_PUBLIC_URL=");
-+  });
- });
-```
-
-**File**: `Plugin/AICodeWorker/config.env.example` (modified, +5/-4)
-```diff
-@@ -85,10 +85,11 @@ REDACT_SECRETS=true
- # 关闭(false)时：插件行为与从前完全一致，只用 opencode。
- ENABLE_ANTIGRAVITY=false
- 
--# agy 可执行文件路径。
--# ⚠️ 强烈建议填【绝对路径】：VCP(pm2)进程 PATH 通常不含 ~/.local/bin，只填 agy 会找不到。
--#    用 `which agy` 查实际路径（一般是 /home/<用户名>/.local/bin/agy）。
--AGY_BIN=/home/youruser/.local/bin/agy
-+# agy 可执行文件路径（留空时默认从系统 PATH 查找 `agy`）。
-+# ⚠️ 若使用 PM2 或守护进程启动 VCP 导致 PATH 不含用户级安装目录，建议填绝对路径：
-+#    - Linux/macOS：用 `which agy` 查询（通常为 /home/<用户名>/.local/bin/agy）
-+#    - Windows：用 `where agy` 查询（通常为 C:/Users/<用户名>/AppData/Local/agy/bin/agy.exe）
-+AGY_BIN=
- 
- # agy 模型。留空 = 用 agy 登录时的默认模型（通常 Gemini 3.5 Flash (High)）。
- # 调用插件时也可传 model 参数按任务难度临时覆盖（最难的活用最强模型）。
-```
-
-**File**: `Plugin/AgnesVideoGen/config.env.example` (modified, +0/-3)
-```diff
-@@ -18,9 +18,6 @@ AGNES_VIDEO_DEFAULT_NUM_FRAMES=121
- # 默认帧率（每秒多少帧，1-60）。帧率越高越流畅，但同样帧数下时长更短。
- AGNES_VIDEO_DEFAULT_FRAME_RATE=24
- 
--# 最长等待时间（秒）。视频生成慢，默认等 8 分钟，超了就报超时。
--AGNES_VIDEO_MAX_WAIT_SECONDS=480
--
- # 注：图片/视频链接用"对外地址"还是"内部地址"的开关(USE_PUBLIC_URL)，
- # 已统一放在主 config.env 里，这里不用再写，改一处全局生效。
- 
-```
-
-**File**: `Plugin/CapturePreprocessor/config.env.example` (modified, +4/-12)
-```diff
-@@ -1,13 +1,5 @@
--# 此配置文件专门用于控制占位符 {{VCPScreenShot}} 和 {{VCPCameraCapture}} 的行为。
--# 它不会影响通过标准工具调用 (Tool Call) 时的插件行为。
-+# CapturePreprocessor 插件配置示例
-+# 本插件作为分布式 ScreenPilot 屏幕与窗口捕获前置门面，捕获到的截图或窗口状态将直接注入当前上下文。
- 
--# 可选值:
--# full_analysis: 预先通过多模态模型分析图片，然后将图片和分析结果一起发送给AI。
--# direct_to_ai:  直接将图片发送给AI，让AI自行分析。
--# capture_only:  仅捕获图片并保存（如果设置了路径），不发送给任何AI，以保护隐私。
--
--# 控制 {{VCPScreenShot}} 占位符的行为
--PLACEHOLDER_SCREENSHOT_MODE=direct_to_ai
--
--# 控制 {{VCPCameraCapture}} 占位符的行为
--PLACEHOLDER_CAMERA_MODE=direct_to_ai
-+# 调用分布式 ScreenPilot 的最大等待超时时间（毫秒，正整数，默认 30000）
-+MONITOR_TIMEOUT_MS=30000
-```
-
-**File**: `Plugin/FileListGenerator/plugin-manifest.json.block` (modified, +10/-0)
-```diff
-@@ -16,6 +16,16 @@
-   },
-   "refreshIntervalCron": "*/5 * * * *",
-   "configSchema": {
-+    "FILE_EXTENSION_WHITELIST": {
-+      "type": "string",
-+      "description": "允许纳入列表的文件扩展名白名单（逗号分隔、不含点号，如 txt,md,pdf,docx；留空表示允许全部非隐藏文件）",
-+      "default": ""
-+    },
-+    "MAX_FILES_PER_DIRECTORY": {
-+      "type": "string",
-+      "description": "每个目录按最近修改时间保留的最大文件条数（正整数字符串；留空表示不限制）",
-+      "default": ""
-+    },
-     "USE_PUBLIC_URL": {
-       "type": "string",
-       "description": "（可选）是否使用公网地址返回图片/文件 URL：true=使用 VarHttpsUrl（不带端口，适用于反代），false=使用 VarHttpUrl:端口（局域网），默认 false",
-```
-
-**File**: `Plugin/FileOperator/README.md` (modified, +5/-2)
-```diff
-@@ -28,9 +28,12 @@ FileOperator（内部名称ServerFileOperator）是 VCP 的核心文件系统插
- | `ALLOWED_DIRECTORIES` | 允许操作的目录白名单（逗号分隔的绝对路径），为空则允许所有目录 | 空 |
- | `DEFAULT_DOWNLOAD_DIR` | DownloadFile 的默认下载路径 | - |
- | `WEB_FILE_DIR` | WebReadFile/DownloadFile 的默认文件存储目录，优先级高于 DEFAULT_DOWNLOAD_DIR | VCPToolBox/file/ |
--| `MAX_FILE_SIZE` | 允许操作的最大文件大小（字节） | 10485760 (10MB) |
-+| `BASE_PATH` | 解析裸相对路径（如 `Plugin/foo/bar`）的基准目录 | VCPToolBox 根目录 |
-+| `MAX_FILE_SIZE` | 允许操作的最大文件大小（字节） | 20971520 (20MB) |
- | `MAX_DIRECTORY_ITEMS` | ListDirectory 返回的最大条目数 | 1000 |
- | `MAX_SEARCH_RESULTS` | SearchFiles 返回的最大结果数 | 100 |
-+| `ENABLE_RECURSIVE_OPERATIONS` | 是否允许递归目录操作 | true |
-+| `ENABLE_HIDDEN_FILES` | 列表与搜索是否包含隐藏文件 | false |
- | `DEBUG_MODE` | 是否启用调试日志 | false |
- 
- ## 命令一览
-@@ -233,7 +236,7 @@ content:「始exp」{
- 2. **EditFile 要求文件存在**：如果文件不存在会报错，请先用 WriteFile 创建
- 3. **RenameFile 防覆盖**：如果目标文件名已存在会报错，不会静默覆盖
- 4. **路径安全**：如果配置了 ALLOWED_DIRECTORIES，所有操作都会验证路径是否在白名单内
--5. **大文件限制**：默认最大 10MB，可通过 MAX_FILE_SIZE 调整
-+5. **大文件限制**：默认最大 20MB（20971520 字节），可通过 MAX_FILE_SIZE 调整
- 6. **文档解析**：ReadFile 自动识别 PDF/Word/Excel/CSV 并提取文本，无需额外配置
- 
- ## 文件结构
-```
-
----
-
-### Incident Patch 3: `8a534d2d` (2026-12-19)
-**Commit Message**: fix(ImageProcessor): 合并同图并发转写，兼容上游返回的 SSE (#743)
-
-* fix(ImageProcessor): 合并同图并发转写并兼容上游 SSE 回包
-
-按媒体缓存键共享进行中的转写与重试，分别处理调用方的取消、编号和召回格式。显式请求非流式输出，兼容网关返回的 SSE，流提前结束时保留重试机会。
-
-* fix(ImageProcessor): 拦截异常结束帧并为每次转写设置独立超时
-
-普通转写和手动重识别共用 60 秒请求时限，外部取消可中止重试等待。兼容数组文本块和空末帧，识别 HTTP 200 错误与 SSE 错误事件。改用三个独立请求覆盖同图合并，增加挂起重试和响应完整性测试。
-
-**File**: `Plugin/ImageProcessor/image-processor.js` (modified, +60/-33)
-```diff
-@@ -1,5 +1,6 @@
- // Plugin/ImageProcessor/image-processor.js
--const fs = require('fs').promises;
-+const { setTimeout: delay } = require('node:timers/promises');
-+const { requestDescription } = require('./readDescription');
- const path = require('path');
- const crypto = require('crypto');
- const Database = require('better-sqlite3');
-@@ -13,6 +14,7 @@ try {
-     console.warn('[MultiModalProcessor] multiModalConfigStore unavailable, will fall back to env config:', storeError.message);
- }
- 
-+const inFlight = new Map();
- let db = null;
- let pluginConfig = {};
- let fetchInstance = null; // Cache fetch instance
-@@ -104,17 +106,42 @@ function normalizeUrl(url) {
-     return url.replace(/^(https?:\/\/)localhost([:/].*|$)/i, '$1127.0.0.1$2');
- }
- 
-+// 同一媒体只运行一组上游请求和重试。各调用方单独取消，最后一位退出时才中断上游。
-+async function shareTranslation(hash, signal, start) {
-+    signal?.throwIfAborted();
-+    let job = inFlight.get(hash);
-+    if (!job) {
-+        job = { controller: new AbortController(), waiters: 0 };
-+        job.promise = start(job.controller.signal).finally(() => {
-+            if (inFlight.get(hash) === job) inFlight.delete(hash);
-+        });
-+        inFlight.set(hash, job);
-+    }
-+
-+    job.waiters++;
-+    let onAbort;
-+    try {
-+        if (!signal) return await job.promise;
-+        const cancelled = new Promise((_, reject) => {
-+            onAbort = () => reject(signal.reason);
-+            signal.addEventListener('abort', onAbort, { once: true });
-+        });
-+        return await Promise.race([job.promise, cancelled]);
-+    } finally {
-+        if (onAbort) signal.removeEventListener('abort', onAbort);
-+        if (--job.waiters === 0 && inFlight.get(hash) === job) {
-+            inFlight.delete(hash);
-+            job.controller.abort();
-+        }
-+    }
-+}
-+
- async function translateMediaAndCacheInternal(base64DataWithPrefix, mediaIndexForLabel, currentConfig) {
-     const { signal, forRecall } = currentConfig;
-     const formatDescription = description => forRecall
-         ? `媒体 ${mediaIndexForLabel + 1}：${description}`
-         : `[MULTIMODAL_DATA_${mediaIndexForLabel + 1}_Info: ${description}]`;
-     signal?.throwIfAborted();
--    const fetch = await getFetch();
--    const base64PrefixPattern = /^data:(image|audio|video)\/[^;]+;base64,/;
--    const pureBase64Data = base64DataWithPrefix.replace(base64PrefixPattern, '');
--    const mediaMimeType = (base64DataWithPrefix.match(base64PrefixPattern) || ['data:application/octet-stream;base64,'])[0].replace('base64,', '');
--
-     const hash = calculateHash(base64DataWithPrefix);
-     
-     // Check SQLite cache
-@@ -128,14 +155,25 @@ async function translateMediaAndCacheInternal(base64DataWithPrefix, mediaIndexFo
-         console.error('[MultiModalProcessor] DB Query error:', dbError);
-     }
- 
-+    const result = await shareTranslation(hash, signal, sharedSignal =>
-+        translateAndCache(base64DataWithPrefix, hash, mediaIndexForLabel, currentConfig, sharedSignal));
-+    if (result.error && forRecall) return null;
-+    return formatDescription(result.description ?? result.error);
-+}
-+
-+async function translateAndCache(base64DataWithPrefix, hash, mediaIndexForLabel, currentConfig, signal) {
-     console.log(`[MultiModalProcessor] Translating media ${mediaIndexForLabel + 1} (hash: ${hash})...`);
-     const { apiUrl, apiKey } = trust.upstream();
-     if (!currentConfig.MultiModalModel || !currentConfig.MultiModalPrompt || !apiKey || !apiUrl) {
-         console.error('[MultiModalProcessor] Multimodal translation config incomplete.');
--        if (forRecall) return null;
--        return `[MULTIMODAL_DATA_${mediaIndexForLabel + 1}_Info: 多模态数据转译服务配置不完整]`;
-+        return { error: '多模态数据转译服务配置不完整' };
-     }
- 
-+    const fetch = await getFetch();
-+    const base64PrefixPattern = /^data:(image|audio|video)\/[^;]+;base64,/;
-+    const pureBase64Data = base64DataWithPrefix.replace(base64PrefixPattern, '');
-+    const mediaMimeType = (base64DataWithPrefix.match(base64PrefixPattern) || ['data:application/octet-stream;base64,'])[0].replace('base64,', '');
-+
-     const endpoint = `${normalizeUrl(apiUrl).replace(/\/+$/, '')}/v1/chat/completions`;
-     const maxRetries = 3;
-     let attempt = 0;
-@@ -147,6 +185,7 @@ async function translateMediaAndCacheInternal(base64DataWithPrefix, mediaIndexFo
-         try {
-             const payload = {
-                 model: currentConfig.MultiModalModel,
-+                stream: false,
-                 messages: [{
-                     role: "user",
-                     content: [
-@@ -160,26 +199,19 @@ async function translateMediaAndCacheInternal(base64DataWithPrefix, mediaIndexFo
-                 payload.extra_body = { thinking_config: { thinking_budget: currentConfig.MultiModalModelThinkingBudget } };
-             }
- 
--            const fetchResponse = await fetch(endpoint, {
-+            const description = await requestDescription(fetc
-```
-
-**File**: `Plugin/ImageProcessor/readDescription.js` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+'use strict';
-+
-+const ABNORMAL_FINISH = new Set([
-+    'error', 'failed', 'timeout', 'network_error', 'content_filter', 'abort', 'aborted', 'cancelled', 'canceled',
-+    'malformed_response', 'length', 'max_tokens', 'tool_calls', 'function_call'
-+]);
-+
-+function extractText(content) {
-+    if (typeof content === 'string') return content;
-+    if (!Array.isArray(content)) return '';
-+    return content.map(part => {
-+        if (typeof part === 'string') return part;
-+        if (part?.type && part.type !== 'text' && part.type !== 'output_text') return '';
-+        return typeof part?.text === 'string' ? part.text : '';
-+    }).join('');
-+}
-+
-+// 错误会进入聊天上下文，只返回可识别的错误类别，避免回显网关原文。
-+function upstreamError(error) {
-+    const detail = [error?.code, error?.type, error?.message, typeof error === 'string' ? error : ''].join(' ');
-+    if (/rate[ _-]?limit|too many requests|限流/i.test(detail)) return new Error('多模态上游请求被限流');
-+    if (/timed?\s*out|超时/i.test(detail)) return new Error('多模态上游请求超时');
-+    if (/unauthorized|authentication|invalid_api_key|鉴权/i.test(detail)) return new Error('多模态上游鉴权失败');
-+    return new Error('多模态上游返回错误');
-+}
-+
-+function readChoice(data) {
-+    let frame;
-+    try {
-+        frame = JSON.parse(data);
-+    } catch {
-+        throw new Error('多模态响应 JSON 格式异常');
-+    }
-+    if (frame?.error) throw upstreamError(frame.error);
-+    const choice = frame?.choices?.find(item => (item.index ?? 0) === 0);
-+    const reason = String(choice?.finish_reason ?? '').trim().toLowerCase();
-+    if (ABNORMAL_FINISH.has(reason)) throw new Error(`多模态响应异常结束：${reason}`);
-+    return choice;
-+}
-+
-+// 部分网关即使收到 stream:false 也返回 SSE，甚至仍标注为 application/json。
-+async function readDescription(response) {
-+    const body = (await response.text()).trim();
-+    if (response.ok === false) throw new Error(`多模态上游请求失败：HTTP ${response.status}`);
-+    if (body.startsWith('{')) return extractText(readChoice(body)?.message?.content).trim();
-+
-+    let text = '';
-+    let complete = false;
-+    for (const line of body.split(/\r\n|\n|\r/)) {
-+        if (/^event:\s*error\s*$/i.test(line)) throw new Error('多模态上游返回错误事件');
-+        if (!line.startsWith('data:')) continue;
-+        const data = line.slice(5).trim();
-+        if (!data) continue;
-+        if (data === '[DONE]') {
-+            complete = true;
-+            break;
-+        }
-+        const choice = readChoice(data);
-+        if (!choice) continue; // e.g. usage-only frame
-+        const message = extractText(choice.message?.content);
-+        if (message.trim()) text = message;
-+        else text += extractText(choice.delta?.content);
-+        if (String(choice.finish_reason ?? '').trim()) complete = true;
-+    }
-+    if (!complete) throw new Error('多模态响应格式异常或流提前结束');
-+    return text.trim();
-+}
-+
-+// 每次尝试独立计时，覆盖连接和读取正文。单次超时允许重试，调用方取消则终止整组。
-+async function requestDescription(fetch, endpoint, options) {
-+    const deadline = AbortSignal.timeout(60_000);
-+    const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
-+    try {
-+        const response = await fetch(endpoint, { ...options, signal });
-+        return await readDescription(response);
++        phase = 'read_stream';
+         const output = await readCheckpointStream(response.body, progress);
+         signal.throwIfAborted();
+-        return { ...output, result: checkpointResult(output), chars: progress.chars, firstByteMs: progress.firstByteMs };
+-    } catch {
+-        return fail(!timeout.signal.aborted ? 'network' : progress.stalled ? 'stalled' : 'timeout');
++        return { ...output, phase: 'validate', result: checkpointResult(output), chars: progress.chars, firstByteMs: progress.firstByteMs };
 +    } catch (error) {
-+        if (deadline.aborted) throw new Error('多模态转写请求超时（60 秒）');
-+        throw error;
-+    }
-+}
-+
-+module.exports = { readDescription, requestDescription };
++        return {
++            ...fail(!timeout.signal.aborted ? 'network' : progress.stalled ? 'stalled' : 'timeout'),
++            errorName: checkpointErrorTag(error?.name),
++            errorCode: checkpointErrorTag(error?.cause?.code ?? error?.code),
++            causeName: checkpointErrorTag(error?.cause?.name),
++        };
+     } finally {
+         clearTimeout(timer);
+         clearTimeout(idle);
+@@ -570,10 +595,23 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+         let output = { result: 'aborted' };
+         const attemptResults = [];
+         const attemptChars = [];
++        const attemptDetails = [];
+         for (let index = 0; index < 2; index++) {
++            const attemptStartedAt = now();
+             output = await sendCheckpoint(target, serialized, config, fetchCheckpoint, now);
+             attemptResults.push(output.result);
+             attemptChars.push(output.chars ?? 0);
++            attemptDetails.push({
++                attempt: index + 1,
++                result: output.result,
++                phase: output.phase,
++                elapsedMs: now() - attemptStartedAt,
++                timeoutMs: config.timeoutMs,
++                idleMs: config.idleMs,
++                ...(output.errorName ? { errorName: output.errorName } : {}),
++                ...(output.errorCode ? { errorCode: output.errorCode } : {}),
++                ...(output.causeName ? { causeName: output.causeName } : {}),
++            });
+             if (output.result === 'success' || !retryable(output.result)) break;
+         }
+         const elapsedMs = now() - startedAt;
+@@ -608,7 +646,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+ 
+         if (!success) failures++;
+         emit('checkpoint', {
+-            k, B, model: observedModel, upstreamModel: body.model ?? null, elapsedMs, result, attemptResults, attemptChars,
++            k, B, model: observedModel, upstreamModel: body.model ?? null, elapsedMs, result, attemptResults, attemptChars, attemptDetails,
+             firstByteMs: output.firstByteMs ?? null, saved,
+             prompt, cached, completion,
+             reasoning: tokens(usage?.completion_tokens_details?.reasoning_tokens)
 ```
 
-**File**: `Plugin/ImageProcessor/reidentify_image.js` (modified, +4/-10)
+**File**: `tests/breakpointCompactionRequest.test.js` (modified, +95/-0)
 ```diff
-@@ -1,6 +1,7 @@
- // reidentify_media.js
- const fs = require('fs').promises;
- const path = require('path');
-+const { requestDescription } = require('./readDescription');
- const dotenv = require('dotenv');
- const crypto = require('crypto'); // 尽管主要用于查找，但保持一致性
- 
-@@ -121,6 +122,7 @@ async function reidentifyMediaByBase64Key(base64Key) {
- 
-           const payload = {
-               model: multiModalModelName,
-+              stream: false,
-               messages: [
-                   {
-                       role: "user",
-@@ -142,20 +144,12 @@ async function reidentifyMediaByBase64Key(base64Key) {
-               console.log(`[Reidentify] 使用 Thinking Budget: ${multiModalModelThinkingBudget}`);
-           }
- 
--          const fetchResponse = await fetch(`${apiUrl}/v1/chat/completions`, {
-+          const descriptionContent = await requestDescription(fetch, `${apiUrl}/v1/chat/completions`, {
-               method: 'POST',
--              headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-               body: JSON.stringify(payload),
-           });
- 
--           if (!fetchResponse.ok) {
--               const errorText = await fetchResponse.text();
--               throw new Error(`API 调用失败 (尝试 ${attempt}): ${fetchResponse.status} ${fetchResponse.statusText} - ${errorText}`);
--           }
--
--           const result = await fetchResponse.json();
--           const descriptionContent = result.choices?.[0]?.message?.content?.trim();
--
-            if (descriptionContent && descriptionContent.length >= 50) { // 要求描述至少50字符
-                newDescription = descriptionContent;
-                console.log(`[Reidentify] 媒体 (Base64 Key 部分: ${base64Key.substring(0, 30)}...) 重新识别成功 (尝试 #${attempt})。长度: ${newDescription.length}`);
-```
-
-**File**: `tests/imageProcessorUpstream.test.js` (modified, +135/-12)
-```diff
-@@ -6,37 +6,160 @@ const fs = require('node:fs/promises');
- const path = require('node:path');
- const http = require('node:http');
- const trust = require('../modules/trustRuntime');
-+const { readDescription } = require('../Plugin/ImageProcessor/readDescription');
- 
--test('ImageProcessor uses the host upstream without plugin credentials on a cache miss', async t => {
-+async function setup(t, respond) {
-     // Load a separate plugin instance so its SQLite cache stays out of the running service.
-     const dir = await fs.mkdtemp(path.join(__dirname, 'image-processor-'));
-     const file = path.join(dir, 'image-processor.js');
-     await fs.copyFile(require.resolve('../Plugin/ImageProcessor/image-processor'), file);
-+    await fs.copyFile(require.resolve('../Plugin/ImageProcessor/readDescription'), path.join(dir, 'readDescription.js'));
-     const processor = require(file);
-     t.after(async () => {
-         await processor.shutdown();
-         await fs.rm(dir, { recursive: true, force: true });
-     });
- 
-+    const server = http.createServer(respond);
-+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-+    t.after(() => { server.close(); server.closeAllConnections(); });
-+    t.mock.method(trust, 'upstream', () => ({
-+        apiUrl: `http://127.0.0.1:${server.address().port}/`, apiKey: 'test-only'
-+    }));
-+    await processor.initialize({ MultiModalModel: 'vision', MultiModalPrompt: 'Describe' });
-+    return processor;
-+}
-+
-+const messages = [{ role: 'user', content: [
-+    { type: 'image_url', image_url: { url: 'data:image/png;base64,AQID' } }
-+] }];
-+const description = 'A blue square next to a red circle.';
-+
-+test('ImageProcessor uses the host upstream without plugin credentials on a cache miss', async t => {
-     const calls = [];
--    const description = 'A blue square next to a red circle.';
--    const server = http.createServer((req, res) => {
-+    const processor = await setup(t, (req, res) => {
-         calls.push([req.url, req.headers.authorization]);
-         req.resume();
-         res.setHeader('Content-Type', 'application/json');
-         res.end(JSON.stringify({ choices: [{ message: { content: description } }] }));
-     });
--    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
--    t.after(() => server.close());
--    t.mock.method(trust, 'upstream', () => ({
--        apiUrl: `http://127.0.0.1:${server.address().port}/`, apiKey: 'test-only'
--    }));
--    await processor.initialize({ MultiModalModel: 'vision', MultiModalPrompt: 'Describe' });
--    const messages = [{ role: 'user', content: [
--        { type: 'image_url', image_url: { url: 'data:image/png;base64,AQID' } }
--    ] }];
-     const first = await processor.processMessages(messages);
-     assert.ok(first[0].content[0].text.includes(description));
-     assert.deepEqual(await processor.processMessages(messages), first);
-     assert.deepEqual(calls, [['/v1/chat/completions', 'Bearer test-only']]);
+@@ -79,6 +79,101 @@ test('存档请求体只比实际发出的请求体多三处：末尾指令、st
+     }
  });
-+
-+test('三路同图并发共用一次 SSE 回包，召回和聊天各自保留编号与格式', async t => {
-+    const payloads = [];
-+    const processor = await setup(t, async (req, res) => {
-+        let body = '';
-+        for await (const chunk of req) body += chunk;
-+        payloads.push(JSON.parse(body));
-+        // Some gateways leave the JSON header in place when returning SSE.
-+        res.setHeader('Content-Type', 'application/json');
-+        res.write(': keep-alive\r\n\r\ndata: {"choices":[{"delta":{"reasoning_content":"private"}}]}\r\n\r\n');
-+        res.write('data: {"choices":[{"delta":{"content":"A blue square "}}]}\r\n\r\n');
-+        res.end('data:{"choices":[{"delta":{"content":"next to a red circle."}}]}\n\ndata: [DONE]\n\n');
+ 
++test('压缩专用 Dispatcher 独立复用，保留单次900秒设置及脱敏诊断', async () => {
++    const { Agent, getGlobalDispatcher } = require('undici');
++    const ordinary = getGlobalDispatcher();
++    const dispatchers = [];
++    const { loop, rows } = setup({
++        env: { LoopCompactionTimeoutMs: '900000' },
++        fetch: async (_url, init) => {
++            dispatchers.push(init.dispatcher);
++            const cause = Object.assign(new Error('private-test-content'), {
++                name: 'HeadersTimeoutError', code: 'UND_ERR_HEADERS_TIMEOUT',
++            });
++            throw new TypeError('private-test-content', { cause });
++        },
 +    });
-+    const twice = [{ role: 'user', content: [...messages[0].content, ...messages[0].content] }];
-+    // 独立请求并发进入，即使单条消息的并发配置为 1 也能覆盖三个等待者。
-+    const [recall, chat, preview] = await Promise.all([
-+        processor.processMessages(messages, { forRecall: true }),
-+        processor.processMessages(twice),
-+        processor.processMessages(messages, { forRecall: true })
-+    ]);
-+    assert.deepEqual(preview, recall);
-+    assert.equal(recall[0].content[0].text, `媒体 1：${description}`);
-+    assert.ok(chat[0].content[0].text.includes(`[MULTIMODAL_DATA_1_Info: ${description}]\n[MULTIMODAL_DATA_2_Info: ${description}]`));
-+    assert.deepEqual(await processor.processMessages(twice), chat);
-+    assert.equal(payloads.length, 1);
-+    assert.equal(payloads[0].stream, false);
++    runRound(loop);
++    await settle(rows);
++    const row = rows.find(r => r.type === 'checkpoint');
++    assert.deepEqual(row.attemptResults, ['network', 'network']);
++    assert.equal(dispatchers.length, 2);
++    assert.ok(dispatchers[0] instanceof Agent);
++    assert.equal(dispatchers[0], dispatchers[1]);
++    assert.notEqual(dispatchers[0], ordinary);
++    assert.equal(getGlobalDispatcher(), ordinary);
++    assert.equal(row.attemptDetails.length, 2);
++    for (const [i, detail] of row.attemptDetails.entries()) {
++        assert.equal(detail.attempt, i + 1);
++        assert.equal(detail.timeoutMs, 900000);
++        assert.equal(detail.phase, 'await_headers');
++        assert.equal(detail.errorName, 'TypeError');
++        assert.equal(detail.errorCode, 'UND_ERR_HEADERS_TIMEOUT');
++        assert.equal(detail.causeName, 'HeadersTimeoutError');
++        assert.ok(detail.elapsedMs >= 0);
++    }
++    assert.doesNotMatch(JSON.stringify(row), /private-test-content|Bearer k-6/);
 +});
 +
-+test('首个请求取消后，并发等待者仍能完成转写并写入缓存', { timeout: 5000 }, async t => {
-+    let started;
-+    const request = new Promise(resolve => { started = resolve; });
-+    let calls = 0;
-+    const processor = await setup(t, (req, res) => {
-+        calls++;
++async function localCheckpointServer(t, handler) {
++    const http = require('node:http');
++    const server = http.createServer((req, res) => {
 +        req.resume();
-+        started(res);
++        handler(res);
 +    });
-+    const controller = new AbortController();
-+    const first = processor.processMessages(messages, { signal: controller.signal });
-+    const res = await request;
-+    const second = processor.processMessages(messag
++    await new Promise((resolve, reject) => {
++        server.once('error', reject);
++        server.listen(0, '127.0.0.1', resolve);
++    });
++    t.after(async () => {
++        const closed = new Promise(resolve => server.close(resolve));
++        server.closeAllConnections();
++        await closed;
++    });
++    return 'http://127.0.0.1:' + server.address().port;
++}
++
++test('原生 fetch 配合专用 Dispatcher 能读取延迟响应头及分段 SSE', { timeout: 5000 }, async t => {
++    const payload = await okStream().text();
++    const apiUrl = await localCheckpointServer(t, res => {
++        setTimeout(() => {
++            if (res.destroyed) return;
++            res.writeHead(200, { 'Content-Type': 'text/event-stream' });
++            res.write(payload.slice(0, 12));
++            setTimeout(() => { if (!res.destroyed) res.end(payload.slice(12)); }, 60);
++        }, 60);
++    });
++    const { loop, rows, controller } = setup({ env: { LoopCompactionTimeoutMs: '900000' } });
++    t.after(() => controller.abort());
++    loop.bindUpstream({ apiUrl, apiKey: 'test-only', signal: controller.signal });
++    runRound(loop);
++    await settle(rows);
++    const row = rows.find(r => r.type === 'checkpoint');
++    assert.ok(row);
++    assert.deepEqual(row.attemptResults, ['success']);
++    assert.equal(row.saved, true);
++    assert.equal(row.attemptDetails[0].timeoutMs, 900000);
++    assert.equal(row.attemptDetails[0].phase, 'validate');
++});
++
++test('真实 SSE 流停滞时单次总超时仍生效，两次尝试均正常终止', { timeout: 5000 }, async t => {
++    const apiUrl = await localCheckpointServer(t, res => {
++        res.writeHead(200, { 'Content-Type': 'text/event-stream' });
++        res.write(': keepalive\n\n');
++    });
++    const { loop, rows, controller } = setup({ env: { LoopCompactionTimeoutMs: '250' } });
++    t.after(() => controller.abort());
++    loop.bindUpstream({ apiUrl, apiKey: 'test-only', signal: controller.signal });
++    runRound(loop);
++    await settle(rows);
++    const row = rows.find(r => r.type === 'checkpoint');
++    assert.ok(row);
++    assert.deepEqual(row.attemptResults, ['timeout', 'timeout']);
++    assert.deepEqual(row.attemptDetails.map(d => d.phase), ['read_stream', 'read_stream']);
++    assert.ok(row.attemptDetails.every(d => d.timeoutMs === 250));
++    assert.equal(row.saved, false);
++});
++
+ test('主循环不等存档：断点同步返回时存档请求还没回来', async () => {
+     let release;
+     const { loop, rows } = setup({ fetch: () => new Promise(r => { release = () => r(okStream()); }) });
+```
+
+---
+
+### Incident Patch 2: `71da42c8` (2026-12-20)
+**Commit Message**: fix(admin): allow switching between VCPTavern presets
+
+Compare the requested preset with the loaded editor state, not the already updated dropdown. Normalize incoming data before replacing that state so a failed load remains retryable.
+
+**File**: `AdminPanel-Vue/src/features/vcptavern-editor/useVcptavernEditor.ts` (modified, +8/-3)
+```diff
+@@ -328,12 +328,16 @@ export function useVcptavernEditor() {
+         loadingKey: 'vcptavern.preset.load',
+       })
+ 
++      // Keep the current preset intact if normalization fails so the user can retry.
++      const placeholderAllowlistText = formatPlaceholderAllowlist(data.placeholderAllowlist)
++      const rules = (data.rules || []).map((rule) => normalizeRule(rule))
++
+       isApplyingExternal = true
+       suppressListAnimation.value = true
+       editorState.name = name
+       editorState.description = data.description || ''
+-      editorState.placeholderAllowlistText = formatPlaceholderAllowlist(data.placeholderAllowlist)
+-      editorState.rules = (data.rules || []).map((rule) => normalizeRule(rule))
++      editorState.placeholderAllowlistText = placeholderAllowlistText
++      editorState.rules = rules
+       isEditorVisible.value = true
+       isNewPreset.value = false
+       collapsedRules.value = new Set()
+@@ -355,7 +359,8 @@ export function useVcptavernEditor() {
+ 
+   async function selectPreset(name: string) {
+     if (!name) return
+-    if (name === selectedPresetName.value && isEditorVisible.value && !isNewPreset.value) return
++    // v-model already holds the requested name when Load is clicked.
++    if (name === editorState.name && isEditorVisible.value && !isNewPreset.value) return
+ 
+     if (!(await confirmDiscardChanges())) return
+ 
+```
+
+---
+
+### Incident Patch 3: `65cf7b76` (2026-12-21)
+**Commit Message**: fix1
+
+**File**: `RiverMemoEngine.js` (modified, +10/-1)
+```diff
+@@ -47,6 +47,9 @@ class RiverMemoEngine {
+             ...config,
+             structRoleMinOmega:
+                 options.structRoleMinOmega
++                ?? options.topology?.structRoleMinOmega
++                ?? options.config?.structRoleMinOmega
++                ?? cleanRiverConfig(this.config).topology?.structRoleMinOmega
+                 ?? cleanRiverConfig(artifact?.effectiveConfig).topology?.structRoleMinOmega
+         });
+     }
+@@ -59,10 +62,14 @@ class RiverMemoEngine {
+         };
+         const path = {
+             ...(artifact.effectiveConfig?.pathGeometry || {}),
++            ...(this.config?.pathGeometry || {}),
++            ...(options.pathGeometry || {}),
+             ...(options.pathEvaluation || {})
+         };
+         const relative = {
+             ...(artifact.effectiveConfig?.relativeTopology || {}),
++            ...(this.config?.relativeTopology || {}),
++            ...(options.relativeTopology || {}),
+             ...(options.pathEvaluation?.relativeTopology || {})
+         };
+         const omega = {
+@@ -72,10 +79,12 @@ class RiverMemoEngine {
+         };
+         const anchor = {
+             ...(artifact.effectiveConfig?.directAnchor || {}),
+-            ...(this.config?.directAnchor || {})
++            ...(this.config?.directAnchor || {}),
++            ...(options.directAnchor || {})
+         };
+         const topology = {
+             ...(cleanRiverConfig(artifact.effectiveConfig).topology || {}),
++            ...(cleanRiverConfig(this.config).topology || {}),
+             ...(cleanRiverConfig(options).topology || {})
+         };
+         return {
+```
+
+**File**: `tests/memoConfigCleanup.test.js` (modified, +15/-0)
+```diff
+@@ -84,4 +84,19 @@ test('active configuration is clean and panel edits authoritative AGS settings',
+     const metadata = fs.readFileSync(root + 'metadata.ts', 'utf8');
+     assert.doesNotMatch(metadata, /"dstc\.|agentConditioning|minimumQuota|geodesicRerank/);
+     assert.match(metadata, /"topology\.omegaGamma"/);
++});
++
++test('RiverMemo readout: request > hot config (including zero) > artifact', () => {
++    const river = new River({});
++    const settings = v => ({ topology: { topologyBonusCap: v }, pathGeometry: { directionFloor: v }, relativeTopology: { minimumRiverEdgeFlow: v } });
++    const artifact = { effectiveConfig: settings(0.08) };
++    const read = options => {
++        const c = river._nativeConfig(artifact, options);
++        return [c.topologyBonusCap, c.directionFloor, c.minimumRiverEdgeFlow];
++    };
++    river.updateConfig(settings(0));
++    assert.deepEqual(read(), [0, 0, 0]);
++    assert.deepEqual(read({ topology: { topologyBonusCap: 0.02 }, pathEvaluation: { directionFloor: 0.02, relativeTopology: { minimumRiverEdgeFlow: 0.02 } } }), [0.02, 0.02, 0.02]);
++    river.updateConfig({});
++    assert.deepEqual(read(), [0.08, 0.08, 0.08]);
+ });
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #750** (2026-12-21): docs(Agent): 升级 Kerr 提示词对齐 ProjectForge V5 并移除硬编码盘符路径 (@infinite-vector)
+- **PR #747** (2026-12-20): fix(admin): 修复 VCPTavern 预设首次加载后无法切换及加载失败后无法重试的问题 (@JuBenXia)
+- **PR #746** (2026-12-20): fix(loop): 断点压缩使用独立 Dispatcher，避免底层默认 300 秒超时提前截断 (@Tallyclone)
+- **PR #745** (2026-12-20): feat(plugins): 补齐 B 站结构化工具声明 (@miaotouy)
 - **PR #744** (2026-12-19): fix(plugins): 统一补齐插件 configSchema 配置契约与文档对齐，修复管理面板描述解析及 JEV 跨仓单测 (@infinite-vector)
 - **PR #743** (2026-12-19): fix(ImageProcessor): 合并同图并发转写，兼容上游返回的 SSE (@miaotouy)
-- **PR #742** (2026-12-19): fix: Loop Compaction 请求入口阻塞等待期间提前建立 SSE 并持续保活 (@Tallyclone)
-- **PR #741** (2026-12-19): feat(BilibiliFetch): 补齐 v2.7.0 番剧 JEV 路由与 180s 超时提示词契约对齐 (@infinite-vector)
-- **PR #739** (2026-12-18): feat(AsyncToolRunner): 任意工具放到后台运行，完成后按异步插件回调写回结果 (@CI-IISATO)
-- **PR #738** (2026-12-18): feat(BilibiliFetch): 对齐 v2.6.0 JEV 语义路由与官方提示词手册并修复 Windows 单测文件锁 (@infinite-vector)
 
 ---
 
@@ -2807,73 +2160,61 @@ Co-authored-by: infinite-vector <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Loop Compaction 请求入口阻塞等待期间提前建立 SSE 并持续保活
+## X. Empirical Invariant Guard in breakpointCompaction.js
 
 **RULE**:
-When implementing operations in `modules/chatCompletionHandler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `modules/vcpLoop/breakpointCompaction.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `12d0fd89`: Loop Compaction 请求入口阻塞等待期间提前建立 SSE 并持续保活. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5866912f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/chatCompletionHandler.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/vcpLoop/breakpointCompaction.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-function createCompactionKeepAlive({
-  res,
-  signal,
-  stream,
-  isAborted = () => Boolean(signal?.aborted),
-  onPulse = null,
-  intervalMs = 10000,
-  setIntervalFn = setInterval,
-  clearIntervalFn = clearInterval,
-}) {
-  let compactionTimer = null;
-  const stop = () => {
-    if (compactionTimer !== null) {
-      clearIntervalFn(compactionTimer);
-      compactionTimer = null;
-    }
-    signal?.removeEventListener?.('abort', stop);
-    res?.off?.('close', stop);
-    res?.off?.('finish', stop);
-  };
-  const start = () => {
-    if (!stream || compactionTimer !== null || res.headersSent ||
-        res.writableEnded || res.destroyed || isAborted()) return;
-    res.status(200);
-    res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache, no-transform');
-    res.setHeader('X-Accel-Buffering', 'no');
-    res.flushHeaders?.();
-    const pulse = () => {
-      if (res.writableEnded || res.destroyed || isAborted()) {
-        stop();
-        return;
-      }
-      onPulse?.();
-      if (res.writableNeedDrain) return;
-      try {
-        res.write(': vcp-compaction-keepalive\n\n');
-        res.flush?.();
-      } catch
+const { Agent } = require('undici');
+
+// 仅供断点压缩复用，不修改全局 Dispatcher。
+// 响应头等待和 SSE 读取共用 sendCheckpoint 的单次总时限，避免默认 300 秒提前截断。
+const checkpointDispatcher = new Agent({
+    headersTimeout: 0,
+    bodyTimeout: 0,
+    connect: { timeout: 15_000 },
+});
+
+// 只保留异常类型和机器错误码，不记录原始异常消息、请求正文、URL 或凭据。
+function checkpointErrorTag(value) {
+    return typeof value === 'string' && /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(value)
+        ? value : null;
+}
+
+    let phase = 'await_headers';
+    const fail = result => ({ result, phase, chars: progress.chars, firstByteMs: progress.firstByteMs });
+            dispatcher: checkpointDispatcher,
+            phase = 'http_status';
+        phase = 'read_stream';
+        return { ...output, phase: 'validate', result: checkpointResult(output), chars: progress.chars, firstByteMs: progress.firstByteMs };
+    } catch (error) {
+        return {
+            ...fail(!timeout.signal.aborted ? 'network' : progress.stalled ? 'stalled' : 'timeout'),
+            errorName: checkpointErrorTag(error?.name),
+            errorCode: checkpointErrorTag(error?.cause?.code ?? error?.code),
+            causeName: checkpointErrorTag(error?.cause?.name),
+        };
+        const attemptDet
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      if (await loopCompaction?.atRequestStart({
-      })) {
-        throwIfRequestAborted();
-      if (!res.headersSent) {
-          res.status(200);
-          res.setHeader('Content-Type', 'text/event-stream');
-          res.setHeader('Cache-Control', 'no-cache');
-          res.setHeader('Connection', 'keep-alive');
+    const fail = result => ({ result, chars: progress.chars, firstByteMs: progress.firstByteMs });
+        return { ...output, result: checkpointResult(output), chars: progress.chars, firstByteMs: progress.firstByteMs };
+    } catch {
+        return fail(!timeout.signal.aborted ? 'network' : progress.stalled ? 'stalled' : 'timeout');
+            k, B, model: observedModel, upstreamModel: body.model ?? null, elapsedMs, result, attemptResults, attemptChars,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `12d0fd89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5866912f` are properly handled with clean fallback behavior.

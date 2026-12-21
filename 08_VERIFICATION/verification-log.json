@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-N0TR",
-    "timestamp": "2026-12-18T20:48:14.319Z",
-    "repository": "duongductrong/Snapzy",
-    "learningId": "learn-github-duongductrong-snapzy",
-    "contentHash": "f04c001208f9ffe6b2b552a3204736ee2846070f5cfb06c8ae815eaaa52ac46b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-N1SO",
-    "timestamp": "2026-12-18T20:48:15.576Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "1f40f5a04f6f6e0871ddf8692ea80852b40ea581aec9b7c71d1dcb10681b1ee2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-7QBL",
-    "timestamp": "2026-12-18T21:04:20.481Z",
-    "repository": "deepseek-ai/DeepSeek-R1",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-    "contentHash": "7b2fc5ca560bfd9a60af86b3cb6536d56e6ce73005b986b8b1a9a3b547642e87",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-7RVQ",
     "timestamp": "2026-12-18T21:04:22.502Z",
     "repository": "yvgude/lean-ctx",
@@ -7490,6 +7445,51 @@
     "repository": "fabio-rovai/open-ontologies",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
     "contentHash": "0da5ef8b2c695d3e2663e3f8c18b5fba95e051c14306620336aaa1840a119170",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-LDRI",
+    "timestamp": "2026-12-21T03:50:12.462Z",
+    "repository": "microsoft/react-native-windows",
+    "learningId": "learn-github-microsoft-react-native-windows",
+    "contentHash": "83b4a5f08b5b88536c46d3d45604e336b6659f742f7656603f979e9eaa938422",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-LFJI",
+    "timestamp": "2026-12-21T03:50:14.766Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "84ddb64ca4e8d59ce338c131f0279d14af460193ea7e00381fe11fd5b41fbad0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-LKKE",
+    "timestamp": "2026-12-21T03:50:21.278Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "2b5f019e3ec8fead48f94012f24b8707f09793abbc089f0521e6f01c1180c77e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

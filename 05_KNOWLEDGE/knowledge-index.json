@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T03:38:57.500Z",
+  "last_updated": "2026-12-21T03:50:30.397Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38990,
+  "total_items": 38996,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227309,8 +227309,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "12d0fd89",
-      "content_hash": "2824520771d2a8abd2ef24a59051f4c689b860a73c1bce701c44f58028d6b217",
+      "source_version": "3649b7a1",
+      "content_hash": "2b5f019e3ec8fead48f94012f24b8707f09793abbc089f0521e6f01c1180c77e",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -227458,6 +227458,11 @@
           "number": 15041,
           "title": "Loop Compaction 请求入口阻塞等待期间提前建立 SSE 并持续保活",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15213,
+          "title": "Empirical Invariant Guard in breakpointCompaction.js",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227465,7 +227470,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:09:10.962Z",
+      "verified_at": "2026-12-21T03:50:20.824Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227507,10 +227512,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "12d0fd89",
-      "content_hash": "0e4c9b4681bd07287fa507715c3a138ae143c38c3bad0c7b85dcaf2456899106",
+      "source_version": "3649b7a1",
+      "content_hash": "3b468e121c9226e95a8ae5694397f903a9654338b60acf861be715f1b968c101",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:09:12.526Z"
+      "persisted_at": "2026-12-21T03:50:21.997Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -227519,10 +227524,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "eb1b90dd",
-      "content_hash": "967268bb04662fe4f413f1a6e1f445dc1bcdc01bdfbe5ca07701f766a80e5e47",
+      "source_version": "3649b7a1",
+      "content_hash": "9e5d61e85fb6680df9ccb3e6b1ba910335e64f24e2eb19f1674f908cafe15d26",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T14:13:49.593Z"
+      "persisted_at": "2026-12-21T03:50:22.276Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -259821,8 +259826,8 @@
       "slug": "microsoft-react-native-windows",
       "platform": "github",
       "source_url": "https://github.com/microsoft/react-native-windows",
-      "source_version": "e3eeabde",
-      "content_hash": "f65012c4c4563e0f79aa6dfeebabc39b5d1d108ca6fbf29fd3450f6649bea6e4",
+      "source_version": "7e290f2b",
+      "content_hash": "83b4a5f08b5b88536c46d3d45604e336b6659f742f7656603f979e9eaa938422",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "promoted_rules": [
@@ -259880,6 +259885,11 @@
           "number": 14633,
           "title": "image events for image change during image load",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15211,
+          "title": "crash when unmounting a loaded Image on Fabric",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259887,7 +259897,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T17:40:39.337Z",
+      "verified_at": "2026-12-21T03:50:12.020Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259929,10 +259939,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "repository": "microsoft/react-native-windows",
-      "source_version": "e3eeabde",
-      "content_hash": "c487c6927db77bff7e7854508c436a1aee2c236bd3845b7b01b5665cba2ee3f9",
+      "source_version": "7e290f2b",
+      "content_hash": "4cb54eef39f58b84178f923905cfce78bb48fd0975339ede46610a92558a7a6b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T17:40:40.673Z"
+      "persisted_at": "2026-12-21T03:50:13.280Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows",
@@ -259942,9 +259952,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-react-native-windows-learnings",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b7e6f8af518baefd52e0b4da0751c8713b35ae8152dcaf3efeb8051dab4fce3",
+      "content_hash": "958b763b3055adcddfcabd7e0b9299b5387419fe15b6138602ed3e07f6c9781e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:40:52.873Z"
+      "persisted_at": "2026-12-21T03:50:27.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings",
@@ -259966,9 +259976,9 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd9d9524415899960ed5216c8a1a57361dfc92abe802f79e005c9bf29a375e6e",
+      "content_hash": "9943408b61dae75357c8b8d8df151646d2ca4765fe2739a1cbb6b896b4fa148c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T17:40:52.430Z"
+      "persisted_at": "2026-12-21T03:50:26.749Z"
     },
     "learn-huggingface-openmoss-team-moss-image-base": {
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
@@ -265601,9 +265611,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff112d33b8ccf7725f60b7f22f76fadb5aaabc4a576170a3c93ff161978ca743",
+      "content_hash": "174c57a074b3821432634f56a7bc037bdc04fe9e9959c936d30bbadaf1d1e894",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:09:21.563Z"
+      "persisted_at": "2026-12-21T03:50:30.130Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -265613,9 +265623,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "590b92a1e899c2adcc70392703c7c9971ce7d8d819899296c7ed50bc1bb3129e",
+      "content_hash": "e4be494e76d7763a53132e65735e16783fe7d8813d492f531981117652505170",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:09:21.955Z"
+      "persisted_at": "2026-12-21T03:50:30.397Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -334355,13 +334365,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "609d5f20",
-      "content_hash": "7095ac138b79edd950afa1ecd2b4fc1a4473fe3221479516859a18d4e6d8cad2",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "7f7229e9",
+      "content_hash": "84ddb64ca4e8d59ce338c131f0279d14af460193ea7e00381fe11fd5b41fbad0",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -334517,6 +334527,11 @@
           "number": 15061,
           "title": "preserve incident edges in indexed card lookups",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15212,
+          "title": "bump version to v3.28.53 [skip-release] [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -334524,7 +334539,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T12:17:45.547Z",
+      "verified_at": "2026-12-21T03:50:14.434Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -334549,13 +334564,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "609d5f20",
-      "content_hash": "dad7bc4a12ca35f35836f07f3b2fd5e03e240c33cc0546e428860d3042e3b809",
+      "source_version": "7f7229e9",
+      "content_hash": "7fbbe44bbf03e0cc682663d6e85d96287da24d69d21e2b8026c061ca2b6a1979",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:17:46.879Z"
+      "persisted_at": "2026-12-21T03:50:15.810Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -334629,9 +334644,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5a8383cb3b6b91fe8095815c9b9d8e5c42f11b2f52aed98ebf79f651c602f4a",
+      "content_hash": "a4360ab876857e4c77491b8b25e72ec2bc978f76b9601fd3c8a54b79cf2f4b9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T23:42:17.801Z"
+      "persisted_at": "2026-12-21T03:50:28.460Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -342535,13 +342550,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "609d5f20",
-      "content_hash": "af5621de57b7de73f1a688625f0440f4cfadccb110df7ec63a63719bfbb61b71",
+      "source_version": "7f7229e9",
+      "content_hash": "ad55d4328a3169e3013c199cfe1b0576e22b0c397226a71ca431c9c5304dae74",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T12:17:46.590Z"
+      "persisted_at": "2026-12-21T03:50:15.444Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -343310,9 +343325,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "a00c4f8efa3ce759b4d7901807cab53a44accacf5fa7c0254b630e91ada8eb08",
+      "content_hash": "61b19ed7f904c9ab3001c93eeade2008c036221b0307f0f7e32c614b2882a10a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T23:42:17.451Z"
+      "persisted_at": "2026-12-21T03:50:28.141Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -547635,6 +547650,84 @@
       "content_hash": "2d34e1997950d48858dd7780b7f3095f938229a83459342b7789221a463dcc70",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T03:22:25.550Z"
+    },
+    "rule-15211": {
+      "learning_id": "rule-15211",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15211,
+      "title": "crash when unmounting a loaded Image on Fabric",
+      "source_url": "https://github.com/microsoft/react-native-windows",
+      "source_version": "7e290f2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T03:50:12.021Z"
+    },
+    "candidate_directive-crash-when-unmounting-a-loaded-image-on-fabric": {
+      "item_id": "candidate_directive-crash-when-unmounting-a-loaded-image-on-fabric",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LOGX-crash-when-unmounting-a-loaded-image-on-fabric.md",
+      "title": "crash when unmounting a loaded Image on Fabric",
+      "repository": "microsoft-react-native-windows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8ed4de57516c2d4ed51f0abca8bd0d4d29be9bf95b176273a66f9668f7c7be24",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T03:50:26.340Z"
+    },
+    "rule-15212": {
+      "learning_id": "rule-15212",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15212,
+      "title": "bump version to v3.28.53 [skip-release] [skip ci]",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "7f7229e9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T03:50:14.434Z"
+    },
+    "candidate_directive-bump-version-to-v3-28-53-skip-release-skip-ci": {
+      "item_id": "candidate_directive-bump-version-to-v3-28-53-skip-release-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LPKL-bump-version-to-v3-28-53-skip-release-skip-ci.md",
+      "title": "bump version to v3.28.53 [skip-release] [skip ci]",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42591b89a07454757a5516dd0f1b24c9e1bdd5d85ef8173d611005fe002661a9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T03:50:27.766Z"
+    },
+    "rule-15213": {
+      "learning_id": "rule-15213",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15213,
+      "title": "Empirical Invariant Guard in breakpointCompaction.js",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "3649b7a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T03:50:20.824Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-breakpointcompaction-js": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-breakpointcompaction-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LR2U-empirical-invariant-guard-in-breakpointcompaction-js.md",
+      "title": "Empirical Invariant Guard in breakpointCompaction.js",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "77e63cfe23ee0b47a1960379247abc6e65fe9b24ba4537b420271e3d43b1ebda",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T03:50:29.745Z"
     }
   },
   "ai-builder-brain": {

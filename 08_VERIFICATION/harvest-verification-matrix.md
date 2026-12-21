@@ -20678,3 +20678,6 @@
 | `CYCLE-20261221-LGBT` | `2026-12-21T03:22:16.169Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md` | Yes (`c51352b6...`) |
 | `CYCLE-20261221-LIQQ` | `2026-12-21T03:22:19.298Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15210` | Yes (`0da5ef8b...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T03:23:03.185Z` | `linkwarden-linkwarden` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-9895A721` [Domain D] | Yes (`26657ee5...`) |
+| `CYCLE-20261221-LDRI` | `2026-12-21T03:50:12.462Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15211` | Yes (`83b4a5f0...`) |
+| `CYCLE-20261221-LFJI` | `2026-12-21T03:50:14.766Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15212` | Yes (`84ddb64c...`) |
+| `CYCLE-20261221-LKKE` | `2026-12-21T03:50:21.278Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15213` | Yes (`2b5f019e...`) |

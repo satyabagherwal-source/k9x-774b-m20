@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T03:23:05.669Z",
+  "updated_at": "2026-12-21T03:50:29.230Z",
   "stats": {
-    "total_discovered": 20992,
-    "approved_pending_harvest": 19972,
+    "total_discovered": 20995,
+    "approved_pending_harvest": 19975,
     "harvested_count": 0,
     "rejected_count": 1020,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19941,
+      "COMMUNITY_AND_EXPERT": 19944,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -454715,6 +454715,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
         "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-075FA78C33A4": {
+      "id": "SRC-075FA78C33A4",
+      "url": "https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/Plugin/RAGDiaryPlugin/RAGResultFormatter.js",
+      "title": "https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/Plugin/RAGDiaryPlugin/RAGResultFormatter.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T03:50:28.893Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
+      }
+    },
+    "SRC-9BC700E509AC": {
+      "id": "SRC-9BC700E509AC",
+      "url": "https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/Plugin/RAGDiaryPlugin/RAGDiaryPlugin.js",
+      "title": "https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/Plugin/RAGDiaryPlugin/RAGDiaryPlugin.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T03:50:29.062Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
+      }
+    },
+    "SRC-8A6A35B4C803": {
+      "id": "SRC-8A6A35B4C803",
+      "url": "https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/modules/toolResultBatch.js",
+      "title": "https://github.com/lioensky/VCPToolBox/blob/0093d0f1b40a1a7d23361ed214dde054de065308/modules/toolResultBatch.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T03:50:29.230Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
       }
     }
   }

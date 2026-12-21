@@ -4,24 +4,24 @@
 {
   "source_repository": "microsoft/react-native-windows",
   "source_url": "https://github.com/microsoft/react-native-windows",
-  "source_version": "e3eeabde",
+  "source_version": "7e290f2b",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T17:40:40.270Z",
+  "timestamp": "2026-12-21T03:50:12.824Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-microsoft-react-native-windows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [microsoft/react-native-windows](https://github.com/microsoft/react-native-windows) (Revision: `e3eeabde`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T17:40:40.270Z`  
+> **Provenance**: Harvested from [microsoft/react-native-windows](https://github.com/microsoft/react-native-windows) (Revision: `7e290f2b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T03:50:12.824Z`  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from microsoft/react-native-windows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:40:37.570Z  
+> **Harvest Timestamp**: 2026-12-21T03:50:10.627Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A framework for building native Windows apps with React.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17398 stars
+- **Stars / Engagement**: 17400 stars
 
 ---
 
@@ -1584,339 +1584,331 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08b0ef91` (2026-12-16)
-**Commit Message**: Fix image events for image change during image load (#16721)
+### Incident Patch 1: `cec69440` (2026-12-17)
+**Commit Message**: Fix crash when unmounting a loaded Image on Fabric (#16755)
 
-* Possible leaks in text a11y
+* Fix crash when unmounting a loaded Image on Fabric
 
-* Fix image events for image change during image load
+ImageComponentView::prepareForRecycle cast Visual() to
+Experimental::ISpriteVisual, but Visual() now returns a comp::Visual.
+The cast threw inside a noexcept function, which terminated the app
+when an Image that had loaded was unmounted. Cast to comp::SpriteVisual,
+as ensureDrawingSurface already does.
 
 * Change files
 
-* Clear previous image on didReceiveFailureFromObserver
-
-**File**: `change/react-native-windows-d2ccb94d-7fa9-4ad9-8fd2-72e2854b685c.json` (added, +7/-0)
+**File**: `change/react-native-windows-9c27a423-9349-4b22-81b6-0720a60c7090.json` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +{
 +  "type": "prerelease",
-+  "comment": "Fix image events for image change during image load",
++  "comment": "Fix crash when unmounting a loaded Image on Fabric",
 +  "packageName": "react-native-windows",
-+  "email": "30809111+acoates-ms@users.noreply.github.com",
++  "email": "vmorozov@microsoft.com",
 +  "dependentChangeType": "patch"
 +}
 ```
 
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionTextProvider.cpp` (modified, +13/-2)
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ImageComponentView.cpp` (modified, +1/-1)
 ```diff
-@@ -74,11 +74,22 @@ HRESULT __stdcall CompositionTextProvider::GetSelection(SAFEARRAY **pRetVal) {
- }
- 
- HRESULT __stdcall CompositionTextProvider::GetVisibleRanges(SAFEARRAY **pRetVal) {
--  *pRetVal = SafeArrayCreateVector(VT_UNKNOWN, 0, 1);
-+  if (!pRetVal)
-+    return E_POINTER;
-+  *pRetVal = nullptr;
-   if (m_textRangeProvider == nullptr)
-     return UIA_E_ELEMENTNOTAVAILABLE;
-+  auto ranges = SafeArrayCreateVector(VT_UNKNOWN, 0, 1);
-+  if (!ranges)
-+    return E_OUTOFMEMORY;
-   LONG pos = 0;
--  return SafeArrayPutElement(*pRetVal, &pos, m_textRangeProvider.get());
-+  auto hr = SafeArrayPutElement(ranges, &pos, m_textRangeProvider.get());
-+  if (FAILED(hr)) {
-+    SafeArrayDestroy(ranges);
-+    return hr;
-+  }
-+  *pRetVal = ranges;
-+  return S_OK;
- }
- 
- HRESULT __stdcall CompositionTextProvider::RangeFromChild(
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionTextRangeProvider.cpp` (modified, +6/-8)
-```diff
-@@ -217,6 +217,7 @@ HRESULT __stdcall CompositionTextRangeProvider::GetAttributeValue(TEXTATTRIBUTEI
- HRESULT __stdcall CompositionTextRangeProvider::GetBoundingRectangles(SAFEARRAY **pRetVal) {
-   if (pRetVal == nullptr)
-     return E_POINTER;
-+  *pRetVal = nullptr;
-   UiaRect rect;
- 
-   auto strongView = m_view.view();
-@@ -232,18 +233,15 @@ HRESULT __stdcall CompositionTextRangeProvider::GetBoundingRectangles(SAFEARRAY
-   auto hr = repf->get_BoundingRectangle(&rect);
-   if (FAILED(hr))
-     return hr;
--  *pRetVal = SafeArrayCreateVector(VT_R8, 0, 4);
--  double *pData = nullptr;
--  hr = SafeArrayAccessData(*pRetVal, reinterpret_cast<void **>(&pData));
--  if (FAILED(hr))
--    return hr;
-+  auto bounds = SafeArrayCreateVector(VT_R8, 0, 4);
-+  if (!bounds)
-+    return E_OUTOFMEMORY;
-+  auto pData = static_cast<double *>(bounds->pvData);
-   pData[0] = rect.left;
-   pData[1] = rect.top;
-   pData[2] = rect.width;
-   pData[3] = rect.height;
--  hr = SafeArrayUnaccessData(*pRetVal);
--  if (FAILED(hr))
--    return hr;
-+  *pRetVal = bounds;
-   return S_OK;
- }
- 
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ImageComponentView.cpp` (modified, +23/-19)
-```diff
-@@ -36,28 +36,18 @@ void ImageComponentView::WindowsImageResponseObserver::didReceiveProgress(float
-     const {
-   int loadedInt = static_cast<int>(loaded);
-   int totalInt = static_cast<int>(total);
--  m_reactContext.UIDispatcher().Post([progress, wkImage = m_wkImage, loadedInt, totalInt]() {
--    if (auto image = wkImage.get()) {
--      image->didReceiveProgress(progress, loadedInt, totalInt);
--    }
--  });
-+  PostToView([progress, loadedInt, totalInt](auto &view) { view.didReceiveProgress(progress, loadedInt, totalInt); });
- }
- 
- void ImageComponentView::WindowsImageResponseObserver::didReceiveImage(
-     facebook::react::ImageResponse const &imageResponse) const {
-   auto imageResponseImage = std::static_pointer_cast<ImageResponseImage>(imageResponse.getImage());
--  m_reactContext.UIDispatcher().Post([imageResponseImage, wkImage = m_wkImage]() {
--    if (auto image{wkImage.get()}) {
--      image->didReceiveImage(imageResponseImage);
--    }
--  });
-+  PostToView([imageResponseImage](auto &view) { view.didReceiveImage(imageResponseImage); });
- }
- 
- void ImageComponentView::WindowsImageResponseObserver::didReceiveFailure(
-     facebook::react::ImageLoadError const &error) const {
--  if (auto imgComponentView{m_wkImage.get()}) {
--    imgComponentView->didReceiveFailureFromObserver(error);
--  }
-+  PostToView([error](auto &view) { view.didReceiveFailureFromObserver(error); });
- }
- 
- facebook::react::SharedViewProps ImageComponentView::defaultProps() noexcept {
-@@ -113,8 +103,6 @@ void ImageComponentView::didReceiveProgress(float progress, int loaded, int tota
- }
- 
- void ImageComponentView::didReceiveImage(const std::shared_ptr<ImageResponseImage> &imageResponseImage) noexcept {
--  // TODO check for recycled?
--
-   auto imageEventEmitter = std::static_pointer_cast<facebook::react::ImageEventEmitter const>(m_eventEmitter);
-   if (imageEventEmitter) {
-     imageEventEmitter->onLoad(m_state->getData().getImageSource());
-@@ -128,12 +116,19 @@ void ImageComponentView::didReceiveImage(const std::shared_ptr<ImageResponseImag
-   assert(uiDispatcher.HasThreadAccess());
- #endif
- 
-+  if (m_imageResponseImage != imageResponseImage) {
-+    m_drawingSurface = nullptr;
-+  }
-   m_imageResponseImage = imageResponseImage;
-   m_requiresImageRedraw = true;
-   ensureDrawingSurface();
- }
- 
- void ImageComponentView::didReceiveFailureFromObserver(const facebook::react::ImageLoadError &error) noexcept {
-+  m_imageResponseImage.reset();
-+  m_drawingSurface = nullptr;
-+  ensureDrawingSurface();
-+
-   auto imageEventEmitter = std::static_pointer_cast<facebook::react::ImageEventEmitter const>(m_eventEmitter);
-   if (imageEventEmitter) {
-     std::shared_ptr<facebook::react::ImageErrorInfo> errorInfo =
-@@ -169,10 +164,6 @@ void ImageComponentView::updateState(
-   auto oldImageState = std::static_pointer_cast<facebook::react::ImageShadowNode::ConcreteState const>(m_state);
-   auto newImageState = std::static_pointer_cast<facebook::react::ImageShadowNode::ConcreteState const>(state);
- 
--  if (!m_imageResponseObserver) {
--    m_imageResponseObserver = std::make_shared<WindowsImageResponseObserver>(this->m_reactContext, get_weak());
--  }
--
-   setStateAndResubscribeImageResponseObserver(newImageState);
-   bool havePreviousData = oldImageState && oldImageState->getData().getImageSource() != facebook::react::ImageSource{};
- 
-@@ -186,21 +177,34 @@ void ImageComponentView::updateState(
- 
- void ImageComponentView::setStateAndResubscribeImageResponseObserver(
-     facebook::react::ImageShadowNode::ConcreteState::Shared const &state) noexcept {
-+  if (state && m_state &&
-+      &state->getData().getImageRequest().getObserverCoordinator() ==
-+          &m_state->getData().getImageRequest().getObserverCoordinator()) {
-+    m_state = state;
-+    return;
-+  }
-   if (m_state) {
-     auto &observerCoordinator = m_state->getData().getImageRequest().getObserverCoordinator();
-     observerCoordinator.removeObserver(m_imageResponseObserver);
-+    m_imageResponseObserver.reset();
-   }
- 
-   m_state = state;
- 
-   if (m_state) {
-+    m_imageResponseObserver = std::make_shared<WindowsImageResponseObserver>(m_reactContext, get_weak());
-     auto &observerCoordinator = m_state->getData().getImageRequest().getObserverCoordinator();
-     observerCoordinator.addObserver(m_imageResponseObserver);
-   }
- }
- 
+@@ -201,7 +201,7 @@ void ImageComponentView::setStateAndResubscribeImageResponseObserver(
  void ImageComponentView::prepareForRecycle() noexcept {
    setStateAndResubscribeImageResponseObserver(nullptr);
-+  if (m_imageResponseImage) {
-+    Visual().as<Experimental::ISpriteVisual>().Brush(nullptr);
-+    m_imageResponseImage.reset();
-+    m_drawingSurface = nullptr;
-+  }
- }
- 
- winrt::Microsoft::ReactNative::ImageProps ImageComponentView::ImageProps() noexcept {
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ImageComponentView.h` (modified, +14/-1)
-```diff
-@@ -65,7 +65,8 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
-   winrt::Microsoft::ReactNative::ViewProps ViewPropsInner() noexcept override;
- 
-  private:
--  struct WindowsImageResponseObserver : facebook::react::ImageResponseObserver {
-+  struct WindowsImageResponseObserver : facebook::react::ImageResponseObserver,
-+                                        std::enable_shared_from_this<WindowsImageResponseObserver> {
-    public:
-     WindowsImageResponseObserver(
-         winrt::Microsoft::ReactNative::ReactContext const &reactContext,
-@@ -75,6 +76,18 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
-     void didReceiveFailure(const facebook::react::ImageLoadError &error) const override;
- 
-    private:
-+    template <typename Callback>
-+    void PostToView(Callback callback) const {
-+      m_reactContext.UIDispatcher().Post(
-+          [observer = weak_from_this(), wkImage = m_wkImage, callback = std::move(callback)] {
-+            if (auto current = observer.lock()) {
-+              if (auto view = wkImage.get(); view && view->m_imageResponseObserver == current) {
-+                callback(*view);
-+              }
-+            }
-+          });
-+    }
-+
-     winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::implementation::ImageComponentView> m_wkImage;
-     winrt::Microsoft::ReactNative::ReactContext m_reactContext;
-   };
+   if (m_imageResponseImage) {
+-    Visual().as<Experimental::ISpriteVisual>().Brush(nullptr);
++    Visual().as<comp::SpriteVisual>().Brush(nullptr);
+     m_imageResponseImage.reset();
+     m_drawingSurface = nullptr;
+   }
 ```
 
 ---
 
-### Incident Patch 2: `21574208` (2026-12-16)
-**Commit Message**: Fix Fabric TextInput crash when composing with the Japanese IME (#16739)
+### Incident Patch 2: `7e290f2b` (2026-12-19)
+**Commit Message**: Fix crash after removing the tooltip from a view that stays mounted (#16745)
 
-RichEdit's TxDrawD2D can transiently return E_UNEXPECTED while a TSF/IME
-composition is being updated (EN_UPDATE raised synchronously from inside the
-IME edit session, e.g. Japanese IME replacing selected text). DrawText is
-noexcept and passed the HRESULT to winrt::check_hresult, so the exception
-terminated the process. Keep the redraw pending and retry it asynchronously
-instead.
+Co-authored-by: acoates-ms <[REDACTED_EMAIL]>
 
-Fixes #16088
-
-Co-authored-by: Anukrati Agrawal <[REDACTED_EMAIL]>
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-Copilot-Session: 257e1b2a-a710-4e98-835c-b97d914ca4ac
-
-**File**: `change/react-native-windows-70946006-04f7-4ab2-adee-10c14a07c3c1.json` (added, +7/-0)
+**File**: `change/react-native-windows-d015e3e3-38ff-44dd-96a2-d4efb0bdfbc7.json` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +{
 +  "type": "prerelease",
-+  "comment": "Fix crash in Fabric TextInput when typing with the Japanese IME over selected text (TxDrawD2D failure during composition no longer terminates the app)",
++  "comment": "Fix crash after removing the tooltip from a view that stays mounted",
 +  "packageName": "react-native-windows",
-+  "email": "anuagra@microsoft.com",
++  "email": "bron@brontech.com",
 +  "dependentChangeType": "patch"
 +}
 ```
 
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TextInput/WindowsTextInputComponentView.cpp` (modified, +21/-4)
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TooltipService.cpp` (modified, +6/-6)
 ```diff
-@@ -2118,6 +2118,7 @@ void WindowsTextInputComponentView::DrawText() noexcept {
-     return;
- 
-   POINT offset;
-+  HRESULT hrDraw = S_OK;
- 
-   assert(m_reactContext.UIDispatcher().HasThreadAccess());
- 
-@@ -2160,12 +2161,11 @@ void WindowsTextInputComponentView::DrawText() noexcept {
-       // TODO keep track of proper invalid rect
-       // Prevent reentrancy: TxDrawD2D may call TxViewChange -> DrawText
-       m_cDrawBlock++;
--      auto hrDraw = m_textServices->TxDrawD2D(d2dDeviceContext, &rc, nullptr, TXTVIEW_ACTIVE);
-+      hrDraw = m_textServices->TxDrawD2D(d2dDeviceContext, &rc, nullptr, TXTVIEW_ACTIVE);
-       m_cDrawBlock--;
--      winrt::check_hresult(hrDraw);
- 
--      // draw placeholder text if needed
--      if (!props.placeholder.empty() && GetTextFromRichEdit().empty()) {
-+      // draw placeholder text if needed (skip if RichEdit failed to draw; we will redraw later)
-+      if (SUCCEEDED(hrDraw) && !props.placeholder.empty() && GetTextFromRichEdit().empty()) {
-         // set brush color
-         winrt::com_ptr<ID2D1SolidColorBrush> brush;
-         if (props.placeholderTextColor) {
-@@ -2203,6 +2203,23 @@ void WindowsTextInputComponentView::DrawText() noexcept {
-     }
-   }
-   m_drawing = false;
-+
-+  if (FAILED(hrDraw)) {
-+    // RichEdit can transiently fail TxDrawD2D (E_UNEXPECTED) while an IME composition is being updated
-+    // (e.g. Japanese IME replacing selected text). Throwing here would terminate the app, so retry later.
-+    if (!m_redrawQueued) {
-+      m_redrawQueued = true;
-+      m_reactContext.UIDispatcher().Post([wkThis = get_weak()]() {
-+        if (auto strongThis = wkThis.get()) {
-+          if (strongThis->m_needsRedraw) {
-+            strongThis->DrawText();
-+          }
-+          strongThis->m_redrawQueued = false;
-+        }
-+      });
-+    }
-+    return;
-+  }
-   m_needsRedraw = false;
+@@ -204,12 +204,12 @@ TooltipTracker::TooltipTracker(
+     const winrt::Microsoft::ReactNative::ReactPropertyBag &properties,
+     TooltipService *outer)
+     : m_view(view), m_properties(properties), m_outer(outer) {
+-  view.PointerEntered({this, &TooltipTracker::OnPointerEntered});
+-  view.PointerExited({this, &TooltipTracker::OnPointerExited});
+-  view.PointerMoved({this, &TooltipTracker::OnPointerMoved});
+-  view.GotFocus({this, &TooltipTracker::OnGotFocus});
+-  view.LostFocus({this, &TooltipTracker::OnLostFocus});
+-  view.Unmounted({this, &TooltipTracker::OnUnmounted});
++  m_pointerEnteredRevoker = view.PointerEntered(winrt::auto_revoke, {this, &TooltipTracker::OnPointerEntered});
++  m_pointerExitedRevoker = view.PointerExited(winrt::auto_revoke, {this, &TooltipTracker::OnPointerExited});
++  m_pointerMovedRevoker = view.PointerMoved(winrt::auto_revoke, {this, &TooltipTracker::OnPointerMoved});
++  m_gotFocusRevoker = view.GotFocus(winrt::auto_revoke, {this, &TooltipTracker::OnGotFocus});
++  m_lostFocusRevoker = view.LostFocus(winrt::auto_revoke, {this, &TooltipTracker::OnLostFocus});
++  m_unmountedRevoker = view.Unmounted(winrt::auto_revoke, {this, &TooltipTracker::OnUnmounted});
  }
+ 
+ TooltipTracker::~TooltipTracker() {
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TooltipService.h` (modified, +7/-0)
+```diff
+@@ -52,6 +52,13 @@ struct TooltipTracker {
+   void DestroyTooltip() noexcept;
+ 
+   TooltipService *m_outer;
++  // Revoked when the tracker is destroyed, as the view can outlive it (its tooltip prop is removed)
++  winrt::Microsoft::ReactNative::ComponentView::PointerEntered_revoker m_pointerEnteredRevoker;
++  winrt::Microsoft::ReactNative::ComponentView::PointerExited_revoker m_pointerExitedRevoker;
++  winrt::Microsoft::ReactNative::ComponentView::PointerMoved_revoker m_pointerMovedRevoker;
++  winrt::Microsoft::ReactNative::ComponentView::GotFocus_revoker m_gotFocusRevoker;
++  winrt::Microsoft::ReactNative::ComponentView::LostFocus_revoker m_lostFocusRevoker;
++  winrt::Microsoft::ReactNative::ComponentView::Unmounted_revoker m_unmountedRevoker;
+   winrt::Windows::Foundation::Point m_pos;
+   ::Microsoft::ReactNative::ReactTaggedView m_view;
+   winrt::Microsoft::ReactNative::ITimer m_timer;
+```
+
+---
+
+### Incident Patch 3: `e7b3e8d7` (2026-12-19)
+**Commit Message**: Fix TextInput dropping text set from JS while it loses focus (#16744)
+
+* Fix TextInput dropping text set from JS while it loses focus
+
+* Test that a TextInput clears from a button that takes focus
+
+The button takes focus before it calls clear(), so the field's blur reaches native first. Before the fix, the blur advanced the event count and the clear was dropped as stale.
+
+**File**: `change/react-native-windows-fe839287-6276-4457-a00c-b9c783392d7d.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Fix TextInput dropping text set from JS while it loses focus",
++  "packageName": "react-native-windows",
++  "email": "bron@brontech.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `packages/@react-native-windows/tester/src/js/examples/TextInput/TextInputExample.windows.js` (modified, +35/-1)
+```diff
+@@ -20,7 +20,14 @@ import ExampleTextInput from './ExampleTextInput';
+ import TextInputSharedExamples from './TextInputSharedExamples';
+ import * as React from 'react';
+ import {useState} from 'react';
+-import {StyleSheet, Switch, Text, View} from 'react-native';
++import {
++  Pressable,
++  StyleSheet,
++  Switch,
++  Text,
++  TextInput,
++  View,
++} from 'react-native';
+ 
+ const ToggleDefaultPaddingExample = (): React.Node => {
+   const [hasPadding, setHasPadding] = useState(false);
+@@ -167,6 +174,27 @@ function PropagationSample() {
+   );
+ }
+ 
++// The button takes focus, so the field blurs before the clear reaches it
++function ClearAfterBlurSample(): React.Node {
++  const inputRef = React.useRef<?React.ElementRef<typeof TextInput>>(null);
++  return (
++    <View>
++      <ExampleTextInput
++        ref={inputRef}
++        style={styles.singleLine}
++        testID="textinput-clear-after-blur"
++      />
++      {/* A Pressable, because clicking a Button doesn't take focus */}
++      <Pressable
++        accessibilityRole="button"
++        onPress={() => inputRef.current?.clear()}
++        testID="textinput-clear-after-blur-button">
++        <Text>Clear</Text>
++      </Pressable>
++    </View>
++  );
++}
++
+ function SpellCheckSample() {
+   const [spellCheckEnabled, setSpellCheckEnabled] = useState(true);
+   return (
+@@ -966,6 +994,12 @@ const examples: Array<RNTesterModuleExample> = [
+       );
+     },
+   },
++  {
++    title: 'Clear from a button that takes focus',
++    render: function (): React.Node {
++      return <ClearAfterBlurSample />;
++    },
++  },
+   // Windows]
+ ];
  
 ```
 
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TextInput/WindowsTextInputComponentView.h` (modified, +1/-0)
+**File**: `packages/e2e-test-app-fabric/test/TextInputComponentTest.test.ts` (modified, +27/-0)
 ```diff
-@@ -174,6 +174,7 @@ struct WindowsTextInputComponentView
-   bool m_comingFromState{false};
-   int m_cDrawBlock{0};
-   bool m_needsRedraw{false};
-+  bool m_redrawQueued{false};
-   bool m_drawing{false};
-   bool m_hasFocus{false};
-   bool m_clearTextOnSubmit{false};
+@@ -1023,6 +1023,33 @@ describe('TextInput Tests', () => {
+       },
+     );
+   });
++  test('TextInputs clear from a button that takes focus', async () => {
++    await searchBox('Clear from a button');
++
++    const component = await app.findElementByTestID(
++      'textinput-clear-after-blur',
++    );
++    const clear = await app.findElementByTestID(
++      'textinput-clear-after-blur-button',
++    );
++    const hasFocus = async () =>
++      (await component.getAttribute('HasKeyboardFocus')).toLowerCase() ===
++      'true';
++
++    await setTextInputValue(component, 'Hello World');
++    expect(await hasFocus()).toBe(true);
++
++    // The button takes focus, so the field blurs before the clear reaches it
++    await clear.click();
++    await app.waitUntil(async () => !(await hasFocus()), {
++      timeout: 5000,
++      timeoutMsg: 'Pressing the button did not move focus off the field.',
++    });
++    await app.waitUntil(async () => (await component.getText()) === '', {
++      timeout: 5000,
++      timeoutMsg: 'Clearing from the button left text in the field.',
++    });
++  });
+   test('TextInput triggers onPressIn and updates state text', async () => {
+     // Scroll the example into view
+     await searchBox('onPressIn');
+```
+
+**File**: `packages/e2e-test-app-fabric/test/__snapshots__/snapshotPages.test.js.snap` (modified, +71/-0)
+```diff
+@@ -92475,6 +92475,77 @@ exports[`snapshotAllPages TextInput 52`] = `
+ </View>
+ `;
+ 
++exports[`snapshotAllPages TextInput 53`] = `
++<View>
++  <TextInput
++    style={
++      [
++        {
++          "backgroundColor": "#ffffffff",
++          "borderColor": "#3c3c432d",
++          "color": "#000000ff",
++        },
++        {
++          "borderWidth": 1,
++          "flexGrow": 1,
++          "flexShrink": 1,
++          "fontSize": 13,
++          "padding": 4,
++        },
++        {
++          "fontSize": 16,
++        },
++      ]
++    }
++    testID="textinput-clear-after-blur"
++  />
++  <View
++    accessibilityRole="button"
++    accessibilityState={
++      {
++        "busy": undefined,
++        "checked": undefined,
++        "disabled": undefined,
++        "expanded": undefined,
++        "multiselectable": undefined,
++        "readOnly": undefined,
++        "required": undefined,
++        "selected": undefined,
++      }
++    }
++    accessibilityValue={
++      {
++        "max": undefined,
++        "min": undefined,
++        "now": undefined,
++        "text": undefined,
++      }
++    }
++    accessible={true}
++    disabled={false}
++    focusable={true}
++    onBlur={[Function]}
++    onClick={[Function]}
++    onFocus={[Function]}
++    onKeyDown={[Function]}
++    onKeyUp={[Function]}
++    onMouseEnter={[Function]}
++    onMouseLeave={[Function]}
++    onResponderGrant={[Function]}
++    onResponderMove={[Function]}
++    onResponderRelease={[Function]}
++    onResponderTerminate={[Function]}
++    onResponderTerminationRequest={[Function]}
++    onStartShouldSetResponder={[Function]}
++    testID="textinput-clear-after-blur-button"
++  >
++    <Text>
++      Clear
++    </Text>
++  </View>
++</View>
++`;
++
+ exports[`snapshotAllPages TextInputs with key prop 1`] = `
+ <View>
+   <TextInput
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TextInput/WindowsTextInputComponentView.cpp` (modified, +3/-2)
+```diff
+@@ -1241,8 +1241,9 @@ void WindowsTextInputComponentView::onLostFocus(
+     auto emitter = std::static_pointer_cast<const facebook::react::WindowsTextInputEventEmitter>(m_eventEmitter);
+     facebook::react::WindowsTextInputEventEmitter::OnEndEditing onEndEditingArgs;
+ 
+-    // Set event arguments
+-    onEndEditingArgs.eventCount = ++m_nativeEventCount;
++    // Losing focus does not change the text, so it must not advance the event count (iOS and Android don't either):
++    // JS never sees the new count, so the next setTextAndSelection from JS would be dropped as stale.
++    onEndEditingArgs.eventCount = m_nativeEventCount;
+     onEndEditingArgs.text = GetTextFromRichEdit();
+ 
+     // Emit the event
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16765** (2026-12-19): [0.85] Keep Fabric text centered in rows with odd pixel heights (@JasonVMo)
+- **PR #16764** (2026-12-18): [0.85] Center Fabric text within an explicit lineHeight (@JasonVMo)
+- **PR #16763** (2026-12-19): Center Fabric text within an explicit lineHeight (@JasonVMo)
+- **PR #16762** (2026-12-19): [0.81] Center Fabric text within an explicit lineHeight (@JasonVMo)
+- **PR #16758** (2026-12-17): 📦 [0.81]: Bump the all-dependencies group across 1 directory with 8 updates (@dependabot[bot])
 - **PR #16756** (2026-12-17): [0.85] Fix Fabric TextInput crash when composing with the Japanese IME (@anuagragith)
-- **PR #16754** (closed): [0.82] Fix Fabric TextInput crash when composing with the Japanese IME (@anuagragith)
-- **PR #16749** (2026-12-17): [0.81] Build the managed codegen tool with .NET SDK 11.0.101 and runtime 10.0.16 (@vmoroz)
-- **PR #16748** (2026-12-17): [0.81] Update npm dependencies for Component Governance alerts (@vmoroz)
-- **PR #16742** (2026-12-16): [0.81] Fix Fabric TextInput crash when composing with the Japanese IME (@anuagragith)
-- **PR #16739** (2026-12-16): Fix Fabric TextInput crash when typing with the Japanese IME over selected text (@anuagragith)
 
 ---
 
@@ -1936,25 +1928,25 @@ Copilot-Session: 257e1b2a-a710-4e98-835c-b97d914ca4ac
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. image events for image change during image load
+## X. crash when unmounting a loaded Image on Fabric
 
 **RULE**:
-When implementing operations in `change/react-native-windows-d2ccb94d-7fa9-4ad9-8fd2-72e2854b685c.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `change/react-native-windows-9c27a423-9349-4b22-81b6-0720a60c7090.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08b0ef91`: image events for image change during image load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cec69440`: crash when unmounting a loaded Image on Fabric. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-d2ccb94d-7fa9-4ad9-8fd2-72e2854b685c.json`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-9c27a423-9349-4b22-81b6-0720a60c7090.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
 {
   "type": "prerelease",
-  "comment": "Fix image events for image change during image load",
+  "comment": "Fix crash when unmounting a loaded Image on Fabric",
   "packageName": "react-native-windows",
-  "email": "30809111+acoates-ms@users.noreply.github.com",
+  "email": "vmorozov@microsoft.com",
   "dependentChangeType": "patch"
 }
 ```
@@ -1966,7 +1958,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08b0ef91` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cec69440` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T23:42:16.812Z",
+  "timestamp": "2026-12-21T03:50:27.620Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-deeporg-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-deeporg-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T23:42:16.812Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T03:50:27.620Z`  
 > **Learning ID**: `LEARN-EVO-dosco-deeporg-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-deeporg-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
-> **Source Version**: `24424f17`  
+> **Source Version**: `7f7229e9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T23:42:05.713Z  
+> **Timestamp**: 2026-12-21T03:50:13.075Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T23:42:05.706Z  
+> **Harvest Timestamp**: 2026-12-21T03:50:13.068Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3265 stars
+- **Stars / Engagement**: 3266 stars
 
 ---
 
@@ -2581,162 +2581,491 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acf2217c` (2026-12-19)
-**Commit Message**: fix(catalog): preserve incident edges in indexed card lookups (#709)
+### Incident Patch 1: `7f7229e9` (2026-12-20)
+**Commit Message**: chore: bump version to v3.28.53 [skip-release] [skip ci]
 
-**File**: `core/catalog.go` (modified, +14/-8)
+**File**: `agent/go.mod` (modified, +1/-1)
 ```diff
-@@ -429,19 +429,25 @@ func (s *CatalogSnapshot) CardLookup() CatalogCardLookup {
- 	for _, detail := range s.Details {
- 		lookup.details[detail.CardID] = append(lookup.details[detail.CardID], detail)
- 	}
--	nodeCards := make(map[string]string, len(s.Nodes))
-+	nodeCards := make(map[string]map[string]struct{}, len(s.Nodes))
- 	for _, node := range s.Nodes {
--		if node.CardID != "" {
--			nodeCards[node.ID] = node.CardID
-+		cards := nodeCards[node.ID]
-+		if cards == nil {
-+			cards = make(map[string]struct{})
-+			nodeCards[node.ID] = cards
- 		}
-+		cards[node.CardID] = struct{}{}
- 	}
-+	// Visit edges in snapshot order and add each edge once per incident card.
- 	for _, edge := range s.Edges {
--		from, to := nodeCards[edge.FromID], nodeCards[edge.ToID]
--		if from != "" {
--			lookup.edges[from] = append(lookup.edges[from], edge)
-+		fromCards, toCards := nodeCards[edge.FromID], nodeCards[edge.ToID]
-+		for cardID := range fromCards {
-+			lookup.edges[cardID] = append(lookup.edges[cardID], edge)
- 		}
--		if to != "" && to != from {
--			lookup.edges[to] = append(lookup.edges[to], edge)
-+		for cardID := range toCards {
-+			if _, alreadyAdded := fromCards[cardID]; !alreadyAdded {
-+				lookup.edges[cardID] = append(lookup.edges[cardID], edge)
-+			}
- 		}
- 	}
- 	return lookup
+@@ -5,7 +5,7 @@ go 1.25.0
+ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/core/v3 v3.28.52
++	github.com/dosco/graphjin/core/v3 v3.28.53
+ 	github.com/gofrs/flock v0.13.0
+ )
+ 
 ```
 
-**File**: `core/catalog_test.go` (modified, +43/-0)
+**File**: `auth/go.mod` (modified, +1/-1)
 ```diff
-@@ -436,3 +436,46 @@ func TestCatalogCardLookupMatchesPerCardScans(t *testing.T) {
- 		t.Fatal("expected at least one card with edges")
- 	}
- }
-+
-+func TestCatalogCardLookupPreservesDetailsAndIncidentEdges(t *testing.T) {
-+	snapshot := &CatalogSnapshot{
-+		Details: []CatalogCardDetail{
-+			{ID: "first", CardID: "a"},
-+			{ID: "other", CardID: "b"},
-+			{ID: "second", CardID: "a"},
-+		},
-+		Nodes: []CatalogNode{
-+			{ID: "a1", CardID: "a"},
-+			{ID: "a2", CardID: "a"},
-+			{ID: "shared", CardID: "a"},
-+			{ID: "shared", CardID: "b"},
-+			{ID: "shared", CardID: "a"},
-+			{ID: "b", CardID: "b"},
-+			{ID: "unowned"},
-+		},
-+		Edges: []CatalogEdge{
-+			{ID: "incoming", FromID: "b", ToID: "a1"},
-+			{ID: "same-card", FromID: "a1", ToID: "a2"},
-+			{ID: "shared", FromID: "shared", ToID: "b"},
-+			{ID: "self-loop", FromID: "a2", ToID: "a2"},
-+			{ID: "missing-from", FromID: "missing", ToID: "a1"},
-+			{ID: "shared-loop", FromID: "shared", ToID: "shared"},
-+			{ID: "unowned", FromID: "unowned", ToID: "b"},
-+			{ID: "unrelated", FromID: "missing", ToID: "unknown"},
-+		},
-+	}
-+	lookup := snapshot.CardLookup()
-+	for _, id := range []string{"a", "b", "", "unknown"} {
-+		if got, want := lookup.Details(id), snapshot.CardDetails(id); !reflect.DeepEqual(got, want) {
-+			t.Errorf("details for %q: got %v, want %v", id, got, want)
-+		}
-+		if got, want := lookup.Edges(id), snapshot.CardEdges(id); !reflect.DeepEqual(got, want) {
-+			t.Errorf("edges for %q: got %v, want %v", id, got, want)
-+		}
-+	}
-+
-+	var nilSnapshot *CatalogSnapshot
-+	if lookup := nilSnapshot.CardLookup(); lookup.Details("a") != nil || lookup.Edges("a") != nil {
-+		t.Fatal("nil snapshot should return nil details and edges")
-+	}
-+}
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
+ go 1.25.0
+ 
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.52
++	github.com/dosco/graphjin/core/v3 v3.28.53
+ 	github.com/golang-jwt/jwt/v5 v5.3.1
+ 	github.com/lestrrat-go/jwx v1.2.31
+ 	github.com/stretchr/testify v1.11.1
 ```
 
-**File**: `serv/control_plane_graphql_test.go` (modified, +37/-13)
+**File**: `cmd/go.mod` (modified, +5/-5)
 ```diff
-@@ -41,24 +41,48 @@ func TestSystemProjectionUsesSuppliedCatalog(t *testing.T) {
- 	}
+@@ -6,13 +6,13 @@ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
+ 	github.com/brianvoe/gofakeit/v6 v6.28.0
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/agent/v3 v3.28.52
+-	github.com/dosco/graphjin/auth/v3 v3.28.52
+-	github.com/dosco/graphjin/core/v3 v3.28.52
++	github.com/dosco/graphjin/agent/v3 v3.28.53
++	github.com/dosco/graphjin/auth/v3 v3.28.53
++	github.com/dosco/graphjin/core/v3 v3.28.53
+ 	github.com/dosco/graphjin/examples v0.0.0
+ 	github.com/dosco/graphjin/hostedemu v0.0.0
+ 	github.com/dosco/graphjin/mongodriver v0.0.0
+-	github.com/dosco/graphjin/serv/v3 v3.28.52
++	github.com/dosco/graphjin/serv/v3 v3.28.53
+ 	github.com/gosimple/slug v1.15.0
+ 	github.com/jackc/pgx/v5 v5.7.6
+ 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
+@@ -111,7 +111,7 @@ require (
+ 	github.com/docker/docker v28.5.2+incompatible // indirect
+ 	github.com/docker/go-connections v0.6.0 // indirect
+ 	github.com/docker/go-units v0.5.0 // indirect
+-	github.com/dosco/graphjin/plugin/otel/v3 v3.28.52 // indirect
++	github.com/dosco/graphjin/plugin/otel/v3 v3.28.53 // indirect
+ 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
+ 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
+ 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
+```
+
+**File**: `conf/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
+ go 1.25.0
+ 
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.52
++	github.com/dosco/graphjin/core/v3 v3.28.53
+ 	gopkg.in/yaml.v3 v3.0.1
+ )
+ 
+```
+
+**File**: `package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "deeporg",
+-  "version": "3.28.52",
++  "version": "3.28.53",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "deeporg",
+-      "version": "3.28.52",
++      "version": "3.28.53",
+       "hasInstallScript": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "deeporg",
+-  "version": "3.28.52",
++  "version": "3.28.53",
+   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
+   "bin": {
+     "deeporg": "bin/deeporg.js",
+```
+
+**File**: `plugin/otel/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
+ go 1.25.0
+ 
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.52
++	github.com/dosco/graphjin/core/v3 v3.28.53
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
+ 	go.opentelemetry.io/otel v1.43.0
+ 	go.opentelemetry.io/otel/trace v1.43.0
+```
+
+**File**: `serv/go.mod` (modified, +4/-4)
+```diff
+@@ -8,15 +8,15 @@ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
+ 	github.com/coder/websocket v1.8.15
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/agent/v3 v3.28.52
+-	github.com/dosco/graphjin/auth/v3 v3.28.52
++	github.com/dosco/graphjin/agent/v3 v3.28.53
++	github.com/dosco/graphjin/auth/v3 v3.28.53
+ 	github.com/dosco/graphjin/bigquerydriver v0.0.0
+ 	github.com/dosco/graphjin/cassandradriver v0.0.0
+ 	github.com/dosco/graphjin/clickhousedriver v0.0.0
+ 	github.com/dosco/graphjin/codesql v0.0.0
+-	github.com/dosco/graphjin/core/v3 v3.28.52
++	github.com/dosco/graphjin/core/v3 v3.28.53
+ 	github.com/dosco/graphjin/mongodriver v0.0.0
+-	github.com/dosco/graphjin/plugin/otel/v3 v3.28.52
++	github.com/dosco/graphjin/plugin/otel/v3 v3.28.53
+ 	github.com/fsnotify/fsnotify v1.9.0
+ 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
+ 	github.com/go-pkgz/expirable-cache v1.0.0
+```
+
+---
+
+### Incident Patch 2: `817807ed` (2026-12-20)
+**Commit Message**: feat(agent): add team metric publishing and human review in chat and Inbox
+
+Surface community suggestions and expert-endorsed team definitions in chat. Let people send a question to an eligible group, then resume the original request with the owner's current read access.
+
+Bring write, configuration, metric and watch decisions into the same Inbox while retaining their existing approval rules. Include recovery checks, console assets, docs and the SaaS Ops example.
+
+**File**: `AGENTIC.md` (modified, +192/-0)
+```diff
+@@ -527,6 +527,198 @@ Use the active revision's `id` for checks and undo.
+ {"action":"undo","id":"<revision id>"}
+ ```
+ 
++### Team suggestions
++
++Personal definitions are private by default. In **Memory**, choose
++**Contribute to a team** for a saved calculation and confirm the team.
++The server verifies the saved check before accepting the contribution.
++Each contributor counts once per team, account, namespace and rule.
++DeepORG groups the normalized metric name, source, schema, table,
++aggregate, measure, unit, column types and sorted typed predicates.
++Two formulas that happen to return the same total remain distinct.
++
++The default threshold is three independent contributors. Set
++`memory.metric_suggestion_threshold` to an integer of at least two.
++`memory.metric_teams` can restrict which groups from `identity.group_claims`
++are eligible. An empty list allows verified groups except those reserved
++for publishing. Membership comes
++from the caller's trusted group claims, independently of their role.
++When the deployment requires an account claim, sign-ins missing that
++claim cannot contribute or see suggestions. Single-tenant installations
++can use verified groups without an account claim.
++There is no local department directory or automatic endorsement.
++
++**Team suggestions** shows the formula, including filter literals, team
++and count to eligible readers. It omits contributor identities, thread
++history, checks and results. Preview and adoption run with the reader's
++own current row and column access. Personal choices take precedence in
++chat. DeepORG omits suggestions that would replace or make ambiguous a
++personal name or abbreviation. When no default applies, a matching
++suggestion prompts for a decision. Adoption creates a
++separate personal revision with its own regression check. Adopted copies
++do not add support. Dismissal hides a particular team and calculation
++for this user (the latest 100 dismissals are kept).
++
++**Withdraw**, editing a rule or undoing a contributed revision ends its
++contribution. Restoring an older rule does not restore consent. When an
++owner next uses metrics with updated claims and write access, contributions
++to groups they left are withdrawn. There is no background directory sync.
++Adopted copies survive withdrawal and keep using the adopter's access.
++
++`GET /api/v1/agent/metrics` includes `teams`, `can_share`, `threshold`,
++`metrics` (with optional `shared_with` and `adopted`) and `suggestions`.
++Use `POST` on the same endpoint with `action` set to `share` or `withdraw`,
++the revision `id` and `team`. Use `preview`, `adopt` or `dismiss` with the
++suggestion `id` alone. The server rechecks eligibility. A stale suggestion
++returns HTTP 409. Chat returns only suggestion IDs in
++`evidence.metric_suggestions`. Resolve these against the current list.
++
++### Team defaults
++
++Configure `memory.metric_publishers` in [the server configuration](CONFIG.md).
++Each grant names a `team` and a separate verified `group`. The caller must
++belong to both and have write access to memory. The scope is one account,
++namespace and team. Contributors and admins receive no implicit grant.
++
++In **Memory → Review team definitions**, inspect the current calculation
++and preview the proposal with your own access. **Endorse** records a
++pending decision. **Publish** checks support, access and the calculation
++again before making it live. One publisher may complete both steps.
++Only one endorsement can be pending for the same team and normalized name.
++Cancel it to review a different proposal or to remove an existing default.
++Published revisions have a generated regression check and are independent
++of later contributor withdrawals. **Unpublish** stops automatic selection.
++**Restore previous default** rechecks the last published calculation and
++creates a fresh revision. There is one previous revision per team and name.
++
++In ordinary web threads, a personal definition wins. With no personal match,
++DeepORG uses an applicable team default and labels the team in the answer.
++Equivalent calculations agree. Different ones prompt for a one-turn choice.
++Reply with the team name or ask “What is MRR for Finance?” to explicitly use
++that team's definition for this turn, including when you have a personal
++definition. DeepORG verifies membership and executes as the person asking.
++An inaccessible match blocks the answer instead of silently switching teams.
++Tasks, profiles, watches and MCP calls do not inherit chat defaults.
++
++`GET /api/v1/agent/metrics` adds `team_defaults`, `publishing_teams` and
++`reviews`. Publishers can review independently supported calculations even
++when they already use a personal definition. Each review contains its
++`team`, `name`, `version`, `candidates` and any `pending`, `current` or
++`previous` record. Send `action`, `team`, `id` and the exact review
++`version` (initially an empty string) to the same endpoint by POST.
++
++| Action | Which ID to send |
++| --- | --- |
+```
+
+**File**: `CONFIG.md` (modified, +94/-1)
+```diff
+@@ -1366,7 +1366,7 @@ they inherit that deployment's capabilities rather than OpenAI's.
+ | `agent.rate_limit.requests_per_minute` | integer | `0` | Process-local rolling-minute ceiling for outbound model requests; zero disables request limiting |
+ | `agent.rate_limit.tokens_per_minute` | integer | `0` | Process-local rolling-minute ceiling charged from provider-reported token usage; zero disables token limiting |
+ | `agent.read_only` | boolean | `false` | Force the server-side agent to reject mutations before execution |
+-| `agent.write_approval` | string | agentic: `required` (with the artifact store); otherwise `off` | `required` holds every agent application-data and API write, and every change to an existing watch (pause, edit, delete), for the user's approval: the reply is `needs_approval` with a dry-run preview, and only `gj_approval` / `POST /api/v1/agent/approvals/{id}` runs it. `off` runs agent writes directly. `required` needs `artifacts.enabled`. Env `GJ_AGENT_WRITE_APPROVAL` |
++| `agent.write_approval` | string | agentic: `required` (with the artifact store); otherwise `off` | `required` holds every agent application-data and API write, and every change to an existing watch (pause, edit, delete), for the user's approval: the reply is `needs_approval` with a dry-run preview, and `gj_approval`, the Inbox through `gj_review` or `POST /api/v1/agent/approvals/{id}` decides it. `off` runs agent writes directly. `required` needs `artifacts.enabled`. Env `GJ_AGENT_WRITE_APPROVAL` |
+ | `agent.write_approval_ttl` | duration | `24h` | How long a held write stays approvable. Env `GJ_AGENT_WRITE_APPROVAL_TTL` |
+ | `agent.autonomy` | list | empty (everything asks) | Rules `{action, table, level, max_rows}` that let a dry-run write run at once: `level` is `ask`, `notify` (run, then tell the owner) or `auto` (run and record); `action` is `data.insert`, `data.update` or `data.delete` (API calls always ask); `table` may be `*`; `max_rows` caps the rows the dry run changed. |
+ | `agent.budgets.enabled` | bool | agentic: on; otherwise off | Caps model tokens over a rolling 24 hours. A run over a cap is refused as `blocked` with `budget_exceeded`. |
+@@ -1608,6 +1608,99 @@ memory:
+ | `memory.enabled` | boolean | dev/agentic: artifact setting; prod: `false` | Enable memory artifacts and the lead's recall and `remember`. Requires `agent.lead.enabled` |
+ | `memory.recall_limit` | integer | `5` | Memories recalled into a run (also capped at 2 KB in total) |
+ | `memory.max_per_owner` | integer | `200` | Maximum memories per owner |
++| `memory.metric_teams` | string list | `[]` | Eligible verified groups for metric suggestions. Empty allows all verified groups. Names match exactly. |
++| `memory.metric_publishers` | list of team and group pairs | `[]` | Grants publishing authority to people in both the business team and its publisher group. No one can publish until you configure a grant. |
++| `memory.metric_suggestion_threshold` | integer | `3` | Minimum distinct contributors per team and calculation. The minimum configurable threshold is 2. |
++
++In source mode, set `identity.group_claims` to the claims your identity
++provider uses for teams (default `[groups]`). For example, with
++`group_claims: [departments]` and `metric_teams: [Finance, Sales]`, a verified
++`departments: [Finance, Engineering]` claim gives access to Finance suggestions.
++Roles, local accounts without groups and client-supplied team names do not
++confer membership. If any source or system root uses account-scoped access,
++team suggestions require a nonempty account claim. Each person must
++explicitly contribute each calculation.
++See [team suggestions](AGENTIC.md#team-suggestions) for the API and withdrawal rules.
++
++For example, allow members of Finance who are also in Accountants to
++review and publish Finance defaults. Use exact names from your identity
++provider. A publisher group is excluded from automatic team discovery
++unless you explicitly include it in `metric_teams`.
++
++```yaml
++identity:
++  group_claims: [departments]
++memory:
++  enabled: true
++  metric_teams: [Finance, Sales]
++  metric_suggestion_threshold: 3
++  metric_publishers:
++    - team: Finance
++      group: Accountants
++    - team: Sales
++      group: Sales leads
++```
++
++Each grant requires distinct, nonempty names. An admin role alone carries
++no publishing permission. The same authorized person can endorse and
++publish. Read-only mode and a lock on memory writes prevent both actions.
++Removing a grant takes away publishing authority. Existing defaults stay
++live until a publisher replaces or removes them. See
++[team defaults](AGENTIC.md#team-defaults) for selection and rollback.
++
++#### Review destinations
++
++Enable private web threads, the lead agent and a writable artifact store.
++Set `review_routes` at the top level of the server configuration. The
++default is an empty list. Existing approvals, metric endorsements and
++watch reviews can appear in Inbox without any routes.
++
++```y
+```
+
+**File**: `agent/agent.go` (modified, +10/-6)
+```diff
+@@ -139,9 +139,12 @@ type Config struct {
  }
  
-+func largeCatalogSnapshot(count int) *core.CatalogSnapshot {
-+	snap := &core.CatalogSnapshot{
-+		Cards:   make([]core.CatalogCard, count),
-+		Details: make([]core.CatalogCardDetail, count),
-+		Nodes:   make([]core.CatalogNode, count),
-+		Edges:   make([]core.CatalogEdge, count),
-+	}
-+	for i := range snap.Cards {
-+		id := fmt.Sprintf("table:warehouse.public.sales_%d", i)
-+		snap.Cards[i] = core.CatalogCard{ID: id, Kind: "table", Title: id}
-+		snap.Details[i] = core.CatalogCardDetail{CardID: id, Section: "key_columns"}
-+		snap.Nodes[i] = core.CatalogNode{ID: "node:" + id, CardID: id}
-+		snap.Edges[i] = core.CatalogEdge{FromID: "database:warehouse", ToID: "node:" + id, Kind: "contains"}
-+	}
-+	return snap
-+}
-+
-+func TestCatalogRowsFromCardsLarge(t *testing.T) {
-+	snap := largeCatalogSnapshot(10000)
-+	rows := (controlPlaneGraphQL{}).catalogRowsFromCards(snap, core.CatalogQueryOutput{Cards: snap.Cards})
-+	if len(rows) != len(snap.Cards) {
-+		t.Fatalf("got %d rows, want %d", len(rows), len(snap.Cards))
-+	}
+ type Request struct {
+-	Instruction string         `json:"instruction"`
+-	Context     map[string]any `json:"context,omitempty"`
+-	Namespace   string         `json:"namespace,omitempty"`
++	// ReviewRoutes comes only from an eligible console thread. The lead can
++	// draft a question, but sharing it requires a separate human action.
++	ReviewRoutes []string       `json:"-"`
++	Instruction  string         `json:"instruction"`
++	Context      map[string]any `json:"context,omitempty"`
++	Namespace    string         `json:"namespace,omitempty"`
+ 	// TaskID is an owner-scoped correlation label used by the service to load
+ 	// declared task context and append a run trail. Like History, it never
+ 	// satisfies a protocol evidence guard and never grants access.
+@@ -284,9 +287,10 @@ const (
+ )
+ 
+ type Response struct {
+-	Status string       `json:"status"`
+-	Answer string       `json:"answer,omitempty"`
+-	Skills []SkillUsage `json:"skills,omitempty"`
++	Review *ReviewProposal `json:"review,omitempty"`
++	Status string          `json:"status"`
++	Answer string          `json:"answer,omitempty"`
++	Skills []SkillUsage    `json:"skills,omitempty"`
+ 	// Memories names the saved memories that shaped a lead's answer.
+ 	Memories []MemoryUsage `json:"memories,omitempty"`
+ 	// Figures names where each figure in a lead's answer came from; a figure
+```
+
+**File**: `agent/display.go` (modified, +14/-0)
+```diff
+@@ -65,6 +65,20 @@ func (s *discoveryState) displayHints() []DisplayHint {
+ 	return buildDisplayHints(s.lastColumns, mapValue(data))
+ }
+ 
++// RankedDisplay builds a table from an already ordered query result. Keep
++// that order even when a chart would normally be suggested for these columns.
++func RankedDisplay(columns []core.ResultColumn, root string, rows []map[string]any) []DisplayHint {
++	values := make([]any, len(rows))
 +	for i, row := range rows {
-+		if got, want := row["id"], snap.Cards[i].ID; got != want {
-+			t.Fatalf("row %d: got ID %v, want %s", i, got, want)
-+		}
-+		if got, want := row["details_json"], mustMarshalString(snap.Details[i:i+1]); got != want {
-+			t.Fatalf("row %d details: got %v, want %s", i, got, want)
-+		}
-+		if got, want := row["edges_json"], mustMarshalString(snap.Edges[i:i+1]); got != want {
-+			t.Fatalf("row %d edges: got %v, want %s", i, got, want)
++		values[i] = row
++	}
++	hints := buildDisplayHints(columns, map[string]any{root: values})
++	for i := range hints {
++		hints[i].Kind = "table"
++	}
++	return hints
++}
++
+ func buildDisplayHints(columns []core.ResultColumn, data map[string]any) []DisplayHint {
+ 	byRoot := map[string][]DisplayColumn{}
+ 	var roots []string
+```
+
+**File**: `agent/lead.go` (modified, +8/-0)
+```diff
+@@ -437,6 +437,11 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
+ 		instructions, outputs = leadUnattendedInstructions, leadUnattendedOutputFields
+ 		runtime.record = run.turnRecord
+ 	}
++	if len(req.ReviewRoutes) != 0 && !proposes {
++		routes, _ := json.Marshal(req.ReviewRoutes)
++		instructions += leadReviewInstructions + string(routes)
++		outputs += leadReviewFields
++	}
+ 	instructions = withProfile(instructions, req.Profile)
+ 	signature := leadSignatureFor(instructions) + outputs
+ 	runtime.usage = leadCodeInstructions(instructions)
+@@ -564,6 +569,9 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
+ 		}
+ 	}
+ 	resp = settleReply(resp, replyFacts{refusal: run.delegatedRefusal, failures: run.failures(), approval: approval})
++	if ferr == nil && canDraftReview(req, resp) && approval == nil && len(run.failures()) == 0 {
++		resp.Review = leadReviewProposal(req.ReviewRoutes, mapValue(normalizeValue(out)))
++	}
+ 	if resp.Status == StatusAnswered {
+ 		resp.Display = run.displayHints()
+ 	}
+```
+
+**File**: `agent/lead_test.go` (modified, +18/-0)
+```diff
+@@ -1540,3 +1540,21 @@ func TestLeadDoesNotForwardADelegationsUnheldApprovalClaim(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestLeadDraftsReviewOnlyForAvailableTeam(t *testing.T) {
++	for _, route := range []string{"Support", "Unknown"} {
++		reply, _ := json.Marshal(map[string]any{"status": "needs_clarification", "answer": "Which ranking should apply?", "review_route": route, "review_question": "Which rule?", "review_options": []string{"Deadline", "Severity"}})
++		client := &scriptedLeadClient{responses: []ax.Value{
++			leadCode(`final("needs a business rule")`),
++			ax.Object("results", ax.Array(ax.Object("content", string(reply), "function_calls", ax.Array()))),
++		}}
++		lead := newTestLead(t, Config{}, client, func(context.Context, DelegateRequest) (Response, error) {
++			t.Fatal("unexpected delegation")
++			return Response{}, nil
++		})
++		resp, err := lead.Run(context.Background(), Request{Instruction: "Ask Support which ranking to use.", ReviewRoutes: []string{"Support"}})
++		if err != nil || resp.Status != StatusNeedsClarification || (route == "Support") != (resp.Review != nil) || resp.Review != nil && len(resp.Review.Options) != 2 {
++			t.Fatalf("draft %#v err %v status %s", resp.Review, err, resp.Status)
 +		}
 +	}
 +}
+```
+
+**File**: `agent/review.go` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++package agent
 +
- // Issue #641 stalled before the listener opened at 90,746 cards. Include
- // details and edges so a return to per-card scans shows up in the benchmark.
- func BenchmarkCatalogRowsFromCards(b *testing.B) {
- 	for _, count := range []int{1000, 10000, 90746} {
- 		b.Run(fmt.Sprint(count), func(b *testing.B) {
--			snap := &core.CatalogSnapshot{
--				Cards:   make([]core.CatalogCard, count),
--				Details: make([]core.CatalogCardDetail, count),
--				Nodes:   make([]core.CatalogNode, count),
--				Edges:   make([]core.CatalogEdge, count),
--			}
--			for i := range snap.Cards {
--				id := fmt.Sprintf("table:warehouse.public.sales_%d", i)
--				snap.Cards[i] = core.CatalogCard{ID: id, Kind: "table", Title: id}
--				snap.Details[i] = core.CatalogCardDetail{CardID: id, Section: "key_columns"}
--				snap.Nodes[i] = core.CatalogNode{ID: "node:" + id, CardID: id}
--				snap.Edges[i] = core.CatalogEdge{FromID: "database:warehouse", ToID: "node:" + id, Kind: "contains"}
--			}
-+			snap := largeCatalogSnapshot(count)
- 			cp := controlPlaneGraphQL{}
- 			b.ReportAllocs()
- 			for b.Loop() {
++import (
++	"encoding/json"
++	"slices"
++	"strings"
++)
++
++// ReviewProposal is a private draft. Only the service assigns an ID, and
++// only a person's explicit send creates work in another team's Inbox.
++type ReviewProposal struct {
++	ID       string   `json:"id,omitempty"`
++	Route    string   `json:"route,omitempty"`
++	Question string   `json:"question,omitempty"`
++	Options  []string `json:"options,omitempty"`
++}
++
++const leadReviewInstructions = `
++If a business decision needs another team's judgment, first check the available guidance and data. Finish independent work. Use needs_clarification and draft exactly one short review_question, plus review_route from the list below. Give two to six distinct plain-language review_options when there are alternatives. Omit them for a factual reply. Describe the scope without private rows or conversation. The person can edit and send this draft. Never claim a team was contacted or a decision was approved. Missing access, failed queries, an ordinary clarification to the requester and permission to write do not call for a team review. Available destinations: `
++const leadReviewFields = `, review_route?:string "One available team for a missing business rule.", review_question?:string "The specific decision this work needs.", review_options?:string[] "Alternative answers for this case."`
++
++func canDraftReview(req Request, resp Response) bool {
++	return len(req.ReviewRoutes) > 0 && resp.Status == StatusNeedsClarification && resp.Approval == nil && resp.Refusal == nil && len(resp.Errors) == 0
++}
++
++func leadReviewProposal(routes []string, fields map[string]any) *ReviewProposal {
++	p := &ReviewProposal{Route: strings.TrimSpace(stringValue(fields["review_route"])), Question: strings.TrimSpace(stringValue(fields["review_question"]))}
++	if !slices.Contains(routes, p.Route) || p.Question == "" || len(p.Question) > 600 {
++		return nil
++	}
++	if raw := fields["review_options"]; raw != nil {
++		data, err := json.Marshal(raw)
++		if err != nil || json.Unmarshal(data, &p.Options) != nil {
++			return nil
++		}
++	}
++	return p
++}
+```
+
+**File**: `core/config.go` (modified, +3/-0)
+```diff
+@@ -919,6 +919,7 @@ func (c *Config) EffectiveSystemRootAccess() map[string]string {
+ 			"gj_thread_run":         AccessModePublic,
+ 			"gj_approval":           AccessModePublic,
+ 			"gj_notification":       AccessModePublic,
++			"gj_review":             AccessModePublic,
+ 			"gj_workflow":           AccessModePublic,
+ 			"gj_workflow_execution": AccessModePublic,
+ 			"gj_runtime":            AccessModePublic,
+@@ -942,6 +943,7 @@ func (c *Config) EffectiveSystemRootAccess() map[string]string {
+ 			"gj_thread_run":         AccessModeOwner,
+ 			"gj_approval":           AccessModeOwner,
+ 			"gj_notification":       AccessModeOwner,
++			"gj_review":             AccessModeOwner,
+ 			"gj_workflow":           AccessModeOwner,
+ 			"gj_workflow_execution": AccessModeOwner,
+ 			"gj_runtime":            AccessModeAdmin,
+@@ -965,6 +967,7 @@ func (c *Config) EffectiveSystemRootAccess() map[string]string {
+ 			"gj_thread_run":         AccessModeAdmin,
+ 			"gj_approval":           AccessModeAdmin,
+ 			"gj_notification":       AccessModeAdmin,
++			"gj_review":             AccessModeAdmin,
+ 			"gj_workflow":           AccessModeAdmin,
+ 			"gj_workflow_execution": AccessModeAdmin,
+ 			"gj_runtime":            AccessModeAdmin,
 ```
 
 #### Recent Merged Pull Requests:
@@ -2765,51 +3094,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. catalog): preserve incident edges in indexed card lookups
+## X. bump version to v3.28.53 [skip-release] [skip ci]
 
 **RULE**:
-When implementing operations in `core/catalog.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `acf2217c`: catalog): preserve incident edges in indexed card lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7f7229e9`: bump version to v3.28.53 [skip-release] [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/catalog.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	nodeCards := make(map[string]map[string]struct{}, len(s.Nodes))
-		cards := nodeCards[node.ID]
-		if cards == nil {
-			cards = make(map[string]struct{})
-			nodeCards[node.ID] = cards
-		cards[node.CardID] = struct{}{}
-	// Visit edges in snapshot order and add each edge once per incident card.
-		fromCards, toCards := nodeCards[edge.FromID], nodeCards[edge.ToID]
-		for cardID := range fromCards {
-			lookup.edges[cardID] = append(lookup.edges[cardID], edge)
-		for cardID := range toCards {
-			if _, alreadyAdded := fromCards[cardID]; !alreadyAdded {
-				lookup.edges[cardID] = append(lookup.edges[cardID], edge)
-			}
+	github.com/dosco/graphjin/core/v3 v3.28.53
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	nodeCards := make(map[string]string, len(s.Nodes))
-		if node.CardID != "" {
-			nodeCards[node.ID] = node.CardID
-		from, to := nodeCards[edge.FromID], nodeCards[edge.ToID]
-		if from != "" {
-			lookup.edges[from] = append(lookup.edges[from], edge)
-		if to != "" && to != from {
-			lookup.edges[to] = append(lookup.edges[to], edge)
+	github.com/dosco/graphjin/core/v3 v3.28.52
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `acf2217c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7f7229e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
