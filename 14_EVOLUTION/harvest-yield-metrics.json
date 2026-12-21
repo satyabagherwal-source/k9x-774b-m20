@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T05:29:51.911Z",
-  "total_cycles_completed": 19440,
-  "total_learnings_persisted": 19440,
-  "total_rules_promoted": 16465,
+  "last_updated": "2026-12-21T05:43:21.804Z",
+  "total_cycles_completed": 19443,
+  "total_learnings_persisted": 19443,
+  "total_rules_promoted": 16468,
   "history": [
-    {
-      "timestamp": "2026-12-19T23:42:08.108Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T00:00:02.799Z",
-      "repository": "autotrust/GEV-26B-Decide-NVFP4",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T00:00:05.018Z",
-      "repository": "ClementTsang/bottom",
-      "learningId": "learn-github-clementtsang-bottom",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T00:00:12.017Z",
       "repository": "NervJS/taro",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-21T05:29:51.911Z",
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T05:43:16.942Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T05:43:19.295Z",
+      "repository": "lxml/lxml",
+      "learningId": "learn-github-lxml-lxml",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T05:43:21.804Z",
+      "repository": "pointfreeco/swift-composable-architecture",
+      "learningId": "learn-github-pointfreeco-swift-composable-architecture",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

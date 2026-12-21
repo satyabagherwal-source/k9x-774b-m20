@@ -4,24 +4,24 @@
 {
   "source_repository": "NeuralNomadsAI/CodeNomad",
   "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-  "source_version": "b3909da5",
+  "source_version": "052db14c",
   "license": "MIT",
-  "timestamp": "2026-12-19T12:51:26.766Z",
+  "timestamp": "2026-12-21T05:43:17.303Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuralnomadsai-codenomad",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `b3909da5`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T12:51:26.766Z`  
+> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `052db14c`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T05:43:17.303Z`  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NeuralNomadsAI/CodeNomad:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:51:24.396Z  
+> **Harvest Timestamp**: 2026-12-21T05:43:15.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2711 stars
+- **Stars / Engagement**: 2714 stars
 
 ---
 
@@ -597,10 +597,14 @@ impl PlatformWebView {
         let allowed_sidecar_scope = config
             .allowed_path_prefix
             .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+        let direct = config.kind == ViewKind::WebPreview
+            && !config.restricted
+            && allowed_sidecar_scope.is_none();
 
         let inner = Rc::new(RefCell::new(Inner {
             kind: config.kind,
             restricted: locked,
+            direct,
             disposed: false,
             allow_next_offline_load: false,
             load_failed: false,
@@ -613,6 +617,7 @@ impl PlatformWebView {
             last_bounds: None,
             last_visible: Some(false),
             events: VecDeque::new(),
+            popups: Vec::new(),
             wake,
         }));
 
@@ -674,12 +679,7 @@ impl PlatformWebView {
             webview: Some(webview),
             x11: Some(X11Host {
                 xlib,
-                x11_display: x11_display as *mut c_void,
-                child_window,
-                gtk_window,
-            }),
-            _web_context: Some(web_context),
-            history: RefCell::
+               
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/macos_impl/lifecycle.rs`
@@ -747,6 +747,7 @@ impl PlatformWebView {
             last_frame: None,
             last_visible: Some(false),
             events: VecDeque::new(),
+            popups: Vec::new(),
             wake,
         }));
 
@@ -865,6 +866,7 @@ impl PlatformWebView {
             inner,
             webview: Some(webview),
             _delegate: Some(delegate),
+            popup_window: None,
         })
     }
 
@@ -921,8 +923,7 @@ impl PlatformWebView {
             return Ok(());
         }
         webview.setFrame(frame);
-        if let Ok(mut guard) = self.inner.try_borrow_mut() {
-            guard.last_frame = So
+        if let Ok(mut guard) =
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/windows_impl/lifecycle.rs`
@@ -1164,6 +1165,11 @@ pub(super) fn start_environment(
                 }
                 return Ok(());
             };
+            if let Ok(mut guard) = env_inner.try_borrow_mut()
+                && !guard.is_disposed()
+            {
+                guard.environment = Some(env.clone());
+            }
 
             let ctrl_inner = Rc::clone(&env_inner);
             let ctrl_mobile = env_mobile.clone();
@@ -1201,12 +1207,7 @@ pub(super) fn start_environment(
             Ok(())
         }));
 
-    // SAFETY: `user_data_wide` and `env_options` stay alive for the duration of the synchronous
-    // call, and `env_handler` is a COM-refcounted callback object.
-    unsafe {
-        CreateCoreWebView2EnvironmentWithOptions(
-            PCWSTR::null(),
-     
+    // SAFETY: `user_data_wide` and `env_options` stay alive for the duratio
 ```
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
@@ -2050,11 +2051,11 @@ export async function prepareDesktopPluginPresence(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3088** (2026-12-20): **[Bug]: Session hierarchy visual glitch**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.0.3  ### OpenCode Version  2.6.5  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  Session nesting hierarchy glitches visually under certain circumstances  ### Steps to Reproduce  1. Create a sessnion hierarchy where A is the main session, B is a child of A, and C is a child of B 2. Ensure A, B, and C are all "working" 3. Expand the hierarchy and click session B 4. Session B now moves to the top, out from under its parent A 5. Close the tab for the project and then reopen it 6. Observe that A > B > C hierarchy is still in place (confirming this is a visual display glitch not an opencode problem)  ### Expected Behavior  Hierarchy should not change just by clicking around  ### Logs & Screenshots  Correct display:  <img width="403" height="175" alt="image" src="https://github.com/user-attachments/assets/56c01a1f-4425-4735-8f74-2e7de28dc5ab" />  Incorrect display:  <img width="413" height="177" alt="image" src="https://github.com/user-attachments/assets/3cb42878-7b6f-4509-9727-9b9b6f9e2467" />  ### Additional Context  I only see this clicking the first layer child sessions (B in my example). I don't see this clicking the second or subsequent layers (in my example clicking "Baseline" items does not cause the problem).
+
 - **Issue #3037** (2026-12-19): **[Bug]: new chinese font style and can't change by stylus**
   *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  v2  ### OpenCode Version  v2  ### Operating System & Version  win11  ### Issue Summary   font style and can't change by stylus  ### Steps to Reproduce  new version has no class name for hack css and new version's chinese font is very...not good for view  <img width="1328" height="968" alt="圖片_b19103cd5cab29cd" src="https://github.com/user-attachments/assets/e8e96713-6d99-4617-882d-bf72fb72c5e0" />    ### Expected Behavior  <img width="1751" height="964" alt="圖片_33699d749d943c41" src="https://github.com/user-attachments/assets/5dc9f0b9-d0b3-4e73-9de6-10ec3432bde0" />  ```css /* @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap'); */  /* cyrillic-ext */ @font-face {   font-family: 'JetBrains Mono';   font-style: italic;   font-weight: 100 800;   font-display: swap;   src: local("JetBrains Mono"), url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-Cw6nSHrV.woff2) format('woff2');   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; } /* cyrillic */ @font-face {   font-family: 'JetBrains Mono';   font-style: italic;   font-weight: 100 800;   font-display: swap;   src: local("JetBrains Mono"), url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-CwenSHrV.woff2) format('woff2');   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; } /* greek */ @font-face {   font-fam
-
-- **Issue #3036** (2026-12-19): **[Bug]: 9898 has no old history, but random port has history**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  v2  ### OpenCode Version  v2  ### Operating System & Version  win11  ### Issue Summary  9898 has no old history, but random port has history  ### Steps to Reproduce  192.168.0.66:9898 has no old history, but 127.0.0.1 random port has history  <img width="1348" height="1022" alt="圖片_9f04e4286891befe" src="https://github.com/user-attachments/assets/68a1f5a5-5d08-41ce-8e40-931c994a4094" />  and can't use 127.0.0.1:9898  <img width="598" height="161" alt="圖片_a0f238f1adc5047d" src="https://github.com/user-attachments/assets/d18debbd-10ed-4390-a5f0-c240a5fcd88e" />  ### Expected Behavior  <img width="1336" height="862" alt="圖片_ecbb434d8a6f8555" src="https://github.com/user-attachments/assets/555376ce-c35d-4429-b4af-07a240a7ea7d" />  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2071,639 +2072,604 @@ export async function prepareDesktopPluginPresence(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03657331` (2026-12-19)
-**Commit Message**: fix(tests): resolve worktree node_modules in Android test and raise session-switch settle deadline (#3041)
+### Incident Patch 1: `c67759db` (2026-12-21)
+**Commit Message**: feat(direct): add Direct channel UI in Rune shell across desktop, mobile, and web (#3164)
 
-Resolves ancestor `node_modules` containing `sharp` in `scripts/rune/bundle-android.test.mjs` so Android packaging tests pass from linked Git worktrees instead of failing 4 of 6 tests with `ERR_MODULE_NOT_FOUND` on a dangling `../../node_modules` link, and consolidates all 25 duplicated 20 s settle loops in `packages/rune-app/src/launcher/session_switch_ux_tests` behind a shared `SETTLE_DEADLINE = 60 s` constant matching `files::test_http::FIXTURE_DEADLINE` (#2742) to prevent loaded Windows CI runner timeouts (observed on `warm_preview` in RNWF 50438895633).
+I added the Direct channel ("Fil direct") UI across desktop, mobile, and
+WebAssembly in `packages/rune-app` and `crates/rune-theme-codenomad`,
+wired live `direct.threadUpdated` SSE invalidation in
+`crates/codenomad-client`, and added `direct.*` translations across all
+10 locale catalogues.
 
-Verified locally with `rustup run 1.99.1 rustfmt --edition 2024 --check`, `node scripts/check-structure.mjs`, `bun test --timeout 60000 ./scripts/rune/bundle-android.test.mjs` (6/6), `node --test scripts/rune/*.test.mjs` (112/112), `cargo +1.99.1 test -p codenomad-rune-app --bin codenomad-rune -- launcher::session_switch_ux_tests` (11/11 in 1.59 s), LF-only staged blobs (`CR=0`), and `git diff --cached --check`. Blind review (`agy-agent/gemini-4-neon#high`): ZERO BLOCKING FINDINGS.
+Direct sits between Notifications and Remote Control in the tab strip,
+launcher header, command palette, and narrow-viewport overflow menu
+(with `last_item_key` falling back to Direct when Remote Control is
+absent, a combined unread badge on the collapsed trigger, and separate
+counters in the menu). The floating panel (bottom sheet on mobile `<=
+720 px`) integrates the inbox and thread views with Back, Escape, focus
+restoration to the trigger, preserved per-thread drafts, `sourceRef`
+(`mission-run`) preservation on quick-reply choices and replies,
+idempotent `clientMessageId` retry on failed replies, and read receipts
+scoped strictly to the last rendered message ID.
 
-**File**: `packages/rune-app/src/launcher/session_switch_ux_tests.rs` (modified, +6/-1)
+Verified with `node scripts/check-structure.mjs`, `cargo run --locked -p
+rune-style-policy`, `cargo test --locked` (`codenomad-client` `direc
+
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -3,13 +3,18 @@ use crate::{Phase, State, files::test_http::Http};
- use serde_json::json;
- use std::{
-     sync::{Arc, Mutex},
--    time::Instant,
-+    time::{Duration, Instant},
- };
+@@ -29,7 +29,7 @@ Paths are under `packages/rune-app/src/` (Rune), `packages/server-rs/src/` (serv
+ - **Shell, panels, tabs, session sidebar and native menus** (Rune `shell/`, `platform/titlebar.rs`, `platform/titlebar/`): `dev-docs/UI_SHELL.md`.
+ - **Session state and recovery** (saved activity reconciliation, blank-session cleanup): `dev-docs/SESSION_RECOVERY.md`.
+ - **Agent memory** (server `memory/`; plugins `memory/`, `opencode/memory/`; Rune `settings/memory.rs`, `settings/memory/`): `dev-docs/AGENT_MEMORY.md`.
+-- **Direct channel** (server `direct/`; client `crates/codenomad-client/src/direct.rs`; plugins `opencode/direct/`): `dev-docs/DIRECT_CHANNEL.md`.
++- **Direct channel** (server `direct/`; client `crates/codenomad-client/src/direct.rs`; plugins `opencode/direct/`; Rune `shell/direct.rs`, `shell/direct/`; theme `crates/rune-theme-codenomad/src/shell/direct.rs`): `dev-docs/DIRECT_CHANNEL.md`.
+ - **Web Push** (server `push/`; client `crates/codenomad-client/src/push.rs`): `dev-docs/WEB_PUSH.md`.
+ - **Settings and Preferences** (settings rows/actions, Preferences window and project context, Providers/Web search, Stats, notifications, bug report): `dev-docs/SETTINGS.md`; provider accounts and usage `dev-docs/PROVIDER_ACCOUNTS.md`; hotkeys `dev-docs/HOTKEYS.md`; palettes `dev-docs/PALETTE_SOURCES.md`; plugin controls `dev-docs/PLUGIN_CONTROLS.md`; right-panel customization and panel extensions `dev-docs/PANEL_EXTENSIONS.md`.
+ - **Projects and tabs** (closing tabs, temporary workspaces, new-instance launcher, Git-unavailable mode): `dev-docs/PROJECTS.md`.
+```
+
+**File**: `crates/codenomad-client/src/settings/watch.rs` (modified, +13/-3)
+```diff
+@@ -115,19 +115,25 @@ impl PreferencesWatch {
+                                         opened = true;
+                                         connected_state.store(true, SeqCst);
+                                         if e > 1 {
+-                                            11 | 16 | 32 | 128 | 256
++                                            11 | 16 | 32 | 128 | 256 | 512
+                                         } else {
+-                                            11 | 32 | 256
++                                            11 | 32 | 256 | 512
+                                         }
+                                     }
+-                                    Input::Hint(_, _, _) => 11 | 16 | 32 | 128 | 256,
++                                    Input::Hint(_, _, _) => 11 | 16 | 32 | 128 | 256 | 512,
+                                     Input::Preferences(Owner::Config) => 1,
+                                     Input::Preferences(Owner::State) => 2,
+                                     Input::Preferences(Owner::Server) => 32,
+                                     Input::Workspace(
+                                         _,
+                                         crate::transport::WorkspaceEvent::MemoryChanged,
+                                     ) => 8,
++                                    Input::Workspace(
++                                        _,
++                                        crate::transport::WorkspaceEvent::DirectThreadUpdated {
++                                            ..
++                                        },
++                                    ) => 512,
+                                     Input::Workspace(
+                                         _,
+                                         crate::transport::WorkspaceEvent::DeviceRequestsChanged,
+@@ -270,6 +276,10 @@ impl PreferencesWatch {
+         self.dirty.fetch_and(!256, SeqCst) & 256 != 0
+     }
  
- mod cold_progressive;
- mod selection;
- mod warm_preview;
- 
-+/// Hang guard for one fixture settle loop (matches `files::test_http::FIXTURE_DEADLINE`).
-+/// Settling finishes in milliseconds locally, but loaded shared CI builders can exceed 20 s
-+/// while still making progress.
-+const SETTLE_DEADLINE: Duration = Duration::from_secs(60);
++    pub fn take_direct_changed(&self) -> bool {
++        self.dirty.fetch_and(!512, SeqCst) & 512 != 0
++    }
 +
- #[derive(Clone, Default)]
- struct Gates {
-     placement: Arc<Mutex<Option<codenomad_client::Receiver<()>>>>,
+     pub fn take_missions(&self) -> (bool, Vec<crate::transport::WorkspaceEvent>) {
+         let reconnect = self.dirty.fetch_and(!16, SeqCst) & 16 != 0;
+         (
 ```
 
-**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/cold_progressive.rs` (modified, +12/-12)
+**File**: `crates/codenomad-client/src/stream/routing.rs` (modified, +10/-0)
 ```diff
-@@ -27,7 +27,7 @@ fn cold_session_switch_shows_non_black_skeleton_streams_fast_tail_and_backfills_
- 
-         // Settle ses-a first so SSE hub is active and initial preferences bootstrap has finished.
-         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-a")
-             || rt
-                 .state
-@@ -72,7 +72,7 @@ fn cold_session_switch_shows_non_black_skeleton_streams_fast_tail_and_backfills_
- 
-         // Stage 1: release placement while /session-history/window remains gated.
-         drop(release_placement);
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-cold")
-             || rt.state.messages.len() != codenomad_client::backend::FAST_TAIL_LIMIT
-         {
-@@ -119,7 +119,7 @@ fn cold_session_switch_shows_non_black_skeleton_streams_fast_tail_and_backfills_
-         // Stage 2: release /session-history/window (all 36 messages) and verify backfill above
-         // without scroll jump and with Arc reuse on the 12 Stage-1 tail rows.
-         drop(release_window);
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while rt.state.messages.len() != 36
-             || rt
-                 .state
-@@ -177,7 +177,7 @@ fn cold_stage2_backfill_preserves_manual_scroll_anchor_when_user_scrolls_up_duri
-         };
- 
-         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-a")
-             || rt
-                 .state
-@@ -194,7 +194,7 @@ fn cold_stage2_backfill_preserves_manual_scroll_anchor_when_user_scrolls_up_duri
-         let (release_window, window_gate) = bounded(1);
-         *gates.window.lock().unwrap() = Some(window_gate);
-         rt.update(|s, tx| super::super::choose(s, "ses-cold".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-cold")
-             || rt.state.messages.len() != codenomad_client::backend::FAST_TAIL_LIMIT
-         {
-@@ -234,7 +234,7 @@ fn cold_stage2_backfill_preserves_manual_scroll_anchor_when_user_scrolls_up_duri
- 
-         // Release Stage-2 full window (24 older messages prepended above the 12 tail messages).
-         drop(release_window);
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while rt.state.messages.len() != 36
-             || rt
-                 .state
-@@ -293,7 +293,7 @@ fn cold_hot_streaming_session_keeps_fast_tail_preview_and_settles_without_livelo
- 
-         // Settle ses-a first so the shared SSE hub is open and observing live events.
-         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-a")
-             || rt
-                 .state
-@@ -335,7 +335,7 @@ fn cold_hot_streaming_session_keeps_fast_tail_preview_and_settles_without_livelo
- 
-         // Release placement: Stage-1 fast_tail must still land despite the live SSE deltas.
-         drop(release_placement);
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-cold")
-             || rt.state.messages.len() != codenomad_client::backend::FAST_TAIL_LIMIT
-         {
-@@ -375,7 +375,7 @@ fn cold_hot_streaming_session_keeps_fast_tail_preview_and_settles_without_livelo
-         // Release Stage-2 window while continuing to stream: the full 36-row authoritative
-         // window must install without livelocking on in-flight deltas.
-         drop(release_window);
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         let mut tick = 0usize;
-         while rt.state.messages.len() != 36
-             || rt
-@@ -430,7 +430,7 @@ fn unhydrated_disk_preview_upgrades_via_fast_tail_and_survives_live_sse_without_
-         // Visit ses-warm (24 rows) then ses-a so ses-warm has both warm and disk snapshots.
-         for id in ["ses-warm", "ses-a"] {
-             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
--            let deadline = Instant::now() + 
+@@ -307,6 +307,16 @@ fn backend_wide_event(value: &Value) -> Option<WorkspaceEvent> {
+     if value["type"] == "remoteControl.deviceRequestsChanged" {
+         return Some(WorkspaceEvent::DeviceRequestsChanged);
+     }
++    if value["type"] == "direct.threadUpdated"
++        && let Some(thread_id) = value["threadId"]
++            .as_str()
++            .map(str::trim)
++            .filter(|s| !s.is_empty())
++    {
++        return Some(WorkspaceEvent::DirectThreadUpdated {
++            thread_id: thread_id.to_owned(),
++        });
++    }
+     if value["type"] == "storage.stateChanged"
+         && matches!(
+             value["owner"].as_str(),
 ```
 
-**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/selection.rs` (modified, +5/-5)
+**File**: `crates/codenomad-client/src/transport.rs` (modified, +3/-0)
 ```diff
-@@ -52,7 +52,7 @@ fn choose_child_ticket_and_mission_conversation_restore_warm_bookmark_on_frame_z
- 
-         // Settle ses-warm and scroll up to mid-history.
-         rt.update(|s, tx| super::super::choose(s, "ses-warm".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-warm")
-             || rt.state.messages.len() != 24
-             || rt
-@@ -74,7 +74,7 @@ fn choose_child_ticket_and_mission_conversation_restore_warm_bookmark_on_frame_z
- 
-         // Switch away to ses-a so ses-warm is cached with its mid-history bookmark.
-         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-a")
-             || rt
-                 .state
-@@ -139,7 +139,7 @@ fn choose_after_opens_a_late_result_only_when_nothing_navigated_since() {
-                     .is_some_and(|reader| !reader.provisional() && reader.has_visible_window())
-         };
-         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while !settle(&mut rt, "ses-a") {
-             pump(&mut rt);
-             assert!(Instant::now() < deadline, "could not settle ses-a");
-@@ -165,7 +165,7 @@ fn choose_after_opens_a_late_result_only_when_nothing_navigated_since() {
-             Some("ses-warm")
-         );
-         drop(release_placement);
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while !settle(&mut rt, "ses-warm") {
-             pump(&mut rt);
-             assert!(Instant::now() < deadline, "could not settle ses-warm");
-@@ -175,7 +175,7 @@ fn choose_after_opens_a_late_result_only_when_nothing_navigated_since() {
-         // Otherwise the result opens, holding the ticket it was dispatched with.
-         let ticket = rt.state.notifications.navigation_ticket();
-         rt.update(|s, tx| super::super::choose_after(s, "ses-a".into(), ticket, tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while !settle(&mut rt, "ses-a") {
-             pump(&mut rt);
-             assert!(Instant::now() < deadline, "the late result did not open");
+@@ -62,6 +62,9 @@ pub enum WorkspaceEvent {
+         connected: bool,
+     },
+     MemoryChanged,
++    DirectThreadUpdated {
++        thread_id: String,
++    },
+     PanelScriptsChanged,
+     DeviceRequestsChanged,
+     /// A panel script wrote a note: package `id`'s panels read their notes again.
 ```
 
-**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/warm_preview.rs` (modified, +8/-8)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/de.json` (modified, +23/-0)
 ```diff
-@@ -26,7 +26,7 @@ fn warm_session_switch_paints_frame_zero_synchronously_preserves_scroll_and_reco
- 
-         // Visit ses-warm first and settle its 24 hydrated messages.
-         rt.update(|s, tx| super::super::choose(s, "ses-warm".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-warm")
-             || rt.state.messages.len() != 24
-             || rt
-@@ -71,7 +71,7 @@ fn warm_session_switch_paints_frame_zero_synchronously_preserves_scroll_and_reco
- 
-         // Switch away to ses-a so ses-warm is cached in memory with its bookmark.
-         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-a")
-             || rt
-                 .state
-@@ -125,7 +125,7 @@ fn warm_session_switch_paints_frame_zero_synchronously_preserves_scroll_and_reco
- 
-         // Release placement while keeping /session-history/window gated.
-         drop(release_placement);
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while crate::workspace::active_session(&rt.state) != Some("ses-warm") {
-             pump(&mut rt);
-             assert!(Instant::now() < deadline, "placement did not bind ses-warm");
-@@ -150,7 +150,7 @@ fn warm_session_switch_paints_frame_zero_synchronously_preserves_scroll_and_reco
- 
-         // Release authoritative window and verify silent reconciliation with Arc reuse.
-         drop(release_window);
--        let deadline = Instant::now() + Duration::from_secs(20);
-+        let deadline = Instant::now() + super::SETTLE_DEADLINE;
-         while rt
-             .state
-             .reader
-@@ -202,7 +202,7 @@ fn warm_preview_frame_zero_isolates_usage_reading_and_inert_controls() {
-         // Visit ses-usage-b (warm target) then ses-usage-a (departing session with distinct usage).
-         for id in ["ses-usage-b", "ses-usage-a"] {
-             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
--            let deadline = Instant::now() + Duration::from_secs(20);
-+            let deadline = Instant::now() + super::SETTLE_DEADLINE;
-             while crate::workspace::active_session(&rt.state) != Some(id)
-                 || rt
-                     .state
-@@ -313,7 +313,7 @@ fn warm_preview_cleared_on_auth_revocation_forget_and_delete() {
- 
-         for id in ["ses-warm", "ses-a"] {
-             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
--            let deadline = Instant::now() + Duration::from_secs(20);
-+            let deadline = Instant::now() + super::SETTLE_DEADLINE;
-             while crate::workspace::active_session(&rt.state) != Some(id)
-                 || rt
-                     .state
-@@ -350,7 +350,7 @@ fn warm_preview_cleared_on_auth_revocation_forget_and_delete() {
-         *gates.placement.lock().unwrap() = None;
-         for id in ["ses-warm", "ses-a"] {
-             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
--            let deadline = Instant::now() + Duration::from_secs(20);
-+            let deadline = Instant::now() + super::SETTLE_DEADLINE;
-             while crate::workspace::active_session(&rt.state) != Some(id)
-                 || rt
-                     .state
-@@ -406,7 +406,7 @@ fn warm_preview_frame_zero_blocks_passive_observers_local_images_and_departing_p
-         // then settle on departing ses-obs-a (tool output carrying shot.png).
-         for id in ["ses-obs-b", "ses-obs-a"] {
-             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
--            let deadline = Instant::now() + Duration::from_secs(20);
-+            let deadline = Instant::now() + super::SETTLE_DEADLINE;
-             while crate::workspace::active_session(&rt.state) != Some(id)
-                 || rt
-                     .state
+@@ -231,6 +231,29 @@
+   "contextUsagePanel.labels.totalReasoning": "Gesamt Denken",
+   "contextUsagePanel.partialTotal": "Teilsumme der Unterhaltung",
+   "contextUsagePanel.totalUnavailable": "Gesamtsumme der Unterhaltung nicht verfügbar",
++  "direct.back": "Zurück zum Posteingang",
++  "direct.badge.decision": "Entscheidung",
++  "direct.badge.needsReply": "Antwort",
++  "direct.badge.question": "Frage",
++  "direct.close": "Direkt schließen",
++  "direct.command.open": "Direkt öffnen",
++  "direct.delivery.delivered": "Zugestellt",
++  "direct.delivery.failed": "Fehlgeschlagen",
++  "direct.delivery.pending": "Wird gesendet",
++  "direct.empty": "Keine Direkt-Threads",
++  "direct.empty.needsReply": "Keine Threads warten auf Antwort",
++  "direct.error.load": "Direkt-Threads konnten nicht geladen werden",
++  "direct.error.send": "Antwort fehlgeschlagen",
++  "direct.filter.all": "Alle",
++  "direct.filter.label": "Direkt-Threads filtern",
++  "direct.filter.needsReply": "Antwort nötig",
++  "direct.loading": "Wird geladen...",
++  "direct.reply.placeholder": "Antworten...",
++  "direct.reply.send": "Senden",
++  "direct.retry": "Erneut versuchen",
++  "direct.source.missionRun": "Lauf",
++  "direct.title": "Direkt",
++  "direct.unread": "{count} ungelesen",
+   "directoryBrowser.close": "Schließen",
+   "directoryBrowser.createFolder.cancelLabel": "Abbrechen",
+   "directoryBrowser.createFolder.confirmLabel": "Erstellen",
 ```
 
-**File**: `scripts/rune/bundle-android.test.mjs` (modified, +10/-1)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/en.json` (modified, +23/-0)
 ```diff
-@@ -1,5 +1,6 @@
- import assert from 'node:assert/strict'
- import {execFileSync, spawnSync} from 'node:child_process'
-+import {existsSync} from 'node:fs'
- import {copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile} from 'node:fs/promises'
- import os from 'node:os'
- import path from 'node:path'
-@@ -9,7 +10,15 @@ import sharp from 'sharp'
- 
- const script = fileURLToPath(new URL('./bundle-android.mjs', import.meta.url))
- const icon = fileURLToPath(new URL('../../images/CodeNomad-Icon.png', import.meta.url))
--const modules = fileURLToPath(new URL('../../node_modules', import.meta.url))
-+// Linked worktrees inherit dependencies from the main checkout's node_modules above them.
-+const findNodeModules = () => {
-+  for (let dir = path.dirname(fileURLToPath(import.meta.url)); ; dir = path.dirname(dir)) {
-+    const candidate = path.join(dir, 'node_modules')
-+    if (existsSync(path.join(candidate, 'sharp'))) return candidate
-+    if (path.dirname(dir) === dir) return fileURLToPath(new URL('../../node_modules', import.meta.url))
-+  }
-+}
-+const modules = findNodeModules()
- const densities = {mdpi: [108, 68], hdpi: [162, 102], xhdpi: [216, 136], xxhdpi: [324, 204], xxxhdpi: [432, 272]}
- 
- const alphaBounds = async file => {
+@@ -231,6 +231,29 @@
+   "contextUsagePanel.labels.totalReasoning": "Total Reasoning",
+   "contextUsagePanel.partialTotal": "Partial conversation total",
+   "contextUsagePanel.totalUnavailable": "Conversation total unavailable",
++  "direct.back": "Back to inbox",
++  "direct.badge.decision": "Decision",
++  "direct.badge.needsReply": "Reply",
++  "direct.badge.question": "Question",
++  "direct.close": "Close Direct",
++  "direct.command.open": "Open Direct",
++  "direct.delivery.delivered": "Delivered",
++  "direct.delivery.failed": "Failed",
++  "direct.delivery.pending": "Sending",
++  "direct.empty": "No direct threads",
++  "direct.empty.needsReply": "No threads awaiting reply",
++  "direct.error.load": "Unable to load direct threads",
++  "direct.error.send": "Reply failed",
++  "direct.filter.all": "All",
++  "direct.filter.label": "Filter direct threads",
++  "direct.filter.needsReply": "Needs reply",
++  "direct.loading": "Loading...",
++  "direct.reply.placeholder": "Reply...",
++  "direct.reply.send": "Send",
++  "direct.retry": "Retry",
++  "direct.source.missionRun": "Run",
++  "direct.title": "Direct",
++  "direct.unread": "{count} unread",
+   "directoryBrowser.close": "Close",
+   "directoryBrowser.createFolder.cancelLabel": "Cancel",
+   "directoryBrowser.createFolder.confirmLabel": "Create",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/es.json` (modified, +23/-0)
+```diff
+@@ -231,6 +231,29 @@
+   "contextUsagePanel.labels.totalReasoning": "Razonamiento total",
+   "contextUsagePanel.partialTotal": "Total parcial de la conversación",
+   "contextUsagePanel.totalUnavailable": "Total de la conversación no disponible",
++  "direct.back": "Volver a la bandeja",
++  "direct.badge.decision": "Decisión",
++  "direct.badge.needsReply": "Responder",
++  "direct.badge.question": "Pregunta",
++  "direct.close": "Cerrar Directo",
++  "direct.command.open": "Abrir Directo",
++  "direct.delivery.delivered": "Entregado",
++  "direct.delivery.failed": "Error",
++  "direct.delivery.pending": "Enviando",
++  "direct.empty": "Sin hilos directos",
++  "direct.empty.needsReply": "Sin hilos pendientes de respuesta",
++  "direct.error.load": "No se pudieron cargar los hilos directos",
++  "direct.error.send": "Error al enviar la respuesta",
++  "direct.filter.all": "Todos",
++  "direct.filter.label": "Filtrar hilos directos",
++  "direct.filter.needsReply": "Requiere respuesta",
++  "direct.loading": "Cargando...",
++  "direct.reply.placeholder": "Responder...",
++  "direct.reply.send": "Enviar",
++  "direct.retry": "Reintentar",
++  "direct.source.missionRun": "Ejecución",
++  "direct.title": "Directo",
++  "direct.unread": "{count} sin leer",
+   "directoryBrowser.close": "Cerrar",
+   "directoryBrowser.createFolder.cancelLabel": "Cancelar",
+   "directoryBrowser.createFolder.confirmLabel": "Crear",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/fr.json` (modified, +23/-0)
+```diff
+@@ -231,6 +231,29 @@
+   "contextUsagePanel.labels.totalReasoning": "Raisonnement total",
+   "contextUsagePanel.partialTotal": "Total partiel de la conversation",
+   "contextUsagePanel.totalUnavailable": "Total de la conversation indisponible",
++  "direct.back": "Retour à la boîte",
++  "direct.badge.decision": "Décision",
++  "direct.badge.needsReply": "Répondre",
++  "direct.badge.question": "Question",
++  "direct.close": "Fermer le fil direct",
++  "direct.command.open": "Ouvrir le fil direct",
++  "direct.delivery.delivered": "Remis",
++  "direct.delivery.failed": "Échec",
++  "direct.delivery.pending": "Envoi",
++  "direct.empty": "Aucun fil direct",
++  "direct.empty.needsReply": "Aucun fil en attente de réponse",
++  "direct.error.load": "Impossible de charger les fils directs",
++  "direct.error.send": "Échec de l’envoi",
++  "direct.filter.all": "Tous",
++  "direct.filter.label": "Filtrer les fils directs",
++  "direct.filter.needsReply": "Réponse attendue",
++  "direct.loading": "Chargement...",
++  "direct.reply.placeholder": "Répondre...",
++  "direct.reply.send": "Envoyer",
++  "direct.retry": "Réessayer",
++  "direct.source.missionRun": "Exécution",
++  "direct.title": "Fil direct",
++  "direct.unread": "{count} non lus",
+   "directoryBrowser.close": "Fermer",
+   "directoryBrowser.createFolder.cancelLabel": "Annuler",
+   "directoryBrowser.createFolder.confirmLabel": "Créer",
 ```
 
 ---
 
-### Incident Patch 2: `ebefef83` (2026-12-18)
-**Commit Message**: fix(rune-app): stop subagent card steps flickering when partly clipped (#3022)
+### Incident Patch 2: `1b141b48` (2026-12-21)
+**Commit Message**: docs: trace selection during blank session cleanup (#3156)
 
-Fixes a flicker in the session transcript: a subagent card that sat
-partly under the top edge of the transcript (newer messages below it)
-showed its steps section disappearing and reappearing several times a
-second, whenever any part of the card was clipped.
+I followed two selections during cleanup to show when the launcher can
+cancel verification and when it must wait for an outstanding request.
+The guide also explains why an uncertain native deletion can block later
+writes.
 
-`task::observe` fed `Children::demand` from two callbacks with different
-visibility verdicts: `on_visible` required Rune's half-shown verdict on
-top of the drawn-geometry check, while `on_drawn_layout_tx` required
-only a non-zero intersection. A card showing less than half of itself
-got opposite answers. The child entry was released, the card shrank on
-the next commit, the layout callback saw a non-zero intersection and
-restarted the entry, the steps returned, and the cycle repeated at the
-rate of the commit sources plus one child page fetch. A fully visible
-card (both verdicts true) and a fully scrolled-out card (both false)
-were stable, so only partial clipping triggered it.
+I checked both paths against the manual and automatic cleanup fixtures
+and the server settlement cases.
 
-`on_visible` now lets the same drawn-geometry predicate (`rect_in_view`)
-decide once the card rect is measured, so both callbacks agree: the
-child entry is kept while any pa
-
-**File**: `packages/rune-app/src/chat/tools/task.rs` (modified, +13/-8)
+**File**: `dev-docs/SESSION_RECOVERY.md` (modified, +23/-0)
 ```diff
-@@ -406,14 +406,19 @@ pub(super) fn observe(s: &State, key: &str, parent: Option<&str>, tool: &Tool, c
-         .on_visible(move |s: &mut State, visible, tx| {
-             if s.current_scope(&scope) && crate::launcher::pending_selection(s).is_none() {
-                 let rect = visible_drawn.get();
--                let effective = visible
--                    && (rect[2] <= 0.0
--                        || rect[3] <= 0.0
--                        || s.transcript_display.tool_clock.rect_in_view(
--                            rect,
--                            s.tool_diff_preferences.history_bounds.get(),
--                            &visible_clip,
--                        ));
-+                // Match the drawn-layout verdict: this callback's `visible` is half-shown and
-+                // opacity-gated, so a diverging verdict destroys and reloads the child entry
-+                // in a loop while the card is partially clipped. Geometry decides once the
-+                // rect is measured.
-+                let effective = if rect[2] <= 0.0 || rect[3] <= 0.0 {
-+                    visible
-+                } else {
-+                    s.transcript_display.tool_clock.rect_in_view(
-+                        rect,
-+                        s.tool_diff_preferences.history_bounds.get(),
-+                        &visible_clip,
-+                    )
-+                };
-                 Children::demand(s, parent.as_deref(), &id, &key, &lease, effective);
-             }
-             tx.live_only();
+@@ -229,6 +229,29 @@ Keep explicit row deletion on its own confirmed mutation path.
+ See [busy-session revert recovery](SESSION_HISTORY_NAVIGATION.md#busy-session-revert-recovery)
+ for staged undo.
+ 
++### Selecting a session during cleanup
++
++Start with the [Scrub Sessions fixture](../packages/rune-app/src/shell/blank_cleanup/tests/confirm_and_sweep.rs).
++Of six sessions, only two reach the cleanup POST. The active session, the
++one with a draft and the schedule carrier need no request. The message read
++rules out `ses_non_empty`.
++
++Now select a candidate. The [launcher](../packages/rune-app/src/launcher/sessions/select.rs)
++checks manual and automatic cleanup. Compare the two sessions in the
++[automatic sweep fixture](../packages/rune-app/src/workspace/state/blank_cleanup/sweep_tests.rs):
++
++| Selection timing | Outcome |
++|---|---|
++| `ses_preflight` is waiting for its message page. | [`abort_for_session`](../packages/rune-app/src/shell/blank_cleanup/mod.rs) cancels verification. The session remains listed and sends no cleanup POST. |
++| `ses_dispatch` already has a cleanup POST in flight. | Selection is blocked. The client keeps the request and removes the session after `deleted: true`. |
++
++That POST starts a second set of checks on the server. When investigating
++a missing reply, distinguish it from the native DELETE in
++[`settle_delete`](../packages/server-rs/src/sessions/cleanup.rs). For example,
++a native 202 without observed deletion leaves the backend uncertain. The
++cleanup caller can receive 503 while the backend still blocks addressed
++proxy writes for that session.
++
+ ## Undo and redo on a message
+ 
+ Take user message `prompt` and reply `answer`
 ```
 
-**File**: `packages/rune-app/src/chat/tools/task/anchor_tests.rs` (modified, +1/-0)
+---
+
+### Incident Patch 3: `0c1451ad` (2026-12-21)
+**Commit Message**: fix(missions): reflect live coordinator permissions and activity in panel rows (#3165)
+
+Reflect live coordinator Permission/Form and running states from
+Panel::cached_session_activity in Panel::row_activity and
+mission_row_state so unselected and Missions v3 rows display coordinator
+waits without reactivating settled requests, fabricating RequestIdentity
+entries, or mixing worker sessions into the coordinator mark.
+
+Verified before merge with rustfmt --edition 2024 --check, static
+inspection, unit tests in
+packages/rune-app/src/missions/directory/tests/coordinator_activity.rs,
+and an independent blind review (APPROVE, no blocking findings);
+post-merge CI and targeted verification follow on dev.
+
+**File**: `dev-docs/MISSIONS.md` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@ use crate::history;
- use serde_json::json;
+@@ -57,7 +57,7 @@ Ready or running tasks take priority over an autonomous child wait, including ta
  
- mod anchoring;
-+mod clipping_stability;
- mod nested_and_links;
- mod reveal_and_protection;
+ The panel's compatibility routes bind creation and control receipts to the workspace occurrence. A calendar pause sends the captured `missionID` and `expectedRevision` on the first mutation; the resume step sends the revision acknowledged by Start. A `409` with `code: "revision-conflict"` confirms rejection. Recover an uncertain creation by its request ID; a replayed creation POST never triggers another automatic Start.
+ 
+-During a graceful pause, the detail header exposes `root.gracefulPause` and the bounded `root.runningTaskSessionIDs` across task pages. The panel checks native activity before offering or sending an immediate interruption. A task report can advance the revision and invalidate the exact control receipt while the pause remains in effect.
++During a graceful pause, the detail header exposes `root.gracefulPause` and the bounded `root.runningTaskSessionIDs` across task pages. The panel checks native activity before offering or sending an immediate interruption. A task report can advance the revision and invalidate the exact control receipt while the pause remains in effect. Mission row marks (`row_activity` and `mission_row_state`) combine observed Mission activity with the workspace's live coordinator session activity cache (`Permission`, `Form`, and running states) for both selected and unselected rows, keeping worker sessions on the child disclosure badge.
+ 
+ Stop keeps the Mission paused until interrupts are confirmed throughout its subtree. `pendingStopSessionIDs` records remaining sessions in storage; an empty list waits for descendants. The inventory, detail header and agent tools expose this state as `stopPending`. Accepted reports during Stop and late reports bound to a task remain evidence only. After Stop, the native Goal driver records late coordinator reports as evidence; the autonomous driver rejects coordinator reports outside a running pass. Resume checks the reserved subtree for incomplete stops before waking any coordinator. Retry Stop with a fresh confirmation at the current revision.
  
 ```
 
-**File**: `packages/rune-app/src/chat/tools/task/anchor_tests/clipping_stability.rs` (added, +194/-0)
+**File**: `packages/rune-app/src/missions/directory/row_activity.rs` (modified, +38/-8)
 ```diff
-@@ -0,0 +1,194 @@
-+use super::child_steps_page;
-+use crate::{Phase, history, init, strings::with_locale};
-+use rune::{Env, Runtime};
-+use serde_json::json;
+@@ -71,6 +71,10 @@ impl RowObservation {
+     }
+ }
+ 
++fn valid_coordinator_session_id(id: &str) -> bool {
++    !id.is_empty() && id != "global" && !id.starts_with("pending:")
++}
 +
-+const WINDOW: (f32, f32) = (960.0, 800.0);
-+
-+/// Mounts an expanded completed `subagent` card with one installed child step inside a
-+/// `tool_pane` scroller keyed `scroller`, mirrors the scroller viewport into
-+/// `history_bounds`, and returns the runtime plus the keys the assertions probe.
-+fn mounted_clipped_card(prompt: &str) -> (Runtime<crate::State>, String, String) {
-+    let parent = history::decode_message(&json!({
-+        "id": "parent", "type": "assistant", "time": {"completed": 1}, "content": [{
-+            "type": "tool", "id": "launch", "name": "subagent", "state": {
-+                "status": "completed",
-+                "input": {"prompt": prompt},
-+                "metadata": {"sessionID": "child", "status": "running"}
-+            }
-+        }]
-+    }))
-+    .unwrap();
-+    let mut state = init();
-+    state.phase = Phase::Ready;
-+    crate::settings::fixture_transcript(
-+        &mut state,
-+        json!({"toolCallExpansionDefaults": {"tools": {
-+            "task": "expanded", "subagent": "expanded", "read": "collapsed"
-+        }}}),
-+    );
-+    state.messages.push(parent.into());
-+    let mut rt = Runtime::new(
-+        state,
-+        |s, _| {
-+            with_locale("en", || {
-+                let Some(crate::content::Part::Tool(tool)) =
-+                    s.messages.first().and_then(|row| row.parts.first())
-+                else {
-+                    return rune::col();
-+                };
-+                rune_theme_codenomad::markdown::tool_pane(
-+                    rune::col()
-+                        .child(super::super::super::view(s, "parent", tool, false))
-+                        .children((0..40).map(|_| rune::text("spacer"))),
-+                    true,
-+                )
-+                .key("scroller")
-+            })
-+        },
-+        WINDOW,
-+        Env::new(false, 1.0),
-+    );
-+    let task_key = super::super::super::tool_key("parent", "launch");
-+    let step0_key = super::super::super::tool_key(
-+        &format!("{task_key}-task-steps-child:child:child_msg"),
-+        "step_0",
-+    );
-+    let mut install_lease = None;
-+    rt.update(|s, _| {
-+        install_lease = Some(
-+            s.transcript_display
-+                .children
-+                .install("child", child_steps_page(1, false, "ok")),
-+        );
-+        assert!(crate::chat::events::poll_chat(s, 1));
-+    });
-+    for _ in 0..8 {
-+        rt.frame(1.0 / 60.0);
+ pub(super) fn flag_probe_wanted(row: &Summary) -> bool {
+     row.status == Status::Active
+         && !matches!(
+@@ -248,18 +252,44 @@ impl Panel {
+         }
+     }
+ 
++    pub(in crate::missions) fn cached_coordinator_state(
++        &self,
++        item: &Summary,
++    ) -> Option<ActorState> {
++        let id = item.coordinator_session_id.as_str();
++        valid_coordinator_session_id(id)
++            .then(|| self.cached_session_activity.get(id).copied())
++            .flatten()
 +    }
-+    let scroller = rt
-+        .elements()
-+        .into_iter()
-+        .find(|e| !e.exiting && e.key.as_deref() == Some("scroller"))
-+        .expect("scroller mounted");
-+    let [sx, sy, sw, sh] = scroller.rect;
-+    rt.update(|s, _| {
-+        s.tool_diff_preferences.history_bounds.set([sx, sy, sw, sh]);
-+    });
-+    // Drop the install lease so the card's own demand registration is the only one left:
-+    // a demand(false) verdict must then release the child entry outright.
-+    drop(install_lease);
-+    (rt, task_key, step0_key)
-+}
 +
-+fn element_rect(rt: &Runtime<crate::State>, key: &str) -> Option<[f32; 4]> {
-+    rt.elements()
-+        .into_iter()
-+        .find(|e| !e.exiting && e.key.as_deref() == Some(key))
-+        .map(|e| e.rect)
-+}
+     pub(in crate::missions) fn row_activity(&self, item: &Summary) -> Option<RowActivity> {
+-        if self.selected.as_deref() == Some(item.id.as_str())
++        let base = if self.selected.as_deref() == Some(item.id.as_str())
+             && let Some(live) = self.observation.row_activity(&item.coordinator_session_id)
+         {
+-            return Some(live);
++            Some(live)
++        } else {
++            self.row_activities
++                .get(&item.id)
++                .map(|(_, _, activity)| RowActivity {
++                    has_permission: self.closed_row_question(&item.id).is_some(),
++                    ..activity.display
++                })
++        };
++        match self.cached_coordinator_state(item) {
++            Some(state @ (ActorState::Permission | ActorState::Form)) => {
++                let mut activity = base.unwrap_or_default();
++                activity.has_permission = true;
++                activity.coordinator_state = Some(state);
++                Some(activity)
++            }
++            Some(state @ (ActorState::Running | ActorState::Queued | ActorState::Background)) => {
++                let mut activity = base.unwrap_or_default();
++                activity.has_working = true;
++                activity.coordinator_state = Some(state);
++                Some(activity)
++            }
++            _ => base,
+         }
+-        self.row_activities
+-            .get(&item.id)
+-            .map(|(_, _, activity)| RowActivity {
+-                has_permission: self.closed_row_question(&item.id).is_some(),
+-                ..activity.display
+-            })
+     }
+ 
+     pub(in crate::missions) fn child_activity(&self, item: &Summary) -> Option<SessionBadgeKind> {
+```
+
+**File**: `packages/rune-app/src/missions/directory/tests.rs` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
++mod coordinator_activity;
+ mod pause_activity;
+ mod selection_refresh;
+ 
+```
+
+**File**: `packages/rune-app/src/missions/directory/tests/coordinator_activity.rs` (added, +458/-0)
+```diff
+@@ -0,0 +1,458 @@
++use super::*;
++use crate::missions::{detail::Snapshot, task_rows::TaskRows, view::mission_status_and_tone};
++use codenomad_client::missions::{
++    Activity, CalendarView, Coverage, MissionQuestion, RequestIdentity, RunState, Task, Window,
++};
++use rune_theme_codenomad::missions::StatusTone;
++use serde_json::json;
++use std::rc::Rc;
 +
-+fn require_element(rt: &Runtime<crate::State>, key: &str) -> [f32; 4] {
-+    element_rect(rt, key).unwrap_or_else(|| {
-+        let keys: Vec<String> = rt.elements().into_iter().filter_map(|e| e.key).collect();
-+        panic!("element {key} not mounted; keys: {keys:?}")
++fn row_status_and_tone(state: &Panel, id: &str, fallback: Status) -> (&'static str, StatusTone) {
++    crate::strings::with_locale("en", || {
++        mission_status_and_tone(state, id, fallback, Some(RunState::Running))
 +    })
 +}
 +
-+fn step_row_mounted(rt: &Runtime<crate::State>, key: &str) -> bool {
-+    rt.elements()
-+        .into_iter()
-+        .any(|e| !e.exiting && e.key.as_deref() == Some(key))
++fn empty_observation(revision: u64, coverage: Coverage, requests: Coverage) -> Activity {
++    Activity {
++        revision,
++        observed_at: 1.0,
++        window: Window {
++            order: "order".into(),
++            offset: 0,
++            end: 0,
++            total: 0,
++        },
++        coverage,
++        requests,
++        questions: Vec::new(),
++        actors: Vec::new(),
++        family_sessions: None,
++        native_children: Vec::new(),
++    }
 +}
 +
 +#[test]
-+fn partially_clipped_card_keeps_child_steps_stable() {
-+    // The long prompt makes the expanded card much taller than the scroller viewport while
-+    // the one-step pane stays short, so a ~180 px slice is a non-zero intersection (in
-+    // bounds) that is still far below half of the clipped viewport (Rune `on_visible`
-+    // reports the card off screen).
-+    let (mut rt, task_key, step0_key) = mounted_clipped_card(&"word ".repeat(900));
-+    // `tools::view` re-keys `render`'s outer element, so the observe wrapper (the card
-+    // root that owns the drawn rect and the visibility handlers) carries the tool key.
-+    let scroller = require_element(&rt, "scroller");
-+    let card = require_element(&rt, &task_key);
-+    let [_, sy, _, sh] = scroller;
-+    let card_h = card[3];
-+    assert!(
-+        card_h > sh,
-+        "card {card_h} must exceed the scroller viewport {sh}"
++fn unselected_row_reflects_live_coordinator_permission_without_row_probe_and_clears_on_resolution()
++{
++    let mut state = panel();
++    state.summaries.push(summary("m", "Mission"));
++
++    assert_eq!(state.row_activity(&state.summaries[0]), None);
++    assert_eq!(
++        row_status_and_tone(&state, "m", Status::Active),
++        ("In progress", StatusTone::Idle)
 +    );
-+    let visible = 180.0;
-+    assert!(
-+        visible < 0.5 * sh && card_h > visible,
-+        "visible slice {visible} must sit below the half threshold"
++
++    let fake_request = RequestIdentity {
++        session_id: "ses_fixture".into(),
++        id: "perm-1".into(),
++        form: false,
++    };
++    for pending in [ActorState::Permission, ActorState::Form] {
++        state.session_activity(HashMap::from([("ses_fixture".into(), pending)]));
++        assert_eq!(
++            state.row_activity(&state.summaries[0]),
++            Some(RowActivity {
++                has_permission: true,
++                has_working: false,
++                coordinator_state: Some(pending),
++            }),
++            "{pending:?}"
++        );
++        assert_eq!(
++            row_status_and_tone(&state, "m", Status::Active),
++            ("In progress", StatusTone::Blocked),
++            "{pending:?}"
++        );
++        assert!(state.closed_row_question("m").is_none());
++        assert!(state.selected_question().is_none());
++        assert!(!state.matches_active_question(&fake_request));
++    }
++
++    state.session_activity(HashMap::new());
++    assert_eq!(state.row_activity(&state.summaries[0]), None);
++    assert_eq!(
++        row_status_and_tone(&state, "m", Status::Active),
++        ("In progress", StatusTone::Idle)
 +    );
-+    rt.update(|_, tx| tx.scroll_to_y("scroller", card[1] - sy + card_h - visible));
-+    for _
-```
-
----
-
-### Incident Patch 3: `5d72e70c` (2026-12-18)
-**Commit Message**: fix(rune-app): resolve 8 compile errors after module-cycle refactors (#3030)
-
-Fix all 8 compilation errors surfaced by CI across Ubuntu, macOS,
-Windows, and iOS on `fd399deb28` after the recent inter-domain
-module-cycle refactors, while preserving 0 module cycles and 0 oversized
-tracked files.
-
-Fixes: widen `emit_from` in `shell/notifications/messages.rs` to `pub(in
-crate::shell)` and `row_visible` in `shell/sidebar/mod.rs` to
-`pub(crate)`; expose `Panels::shortcut_blocked_fn` in `shell/mod.rs`
-(removing the unused test-only `shortcut_blocked` re-export) so
-`timeline::search::keys` compiles outside `cfg(test)` without a
-`timeline -> shell` dependency; pass `on_draft_changed` to
-`run_for_lines` in `git/view/diff_view.rs`; match the 2-tuple `COMMANDS`
-entry in `shell/command_palette/behavior.rs`; restore test-only `shell`
-imports in `launcher/clone/tests.rs` and
-`launcher/view/tests/{home_recents,saved_server_browse}.rs`; update
-`status_permissions` test calls to
-`s.status_permissions.confirmation(&s.input_scope)`; and replace
-`Default::default()` on `DraftSnapshot` in test fixtures with a
-`cfg(test)` `empty_draft_snapshot` helper in `chat/message_actions.rs`.
-
-Verified with `rustfmt
-
-**File**: `packages/rune-app/src/chat/message_actions.rs` (modified, +7/-0)
-```diff
-@@ -43,6 +43,13 @@ pub(in crate::chat) use state::{can_fork, can_revert};
- /// Entering Shell consumes `!` and can leave the text unchanged.
- pub(super) type DraftSnapshot = Box<dyn Fn(&State) -> bool>;
- 
-+#[cfg(test)]
-+pub(super) fn empty_draft_snapshot() -> DraftSnapshot {
-+    Box::new(|s: &State| {
-+        s.draft.text.is_empty() && s.composer.draft.attachments.is_empty() && !s.composer.shell_mode
-+    })
++
++    // Settled flag_questions never reactivate display.has_permission once cleared.
++    let settled = RequestIdentity {
++        session_id: "ses_fixture".into(),
++        id: "flag-1".into(),
++        form: true,
++    };
++    state.row_activities.insert(
++        "m".into(),
++        (
++            0,
++            state.row_activity_epoch,
++            RowObservation {
++                display: RowActivity {
++                    has_permission: true,
++                    ..RowActivity::default()
++                },
++                flag_questions: vec![MissionQuestion {
++                    request: settled.clone(),
++                    actor_session_id: "ses_fixture".into(),
++                    coordinator_child: None,
++                    decision_tasks: vec![],
++                }],
++                ..RowObservation::default()
++            },
++        ),
++    );
++    assert_eq!(
++        row_status_and_tone(&state, "m", Status::Active),
++        ("In progress", StatusTone::Blocked)
++    );
++    state.settle_question(&settled);
++    assert_eq!(
++        state.row_activity(&state.summaries[0]),
++        Some(RowActivity::default())
++    );
++    assert_eq!(
++        row_status_and_tone(&state, "m", Status::Active),
++        ("In progress", StatusTone::Idle)
++    );
 +}
 +
- pub(super) enum PruneConfirmation {
-     Single(PrunePreview),
-     Turn {
++#[test]
++fn selected_row_with_incomplete_v3_observation_reflects_and_clears_live_coordinator_permission() {
++    for (coverage, requests) in [
++        (Coverage::Unknown, Coverage::Unknown),
++        (Coverage::Observed, Coverage::Observed),
++    ] {
++        let mut state = panel();
++        let mut row = summary("m", "Mission");
++        row.revision = 1;
++        state.summaries.push(row);
++        state.selected = Some("m".into());
++        state
++            .observation
++            .fixture_page(empty_observation(1, coverage, requests));
++
++        assert_eq!(
++            state.row_activity(&state.summaries[0]),
++            Some(RowActivity {
++                has_permission: false,
++                has_working: false,
++                coordinator_state: None,
++            })
++        );
++        assert_eq!(
++            row_status_and_tone(&state, "m", Status::Active),
++            ("In progress", StatusTone::Idle)
++        );
++
++        let fake_request = RequestIdentity {
++            session_id: "ses_fixture".into(),
++            id: "f
 ```
 
-**File**: `packages/rune-app/src/chat/message_actions/state.rs` (modified, +2/-2)
+**File**: `packages/rune-app/src/missions/view/detail.rs` (modified, +15/-2)
 ```diff
-@@ -254,7 +254,7 @@ impl Actions {
-             pruning_parts: Vec::new(),
-             return_focus: None,
-             navigation: 0,
--            draft_at_start: Default::default(),
-+            draft_at_start: super::empty_draft_snapshot(),
-         });
-     }
- 
-@@ -327,7 +327,7 @@ impl Actions {
-             pruning_parts: Vec::new(),
-             return_focus: None,
-             navigation: 0,
--            draft_at_start: Default::default(),
-+            draft_at_start: super::empty_draft_snapshot(),
-         });
-     }
- 
-```
-
-**File**: `packages/rune-app/src/chat/queue/tests/reconciliation.rs` (modified, +1/-1)
-```diff
-@@ -75,7 +75,7 @@ fn unconfirmed_queued_prompt_reconciles_on_authoritative_inbox_and_confirmed_can
-         cancel: cancel_tx,
-         returned: done_rx,
-         suspended: false,
--        draft_at_start: Default::default(),
-+        draft_at_start: crate::chat::message_actions::empty_draft_snapshot(),
-     });
-     done_tx
-         .try_send(Ok(Outcome::Removed {
-```
-
-**File**: `packages/rune-app/src/git/view/diff_view.rs` (modified, +1/-1)
-```diff
-@@ -184,7 +184,7 @@ pub(crate) fn reader(s: &State, on_draft_changed: fn(&mut State, &mut Tx)) -> El
-         Some(Diff::Text { .. }) => {
-             let can_insert = !s.screen.is_launcher();
-             let selected = can_insert.then(|| ui.reader.state.selection()).flatten();
--            let comment = run_for_lines(s, target.clone());
-+            let comment = run_for_lines(s, target.clone(), on_draft_changed);
-             let action = selected
-                 .filter(|range| range.start.side == Side::New && range.end.side == Side::New)
-                 .map(|range| {
-```
-
-**File**: `packages/rune-app/src/launcher/clone/tests.rs` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- use super::*;
-+use crate::shell::directory_browser;
- use codenomad_client::workspaces_clone::repository_folder_name;
- use std::{
-     sync::{Arc, Mutex, mpsc},
-```
-
-**File**: `packages/rune-app/src/launcher/view/tests/home_recents.rs` (modified, +2/-2)
-```diff
-@@ -365,15 +365,15 @@ fn home_view_recents_sort_and_patch_persistence_coalescing_and_rollback() {
-     let alpha_tab = workspace::open_tab_for_folder(&rt.state, "/Users/alice/work/alpha")
-         .expect("alpha open tab");
-     rt.update(|s, tx| {
--        assert!(shell::tab_rename::open_for_tab(s, &alpha_tab, tx));
-+        assert!(crate::shell::tab_rename::open_for_tab(s, &alpha_tab, tx));
-     });
-     rt.frame(0.02);
-     rt.key(rune::KeyEvent {
-         key: rune::Key::Text("Alpha Persisted".into()),
-         mods: rune::Mods::default(),
-     });
-     rt.frame(0.02);
--    rt.update(shell::tab_rename::commit);
-+    rt.update(crate::shell::tab_rename::commit);
-     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
-     while std::time::Instant::now() < deadline {
-         let mut settled = false;
-```
-
-**File**: `packages/rune-app/src/launcher/view/tests/saved_server_browse.rs` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- use super::*;
-+use crate::shell;
- 
- #[test]
- fn rendered_saved_server_rejects_a_changed_destination() {
-```
-
-**File**: `packages/rune-app/src/shell/command_palette/behavior.rs` (modified, +4/-1)
-```diff
-@@ -80,7 +80,10 @@ pub(in crate::shell) fn matching_shortcut(
- }
- 
- pub(in crate::shell) fn execute(s: &State, id: &str) {
--    if let Some((_, preference, _)) = COMMANDS.iter().find(|(key, _, _)| *key == id) {
-+    if let Some((preference, _)) = COMMANDS
-+        .iter()
-+        .find(|(preference, _)| preference.shortcut_id() == id)
-+    {
-         preference.apply(s);
-     }
- }
+@@ -275,10 +275,23 @@ pub(super) fn mission_row_state<'a>(
+ ) {
+     let activity = ui.row_activity(item);
+     let question = if ui.selected.as_deref() == Some(item.id.as_str()) {
+-        ui.questions().mission.is_some()
++        let questions = ui.questions();
++        let carried_by_task = |state: ActorState| {
++            ui.is_mission_expanded(&item.id)
++                && questions.by_task.values().any(|request| {
++                    request.session_id == item.coordinator_session_id
++                        && request.form == (state == ActorState::Form)
++                })
++        };
++        let live_coord_permission = ui
++            .cached_coordinator_state(item)
++            .filter(|state| matches!(state, ActorState::Permission | ActorState::Form))
++            .is_some_and(|state| !carried_by_task(state));
++        questions.mission.is_some()
+             || !ui.observation.questions_complete() && ui.closed_row_question(&item.id).is_some()
++            || live_coord_permission
+     } else {
+-        ui.closed_row_question(&item.id).is_some()
++        activity.is_some_and(|a| a.has_permission)
+     };
+     let launch_mark = if question {
+         MissionMark::Permission
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3048** (2026-12-19): feat(settings): improve CJK monospace fallback and add font family preferences (@pascalandr)
-- **PR #3047** (2026-12-19): fix(server): handle 304 Not Modified responses from OpenCode 2.6.4+ (@pascalandr)
-- **PR #3046** (2026-12-19): chore(rune): bump pinned Rune to 1c56d3fd8dad (@pascalandr)
-- **PR #3045** (closed): chore(rune): bump pinned Rune to 3e3f222bf60e (@pascalandr)
-- **PR #3044** (2026-12-19): fix(launcher): show host recents first on paired clients (@pascalandr)
-- **PR #3043** (2026-12-19): fix(style-policy): scan rune-el and macro-generated El APIs in manifest check (@pascalandr)
+- **PR #3178** (2026-12-21): test(server): reserve refused ports during OpenCode connection checks (@pascalandr)
+- **PR #3177** (2026-12-21): fix(a11y): expose menu bindings through Rune shortcut metadata (@pascalandr)
+- **PR #3176** (2026-12-21): chore(rune): return to upstream at 1e46fcb9042b (@pascalandr)
+- **PR #3175** (2026-12-21): docs: follow a partial bulk session deletion (@pascalandr)
+- **PR #3174** (2026-12-21): docs: follow a child session favorite through refresh and deletion (@pascalandr)
+- **PR #3173** (2026-12-21): docs: follow a Direct read receipt past a newer message (@pascalandr)
 
 ---
 
@@ -2723,36 +2689,31 @@ Verified with `rustfmt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests): resolve worktree node_modules in Android test and raise session-switch s
+## X. direct): add Direct channel UI in Rune shell across desktop, mobile, and web
 
 **RULE**:
-When implementing operations in `packages/rune-app/src/launcher/session_switch_ux_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03657331`: tests): resolve worktree node_modules in Android test and raise session-switch settle deadline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c67759db`: direct): add Direct channel UI in Rune shell across desktop, mobile, and web. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/launcher/session_switch_ux_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    time::{Duration, Instant},
-/// Hang guard for one fixture settle loop (matches `files::test_http::FIXTURE_DEADLINE`).
-/// Settling finishes in milliseconds locally, but loaded shared CI builders can exceed 20 s
-/// while still making progress.
-const SETTLE_DEADLINE: Duration = Duration::from_secs(60);
-
+- **Direct channel** (server `direct/`; client `crates/codenomad-client/src/direct.rs`; plugins `opencode/direct/`; Rune `shell/direct.rs`, `shell/direct/`; theme `crates/rune-theme-codenomad/src/shell/direct.rs`): `dev-docs/DIRECT_CHANNEL.md`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    time::Instant,
+- **Direct channel** (server `direct/`; client `crates/codenomad-client/src/direct.rs`; plugins `opencode/direct/`): `dev-docs/DIRECT_CHANNEL.md`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03657331` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c67759db` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

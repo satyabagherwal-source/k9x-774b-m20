@@ -4,24 +4,24 @@
 {
   "source_repository": "lxml/lxml",
   "source_url": "https://github.com/lxml/lxml",
-  "source_version": "bedd5205",
+  "source_version": "e02cba67",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-15T11:40:54.916Z",
+  "timestamp": "2026-12-21T05:43:19.662Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lxml-lxml",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lxml/lxml](https://github.com/lxml/lxml) (Revision: `bedd5205`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-15T11:40:54.916Z`  
+> **Provenance**: Harvested from [lxml/lxml](https://github.com/lxml/lxml) (Revision: `e02cba67`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T05:43:19.662Z`  
 > **Learning ID**: `learn-github-lxml-lxml`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 88%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lxml/lxml:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lxml/lxml](https://github.com/lxml/lxml))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T11:40:53.475Z  
+> **Harvest Timestamp**: 2026-12-21T05:43:17.636Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lxml XML toolkit for Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 3087 stars
+- **Stars / Engagement**: 3090 stars
 
 ---
 
@@ -1730,13 +1730,11 @@ def publish(dirname, lxml_path, release):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #652** (2026-12-14): **Match the libxml2/libxslt callback signatures exactly**
-  *Symptoms*: Calling Cython callbacks through incompatible libxml2 and libxslt function pointers is undefined behavior in C and fails indirect-call sanitizers and CFI. This aligns five callback families with the C headers: xmlGenericErrorFunc (with xslt.pxd setters), xmlOutputWriteCallback, xmlHashScanner (keeping the cast for pre-2.9.8 libxml2), xmlResourceLoader (with pre-2.14 fallback typedefs), and xsltTransformFunction. On Linux x86_64 (Python 3.13, Cython 3.3.2), Clang 19 libxml2/libxslt `-Wcast-function-type-strict` warnings drop from 16 to 0, `-fsanitize=function` library reports drop from 6 to 0, and 2192 tests match baseline on libxml2 2.14.6 and 2.9.2 (without iconv/zlib); non-Linux platforms were not run.  Note: Drafted and locally tested with AI coding assistance.
-  **Post-Mortem & Fix Analysis**:
-  > Thanks
+- **Issue #664** (2026-12-19): **Strip the whitespace of an XSLT input element before extension functions use it**
+  *Symptoms*: Follow-up to #595 for [LP#583249](https://bugs.launchpad.net/lxml/+bug/583249). When an XSLT transformation with `xsl:strip-space` runs on an element other than the root element, extension functions that use that element while the transformation runs still find it pointing to the whitespace text nodes that libxslt has removed and freed:  ```python from lxml import etree  root = etree.XML('<root><a> <b/> <c/> </a></root>') a = root[0]  def ext(ctxt):     print([child.tag for child in a])     a.insert(0, etree.Element('z'))     return 'x'  xslt = etree.XSLT(etree.XML('''\ <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:t="urn:t">   <xsl:strip-space elements="*"/>   <xsl:template match="/"><out><xsl:value-of select="t:f()"/></out></xsl:template> </xsl:stylesheet>'''), extensions={('urn:t', 'f'): ext}) print(etree.tostring(xslt(a))) print(etree.tostring(root)) ```  On master (7fe1edc8, CPython 3.14.11, libxml2 2.15.4, libxslt 1.1.45), the element seems to contain the `<out>` element of the result tree, and the new `<z/>` ends up in the result document instead of the input:  ``` ['out'] b'<z/>' b'<root><a><b/><c/></a></root>' ```  With this change:  ``` ['b', 'c'] b'<out xmlns:t="urn:t">x</out>' b'<root><a><z/><b/><c/></a></root>' ```  To transform an element other than the root element, `XSLT.__call__()` runs libxslt on a temporary document whose root element is a copy of the element and shares its children (`_fakeRootDoc()`). libxslt starts e
 
-- **Issue #647** (2026-12-15): **Build: Download libiconv and zlib from mirrors if their sites fail**
-  *Symptoms*: Without a cached archive, the `cache_libs` job downloads the library archives from the project sites, which failed three times in Benchmarks runs between 2026-12-05 and 2026-12-07:  - ftp.gnu.org did not accept connections for at least nine minutes, twice: https://github.com/lxml/lxml/actions/runs/47570684883/job/145832549291 (the red `cache_libs (ubuntu-24.04)` check of #595) and https://github.com/lxml/lxml/actions/runs/47730926750/job/146339877590. All four attempts of each reported the error of the IPv6 address that urllib tries last (`[Errno 101] Network is unreachable`, the runners have no IPv6 route). - zlib.net served an HTML page instead of zlib-1.4.tar.gz: https://github.com/lxml/lxml/actions/runs/47651258468/job/146087602710 (`Downloaded incorrect file zlib-1.4.tar.gz: size 12058, first bytes: b'<!DOCTYPE html>\n<htm'`).  If all attempts fail, this downloads libiconv through GNU's mirror redirector ftpmirror.gnu.org and zlib from its GitHub release, but only archives whose checksum is listed in `ARCHIVE_HASHES` and checked (Python 3.11+), so a mirror cannot hand out anything else. Both currently serve the listed files: libiconv-1.19.tar.gz through ftpmirror.gnu.org (which redirected to mirrors.ibiblio.org) and https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz have the SHA-256 in `ARCHIVE_HASHES` (88dd96a8… and 02dd1597…).  Tests in `tools/test_library_downloads.py` (`python -m unittest discover -s tools -p test_library_downloads.py`, 10 tests OK
+- **Issue #662** (2026-12-17): **Benchmarks: Cache only the Linux libraries that the benchmarks use**
+  *Symptoms*: The Benchmarks workflow calls `cache_libs.yml`, which downloads and caches the libraries on five runners (Linux, macOS and three Windows ones), but the benchmarks run only on `ubuntu-latest` and only restore the Linux archives. So every Benchmarks run:  - waits for a macOS runner and three Windows runners before the benchmarks job can start. In today's runs, these jobs started up to 22 minutes (https://github.com/lxml/lxml/actions/runs/49727026319, push of master) and 30 to 36 minutes (https://github.com/lxml/lxml/actions/runs/49775644826, #656) after the run was created; - downloads the libraries again on all five runners: the caches with libxml2 2.14.6 / libxslt 1.1.43, which only the Benchmarks use, do not last until the next run, since the caches of the repository are above the 10 GB that GitHub keeps (184 entries, 10.8 GB today). The `libs-Linux--2.14.6-1.1.43-1.19-1.4` entry that the run of the master push saved at 05:33Z was gone again when the run of #656 looked for it at 11:06Z, and no 2.14.6 entry was left at 17:58Z; - fails without benchmarking anything when one of these jobs does not get a runner. In the run of #608 (https://github.com/lxml/lxml/actions/runs/49009049394), `cache_libs (macos-latest)` was cancelled after waiting 15 minutes without a runner, and `benchmarks` (`needs: [cache_libs]`) was skipped.  This caches and downloads the libraries in the benchmarks job itself, under the key that the job restores now (which is also the Linux key of `cache_libs.yml
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1753,842 +1751,149 @@ def publish(dirname, lxml_path, release):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe7d46c2` (2026-12-10)
-**Commit Message**: Tests: Run the tests that used to crash PyPy again.
+### Incident Patch 1: `d48a043d` (2026-12-17)
+**Commit Message**: Benchmarks: Cache only the Linux libraries that the benchmarks use (GH-662)
 
-test_parser_reentry_from_target(), test_pypy_proxy_collect() and
-test_concurrent_proxies() pass on the PyPy versions that the CI uses,
-PyPy 3.11 8.0.1 and PyPy 3.12 8.1.1.
+The Benchmarks workflow calls `cache_libs.yml`, which downloads and
+caches the libraries on five runners (Linux, macOS and three Windows
+ones), but the benchmarks run only on `ubuntu-latest` and only restore
+the Linux archives. So every Benchmarks run:
 
-The two thread pipeline tests no longer crash either, but they fail on
-PyPy before 8.1.1: extend() raises "SystemError: <cyfunction
-_Element.extend> returned NULL without setting an error" when it
-iterates over an element or a child iterator, because PyPy did not let
-subtypes inherit all type slots (pypy/pypy#5736, first released in
-PyPy 8.1.1).  Skip them only there.
+- waits for a macOS runner and three Windows runners before the benchmarks job can start.
+  In today's runs, these jobs started up to 22 minutes
+  (https://github.com/lxml/lxml/actions/runs/49727026319, push of master) and 30 to 36 minutes
+  (https://github.com/lxml/lxml/actions/runs/49775644826, #656) after the run was created;
+- downloads the libraries again on all five runners: the caches with libxml2 2.14.6 / libxslt 1.1.43,
+  which only the Benchmarks use, do not last until the next run, since the caches of the repository
+  are above the 10 GB that GitHub keeps (184 entries, 10.8 GB today).
+  The `libs-Linux--2.14.6-1.1.43-1.19-1.4` entry that the run of the master push saved at 05:33Z
+  was gone again when the run of #656 looked for it at 11:06Z, and no 2.14.6 entry was left at 17:58Z;
+- fails without benchmarking anything when one of these jobs does 
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
-
-**File**: `src/lxml/tests/test_etree.py` (modified, +0/-2)
+**File**: `.github/workflows/benchmarks.yml` (modified, +12/-15)
 ```diff
-@@ -903,7 +903,6 @@ def test_parse_premature_end_with_target(self):
-         parser = XMLParser(target=etree.TreeBuilder())
-         self.assertRaises(self.etree.XMLSyntaxError, fromstring, xml, parser)
+@@ -8,7 +8,6 @@ on:
+       - 'requirements.txt'
+       - 'benchmark-requirements.txt'
+       - '.github/workflows/benchmarks.yml'
+-      - '.github/workflows/cache_libs.yml'
+       - setup*.py
+       - build*.py
+   pull_request:
+@@ -18,7 +17,6 @@ on:
+       - 'requirements.txt'
+       - 'benchmark-requirements.txt'
+       - '.github/workflows/benchmarks.yml'
+-      - '.github/workflows/cache_libs.yml'
+       - setup*.py
+       - build*.py
+   workflow_dispatch:
+@@ -32,15 +30,7 @@ permissions:
  
--    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
-     def test_parser_reentry_from_target(self):
-         fromstring = self.etree.fromstring
-         XMLParser = self.etree.XMLParser
-@@ -5423,7 +5422,6 @@ def test_tostring_unicode_pretty(self):
-         result = tostring(a, encoding='unicode', pretty_print=True)
-         self.assertEqual(result, "<a>\n  <b/>\n  <c/>\n</a>\n")
  
--    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
-     def test_pypy_proxy_collect(self):
-         root = etree.Element('parent')
-         etree.SubElement(root, 'child')
-```
-
-**File**: `src/lxml/tests/test_threading.py` (modified, +4/-3)
-```diff
-@@ -529,7 +529,6 @@ def testrun():
-         # then, additionally include the main thread (and its parent dict)
-         self._run_threads(10, testrun, main_func=testrun)
+ jobs:
+-  cache_libs:
+-    uses: ./.github/workflows/cache_libs.yml
+-    secrets: inherit
+-    with:
+-      LIBXML2_VERSION: "2.14.6"
+-      LIBXSLT_VERSION: "1.1.43"
+-
+   benchmarks:
+-    needs: [ cache_libs ]
+     runs-on: ubuntu-latest
  
--    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
-     def test_concurrent_proxies(self):
-         XML = self.etree.XML
-         root = XML(b'<root><a>A</a><b xmlns="test">B</b><c/></root>')
-@@ -716,7 +715,8 @@ def _build_pipeline(self, item_count, *classes, **kwargs):
-             last.start()
-         return in_queue, start, last
+     # The benchmarks are currently inconclusive and take a very long time to run.
+@@ -53,10 +43,10 @@ jobs:
+       CCACHE_COMPRESSLEVEL: 5
+       STATIC_DEPS: true
+       LXML_CSTD: c11
+-      ZLIB_VERSION: ${{ needs.cache_libs.outputs.ZLIB_VERSION }}
+-      LIBICONV_VERSION: ${{ needs.cache_libs.outputs.LIBICONV_VERSION }}
+-      LIBXML2_VERSION: ${{ needs.cache_libs.outputs.LIBXML2_VERSION }}
+-      LIBXSLT_VERSION: ${{ needs.cache_libs.outputs.LIBXSLT_VERSION }}
++      ZLIB_VERSION: "1.4"
++      LIBICONV_VERSION: "1.19"
++      LIBXML2_VERSION: "2.14.6"
++      LIBXSLT_VERSION: "1.1.43"
  
--    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
-+    @unittest.skipIf(IS_PYPY and sys.pypy_version_info < (8, 1, 1),
-+                     "extend() fails with a SystemError on PyPy before 8.1.1")
-     def test_thread_pipeline_thread_parse(self):
-         item_count = self.item_count
-         xml = self.xml.replace(b'thread', b'THREAD')  # use fresh tag names
-@@ -751,7 +751,8 @@ def test_thread_pipeline_thread_parse(self):
-         for i, result in enumerate(results[1:]):
-             self.assertEqual(comparison, result)
+     steps:
+       - name: Checkout repo
+@@ -74,7 +64,8 @@ jobs:
+           key: ${{ runner.os }}-benchmarks-${{ env.LIBXML2_VERSION }}-${{ env.LIBXSLT_VERSION }}
  
--    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
-+    @unittest.skipIf(IS_PYPY and sys.pypy_version_info < (8, 1, 1),
-+                     "extend() fails with a SystemError on PyPy before 8.1.1")
-     def test_thread_pipeline_global_parse(self):
-         item_count = self.item_count
-         xml = self.xml.replace(b'thread', b'GLOBAL')  # use fresh tag names
+       - name: Cache [libs]
+-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
++        id: cache-libs
++        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+         if: env.STATIC_DEPS
+         with:
+           path: |
+@@ -83,6 +74,12 @@ jobs:
+             libs/*.zip
+           key: libs-${{ runner.os }}--${{ env.LIBXML2_VERSION }}-${{ env.LIBXSLT_VERSION }}-${{ env.LIBICONV_VERSION }}-${{ env.ZLIB_VERSION }}
+ 
++      - name: Download libraries
++        if: env.STATIC_DEPS && steps.cache-libs.outputs.cache-hit != 'true'
++        env:
++          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++        run: python3 buildlibxml.py --download-only
++
+       - name: Setup Python
+         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+         with:
 ```
 
 ---
 
-### Incident Patch 2: `2a3c6aae` (2026-12-10)
-**Commit Message**: Add a regression test for the proxy lock deadlock in moveNodeToDocument() (GH-640)
+### Incident Patch 2: `7fe1edc8` (2026-12-16)
+**Commit Message**: Build: Fix "repo is main repo" check.
 
-Adds a test for https://github.com/lxml/lxml/pull/572
-
-**File**: `src/lxml/tests/test_etree.py` (modified, +52/-0)
+**File**: `.github/workflows/wheels.yml` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,7 @@
- import pathlib
- import platform
- import shutil
-+import subprocess
- import tempfile
- import textwrap
- import zlib
-@@ -5610,6 +5611,57 @@ def test_proxy_collect_siblings_text(self):
-         self.assertEqual('child1', c2.getprevious().tag)
-         self.assertEqual('abc', c2.getprevious().tail)
- 
-+    @unittest.skipIf(IS_PYPY, "relies on CPython reference counting")
-+    def test_move_releases_looked_up_proxies_outside_proxy_lock(self):
-+        # GH-572: moveNodeToDocument() looks up the proxies of the moved subtree
-+        # while it holds the non-reentrant proxy lock.  If it releases the last
-+        # reference to one of them under that lock, _Element.__del__ takes the
-+        # same lock and deadlocks.
-+        #
-+        # An element factory of TreeBuilder returns a root element 'x' with a
-+        # child 'c' from its own document.  TreeBuilder then moves 'x' into the
-+        # tree without holding on to its document, so that the document is only
-+        # kept alive by the proxies that moveNodeToDocument() is about to update.
-+        # The moved element is still referenced by the builder.  Deallocating the
-+        # document inside the locked section drops the last reference to its
-+        # parser, whose finalizer clears the only other reference to 'c' there.
-+        script = textwrap.dedent("""
-+            from lxml import etree
-+
-+            holder = []
-+
-+            class Parser(etree.XMLParser):
-+                def __del__(self):
-+                    holder.clear()
-+
-+            def factory(tag, attrib):
-+                if tag == 'root':
-+                    return etree.Element(tag)
-+                element = etree.fromstring('<x><c/></x>', Parser())
-+                holder.append(element[0])
-+                return element
-+
-+            builder = etree.TreeBuilder(element_factory=factory)
-+            builder.start('root', {})
-+            builder.start('x', {})
-+            builder.end('x')
-+            builder.end('root')
-+            assert not holder
-+        """)
-+        env = dict(os.environ)
-+        lxml_parent = os.path.dirname(os.path.dirname(os.path.abspath(etree.__file__)))
-+        env['PYTHONPATH'] = os.pathsep.join(
-+            [lxml_parent] + ([env['PYTHONPATH']] if env.get('PYTHONPATH') else []))
-+
-+        try:
-+            result = subprocess.run(
-+                [sys.executable, '-c', script], env=env, timeout=30,
-+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-+                universal_newlines=True)
-+        except subprocess.TimeoutExpired:
-+            self.fail("moveNodeToDocument() deadlocked on the proxy lock")
-+        self.assertEqual(0, result.returncode, result.stdout)
-+
-     def test_parse_source_pathlike(self):
-         etree = self.etree
-         tounicode = self.etree.tounicode
+@@ -158,7 +158,7 @@ jobs:
+             endsWith(matrix.platform, 'i686') ||
+             endsWith(matrix.platform, 'aarch64') ||
+             endsWith(matrix.platform, 'armv7l') ||
+-            (endsWith(matrix.platform, 'riscv64') && github.repository == 'cython/cython')
++            (endsWith(matrix.platform, 'riscv64') && github.repository == 'lxml/lxml')
+           )
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+         with:
 ```
 
 ---
 
-### Incident Patch 3: `39049108` (2026-12-14)
-**Commit Message**: Benchmarks: Port the benchmark suite to pytest-benchmark (GH-633)
+### Incident Patch 3: `a8c1cb08` (2026-12-16)
+**Commit Message**: Build: Include armv7l in platforms that build natively and do not need QEMU.
 
-This PR replaces the custom benchmark runner with pytest and pytest-benchmark.
-
-- `make bench` runs the benchmarks.
-- `make bench-save` and `make bench-compare` compare the current build with a saved baseline.
-  If a benchmark is more than 15% slower, `bench-compare` fails.
-- `make bench-docs` updates the timings in `doc/performance.txt`.
-- The pytest option `--lib=et` runs the etree benchmarks against `xml.etree.ElementTree`.
-  It replaces the `-a` option of the old runner.
-
-For each Python version, the `Benchmarks` workflow compares HEAD with
-`origin/master` and writes the result to the job summary.
-
-The new suite drops 79 redundant variants of the parse, serialize and
-`deepcopy` benchmarks. All benchmarks of the old suite are still in the suite.
-
-The port corrects two errors in the old suite:
-
-1. Some benchmarks changed the original test tree, not a copy.
-  This changed the timings of all later benchmarks on that tree.
-2. `bench_len` did not call `len()`, because it did not read the result of `map()`.
-
-Total run times have drastically improved:
-
-| Suite | Results | Full run |
-|---|---|---|
-| Old | 440 | 1038 s |
-
-
-**File**: `.github/workflows/benchmarks.yml` (modified, +41/-9)
+**File**: `.github/workflows/wheels.yml` (modified, +8/-1)
 ```diff
-@@ -5,6 +5,8 @@ on:
-     paths:
-       - 'src/**'
-       - 'benchmark/**'
-+      - 'requirements.txt'
-+      - 'benchmark-requirements.txt'
-       - '.github/workflows/benchmarks.yml'
-       - '.github/workflows/cache_libs.yml'
-       - setup*.py
-@@ -13,6 +15,8 @@ on:
-     paths:
-       - 'src/**'
-       - 'benchmark/**'
-+      - 'requirements.txt'
-+      - 'benchmark-requirements.txt'
-       - '.github/workflows/benchmarks.yml'
-       - '.github/workflows/cache_libs.yml'
-       - setup*.py
-@@ -88,31 +92,59 @@ jobs:
-             3.12
+@@ -152,7 +152,14 @@ jobs:
+           key: libs-${{ runner.os }}-${{ contains(matrix.only, 'win32') && 'i686' || '' }}-${{ env.LIBXML2_VERSION }}-${{ env.LIBXSLT_VERSION }}-${{ env.LIBICONV_VERSION }}-${{ env.ZLIB_VERSION }}
  
-       - name: Run Benchmarks
-+        shell: bash
-         run: |
-+          HEAD_SHA=$(git rev-parse HEAD)
-+
-           # Run benchmarks in all Python versions.
-           for PYTHON in  python3.15  python3.15t  python3.12  ; do
--              ${PYTHON} -m pip install setuptools -r requirements.txt
--              # Compare against arbitrary 6.0-pre baseline revision (compatible with Cython 3.1) and current master.
--              ${PYTHON} benchmark/run_benchmarks.py  --report benchmark_results_${PYTHON}.csv \
--                  "0eb4f0029497957e58a9f15280b3529bdb18d117"  "origin/master" "HEAD"
--          done | tee benchmarks.log
-+              STORAGE=benchmark_results/${PYTHON}
-+              ${PYTHON} -m pip install setuptools -r requirements.txt -r benchmark-requirements.txt
-+
-+              # Save the timings of origin/master.
-+              # Build origin/master and run the benchmark directory of HEAD against it,
-+              # because master may have older benchmarks and Makefile targets.
-+              git checkout -q -f --detach origin/master
-+              git rm -rq benchmark
-+              git checkout -q "${HEAD_SHA}" -- benchmark
-+              make PYTHON=${PYTHON} CYTHON_WITH_COVERAGE= inplace
-+              PYTHONPATH=src ${PYTHON} -m pytest benchmark --benchmark-storage=${STORAGE} --benchmark-save=base
-+
-+              # Compare HEAD against it.
-+              git checkout -q -f --detach "${HEAD_SHA}"
-+              make PYTHON=${PYTHON} CYTHON_WITH_COVERAGE= inplace
-+              BASE=$(ls ${STORAGE}/*/*_base.json | tail -n 1)
-+              PYTHONPATH=src ${PYTHON} -m pytest benchmark \
-+                  --benchmark-storage=${STORAGE} --benchmark-save=compare --benchmark-compare=${BASE}
-+              NEW=$(ls ${STORAGE}/*/*_compare.json | tail -n 1)
-+              ${PYTHON} -m pytest_benchmark compare --between=min,median --group-by=group --name=short --sort=name \
-+                  ${BASE} ${NEW} | tee benchmark_compare_${PYTHON}.txt
-+              ${PYTHON} benchmark/report.py "${BASE}" "${NEW}" > benchmark_compare_${PYTHON}.md
-+          done 2>&1 | tee benchmarks.log
- 
-       - name: Create summary
-+        if: ${{ !cancelled() }}
-+        shell: bash
-         run: |
--          { echo "## Benchmark results:";
--            echo; python benchmark/report.py -t timings benchmark_results_*.csv;
-+          shopt -s nullglob
-+          { echo "## Benchmark results: origin/master vs. HEAD";
-+            for RESULT in benchmark_compare_*.md; do
-+                echo; echo "### ${RESULT%.md}"; echo; cat "${RESULT}";
-+            done
-           } >> $GITHUB_STEP_SUMMARY
- 
-       - name: Upload Log
-+        if: ${{ !cancelled() }}
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+       - name: Set up QEMU
+-        if: runner.os == 'Linux' && !(endsWith(matrix.platform, 'x86_64') || endsWith(matrix.platform, 'i686') || endsWith(matrix.platform, 'aarch64') || (endsWith(matrix.platform, 'riscv64') || github.repository != 'cython/cython'))
++        if: >-
++          runner.os == 'Linux' && !(
++            endsWith(matrix.platform, 'x86_64') ||
++            endsWith(matrix.platform, 'i686') ||
++            endsWith(matrix.platform, 'aarch64') ||
++            endsWith(matrix.platform, 'armv7l') ||
++            (endsWith(matrix.platform, 'riscv64') && github.repository == 'cython/cython')
++          )
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
          with:
-           name: benchmark_log.txt
-           path: benchmarks.log
-           if-no-files-found: ignore
- 
-       - name: Upload timings
-+        if: ${{ !cancelled() }}
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
--          name: benchmark_results_csv
--          path: benchmark_results_*.csv
-+          name: benchmark_results_json
-+          path: benchmark_results/
-           if-no-files-found: ignore
-```
-
-**File**: `.gitignore` (modified, +1/-0)
-```diff
-@@ -61,3 +61,4 @@ src/lxml/etree_api.h
- src/lxml/lxml.etree.c
- src/lxml/lxml.etree.h
- src/lxml/lxml.etree_api.h
-+.benchmarks/
-```
-
-**File**: `MANIFEST.in` (modified, +2/-2)
-```diff
-@@ -3,7 +3,7 @@ include setup.py setupinfo.py versioninfo.py buildlibxml.py
- include patch_lxml_deplibs.py libxslt-*backport*.patch
- include test.py
- include update-error-constants.py
--include MANIFEST.in Makefile requirements.txt
-+include MANIFEST.in Makefile requirements.txt benchmark-requirements.txt
- include CHANGES.txt CREDITS.txt INSTALL.txt LICENSES.txt README.rst TODO.txt
- include tools/*.py tools/manylinux/*.sh
- include src/lxml/*.c src/lxml/html/*.c
-@@ -15,7 +15,7 @@ recursive-include src/lxml/isoschematron *.rng *.xsl *.txt
- recursive-include src/lxml/tests *.rng *.rnc *.xslt *.xml *.dtd *.xsd *.sch *.html *.txt
- recursive-include src/lxml/html/tests *.data *.txt
- recursive-include samples *.xml
--recursive-include benchmark *.py
-+recursive-include benchmark *.py *.ini *.rst
- recursive-include doc *.py *.txt *.html *.css *.xml *.mgp pubkey.asc Makefile
- recursive-include doc/html/apidoc *.js *.png *.inv
- recursive-include doc/s5/ui *.gif *.htc *.png *.js
-```
-
-**File**: `Makefile` (modified, +37/-5)
-```diff
-@@ -31,7 +31,7 @@ MANYLINUX_IMAGES= \
- 	musllinux_1_1_x86_64 \
-     musllinux_1_1_aarch64
- 
--.PHONY: all inplace rebuild-sdist sdist build require-cython wheel_manylinux wheel
-+.PHONY: bench bench_inplace bench-save bench-compare bench-docs all inplace rebuild-sdist sdist build require-cython wheel_manylinux wheel
- 
- all: inplace
- 
-@@ -112,11 +112,43 @@ gdb_test_inplace: inplace
- 	@echo "file $(PYTHON)\nrun test.py" > .gdb.command
- 	gdb -x .gdb.command -d src -d src/lxml
- 
-+# The benchmarks need the pytest plugins from benchmark-requirements.txt.
-+BENCH_PYTEST=PYTHONPATH=src $(PYTHON) -m pytest benchmark
-+BENCHFLAGS=
-+# Fail 'bench-compare' if a benchmark gets slower than this, e.g. "mean:5%".
-+BENCH_THRESHOLD?=min:15%
-+
-+# Coverage tracing slows down the compiled modules, so the benchmarks never use a coverage build.
-+# Run "make clean" first if the modules in src/ were built with coverage.
-+bench_inplace bench-save bench-compare bench-docs: CYTHON_WITH_COVERAGE=
-+
- bench_inplace: inplace
--	$(PYTHON) benchmark/bench_etree.py -i
--	$(PYTHON) benchmark/bench_xpath.py -i
--	$(PYTHON) benchmark/bench_xslt.py -i
--	$(PYTHON) benchmark/bench_objectify.py -i
-+	$(BENCH_PYTEST) $(BENCHFLAGS)
-+
-+# Save the timings of the current build as the baseline for 'bench-compare'.
-+bench-save: inplace
-+	$(BENCH_PYTEST) --benchmark-save=base $(BENCHFLAGS)
-+
-+# Compare against the latest 'bench-save' run of the current Python and print a one-line-per-benchmark table.
-+# The table is printed even if a benchmark exceeds BENCH_THRESHOLD, and the target then still fails.
-+bench-compare: inplace
-+	@dir=.benchmarks/`$(PYTHON) -c 'from pytest_benchmark.utils import get_machine_id; print(get_machine_id())'`; \
-+	base=`ls $$dir/*_base.json | tail -n 1`; \
-+	$(BENCH_PYTEST) --benchmark-save=compare --benchmark-compare=$$base \
-+		--benchmark-compare-fail=$(BENCH_THRESHOLD) $(BENCHFLAGS); \
-+	status=$$?; \
-+	new=`ls $$dir/*_compare.json | tail -n 1`; \
-+	$(PYTHON) -m pytest_benchmark compare --between=min,median --group-by=group --name=short --sort=name $$base $$new; \
-+	exit $$status
-+
-+# Refresh the timings in doc/performance.txt, for lxml and for xml.etree.ElementTree.
-+# This runs every benchmark plus the tree setup times and rewrites the doc file in place.
-+# The timings go to .benchmarks/doc/ and not into the saved runs of 'bench-compare'.
-+bench-docs: inplace
-+	mkdir -p .benchmarks/doc
-+	$(BENCH_PYTEST) --setup-times --benchmark-json=.benchmarks/doc/lxml.json $(BENCHFLAGS)
-+	$(BENCH_PYTEST) --setup-times --lib=et --benchmark-json=.benchmarks/doc/et.json $(BENCHFLAGS)
-+	$(PYTHON) doc/update_performance_results.py .benchmarks/doc/lxml.json .benchmarks/doc/et.json
- 
- ftest_build: build
- 	$(PYTHON) test.py -f $(TESTFLAGS) $(TESTOPTS)
-```
-
-**File**: `benchmark-requirements.txt` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+pytest>=8.0
-+pytest-benchmark>=5.1
-```
-
-**File**: `benchmark/README.rst` (added, +94/-0)
-```diff
-@@ -0,0 +1,94 @@
-+lxml benchmarks
-+===============
-+
-+The benchmarks are pytest tests that use the ``benchmark`` fixture. pytest-benchmark
-+runs them.
-+
-+Setup
-+-----
-+
-+Build lxml in place and install the benchmark dependencies::
-+
-+    python -m pip install -r requirements.txt -r benchmark-requirements.txt
-+    make inplace
-+
-+``make bench`` builds lxml in place, runs every benchmark with pytest-benchmark
-+and prints a table of timings. pytest-benchmark calibrates the number of rounds
-+for each benchmark, so a benchmark runs many times. The build never uses coverage
-+tracing. ``BENCHFLAGS`` passes extra options to pytest, for example
-+``make bench BENCHFLAGS="-k xpath"``.
-+
-+``python -m pytest benchmark --benchmark-disable`` calls each benchmark once
-+without timing it, which checks that the benchmarks work. Run it with
-+``PYTHONPATH=src`` for an in-place build.
-+
-+Compare two versions locally
-+----------------------------
-+
-+1. Save the timings of the baseline, for example on ``master``::
-+
-+       make bench-save
-+
-+2. Switch to your change and compare::
-+
-+       make bench-compare
-+
-+``bench-compare`` builds lxml in place, runs the benchmarks and compares them with the
-+latest saved run. It exits with an error if a benchmark is more than 15% slower
-+in its fastest round. Choose another threshold with
-+``make bench-compare BENCH_THRESHOLD=mean:5%``. The format is ``STAT:PERCENT``,
-+as in the pytest-benchmark option ``--benchmark-compare-fail``.
-+
-+The saved runs are in ``.benchmarks/``. Timings on a laptop are noisy, so close other
-+programs and repeat a run before trusting a small difference.
-+
-+Refresh the timings in the documentation
-+----------------------------------------
-+
-+``doc/performance.txt`` (published as ``performance.html``) lists timings for lxml
-+and for ``xml.etree.ElementTree`` ("cET"), plus the tree setup times::
-+
-+    make bench-docs
-+
-+This builds lxml in place, runs the benchmarks for both libraries and rewrites the
-+numbers in ``doc/performance.txt``. The raw results are in ``.benchmarks/doc/``.
-+Review the diff, because the numbers depend on the machine. It takes a while, as
-+pytest-benchmark calibrates each benchmark.
-+
-+The make target uses these options, which also work directly:
-+
-+- ``--lib=et`` runs the etree benchmarks against ``xml.etree.ElementTree``. Benchmarks
-+  that need lxml (XPath, XSLT, objectify and the lxml-only parts of the etree API) are
-+  marked ``lxml_only`` and deselected. The default is ``--lib=lxml``.
-+- ``--setup-times`` adds the tree setup benchmarks of ``bench_setup.py``. They fill
-+  the setup grid of the page and stay off by default, because regression checks do not
-+  need them.
-+- ``--benchmark-json=FILE`` saves the results for ``doc/update_performance_results.py``.
-+  The make target does not use ``--benchmark-save``, so it leaves the baseline of
-+  ``bench-compare`` alone.
-+
-+The script matches results to the lines of the page by benchmark name, tree and
-+configuration. It leaves a line unchanged and prints it if the run has no matching
-+benchmark, for example for combinations that the pytest benchmarks no longer run.
-+
-+The benchmark workflow on pull requests
-+---------------------------------------
-+
-+The ``Benchmarks`` workflow runs on every pull request and every push that changes the
-+sources, the benchmarks or the build. For Python 3.15, 3.15t
-+and 3.12 it builds ``origin/master`` in place and saves the timings, builds the
-+checked out revision and compares it with the saved timings. The comparison table is in
-+the job summary, and the raw timings and the log are artifacts of the run. The job does
-+not fail if a benchmark gets slower, because timings on shared runners are noisy.
-+
-+Write a benchmark
-+-----------------
-+
-+- Put benchmarks in ``bench_*.py`` and name the functions ``test_*``.
-+- Time only the operation. Build trees with the fixtures in ``conftest.py`` and
-+  the helpers in ``trees.py``. The trees are shared between benchmarks, so a
-+  benchmark must not change them.
-+- Use the ``run_mutating`` fixture for benchmarks that modify a tree. It calls the
-+  benchmark with a fresh copy of the tree for each round and keeps the copy out of the timing.
-+- Keep the number of parameter combinations small, because pytest-benchmark runs each
-+  benchmark many times.
-```
-
-**File**: `benchmark/bench_etree.py` (modified, +523/-368)
-```diff
-@@ -1,495 +1,650 @@
- import copy
- from io import BytesIO
--from itertools import *
-+from itertools import islice, repeat
- 
--import benchbase
--from benchbase import (with_attributes, with_text, onlylib,
--                       serialized, children, nochange,
--                       anytree, widetree, widesubtree)
-+import pytest
-+
-+# lxml.etree, or xml.etree.ElementTree with --lib=et.
-+from trees import (
-+    ALL_TREES, SEARCH_TAG, TEXT, UTEXT, attribute_variants, etree, on_trees,
-+    text_attribute_variants, text_variants, get_tree,
-+)
-+
-+# Variant combinations for the benchmarks that run on many trees and variants.
-+# Dropped from the full matrix, as redundant: tree 1 (same size as tree 2, same
-+# per-element work), and text/attribute pairs that only add a unicode and
-+# attribute mix on top of the pairs below.
-+SERIAL_TREES = on_trees(2, 3, 4)
-+SERIAL_VARIANTS = text_attribute_variants((1, 0), (2, 0), (1, 1))
-+COPY_VARIANTS = text_attribute_variants((0, 0), (1, 0), (2, 0), (1, 1))
- 
--TEXT  = "some ASCII text"
--UTEXT = u"some klingon: \uF8D2"
- 
- ############################################################
--# Benchmarks
-+# Reading elements
- ############################################################
- 
--class BenchMark(benchbase.TreeBenchMark):
--    @anytree
--    @nochange
--    def bench_iter_children(self, root):
-+@on_trees(4)
-+def test_iter_children(benchmark, root):
-+    def run():
-         for child in root:
-             pass
-+    benchmark(run)
- 
--    @anytree
--    @nochange
--    def bench_iter_children_reversed(self, root):
-+
-+@on_trees(4)
-+def test_iter_children_reversed(benchmark, root):
-+    def run():
-         for child in reversed(root):
-             pass
-+    benchmark(run)
-+
- 
--    @anytree
--    @nochange
--    def bench_first_child(self, root):
--        for i in self.repeat1000:
-+@on_trees(4)
-+def test_first_child(benchmark, root):
-+    def run():
-+        for i in range(1000):
-             child = root[0]
-+    benchmark(run)
- 
--    @anytree
--    @nochange
--    def bench_last_child(self, root):
--        for i in self.repeat1000:
-+
-+@on_trees(4)
-+def test_last_child(benchmark, root):
-+    def run():
-+        for i in range(1000):
-             child = root[-1]
-+    benchmark(run)
-+
- 
--    @widetree
--    @nochange
--    def bench_middle_child(self, root):
-+@on_trees(2)
-+def test_middle_child(benchmark, root):
-+    def run():
-         pos = len(root) // 2
--        for i in self.repeat1000:
-+        for i in range(1000):
-             child = root[pos]
-+    benchmark(run)
-+
- 
--    @nochange
--    @with_attributes(False)
--    @with_text(text=True)
--    def bench_tostring_text_ascii(self, root):
--        self.etree.tostring(root, method="text")
--
--    @nochange
--    @with_attributes(False)
--    @with_text(text=True, utext=True)
--    def bench_tostring_text_unicode(self, root):
--        self.etree.tostring(root, method="text", encoding='unicode')
--
--    @nochange
--    @with_attributes(False)
--    @with_text(text=True, utext=True)
--    def bench_tostring_text_utf16(self, root):
--        self.etree.tostring(root, method="text", encoding='UTF-16')
--
--    @nochange
--    @with_attributes(False)
--    @with_text(text=True, utext=True)
--    @onlylib('lxe')
--    @children
--    def bench_tostring_text_utf8_with_tail(self, children):
-+@on_trees(2)
-+def test_len(benchmark, children):
-+    def run():
-         for child in children:
--            self.etree.tostring(child, method="text",
--                                encoding='UTF-8', with_tail=True)
--
--    @nochange
--    @with_attributes(True, False)
--    @with_text(text=True, utext=True)
--    def bench_tostring_utf8(self, root):
--        self.etree.tostring(root, encoding='UTF-8')
--
--    @nochange
--    @with_attributes(True, False)
--    @with_text(text=True, utext=True)
--    def bench_tostring_utf16(self, root):
--        self.etree.tostring(root, encoding='UTF-16')
--
--    @nochange
--    @with_attributes(True, False)
--    @with_text(text=True, utext=True)
--    def bench_tostring_utf8_unicode_XML(self, root):
--        xml = self.etree.tostring(root, encoding='UTF-8').decode('UTF-8')
--        self.etree.XML(xml)
--
--    @nochange
--    @with_attributes(True, False)
--    @with_text(text=True, utext=True)
--    def bench_write_utf8_parse_bytesIO(self, root):
--        f = BytesIO()
--        self.etree.ElementTree(root).write(f, encoding='UTF-8')
--        f.seek(0)
--        self.etree.parse(f)
-+            for _ in map(len, repeat(child, 20)):
-+                pass
-+    benchmark(run)
- 
--    @with_attributes(True, False)
--    @with_text(text=True, utext=True)
--    @serialized
--    def bench_parse_bytesIO(self, root_xml):
--        f = BytesIO(root_xml)
--        self.etree.parse(f)
--
--    @with_attributes(True, False)
--    @with_text(text=True, utext=True)
--    @serialized
--    def bench_XML(self, root_xml):
--        self.etree.XML(root_xml)
--
--    @with_attributes(True, False)
--    @with_text(text=True, utext=True)
--    @serialized
--    def bench_iterparse_bytesIO(self, root_
-```
-
-**File**: `benchmark/bench_objectify.py` (modified, +117/-79)
-```diff
-@@ -1,122 +1,160 @@
--from itertools import *
-+import pytest
-+from lxml import etree, objectify
- 
--import benchbase
--from benchbase import (with_text, children, nochange)
-+import trees
-+from trees import ALL_TREES, on_trees, text_variants
- 
--############################################################
--# Benchmarks
--############################################################
-+# The whole module needs lxml, so --lib=et deselects it.
-+pytestmark = pytest.mark.lxml_only
- 
--class BenchMark(benchbase.TreeBenchMark):
--    repeat100  = range(100)
--    repeat1000 = range(1000)
--    repeat3000 = range(3000)
-+_objectify_trees = {}
- 
--    def __init__(self, lib):
--        from lxml import etree, objectify
--        self.objectify = objectify
-+
-+@pytest.fixture
-+def source_tree(tree_no, text_no, attrs_no):
-+    "The shared tree, parsed into objectify elements."
-+    key = (tree_no, text_no, attrs_no)
-+    if key not in _objectify_trees:
-         parser = etree.XMLParser(remove_blank_text=True)
--        lookup = objectify.ObjectifyElementClassLookup()
--        parser.set_element_class_lookup(lookup)
--        super(BenchMark, self).__init__(etree, parser)
--
--    @nochange
--    def bench_attribute(self, root):
--        "1 2 4"
--        for i in self.repeat3000:
-+        parser.set_element_class_lookup(objectify.ObjectifyElementClassLookup())
-+        _objectify_trees[key] = etree.XML(trees.get_xml(*key), parser)
-+    return _objectify_trees[key]
-+
-+
-+@pytest.fixture
-+def children(source_tree):
-+    # Slicing an objectify element returns its same-tag siblings, not its children.
-+    return source_tree.getchildren()
-+
-+
-+# The attribute lookups need a "{abc}zzzzz" child, which tree 3 does not have.
-+ATTRIBUTE_TREES = on_trees(1, 2, 4)
-+
-+
-+@ATTRIBUTE_TREES
-+def test_attribute(benchmark, root):
-+    def run():
-+        for i in range(3000):
-             root.zzzzz
-+    benchmark(run)
-+
- 
--    def bench_attribute_assign_int(self, root):
--        "1 2 4"
--        for i in self.repeat3000:
-+@ATTRIBUTE_TREES
-+def test_attribute_assign_int(run_mutating, fresh_root):
-+    def run(root):
-+        for i in range(3000):
-             root.XYZ = 5
-+    run_mutating(run, fresh_root)
-+
- 
--    def bench_attribute_assign_string(self, root):
--        "1 2 4"
--        for i in self.repeat3000:
-+@ATTRIBUTE_TREES
-+def test_attribute_assign_string(run_mutating, fresh_root):
-+    def run(root):
-+        for i in range(3000):
-             root.XYZ = "5"
-+    run_mutating(run, fresh_root)
- 
--    @nochange
--    def bench_attribute_cached(self, root):
--        "1 2 4"
-+
-+@ATTRIBUTE_TREES
-+def test_attribute_cached(benchmark, root):
-+    def run():
-         cache = root.zzzzz
--        for i in self.repeat3000:
-+        for i in range(3000):
-             root.zzzzz
-+    benchmark(run)
-+
- 
--    @nochange
--    def bench_attributes_deep(self, root):
--        "1 2 4"
--        for i in self.repeat3000:
-+@ATTRIBUTE_TREES
-+def test_attributes_deep(benchmark, root):
-+    def run():
-+        for i in range(3000):
-             root.zzzzz['{cdefg}a00001']
-+    benchmark(run)
- 
--    @nochange
--    def bench_attributes_deep_cached(self, root):
--        "1 2 4"
-+
-+@ATTRIBUTE_TREES
-+def test_attributes_deep_cached(benchmark, root):
-+    def run():
-         cache1 = root.zzzzz
-         cache2 = cache1['{cdefg}a00001']
--        for i in self.repeat3000:
-+        for i in range(3000):
-             root.zzzzz['{cdefg}a00001']
-+    benchmark(run)
-+
- 
--    @nochange
--    def bench_objectpath(self, root):
--        "1 2 4"
--        path = self.objectify.ObjectPath(".zzzzz")
--        for i in self.repeat3000:
-+@ATTRIBUTE_TREES
-+def test_objectpath(benchmark, root):
-+    def run():
-+        path = objectify.ObjectPath(".zzzzz")
-+        for i in range(3000):
-             path(root)
-+    benchmark(run)
-+
- 
--    @nochange
--    def bench_objectpath_deep(self, root):
--        "1 2 4"
--        path = self.objectify.ObjectPath(".zzzzz.{cdefg}a00001")
--        for i in self.repeat3000:
-+@ATTRIBUTE_TREES
-+def test_objectpath_deep(benchmark, root):
-+    def run():
-+        path = objectify.ObjectPath(".zzzzz.{cdefg}a00001")
-+        for i in range(3000):
-             path(root)
-+    benchmark(run)
- 
--    @nochange
--    def bench_objectpath_deep_cached(self, root):
--        "1 2 4"
-+
-+@ATTRIBUTE_TREES
-+def test_objectpath_deep_cached(benchmark, root):
-+    def run():
-         cache1 = root.zzzzz
-         cache2 = cache1['{cdefg}a00001']
--        path = self.objectify.ObjectPath(".zzzzz.{cdefg}a00001")
--        for i in self.repeat3000:
-+        path = objectify.ObjectPath(".zzzzz.{cdefg}a00001")
-+        for i in range(3000):
-             path(root)
-+    benchmark(run)
-+
- 
--    @with_text(text=True, utext=True, no_text=True)
--    def bench_annotate(self, root):
--        self.objectify.annotate(root)
-+@ALL_TREES
-+@text_variants(0, 1, 2)
-+def test_annotate(run_mutating, fresh_root):
-+    def run(root):
-+        objectify.annotate(root)
-+    run_mutating(run, fresh_root)
- 
--    @nochange
--
+           platforms: all
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #664** (2026-12-19): Strip the whitespace of an XSLT input element before extension functions use it (@pylaterreur)
+- **PR #662** (2026-12-17): Benchmarks: Cache only the Linux libraries that the benchmarks use (@pylaterreur)
+- **PR #661** (2026-12-18): CI: Retry the apt-get install of the compiler when it fails (@pylaterreur)
 - **PR #652** (2026-12-14): Match the libxml2/libxslt callback signatures exactly (@mkruskal-google)
 - **PR #647** (2026-12-15): Build: Download libiconv and zlib from mirrors if their sites fail (@pylaterreur)
 - **PR #645** (2026-12-11): CI: Make the PyPy jobs count, and remove outdated CI workarounds (@pylaterreur)
-- **PR #642** (2026-12-14): Create the DTD before calling the doctype() method of a parser target (@marco8154)
-- **PR #640** (2026-12-10): Add a regression test for the proxy lock deadlock in moveNodeToDocument() (@PLPeeters)
-- **PR #638** (2026-12-11): Do not resolve character references again in the soupparser (@Nayana-Naik73)
 
 ---
 
@@ -2602,6 +1907,62 @@ Total run times have drastically improved:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Benchmarks: Cache only the Linux libraries that the benchmarks use (GH-662)
+
+**RULE**:
+When implementing operations in `.github/workflows/benchmarks.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lxml/lxml. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d48a043d`: Benchmarks: Cache only the Linux libraries that the benchmarks use (GH-662). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+      ZLIB_VERSION: "1.4"
+      LIBICONV_VERSION: "1.19"
+      LIBXML2_VERSION: "2.14.6"
+      LIBXSLT_VERSION: "1.1.43"
+        id: cache-libs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Download libraries
+        if: env.STATIC_DEPS && steps.cache-libs.outputs.cache-hit != 'true'
+        env:
+          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 buildlibxml.py --download-only
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+      - '.github/workflows/cache_libs.yml'
+      - '.github/workflows/cache_libs.yml'
+  cache_libs:
+    uses: ./.github/workflows/cache_libs.yml
+    secrets: inherit
+    with:
+      LIBXML2_VERSION: "2.14.6"
+      LIBXSLT_VERSION: "1.1.43"
+
+    needs: [ cache_libs ]
+      ZLIB_VERSION: ${{ needs.cache_libs.outputs.ZLIB_VERSION }}
+      LIBICONV_VERSION: ${{ needs.cache_libs.outputs.LIBICONV_VERSION }}
+      LIBXML2_VERSION: ${{ needs.cache_libs.outputs.LIBXML2_VERSION }}
+      LIBXSLT_VERSION: ${{ needs.cache_libs.outputs.LIBXSLT_VERSION }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d48a043d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

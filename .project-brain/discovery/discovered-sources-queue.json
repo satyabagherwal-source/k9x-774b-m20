@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T05:30:03.859Z",
+  "updated_at": "2026-12-21T05:43:32.215Z",
   "stats": {
-    "total_discovered": 21047,
-    "approved_pending_harvest": 20024,
+    "total_discovered": 21054,
+    "approved_pending_harvest": 20031,
     "harvested_count": 0,
     "rejected_count": 1023,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19995,
+      "COMMUNITY_AND_EXPERT": 20002,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -455904,6 +455904,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
         "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-EE8D98B7B303": {
+      "id": "SRC-EE8D98B7B303",
+      "url": "https://github.com/user-attachments/assets/56c01a1f-4425-4735-8f74-2e7de28dc5ab",
+      "title": "https://github.com/user-attachments/assets/56c01a1f-4425-4735-8f74-2e7de28dc5ab",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:43:27.000Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-5CE5D26487EC": {
+      "id": "SRC-5CE5D26487EC",
+      "url": "https://github.com/user-attachments/assets/3cb42878-7b6f-4509-9727-9b9b6f9e2467",
+      "title": "https://github.com/user-attachments/assets/3cb42878-7b6f-4509-9727-9b9b6f9e2467",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:43:27.217Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-9DA54302E2E9": {
+      "id": "SRC-9DA54302E2E9",
+      "url": "https://bugs.launchpad.net/lxml/+bug/583249",
+      "title": "https://bugs.launchpad.net/lxml/+bug/583249",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:43:29.896Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-AAFE756E73CE": {
+      "id": "SRC-AAFE756E73CE",
+      "url": "https://github.com/lxml/lxml/actions/runs/49727026319",
+      "title": "https://github.com/lxml/lxml/actions/runs/49727026319",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:43:30.122Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-E7826E22AC03": {
+      "id": "SRC-E7826E22AC03",
+      "url": "https://github.com/lxml/lxml/actions/runs/49775644826",
+      "title": "https://github.com/lxml/lxml/actions/runs/49775644826",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:43:30.336Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-08AADA512189": {
+      "id": "SRC-08AADA512189",
+      "url": "https://github.com/lxml/lxml/actions/runs/49009049394",
+      "title": "https://github.com/lxml/lxml/actions/runs/49009049394",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:43:30.503Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-3874CFCEA167": {
+      "id": "SRC-3874CFCEA167",
+      "url": "https://github.com/pointfreeco/swift-composable-architecture/pull/3959",
+      "title": "https://github.com/pointfreeco/swift-composable-architecture/pull/3959",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T05:43:32.215Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md",
+        "fileName": "pointfreeco-swift-composable-architecture-learnings.md"
       }
     }
   }

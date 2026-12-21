@@ -20733,3 +20733,6 @@ Every entry in this ledger must capture:
 | `learn-github-buriy-python-readability` | `https://github.com/buriy/python-readability` | `2a2f5d20` | Multi-dimensional audit evidence | 2026-12-21T05:29:42.063Z |
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `db4647a8` | Multi-dimensional audit evidence | 2026-12-21T05:29:48.639Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `a854b29a` | Multi-dimensional audit evidence | 2026-12-21T05:29:51.904Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `052db14c` | Multi-dimensional audit evidence | 2026-12-21T05:43:16.936Z |
+| `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `e02cba67` | Multi-dimensional audit evidence | 2026-12-21T05:43:19.290Z |
+| `learn-github-pointfreeco-swift-composable-architecture` | `https://github.com/pointfreeco/swift-composable-architecture` | `499fef4d` | Multi-dimensional audit evidence | 2026-12-21T05:43:21.798Z |

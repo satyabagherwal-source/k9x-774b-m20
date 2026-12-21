@@ -7733,10 +7733,10 @@
     "repository": "pointfreeco/swift-composable-architecture",
     "platform": "github",
     "sourceUrl": "https://github.com/pointfreeco/swift-composable-architecture",
-    "sourceVersion": "6bb56dad",
+    "sourceVersion": "499fef4d",
     "license": "MIT",
-    "contentHash": "7c417e0982de8c122e6d91134f394bcb8cc773dc332761fef43ce8eea4219b9e",
-    "lastHarvestedAt": "2026-12-17T19:46:01.767Z",
+    "contentHash": "9de5adfca9a47f3135ba34dc1d3a775df7f8b8d8c183432551efa13f1cc94833",
+    "lastHarvestedAt": "2026-12-21T05:43:21.798Z",
     "learningId": "learn-github-pointfreeco-swift-composable-architecture"
   },
   "pola-rs-polars": {
@@ -9313,10 +9313,10 @@
     "repository": "lxml/lxml",
     "platform": "github",
     "sourceUrl": "https://github.com/lxml/lxml",
-    "sourceVersion": "bedd5205",
+    "sourceVersion": "e02cba67",
     "license": "BSD-3-Clause",
-    "contentHash": "a50704fa9135b8adc869272f9db0585ebd2a37a3351de917ba4738dda7b3e714",
-    "lastHarvestedAt": "2026-12-15T11:40:54.512Z",
+    "contentHash": "bd43f3b1302036dfe24135c201eac5e44ea1333a7e54d2f511ea6be09e1525c7",
+    "lastHarvestedAt": "2026-12-21T05:43:19.290Z",
     "learningId": "learn-github-lxml-lxml"
   },
   "mazzzystar-queryable": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "b3909da5",
+    "sourceVersion": "052db14c",
     "license": "MIT",
-    "contentHash": "511689f161997ffbdf86d06e14c444f9ae785b2aec74cab90d596ec75174a5a8",
-    "lastHarvestedAt": "2026-12-19T12:51:26.371Z",
+    "contentHash": "f8d26d60ef51d30b1333b8f9d9d0b47087ce86132f3619e4510f2274309deb7d",
+    "lastHarvestedAt": "2026-12-21T05:43:16.936Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

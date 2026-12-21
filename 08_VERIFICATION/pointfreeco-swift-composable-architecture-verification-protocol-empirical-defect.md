@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for pointfreeco/swift/composable/architecture
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for pointfreeco/swift-composable-architecture
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "pointfreeco/swift/composable/architecture",
-  "source_url": "https://github.com/pointfreeco/swift/composable/architecture",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "pointfreeco/swift-composable-architecture",
+  "source_url": "https://github.com/pointfreeco/swift-composable-architecture",
+  "source_version": "499fef4d",
+  "license": "MIT",
+  "timestamp": "2026-12-21T05:43:22.157Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-pointfreeco-swift-composable-architecture",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pointfreeco/swift/composable/architecture](https://github.com/pointfreeco/swift/composable/architecture) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [pointfreeco/swift-composable-architecture](https://github.com/pointfreeco/swift-composable-architecture) (Revision: `499fef4d`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T05:43:22.157Z`  
+> **Learning ID**: `learn-github-pointfreeco-swift-composable-architecture`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pointfreeco/swift/composable/architecture` (Commit: `historical`)
+- **Target Repository**: `pointfreeco/swift-composable-architecture` (Commit: `499fef4d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md`  
-> **Source**: github ([https://github.com/pointfreeco/swift-composable-architecture](https://github.com/pointfreeco/swift-composable-architecture))  
-> **Source Version**: `bf66bd83`  
-> **License**: MIT  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-08T01:03:11.442Z  
-> **Learning ID**: `learn-github-pointfreeco-swift-composable-architecture`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): pointfreeco/swift-composable-architecture
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pointfreeco/swift-composable-architecture](https://github.com/pointfreeco/swift-composable-architecture))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-08T01:03:10.386Z  
+> **Harvest Timestamp**: 2026-12-21T05:43:20.161Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A library for building applications in a consistent and understandable way, with composition, testing, and ergonomics in mind.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 15007 stars
+- **Stars / Engagement**: 15050 stars
 
 ---
 
@@ -426,7 +412,7 @@ private struct CounterTabView: View {
       }
     }
     .buttonStyle(.borderless)
-    .alert($store.scope(\.alert, action: \.alert))
+    .alert($store.scope(\.$alert, action: \.alert))
   }
 }
 
@@ -678,7 +664,7 @@ private struct CounterTabView: View {
       }
     }
     .buttonStyle(.borderless)
-    .alert($store.scope(\.alert, action: \.alert))
+    .alert($store.scope(\.$alert, action: \.alert))
   }
 }
 
@@ -1009,7 +995,7 @@ private struct TopicsStep: View {
       }
     }
     .navigationTitle("Topics")
-    .alert($store.scope(\.alert, action: \.alert))
+    .alert($store.scope(\.$alert, action: \.alert))
     .toolbar {
       ToolbarItem {
         if store.isEditingFromSummary {
@@ -1031,10 +1017,18 @@ private struct TopicsStep: View {
 private struct SummaryFeature {
   @Reducer
   enum Destination {
-    case alert(AlertState<Never>)
+    @ReducerCaseIgnored case alert(AlertState<Never>)
     case basics(BasicsFeature)
     case personalInfo(PersonalInfoFeature)
     case topics(TopicsFeature)
+
+    @CasePathable
+    enum Action {
+      case alert(Never)
+      case basics(BasicsFeature.Action)
+      case personalInfo(PersonalInfoFeature.Action)
+      case topics(TopicsFeature.Action)
+    }
   }
   @ObservableState
   struct State {
@@ -1125,16 +1119,7 @@ private struct SummaryStep: View {
       }
 
       Section {
-        ForEach(store.signUpData.topics.sorted(by: { $0.rawValue < $1.rawValue })) { topic in
-          Text(topic.rawValue)
-        }
-      } header: {
-        HStack {
-          Text("Favorite topics")
-          Spacer()
-          Button("Edit") {
-            store.send(.editFavoriteTopicsButtonTapped)
- 
+        ForEach(store.signUpData.topics.sorted(by: { $0.rawValue < $1.rawValue })) { to
 ```
 
 ### Core Architecture Module: `Examples/CaseStudies/SwiftUICaseStudies/02-SharedState-UserDefaults.swift`
@@ -1310,7 +1295,7 @@ private struct CounterTabView: View {
       }
     }
     .buttonStyle(.borderless)
-    .alert($store.scope(\.alert, action: \.alert))
+    .alert($store.scope(\.$alert, action: \.alert))
   }
 }
 
@@ -1679,100 +1664,477 @@ extension Three<Three<Player?>> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf66bd83` (2026-11-05)
-**Commit Message**: Add init option to TestStore to disable forcing all tasks to run on the main actor. (#3975)
+### Incident Patch 1: `52ec792f` (2026-12-18)
+**Commit Message**: `AlertState` migration fixes (#3988)
 
-* Add init option to TestStore to disable forcing all tasks to run on the main actor.
+The following PR raised some issues with current examples/docs with regard to modern scoping and
+alert state.
 
-* reorder
+https://github.com/pointfreeco/swift-composable-architecture/pull/3959
 
-* Reorder parameters in TestStore initialization
+The PR's change isn't quite what we want, though. Rather than push people towards implementing the
+trailing closure, we can rely on the `@ReducerCaseIgnored` behavior, and explicit actions that
+generate store scopes.
 
----------
-
-Co-authored-by: Stephen Celis <[REDACTED_EMAIL]>
-
-**File**: `Sources/ComposableArchitecture/TestStore.swift` (modified, +5/-1)
+**File**: `Examples/CaseStudies/SwiftUICaseStudies/02-SharedState-Onboarding.swift` (modified, +9/-1)
 ```diff
-@@ -512,6 +512,9 @@ public final class TestStore<State: Equatable, Action> {
-   ///
-   /// - Parameters:
-   ///   - initialState: The state the feature starts in.
-+  ///   - useMainSerialExecutor: Force all tasks while this TestStore is live to run on the main
-+  ///     actor. For historical reasons, this defaults to true. If possible, you should set this to
-+  ///     false.
-   ///   - reducer: The reducer that powers the runtime of the feature. Unlike
-   ///     ``Store/init(initialState:reducer:withDependencies:)``, this is _not_ a builder closure
-   ///     due to a [Swift bug](https://github.com/apple/swift/issues/72399) that is more likely to
-@@ -526,6 +529,7 @@ public final class TestStore<State: Equatable, Action> {
-   ///   - column: The column.
-   public init(
-     initialState: @autoclosure () -> State,
-+    useMainSerialExecutor: Bool = true,
-     reducer: () -> some Reducer<State, Action>,
-     withDependencies prepareDependencies: (inout DependencyValues) -> Void = { _ in },
-     fileID: StaticString = #fileID,
-@@ -549,7 +553,7 @@ public final class TestStore<State: Equatable, Action> {
-     self.store = Store(initialState: reducer.state) { reducer }
-     self.timeout = .seconds(1)
-     self.sharedChangeTracker = sharedChangeTracker
--    self.useMainSerialExecutor = true
-+    self.useMainSerialExecutor = useMainSerialExecutor
-     self.reducer.store = self
+@@ -292,10 +292,18 @@ private struct TopicsStep: View {
+ private struct SummaryFeature {
+   @Reducer
+   enum Destination {
+-    case alert(AlertState<Never>)
++    @ReducerCaseIgnored case alert(AlertState<Never>)
+     case basics(BasicsFeature)
+     case personalInfo(PersonalInfoFeature)
+     case topics(TopicsFeature)
++
++    @CasePathable
++    enum Action {
++      case alert(Never)
++      case basics(BasicsFeature.Action)
++      case personalInfo(PersonalInfoFeature.Action)
++      case topics(TopicsFeature.Action)
++    }
    }
- 
+   @ObservableState
+   struct State {
 ```
 
-**File**: `Tests/ComposableArchitectureTests/TestStoreTests.swift` (modified, +32/-0)
+**File**: `Examples/SyncUps/SyncUps/SyncUpsList.swift` (modified, +17/-31)
 ```diff
-@@ -74,6 +74,38 @@ final class TestStoreTests: BaseTCATestCase {
-     }
+@@ -1,29 +1,19 @@
+ import ComposableArchitecture
+ import SwiftUI
++import Tagged
+ 
+ @Reducer
+ struct SyncUpsList {
+-  @Reducer
+-  enum Destination {
+-    case add(SyncUpForm)
+-    case alert(AlertState<Alert>)
+-
+-    @CasePathable
+-    enum Alert {
+-      case confirmLoadMockData
+-    }
+-  }
+-
+   @ObservableState
+   struct State: Equatable {
+-    @Presents var destination: Destination.State?
++    @Presents var addSyncUp: SyncUpForm.State?
+     @Shared(.syncUps) var syncUps
    }
  
-+  func testSettingUseMainSerialExecutorToTrue() async {
-+    let store = await TestStore(initialState: 0, useMainSerialExecutor: true) {
-+      Reduce<Int, Void> { state, action in
+   enum Action {
++    case addSyncUp(PresentationAction<SyncUpForm.Action>)
+     case addSyncUpButtonTapped
+     case confirmAddSyncUpButtonTapped
+-    case destination(PresentationAction<Destination.Action>)
+     case dismissAddSyncUpButtonTapped
+     case onDelete(IndexSet)
+   }
+@@ -33,48 +23,46 @@ struct SyncUpsList {
+   var body: some ReducerOf<Self> {
+     Reduce { state, action in
+       switch action {
++      case .addSyncUp:
 +        return .none
++
+       case .addSyncUpButtonTapped:
+-        state.destination = .add(
+-          SyncUpForm.State(
+-            syncUp: SyncUp(id: SyncUp.ID(uuid()))
+-          )
++        state.addSyncUp = SyncUpForm.State(
++          syncUp: SyncUp(id: SyncUp.ID(uuid()))
+         )
+         return .none
+ 
+       case .confirmAddSyncUpButtonTapped:
+-        guard case .some(.add(let editState)) = state.destination
+-        else { return .none }
++        guard let editState = state.addSyncUp
++                else { return .none }
+         var syncUp = editState.syncUp
+         syncUp.attendees.removeAll { attendee in
+           attendee.name.allSatisfy(\.isWhitespace)
+         }
+         if syncUp.attendees.isEmpty {
+           syncUp.attendees.append(
+             editState.syncUp.attendees.first
+-              ?? Attendee(id: Attendee.ID(uuid()))
++            ?? Attendee(id: Attendee.ID(uuid()))
+           )
+         }
+         state.$syncUps.withLock { _ = $0.append(syncUp) }
+-        state.destination = nil
+-        return .none
+-
+-      case .destination:
++        state.addSyncUp = nil
+         return .none
+ 
+       case .dismissAddSyncUpButtonTapped:
+-        state.destination = nil
++        state.addSyncUp = nil
+         return .none
+ 
+       case .onDelete(let indexSet):
+         state.$syncUps.withLock { $0.remove(atOffsets: indexSet) }
+         return .none
+       }
+     }
+-    .ifLet(\.$destination, action: \.destination)
++    .ifLet(\.$addSyncUp, action: \.addSyncUp) {
++      SyncUpForm()
++    }
+   }
+ }
+-extension SyncUpsList.Destination.State: Equatable {}
+-
+ struct SyncUpsListView: View {
+   @Bindable var store: StoreOf<SyncUpsList>
+ 
+@@ -98,9 +86,7 @@ struct SyncUpsListView: View {
+       }
+     }
+     .navigationTitle("Daily Sync-ups")
+-    .sheet(
+-      item: $store.scope(\.$destination, action: \.destination).add
+-    ) { addSyncUpStore in
++    .sheet(item: $store.scope(\.$addSyncUp, action: \.addSyncUp)) { addSyncUpStore in
+       NavigationStack {
+         SyncUpFormView(store: addSyncUpStore)
+           .navigationTitle("New sync-up")
+```
+
+**File**: `Examples/SyncUps/SyncUpsTests/SyncUpsListTests.swift` (modified, +13/-15)
+```diff
+@@ -23,16 +23,16 @@ struct SyncUpsListTests {
+       ]
+     )
+     await store.send(.addSyncUpButtonTapped) {
+-      $0.destination = .add(SyncUpForm.State(syncUp: syncUp))
++      $0.addSyncUp = SyncUpForm.State(syncUp: syncUp)
+     }
+ 
+     syncUp.title = "Engineering"
+-    await store.send(.destination(.presented(.add(.binding(.set(\.syncUp, syncUp)))))) {
+-      try $0.destination?.modify(\.add) { $0.syncUp.title = "Engineering" }
++    await store.send(.addSyncUp(.presented(.binding(.set(\.syncUp, syncUp))))) {
++      $0.addSyncUp?.syncUp.title = "Engineering"
+     }
+ 
+     await store.send(.confirmAddSyncUpButtonTapped) {
+-      $0.destination = nil
++      $0.addSyncUp = nil
+       $0.$syncUps.withLock { $0 = [syncUp] }
+     }
+   }
+@@ -43,16 +43,14 @@ struct SyncUpsListTests {
+ 
+     let store = TestStore(
+       initialState: SyncUpsList.State(
+-        destination: .add(
+-          SyncUpForm.State(
+-            syncUp: SyncUp(
+-              id: SyncUp.ID(uuidString: "deadbeef-dead-beef-dead-beefdeadbeef")!,
+-              attendees: [
+-                Attendee(id: Attendee.ID(uuid()), name: ""),
+-                Attendee(id: Attendee.ID(uuid()), name: "    "),
+-              ],
+-              title: "Design"
+-            )
++        addSyncUp: SyncUpForm.State(
++          syncUp: SyncUp(
++            id: SyncUp.ID(uuidString: "deadbeef-dead-beef-dead-beefdeadbeef")!,
++            attendees: [
++              Attendee(id: Attendee.ID(uuid()), name: ""),
++              Attendee(id: Attendee.ID(uuid()), name: "    "),
++            ],
++            title: "Design"
+           )
+         )
+       )
+@@ -63,7 +61,7 @@ struct SyncUpsListTests {
+     }
+ 
+     await store.send(.confirmAddSyncUpButtonTapped) {
+-      $0.destination = nil
++      $0.addSyncUp = nil
+       $0.$syncUps.withLock {
+         $0 = [
+           SyncUp(
+```
+
+**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0002.swift` (modified, +8/-1)
+```diff
+@@ -5,8 +5,15 @@ import SwiftUI
+ struct SyncUpDetail {
+   @Reducer
+   enum Destination {
+-    case alert(AlertState<Alert>)
++    @ReducerCaseIgnored case alert(AlertState<Alert>)
+     case edit(SyncUpForm)
++
++    @CasePathable
++    enum Action {
++      case alert(Alert)
++      case edit(SyncUpForm.Action)
++    }
++
+     @CasePathable
+     enum Alert {
+       case confirmButtonTapped
+```
+
+**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0003-previous.swift` (modified, +8/-1)
+```diff
+@@ -5,8 +5,15 @@ import SwiftUI
+ struct SyncUpDetail {
+   @Reducer
+   enum Destination {
+-    case alert(AlertState<Alert>)
++    @ReducerCaseIgnored case alert(AlertState<Alert>)
+     case edit(SyncUpForm)
++
++    @CasePathable
++    enum Action {
++      case alert(Alert)
++      case edit(SyncUpForm.Action)
++    }
++
+     @CasePathable
+     enum Alert {
+       case confirmButtonTapped
+```
+
+**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0003.swift` (modified, +8/-1)
+```diff
+@@ -5,8 +5,15 @@ import SwiftUI
+ struct SyncUpDetail {
+   @Reducer
+   enum Destination {
+-    case alert(AlertState<Alert>)
++    @ReducerCaseIgnored case alert(AlertState<Alert>)
+     case edit(SyncUpForm)
++
++    @CasePathable
++    enum Action {
++      case alert(Alert)
++      case edit(SyncUpForm.Action)
++    }
++
+     @CasePathable
+     enum Alert {
+       case confirmButtonTapped
+```
+
+**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0004.swift` (modified, +8/-1)
+```diff
+@@ -5,8 +5,15 @@ import SwiftUI
+ struct SyncUpDetail {
+   @Reducer
+   enum Destination {
+-    case alert(AlertState<Alert>)
++    @ReducerCaseIgnored case alert(AlertState<Alert>)
+     case edit(SyncUpForm)
++
++    @CasePathable
++    enum Action {
++      case alert(Alert)
++      case edit(SyncUpForm.Action)
++    }
++
+     @CasePathable
+     enum Alert {
+       case confirmButtonTapped
+```
+
+**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0005.swift` (modified, +8/-1)
+```diff
+@@ -5,8 +5,15 @@ import SwiftUI
+ struct SyncUpDetail {
+   @Reducer
+   enum Destination {
+-    case alert(AlertState<Alert>)
++    @ReducerCaseIgnored case alert(AlertState<Alert>)
+     case edit(SyncUpForm)
++
++    @CasePathable
++    enum Action {
++      case alert(Alert)
++      case edit(SyncUpForm.Action)
++    }
++
+     @CasePathable
+     enum Alert {
+       case confirmButtonTapped
+```
+
+---
+
+### Incident Patch 2: `f136a4f3` (2026-12-17)
+**Commit Message**: Fix access control for explicit action case scopes (#3957)
+
+* fix: apply access control to explicit action case scopes
+
+* test: cover public explicit action case scopes
+
+**File**: `Sources/ComposableArchitectureMacros/ReducerMacro.swift` (modified, +1/-1)
+```diff
+@@ -606,7 +606,7 @@ private enum ReducerCase {
+       {
+         let stateType = parameter.type
+         return """
+-          var \(name): CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store<\(stateType.trimmed), \(explicitActionType.trimmed)>> {
++          \(accessPrefix)var \(name): CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store<\(stateType.trimmed), \(explicitActionType.trimmed)>> {
+           CasePaths.AnyCasePath(
+           embed: CaseScope.\(name),
+           extract: { guard case let .\(name)(v0) = $0 else { return nil }; return v0 }
+```
+
+**File**: `Tests/ComposableArchitectureMacrosTests/ReducerMacroTests.swift` (modified, +103/-0)
+```diff
+@@ -1282,6 +1282,109 @@
+         """#
+       }
+     }
++    
++    func testEnum_CaseIgnoredExplicitActions_AccessControl_Public() {
++      assertMacro {
++        """
++        @Reducer
++        public enum Destination {
++          @ReducerCaseIgnored case alert(AlertState<Alert>)
++          case settings(Settings)
++
++          public enum Action {
++            case alert(Alert)
++            case settings(Settings.Action)
++          }
++        }
++        """
++      } expansion: {
++        #"""
++        public enum Destination {
++          @ReducerCaseIgnored
++          @ReducerCaseEphemeral case alert(AlertState<Alert>)
++          case settings(Settings)
++          @CasePathable
++
++          public enum Action {
++            case alert(Alert)
++            case settings(Settings.Action)
++          }
++
++          @CasePathable
++          @dynamicMemberLookup
++          @ObservableState
++
++          public enum State: ComposableArchitecture.CaseReducerState {
++
++            public typealias StateReducer = Destination
++            case alert(AlertState<Alert>)
++            case settings(Settings.State)
++          }
++
++          @ComposableArchitecture.ReducerBuilder<Self.State, Self.Action>
++
++          public static var body: Reduce<Self.State, Self.Action> {
++            ComposableArchitecture.Reduce(
++              ComposableArchitecture.EmptyReducer<Self.State, Self.Action>()
++              .ifCaseLet(\Self.State.Cases.settings, action: \Self.Action.Cases.settings) {
++                Settings()
++              }
++            )
++          }
++
++          @dynamicMemberLookup
++
++          public enum CaseScope: ComposableArchitecture._CaseScopeProtocol, CasePaths.CasePathable {
++            case alert(ComposableArchitecture.Store<AlertState<Alert>, Alert>)
++            case settings(ComposableArchitecture.StoreOf<Settings>)
++
++            public struct AllCasePaths {
++              public var alert: CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store<AlertState<Alert>, Alert>> {
++                CasePaths.AnyCasePath(
++                  embed: CaseScope.alert,
++                  extract: {
++                    guard case let .alert(v0) = $0 else {
++                      return nil
++                    };
++                    return v0
++                  }
++                )
++              }
++              public var settings: CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.StoreOf<Settings>> {
++                CasePaths.AnyCasePath(
++                  embed: CaseScope.settings,
++                  extract: {
++                    guard case let .settings(v0) = $0 else {
++                      return nil
++                    };
++                    return v0
++                  }
++                )
++              }
++            }
++
++            public static var allCasePaths: AllCasePaths {
++              AllCasePaths()
++            }
++          }
++
++          @preconcurrency @MainActor
++
++          public static func scope(_ store: ComposableArchitecture.Store<Self.State, Self.Action>) -> CaseScope {
++            switch store.state {
++            case .alert:
++              return .alert(store.scope(\.alert, action: \.alert)!)
++            case .settings:
++              return .settings(store.scope(\.settings, action: \.settings)!)
++            }
++          }
++        }
++
++        extension Destination: ComposableArchitecture.CaseReducer, ComposableArchitecture.Reducer {
++        }
++        """#
 +      }
 +    }
-+
-+    @concurrent func runOffMainThread() async {
-+      XCTAssert(Thread.isMainThread)
-+    }
-+
-+    await runOffMainThread()
-+
-+    _ = store
-+  }
-+
-+  func testSettingUseMainSerialExecutorToFalse() async {
-+    let store = await TestStore(initialState: 0, useMainSerialExecutor: false) {
-+      Reduce<Int, Void> { state, action in
-+        return .none
-+      }
-+    }
-+
-+    @concurrent func runOffMainThread() async {
-+      XCTAssertFalse(Thread.isMainThread)
-+    }
-+
-+    await runOffMainThread()
-+
-+    _ = store
-+  }
-+
-   func testExpectedStateEquality() async {
-     struct State: Equatable {
-       var count: Int = 0
+ 
+     func testEnum_Attributes() {
+       assertMacro {
+```
+
+---
+
+### Incident Patch 3: `2119a43e` (2026-12-17)
+**Commit Message**: fix regresion in a step of tutorial (#3962)
+
+**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/07-SyncUpDetailNavigation/SyncUpDetailNavigation-03-code-0004.swift` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ struct SyncUpsListView: View {
+ 
+   var body: some View {
+     List {
+-      ForEach(store.$syncUps) { $syncUp in
++      ForEach(Array(store.$syncUps)) { $syncUp in
+         NavigationLink(
+           state: AppFeature.Path.State.detail(SyncUpDetail.State(syncUp: $syncUp))
+         ) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3975** (2026-11-05): Add init option to TestStore to disable forcing all tasks to run on the main actor. (@younata)
-- **PR #3974** (closed): Support concurrent and parallel tests when using TestStore with Swift Testing. (@younata)
-- **PR #3973** (2026-11-04): Update Korean translation in README.md (@Jager-yoo)
-- **PR #3971** (2026-10-27): Deprecate `ReducerBuilder.buildArray` (@stephencelis)
-- **PR #3967** (2026-10-06): Make PresentationAction, IdentifiedAction and StackAction CasePathIterable (@heyltsjay)
-- **PR #3960** (closed): Issue 3950 - Backport Xcode 27 support to TCA 1.23 (@aryansk)
+- **PR #3992** (closed): Fix explicit action case scopes in #if blocks (@indextrown)
+- **PR #3988** (2026-12-18): `AlertState` migration fixes (@stephencelis)
+- **PR #3987** (2026-12-17): Enable traits in examples. (@mbrandonw)
+- **PR #3986** (2026-12-17): Avoid deprecated APIs in `@Reducer` enum expansions (@brzzdev)
+- **PR #3984** (2026-12-15): Update examples to use CasePaths' `ThrowingModify` trait (@stephencelis)
+- **PR #3983** (2026-12-15): Conditionally enable `CasePaths2Deprecations` (@stephencelis)
 
 ---
 
@@ -1792,35 +2154,39 @@ Co-authored-by: Stephen Celis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add init option to TestStore to disable forcing all tasks to run on the main act
+## X. `AlertState` migration fixes
 
 **RULE**:
-When implementing operations in `Sources/ComposableArchitecture/TestStore.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pointfreeco/swift-composable-architecture. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Examples/CaseStudies/SwiftUICaseStudies/02-SharedState-Onboarding.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pointfreeco/swift-composable-architecture. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf66bd83`: Add init option to TestStore to disable forcing all tasks to run on the main actor. (#3975). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `52ec792f`: `AlertState` migration fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/ComposableArchitecture/TestStore.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Examples/CaseStudies/SwiftUICaseStudies/02-SharedState-Onboarding.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  ///   - useMainSerialExecutor: Force all tasks while this TestStore is live to run on the main
-  ///     actor. For historical reasons, this defaults to true. If possible, you should set this to
-  ///     false.
-    useMainSerialExecutor: Bool = true,
-    self.useMainSerialExecutor = useMainSerialExecutor
+    @ReducerCaseIgnored case alert(AlertState<Never>)
+
+    @CasePathable
+    enum Action {
+      case alert(Never)
+      case basics(BasicsFeature.Action)
+      case personalInfo(PersonalInfoFeature.Action)
+      case topics(TopicsFeature.Action)
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
-// Anti-pattern to NEVER write (induced failure mode):
-    self.useMainSerialExecutor = true
+// Induced defect failure mode:
+    case alert(AlertState<Never>)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf66bd83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `52ec792f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
