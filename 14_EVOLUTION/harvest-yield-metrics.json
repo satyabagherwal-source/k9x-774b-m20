@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T15:26:04.121Z",
-  "total_cycles_completed": 19745,
-  "total_learnings_persisted": 19745,
-  "total_rules_promoted": 16716,
+  "last_updated": "2026-12-22T15:40:56.312Z",
+  "total_cycles_completed": 19748,
+  "total_learnings_persisted": 19748,
+  "total_rules_promoted": 16717,
   "history": [
-    {
-      "timestamp": "2026-12-21T18:40:02.662Z",
-      "repository": "StarTrail-org/LEANN",
-      "learningId": "learn-github-startrail-org-leann",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T18:59:16.629Z",
-      "repository": "vitest-dev/vitest",
-      "learningId": "learn-github-vitest-dev-vitest",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T19:15:17.247Z",
-      "repository": "cypress-io/cypress",
-      "learningId": "learn-github-cypress-io-cypress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T19:15:27.308Z",
       "repository": "MariaDB/server",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T15:26:04.121Z",
       "repository": "microsoft/agent-governance-toolkit",
       "learningId": "learn-github-microsoft-agent-governance-toolkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T15:40:44.375Z",
+      "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T15:40:45.591Z",
+      "repository": "LiquidAI/LFM3-1.7B-GGUF",
+      "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T15:40:56.312Z",
+      "repository": "fission/fission",
+      "learningId": "learn-github-fission-fission",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

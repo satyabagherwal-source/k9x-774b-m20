@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T15:26:14.475Z",
-  "total_records": 4633,
+  "last_updated": "2026-12-22T15:41:04.858Z",
+  "total_records": 4637,
   "domains": {
     "A": {
       "total": 57,
@@ -140,7 +140,7 @@
       ]
     },
     "D": {
-      "total": 1497,
+      "total": 1499,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1638,7 +1638,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen4-35b-a3b-nvfp4-learnings-core-inv",
         "domain_intelligence-research-knowledge-intelligence-comfy-org-comfy-tatami-core-invariants",
         "DOM-D-5D578361",
-        "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-comfy-tatami-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-comfy-tatami-learnings-core-invaria",
+        "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co",
+        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf"
       ]
     },
     "E": {
@@ -1873,7 +1875,7 @@
       ]
     },
     "G": {
-      "total": 696,
+      "total": 698,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2570,7 +2572,9 @@
         "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants",
         "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-stencil-hq-tern-core-invariants",
-        "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-fission-fission-core-invariants",
+        "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants"
       ]
     },
     "H": {
@@ -28453,8 +28457,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-gguf-research-knowledge-intelligence-liquidai-lfm3-1-7b-gg.md",
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
-      "content_hash": "ef8ac85fb34baf6bb5f0b109a18d24d5036ec3d5588062ba8fac6ec11602063c",
-      "created_at": "2026-12-16T18:55:49.732Z"
+      "content_hash": "8ba6071daf760c7fe3d2094899dfa62a63b5ddb7085f83393691d4e491419f29",
+      "created_at": "2026-12-22T15:40:46.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-gguf-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-gguf-learnings-core-invari",
@@ -28462,8 +28466,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-gguf-learnings-research-knowledge-intelligence-hf-liquidai.md",
       "repository": "hf-liquidai-lfm3-1.7b-gguf-learnings",
-      "content_hash": "1dc2cc9280d8e0913426a3318bff1f897c75a194c19cd114ce5cebb201906ccb",
-      "created_at": "2026-12-16T18:56:06.638Z"
+      "content_hash": "7365a0ca7fb323a45135d53b8ba74016b19115c3b9d4d9074d4d504cdfcbbab6",
+      "created_at": "2026-12-22T15:41:02.937Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-query-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-query-core-invariants",
@@ -83823,6 +83827,42 @@
       "repository": "hf-comfy-org-comfy-tatami-learnings",
       "content_hash": "0f106f637642d0505ec779191488114c0cd88ec86d81e2da75a06f2e6088c505",
       "created_at": "2026-12-22T15:00:40.117Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-research-knowledge-intelligence.md",
+      "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "content_hash": "35e54988a8bc8ade2a74066954ec7aa23790211e66580f7b82d62b2570a4db1c",
+      "created_at": "2026-12-22T15:40:44.893Z"
+    },
+    "domain_intelligence-architecture-intelligence-fission-fission-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-fission-fission-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: fission/fission Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
+      "repository": "fission/fission",
+      "content_hash": "2a95ee0eae9aecfd4dc9b5b4b7ed4fcd9390fc4ed725ff2d25c5bd7f50ff20ec",
+      "created_at": "2026-12-22T15:40:57.307Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-learnings-research-knowledge-in.md",
+      "repository": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings",
+      "content_hash": "147ba0a64b0252b26128423589b83e75ad673245a84b98b0bd122cf532de07d9",
+      "created_at": "2026-12-22T15:41:01.845Z"
+    },
+    "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: fission-fission-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-learnings-architecture-intelligence-fission-fission-learnings-co.md",
+      "repository": "fission-fission-learnings",
+      "content_hash": "668d582b2ad44918ac9912d7ea4afdea66f3fe6289e2767ee8b4196f9725be8a",
+      "created_at": "2026-12-22T15:41:04.858Z"
     }
   }
 }

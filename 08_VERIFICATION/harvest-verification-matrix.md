@@ -21037,3 +21037,6 @@
 | `CYCLE-20261222-VUZB` | `2026-12-22T15:25:52.151Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`871eedca...`) |
 | `CYCLE-20261222-VWYA` | `2026-12-22T15:25:54.706Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15458` | Yes (`e3a55ed6...`) |
 | `CYCLE-20261222-W47K` | `2026-12-22T15:26:04.112Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15459` | Yes (`9cf2988c...`) |
+| `CYCLE-20261222-EZEV` | `2026-12-22T15:40:44.359Z` | `ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings.md` | Yes (`968e7fc8...`) |
+| `CYCLE-20261222-F0CO` | `2026-12-22T15:40:45.576Z` | `LiquidAI/LFM3-1.7B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md` | Yes (`decf57e1...`) |
+| `CYCLE-20261222-F8MH` | `2026-12-22T15:40:56.297Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15460` | Yes (`4008ffca...`) |

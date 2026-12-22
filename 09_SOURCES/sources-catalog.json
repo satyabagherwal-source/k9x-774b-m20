@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "7d7ce340",
+    "sourceVersion": "8f11a1d6",
     "license": "Apache-2.0",
-    "contentHash": "63f552a525d5a24bb86f491055319f7a3cf30b7dc281e7cd664a3b8d1129f10c",
-    "lastHarvestedAt": "2026-12-17T22:18:11.909Z",
+    "contentHash": "4008ffca55e49120dcac8e784093ac43e67ecbec9d388fab71468ba5ada16111",
+    "lastHarvestedAt": "2026-12-22T15:40:56.304Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -11595,8 +11595,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
     "sourceVersion": "hf-liquidai-lfm3-1.7b-gguf",
     "license": "Open-Source",
-    "contentHash": "17c6327bfce3939449923a9a2b110c9bbc2052a176376935ae4fecd251729a03",
-    "lastHarvestedAt": "2026-12-16T18:55:49.331Z",
+    "contentHash": "decf57e1b7c0f51dfe646a7618b18e7d45b66b8532fcb397ab82d3893a828c67",
+    "lastHarvestedAt": "2026-12-22T15:40:45.583Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf"
   },
   "hf-speridlabs-idol": {
@@ -15328,5 +15328,15 @@
     "contentHash": "08c86c3519f087d3500d4c141dcbd6b2de672245fefb2d51f9798ec4a66e4ea9",
     "lastHarvestedAt": "2026-12-22T14:59:38.300Z",
     "learningId": "learn-huggingface-comfy-org-comfy-tatami"
+  },
+  "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf": {
+    "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+    "sourceVersion": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf",
+    "license": "Open-Source",
+    "contentHash": "968e7fc8cc3dba62735302fb70edcfa542deb7d92e4aecb5a152d1c3e3cbf9fd",
+    "lastHarvestedAt": "2026-12-22T15:40:44.366Z",
+    "learningId": "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf"
   }
 }

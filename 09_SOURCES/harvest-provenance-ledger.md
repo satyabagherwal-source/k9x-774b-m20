@@ -21070,3 +21070,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-12-22T15:25:52.155Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `5b146744` | Multi-dimensional audit evidence | 2026-12-22T15:25:54.710Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `998f6ac4` | Multi-dimensional audit evidence | 2026-12-22T15:26:04.116Z |
+| `learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-22T15:40:44.366Z |
+| `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T15:40:45.583Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `8f11a1d6` | Multi-dimensional audit evidence | 2026-12-22T15:40:56.304Z |

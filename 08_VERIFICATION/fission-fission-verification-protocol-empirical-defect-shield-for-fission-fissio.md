@@ -4,22 +4,22 @@
 {
   "source_repository": "fission/fission",
   "source_url": "https://github.com/fission/fission",
-  "source_version": "7d7ce340",
+  "source_version": "8f11a1d6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T22:18:12.541Z",
+  "timestamp": "2026-12-22T15:40:56.814Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fission-fission",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fission/fission](https://github.com/fission/fission) (Revision: `7d7ce340`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T22:18:12.541Z`  
+> **Provenance**: Harvested from [fission/fission](https://github.com/fission/fission) (Revision: `8f11a1d6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T15:40:56.814Z`  
 > **Learning ID**: `learn-github-fission-fission`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fission/fission` (Commit: `7d7ce340`)
+- **Target Repository**: `fission/fission` (Commit: `8f11a1d6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T22:18:09.752Z  
+> **Harvest Timestamp**: 2026-12-22T15:40:53.943Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -136,13 +136,9 @@ const (
 	// distinguishable from one that is merely queued.
 	WorkflowRunConditionAccepted = "Accepted"
 
-	// FunctionAlias conditions (RFC-0025). Resolved reports whether the
-	// alias's spec target (Version or PackageDigest) currently resolves to a
-	// FunctionVersion: True with reason FunctionAliasReasonResolved once
-	// Status.ResolvedVersion is populated; False with reason
-	// FunctionAliasReasonVersionNotFound (name-pinned target missing) or
-	// FunctionAliasReasonDigestUnmatched (digest-pinned target not yet — or
-	// no longer — recorded by any FunctionVersion) otherwise.
+	// Resolved is true only when the live Function owns the alias target.
+	// FunctionNotFound, VersionNotFound, and DigestUnmatched explain a miss.
+	// Status.ResolvedVersion can still contain the last known target.
 	FunctionAliasConditionResolved = "Resolved"
 	// FunctionAliasConditionEnvDrift surfaces the RFC-0025 "Environment &
 	// Package changes across the version boundary" gap: an Environment
@@ -234,7 +230,12 @@ const (
 	// head being deployed.
 	MessageQueueTriggerReasonNotOwned = "NotOwned"
 
-	/
+	// CanaryConfig condition reasons (mirror Status string enum)
+	CanaryConfigReasonInProgress = "InProgress"
+	CanaryConfigReasonSucceeded  = "Succeeded"
+	CanaryConfigReasonFailed     = "Failed"
+	CanaryConfigReasonAborted    = "Aborted"
+	CanaryConfigReasonUnknown    = 
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/const.go`
@@ -1051,811 +1052,411 @@ func FunctionOwnerRef(fn *Function) metav1.OwnerReference {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a8c463a` (2026-12-17)
-**Commit Message**: fix(error): preserve timeout, cancellation and unavailable HTTP statuses (#3765)
+### Incident Patch 1: `8f11a1d6` (2026-12-22)
+**Commit Message**: Preserve pool Deployment identity and async version pins (#3774)
 
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+Keep specialization on a single Environment revision and protect Deployment updates and deletions against replacement. Preserve immutable selectors during pool updates.
 
-**File**: `pkg/error/httperror.go` (modified, +18/-0)
+Retry missing async routes on the pinned version until a direct API read confirms deletion.
+
+**File**: `.github/workflows/tlc.yaml` (modified, +6/-2)
 ```diff
-@@ -47,6 +47,10 @@ func MakeErrorFromHTTP(resp *http.Response) error {
- 		errCode = ErrorNameExists
- 	case http.StatusRequestTimeout:
- 		errCode = ErrorRequestTimeout
-+	case http.StatusServiceUnavailable:
-+		errCode = ErrorServiceUnavailable
-+	case statusClientClosedRequest:
-+		errCode = ErrorClientClosedRequest
- 	case http.StatusTooManyRequests:
- 		errCode = ErrorTooManyRequests
- 	case http.StatusUnauthorized:
-@@ -76,6 +80,12 @@ func (err Error) HTTPStatus() int {
- 		code = http.StatusNotFound
- 	case ErrorNameExists:
- 		code = http.StatusConflict
-+	case ErrorRequestTimeout:
-+		code = http.StatusRequestTimeout
-+	case ErrorServiceUnavailable:
-+		code = http.StatusServiceUnavailable
-+	case ErrorClientClosedRequest:
-+		code = statusClientClosedRequest
- 	case ErrorTooManyRequests:
- 		code = http.StatusTooManyRequests
- 	default:
-@@ -125,6 +135,9 @@ func IsTooManyRequests(err error) bool {
- 	return fe.Code == ErrorTooManyRequests
- }
+@@ -7,8 +7,10 @@ on:
+     paths:
+       - 'docs/rfc/specs/**'
+       - 'pkg/executor/funcreconciler/**'
+-      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
++      - 'pkg/executor/executortype/poolmgr/**'
+       - 'pkg/versioning/aliascontroller*.go'
++      - 'pkg/router/async.go'
++      - 'pkg/router/asyncinvoke/deliverer*.go'
+       - 'pkg/statestore/**'
+       - 'pkg/workflow/**'
+       - 'hack/run-tlc.sh'
+@@ -19,8 +21,10 @@ on:
+     paths:
+       - 'docs/rfc/specs/**'
+       - 'pkg/executor/funcreconciler/**'
+-      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
++      - 'pkg/executor/executortype/poolmgr/**'
+       - 'pkg/versioning/aliascontroller*.go'
++      - 'pkg/router/async.go'
++      - 'pkg/router/asyncinvoke/deliverer*.go'
+       - 'pkg/statestore/**'
+       - 'pkg/workflow/**'
+       - 'hack/run-tlc.sh'
+```
+
+**File**: `docs/rfc/specs/README.md` (modified, +60/-0)
+```diff
+@@ -17,6 +17,10 @@ The specs are the design source of truth for these protocols: change the protoco
+ | `funcdispatch.tla` | Function deletion, backend transitions and finalizer retries | Executor |
+ | `poolreplay.tla` | Repeated Function events after pod adoption | Pool manager |
+ | `aliasdrift.tla` | Environment changes during alias resolution | RFC-0025 |
++| `poolenv.tla` | Consistent environment reads during specialization and deployment updates | Pool manager |
++| `pooldeployment.tla` | Pool Deployment updates, adoption and deletion | Pool manager |
++| `poolselector.tla` | Immutable selectors for plain and per-image pools | Pool manager |
++| `asyncpin.tla` | Async delivery during a version route miss | Router |
  
-+// Nonstandard status used when the caller cancels the request.
-+const statusClientClosedRequest = 499
+ ## RFC-0024 async dispatcher
+ 
+@@ -164,3 +168,59 @@ It excludes permanent watch failures and changes to multiple environments.
+ - `aliasdrift-name.cfg` ignores the named target until resolution reaches the cache and violates `NameMapped`.
+ - `aliasdrift-target.cfg` drops a digest resolution event and violates `Converged`.
+ - `aliasdrift-patch.cfg` accepts a stale status patch and violates `CurrentWrite`.
 +
- const (
- 	ErrorInternal = iota
- 
-@@ -138,6 +151,8 @@ const (
- 	ErrorSizeLimitExceeded
- 	ErrorRequestTimeout
- 	ErrorTooManyRequests
-+	ErrorServiceUnavailable
-+	ErrorClientClosedRequest
- )
- 
- // must match order and len of the above const
-@@ -152,4 +167,7 @@ var errorDescriptions = []string{
- 	"Checksum verification failed",
- 	"Size limit exceeded",
- 	"Request time limit exceeded",
-+	"Too many requests",
-+	"Service unavailable",
-+	"Client closed request",
- }
-```
-
-**File**: `pkg/error/httperror_test.go` (modified, +15/-0)
-```diff
-@@ -38,3 +38,18 @@ func TestGetHTTPError(t *testing.T) {
- 		require.Equal(t, want, code)
- 	}
- }
++## Pool Environment snapshots
 +
-+func TestHTTPStatusRoundTrip(t *testing.T) {
-+	t.Parallel()
-+	for _, status := range []int{http.StatusRequestTimeout, http.StatusTooManyRequests, http.StatusServiceUnavailable, 499} {
-+		t.Run(fmt.Sprint(status), func(t *testing.T) {
-+			t.Parallel()
-+			err := MakeErrorFromHTTP(&http.Response{StatusCode: status, Body: http.NoBody})
-+			var fe Error
-+			require.ErrorAs(t, err, &fe)
-+			require.NotEmpty(t, fe.Description())
-+			got, _ := GetHTTPError(err)
-+			require.Equal(t, status, got)
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `b7938843` (2026-12-17)
-**Commit Message**: Release idle cache and throttler resources and close failed tracker responses (#3767)
-
-* tracker: handle malformed URLs and close failed responses
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* cache: exclude expired entries and stop scheduling sweeps when empty
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* throttler: expire leaders on demand without a permanent ticker
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `pkg/cache/cache.go` (modified, +39/-29)
-```diff
-@@ -24,19 +24,17 @@ type (
- 		ctimeExpiry         time.Duration
- 		atimeExpiry         time.Duration
- 		expiryCheckInterval time.Duration
-+		sweepPending        bool
- 	}
- )
- 
- func (c *Cache[K, V]) IsOld(v *Value[V]) bool {
--	if (c.ctimeExpiry != time.Duration(0)) && (time.Since(v.ctime) > c.ctimeExpiry) {
--		return true
--	}
--
--	if (c.atimeExpiry != time.Duration(0)) && (time.Since(v.atime) > c.atimeExpiry) {
--		return true
--	}
-+	return c.expiredAt(v, time.Now())
-+}
- 
--	return false
-+func (c *Cache[K, V]) expiredAt(v *Value[V], now time.Time) bool {
-+	return (c.ctimeExpiry != 0 && now.Sub(v.ctime) > c.ctimeExpiry) ||
-+		(c.atimeExpiry != 0 && now.Sub(v.atime) > c.atimeExpiry)
- }
- 
- func MakeCache[K comparable, V any](ctimeExpiry, atimeExpiry time.Duration) *Cache[K, V] {
-@@ -52,16 +50,12 @@ func MakeCache[K comparable, V any](ctimeExpiry, atimeExpiry time.Duration) *Cac
- 		interval = 100 * time.Millisecond
- 	}
- 
--	c := &Cache[K, V]{
-+	return &Cache[K, V]{
- 		cache:               make(map[K]*Value[V]),
- 		ctimeExpiry:         ctimeExpiry,
- 		atimeExpiry:         atimeExpiry,
- 		expiryCheckInterval: interval,
- 	}
--	if ctimeExpiry != time.Duration(0) || atimeExpiry != time.Duration(0) {
--		go c.expiryService()
--	}
--	return c
- }
- 
- func (c *Cache[K, V]) Get(key K) (V, error) {
-@@ -74,27 +68,28 @@ func (c *Cache[K, V]) Get(key K) (V, error) {
- 		return zero, ferror.MakeError(ferror.ErrorNotFound,
- 			fmt.Sprintf("key '%v' not found", key))
- 	}
--	if c.IsOld(val) {
-+	now := time.Now()
-+	if c.expiredAt(val, now) {
- 		delete(c.cache, key)
- 		return zero, ferror.MakeError(ferror.ErrorNotFound,
- 			fmt.Sprintf("key '%v' expired (atime %v)", key, val.atime))
- 	}
- 	// update atime
--	val.atime = time.Now()
-+	val.atime = now
- 	return val.value, nil
- }
- 
--// if key exists in the cache, the new value is NOT set; instead an
--// error and the old value are returned
-+// Set inserts a missing or expired key. A live key returns its value and an error.
- func (c *Cache[K, V]) Set(key K, value V) (V, error) {
- 	c.lock.Lock()
- 	defer c.lock.Unlock()
- 
- 	now := time.Now()
--	if val, ok := c.cache[key]; ok {
-+	if val, ok := c.cache[key]; ok && !c.expiredAt(val, now) {
- 		val.atime = now
- 		return val.value, ferror.MakeError(ferror.ErrorNameExists, "key already exists")
- 	}
-+	c.scheduleSweep()
- 	c.cache[key] = &Value[V]{
- 		value: value,
- 		ctime: now,
-@@ -109,6 +104,7 @@ func (c *Cache[K, V]) Upsert(key K, value V) {
- 	defer c.lock.Unlock()
- 
- 	now := time.Now()
-+	c.scheduleSweep()
- 	c.cache[key] = &Value[V]{
- 		value: value,
- 		ctime: now,
-@@ -127,23 +123,37 @@ func (c *Cache[K, V]) Copy() map[K]V {
- 	c.lock.RLock()
- 	defer c.lock.RUnlock()
- 
-+	now := time.Now()
- 	mapCopy := make(map[K]V, len(c.cache))
- 	for k, v := range c.cache {
--		mapCopy[k] = v.value
-+		if !c.expiredAt(v, now) {
-+			mapCopy[k] = v.value
-+		}
- 	}
- 	return mapCopy
- }
- 
--func (c *Cache[K, V]) expiryService() {
--	ticker := time.NewTicker(c.expiryCheckInterval)
--	defer ticker.Stop()
--	for range ticker.C {
--		c.lock.Lock()
--		for k, v := range c.cache {
--			if c.IsOld(v) {
--				delete(c.cache, k)
--			}
-+// scheduleSweep runs under the write lock. Keep at most one timer pending
-+// and release the cache after its last entry expires.
-+func (c *Cache[K, V]) scheduleSweep() {
-+	if c.sweepPending || (c.ctimeExpiry == 0 && c.atimeExpiry == 0) {
-+		return
-+	}
-+	c.sweepPending = true
-+	time.AfterFunc(c.expiryCheckInterval, c.sweep)
-+}
++`poolenv` checks that a specialization uses one Environment revision from pod selection through cache publication.
++An update can publish a new revision for the next request.
++Building a pod template must leave the shared Environment annotations intact.
++The model covers one update and one specialization.
++It assumes callers do not mutate a published Environment.
 +
-+func (c *Cache[K, V]) sweep() {
-+	c.lock.Lock()
-+	defer c.lock.Unlock()
-+	c.sweepPending = false
-+	now := time.Now()
-+	for k, v := range c.cache {
-+		if c.expiredAt(v, now) {
-+			delete(c.cache, k)
- 		}
--		c.lock.Unlock()
-+	}
-+	if len(c.cache) != 0 {
-+		c.scheduleSweep()
- 	}
- }
-```
-
-**File**: `pkg/cache/cache_test.go` (modified, +41/-11)
-```diff
-@@ -8,8 +8,10 @@ import (
- 	"fmt"
- 	"sync"
- 	"testing"
-+	"testing/synctest"
- 	"time"
- 
-+	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 
- 	ferror "github.com/fission/fission/pkg/error"
-@@ -105,16 +107,44 @@ func TestCacheConcurrentAccess(t *testing.T) {
- }
- 
- func TestCacheExpiryService(t *testing.T) {
--	// expiry 200ms. interval should be 200ms (clamped to 100ms min).
--	c := MakeCache[string, string](200*time.Millisecond, 0)
--	_, err := c.Set("key", "val")
--	require.NoError(t, err)
--
--	// Sleep enough for expiry service to run.
--	// Interval is 200ms. Sleep 500ms.
--	time.Sleep(500 * time.Millisecond)
-+	t.Parallel()
-+	synctest.Test(t, func(t *testing.T) {
-+		c := MakeCache[string, string](200*time.Millisecond, 0)
-+		for range 2 {
-+			_, err := c.Set("key", "val")
-+			require.NoError(t, err)
-+			time.Sleep(500 * time.Millisecond)
-+			synctest.Wait()
-+			// Copy filters expired keys. Inspect storage to verify physical removal.
-+			assert.Empty(t, c.cache)
-+			assert.False(t, c.sweepPending)
-+		}
-+	})
-+}
- 
--	// Use Copy to check if item is still there without triggering lazy expiry
--	m := c.Copy()
--	require.Len(t, m, 0)
-+func TestCacheExpiryBeforeSweep(t *testing.T) {
-+	for _, tc := range []struct {
-+		name              string
-+		created, accessed time.Duration
-+	}{
-+		{name: "creation", created: 10 * time.Millisecond},
-+		{name: "access", accessed: 10 * time.Millisecond},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Parallel()
-+			synctest.Test(t, func(t *testing.T) {
-+				// Expiry is shorter than the 100 ms minimum sweep interval.
-+				c := MakeCache[string, string](tc.created, tc.accessed)
-+				c.Upsert("fn", "old")
-+				time.Sleep(11 * time.Millisecond)
-+				assert.Empty(t, c.Copy())
-+				prev, err := c.Set("fn", "new")
-+				assert.NoError(t, err)
-+				assert.Empty(t, prev)
-+				got, err := c.Get("fn")
-+				assert.NoError(t, err)
-+				assert.Equal(t, "new", got)
-+			})
-+		})
-+	}
- }
-```
-
-**File**: `pkg/cache/main_test.go` (modified, +1/-5)
-```diff
-@@ -11,9 +11,5 @@ import (
- )
- 
- func TestMain(m *testing.M) {
--	goleak.VerifyTestMain(m,
--		// expiryService runs for the lifetime of a Cache configured with an
--		// expiry, with no shutdown hook (tracked as a Phase 2 backlog item).
--		goleak.IgnoreTopFunction("github.com/fission/fission/pkg/cache.(*Cache[...]).expiryService"),
--	)
-+	goleak.VerifyTestMain(m)
- }
-```
-
-**File**: `pkg/throttler/main_test.go` (modified, +1/-4)
-```diff
-@@ -11,8 +11,5 @@ import (
- )
- 
- func TestMain(m *testing.M) {
--	goleak.VerifyTestMain(m,
--		// expiryService runs for the lifetime of a Throttler with no shutdown hook.
--		goleak.IgnoreTopFunction("github.com/fission/fission/pkg/throttler.(*Throttler).expiryService"),
--	)
-+	goleak.VerifyTestMain(m)
- }
-```
-
-**File**: `pkg/throttler/throttler.go` (modified, +3/-20)
-```diff
-@@ -26,15 +26,13 @@ type (
- 	}
- )
- 
--// MakeThrottler returns a throttler that able to limit total amounts of goroutines from
--// doing the same thing at the same time.
-+// MakeThrottler coalesces calls per key until the leader finishes or its TTL expires.
-+// RunOnce checks expiry on arrival and removes its own entry on return.
- func MakeThrottler(timeExpiry time.Duration) *Throttler {
--	t := &Throttler{
-+	return &Throttler{
- 		locks: make(map[string]*entry),
- 		ttl:   timeExpiry,
- 	}
--	go t.expiryService()
--	return t
- }
- 
- // RunOnce coalesces concurrent callers on resourceKey.
-@@ -99,18 +97,3 @@ func (t *Throttler) RunOnce[T any](resourceKey string, callbackFunc func(bool) (
- 
- 	return callbackFunc(true)
- }
--
--// expiryService periodically expires time-out locks.
--func (t *Throttler) expiryService() {
--	ticker := time.NewTicker(time.Minute)
--	defer ticker.Stop()
--	for range ticker.C {
--		t.mu.Lock()
--		for k, v := range t.locks {
--			if time.Since(v.createdAt) > t.ttl {
--				delete(t.locks, k)
--			}
--		}
--		t.mu.Unlock()
--	}
--}
-```
-
-**File**: `pkg/throttler/throttler_test.go` (modified, +2/-5)
-```diff
-@@ -164,13 +164,10 @@ func TestThrottler_Stress(t *testing.T) {
- 
- // TestThrottler_RunOnce_FollowerTimeout pins the follower path: a caller that
- // arrives while the leader's entry is live and outwaits the TTL gets the zero
--// value and an error, and never runs its callback. Runs in a synctest bubble
--// (no wall-clock sleeps), so the Throttler is built directly: MakeThrottler
--// would start expiryService on a minute ticker, a durably-blocked goroutine
--// that the bubble refuses to leave behind.
-+// value and an error, and never runs its callback.
- func TestThrottler_RunOnce_FollowerTimeout(t *testing.T) {
- 	synctest.Test(t, func(t *testing.T) {
--		th := &Throttler{locks: make(map[string]*entry), ttl: time.Second}
-+		th := MakeThrottler(time.Second)
- 
- 		leaderStarted := make(chan struct{})
- 		leaderRelease := make(chan struct{})
-```
-
-**File**: `pkg/tracker/tracker.go` (modified, +4/-4)
-```diff
-@@ -82,11 +82,11 @@ func (t *Tracker) SendEvent(ctx context.Context, e Event) error {
- 
- 	buf := bytes.NewBufferString(v.Encode())
- 	req, err := http.NewRequestWithContext(ctx, "POST", t.gaAPIURL, buf)
--	req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
--	req.Header.Add("User-Agent", "ga-tracker/1.0")
- 	if err != nil {
- 		return err
- 	}
-+	req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
-+	req.Header.Add("User-Agent", "ga-tracker/1.0")
- 	ctx, cancel := context.WithTimeoutCause(req.Context(), HTTP_TIMEOUT, fmt.Errorf("tracker request timeout (%f)s exceeded", HTTP_TIMEOUT.Seconds()))
- 	defer cancel()
- 
-@@ -97,9 +97,9 @@ func (t *Tracker) SendEvent(ctx context.Context, e Event) error {
- 	if err != nil {
- 		return err
- 	}
-+	defer resp.Body.Close()
- 	if resp.StatusCode != http.StatusOK {
- 		return errors.New("tracker.SendEvent: analytics response status not ok")
- 	}
--	defer resp.Body.Close()
--	return err
-+	return nil
- }
-```
-
-**File**: `pkg/tracker/tracker_test.go` (modified, +50/-35)
-```diff
-@@ -7,53 +7,34 @@ package tracker
- import (
- 	"encoding/json"
- 	"errors"
-+	"io"
- 	"log"
- 	"net/http"
- 	"net/http/httptest"
--	"os"
- 	"testing"
- 
- 	"github.com/stretchr/testify/require"
- )
- 
- func TestTracker(t *testing.T) {
- 	ctx := t.Context()
--	t.Run("NewTracker", func(test *testing.T) {
--		for _, test := range []struct {
--			name     string
--			gaAPIURl string
--			expected error
--		}{
--			{
--				name:     "GA Tracking ID should not be empty",
--				gaAPIURl: "",
--				expected: errors.New("tracker.NewTracker: GA_TRACKING_ID env not set"),
--			},
--			{
--				name:     "Tracker should initialize properly",
--				gaAPIURl: "/",
--				expected: nil,
--			},
--		} {
--			t.Run(test.name, func(testing *testing.T) {
--				if test.expected == nil {
--					os.Setenv(GA_TRACKING_ID, "UA-000000-2")
--					t, err := NewTracker()
--					require.Nil(testing, err)
--					require.NotNil(testing, t)
--				} else {
--					t, err := NewTracker()
--					require.Nil(testing, t)
--					require.NotNil(testing, err)
--					require.Equal(testing, err.Error(), test.expected.Error())
--				}
--			})
--		}
-+	t.Run("NewTracker", func(t *testing.T) {
-+		t.Run("missing tracking ID", func(t *testing.T) {
-+			t.Setenv(GA_TRACKING_ID, "")
-+			tr, err := NewTracker()
-+			require.Nil(t, tr)
-+			require.EqualError(t, err, "tracker.NewTracker: GA_TRACKING_ID env not set")
-+		})
-+		t.Run("configured tracking ID", func(t *testing.T) {
-+			t.Setenv(GA_TRACKING_ID, "UA-000000-2")
-+			tr, err := NewTracker()
-+			require.NoError(t, err)
-+			require.NotNil(t, tr)
-+		})
- 	})
- 
--	t.Run("SendEvent", func(test *testing.T) {
--
--		os.Setenv(GA_TRACKING_ID, "UA-000000-2")
-+	t.Run("SendEvent", func(t *testing.T) {
-+		t.Setenv(GA_TRACKING_ID, "UA-000000-2")
- 		tr, err := NewTracker()
- 		require.NoError(t, err)
- 		for _, test := range []struct {
-@@ -127,3 +108,37 @@ func mockHTTPServer(status int, body string) *httptest.Server {
- 	}
- 	return httptest.NewServer(http.HandlerFunc(f))
- }
++- `poolenv-reload.cfg` reads a different environment after pod selection and violates `E1OneEnvironment`.
++- `poolenv-alias.cfg` writes template annotations into the shared environment and violates `E2NoTemplateWrites`.
 +
-+func TestSendEventMalformedURL(t *testing.T) {
-+	t.Parallel()
-+	tr := &Tracker{gaAPIURL: "http://[invalid"}
-+	err := tr.SendEvent(t.Context(), Event{Category: "cli", Action: "create"})
-+	require.Error(t, err)
-+}
++## Pool Deployment changes
 +
-+type failedResponse struct {
-+	closed bool
-+}
++`pooldeployment` checks one writer and one competing change to a Deployment.
++A status change may have advanced the resource version since pool creation.
++The pool manager reads the current Deployment, checks its identity and sends its resource version with the update.
++A failed write leaves the previous environment active.
++Deletion checks the UID because a replacement can reuse the name.
++The model assumes atomic Kubernetes requests.
++The fake-client tests also check finalizers and the environment and image labels on startup adoption.
++Run `go test -race -run TestPoolDeployment ./pkg/executor/executortype/poolmgr`.
 +
-+func (r *failedResponse) Read([]byte) (int, error) { return 0, io.EOF }
++- `pooldeployment-adopt.cfg` accepts a replacement before the write and violates `P1KeepReplacement`.
++- `pooldeployment-delete.cfg` deletes by name alone and violates `P1KeepReplacement`.
++- `pooldeployment-blind.cfg` overwrites a concurrent update and violates `P2NoLostWrite`.
++- `pooldeployment-cached.cfg` reuses a stale resource version and violates `P3CurrentRead`.
++- `pooldeployment-error.cfg` publishes an unsuccessful update and violates `P4PublishOnSuccess`.
 +
-+func (r *failedResponse) Close() error {
-+	r.closed = true
-+	return nil
-+}
++## Pool selectors
 +
-+func (r *failedResponse) RoundTrip(*http.Request) (*http.Response, error) {
-+	return &http.Response{StatusCode: http.StatusServiceUnavailable, Body: r}, nil
-+}
++The `poolselector` model checks one Environment with a plain pool and two possible image hashes.
++It checks that label edits preserve the selector and that the pod template still matches it.
++New plain pools exclude image pods even when the Environment has a reserved hash label.
++Legacy Deployments keep their original selectors until recreation.
++This pins any user labels in those selectors on warm pods and leaves legacy plain selectors broad.
++The model excludes controller timing and assumes valid initial pool identity.
++See `TestPoolSelector`, `TestLegacyPoolSelector`, and the Kubernetes test `TestEnvPoolsizeUpdate`.
 +
-+func TestSendEventClosesFailedResponse(t *testing.T) {
-+	// This test replaces the process-wide client and must run serially.
-+	body := &failedResponse{}
-+	original := http.DefaultClient
-+	t.Cleanup(func() { http.DefaultClient = original })
-+	http.DefaultClient = &http.Client{Transport: body}
-+	tr := &Tracker{gaAPIURL: "http://tracker.invalid"}
-+	err := tr.SendEvent(t.Context(), Event{Category: "cli", Action: "create"})
-+	require.ErrorContains(t, err, "response status not ok")
-+	require.True(t, body.closed)
-+}
-```
-
----
-
-### Incident Patch 3: `7d7ce340` (2026-12-17)
-**Commit Message**: integration: stabilize cold Go builds and remove the public proxy dependency (#3769)
-
-* integration: allow five minutes for cold Go plugin builds
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* integration: serve the Go fixture dependency from a local module proxy
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `test/integration/framework/package.go` (modified, +2/-2)
-```diff
-@@ -165,12 +165,12 @@ func (ns *TestNamespace) PackageBuildTimestamp(t *testing.T, ctx context.Context
- // and re-runs the build, advancing LastUpdateTimestamp on success. This
- // helper is race-free: it ignores any "succeeded" status that was already
- // present from the prior build.
--func (ns *TestNamespace) WaitForPackageRebuiltSince(t *testing.T, ctx context.Context, pkgName string, since metav1.Time) {
-+func (ns *TestNamespace) WaitForPackageRebuiltSince(t *testing.T, ctx context.Context, pkgName string, since metav1.Time, timeout time.Duration) {
- 	t.Helper()
- 	var lastStatus fv1.BuildStatus
- 	var lastTs metav1.Time
- 	var lastLog string
--	err := wait.PollUntilContextTimeout(ctx, 1*time.Second, 3*time.Minute, true, func(c context.Context) (bool, error) {
-+	err := wait.PollUntilContextTimeout(ctx, 1*time.Second, timeout, true, func(c context.Context) (bool, error) {
- 		p, err := ns.f.fissionClient.CoreV1().Packages(ns.Name).Get(c, pkgName, metav1.GetOptions{})
- 		if apierrors.IsNotFound(err) {
- 			return false, nil
-```
-
-**File**: `test/integration/suites/common/buildermgr_test.go` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ func TestBuilderMgr(t *testing.T) {
- 		prevBuildTs := ns.PackageBuildTimestamp(t, ctx, pkgName)
- 		ns.CLI(t, ctx, "fn", "update", "--name", fnName, "--src", srcZip)
- 
--		ns.WaitForPackageRebuiltSince(t, ctx, pkgName, prevBuildTs)
-+		ns.WaitForPackageRebuiltSince(t, ctx, pkgName, prevBuildTs, 3*time.Minute)
- 
- 		body := f.Router(t).GetEventually(t, ctx, routePath, framework.BodyContains("a: 1"))
- 		require.Contains(t, body, "a: 1", "router response should still contain rendered yaml after rebuild")
-```
-
-**File**: `test/integration/suites/common/go_env_test.go` (modified, +40/-33)
-```diff
-@@ -9,27 +9,30 @@ package common_test
- import (
- 	"archive/zip"
- 	"context"
--	"io/fs"
- 	"os"
- 	"path/filepath"
--	"strings"
- 	"testing"
- 	"time"
- 
- 	"github.com/stretchr/testify/require"
- 
-+	fv1 "github.com/fission/fission/pkg/apis/core/v1"
- 	"github.com/fission/fission/test/integration/framework"
- 	"github.com/fission/fission/test/integration/testdata"
- )
- 
-+// A fresh Go builder compiles the standard library for plugin mode.
-+// Concurrent cold builds on CI runners can exceed the default three minutes.
-+const coldGoBuildTimeout = 5 * time.Minute
++- `poolselector-mutable.cfg` includes editable labels in a new selector and violates `Immutable`.
++- `poolselector-overlap.cfg` lets a new plain pool select image pods and violates `Isolated`.
++- `poolselector-legacy.cfg` replaces a legacy selector during an update and violates `Immutable`.
++- `poolselector-hash.cfg` copies an Environment image hash into a plain pod and violates `Routing`.
 +
- // TestGoEnv is the Go port of test/tests/test_environments/test_go_env.sh.
- // Two scenarios share one Environment + builder:
- //
- //  1. Single-file source: hello.go returns "Hello, world!". Build it,
- //     wire up both a poolmgr fn and a newdeploy fn pointing at the same
- //     package, hit each via HTTP and assert "Hello".
- //  2. Multi-file Go module: zip up module-example/ (main.go + go.mod +
--//     go.sum, depending on golang.org/x/example), build it, swap both
-+//     go.sum and a file proxy for example.org/stringutil), build it, swap both
- //     fns to the new package via `fn update --pkg`, and assert "Vendor".
- //
- // Two consecutive package builds + a go-mod download in CI; budget the
-@@ -61,7 +64,7 @@ func TestGoEnv(t *testing.T) {
- 	ns.CreatePackage(t, ctx, framework.PackageOptions{
- 		Name: pkgV1, Env: envName, Src: helloPath,
- 	})
--	ns.WaitForPackageBuildSucceeded(t, ctx, pkgV1)
-+	ns.WaitForPackageBuildStatus(t, ctx, pkgV1, fv1.BuildStatusSucceeded, coldGoBuildTimeout)
- 
- 	ns.CreateFunction(t, ctx, framework.FunctionOptions{
- 		Name: fnPM, Env: envName, Pkg: pkgV1, Entrypoint: "Handler",
-@@ -78,17 +81,12 @@ func TestGoEnv(t *testing.T) {
- 	bodyND := f.Router(t).GetEventually(t, ctx, "/"+fnND, framework.BodyContains("Hello"))
- 	require.Contains(t, bodyND, "Hello")
- 
--	// Phase 2 — multi-file go module. main.go + go.mod + go.sum at the
--	// archive root (no top-level dir; mirrors `cd module-example && zip -r out *`).
--	//
--	// The vendored fixtures are stored as go.mod.txt / go.sum.txt because
--	// Go's //go:embed excludes files from a nested module — a literal
--	// `go.mod` would make `module_example/` look like a separate module
--	// and the entire directory would be skipped on embed.
-+	// Phase 2 exercises the normal Go builder with a local module proxy.
-+	// The package still requires a module download and checksum validation.
- 	pkgV2 := "go-pkg-v2-" + ns.ID
- 	modZip := zipModuleExample(t)
- 	ns.CreatePackage(t, ctx, framework.PackageOptions{
--		Name: pkgV2, Env: envName, Src: modZip,
-+		Name: pkgV2, Env: envName, Src: modZip, BuildCmd: "sh build.sh",
- 	})
- 	ns.WaitForPackageBuildSucceeded(t, ctx, pkgV2)
- 
-@@ -101,34 +99,43 @@ func TestGoEnv(t *testing.T) {
- 	require.Contains(t, bodyND, "Vendor")
- }
- 
--// zipModuleExample packs testdata/go/module_example/* into a flat zip,
--// stripping the `.txt` suffix from go.mod.txt / go.sum.txt so the builder
--// sees a real Go module on disk.
-+// zipModuleExample includes a one-version file proxy so the builder needs
-+// no external DNS or network access. Store module files with a .txt suffix
-+// because go:embed skips nested modules.
- func zipModuleExample(t *testing.T) string {
- 	t.Helper()
- 	dst := filepath.Join(t.TempDir(), "module.zip")
- 	out, err := os.Create(dst)
- 	require.NoError(t, err)
- 	defer out.Close()
- 	zw := zip.NewWriter(out)
--	require.NoError(t, fs.WalkDir(testdata.FS, "go/module_example", func(p string, d fs.DirEntry, err error) error {
--		if err != nil || d.IsDir() {
--			return err
--		}
--		b, err := testdata.FS.ReadFile(p)
--		if err != nil {
--			return err
--		}
--		name := strings.TrimSuffix(filepath.Base(p), ".txt")
--		fh := &zip.FileHeader{Name: name, Method: zip.Deflate}
--		fh.SetMode(0o644)
--		w, err := zw.CreateHeader(fh)
--		if err != nil {
--			return err
--		}
--		_, err = w.Write(b)
--		return err
--	}))
-+	add := func(z *zip.Writer, name string, data []byte) {
-+		t.Helper()
-+		w, err := z.Create(name)
-+		require.NoError(t, err)
-+		_, err = w.Write(data)
-+		require.NoError(t, err)
-+	}
-+	read := func(name string) []byte {
-+		t.Helper()
-+		data, err := testdata.FS.ReadFile("go/module_example/" + name)
-+		require.NoError(t, err)
-+		return data
-+	}
-+	add(zw, "main.go", read("main.go"))
-+	add(zw, "go.mod", read("go.mod.txt"))
-+	add(zw, "go.sum", read("go.sum.txt"))
-+	add(zw, "build.sh", read("build.sh"))
-+	const prefix = "proxy/example.org/stringutil/@v/v1.0.0"
-+	mod := read("dependency/go.mod.txt")
-+	add(zw, prefix+".mod", mod)
-+	add(zw, prefix+".info", []byte(`{"Version":"v1.0.0","Time":"2026-01-01T00:00:00Z"}`))
-+	archive, err := zw.Create(prefix + ".zip")
-+	require.NoError(t, err)
-+	module := zip.NewWriter(archive)
-+	add(module, "example.org/stringutil@v1.0.0/go.mod", mod)
-+	add(module, "example.org/stringutil@v1.0.0/reverse.go", read("dependency/reverse.go.txt"))
-+	require.NoError(t, module.Close())
- 	require.NoError(t, zw.Close())
- 	return dst
- }
++## Async version pins
++
++`asyncpin` models one queued call to v1 after the live function moves to v2.
++A router can miss the v1 route while v1 still exists.
++Only a marked route miss and a direct API read that confirms deletion permit a call to v2.
++A live version or a failed read keeps the pin for retry.
++The model checks one retry after recovery and assumes version names are stable.
++It excludes ambiguous network failures after execution.
++
++- `asyncpin-miss.cfg` treats a route miss as deletion and violates `Pinned`.
++- `asyncpin-error.cfg` falls back after a failed read and violates `Pinned`.
++- `asyncpin-marker.cfg` retries a function-generated 404 on v2 and violates `SingleCall`.
 ```
 
-**File**: `test/integration/suites/common/huge_response_test.go` (modified, +2/-1)
+**File**: `docs/rfc/specs/asyncpin-error.cfg` (added, +7/-0)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 
- 	"github.com/stretchr/testify/require"
- 
-+	fv1 "github.com/fission/fission/pkg/apis/core/v1"
- 	"github.com/fission/fission/test/integration/framework"
- 	"github.com/fission/fission/test/integration/testdata"
- )
-@@ -54,7 +55,7 @@ func TestHugeResponse(t *testing.T) {
- 		Entrypoint: "Handler",
- 	})
- 	pkgName := ns.FunctionPackageName(t, ctx, fnName)
--	ns.WaitForPackageBuildSucceeded(t, ctx, pkgName)
-+	ns.WaitForPackageBuildStatus(t, ctx, pkgName, fv1.BuildStatusSucceeded, coldGoBuildTimeout)
- 
- 	ns.CreateRoute(t, ctx, framework.RouteOptions{
- 		Function: fnName,
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    VerifyGone = TRUE
++    FailClosed = FALSE
++    CheckMarker = TRUE
++INVARIANT Pinned SingleCall Recovered
 ```
 
-**File**: `test/integration/suites/common/kubectl_test.go` (modified, +2/-1)
+**File**: `docs/rfc/specs/asyncpin-marker.cfg` (added, +7/-0)
 ```diff
-@@ -114,7 +114,8 @@ func TestKubectlApply(t *testing.T) {
- 		return uerr
- 	}), "reset package %q build status to pending", pkgName)
- 
--	ns.WaitForPackageRebuiltSince(t, ctx, pkgName, since)
-+	// The invalid URL failed before compilation, so the Go build cache is still cold.
-+	ns.WaitForPackageRebuiltSince(t, ctx, pkgName, since, coldGoBuildTimeout)
- 
- 	// Phase 3 — wire up a Function pointing at the fixed package, no
- 	// HTTPTrigger needed: the router exposes /fission-function/<fn>
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    VerifyGone = TRUE
++    FailClosed = TRUE
++    CheckMarker = FALSE
++INVARIANT Pinned SingleCall Recovered
 ```
 
-**File**: `test/integration/suites/common/oci_test.go` (modified, +1/-1)
+**File**: `docs/rfc/specs/asyncpin-miss.cfg` (added, +7/-0)
 ```diff
-@@ -369,7 +369,7 @@ func TestOCIPackageGoCompiled(t *testing.T) {
- 	ns.CreatePackage(t, ctx, framework.PackageOptions{
- 		Name: srcPkg, Env: envName, Src: helloPath,
- 	})
--	ns.WaitForPackageBuildSucceeded(t, ctx, srcPkg)
-+	ns.WaitForPackageBuildStatus(t, ctx, srcPkg, fv1.BuildStatusSucceeded, coldGoBuildTimeout)
- 
- 	// Download the built deploy artifact. The image must hold what an
- 	// EXTRACTED deploy archive holds, so a zip artifact (the Go builder
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    VerifyGone = FALSE
++    FailClosed = TRUE
++    CheckMarker = TRUE
++INVARIANT Pinned SingleCall Recovered
 ```
 
-**File**: `test/integration/testdata/go/module_example/build.sh` (added, +8/-0)
+**File**: `docs/rfc/specs/asyncpin.cfg` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    VerifyGone = TRUE
++    FailClosed = TRUE
++    CheckMarker = TRUE
++INVARIANT Pinned SingleCall Recovered
+```
+
+**File**: `docs/rfc/specs/asyncpin.tla` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++--------------------------- MODULE asyncpin ---------------------------
++(* An enqueue pins v1. The live Function now serves v2. A router replica
++   may lack the v1 route even while v1 exists. One retry is modeled. *)
++EXTENDS Naturals, Sequences
++CONSTANTS VerifyGone, FailClosed, CheckMarker
++VARIABLES version, route, readOK, phase, attempts, called
++vars == <<version, route, readOK, phase, attempts, called>>
++Init ==
++    /\ version \in {"live", "deleted"}
++    /\ route \in {"miss", "function404", "ok"}
++    /\ readOK \in BOOLEAN
++    /\ phase = "post" /\ attempts = 0 /\ called = <<>>
++
++Post ==
++    /\ phase = "post"
++    /\ called' = IF route = "miss" THEN called ELSE Append(called, "v1")
++    /\ phase' = IF route = "miss" \/ (~CheckMarker /\ route = "function404")
++                THEN "check" ELSE "done"
++    /\ attempts' = attempts + 1
++    /\ UNCHANGED <<version, route, readOK>>
++
++Check ==
++    /\ phase = "check"
++    /\ LET fallback == ~VerifyGone \/ (readOK /\ version = "deleted") \/ (~readOK /\ ~FailClosed)
++       IN /\ called' = IF fallback THEN Append(called, "v2") ELSE called
++          /\ phase' = IF fallback THEN "done" ELSE "retry"
++    /\ UNCHANGED <<version, route, readOK, attempts>>
++
++Recover ==
++    /\ phase = "retry" /\ attempts = 1
++    /\ readOK' = TRUE
++    /\ route' = IF version = "live" THEN "ok" ELSE "miss"
++    /\ phase' = "post"
++    /\ UNCHANGED <<version, called, attempts>>
++
++Next == Post \/ Check \/ Recover
++Pinned == (called = <<"v2">>) => (version = "deleted" /\ readOK)
++SingleCall == Len(called) <= 1
++Recovered == attempts = 2 /\ phase \in {"done", "retry"} => Len(called) = 1
++=======================================================================
+```
+
+**File**: `docs/rfc/specs/pooldeployment-adopt.cfg` (added, +8/-0)
 ```diff
 @@ -0,0 +1,8 @@
-+#!/bin/sh
-+# SPDX-FileCopyrightText: The Fission Authors
-+#
-+# SPDX-License-Identifier: Apache-2.0
-+
-+set -eu
-+export GOPROXY="file://$PWD/proxy"
-+exec build
++INIT Init
++NEXT Next
++CONSTANTS FreshRead = TRUE
++          MatchUID = FALSE
++          UseVersion = TRUE
++          DeleteUID = TRUE
++          PublishOnError = FALSE
++INVARIANTS P1KeepReplacement
 ```
 
-**File**: `test/integration/testdata/go/module_example/dependency/go.mod.txt` (added, +3/-0)
+---
+
+### Incident Patch 2: `26780221` (2026-12-22)
+**Commit Message**: Versioning: detect environment drift and reconcile same-name replacements (#3773)
+
+* versioning: reconcile environment drift across alias cache updates
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* versioning: handle same-name replacements in publishing and retention
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* specs: check alias drift and concurrent status writes with TLC
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/tlc.yaml` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+module example.org/stringutil
+@@ -8,6 +8,7 @@ on:
+       - 'docs/rfc/specs/**'
+       - 'pkg/executor/funcreconciler/**'
+       - 'pkg/executor/executortype/poolmgr/reconciler*.go'
++      - 'pkg/versioning/aliascontroller*.go'
+       - 'pkg/statestore/**'
+       - 'pkg/workflow/**'
+       - 'hack/run-tlc.sh'
+@@ -19,6 +20,7 @@ on:
+       - 'docs/rfc/specs/**'
+       - 'pkg/executor/funcreconciler/**'
+       - 'pkg/executor/executortype/poolmgr/reconciler*.go'
++      - 'pkg/versioning/aliascontroller*.go'
+       - 'pkg/statestore/**'
+       - 'pkg/workflow/**'
+       - 'hack/run-tlc.sh'
+```
+
+**File**: `docs/rfc/specs/README.md` (modified, +15/-0)
+```diff
+@@ -16,6 +16,7 @@ The specs are the design source of truth for these protocols: change the protoco
+ | `aliasrefresh.tla` | Sticky keys and replacement alias weights on both listeners | RFC-0013 and RFC-0025 |
+ | `funcdispatch.tla` | Function deletion, backend transitions and finalizer retries | Executor |
+ | `poolreplay.tla` | Repeated Function events after pod adoption | Pool manager |
++| `aliasdrift.tla` | Environment changes during alias resolution | RFC-0025 |
+ 
+ ## RFC-0024 async dispatcher
+ 
+@@ -149,3 +150,17 @@ A generation change or a separate configuration refresh must recycle the pod.
+ The model excludes alias retention and assumes a stable Function UID.
+ 
+ - `poolreplay-blind.cfg` refreshes on every repeat observation and violates `ReplaySafe`.
 +
-+go 1.16
++## Alias resolution and environment changes
++
++`aliasdrift` checks both orders of an environment update and the first resolved target reaching the alias cache.
++A name pin permits the environment watch to enqueue immediately from the spec.
++A digest pin requires another reconciliation when the resolved name becomes visible.
++Once both events arrive and the queue drains, the alias must report the changed generation.
++The model separately checks that an outdated status patch cannot overwrite a concurrent target edit.
++It assumes a visible version snapshot, successful cache reads and delivery of both events.
++It excludes permanent watch failures and changes to multiple environments.
++
++- `aliasdrift-name.cfg` ignores the named target until resolution reaches the cache and violates `NameMapped`.
++- `aliasdrift-target.cfg` drops a digest resolution event and violates `Converged`.
++- `aliasdrift-patch.cfg` accepts a stale status patch and violates `CurrentWrite`.
+```
+
+**File**: `docs/rfc/specs/aliasdrift-name.cfg` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++  ReadSpec = FALSE
++  WatchTarget = TRUE
++  GuardPatch = TRUE
++INVARIANT NameMapped Converged CurrentWrite
+```
+
+**File**: `docs/rfc/specs/aliasdrift-patch.cfg` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++  ReadSpec = TRUE
++  WatchTarget = TRUE
++  GuardPatch = FALSE
++INVARIANT NameMapped Converged CurrentWrite
+```
+
+**File**: `docs/rfc/specs/aliasdrift-target.cfg` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++  ReadSpec = TRUE
++  WatchTarget = FALSE
++  GuardPatch = TRUE
++INVARIANT NameMapped Converged CurrentWrite
+```
+
+**File**: `docs/rfc/specs/aliasdrift.cfg` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++  ReadSpec = TRUE
++  WatchTarget = TRUE
++  GuardPatch = TRUE
++INVARIANT NameMapped Converged CurrentWrite
+```
+
+**File**: `docs/rfc/specs/aliasdrift.tla` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++------------------------- MODULE aliasdrift -------------------------
++(* A status write has resolved the target against generation one. The
++   environment and alias informers may observe their updates in either order.
++   One in-flight status patch may also race a spec update. *)
++CONSTANTS ReadSpec, WatchTarget, GuardPatch
++VARIABLES pin, seen, env, queued, drift, stale, wrote
++vars == <<pin,seen,env,queued,drift,stale,wrote>>
++Init ==
++    /\ pin \in {"name","digest"}
++    /\ seen = FALSE /\ env = FALSE /\ queued = FALSE /\ drift = FALSE
++    /\ stale \in BOOLEAN /\ wrote = FALSE
++Environment ==
++    /\ ~env
++    /\ env' = TRUE
++    /\ queued' = (queued \/ seen \/ (pin = "name" /\ ReadSpec))
++    /\ UNCHANGED <<pin,seen,drift,stale,wrote>>
++Target ==
++    /\ ~seen
++    /\ seen' = TRUE
++    /\ queued' = (queued \/ WatchTarget)
++    /\ UNCHANGED <<pin,env,drift,stale,wrote>>
++Drain ==
++    /\ queued
++    /\ drift' = env
++    /\ queued' = FALSE
++    /\ UNCHANGED <<pin,seen,env,stale,wrote>>
++Patch ==
++    /\ ~wrote /\ (~stale \/ ~GuardPatch)
++    /\ wrote' = TRUE
++    /\ UNCHANGED <<pin,seen,env,queued,drift,stale>>
++Next == Environment \/ Target \/ Drain \/ Patch
++NameMapped == pin = "name" /\ env /\ ~seen => queued \/ drift
++Converged == env /\ seen /\ ~queued => drift
++CurrentWrite == wrote => ~stale
++====================================================================
+```
+
+**File**: `hack/run-tlc.sh` (modified, +4/-1)
+```diff
+@@ -63,7 +63,7 @@ tlc() {
+ 
+ fail=0
+ 
+-for cfg in queue.cfg workflowfold.cfg workflowbranch.cfg eventlogsub.cfg quota.cfg aliasgc.cfg routeowner.cfg aliasowner.cfg aliasrefresh.cfg funcdispatch.cfg poolreplay.cfg; do
++for cfg in queue.cfg workflowfold.cfg workflowbranch.cfg eventlogsub.cfg quota.cfg aliasgc.cfg routeowner.cfg aliasowner.cfg aliasrefresh.cfg funcdispatch.cfg poolreplay.cfg aliasdrift.cfg; do
+   spec="$(basename "${cfg}" .cfg).tla"
+   echo "=== TLC (must pass): ${cfg} ==="
+   if tlc "${cfg}" "${spec}"; then
+@@ -85,6 +85,9 @@ for pair in "queue-unguarded:NoOrphanedCurrentDelivery" \
+   "funcdispatch-uid:ReplacementProtected" \
+   "funcdispatch-drain:DrainSafe" \
+   "poolreplay-blind:ReplaySafe" \
++  "aliasdrift-name:NameMapped" \
++  "aliasdrift-target:Converged" \
++  "aliasdrift-patch:CurrentWrite" \
+   "aliasrefresh-cascade:StickyCurrent" \
+   "aliasrefresh-sticky:StickyCurrent" \
+   "aliasrefresh-internal:SplitCurrent" \
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3774** (2026-12-22): PoolMgr: preserve Deployment identity and selectors, and keep async delivery pinned during route updates (@sanketsudake)
+- **PR #3773** (2026-12-22): Versioning: detect environment drift and reconcile same-name replacements (@sanketsudake)
+- **PR #3772** (2026-12-22): Executor: retry Function cleanup and preserve warm pods on replay (@sanketsudake)
+- **PR #3770** (2026-12-22): Refresh alias routes and reject versions from a replaced Function (@sanketsudake)
 - **PR #3769** (2026-12-17): integration: stabilize cold Go builds and remove the public proxy dependency (@sanketsudake)
 - **PR #3768** (2026-12-17): Align benchmark dependencies and check both Go modules in CI (@sanketsudake)
-- **PR #3767** (2026-12-17): Release idle cache and throttler resources and close failed tracker responses (@sanketsudake)
-- **PR #3766** (2026-12-17): Stop the envtest control plane after the preupgrade client test (@sanketsudake)
-- **PR #3765** (2026-12-17): Preserve HTTP 408, 499, and 503 when converting Fission errors (@sanketsudake)
-- **PR #3764** (2026-12-17): Keep CLI environment overrides out of integration test logs (@sanketsudake)
 
 ---
 
@@ -1875,48 +1476,37 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. error): preserve timeout, cancellation and unavailable HTTP statuses
+## X. Preserve pool Deployment identity and async version pins
 
 **RULE**:
-When implementing operations in `pkg/error/httperror.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/tlc.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a8c463a`: error): preserve timeout, cancellation and unavailable HTTP statuses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f11a1d6`: Preserve pool Deployment identity and async version pins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/error/httperror.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tlc.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	case http.StatusServiceUnavailable:
-		errCode = ErrorServiceUnavailable
-	case statusClientClosedRequest:
-		errCode = ErrorClientClosedRequest
-	case ErrorRequestTimeout:
-		code = http.StatusRequestTimeout
-	case ErrorServiceUnavailable:
-		code = http.StatusServiceUnavailable
-	case ErrorClientClosedRequest:
-		code = statusClientClosedRequest
-// Nonstandard status used when the caller cancels the request.
-const statusClientClosedRequest = 499
-
-	ErrorServiceUnavailable
-	ErrorClientClosedRequest
-	"Too many requests",
-	"Service unavailable",
-	"Client closed request",
+      - 'pkg/executor/executortype/poolmgr/**'
+      - 'pkg/router/async.go'
+      - 'pkg/router/asyncinvoke/deliverer*.go'
+      - 'pkg/executor/executortype/poolmgr/**'
+      - 'pkg/router/async.go'
+      - 'pkg/router/asyncinvoke/deliverer*.go'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
+      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a8c463a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f11a1d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

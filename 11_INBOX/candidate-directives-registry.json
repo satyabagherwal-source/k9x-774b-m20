@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T15:26:14.040Z",
+  "last_updated": "2026-12-22T15:41:04.330Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179841,6 +179841,35 @@
       "source_repo": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7469C1-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-FETL",
+      "directive_title": "Preserve pool Deployment identity and async version pins",
+      "source_repo": "fission-fission-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FETL-preserve-pool-deployment-identity-and-async-version-pins.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-FEA09B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FEA09B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-81333E",
+      "directive_title": "Preserve pool Deployment identity and async version pins",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "fission-fission",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-81333E-preserve-pool-deployment-identity-and-as.md",
       "staged_date": "2026-12-22"
     }
   ]

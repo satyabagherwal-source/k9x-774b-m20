@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T15:26:14.475Z",
-  "total_verified_learnings": 9387,
+  "last_updated": "2026-12-22T15:41:05.351Z",
+  "total_verified_learnings": 9388,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39683,
+  "total_items": 39689,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -289876,7 +289876,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
       "source_version": "hf-liquidai-lfm3-1.7b-gguf",
-      "content_hash": "17c6327bfce3939449923a9a2b110c9bbc2052a176376935ae4fecd251729a03",
+      "content_hash": "decf57e1b7c0f51dfe646a7618b18e7d45b66b8532fcb397ab82d3893a828c67",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md",
       "promoted_rules": [],
@@ -289885,7 +289885,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:55:48.911Z",
+      "verified_at": "2026-12-22T15:40:44.958Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289902,9 +289902,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
       "source_version": "hf-liquidai-lfm3-1.7b-gguf",
-      "content_hash": "ef8ac85fb34baf6bb5f0b109a18d24d5036ec3d5588062ba8fac6ec11602063c",
+      "content_hash": "8ba6071daf760c7fe3d2094899dfa62a63b5ddb7085f83393691d4e491419f29",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T18:55:49.732Z"
+      "persisted_at": "2026-12-22T15:40:46.049Z"
     },
     "rule-8870": {
       "learning_id": "rule-8870",
@@ -289940,9 +289940,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-1.7b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1dc2cc9280d8e0913426a3318bff1f897c75a194c19cd114ce5cebb201906ccb",
+      "content_hash": "7365a0ca7fb323a45135d53b8ba74016b19115c3b9d4d9074d4d504cdfcbbab6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T18:56:06.638Z"
+      "persisted_at": "2026-12-22T15:41:02.937Z"
     },
     "learn-github-saffsanity-sill": {
       "learning_id": "learn-github-saffsanity-sill",
@@ -529184,14 +529184,19 @@
       "slug": "fission-fission",
       "platform": "github",
       "source_url": "https://github.com/fission/fission",
-      "source_version": "7d7ce340",
-      "content_hash": "63f552a525d5a24bb86f491055319f7a3cf30b7dc281e7cd664a3b8d1129f10c",
+      "source_version": "8f11a1d6",
+      "content_hash": "4008ffca55e49120dcac8e784093ac43e67ecbec9d388fab71468ba5ada16111",
       "dossier_path": "07_PROJECT_LEARNING/fission-fission-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fission-fission-learnings.md",
       "promoted_rules": [
         {
           "number": 14680,
           "title": "preserve timeout, cancellation and unavailable HTTP statuses",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15460,
+          "title": "Preserve pool Deployment identity and async version pins",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -529200,7 +529205,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T22:18:11.417Z",
+      "verified_at": "2026-12-22T15:40:55.668Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -529254,10 +529259,10 @@
       "relative_path": "08_VERIFICATION/fission-fission-verification-protocol-empirical-defect-shield-for-fission-fissio.md",
       "title": "Verification Protocol: Empirical Defect Shield for fission/fission",
       "repository": "fission/fission",
-      "source_version": "7d7ce340",
-      "content_hash": "a8ea7268b918e9b159c5a10937e9c0812bfe3581bb4d24960f8babbfd1f84ea4",
+      "source_version": "8f11a1d6",
+      "content_hash": "43c6552ef221122c97595336fffd33755cbe1371ef8c09fbd4e358978c538db0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:18:13.473Z"
+      "persisted_at": "2026-12-22T15:40:57.757Z"
     },
     "candidate_directive-error-preserve-timeout-cancellation-and-unavailable-http-statuses": {
       "item_id": "candidate_directive-error-preserve-timeout-cancellation-and-unavailable-http-statuses",
@@ -529291,9 +529296,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fission-fission-learnings",
       "repository": "fission-fission-learnings",
       "source_version": "HEAD",
-      "content_hash": "956398f30d7eb966fadcc65463e48276947f5517d3d37cc56abcf42873d6f409",
+      "content_hash": "f6e9e177b728259fae5723212f9f01b8f4927fba8fe218a64fbba187ae7194a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:18:23.061Z"
+      "persisted_at": "2026-12-22T15:41:05.351Z"
     },
     "rule-14681": {
       "learning_id": "rule-14681",
@@ -557866,6 +557871,95 @@
       "content_hash": "facfbd3e35c35d9ff50353a56d51f24af7a7fd4230c09f2c3b006247ee709c5f",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T15:26:12.903Z"
+    },
+    "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
+      "learning_id": "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "slug": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf",
+      "content_hash": "968e7fc8cc3dba62735302fb70edcfa542deb7d92e4aecb5a152d1c3e3cbf9fd",
+      "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-22T15:40:43.772Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15460": {
+      "learning_id": "rule-15460",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15460,
+      "title": "Preserve pool Deployment identity and async version pins",
+      "source_url": "https://github.com/fission/fission",
+      "source_version": "8f11a1d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T15:40:55.668Z"
+    },
+    "candidate_directive-preserve-pool-deployment-identity-and-async-version-pins": {
+      "item_id": "candidate_directive-preserve-pool-deployment-identity-and-async-version-pins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FETL-preserve-pool-deployment-identity-and-async-version-pins.md",
+      "title": "Preserve pool Deployment identity and async version pins",
+      "repository": "fission-fission-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3c686d01bdc6282e66ff257825aefbce70d940f774e9a6e8f3d4783030d93bb6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T15:41:04.330Z"
+    },
+    "domain_intelligence-architecture-intelligence-fission-fission-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-fission-fission-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
+      "title": "Architecture Intelligence: fission/fission Core Invariants",
+      "repository": "fission/fission",
+      "source_version": "8f11a1d6",
+      "content_hash": "2a95ee0eae9aecfd4dc9b5b4b7ed4fcd9390fc4ed725ff2d25c5bd7f50ff20ec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T15:40:57.307Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-learnings-research-knowledge-in.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "147ba0a64b0252b26128423589b83e75ad673245a84b98b0bd122cf532de07d9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T15:41:01.845Z"
+    },
+    "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-learnings-architecture-intelligence-fission-fission-learnings-co.md",
+      "title": "Architecture Intelligence: fission-fission-learnings Core Invariants",
+      "repository": "fission-fission-learnings",
+      "source_version": "HEAD",
+      "content_hash": "668d582b2ad44918ac9912d7ea4afdea66f3fe6289e2767ee8b4196f9725be8a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T15:41:04.858Z"
     }
   },
   "ai-builder-brain": {
