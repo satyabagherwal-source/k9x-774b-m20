@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T04:59:52.621Z",
+  "last_updated": "2026-12-22T05:12:44.946Z",
   "total_records": 4596,
   "domains": {
     "A": {
@@ -26971,8 +26971,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "38bb4c427b2c9d3dbb26c978ea4a66dc77157a09af76a7d5743e923dc967ba5c",
-      "created_at": "2026-12-20T22:06:48.219Z"
+      "content_hash": "2fabcc59698a21b61a285e22fb948c9602b0b8e6246f67cbc84be9a4f5c70c6a",
+      "created_at": "2026-12-22T05:12:37.044Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -30708,8 +30708,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-14B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-14b-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants.md",
       "repository": "Qwen/Qwen3-14B",
-      "content_hash": "4fa586ce075a2205a7491eaa7da5cb7defebad1b9afbbb88e6cb8732b6c738f1",
-      "created_at": "2026-12-08T05:33:17.390Z"
+      "content_hash": "cfc6819b5a90dcd74b8de0b2c793fe854b1d4c159bcb62559fc9b1a0d099a050",
+      "created_at": "2026-12-22T05:12:21.446Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-core-inva",
@@ -30726,8 +30726,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-14b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-14b-le.md",
       "repository": "hf-qwen-qwen3-14b-learnings",
-      "content_hash": "74afe0401f59bc552aad2b4f27c8687d48a4b9f808ac77e11316c7c23cd2170c",
-      "created_at": "2026-12-08T05:33:36.900Z"
+      "content_hash": "e562b054886bcf9372470b12d039599eb99aac97df0e45b68610603d9d301c23",
+      "created_at": "2026-12-22T05:12:40.877Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings",
@@ -38968,8 +38968,8 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-learnings-technical-construction-intelligence-alibaba-zvec-learning.md",
       "repository": "alibaba-zvec-learnings",
-      "content_hash": "3f46106b6c76ee7a1aedbf359b0df53a947a49983dd66c0f2c5e0b6b91deca4e",
-      "created_at": "2026-12-20T22:06:52.612Z"
+      "content_hash": "c65402bb72d831dfc48810218e4bbf81a196be49eab5b39379faef1c788a5f6f",
+      "created_at": "2026-12-22T05:12:44.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants",
@@ -78923,8 +78923,8 @@
       "title": "Technical Construction Intelligence: kubeshark/kubeshark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-technical-construction-intelligence-kubeshark-kubeshark-core.md",
       "repository": "kubeshark/kubeshark",
-      "content_hash": "a145a5ce2def377b2b8a6865c4a8e8bb8ca483d18dbaf786853e94889a888d3b",
-      "created_at": "2026-12-21T01:49:15.856Z"
+      "content_hash": "de7d0bece76bdc1ae2647cc3ec3a8346e310c7453413c1c91dfb48e4db399e93",
+      "created_at": "2026-12-22T05:12:31.901Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant",
@@ -78932,8 +78932,8 @@
       "title": "Technical Construction Intelligence: kubeshark-kubeshark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-learnings-technical-construction-intelligence-kubeshark-kube.md",
       "repository": "kubeshark-kubeshark-learnings",
-      "content_hash": "bf8ad30588739733c14d0a9405bdb08dc1d73175dc9661e8750006592af19929",
-      "created_at": "2026-12-21T01:49:30.225Z"
+      "content_hash": "6ccccbcf7d483846892f367e74fef30e6a65beaefb003a02c77d75b8315557b9",
+      "created_at": "2026-12-22T05:12:43.423Z"
     },
     "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants",

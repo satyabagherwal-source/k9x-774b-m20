@@ -20935,3 +20935,6 @@
 | `CYCLE-20261222-IEMJ` | `2026-12-22T04:59:32.875Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`9eceb328...`) |
 | `CYCLE-20261222-IGNM` | `2026-12-22T04:59:35.506Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`f62b085a...`) |
 | `CYCLE-20261222-INGH` | `2026-12-22T04:59:44.321Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15395` | Yes (`c3876aa1...`) |
+| `CYCLE-20261222-YVCP` | `2026-12-22T05:12:21.049Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | Yes (`02c06d2e...`) |
+| `CYCLE-20261222-Z35W` | `2026-12-22T05:12:31.172Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15396` | Yes (`efb2f446...`) |
+| `CYCLE-20261222-Z751` | `2026-12-22T05:12:36.325Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15397` | Yes (`504a69af...`) |

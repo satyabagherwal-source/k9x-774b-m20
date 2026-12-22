@@ -20968,3 +20968,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-22T04:59:32.886Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `3ed4bc65` | Multi-dimensional audit evidence | 2026-12-22T04:59:35.517Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `ab50890b` | Multi-dimensional audit evidence | 2026-12-22T04:59:44.325Z |
+| `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-22T05:12:21.062Z |
+| `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `23df2c85` | Multi-dimensional audit evidence | 2026-12-22T05:12:31.179Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `77cb6a06` | Multi-dimensional audit evidence | 2026-12-22T05:12:36.332Z |

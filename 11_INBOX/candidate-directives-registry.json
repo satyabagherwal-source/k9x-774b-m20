@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T04:59:52.234Z",
+  "last_updated": "2026-12-22T05:12:44.613Z",
   "directives": [
     {
       "id": "CD-001",
@@ -178537,6 +178537,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-61198A-v1-bundle-fix-panic-on-delta-upsert-at-t.md",
       "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-ZCCT",
+      "directive_title": "Refuse cross-origin and DNS-rebound requests to the local proxy",
+      "source_repo": "kubeshark-kubeshark-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZCCT-refuse-cross-origin-and-dns-rebound-requests-to-the-local-proxy.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Z7FJ",
+      "directive_title": "harden FTS/segment concurrency, DDL scan, and GroupBy validation",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "77cb6a06",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z7FJ-harden-fts-segment-concurrency-ddl-scan-and-groupby-validation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-91D9DD",
+      "directive_title": "Refuse cross-origin and DNS-rebound requests to the local proxy",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubeshark-kubeshark",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-91D9DD-refuse-cross-origin-and-dns-rebound-requ.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-ZDJ8",
+      "directive_title": "db): harden FTS/segment concurrency, DDL scan, and GroupBy validation",
+      "source_repo": "alibaba-zvec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZDJ8-db-harden-fts-segment-concurrency-ddl-scan-and-groupby-validation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
     }
   ]
 }

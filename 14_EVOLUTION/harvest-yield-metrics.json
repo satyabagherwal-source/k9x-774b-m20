@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T04:59:44.335Z",
-  "total_cycles_completed": 19656,
-  "total_learnings_persisted": 19656,
-  "total_rules_promoted": 16649,
+  "last_updated": "2026-12-22T05:12:36.338Z",
+  "total_cycles_completed": 19659,
+  "total_learnings_persisted": 19659,
+  "total_rules_promoted": 16651,
   "history": [
-    {
-      "timestamp": "2026-12-21T07:16:26.515Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T07:16:33.920Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T07:28:03.009Z",
-      "repository": "zeromicro/go-zero",
-      "learningId": "learn-github-zeromicro-go-zero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T07:28:07.535Z",
       "repository": "risingwavelabs/risingwave",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T04:59:44.335Z",
       "repository": "open-policy-agent/opa",
       "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T05:12:21.069Z",
+      "repository": "Qwen/Qwen3-14B",
+      "learningId": "learn-huggingface-qwen-qwen3-14b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T05:12:31.185Z",
+      "repository": "kubeshark/kubeshark",
+      "learningId": "learn-github-kubeshark-kubeshark",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T05:12:36.338Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

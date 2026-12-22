@@ -6163,10 +6163,10 @@
     "repository": "kubeshark/kubeshark",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeshark/kubeshark",
-    "sourceVersion": "2a4eb811",
+    "sourceVersion": "23df2c85",
     "license": "Apache-2.0",
-    "contentHash": "ce54beea2498b61ef11e8f2932bca346902cd77a357efa813ca8e6f5158d0d73",
-    "lastHarvestedAt": "2026-12-21T01:49:15.162Z",
+    "contentHash": "efb2f446d93377f10b7e4e6fb438ed453132240be939497a106ead9d3244aef7",
+    "lastHarvestedAt": "2026-12-22T05:12:31.179Z",
     "learningId": "learn-github-kubeshark-kubeshark"
   },
   "duckdb-duckdb": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "731f1199",
+    "sourceVersion": "77cb6a06",
     "license": "Apache-2.0",
-    "contentHash": "b4199a39c75ae270fdbb0dff990fbf6751c912efd75b9b3c846a527197691749",
-    "lastHarvestedAt": "2026-12-20T22:06:47.492Z",
+    "contentHash": "504a69af74e571b6a44531b27fd609dc9049e776491db0dfca23bf8f24f64106",
+    "lastHarvestedAt": "2026-12-22T05:12:36.332Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -10525,8 +10525,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-14B",
     "sourceVersion": "hf-qwen-qwen3-14b",
     "license": "Open-Source",
-    "contentHash": "2edbae2481c57f0bb60b6da286e75bb745288b8913f7b04ab28391837128ff4d",
-    "lastHarvestedAt": "2026-12-16T08:35:06.196Z",
+    "contentHash": "02c06d2ef6897bcade95b263effc644a526996416c951c37588af4c5ef4aafb6",
+    "lastHarvestedAt": "2026-12-22T05:12:21.062Z",
     "learningId": "learn-huggingface-qwen-qwen3-14b"
   },
   "solaceproducts-solace-agent-mesh": {
