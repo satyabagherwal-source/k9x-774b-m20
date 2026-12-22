@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T18:48:48.576Z",
-    "lastVerified": "2026-12-22T18:48:48.576Z",
+    "lastChecked": "2026-12-22T19:08:13.452Z",
+    "lastVerified": "2026-12-22T19:08:13.452Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T18:05:20.763Z",
-    "lastVerified": "2026-12-22T18:05:20.763Z",
+    "lastChecked": "2026-12-22T19:08:13.439Z",
+    "lastVerified": "2026-12-22T19:08:13.439Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1398,9 +1398,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-22T09:54:41.166Z",
+    "lastChecked": "2026-12-22T19:08:08.640Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-22T09:54:41.166Z"
+    "lastVerified": "2026-12-22T19:08:08.640Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3054,8 +3054,8 @@
     "officialUrl": "https://github.com/openkruise/kruise",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T14:32:25.391Z",
-    "lastVerified": "2026-12-21T14:32:25.391Z",
+    "lastChecked": "2026-12-22T19:08:06.211Z",
+    "lastVerified": "2026-12-22T19:08:06.211Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openkruise-kruise",
@@ -4895,9 +4895,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-21T10:52:22.563Z",
+    "lastChecked": "2026-12-22T19:08:10.961Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-21T10:52:22.563Z"
+    "lastVerified": "2026-12-22T19:08:10.961Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc-rs/webrtc",
@@ -8573,14 +8573,14 @@
     "officialUrl": "https://github.com/astral-sh/uv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T00:53:11.778Z",
-    "lastVerified": "2026-12-21T00:53:11.778Z",
+    "lastChecked": "2026-12-22T19:08:03.325Z",
+    "lastVerified": "2026-12-22T19:08:03.325Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "a7876bd3e362f32dc7805b326f378fcdfb6fd924ea3e4abfa13bd433577dcff3",
+    "contentHash": "a4341d65ada8da146888297aa746d7c55d36a02712549e61ce63939e260cec35",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11804,9 +11804,9 @@
   "heckj-swiftui-notes": {
     "name": "swiftui-notes",
     "officialUrl": "https://github.com/heckj/swiftui-notes",
-    "lastChecked": "2026-12-19T05:39:54.863Z",
+    "lastChecked": "2026-12-22T19:08:04.039Z",
     "revisionIdentifier": "e7884cce",
-    "lastVerified": "2026-12-19T05:39:54.863Z"
+    "lastVerified": "2026-12-22T19:08:04.039Z"
   },
   "rollup-rollup": {
     "name": "rollup/rollup",
@@ -14052,12 +14052,12 @@
     "officialUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T21:22:03.415Z",
-    "lastVerified": "2026-12-16T21:22:03.415Z",
+    "lastChecked": "2026-12-22T19:08:01.147Z",
+    "lastVerified": "2026-12-22T19:08:01.147Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-    "contentHash": "59ca609a7497b70ec0f48f8a2d1f788034f5c7008ecfd39d9592609fb59a4bb1",
+    "contentHash": "b7b6d702b641c6006913fe864105b18af8c4218a0ddf13ee30b561822a4ccbec",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

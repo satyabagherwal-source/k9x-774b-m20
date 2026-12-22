@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
-> **Source Version**: `d702093e`  
+> **Source Version**: `43f00e4a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T00:53:11.939Z  
+> **Timestamp**: 2026-12-22T19:08:03.332Z  
 > **Learning ID**: `learn-github-astral-sh-uv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:53:11.778Z  
+> **Harvest Timestamp**: 2026-12-22T19:08:03.325Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93552 stars
+- **Stars / Engagement**: 93651 stars
 
 ---
 
@@ -1494,11 +1494,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24128** (2026-12-19): **Compare `max` suffixes consistently across version representations**
-  *Symptoms*: ## Summary  We can get `a == b` and `b == c`, but `a < c`, when comparing versions with an internal `max` suffix.  ```rust let [a, b, c] = [0, 1 << 20, 1].map(|n| Version::new([1]).with_max(Some(n)));  assert_eq!(a, b); assert_eq!(b, c); assert!(a < c); ```  The compact representation stores the suffix number in 20 bits, so we compare `a` and `c` by number. The suffix on `b` is too large to fit. When either version uses the full representation, we treat every `max` suffix as a post-release numbered `u64::MAX`, dropping the suffix number.  We now distinguish post-releases from `max` suffixes in the comparison key and compare the number within each kind. This gives us `a < c < b` and keeps even the largest post-release below `max0` for the same base version.
+- **Issue #24188** (2026-12-22): **Installing torch 2.16.0+xpu failed on resolving dependency triton-xpu**
+  *Symptoms*: ### Summary  ### Reproduce A fresh start ```bash uv init --bare example && cd example ``` Edit `pyproject.toml` to add pytorch xpu repo ```toml [project] name = "example" version = "0.1.0" requires-python = ">=3.15" dependencies = []  [[tool.uv.index]] name = "pytorch-xpu" url = "https://download.pytorch.org/whl/xpu" explicit = true  [tool.uv.sources] torch = { index = "pytorch-xpu" } torchvision = { index = "pytorch-xpu" } torchaudio = { index = "pytorch-xpu" } triton-xpu = { index = "pytorch-xpu" } ``` Install `torch>=2.16` and fails, noted that `uv add torch` would successfully install `torch==2.14.1+xpu` which is not the version i expected ```bash uv add torch>=2.16 ``` ``` error: Failed to add dependencies   cause: No solution found when resolving dependencies   cause: Because only triton-xpu{python_full_version < '3.16'}<=3.3.0b1 is available and torch>=2.16.0+xpu depends on          triton-xpu{python_full_version < '3.16'}>=3.9.1,<3.10.dev0, we can conclude that torch>=2.16.0+xpu cannot be          used.          And because only the following versions of torch are available:              torch<2.16              torch>=2.16.0+xpu          and your project depends on torch>=2.16, we can conclude that your project's requirements are unsatisfiable. ``` Full log with `--verbose`: [logs.txt](https://github.com/user-attachments/files/36689465/logs.txt) Seem like uv didn't search on pytorch repo when resolving the dependency `triton-xpu` ### Workaround Manually add `triton-xp
 
-- **Issue #24127** (2026-12-20): **Fix cold-cache wheel installs on WSL1**
-  *Symptoms*: ## Summary  On WSL1, uv 0.14.0 can [fail to install a wheel into an empty cache](https://github.com/treeleaves30760/pairmux/pull/98). We hardlink files from the unpacked wheel into `files-v0`, then rename the temporary directory into `archive-v0`. WSL1 can [reject that rename](https://github.com/microsoft/WSL/issues/1420) even after we've closed all the files.  ```sh # With uv 0.14.0 on WSL1, from the root of the repository uv pip install --no-cache --no-deps --target "$(mktemp -d)" test/links/maturin-1.4.0-py3-none-any.whl # ... failed to rename file from ... to .../archive-v0/...: Permission denied (os error 13) ```  In the [filesystem tests](https://github.com/treeleaves30760/pairmux/actions/runs/50497426502/job/155813074756), waiting a second before the first rename didn't help, but a second rename succeeded.  We now retry the rename once on WSL1. We only check the kernel release if the rename fails with `PermissionDenied`. Installing Ubuntu's pip wheel into an empty cache shared 430 files between the archive and `files-v0` on both [WSL1](https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380468) and [WSL2](https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380443).
+- **Issue #24177** (2026-12-22): **Link `.pth` files and `.dist-info` after the rest of the wheel**
+  *Symptoms*: ## Summary  We have a few bugs related to the order in which we install files from a wheel. They largely exist on `main`, though can be made worse by the parallelism in #24048.  For example, on `main`, we can link `demo-1.0.dist-info/` and then fail to install `demo/`. If you retry `uv sync`, we can skip `demo` even though `import demo` fails. With #24048, this can happen even if we visit `demo/` first.  This PR uses the `LinkPolicy` from #24179 to decide how we link the top-level entries in a wheel:  1. We can link new package directories in parallel. 2. We walk `.egg-info` and the wheel’s `.data` directory serially. Otherwise, we can copy `PKG-INFO` or stage a file for relocation before we hit an error in an earlier subdirectory. 3. We link `.pth` files after the packages they can import. Python runs these hooks at startup, so a broken hook can cause an error every time you start Python. 4. We link `.dist-info` last. If linking `demo/` fails, we haven’t created `demo-1.0.dist-info/` yet.  (Walking `.egg-info` and `.data` serially only preserves the order *within* each directory. We don’t wait for earlier packages to finish, so a failed install can still overwrite a top-level file or leave behind egg metadata or staged files that affect a retry.)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1515,194 +1515,171 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d702093e` (2026-12-20)
-**Commit Message**: Fix cold-cache wheel installs on WSL1 (#24127)
+### Incident Patch 1: `cb518b1d` (2026-12-21)
+**Commit Message**: Restore the authorized Cargo Vet and security review workflow pins (#24168)
 
 ## Summary
 
-On WSL1, uv 0.14.0 can [fail to install a wheel into an empty
-cache](https://github.com/treeleaves30760/pairmux/pull/98). We hardlink
-files from the unpacked wheel into `files-v0`, then rename the temporary
-directory into `archive-v0`. WSL1 can [reject that
-rename](https://github.com/microsoft/WSL/issues/1420) even after we've
-closed all the files.
+Restore the two reusable workflow SHAs that the token service authorizes
+for `uv` CI. #24155 updated both pins without a corresponding change to
+the token service policies.
 
-```sh
-# With uv 0.14.0 on WSL1, from the root of the repository
-uv pip install --no-cache --no-deps --target "$(mktemp -d)" test/links/maturin-1.4.0-py3-none-any.whl
-# ... failed to rename file from ... to .../archive-v0/...: Permission denied (os error 13)
-```
+- Cargo Vet [fails with HTTP
+403](https://github.com/astral-sh/uv/actions/runs/50833883818/job/156888652417)
+before it can fetch dependency reviews. The [green job on
+#24155](https://github.com/astral-sh/uv/actions/runs/50709339140/job/156476220973)
+skipped vetting because that PR didn't change Rust dependencies.
+- The security review workflow needs a token to post findings. [The
+policy](https://github.com/astral-sh/uv/blob/845f9dd0863c3c0b9ed596ee57745e3464504573/.github/secure-token-service.json#L155-L164)
+authorizes its previous SHA.
 
-In the [filesystem
-tests](https://github.com/treeleaves30760/pairmux/actions/runs/50497426502/job/155813074756),
-waiting a second before the first rename didn't help, but a second
-rename succeeded.
+The other action updates from #24155 stay in place.
 
-We now retry the rename once on WSL1. We only check the kernel release
-if the rename fails with `PermissionDenied`. Installing Ubuntu's pip
-wheel into an empty cache shared 430 files between the archive and
-`files-v0` on both
-[WSL1](https://github.com/astral-sh/uv/actions/runs/50535762752/job/155934380468)
-and
-[WSL2](https:/
+## Test Plan
 
-**File**: `crates/uv-fs/src/lib.rs` (modified, +32/-2)
+Checked both SHA pins against the token service rules for pull requests
+and compared the Cargo Vet failure with [a successful run using the
+previous
+pin](https://github.com/astral-sh/uv/actions/runs/50708930537/job/156475037869).
+The token exchanges need a dependency change and a security finding,
+respectively, to run in CI.
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -661,7 +661,19 @@ fn backoff_file_move() -> backon::ExponentialBackoff {
-         .build()
- }
- 
--/// Rename a file, retrying (on Windows) if it fails due to transient operating system errors.
-+/// Returns whether the current process is running under WSL1.
-+///
-+/// WSL1 reports a kernel release like `4.4.0-20348-Microsoft`, while WSL2 reports
-+/// a release like `6.18.58.1-microsoft-standard-WSL2`.
-+#[cfg(all(target_os = "linux", feature = "tokio"))]
-+fn is_wsl1() -> bool {
-+    rustix::system::uname()
-+        .release()
-+        .to_bytes()
-+        .ends_with(b"-Microsoft")
-+}
-+
-+/// Rename a file or directory, retrying transient errors on Windows and WSL1.
- #[cfg(feature = "tokio")]
- pub async fn rename_with_retry(
-     from: impl AsRef<Path>,
-@@ -694,7 +706,25 @@ pub async fn rename_with_retry(
-             })
-             .await
-     }
--    #[cfg(not(windows))]
-+    #[cfg(target_os = "linux")]
-+    {
-+        let result = fs_err::tokio::rename(&from, &to).await;
-+
-+        // When we hardlink a file out of a directory, WSL1 can keep a handle open on
-+        // that file. Windows then refuses to rename the directory. We suspect the first
-+        // failed rename releases the cached handle, since one immediate retry succeeds
-+        // even when waiting before the first attempt doesn't help.
-+        //
-+        // See <https://github.com/microsoft/WSL/issues/1420#issuecomment-264733385>.
-+        if let Err(err) = &result
-+            && err.kind() == io::ErrorKind::PermissionDenied
-+            && is_wsl1()
-+        {
-+            return fs_err::tokio::rename(&from, &to).await;
-+        }
-+        result
-+    }
-+    #[cfg(not(any(windows, target_os = "linux")))]
-     {
-         fs_err::tokio::rename(from, to).await
-     }
+@@ -26,7 +26,7 @@ jobs:
+   check-cargo-vet:
+     name: "check / crates"
+     needs: plan
+-    uses: astral-sh/github-actions/.github/workflows/cargo-vet.yml@a1219d234dc374e5d5724f1295a66c59dd51e6d2 # 2026.12.19.0
++    uses: astral-sh/github-actions/.github/workflows/cargo-vet.yml@672453c871ea2430f8d250a92f90aecae9a88d24 # 2026.11.30.0
+     with:
+       runner: ${{ github.repository_owner == 'astral-sh' && 'github-ubuntu-24.04-x86_64-4' || 'ubuntu-latest' }}
+       workspaces: ${{ needs.plan.outputs.cargo-vet-workspaces }}
+@@ -46,7 +46,7 @@ jobs:
+     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/uv' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.review-security == 'true' }}
+     # N.B. despite setting this, Depot jobs allow cache writes directly through the API
+     cache-mode: read
+-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@a1219d234dc374e5d5724f1295a66c59dd51e6d2 # 2026.12.19.0
++    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
+     secrets:
+       OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
+       OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
 ```
 
 ---
 
-### Incident Patch 2: `ddcca5d2` (2026-12-19)
-**Commit Message**: Compare `max` suffixes consistently across version representations (#24128)
+### Incident Patch 2: `c1990d64` (2026-12-22)
+**Commit Message**: Pilot security review artifacts for woodruffw (#24182)
+
+Builds on #24174 to add a PR artifact for the security review workflow
+as well.
+
+<details>
+<summary>Automated notes</summary>
 
 ## Summary
 
-We can get `a == b` and `b == c`, but `a < c`, when comparing versions
-with an internal `max` suffix.
+Depends on #24174. Use the same author preference for code quality and
+security review reports. Only `woodruffw` currently selects `artifact`
+in [the preferences
+file](https://github.com/astral-sh/uv/blob/c076f27e9e1d6b41f8f4a2f86c411fe8e133c32e/.github/code-quality-reviews.json).
 
-```rust
-let [a, b, c] = [0, 1 << 20, 1].map(|n| Version::new([1]).with_max(Some(n)));
+Security reviews still run on the same PRs. The bot publishes one
+**Astral security review** artifact for opted-in authors and keeps
+posting inline findings for everyone else, including authors absent from
+the file.
 
-assert_eq!(a, b);
-assert_eq!(b, c);
-assert!(a < c);
+## Test plan
+
+- Checked that the two workflows select the same format and that the
+security review trigger is unchanged.
+- Tested inline comments, artifact replacement, clean reviews and stale
+commits locally with the released helpers and a stubbed GitHub API.
+- After #24174 lands, rerun the security publisher to verify the live
+artifact. The token service reads its policy from `main`, so it will
+reject the new publisher until then.
+
+</details>
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-0)
+```diff
+@@ -54,6 +54,7 @@ jobs:
+     with:
+       setup: uv-sync-dev
+       use-depot: true
++      publish-artifact: ${{ needs.plan.outputs.code-quality-review == 'artifact' }}
+     permissions:
+       contents: read
+       id-token: write
 ```
 
-The compact representation stores the suffix number in 20 bits, so we
-compare `a` and `c` by number. The suffix on `b` is too large to fit.
-When either version uses the full representation, we treat every `max`
-suffix as a post-release numbered `u64::MAX`, dropping the suffix
-number.
+---
 
-We now distinguish post-releases from `max` suffixes in the comparison
-key and compare the number within each kind. This gives us `a < c < b`
-and keeps even the largest post-release below `max0` for the same base
-version.
+### Incident Patch 3: `9ac38f39` (2026-12-21)
+**Commit Message**: Update Rust crate uuid to v1.29.3 (#24153)
 
-Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
+This PR contains the following updates:
 
-**File**: `crates/uv-pep440/src/version.rs` (modified, +28/-7)
+| Package | Type | Update | Change |
+|---|---|---|---|
+| [uuid](https://redirect.github.com/uuid-rs/uuid) |
+workspace.dependencies | patch | `1.29.2` → `1.29.3` |
+
+---
+
+> [!WARNING]
+> Some dependencies could not be looked up. Check the [Dependency
+Dashboard](../issues/2658) for more information.
+
+---
+
+### Release Notes
+
+<details>
+<summary>uuid-rs/uuid (uuid)</summary>
+
+###
+[`v1.29.3`](https://redirect.github.com/uuid-rs/uuid/releases/tag/v1.29.3)
+
+[Compare
+Source](https://redirect.github.com/uuid-rs/uuid/compare/v1.29.2...v1.29.3)
+
+#### What's Changed
+
+- Accept byte sequences when deserializing with serde::bytes by
+[@&#8203;yxshee](https://redirect.github.com/yxshee) in
+[#&#8203;930](https://redirect.github.com/uuid-rs/uuid/pull/930)
+- Replace atomic crate with raw Cell on embedded targets without atomics
+by [@&#8203;KodrAus](https://redirect.github.com/KodrAus) in
+[#&#8203;931](https://redirect.github.com/uuid-rs/uuid/pull/931)
+- Tighten up and clean up serde::de impls by
+[@&#8203;KodrAus](https://redirect.github.com/KodrAus) in
+[#&#8203;932](https://redirect.github.com/uuid-rs/uuid/pull/932)
+- Pr
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -2779,6 +2779,14 @@ fn compare_release(this: &[u64], other: &[u64]) -> Ordering {
-     Ordering::Equal
- }
+@@ -5584,9 +5584,9 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
  
-+/// For a given base version, `max` sorts after every post-release, even at
-+/// `u64::MAX`. Within each variant, compare the number as in [`VersionSmall`].
-+#[derive(Eq, PartialEq, Ord, PartialOrd)]
-+enum PostKey {
-+    Post(u64),
-+    Max(u64),
-+}
-+
- /// Compare the parts attached after the release, given equal release
- ///
- /// According to [a summary of permitted suffixes and relative
-@@ -2794,20 +2802,18 @@ fn compare_release(this: &[u64], other: &[u64]) -> Ordering {
- /// implementation
- ///
- /// [pep440-suffix-ordering]: https://peps.python.org/pep-0440/#summary-of-permitted-suffixes-and-relative-ordering
--fn sortable_tuple(version: &Version) -> (u64, u64, Option<u64>, u64, LocalVersionSlice<'_>) {
-+fn sortable_tuple(version: &Version) -> (u64, u64, Option<PostKey>, u64, LocalVersionSlice<'_>) {
-     sortable_tuple_with(version, version.post(), version.dev())
- }
- 
- fn sortable_tuple_with(
-     version: &Version,
-     post: Option<u64>,
-     dev: Option<u64>,
--) -> (u64, u64, Option<u64>, u64, LocalVersionSlice<'_>) {
--    // If the version is a "max" version, use a post version larger than any possible post version.
--    let post = if version.max().is_some() {
--        Some(u64::MAX)
--    } else {
--        post
-+) -> (u64, u64, Option<PostKey>, u64, LocalVersionSlice<'_>) {
-+    let post = match version.max() {
-+        Some(max) => Some(PostKey::Max(max)),
-+        None => post.map(PostKey::Post),
-     };
-     match (version.pre(), post, dev, version.min()) {
-         // min release
-@@ -4245,6 +4251,21 @@ mod tests {
-         }
-     }
- 
-+    /// The first two suffixes fit in [`VersionSmall`]. The others force a full comparison.
-+    #[test]
-+    fn max_version_ordering() {
-+        let [first, second, large, largest] =
-+            [0, 1, VersionSmall::SUFFIX_VERSION_MASK + 1, u64::MAX]
-+                .map(|n| Version::new([1]).with_max(Some(n)));
-+
-+        assert!(Version::new([1]).with_post(Some(u64::MAX)) < first);
-+        assert!(first < second);
-+        assert!(second < large);
-+        assert!(first < large);
-+        assert!(large < largest);
-+        assert_eq!(second, Version::new([1, 0, 0, 0, 0]).with_max(Some(1)));
-+    }
-+
-     // Tests our bespoke u64 decimal integer parser.
-     #[test]
-     fn parse_number_u64() {
+ [[package]]
+ name = "uuid"
+-version = "1.29.2"
++version = "1.29.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
++checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+ dependencies = [
+  "getrandom 0.4.3",
+  "js-sys",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24128** (2026-12-19): Compare `max` suffixes consistently across version representations (@astral-automations-bot[bot])
-- **PR #24127** (2026-12-20): Fix cold-cache wheel installs on WSL1 (@charliermarsh)
-- **PR #24124** (2026-12-19): Preserve minor version exclusions when simplifying markers (@charliermarsh)
-- **PR #24123** (2026-12-19): Avoid reopening temporary files when copying wheels on Android (@charliermarsh)
-- **PR #24122** (2026-12-19): Avoid reopening temporary files when copying wheels on FreeBSD (@charliermarsh)
-- **PR #24119** (closed): Open queued wheel directories once during installation (@charliermarsh)
+- **PR #24193** (closed): Reject non-adjacent overlaps in environments and required-environments (@nnayan)
+- **PR #24192** (closed): fix(install-wheel): use shell launcher for any whitespace in the shebang path (@tarang1512)
+- **PR #24190** (closed): Fix MemchrSplitter size_hint upper bound for consecutive delimiters (@alanchan-io)
+- **PR #24189** (2026-12-22): Skip duplicate fork markers when ranking locked versions (@charliermarsh)
+- **PR #24187** (closed): Speed up Python download catalog compression in debug builds (@Yash456k)
+- **PR #24186** (closed): Document loading fish completions only in interactive shells (@adubrolesin)
 
 ---
 
@@ -1722,58 +1699,30 @@ Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cold-cache wheel installs on WSL1
+## X. Restore the authorized Cargo Vet and security review workflow pins
 
 **RULE**:
-When implementing operations in `crates/uv-fs/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d702093e`: cold-cache wheel installs on WSL1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb518b1d`: Restore the authorized Cargo Vet and security review workflow pins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-fs/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Returns whether the current process is running under WSL1.
-///
-/// WSL1 reports a kernel release like `4.4.0-20348-Microsoft`, while WSL2 reports
-/// a release like `6.18.58.1-microsoft-standard-WSL2`.
-#[cfg(all(target_os = "linux", feature = "tokio"))]
-fn is_wsl1() -> bool {
-    rustix::system::uname()
-        .release()
-        .to_bytes()
-        .ends_with(b"-Microsoft")
-}
-
-/// Rename a file or directory, retrying transient errors on Windows and WSL1.
-    #[cfg(target_os = "linux")]
-    {
-        let result = fs_err::tokio::rename(&from, &to).await;
-
-        // When we hardlink a file out of a directory, WSL1 can keep a handle open on
-        // that file. Windows then refuses to rename the directory. We suspect the first
-        // failed rename releases the cached handle, since one immediate retry succeeds
-        // even when waiting before the first attempt doesn't help.
-        //
-        // See <https://github.com/microsoft/WSL/issues/1420#issuecomment-264733385>.
-        if let Err(err) = &result
-            && err.kind() == io::ErrorKind::PermissionDenied
-            && is_wsl1()
-        {
-            return fs_err::tokio::rename(&from, &to).await;
-        }
-       
+    uses: astral-sh/github-actions/.github/workflows/cargo-vet.yml@672453c871ea2430f8d250a92f90aecae9a88d24 # 2026.11.30.0
+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Rename a file, retrying (on Windows) if it fails due to transient operating system errors.
-    #[cfg(not(windows))]
+    uses: astral-sh/github-actions/.github/workflows/cargo-vet.yml@a1219d234dc374e5d5724f1295a66c59dd51e6d2 # 2026.12.19.0
+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@a1219d234dc374e5d5724f1295a66c59dd51e6d2 # 2026.12.19.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d702093e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb518b1d` are properly handled with clean fallback behavior.

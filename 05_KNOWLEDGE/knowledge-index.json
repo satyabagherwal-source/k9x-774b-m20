@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T18:49:25.834Z",
+  "last_updated": "2026-12-22T19:08:23.771Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39769,
+  "total_items": 39771,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -246365,8 +246365,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "d702093e",
-      "content_hash": "a7876bd3e362f32dc7805b326f378fcdfb6fd924ea3e4abfa13bd433577dcff3",
+      "source_version": "43f00e4a",
+      "content_hash": "a4341d65ada8da146888297aa746d7c55d36a02712549e61ce63939e260cec35",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -246474,6 +246474,11 @@
           "number": 15194,
           "title": "cold-cache wheel installs on WSL1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15491,
+          "title": "Restore the authorized Cargo Vet and security review workflow pins",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246481,7 +246486,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T00:53:13.298Z",
+      "verified_at": "2026-12-22T19:08:04.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246523,10 +246528,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "d702093e",
-      "content_hash": "758b6c4c2e2cceffb2fc3b3912e73155ae7089e7aab8b33c3fa8f222f83a7dc4",
+      "source_version": "43f00e4a",
+      "content_hash": "78fdb01464f1ea8dd88eb5d32f84b62854498aa3049fe41391154b8a2b454f29",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T00:53:14.356Z"
+      "persisted_at": "2026-12-22T19:08:06.469Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -246535,10 +246540,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "d702093e",
-      "content_hash": "a2a086500b98214ba5e263af3fe73084038c0646e4abc16111b1a2b3e2545e77",
+      "source_version": "43f00e4a",
+      "content_hash": "51772eda74eefda6595e394593e8bb90099b5523f65b11abde7ace23d600a825",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:53:14.734Z"
+      "persisted_at": "2026-12-22T19:08:07.137Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -246931,9 +246936,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f40aec59c32a43d5fea46a2160edc012d2508aa16233fa0aed6a08a44072dda",
+      "content_hash": "d353d51f6695535e2959cde7b4e9461098752dc2108eccd177379bc671409e0d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T00:53:32.042Z"
+      "persisted_at": "2026-12-22T19:08:18.775Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -246943,9 +246948,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "42c8a462caf5b67110c9578fe9d0f32e06032926a1bcad7517a832d474a5e70e",
+      "content_hash": "2d48a00c5e6576bf5378ce338281576c55d09a3900ac219b37eea91b8021ea02",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:53:32.321Z"
+      "persisted_at": "2026-12-22T19:08:19.826Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -264734,7 +264739,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
       "source_version": "hf-xiaomi-research-xiaomi-ocr-0",
-      "content_hash": "59ca609a7497b70ec0f48f8a2d1f788034f5c7008ecfd39d9592609fb59a4bb1",
+      "content_hash": "b7b6d702b641c6006913fe864105b18af8c4218a0ddf13ee30b561822a4ccbec",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md",
       "promoted_rules": [],
@@ -264743,7 +264748,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T21:22:03.889Z",
+      "verified_at": "2026-12-22T19:08:01.910Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264760,9 +264765,9 @@
       "title": "Research & Knowledge Intelligence: xiaomi-research/Xiaomi-OCR-0 Core Invariants",
       "repository": "xiaomi-research/Xiaomi-OCR-0",
       "source_version": "hf-xiaomi-research-xiaomi-ocr-0",
-      "content_hash": "1ce16c1f0ed4f28f2f75b1a42e58b0cfe42c31aeb0cf815feeaef73a7506c360",
+      "content_hash": "8a9286767ab4f4c09522466f7cbcc9e2e090ffb36cf2b9a741ac691d3e486ba2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T21:22:04.490Z"
+      "persisted_at": "2026-12-22T19:08:02.991Z"
     },
     "learn-github-darrylmorley-whatcable": {
       "learning_id": "learn-github-darrylmorley-whatcable",
@@ -264933,9 +264938,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomi-research-xiaomi-ocr-0-learnings Core Invariants",
       "repository": "hf-xiaomi-research-xiaomi-ocr-0-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bc60bd4be6a181180d7506bbabad403970b7e0f67b95f044ae18b2534093561",
+      "content_hash": "f555a791ae1ef28d7318c8da89b0b3c5b40a977827e0485ccf7005e2eac4e0d5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T21:22:32.578Z"
+      "persisted_at": "2026-12-22T19:08:20.853Z"
     },
     "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-learnings-core-invariants",
@@ -544000,13 +544005,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KA11-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U0DK-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0cd453505470df76cb7da2152c9a4e10172038d64222a4c3894e8683c1f0167",
+      "content_hash": "3b0634c1cefc8fd7204d5af2f2d2183c46ecd89a58e4d81cd9b382b57284b179",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T12:00:54.470Z"
+      "persisted_at": "2026-12-22T19:08:22.761Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544016,9 +544021,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "097fe99425db9d32e1442f467328d344cdd34245492520ef44aec0127019b485",
+      "content_hash": "f93276ec9f98bced02e000cd244ea4397bb9b1fc3c07084dfb5b84e90b2593d5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T12:00:54.942Z"
+      "persisted_at": "2026-12-22T19:08:23.298Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -544028,9 +544033,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e6d154a03eb789cddb4e6999a068c30aae3031dcb9d973f988ee0a9523ad40e",
+      "content_hash": "892e3dc259eb1599dc4426671a5e1a9c903a14d4e4651c5b2e1f805a5734b437",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T12:00:55.375Z"
+      "persisted_at": "2026-12-22T19:08:23.771Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -559147,6 +559152,32 @@
       "content_hash": "e300b13535e7dbe8f4eba1ff36ab839f00269759d3725ee29303a181c4ee1a7d",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T18:49:25.121Z"
+    },
+    "rule-15491": {
+      "learning_id": "rule-15491",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15491,
+      "title": "Restore the authorized Cargo Vet and security review workflow pins",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "43f00e4a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T19:08:04.925Z"
+    },
+    "candidate_directive-restore-the-authorized-cargo-vet-and-security-review-workflow-pins": {
+      "item_id": "candidate_directive-restore-the-authorized-cargo-vet-and-security-review-workflow-pins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TWWK-restore-the-authorized-cargo-vet-and-security-review-workflow-pins.md",
+      "title": "Restore the authorized Cargo Vet and security review workflow pins",
+      "repository": "astral-sh-uv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f4e393d09cab408a8e9c9f048c0f4f25a7ee3a3c6e4bec6d0aea80d0a947912",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-22T19:08:18.263Z"
     }
   },
   "ai-builder-brain": {

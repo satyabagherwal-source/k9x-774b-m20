@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T18:49:26.199Z",
+  "last_updated": "2026-12-22T19:08:24.234Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -93,7 +93,7 @@
       "staged_for_review": 0
     },
     "astral-sh-uv-learnings.md": {
-      "processed_at": "2026-12-21T00:53:30.134Z",
+      "processed_at": "2026-12-22T19:08:13.754Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2963,7 +2963,7 @@
       "staged_for_review": 0
     },
     "hf-xiaomi-research-xiaomi-ocr-0-learnings.md": {
-      "processed_at": "2026-12-16T21:22:32.214Z",
+      "processed_at": "2026-12-22T19:08:20.265Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-22T12:00:53.229Z",
+      "processed_at": "2026-12-22T19:08:21.385Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5223,7 +5223,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12993,
+  "total_dossiers_evaluated": 12996,
   "total_canonical_promoted": 1158,
-  "total_staged_for_review": 9631
+  "total_staged_for_review": 9633
 }

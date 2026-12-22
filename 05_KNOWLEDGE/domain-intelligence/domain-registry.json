@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T18:49:25.531Z",
+  "last_updated": "2026-12-22T19:08:23.298Z",
   "total_records": 4643,
   "domains": {
     "A": {
@@ -19420,8 +19420,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "758b6c4c2e2cceffb2fc3b3912e73155ae7089e7aab8b33c3fa8f222f83a7dc4",
-      "created_at": "2026-12-21T00:53:14.356Z"
+      "content_hash": "78fdb01464f1ea8dd88eb5d32f84b62854498aa3049fe41391154b8a2b454f29",
+      "created_at": "2026-12-22T19:08:06.469Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -19447,8 +19447,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "6f40aec59c32a43d5fea46a2160edc012d2508aa16233fa0aed6a08a44072dda",
-      "created_at": "2026-12-21T00:53:32.042Z"
+      "content_hash": "d353d51f6695535e2959cde7b4e9461098752dc2108eccd177379bc671409e0d",
+      "created_at": "2026-12-22T19:08:18.775Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -23441,8 +23441,8 @@
       "title": "Research & Knowledge Intelligence: xiaomi-research/Xiaomi-OCR-0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-research-knowledge-intelligence-xiaomi-research-.md",
       "repository": "xiaomi-research/Xiaomi-OCR-0",
-      "content_hash": "1ce16c1f0ed4f28f2f75b1a42e58b0cfe42c31aeb0cf815feeaef73a7506c360",
-      "created_at": "2026-12-16T21:22:04.490Z"
+      "content_hash": "8a9286767ab4f4c09522466f7cbcc9e2e090ffb36cf2b9a741ac691d3e486ba2",
+      "created_at": "2026-12-22T19:08:02.991Z"
     },
     "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants",
@@ -23561,8 +23561,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomi-research-xiaomi-ocr-0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-learnings-research-knowledge-intelligence-hf-xia.md",
       "repository": "hf-xiaomi-research-xiaomi-ocr-0-learnings",
-      "content_hash": "0bc60bd4be6a181180d7506bbabad403970b7e0f67b95f044ae18b2534093561",
-      "created_at": "2026-12-16T21:22:32.578Z"
+      "content_hash": "f555a791ae1ef28d7318c8da89b0b3c5b40a977827e0485ccf7005e2eac4e0d5",
+      "created_at": "2026-12-22T19:08:20.853Z"
     },
     "DOM-D-F3C32546": {
       "record_id": "DOM-D-F3C32546",
@@ -81050,8 +81050,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "097fe99425db9d32e1442f467328d344cdd34245492520ef44aec0127019b485",
-      "created_at": "2026-12-22T12:00:54.942Z"
+      "content_hash": "f93276ec9f98bced02e000cd244ea4397bb9b1fc3c07084dfb5b84e90b2593d5",
+      "created_at": "2026-12-22T19:08:23.298Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

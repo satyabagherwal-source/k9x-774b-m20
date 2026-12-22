@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "d702093e",
+    "sourceVersion": "43f00e4a",
     "license": "Apache-2.0",
-    "contentHash": "a7876bd3e362f32dc7805b326f378fcdfb6fd924ea3e4abfa13bd433577dcff3",
-    "lastHarvestedAt": "2026-12-21T00:53:13.659Z",
+    "contentHash": "a4341d65ada8da146888297aa746d7c55d36a02712549e61ce63939e260cec35",
+    "lastHarvestedAt": "2026-12-22T19:08:05.437Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
@@ -11725,8 +11725,8 @@
     "sourceUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
     "sourceVersion": "hf-xiaomi-research-xiaomi-ocr-0",
     "license": "Open-Source",
-    "contentHash": "59ca609a7497b70ec0f48f8a2d1f788034f5c7008ecfd39d9592609fb59a4bb1",
-    "lastHarvestedAt": "2026-12-16T21:22:04.165Z",
+    "contentHash": "b7b6d702b641c6006913fe864105b18af8c4218a0ddf13ee30b561822a4ccbec",
+    "lastHarvestedAt": "2026-12-22T19:08:02.488Z",
     "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0"
   },
   "hf-liquidai-d1-2b": {

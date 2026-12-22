@@ -21082,3 +21082,5 @@
 | `CYCLE-20261222-4IAL` | `2026-12-22T18:48:32.925Z` | `oven-sh/bun` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oven-sh-bun-learnings.md` | Yes (`4ca8158c...`) |
 | `CYCLE-20261222-4RC1` | `2026-12-22T18:48:44.641Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15490` | Yes (`53337809...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T18:49:20.459Z` | `oven-sh-bun` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-87C65ED4` [Domain D] | Yes (`e2c5f423...`) |
+| `CYCLE-20261222-TKQA` | `2026-12-22T19:08:02.482Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`b7b6d702...`) |
+| `CYCLE-20261222-TN07` | `2026-12-22T19:08:05.431Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15491` | Yes (`a4341d65...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T21:22:32.452Z",
+  "timestamp": "2026-12-22T19:08:20.640Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-xiaomi-research-xiaomi-ocr-0-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-xiaomi-research-xiaomi-ocr-0-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T21:22:32.452Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T19:08:20.640Z`  
 > **Learning ID**: `LEARN-EVO-hf-xiaomi-research-xiaomi-ocr-0-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-xiaomi-re`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T21:22:03.522Z  
+> **Timestamp**: 2026-12-22T19:08:01.339Z  
 > **Learning ID**: `learn-huggingface-xiaomi-research-xiaomi-ocr-0`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/xiaomi-research/Xiaomi-OCR-0](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:22:03.415Z  
+> **Harvest Timestamp**: 2026-12-22T19:08:01.147Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 65159 downloads | 326 likes
+- **Stars / Engagement**: 61946 downloads | 327 likes
 
 ---
 
