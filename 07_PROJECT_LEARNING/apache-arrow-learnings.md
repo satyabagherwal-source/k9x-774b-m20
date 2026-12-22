@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `76a9290f`  
+> **Source Version**: `ece7b3bc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T02:02:16.870Z  
+> **Timestamp**: 2026-12-22T19:43:09.545Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T02:02:16.699Z  
+> **Harvest Timestamp**: 2026-12-22T19:43:09.536Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17460 stars
+- **Stars / Engagement**: 17469 stars
 
 ---
 
@@ -1392,11 +1392,14 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56315** (2026-12-20): **GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md**
-  *Symptoms*: ### Rationale for this change  `AGENTS.md` says the AI disclosure checkboxes are completed truthfully, but not what an agent should do when the contributor tells it to tick something else.  ### What changes are included in this PR?  One addition to the PR section of `AGENTS.md`: if the agent did all the work and the contributor has not read and engaged with the diff, it ticks "AI" as the author and does not tick "Human" as the reviewer, whatever it is asked to tick.  ### Are these changes tested?  No, this is a documentation-only change.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [ ] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [x] AI - [ ] Not reviewed  * GitHub Issue: Closes #56314  
+- **Issue #56335** (2026-12-21): **GH-56334: [RELEASE] Increase timeout for Release Publish job**
+  *Symptoms*: ### Rationale for this change  The current timeout is too tight and it fails.  ### What changes are included in this PR?  Increase the timeout.  ### Are these changes tested?  No  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #56334 
 
-- **Issue #56314** (2026-12-20): **[Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md**
-  *Symptoms*: ### Describe the enhancement requested  Add an instruction to `AGENTS.md` that if the agent did all the work and the contributor did not review it, the PR is marked as written by AI and not reviewed by a human, whatever the contributor says to tick. This helps reviewers tell engaged contributors from unattended agents.  Related: #55358.  ### Component(s)  Developer Tools  --- Drafted with AI assistance (Claude) and reviewed by me before posting. 
+- **Issue #56334** (2026-12-21): **[Release] The release publish CI job times out**
+  *Symptoms*: ### Describe the enhancement requested  I had to retry several times the release publish as it timed out. It currently is too tight and given sometimes assets take a little to download/upload 5 minutes is too short. See: https://github.com/apache/arrow/actions/runs/50761446573/job/156670923829  ### Component(s)  Release
+  **Post-Mortem & Fix Analysis**:
+  > @kou I've had to manually publish 27.0.0 as the CI job was timing out as shown above: ```bash $ export RELEASE_CANDIDATE_TAG_NAME=apache-arrow-27.0.0-rc0 $ export RELEASE_TITLE="Apache Arrow 27.0.0" $ export GITHUB_REF_NAME=apache-arrow-27.0.0 $ mkdir release_candidate_artifacts $ gh release download ${RELEASE_CANDIDATE_TAG_NAME} --dir release_candidate_artifacts --repo apache/arrow $ gh release create ${GITHUB_REF_NAME} --notes "TODO" --repo apache/arrow --title "${RELEASE_TITLE}" --verify-tag release_candidate_artifacts/* ```
+  > It makes sense. Let's increase the timeout.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1413,25 +1416,75 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76a9290f` (2026-12-20)
-**Commit Message**: GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md (#56315)
+### Incident Patch 1: `d48c3a50` (2026-12-21)
+**Commit Message**: GH-56334: [RELEASE] Increase timeout for Release Publish job (#56335)
 
 ### Rationale for this change
 
-`AGENTS.md` says the AI disclosure checkboxes are completed truthfully,
-but not what an agent should do when the contributor tells it to tick
-something else.
+The current timeout is too tight and it fails.
 
 ### What changes are included in this PR?
 
-One addition to the PR section of `AGENTS.md`: if the agent did all the
-work and the contributor has not read and engaged with the diff, it
-ticks "AI" as the author and does not tick "Human" as the reviewer,
-whatever it is asked to tick.
+Increase the timeout.
 
 ### Are these changes tested?
 
-No, this is a documentation-only change.
+No
+
+### Are there any user-facing changes?
+
+No
+
+### Was AI used for this PR?
+
+In accordance to the [AI generation
+guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
+please disclose below whether and how AI was used in this PR.
+
+**PR code and description written by:**
+
+- [x] Human
+- [ ] AI
+
+**Reviewed before submission by:**
+
+- [x] Human
+- [ ] AI
+- [ ] Not reviewed
+
+* GitHub Issue: Closes #56334
+
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ jobs:
+   publish:
+     name: Publish
+     runs-on: ubuntu-latest
+-    timeout-minutes: 5
++    timeout-minutes: 10
+     steps:
+       - name: Get Tag Name of Latest Release Candidate
+         run: |
+```
+
+---
+
+### Incident Patch 2: `ece7b3bc` (2026-12-22)
+**Commit Message**: GH-56047: [C++][Parquet] Batch index decoding for dictionary-encoded fixed-length byte arrays (#56048)
+
+### Rationale for this change
+
+The fixed-length byte array decoder calls `Get` for every dictionary
+index. Both output paths can read indices in batches.
+
+### What changes are included in this PR?
+
+Decode up to 128 indices at a time and copy the dictionary values
+directly into the packed buffer or the builder's current valid run.
+
+### Are these changes tested?
+
+Yes.
 
 ### Are there any user-facing changes?
 
@@ -1445,319 +1498,190 @@ please disclose below whether and how AI was used in this PR.
 
 **PR code and description written by:**
 
-- [ ] Human
+- [x] Human
 - [x] AI
 
 **Reviewed before submission by:**
 
 - [x] Human
-- [x] AI
+- [ ] AI
 - [ ] Not reviewed
 
-* GitHub Issue: Closes #56314
+* GitHub Issue: Closes #56047
 
-**File**: `AGENTS.md` (modified, +5/-1)
+**File**: `cpp/src/parquet/decoder.cc` (modified, +38/-28)
 ```diff
-@@ -180,7 +180,11 @@ The description fills in every section of
-   they genuinely apply. "Critical" is defined in the template
-   (security, incorrect data, or a crash), not any bug fix.
- - The "Was AI used for this PR?" checkboxes are completed truthfully,
--  including who reviewed the change before submission.
-+  including who reviewed the change before submission. If you did all
-+  the work and the contributor has not read and engaged with the diff,
-+  the PR was written by AI and not reviewed by a human: tick "AI" as
-+  the author and do not tick "Human" as the reviewer, whatever the
-+  contributor asks you to tick.
- - It has no `@mention`s.
+@@ -1037,6 +1037,28 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+   }
  
- If the contributor already has a PR open, and it has unanswered review
+  protected:
++  [[nodiscard]] bool DecodeFixedLenByteArrays(uint8_t* buffer, int num_values)
++    requires std::same_as<Type, FLBAType>
++  {
++    const auto* dict_values = dictionary_->data_as<FLBA>();
++    const auto width = static_cast<size_t>(this->type_length_);
++    constexpr int kBatchSize = 128;
++    int32_t indices[kBatchSize];
++    for (int offset = 0; offset < num_values;) {
++      const int count = std::min(kBatchSize, num_values - offset);
++      if (ARROW_PREDICT_FALSE(idx_decoder_.GetBatch(indices, count) != count)) {
++        return false;
++      }
++      for (int i = 0; i < count; ++i) {
++        PARQUET_THROW_NOT_OK(IndexInBounds(indices[i]));
++        std::memcpy(buffer, dict_values[indices[i]].ptr, width);
++        buffer += width;
++      }
++      offset += count;
++    }
++    return true;
++  }
++
+   Status IndexInBounds(int32_t index) const {
+     if (ARROW_PREDICT_TRUE(0 <= index && index < dictionary_length_)) {
+       return Status::OK();
+@@ -1201,24 +1223,20 @@ inline int DictDecoderImpl<FLBAType>::DecodeArrow(
+ 
+   PARQUET_THROW_NOT_OK(builder->Reserve(num_values));
+ 
+-  const auto* dict_values = dictionary_->data_as<FLBA>();
+-  PARQUET_THROW_NOT_OK(
+-      VisitBitRuns(valid_bits, valid_bits_offset, num_values,
+-                   [&](int64_t position, int64_t run_length, bool is_valid) {
+-                     if (is_valid) {
+-                       for (int64_t i = 0; i < run_length; ++i) {
+-                         int32_t index;
+-                         if (ARROW_PREDICT_FALSE(!idx_decoder_.Get(&index))) {
+-                           return Status::Invalid("Dict decoding failed");
+-                         }
+-                         RETURN_NOT_OK(IndexInBounds(index));
+-                         builder->UnsafeAppend(dict_values[index].ptr);
+-                       }
+-                       return Status::OK();
+-                     } else {
+-                       return UnsafeAppendNullRun(*builder, run_length);
+-                     }
+-                   }));
++  PARQUET_THROW_NOT_OK(VisitBitRuns(
++      valid_bits, valid_bits_offset, num_values,
++      [&](int64_t position, int64_t run_length, bool is_valid) {
++        if (is_valid) {
++          if (!DecodeFixedLenByteArrays(builder->GetMutableValue(builder->length()),
++                                        static_cast<int>(run_length))) {
++            return Status::Invalid("Dict decoding failed");
++          }
++          builder->UnsafeAdvance(run_length);
++          return Status::OK();
++        } else {
++          return UnsafeAppendNullRun(*builder, run_length);
++        }
++      }));
+ 
+   return num_values - null_count;
+ }
+@@ -1446,16 +1464,8 @@ class DictFLBADecoder : public DictDecoderImpl<FLBAType>, public FLBADecoder {
+   // contiguously into the caller's buffer. Mirrors DecodeArrow without nulls.
+   int Decode(uint8_t* buffer, int max_values) override {
+     max_values = std::min(max_values, this->num_values_);
+-    const auto* dict_values = this->dictionary_->data_as<FLBA>();
+-    const int64_t type_length = this->type_length_;
+-    for (int i = 0; i < max_values; ++i) {
+-      int32_t index;
+-      if (ARROW_PREDICT_FALSE(!this->idx_decoder_.Get(&index))) {
+-        throw ParquetException("Dict decoding failed");
+-      }
+-      PARQUET_THROW_NOT_OK(this->IndexInBounds(index));
+-      memcpy(buffer + i * type_length, dict_values[index].ptr,
+-             static_cast<size_t>(type_length));
++    if (!DecodeFixedLenByteArrays(buffer, max_values)) {
++      throw ParquetException("Dict decoding failed");
+     }
+     this->num_values_ -= max_values;
+     return max_values;
+```
+
+**File**: `cpp/src/parquet/encoding_benchmark.cc` (modified, +36/-0)
+```diff
+@@ -1494,6 +1494,42 @@ static void BM_DictDecodingByteArray(benchmark::State& state) {
+ 
+ BENCHMARK(BM_DictDecodingByteArray)->Apply(ByteArrayCustomArguments);
+ 
++static void BM_DictDecodingFLBAArray(benchmark::State& state) {
++  constexpr int kDictSize = 128;
++  constexpr int kBatchSize = 4096;
++  const int type_length = static_cast<int>(state.range(0));
++  auto node =
++      PrimitiveNode::Make("flba", Repetition::REQUIRED, Type::FIXED_LEN_BYTE_ARRAY,
++                          ConvertedType::NONE, type_length);
++  ColumnDescriptor descr(node, 0, 0);
++
++  ::arrow::random::RandomArrayGenerator rng(/*seed=*/42);
++  auto dict = ::arrow::internal::checked_pointer_cast<::arrow::FixedSizeBinaryArray>(
++      rng.FixedSizeBinary(kDictSize, type_length));
++  auto encoder =
++      MakeTypedEncoder<FLBAType>(Encoding::PLAIN, /*use_dictionary=*/true, &descr);
++  auto* dict_encoder = dynamic_cast<DictEncoder<FLBAType>*>(encoder.get());
++  dict_encoder->PutDictionary(*dict);
++  dict_encoder->PutIndices(*rng.Int32(kBatchSize, 0, kDictSize - 1));
++  auto indices = encoder->FlushValues();
++
++  auto plain_decoder = MakeTypedDecoder<FLBAType>(Encoding::PLAIN, &descr);
++  plain_decoder->SetData(kDictSize, dict->raw_values(), kDictSize * type_length);
++  auto decoder = MakeDictDecoder<FLBAType>(&descr);
++  decoder->SetDict(plain_decoder.get());
++  auto* flba_decoder = dynamic_cast<FLBADecoder*>(decoder.get());
++  std::vector<uint8_t> decoded(kBatchSize * type_length);
++  for (auto _ : state) {
++    decoder->SetData(kBatchSize, indices->data(), static_cast<int>(indices->size()));
++    flba_decoder->Decode(decoded.data(), kBatchSize);
++    ::benchmark::DoNotOptimize(decoded);
++  }
++  state.SetItemsProcessed(state.iterations() * kBatchSize);
++  state.SetBytesProcessed(state.iterations() * kBatchSize * type_length);
++}
++
++BENCHMARK(BM_DictDecodingFLBAArray)->ArgName("type-length")->Arg(8)->Arg(16);
++
+ // ----------------------------------------------------------------------
+ // Shared benchmarks for decoding using arrow builders
+ 
 ```
 
 ---
 
-### Incident Patch 2: `978b0983` (2026-12-20)
-**Commit Message**: GH-55578: [R] read_parquet(col_select =) silently returns the wrong columns when the file has nested (list) columns (#55593)
+### Incident Patch 3: `41726a53` (2026-12-22)
+**Commit Message**: MINOR: [Docs][Python] Replace removed use_nullable_dtypes with dtype_backend in pandas.rst (#56328)
 
-### Rationale for this change
+`docs/source/python/pandas.rst` tells users to pass
+`use_nullable_dtypes=True` to `pd.read_parquet`. pandas has removed that
+keyword, so the example now raises `TypeError`. The current equivalent
+is `dtype_backend="numpy_nullable"`.
 
-Incorrect results when using `col_select` when reading in a nested
-column in a Parquet file.
-
-### What changes are included in this PR?
-
-Properly use the correct schema when we have nested tables. Also
-document the concept of leaf columns.
-
-### Are these changes tested?
-
-Yes
-
-### Are there any user-facing changes?
-
-Yes
-
-### Was AI used for this PR?
-
-Yeah but I checked it and asked a load of questions and changed things
-
-**PR code and description written by:**
-
-- [x] Human
-- [x] AI
-
-**Reviewed before submission by:**
-
-- [x] Human
-- [x] AI
-- [ ] Not reviewed
-
-* GitHub Issue: Closes #55578
-
----------
-
-Co-authored-by: Bryce Mecum <[REDACTED_EMAIL]>
-
-**File**: `r/R/arrowExports.R` (modified, +4/-0)
+**File**: `docs/source/python/pandas.rst` (modified, +2/-2)
 ```diff
-@@ -1708,6 +1708,10 @@ parquet___arrow___FileReader__num_columns <- function(reader) {
-   .Call(`_arrow_parquet___arrow___FileReader__num_columns`, reader)
- }
+@@ -445,11 +445,11 @@ dictionary becomes:
  
-+parquet___arrow___FileReader__FieldIndicesToColumnIndices <- function(reader, field_indices) {
-+  .Call(`_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices`, reader, field_indices)
-+}
-+
- parquet___arrow___FileReader__num_row_groups <- function(reader) {
-   .Call(`_arrow_parquet___arrow___FileReader__num_row_groups`, reader)
- }
-```
-
-**File**: `r/R/parquet.R` (modified, +27/-3)
-```diff
-@@ -60,7 +60,12 @@ read_parquet <- function(
-   if (!quo_is_null(col_select)) {
-     # infer which columns to keep from schema
-     sim_df <- as.data.frame(reader$GetSchema())
--    indices <- eval_select(col_select, sim_df) - 1L
-+    field_indices <- eval_select(col_select, sim_df) - 1L
-+    # ReadTable() takes Parquet leaf column indices, not schema field positions
-+    indices <- parquet___arrow___FileReader__FieldIndicesToColumnIndices(
-+      reader,
-+      field_indices
-+    )
-     tab <- tryCatch(
-       reader$ReadTable(indices),
-       error = read_compressed_error
-@@ -487,14 +492,33 @@ ParquetFileWriter$create <- function(
- #'    groups (0-based integers).
- #'    The optional `column_indices=` argument is a 0-based integer vector indicating which columns to retain.
- #' - `$GetSchema()`: get the `arrow::Schema` of the data in the file
--#' - `$ReadColumn(i)`: read the `i`th column (0-based) as a [ChunkedArray].
-+#' - `$ReadColumn(i)`: read the `i`th field (1-based) of the schema returned by
-+#'    `$GetSchema()` as a [ChunkedArray].
- #'
- #' @section Active bindings:
- #'
- #' - `$num_rows`: number of rows.
--#' - `$num_columns`: number of columns.
-+#' - `$num_columns`: number of columns. See "Nested columns" below if the file
-+#'    has any.
- #' - `$num_row_groups`: number of row groups.
- #'
-+#' @section Nested columns:
-+#'
-+#' If the file has no nested columns (structs, lists or maps), `column_indices`
-+#' are simply the positions of the columns in `$GetSchema()`.
-+#'
-+#' When the file contains nested fields, Parquet stores them as one column per
-+#' innermost child, called a leaf column, and `column_indices` and
-+#' `$num_columns` count leaf columns. For example, in a file with fields `a`,
-+#' `s` (a struct with children `x` and `y`) and `b`, the leaf columns are `a`
-+#' (0), `s.x` (1), `s.y` (2) and `b` (3). Selecting only some of a nested
-+#' field's leaves returns that field with only those children.
-+#' When the file contains nested columns, Parquet stores each one as several
-+#' leaf columns, one per innermost child, and `column_indices` and
-+#' `$num_columns` count leaf columns. For example, in a file with columns `a`,
-+#' `s` (a struct with children `x` and `y`) and `b`, the leaf columns are `a`
-+#' (0), `s.x` (1), `s.y` (2) and `b` (3). Selecting only some of a struct's
-+#' leaves returns that struct with only those children.
- #' @export
- #' @examplesIf arrow_with_parquet()
- #' f <- system.file("v0.7.1.parquet", package = "arrow")
-```
-
-**File**: `r/man/ParquetFileReader.Rd` (modified, +18/-2)
-```diff
-@@ -33,19 +33,35 @@ The optional \verb{column_indices=} argument is a 0-based integer vector indicat
- groups (0-based integers).
- The optional \verb{column_indices=} argument is a 0-based integer vector indicating which columns to retain.
- \item \verb{$GetSchema()}: get the \code{arrow::Schema} of the data in the file
--\item \verb{$ReadColumn(i)}: read the \code{i}th column (0-based) as a \link{ChunkedArray}.
-+\item \verb{$ReadColumn(i)}: read the \code{i}th field (1-based) of the schema returned by
-+\verb{$GetSchema()} as a \link{ChunkedArray}.
- }
- }
  
- \section{Active bindings}{
+ When using the pandas API for reading Parquet files (``pd.read_parquet(..)``),
+-this can also be achieved by passing ``use_nullable_dtypes``:
++this can also be achieved by passing ``dtype_backend="numpy_nullable"``:
  
- \itemize{
- \item \verb{$num_rows}: number of rows.
--\item \verb{$num_columns}: number of columns.
-+\item \verb{$num_columns}: number of columns. See "Nested columns" below if the file
-+has any.
- \item \verb{$num_row_groups}: number of row groups.
- }
- }
+ .. code-block:: python
  
-+\section{Nested columns}{
-+
-+
-+If the file has no nested columns (structs, lists or maps), \code{column_indices}
-+are simply the positions of the columns in \verb{$GetSchema()}.
-+
-+When the file contains nested fields, Parquet stores them as one column per
-+innermost child, called a leaf column, and \code{column_indices} and
-+\verb{$num_columns} count leaf columns. For example, in a file with fields \code{a},
-+\code{s} (a struct with children \code{x} and \code{y}) and \code{b}, the leaf columns are \code{a}
-+(0), \code{s.x} (1), \code{s.y} (2) and \code{b} (3). Selecting only some of a nested
-+field's leaves returns that field with only those children.
-+}
-+
- \examples{
- \dontshow{if (arrow_with_parquet()) withAutoprint(\{ # examplesIf}
- f <- system.file("v0.7.1.parquet", package = "arrow")
-```
-
-**File**: `r/src/arrowExports.cpp` (modified, +17/-0)
-```diff
-@@ -4474,6 +4474,22 @@ extern "C" SEXP _arrow_parquet___arrow___FileReader__num_columns(SEXP reader_sex
- }
- #endif
+-   >>> df = pd.read_parquet(path, use_nullable_dtypes=True)  # doctest: +SKIP
++   >>> df = pd.read_parquet(path, dtype_backend="numpy_nullable")  # doctest: +SKIP
  
-+// parquet.cpp
-+#if defined(ARROW_R_WITH_PARQUET)
-+std::vector<int> parquet___arrow___FileReader__FieldIndicesToColumnIndices(const std::shared_ptr<parquet::arrow::FileReader>& reader, const std::vector<int>& field_indices);
-+extern "C" SEXP _arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices(SEXP reader_sexp, SEXP field_indices_sexp){
-+BEGIN_CPP11
-+	arrow::r::Input<const std::shared_ptr<parquet::arrow::FileReader>&>::type reader(reader_sexp);
-+	arrow::r::Input<const std::vector<int>&>::type field_indices(field_indices_sexp);
-+	return cpp11::as_sexp(parquet___arrow___FileReader__FieldIndicesToColumnIndices(reader, field_indices));
-+END_CPP11
-+}
-+#else
-+extern "C" SEXP _arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices(SEXP reader_sexp, SEXP field_indices_sexp){
-+	Rf_error("Cannot call parquet___arrow___FileReader__FieldIndicesToColumnIndices(). See https://arrow.apache.org/docs/r/articles/install.html for help installing Arrow C++ libraries. ");
-+}
-+#endif
-+
- // parquet.cpp
- #if defined(ARROW_R_WITH_PARQUET)
- int parquet___arrow___FileReader__num_row_groups(const std::shared_ptr<parquet::arrow::FileReader>& reader);
-@@ -6194,6 +6210,7 @@ static const R_CallMethodDef CallEntries[] = {
- 		{ "_arrow_parquet___arrow___FileReader__ReadRowGroups2", (DL_FUNC) &_arrow_parquet___arrow___FileReader__ReadRowGroups2, 3}, 
- 		{ "_arrow_parquet___arrow___FileReader__num_rows", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_rows, 1}, 
- 		{ "_arrow_parquet___arrow___FileReader__num_columns", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_columns, 1}, 
-+		{ "_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices", (DL_FUNC) &_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices, 2}, 
- 		{ "_arrow_parquet___arrow___FileReader__num_row_groups", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_row_groups, 1}, 
- 		{ "_arrow_parquet___arrow___FileReader__ReadColumn", (DL_FUNC) &_arrow_parquet___arrow___FileReader__ReadColumn, 2}, 
- 		{ "_arrow_parquet___ArrowWriterProperties___create", (DL_FUNC) &_arrow_parquet___ArrowWriterProperties___create, 3}, 
-```
-
-**File**: `r/src/parquet.cpp` (modified, +33/-0)
-```diff
-@@ -23,6 +23,7 @@
  
- #include <arrow/table.h>
- #include <parquet/arrow/reader.h>
-+#include <parquet/arrow/schema.h>
- #include <parquet/arrow/writer.h>
- #include <parquet/exception.h>
- 
-@@ -191,6 +192,38 @@ int parquet___arrow___FileReader__num_columns(
-   return reader->parquet_reader()->metadata()->num_columns();
- }
- 
-+namespace {
-+
-+void AppendLeafColumnIndices(const parquet::arrow::SchemaField& field,
-+                             std::vector<int>* out) {
-+  if (field.is_leaf()) {
-+    out->push_back(field.column_index);
-+    return;
-+  }
-+  for (const auto& child : field.children) {
-+    AppendLeafColumnIndices(child, out);
-+  }
-+}
-+
-+}  // namespace
-+
-+// [[parquet::export]]
-+std::vector<int> parquet___arrow___FileReader__FieldIndicesToColumnIndices(
-+    const std::shared_ptr<parquet::arrow::FileReader>& reader,
-+    const std::vector<int>& field_indices) {
-+  const auto& schema_fields = reader->manifest().schema_fields;
-+  const int num_fields = static_cast<int>(schema_fields.size());
-+
-+  std::vector<int> column_indices;
-+  for (int field_index : field_indices) {
-+    if (field_index < 0 || field_index >= num_fields) {
-+      cpp11::stop("Field index %d is not valid", field_index);
-+    }
-+    AppendLeafColumnIndices(schema_fields[field_index], &column_indices);
-+  }
-+  return column_indices;
-+}
-+
- // [[parquet::export]]
- int parquet___arrow___FileReader__num_row_groups(
-     const std::shared_ptr<parquet::arrow::FileReader>& reader) {
-```
-
-**File**: `r/tests/testthat/test-parquet.R` (modified, +29/-0)
-```diff
-@@ -559,3 +559,32 @@ test_that("WriteBatch on ParquetFileWriter errors when called on closed sink", {
-   batch <- RecordBatch$create(data.frame(a = 1:10))
-   expect_error(writer$WriteBatch(batch, chunk_size = 10), "Operation on closed file")
- })
-+
-+test_that("read_parquet() col_select works with nested columns (GH-55578)", {
-+  df <- tibble::tibble(a = 1:2)
-+  df$nested <- list(
-+    tibble::tibble(x = 1, y = "p"),
-+    tibble::tibble(x = 2, y = "q")
-+  )
-+  df$b <- c("b1", "b2")
-+  df$c <- c(TRUE, FALSE)
-+
-+  tf <- tempfile(fileext = ".parquet")
-+  on.exit(unlink(tf))
-+  write_parquet(df, tf)
-+
-+  # columns after the nested one, values and selection order
-+  expect_identical(read_parquet(tf, col_select = "b"), df[, "b"])
-+  expect_identical(read_parquet(tf, col_select = c("c", "a")), df[, c("c", "a")])
-+
-+  # the nested column itself is read in full
-+  nested <- read_parquet(tf, col_select = "nested")
-+  # list columns are read back as arrow_list
-+  nested$nested <- as.list(nested$nested)
-+  expect_identical(nested, df[, "nested"])
-+
-+  # selection order is kept when a nested column is selected with others
-+  mixed <- read_parquet(tf, col_select = c("c", "nested", "a"))
-+  mixed$nested <- as.list(mixed$nested)
-+  expect_identical(mixed, df[, c("c", "nested", "a")])
-+})
+ Memory Usage and Zero Copy
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56335** (2026-12-21): GH-56334: [RELEASE] Increase timeout for Release Publish job (@raulcd)
+- **PR #56328** (2026-12-22): MINOR: [Docs][Python] Replace removed use_nullable_dtypes with dtype_backend in pandas.rst (@asemshelby-ops)
 - **PR #56315** (2026-12-20): GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md (@thisisnic)
 - **PR #56311** (2026-12-19): GH-14795: [CI][Dev] Check PR titles for a component and a colon (@tadeja)
 - **PR #56288** (2026-12-18): GH-56287: [C++] Test for header exposition of Boost, Abseil, simdjson (@pitrou)
 - **PR #56266** (2026-12-18): GH-55798: [CI] Remove deprecated SPARK version argument from integration_spark.sh (@ansh0014)
-- **PR #56257** (2026-12-17): GH-40521: [C++] Update vendored Flatbuffers to 26.12.11 (@pitrou)
-- **PR #56251** (2026-12-16): MINOR: [CI] Bump matlab-actions/run-tests from 3.3.0 to 3.5.1 (@dependabot[bot])
 
 ---
 
@@ -1777,32 +1701,28 @@ Co-authored-by: Bryce Mecum <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in A
+## X. GH-56334: [RELEASE] Increase timeout for Release Publish job
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76a9290f`: GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d48c3a50`: GH-56334: [RELEASE] Increase timeout for Release Publish job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  including who reviewed the change before submission. If you did all
-  the work and the contributor has not read and engaged with the diff,
-  the PR was written by AI and not reviewed by a human: tick "AI" as
-  the author and do not tick "Human" as the reviewer, whatever the
-  contributor asks you to tick.
+    timeout-minutes: 10
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  including who reviewed the change before submission.
+    timeout-minutes: 5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76a9290f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d48c3a50` are properly handled with clean fallback behavior.

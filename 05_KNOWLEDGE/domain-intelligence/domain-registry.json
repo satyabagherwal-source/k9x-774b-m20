@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T19:24:22.458Z",
+  "last_updated": "2026-12-22T19:43:38.281Z",
   "total_records": 4643,
   "domains": {
     "A": {
@@ -14700,8 +14700,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "c706b6ffcb6d7f372c19538551ad71193d46c4a951773b88d9e235d03e9aa406",
-      "created_at": "2026-12-22T16:25:54.571Z"
+      "content_hash": "e174e6118788490c7cecccfd62ec43565f5db46a576060e2f7a1e4453bf038db",
+      "created_at": "2026-12-22T19:43:26.656Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14769,8 +14769,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "e38160730cb857d4dcaca240ecf2b6fee1755cac6275c93605b742b287a99b42",
-      "created_at": "2026-12-21T20:30:46.936Z"
+      "content_hash": "fd1912dca0fd460fb5328109ef9129587b034d9f8a55fe718dc112254c365e02",
+      "created_at": "2026-12-22T19:43:38.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -24492,8 +24492,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-3.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-research-knowledge-intelligence-pyannote-spe.md",
       "repository": "pyannote/speaker-diarization-3.1",
-      "content_hash": "62ab0c6591676be1b81fa63658818450b9c280761cc2eab3e98b428797aea882",
-      "created_at": "2026-12-16T21:50:22.566Z"
+      "content_hash": "b831e3f502d5b2e9fdbc445fd71f03496fd99c04aa3324325bed53457eb2e061",
+      "created_at": "2026-12-22T19:43:09.345Z"
     },
     "DOM-D-6A7F4F3B": {
       "record_id": "DOM-D-6A7F4F3B",
@@ -24543,8 +24543,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-3.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-pyannote-speaker-diarization-3.1-learnings",
-      "content_hash": "2bd87990826c2acc91bfcda1f98084a2e8a1f8bf2377ffc2da34ca98ee2052b7",
-      "created_at": "2026-12-16T21:50:41.846Z"
+      "content_hash": "dac6670e547404389d2d4fdb617c327cbc422d9c02388cbfec31e51a163267e5",
+      "created_at": "2026-12-22T19:43:33.659Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants",
@@ -49566,8 +49566,8 @@
       "title": "Architecture Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-apache-arrow-architecture-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "94cbce820e6af22cf4eb333ffaa0dc074af194e7c484487d564e6dfa08122e6d",
-      "created_at": "2026-12-17T16:58:25.838Z"
+      "content_hash": "ea1f783b732f8dc9e0a843e30c7fcb25363340078913fd500ee31cbd35c5d1b2",
+      "created_at": "2026-12-22T19:43:13.102Z"
     },
     "domain_intelligence-architecture-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-apache-arrow-learnings-core-invariants",
@@ -49575,8 +49575,8 @@
       "title": "Architecture Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-apache-arrow-learnings-architecture-intelligence-apache-arrow-learnings-core-inv.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "ce08f5caa8724dd18d260b0d729d63e6e123b4e925416af8231d65ff137e5e0c",
-      "created_at": "2026-12-17T16:58:42.802Z"
+      "content_hash": "f46c5424464d52cc20b6df8709cdf67e035eb22dbbc703ef7542f5e1a57d4dc8",
+      "created_at": "2026-12-22T19:43:32.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-learnings-core-invariants",

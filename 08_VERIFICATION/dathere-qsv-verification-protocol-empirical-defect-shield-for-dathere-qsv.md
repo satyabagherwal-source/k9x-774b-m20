@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "96fa6a05",
+  "source_version": "7bc98ed0",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-22T16:25:54.108Z",
+  "timestamp": "2026-12-22T19:43:26.173Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `96fa6a05`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-22T16:25:54.108Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `7bc98ed0`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-22T19:43:26.173Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `96fa6a05`)
+- **Target Repository**: `dathere/qsv` (Commit: `7bc98ed0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T16:25:51.435Z  
+> **Harvest Timestamp**: 2026-12-22T19:43:23.322Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2215,11 +2215,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5222** (2026-12-22): **moarstats/pragmastat use a stale baseline when --stats-options stops stats from writing the stats CSV**
+  *Symptoms*: `moarstats` and `pragmastat` read their baseline from `<FILESTEM>.stats.csv`. When that file is stale they rerun `stats` with `--stats-options` and then read the file back. If the options make `stats` not write `<FILESTEM>.stats.csv`, the stale file can survive the rerun and be used as the baseline. The command exits 0 and reports success after its "Recomputing baseline stats..." message.  Reproduced on master at 58b1db936 (after #5218), debug build, macOS.  ### Case 1: `--weight` in `--stats-options` (any directory)  A weighted `stats` run writes `<FILESTEM>.stats.weighted.csv`, so the stale unweighted file is left in place.  ```console $ printf 'v,w\n1,1\n2,1\n3,1\n' > data.csv $ qsv stats --everything data.csv > /dev/null $ sleep 1; printf 'v,w\n100,1\n200,1\n300,1\n' > data.csv $ qsv pragmastat --stats-options "--weight w" --output out.csv data.csv Stats CSV file is older than the input: .../data.stats.csv Recomputing baseline stats... Ran stats command to generate baseline stats... (elapsed: 0.02s) Added 7 pragmastat columns to out.csv $ qsv select 1-7 out.csv field,type,is_ascii,sum,min,max,range v,Integer,,6,1,3,2 w,Integer,,3,1,1,0 ```  `sum`, `min`, `max` and `range` for `v` are those of the old data (6, 1, 3, 2 instead of 600, 100, 300, 200). `moarstats` behaves the same way.  ### Case 2: a cache-discarding threshold in a read-only directory  With `--stats-options "--cache-threshold 0"`, `stats` skips installing the stats CSV (#5217) and tries to remove the existing
+
 - **Issue #5214** (2026-12-20): **stats fails on inputs in read-only directories at the default cache threshold**
   *Symptoms*: ## Summary  `qsv stats` fails when the input CSV is in a directory it can't write to. This happens even with `--cache-threshold 0`, which the help describes as "0 to suppress caching". `stats` always copies its result next to the input as `<stem>.stats.csv` first. With `0`, it then deletes that file.  ## Reproduce  ```console $ mkdir ro && printf 'a,b\n1,x\n2,y\n' > ro/t.csv && chmod 555 ro $ qsv stats --cache-threshold 0 ro/t.csv Could not create a temp file for ro/t.stats.csv in ro: Permission denied (os error 13) $ echo $? 1 ```  - The default threshold (`5000`) fails the same way, even though a run this short would never be cached. - Reading the same file from stdin works (`cat ro/t.csv | qsv stats -c 0`). - Reproduced with released 30.0.0 and with master 6b9099318.  ## Cause  In `run()` (`src/cmd/stats.rs`, master 6b9099318): 1. After every fresh computation, `stats` installs the result from its temp file as `<stem>.stats.csv` next to the input (`DerivedFile::create(&path, &stats_pathbuf, "statscache")`, line 2731). This happens whatever `--cache-threshold` is set to. 2. Only after that does it check `flag_cache_threshold == 0` (or a negative value ending in 5). In that case it removes the file it just installed (`remove_stats_cache_pair`, line 2790).  So "suppress caching" really means "write the cache, then delete it". The time threshold also only decides whether the `.stats.csv.json` sidecar gets written (`create_cache`, line 2816 onward). The stats CSV itself is inst
-
-- **Issue #5126** (2026-11-28): **sqlp/joinp read a positional .jsonl input as CSV (first line becomes the header)**
-  *Symptoms*: Since the `polars` feature, qsv can read `.jsonl`/`.ndjson` inputs, and `count`, `slice` and other commands convert them correctly. `sqlp` and `joinp`, though, give a positional `.jsonl` input straight to Polars' **CSV** reader. Nothing warns that the result is garbage: line 1 becomes the header, and each comma inside a JSON object splits it into fields.  Seen on 29.0.0 (polars `2d9938d`) and on the #5125 pin (`4ba28fb`); this isn't caused by #5125.  ``` $ printf '{"id": 1, "v": "a"}\n{"id": 2, "v": "b"}\n{"id": 3, "v": "c"}\n' > s.jsonl $ qsv count s.jsonl 3 $ qsv sqlp s.jsonl "SELECT COUNT(*) AS n FROM s" n 2                                   # one record short: line 1 was taken as the header $ qsv sqlp s.jsonl "SELECT * FROM s LIMIT 1" "{""id"": 1"," ""v"": ""a""}"       # the header row: JSON split at the comma $ printf 'id,w\n1,x\n2,y\n3,z\n' > k.csv $ qsv joinp id s.jsonl id k.csv Polars error: ... ColumnNotFound("unable to find column \"id\"; valid columns: [\"{\\\"id\\\": 1\", \" \\\"v\\\": \\\"a\\\"}\"]") ... ```  The plans show `Csv SCAN [s.jsonl]`. The sqlp USAGE only documents `read_ndjson('file.jsonl')` for JSONL, but a positional `.jsonl` doesn't fail; it silently produces wrong counts and results.  Possible fixes: 1. Register positional `.jsonl`/`.ndjson` inputs with Polars' NDJSON scan, like `read_ndjson()` does. Infer from the whole file: since pola-rs/polars#31139, a key that first appears after the inferred rows fails the read. 2. Or refuse them with an err
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2236,253 +2236,144 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5eddc41c` (2026-12-22)
-**Commit Message**: fix(diff): detect changes that only move a field boundary (#5221) (#5231)
+### Incident Patch 1: `7bc98ed0` (2026-12-22)
+**Commit Message**: fix(stats): reject options that cannot refresh a required baseline (#5234)
 
-* fix(diff): detect changes that only move a field boundary (#5221)
+* fix(stats): reject options that cannot refresh a required baseline
 
-csv-diff 0.1.2 hashed each record's fields joined with no separator, so
-`map,1,23` and `map,12,3` (both `map123`) got the same hash and `diff`
-reported them as equal, printing only the header. Compound `--key`
-values (`1|23` vs `12|3`) collided the same way.
+Handle help, weighting and cache-discarding thresholds before modifying the cache. This keeps moarstats and pragmastat from accepting an old stats CSV after a successful child exit. Standalone stats retains its existing behavior.
 
-Pin csv-diff to the dathere fork (ef7a4f5), which also hashes the field
-count and each field's length. The upstream MR is pending.
+Refs #5222. Authored and tested autonomously by OpenAI Codex (GPT-6.3 Astra, high reasoning) for @Abitamim without human pre-review.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* fix(stats): keep the get_args call the tool exporter reads
 
-* docs(changelog): cite #5231 for the diff field-boundary fix
+mcp_skills_gen finds a command's args struct by its
+`let args: Args = util::get_args(` line, so the `match` form broke the tool
+definition export and four test_tool_defs tests. Map the error instead.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Also regenerate the moarstats and pragmastat help and MCP skill JSONs, and
+cite #5234 in the CHANGELOG.
 
-* test(diff): guard the compound-key fix with --drop-equal-fields
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Without it, a collapsed compound key renders as a modification with the
-same -/+ rows as a real delete + add, so the test also passed with only
-the record hash fixed.
+---------
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Abitamim Bharmal <[REDACTED_EMAIL]>
+Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(diff): reject CSVs with different column counts
+**File**: `.claude/skills/qsv/qsv-moarstats.json` (modified, +1/-1)
+```diff
+@@ -88,7 +88,7 @@
+       {
+         "flag": "--stats-options",
+         "type": "string",
+-        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace.",
++        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5.",
+         "default": "--infer-dates --infer-boolean --cardinality --mode --mad --quartiles --percentiles --force --stats-jsonl"
+       },
+       {
+```
 
-csv-diff compares fields only up to the shorter row. With the old hash an
-extra all-empty column was invisible, so `diff` passed silently. With the
-#5221 h
+**File**: `.claude/skills/qsv/qsv-pragmastat.json` (modified, +1/-1)
+```diff
+@@ -84,7 +84,7 @@
+       {
+         "flag": "--stats-options",
+         "type": "string",
+-        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace.",
++        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5.",
+         "default": "--infer-dates --infer-boolean --mad --quartiles --force --stats-jsonl"
+       },
+       {
+```
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -66,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
+@@ -70,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   - Schemas using `[^]` (any character), `[]` (no character) or surrogate escapes such as `\uD83D\uDE00` no longer fail to compile.
+   - **Rows can change between valid and invalid** for a character class where a range ending in an escape is followed by a doubled hyphen, such as `[a-\x7A--a]`. The `--a` was read as a class difference instead of the range `-` to `a`, so values such as `_` were wrongly rejected.
+ - `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
++- `moarstats` and `pragmastat` now reject `--help`, `--weight` and cache-discarding `--cache-threshold` values in `--stats-options` when generating a baseline on disk. These options could leave an older stats CSV in place and cause both commands to report stale results ([#5234](https://github.com/dathere/qsv/pull/5234), fixes [#5222](https://github.com/dathere/qsv/issues/5222)).
  - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
  - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
  - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
 ```
 
-**File**: `Cargo.lock` (modified, +1/-2)
+**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-1)
 ```diff
-@@ -1929,8 +1929,7 @@ dependencies = [
- [[package]]
- name = "csv-diff"
- version = "0.1.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5a106e73fbfa7bcda5b32780ab5f53fa4777dc611078974e0b91c99f1ab06e0f"
-+source = "git+https://github.com/dathere/csv-diff?rev=ef7a4f5c48361f6475faf7dd0a1db7676f36c25d#ef7a4f5c48361f6475faf7dd0a1db7676f36c25d"
- dependencies = [
-  "ahash",
-  "crossbeam-channel",
+@@ -5,7 +5,7 @@
+ | `QSV_DOTENV_PATH` | The full pathname of the dotenv file to load, OVERRIDING existing environment variables. This takes precedence over any other dotenv files in the filesystem. Set to "<NONE>" to disable dotenv processing. |
+ | `QSV_DEFAULT_DELIMITER` | single ascii character to use as delimiter when reading stdin or a file without a recognized extension. Files ending in `.csv`, `.tsv`/`.tab` or `.ssv` (or their `.sz` snappy variants) are always read with comma, tab or semicolon respectively, and the `--delimiter` option overrides this variable. Defaults to "," (comma) when not set. Note that this will also set the delimiter for qsv's output to stdout.<br>However, using the `--output` option, regardless of this environment variable, will automatically change the delimiter used in the generated file based on the file extension - i.e. comma for `.csv`; tab for `.tsv` & `.tab` ; and semicolon for `.ssv` files.<br>Exception: `joinp`, `sqlp`, `scoresql` and `readstat` always use tab for a `.tsv`/`.tab` path and semicolon for an `.ssv` path, whether reading it or writing it with `--output`, even when `--delimiter` is given. |
+ | `QSV_STDIN_SPOOL` | Set by qsv itself, not by users: when qsv copies piped stdin to a temp `stdin.csv` and then runs qsv subprocesses on it (e.g. `describegpt`, `moarstats`, `profile`), it passes the temp file's path in this variable so the subprocesses also read it with stdin's delimiter (`QSV_DEFAULT_DELIMITER`) rather than the comma its `.csv` name implies. |
+-| `QSV_STATS_CACHE_REQUIRED` | Set by qsv itself, not by users: `moarstats` and `pragmastat` read `<FILESTEM>.stats.csv` from disk, so they set this on the `stats` subprocess they run. With it, `stats` fails when it is not permitted to write its cache (e.g. a read-only directory) instead of returning its results without one. |
++| `QSV_STATS_CACHE_REQUIRED` | `moarstats` and `pragmastat` set this internally on the `stats` subprocess because they read `<FILESTEM>.stats.csv` from disk. With it, `stats` rejects `--help`, `--weight` and cache-discarding thresholds, and fails if it cannot write the required cache (e.g. in a read-only directory). |
+ | `QSV_SNIFF_DELIMITER` | if set, the delimiter is automatically detected. Overrides `QSV_DEFAULT_DELIMITER` and the file extension; the `--delimiter` option still takes precedence. Note that this does not work with stdin. Only inputs are sniffed: an existing output file being replaced doesn't set the delimiter qsv writes with. |
+ | `QSV_SNIFF_PREAMBLE` | if set, qsv sniffs the preamble rows above the header (a title or a "generated on" line, say) and skips them, so the header is the first row read. It also sniffs the delimiter, as `QSV_SNIFF_DELIMITER` does. Only files are sniffed, not stdin. The Polars-based commands (`sqlp`, `joinp`, `pivotp`, `to parquet`, …) and the DuckDB queries of `scoresql` and `describegpt` skip the rows too, but Polars SQL's `read_csv()` table function reads the file as stored. A file with a preamble is never read through its index, and `qsv index` still indexes the file as stored. Stats caches and Polars schemas are kept apart for the two modes: a schema of the rows past an N-line preamble is `<file>.skip<N>.pschema.json`. |
+ | `QSV_NO_HEADERS` | if set, the first row will **NOT** be interpreted as headers. Supersedes `QSV_TOGGLE_HEADERS`. |
 ```
 
-**File**: `Cargo.toml` (modified, +4/-0)
+**File**: `docs/help/moarstats.md` (modified, +1/-1)
 ```diff
-@@ -556,6 +556,10 @@ quickcheck  = { version = "1", default-features = false }
- serial_test = { version = "4.0", features = ["file_locks"] }
- 
- [patch.crates-io]
-+# csv-diff 0.1.2 + field-boundary-aware hashing: `1,23` and `12,3` hashed the same,
-+# so `diff` reported real changes as equal (#5221). Upstream MR:
-+# https://gitlab.com/janriemer/csv-diff/-/merge_requests/42
-+csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "ef7a4f5c48361f6475faf7dd0a1db7676f36c25d" }
- # polars-readstat-rs depends on these directly; redirect them onto the same git polars
- # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
- polars-core  = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
+@@ -401,7 +401,7 @@ qsv moarstats --help
+ |--------|------|-------------|--------|
+ | &nbsp;`‑‑advanced`&nbsp; | flag | Compute Moment Skewness, Kurtosis, Shannon Entropy, Bimodality Coefficient, Jarque-Bera, Gini Coefficient, Atkinson Index, Theil Index, Mean Absolute Deviation, Hoover Index, L-moment ratios, Lag-1 Autocorrelation, Benford MAD and Simpson's Diversity Index. These advanced statistics computations require reading the original CSV file to collect all values for computation and are computationally expensive. Further, Entropy computation requires the frequency command to be run with --limit 0 to collect all frequencies. An index will be auto-created for the original CSV file if it doesn't already exist to enable parallel processing. |  |
+ | &nbsp;`‑e,`<br>`‑‑epsilon`&nbsp; | float | The Atkinson Index Inequality Aversion parameter. Epsilon controls the sensitivity of the Atkinson Index to inequality. The higher the epsilon, the more sensitive the index is to inequality. Typical values are 0.5 (standard in economic research), 1.0 (natural boundary), or 2.0 (useful for poverty analysis). | `1.0` |
+-| &nbsp;`‑‑stats‑options`&nbsp; | string | Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. | `--infer-dates --infer-boolean --cardinality --mode --mad --quartiles --percentiles --force --stats-jsonl` |
++| &nbsp;`‑‑stats‑options`&nbsp; | string | Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5. | `--infer-dates --infer-boolean --cardinality --mode --mad --quartiles --percentiles --force --stats-jsonl` |
+ | &nbsp;`‑‑round`&nbsp; | integer | Round statistics to &lt;n&gt; decimal places. Rounding follows Midpoint Nearest Even (Bankers Rounding) rule. | `4` |
+ | &nbsp;`‑‑use‑percentiles`&nbsp; | flag | Use percentiles instead of Q1/Q3 for winsorization/trimming. Requires percentiles to be computed in the stats CSV. |  |
+ | &nbsp;`‑‑pct‑thresholds`&nbsp; | string | Comma-separated percentile pair (e.g., "10,90") to use for winsorization/trimming when --use-percentiles is set. Both values must truncate to whole percentiles between 1 and 100, and lower < upper. The thresholds are automatically merged into the --percentile-list of the stats run, and an existing stats CSV computed with a percentile list that lacks them is recomputed. | `5,95` |
 ```
 
-**File**: `src/cmd/diff.rs` (modified, +13/-0)
+**File**: `docs/help/pragmastat.md` (modified, +1/-1)
 ```diff
-@@ -184,6 +184,19 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     let headers_left = csv_rdr_left.byte_headers()?;
-     let headers_right = csv_rdr_right.byte_headers()?;
- 
-+    // csv-diff compares rows field by field only up to the shorter row, so a
-+    // width mismatch would hide an extra column or fail mid-output
-+    if !headers_left.is_empty()
-+        && !headers_right.is_empty()
-+        && headers_left.len() != headers_right.len()
-+    {
-+        return fail_incorrectusage_clierror!(
-+            "diff requires both CSVs to have the same number of columns (left: {}, right: {}).",
-+            headers_left.len(),
-+            headers_right.len()
-+        );
-+    }
-+
-     let primary_key_cols: Vec<usize> = match args.flag_key {
-         None => vec![0],
-         Some(s) => parse_indices_or_colnames(&s, headers_left, headers_right, "key")?,
+@@ -207,7 +207,7 @@ qsv pragmastat --help
+ | &nbsp;`‑s,`<br>`‑‑select`&nbsp; | string | Select columns for analysis. Uses qsv's column selection syntax. Non-numeric columns appear with n=0. In two-sample mode, all pairs of selected columns are computed. |  |
+ | &nbsp;`‑m,`<br>`‑‑misrate`&nbsp; | float | Probability that bounds fail to contain the true parameter. Lower values produce wider bounds. Must be achievable for the given sample size. | `0.001` |
+ | &nbsp;`‑‑standalone`&nbsp; | flag | Output one-sample results as standalone CSV instead of appending to the stats cache. |  |
+-| &nbsp;`‑‑stats‑options`&nbsp; | string | Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. | `--infer-dates --infer-boolean --mad --quartiles --force --stats-jsonl` |
++| &nbsp;`‑‑stats‑options`&nbsp; | string | Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5. | `--infer-dates --infer-boolean --mad --quartiles --force --stats-jsonl` |
+ | &nbsp;`‑‑round`&nbsp; | integer | Round statistics to &lt;n&gt; decimal places. Rounding follows Midpoint Nearest Even (Bankers Rounding) rule. | `4` |
+ | &nbsp;`‑‑force`&nbsp; | flag | Force recomputing ps_* columns even if they already exist in the stats cache. |  |
+ | &nbsp;`‑‑subsample`&nbsp; | integer | Randomly subsample N values per column before computing. Speeds up large datasets while maintaining statistical robustness. Recommended: 10000-50000 for exploratory analysis. |  |
 ```
 
-**File**: `tests/test_diff.rs` (modified, +134/-0)
+**File**: `src/cmd/moarstats.rs` (modified, +3/-0)
 ```diff
-@@ -1004,3 +1004,137 @@ diffresult|h1|h2|h3
- +|1|foo_changed|bar";
-     assert_eq!(got.as_str(), expected);
- }
-+
-+// https://github.com/dathere/qsv/issues/5221
-+// `1,23` and `12,3` concatenate to the same bytes, so a record hash that ignores
-+// field boundaries reported this modification as equal.
-+#[test]
-+fn diff_shifted_field_boundary_is_modified() {
-+    let wrk = Workdir::new("diff_shifted_field_boundary_is_modified");
-+    wrk.create(
-+        "left.csv",
-+        vec![
-+            svec!["custom_id", "texts", "files"],
-+            svec!["map", "1", "23"],
-+            svec!["label", "0", "1"],
-+        ],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![
-+            svec!["custom_id", "texts", "files"],
-+            svec!["label", "0", "1"],
-+            svec!["map", "12", "3"],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("diff");
-+    cmd.args(["--key", "custom_id", "left.csv", "right.csv"]);
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["diffresult", "custom_id", "texts", "files"],
-+        svec!["-", "map", "1", "23"],
-+        svec!["+", "map", "12", "3"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn diff_shifted_field_boundary_is_modified_drop_equal_columns() {
-+    let wrk = Workdir::new("diff_shifted_field_boundary_is_modified_drop_equal_columns");
-+    wrk.create(
-+        "left.csv",
-+        vec![
-+            svec!["custom_id", "same", "texts", "files"],
-+            svec!["map", "x", "1", "23"],
-+        ],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![
-+            svec!["custom_id", "same", "texts", "files"],
-+            svec!["map", "x", "12", "3"],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("diff");
-+    cmd.args([
-+        "--key",
-+        "custom_id",
-+        "--drop-equal-columns",
-+        "left.csv",
-+        "right.csv",
-+    ]);
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["diffresult", "custom_id", "texts", "files"],
-+        svec!["-", "map", "1", "23"],
-+        svec!["+", "map", "12", "3"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+// Compound keys `1|23` and `12|3` must not collapse into one key.
-+// `--drop-equal-fields` tells a real delete + add (which keep `v`) apart from
-+// a modification of one collapsed key (which would blank the unchanged `v`).
-+#[test]
-+fn diff_shifted_field_boundary_in_compound_key() {
-+    let wrk = Workdir::new("diff_shifted_field_boundary_in_compound_key");
-+    wrk.create(
-+        "left.csv",
-+        vec![svec!["a", "b", "v"], svec!["1", "23", "x"]],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![svec!["a", "b", "v"], svec!["12", "3", "x"]],
-+    );
-+
-+    let mut cmd = wrk.command("diff");
-+    cmd.args([
-+        "--key",
-+        "a,b",
-+        "--drop-equal-fields",
-+        "left.csv",
-+        "right.csv",
-+    ]);
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["diffresult", "a", "b", "v"],
-+        svec!["-", "1", "23", "x"],
-+        svec!["+", "12", "3", "x"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+// An extra column, even an all-empty one, must not be silently ignored or fail
-+// mid-output: different column counts are rejected up front.
-+#[test]
-+fn diff_different_column_counts_is_error() {
-+    for extra in ["", "x"] {
-+        let wrk = Workdir::new(&format!("diff_different_column_counts_is_error_{extra}"));
-+        wrk.create(
-+            "left.csv",
-+            vec![svec!["id", "v"], svec!["1", "a"], svec!["2", "b"]],
-+        );
-+        wrk.create(
-+            "right.csv",
-+            vec![
-+                svec!["id", "v", "w"],
-+                svec!["1", "a", extra],
-+                svec!["2", "b", extra],
-+            ],
-+        );
-+
-+        let mut cmd = wrk.command("diff");
-+        cmd.args(["left.csv", "right.csv"]);
-+
-+        let got = wrk.stderr_on_error(&mut cmd);
-+        assert!(
-+            got.contains("same number of columns (left: 2, right: 3)"),
-+            "extra={extra:?}: {got}"
-+        );
-+    }
-+}
+@@ -373,6 +373,9 @@ moarstats options:
+     --stats-options <arg>  Options to pass to the stats command if baseline stats need
+                            to be generated. The options are passed as a single string
+                            that will be split by whitespace.
++                           For a baseline on disk, omit --help and --weight. Do
++                           not set --cache-threshold to zero or a negative number
++                           ending in 5.
+                            [default: --infer-dates --infer-boolean --cardinality --mode --mad --quartiles --percentiles --force --stats-jsonl]
+     --round <n>            Round statistics to <n> decimal places. Rounding follows
+                            Midpoint Nearest Even (Bankers Rounding) rule.
+```
+
+**File**: `src/cmd/pragmastat.rs` (modified, +3/-0)
+```diff
+@@ -154,6 +154,9 @@ pragmastat options:
+         --stats-options <arg>  Options to pass to the stats command if baseline stats need
+                            to be generated. The options are passed as a single string
+                            that will be split by whitespace.
++                           For a baseline on disk, omit --help and --weight. Do
++                           not set --cache-threshold to zero or a negative number
++                           ending in 5.
+                            [default: --infer-dates --infer-boolean --mad --quartiles --force --stats-jsonl]
+         --round <n>        Round statistics to <n> decimal places. Rounding follows
+                            Midpoint Nearest Even (Bankers Rounding) rule.
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5236** (2026-12-22): deps: bump jsonschema to 0.67 (@jqnatividad)
 - **PR #5235** (2026-12-22): docs(describegpt): list Rapid-MLX as a tested local LLM (@raullenchai)
+- **PR #5234** (2026-12-22): fix(stats): reject options that cannot refresh a required baseline (@Abitamim)
 - **PR #5231** (2026-12-22): fix(diff): detect changes that only move a field boundary (#5221) (@jqnatividad)
 - **PR #5230** (2026-12-21): docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (@jqnatividad)
 - **PR #5229** (2026-12-21): deps: bump polars to fb0949a (11 commits past 4d5208a) (@jqnatividad)
-- **PR #5228** (2026-12-21): deps: bump csvs_convert fork to qsv-stats 0.60 (drops duplicate qsv-stats) (@jqnatividad)
 
 ---
 
@@ -2502,31 +2393,31 @@ extra all-empty column was invisible, so `diff` passed silently. With the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. diff): detect changes that only move a field boundary
+## X. stats): reject options that cannot refresh a required baseline
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-moarstats.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5eddc41c`: diff): detect changes that only move a field boundary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7bc98ed0`: stats): reject options that cannot refresh a required baseline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-moarstats.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
+        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5.",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace.",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5eddc41c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7bc98ed0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

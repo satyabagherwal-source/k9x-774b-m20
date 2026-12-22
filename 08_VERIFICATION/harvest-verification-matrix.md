@@ -21087,3 +21087,6 @@
 | `CYCLE-20261222-E4BD` | `2026-12-22T19:24:00.985Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`4cb82735...`) |
 | `CYCLE-20261222-E7D6` | `2026-12-22T19:24:04.938Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15492` | Yes (`27fe9790...`) |
 | `CYCLE-20261222-EDJ6` | `2026-12-22T19:24:12.930Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15493` | Yes (`ed60b494...`) |
+| `CYCLE-20261222-2PYL` | `2026-12-22T19:43:08.781Z` | `pyannote/speaker-diarization-3.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md` | Yes (`1cea41b6...`) |
+| `CYCLE-20261222-2SGV` | `2026-12-22T19:43:12.031Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15494` | Yes (`70bfd0ce...`) |
+| `CYCLE-20261222-32YE` | `2026-12-22T19:43:25.622Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15495` | Yes (`0e2a91d4...`) |

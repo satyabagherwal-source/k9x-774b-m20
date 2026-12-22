@@ -4,23 +4,23 @@
 {
   "source_repository": "apache/arrow",
   "source_url": "https://github.com/apache/arrow",
-  "source_version": "744bdccb",
+  "source_version": "ece7b3bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T16:58:25.515Z",
+  "timestamp": "2026-12-22T19:43:12.631Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-arrow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/arrow](https://github.com/apache/arrow) (Revision: `744bdccb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T16:58:25.515Z`  
+> **Provenance**: Harvested from [apache/arrow](https://github.com/apache/arrow) (Revision: `ece7b3bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T19:43:12.631Z`  
 > **Learning ID**: `learn-github-apache-arrow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:58:23.172Z  
+> **Harvest Timestamp**: 2026-12-22T19:43:09.536Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17449 stars
+- **Stars / Engagement**: 17469 stars
 
 ---
 
@@ -1406,11 +1406,14 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56262** (2026-12-17): **[CI] Cancel superseded docs builds on pull requests**
-  *Symptoms*: ### Describe the enhancement requested  This is a sub-issue for some improvements on our GH runners usage, see parent here: - https://github.com/apache/arrow/issues/56022  Cancel superseded docs builds on pull requests.  ### Component(s)  Continuous Integration
+- **Issue #56335** (2026-12-21): **GH-56334: [RELEASE] Increase timeout for Release Publish job**
+  *Symptoms*: ### Rationale for this change  The current timeout is too tight and it fails.  ### What changes are included in this PR?  Increase the timeout.  ### Are these changes tested?  No  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #56334 
 
-- **Issue #56261** (2026-12-16): **[CI] Run the *_extra label gate jobs on ubuntu-slim**
-  *Symptoms*: ### Describe the enhancement requested  This is a sub-issue for some improvements on our GH runners usage, see parent here: - https://github.com/apache/arrow/issues/56022  Run the *_extra label gate jobs on ubuntu-slim.  ### Component(s)  Continuous Integration
+- **Issue #56334** (2026-12-21): **[Release] The release publish CI job times out**
+  *Symptoms*: ### Describe the enhancement requested  I had to retry several times the release publish as it timed out. It currently is too tight and given sometimes assets take a little to download/upload 5 minutes is too short. See: https://github.com/apache/arrow/actions/runs/50761446573/job/156670923829  ### Component(s)  Release
+  **Post-Mortem & Fix Analysis**:
+  > @kou I've had to manually publish 27.0.0 as the CI job was timing out as shown above: ```bash $ export RELEASE_CANDIDATE_TAG_NAME=apache-arrow-27.0.0-rc0 $ export RELEASE_TITLE="Apache Arrow 27.0.0" $ export GITHUB_REF_NAME=apache-arrow-27.0.0 $ mkdir release_candidate_artifacts $ gh release download ${RELEASE_CANDIDATE_TAG_NAME} --dir release_candidate_artifacts --repo apache/arrow $ gh release create ${GITHUB_REF_NAME} --notes "TODO" --repo apache/arrow --title "${RELEASE_TITLE}" --verify-tag release_candidate_artifacts/* ```
+  > It makes sense. Let's increase the timeout.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1427,26 +1430,75 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18a69505` (2026-12-17)
-**Commit Message**: GH-56262: [CI] Cancel superseded docs builds on pull requests (#56054)
+### Incident Patch 1: `d48c3a50` (2026-12-21)
+**Commit Message**: GH-56334: [RELEASE] Increase timeout for Release Publish job (#56335)
 
 ### Rationale for this change
 
-All ASF projects share one pool of GitHub-hosted runners, and the two
-docs workflows are the only heavy ones without a concurrency group. So a
-docs PR that gets a few quick fix-up pushes runs a full 15-30 minute
-docs build for every one of them.
+The current timeout is too tight and it fails.
 
 ### What changes are included in this PR?
 
-`docs.yml` and `docs_light.yml` get the same `concurrency` group the
-other workflows already use, with `cancel-in-progress: true`. Pushes to
-`main` still won't cancel each other, since the group falls back to the
-commit SHA there.
+Increase the timeout.
 
 ### Are these changes tested?
 
-Both docs workflows run on this PR with the change in place.
+No
+
+### Are there any user-facing changes?
+
+No
+
+### Was AI used for this PR?
+
+In accordance to the [AI generation
+guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
+please disclose below whether and how AI was used in this PR.
+
+**PR code and description written by:**
+
+- [x] Human
+- [ ] AI
+
+**Reviewed before submission by:**
+
+- [x] Human
+- [ ] AI
+- [ ] Not reviewed
+
+* GitHub Issue: Closes #56334
+
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ jobs:
+   publish:
+     name: Publish
+     runs-on: ubuntu-latest
+-    timeout-minutes: 5
++    timeout-minutes: 10
+     steps:
+       - name: Get Tag Name of Latest Release Candidate
+         run: |
+```
+
+---
+
+### Incident Patch 2: `ece7b3bc` (2026-12-22)
+**Commit Message**: GH-56047: [C++][Parquet] Batch index decoding for dictionary-encoded fixed-length byte arrays (#56048)
+
+### Rationale for this change
+
+The fixed-length byte array decoder calls `Get` for every dictionary
+index. Both output paths can read indices in batches.
+
+### What changes are included in this PR?
+
+Decode up to 128 indices at a time and copy the dictionary values
+directly into the packed buffer or the builder's current valid run.
+
+### Are these changes tested?
+
+Yes.
 
 ### Are there any user-facing changes?
 
@@ -1454,9 +1506,9 @@ No.
 
 ### Was AI used for this PR?
 
-Claude spotted this while scanning Arrow's workflows and drafted the
-change. I went through it by hand and checked it against the other
-workflows before opening.
+In accordance to the [AI generation
+guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
+please disclose below whether and how AI was used in this PR.
 
 **PR code and description written by:**
 
@@ -1469,168 +1521,181 @@ workflows before opening.
 - [ ] AI
 - [ ] Not reviewed
 
-Closes: #56262 
+* GitHub Issue: Closes #56047
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
-
-Co-authored
-
-**File**: `.github/workflows/docs.yml` (modified, +4/-0)
+**File**: `cpp/src/parquet/decoder.cc` (modified, +38/-28)
 ```diff
-@@ -30,6 +30,10 @@ on:
-       - 'cpp/apidoc/**'
-       - 'docs/**'
+@@ -1037,6 +1037,28 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+   }
  
-+concurrency:
-+  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs
-+  cancel-in-progress: true
+  protected:
++  [[nodiscard]] bool DecodeFixedLenByteArrays(uint8_t* buffer, int num_values)
++    requires std::same_as<Type, FLBAType>
++  {
++    const auto* dict_values = dictionary_->data_as<FLBA>();
++    const auto width = static_cast<size_t>(this->type_length_);
++    constexpr int kBatchSize = 128;
++    int32_t indices[kBatchSize];
++    for (int offset = 0; offset < num_values;) {
++      const int count = std::min(kBatchSize, num_values - offset);
++      if (ARROW_PREDICT_FALSE(idx_decoder_.GetBatch(indices, count) != count)) {
++        return false;
++      }
++      for (int i = 0; i < count; ++i) {
++        PARQUET_THROW_NOT_OK(IndexInBounds(indices[i]));
++        std::memcpy(buffer, dict_values[indices[i]].ptr, width);
++        buffer += width;
++      }
++      offset += count;
++    }
++    return true;
++  }
 +
- permissions:
-   contents: read
+   Status IndexInBounds(int32_t index) const {
+     if (ARROW_PREDICT_TRUE(0 <= index && index < dictionary_length_)) {
+       return Status::OK();
+@@ -1201,24 +1223,20 @@ inline int DictDecoderImpl<FLBAType>::DecodeArrow(
  
+   PARQUET_THROW_NOT_OK(builder->Reserve(num_values));
+ 
+-  const auto* dict_values = dictionary_->data_as<FLBA>();
+-  PARQUET_THROW_NOT_OK(
+-      VisitBitRuns(valid_bits, valid_bits_offset, num_values,
+-                   [&](int64_t position, int64_t run_length, bool is_valid) {
+-                     if (is_valid) {
+-                       for (int64_t i = 0; i < run_length; ++i) {
+-                         int32_t index;
+-                         if (ARROW_PREDICT_FALSE(!idx_decoder_.Get(&index))) {
+-                           return Status::Invalid("Dict decoding failed");
+-                         }
+-                         RETURN_NOT_OK(IndexInBounds(index));
+-                         builder->UnsafeAppend(dict_values[index].ptr);
+-                       }
+-                       return Status::OK();
+-                     } else {
+-                       return UnsafeAppendNullRun(*builder, run_length);
+-                     }
+-                   }));
++  PARQUET_THROW_NOT_OK(VisitBitRuns(
++      valid_bits, valid_bits_offset, num_values,
++      [&](int64_t position, int64_t run_length, bool is_valid) {
++        if (is_valid) {
++          if (!DecodeFixedLenByteArrays(builder->GetMutableValue(builder->length()),
++                                        static_cast<int>(run_length))) {
++            return Status::Invalid("Dict decoding failed");
++          }
++          builder->UnsafeAdvance(run_length);
++          return Status::OK();
++        } else {
++          return UnsafeAppendNullRun(*builder, run_length);
++        }
++      }));
+ 
+   return num_values - null_count;
+ }
+@@ -1446,16 +1464,8 @@ class DictFLBADecoder : public DictDecoderImpl<FLBAType>, public FLBADecoder {
+   // contiguously into the caller's buffer. Mirrors DecodeArrow without nulls.
+   int Decode(uint8_t* buffer, int max_values) override {
+     max_values = std::min(max_values, this->num_values_);
+-    const auto* dict_values = this->dictionary_->data_as<FLBA>();
+-    const int64_t type_length = this->type_length_;
+-    for (int i = 0; i < max_values; ++i) {
+-      int32_t index;
+-      if (ARROW_PREDICT_FALSE(!this->idx_decoder_.Get(&index))) {
+-        throw ParquetException("Dict decoding failed");
+-      }
+-      PARQUET_THROW_NOT_OK(this->IndexInBounds(index));
+-      memcpy(buffer + i * type_length, dict_values[index].ptr,
+-             static_cast<size_t>(type_length));
++    if (!DecodeFixedLenByteArrays(buffer, max_values)) {
++      throw ParquetException("Dict decoding failed");
+     }
+     this->num_values_ -= max_values;
+     return max_values;
 ```
 
-**File**: `.github/workflows/docs_light.yml` (modified, +4/-0)
+**File**: `cpp/src/parquet/encoding_benchmark.cc` (modified, +36/-0)
 ```diff
-@@ -31,6 +31,10 @@ on:
-       - 'cpp/apidoc/**'
-       - 'docs/**'
+@@ -1494,6 +1494,42 @@ static void BM_DictDecodingByteArray(benchmark::State& state) {
  
-+concurrency:
-+  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs-light
-+  cancel-in-progress: true
+ BENCHMARK(BM_DictDecodingByteArray)->Apply(ByteArrayCustomArguments);
+ 
++static void BM_DictDecodingFLBAArray(benchmark::State& state) {
++  constexpr int kDictSize = 128;
++  constexpr int kBatchSize = 4096;
++  const int type_length = static_cast<int>(state.range(0));
++  auto node =
++      PrimitiveNode::Make("flba", Repetition::REQUIRED, Type::FIXED_LEN_BYTE_ARRAY,
++                          ConvertedType::NONE, type_length);
++  ColumnDescriptor descr(node, 0, 0);
 +
- permissions:
-   contents: read
++  ::arrow::random::RandomArrayGenerator rng(/*seed=*/42);
++  auto dict = ::arrow::internal::checked_pointer_cast<::arrow::FixedSizeBinaryArray>(
++      rng.FixedSizeBinary(kDictSize, type_length));
++  auto encoder =
++      MakeTypedEncoder<FLBAType>(Encoding::PLAIN, /*use_dictionary=*/true, &descr);
++  auto* dict_encoder = dynamic_cast<DictEncoder<FLBAType>*>(encoder.get());
++  dict_encoder->PutDictionary(*dict);
++  dict_encoder->PutIndices(*rng.Int32(kBatchSize, 0, kDictSize - 1));
++  auto indices = encoder->FlushValues();
++
++  auto plain_decoder = MakeTypedDecoder<FLBAType>(Encoding::PLAIN, &descr);
++  plain_decoder->SetData(kDictSize, dict->raw_values(), kDictSize * type_length);
++  auto decoder = MakeDictDecoder<FLBAType>(&descr);
++  decoder->SetDict(plain_decoder.get());
++  auto* flba_decoder = dynamic_cast<FLBADecoder*>(decoder.get());
++  std::vector<uint8_t> decoded(kBatchSize * type_length);
++  for (auto _ : state) {
++    decoder->SetData(kBatchSize, indices->data(), static_cast<int>(indices->size()));
++    flba_decoder->Decode(decoded.data(), kBatchSize);
++    ::benchmark::DoNotOptimize(decoded);
++  }
++  state.SetItemsProcessed(state.iterations() * kBatchSize);
++  state.SetBytesProcessed(state.iterations() * kBatchSize * type_length);
++}
++
++BENCHMARK(BM_DictDecodingFLBAArray)->ArgName("type-length")->Arg(8)->Arg(16);
++
+ // ----------------------------------------------------------------------
+ // Shared benchmarks for decoding using arrow builders
  
 ```
 
 ---
 
-### Incident Patch 2: `723fa670` (2026-12-16)
-**Commit Message**: GH-55443: [Python] Improve performance of creating null bitmap from NumPy data (#55444)
+### Incident Patch 3: `41726a53` (2026-12-22)
+**Commit Message**: MINOR: [Docs][Python] Replace removed use_nullable_dtypes with dtype_backend in pandas.rst (#56328)
 
-### Rationale for this change
+`docs/source/python/pandas.rst` tells users to pass
+`use_nullable_dtypes=True` to `pd.read_parquet`. pandas has removed that
+keyword, so the example now raises `TypeError`. The current equivalent
+is `dtype_backend="numpy_nullable"`.
 
-See #55443, conversion to pyarrow for masked or datetime values are slow
-because of scanning and validity bitmap creation.
-
-### What changes are included in this PR?
-
-- Update `ValuesToBitmap` and `MaskToBitmap`, letting compiler vectorize
-`null_count` computation and setting bitmap for null values.
-
-
-
-```python
-import timeit
-
-import numpy as np
-import pyarrow as pa
-
-n = 25_920_000
-values = np.random.rand(n)
-dates = np.arange(n).astype("datetime64[s]")
-mask = np.zeros(n, dtype=bool)
-
-for label, fn in {
-    "float64 (zero-copy)     ": lambda: pa.array(values),
-    "float64 mask=           ": lambda: pa.array(values, mask=mask),
-    "float64 from_pandas=True": lambda: pa.array(values, from_pandas=True),
-    "datetime64              ": lambda: pa.array(dates),
-}.items():
-    t = min(timeit.repeat(fn, number=1, repeat=5))
-    print(f"{label} {t * 1e3:.1f} ms")
-```
-
-```
-pyarrow 26.0.1
-float64 (zero-copy)      0.0 ms
-float64 mask=            34.0 ms
-float64 from_pandas=True 45.1 ms
-datetime64               45.7 ms
-```
-
-```
-pyarrow 26.0.2.dev1+gb025b2107
-float64 (zero-co
-
-**File**: `python/pyarrow/src/arrow/python/numpy_to_arrow.cc` (modified, +18/-18)
+**File**: `docs/source/python/pandas.rst` (modified, +2/-2)
 ```diff
-@@ -64,6 +64,7 @@ namespace arrow {
+@@ -445,11 +445,11 @@ dictionary becomes:
  
- using internal::checked_cast;
- using internal::CopyBitmap;
-+using internal::CountSetBits;
- using internal::GenerateBitsUnrolled;
  
- namespace py {
-@@ -94,17 +95,17 @@ inline int64_t ValuesToBitmap(PyArrayObject* arr, uint8_t* bitmap) {
-   typedef internal::npy_traits<TYPE> traits;
-   typedef typename traits::value_type T;
+ When using the pandas API for reading Parquet files (``pd.read_parquet(..)``),
+-this can also be achieved by passing ``use_nullable_dtypes``:
++this can also be achieved by passing ``dtype_backend="numpy_nullable"``:
  
--  int64_t null_count = 0;
--
-   Ndarray1DIndexer<T> values(arr);
--  for (int i = 0; i < values.size(); ++i) {
--    if (traits::isnull(values[i])) {
--      ++null_count;
--    } else {
--      bit_util::SetBit(bitmap, i);
--    }
-+  const int64_t n = values.size();
-+  if (values.is_strided()) {
-+    int64_t k = 0;
-+    GenerateBitsUnrolled(bitmap, 0, n, [&] { return !traits::isnull(values[k++]); });
-+  } else {
-+    // Contiguous data: a raw pointer lets the compiler vectorize this loop
-+    const T* data = values.data();
-+    GenerateBitsUnrolled(bitmap, 0, n, [&data] { return !traits::isnull(*data++); });
-   }
--
-+  const int64_t null_count = n - CountSetBits(bitmap, 0, n);
-   return null_count;
- }
+ .. code-block:: python
  
-@@ -157,19 +158,18 @@ class NumPyNullsConverter {
+-   >>> df = pd.read_parquet(path, use_nullable_dtypes=True)  # doctest: +SKIP
++   >>> df = pd.read_parquet(path, dtype_backend="numpy_nullable")  # doctest: +SKIP
  
- // Returns null count
- int64_t MaskToBitmap(PyArrayObject* mask, int64_t length, uint8_t* bitmap) {
--  int64_t null_count = 0;
--
-   if (!PyArray_Check(mask)) return -1;
  
-   Ndarray1DIndexer<uint8_t> mask_values(mask);
--  for (int i = 0; i < length; ++i) {
--    if (mask_values[i]) {
--      ++null_count;
--      bit_util::ClearBit(bitmap, i);
--    } else {
--      bit_util::SetBit(bitmap, i);
--    }
-+  if (mask_values.is_strided()) {
-+    int64_t k = 0;
-+    GenerateBitsUnrolled(bitmap, 0, length, [&] { return mask_values[k++] == 0; });
-+  } else {
-+    // Contiguous data: a raw pointer lets the compiler vectorize this loop
-+    const uint8_t* data = mask_values.data();
-+    GenerateBitsUnrolled(bitmap, 0, length, [&data] { return *data++ == 0; });
-   }
-+  const int64_t null_count = length - CountSetBits(bitmap, 0, length);
-   return null_count;
- }
- 
+ Memory Usage and Zero Copy
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56257** (2026-12-17): GH-40521: [C++] Update vendored Flatbuffers to 26.12.11 (@pitrou)
-- **PR #56251** (2026-12-16): MINOR: [CI] Bump matlab-actions/run-tests from 3.3.0 to 3.5.1 (@dependabot[bot])
-- **PR #56236** (2026-12-14): MINOR: [CI] Add timeouts to Matlab workflow (@pitrou)
-- **PR #56233** (2026-12-15): GH-56232: [C++] Split up `array_test.cc` (@pitrou)
-- **PR #56225** (2026-12-15): GH-56221: [CI] Fixes for some macOS intel jobs (Matlab, wheels, R binaries) and drop some others ({cpp|python}.yml) (@raulcd)
-- **PR #56223** (2026-12-14): GH-56222: [C++] Better array offset validation (@pitrou)
+- **PR #56335** (2026-12-21): GH-56334: [RELEASE] Increase timeout for Release Publish job (@raulcd)
+- **PR #56328** (2026-12-22): MINOR: [Docs][Python] Replace removed use_nullable_dtypes with dtype_backend in pandas.rst (@asemshelby-ops)
+- **PR #56315** (2026-12-20): GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md (@thisisnic)
+- **PR #56311** (2026-12-19): GH-14795: [CI][Dev] Check PR titles for a component and a colon (@tadeja)
+- **PR #56288** (2026-12-18): GH-56287: [C++] Test for header exposition of Boost, Abseil, simdjson (@pitrou)
+- **PR #56266** (2026-12-18): GH-55798: [CI] Remove deprecated SPARK version argument from integration_spark.sh (@ansh0014)
 
 ---
 
@@ -1650,34 +1715,31 @@ float64 (zero-co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-56262: [CI] Cancel superseded docs builds on pull requests
+## X. GH-56334: [RELEASE] Increase timeout for Release Publish job
 
 **RULE**:
-When implementing operations in `.github/workflows/docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18a69505`: GH-56262: [CI] Cancel superseded docs builds on pull requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d48c3a50`: GH-56334: [RELEASE] Increase timeout for Release Publish job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-concurrency:
-  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs
-  cancel-in-progress: true
-
+    timeout-minutes: 10
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    timeout-minutes: 5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18a69505` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d48c3a50` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21120,3 +21120,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-22T19:24:00.991Z |
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `a241f8b7` | Multi-dimensional audit evidence | 2026-12-22T19:24:04.945Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `8394168b` | Multi-dimensional audit evidence | 2026-12-22T19:24:12.936Z |
+| `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-22T19:43:08.788Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `ece7b3bc` | Multi-dimensional audit evidence | 2026-12-22T19:43:12.038Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `7bc98ed0` | Multi-dimensional audit evidence | 2026-12-22T19:43:25.629Z |

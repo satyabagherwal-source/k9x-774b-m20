@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "96fa6a05",
+    "sourceVersion": "7bc98ed0",
     "license": "NOASSERTION",
-    "contentHash": "e2d4137682585a0758a70c2525bdb90ecaab654d29b19a510483e9413ace512e",
-    "lastHarvestedAt": "2026-12-22T16:25:53.634Z",
+    "contentHash": "0e2a91d4509c9fc7ae8b09598e0a481f8926d5bc74b9dbfcb61b9b5a2a65d381",
+    "lastHarvestedAt": "2026-12-22T19:43:25.629Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "76a9290f",
+    "sourceVersion": "ece7b3bc",
     "license": "Apache-2.0",
-    "contentHash": "70ea20e0bbcf57d7f578e122a00f028cf97511575f32ad1615d1236a98b4b865",
-    "lastHarvestedAt": "2026-12-21T02:02:18.815Z",
+    "contentHash": "70bfd0ce9af61c0ebe51f0d63f38ba7fe1276ac0f22713025fbf033f6198676b",
+    "lastHarvestedAt": "2026-12-22T19:43:12.038Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {
@@ -11755,8 +11755,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
     "sourceVersion": "hf-pyannote-speaker-diarization-3.1",
     "license": "Open-Source",
-    "contentHash": "ae44fc7a9e8c15ae52ce5f014dc37a5314293952b876798c922cde28b013f981",
-    "lastHarvestedAt": "2026-12-16T21:50:22.115Z",
+    "contentHash": "1cea41b6978157d99ffeba058fddb7ad7993e2c7a308eef51bf1db112271da10",
+    "lastHarvestedAt": "2026-12-22T19:43:08.788Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1"
   },
   "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf": {

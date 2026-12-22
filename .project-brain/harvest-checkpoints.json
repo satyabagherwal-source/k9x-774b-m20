@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T19:24:12.950Z",
+  "last_updated": "2026-12-22T19:43:25.642Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "e2d4137682585a0758a70c2525bdb90ecaab654d29b19a510483e9413ace512e",
-      "verified_at": "2026-12-22T16:25:53.645Z",
+      "content_hash": "0e2a91d4509c9fc7ae8b09598e0a481f8926d5bc74b9dbfcb61b9b5a2a65d381",
+      "verified_at": "2026-12-22T19:43:25.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T16:25:53.645Z"
+      "last_updated": "2026-12-22T19:43:25.641Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "70ea20e0bbcf57d7f578e122a00f028cf97511575f32ad1615d1236a98b4b865",
-      "verified_at": "2026-12-21T02:02:18.825Z",
+      "content_hash": "70bfd0ce9af61c0ebe51f0d63f38ba7fe1276ac0f22713025fbf033f6198676b",
+      "verified_at": "2026-12-22T19:43:12.050Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T02:02:18.825Z"
+      "last_updated": "2026-12-22T19:43:12.050Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",
@@ -17691,14 +17691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-3-1",
-      "content_hash": "ae44fc7a9e8c15ae52ce5f014dc37a5314293952b876798c922cde28b013f981",
-      "verified_at": "2026-12-16T21:50:22.135Z",
+      "content_hash": "1cea41b6978157d99ffeba058fddb7ad7993e2c7a308eef51bf1db112271da10",
+      "verified_at": "2026-12-22T19:43:08.800Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:50:22.135Z"
+      "last_updated": "2026-12-22T19:43:08.800Z"
     },
     "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF": {
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
