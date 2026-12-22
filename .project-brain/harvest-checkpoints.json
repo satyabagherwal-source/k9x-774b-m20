@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T12:55:11.356Z",
+  "last_updated": "2026-12-22T13:26:08.390Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "fce85b4999889b340b2ad40de8977e9d2f456225ada512a45d682bc2ca7898fd",
-      "verified_at": "2026-12-22T11:36:18.716Z",
+      "content_hash": "479744f29026c4bdff5c9718f7da61f3fe6d570a699bff04057ce89602ca67f5",
+      "verified_at": "2026-12-22T13:26:08.389Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T11:36:18.716Z"
+      "last_updated": "2026-12-22T13:26:08.389Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
-      "verified_at": "2026-12-21T04:58:59.238Z",
+      "content_hash": "6bd592e8deeda869e367fd081f83c45c7dfc47aa2e9fe47b87c99073b52e53df",
+      "verified_at": "2026-12-22T13:26:06.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T04:58:59.238Z"
+      "last_updated": "2026-12-22T13:26:06.077Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "e819c751864b5780b58a043e96f559dae5ec51b2102032d42f95a61fc7f17a2b",
-      "verified_at": "2026-12-22T04:34:23.262Z",
+      "content_hash": "ff6af836730b59636ca3fd3fc3714db43645bdcadb93f64ef500bba946b1a59b",
+      "verified_at": "2026-12-22T13:26:02.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:34:23.262Z"
+      "last_updated": "2026-12-22T13:26:02.484Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "21e014ae9fc3b9793fafb7aab569a330b84b379a6ed4d3df21aa499f1f1cb953",
-      "verified_at": "2026-12-19T00:13:56.857Z",
+      "content_hash": "5bc95d6f55565ac3f511b089ce8c3dda3567ec22c53e2d1defc582ccede3d32a",
+      "verified_at": "2026-12-22T13:26:00.544Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:13:56.857Z"
+      "last_updated": "2026-12-22T13:26:00.544Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",
@@ -17241,14 +17241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-      "content_hash": "d8b4efd9927cf09a8ce22b6ec86f48f4b1bc207be28be5f6435fee25027ac40d",
-      "verified_at": "2026-12-16T17:10:08.086Z",
+      "content_hash": "3885fdbe794251694c3c4b6ee286c35a7e7e20d74c88640030bfe9ce72b66d95",
+      "verified_at": "2026-12-22T13:25:50.377Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T17:10:08.086Z"
+      "last_updated": "2026-12-22T13:25:50.377Z"
     },
     "liketrek/TREK": {
       "repository": "liketrek/TREK",

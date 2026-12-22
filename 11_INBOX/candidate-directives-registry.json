@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T12:55:21.522Z",
+  "last_updated": "2026-12-22T13:26:59.799Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179519,6 +179519,61 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-LQB6",
+      "directive_title": "bump go-oidc to v3.21.0 to skip unparseable JWKS keys",
+      "source_repo": "goharbor/harbor",
+      "source_commit": "3a25ef68",
+      "staged_file": "11_INBOX/candidate-directives/CD-LQB6-bump-go-oidc-to-v3-21-0-to-skip-unparseable-jwks-keys.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MZME",
+      "directive_title": "test(js/compiler): scale the quick-script budget with the race detector",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MZME-test-js-compiler-scale-the-quick-script-budget-with-the-race-detector.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LULP",
+      "directive_title": "an empty join build drops value errors of its probe's partial aggregat",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "dc990f50",
+      "staged_file": "11_INBOX/candidate-directives/CD-LULP-an-empty-join-build-drops-value-errors-of-its-probe-s-partial-aggregat.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-LWCH",
+      "directive_title": "Add iterative ARC solver debugging workflow",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "d660e394",
+      "staged_file": "11_INBOX/candidate-directives/CD-LWCH-add-iterative-arc-solver-debugging-workflow.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-M3IH",
+      "directive_title": "oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys",
+      "source_repo": "goharbor-harbor-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M3IH-oidc-bump-go-oidc-to-v3-21-0-to-skip-unparseable-jwks-keys.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
     }
   ]
 }

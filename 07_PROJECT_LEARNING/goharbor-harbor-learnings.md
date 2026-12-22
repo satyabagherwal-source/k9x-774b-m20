@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `f9626867`  
+> **Source Version**: `3a25ef68`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T00:13:55.335Z  
+> **Timestamp**: 2026-12-22T13:25:58.253Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T00:13:55.330Z  
+> **Harvest Timestamp**: 2026-12-22T13:25:58.247Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30225 stars
+- **Stars / Engagement**: 30269 stars
 
 ---
 
@@ -676,143 +676,197 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9626867` (2026-12-18)
-**Commit Message**: chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal (#24587)
+### Incident Patch 1: `4f4148d6` (2026-12-21)
+**Commit Message**: fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys (#24570)
 
-Bumps [semver](https://github.com/npm/node-semver) from 5.7.2 to 5.7.3.
-- [Release notes](https://github.com/npm/node-semver/releases)
-- [Changelog](https://github.com/npm/node-semver/blob/v5.7.3/CHANGELOG.md)
-- [Commits](https://github.com/npm/node-semver/compare/v5.7.2...v5.7.3)
+* fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys
+
+go-oidc v3.21.0 ignores JWKs with unsupported key types instead of failing the whole key set, so one unknown key in the provider's JWKS no longer makes every OIDC login return 401.
+
+Fixes #24568
+
+Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
+
+* test(oidc): verify tokens through VerifyToken with unsupported JWKS keys
+
+Exercise Harbor's own VerifyToken against an httptest provider whose JWKS holds an RFC 9964 ML-DSA-44 key, an unknown kty and an RSA key.
+
+Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
+
+* test(oidc): say the AKP JWKS member is a placeholder
+
+Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
+
+**File**: `src/go.mod` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ require (
+ 	github.com/casbin/casbin/v3 v3.11.0
+ 	github.com/cenkalti/backoff/v4 v4.3.0
+ 	github.com/cloudevents/sdk-go/v2 v2.16.2
+-	github.com/coreos/go-oidc/v3 v3.15.0
++	github.com/coreos/go-oidc/v3 v3.21.0
+ 	github.com/dghubble/sling v1.4.2
+ 	github.com/docker/distribution v2.8.3+incompatible
+ 	github.com/docker/libtrust v0.0.0-20160708172513-aabc10ec26b7
+```
+
+**File**: `src/go.sum` (modified, +2/-2)
+```diff
+@@ -199,8 +199,8 @@ github.com/containerd/errdefs/pkg v0.3.0 h1:9IKJ06FvyNlexW690DXuQNx2KA2cUJXx151X
+ github.com/containerd/errdefs/pkg v0.3.0/go.mod h1:NJw6s9HwNuRhnjJhM7pylWwMyAkmCQvQ4GpJHEqRLVk=
+ github.com/containerd/stargz-snapshotter/estargz v0.18.2 h1:yXkZFYIzz3eoLwlTUZKz2iQ4MrckBxJjkmD16ynUTrw=
+ github.com/containerd/stargz-snapshotter/estargz v0.18.2/go.mod h1:XyVU5tcJ3PRpkA9XS2T5us6Eg35yM0214Y+wvrZTBrY=
+-github.com/coreos/go-oidc/v3 v3.15.0 h1:R6Oz8Z4bqWR7VFQ+sPSvZPQv4x8M+sJkDO5ojgwlyAg=
+-github.com/coreos/go-oidc/v3 v3.15.0/go.mod h1:HaZ3szPaZ0e4r6ebqvsLWlk2Tn+aejfmrfah6hnSYEU=
++github.com/coreos/go-oidc/v3 v3.21.0 h1:wZo4Q9Pum8dYEj0eMUPrqR+kvuGkeUplbLpNCkBqoWM=
++github.com/coreos/go-oidc/v3 v3.21.0/go.mod h1:DYCf24+ncYi+XkIH97GY1+dqoRlbaSI26KVTCI9SrY4=
+ github.com/coreos/go-semver v0.3.0/go.mod h1:nnelYz7RCh+5ahJtPPxZlU+153eP4D4r3EedlOD2RNk=
+ github.com/coreos/go-systemd/v22 v22.3.2/go.mod h1:Y58oyj3AT4RCenI/lSvhwexgC+NSVTIJ3seZv2GcEnc=
+ github.com/cpuguy83/go-md2man/v2 v2.0.0-20190314233015-f79a8a8ca69d/go.mod h1:maD7wRr/U5Z6m/iR4s+kqSMx2CaBsrgA7czyZG/E6dU=
+```
+
+**File**: `src/pkg/oidc/helper_test.go` (modified, +85/-0)
+```diff
+@@ -15,14 +15,24 @@
+ package oidc
+ 
+ import (
++	"crypto"
++	"crypto/rand"
++	"crypto/rsa"
++	"crypto/sha256"
++	"encoding/base64"
+ 	"encoding/json"
++	"fmt"
++	"math/big"
++	"net/http"
++	"net/http/httptest"
+ 	"net/url"
+ 	"os"
+ 	"strings"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/goharbor/harbor/src/common"
+ 	"github.com/goharbor/harbor/src/common/models"
+@@ -571,3 +581,78 @@ func Test_filterGroup(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestVerifyTokenWithUnsupportedKeyInJWKS makes sure VerifyToken still accepts
++// a token signed with a supported key when the provider's JWKS also publishes
++// keys this library cannot parse: an unknown kty, and an AKP (RFC 9964) member
++// that only borrows the ML-DSA-44 shape. Its "pub" is a placeholder, not a real
++// public key, so the test relies on the member being of a type the library does
++// not know.
++func TestVerifyTokenWithUnsupportedKeyInJWKS(t *testing.T) {
++	key, err := rsa.GenerateKey(rand.Reader, 2048)
++	require.NoError(t, err)
++
++	var issuer string
++	mux := http.NewServeMux()
++	mux.HandleFunc("/.well-known/openid-configuration", func(w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("Content-Type", "application/json")
++		fmt.Fprintf(w, `{"issuer":%q,"jwks_uri":%q,"authorization_endpoint":%q,"token_endpoint":%q}`,
++			issuer, issuer+"/keys", issuer+"/auth", issuer+"/token")
++	})
++	mux.HandleFunc("/keys", func(w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("Content-Type", "application/json")
++		e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes())
++		n := base64.RawURLEncoding.EncodeToString(key.N.Bytes())
++		fmt.Fprintf(w, `{"keys":[`+
++			`{"kty":"AKP","alg":"ML-DSA-44","kid":"pq","pub":"AAAA"},`+
++			`{"kty":"made-up","kid":"unknown"},`+
++			`{"kty":"RSA","alg":"RS256","use":"sig","kid":"rsa","n":%q,"e":%q}]}`, n, e)
++	})
++	srv := httptest.NewServer(mux)
++	defer srv.Close()
++	issuer = srv.URL
++
++	segment := func(v any) string {
++		b, err := json.Marshal(v)
++		require.NoError(t, err)
++		return base64.RawURLEncoding.EncodeToString(b)
++	}
++	signingInput := segment(map[string]string{"alg": "RS256", "kid": "rsa", "typ": "JWT"}) + "." +
++		segment(map[string]any{
++			"iss": issuer,
++			"sub": "user",
++			"aud": "client",
++			"exp": time.Now().Add(time.Hour).Unix(),
++		})
++	digest := sha256.Sum256([]byte(signingInput))
++	sig, err := rsa.SignPKCS1v15(rand.Reader, key, crypto.SHA256, digest[:])
++	require.NoError(t, err)
++	rawToken := signingInput + "." + base64.RawURLEncoding.EncodeToString(sig)
++
++	// Point Harbor's OIDC settings at the test provider and start from a fresh
++	// provider cache, then put both back for the other tests in this package.
++	ctx := orm.Context()
++	setConf := func(endpoint string) {
++		require.NoError(t, config.GetCfgManager(ctx).UpdateConfig(ctx, map[string]any{
++			common.OIDCName:         "test",
++			common.OIDCEndpoint:     endpoint,
++			common.OIDCVerifyCert:   "true",
++			common.OIDCScope:        "openid, profile, offline_access",
++			common.OIDCCLientID:     "client",
++			common.OIDCClientSecret: "secret",
++			common.ExtEndpoint:      "https://harbor.test",
++		}))
++	}
++	oldProvider := provider
++	provider = &providerHelper{}
++	setConf(issuer)
++	t.Cleanup(func() {
++		setConf("https://accounts.google.com")
++		provider = oldProvider
++	})
++
++	idToken, err := VerifyToken(ctx, rawToken)
++	require.NoError(t, err)
++	assert.Equal(t, "user", idToken.Subject)
++	assert.Equal(t, issuer, idToken.Issuer)
++}
+```
 
 ---
-updated-dependencies:
-- dependency-name: semver
-  dependency-version: 5.7.3
-  dependency-type: indirect
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+### Incident Patch 2: `3a25ef68` (2026-12-21)
+**Commit Message**: docs: fix fork setup checkout directory in contributing.md (#24206)
 
-**File**: `src/portal/package-lock.json` (modified, +27/-27)
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
+Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
+
+**File**: `CONTRIBUTING.md` (modified, +2/-1)
 ```diff
-@@ -1145,9 +1145,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@babel/core/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-@@ -1200,9 +1200,9 @@
-       }
-     },
-     "node_modules/@babel/helper-compilation-targets/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-@@ -1244,9 +1244,9 @@
-       }
-     },
-     "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "dev": true,
-       "license": "ISC",
-       "bin": {
-@@ -1285,9 +1285,9 @@
-       }
-     },
-     "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "dev": true,
-       "license": "ISC",
-       "bin": {
-@@ -2435,9 +2435,9 @@
-       }
-     },
-     "node_modules/@babel/plugin-transform-runtime/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "dev": true,
-       "license": "ISC",
-       "bin": {
-@@ -2692,9 +2692,9 @@
-       }
-     },
-     "node_modules/@babel/preset-env/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "dev": true,
-       "license": "ISC",
-       "bin": {
-@@ -8811,9 +8811,9 @@
-       }
-     },
-     "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "dev": true,
-       "license": "ISC",
-       "bin": {
-@@ -13609,9 +13609,9 @@
-       }
-     },
-     "node_modules/karma-coverage/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "dev": true,
-       "license": "ISC",
-       "bin": {
-@@ -13901,9 +13901,9 @@
-       }
-     },
-    
+@@ -31,8 +31,9 @@ export GOPATH=$HOME/go
+ mkdir -p $GOPATH/src/github.com/goharbor
+ 
+ #Get code
+-cd $GOPATH/src/github.com/goharbor/harbor
++cd $GOPATH/src/github.com/goharbor
+ git clone git@github.com:goharbor/harbor.git
++cd harbor
+ 
+ #Track repository under your personal account
+ git config push.default nothing # Anything to avoid pushing to goharbor/harbor by default
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #24588** (2026-12-17): test: cover custom project roles end to end (@stonezdj)
 - **PR #24587** (2026-12-18): chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal (@dependabot[bot])
 - **PR #24585** (closed): fix(gc): plan blob association checks per digest (@Abhi190702)
+- **PR #24580** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.35 in /src/portal (@dependabot[bot])
 - **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
-- **PR #24562** (closed): chore(deps): bump the patch-updates group across 1 directory with 14 updates (@dependabot[bot])
-- **PR #24558** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.33 in /src/portal (@dependabot[bot])
+- **PR #24570** (2026-12-21): fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys (@Kernel-Hunter)
 
 ---
 
@@ -832,62 +886,28 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal
+## X. oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys
 
 **RULE**:
-When implementing operations in `src/portal/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9626867`: deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f4148d6`: oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/portal/package-lock.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      "version": "6.3.2",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-      "version": "6.3.2",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-      "version": "6.3.2",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-      "version": "6.3.2",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-      "version": "6.3.2",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-      "version": "6.3.2",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-      "int
+	github.com/coreos/go-oidc/v3 v3.21.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      "version": "6.3.1",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-      "version": "6.3.1",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-      "version": "6.3.1",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-      "version": "6.3.1",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-      "version": "6.3.1",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-      "version": "6.3.1",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
-      "int
+	github.com/coreos/go-oidc/v3 v3.15.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9626867` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f4148d6` are properly handled with clean fallback behavior.

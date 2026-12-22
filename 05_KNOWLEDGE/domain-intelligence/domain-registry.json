@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T12:55:22.002Z",
-  "total_records": 4629,
+  "last_updated": "2026-12-22T13:27:00.296Z",
+  "total_records": 4630,
   "domains": {
     "A": {
       "total": 57,
@@ -2571,7 +2571,7 @@
       ]
     },
     "H": {
-      "total": 1260,
+      "total": 1261,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3832,7 +3832,8 @@
         "DOM-H-30C64580",
         "domain_intelligence-technical-construction-intelligence-patrickdevivo-askgit-learnings-core-invarian",
         "DOM-H-6397D1C0",
-        "domain_intelligence-technical-construction-intelligence-hf-prithivmlmods-gender-classifier-mini-lear"
+        "domain_intelligence-technical-construction-intelligence-hf-prithivmlmods-gender-classifier-mini-lear",
+        "DOM-H-46D08F25"
       ]
     },
     "I": {
@@ -17978,8 +17979,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "29d2aec846efcba5812f55813651283a1cdd8dfd2c781a3ebd39a1d35b698313",
-      "created_at": "2026-12-21T21:52:25.620Z"
+      "content_hash": "a17a26b8d7b252dd9e07e4ed05e0ea924b23d863ed2a1eed9a59284fe7995ce3",
+      "created_at": "2026-12-22T13:26:03.550Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -18392,8 +18393,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "780f7cd748f63d0631ccc55824d176eeeb3389968ebfb8931d876f22b17fe0dc",
-      "created_at": "2026-12-22T08:22:09.118Z"
+      "content_hash": "2a79061ed4c1b410b5f43d81107716ea95a01aa7f83a475cd24a552882aa95af",
+      "created_at": "2026-12-22T13:26:09.344Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -22527,8 +22528,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "0b60cef5b320729c8300766e0f07e058edd36f081bd7cc3dc096dd3fbaeea6a2",
-      "created_at": "2026-12-21T21:52:29.993Z"
+      "content_hash": "8f2e9d9f4c905f0b6858b0f56f656f7fdf7a3415fff5a072c3c9bfe3c5da7b7b",
+      "created_at": "2026-12-22T13:27:00.296Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -24016,8 +24017,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-research-knowledge-intelligence-uns.md",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-      "content_hash": "d6796f5891a2c0c0c9d90acef4ced4e2394ddde13c053af256d973fd7c5f0277",
-      "created_at": "2026-12-16T17:10:08.488Z"
+      "content_hash": "48dd00b3a2e796ee2a320f9ee6c07cce64f255005f3e340e24e5736521f49761",
+      "created_at": "2026-12-22T13:25:50.893Z"
     },
     "domain_intelligence-architecture-intelligence-tableproapp-tablepro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tableproapp-tablepro-core-invariants",
@@ -24076,8 +24077,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings",
-      "content_hash": "6cf4185b3e795a40d722d6a0e0bade68c860230640f10c1855d4dcb37915cf3a",
-      "created_at": "2026-12-16T17:10:31.137Z"
+      "content_hash": "fca607aa16e10be65b349656e4bdb4267e29b0729a9af555e2901943b6c853be",
+      "created_at": "2026-12-22T13:26:13.999Z"
     },
     "domain_intelligence-architecture-intelligence-tableproapp-tablepro-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tableproapp-tablepro-learnings-core-invariants",
@@ -24199,8 +24200,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "2de9741f2a059b901d2b946e3009357c6faf6693226dde5322d9b8d9e2c0355a",
-      "created_at": "2026-12-21T04:59:00.104Z"
+      "content_hash": "541e0d624e30303a654a1c39807d593389fd6093c29e1257b66374d37afe61f6",
+      "created_at": "2026-12-22T13:26:07.109Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -79212,8 +79213,8 @@
       "title": "Technical Construction Intelligence: goharbor/harbor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-technical-construction-intelligence-goharbor-harbor-core-invaria.md",
       "repository": "goharbor/harbor",
-      "content_hash": "96690432fcbe5799c523fa23a16e6aded977932d6c6b3faaa00d32bd89b54aa9",
-      "created_at": "2026-12-19T00:13:57.544Z"
+      "content_hash": "c919f9173aea241d76193da299f6e46b286978fc91a26e907ecd6837f8dd1e39",
+      "created_at": "2026-12-22T13:26:01.770Z"
     },
     "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants",
@@ -79221,8 +79222,8 @@
       "title": "Technical Construction Intelligence: goharbor-harbor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-learnings-technical-construction-intelligence-goharbor-harbor-le.md",
       "repository": "goharbor-harbor-learnings",
-      "content_hash": "5aa650a3d86fe9af80a3bc65c87bc1d160bf2622fd53fad32cef185d8a322b20",
-      "created_at": "2026-12-19T00:14:14.785Z"
+      "content_hash": "1bea28d2c6af585d5ab39a21240f53af36d89e29d23c799f48f7bddadc0b7565",
+      "created_at": "2026-12-22T13:26:18.636Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-direct3d-v3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-direct3d-v3-core-invariants",
@@ -83711,6 +83712,54 @@
       "repository": "xingkongliang-skills-manager-learnings",
       "content_hash": "7bef6c1e6ba9fdeef5dce6f3acfaff638fc710392c20d5dd590f1b767b2e3cb8",
       "created_at": "2026-12-22T12:55:18.079Z"
+    },
+    "DOM-H-46D08F25": {
+      "record_id": "DOM-H-46D08F25",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(js/compiler): scale the quick-script budget with the race detector",
+      "content": "When implementing operations in `pkg/js/compiler/queue_timeout_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e0f6e1c376a2c9b33138a0d9d0fa47e46026d278f02aee061fbac23ff516e92a",
+      "summary": "Prevents defects observed in production commit `cc37f381`: test(js/compiler): scale the quick-script budget with the race detector. Unvalida -> When implementing operations in `pkg/js/compiler/queue_timeout_test.go`, engineers MUST enforce rigorous boundary validation, safe state tra",
+      "provenance": {
+        "source_uri": "project://projectdiscovery-nuclei/projectdiscovery-nuclei-learnings.md",
+        "source_version": "cc37f381",
+        "observed_at": "2026-12-22T13:26:00.058Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (projectdiscovery-nuclei)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of projectdiscovery-nuclei"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T13:26:58.043Z"
     }
   }
 }

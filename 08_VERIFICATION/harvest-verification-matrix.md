@@ -21011,3 +21011,9 @@
 | `CYCLE-20261222-HTV9` | `2026-12-22T12:54:59.445Z` | `xingkongliang/skills-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15443` | Yes (`656deffe...`) |
 | `CYCLE-20261222-I0BL` | `2026-12-22T12:55:07.809Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15444` | Yes (`fbdc0509...`) |
 | `CYCLE-20261222-I31M` | `2026-12-22T12:55:11.338Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15445` | Yes (`7c36e699...`) |
+| `CYCLE-20261222-LI1J` | `2026-12-22T13:25:50.359Z` | `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md` | Yes (`3885fdbe...`) |
+| `CYCLE-20261222-LPVW` | `2026-12-22T13:26:00.524Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15446` | Yes (`5bc95d6f...`) |
+| `CYCLE-20261222-LRDT` | `2026-12-22T13:26:02.465Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15447` | Yes (`ff6af836...`) |
+| `CYCLE-20261222-LU5M` | `2026-12-22T13:26:06.058Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15448` | Yes (`6bd592e8...`) |
+| `CYCLE-20261222-LVXV` | `2026-12-22T13:26:08.371Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15449` | Yes (`479744f2...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T13:26:58.133Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-46D08F25` [Domain H] | Yes (`e0f6e1c3...`) |

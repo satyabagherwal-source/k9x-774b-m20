@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T04:34:59.638Z",
+  "timestamp": "2026-12-22T13:26:59.565Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T04:34:59.638Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T13:26:59.565Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `8850e878`  
+> **Source Version**: `cc37f381`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T04:34:21.405Z  
+> **Timestamp**: 2026-12-22T13:26:00.058Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:34:21.400Z  
+> **Harvest Timestamp**: 2026-12-22T13:26:00.047Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33945 stars
+- **Stars / Engagement**: 33958 stars
 
 ---
 
@@ -2024,1017 +2024,1785 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8850e878` (2026-12-22)
-**Commit Message**: fix(bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input (#9049)
+### Incident Patch 1: `cc37f381` (2026-12-22)
+**Commit Message**: test(js/compiler): scale the quick-script budget with the race detector (#9093)
 
-**File**: `pkg/js/libs/bytes/buffer.go` (modified, +94/-7)
+**File**: `pkg/js/compiler/queue_timeout_test.go` (modified, +53/-13)
 ```diff
-@@ -2,6 +2,8 @@ package bytes
+@@ -2,6 +2,8 @@ package compiler
  
  import (
- 	"encoding/hex"
+ 	"context"
 +	"fmt"
-+	"math"
++	"sync"
+ 	"testing"
+ 	"time"
  
- 	"github.com/projectdiscovery/goja"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/js/libs/structs"
-@@ -26,16 +28,101 @@ type (
- 	}
+@@ -11,6 +13,26 @@ import (
+ 	"github.com/stretchr/testify/require"
  )
  
--// NewBuffer creates a new buffer from a byte slice.
-+// NewBuffer creates a new buffer from a byte slice, Uint8Array, ArrayBuffer, or JS byte array.
- func NewBuffer(call goja.ConstructorCall, runtime *goja.Runtime) *goja.Object {
--	if len(call.Arguments) > 0 {
--		if arg, ok := call.Argument(0).Export().([]byte); ok {
--			return utils.LinkConstructor(call, runtime, &Buffer{buf: arg})
--		} else {
--			utils.NewNucleiJS(runtime).Throw("Invalid argument type. Expected bytes/Uint8Array as input but got %T", call.Argument(0).Export())
-+	if len(call.Arguments) == 0 || goja.IsUndefined(call.Argument(0)) || goja.IsNull(call.Argument(0)) {
-+		return utils.LinkConstructor(call, runtime, &Buffer{})
-+	}
-+	buf, err := toBytes(call.Argument(0).Export())
-+	if err != nil {
-+		utils.NewNucleiJS(runtime).Throw("%s", err.Error())
-+	}
-+	return utils.LinkConstructor(call, runtime, &Buffer{buf: buf})
-+}
++// The queue-budget test proves that time spent waiting for admission is not
++// charged to the script's own budget. Admission itself is bounded by that
++// budget, so the three numbers have to satisfy a relation rather than sit close
++// together: the queue wait and the script's own work are each well inside the
++// budget, while together they are well past it. A defect that charges queue
++// time to the execution therefore fails by the margin by which they exceed it,
++// and a loaded runner can add hundreds of milliseconds without turning the test
++// red. The script's work is wall-clock bound, so the race detector does not
++// stretch it and one set of numbers serves every build.
++const (
++	quickScriptWork   = 1200 * time.Millisecond
++	quickQueueRelease = 1200 * time.Millisecond
++	quickScriptBudget = 2 * time.Second
 +
-+func toBytes(v any) ([]byte, error) {
-+	switch data := v.(type) {
-+	case []byte:
-+		out := make([]byte, len(data))
-+		copy(out, data)
-+		return out, nil
-+	case goja.ArrayBuffer:
-+		src := data.Bytes()
-+		out := make([]byte, len(src))
-+		copy(out, src)
-+		return out, nil
-+	case []interface{}:
-+		out := make([]byte, len(data))
-+		for i, elem := range data {
-+			b, ok := toByte(elem)
-+			if !ok {
-+				return nil, fmt.Errorf("invalid byte value at index %d (%T)", i, elem)
-+			}
-+			out[i] = b
-+		}
-+		return out, nil
-+	default:
-+		return nil, fmt.Errorf("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got %T", v)
-+	}
-+}
-+
-+func toByte(v any) (byte, bool) {
-+	switch n := v.(type) {
-+	case int64:
-+		if n < 0 || n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case int:
-+		if n < 0 || n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case int8:
-+		if n < 0 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case int16:
-+		if n < 0 || n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case int32:
-+		if n < 0 || n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case uint:
-+		if n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case uint8:
-+		return byte(n), true
-+	case uint16:
-+		if n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case uint32:
-+		if n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case uint64:
-+		if n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case float64:
-+		if math.IsNaN(n) || math.IsInf(n, 0) || n != math.Trunc(n) || n < 0 || n > 255 {
-+			return 0, false
- 		}
-+		return byte(n), true
-+	default:
-+		return 0, false
- 	}
--	return utils.LinkConstructor(call, runtime, &Buffer{})
- }
- 
- // Write appends the given data to the buffer.
-```
-
-**File**: `pkg/js/libs/bytes/buffer_test.go` (added, +175/-0)
-```diff
-@@ -0,0 +1,175 @@
-+package bytes
-+
-+import (
-+	"testing"
-+
-+	"github.com/projectdiscovery/goja"
-+	"github.com/stretchr/testify/require"
++	// The queue wait only catches a regression if the wait plus the script's own
++	// work overruns the budget by a real margin; that overrun is what the defect
++	// has to spend, so it is asserted rather than assumed.
++	quickQueueOverrun = quickQueueRelease + quickScriptWork - quickScriptBudget
 +)
 +
-+func newTestRuntime(t *testing.T) *goja.Runtime {
-+	t.Helper()
-+	rt := goja.New()
-+	require.NoError(t, rt.Set("Buffer", NewBuffer))
-+	return rt
-+}
-+
-+func TestNewBufferAcceptsJSByteInputs(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		script string
-+		want   []byte
-+	}{
-+		{
-+			name:   "no arguments",
-+			script: `new Buffer()`,
-+			want:   nil,
-+		},
-+		{
-+			name:   "undefined argument",
-+			script: `new Buffer(undefined)`,
-+			want:   nil,
-+		},
-+		{
-+			name:   "null argument",
-+			script: `new Buffer(null)`,
-+			want:   nil,
-+		},
-+		{
-+			name:   "js array of bytes",
-+			script: `new Buffer([1, 2, 3, 255])`,
-+			want:   []byte{1, 2, 3, 255},
-+		},
-+		{
-+			name:   "js array lower bound",
-+			script: `new Buffer([0])`,
-+			want:   []byte{0},
-+		},
-+		{
-+			name:   "empty js array",
-+			script: `new Buffer([])`,
-+			want:   []byte{},
-+		},
-+		{
-+			name:   "Uint8Array",
-+			script: `new Buffer(new Uint8Array([4, 5, 6]))`,
-+			want:   []byte{4, 5, 6},
-+		},
-+		{
-+			name:   "ArrayBuffer",
-+			script: `new Buffer(new Uint8Array([7, 8, 9]).buffer)`,
-+			want:   []byte{7, 8, 9},
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			rt := newTestRuntime(t)
-+			val, err := rt.RunString(tc.script)
-+			require.NoError(t, err)
-+			buf, ok := val.Export().(*Buffer)
-+			require.True(t, ok, "expected *Buffer, got %T", val.Export())
-+			require.Equal(t, tc.want, buf.Bytes())
-+		})
-+	}
-+}
-+
-+func TestNewBufferCopiesInputSlice(t *testing.T) {
-+	rt := newTestRuntime(t)
-+	val, err := rt.RunString(`
-+		const view = new Uint8Array([1, 2, 3]);
-+		const buf = new Buffer(view);
-+		view[0] = 42;
-+		buf.Hex();
-+	`)
-+	require.NoError(t, err)
-+	require.Equal(t, "010203", val.String(), "mutating caller Uint8Array must not corrupt Buffer")
-+}
-+
-+func TestNewBufferCopiesArrayBuffer(t *testing.T) {
-+	rt := newTestRuntime(t)
-+	val, err := rt.RunString(`
-+		const ab = new ArrayBuffer(3);
-+		const view = new Uint8Array(ab);
-+		view[0] = 1;
-+		const buf = new Buffer(ab);
-+		view[0] = 42;
-+		buf.Hex();
-+	`)
-+	require.NoError(t, err)
-+	require.Equal(t, "010000", val.String(), "mutating caller ArrayBuffer must not corrupt Buffer")
-+}
-+
-+func TestNewBufferAcceptsGoIntegerArray(t *testing.T) {
-+	rt := newTestRuntime(t)
-+	require.NoError(t, rt.Set("goByteArray", func() []interface{} {
-+		return []interface{}{int(1), int8(2), int16(3), int32(4), uint(5), uint8(6), uint16(7), uint32(8), uint64(9)}
-+	}))
-+	val, err := rt.RunString(`new Buffer(goByteArray()).Hex()`)
-+	require.NoError(t, err)
-+	require.Equal(t, "010203040506070809", val.String())
-+
-+	require.NoError(t, rt.Set("goOutOfRange", func() []interface{} {
-+		return []interface{}{int(256)}
-+	}))
-+	_, err = rt.RunString(`new Buffer(goOutOfRange())`)
-+	require.Error(t, err)
-+}
-+
-+func TestToByteGoIntegerTypes(t *testing.T) {
-+	valid := []struct {
-+		v    any
-+		want byte
-+	}{
-+		{int(0), 0}, {int(255), 255},
-+		{int8(0), 0}, {int8(127), 127},
-+		{int16(255), 255},
-+		{int32(255), 255},
-+		{uint(255), 255},
-+		{uint8(255), 255},
-+		{uint16(255), 255},
-+		{uint32(255), 255},
-+		{uint64(255), 255},
-+	}
-+	for _, tc := range valid {
-+		b, ok := toByte(tc.v)
-+		require.True(t, ok, "expected %T(%v) to be accepted", tc.v, tc.v)
-+		require.Equal(t, tc.want, b)
-+	}
-+
-+	invalid := []any{
-+		int(-1), int8(-1), int16(-1), int16(256), int32(-1), int32(256),
-+		uint(256), uint16(256), uint32(256), uint64(256),
-+	}
-+	for _, v := range invalid {
-+		_, ok := toByte(v)
-+		require.False(t, ok, "expected %T(%v) to be rejected", v, v)
-+	}
-+}
-+
-+func TestNewBufferRejectsInvalidInputs(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		script string
-+	}{
-+		{"string", `new Buffer("hello")`},
-+		{"number", `new Buffer(123)`},
-+		{"object", `new Buffer({})`},
-+		{"array negative byte", `new Buffer([-1])`},
-+		{"array byte overflow", `new Buffer([256])`},
-+		{"array fractional number", `new Buffer([1.5])`},
-+		{"array negative fractional number", `new Buffer([-1.5])`},
-+		{"array NaN", `new Buffer([NaN])`},
-+		{"array Infinity", `new Buffer([Infinity])`},
-+		{"array non-numeric element", `new Buffer(["a"])`},
-+		{"cyclic array", `const a = []; a[0] = a; new Buffer(a)`},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			rt := newTestRuntime(t)
-+			_, err := rt.RunString(tc.script)
-+			require.Error(t, err)
-+		})
-+	}
-+}
+ // These tests replace global admission pools and must not run in parallel.
+ // Go suspends parallel package tests until these sequential tests finish.
+ func TestExecutionTimeoutAfterAdmission(t *testing.T) {
+@@ -46,10 +68,12 @@ func TestExecutionTimeoutAfterAdmission(t *testing.T) {
+ 					TimeoutVariants: &types.Timeouts{JsCompilerExecutionTimeout: budget},
+ 				})
+ 			}
+-			quick := `var until = Date.now() + 150; while (Date.now() < until) {} "matched-evidence";`
++			// The script's own work is wall-clock bound, so the race detector does
++			// not stretch it; the budget leaves it an order of magnitude of room.
++			quick := fmt.Sprintf(`var until = Date.now() + %d; while (Date.now() < until) {} "matched-evidence";`, quickScriptWork.Milliseconds())
+ 			loop := `while (true) {}`
+ 			if pooled {
+-				quick = `var until = Date.now() + 150; while (Date.now() < until) {} ExportAs("proof", "matched-evidence"); Export(true);`
++				quick = fmt.Sprintf(`var until = Date.now() + %d; while (Date.now() < until) {} ExportAs("proof", "matched-evidence"); Export(true);`, quickScriptWork.Milliseconds())
+ 				loop = `Export(true); while (true) {}`
+ 			}
+ 
+@@ -81,33 +105,49 @@ func TestExecutionTimeoutAfterAdmission(t *testing.T) {
+ 
+ 			t.Run("quick-script-after-queue", func(t *testing.T) {
+ 				// The same script succeeds without contention.
+-				result, err := execute(t.Context(), quick, 300*time.Millisecond, nil)
++				result, err := execute(t.Context(), quick, quickScriptBudget, nil)
+ 				require.NoError(t, err)
+ 				require.True(t, result.GetSuccess())
+ 
+ 				pool.Add()
+ 				released := make(chan struct{})
+-				timer := time.AfterFunc(200*time.Millisecond, func() {
+-					pool.Done()
+-					close(released)
+-				})
+-				defer func() {
+-					if timer.Stop() {
++				var releaseOnce sync.Once
++				release := func() {
++					releaseOnce.Do(func() {
+ 						pool.Done()
+-					} else {
+-						<-released
++						close(released)
++					})
++				}
++				// Release only once the request is waiting for the slot. A timer
++				// started before the call would let compilation eat into the wait,
++				// and a regression charging queue time to the budget would then pass
++				// on a slow enough runner.
++				queued := make(chan time.Time, 1)
++				go func() {
++					deadline := time.Now().Add(10 * time.Second)
++					for pool.Current() < 2 && time.Now().Before(deadline) {
++						time.Sleep(time.Millisecond)
+ 					}
++					queued <- time.Now()
++					time.Sleep(quickQueueRelease)
++					release()
+ 				}()
++				defer release()
+ 				started := false
++				var startedAt time.Time
+ 				begin := time.Now()
+-				result, err = execute(t.Context(), quick, 300*time.Millisecond, func(*goja.Runtime) error {
++				result, err = execute(t.Context(), quick, quickScriptBudget, func(*goja.Runtime) error {
+ 					started = true
++					startedAt = time.Now()
+ 					return nil
+ 				})
+-				t.Logf("queue release=200ms, JS budget=300ms, elapsed=%s, started=%v, result=%v, error=%v", time.Since(begin), started, result, err)
++				t.Logf("queue release=%s, JS budget=%s, elapsed=%s, started=%v, result=%v, error=%v", quickQueueRelease, quickScriptBudget, time.Since(begin), started, result, err)
+ 				require.NoError(t, err)
+ 				require.True(t, started)
+ 				require.True(t, result.GetSuccess())
++				waited := startedAt.Sub(<-queued)
++				require.GreaterOrEqual(t, waited, quickQueueRelease, "the request must have waited out the queue release before it started")
++				require.Greater(t, quickQueueOverrun, 250*time.Millisecond, "the queue wait must overrun the script budget by a real margin, or charging it would not time the script out")
+ 				if pooled {
+ 					require.Equal(t, "matched-evidence", result["proo
 ```
 
 ---
 
-### Incident Patch 2: `aed8b552` (2026-12-21)
-**Commit Message**: fix(workflows): enforce remote-template-domain allowlist on workflow step URLs (#9028)
+### Incident Patch 2: `496f3a4f` (2026-12-22)
+**Commit Message**: fix(extractors): resolve template markers inside a DSL expression (#8844)
 
-**File**: `internal/runner/runner.go` (modified, +2/-2)
+**File**: `pkg/operators/common/dslmarkers/binding.go` (added, +291/-0)
 ```diff
-@@ -1098,10 +1098,10 @@ func (r *Runner) executeSmartWorkflowInput(executorOpts *protocols.ExecutorOptio
- func (r *Runner) executeTemplatesInput(store *loader.Store, engine *core.Engine) (*atomic.Bool, error) {
- 	if r.options.VerboseVerbose {
- 		for _, template := range store.Templates() {
--			r.logAvailableTemplate(template.Path)
-+			r.verboseTemplate(template)
- 		}
- 		for _, template := range store.Workflows() {
--			r.logAvailableTemplate(template.Path)
-+			r.verboseTemplate(template)
- 		}
- 	}
- 
-```
-
-**File**: `internal/runner/templates.go` (modified, +0/-14)
-```diff
-@@ -18,20 +18,6 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
- )
- 
--// log available templates for verbose (-vv)
--func (r *Runner) logAvailableTemplate(tplPath string) {
--	t, err := r.parser.ParseTemplate(tplPath, r.catalog)
--	tpl, ok := t.(*templates.Template)
--	if !ok {
--		panic("not a template")
--	}
--	if err != nil {
--		r.Logger.Error().Msgf("Could not parse file '%s': %s\n", tplPath, err)
--	} else {
--		r.verboseTemplate(tpl)
--	}
--}
--
- // log available templates for verbose (-vv)
- func (r *Runner) verboseTemplate(tpl *templates.Template) {
- 	r.Logger.Print().Msgf("%s\n", templates.TemplateLogMessage(tpl.ID,
-```
-
-**File**: `pkg/catalog/config/template.go` (modified, +94/-0)
-```diff
-@@ -4,6 +4,7 @@ import (
- 	"encoding/csv"
- 	"fmt"
- 	"io"
-+	"net"
- 	"net/url"
- 	"os"
- 	"path/filepath"
-@@ -19,6 +20,8 @@ import (
- var (
- 	knownConfigFiles     = []string{"cves.json", "contributors.json", "TEMPLATES-STATS.json"}
- 	knownMiscDirectories = []string{".git", ".github", "helpers"}
-+	// TrustedTemplateDomains lists remote hosts allowed for remote templates without extra config.
-+	TrustedTemplateDomains = []string{"cloud.projectdiscovery.io"}
- )
- 
- // TemplateFormat
-@@ -104,6 +107,97 @@ func IsTemplateURL(rawURL string) bool {
- 	return slices.Contains(GetSupportTemplateFileExtensions(), templateExtension(rawURL))
- }
- 
-+// IsRemoteTemplateURL reports whether rawURL is an http(s) URL targeting a supported template file.
-+func IsRemoteTemplateURL(rawURL string) bool {
-+	parsed, err := url.Parse(rawURL)
-+	if err != nil {
-+		return false
-+	}
-+	if !strings.EqualFold(parsed.Scheme, "http") && !strings.EqualFold(parsed.Scheme, "https") {
-+		return false
-+	}
-+	return IsTemplateURL(rawURL)
-+}
+@@ -0,0 +1,291 @@
++package dslmarkers
 +
-+// EffectiveRemoteTemplateDomains returns configured domains combined with built-in trusted domains.
-+func EffectiveRemoteTemplateDomains(configured []string) []string {
-+	return slices.Concat(configured, TrustedTemplateDomains)
-+}
++import (
++	"fmt"
++	"maps"
++	"strings"
 +
-+// ValidateRemoteTemplateURL validates that rawURL uses http(s) and targets
-+// a host present in remoteTemplateDomainList.
-+func ValidateRemoteTemplateURL(rawURL string, remoteTemplateDomainList []string) error {
-+	parsedURL, err := url.Parse(rawURL)
-+	if err != nil {
-+		return err
-+	}
-+	if !strings.EqualFold(parsedURL.Scheme, "http") && !strings.EqualFold(parsedURL.Scheme, "https") {
-+		return fmt.Errorf("remote template URL %s has an unsupported scheme %q", rawURL, parsedURL.Scheme)
-+	}
-+	if !isAllowedRemoteTemplateHost(parsedURL, remoteTemplateDomainList) {
-+		return fmt.Errorf("remote template URL host (%s) is not present in the `remote-template-domain` list in nuclei config", parsedURL.Host)
-+	}
-+	return nil
-+}
++	"github.com/projectdiscovery/govaluate"
++)
 +
-+// ValidateRemoteTemplateStepURL validates that rawURL targets an http(s) template file
-+// hosted on an allowlisted remote template domain.
-+func ValidateRemoteTemplateStepURL(rawURL string, remoteTemplateDomainList []string) error {
-+	if !IsRemoteTemplateURL(rawURL) {
-+		return fmt.Errorf("remote template URL %s has an unsupported scheme or format", rawURL)
-+	}
-+	return ValidateRemoteTemplateURL(rawURL, remoteTemplateDomainList)
-+}
++// BindTimeLiterals replaces string literals that the expression language would
++// read as TIME constants with parameters holding their contents as strings. A
++// resolved marker value is a string, so a date-shaped value in a compound
++// expression has to stay one instead of coming back as Unix seconds. Only
++// literals that held a marker in the source expression are bound, so a static
++// date literal keeps the TIME type the expression language gave it.
++func BindTimeLiterals(source, expression string, data map[string]interface{}, sourceParameters []string) (string, map[string]interface{}) {
++	var rewritten strings.Builder
++	values := data
++	last := 0
++	nextParameter := 0
++	literalIndex := 0
++	markedLiterals := markedStringLiterals(source)
++	var usedNames map[string]struct{}
 +
-+// isAllowedRemoteTemplateHost reports whether the host of the URL is in the
-+// allowlist. Host names are case-insensitive. An entry without a port admits
-+// only the scheme's default port, so another service on the same host needs
-+// its own entry; an entry with a port admits exactly that port.
-+func isAllowedRemoteTemplateHost(parsedURL *url.URL, remoteTemplateDomainList []string) bool {
-+	hostname := parsedURL.Hostname()
-+	port := parsedURL.Port()
-+	if port == "" {
-+		port = defaultRemoteTemplatePort(parsedURL.Scheme)
-+	}
-+	for _, entry := range remoteTemplateDomainList {
-+		entry = strings.TrimSpace(entry)
-+		if entry == "" {
++	// The longest time format govaluate parses is 35 characters, plus the two
++	// quotes around the literal. Longer literals cannot be TIME constants and
++	// do not need to be compiled to find that out.
++	const maxTimeLiteralLen = 37
++
++	for i := 0; i < len(expression); {
++		quote := expression[i]
++		if quote != '\'' && quote != '"' {
++			i++
 +			continue
 +		}
-+		entryHost, entryPort := splitAllowlistEntry(entry)
-+		if !strings.EqualFold(entryHost, hostname) {
-+			continue
-+		}
-+		if entryPort == "" {
-+			if port == defaultRemoteTemplatePort(parsedURL.Scheme) {
-+				return true
++
++		start := i
++		i++
++		closed := false
++		for i < len(expression) {
++			if expression[i] == '\\' && i+1 < len(expression) {
++				i += 2
++				continue
 +			}
++			if expression[i] == quote {
++				i++
++				closed = true
++				break
++			}
++			i++
++		}
++		if !closed {
++			break
++		}
++
++		literal := expression[start:i]
++		marked := literalIndex < len(markedLiterals) && markedLiterals[literalIndex]
++		literalIndex++
++		if !marked {
 +			continue
 +		}
-+		if entryPort == port {
-+			return true
++		// An escape takes two bytes for one, so a literal longer than twice the
++		// limit cannot decode to text a TIME constant holds, and is skipped
++		// without copying it.
++		if len(literal) > 2*maxTimeLiteralLen {
++			continue
 +		}
++
++		literalText, ok := SingleLiteral(literal)
++		if !ok {
++			continue
++		}
++		// The limit and the shape are read from the decoded text: an escaped
++		// literal can be nearly twice as long as the date it decodes to, and an
++		// escape can hide the '-' that makes it a date at all.
++		if len(literalText) > maxTimeLiteralLen {
++			continue
++		}
++		if !strings.ContainsAny(literalText, "-:") {
++			continue
++		}
++
++		parsed, err := govaluate.NewEvaluableExpression(literal)
++		if err != nil {
++			continue
++		}
++		result, err := parsed.Evaluate(nil)
++		if err != nil {
++			continue
++		}
++		if _, isTime := result.(float64); !isTime {
++			continue
++		}
++		// date_time reads its optional second argument as a Unix time value,
++		// which the expression language gives a date literal directly. Binding it
++		// as a text parameter would turn the date into a string it cannot parse.
++		if isDateTimeTimeArgument(expression, start) {
++			continue
++		}
++
++		if usedNames == nil {
++			usedNames = resolvedStringParameterNames(expression)
++			// The expression language decodes an escaped bracketed parameter, so
++			// a name that only appears escaped in the source is still one of the
++			// expression's parameters and cannot be reused for a binding.
++			for _, name := range sourceParameters {
++				usedNames[name] = struct{}{}
++			}
++		}
++
++		name := ""
++		for {
++			name = fmt.Sprintf("%s%d", resolvedStringParameterPrefix, nextParameter)
++			nextParameter++
++			if _, exists := values[name]; exists {
++				continue
++			}
++			if _, exists := usedNames[name]; exists {
++				continue
++			}
++			break
++		}
++
++		if values == nil {
++			values = make(map[string]interface{})
++		} else if rewritten.Len() == 0 {
++			values = maps.Clone(values)
++		}
++		values[name] = literalText
++
++		if rewritten.Len() == 0 {
++			rewritten.Grow(len(expression))
++		}
++		rewritten.WriteString(expression[last:start])
++		// A binding next to another token would be read as part of it: the name in
++		// '{{name}}'in (name, 'other') joins with "in" and the parser then asks for
++		// a function nobody defined. A space keeps the two apart.
++		if start > 0 && isParameterNameByte(expression[start-1]) {
++			rewritten.WriteString(" ")
++		}
++		// The binding is written as a bracketed parameter: a helper function that
++		// happens to share the generated name would otherwise take its place when
++		// the expression is compiled again.
++		rewritten.WriteString("[")
++		rewritten.WriteString(name)
++		rewritten.WriteString("]")
++		if i < len(expression) && isParameterNameByte(expression[i]) {
++			rewritten.WriteString(" ")
++		}
++		last = i
 +	}
-+	return false
++
++	if rewritten.Len() == 0 {
++		return expression, data
++	}
++
++	rewritten.WriteString(expression[last:])
++	return rewritten.String(), values
 +}
 +
-+// defaultRemoteTemplatePort returns the default port for an http(s) scheme.
-+func defaultRemoteTemplatePort(scheme string) string {
-+	if strings.EqualFold(scheme, "http") {
-+		return "80"
-+	}
-+	return "443"
-+}
++const resolvedStringParameterPrefix = "nucleiResolvedString"
 +
-+// splitAllowlistEntry splits a host or host:port allowlist entry into host and
-+// optional port, stripping brackets from bare IPv6 literals.
-+func splitAllowlistEntry(entry string) (string, string) {
-+	if host, port, err := net.SplitHostPort(entry); err == nil {
-+		return host, port
-+	}
-+	return strings.Trim(entry, "[]"), ""
-+}
-+
- // IsTemplate returns true if the file is a template based on its path.
- // It used by goflags and other places to filter out non-template files.
- func IsTemplate(fpath string) bool {
++// isParameterNameByte reports whether b can continue a parameter name, so a
++// binding written next to it would be read as one longer name.
++func isParameterNameByte(b byte) bool {
++	return b == '_' |
 ```
 
-**File**: `pkg/catalog/disk/find.go` (modified, +1/-1)
+**File**: `pkg/operators/common/dslmarkers/binding_test.go` (added, +110/-0)
 ```diff
-@@ -35,7 +35,7 @@ func (c *DiskCatalog) GetTemplatesPath(definitions []string) ([]string, map[stri
- 		if config.IsKnownConfigFile(t) {
- 			continue
- 		}
--		if strings.Contains(t, urlutil.SchemeSeparator) && config.IsTemplateURL(t) {
-+		if strings.Contains(t, urlutil.SchemeSeparator) && config.IsRemoteTemplateURL(t) {
- 			if _, ok := processed[t]; !ok {
- 				processed[t] = true
- 				allTemplates = append(allTemplates, t)
-```
-
-**File**: `pkg/catalog/loader/loader.go` (modified, +87/-32)
-```diff
-@@ -26,9 +26,9 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
- 	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/workflows"
--	"github.com/projectdiscovery/retryablehttp-go"
- 	"github.com/projectdiscovery/utils/errkit"
- 	mapsutil "github.com/projectdiscovery/utils/maps"
- 	sliceutil "github.com/projectdiscovery/utils/slice"
-@@ -45,7 +45,7 @@ const (
- )
- 
- var (
--	TrustedTemplateDomains = []string{"cloud.projectdiscovery.io"}
-+	TrustedTemplateDomains = config.TrustedTemplateDomains
- )
- 
- // Config contains the configuration options for the loader
-@@ -144,7 +144,7 @@ func NewConfig(options *types.Options, catalog catalog.Catalog, executerOpts *pr
- 		AITemplatePrompt:         options.AITemplatePrompt,
- 		Logger:                   options.Logger,
- 	}
--	loaderConfig.RemoteTemplateDomainList = append(loaderConfig.RemoteTemplateDomainList, TrustedTemplateDomains...)
-+	loaderConfig.RemoteTemplateDomainList = config.EffectiveRemoteTemplateDomains(options.RemoteTemplateDomainList)
- 	return &loaderConfig
- }
- 
-@@ -160,6 +160,22 @@ func New(cfg *Config) (*Store, error) {
- 		return nil, err
- 	}
- 
-+	effectiveDomains := config.EffectiveRemoteTemplateDomains(cfg.RemoteTemplateDomainList)
-+	validateRemoteURL := func(rawURL string) error {
-+		return config.ValidateRemoteTemplateURL(rawURL, effectiveDomains)
-+	}
-+	var snapshots *utils.RemoteTemplateSnapshots
-+	if cfg.ExecutorOptions != nil {
-+		if parser, ok := cfg.ExecutorOptions.Parser.(*templates.Parser); ok && parser != nil && !cfg.ExecutorOptions.DoNotCache {
-+			snapshots = parser.RemoteSnapshots(utils.RemoteTemplatePolicyKey(effectiveDomains))
+@@ -0,0 +1,110 @@
++package dslmarkers
++
++import (
++	"strconv"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/projectdiscovery/govaluate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dsl"
++	"github.com/stretchr/testify/require"
++)
++
++// TestBindTimeLiteralsSkipsLongLiterals covers a marker that resolves to a
++// long literal containing a hyphen. Only a short literal can parse as a TIME
++// constant, so the long one is not copied and compiled again.
++func TestBindTimeLiteralsSkipsLongLiterals(t *testing.T) {
++	source := `concat('{{body}}', '-suffix')`
++	body := strings.Repeat("a-b", 1<<16)
++	resolved := `concat('` + body + `', '-suffix')`
++	data := map[string]interface{}{"body": body}
++
++	result := testing.Benchmark(func(b *testing.B) {
++		for i := 0; i < b.N; i++ {
++			expression, values := BindTimeLiterals(source, resolved, data, nil)
++			if expression != resolved || len(values) != len(data) {
++				b.Fatal("long literal was rewritten")
++			}
 +		}
-+	}
-+	if cfg.Catalog != nil {
-+		cfg.Catalog = utils.WithRemoteURLValidatorSnapshots(cfg.Catalog, validateRemoteURL, snapshots)
-+	} else if cfg.ExecutorOptions != nil && cfg.ExecutorOptions.Catalog != nil {
-+		cfg.Catalog = utils.WithRemoteURLValidatorSnapshots(cfg.ExecutorOptions.Catalog, validateRemoteURL, snapshots)
-+	}
-+
- 	store := &Store{
- 		id:             cfg.StoreId,
- 		config:         cfg,
-@@ -320,7 +336,14 @@ func (store *Store) ReadTemplateFromURI(uri string, remote bool) ([]byte, error)
- 			return nil, errkit.Wrapf(err, "Could not load template %s: got %v", uri, remoteTemplates)
- 		}
- 
--		resp, err := retryablehttp.Get(remoteTemplates[0])
-+		effectiveDomains := config.EffectiveRemoteTemplateDomains(store.config.RemoteTemplateDomainList)
-+		client := utils.NewRemoteRetryableHTTPClient(func(target string) error {
-+			return config.ValidateRemoteTemplateURL(target, effectiveDomains)
-+		})
-+		if client == nil {
-+			return nil, errors.New("could not create remote HTTP client")
-+		}
-+		resp, err := client.Get(remoteTemplates[0])
- 		if err != nil {
- 			return nil, err
- 		}
-@@ -520,7 +543,7 @@ func (store *Store) LoadTemplateTags() (map[string]int, error) {
- 			continue
- 		}
- 
--		template, _, _ := templatesCache.Has(templatePath)
-+		template := store.cachedOrRemoteTemplate(templatePath, templatesCache)
- 		if template == nil {
- 			continue
- 		}
-@@ -595,20 +618,17 @@ func (store *Store) LoadTemplatesOnlyMetadata() error {
- 		}
- 
- 		if cachedMetadata == nil {
--			templatesCache := store.parserCacheOnce()
--			if templatesCache != nil {
--				if template, _, _ := templatesCache.Has(templatePath); template != nil {
--					var metadata *index.Metadata
-+			if template := store.cachedOrRemoteTemplate(templatePath, store.parserCacheOnce()); template != nil {
-+				var metadata *index.Metadata
- 
--					if store.metadataIndex != nil {
--						metadata = store.cacheValidatedMetadata(templatePath, template)
--					} else {
--						metadata = index.NewMetadataFromTemplate(templatePath, template)
--					}
-+				if store.metadataIndex != nil {
-+					metadata = store.cacheValidatedMetadata(templatePath, template)
-+				} else {
-+					metadata = index.NewMetadataFromTemplate(templatePath, template)
-+				}
- 
--					if !indexFilter.Matches(metadata) {
--						continue
--					}
-+				if !indexFilter.Matches(metadata) {
-+					continue
- 				}
- 			}
- 		}
-@@ -629,7 +649,7 @@ func (store *Store) LoadTemplatesOnlyMetadata() error {
- 	// Path order decides which file is kept when two share a template ID, so
- 	// the kept file doesn't depend on map iteration order.
- 	for _, templatePath := range slices.SortedFunc(maps.Keys(validPaths), comparePaths) {
--		template, _, _ := templatesCache.Has(templatePath)
-+		template := store.cachedOrRemoteTemplate(templatePath, templatesCache)
- 		if template == nil {
- 			continue
- 		}
-@@ -716,7 +736,7 @@ func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string
- 		// The load step validates the parsed definition and filters templates.
- 		// FYI parse must still run because protocol compilation can surface
- 		// additional validation errors.
--		template, err := te
-```
-
-**File**: `pkg/catalog/loader/loader_test.go` (modified, +104/-11)
-```diff
-@@ -1388,17 +1388,60 @@ info:
- 	}
- }
- 
-+// newValidateStoreWithDomains builds a validation store with explicit RemoteTemplateDomainList entries.
-+func newValidateStoreWithDomains(t *testing.T, executionID string, templatePaths, workflowPaths, domains []string) (*Store, *bytes.Buffer) {
-+	t.Helper()
-+
-+	options := testutils.DefaultOptions.Copy()
-+	var output bytes.Buffer
-+	logger := &gologger.Logger{}
-+	logger.SetFormatter(formatter.NewCLI(false))
-+	logger.SetWriter(&utils.CaptureWriter{Buffer: &output})
-+	logger.SetMaxLevel(levels.LevelDebug)
-+	options.Logger = logger
-+	options.ExecutionId = executionID
-+	options.Templates = templatePaths
-+	options.Workflows = workflowPaths
-+	options.Validate = true
-+	options.TemplateLoadingConcurrency = 1
-+	options.RemoteTemplateDomainList = append([]string(nil), domains...)
-+	testutils.Init(options)
-+	t.Cleanup(func() {
-+		testutils.Cleanup(options)
 +	})
 +
-+	cat := disk.NewCatalog("")
-+	executerOpts := testutils.NewMockExecuterOptions(options, nil)
-+	executerOpts.Catalog = cat
-+	parser := templates.NewParser()
-+	parser.ShouldValidate = true
-+	executerOpts.Parser = parser
-+	executerOpts.Logger = options.Logger
-+
-+	workflowLoader, err := workflow.NewLoader(executerOpts)
-+	require.NoError(t, err)
-+	executerOpts.WorkflowLoader = workflowLoader
-+
-+	store, err := New(NewConfig(options, cat, executerOpts))
-+	require.NoError(t, err)
-+	return store, &output
++	require.Less(t, result.AllocedBytesPerOp(), int64(len(body)))
 +}
 +
- // TestValidateTemplatesAcceptsWorkflowStepNamingATemplateByURL covers a step
--// that names its template by URL. The workflow loader fetches it when the
--// workflow loads, so there is no path to resolve and validation accepts it,
--// whichever flag hands the workflow over.
-+// that names its template by URL when its scheme is http(s) and its host is
-+// allowlisted (built-in trusted domain or configured RemoteTemplateDomainList).
- func TestValidateTemplatesAcceptsWorkflowStepNamingATemplateByURL(t *testing.T) {
--	cases := map[string]string{
--		"lowercase-scheme": "https://example.com/templates/base.yaml",
--		"uppercase-scheme": "HTTPS://example.com/templates/base.yaml",
-+	cases := []struct {
-+		name         string
-+		stepTemplate string
-+		domains      []string
-+	}{
-+		{"trusted-lowercase-scheme", "https://cloud.projectdiscovery.io/templates/base.yaml", nil},
-+		{"trusted-uppercase-scheme", "HTTPS://cloud.projectdiscovery.io/templates/base.yaml", nil},
-+		{"configured-allowlist", "https://example.com/templates/base.yaml", []string{"example.com"}},
- 	}
--	for name, stepTemplate := range cases {
--		t.Run(name, func(t *testing.T) {
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
- 			workflowPath := writeValidateFile(t, filepath.Join(t.TempDir(), "url-step.yaml"), `id: url-step-workflow
- 
- info:
-@@ -1407,22 +1450,72 @@ info:
-   severity: info
- 
- workflows:
--  - template: `+stepTemplate+`
-+  - template: `+tc.stepTemplate+`
- `)
- 
- 			t.Run("workflows-flag", func(t *testing.T) {
--				store, output := newWorkflowValidateStore(t, "loader-validate-url-step-w", []string{workflowPath})
-+				store, output := newValidateStoreWithDomains(t, "loader-validate-url-step-w-"+tc.name, nil, []string{workflowPath}, tc.domains)
- 				require.NoError(t, store.ValidateTemplates(), output.String())
- 			})
- 
- 			t.Run("templates-flag", func(t *testing.T) {
--				store, output := newValidateStore(t, "loader-validate-url-step-t", workflowPath)
-+				store, output := newValidateStoreWithDomains(t, "loader-validate-url-step-t-"+tc.name, []string{workflowPath}, nil, tc.domains)
- 				require.NoError(t, store.ValidateTemplates(), output.String())
- 			})
- 		})
- 	}
- }
- 
-+func TestValidateTemplatesRejectsWorkflowStepURLOutsideAllowlist(t *testing.T) {
-+	base := writeValidateFile(t, filepath.Join(t.TempDir(), "base.yaml"), validateWorkflowBaseTemplate)
-+	cases := []struct {
-+		name         string
-+		stepTemplate string
-+		domains      []string
-+	}{
-+		{"unlisted-https-host", "https://attacker.example/step.yaml", nil},
-+		{"unsupported-ftp-scheme", "ftp://example.com/step.yaml", []string{"example.com"}},
++// TestBindTimeLiteralsFindsFreeNameInOnePass covers a large body that already
++// holds every sequential temporary parameter name. Picking the free name must
++// not rescan the body once per candidate.
++func TestBindTimeLiteralsFindsFreeNameInOnePass(t *testing.T) {
++	source := `concat('{{date}}', '{{body}}')`
++	data := map[string]interface{}{"date": "2026-12-17"}
++
++	var body strings.Builder
++	for i := 0; i < 100000; i++ {
++		body.WriteString(resolvedStringParameterPrefix)
++		body.WriteString(strconv.Itoa(i))
 +	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			rootStepWF := writeValidateFile(t, filepath.Join(t.TempDir(), "root-url-step.yaml"), `id: root-disallowed-url
++	resolved := `concat('2026-12-17', '` + body.String() + `')`
 +
-+info:
-+  name: Root Disallowed URL
-+  author: pdteam
-+  severity: info
++	start := time.Now()
++	expression, values := BindTimeLiterals(source, resolved, data, nil)
++	elapsed := time.Since(start)
 +
-+workflows:
-+  - template: `+tc.stepTemplate+`
-+`)
-+			subStepWF := writeValidateFile(t, filepath.Join(t.TempDir(), "sub-url-step.yaml"), `id: sub-disallowed-url
++	require.Less(t, elapsed, 2*time.Second)
++	require.Contains(t, expression, "nucleiResolvedString100000")
++	require.Equal(t, "2026-12-17", values["nucleiResolvedString100000"])
++}
 +
-+info:
-+  name: Subtemplate Disallowed URL
-+  author: pdteam
-+  severity: info
++// TestResolvedStringParameterNamesKeepsLongDigitRun covers a body holding one
++// prefix followed by a long run of digits. Only the full run is a parameter
++// name, so collecting it does not create one map entry per prefix length.
++func TestResolvedStringParameterNamesKeepsLongDigitRun(t *testing.T) {
++	expression := resolvedStringParameterPrefix + strings.Repeat("9", 4096)
 +
-+workflows:
-+  - template: `+base+`
-+    subtemplates:
-+      - template: `+tc.stepTemplate+`
-+`)
-+			t.Run("root-workflows-flag", func(t *testing.T) {
-+				store, output := newValidateStoreWithDomains(t, "loader-reject-url-w-"+tc.name, nil, []string{rootStepWF}, tc.domains)
-+				require.Error(t, store.ValidateTemplates(), output.String())
-+			})
-+			t.Run("root-templates-flag", func(t *testing.T) {
-+				store, output := newValidateStoreWithDomai
++	names := resolvedStringParameterNames(expression)
++
++	require.Len(t, names, 1)
++	require.Contains(t, names, expression)
++}
++
++// TestBindTimeLiteralsKeepsTheBindingApartFromTheNextToken covers a date-shaped
++// marker that ends a literal and is followed by a keyword with no space:
++// '{{name}}'in (name, 'other') is valid DSL, and the binding must not join the
++// name to "in".
++func TestBindTimeLiteralsKeepsTheBindingApartFromTheNextToken(t *testing.T) {
++	source := `'{{name}}'in (name, 'other')`
++	resolved := `'2026-12-17'in (name, 'other')`
++	data := map[string]interface{}{"name": "2026-12-17"}
++
++	expression, values := BindTimeLiterals(source, resolved, data, nil)
++	require.Equal(t, "2026-12-17", values["nucleiResolvedString0"])
++	require.NotContains(t, expression, "nucleiResolvedString0in",
++		"the binding must not be read as part of the keyword")
++
++	_, err := govaluate.NewEvaluableExpression(expression)
++	require.NoError(t, err, "the rewritten expression still parses")
++}
++
++// TestBindTimeLiteralsBracketsTheBinding covers a helper function that shares the
++// generated parameter name. A bare identifier is read as that function when the
++// expression is compiled again, so the binding has to be written as a bracketed
++// parameter.
++func TestBindTimeLiteralsBracketsTheBinding(t *testing.T) {
++	name := resolvedStringParameterPrefix + "0"
++	dsl.HelperFunctions[name] = func(args ...interface{}) (interface{}, error) {
++		return "from-the-function", nil
++	}
++	defer delete(dsl.HelperFunctions, name)
++
++	source := `concat('{{date}}', '-suffix')`
++	resolved := `concat('2026-12-17', '-suffix')`
++	expression, values := BindTimeLiterals(source, resolved, map[string]interface{}{"date": "2026-12-17"}, nil)
++
++	require.Equal(t, "2026-12-17", values[name], "the resolved value is bound under the generated name")
++	compiled, err := govaluate.NewEvaluableExpressionWithFunctions(expression, dsl.HelperFunctions)
++	require.NoError(t, err, "the rewritten expression still compiles")
++
++	got, err := compiled.Evaluate(values)
++	require.NoError(t, err)
++	require.Equal(t, "2026-12-17-suffix", got, "the binding has to be read as the variable, not the function")
++}
 ```
 
-**File**: `pkg/catalog/loader/remote_loader.go` (modified, +9/-76)
+**File**: `pkg/operators/common/dslmarkers/empty_needle.go` (modified, +24/-8)
 ```diff
-@@ -3,16 +3,13 @@ package loader
- import (
- 	"bufio"
- 	"fmt"
--	"net"
--	"net/url"
- 	"strings"
- 	"sync"
+@@ -36,15 +36,16 @@ func checksWithEmptyNeedle(expression string, emptySpans []textSpan) bool {
+ // dropEmptyNeedles removes the arguments of a variadic needle call that rendered
+ // empty, so the needles that are still there decide the call, and reports whether
+ // the expression is left with nothing to check. A call that still has one needle
+-// left is a real check and is evaluated as written.
+-func dropEmptyNeedles(expression, resolved string, emptySpans []textSpan) (string, bool) {
++// left is a real check and is evaluated as written. It also returns source with
++// the same arguments removed, so its literals stay paired with the resolved ones.
++func dropEmptyNeedles(expression, resolved string, emptySpans []textSpan) (string, string, bool) {
+ 	if len(emptySpans) == 0 {
+-		return resolved, false
++		return resolved, expression, false
+ 	}
  
- 	"github.com/pkg/errors"
+ 	function, open, close, ok := soleCallParens(expression)
+ 	if !ok || !hasVariadicNeedles(function) {
+-		return resolved, checksWithEmptyNeedle(expression, emptySpans)
++		return resolved, expression, checksWithEmptyNeedle(expression, emptySpans)
+ 	}
  
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
--	"github.com/projectdiscovery/retryablehttp-go"
- 	sliceutil "github.com/projectdiscovery/utils/slice"
- 	syncutil "github.com/projectdiscovery/utils/sync"
- )
-@@ -89,7 +86,11 @@ func getRemoteContent(URL string, remoteTemplateDomainList []string, contentType
- 			Type:    contentType,
+ 	drop := make(map[int]struct{})
+@@ -54,12 +55,12 @@ func dropEmptyNeedles(expression, resolved string, emptySpans []textSpan) (strin
  		}
  	}
--	response, err := retryablehttp.DefaultClient().Get(URL)
-+	effectiveDomains := config.EffectiveRemoteTemplateDomains(remoteTemplateDomainList)
-+	client := utils.NewRemoteHTTPClient(func(target string) error {
-+		return config.ValidateRemoteTemplateURL(target, effectiveDomains)
-+	})
-+	response, err := client.Get(URL)
+ 	if len(drop) == 0 {
+-		return resolved, false
++		return resolved, expression, false
+ 	}
+ 
+ 	_, resolvedOpen, resolvedClose, ok := soleCallParens(resolved)
+ 	if !ok {
+-		return resolved, false
++		return resolved, expression, false
+ 	}
+ 
+ 	kept := 0
+@@ -82,10 +83,25 @@ func dropEmptyNeedles(expression, resolved string, emptySpans []textSpan) (strin
+ 	// without arguments would change that answer, and a negative matcher, which
+ 	// is not skipped, would invert the wrong one.
+ 	if kept <= 1 {
+-		return resolved, true
++		return resolved, expression, true
+ 	}
+ 
+-	return builder.String(), false
++	kept = 0
++	var source strings.Builder
++	source.WriteString(expression[:open+1])
++	for index, argument := range callArguments(expression, open, close) {
++		if _, dropped := drop[index]; dropped {
++			continue
++		}
++		if kept > 0 {
++			source.WriteString(", ")
++		}
++		source.WriteString(strings.TrimSpace(expression[argument.start:argument.end]))
++		kept++
++	}
++	source.WriteString(expression[close:])
++
++	return builder.String(), source.String(), false
+ }
+ 
+ // hasVariadicNeedles reports whether the call searches with every argument
+```
+
+**File**: `pkg/operators/common/dslmarkers/markers.go` (modified, +282/-97)
+```diff
+@@ -110,14 +110,22 @@ func Resolve(expression string, data map[string]interface{}, ctx *dsl.EvalContex
+ // empty are dropped from the returned expression, so the needles that are still
+ // there decide the call.
+ func ResolveForMatch(expression string, data map[string]interface{}, ctx *dsl.EvalContext) (string, bool, error) {
++	resolved, _, emptyNeedle, err := ResolveForMatchWithSource(expression, data, ctx)
++	return resolved, emptyNeedle, err
++}
++
++// ResolveForMatchWithSource is ResolveForMatch for callers that also bind
++// resolved date literals. It returns the source expression with the same
++// arguments dropped, so a source literal still pairs with its resolved literal.
++func ResolveForMatchWithSource(expression string, data map[string]interface{}, ctx *dsl.EvalContext) (string, string, bool, error) {
+ 	resolved, emptySpans, err := resolve(expression, data, ctx)
  	if err != nil {
- 		return RemoteContent{Error: err}
+-		return "", false, err
++		return "", "", false, err
  	}
-@@ -125,80 +126,12 @@ func getRemoteContent(URL string, remoteTemplateDomainList []string, contentType
- 	}
+ 
+-	rewritten, emptyNeedle := dropEmptyNeedles(expression, resolved, emptySpans)
++	rewritten, source, emptyNeedle := dropEmptyNeedles(expression, resolved, emptySpans)
+ 
+-	return rewritten, emptyNeedle, nil
++	return rewritten, source, emptyNeedle, nil
  }
  
--// isTemplateFileURL reports whether the URL points at a template file. The
--// extension is read from the URL path, so a template URL that carries a query
--// string or an upper-case extension is loaded as a template instead of being
--// fetched and read as a list of URLs.
-+// isTemplateFileURL reports whether rawURL points to a template file based on
-+// the URL path extension (ignoring query strings and fragments).
- func isTemplateFileURL(rawURL string) bool {
--	parsed, err := url.Parse(rawURL)
--	if err != nil {
--		return false
--	}
--	switch strings.ToLower(parsed.Scheme) {
--	case "http", "https":
--	default:
--		return false
--	}
--	return config.IsTemplateURL(rawURL)
-+	return config.IsRemoteTemplateURL(rawURL)
+ // resolve returns the expression with its markers replaced, and the string
+@@ -216,6 +224,17 @@ func findDSLStringMarkers(expression string, data map[string]interface{}, string
+ 
+ 			stringSpan, ok := stringLiteralForSpan(stringSpans, index, end)
+ 			if !ok {
++				// A candidate that starts inside a literal and runs past it pairs
++				// braces from two separate arguments, so it is not a marker at all:
++				// skipping it leaves the real marker in the next argument to be read.
++				// A candidate outside every literal is a placeholder the DSL cannot
++				// resolve.
++				if spanStartsInsideLiteral(stringSpans, index) {
++					start = end
++
++					continue
++				}
++
+ 				return nil, fmt.Errorf("unresolved DSL placeholder %q is not inside a string literal", expr)
+ 			}
+ 
+@@ -233,6 +252,14 @@ func findDSLStringMarkers(expression string, data map[string]interface{}, string
+ 
+ 		stringSpan, ok := stringLiteralForSpan(stringSpans, match[0], match[1])
+ 		if !ok {
++			// A candidate that starts inside a literal and runs past it pairs braces
++			// from two separate arguments, so it is not a marker at all: skipping it
++			// leaves the real marker in the next argument to be read. A candidate
++			// outside every literal is a placeholder the DSL cannot resolve.
++			if spanStartsInsideLiteral(stringSpans, match[0]) {
++				continue
++			}
++
+ 			return nil, fmt.Errorf("unresolved DSL placeholder %q is not inside a string literal", expression[match[2]:match[3]])
+ 		}
+ 
+@@ -289,13 +316,29 @@ func markersInLiterals(expression string, stringSpans []stringLiteralSpan) []dsl
+ 	var markers []dslStringMarker
+ 
+ 	for _, span := range stringSpans {
++		// A run of openers with no closing pair to its right cannot produce a
++		// marker, and rescanning the rest of the literal for every one of them is
++		// quadratic: once the last closing pair is behind an opener, stop.
++		lastClose := strings.LastIndex(expression[span.start:span.end], "}}")
++		if lastClose < 0 {
++			continue
++		}
++		lastClose += span.start
++		// One pass records the closing pair of every opener in the span. Scanning
++		// the span from each opener instead costs a scan per opener, which is
++		// quadratic for a long run of openers that only closes at its end.
++		ends := literalMarkerEnds(expression, span)
++
+ 		for index := span.start; index+1 < span.end; index++ {
+ 			if expression[index] != '{' || expression[index+1] != '{' || isEscapedAt(expression, index) {
+ 				continue
+ 			}
++			if index > lastClose {
++				break
++			}
+ 
+-			end := markerEndIn(expression, index, span.end, span.quote)
+-			if end < 0 {
++			end, closed := ends[index]
++			if !closed {
+ 				continue
+ 			}
+ 
+@@ -322,95 +365,6 @@ func markersInLiterals(expression string, stringSpans []stringLiteralSpan) []dsl
+ 	return markers
  }
  
- func validateRemoteTemplateURL(inputURL string, remoteTemplateDomainList []string) error {
--	parsedURL, err := url.Parse(inputURL)
--	if err != nil {
--		return err
--	}
--	if !isAllowedRemoteTemplateHost(parsedURL, remoteTemplateDomainList) {
--		return errors.Errorf("Remote template URL host (%s) is not present in the `remote-template-domain` list in nuclei config", parsedURL.Host)
--	}
--	return nil
--}
--
--// isAllowedRemoteTemplateHost reports whether the host of the URL is in the
--// allowlist. Host names are case-insensitive. An entry without a port admits
--// only the scheme's default port, so another service on the same host needs
--// its own entry; an entry with a port admits exactly that port.
--func isAllowedRemoteTemplateHost(parsedURL *url.URL, remoteTemplateDomainList []string) bool {
--	hostname := parsedURL.Hostname()
--	port := parsedURL.Port()
--	if port == "" {
--		port = defaultRemoteTemplatePort(parsedURL.Scheme)
--	}
--	for _, entry := range remoteTemplateDomainList {
--		entry = strings.TrimSpace(entry)
--		if entry == "" {
+-// markerEndIn returns the offset just past the marker that opens at start,
+-// counting nested braces and stopping at the end of the literal. A closing or
+-// opening pair inside a quoted helper argument belongs to that argument, not to
+-// the marker, so quotes are followed after the literal's escapes are undone.
+-func markerEndIn(expression string, start, limit int, quote byte) int {
+-	decoded, rawEnds := unescapeLiteralWithOffsets(expression[start:limit], quote)
+-	depth := 0
+-	var innerQuote byte
+-	escaped := false
+-	for index := 0; index < len(decoded); index++ {
+-		char := decoded[index]
+-		if escaped {
+-			escaped = false
 -			continue
 -		}
--		entryHost, entryPort := splitAllowlistEntry(entry)
--		if !strings.EqualFold(entryHost, hostname) {
--			continue
--		}
--		if entryPort == "" {
--			if port == defaultRemoteTemplatePort(parsedURL.Scheme) {
--				return true
+-		if innerQuote != 0 {
+-			switch char {
+-			case '\\':
+-				escaped = true
+-			case innerQuote:
+-				innerQuote = 0
 -			}
 -			continue
 -		}
--		if entryPort == port {
--			return true
+-		if char == '"' || char == '\'' {
+-			innerQuote = char
+-			continue
 -		}
--	}
--	return false
--}
--
--// defaultRemoteTemplatePort is the port a URL of this scheme uses when it
--// carries none.
--func defaultRemoteTemplatePort(scheme string) string {
--	if strings.EqualFold(scheme, "http") {
--		return "80"
--	}
--	return "443"
--}
--
--// splitAllowlistEntry splits an allowlist entry into its host and port. An
--// entry without a port keeps an empty port.
--func splitAllowlistEntry(entry string) (string, string) {
--	if host, port, err := net.SplitHostPort(entry); err == nil {
--		return host, port
--	}
--	return strings.Trim(entry, "[]"), ""
-+	return config.ValidateRemoteTemplateURL(inputURL, remoteTemplateDomainList)
- }
+-		switch {
+-		case index+1 < len(decoded) && char == '{' && decoded[index+1] == '{':
+-			depth++
+-			index++
+-		case index+1 <
 ```
 
-**File**: `pkg/catalog/loader/remote_loader_test.go` (modified, +460/-0)
+**File**: `pkg/operators/common/dslmarkers/markers_test.go` (modified, +178/-3)
 ```diff
-@@ -7,6 +7,9 @@ import (
- 	"strings"
- 	"sync/atomic"
+@@ -1,8 +1,12 @@
+ package dslmarkers
+ 
+ import (
++	"strings"
  	"testing"
 +	"time"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
+ 
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dsl"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/stretchr/testify/require"
  )
  
- func serverHost(t *testing.T, raw string) string {
-@@ -109,3 +112,460 @@ func TestRemoteContentLoadsTemplateURLAsTemplate(t *testing.T) {
- 		})
- 	}
+@@ -29,6 +33,8 @@ func TestResolve(t *testing.T) {
+ 		{expression: `md5('{{to_lower(name)}}')`, want: `md5('alice')`},
+ 		{expression: `contains(body, '{{quote}}')`, want: `contains(body, 'a\'b')`},
+ 		{expression: `concat("{{double}}", "x")`, want: `concat("a\"b", "x")`},
++		{expression: `contains(body, '{{concat("a\"b", name)}}')`, want: `contains(body, 'a"balice')`},
++		{expression: `contains(body, "{{concat('a\'b', name)}}")`, want: `contains(body, "a'balice")`},
+ 		{expression: `status_code == 200`, want: ``},
+ 	} {
+ 		t.Run(tc.expression, func(t *testing.T) {
+@@ -139,9 +145,21 @@ func TestResolveReplacesMarkerWithBracesInArguments(t *testing.T) {
+ // expression has to be rendered without them, and the value it produces has to
+ // be escaped for the literal it goes back into.
+ func TestResolveDecodesLiteralEscapes(t *testing.T) {
+-	resolved, err := Resolve(`to_upper("{{to_lower(\"alice\")}}")`, map[string]interface{}{}, nil)
+-	require.NoError(t, err)
+-	require.Equal(t, `to_upper("alice")`, resolved)
++	for _, tc := range []struct {
++		expression string
++		want       string
++	}{
++		{expression: `to_upper("{{to_lower(\"alice\")}}")`, want: `to_upper("alice")`},
++		{expression: `to_upper("{{to_lower(\'alice\')}}")`, want: `to_upper("alice")`},
++		{expression: `to_upper('{{to_lower(\"alice\")}}')`, want: `to_upper('alice')`},
++		{expression: `to_upper("{{concat(\"it's\", 'it\'s')}}")`, want: `to_upper("it'sit's")`},
++	} {
++		t.Run(tc.expression, func(t *testing.T) {
++			resolved, err := Resolve(tc.expression, map[string]interface{}{}, nil)
++			require.NoError(t, err)
++			require.Equal(t, tc.want, resolved)
++		})
++	}
  }
+ 
+ // TestResolveDoubleQuotedMarkerWithBraces covers a marker inside a double-quoted
+@@ -157,6 +175,109 @@ func TestResolveDoubleQuotedMarkerWithBraces(t *testing.T) {
+ 	require.Equal(t, `contains(body, "{alice")`, resolved)
+ }
+ 
++// TestResolveDoubleQuotedMarkerWithBracePairs covers a marker inside a
++// double-quoted literal whose helper argument holds a whole brace pair. The
++// pair belongs to the argument string, not to the marker's closing braces.
++func TestResolveDoubleQuotedMarkerWithBracePairs(t *testing.T) {
++	data := map[string]interface{}{"name": "alice"}
 +
-+func TestLoaderNewWrapsCatalogWithRemoteRedirectValidator(t *testing.T) {
-+	const validTemplate = `id: loader-redirect-template
-+info:
-+  name: Loader Redirect Template
-+  author: tester
-+  severity: info
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}"
-+`
-+	unlistedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		_, _ = w.Write([]byte(validTemplate))
-+	}))
-+	defer unlistedSrv.Close()
++	for _, tc := range []struct {
++		expression string
++		want       string
++	}{
++		{expression: `contains(body, "{{concat(\"}}\", name)}}")`, want: `contains(body, "}}alice")`},
++		{expression: `to_upper("{{concat(\"{{\", name)}}")`, want: `to_upper("{{alice")`},
++	} {
++		t.Run(tc.expression, func(t *testing.T) {
++			require.True(t, HasMarkers(tc.expression))
 +
-+	entrySrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		http.Redirect(w, r, unlistedSrv.URL+"/target.yaml", http.StatusFound)
-+	}))
-+	defer entrySrv.Close()
-+
-+	store, _ := newWorkflowValidateStore(t, "loader-remote-redirect-check", nil)
-+	store.config.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
-+	store.config.Catalog = nil
-+
-+	options := store.config.ExecutorOptions.Options.Copy()
-+	options.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
-+	options.Templates = []string{entrySrv.URL + "/entry.yaml"}
-+	cfg := NewConfig(options, store.config.ExecutorOptions.Catalog, store.config.ExecutorOptions)
-+	cfg.StoreId = "loader-remote-redirect-check-2"
-+	wrappedStore, err := New(cfg)
-+	if err != nil {
-+		t.Fatalf("unexpected New error: %v", err)
-+	}
-+	if wrappedStore.config.ExecutorOptions != store.config.ExecutorOptions {
-+		t.Fatalf("expected New to preserve caller ExecutorOptions pointer")
-+	}
-+
-+	if err := wrappedStore.Load(); err != nil {
-+		t.Fatalf("unexpected Load error: %v", err)
-+	}
-+	if len(wrappedStore.Templates()) != 0 {
-+		t.Fatalf("expected redirect to unlisted host to be rejected, got %d template(s)", len(wrappedStore.Templates()))
-+	}
-+
-+	// Reusing a broader-allowlist store's wrapped catalog/options in a narrower
-+	// store must rebind to the narrower allowlist and reject the redirect.
-+	broadOpts := store.config.ExecutorOptions.Options.Copy()
-+	broadOpts.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL), serverHost(t, unlistedSrv.URL)}
-+	broadOpts.Templates = []string{entrySrv.URL + "/entry.yaml"}
-+	broadCfg := NewConfig(broadOpts, store.config.ExecutorOptions.Catalog, store.config.ExecutorOptions)
-+	broadCfg.StoreId = "loader-remote-redirect-broad"
-+	broadStore, err := New(broadCfg)
-+	if err != nil {
-+		t.Fatalf("unexpected broad New error: %v", err)
-+	}
-+
-+	narrowOpts := store.config.ExecutorOptions.Options.Copy()
-+	narrowOpts.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
-+	narrowOpts.Templates = []string{entrySrv.URL + "/entry.yaml"}
-+	narrowCfg := NewConfig(narrowOpts, broadStore.config.Catalog, broadStore.config.ExecutorOptions)
-+	narrowCfg.StoreId = "loader-remote-redirect-narrow"
-+	narrowStore, err := New(narrowCfg)
-+	if err != nil {
-+		t.Fatalf("unexpected narrow New error: %v", err)
-+	}
-+	if err := narrowStore.Load(); err != nil {
-+		t.Fatalf("unexpected narrow Load error: %v", err)
-+	}
-+	if len(narrowStore.Templates()) != 0 {
-+		t.Fatalf("expected rebound narrower allowlist to reject redirect, got %d template(s)", len(narrowStore.Templates()))
++			resolved, err := Resolve(tc.expression, data, nil)
++			require.NoError(t, err)
++			require.Equal(t, tc.want, resolved)
++		})
 +	}
 +}
 +
-+func TestRemoteTemplateMetadataTagsAndSingleFetch(t *testing.T) {
-+	const validTemplate = `id: remote-meta-template
++// TestResolveDoubleQuotedMarkerWithEscapedHelperQuotes covers a marker whose
++// double-quoted helper arguments hold escaped quotes beside braces. The outer
++// literal's escape pairs have to be read before the helper string boundaries
++// are tracked, so an escaped quote does not end the helper string early.
++func TestResolveDoubleQuotedMarkerWithEscapedHelperQuotes(t *testing.T) {
++	data := map[string]interface{}{"name": "alice"}
++
++	for _, tc := range []struct {
++		expression string
++		want       string
++	}{
++		{expression: `to_upper("{{concat(\"\\\"{\", name)}}")`, want: `to_upper("\"{alice")`},
++		{expression: `contains(body, "{{concat(\"{\\\"\", name)}}")`, want: `contains(body, "{\"alice")`},
++		{expression: `contains(body, "{{concat(\"{\\\"key\\\":\\\"\", name)}}")`, want: `contains(body, "{\"key\":\"alice")`},
++		{expression: `contains(body, "{{concat(\"{\\\"a\\\"\", name)}}")`, want: `contains(body, "{\"a\"alice")`},
++	} {
++		t.Run(tc.expression, func(t *testing.T) {
++			require.True(t, HasMarkers(tc.expression))
++
++			resolved, err := Resolve(tc.expression, data, nil)
++			require.NoError(t, err)
++			require.Equal(t, tc.want, resolved)
++
++			present, marked, err := ResolveIfPresent(tc.expression, data, nil)
++			require.NoError(t, err)
++			require.True(t, marked)
++			require.Equal(t, tc.want, present)
++		})
++	}
++}
++
++// TestResolveIfPresentSkipsScanWithoutMarkers covers the fast path for the
++// common marker-free expression: the call must not scan or allocate.
++func TestResolveIfPresentSkipsScanWithoutMarkers(t *testing.T) {
++	data := map[string]interface{}{"body": "admin"}
++	expression := `contains(body, 'admin')`
++
++	allocs := testing.AllocsPerRun(100, func() {
++		resolved, marked, err := ResolveIfPresent(expression, data, nil)
++		if err != nil || marked || resolved != expression {
++			t.Fatalf("unexpected result: resolved=%q marked=%v err=%v", resolved, marked, err)
++		}
++	})
++	require.Zero(t, allocs)
++}
++
++// TestResolveIfPresent covers the combined check-and-resolve path calle
+```
+
+**File**: `pkg/operators/extractors/compile.go` (modified, +0/-3)
+```diff
+@@ -10,7 +10,6 @@ import (
+ 	"github.com/projectdiscovery/govaluate"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/operators/cache"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dsl"
+-	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dslmarkers"
+ )
+ 
+ // CompileExtractors performs the initial setup operation on an extractor
+@@ -91,8 +90,6 @@ func (e *Extractor) CompileExtractors() error {
+ 	}
+ 
+ 	for _, dslExp := range e.DSL {
+-		e.dslMarkers = append(e.dslMarkers, dslmarkers.HasMarkers(dslExp))
+-
+ 		if cached, err := cache.DSL().GetIFPresent(dslExp); err == nil && cached != nil {
+ 			e.dslCompiled = append(e.dslCompiled, cached)
+ 			continue
+```
+
+**File**: `pkg/operators/extractors/extract.go` (modified, +20/-21)
+```diff
+@@ -2,13 +2,13 @@ package extractors
+ 
+ import (
+ 	"fmt"
+-	"github.com/projectdiscovery/govaluate"
+-	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dslmarkers"
+ 	"strings"
+ 
+ 	"github.com/antchfx/htmlquery"
+ 	"github.com/antchfx/xmlquery"
++	"github.com/projectdiscovery/govaluate"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dsl"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dslmarkers"
+ 	"golang.org/x/net/html"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+@@ -234,21 +234,6 @@ func (e *Extractor) ExtractJSON(corpus string) map[string]struct{} {
+ 	return results
+ }
+ 
+-// hasExpressionMarkers reports whether the expression at index i still holds
+-// template markers. The answer is recorded when the extractor is compiled; an
+-// extractor built without compiling its expressions is checked here.
+-func (e *Extractor) hasExpressionMarkers(i int) bool {
+-	if i < len(e.dslMarkers) {
+-		return e.dslMarkers[i]
+-	}
+-
+-	if i >= len(e.dslCompiled) {
+-		return false
+-	}
+-
+-	return dslmarkers.HasMarkers(e.dslCompiled[i].String())
+-}
+-
+ // ExtractDSL execute the expression and returns the results
+ func (e *Extractor) ExtractDSL(data map[string]interface{}) map[string]struct{} {
+ 	return e.ExtractDSLWithOptions(data, nil)
+@@ -258,17 +243,31 @@ func (e *Extractor) ExtractDSL(data map[string]interface{}) map[string]struct{}
+ func (e *Extractor) ExtractDSLWithOptions(data map[string]interface{}, ctx *dsl.EvalContext) map[string]struct{} {
+ 	results := make(map[string]struct{})
+ 
+-	for i, compiledExpression := range e.dslCompiled {
++	for _, compiledExpression := range e.dslCompiled {
+ 		expression := compiledExpression
++		source := expression.String()
++		values := data
+ 
+ 		// An expression that holds template markers is resolved from the data
+ 		// before it is evaluated, as a matcher's expression is.
+-		if e.hasExpressionMarkers(i) {
+-			resolved, err := dslmarkers.Resolve(expression.String(), data, ctx)
++		if resolved, marked, err := dslmarkers.ResolveIfPresent(source, data, ctx); marked {
+ 			if err != nil {
+ 				continue
+ 			}
+ 
++			// The resolved expression is the literal the marker sat in, and a
++			// literal evaluates to its own contents. Compiling it again would
++			// read those contents the way the expression language reads them,
++			// so a date-shaped value would come back as Unix seconds instead of
++			// the date the template named.
++			if literal, ok := dslmarkers.SingleLiteral(resolved); ok {
++				if literal != "" {
++					results[literal] = struct{}{}
++				}
++				continue
++			}
++
++			resolved, values = dslmarkers.BindTimeLiterals(source, resolved, data, compiledExpression.Vars())
+ 			recompiled, err := govaluate.NewEvaluableExpressionWithFunctions(resolved, dsl.HelperFunctions)
+ 			if err != nil {
+ 				continue
+@@ -277,7 +276,7 @@ func (e *Extractor) ExtractDSLWithOptions(data map[string]interface{}, ctx *dsl.
+ 			expression = recompiled
+ 		}
+ 
+-		result, err := dsl.EvalWithContext(expression, data, ctx)
++		result, err := dsl.EvalWithContext(expression, values, ctx)
+ 		// An expression that cannot be evaluated (missing parameters, which
+ 		// dns dsl hits routinely, or any other error) only affects itself;
+ 		// the remaining expressions still get to extract.
+```
+
+**File**: `pkg/operators/extractors/extract_dsl_markers_test.go` (modified, +175/-19)
+```diff
+@@ -3,8 +3,6 @@ package extractors
+ import (
+ 	"testing"
+ 
+-	"github.com/projectdiscovery/govaluate"
+-	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dsl"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -36,6 +34,14 @@ func TestExtractDSLResolvesMarkers(t *testing.T) {
+ 		// A marker that reads no variable is still a marker: it holds a helper
+ 		// call, and resolving it is what puts the helper's value in the literal.
+ 		{expression: `to_upper('{{to_lower("alice")}}')`, want: "ALICE"},
++		{expression: `to_upper("{{to_lower(\'alice\')}}")`, want: "ALICE"},
++		{expression: `to_upper('{{concat("a\"b", name)}}')`, want: `A"BALICE`},
++		{expression: `to_upper("{{concat('a\'b', name)}}")`, want: `A'BALICE`},
++		{expression: `to_upper("{{concat(\"it's\", 'it\'s')}}")`, want: `IT'SIT'S`},
++		// A brace pair in the helper argument belongs to the argument, not to
++		// the marker's closing braces.
++		{expression: `to_upper("{{concat(\"}}\", name)}}")`, want: "}}ALICE"},
++		{expression: `to_upper("{{concat(\"{{\", name)}}")`, want: "{{ALICE"},
+ 	} {
+ 		t.Run(tc.expression, func(t *testing.T) {
+ 			extractor := compileDSLExtractor(t, tc.expression)
+@@ -46,23 +52,6 @@ func TestExtractDSLResolvesMarkers(t *testing.T) {
+ 	}
+ }
+ 
+-// TestExtractDSLRecordsMarkers covers the answer recorded when the extractor is
+-// compiled, and the fallback for an extractor built without compiling.
+-func TestExtractDSLRecordsMarkers(t *testing.T) {
+-	withMarkers := compileDSLExtractor(t, `to_upper('{{name}}')`)
+-	require.Equal(t, []bool{true}, withMarkers.dslMarkers)
+-
+-	plain := compileDSLExtractor(t, `to_upper(name)`)
+-	require.Equal(t, []bool{false}, plain.dslMarkers)
+-
+-	compiled, err := govaluate.NewEvaluableExpressionWithFunctions(`to_upper('{{name}}')`, dsl.HelperFunctions)
+-	require.NoError(t, err)
+-
+-	raw := &Extractor{dslCompiled: []*govaluate.EvaluableExpression{compiled}}
+-	require.True(t, raw.hasExpressionMarkers(0))
+-	require.False(t, raw.hasExpressionMarkers(1))
+-}
+-
+ // TestExtractDSLMarkerOutsideLiteralIsRefused covers a marker that is not in a
+ // string literal: the expression language has no such token, so the extractor
+ // does not compile rather than extracting something the template did not ask for.
+@@ -75,3 +64,170 @@ func TestExtractDSLMarkerOutsideLiteralIsRefused(t *testing.T) {
+ 	err := extractor.CompileExtractors()
+ 	require.ErrorContains(t, err, "Invalid token")
+ }
++
++// TestExtractDSLKeepsAResolvedLiteralAsWritten covers a marker whose value reads
++// as another type: a quoted date is a TIME constant to the expression language,
++// so compiling the resolved literal again would record Unix seconds instead of
++// the date the template named.
++func TestExtractDSLKeepsAResolvedLiteralAsWritten(t *testing.T) {
++	for _, tc := range []struct {
++		value string
++	}{
++		{value: "2026-12-17"},
++		{value: "2026-12-17T10:00:00Z"},
++		{value: "12"},
++	} {
++		t.Run(tc.value, func(t *testing.T) {
++			extractor := compileDSLExtractor(t, `'{{name}}'`)
++
++			got := extractor.ExtractDSL(map[string]interface{}{"name": tc.value})
++			require.Equal(t, map[string]struct{}{tc.value: {}}, got)
++		})
++	}
++}
++
++// TestExtractDSLKeepsAResolvedDateAsAStringInExpressions covers a date-shaped
++// marker value inside a compound expression, where the literal is compiled
++// again and must keep its string type instead of becoming a TIME constant.
++func TestExtractDSLKeepsAResolvedDateAsAStringInExpressions(t *testing.T) {
++	data := map[string]interface{}{"name": "2026-12-17", "body": "on 2026-12-17"}
++
++	for _, tc := range []struct {
++		expression string
++		want       string
++	}{
++		{expression: `to_upper('{{name}}')`, want: "2026-12-17"},
++		{expression: `concat('{{name}}', '-suffix')`, want: "2026-12-17-suffix"},
++		{expression: `contains(body, '{{name}}')`, want: "true"},
++	} {
++		t.Run(tc.expression, func(t *testing.T) {
++			extractor := compileDSLExtractor(t, tc.expression)
++
++			got := extractor.ExtractDSL(data)
++			require.Equal(t, map[string]struct{}{tc.want: {}}, got)
++		})
++	}
++}
++
++// TestExtractDSLKeepsStaticDateLiteralsAsTimes covers a compound expression
++// that mixes a static date literal with a marker elsewhere. The static literal
++// held no marker and must stay a TIME constant so comparisons and date helpers
++// keep working.
++func TestExtractDSLKeepsStaticDateLiteralsAsTimes(t *testing.T) {
++	data := map[string]interface{}{"name": "alice", "body": "hello alice"}
++
++	for _, tc := range []struct {
++		expression string
++		want       string
++	}{
++		{expression: `unix_time() > '2025-01-01' && contains(body, '{{name}}')`, want: "true"},
++		{expression: `(unix_time() > '2025-01-01') ? '{{name}}' : 'old'`, want: "alice"},
++		{expression: `concat('{{name}}-', date_time('%Y-%M-%D', '2026-01-01'))`, want: "alice-2026-01-01"},
++	} {
++		t.Run(tc.expression, func(t *testing.T) {
++			extractor := compileDSLExtractor(t, tc.expression)
++
++			got := extractor.ExtractDSL(data)
++			require.Equal(t, map[string]struct{}{tc.want: {}}
+```
+
+---
+
+### Incident Patch 3: `26e444a5` (2026-12-22)
+**Commit Message**: fix(runner): record the input list a resume checkpoint's positions index into (#8803)
+
+**File**: `cmd/nuclei/main.go` (modified, +47/-18)
+```diff
+@@ -200,12 +200,26 @@ func main() {
+ 		return
+ 	}
+ 
++	var shutdownMu sync.Mutex
++	runnerClosed := false
++	closeRunner := func() {
++		if !runnerClosed {
++			runnerClosed = true
++			nucleiRunner.Close()
++		}
++	}
++
+ 	if options.HangMonitor {
+ 		stackMonitor := monitor.NewStackMonitor()
+ 		cancel := stackMonitor.Start(10 * time.Second)
+ 		defer cancel()
+ 		stackMonitor.RegisterCallback(func(dumpID string) error {
+ 			resumeFileName := types.DefaultCrashResumeFilePath(dumpID)
++			shutdownMu.Lock()
++			if runnerClosed {
++				shutdownMu.Unlock()
++				return nil
++			}
+ 			// Save before Close: Close closes the input provider while the scan
+ 			// still runs, and templates that start then see no targets and would be
+ 			// saved as completed.
+@@ -214,7 +228,8 @@ func main() {
+ 			if options.EnableCloudUpload {
+ 				options.Logger.Info().Msgf("Uploading scan results to cloud...")
+ 			}
+-			nucleiRunner.Close()
++			closeRunner()
++			shutdownMu.Unlock()
+ 			if err != nil {
+ 				return errkit.Wrap(err, "couldn't create crash resume file")
+ 			}
+@@ -227,8 +242,8 @@ func main() {
+ 	if options.Resume != "" {
+ 		resumeFileName = options.Resume
+ 	}
+-	// interrupted tells the main goroutine, which may finish the scan while the
+-	// handler below saves, to leave the exit to the handler.
++	// interrupted tells the main goroutine that a signal handler is doing the
++	// shutdown, so it waits for the handler to save the checkpoint first.
+ 	var interrupted atomic.Bool
+ 	c := make(chan os.Signal, 1)
+ 	signal.Notify(c, shutdownSignals...)
+@@ -240,28 +255,34 @@ func main() {
+ 		interrupted.Store(true)
+ 		options.Logger.Info().Msgf("%s received: Exiting\n", sig)
+ 		if options.DASTServer {
+-			nucleiRunner.Close()
++			shutdownMu.Lock()
++			closeRunner()
++			shutdownMu.Unlock()
+ 			cleanupInlineSecretsDirs()
+ 			os.Exit(1)
+ 		}
+ 
+ 		options.Logger.Info().Msgf("Attempting graceful shutdown...")
+-		// Save before Close: Close closes the input provider and the dialers
+-		// while the scan goroutines still run, and templates that start then see
+-		// no targets and would be saved as completed.
+-		if options.ShouldSaveResume() {
+-			options.Logger.Info().Msgf("Creating resume file: %s\n", resumeFileName)
+-			err := nucleiRunner.SaveResumeConfig(resumeFileName)
+-			if err != nil {
+-				options.Logger.Error().Msgf("Couldn't create resume file: %s\n", err)
++		shutdownMu.Lock()
++		if !runnerClosed {
++			// Save before Close: Close closes the input provider and the dialers
++			// while the scan goroutines still run, and templates that start then see
++			// no targets and would be saved as completed.
++			if options.ShouldSaveResume() {
++				options.Logger.Info().Msgf("Creating resume file: %s\n", resumeFileName)
++				err := nucleiRunner.SaveResumeConfig(resumeFileName)
++				if err != nil {
++					options.Logger.Error().Msgf("Couldn't create resume file: %s\n", err)
++				}
+ 			}
+-		}
+ 
+-		if options.EnableCloudUpload {
+-			options.Logger.Info().Msgf("Uploading scan results to cloud...")
+-		}
++			if options.EnableCloudUpload {
++				options.Logger.Info().Msgf("Uploading scan results to cloud...")
++			}
+ 
+-		nucleiRunner.Close()
++			closeRunner()
++		}
++		shutdownMu.Unlock()
+ 		cleanupInlineSecretsDirs()
+ 		os.Exit(1)
+ 	}()
+@@ -273,7 +294,15 @@ func main() {
+ 			fatalf("Could not run nuclei: %s\n", err)
+ 		}
+ 	}
+-	nucleiRunner.Close()
++	shutdownMu.Lock()
++	// When an interrupt already arrived, let its handler save the checkpoint
++	// before this goroutine closes the input provider.
++	if interrupted.Load() {
++		shutdownMu.Unlock()
++		select {}
++	}
++	closeRunner()
++	shutdownMu.Unlock()
+ 	// Returning now exits with status 0, possibly before the handler has written
+ 	// the resume file, and deleting the file would drop the progress it saved.
+ 	// The handler ends the process with status 1.
+```
+
+**File**: `internal/runner/auto_tech.go` (modified, +5/-0)
+```diff
+@@ -60,6 +60,11 @@ func (r *Runner) executeWithDetectedTech(executorOpts *protocols.ExecutorOptions
+ 	engine.SetResultHook(nil)
+ 
+ 	profiles := provider.TargetProfiles()
++	// -auto-tech cannot be combined with -resume, so a scan resuming this
++	// checkpoint hashes the plain target list without the tech selection bound
++	// below. Take that digest before BindTech narrows the profiles so the saved
++	// positions still match the list the resumed scan iterates.
++	r.savedInputsDigest()
+ 	var bound int
+ 	var bindErr error
+ 	r.inputProvider.Iterate(func(input *contextargs.MetaInput) bool {
+```
+
+**File**: `internal/runner/auto_tech_test.go` (modified, +111/-0)
+```diff
+@@ -1,14 +1,26 @@
+ package runner
+ 
+ import (
++	"encoding/json"
++	"os"
++	"path/filepath"
+ 	"testing"
+ 
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
++	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
++	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/loader"
++	"github.com/projectdiscovery/nuclei/v3/pkg/core"
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/targetprofile"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/model"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
+ 	httpprotocol "github.com/projectdiscovery/nuclei/v3/pkg/protocols/http"
++	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -83,3 +95,102 @@ func TestSharedRunProgressForwardsUnresolvedCounter(t *testing.T) {
+ 	require.NotPanics(t, func() { plain.IncrementSkippedUnresolved(1) })
+ 	require.Zero(t, plain.SkippedUnresolved())
+ }
++
++const autoTechTemplateYAML = `id: tech-detect
 +info:
-+  name: Remote Meta Template
-+  author: tester
++  name: Tech detect
++  author: pdteam
 +  severity: info
-+  tags: remotetag
++  tags: tech
 +http:
 +  - method: GET
 +    path:
 +      - "{{BaseURL}}"
 +`
-+	var allowedHits atomic.Int32
-+	allowedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		allowedHits.Add(1)
-+		_, _ = w.Write([]byte(validTemplate))
-+	}))
-+	defer allowedSrv.Close()
 +
-+	var unlistedHits atomic.Int32
-+	unlistedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		unlistedHits.Add(1)
-+		_, _ = w.Write([]byte(validTemplate))
-+	}))
-+	defer unlistedSrv.Close()
++type techDetectExecuter struct{}
 +
-+	baseStore, _ := newWorkflowValidateStore(t, "remote-meta-base", nil)
-+	options := baseStore.config.ExecutorOptions.Options.Copy()
-+	options.RemoteTemplateDomainList = []string{serverHost(t, allowedSrv.URL)}
-+	tplURL := allowedSrv.URL + "/meta.yaml"
-+	options.Templates = []string{tplURL}
-+	cfg := NewConfig(options, baseStore.config.ExecutorOptions.Catalog, baseStore.config.ExecutorOptions)
-+	cfg.StoreId = "remote-meta-store"
-+	store, err := New(cfg)
-+	if err != nil {
-+		t.Fatalf("unexpected New error: %v", err)
++func (techDetectExecuter) Compile() error { return nil }
++func (techDetectExecuter) Requests() int  { return 1 }
++func (techDetectExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
++	ctx.LogEvent(&output.InternalWrappedEvent{Results: []*output.ResultEvent{{
++		TemplateID: "tech-detect", MatcherName: "nginx", MatcherStatus: true,
++	}}})
++	return true, nil
++}
++func (techDetectExecuter) ExecuteWithResults(*scan.ScanContext) ([]*output.ResultEvent, error) {
++	return nil, nil
++}
++
++// A scan with -auto-tech binds the tech it detects to the profiles of the
++// targets it ran on. A resumed scan cannot pass -auto-tech with -resume, so its
++// digest is the plain target list. The checkpoint written after the scan must
++// keep that digest, or resuming the same list drops the progress.
++func TestAutoTechCheckpointKeepsDigestOfThePlainTargetList(t *testing.T) { //nolint:paralleltest // shared DefaultConfig
++	root := t.TempDir()
++	cfg := config.DefaultConfig
++	oldRoot := cfg.TemplatesDirectory
++	t.Cleanup(func() { cfg.SetTemplatesDir(oldRoot) })
++	cfg.SetTemplatesDir(root)
++
++	path := filepath.Join(root, "http", "tech-detect.yaml")
++	require.NoError(t, os.MkdirAll(filepath.Dir(path), 0o755))
++	require.NoError(t, os.WriteFile(path, []byte(autoTechTemplateYAML), 0o600))
++
++	options := types.DefaultOptions()
++	options.ExecutionId = t.Name()
++	options.Templates = []string{path}
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	executorOpts := &protocols.ExecutorOptions{
++		Options:   options,
++		Logger:    options.Logger,
++		Parser:    templates.NewParser(),
++		ResumeCfg: types.NewResumeCfg(),
++	}
++	store, err := loader.New(loader.NewConfig(options, disk.NewCatalog(root), executorOpts))
++	require.NoError(t, err)
++	require.NoError(t, store.LoadTemplatesOnlyMetadata())
++	require.Len(t, store.Templates(), 1)
++
++	template := store.Templates()[0]
++	template.Executer = techDetectExecuter{}
++	template.TotalRequests = 1
++
++	profiles := targetprofile.NewRegistry(t.TempDir())
++	input := profiledInput{
++		InputProvider: &inputsProvider{inputs: []string{"https://a.example"}},
++		profiles:      profiles,
++	}
++	before := inputsDigest(input)
++	require.False(t, profiles.Scoped())
++
++	resumeCfg := types.NewResumeCfg()
++	resumeCfg.ResumeFrom["tech-detect"] = &types.ResumeInfo{InFlight: map[uint32]struct{}{0: {}}}
++	runner := &Runner{
++		options:       options,
++		Logger:        options.Logger,
++		inputProvider: input,
++		resumeCfg:     resumeCfg,
 +	}
 +
-+	// Direct ReaderFromPathOrURL must reject unlisted initial URL before fetching.
-+	if _, err := utils.ReaderFromPathOrURL(unlistedSrv.URL+"/workflow.yaml", store.config.Catalog); err == nil {
-+		t.Fatalf("expected unlisted initial URL to be rejected")
++	engine := core.New(options)
++	engine.SetExecuterOptions(executorOpts)
++	_, err = runner.executeWithDetectedTech(executorOpts, store, engine)
++	require.NoError(t, err)
++	require.True(t, profiles.Scoped(), "the detected tech narrowed the target profiles")
++
++	checkpoint := filepath.Join(t.TempDir(), "resume.cfg")
++	require.NoError(t, runner.SaveResumeConfig(checkpoint))
++	data, err := os.ReadFile(checkpoint)
++	require.NoError(t, err)
++
++	saved := types.NewResumeCfg()
++	require.NoError(t, json.Unmarshal(data, &saved))
++	saved.Compile()
++	dropped, mismatch := saved.ApplyInputsDigest(before)
++	require.False(t, mismatch, "resuming the same target list keeps the saved progress")
++	require.Zero(t, dropped)
++	require.Contains(t, saved.ResumeFrom, "tech-detect")
++}
+```
+
+**File**: `internal/runner/preflight_portscan.go` (modified, +3/-3)
+```diff
+@@ -295,14 +295,14 @@ func (r *Runner) preflightResolveAndPortScan(store *loader.Store) error {
+ 	swg.Wait()
+ 	close(stopProgress)
+ 
+-	// Apply filtering wrapper
++	// Apply the filtering wrapper
+ 	allowedAll := allowed.GetAll()
+-	r.inputProvider = &filteringInputProvider{
++	r.setInputProvider(&filteringInputProvider{
+ 		base:     r.inputProvider,
+ 		allowed:  allowed,
+ 		allowCnt: int64(len(allowedAll)),
+ 		execID:   r.options.ExecutionId,
+-	}
++	})
+ 
+ 	// Summary
+ 	if !r.options.Silent {
+```
+
+**File**: `internal/runner/resume_inputs.go` (added, +183/-0)
+```diff
+@@ -0,0 +1,183 @@
++package runner
++
++import (
++	"crypto/sha256"
++	"encoding/binary"
++	"encoding/hex"
++	"hash"
++	"slices"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/provider"
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/targetprofile"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++)
++
++// inputsDigest identifies the ordered list of inputs a scan iterates, which is
++// what the resume positions of a checkpoint are indexes into.
++//
++// The order is part of the identity: a position means "the nth input", so the
++// same targets in another order are another list. So is the address a target is
++// pinned to, since it changes where the requests go. Every field is
++// length-prefixed, so an input that contains the separator cannot make two
++// different lists hash alike.
++func inputsDigest(target provider.InputProvider) string {
++	digest := sha256.New()
++	profiles := digestTargetProfiles(target)
++	target.Iterate(func(value *contextargs.MetaInput) bool {
++		writeDigestField(digest, value.Input)
++		writeDigestField(digest, value.CustomIP)
++		// Which templates a target runs is part of what its position means.
++		// When a profile changes the templates two targets run, the same
++		// positions now describe another work list, and a resumed scan would
++		// skip the target that should run.
++		if profiles != nil {
++			writeDigestField(digest, selectionKey(profiles.For(value)))
++		}
++		// A raw request is more than its URL: -im openapi and burp inputs carry
++		// the method, body and raw request, and the engine runs those, not the
++		// bare URL. Two lists that differ only in a method are two lists.
++		//
++		// RequestResponse.ID is not enough here: it hashes Request.Raw alone
++		// (pkg/input/types/http.go:216), so a request built from a method and a
++		// body with no raw form hashes the same as any other.
++		if value.ReqResp != nil {
++			writeDigestField(digest, value.ReqResp.URL.String())
++			if request := value.ReqResp.Request; request != nil {
++				writeDigestField(digest, request.Method)
++				writeDigestField(digest, request.Body)
++				writeDigestField(digest, request.Raw)
++			}
++			// Passive scans run the response a capture entry carries, and path
++			// params drive fuzzing, so both are part of the target too.
++			if response := value.ReqResp.Response; response != nil {
++				writeDigestField(digest, response.Raw)
++			}
++			if len(value.ReqResp.PathParams) > 0 {
++				keys := make([]string, 0, len(value.ReqResp.PathParams))
++				for key := range value.ReqResp.PathParams {
++					keys = append(keys, key)
++				}
++				slices.Sort(keys)
++				for _, key := range keys {
++					writeDigestField(digest, key)
++					writeDigestField(digest, value.ReqResp.PathParams[key])
++				}
++			}
++		}
++
++		return true
++	})
++
++	return hex.EncodeToString(digest.Sum(nil))
++}
++
++// digestTargetProfiles returns the per-target profiles of the input provider, or
++// nil when no target carries one.
++func digestTargetProfiles(target provider.InputProvider) *targetprofile.Registry {
++	profiled, ok := target.(interface {
++		TargetProfiles() *targetprofile.Registry
++	})
++	if !ok {
++		return nil
 +	}
-+	if got := unlistedHits.Load(); got != 0 {
-+		t.Fatalf("expected 0 requests to unlisted server, got %d", got)
++	profiles := profiled.TargetProfiles()
++	if profiles == nil || !profiles.Scoped() {
++		return nil
++	}
++	return profiles
++}
++
++// selectionKey is the identity of one target's template selection, empty when
++// every template applies to it.
++func selectionKey(selection protocols.TemplateSelection) string {
++	keyed, ok := selection.(interface{ Key() string })
++	if !ok {
++		return ""
++	}
++	return keyed.Key()
++}
++
++// writeDigestField writes one length-prefixed field of the digest input.
++func writeDigestField(digest hash.Hash, value string) {
++	var length [8]byte
++
++	binary.BigEndian.PutUint64(length[:], uint64(len(value)))
++	_, _ = digest.Write(length[:])
++	_, _ = digest.Write([]byte(value))
++}
++
++// applyInputsDigest records the input list this run iterates and drops the
++// saved positions of a checkpoint that describes another list.
++//
++// It runs once the list is final, which is not the case in New: -uncover adds
++// the hosts the loaded templates ask for, and preflight replaces the provider
++// with a view that keeps only the targets with the ports a template needs. A
++// digest taken before those changes describes a list the engine never iterates,
++// so the positions it guards are applied to other targets.
++func (r *Runner) applyInputsDigest() {
++	if r.resumeCfg == nil {
++		return
++	}
++	// The question is whether New loaded a checkpoint, not whether the file is
++	// still on disk: ShouldLoadResume reads the path, so a checkpoint deleted or
++	// renamed after it was loaded would skip the comparison and leave positions
++	// compiled that index into a list this run does not iterate. A scan that
++	// loaded nothing pays nothing: the pass is not free on a large list.
++	if !r.resumeCfgLoaded {
++		// A save that ran before the list was final, as the hang mo
+```
+
+**File**: `internal/runner/resume_inputs_test.go` (added, +581/-0)
+```diff
+@@ -0,0 +1,581 @@
++package runner
++
++import (
++	"fmt"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/provider"
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/targetprofile"
++	inputtypes "github.com/projectdiscovery/nuclei/v3/pkg/input/types"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
++	mapsutil "github.com/projectdiscovery/utils/maps"
++	urlutil "github.com/projectdiscovery/utils/url"
++	"github.com/stretchr/testify/require"
++)
++
++// inputsProvider is a fixed input list.
++type inputsProvider struct {
++	provider.InputProvider
++
++	inputs []string
++}
++
++func (p *inputsProvider) Count() int64 { return int64(len(p.inputs)) }
++func (p *inputsProvider) Close()       {}
++func (p *inputsProvider) Iterate(callback func(value *contextargs.MetaInput) bool) {
++	for _, input := range p.inputs {
++		value := contextargs.NewMetaInput()
++		value.Input = input
++		if !callback(value) {
++			return
++		}
++	}
++}
++
++func requestDigest(t *testing.T, change func(*contextargs.MetaInput)) string {
++	t.Helper()
++
++	target, err := urlutil.ParseURL("https://example.com/users", false)
++	require.NoError(t, err)
++
++	value := contextargs.NewMetaInput()
++	value.Input = "https://example.com/users"
++	//nolint:exhaustruct,exhaustruct_v5 // only the fields under test are set
++	value.ReqResp = &inputtypes.RequestResponse{
++		URL:     *target,
++		Request: &inputtypes.HttpRequest{Method: "GET"},
++	}
++	if change != nil {
++		change(value)
 +	}
 +
-+	// First a
++	return inputsDigest(&metaInputProvider{values: []*contextargs.MetaInput{value}})
++}
++
++// The digest follows the list: the same inputs in the same order are the same
++// list, and a shorter, reordered or differently split list is another one.
++func TestInputsDigestFollowsTheInputList(t *testing.T) {
++	digest := func(inputs ...string) string { return inputsDigest(&inputsProvider{inputs: inputs}) }
++
++	require.Equal(t, digest("a", "b", "c"), digest("a", "b", "c"))
++	require.NotEqual(t, digest("a", "b", "c"), digest("a", "b"))
++	require.NotEqual(t, digest("a", "b", "c"), digest("c", "b", "a"))
++	require.NotEqual(t, digest("a", "bc"), digest("ab", "c"), "field boundaries are part of the digest")
++}
++
++// A checkpoint records the list its positions were written for, so loading it
++// against another list drops them instead of applying them to other targets.
++func TestSavedCheckpointDropsProgressOfAnotherInputList(t *testing.T) {
++	path := filepath.Join(t.TempDir(), "resume.cfg")
++
++	saved := types.NewResumeCfg()
++	//nolint:exhaustruct,exhaustruct_v5 // zero values are the defaults
++	saved.ResumeFrom["template"] = &types.ResumeInfo{InFlight: map[uint32]struct{}{1: {}}}
++	runner := &Runner{resumeCfg: saved, resumeInputsDigest: inputsDigest(&inputsProvider{inputs: []string{"a", "b", "c"}})}
++	require.NoError(t, runner.SaveResumeConfig(path))
++
++	data, err := os.ReadFile(path)
++	require.NoError(t, err)
++	require.Contains(t, string(data), "inputsDigest", "the checkpoint says which list its positions describe")
++
++	// the same list keeps the progress
++	loaded := types.NewResumeCfg()
++	require.NoError(t, json.Unmarshal(data, &loaded))
++	dropped, mismatch := loaded.ApplyInputsDigest(inputsDigest(&inputsProvider{inputs: []string{"a", "b", "c"}}))
++	require.False(t, mismatch)
++	require.Zero(t, dropped)
++	require.Contains(t, loaded.ResumeFrom, "template")
++
++	// another list of the same length drops it
++	loaded = types.NewResumeCfg()
++	require.NoError(t, json.Unmarshal(data, &loaded))
++	dropped, mismatch = loaded.ApplyInputsDigest(inputsDigest(&inputsProvider{inputs: []string{"x", "y", "z"}}))
++	require.True(t, mismatch)
++	require.Equal(t, 1, dropped)
++	require.Empty(t, loaded.ResumeFrom)
++}
++
++// A checkpoint written before the digest existed cannot be checked, so it keeps
++// the meaning it had.
++func TestSavedCheckpointWithoutADigestIsTrusted(t *testing.T) {
++	path := filepath.Join(t.TempDir(), "resume.cfg")
++	require.NoError(t, os.WriteFile(path, []byte(`{"resumeFrom":{"template":{"completed":false,"inFlight":{"1":{}}}}}`), 0o644))
++
++	data, err := os.ReadFile(path)
++	require.NoError(t, err)
++	require.NotContains(t, strings.ToLower(string(data)), "inputsdigest")
++
++	loaded := types.NewResumeCfg()
++	require.NoError(t, json.Unmarshal(data, &loaded))
++	dropped, mismatch := loaded.ApplyInputsDigest(inputsDigest(&inputsProvider{inputs: []string{"x", "y", "z"}}))
++	require.False(t, mismatch)
++	require.Zero(t, dropped)
++	require.Contains(t, loaded.ResumeFrom, "template")
++}
++
++// The digest must describe the list the engine iterates, which is not the list
++// New built: -uncover adds the hosts the templates ask for, and preflight
++// replaces the provider with a filtered view. A checkpoint written for the list
++// New built describes another list, so its positions cannot be applied.
++func TestInputsDigestIsTakenAfterTheListCh
+```
+
+**File**: `internal/runner/runner.go` (modified, +69/-3)
+```diff
+@@ -14,6 +14,7 @@ import (
+ 	"slices"
+ 	"sort"
+ 	"strings"
++	"sync"
+ 	"sync/atomic"
+ 	"time"
+ 
+@@ -122,6 +123,20 @@ type Runner struct {
+ 	fuzzStats       *fuzzStats.Tracker
+ 	dastServer      *server.DASTServer
+ 	llmClient       llmclient.Client
++
++	// resumeInputsDigest identifies the ordered input list of this run. The
++	// resume positions are indexes into the list the checkpoint was written for,
++	// so this is what tells whether a loaded checkpoint still describes it. It
++	// is taken once the list is final, because the provider still changes after
++	// New.
++	resumeInputsDigest string
++	// resumeCfgLoaded records that New loaded an existing checkpoint, whose
++	// positions and digest must stay together until the final list is known.
++	resumeCfgLoaded bool
++	// resumeInputsDigestMu guards the digest and changes to the input provider:
++	// preflight replaces it, -uncover adds to it, and Close closes it while an
++	// interrupt may save the checkpoint from another goroutine.
++	resumeInputsDigestMu sync.Mutex
+ }
+ 
+ // New creates a new client for running the enumeration process.
+@@ -332,7 +347,10 @@ func New(options *types.Options) (*Runner, error) {
+ 	if err != nil {
+ 		return nil, errors.Wrap(err, "could not create input provider")
+ 	}
+-	runner.inputProvider = inputProvider
++	runner.setInputProvider(inputProvider)
++	// The digest of the list is not taken here: -uncover adds hosts to this
++	// provider and preflight replaces it with a filtered view, so the list is
++	// not final until the scan starts. See applyInputsDigest.
+ 
+ 	// Create the output file if asked
+ 	outputWriter, err := output.NewStandardWriter(options)
+@@ -391,7 +409,12 @@ func New(options *types.Options) (*Runner, error) {
+ 			return nil, err
+ 		}
+ 
++		// The positions in the file are indexes into the list it was written
++		// for, and this run's list is not known yet: -uncover and preflight
++		// change the provider before the scan starts. The checkpoint is checked
++		// against the final list in applyInputsDigest.
+ 		resumeCfg.Compile()
++		runner.resumeCfgLoaded = true
+ 	}
+ 
+ 	runner.resumeCfg = resumeCfg
+@@ -496,6 +519,25 @@ func (r *Runner) runStandardEnumeration(executerOpts *protocols.ExecutorOptions,
+ 	return r.executeTemplatesInput(store, engine)
+ }
+ 
++// setInputProvider replaces the input provider under the lock that guards its
++// digest, so an interrupt hashing the current list sees one complete provider.
++func (r *Runner) setInputProvider(inputProvider provider.InputProvider) {
++	r.resumeInputsDigestMu.Lock()
++	r.inputProvider = inputProvider
++	r.resumeInputsDigestMu.Unlock()
++}
++
++// setInputWithExclusions adds one input under the digest lock, so an interrupt
++// hashing the list does not run while the provider is being written.
++func (r *Runner) setInputWithExclusions(executionId, value string) {
++	r.resumeInputsDigestMu.Lock()
++	defer r.resumeInputsDigestMu.Unlock()
++
++	if r.inputProvider != nil {
++		_ = r.inputProvider.SetWithExclusions(executionId, value)
++	}
++}
++
+ // Close releases all the resources and cleans up
+ func (r *Runner) Close() {
+ 	if r.dastServer != nil {
+@@ -544,9 +586,14 @@ func (r *Runner) Close() {
+ 	if r.projectFile != nil {
+ 		r.projectFile.Close()
+ 	}
++	// A checkpoint is saved before Close, never after it: both callers in
++	// cmd/nuclei check the runner is still open under shutdownMu, so the digest
++	// a save needs is taken there. Close only closes the provider.
++	r.resumeInputsDigestMu.Lock()
+ 	if r.inputProvider != nil {
+ 		r.inputProvider.Close()
+ 	}
++	r.resumeInputsDigestMu.Unlock()
+ 	protocolinit.Close(r.options.ExecutionId)
+ 	if r.pprofServer != nil {
+ 		r.pprofServer.Stop()
+@@ -905,7 +952,7 @@ func (r *Runner) RunEnumeration() error {
+ 		}
+ 		ret := uncover.GetUncoverTargetsFromMetadata(context.TODO(), store.Templates(), r.options.UncoverField, uncoverOpts)
+ 		for host := range ret {
+-			_ = r.inputProvider.SetWithExclusions(r.options.ExecutionId, host)
++			r.setInputWithExclusions(r.options.ExecutionId, host)
+ 		}
+ 	}
+ 
+@@ -917,6 +964,11 @@ func (r *Runner) RunEnumeration() error {
+ 			gologger.Warning().Msgf("preflight resolve/portscan failed, continuing without input filtering: %s", err)
+ 		}
+ 	}
++	// The input list is final now: the hosts -uncover added and the targets
++	// preflight kept are in it. A checkpoint that describes another list has its
++	// positions dropped before the engine applies them.
++	r.applyInputsDigest()
++
+ 	// display execution info like version , templates used etc
+ 	r.displayExecutionInfo(store)
+ 
+@@ -1214,7 +1266,21 @@ func (r *Runner) SaveResumeConfig(path string) error {
+ 		}
+ 	}
+ 
+-	data, err := json.MarshalIndent(r.resumeCfg.Snapshot(), "", "\t")
++	// The checkpoint says which input list its positions describe, so a resumed
++	// scan can tell whether they still apply. A loaded checkpoint keeps its
++	// digest until the final list is applied, so an early interrupt cannot pair
++	// its positions with the digest of another list.
++	// The lock is held from the di
+```
+
+**File**: `pkg/input/formats/openapi/generator.go` (modified, +81/-4)
+```diff
+@@ -31,6 +31,8 @@ import (
+ const (
+ 	globalAuth                 = "globalAuth"
+ 	DEFAULT_HTTP_SCHEME_HEADER = "Authorization"
++	// multipartBoundary keeps generated multipart bodies stable across runs.
++	multipartBoundary = "nucleiopenapiboundary"
+ )
+ 
+ // GenerateRequestsFromSchema generates http requests from an OpenAPI 3.0 document object
+@@ -68,13 +70,16 @@ func GenerateRequestsFromSchema(schema *openapi3.T, opts formats.InputFormatOpti
+ 		// A trailing slash, as in "https://host/", would double the slash in front of every path.
+ 		serverPath := strings.TrimSuffix(u.Path, "/")
+ 
+-		for path, v := range schema.Paths.Map() {
++		paths := schema.Paths.Map()
++		for _, path := range slices.Sorted(maps.Keys(paths)) {
++			v := paths[path]
+ 			// a path item can have parameters
+ 			ops := v.Operations()
+ 			// Exactly one slash joins the server path and the operation path,
+ 			// whether or not the path key has a leading slash.
+ 			requestPath := serverPath + "/" + strings.TrimPrefix(path, "/")
+-			for method, ov := range ops {
++			for _, method := range slices.Sorted(maps.Keys(ops)) {
++				ov := ops[method]
+ 				// An override need not use an unsupported global security scheme.
+ 				if ov.Security == nil && globalSecurityErr != nil {
+ 					return globalSecurityErr
+@@ -496,7 +501,9 @@ func generateRequestsFromOp(opts *generateReqOptions) error {
+ 	pathParams := extractPathParams(templatePath, substitutedPathParams)
+ 
+ 	if opts.op.RequestBody != nil {
+-		for content, value := range opts.op.RequestBody.Value.Content {
++		bodyContent := opts.op.RequestBody.Value.Content
++		for _, content := range slices.Sorted(maps.Keys(bodyContent)) {
++			value := bodyContent[content]
+ 			// A null media-type entry (e.g. `content: {application/json: }`)
+ 			// decodes to a nil *MediaType, so skip it before dereferencing.
+ 			if value == nil {
+@@ -563,7 +570,9 @@ func generateRequestsFromOp(opts *generateReqOptions) error {
+ 				if values, ok := val.(map[string]interface{}); ok {
+ 					buffer := &bytes.Buffer{}
+ 					multipartWriter := multipart.NewWriter(buffer)
+-					for k, v := range values {
++					_ = multipartWriter.SetBoundary(multipartBoundaryFor(values))
++					for _, k := range objectPropertyKeys(values) {
++						v := values[k]
+ 						// This is a file if format is binary, otherwise field
+ 						if property, ok := value.Schema.Value.Properties[k]; ok && property.Value.Format == "binary" {
+ 							if writer, err := multipartWriter.CreateFormFile(k, k); err == nil {
+@@ -643,6 +652,74 @@ func generateRequestsFromOp(opts *generateReqOptions) error {
+ 	return nil
+ }
+ 
++// multipartBoundaryFor returns a deterministic boundary that does not occur
++// in any part name or content, so a field value cannot end the body early.
++//
++// One pass over the parts records which suffixes of the base boundary they
++// occupy, so a value that names many of them costs one scan instead of one per
++// candidate.
++func multipartBoundaryFor(values map[string]interface{}) string {
++	occupied := make(map[int]struct{})
++	for key, value := range values {
++		recordBoundarySuffixes(occupied, key)
++		recordBoundarySuffixes(occupied, types.ToString(value))
++	}
++
++	for suffix := 0; ; suffix++ {
++		if _, taken := occupied[suffix]; taken {
++			continue
++		}
++		if suffix == 0 {
++			return multipartBoundary
++		}
++		return multipartBoundary + strconv.Itoa(suffix)
++	}
++}
++
++// maxBoundarySuffixDigits is how many digits of a candidate suffix are parsed.
++// A candidate is the number that follows the base boundary, so a run longer
++// than the digits of the largest int cannot name one that is ever chosen.
++const maxBoundarySuffixDigits = 18
++
++// boundarySuffixPrefixes is how many prefixes of a digit run are parsed, which
++// is what keeps a long run from costing a parse per digit.
++func boundarySuffixPrefixes(digits int) int {
++	if digits > maxBoundarySuffixDigits {
++		return maxBoundarySuffixDigits
++	}
++	return digits
++}
++
++// recordBoundarySuffixes records the suffix of every "--" + base boundary that
++// text holds. The base boundary alone is suffix zero, and the ones that follow
++// it carry the digits of the candidate they collide with.
++func recordBoundarySuffixes(occupied map[int]struct{}, text string) {
++	marker := "--" + multipartBoundary
++	for {
++		index := strings.Index(text, marker)
++		if index < 0 {
++			return
++		}
++		// The base boundary counts as occupied as soon as the marker appears at
++		// all, which is the check this replaces.
++		occupied[0] = struct{}{}
++		rest := text[index+len(marker):]
++		digits := 0
++		for digits < len(rest) && rest[digits] >= '0' && rest[digits] <= '9' {
++			digits++
++		}
++		// Every prefix of the digits is a candidate the text already holds:
++		// "...boundary12" collides with "...boundary1" as well as with
++		// "...boundary12", so each one is parsed.
++		for length := 1; length <= boundarySuffixPrefixes(digits); length++ {
++			if parsed, err := strconv.Atoi(rest[:length]); err == nil {
++				occupied[parsed] = struct{}{}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9104** (closed): perf(automaticscan): load a tag set's templates once per scan, not once per host (@hakarrr)
+- **PR #9094** (closed): feat(js): add FTP and FTPS primitives to JavaScript templates (@hakarrr)
+- **PR #9093** (2026-12-22): test(js/compiler): scale the quick-script budget with the race detector (@hakarrr)
 - **PR #9081** (closed): fix(hostratelimit): keep a returning host's spent budget across eviction (@hakarrr)
 - **PR #9079** (closed): fix(templates): parse a template from a reader with the strict syntax setting (@hakarrr)
 - **PR #9078** (closed): fix(reporting/sarif): clear the report of an earlier scan on open (@hakarrr)
-- **PR #9072** (2026-12-21): chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 in the workflows group (@dependabot[bot])
-- **PR #9071** (2026-12-21): chore(deps): bump the modules group with 14 updates (@dependabot[bot])
-- **PR #9059** (2026-12-21): docs: add Arabic translation for README (@moamen-ui)
 
 ---
 
@@ -3054,80 +3822,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input
+## X. test(js/compiler): scale the quick-script budget with the race detector
 
 **RULE**:
-When implementing operations in `pkg/js/libs/bytes/buffer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/js/compiler/queue_timeout_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8850e878`: bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc37f381`: test(js/compiler): scale the quick-script budget with the race detector. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/libs/bytes/buffer.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/compiler/queue_timeout_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
 	"fmt"
-	"math"
-// NewBuffer creates a new buffer from a byte slice, Uint8Array, ArrayBuffer, or JS byte array.
-	if len(call.Arguments) == 0 || goja.IsUndefined(call.Argument(0)) || goja.IsNull(call.Argument(0)) {
-		return utils.LinkConstructor(call, runtime, &Buffer{})
-	}
-	buf, err := toBytes(call.Argument(0).Export())
-	if err != nil {
-		utils.NewNucleiJS(runtime).Throw("%s", err.Error())
-	}
-	return utils.LinkConstructor(call, runtime, &Buffer{buf: buf})
-}
+	"sync"
+// The queue-budget test proves that time spent waiting for admission is not
+// charged to the script's own budget. Admission itself is bounded by that
+// budget, so the three numbers have to satisfy a relation rather than sit close
+// together: the queue wait and the script's own work are each well inside the
+// budget, while together they are well past it. A defect that charges queue
+// time to the execution therefore fails by the margin by which they exceed it,
+// and a loaded runner can add hundreds of milliseconds without turning the test
+// red. The script's work is wall-clock bound, so the race detector does not
+// stretch it and one set of numbers serves every build.
+const (
+	quickScriptWork   = 1200 * time.Millisecond
+	quickQueueRelease = 1200 * time.Millisecond
+	quickScriptBudget = 2 * time.Second
 
-func toBytes(v any) ([]byte, error) {
-	switch data := v.(type) {
-	case []byte:
-		out := make([]byte, len(data))
-		copy(out, data)
-		return out, nil
-	case goja.ArrayBuffer:
-		src := data.Bytes()
-		out := make([]byte, len(src))
-		copy(out, src)
-		return out, nil
-	case []interface{}:
-		out := make([]byte, len(data))
-		for i, elem := range data {
-			b, ok := toByte(elem)
-			if !ok {
-				return nil, fmt.Errorf("invalid byte value at index %d (%T)", i, elem)
-			}
-			out[i] = b
-		}
-		return out, nil
-	default:
-		return nil, fmt.Errorf("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got %T", v)
-	}
-}
+	// The queue wait only catches a regression if the wait plus the script's own
+	// work overruns the budget by a real margin; that overrun is what the defect
+	// has to spend, so it is asserted rather than assumed.
+	quickQueueOverrun = quickQueueRelease + quickScriptWork - quickScriptBudget
+)
 
-func toByte(v any) (byte, bool) {
-	switch n := v.(type) {
-	case int64:
-		if n < 0 || n > 255 {
-			return 0, 
+			// The script's own work is wall-clock bound, so the race detector 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// NewBuffer creates a new buffer from a byte slice.
-	if len(call.Arguments) > 0 {
-		if arg, ok := call.Argument(0).Export().([]byte); ok {
-			return utils.LinkConstructor(call, runtime, &Buffer{buf: arg})
-		} else {
-			utils.NewNucleiJS(runtime).Throw("Invalid argument type. Expected bytes/Uint8Array as input but got %T", call.Argument(0).Export())
-	return utils.LinkConstructor(call, runtime, &Buffer{})
+			quick := `var until = Date.now() + 150; while (Date.now() < until) {} "matched-evidence";`
+				quick = `var until = Date.now() + 150; while (Date.now() < until) {} ExportAs("proof", "matched-evidence"); Export(true);`
+				result, err := execute(t.Context(), quick, 300*time.Millisecond, nil)
+				timer := time.AfterFunc(200*time.Millisecond, func() {
+					pool.Done()
+					close(released)
+				})
+				defer func() {
+					if timer.Stop() {
+					} else {
+						<-released
+				result, err = execute(t.Context(), quick, 300*time.Millisecond, func(*goja.Runtime) error {
+				t.Logf("queue release=200ms, JS budget=300ms, elapsed=%s, started=%v, result=%v, error=%v", time.Since(begin), started, result, err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8850e878` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc37f381` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

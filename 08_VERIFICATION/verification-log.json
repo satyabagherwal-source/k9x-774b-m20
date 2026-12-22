@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-6AT0",
-    "timestamp": "2026-12-19T22:14:52.980Z",
-    "repository": "appwrite/appwrite",
-    "learningId": "learn-github-appwrite-appwrite",
-    "contentHash": "6ac2b2611caff3dbb7e77919e20c0de6c5e1ebecf4e607e52269c2a1d1ed3d97",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-6BX6",
-    "timestamp": "2026-12-19T22:14:54.426Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "2b5190e8b0f32ce4d39212e330fe144a0cfb97a9686fbc9f6af010bdd4d3a689",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-6G4T",
-    "timestamp": "2026-12-19T22:14:59.885Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-OOSE",
-    "timestamp": "2026-12-19T22:29:10.910Z",
-    "repository": "canberkkkkkk/ema-lightning",
-    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
-    "contentHash": "734215fce57d9deac210f9e23e4d65a21a05b9660bf581cbd91c3fc55796f211",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-OUYL",
-    "timestamp": "2026-12-19T22:29:18.909Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "29cf45d433de700229259e24643f3382a8a29d4fd7ca523f7e6e98693af4dd03",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-OX3F",
     "timestamp": "2026-12-19T22:29:21.675Z",
     "repository": "envoyproxy/envoy",
@@ -7490,6 +7415,81 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "7c36e699e22d10f53eab10af89dc29fb456b0b8ebf52daf37de0ca3140fdc420",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-LI1J",
+    "timestamp": "2026-12-22T13:25:50.359Z",
+    "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+    "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
+    "contentHash": "3885fdbe794251694c3c4b6ee286c35a7e7e20d74c88640030bfe9ce72b66d95",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-LPVW",
+    "timestamp": "2026-12-22T13:26:00.524Z",
+    "repository": "goharbor/harbor",
+    "learningId": "learn-github-goharbor-harbor",
+    "contentHash": "5bc95d6f55565ac3f511b089ce8c3dda3567ec22c53e2d1defc582ccede3d32a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-LRDT",
+    "timestamp": "2026-12-22T13:26:02.465Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "ff6af836730b59636ca3fd3fc3714db43645bdcadb93f64ef500bba946b1a59b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-LU5M",
+    "timestamp": "2026-12-22T13:26:06.058Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "6bd592e8deeda869e367fd081f83c45c7dfc47aa2e9fe47b87c99073b52e53df",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-LVXV",
+    "timestamp": "2026-12-22T13:26:08.371Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "479744f29026c4bdff5c9718f7da61f3fe6d570a699bff04057ce89602ca67f5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

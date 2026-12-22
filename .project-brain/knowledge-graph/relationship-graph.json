@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T11:17:13.891Z",
+  "updated_at": "2026-12-22T13:26:58.126Z",
   "statistics": {
-    "total_nodes": 1170,
-    "total_edges": 406,
+    "total_nodes": 1171,
+    "total_edges": 407,
     "domain_distribution": {
       "D": 558,
       "M": 1,
-      "H": 311,
+      "H": 312,
       "J": 41,
       "K": 105,
       "L": 34,
@@ -23,7 +23,7 @@
     },
     "relation_distribution": {
       "CONSTRAINED_BY_ARCHITECTURE": 393,
-      "VERIFIED_BY_TEST": 9,
+      "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
   },
@@ -26074,6 +26074,29 @@
       ],
       "created_at": "2026-12-22T11:17:13.890Z",
       "updated_at": "2026-12-22T11:17:13.890Z"
+    },
+    "DOM-H-46D08F25": {
+      "id": "DOM-H-46D08F25",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(js/compiler): scale the quick-script budget with the race detector",
+      "summary": "Prevents defects observed in production commit `cc37f381`: test(js/compiler): scale the quick-script budget with the race detector. Unvalida -> When implementing operations in `pkg/js/compiler/queue_timeout_test.go`, engineers MUST enforce rigorous boundary validation, safe state tra",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://projectdiscovery-nuclei/projectdiscovery-nuclei-learnings.md",
+        "source_version": "cc37f381",
+        "observed_at": "2026-12-22T13:26:00.058Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (projectdiscovery-nuclei)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "K"
+      ],
+      "created_at": "2026-12-22T13:26:58.125Z",
+      "updated_at": "2026-12-22T13:26:58.125Z"
     }
   },
   "edges": [
@@ -30136,6 +30159,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-6397D1C0 [H] with Domain I",
       "created_at": "2026-12-22T11:17:13.891Z"
+    },
+    {
+      "id": "EDGE-6FF54C5E5BCE",
+      "sourceId": "DOM-H-46D08F25",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "VERIFIED_BY_TEST",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-46D08F25 [H] with Domain K",
+      "created_at": "2026-12-22T13:26:58.126Z"
     }
   ]
 }

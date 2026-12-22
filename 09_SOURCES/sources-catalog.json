@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "c7efa957",
+    "sourceVersion": "d660e394",
     "license": "Apache-2.0",
-    "contentHash": "fce85b4999889b340b2ad40de8977e9d2f456225ada512a45d682bc2ca7898fd",
-    "lastHarvestedAt": "2026-12-22T11:36:18.707Z",
+    "contentHash": "479744f29026c4bdff5c9718f7da61f3fe6d570a699bff04057ce89602ca67f5",
+    "lastHarvestedAt": "2026-12-22T13:26:08.377Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "042dd57d",
+    "sourceVersion": "dc990f50",
     "license": "Apache-2.0",
-    "contentHash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
-    "lastHarvestedAt": "2026-12-21T04:58:59.228Z",
+    "contentHash": "6bd592e8deeda869e367fd081f83c45c7dfc47aa2e9fe47b87c99073b52e53df",
+    "lastHarvestedAt": "2026-12-22T13:26:06.064Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "8850e878",
+    "sourceVersion": "cc37f381",
     "license": "MIT",
-    "contentHash": "e819c751864b5780b58a043e96f559dae5ec51b2102032d42f95a61fc7f17a2b",
-    "lastHarvestedAt": "2026-12-22T04:34:23.253Z",
+    "contentHash": "ff6af836730b59636ca3fd3fc3714db43645bdcadb93f64ef500bba946b1a59b",
+    "lastHarvestedAt": "2026-12-22T13:26:02.471Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "f9626867",
+    "sourceVersion": "3a25ef68",
     "license": "Apache-2.0",
-    "contentHash": "21e014ae9fc3b9793fafb7aab569a330b84b379a6ed4d3df21aa499f1f1cb953",
-    "lastHarvestedAt": "2026-12-19T00:13:56.848Z",
+    "contentHash": "5bc95d6f55565ac3f511b089ce8c3dda3567ec22c53e2d1defc582ccede3d32a",
+    "lastHarvestedAt": "2026-12-22T13:26:00.530Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {
@@ -11465,8 +11465,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
     "sourceVersion": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
     "license": "Open-Source",
-    "contentHash": "d8b4efd9927cf09a8ce22b6ec86f48f4b1bc207be28be5f6435fee25027ac40d",
-    "lastHarvestedAt": "2026-12-16T17:10:08.067Z",
+    "contentHash": "3885fdbe794251694c3c4b6ee286c35a7e7e20d74c88640030bfe9ce72b66d95",
+    "lastHarvestedAt": "2026-12-22T13:25:50.365Z",
     "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf"
   },
   "liketrek-trek": {

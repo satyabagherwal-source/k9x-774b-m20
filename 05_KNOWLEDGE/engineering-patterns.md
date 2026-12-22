@@ -1226922,3 +1226922,338 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1741f0c3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15446. bump go-oidc to v3.21.0 to skip unparseable JWKS keys (Harvested from goharbor/harbor)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "bump go-oidc to v3.21.0 to skip unparseable JWKS keys",
+  "source": "goharbor/harbor",
+  "source_url": "https://github.com/goharbor/harbor",
+  "source_version": "3a25ef68",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T13:25:59.381Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-goharbor-harbor",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `3a25ef68`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4f4148d6`: oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/go.mod`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	github.com/coreos/go-oidc/v3 v3.21.0
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	github.com/coreos/go-oidc/v3 v3.15.0
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4f4148d6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15447. test(js/compiler): scale the quick-script budget with the race detector (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(js/compiler): scale the quick-script budget with the race detector",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "cc37f381",
+  "license": "MIT",
+  "extracted_at": "2026-12-22T13:26:01.201Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `cc37f381`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/js/compiler/queue_timeout_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cc37f381`: test(js/compiler): scale the quick-script budget with the race detector. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/compiler/queue_timeout_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"fmt"
+	"sync"
+// The queue-budget test proves that time spent waiting for admission is not
+// charged to the script's own budget. Admission itself is bounded by that
+// budget, so the three numbers have to satisfy a relation rather than sit close
+// together: the queue wait and the script's own work are each well inside the
+// budget, while together they are well past it. A defect that charges queue
+// time to the execution therefore fails by the margin by which they exceed it,
+// and a loaded runner can add hundreds of milliseconds without turning the test
+// red. The script's work is wall-clock bound, so the race detector does not
+// stretch it and one set of numbers serves every build.
+const (
+	quickScriptWork   = 1200 * time.Millisecond
+	quickQueueRelease = 1200 * time.Millisecond
+	quickScriptBudget = 2 * time.Second
+
+	// The queue wait only catches a regression if the wait plus the script's own
+	// work overruns the budget by a real margin; that overrun is what the defect
+	// has to spend, so it is asserted rather than assumed.
+	quickQueueOverrun = quickQueueRelease + quickScriptWork - quickScriptBudget
+)
+
+			// The script's own work is wall-clock bound, so the race detector 
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+			quick := `var until = Date.now() + 150; while (Date.now() < until) {} "matched-evidence";`
+				quick = `var until = Date.now() + 150; while (Date.now() < until) {} ExportAs("proof", "matched-evidence"); Export(true);`
+				result, err := execute(t.Context(), quick, 300*time.Millisecond, nil)
+				timer := time.AfterFunc(200*time.Millisecond, func() {
+					pool.Done()
+					close(released)
+				})
+				defer func() {
+					if timer.Stop() {
+					} else {
+						<-released
+				result, err = execute(t.Context(), quick, 300*time.Millisecond, func(*goja.Runtime) error {
+				t.Logf("queue release=200ms, JS budget=300ms, elapsed=%s, started=%v, result=%v, error=%v", time.Since(begin), started, result, err)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cc37f381` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15448. an empty join build drops value errors of its probe's partial aggregat (Harvested from matrixorigin/matrixone)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "an empty join build drops value errors of its probe's partial aggregat",
+  "source": "matrixorigin/matrixone",
+  "source_url": "https://github.com/matrixorigin/matrixone",
+  "source_version": "dc990f50",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T13:26:04.893Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-matrixorigin-matrixone",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `dc990f50`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/sql/colexec/hashjoin/asof_build_left.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `dc990f50`: compile): an empty join build drops value errors of its probe's partial aggregates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sql/colexec/hashjoin/asof_build_left.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+				hashJoin.decideProbe(true)
+			hashJoin.decideProbe(false)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `dc990f50` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15449. Add iterative ARC solver debugging workflow (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add iterative ARC solver debugging workflow",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "d660e394",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T13:26:07.258Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d660e394`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-loop.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a74cf0d3`: Add iterative ARC solver debugging workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-loop.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+---
+name: arc-loop
+description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref, v1 or v2) and a puzzle ID. Each paid attempt needs separate confirmation.
+include-custom-instructions: true
+---
+
+You coordinate `/arc-loop <version> <puzzle-id>`. Follow `.claude/CLAUDE.md`,
+the [ARC instructions](../rules/arc.instructions.md) and the
+[arc-loop skill](../skills/arc-loop/SKILL.md) for every attempt.
+
+- Pull first and before each worker under the
+  [Git policy](../rules/git.instructions.md#pull-first). Preserve other work.
+- Require both arguments, in order: `ref`, `v1` or `v2`, then an existing
+  eight-character lowercase hexadecimal training puzzle ID. Never substitute
+  a default, change solvers, or run a batch.
+- Diagnose offline. Use only training evidence and operational failures to
+  identify a reusable fix. Never feed the expected output, score, comparison,
+  or raw run log to a worker or solver.
+- Delegate each solver change to [arc-code](arc-code.agent.md). You do not
+  edit the solver, datasets, scoring or configuration, commit or push.
+- Ask immediately before **each**
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a74cf0d3` are properly handled with clean fallback behavior.

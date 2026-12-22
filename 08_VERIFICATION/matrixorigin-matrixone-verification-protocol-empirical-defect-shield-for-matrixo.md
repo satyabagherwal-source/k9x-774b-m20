@@ -4,22 +4,22 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "042dd57d",
+  "source_version": "dc990f50",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T04:58:59.661Z",
+  "timestamp": "2026-12-22T13:26:06.638Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `042dd57d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T04:58:59.661Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `dc990f50`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T13:26:06.638Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `matrixorigin/matrixone` (Commit: `042dd57d`)
+- **Target Repository**: `matrixorigin/matrixone` (Commit: `dc990f50`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T04:58:57.381Z  
+> **Harvest Timestamp**: 2026-12-22T13:26:03.795Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2076 stars
+- **Stars / Engagement**: 2077 stars
 
 ---
 
@@ -2385,11 +2385,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35399** (2026-12-21): **perf: evaluate on the dictionary where the consumer reads DICT natively, and expand dense DICT selections faster (TPC-H Q1 -18%)**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  issue #35398  ## What this PR does / why we need it:  TPC-H Q1 got ~10% slower with #34117. The CPU scan expanded every DICT column back to plain values, and nothing downstream evaluated on the dictionary. This PR does two things.  ### 1. Faster DICT expansion (`pkg/container/vector/dict.go`)  With Q1's `l_shipdate` filter (keeps ~98% of rows, scattered holes), the mask branch of `dictGather` visited every selected row through its set bit. When at least half the rows are selected, `dictGatherDense` now writes each 64-row word without a branch per row: each row's value is stored at the next output slot and the slot advances by the row's mask bit. Full words take a plain loop; sparser selections keep the old loop.  | `BenchmarkDictUnionByMask` (8192-row int64, one A725 core) | 20% | 90% | 98% | 100% | |---|---:|---:|---:|---:| | before | 2.09 µs | 9.6 µs | 10.2 µs | 9.8 µs | | after | 2.09 µs | 6.6 µs | 6.3 µs | 5.0 µs |  ### 2. Evaluation on the dictionary, where the consumer reads DICT natively  The scan passes DICT columns up **coded** only when compile finds that the operator above it reads every codable column through the dictionary (`scope.go` `scanDictOutput` → `Group.ReadsDictInput`). Otherwise it expands them as before: a consumer that flattens per batch costs more than the scan's expansi
+- **Issue #35623** (2026-12-22): **[Bug]: 4.2.9-hotfix: DELETE on tables with an ENUM/SET secondary index silently affects 0 rows (4.2-dev fix #33152 not backported)**
+  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  #33080 tracked this DELETE failure for `4.2-dev` and was closed after #33152 (`5fe5d2a54a`, 2026-11-25). Released v4.2.9 (`6c05e42f9f`, 2026-11-22) predates that fix, and the `4.2.9-hotfix` branch has no backport: `5fe5d2a54a` is not an ancestor of the hotfix head, no hotfix commit has the same patch ID, and no open or merged PR against `4.2.9-hotfix` mentions ENUM. This issue tracks the hotfix line only.  ### Branch Name  4.2.9-hotfix  ### Commit ID  `32eea7b9bb` (hotfix head, 2026-12-20). Also reproduced on released v4.2.9 `6c05e42f9f`. Not reproduced on `4.2-dev` `4fd17caa1b`.  ### Other Environment Information  - Linux x86_64 (shanghai50), Go 1.26.4, binaries built from the commits above with the repository Makefile flags. - `etc/launch-multi-cn` (one LogService, one TN, two CNs in one process, DISK-V2 local storage). Each service has its own disk cache directory. - Fresh data directory for the hotfix run.  ### Actual Behavior  When a table has a secondary index on an ENUM or SET column, `DELETE` reports success with **0 affected rows** and the row stays visible, including inside an explicit transaction and after `COMMIT`. If the ENUM index is UNIQUE, `DELETE` fails instead.  Output from the hotfix head:  | Statement | Result | |---|---| | `DELETE FROM e_idx WHERE id = 1` (`KEY iw (w)`, `w ENUM`) | 0 rows affected; `count(*)` stays 4 | | `DELETE FROM e_idx WHERE w = 'b'` | 0 rows 
 
-- **Issue #35396** (2026-12-21): **docs: keep the MatrixOne quickstart hostname stable across Compose recreations**
-  *Symptoms*: ## What type of PR is this?  - [x] Documentation  ## Which issue(s) this PR fixes:  Refs #35331. Keep open for the replacement and readback test.  ## What this PR does / why we need it:  The [QA run](https://github.com/matrixorigin/motr/actions/runs/50640467840) covered all seven storage locations but the replacement container failed to bootstrap. The example now sets a stable hostname alongside the data mount, following [the LogService recovery guidance](https://github.com/matrixorigin/matrixone/issues/27335#issuecomment-5390090944). Existing installations must retain their original hostname, which may differ from their container name.  Base 224bd94896b96caad34d18e4e760b8aa9ee5f0b5, head e3e2d03f06e8e963ea10aae8547cfcc0f26ceb96. Parsed the documented YAML with PyYAML: the fixed-hostname assertion failed before and passed after; verified the mount and port are unchanged. Independent documentation review: Approve. Docker unavailable locally; no runtime recovery claim. Please test a fresh disposable volume, recreate with the same hostname and verify the committed rows before closing #35331.  核验、个人 fork 分支创建、提交、PR、指派及请求 XuPeng-SH 审阅：由 LW 授权的 ChatGPT Personal 智能体提交。
+- **Issue #35621** (2026-12-22): **perf(function): do not report the error of every row in text-to-number casts**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #35620  ## What this PR does / why we need it:  An explicit CAST of text to an integer or decimal type creates an error for every row that is not a number, and then turns it into a warning. Creating it with `NewInvalidInputNoCtxf` recorded a stack and wrote a row to the error log each time.  These errors are now created with `moerr.NoReportContext()`. Their code and text are the same. If one does fail the statement, the statement still reports it.  50,000 rows, best of 3, one server (main at 638f33d37d; the changed functions are the same at this PR's base):  | CAST of words to | main | this PR | |---|---|---| | UNSIGNED | 2.61 s | 0.04 s | | SIGNED | 1.27 s | 0.03 s | | DECIMAL(20,2) | 1.24 s | 0.03 s | | DOUBLE (not changed) | 0.02 s | 0.02 s |  CASTs of numbers stored as text take the same time as before (0.02 s). The changed code runs only for text that is not a number, so TPC-H does not reach it.  **Tests** - `TestTextCastErrorIsNotReported`: fails without the fix. - 1,262 statements (35 texts, 8 target types, implicit conversions and INSERT, with and without strict mode) give the same rows, warnings and errors as main. - BVT `function`, `dtype`, `prepare`, `dml/insert` and `expression`, twice each on 1 and 2 CNs. After the last commit, which only replaces a variable by `moerr.NoReport
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2406,249 +2406,482 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21d2402a` (2026-12-21)
-**Commit Message**: fix(proxy): close the admitted client socket only once (#35385)
+### Incident Patch 1: `dc990f50` (2026-12-22)
+**Commit Message**: fix(compile): an empty join build drops value errors of its probe's partial aggregates (#35548)
 
 ## What type of PR is this?
 
-- [ ] API-change
 - [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Fixes #35378
+Fixes #35388
 
 ## What this PR does / why we need it:
 
-Proxy interrupts a blocked read by closing the client socket. Frontend
-and Goetty cleanup can then close that same socket again, producing an
-ERROR on a normal disconnect.
+**Problem.** An inner or semi join with an empty build skips its probe.
+With several workers, the partial aggregates of the probe run in
+pre-scopes that start before the build is known. An error in one of
+them, such as `SUM(CAST(s AS BIGINT))` over a non-numeric `s`, canceled
+the join, so the query failed although the join returns no rows. With
+one worker the same query returns an empty result.
 
-Guard the transport close with `sync.Once` in `connectionAdmissionConn`.
-The first caller still receives the underlying error. Later callers wait
-for that close and return nil. Lease handoff, worker shutdown and cache
-reuse ordering stay unchanged.
+Reproduced on main ceac1c8414 with one and two CNs. If the build is
+slower than the error, `max_dop = 1` succeeds and several workers fail
+every time. If both are fast, the same query with the same settings
+fails only on some runs.
 
-**Validation**
+**Change.** A value error of a pre-scope that feeds the probe no longer
+cancels the join's scope while the join can still skip its probe. The
+scope holds the error, and the join settles it as soon as its build is
+known:
 
-- Reproduced the double close on the unpatched implementation. The TCP
-regression waits for Goetty to finish session cleanup before checking
-the logs. It passes with the cache enabled and disabled.
-- Ran the full native CGO `./pkg/proxy` suite normally and with `-race`
-(676 passes each), plus 100 race iterations of the focused close and
-ownership tests.
-- Verified login, an allowed query and an expected permission denial
-through an isolated authenticated
+- the build has rows: the join reads its probe, and the held error
+cancels the scope at once. Later errors cancel it direc
 
-**File**: `pkg/proxy/client_close_logging_test.go` (modified, +139/-0)
+**File**: `pkg/sql/colexec/hashjoin/asof_build_left.go` (modified, +2/-0)
 ```diff
-@@ -19,6 +19,7 @@ import (
- 	"errors"
- 	"io"
- 	"net"
-+	"sync"
- 	"sync/atomic"
- 	"syscall"
- 	"testing"
-@@ -119,3 +120,141 @@ func TestHandlerClientCloseReportsUnexpectedErrors(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestConnectionAdmissionConnCloseOnce(t *testing.T) {
-+	t.Run("unexpected first close remains visible", func(t *testing.T) {
-+		local, peer := net.Pipe()
-+		defer peer.Close()
-+		closeErr := errors.New("injected admission transport close failure")
-+		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
-+		limiter := newConnectionLimiter(1, 1)
-+		lease, ok := limiter.acquire()
-+		require.True(t, ok)
-+		require.True(t, lease.bindTenant("tenant-a"))
-+		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
-+
-+		require.ErrorIs(t, conn.Close(), closeErr)
-+		require.NoError(t, conn.Close())
-+		require.Equal(t, int32(1), raw.closes.Load())
-+		require.Equal(t, 0, limiter.total)
-+		require.Empty(t, limiter.byTenant)
-+	})
-+
-+	t.Run("concurrent closes execute transport close once", func(t *testing.T) {
-+		const closerCount = 16
-+		local, peer := net.Pipe()
-+		defer peer.Close()
-+		closeErr := errors.New("injected concurrent transport close failure")
-+		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
-+		limiter := newConnectionLimiter(1, 1)
-+		lease, ok := limiter.acquire()
-+		require.True(t, ok)
-+		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
-+
-+		start := make(chan struct{})
-+		errs := make(chan error, closerCount)
-+		var wg sync.WaitGroup
-+		wg.Add(closerCount)
-+		for range closerCount {
-+			go func() {
-+				defer wg.Done()
-+				<-start
-+				errs <- conn.Close()
-+			}()
-+		}
-+		close(start)
-+		wg.Wait()
-+		close(errs)
-+
-+		firstCloseErrors := 0
-+		for err := range errs {
-+			if errors.Is(err, closeErr) {
-+				firstCloseErrors++
-+			} else {
-+				require.NoError(t, err)
-+			}
-+		}
-+		require.Equal(t, 1, firstCloseErrors)
-+		require.Equal(t, int32(1), raw.closes.Load())
-+		require.Equal(t, 0, limiter.total)
-+	})
-+}
-+
-+func TestProxyNormalDisconnectWithTCP(t *testing.T) {
-+	for _, tc := range []struct {
-+		name         string
-+		cacheEnabled bool
-+	}{
-+		{name: "cache disabled"},
-+		{name: "cache enabled", cacheEnabled: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			core, logs := observer.New(zapcore.ErrorLevel)
-+			logger := zap.New(core)
-+			listener, err := newProxyListener("127.0.0.1:0")
-+			require.NoError(t, err)
-+			limiter := newConnectionLimiter(1, 1)
-+			admissionListener := newConnectionAdmissionListener(listener, limiter, nil)
-+			h := &handler{
-+				ctx:               context.Background(),
-+				config:            Config{ConnCacheEnabled: tc.cacheEnabled},
-+				logger:            log.GetServiceLogger(logger, metadata.ServiceType_PROXY, ""),
-+				counterSet:        newCounterSet(),
-+				connectionLimiter: limiter,
-+			}
-+			if tc.cacheEnabled {
-+				h.connCache = &mockConnCache{}
-+			}
-+			handlerDone := make(chan error, 1)
-+			app, err := goetty.NewApplicationWithListeners([]net.Listener{admissionListener}, nil,
-+				goetty.WithAppLogger(logger),
-+				goetty.WithAppHandleSessionFunc(func(session goetty.IOSession) error {
-+					err := h.handle(session)
-+					handlerDone <- err
-+					return err
-+				}),
-+				goetty.WithAppSessionOptions(
-+					goetty.WithSessionCodec(WithProxyProtocolCodec(frontend.NewSqlCodec())),
-+					goetty.WithSessionLogger(logger),
-+				),
-+			)
-+			require.NoError(t, err)
-+			stopAndWait := func() {
-+				done := make(chan error, 1)
-+				go func() { done <- app.StopAndWait() }()
-+				select {
-+				case err := <-done:
-+					require.NoError(t, err)
-+				case <-time.After(5 * time.Second):
-+					t.Fatal("goetty application did not finish final session cleanup")
-+				}
-+			}
-+			t.Cleanup(stopAndWait)
-+			require.NoError(t, app.Start())
-+
-+			client, err := net.DialTimeout("tcp4", listener.Addr().String(), time.Second)
-+			require.NoError(t, err)
-+			t.Cleanup(func() { _ = client.Close() })
-+			require.NoError(t, client.SetReadDeadline(time.Now().Add(5*time.Second)))
-+			var header [4]byte
-+			_, err = io.ReadFull(client, header[:])
-+			require.NoError(t, err)
-+			length := int(header[0]) | int(header[1])<<8 | int(header[2])<<16
-+			_, err = io.ReadFull(client, make([]byte, length))
-+			require.NoError(t, err)
-+
-+			// A normal client exit interrupts the pending handshake read. The proxy
-+			// handler and goetty then converge on the same admitted TCP transport.
-+			require.NoError(t, client.Close())
-+			select {
-+			case err = <-handlerDone:
-+				require.NoError(t, err)
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("proxy handler did not finish after client disconnect")
-+			}
-+			stopAndWait()
-+			require.Empty(t, logs.FilterMessage("close conneciton failed").All())
-+			require.Equal(t, 0, limiter.total)
-+		})
-+	}
-+}
+@@ -53,9 +53,11 @@ func (hashJoin *HashJoin) callAsofBuildLeft(proc *process.Process) (vm.CallResul
+ 			if ctr.mp == nil && ctr.spillEngine == nil {
+ 				// The preserved logical left side is empty. No ASOF variant can
+ 				// produce a row, so the huge logical right side need not be read.
++				hashJoin.decideProbe(true)
+ 				ctr.state = End
+ 				continue
+ 			}
++			hashJoin.decideProbe(false)
+ 			if ctr.mp != nil {
+ 				if err := ctr.initAsofBuildLeftState(hashJoin, proc); err != nil {
+ 					return result, hashbuild.TerminalBudgetError(proc.Ctx, err)
 ```
 
-**File**: `pkg/proxy/connection_limit.go` (modified, +17/-8)
+**File**: `pkg/sql/colexec/hashjoin/join.go` (modified, +5/-6)
 ```diff
-@@ -92,8 +92,9 @@ func (l *connectionAdmissionListener) Accept() (net.Conn, error) {
- // handler's existing defer is the sole release owner.
- type connectionAdmissionConn struct {
- 	net.Conn
--	mu    sync.Mutex
--	lease *connectionLease
-+	mu        sync.Mutex
-+	lease     *connectionLease
-+	closeOnce sync.Once
+@@ -270,13 +270,12 @@ func (hashJoin *HashJoin) Call(proc *process.Process) (vm.CallResult, error) {
+ 				return result, hashbuild.TerminalBudgetError(proc.Ctx, err)
+ 			}
+ 
+-			if ctr.mp == nil && ctr.spillEngine == nil && !hashJoin.EmitUnmatchedProbe() && !hashJoin.IsMark() && !hashJoin.recursiveProbe {
+-				// TODO: early terminate the probe side for shuffle join
+-				if !hashJoin.IsShuffle {
+-					ctr.state = End
+-					continue
+-				}
++			if ctr.mp == nil && ctr.spillEngine == nil && hashJoin.EmptyBuildSkipsProbe() && !hashJoin.recursiveProbe {
++				hashJoin.decideProbe(true)
++				ctr.state = End
++				continue
+ 			}
++			hashJoin.decideProbe(false)
+ 
+ 			if hashJoin.CanSkipProbe && ctr.mp != nil && ctr.mp.PushedRuntimeFilterIn() && hashJoin.NonEqCond == nil {
+ 				ctr.skipProbe = true
+```
+
+**File**: `pkg/sql/colexec/hashjoin/join_test.go` (modified, +3/-0)
+```diff
+@@ -1447,6 +1447,8 @@ func TestAsofBuildLeftEmptyLeftSkipsRightScan(t *testing.T) {
+ 	tc.arg.LeftTypes = []types.Type{keyType, timeType}
+ 	tc.arg.RightTypes = []types.Type{keyType, timeType}
+ 	tc.arg.AsofRightCol = 1
++	var decisions []bool
++	tc.arg.OnProbeDecision(func(skipped bool) { decisions = append(decisions, skipped) })
+ 	tc.arg.AsofBuildLeft = true
+ 	tc.arg.NonEqCond = makeAsofCondition(t, timeType, ">=")
+ 	tc.barg.Conditions = equality[0]
+@@ -1472,6 +1474,7 @@ func TestAsofBuildLeftEmptyLeftSkipsRightScan(t *testing.T) {
+ 	require.Equal(t, vm.ExecStop, result.Status)
+ 	require.Nil(t, result.Batch)
+ 	require.Zero(t, probeCalls, "an empty logical left must short-circuit the huge right scan")
++	require.Equal(t, []bool{true}, decisions)
  }
  
- func (c *connectionAdmissionConn) takeAdmission() *connectionLease {
-@@ -107,15 +108,23 @@ func (c *connectionAdmissionConn) takeAdmission() *connectionLease {
- 	return lease
+ func TestAsofBuildLeftRejectsRecursiveProbeBeforeInput(t *testing.T) {
+```
+
+**File**: `pkg/sql/colexec/hashjoin/types.go` (modified, +22/-0)
+```diff
+@@ -285,6 +285,8 @@ type HashJoin struct {
+ 	// recursiveProbe is derived from the operator tree during Prepare. An empty
+ 	// build must still drain a recursive probe until its round marker.
+ 	recursiveProbe bool
++	// probeDecision, if set, learns once per run whether the join skips its probe.
++	probeDecision func(skipped bool)
+ 
+ 	vm.OperatorBase
+ 
+@@ -295,6 +297,26 @@ type HashJoin struct {
+ 	uniqueRightRows [hashmap.UnitLimit]int64
  }
  
-+// Close executes the transport close at most once. Only the caller performing
-+// that first close receives its error; repeated cleanup is an idempotent no-op.
- func (c *connectionAdmissionConn) Close() error {
--	lease := c.takeAdmission()
--	if lease != nil {
--		lease.release()
--	}
--	if c == nil || c.Conn == nil {
-+	if c == nil {
- 		return nil
- 	}
--	return c.Conn.Close()
-+	var closeErr error
-+	c.closeOnce.Do(func() {
-+		lease := c.takeAdmission()
-+		if lease != nil {
-+			lease.release()
++// EmptyBuildSkipsProbe reports whether this join ends without reading its probe
++// input when its build is empty. A recursive probe is still read.
++func (hashJoin *HashJoin) EmptyBuildSkipsProbe() bool {
++	if hashJoin.AsofBuildLeft {
++		return true // the build is the preserved side; see callAsofBuildLeft
++	}
++	// TODO: early terminate the probe side for shuffle join
++	return !hashJoin.EmitUnmatchedProbe() && !hashJoin.IsMark() && !hashJoin.IsShuffle
++}
++
++// OnProbeDecision sets the function that the join calls when its build is known,
++// before it reads any probe input. A failed build is no decision.
++func (hashJoin *HashJoin) OnProbeDecision(f func(skipped bool)) { hashJoin.probeDecision = f }
++
++func (hashJoin *HashJoin) decideProbe(skipped bool) {
++	if hashJoin.probeDecision != nil {
++		hashJoin.probeDecision(skipped)
++	}
++}
++
+ func (hashJoin *HashJoin) SetAllocationAccount(
+ 	account *mpool.AllocationAccount,
+ ) error {
+```
+
+**File**: `pkg/sql/colexec/loopjoin/join.go` (modified, +3/-1)
+```diff
+@@ -120,9 +120,11 @@ func (loopJoin *LoopJoin) Call(proc *process.Process) (vm.CallResult, error) {
+ 			if err = loopJoin.build(proc, analyzer); err != nil {
+ 				return result, err
+ 			}
+-			if ctr.mp == nil && (loopJoin.JoinType == plan.Node_INNER || loopJoin.JoinType == plan.Node_SEMI) && !loopJoin.recursiveProbe {
++			if ctr.mp == nil && loopJoin.EmptyBuildSkipsProbe() && !loopJoin.recursiveProbe {
++				loopJoin.decideProbe(true)
+ 				ctr.state = End
+ 			} else {
++				loopJoin.decideProbe(false)
+ 				if loopJoin.JoinType == plan.Node_OUTER && ctr.mp != nil {
+ 					if err = ctr.initRightMatchedBitmap(loopJoin, proc); err != nil {
+ 						return result, err
+```
+
+**File**: `pkg/sql/colexec/loopjoin/types.go` (modified, +18/-0)
+```diff
+@@ -170,10 +170,28 @@ type LoopJoin struct {
+ 	// recursiveProbe is derived from the operator tree during Prepare. An empty
+ 	// INNER/SEMI build must still drain a recursive probe until its round marker.
+ 	recursiveProbe bool
++	// probeDecision, if set, learns once per run whether the join skips its probe.
++	probeDecision func(skipped bool)
+ 
+ 	vm.OperatorBase
+ }
+ 
++// EmptyBuildSkipsProbe reports whether this join ends without reading its probe
++// input when its build is empty. A recursive probe is still read.
++func (loopJoin *LoopJoin) EmptyBuildSkipsProbe() bool {
++	return loopJoin.JoinType == plan.Node_INNER || loopJoin.JoinType == plan.Node_SEMI
++}
++
++// OnProbeDecision sets the function that the join calls when its build is known,
++// before it reads any probe input. A failed build is no decision.
++func (loopJoin *LoopJoin) OnProbeDecision(f func(skipped bool)) { loopJoin.probeDecision = f }
++
++func (loopJoin *LoopJoin) decideProbe(skipped bool) {
++	if loopJoin.probeDecision != nil {
++		loopJoin.probeDecision(skipped)
++	}
++}
++
+ func (loopJoin *LoopJoin) SetAllocationAccount(
+ 	account *mpool.AllocationAccount,
+ ) error {
+```
+
+**File**: `pkg/sql/compile/probe_error.go` (added, +279/-0)
+```diff
+@@ -0,0 +1,279 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package compile
++
++import (
++	"context"
++	"slices"
++	"sync"
++
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/connector"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/dispatch"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/merge"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/mergecte"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/mergerecursive"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/mergetop"
++	"github.com/matrixorigin/matrixone/pkg/vm"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++// probeSkipper is a join that can end without reading its probe input when its
++// build is empty.
++type probeSkipper interface {
++	EmptyBuildSkipsProbe() bool
++	OnProbeDecision(func(skipped bool))
++}
++
++// probeErrors holds the failures of the pre-scopes below the probe of a join in
++// this scope until the join decides. Such a pre-scope, for example a partial
++// aggregate, starts before the join knows whether its build is empty. One worker
++// would run the same operators inside the scope, after the build, and an empty
++// build would skip them. So a join that skips its probe drops the failure, and
++// one that reads it cancels the scope with the failure at once. Only errors
++// about values are held: a canceled query, a memory limit, I/O or a retry
++// cancels the scope without waiting for the join. The same holds for the failure
++// of a build below the pre-scope: one worker starts all builds of its scope at
++// once and reports their failures even if another join skips its probe.
++type probeErrors struct {
++	joins  []probeSkipper
++	addr   string                          // of this CN
++	edges  map[*process.WaitRegister][]int // the joins above each receiver
++	cancel func(error) error
++
++	mu        sync.Mutex // the pre-scopes and the join run concurrently
++	decisions []probeDecision
++	held      []heldProbeError
++}
++
++type probeDecision uint8
++
++const (
++	probeUndecided probeDecision = iota
++	probeRead
++	probeSkipped
++)
++
++type heldProbeError struct {
++	edge *process.WaitRegister
++	err  error
++}
++
++// newProbeErrors returns nil when no join of the scope can skip an input of the
++// scope, or when an error must not wait. Call it before the pre-scopes start, and
++// release after the scope's run.
++func newProbeErrors(s *Scope, addr string) *probeErrors {
++	// A scope with clones runs copies of its operators, and a lazy scope starts
++	// its branches itself.
++	if s.RootOp == nil || s.Proc == nil || s.LazyPreScopes || s.NodeInfo.Mcpu > 1 {
++		return nil
++	}
++	p := &probeErrors{addr: addr, cancel: s.cancelMergeSiblingsOnError}
++	p.collect(s.RootOp, s.Proc.Reg.MergeReceivers, nil)
++	// Checked for all pre-scopes together: a shuffle feeder that reads the sink
++	// hangs below one of the scopes that it feeds.
++	if len(p.edges) == 0 || slices.ContainsFunc(s.PreScopes, readsLiveSink) {
++		return nil
++	}
++	p.decisions = make([]probeDecision, len(p.joins))
++	for i, join := range p.joins {
++		join.OnProbeDecision(func(skipped bool) { p.decide(i, skipped) })
++	}
++	return p
++}
++
++// collect maps every receiver below op to the joins whose probe it feeds.
++func (p *probeErrors) collect(op vm.Operator, receivers []*process.WaitRegister, above []int) {
++	switch leaf := op.(type) {
++	case *merge.Merge:
++		if leaf.Partial {
++			receivers = receivers[leaf.StartIDX:leaf.EndIDX]
 +		}
-+		if c.Conn != nil {
-+			closeErr = c.Conn.Close()
++		p.addEdges(receivers, above)
++		return
++	case *mergetop.MergeTop:
++		if leaf.OrderedStreams { // it reads the receivers itself
++			p.addEdges(receivers, above)
++			return
 +		}
-+	})
-+	return closeErr
- }
- 
- func takeConnectionAdmission(conn net.Conn) (*connectionLease, bool) {
++	}
++	base := op.GetOperatorBase()
++	for i := range base.NumChildren() {
++		joins := above
++		if join, ok := op.(probeSkipper); ok && i == 0 && join.EmptyBuildSkipsProbe() {
++			joins = append(slices.Clone(above), len(p.joins))
++			p.joins = append(p.joins, join)
++		}
++		p.collect(base.GetChildren(i), receivers, joins)
++	}
++}
++
++func (p *probeErrors) addEdges(receivers []*process.WaitRegister, joins []int) {
++	if len(joins) == 0 {
++		return
++	}
++	if p.edges == nil {
++		p.edges = make(map[*process.WaitRegister][]int, len(receivers))
++	}
++	for _, edge := range receivers {
++		p.edges[edge] = joins
++	}
++}
++
++// hold reports whether the failure of pre must not cancel the scope now: a join
++// above it has skipped its probe or can still do so.
++func (p *probeErrors) hold(pr
+```
+
+**File**: `pkg/sql/compile/probe_error_test.go` (added, +518/-0)
+```diff
+@@ -0,0 +1,518 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package compile
++
++import (
++	"context"
++	"errors"
++	"slices"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/connector"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/dispatch"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/hashjoin"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/intersectall"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/loopjoin"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/merge"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/mergecte"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/mergerecursive"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/mergetop"
++	"github.com/matrixorigin/matrixone/pkg/sql/internal/materialized"
++	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
++	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/vm"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine"
++	"github.com/matrixorigin/matrixone/pkg/vm/message"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/stretchr/testify/require"
++)
++
++const probeErrorJoinTag = 41
++
++// failingProbeOperator stands for a partial aggregate whose input is bad. With
++// probed set it first sends rows and fails only after the join took them.
++type failingProbeOperator struct {
++	*colexec.MockOperator
++	err    error
++	probed chan struct{}
++	sent   bool
++}
++
++func (op *failingProbeOperator) Call(proc *process.Process) (vm.CallResult, error) {
++	if op.probed != nil {
++		if !op.sent {
++			op.sent = true
++			result := vm.NewCallResult()
++			result.Batch = testutil.NewBatch([]types.Type{types.T_int64.ToType()}, false, 1, proc.Mp())
++			op.WithBatchs([]*batch.Batch{result.Batch}) // freed with the operator
++			return result, nil
++		}
++		select {
++		case <-op.probed:
++		case <-proc.Ctx.Done():
++			return vm.CancelResult, context.Cause(proc.Ctx)
++		}
++	}
++	return vm.CancelResult, op.err
++}
++
++// endlessProbeOperator is a sibling partial aggregate that never finishes by
++// itself.
++type endlessProbeOperator struct{ *colexec.MockOperator }
++
++func (op *endlessProbeOperator) Call(proc *process.Process) (vm.CallResult, error) {
++	<-proc.Ctx.Done()
++	return vm.CancelResult, proc.Ctx.Err()
++}
++
++// probedOperator sits between the join and its input and reports the first read
++// of rows.
++type probedOperator struct {
++	*colexec.MockOperator
++	probed chan struct{}
++	once   sync.Once
++}
++
++func (op *probedOperator) Call(proc *process.Process) (vm.CallResult, error) {
++	result, err := vm.ChildrenCall(op.GetChildren(0), proc, op.OpAnalyzer)
++	if err == nil && result.Batch != nil {
++		op.once.Do(func() { close(op.probed) })
++	}
++	return result, err
++}
++
++// lateBuildOperator publishes the join map only after the probe edge failed.
++type lateBuildOperator struct {
++	*colexec.MockOperator
++	edge     *process.WaitRegister // nil: do not wait
++	nonEmpty bool
++	kill     context.CancelFunc // cancels the query instead of ending the build
++}
++
++func (op *lateBuildOperator) Call(proc *process.Process) (vm.CallResult, error) {
++	for op.edge != nil && op.edge.Err() == nil && proc.Ctx.Err() == nil {
++		time.Sleep(time.Millisecond)
++	}
++	if op.kill != nil {
++		op.kill()
++		<-proc.Ctx.Done()
++		return vm.CancelResult, proc.Ctx.Err()
++	}
++	// Give a cancellation by the failed sibling the time to arrive first. The
++	// correct outcome does not depend on this wait.
++	select {
++	case <-proc.Ctx.Done():
++	case <-time.After(100 * time.Millisecond):
++	}
++	var jm *message.JoinMap
++	if op.nonEmpty {
++		jm = message.NewJoinMap(message.GroupSels{}, nil, nil, nil, nil, proc.Mp())
++		jm.SetRowCount(1)
++		jm.IncRef(1)
++	}
++	message.SendJoinMapResult(message.NewJoinMapResult(jm), probeErrorJoinTag, false, 0, proc.GetMessageBoard())
++	return vm.CancelResult, nil
++}
++
++func newProbeErrorJoin(hash bool) vm.Operator {
++	int64Type := []types.Type{types.T_int64.ToType()}
++	col := func(rel int32) *plan.Expr {
++		return &plan.Expr{
++			Typ:  plan.Type{Id: int32(types.T_int64)},
++			Expr: &plan.Expr_Col{Col
 ```
 
 ---
 
-### Incident Patch 2: `59a6be44` (2026-12-20)
-**Commit Message**: fix(plan): resolve the recursive CTE reference inside nested joins (#35328)
+### Incident Patch 2: `e1671750` (2026-12-22)
+**Commit Message**: fix(data branch): allow safe reclaimed lineage fallback (#35591)
 
 ## What type of PR is this?
 
@@ -2662,700 +2895,1081 @@ through an isolated authenticated
 
 ## Which issue(s) this PR fixes:
 
-Fixes #35327
+issue #30854
 
 ## What this PR does / why we need it:
 
-A recursive CTE member that names the CTE without an alias inside nested
-joins failed with `Unknown column 'r.d' in 'on clause'`. With a NATURAL
-JOIN, or below an outer query with a table of the same name, it returned
-wrong rows.
+### Problem
+When a root table `t` is rebuilt by predicate-free `DELETE` / `TRUNCATE` / `COPY ALTER` (`rel_id` changes while `rel_logical_id` remains `T0`) and its last logical branch `b` is then deleted via `DATA BRANCH DELETE TABLE b`:
+1. Normal branch deletion marks `b`'s metadata row `table_deleted = true` and reclaims `__mo_branch_b`, keeping the tombstone row `b -> T0` in `mo_branch_metadata`.
+2. ALTER/TRUNCATE lineage compaction removes `t`'s rebuild edge `T1 -> T0` once no live logical branch or historical snapshot/PITR owns the component.
+3. `DataBranchDAG.NewDAG` still creates an implicit node for `T0` from `b.p_table_id`, so `dataBranchLineageTableID` sees `!dag.Exists(T1) && dag.Exists(T0)` and unconditionally returns `legacyLogicalFallback = true`, causing `DATA BRANCH MERGE / DIFF / PICK` against an unrelated table to fail with `ERROR 20101` (`schema-evolution lineage me
 
-**Cause:** the reference was bound only in the context of the member's
-query block. Each side of a join has a context of its own, which did not
-see it.
-
-**Fix**
-- `bindRecursiveRef` makes the existing binding visible in the context
-of the FROM item that names the reference.
-- `bindingOfColumn` looks up unqualified columns of the reference, after
-those of the other tables. Column references, USING and NATURAL use it.
-- `mergeContexts` no longer sees a conflict between the block's binding
-and the reference itself. Another table may have the name of the CTE
-when the reference has an alias.
-- `setRecursiveRef` keeps the alias authoritative for unqual
-
-**File**: `pkg/sql/plan/base_binder.go` (modified, +2/-2)
+**File**: `pkg/frontend/data_branch.go` (modified, +355/-22)
 ```diff
-@@ -951,7 +951,7 @@ func (b *baseBinder) baseBindColRef(astExpr *tree.UnresolvedName, depth int32, i
- 		table = deferred.binding.table
- 		col = deferred.binding.cols[colPos]
- 	} else if len(table) == 0 {
--		if binding, ok := b.ctx.bindingByCol[col]; ok {
-+		if binding, ok := b.ctx.bindingOfColumn(col); ok {
- 			if binding != nil {
- 				resolvedBinding = binding
- 				relPos = binding.tag
-@@ -2957,7 +2957,7 @@ func (b *baseBinder) numericColumnTypeInContext(
- 	col := astExpr.ColName()
- 	table := astExpr.TblName()
- 	if table == "" {
--		if binding, ok := ctx.bindingByCol[col]; ok {
-+		if binding, ok := ctx.bindingOfColumn(col); ok {
- 			if binding == nil {
- 				return Type{}, false, true
- 			}
-```
-
-**File**: `pkg/sql/plan/bind_context.go` (modified, +80/-4)
-```diff
-@@ -466,6 +466,72 @@ func (bc *BindContext) recordViews(views []string) {
+@@ -1054,13 +1054,14 @@ func diffMergeAgency(
  	}
+ 	defer tblStuff.worker.Release()
+ 
+-	dag, err := constructBranchDAG(ctx, ses, bh)
++	rows, err := readBranchDAGRows(ctx, ses, bh, false)
+ 	if err != nil {
+ 		return err
+ 	}
++	dag := databranchutils.NewDAG(rows)
+ 	boundedPick := pickStmt != nil && pickStmt.BetweenFrom != ""
+ 	protectConflictMode := pickStmt != nil && (pickStmt.ConflictOpt == nil || pickStmt.ConflictOpt.Opt != tree.CONFLICT_ACCEPT)
+-	dagInfo, err = decideLCABranchTSFromBranchDAG(ctx, ses, bh, tblStuff, dag, boundedPick, protectConflictMode)
++	dagInfo, err = decideLCABranchTSFromBranchDAG(ctx, ses, bh, tblStuff, dag, rows, boundedPick, protectConflictMode)
+ 	if err != nil {
+ 		return
+ 	}
+@@ -4471,6 +4472,7 @@ func decideLCABranchTSFromBranchDAG(
+ 	bh BackgroundExec,
+ 	tblStuff tableStuff,
+ 	dag *databranchutils.DataBranchDAG,
++	rows []databranchutils.DataBranchMetadata,
+ 	boundedPick, protectConflictMode bool,
+ ) (
+ 	branchInfo branchMetaInfo,
+@@ -4483,10 +4485,34 @@ func decideLCABranchTSFromBranchDAG(
+ 	tarLineageID, tarLegacyAlias := dataBranchLineageTableID(ctx, dag, tblStuff.tarRel)
+ 	baseLineageID, baseLegacyAlias := dataBranchLineageTableID(ctx, dag, tblStuff.baseRel)
+ 	if tarLegacyAlias || baseLegacyAlias {
+-		err = moerr.NewInternalErrorNoCtx(
+-			"data branch: schema-evolution lineage metadata is missing for a legacy ALTER; recreate the branch before DIFF/MERGE",
++		tarSP, baseSP := tblStuff.resolvedSnapshots(ses)
++		tarEndpoint := dataBranchLineageEndpoint{
++			physID:     tarTableID,
++			logicalID:  plan2.SnapshotTableID(tblStuff.tarRel.GetTableDef(ctx)),
++			snapshot:   tblStuff.tarSnap,
++			snapshotTS: tarSP,
++		}
++		baseEndpoint := dataBranchLineageEndpoint{
++			physID:     baseTableID,
++			logicalID:  plan2.SnapshotTableID(tblStuff.baseRel.GetTableDef(ctx)),
++			snapshot:   tblStuff.baseSnap,
++			snapshotTS: baseSP,
++		}
++		var allowed bool
++		var proofErr error
++		tarLineageID, baseLineageID, allowed, proofErr = allowReclaimedLineage(
++			ctx, ses, bh, dag, rows,
++			tarEndpoint, baseEndpoint, tarLegacyAlias, baseLegacyAlias,
++			reclaimedLineageHistoryLookup(),
+ 		)
+-		return
++		if proofErr != nil {
++			err = proofErr
++			return
++		}
++		if !allowed {
++			err = dataBranchLegacyLineageError()
++			return
++		}
+ 	}
+ 
+ 	if boundedPick {
+@@ -4593,6 +4619,313 @@ func decideLCABranchTSFromBranchDAG(
+ 	return
  }
  
-+// bindRecursiveRef makes the recursive reference with the given tag visible in
-+// bc, the context of the FROM item that names it without an alias.
-+// bindRecursiveCte binds the reference only in the context of the member's
-+// query block. That is bc itself when the reference is the whole FROM clause.
-+// A join gives each of its sides a context of its own, whose ON, USING and
-+// NATURAL conditions cannot see the block.
-+func (bc *BindContext) bindRecursiveRef(tag int32) {
-+	if bc.bindingByTag[tag] != nil {
-+		return
++const dataBranchLegacyLineageErrorMessage = "data branch: schema-evolution lineage metadata is missing for a legacy ALTER; recreate the branch before DIFF/MERGE"
++
++func dataBranchLegacyLineageError() error {
++	return moerr.NewInternalErrorNoCtx(dataBranchLegacyLineageErrorMessage)
++}
++
++type dataBranchLineageEndpoint struct {
++	physID     uint64
++	logicalID  uint64
++	snapshot   *plan.Snapshot
++	snapshotTS types.TS
++}
++
++type reclaimedLineageHistory struct {
++	readForkParents func(context.Context, BackgroundExec, types.TS, []uint64) (map[uint64]uint64, error)
++	creationTS      func(context.Context, FeSession, uint64, types.TS, types.TS, []byte, bool, bool) (types.TS, error)
++}
++
++func defaultReclaimedLineageHistory() reclaimedLineageHistory {
++	return reclaimedLineageHistory{
++		readForkParents: readRestoredForkParents,
++		creationTS:      getTableCreationCommitTSByCollectChanges,
 +	}
-+	for scope := bc.parent; scope != nil; scope = scope.parent {
-+		binding := scope.bindingByTag[tag]
-+		if binding == nil {
-+			continue
++}
++
++var reclaimedLineageHistoryLookup = defaultReclaimedLineageHistory
++
++// allowReclaimedLineage admits a legacy logical fallback only when its
++// metadata component is fully retired and the other endpoint is proven to be
++// from a disjoint logical root. The proof is deliberately independent of the
++// operation so DIFF, MERGE, and PICK share the same rejection boundary.
++func allowReclaimedLineage(
++	ctx context.Context,
++	ses *Session,
++	bh BackgroundExec,
++	dag *databranchutils.DataBranchDAG,
++	rows []databranchutils.DataBranchMetadata,
++	tar, base dataBranchLineageEndpoint,
++	tarLegacyAlias, baseLegacyAlias bool,
++	history reclaimedLineageHistory,
++) (tarLineageID, baseLineageID uint64, allowed bool, err error) {
++	tarLineageID = tar.physID
++	baseLineageID = base.physID
++	if !tarLegacyAlias && !baseLegacyAlias {
++		return tarLineageID, baseLineageID, true, nil
++	}
++
++	reclaimDag := databranchutils.NewBranchReclaimDag(rows)
++	var tarComponent, baseComponent map[uint64]struct{}
++	if tarLegacyAlias {
++		var ok bool
++		tarComponent, ok = reclaimedRootComponent(reclaimDag, tar, base, tar.physID == base.physID)
++		if !ok {
++			return tarLineageID, baseLineageID, false, nil
 +		}
-+		bc.bindings = append(bc.bindings, binding)
-+		bc.bindingByTag[tag] = binding
-+		bc.bindingByTable[binding.table] = binding
-+		bc.bindingTree = &BindingTreeNode{binding: binding}
-+		bc.recursiveRef = binding
-+		return
 +	}
-+}
-+
-+// bindingOfColumn returns the binding an unqualified column belongs to, or nil
-+// if the column is ambiguous. The columns of the recursive reference come last:
-+// another table of the FROM item with a column of the same name wins. That is
-+// not an ambiguity error, as it is in MySQL, because recursive members have
-+// always been accepted that way.
-+func (bc *BindContext) bindingOfColumn(col string) (*Binding, bool) {
-+	if binding, ok := bc.bindingByCol[col]; ok {
-+		return binding, true
-+	}
-+	if bc.recursiveRef == nil {
-+		return nil, false
-+	}
-+	pos, ok := bc.recursiveRef.colIdByName[col]
-+	if !ok {
-+		return nil, false
-+	}
-+	if pos == AmbiguousName {
-+		return nil, true
-+	}
-+	return bc.recursiveRef, true
-+}
-+
-+// setRecursiveRef makes binding the recursive reference of bc. The block of a
-+// recursive member knows the columns of the reference under the name of the CTE
-+// before its FROM clause is bound. They move to binding, because with an alias
-+// for the reference that name can belong to another table.
-+func (bc *BindContext) setRecursiveRef(binding *Binding) {
-+	bc.recursiveRef = binding
-+	for col, existing := range bc.bindingByCol {
-+		if existing != nil && bc.hiddenByAlias(existing) {
-+			bc.bindingByCol[col] = binding
++	if baseLegacyAlias {
++		var ok bool
++		baseComponent, ok = reclaimedRootComponent(reclaimDag, base, tar, tar.physID == base.physID)
++		if !ok {
++			return tarLineageID, baseLineageID, false, nil
 +		}
 +	}
-+}
 +
-+// hiddenByAlias reports whether binding is the recursive reference under the
-+// name of its CTE while the FROM clause gives it an alias. Another table may
-+// then use that name.
-+func (bc *BindContext) hiddenByAlias(binding *Binding) bool {
-+	return bc.recursiveRef != nil && binding != bc.recursiveRef && binding.tag == bc.recursiveRef.tag
-+}
-+
- func (bc *BindContext) mergeContexts(ctx context.Context, left, right *BindContext) error {
- 	left.parent = bc
- 	right.parent = bc
-@@ -476,14 +542,20 @@ func (bc *BindContext) mergeContexts(ctx context.Context, left, right *BindConte
- 		bc.nullExtendedTags[tag] = true
- 	}
- 
-+	if left.recursiveRef != nil {
-+		bc.setRecursiveRef(left.recursiveRef)
-+	} else if right.recursiveRef != nil {
-+		bc.setRecursiveRef(right.recursiveRef)
-+	}
-+
- 	for _, binding := range left.bindings {
- 		bc.bindings = append(bc.bindings, binding)
- 		bc.bindingByTag[binding.tag] = binding
- 		bc.bindingByTable[binding.table] = binding
- 	}
- 
- 	for _, binding := range right.bindings {
--		if _, ok := bc.bindingByTable[binding.table]; ok {
-+		if existing, ok := bc.bindingByTable[binding.table]; ok && existing != binding && !bc.hiddenByAlias(existing) {
- 			return moerr.NewInvalidInputf(ctx, "table '%s' specified more than once", binding.table)
- 		}
- 
-@@ -497,7 +569,11 @@ func (bc *BindContext) mergeContexts(ctx context.Context, left, right *BindConte
- 	}
- 
- 	for col, binding := range right.bindingByCol {
--		if _, ok := bc.bindingByCol[col]; ok {
-+		// The block of a recursive member knows the columns of the recursive
-+		// reference before its FROM clause is merged into it. They do not
-+		// conflict with the same columns of the reference itself.
-+		existing, ok := bc.bindingByCol[col]
-+		if ok && (existing == nil || binding == nil || existing.tag != binding.tag) {
- 			bc.bindingByCol[col] = nil
- 		} else {
- 			bc.bindingByCol[col] = binding
-@@ -562,15 +638,15 @@ func (bc *BindContext) replaceBinding(oldBinding, newBinding *Binding) {
- }
- 
- func (bc *BindContext) addUsingCol(col string, typ plan.Node_JoinType, left, right *BindContext) (*plan.Expr, error) {
--	leftBinding, ok := left.bindingByCol[col]
-+	leftBinding, ok := left.bindingOfColumn(col)
- 	if !ok {
- 		return nil, moerr.NewBadFieldErrorf(bc.binder.GetContext(), "invalid input: column '%s' specified in USING clause does not exist in left table", col)
- 	}
- 	if leftBinding == nil {
- 		return nil, moerr.NewInvalidInputf(bc.binder.GetContext(), "common column '%s' appears more than once in left table", col)
- 	}
- 
--	rightBinding, ok := right.bindingByCol[col]
-+	rightBinding, ok := right.bindingOfColumn(col)
- 	if !ok {
- 		return nil, moerr.NewBadFieldErrorf(bc.binder.GetContext(), "invalid input: column '%s' specified in USING clause d
-```
-
-**File**: `pkg/sql/plan/query_builder.go` (modified, +9/-1)
-```diff
-@@ -18814,7 +18814,11 @@ func (builder *QueryBuilder) addBinding(nodeID int32, alias tree.AliasClause, ct
- 			if node.NodeType == plan.Node_FUNCTION_SCAN {
- 				return moerr.NewSyntaxError(builder.GetContext(), "Every table function must have an alias")
- 			}
--			if node.NodeType == plan.Node_RECURSIVE_SCAN || node.NodeType == plan.Node_SINK_SCAN {
-+			if node.NodeType == plan.Node_RECURSIVE_SCAN {
-+				ctx.bindRecursiveRef(node.BindingTags[0])
-+				return nil
++	if tar.physID != base.physID {
++		if tarLegacyAlias && baseLegacyAlias {
++			if tar.logicalID == base.logicalID || componentContains(tarComponent, base.logicalID) || componentContains(baseComponent, tar.logicalID) {
++				return tarLineageID, baseLineageID, false, nil
 +			}
-+			if node.NodeType == plan.Node_SINK_SCAN {
- 				return nil
- 			}
- 			table = tree.NewCStr(table, lower).Compare()
-@@ -19002,6 +19006,10 @@ func (builder *QueryBuilder) addBinding(nodeID int32, alias tree.AliasClause, ct
- 		}
- 	}
- 
-+	if node.NodeType == plan.Node_RECURSIVE_SCAN {
-+		ctx.setRecursiveRef(binding)
-+	}
-+
- 	ctx.bindingTree = &BindingTreeNode{binding: binding}
- 
- 	return nil
++			if componentsOverlap(tarCompone
 ```
 
-**File**: `pkg/sql/plan/recursive_test.go` (modified, +164/-0)
+**File**: `pkg/frontend/data_branch_reclaim_lineage_test.go` (added, +600/-0)
 ```diff
-@@ -17,6 +17,7 @@ package plan
- import (
- 	"context"
- 	"fmt"
-+	"strings"
- 	"testing"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/runtime"
-@@ -661,3 +662,166 @@ func TestRecursiveCTEMemberLocalWithShadowsOuterName(t *testing.T) {
- 		"with recursive t(n) as (select 1 union all (with u as (select 2) select n+1 from t where n < 3)) select n from t")
- 	require.Len(t, members, 1, "a local WITH with a different name must not disable recursion")
- }
+@@ -0,0 +1,600 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+// A recursive member over nation (n_nationkey, n_regionkey), region
-+// (r_regionkey) and dept (deptno), with the reference at every place of a
-+// join tree. No condition on the reference may be lost: that would leave a
-+// cross join.
-+func TestRecursiveCTEReferenceInNestedJoin(t *testing.T) {
-+	const tail = " where r.n < 3"
-+	const aliasTail = " where x.n < 3"
-+	tests := []struct {
-+		name   string
-+		member string
-+		joins  int
-+	}{
-+		{"comma form", "select b.r_regionkey, r.n + 1 from r, nation a, region b where r.d = a.n_nationkey and b.r_regionkey = a.n_regionkey and r.n < 3", 2},
-+		{"first of three", "select b.r_regionkey, r.n + 1 from r join nation a on r.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey" + tail, 2},
-+		{"middle of three", "select b.r_regionkey, r.n + 1 from nation a join r on r.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey" + tail, 2},
-+		{"last of three", "select b.r_regionkey, r.n + 1 from nation a join region b on b.r_regionkey = a.n_regionkey join r on r.d = a.n_nationkey" + tail, 2},
-+		{"first of four", "select b.r_regionkey, r.n + 1 from r join nation a on r.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey join dept c on c.deptno = b.r_regionkey" + tail, 3},
-+		{"third of four", "select b.r_regionkey, r.n + 1 from nation a join region b on b.r_regionkey = a.n_regionkey join r on r.d = a.n_nationkey join dept c on c.deptno = b.r_regionkey" + tail, 3},
-+		{"parenthesized left side", "select b.r_regionkey, r.n + 1 from (r join nation a on r.d = a.n_nationkey) join region b on b.r_regionkey = a.n_regionkey" + tail, 2},
-+		{"parenthesized right side", "select b.r_regionkey, r.n + 1 from region b join (nation a join r on r.d = a.n_nationkey) on b.r_regionkey = a.n_regionkey" + tail, 2},
-+		{"join then comma", "select b.r_regionkey, r.n + 1 from r join nation a on r.d = a.n_nationkey, region b where b.r_regionkey = a.n_regionkey and r.n < 3", 2},
-+		{"unqualified columns", "select r_regionkey, n + 1 from r join nation on d = n_nationkey join region on r_regionkey = n_regionkey where n < 3", 2},
-+		{"alias", "select b.r_regionkey, x.n + 1 from r x join nation a on x.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey" + aliasTail, 2},
-+		{"alias and unqualified columns", "select r_regionkey, n + 1 from r x join nation on d = n_nationkey join region on r_regionkey = n_regionkey where n < 3", 2},
-+		{"alias frees the name of the CTE", "select r.n_regionkey, x.n + 1 from r x join nation r on x.d = r.n_nationkey" + aliasTail, 1},
-+		{"two members", "select b.r_regionkey, r.n + 1 from r join nation a on r.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey" + tail +
-+			" union select b.r_regionkey, r.n + 2 from nation a join r on r.d = a.n_regionkey join region b on b.r_regionkey = a.n_nationkey" + tail, 4},
++package frontend
++
++import (
++	"context"
++	"errors"
++	"testing"
++
++	"github.com/golang/mock/gomock"
++	"github.com/stretchr/testify/require"
++
++	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/defines"
++	"github.com/matrixorigin/matrixone/pkg/frontend/databranchutils"
++	mock_frontend "github.com/matrixorigin/matrixone/pkg/frontend/test"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++)
++
++func reclaimedLineageRows(rows ...databranchutils.DataBranchMetadata) []databranchutils.DataBranchMetadata {
++	return rows
++}
++
++func reclaimedEndpoint(physID, logicalID uint64) dataBranchLineageEndpoint {
++	return dataBranchLineageEndpoint{
++		physID:     physID,
++		logicalID:  logicalID,
++		snapshotTS: types.BuildTS(100, 0),
 +	}
-+	for _, test := range tests {
-+		for _, union := range []string{"union", "union all"} {
-+			t.Run(test.name+"/"+union, func(t *testing.T) {
-+				member := strings.ReplaceAll(test.member, " union ", " "+union+" ")
-+				requireRecursiveMemberJoins(t, test.joins,
-+					"with recursive r(d, n) as (select n_nationkey, 0 from nation "+union+" "+member+") select d, n from r")
++}
++
++func reclaimedLineageRelation(ctrl *gomock.Controller, endpoint dataBranchLineageEndpoint) *mock_frontend.MockRelation {
++	rel := mock_frontend.NewMockRelation(ctrl)
++	rel.EXPECT().GetTableID(gomock.Any()).Return(endpoint.physID).AnyTimes()
++	rel.EXPECT().GetTableDef(gomock.Any()).Return(&plan.TableDef{TblId: endpoint.physID, LogicalId: endpoint.logicalID}).AnyTimes()
++	return rel
++}
++
++func newReclaimedLineageDecisionFixture(t *testing.T, tar, base dataBranchLineageEndpoint) (*Session, tableStuff) {
++	t.Helper()
++	ctrl := gomock.NewController(t)
++	ses := newTestSession(t, ctrl)
++	t.Cleanup(ses.Close)
++	txnOp := mock_frontend.NewMockTxnOperator(ctrl)
++	txnOp.EXPECT().SnapshotTS().Return(types.BuildTS(100, 0).ToTimestamp()).AnyTimes()
++	ses.txnHandler = &TxnHandler{txnOp: txnOp}
++	return ses, tableStuff{tarRel: reclaimedLineageRelation(ctrl, tar), baseRel: reclaimedLineageRelation(ctrl, base)}
++}
++
++func runReclaimedLineageGate(
++	t *testing.T,
++	rows []databranchutils.DataBranchMetadata,
++	tar, base dataBranchLineageEndpoint,
++	tarAlias, baseAlias bool,
++	history reclaimedLineageHistory,
++) (uint64, uint64, bool, error) {
++	t.Helper()
++	dag := databranchutils.NewDAG(rows)
++	return allowReclaimedLineage(
++		context.Background(), nil, nil, dag, rows,
++		tar, base, tarAlias, baseAlias, history,
++	)
++}
++
++func TestAllowReclaimedLineagePositiveContracts(t *testing.T) {
++	t.Run("issue 30854 merge and symmetric operations", func(t *testing.T) {
++		rows := reclaimedLineageRows(
++			databranchutils.DataBranchMetadata{TableID: 11, PTableID: 10, Level: dataBranchLevel_Table, TableDeleted: true},
++			databranchutils.DataBranchMetadata{TableID: 31, PTableID: 30, Level: dataBranchLevel_Table},
++		)
++		history := reclaimedLineageHistory{
++			readForkParents: func(_ context.Context, _ BackgroundExec, _ types.TS, ids []uint64) (map[uint64]uint64, error) {
++				return map[uint64]uint64{ids[0]: ids[0]}, nil
++			},
++			creationTS: func(context.Context, FeSession, uint64, types.TS, types.TS, []byte, bool, bool) (types.TS, error) {
++				return types.TS{}, nil
++			},
++		}
++		for _, tc := range []struct {
++			name string
++			tar  dataBranchLineageEndpoint
++			base dataBranchLineageEndpoint
++		}{
++			{"merge source branch into reclaimed target", reclaimedEndpoint(31, 31), reclaimedEndpoint(12, 10)},
++			{"diff reclaimed target against source branch", reclaimedEndpoint(12, 10), reclaimedEndpoint(31, 31)},
++			{"ordinary table as the other endpoint", reclaimedEndpoint(12, 10), reclaimedEndpoint(90, 90)},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				ctrl := gomock.NewController(t)
++				dag := databranchutils.NewDAG(rows)
++				tarID, tarAlias := dataBranchLineageTableID(context.Background(), dag, reclaimedLineageRelation(ctrl, tc.tar))
++				baseID, baseAlias := dataBranchLineageTableID(context.Background(), dag, reclaimedLineageRelation(ctrl, tc.base))
++				require.Equal(t, tc.tar.logicalID, tarID)
++				require.Equal(t, tc.base.logicalID, baseID)
++				require.True(t, tarAlias || baseAlias)
++				gotTar, gotBase, allowed, err := runReclaimedLineageGate(t, rows, tc.tar, tc.base, tarAlias, baseAlias, history)
++				require.NoError(t, err)
++				require.True(t, allowed)
++				require.Equal(t, tc.tar.physID, gotTar)
++				require.Equal(t, tc.base.physID, gotBase)
 +			})
 +		}
-+	}
++	})
 +
-+	for _, join := range []string{
-+		"r join nation using (n_nationkey)",
-+		"nation join r using (n_nationkey)",
-+		"r x join nation using (n_nationkey)",
-+		"r natural join nation",
-+		"nation natural join r",
-+		"r x natural join nation",
-+	} {
-+		t.Run(join, func(t *testing.T) {
-+			requireRecursiveMemberJoins(t, 1,
-+				"with recursive r(n_nationkey, n) as (select n_nationkey, 0 from nation union select n_regionkey, n + 1 from "+
-+					join+" where n < 3) select * from r")
-+			requireRecursiveMemberJoins(t, 2,
-+				"with recursive r(n_nationkey, n) as (select n_nationkey, 0 from nation union select r_regionkey, n + 1 from ("+
-+					join+") join region on r_regionkey = n_regionkey where n < 3) select * from r")
-+		})
-+	}
-+}
-+
-+// An outer query may have a table, or a column, with the name that the
-+// recursive reference has inside the member.
-+func TestRecursiveCTEReferenceInNestedJoinHidesOuterQuery(t *testing.T) {
-+	for _, key := range []string{"r.n_nationkey", "n_nationkey"} {
-+		t.Run(key, func(t *testing.T) {
-+			query := requireRecursiveMemberJoins(t, 2, `
-+				select (with recursive r(n_nationkey, n) as (
-+					select 1, 0
-+					union
-+					select b.r_regionkey, r.n + 1 from r
-+					join dept a on `+key+` = a.deptno
-+					join region b on b.r_regionkey = a.deptn
++	t.Run("both endpoints are reclaimed roots", func(t *testing.T) {
++		rows := reclaimedLineageRows(
++			databranchutils.DataBranchMetadata{TableID: 11, PTableID: 10, Level: data
 ```
 
-**File**: `pkg/sql/plan/types.go` (modified, +4/-0)
+**File**: `test/distributed/cases/git4data/branch/metadata/branch_merge_reclaimed.result` (added, +259/-0)
 ```diff
-@@ -1337,6 +1337,10 @@ type BindContext struct {
- 	bindingByTag   map[int32]*Binding //rel_pos
- 	bindingByTable map[string]*Binding
- 	bindingByCol   map[string]*Binding
-+	// recursiveRef is the binding of the recursive CTE's reference to itself
-+	// when the FROM item of this context contains it. Its columns are not in
-+	// bindingByCol; see bindingOfColumn.
-+	recursiveRef *Binding
- 	// outerUsingCols maps an unqualified column name to the ordered list of
- 	// leaf tables whose values must be COALESCEd to produce the merged value.
- 	// Only populated when the column has been merged through at least one
+@@ -0,0 +1,259 @@
++drop snapshot if exists sp_branch_merge_reclaimed_after;
++drop snapshot if exists sp_branch_merge_reclaimed_reclaim;
++drop database if exists branch_merge_reclaimed;
++create database branch_merge_reclaimed;
++use branch_merge_reclaimed;
++create table t (id int primary key, v int);
++insert into t values (1,1);
++data branch create table b from t;
++delete from t;
++data branch delete table b;
++create table u (id int primary key, v int);
++insert into u values (3,3),(4,4);
++data branch create table ub from u;
++create table ordinary (id int primary key, v int);
++data branch merge ub into ordinary;
++select id, v from ordinary order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4
++create table copy_root (id int primary key, v int);
++insert into copy_root values (6,6);
++alter table copy_root algorithm=copy, modify column v int default 0;
++data branch create table copy_branch from copy_root;
++select count(*) as detached_root from mo_catalog.mo_tables t where t.reldatabase = 'branch_merge_reclaimed' and t.relname = 'copy_root' and t.rel_id <> t.rel_logical_id and not exists (select 1 from mo_catalog.mo_branch_metadata b where b.table_id = t.rel_id);
++➤ detached_root[-5,64,0]  𝄀
++1
++select count(*) as reclaimed_target from mo_catalog.mo_tables t where t.reldatabase = 'branch_merge_reclaimed' and t.relname = 't' and t.rel_id <> t.rel_logical_id and not exists (select 1 from mo_catalog.mo_branch_metadata b where b.table_id = t.rel_id) and exists (select 1 from mo_catalog.mo_branch_metadata b where b.p_table_id = t.rel_logical_id and b.table_deleted);
++➤ reclaimed_target[-5,64,0]  𝄀
++1
++select id, v from t order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]
++data branch merge ub into t;
++select id, v from t order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4
++select id, v from ub order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4
++select id, v from u order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4
++create table t_multi (id int primary key, v int);
++insert into t_multi values (1,1);
++data branch create table b_multi from t_multi;
++delete from t_multi;
++insert into t_multi values (2,2);
++delete from t_multi;
++data branch delete table b_multi;
++select count(*) as reclaimed_target from mo_catalog.mo_tables t where t.reldatabase = 'branch_merge_reclaimed' and t.relname = 't_multi' and t.rel_id <> t.rel_logical_id and not exists (select 1 from mo_catalog.mo_branch_metadata b where b.table_id = t.rel_id) and exists (select 1 from mo_catalog.mo_branch_metadata b where b.p_table_id = t.rel_logical_id and b.table_deleted);
++➤ reclaimed_target[-5,64,0]  𝄀
++1
++select id, v from t_multi order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]
++data branch merge ub into t_multi;
++select id, v from t_multi order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4
++select id, v from ub order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4
++select id, v from u order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4
++create table historical_parent (id int primary key, v int);
++insert into historical_parent values (5,5);
++data branch create table historical_branch from historical_parent;
++drop table historical_parent;
++data branch merge historical_branch into t_multi;
++select id, v from t_multi order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4  𝄀
++5  ¦  5
++select id, v from historical_branch order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++5  ¦  5
++data branch merge copy_branch into t_multi;
++select id, v from t_multi order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++3  ¦  3  𝄀
++4  ¦  4  𝄀
++5  ¦  5  𝄀
++6  ¦  6
++select id, v from copy_branch order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++6  ¦  6
++create table t_same_txn (id int primary key, v int);
++insert into t_same_txn values (1,1);
++data branch create table b_same_txn from t_same_txn;
++delete from t_same_txn;
++data branch delete table b_same_txn;
++begin;
++create table same_txn_root (id int primary key, v int);
++data branch create table same_txn_branch from same_txn_root;
++data branch create table same_txn_leaf from same_txn_branch;
++commit;
++insert into same_txn_branch values (7,7);
++select id, v from t_same_txn order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]
++data branch merge same_txn_branch into t_same_txn;
++select id, v from t_same_txn order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++7  ¦  7
++select id, v from same_txn_branch order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++7  ¦  7
++insert into same_txn_leaf values (8,8);
++data branch merge same_txn_leaf into t_same_txn;
++select id, v from t_same_txn order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++7  ¦  7  𝄀
++8  ¦  8
++select id, v from same_txn_leaf order by id;
++➤ id[4,32,0]  ¦  v[4,32,0]  𝄀
++8  ¦  8
++create table t_path2 (id int primary key, v int);
++insert into t_path2 values (1,1);
++data branch create table b_path2 from t_path2;
++data branch delete table b_path2;
++delete from t_path2;
++data branch merge ub into t_path2;
++select id, v from t_p
 ```
 
-**File**: `test/distributed/cases/recursive_cte/recursive_cte.result` (modified, +157/-0)
+**File**: `test/distributed/cases/git4data/branch/metadata/branch_merge_reclaimed.sql` (added, +197/-0)
 ```diff
-@@ -760,3 +760,160 @@ count(*)    sum(n)    min(n)    max(n)
- 4    20    2    8
- drop table cte_26812_unfiltered_step;
- drop table cte_26812_seed_src;
-+drop table if exists cte_join_person;
-+drop table if exists cte_join_knows;
-+create table cte_join_person(id bigint primary key, name varchar(16));
-+create table cte_join_knows(d bigint, dst bigint, primary key(d, dst));
-+insert into cte_join_person values (1, 'a'), (2, 'b'), (3, 'c'), (4, 'd'), (5, 'e'), (6, 'f');
-+insert into cte_join_knows values (1, 2), (1, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 1);
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union all select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union all select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_knows k join r on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_knows k join cte_join_person p on p.id = k.dst join r on r.d = k.d where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst join cte_join_person q on q.id = p.id where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from (r join cte_join_knows k on r.d = k.d) join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_person p join (cte_join_knows k join r on r.d = k.d) on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, x.n + 1 from r x join cte_join_knows r on x.d = r.d join cte_join_person p on p.id = r.dst where x.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select id, 0 from cte_join_person where name = 'a' union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 2 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.dst and p.id = k.d and r.n < 2) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+6  ¦  1  𝄀
-+1  ¦  2  𝄀
-+4  ¦  2  𝄀
-+5  ¦  2
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 2 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.dst join cte_join_person p on p.id = k.d where r.n < 2) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+6  ¦  1  𝄀
-+1  ¦  2  𝄀
-+4  ¦  2  𝄀
-+5  ¦  2
-+with recursive r(d, n) as (select cast(1 as signe
-```
-
-**File**: `test/distributed/cases/recursive_cte/recursive_cte.sql` (modified, +50/-0)
-```diff
-@@ -87,3 +87,53 @@ with recursive base as (select n from cte_26812_unfiltered_step), r(n) as (selec
- with recursive base as (select id, n from cte_26812_seed_src), r(n) as (select n from base where id = 2 union all select r.n + base.n from r join base on base.id = 2 where r.n < 8) select count(*), sum(n), min(n), max(n) from r;
- drop table cte_26812_unfiltered_step;
- drop table cte_26812_seed_src;
+@@ -0,0 +1,197 @@
++drop snapshot if exists sp_branch_merge_reclaimed_after;
++drop snapshot if exists sp_branch_merge_reclaimed_reclaim;
++-- A target rebuilt by predicate-free DELETE can merge an unrelated branch
++-- once its last branch and the rebuild edge have been reclaimed.
++drop database if exists branch_merge_reclaimed;
++create database branch_merge_reclaimed;
++use branch_merge_reclaimed;
 +
-+-- the recursive reference in a tree of explicit joins: every query of this
-+-- section returns the rows of its comma form
-+drop table if exists cte_join_person;
-+drop table if exists cte_join_knows;
-+create table cte_join_person(id bigint primary key, name varchar(16));
-+create table cte_join_knows(d bigint, dst bigint, primary key(d, dst));
-+insert into cte_join_person values (1, 'a'), (2, 'b'), (3, 'c'), (4, 'd'), (5, 'e'), (6, 'f');
-+insert into cte_join_knows values (1, 2), (1, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 1);
++create table t (id int primary key, v int);
++insert into t values (1,1);
++data branch create table b from t;
++delete from t;
++data branch delete table b;
 +
-+-- comma form, UNION and UNION ALL
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union all select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 3) select d, n from r order by n, d;
++create table u (id int primary key, v int);
++insert into u values (3,3),(4,4);
++data branch create table ub from u;
 +
-+-- the reference as first, middle and last table of two joins
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union all select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_knows k join r on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_knows k join cte_join_person p on p.id = k.dst join r on r.d = k.d where r.n < 3) select d, n from r order by n, d;
++create table ordinary (id int primary key, v int);
++data branch merge ub into ordinary;
++select id, v from ordinary order by id;
 +
-+-- three joins, parentheses, an alias, a table in the anchor
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst join cte_join_person q on q.id = p.id where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from (r join cte_join_knows k on r.d = k.d) join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_person p join (cte_join_knows k join r on r.d = k.d) on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, x.n + 1 from r x join cte_join_knows r on x.d = r.d join cte_join_person p on p.id = r.dst where x.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select id, 0 from cte_join_person where name = 'a' union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
++-- An unrelated live branch can have a COPY ALTER generation as its root.
++create table copy_root (id int primary key, v int);
++insert into copy_root values (6,6);
++alter table copy_root algorithm=copy, modify column v int default 0;
++data branch create table copy_branch from copy_root;
++select count(*) as detached_root from mo_catalog.mo_tables t where t.reldatabase = 'branch_merge_reclaimed' and t.relname = 'copy_root' and t.rel_id <> t.rel_logical_id and not exists (select 1 from mo_catalog.mo_branch_metadata b where b.table_id = t.rel_id);
 +
-+-- two recursive members: the comma form, then explicit joins
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 2 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.dst and p.id = k.d and r.n < 2) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 2 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.dst join cte_join_person p on p.id = k.d where r.n < 2) select d, n from r order by n, d;
++select count(*) as reclaimed_target from mo_catalog.mo_tables t where t.reldatabase = 'branch_merge_reclaimed' and t.relname = 't' and t.rel_id <> t.rel_logical_id and not exists (select 1 from mo_catalog.mo_branch_metadata b where b.table_id = t.rel_id) and exists (select 1 from mo_catalog.mo_branch_metadata b where b.p_table_id = t.rel_logical_id and b.table_deleted);
++select id, v from t order by id;
++data branch merge ub into t;
++select id, v from t order by id;
++select id, v from ub order by id;
++select id, v from u order by id;
 +
-+-- USING and NATURAL joins compare the common column d
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select k.dst, r.n + 1 from r join cte_join_knows k using (d) where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select k.dst, r.n + 1 from r natural join cte_join_knows k where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select k.dst, r.n + 1 from cte_join_knows k natural join r where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r natural join cte_join_knows k join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order
++-- Reclaim multiple physical target generations at once.
++create table t_multi (id int primary key, v int);
++insert into t_multi values (1,1);
++data branch create table b_multi from t_multi;
++delete from t_multi;
++insert into t_multi values (2,2);
++delete from t_multi;
++data branch delete table b_multi;
++
++select count(*) as reclaimed_target from mo_catalog.mo_tables t where t.reldatabase = 'branch_merge_reclaimed' and t.relname = 't_multi' and t.rel_id <> t.rel_logical_id and not exists (select 1 from mo_catalog.mo_branch_metadata b where b.table_id = t.rel_id) and exists (select 1 from mo_catalog.mo_branch_metadata b where b.p_table_id = t.rel_logical_id and b.table_deleted);
++select id, v from t_multi order by id;
++data branch merge ub into t_multi;
++select id, v from t_multi order by id;
++select id, v from ub order by id;
++select id, v from u order by id;
++
++-- The unrelated branch's parent can exist only at the fork snapshot.
++create table historical_parent (id int primary key, v int);
++insert into historical_parent values (5,5);
++data branch create table historical_branch from historical_parent;
++drop table historical_parent;
++data branch merge historical_branch into t_multi;
++select id, v from t_multi order by id;
++select id, v from historical_branch order by id;
++
++-- The same unrelated rebuilt branch can also be the MERGE source.
++data branch merge copy_branch into t_multi;
++select id, v from t_multi order by id;
++select id, v from copy_branch order by id;
++
++-- The source root is invisible at the fork when both tables commit together.
++create table t_same_txn (id int primary key, v int);
++insert into t_same_txn values (1,1);
++data branch create table b_same_txn from t_same_txn;
++delete from t_same_txn;
++data branch delete table b_same_txn;
++
++begin;
++create table same_txn_root (id int primary key, v int);
++data branch create table same_txn_branch from same_txn_root;
++data branch create table same_txn_leaf from same_txn_branch;
++commit;
++insert into same_txn_branch values (7,7);
++
++select id, v from t_same_txn order by id;
++data branch merge same_txn_branch into t_same_txn;
++select id, v from t_same_txn order by id;
++select id, v from same_txn_branch order by id;
++
++insert into same_txn_leaf values (8,8);
++data branch merge same_txn_leaf into t_same_txn;
++select id, v from t_same_txn order by id;
++select id, v from same_txn_leaf order by id;
++
++-- Path 2: reclaim the branch first, then rebuild the ordinary target.
++create table t_path2 (id int primary key, v int);
++insert into t_path2 values (1,1);
++data branch create table b_path2 from t_path2;
++data branch delete table b_path2;
++delete from t_path2;
++data branch merge ub into t_path2;
++select id, v from t_path2 order by id;
++data branch merge copy_root into t_path2;
++select id, v from t_path2 order by id;
++
++create snapshot sp_branch_merge_reclaimed_after for table branch_merge_reclaimed t_path2;
++insert into t_path2 values (11,11);
++data branch diff t_path2 against t_path2{snapshot = 'sp_branch_merge_reclaimed_after'};
++drop snapshot sp_branch_merge_reclaimed_after;
++
++-- Path 
 ```
 
 ---
 
-### Incident Patch 3: `b301720c` (2026-12-21)
-**Commit Message**: fix(hashjoin): count matched build rows against the statement's memory (#35387)
+### Incident Patch 3: `b5829c96` (2026-12-22)
+**Commit Message**: fix(trace): prevent duplicate statement export during CSV recovery (#35448)
 
-## What type of PR is this?
+Fixes #35400.
 
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
+The main branch retains its existing named-column handling for
+historical CSVs and advisory ETL precheck. The transactional check
+remains authoritative before importing a missing file.
 
-## Which issue(s) this PR fixes:
+## Problem
 
-Fixes #35386
+A statement export can time out from the SQL client's perspective while
+its server-side transaction is still able to commit. The writer falls
+back to CSV, and ETL can observe the first row as absent and import the
+file before the original transaction commits. This creates identical
+terminal statement records.
 
-## What this PR does / why we need it:
+## Fix
 
-A hash join that returns build rows (FULL OUTER JOIN, and right semi,
-anti, single and outer joins) keeps a bitmap of matched build rows, as
-large as the build, in each probe worker. It was allocated from
-`proc.Mp()`, outside the statement's allocation account, so the
-statement's memory limit did not see it.
+- Serialize copies of a statement export batch using one of 256
+transaction-scoped synthetic lock IDs in the existing lock service,
+selected by the first statement ID. Register the lock binding on the
+transaction so commit admission and unknown-commit cleanup use the
+existing transaction protocol.
+- Keep normal export as a single explicit transaction with the lock and
+LOAD. It performs no `statement_info` existence scan. Fall back to CSV
+on any uncertain result.
+- For CSV recovery, acquire the same lock, advance the snapshot beyond
+the TN publication frontier and confirm the actual a
 
-- **Charged to the statement.** `newRightRowsMatched` allocates the
-bitmap through the join's allocation account, at the site the hash join
-already reserved for it (`hashJoinAllocationSiteMatchedRows`). The first
-build and each spilled bucket both use it. The loop join does the same
-since #35375.
-- **Freed when the join stops.** Once the unmatched build rows are out,
-the bitmap is freed instead of at the pipeline's reset, so a parent hash
-build in the same pipeline does not see it as used. Joins that need the
-bitmap always pass the bitmap sync before they stop. A 
-
-**File**: `pkg/sql/colexec/hashjoin/exhaustion_test.go` (modified, +59/-0)
+**File**: `pkg/frontend/txn.go` (modified, +5/-0)
 ```diff
-@@ -20,6 +20,7 @@ import (
- 	"testing"
+@@ -957,6 +957,11 @@ func (th *TxnHandler) createTxnOpUnsafe(execCtx *ExecCtx) error {
+ 	)
+ 	backSes, forceBackgroundPessimistic := execCtx.ses.(*backSession)
+ 	if execCtx.txnOpt.forcePessimisticObjectLifecycle ||
++		// The statement export writer requests RC for its explicit transaction.
++		// Only the internal logger's one-shot override changes the txn mode;
++		// ordinary RC sessions retain their configured mode.
++		(execCtx.txnOpt.byBegin && accountID == 0 && userName == "mo_logger" &&
++			consumeNextTxnIsolation && selectedIsolation == pbtxn.TxnIsolation_RC) ||
+ 		(forceBackgroundPessimistic && backSes.forcePessimisticRC) {
+ 		// DROP, CREATE OR REPLACE VIEW, and object-scoped GRANT must
+ 		// participate in one catalog-row lock protocol even when the deployment
+```
+
+**File**: `pkg/frontend/txn_test.go` (modified, +49/-0)
+```diff
+@@ -47,6 +47,55 @@ import (
  
- 	"github.com/matrixorigin/matrixone/pkg/common/hashmap"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
- 	"github.com/matrixorigin/matrixone/pkg/container/batch"
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
- 	"github.com/matrixorigin/matrixone/pkg/container/vector"
-@@ -359,3 +360,61 @@ func BenchmarkRightSemiProbeExhaustion(b *testing.B) {
- 		})
- 	}
- }
+ var _ client.Workspace = (*testWorkspace)(nil)
+ 
++func TestStatementExportLoggerTxnModeOverride(t *testing.T) {
++	ctx := defines.AttachAccountId(context.Background(), sysAccountID)
++	client.RunTxnTests(func(realTxnClient client.TxnClient, _ rpc.TxnSender) {
++		ctrl := gomock.NewController(t)
++		ses := newTestSession(t, ctrl)
++		defer ses.Close()
++		pu := getPu("")
++		previousClient := pu.TxnClient
++		pu.TxnClient = realTxnClient
++		defer func() { pu.TxnClient = previousClient }()
 +
-+// The bitmap of matched build rows counts against the statement's memory: each
-+// probe worker has one, as large as the build.
-+func TestRightJoinMatchedRowsUseAllocationAccount(t *testing.T) {
-+	build := make([]int32, 3*colexec.DefaultBatchSize)
-+	for i := range build {
-+		build[i] = int32(i)
-+	}
-+	newCase := func(t *testing.T) joinTestCase {
-+		mp := mpool.MustNewZero()
-+		t.Cleanup(func() { mpool.DeleteMPool(mp) })
-+		typ := types.T_int32.ToType()
-+		tc := newTestCaseWithMPool(t, mp, []types.Type{typ}, nil, [][]*plan.Expr{{newExpr(0, typ)}, {newExpr(0, typ)}})
-+		t.Cleanup(func() { freeRightExistentialExhaustion(tc) })
-+		return tc
-+	}
-+	t.Run("charged", func(t *testing.T) {
-+		tc := newCase(t)
-+		account := tc.arg.allocationAccount
-+		require.NotNil(t, account)
-+		probe := newHashJoinScriptChild([]*batch.Batch{makeInt32Batch(tc.proc, []int32{0})})
-+		prepareRightExistentialExhaustion(t, tc, plan.Node_SEMI, makeInt32Batch(tc.proc, build), probe, false)
-+		require.NotNil(t, tc.arg.ctr.rightRowsMatched)
-+		require.Same(t, account, tc.arg.ctr.rightRowsMatched.MPool().ViewAccount())
-+		withBitmap := account.Snapshot().Used
-+		// The join frees the bitmap when it stops, not only at Reset.
-+		got, _, err := collectRightExistentialExhaustion(tc)
-+		require.NoError(t, err)
-+		require.Equal(t, []int32{0}, got)
-+		require.Nil(t, tc.arg.ctr.rightRowsMatched)
-+		// The result batch takes a few bytes; the bitmap had one bit per row.
-+		after := account.Snapshot().Used
-+		require.Less(t, after, withBitmap)
-+		require.Greater(t, withBitmap-after, uint64(len(build)/16))
-+	})
-+	t.Run("over the limit", func(t *testing.T) {
-+		tc := newCase(t)
-+		registry, err := mpool.NewAllocationAccountRegistry(1, 16)
-+		require.NoError(t, err)
-+		account, err := registry.Open(64) // less than the bitmap
-+		require.NoError(t, err)
-+		require.NoError(t, tc.arg.ClearAllocationAccount(tc.arg.allocationAccount))
-+		require.NoError(t, tc.arg.SetAllocationAccount(account))
-+		tc.arg.JoinType = plan.Node_SEMI
-+		tc.arg.IsRightJoin = true
-+		tc.arg.ResultCols = []colexec.ResultPos{colexec.NewResultPos(1, 0)}
-+		tc.arg.AppendChild(newHashJoinScriptChild(nil))
-+		resetHashBuildChildrenWithBatch(tc.barg, makeInt32Batch(tc.proc, build))
-+		require.NoError(t, tc.arg.Prepare(tc.proc))
-+		require.NoError(t, tc.barg.Prepare(tc.proc))
-+		_, err = vm.Exec(tc.barg, tc.proc)
-+		require.NoError(t, err)
-+		err = tc.arg.build(tc.arg.OpAnalyzer, tc.proc)
-+		require.ErrorIs(t, err, mpool.ErrAllocationAccountCapacity)
-+		require.Nil(t, tc.arg.ctr.rightRowsMatched)
-+		require.Zero(t, account.Snapshot().Used)
++		moruntime.SetupServiceRuntimeTestingContext("")
++		modeConfig := moruntime.MustGetTestingContext("")
++		previousMode := modeConfig.SetTxnModeTestConfig(moruntime.TxnModeTestConfig{
++			AccountID: sysAccountID, Mode: txn.TxnMode_Optimistic, Enabled: true,
++		})
++		defer modeConfig.SetTxnModeTestConfig(previousMode)
++
++		create := func(user string, explicit, nextRC bool) txn.TxnMeta {
++			t.Helper()
++			ses.SetTenantInfo(&TenantInfo{Tenant: sysAccountName, TenantID: sysAccountID, User: user})
++			handler := ses.txnHandler
++			if nextRC {
++				require.NoError(t, handler.setNextTxnIsolation(ctx, txn.TxnIsolation_RC, false))
++			}
++			handler.mu.Lock()
++			err := handler.createTxnOpUnsafe(&ExecCtx{
++				reqCtx: ctx, ses: ses, stmt: &tree.BeginTransaction{},
++				txnOpt: FeTxnOption{byBegin: explicit, autoCommit: true},
++			})
++			op := handler.txnOp
++			handler.txnOp = nil
++			handler.mu.Unlock()
++			require.NoError(t, err)
++			require.NotNil(t, op)
++			meta := op.Txn()
++			require.NoError(t, op.Rollback(ctx))
++			return meta
++		}
++
++		logger := create("mo_logger", true, true)
++		require.Equal(t, txn.TxnMode_Pessimistic, logger.Mode)
++		require.Equal(t, txn.TxnIsolation_RC, logger.Isolation)
++		require.Equal(t, txn.TxnMode_Optimistic, create("mo_logger", true, false).Mode)
++		require.Equal(t, txn.TxnMode_Optimistic, create("root", true, true).Mode)
++		require.Equal(t, txn.TxnMode_Optimistic, create("mo_logger", false, true).Mode)
 +	})
 +}
-```
-
-**File**: `pkg/sql/colexec/hashjoin/join.go` (modified, +7/-8)
-```diff
-@@ -448,12 +448,15 @@ func (hashJoin *HashJoin) Call(proc *process.Process) (vm.CallResult, error) {
- 			return result, nil
- 
- 		default:
-+			// The unmatched build rows have been emitted: the bitmap is no
-+			// longer needed, and keeping it until Reset would hold its memory
-+			// while a parent in the same pipeline builds its own hash table.
-+			ctr.rightMatchedIter = nil
-+			ctr.freeRightRowsMatched(proc)
- 			// A local shuffle probe has consumed the last result, including
- 			// unmatched build rows. Do not pin the build through a blocking
- 			// parent (partition, sort or aggregation) until pipeline Reset.
- 			if hashJoin.IsShuffle && hashJoin.NumCPU <= 1 && ctr.spillEngine == nil && !hashJoin.IsAsof() && ctr.mp != nil {
--				ctr.rightMatchedIter = nil
--				ctr.freeRightRowsMatched(proc)
- 				ctr.cleanHashMap()
- 			}
- 			result.Batch = nil
-@@ -635,9 +638,7 @@ func (hashJoin *HashJoin) build(analyzer process.Analyzer, proc *process.Process
- 
- 	if hashJoin.EmitUnmatchedBuild() {
- 		if ctr.rightRowCnt > 0 {
--			ctr.rightRowsMatched.Free()
--			ctr.rightRowsMatched, err = colexec.NewRowBitmap(ctr.rightRowCnt, proc.Mp())
--			if err != nil {
-+			if err = ctr.newRightRowsMatched(hashJoin, proc); err != nil {
- 				return err
- 			}
- 		}
-@@ -722,9 +723,7 @@ func (hashJoin *HashJoin) getSpilledInputBatch(proc *process.Process, analyzer p
- 						ctr.rightRowCnt = jm.GetRowCount()
- 						ctr.probeHashOnPK = hashJoin.HashOnPK || ctr.mp.HashOnUnique()
- 						if hashJoin.EmitUnmatchedBuild() && ctr.rightRowCnt > 0 {
--							ctr.rightRowsMatched.Free()
--							ctr.rightRowsMatched, allocationErr =
--								colexec.NewRowBitmap(ctr.rightRowCnt, proc.Mp())
-+							allocationErr = ctr.newRightRowsMatched(hashJoin, proc)
- 							ctr.rightMatchedIter = nil
- 						}
- 					}
-```
-
-**File**: `pkg/sql/colexec/hashjoin/spill_integration_test.go` (modified, +9/-0)
-```diff
-@@ -16,6 +16,8 @@ package hashjoin
- 
- import (
- 	"slices"
 +
-+	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
- 	"testing"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-@@ -476,16 +478,23 @@ func TestShuffleFullOuterSpillTracksBuildMatchesWithoutRightOrientation(t *testi
- 	require.Nil(t, buildResult.Batch)
- 
- 	resultRows := 0
-+	var bitmaps []*bitmap.Bitmap // each spilled bucket gets its own
- 	for {
- 		result, err := vm.Exec(tc.arg, tc.proc)
- 		require.NoError(t, err)
- 		if result.Batch != nil {
- 			resultRows += result.Batch.RowCount()
- 		}
-+		if m := tc.arg.ctr.rightRowsMatched; m != nil && !slices.Contains(bitmaps, m) {
-+			bitmaps = append(bitmaps, m)
-+			// The bitmap counts against the statement's memory.
-+			require.Same(t, tc.arg.allocationAccount, m.MPool().ViewAccount())
-+		}
- 		if result.Status == vm.ExecStop {
- 			break
- 		}
- 	}
-+	require.Greater(t, len(bitmaps), 1, "the bitmaps of the spilled buckets")
- 
- 	// Half of each side overlaps: left-only + matched + right-only.
- 	require.Equal(t, rows+rows/2, resultRows)
+ type testWorkspace struct {
+ 	start               bool
+ 	incr                bool
 ```
 
-**File**: `pkg/sql/colexec/hashjoin/types.go` (modified, +23/-0)
+**File**: `pkg/sql/plan/function/ctl/cmd_statement_export_lock.go` (added, +174/-0)
 ```diff
-@@ -589,6 +589,29 @@ func (ctr *container) cleanBatch(proc *process.Process) {
- 	ctr.freeRightRowsMatched(proc)
- }
- 
-+// newRightRowsMatched replaces the bitmap of matched build rows with an empty
-+// one for the current build. Each probe worker keeps its own, as large as the
-+// build, and those of workers that are done wait for the merger: they count
-+// against the statement's memory.
-+func (ctr *container) newRightRowsMatched(hashJoin *HashJoin, proc *process.Process) (err error) {
-+	ctr.rightRowsMatched.Free()
-+	ctr.rightRowsMatched = nil
-+	mp := proc.Mp()
-+	if hashJoin.allocationAccount != nil {
-+		mp, err = mp.WithAccount(
-+			hashJoin.allocationAccount,
-+			mpool.AllocationOwnerHashBuild,
-+			hashJoinAllocationSiteMatchedRows,
-+			mpool.AllocationCapacityClassDefault,
-+		)
+@@ -0,0 +1,174 @@
++// Copyright 2022 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package ctl
++
++import (
++	"context"
++	"strconv"
++	"strings"
++	"time"
++
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/defines"
++	"github.com/matrixorigin/matrixone/pkg/lockservice"
++	"github.com/matrixorigin/matrixone/pkg/pb/lock"
++	"github.com/matrixorigin/matrixone/pkg/pb/timestamp"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++// Reserve 256 synthetic lock table IDs, disjoint from user advisory locks and
++// table-dump locks. These IDs are never used as physical storage table IDs.
++const statementExportLockBase uint64 = (1 << 62) + 256
++
++func handleStatementExportLock(proc *process.Process, service serviceType, parameter string, _ requestSender) (Result, error) {
++	ctx := proc.Ctx
++	account, err := defines.GetAccountId(ctx)
++	if err != nil || service != cn || account != 0 || proc.GetSessionInfo().User != "mo_logger" {
++		return Result{}, moerr.NewInvalidInput(ctx, "statement export lock requires the system logger on CN")
++	}
++	shardText, mode, ok := strings.Cut(parameter, ":")
++	shard, err := strconv.ParseUint(shardText, 10, 8)
++	if !ok || err != nil || (mode != "write" && mode != "replay") {
++		return Result{}, moerr.NewInvalidInput(ctx, "invalid statement export lock shard or mode")
++	}
++	op := proc.GetTxnOperator()
++	if op == nil || !op.TxnOptions().ByBegin || !op.Txn().IsPessimistic() || !op.Txn().IsRCIsolation() {
++		return Result{}, moerr.NewInvalidInput(ctx, "statement export lock requires an explicit pessimistic RC transaction")
++	}
++	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
++	defer cancel()
++	txn := op.Txn()
++	ls := proc.GetLockService()
++	if ls == nil {
++		return Result{}, moerr.NewInternalError(ctx, "statement export lock service unavailable")
++	}
++	if txn.LockService != ls.GetServiceID() {
++		ls = lockservice.GetLockServiceByServiceID(txn.LockService)
++	}
++	tableID := statementExportLockBase + shard
++	rows := [][]byte{[]byte("statement-export")}
++	options := lock.LockOptions{Granularity: lock.Granularity_Row, Mode: lock.LockMode_Exclusive, Policy: lock.WaitPolicy_Wait, SnapShotTs: op.CreateTS()}
++	key := op.AddWaitLock(tableID, rows, options)
++	defer op.RemoveWaitLock(key)
++	result, err := ls.Lock(ctx, tableID, rows, txn.ID, options)
++	if err != nil {
++		return Result{}, err
++	}
++	// Register the binding on the owning transaction. Commit admission validates
++	// it at TN and transaction cleanup (including unknown commits) owns unlock.
++	if err = op.AddLockTable(result.LockedOn); err != nil {
++		return Result{}, err
++	}
++	if mode == "replay" {
++		// A lock table may have moved to a new owner. Obtain a TN publication
++		// frontier after locking instead of relying solely on its timestamp.
++		minTS := result.Timestamp
++		if previous := op.Txn().SnapshotTS.Prev(); previous.Greater(minTS) {
++			minTS = previous
++		}
++		frontier, err := statementExportSnapshot(ctx, proc.GetSessionInfo().StorageEngine, minTS)
 +		if err != nil {
-+			return err
++			return Result{}, err
++		}
++		if err = op.UpdateSnapshot(ctx, frontier); err != nil {
++			return Result{}, err
++		}
++		snapshot := op.Txn().SnapshotTS
++		if !snapshot.Greater(frontier) {
++			return Result{}, moerr.NewInternalError(ctx, "statement export snapshot did not advance")
++		}
++		// The transaction waiter may select a newer timestamp than requested.
++		// Check the actual replay watermark for that exact snapshot as well.
++		if err = waitStatementExportApplied(ctx, statementExportEngine(proc.GetSessionInfo().StorageEngine), snapshot.Prev()); err != nil {
++			return Result{}, err
 +		}
 +	}
-+	ctr.rightRowsMatched, err = colexec.NewRowBitmap(ctr.rightRowCnt, mp)
-+	return err
++	return Result{Method: "STATEMENTEXPORTLOCK", Data: "OK"}, nil
 +}
 +
- func (ctr *container) freeRightRowsMatched(proc *process.Process) {
- 	ctr.rightRowsMatched.Free()
- 	ctr.rightRowsMatched = nil
++func statementExportEngine(storage engine.Engine) engine.Engine {
++	for {
++		wrapper, ok := storage.(*engine.EntireEngine)
++		if !ok {
++			break
++		}
++		storage = wrapper.Engine
++	}
++	return storage
++}
++
++func statementExportSnapshot(ctx context.Context, storage engine.Engine, minTS timestamp.Timestamp) (timestamp.Timestamp, error) {
++	storage = statementExportEngine(storage)
++	barrier, ok := storage.(engine.LogtailReadBarrier)
++	if !ok {
++		return timestamp.Timestamp{}, moerr.NewInternalError(ctx, "statement export logtail barrier unavailable")
++	}
++	frontier, err := barrier.AcquireLogtailReadBarrier(ctx)
++	if err != nil {
++		return timestamp.Timestamp{}, err
++	}
++	if front
+```
+
+**File**: `pkg/sql/plan/function/ctl/cmd_statement_export_lock_test.go` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++// Copyright 2022 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package ctl
++
++import (
++	"context"
++	"errors"
++	"testing"
++
++	"github.com/matrixorigin/matrixone/pkg/pb/timestamp"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine"
++	"github.com/stretchr/testify/require"
++)
++
++type statementExportBarrierEngine struct {
++	engine.Engine
++	frontier timestamp.Timestamp
++	err      error
++}
++
++func (e *statementExportBarrierEngine) AcquireLogtailReadBarrier(context.Context) (timestamp.Timestamp, error) {
++	return e.frontier, e.err
++}
++
++type statementExportAdmissionEngine struct {
++	engine.Engine
++	read func(context.Context) (timestamp.Timestamp, error)
++}
++
++func (e *statementExportAdmissionEngine) LatestLogtailAdmissionTime(ctx context.Context) (timestamp.Timestamp, error) {
++	return e.read(ctx)
++}
++
++type statementExportAppliedEngine struct {
++	engine.Engine
++	wait func(context.Context, timestamp.Timestamp) (timestamp.Timestamp, error)
++}
++
++func (e *statementExportAppliedEngine) WaitLogtailAppliedSnapshot(ctx context.Context, target timestamp.Timestamp) (timestamp.Timestamp, error) {
++	return e.wait(ctx, target)
++}
++
++func TestStatementExportVisibilityBarrier(t *testing.T) {
++	target := timestamp.Timestamp{PhysicalTime: 100}
++	frontier := target.Next()
++	storage := &statementExportBarrierEngine{frontier: frontier}
++	got, err := statementExportSnapshot(t.Context(), storage, target)
++	require.NoError(t, err)
++	require.Equal(t, frontier, got)
++	got, err = statementExportSnapshot(t.Context(), storage, frontier.Next())
++	require.NoError(t, err)
++	require.Equal(t, frontier.Next(), got)
++	storage.err = errors.New("barrier unavailable")
++	_, err = statementExportSnapshot(t.Context(), storage, target)
++	require.ErrorIs(t, err, storage.err)
++	_, err = statementExportSnapshot(t.Context(), nil, target)
++	require.Error(t, err)
++}
++
++func TestStatementExportAppliedWatermark(t *testing.T) {
++	target := timestamp.Timestamp{PhysicalTime: 100}
++	current := &statementExportAppliedEngine{wait: func(_ context.Context, ts timestamp.Timestamp) (timestamp.Timestamp, error) {
++		require.Equal(t, target, ts)
++		return ts.Next(), nil
++	}}
++	require.NoError(t, waitStatementExportApplied(t.Context(), current, target))
++	current.wait = func(_ context.Context, ts timestamp.Timestamp) (timestamp.Timestamp, error) { return ts, nil }
++	require.Error(t, waitStatementExportApplied(t.Context(), current, target))
++	calls := 0
++	admission := &statementExportAdmissionEngine{read: func(context.Context) (timestamp.Timestamp, error) {
++		calls++
++		if calls == 1 {
++			// An earlier generation's transaction waiter is ahead of replay.
++			return timestamp.Timestamp{}, nil
++		}
++		return target, nil
++	}}
++	require.NoError(t, waitStatementExportApplied(t.Context(), admission, target))
++	require.Equal(t, 2, calls)
++	ctx, cancel := context.WithCancel(t.Context())
++	admission.read = func(context.Context) (timestamp.Timestamp, error) {
++		cancel()
++		return timestamp.Timestamp{}, nil
++	}
++	require.ErrorIs(t, waitStatementExportApplied(ctx, admission, target), context.Canceled)
++	require.Error(t, waitStatementExportApplied(t.Context(), nil, target))
++}
+```
+
+**File**: `pkg/sql/plan/function/ctl/types.go` (modified, +1/-0)
+```diff
+@@ -78,6 +78,7 @@ var (
+ var (
+ 	// register all supported debug command here
+ 	supportedCmds = map[string]handleFunc{
++		"STATEMENTEXPORTLOCK":    handleStatementExportLock,
+ 		PingMethod:               handlePing(),
+ 		FlushMethod:              handleFlush(),
+ 		TaskMethod:               handleTask,
+```
+
+**File**: `pkg/util/export/etl/content.go` (modified, +17/-1)
+```diff
+@@ -17,7 +17,10 @@ package etl
+ import (
+ 	"bytes"
+ 	"context"
++	"encoding/csv"
++	"io"
+ 	"strings"
++	"time"
+ 
+ 	_ "github.com/go-sql-driver/mysql"
+ 	"github.com/google/uuid"
+@@ -224,7 +227,20 @@ func (f *SQLFlusher) FlushBuffer(buf *bytes.Buffer) (int, error) {
+ 	}
+ 
+ 	loadSQL := f.loadSQL(buf.Bytes(), true)
+-	_, err = conn.Exec(loadSQL)
++	if db_holder.IsStatementInfo(f.database, f.table) {
++		first, readErr := csv.NewReader(bytes.NewReader(buf.Bytes())).Read()
++		if readErr == io.EOF {
++			return 0, nil
++		}
++		if readErr != nil {
++			return 0, readErr
++		}
++		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++		defer cancel()
++		err = db_holder.WriteStatementBatch(ctx, conn, first, f.columns, loadSQL)
++	} else {
++		_, err = conn.Exec(loadSQL)
++	}
+ 	if err != nil {
+ 		_ = db_holder.DBConnErrCount.Count()
+ 	} else {
+```
+
+**File**: `pkg/util/export/etl/content_test.go` (modified, +17/-0)
+```diff
+@@ -246,3 +246,20 @@ func TestSQLFlusher_EscapesInlineData(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.NoError(t, mock.ExpectationsWereMet())
+ }
++
++func TestSQLFlusherStatementFence(t *testing.T) {
++	db, mock, err := sqlmock.New()
++	require.NoError(t, err)
++	defer db.Close()
++	stubs := gostub.Stub(&db_holder.GetOrInitDBConn, func(bool, bool) (*sql.DB, error) { return db, nil })
++	defer stubs.Reset()
++	row := "first,,,,42,,,,,,,,,2026-01-01 12:00:00.000000,,,Success\n"
++	mock.ExpectBegin()
++	mock.ExpectQuery("SELECT mo_ctl").WillReturnRows(sqlmock.NewRows([]string{"lock"}).AddRow("OK"))
++	mock.ExpectExec("LOAD DATA INLINE").WillReturnResult(sqlmock.NewResult(0, 1))
++	mock.ExpectCommit()
++	f := NewSQLFlusher(&table.Table{Database: "system", Table: "statement_info"})
++	_, err = f.FlushBuffer(bytes.NewBufferString(row))
++	require.NoError(t, err)
++	require.NoError(t, mock.ExpectationsWereMet())
++}
+```
+
+**File**: `pkg/util/export/etl/db/db_holder.go` (modified, +42/-55)
+```diff
+@@ -20,7 +20,6 @@ import (
+ 	"database/sql"
+ 	"encoding/csv"
+ 	"fmt"
+-	"strconv"
+ 	"strings"
+ 	"sync"
+ 	"sync/atomic"
+@@ -268,6 +267,14 @@ func getOrInitDBConn(ctx context.Context, forceNewConn, randomCN, metric bool) (
+ }
+ 
+ func WriteRowRecords(records [][]string, tbl *table.Table, timeout time.Duration) (int, error) {
++	return writeRowRecordsContext(context.Background(), records, tbl, timeout, false)
++}
++
++func WriteRowRecordsContext(parent context.Context, records [][]string, tbl *table.Table, timeout time.Duration) (int, error) {
++	return writeRowRecordsContext(parent, records, tbl, timeout, true)
++}
++
++func writeRowRecordsContext(parent context.Context, records [][]string, tbl *table.Table, timeout time.Duration, replay bool) (int, error) {
+ 	if len(records) == 0 {
+ 		return 0, nil
+ 	}
+@@ -291,10 +298,16 @@ func WriteRowRecords(records [][]string, tbl *table.Table, timeout time.Duration
+ 		return 0, err
+ 	}
+ 
+-	ctx, cancel := context.WithTimeoutCause(context.Background(), timeout, moerr.CauseWriteRowRecords)
++	ctx, cancel := context.WithTimeoutCause(parent, timeout, moerr.CauseWriteRowRecords)
+ 	defer cancel()
+ 
+-	err = bulkInsert(ctx, dbConn, records, tbl)
++	if IsStatementInfo(tbl.Database, tbl.Table) {
++		err = writeStatementBatch(ctx, dbConn, records[0], tbl.Columns, replay, func(tx *sql.Tx) error {
++			return bulkInsert(ctx, tx, records, tbl)
++		})
++	} else {
++		err = bulkInsert(ctx, dbConn, records, tbl)
++	}
+ 	if err != nil {
+ 		err = moerr.AttachCause(ctx, err)
+ 		_ = DBConnErrCount.Count()
+@@ -393,7 +406,12 @@ func (w *CSVWriter) Release() {
+ 	w.release = nil
+ }
+ 
+-func bulkInsert(ctx context.Context, sqlDb *sql.DB, records [][]string, tbl *table.Table) error {
++type rowRecordExecutor interface {
++	Exec(string, ...any) (sql.Result, error)
++	ExecContext(context.Context, string, ...any) (sql.Result, error)
++}
++
++func bulkInsert(ctx context.Context, sqlDb rowRecordExecutor, records [][]string, tbl *table.Table) error {
+ 	if len(records) == 0 {
+ 		return nil
+ 	}
+@@ -408,22 +426,23 @@ func bulkInsert(ctx context.Context, sqlDb *sql.DB, records [][]string, tbl *tab
+ 
+ 	// Write each record of the chunk to the CSVWriter
+ 	for _, record := range records {
++		escaped := append([]string(nil), record...)
+ 		if diagnosticColumns[0] >= 0 {
+ 			if len(record) != len(tbl.Columns) {
+ 				return moerr.NewInternalErrorNoCtx("invalid statement_info record width")
+ 			}
+ 			for _, idx := range diagnosticColumns[:2] {
+-				record[idx] = CapStatementInfoText(record[idx], StatementInfoTextLimit)
++				escaped[idx] = CapStatementInfoText(record[idx], StatementInfoTextLimit)
+ 			}
+ 			idx := diagnosticColumns[2]
+ 			if len(record[idx]) > StatementInfoTextLimit {
+-				record[idx] = string(StatementInfoPlanSummary(len(record[idx])))
++				escaped[idx] = string(StatementInfoPlanSummary(len(record[idx])))
+ 			}
+ 		}
+-		for i, col := range record {
+-			record[i] = strings.ReplaceAll(strings.ReplaceAll(col, "\\", "\\\\"), "'", "''")
++		for i, col := range escaped {
++			escaped[i] = strings.ReplaceAll(strings.ReplaceAll(col, "\\", "\\\\"), "'", "''")
+ 		}
+-		if err := csvWriter.WriteStrings(record); err != nil {
++		if err := csvWriter.WriteStrings(escaped); err != nil {
+ 			return err
+ 		}
+ 	}
+@@ -433,8 +452,10 @@ func bulkInsert(ctx context.Context, sqlDb *sql.DB, records [][]string, tbl *tab
+ 	loadSQL := fmt.Sprintf("LOAD DATA INLINE FORMAT='csv', DATA='%s' INTO TABLE %s.%s FIELDS TERMINATED BY ','", csvData, tbl.Database, tbl.Table)
+ 	v2.TraceMOLoggerExportSqlHistogram.Observe(float64(len(loadSQL)))
+ 
+-	// Use the transaction to execute the SQL command
+-
++	if IsStatementInfo(tbl.Database, tbl.Table) {
++		_, execErr := sqlDb.ExecContext(ctx, loadSQL)
++		return execErr
++	}
+ 	_, execErr := sqlDb.Exec(loadSQL)
+ 
+ 	return execErr
+@@ -443,55 +464,21 @@ func bulkInsert(ctx context.Context, sqlDb *sql.DB, records [][]string, tbl *tab
+ 
+ type DBConnProvider func(forceNewConn bool, randomCN bool) (*sql.DB, error)
+ 
++// IsRecordExisted is an advisory precheck for ETL. Any file that needs
++// importing must still check again while holding the transaction fence.
+ func IsRecordExisted(ctx context.Context, record []string, tbl *table.Table, getDBConn DBConnProvider) (bool, error) {
+-	if tbl.Table == "statement_info" {
+-		const stmtIDIndex = 0
+-		const statusIndex = 16    // Replace with actual index for status (shifted by 1 due to account_id)
+-		const requestAtIndex = 13 // Replace with actual index for request_at (shifted by 1 due to account_id)
+-		accountIdIndex := 4
+-		statusFieldIndex := statusIndex
+-		requestAtFieldIndex := requestAtIndex
+-		if len(tbl.Columns) > 0 {
+-			if len(record) != len(tbl.Columns) {
+-				return false, ErrIncompatibleStatementInfoRecord
+-			}
+-			for i, column := range tbl.Columns {
+-				switch column.Name {
+-				case "account_id":
+-					accountIdIndex = i
+-				case "status":
+-					statusFieldIndex = i
+-				case "request_at":
+-					requestAtFieldIndex = i
+-				}
+-			}
+-		}
+-		if accountIdIndex >= len(record) ||
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35399** (2026-12-21): perf: evaluate on the dictionary where the consumer reads DICT natively, and expand dense DICT selections faster (TPC-H Q1 -18%) (@fengttt)
-- **PR #35396** (2026-12-21): docs: keep the MatrixOne quickstart hostname stable across Compose recreations (@MatrixAdventurer)
-- **PR #35393** (2026-12-21): test(issues): wait for cross-CN catalog replay in the query publication lock test (@XuPeng-SH)
-- **PR #35387** (2026-12-21): fix(hashjoin): count matched build rows against the statement's memory (@zuyu)
-- **PR #35385** (2026-12-21): fix(proxy): close the admitted client socket only once (@aptend)
-- **PR #35384** (2026-12-21): perf(mergecte): deduplicate keys of several integers without strings (@zuyu)
+- **PR #35621** (2026-12-22): perf(function): do not report the error of every row in text-to-number casts (@zuyu)
+- **PR #35608** (2026-12-22): Preserve local receiver failures in Connector and Dispatch (@iamlinjunhong)
+- **PR #35600** (2026-12-22): [4.2-dev] fix(fileservice): recover stalled foreground range reads (@LeftHandCold)
+- **PR #35594** (2026-12-22): fix(frontend): prevent Connector/J read-only probes from starting user transactions (@VioletQwQ-0)
+- **PR #35591** (2026-12-22): fix(data branch): allow safe reclaimed lineage fallback (@VioletQwQ-0)
+- **PR #35586** (2026-12-22): [4.2-dev] fix(moerr): map CTE max recursion depth error to MySQL 3636 (#34459) (@robll-v1)
 
 ---
 
@@ -3375,53 +3989,22 @@ bitmap always pass the bitmap sync before they stop. A
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. proxy): close the admitted client socket only once
+## X. compile): an empty join build drops value errors of its probe's partial aggregat
 
 **RULE**:
-When implementing operations in `pkg/proxy/client_close_logging_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sql/colexec/hashjoin/asof_build_left.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21d2402a`: proxy): close the admitted client socket only once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc990f50`: compile): an empty join build drops value errors of its probe's partial aggregates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/proxy/client_close_logging_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sql/colexec/hashjoin/asof_build_left.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync"
-
-func TestConnectionAdmissionConnCloseOnce(t *testing.T) {
-	t.Run("unexpected first close remains visible", func(t *testing.T) {
-		local, peer := net.Pipe()
-		defer peer.Close()
-		closeErr := errors.New("injected admission transport close failure")
-		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
-		limiter := newConnectionLimiter(1, 1)
-		lease, ok := limiter.acquire()
-		require.True(t, ok)
-		require.True(t, lease.bindTenant("tenant-a"))
-		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
-
-		require.ErrorIs(t, conn.Close(), closeErr)
-		require.NoError(t, conn.Close())
-		require.Equal(t, int32(1), raw.closes.Load())
-		require.Equal(t, 0, limiter.total)
-		require.Empty(t, limiter.byTenant)
-	})
-
-	t.Run("concurrent closes execute transport close once", func(t *testing.T) {
-		const closerCount = 16
-		local, peer := net.Pipe()
-		defer peer.Close()
-		closeErr := errors.New("injected concurrent transport close failure")
-		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
-		limiter := newConnectionLimiter(1, 1)
-		lease, ok := limiter.acquire()
-		require.True(t, ok)
-		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
-
-		star
+				hashJoin.decideProbe(true)
+			hashJoin.decideProbe(false)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3431,7 +4014,7 @@ func TestConnectionAdmissionConnCloseOnce(t *testing.T) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21d2402a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc990f50` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

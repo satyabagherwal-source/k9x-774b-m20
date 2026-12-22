@@ -21044,3 +21044,9 @@ Every entry in this ledger must capture:
 | `learn-github-xingkongliang-skills-manager` | `https://github.com/xingkongliang/skills-manager` | `3c22d13c` | Multi-dimensional audit evidence | 2026-12-22T12:54:59.451Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `b548535e` | Multi-dimensional audit evidence | 2026-12-22T12:55:07.815Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1741f0c3` | Multi-dimensional audit evidence | 2026-12-22T12:55:11.344Z |
+| `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-22T13:25:50.365Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `3a25ef68` | Multi-dimensional audit evidence | 2026-12-22T13:26:00.530Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `cc37f381` | Multi-dimensional audit evidence | 2026-12-22T13:26:02.471Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `dc990f50` | Multi-dimensional audit evidence | 2026-12-22T13:26:06.064Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d660e394` | Multi-dimensional audit evidence | 2026-12-22T13:26:08.377Z |
+| `learn-dom-h-46d08f25` | `project://projectdiscovery-nuclei` | `cc37f381` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-22T13:26:58.133Z |

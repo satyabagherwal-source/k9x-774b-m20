@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T12:55:22.434Z",
+  "last_updated": "2026-12-22T13:27:02.220Z",
   "total_verified_learnings": 9386,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39645,
+  "total_items": 39653,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227376,8 +227376,8 @@
       "slug": "goharbor-harbor",
       "platform": "github",
       "source_url": "https://github.com/goharbor/harbor",
-      "source_version": "f9626867",
-      "content_hash": "21e014ae9fc3b9793fafb7aab569a330b84b379a6ed4d3df21aa499f1f1cb953",
+      "source_version": "3a25ef68",
+      "content_hash": "5bc95d6f55565ac3f511b089ce8c3dda3567ec22c53e2d1defc582ccede3d32a",
       "dossier_path": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "promoted_rules": [
@@ -227470,6 +227470,11 @@
           "number": 14862,
           "title": "bump semver from 5.7.2 to 5.7.3 in /src/portal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15446,
+          "title": "bump go-oidc to v3.21.0 to skip unparseable JWKS keys",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227477,7 +227482,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:13:56.513Z",
+      "verified_at": "2026-12-22T13:25:59.998Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227531,10 +227536,10 @@
       "relative_path": "08_VERIFICATION/goharbor-harbor-verification-protocol-empirical-defect-shield-for-goharbor-harbo.md",
       "title": "Verification Protocol: Empirical Defect Shield for goharbor/harbor",
       "repository": "goharbor/harbor",
-      "source_version": "f9626867",
-      "content_hash": "2bcd3aaac723e4832c32a5e481cc204f5765b9c642b23b67a62e37eb43412566",
+      "source_version": "3a25ef68",
+      "content_hash": "d6f63b246a3a0c25e20cb7aa5e687f828919a41c720900fba56c259deaa79e0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:13:57.878Z"
+      "persisted_at": "2026-12-22T13:26:02.312Z"
     },
     "learn-github-lioensky-vcptoolbox": {
       "learning_id": "learn-github-lioensky-vcptoolbox",
@@ -227844,9 +227849,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goharbor-harbor-learnings",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "b55fc905d6b8f8ed469ea785c08fa3f26645521de2dfe9fcebbc16af7bf70f38",
+      "content_hash": "d1464ce4bff7a3a013140123d345fe759eff2c00b3a6f6751e84aba4ca3c56fa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:14:15.059Z"
+      "persisted_at": "2026-12-22T13:26:19.047Z"
     },
     "learn-huggingface-tongyi-mai-z-image-turbo": {
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
@@ -229350,8 +229355,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "042dd57d",
-      "content_hash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
+      "source_version": "dc990f50",
+      "content_hash": "6bd592e8deeda869e367fd081f83c45c7dfc47aa2e9fe47b87c99073b52e53df",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -229519,6 +229524,11 @@
           "number": 15223,
           "title": "close the admitted client socket only once",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15448,
+          "title": "an empty join build drops value errors of its probe's partial aggregat",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229526,7 +229536,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T04:58:58.816Z",
+      "verified_at": "2026-12-22T13:26:05.500Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238776,8 +238786,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "c7efa957",
-      "content_hash": "fce85b4999889b340b2ad40de8977e9d2f456225ada512a45d682bc2ca7898fd",
+      "source_version": "d660e394",
+      "content_hash": "479744f29026c4bdff5c9718f7da61f3fe6d570a699bff04057ce89602ca67f5",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239595,6 +239605,11 @@
           "number": 15439,
           "title": "Keep ARC pixels out of object states",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15449,
+          "title": "Add iterative ARC solver debugging workflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239602,7 +239617,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T11:36:18.266Z",
+      "verified_at": "2026-12-22T13:26:07.885Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239656,10 +239671,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c7efa957",
-      "content_hash": "4ef23e0d36722ae557026b990277301eb7f827c00191a7efa399defaa8122cf5",
+      "source_version": "d660e394",
+      "content_hash": "54469818b639c35ee76f1d4be9e1c5038ca0f2c0a2faaff1abd53d5aa20c2aa2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T11:36:20.160Z"
+      "persisted_at": "2026-12-22T13:26:10.178Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241088,10 +241103,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "81dc1125",
-      "content_hash": "29d2aec846efcba5812f55813651283a1cdd8dfd2c781a3ebd39a1d35b698313",
+      "source_version": "cc37f381",
+      "content_hash": "a17a26b8d7b252dd9e07e4ed05e0ea924b23d863ed2a1eed9a59284fe7995ce3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T21:52:25.620Z"
+      "persisted_at": "2026-12-22T13:26:03.550Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -241100,10 +241115,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "8850e878",
-      "content_hash": "632e06d19d145b6c6c4443d452b1f6386ecbde72b15aabd4d9baf348ccbab5f9",
+      "source_version": "cc37f381",
+      "content_hash": "a7e27c38385d8c182f88f84952aa1c3f2c48fc14ce7ffd7633df9f864f34c5e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:34:24.238Z"
+      "persisted_at": "2026-12-22T13:26:03.958Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -241860,10 +241875,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "97968e7a",
-      "content_hash": "780f7cd748f63d0631ccc55824d176eeeb3389968ebfb8931d876f22b17fe0dc",
+      "source_version": "d660e394",
+      "content_hash": "2a79061ed4c1b410b5f43d81107716ea95a01aa7f83a475cd24a552882aa95af",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T08:22:09.118Z"
+      "persisted_at": "2026-12-22T13:26:09.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -261296,9 +261311,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b60cef5b320729c8300766e0f07e058edd36f081bd7cc3dc096dd3fbaeea6a2",
+      "content_hash": "8f2e9d9f4c905f0b6858b0f56f656f7fdf7a3415fff5a072c3c9bfe3c5da7b7b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T21:52:29.993Z"
+      "persisted_at": "2026-12-22T13:27:00.296Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -261308,9 +261323,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "42e9b5c494de38b0b57a3fe02a04a0b9d8ab6be5d236cd6481981c056c0c39e7",
+      "content_hash": "3681b9f17e4a7b1d6f77aa2e21733328e641f263bc327bdfbde550e1b9f4d11d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:35:00.546Z"
+      "persisted_at": "2026-12-22T13:27:02.220Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -266236,7 +266251,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
       "source_version": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
-      "content_hash": "d8b4efd9927cf09a8ce22b6ec86f48f4b1bc207be28be5f6435fee25027ac40d",
+      "content_hash": "3885fdbe794251694c3c4b6ee286c35a7e7e20d74c88640030bfe9ce72b66d95",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md",
       "promoted_rules": [
@@ -266261,7 +266276,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:10:07.580Z",
+      "verified_at": "2026-12-22T13:25:49.880Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266278,9 +266293,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF Core Invariants",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
       "source_version": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
-      "content_hash": "d6796f5891a2c0c0c9d90acef4ced4e2394ddde13c053af256d973fd7c5f0277",
+      "content_hash": "48dd00b3a2e796ee2a320f9ee6c07cce64f255005f3e340e24e5736521f49761",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T17:10:08.488Z"
+      "persisted_at": "2026-12-22T13:25:50.893Z"
     },
     "learn-github-tableproapp-tablepro": {
       "learning_id": "learn-github-tableproapp-tablepro",
@@ -266433,9 +266448,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cf4185b3e795a40d722d6a0e0bade68c860230640f10c1855d4dcb37915cf3a",
+      "content_hash": "fca607aa16e10be65b349656e4bdb4267e29b0729a9af555e2901943b6c853be",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T17:10:31.137Z"
+      "persisted_at": "2026-12-22T13:26:13.999Z"
     },
     "candidate_directive-duckdb-keep-duckdb-s-expression-recursion-within-the-stacks-it-runs-on": {
       "item_id": "candidate_directive-duckdb-keep-duckdb-s-expression-recursion-within-the-stacks-it-runs-on",
@@ -267206,10 +267221,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "042dd57d",
-      "content_hash": "2de9741f2a059b901d2b946e3009357c6faf6693226dde5322d9b8d9e2c0355a",
+      "source_version": "dc990f50",
+      "content_hash": "541e0d624e30303a654a1c39807d593389fd6093c29e1257b66374d37afe61f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:59:00.104Z"
+      "persisted_at": "2026-12-22T13:26:07.109Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -373519,10 +373534,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c7efa957",
-      "content_hash": "ba9f7e0a430a363cf8bc477f2327fecc95ac22e847c0dbc3a7bc303204a424fc",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-22T11:36:19.795Z"
+      "source_version": "d660e394",
+      "content_hash": "a45e7f75dfa5dc4fc7577e00778c0ad48cedb75e5877fd36d34d6de799c92bce",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T13:26:09.830Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -536001,10 +536016,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-technical-construction-intelligence-goharbor-harbor-core-invaria.md",
       "title": "Technical Construction Intelligence: goharbor/harbor Core Invariants",
       "repository": "goharbor/harbor",
-      "source_version": "f9626867",
-      "content_hash": "96690432fcbe5799c523fa23a16e6aded977932d6c6b3faaa00d32bd89b54aa9",
+      "source_version": "3a25ef68",
+      "content_hash": "c919f9173aea241d76193da299f6e46b286978fc91a26e907ecd6837f8dd1e39",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T00:13:57.544Z"
+      "persisted_at": "2026-12-22T13:26:01.770Z"
     },
     "rule-14863": {
       "learning_id": "rule-14863",
@@ -536090,9 +536105,9 @@
       "title": "Technical Construction Intelligence: goharbor-harbor-learnings Core Invariants",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "5aa650a3d86fe9af80a3bc65c87bc1d160bf2622fd53fad32cef185d8a322b20",
+      "content_hash": "1bea28d2c6af585d5ab39a21240f53af36d89e29d23c799f48f7bddadc0b7565",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T00:14:14.785Z"
+      "persisted_at": "2026-12-22T13:26:18.636Z"
     },
     "rule-14865": {
       "learning_id": "rule-14865",
@@ -557304,6 +557319,108 @@
       "content_hash": "7d89276cd64ba969ffef771b18d29efca9b1ae297fb18831f8eb6061f6aeccc1",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T12:55:21.522Z"
+    },
+    "rule-15446": {
+      "learning_id": "rule-15446",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15446,
+      "title": "bump go-oidc to v3.21.0 to skip unparseable JWKS keys",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "3a25ef68",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T13:25:59.998Z"
+    },
+    "candidate_directive-bump-go-oidc-to-v3-21-0-to-skip-unparseable-jwks-keys": {
+      "item_id": "candidate_directive-bump-go-oidc-to-v3-21-0-to-skip-unparseable-jwks-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LQB6-bump-go-oidc-to-v3-21-0-to-skip-unparseable-jwks-keys.md",
+      "title": "bump go-oidc to v3.21.0 to skip unparseable JWKS keys",
+      "repository": "goharbor/harbor",
+      "source_version": "3a25ef68",
+      "content_hash": "6d9d1c023d156f36430ff569f02b68edfddb15bda32ce997b9f3653a9e0bcca2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T13:26:01.076Z"
+    },
+    "candidate_directive-test-js-compiler-scale-the-quick-script-budget-with-the-race-detector": {
+      "item_id": "candidate_directive-test-js-compiler-scale-the-quick-script-budget-with-the-race-detector",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MZME-test-js-compiler-scale-the-quick-script-budget-with-the-race-detector.md",
+      "title": "test(js/compiler): scale the quick-script budget with the race detector",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c97ce3b56f2e7c7601350f63d3d4c9b8093fb0169520d39906086cd2372adfe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T13:26:59.799Z"
+    },
+    "rule-15448": {
+      "learning_id": "rule-15448",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15448,
+      "title": "an empty join build drops value errors of its probe's partial aggregat",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "dc990f50",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T13:26:05.500Z"
+    },
+    "candidate_directive-an-empty-join-build-drops-value-errors-of-its-probe-s-partial-aggregat": {
+      "item_id": "candidate_directive-an-empty-join-build-drops-value-errors-of-its-probe-s-partial-aggregat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LULP-an-empty-join-build-drops-value-errors-of-its-probe-s-partial-aggregat.md",
+      "title": "an empty join build drops value errors of its probe's partial aggregat",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "dc990f50",
+      "content_hash": "d150dee9d3224f2ee5763e51eabf7a278013c505fffb43ef887b433a7ea6ad5b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T13:26:06.639Z"
+    },
+    "rule-15449": {
+      "learning_id": "rule-15449",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15449,
+      "title": "Add iterative ARC solver debugging workflow",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "d660e394",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T13:26:07.885Z"
+    },
+    "candidate_directive-add-iterative-arc-solver-debugging-workflow": {
+      "item_id": "candidate_directive-add-iterative-arc-solver-debugging-workflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LWCH-add-iterative-arc-solver-debugging-workflow.md",
+      "title": "Add iterative ARC solver debugging workflow",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "d660e394",
+      "content_hash": "a96608db30e9c863c894fe6abe1993052ba1088cddef40d585a9563e735a9074",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-22T13:26:08.898Z"
+    },
+    "candidate_directive-oidc-bump-go-oidc-to-v3-21-0-to-skip-unparseable-jwks-keys": {
+      "item_id": "candidate_directive-oidc-bump-go-oidc-to-v3-21-0-to-skip-unparseable-jwks-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3IH-oidc-bump-go-oidc-to-v3-21-0-to-skip-unparseable-jwks-keys.md",
+      "title": "oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dfa303927fc66bd5cf8575c26b5cae56c7ca63a0d97541a97e1310cd04bdcd82",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T13:26:18.187Z"
     }
   },
   "ai-builder-brain": {
