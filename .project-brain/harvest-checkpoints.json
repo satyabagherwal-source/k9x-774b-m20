@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T12:24:18.399Z",
+  "last_updated": "2026-12-22T12:55:11.356Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "af03656a2682b56361c5e5f87daf5ec5c4072e85b52dd87f6d93e7ddb80a1335",
-      "verified_at": "2026-12-21T21:38:43.521Z",
+      "content_hash": "7c36e699e22d10f53eab10af89dc29fb456b0b8ebf52daf37de0ca3140fdc420",
+      "verified_at": "2026-12-22T12:55:11.355Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T21:38:43.521Z"
+      "last_updated": "2026-12-22T12:55:11.355Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "c047372260d410da1fe6fbcc99fbd03c34c41c3bb80a6d07132093ad701ec098",
-      "verified_at": "2026-12-21T07:28:03.012Z",
+      "content_hash": "fbdc050911fd144c1011ada2f2840027243dbbfec3fad477b8fe251cdba1b2bb",
+      "verified_at": "2026-12-22T12:55:07.826Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T07:28:03.012Z"
+      "last_updated": "2026-12-22T12:55:07.826Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",
@@ -17226,14 +17226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-vl-2b",
-      "content_hash": "67eecb0bc5f52ace951ad401d60eaff8fe3d78698071f757b583d2e82a7ebb39",
-      "verified_at": "2026-12-16T16:53:52.685Z",
+      "content_hash": "e55661dfd4fec45412ec6cf575359ca111ec9183259e30b6e671616bc6fac12c",
+      "verified_at": "2026-12-22T12:54:56.178Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T16:53:52.685Z"
+      "last_updated": "2026-12-22T12:54:56.178Z"
     },
     "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF": {
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
@@ -23174,6 +23174,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-22T10:26:02.322Z"
+    },
+    "xingkongliang/skills-manager": {
+      "repository": "xingkongliang/skills-manager",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-xingkongliang-skills-manager",
+      "content_hash": "656deffe80f43f259345899bdd50fe9ddb7d1ffaad1d453260f0020711fd8ac6",
+      "verified_at": "2026-12-22T12:54:59.462Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-22T12:54:59.462Z"
     }
   },
   "repos": {

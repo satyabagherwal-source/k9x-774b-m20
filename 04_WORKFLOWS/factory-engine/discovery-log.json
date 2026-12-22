@@ -24751,5 +24751,20 @@
     "downloads": 11685,
     "qualityScore": 5730,
     "discoveredAt": "2026-12-22T10:23:46.805Z"
+  },
+  {
+    "name": "skills-manager",
+    "fullName": "xingkongliang/skills-manager",
+    "url": "https://github.com/xingkongliang/skills-manager",
+    "type": "github",
+    "domain": "high-perf-systems",
+    "description": "A lightweight desktop app to manage, sync, and organize AI agent skills across 50+ coding tools — Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
+    "stars": 8204,
+    "forks": 687,
+    "openIssues": 215,
+    "language": "Rust",
+    "qualityScore": 4658,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-22T12:52:26.306Z"
   }
 ]

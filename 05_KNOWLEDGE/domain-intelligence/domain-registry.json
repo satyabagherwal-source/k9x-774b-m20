@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T12:24:28.548Z",
-  "total_records": 4627,
+  "last_updated": "2026-12-22T12:55:22.002Z",
+  "total_records": 4629,
   "domains": {
     "A": {
       "total": 57,
@@ -3836,7 +3836,7 @@
       ]
     },
     "I": {
-      "total": 274,
+      "total": 276,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4111,7 +4111,9 @@
         "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-genkit-ai-genkit-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants",
-        "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-learnings-core-invarian"
+        "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-learnings-core-invarian",
+        "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-core-invariants",
+        "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-learnings-core-inv"
       ]
     },
     "J": {
@@ -10370,8 +10372,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "2411fa70b0b3fc04c03950f2da598ec79279b45be7aeee46f5b8360176ee2bda",
-      "created_at": "2026-12-21T21:38:44.325Z"
+      "content_hash": "c39a4a62f14de80a9629ac467e02cac41645f9f6a39fd4f9d810f86b27fccfff",
+      "created_at": "2026-12-22T12:55:12.242Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -14780,8 +14782,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "a29d75401fdf7bcb6d4c1cf9c79b73f7f39aec739167d71e4ba1e5f8239d4ddc",
-      "created_at": "2026-12-21T07:28:03.774Z"
+      "content_hash": "2db85fa20652a00b3de10c84979cd01335d1122993923b18d796e7083f7122ac",
+      "created_at": "2026-12-22T12:55:08.705Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -14849,8 +14851,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "216bc0bfe59ae0a8dd3d9ece75e62106217a859b2bc887b655edf31aed3a286a",
-      "created_at": "2026-12-21T07:28:13.265Z"
+      "content_hash": "016bbb56d4f9bb4e3c5d595f581b2bb03b1f25bd170ea386a0494c9592db5b7a",
+      "created_at": "2026-12-22T12:55:22.002Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -23737,8 +23739,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-VL-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-vl-2b-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-.md",
       "repository": "LiquidAI/LFM3-VL-2B",
-      "content_hash": "9784f7981d83e5ada61c81f6dff6fe94b2a8ae194447c8f12800befe702416a5",
-      "created_at": "2026-12-16T16:53:53.099Z"
+      "content_hash": "41ffa16b863b191410343e1f617f78de8a1195d6ddb9df241e1e4e6fe9dab731",
+      "created_at": "2026-12-22T12:54:56.623Z"
     },
     "DOM-D-98B9F9F9": {
       "record_id": "DOM-D-98B9F9F9",
@@ -23788,8 +23790,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-vl-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-vl-2b-learnings-research-knowledge-intelligence-hf-liquidai-lfm.md",
       "repository": "hf-liquidai-lfm3-vl-2b-learnings",
-      "content_hash": "a60e1245de5e2e13b36ffdfc7718abcec3ecfb6cdbb1199e1602b11299f66d64",
-      "created_at": "2026-12-16T16:54:12.183Z"
+      "content_hash": "63ae1920fb3c15d48720c2cca4ebbf2c2fec0745a94f043f90ac3db87d7f5f02",
+      "created_at": "2026-12-22T12:55:19.467Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-glb-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-glb-3d-coder-core-invariants",
@@ -83691,6 +83693,24 @@
       "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
       "content_hash": "2dadd0b6d067c1a6e3429c14c67a63eb70fa98697e1e98232022d4b089860cf7",
       "created_at": "2026-12-22T11:17:16.002Z"
+    },
+    "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: xingkongliang/skills-manager Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-xingkongliang-skills-manager-content-information-intelligence-xingkongliang-skil.md",
+      "repository": "xingkongliang/skills-manager",
+      "content_hash": "87a9b12f432861ed8de48f6fba8d5b9c7dc6d8ca42b00a22dfaf2c2e00f519e1",
+      "created_at": "2026-12-22T12:55:00.472Z"
+    },
+    "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-learnings-core-inv": {
+      "record_id": "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-learnings-core-inv",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: xingkongliang-skills-manager-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-xingkongliang-skills-manager-learnings-content-information-intelligence-xingkong.md",
+      "repository": "xingkongliang-skills-manager-learnings",
+      "content_hash": "7bef6c1e6ba9fdeef5dce6f3acfaff638fc710392c20d5dd590f1b767b2e3cb8",
+      "created_at": "2026-12-22T12:55:18.079Z"
     }
   }
 }

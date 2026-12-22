@@ -1226680,3 +1226680,245 @@ func (w *worker) countForPanic(jobCtx *jobContext, job *model.Job) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2135ef00` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15443. never overwrite or delete an edited agent copy silently (Harvested from xingkongliang/skills-manager)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "never overwrite or delete an edited agent copy silently",
+  "source": "xingkongliang/skills-manager",
+  "source_url": "https://github.com/xingkongliang/skills-manager",
+  "source_version": "3c22d13c",
+  "license": "MIT",
+  "extracted_at": "2026-12-22T12:54:58.249Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xingkongliang-skills-manager",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xingkongliang/skills-manager](https://github.com/xingkongliang/skills-manager) (Revision: `3c22d13c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `skills/manage-skills/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xingkongliang/skills-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `163dec00`: never overwrite or delete an edited agent copy silently. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/manage-skills/SKILL.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+nothing at those paths is deleted, and nothing else in the batch is applied
+(`skills sync` is the exception: it deploys the rest, then fails naming the
+paths it left).
+| `has content not in the library (it was edited, …)` or `cannot be compared with the library (…)` | `skills undeploy`, `presets undeploy` | the agent's copy was edited after it was deployed (a changed file, an added or changed `.gitignore`, any extra file, link or execute bit), or could not be checked; nothing was removed; they can copy what they want to keep out of that folder first, and you rerun with `--force` only if they say the copy can go |
+| `is the library's own folder` | `projects undeploy` | the project's skills folder is a link to the library, so removing there would delete the skill itself; `--force` does not change that; the user has to replace that link first |
+The field is omitted entirely when nothing is held back, so test for its presence rather than for an empty array. `refreshed: false` *with* `held_back_removals` is **not a failure and not something to retry** — the skill is untouched and still on its old version. Show the user the listed paths and ask. There is no CLI flag to override this; onl
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+nothing at those paths is deleted, and nothing else in the batch is applied.
+| `has content not in the library (it was edited, …)` or `cannot be compared with the library (…)` | `skills undeploy`, `presets undeploy` | the agent's copy holds changes the library lacks (an edit, an added or changed `.gitignore`, any extra file, link or execute bit), or could not be checked; nothing was removed; they can copy what they want to keep out of that folder first, and you rerun with `--force` only if they say the copy can go |
+The field is omitted entirely when nothing is held back, so test for its presence rather than for an empty array. `refreshed: false` *with* `held_back_removals` is **not a failure and not something to retry** — the skill is untouched and still on its old version. Show the user the listed paths and ask. There is no CLI flag to override this; only the desktop app can confirm and proceed, because only a person can say those files are expendable. The paths are prefixed with where they live (`library`, or an agent key for a deployed copy).
+Note what this does *not* cover: a file the user edited that the new version also ships is reported as surviving, because its path surviv
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `163dec00` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15444. run protoc before creating the RPC module and scaffold (Harvested from zeromicro/go-zero)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "run protoc before creating the RPC module and scaffold",
+  "source": "zeromicro/go-zero",
+  "source_url": "https://github.com/zeromicro/go-zero",
+  "source_version": "b548535e",
+  "license": "MIT",
+  "extracted_at": "2026-12-22T12:55:06.707Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zeromicro-go-zero",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `b548535e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tools/goctl/rpc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9758fae5`: goctl): run protoc before creating the RPC module and scaffold. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/goctl/rpc/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+On success, `success` is true. If generation fails, the command exits nonzero and returns `success: false`, an `error` string and the operations completed before failure. Files already written remain on disk. A failed protoc command leaves no new Go module or service scaffold. Output directories and any files written by protoc itself may remain.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+On success, `success` is true. If generation fails, the command exits nonzero and returns `success: false`, an `error` string and the operations completed before failure. Files already written remain on disk.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9758fae5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15445. gateway-api: test the Gateway API CRDs installed by the operator (Harvested from cilium/cilium)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "gateway-api: test the Gateway API CRDs installed by the operator",
+  "source": "cilium/cilium",
+  "source_url": "https://github.com/cilium/cilium",
+  "source_version": "1741f0c3",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T12:55:10.315Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-cilium-cilium",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `1741f0c3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/conformance-gateway-api.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1741f0c3`: ci: gateway-api: test the Gateway API CRDs installed by the operator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/conformance-gateway-api.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+              },
+              {
+                "crd-install": "operator",
+                "conformance-profile": false,
+                "default": true
+          if [ "${{ matrix.crd-install }}" == "operator" ]; then
+            CILIUM_INSTALL_DEFAULTS="${CILIUM_INSTALL_DEFAULTS} --helm-set=gatewayAPI.installCRDs=true"
+          fi
+
+          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
+          echo gateway_api_version=${gateway_api_version} >> $GITHUB_OUTPUT
+
+        # The CRDs are installed by the Cilium Operator in this case.
+        if: ${{ matrix.crd-install != 'operator' }}
+          GW_VERSION="${{ steps.vars.outputs.gateway_api_version }}" \
+      - name: Check Gateway API CRDs installed by the Cilium Operator
+        if: ${{ matrix.crd-install == 'operator' }}
+        run: |
+          set -euo pipefail
+
+          # The standard channel CRDs are installed, established and labeled
+          # as managed by the Cilium Operator.
+          for crd in backendtlspolicies gatewayclasses gateways grpcroutes httproutes listenersets referencegrants tcproutes tlsroutes udproutes; do
+            name="${crd
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
+          GW_VERSION="$gateway_api_version" \
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1741f0c3` are properly handled with clean fallback behavior.

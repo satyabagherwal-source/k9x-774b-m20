@@ -21040,3 +21040,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-omni-2b` | `https://huggingface.co/LiquidAI/LFM3-Omni-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T12:24:07.737Z |
 | `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `0f08174c` | Multi-dimensional audit evidence | 2026-12-22T12:24:09.551Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `8c2eb8b4` | Multi-dimensional audit evidence | 2026-12-22T12:24:18.386Z |
+| `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T12:54:56.168Z |
+| `learn-github-xingkongliang-skills-manager` | `https://github.com/xingkongliang/skills-manager` | `3c22d13c` | Multi-dimensional audit evidence | 2026-12-22T12:54:59.451Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `b548535e` | Multi-dimensional audit evidence | 2026-12-22T12:55:07.815Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1741f0c3` | Multi-dimensional audit evidence | 2026-12-22T12:55:11.344Z |

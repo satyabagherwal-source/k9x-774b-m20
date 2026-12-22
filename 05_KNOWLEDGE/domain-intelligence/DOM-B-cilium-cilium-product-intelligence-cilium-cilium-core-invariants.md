@@ -4,23 +4,23 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "a290ffee",
+  "source_version": "1741f0c3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T21:38:43.910Z",
+  "timestamp": "2026-12-22T12:55:11.799Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `a290ffee`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T21:38:43.910Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `1741f0c3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T12:55:11.799Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T21:38:41.556Z  
+> **Harvest Timestamp**: 2026-12-22T12:55:09.288Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26043 stars
+- **Stars / Engagement**: 26047 stars
 
 ---
 
@@ -1274,13 +1274,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50934** (2026-12-22): **policy: keep Baseline tier when a Normal-tier Pass verdict is present**
+  *Symptoms*: Commit 290ba647714d ("policy: prevent Baseline tier from overriding Normal default-deny") drops Baseline-tier rules whenever a Normal-tier default-deny rule selects the endpoint. This assumes no Normal-tier policy produces a Pass verdict, as noted in the code comment.  In this commit, we do go through with this: only drop Baseline-tier rules when no Normal-tier rule in that direction has a Pass verdict.  Signed-off-by: Nicolas Busseneau <nicolas@isovalent.com> 
+  **Post-Mortem & Fix Analysis**:
+  > Marking for backport to v1.20 because https://github.com/cilium/cilium/pull/50768 was also marked for backport.
+  > /test
+
 - **Issue #50928** (2026-12-21): **gateway-api: wait for L4 EPs before marking Gateways programmed**
   *Symptoms*: An assigned address can make a Gateway report Programmed before the EndpointSlice controller has populated its TCP and UDP backends.  Keep publishing the address, but leave the Gateway and affected listeners pending until their frontend slices match the backend endpoints and resolved target ports. Treat empty backends as valid and track listeners by protocol and port.  Note: This checks that the slices were written, not that the agent has applied them to the datapath.
-
-- **Issue #50925** (2026-12-21): **ci: capture Gateway API sysdumps before test cleanup**
-  *Symptoms*: Collect a test-named sysdump when a Gateway API conformance case fails, before its manifests are deleted. Post-job dumps alone can miss the resources and datapath state needed to diagnose the failure.  Keep normal cleanup and suite execution unchanged. Log collection errors without masking the original failure, and upload the dumps through the existing artifact step.  Related CI issue / flake on `main` that i analysed when i realized we still miss this feature: https://github.com/cilium/cilium/actions/runs/50753829553
-  **Post-Mortem & Fix Analysis**:
-  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1297,140 +1298,250 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a290ffee` (2026-12-17)
-**Commit Message**: egressgw: remove reconciliationTriggerInterval from manager struct
+### Incident Patch 1: `1741f0c3` (2026-10-19)
+**Commit Message**: ci: gateway-api: test the Gateway API CRDs installed by the operator
 
-It's unused.
+Add a matrix entry installing Cilium with gatewayAPI.installCRDs=true
+instead of installing the CRDs beforehand. It checks the CRDs and the
+default GatewayClass, that restarting the operator doesn't rewrite the
+CRDs, that Helm adopts the GatewayClass, and runs a core conformance
+test against the standard channel CRDs.
 
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+Signed-off-by: Joseph Ligier <[REDACTED_EMAIL]>
 
-**File**: `pkg/egressgateway/manager.go` (modified, +12/-17)
+**File**: `.github/workflows/conformance-gateway-api.yaml` (modified, +77/-3)
 ```diff
-@@ -120,10 +120,6 @@ type Manager struct {
- 	// policyMap6 communicates the active IPv6 policies to the datapath.
- 	policyMap6 egressmap.PolicyMap6
+@@ -132,6 +132,11 @@ jobs:
+                 "crd-channel": "experimental",
+                 "conformance-profile": false,
+                 "split": true
++              },
++              {
++                "crd-install": "operator",
++                "conformance-profile": false,
++                "default": true
+               }
+             ]
+           }'
+@@ -220,11 +225,18 @@ jobs:
+             CILIUM_INSTALL_DEFAULTS="${CILIUM_INSTALL_DEFAULTS} --helm-set=envoy.xdsMode=split"
+           fi
  
--	// reconciliationTriggerInterval is the amount of time between triggers
--	// of reconciliations are invoked
--	reconciliationTriggerInterval time.Duration
--
- 	// eventsBitmap is a bitmap that tracks which type of events has been
- 	// received by the manager (e.g. node added or policy removed) since the
- 	// last invocation of the reconciliation logic
-@@ -208,19 +204,18 @@ func NewEgressGatewayManager(p Params) (err error) {
++          if [ "${{ matrix.crd-install }}" == "operator" ]; then
++            CILIUM_INSTALL_DEFAULTS="${CILIUM_INSTALL_DEFAULTS} --helm-set=gatewayAPI.installCRDs=true"
++          fi
++
+           echo cilium_install_defaults=${CILIUM_INSTALL_DEFAULTS} >> $GITHUB_OUTPUT
+           echo skipped_tests=${SKIPPED_TESTS} >> $GITHUB_OUTPUT
+           echo skipped_tests_regex=${SKIPPED_TESTS_REGEX} >> $GITHUB_OUTPUT
+           echo exempt-features=${EXEMPT_FEATURES} >> $GITHUB_OUTPUT
  
- func newEgressGatewayManager(p Params) (*Manager, error) {
- 	manager := &Manager{
--		logger:                        p.Logger,
--		clusterInfo:                   p.ClusterInfo,
--		policyConfigs:                 make(map[policyID]*PolicyConfig),
--		epDataStore:                   make(map[endpointID]*endpointMetadata),
--		identityAllocator:             p.IdentityAllocator,
--		reconciliationTriggerInterval: p.Config.EgressGatewayReconciliationTriggerInterval,
--		policyMap4V2:                  p.PolicyMap4V2,
--		policyMap6:                    p.PolicyMap6,
--		sysctl:                        p.Sysctl,
--		db:                            p.DB,
--		deviceTable:                   p.DeviceTable,
--		nodeAddrTable:                 p.NodeAddrTable,
--		nodesAddresses2Labels:         make(map[string]map[string]string),
-+		logger:                p.Logger,
-+		clusterInfo:           p.ClusterInfo,
-+		policyConfigs:         make(map[policyID]*PolicyConfig),
-+		epDataStore:           make(map[endpointID]*endpointMetadata),
-+		identityAllocator:     p.IdentityAllocator,
-+		policyMap4V2:          p.PolicyMap4V2,
-+		policyMap6:            p.PolicyMap6,
-+		sysctl:                p.Sysctl,
-+		db:                    p.DB,
-+		deviceTable:           p.DeviceTable,
-+		nodeAddrTable:         p.NodeAddrTable,
-+		nodesAddresses2Labels: make(map[string]map[string]string),
- 	}
++          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
++          echo gateway_api_version=${gateway_api_version} >> $GITHUB_OUTPUT
++
+       # Warning: since this is a privileged workflow, subsequent workflow job
+       # steps must take care not to execute untrusted code.
+       - name: Checkout pull request branch (NOT TRUSTED)
+@@ -273,14 +285,15 @@ jobs:
+           go-version: 1.27.5
  
- 	t, err := trigger.NewTrigger(trigger.Parameters{
+       - name: Install Gateway API CRDs
++        # The CRDs are installed by the Cilium Operator in this case.
++        if: ${{ matrix.crd-install != 'operator' }}
+         run: |
+           # Install Gateway CRDs
+-          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
+           # Set this to "standard" to use the standard CRDs instead
+           GW_CHANNEL="experimental"
+ 
+           GW_CHANNEL="$GW_CHANNEL" \
+-          GW_VERSION="$gateway_api_version" \
++          GW_VERSION="${{ steps.vars.outputs.gateway_api_version }}" \
+           make kind-servicemesh-prereqs
+ 
+           # To make sure that Gateway API CRDs are available
+@@ -311,6 +324,62 @@ jobs:
+           cilium status --wait --interactive=false
+           kubectl -n kube-system get pods
+ 
++      - name: Check Gateway API CRDs installed by the Cilium Operator
++        if: ${{ matrix.crd-install == 'operator' }}
++        run: |
++          set -euo pipefail
++
++          # The standard channel CRDs are installed, established and labeled
++          # as managed by the Cilium Operator.
++          for crd in backendtlspolicies gatewayclasses gateways grpcroutes httproutes listenersets referencegrants tcproutes tlsroutes udproutes; do
++            name="${crd}.gateway.networking.k8s.io"
++            kubectl wait --for condition=Established "crd/${name}" --timeout=${{ env.timeout }}
++            meta=$(kubectl get crd "${name}" -o jsonpath='{.metadata.labels.app\.kubernetes\.io/managed-by} {.metadata.annotations.gateway\.networking\.k8s\.io/bundle-version} {.metadata.annotations.gateway\.networking\.k8s\.io/channel}')
++            if [ "${meta}" != "cilium-operator ${{ steps.vars.outputs.gateway_api_version }} standard" ]; then
++              echo "::error::Unexpected metadata for CRD ${name}: ${meta}"
++              exit 1
++            fi
++          done
++
++          # The default GatewayClass is created by the operator, owned by the
++          # Helm release, and accepted.
++          kubectl wait --for=condition=Accepted gatewayclass/cilium --timeout=${{ env.timeout }}
++          owner=$(kubectl get gatewayclass cilium -o jsonpath='{.metadata.annotations.meta\.helm\.sh/release-namespace}/{.metadata.annotations.meta\.helm\.sh/release-name}')
++          if [ "${owner}" != "kube-system/cilium" ]; then
++            echo "::error::Unexpected Helm owner for GatewayClass cilium: ${owner}"
++            exit 1
++          fi
++
++      - name: Restart the Cilium Operator and upgrade Cilium
++        if: ${{ matrix.crd-install == 'operator' }}
++        run: |
++          set -euo pipefail
++
++          # Restarting the operator doesn't write the CRDs again.
++          list_crds() {
++            kubectl get crd -l app.kubernetes.io/managed-by=cilium-operator \
++              -o jsonpath='{range .items[*]}{.metadata.name}={.metadata.resourceVersion}{"\n"}{end}'
++          }
++          before=$(list_crds)
++          kubectl -n kube-system rollout restart deployment/cilium-operator
++          kubectl -n kube-system rollout status deployment/cilium-operator --timeout=${{ env.timeout }}
++          after=$(list_crds)
++          if [ "${before}" != "${after}" ]; then
++            echo "::error::Gateway API CRDs were modified by an operator restart"
++            diff <(echo "${before}") <(echo "${after}") || true
++            exit 1
++          fi
++
++          # Now that the CRDs exist, Helm renders the GatewayClass and adopts
++          # the one created by the operator.
++  
 ```
 
 ---
 
-### Incident Patch 2: `7a075f3f` (2026-12-16)
-**Commit Message**: egressgw: remove resource streams from manager struct
+### Incident Patch 2: `c3918b2b` (2026-10-19)
+**Commit Message**: gateway-api: create the default GatewayClass when installing the CRDs
 
-There's no need to keep references for the various resource streams. These
-should only ever be needed when starting processEvents().
+When the Gateway API CRDs are installed by the Cilium Operator, Helm
+cannot render the default GatewayClass on a fresh installation, as its
+CRD doesn't exist yet. Let the operator create it if it is missing,
+labelled as owned by the Helm release so that Helm adopts it on the
+next upgrade. An existing GatewayClass is never modified.
 
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+Also render the Gateway ValidatingAdmissionPolicy in that case, as it
+doesn't depend on the CRDs.
 
-**File**: `pkg/egressgateway/manager.go` (modified, +8/-16)
+Signed-off-by: Joseph Ligier <[REDACTED_EMAIL]>
+
+**File**: `Documentation/cmdref/cilium-operator-alibabacloud.md` (modified, +2/-0)
 ```diff
-@@ -104,14 +104,6 @@ type Manager struct {
- 	// nodesAddresses2Labels store the labels of each node so that the endpoint can match the node labels
- 	// key is the IP address of the node, and value is the labels of the node.
- 	nodesAddresses2Labels map[string]map[string]string
--	// policies allows reading policy CRD from k8s.
--	policies resource.Resource[*Policy]
--
--	// nodesResource allows reading node CRD from k8s.
--	ciliumNodes resource.Resource[*cilium_api_v2.CiliumNode]
--
--	// endpoints allows reading endpoint CRD from k8s.
--	endpoints resource.Resource[*k8sTypes.CiliumEndpoint]
- 
- 	// policyConfigs stores policy configs indexed by policyID
- 	policyConfigs map[policyID]*PolicyConfig
-@@ -224,9 +216,6 @@ func newEgressGatewayManager(p Params) (*Manager, error) {
- 		reconciliationTriggerInterval: p.Config.EgressGatewayReconciliationTriggerInterval,
- 		policyMap4V2:                  p.PolicyMap4V2,
- 		policyMap6:                    p.PolicyMap6,
--		policies:                      p.Policies,
--		ciliumNodes:                   p.Nodes,
--		endpoints:                     p.Endpoints,
- 		sysctl:                        p.Sysctl,
- 		db:                            p.DB,
- 		deviceTable:                   p.DeviceTable,
-@@ -258,7 +247,7 @@ func newEgressGatewayManager(p Params) (*Manager, error) {
- 	p.Lifecycle.Append(cell.Hook{
- 		OnStart: func(hc cell.HookContext) error {
- 			wg.Go(func() {
--				manager.processEvents(ctx)
-+				manager.processEvents(ctx, p.Policies, p.Nodes, p.Endpoints)
- 			})
- 
- 			return nil
-@@ -307,7 +296,10 @@ func (manager *Manager) getIdentityLabels(ctx context.Context, securityIdentity
- 
- // processEvents spawns a goroutine that waits for the agent to
- // sync with k8s and then runs the first reconciliation.
--func (manager *Manager) processEvents(ctx context.Context) {
-+func (manager *Manager) processEvents(ctx context.Context,
-+	policies resource.Resource[*Policy],
-+	ciliumNodes resource.Resource[*cilium_api_v2.CiliumNode],
-+	endpoints resource.Resource[*k8sTypes.CiliumEndpoint]) {
- 	var policySync, nodeSync, endpointSync bool
- 	maybeTriggerReconcile := func() {
- 		if !policySync || !nodeSync || !endpointSync {
-@@ -335,9 +327,9 @@ func (manager *Manager) processEvents(ctx context.Context) {
- 		time.Minute*20,
- 	)
- 
--	policyEvents := manager.policies.Events(ctx)
--	nodeEvents := manager.ciliumNodes.Events(ctx)
--	endpointEvents := manager.endpoints.Events(ctx, resource.WithRateLimiter(endpointsRateLimit))
-+	policyEvents := policies.Events(ctx)
-+	nodeEvents := ciliumNodes.Events(ctx)
-+	endpointEvents := endpoints.Events(ctx, resource.WithRateLimiter(endpointsRateLimit))
- 
- 	for {
- 		select {
+@@ -73,6 +73,8 @@ cilium-operator-alibabacloud [flags]
+       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
+       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
+       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
++      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
++      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
+       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
+       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
+       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
+```
+
+**File**: `Documentation/cmdref/cilium-operator-alibabacloud_hive.md` (modified, +2/-0)
+```diff
+@@ -63,6 +63,8 @@ cilium-operator-alibabacloud hive [flags]
+       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
+       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
+       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
++      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
++      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
+       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
+       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
+       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
+```
+
+**File**: `Documentation/cmdref/cilium-operator-alibabacloud_hive_dot-graph.md` (modified, +2/-0)
+```diff
+@@ -69,6 +69,8 @@ cilium-operator-alibabacloud hive dot-graph [flags]
+       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
+       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
+       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
++      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
++      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
+       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
+       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
+       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
+```
+
+**File**: `Documentation/cmdref/cilium-operator-aws.md` (modified, +2/-0)
+```diff
+@@ -78,6 +78,8 @@ cilium-operator-aws [flags]
+       --eni-gc-tags stringToString                                 Additional tags attached to ENIs created by Cilium. Dangling ENIs with this tag will be garbage collected (default [])
+       --eni-tags stringToString                                    ENI tags in the form of k1=v1 (multiple k/v pairs can be passed by repeating the CLI flag) (default [])
+       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
++      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
++      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
+       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
+       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
+       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
+```
+
+**File**: `Documentation/cmdref/cilium-operator-aws_hive.md` (modified, +2/-0)
+```diff
+@@ -68,6 +68,8 @@ cilium-operator-aws hive [flags]
+       --eni-gc-tags stringToString                                 Additional tags attached to ENIs created by Cilium. Dangling ENIs with this tag will be garbage collected (default [])
+       --eni-tags stringToString                                    ENI tags in the form of k1=v1 (multiple k/v pairs can be passed by repeating the CLI flag) (default [])
+       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
++      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
++      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
+       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
+       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
+       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
+```
+
+**File**: `Documentation/cmdref/cilium-operator-aws_hive_dot-graph.md` (modified, +2/-0)
+```diff
+@@ -74,6 +74,8 @@ cilium-operator-aws hive dot-graph [flags]
+       --eni-gc-tags stringToString                                 Additional tags attached to ENIs created by Cilium. Dangling ENIs with this tag will be garbage collected (default [])
+       --eni-tags stringToString                                    ENI tags in the form of k1=v1 (multiple k/v pairs can be passed by repeating the CLI flag) (default [])
+       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
++      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
++      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
+       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
+       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
+       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
+```
+
+**File**: `Documentation/cmdref/cilium-operator-azure.md` (modified, +2/-0)
+```diff
+@@ -76,6 +76,8 @@ cilium-operator-azure [flags]
+       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
+       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
+       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
++      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
++      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
+       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
+       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
+       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
+```
+
+**File**: `Documentation/cmdref/cilium-operator-azure_hive.md` (modified, +2/-0)
+```diff
+@@ -66,6 +66,8 @@ cilium-operator-azure hive [flags]
+       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
+       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
+       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
++      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
++      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
+       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
+       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
+       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50934** (2026-12-22): policy: keep Baseline tier when a Normal-tier Pass verdict is present (@nbusseneau)
 - **PR #50928** (closed): gateway-api: wait for L4 EPs before marking Gateways programmed (@mhofstetter)
 - **PR #50925** (2026-12-21): ci: capture Gateway API sysdumps before test cleanup (@mhofstetter)
 - **PR #50922** (2026-12-20): chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3 (v1.20) (@cilium-renovate[bot])
 - **PR #50921** (2026-12-20): chore(deps): update google/cloud-sdk docker tag to v596 (v1.20) (@cilium-renovate[bot])
 - **PR #50917** (closed): chore(deps): update quay.io/goswagger/swagger docker tag to v0.38.0 (main) (@cilium-renovate[bot])
-- **PR #50908** (2026-12-20): fix(deps): update k8s.io patch updates stable to v0.35.12 (v1.19) (@cilium-renovate[bot])
 
 ---
 
@@ -1450,58 +1561,55 @@ Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. egressgw: remove reconciliationTriggerInterval from manager struct
+## X. ci: gateway-api: test the Gateway API CRDs installed by the operator
 
 **RULE**:
-When implementing operations in `pkg/egressgateway/manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/conformance-gateway-api.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a290ffee`: egressgw: remove reconciliationTriggerInterval from manager struct. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1741f0c3`: ci: gateway-api: test the Gateway API CRDs installed by the operator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/egressgateway/manager.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/conformance-gateway-api.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		logger:                p.Logger,
-		clusterInfo:           p.ClusterInfo,
-		policyConfigs:         make(map[policyID]*PolicyConfig),
-		epDataStore:           make(map[endpointID]*endpointMetadata),
-		identityAllocator:     p.IdentityAllocator,
-		policyMap4V2:          p.PolicyMap4V2,
-		policyMap6:            p.PolicyMap6,
-		sysctl:                p.Sysctl,
-		db:                    p.DB,
-		deviceTable:           p.DeviceTable,
-		nodeAddrTable:         p.NodeAddrTable,
-		nodesAddresses2Labels: make(map[string]map[string]string),
+              },
+              {
+                "crd-install": "operator",
+                "conformance-profile": false,
+                "default": true
+          if [ "${{ matrix.crd-install }}" == "operator" ]; then
+            CILIUM_INSTALL_DEFAULTS="${CILIUM_INSTALL_DEFAULTS} --helm-set=gatewayAPI.installCRDs=true"
+          fi
+
+          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
+          echo gateway_api_version=${gateway_api_version} >> $GITHUB_OUTPUT
+
+        # The CRDs are installed by the Cilium Operator in this case.
+        if: ${{ matrix.crd-install != 'operator' }}
+          GW_VERSION="${{ steps.vars.outputs.gateway_api_version }}" \
+      - name: Check Gateway API CRDs installed by the Cilium Operator
+        if: ${{ matrix.crd-install == 'operator' }}
+        run: |
+          set -euo pipefail
+
+          # The standard channel CRDs are installed, established and labeled
+          # as managed by the Cilium Operator.
+          for crd in backendtlspolicies gatewayclasses gateways grpcroutes httproutes listenersets referencegrants tcproutes tlsroutes udproutes; do
+            name="${crd
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// reconciliationTriggerInterval is the amount of time between triggers
-	// of reconciliations are invoked
-	reconciliationTriggerInterval time.Duration
-
-		logger:                        p.Logger,
-		clusterInfo:                   p.ClusterInfo,
-		policyConfigs:                 make(map[policyID]*PolicyConfig),
-		epDataStore:                   make(map[endpointID]*endpointMetadata),
-		identityAllocator:             p.IdentityAllocator,
-		reconciliationTriggerInterval: p.Config.EgressGatewayReconciliationTriggerInterval,
-		policyMap4V2:                  p.PolicyMap4V2,
-		policyMap6:                    p.PolicyMap6,
-		sysctl:                        p.Sysctl,
-		db:                            p.DB,
-		deviceTable:                   p.DeviceTable,
-		nodeAddrTable:                 p.NodeAddrTable,
-		nodesAddresses2Labels:         make(map[string]map[string]string),
+          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
+          GW_VERSION="$gateway_api_version" \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a290ffee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1741f0c3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

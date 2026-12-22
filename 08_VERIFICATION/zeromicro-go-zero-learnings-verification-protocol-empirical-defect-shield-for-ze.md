@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T07:28:12.693Z",
+  "timestamp": "2026-12-22T12:55:21.330Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeromicro-go-zero-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeromicro-go-zero-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T07:28:12.693Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T12:55:21.330Z`  
 > **Learning ID**: `LEARN-EVO-zeromicro-go-zero-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `8eca9df7`  
+> **Source Version**: `b548535e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T07:28:01.390Z  
+> **Timestamp**: 2026-12-22T12:55:05.709Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T07:28:01.229Z  
+> **Harvest Timestamp**: 2026-12-22T12:55:05.704Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33477 stars
+- **Stars / Engagement**: 33481 stars
 
 ---
 
@@ -1330,253 +1330,362 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `477ff4c7` (2026-12-20)
-**Commit Message**: fix(fx): skip the retry interval after the last failed attempt (#6004)
+### Incident Patch 1: `9758fae5` (2026-12-21)
+**Commit Message**: fix(goctl): run protoc before creating the RPC module and scaffold (#6009)
 
-**File**: `core/fx/retry.go` (modified, +1/-1)
+**File**: `tools/goctl/rpc/README.md` (modified, +1/-1)
 ```diff
-@@ -78,7 +78,7 @@ func retry(ctx context.Context, fn func(context.Context, int) error, opts ...Ret
- 			return berr.Err()
- 		}
+@@ -158,7 +158,7 @@ Add `--json` to any example above to print one JSON object instead of progress m
+ - `regenerated` lists existing files rewritten even when the bytes stayed the same.
+ - `preserved` lists existing files deliberately skipped, such as edited logic.
  
--		if options.interval > 0 {
-+		if options.interval > 0 && i+1 < options.times {
- 			select {
- 			case <-ctx.Done():
- 				berr.Add(ctx.Err())
+-On success, `success` is true. If generation fails, the command exits nonzero and returns `success: false`, an `error` string and the operations completed before failure. Files already written remain on disk.
++On success, `success` is true. If generation fails, the command exits nonzero and returns `success: false`, an `error` string and the operations completed before failure. Files already written remain on disk. A failed protoc command leaves no new Go module or service scaffold. Output directories and any files written by protoc itself may remain.
+ 
+ **Flags:**
+ 
 ```
 
-**File**: `core/fx/retry_test.go` (modified, +35/-0)
+**File**: `tools/goctl/rpc/generator/gen.go` (modified, +9/-7)
 ```diff
-@@ -101,6 +101,41 @@ func TestRetryWithInterval(t *testing.T) {
- 	})
+@@ -80,6 +80,11 @@ func (g *Generator) Generate(zctx *ZRpcContext) error {
+ 		return err
+ 	}
+ 
++	// Let protoc resolve imports and validate the schema before creating a module or scaffold.
++	if err := g.runProtoc(zctx); err != nil {
++		return err
++	}
++
+ 	var projectCtx *ctx.ProjectContext
+ 	if len(zctx.Module) > 0 {
+ 		projectCtx, err = ctx.PrepareWithModule(abs, zctx.Module)
+@@ -95,19 +100,16 @@ func (g *Generator) Generate(zctx *ZRpcContext) error {
+ 		return err
+ 	}
+ 
++	if err := g.setPbDir(dirCtx, zctx); err != nil {
++		return err
++	}
++
+ 	if !zctx.ClientOnly {
+ 		err = g.GenEtc(dirCtx, proto, g.cfg)
+ 		if err != nil {
+ 			return err
+ 		}
+-	}
+-
+-	err = g.GenPb(dirCtx, zctx)
+-	if err != nil {
+-		return err
+-	}
+ 
+-	if !zctx.ClientOnly {
+ 		err = g.GenConfig(dirCtx, proto, g.cfg)
+ 		if err != nil {
+ 			return err
+```
+
+**File**: `tools/goctl/rpc/generator/genpb.go` (modified, +7/-8)
+```diff
+@@ -13,13 +13,15 @@ import (
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ )
+ 
+-// GenPb generates the pb.go file, which is a layer of packaging for protoc to generate gprc,
+-// but the commands and flags in protoc are not completely joined in goctl. At present, proto_path(-I) is introduced
++// GenPb runs protoc and records the generated package directories.
+ func (g *Generator) GenPb(ctx DirContext, c *ZRpcContext) error {
+-	return g.genPbDirect(ctx, c)
++	if err := g.runProtoc(c); err != nil {
++		return err
++	}
++	return g.setPbDir(ctx, c)
  }
  
-+func TestRetryWaitsOnlyBetweenAttempts(t *testing.T) {
-+	const interval = 100 * time.Millisecond
-+	failure := errors.New("operation failed")
+-func (g *Generator) genPbDirect(ctx DirContext, c *ZRpcContext) error {
++func (g *Generator) runProtoc(c *ZRpcContext) error {
+ 	pwd, err := os.Getwd()
+ 	if err != nil {
+ 		return err
+@@ -32,10 +34,7 @@ func (g *Generator) genPbDirect(ctx DirContext, c *ZRpcContext) error {
+ 
+ 	g.log.Debug("[command]: %s", protocCmd)
+ 	_, err = execx.Run(protocCmd, pwd)
+-	if err != nil {
+-		return err
+-	}
+-	return g.setPbDir(ctx, c)
++	return err
+ }
+ 
+ // buildProtocCmd resolves all transitively imported proto files and appends
+```
+
+**File**: `tools/goctl/rpc/test/report_test.go` (modified, +25/-5)
+```diff
+@@ -57,10 +57,26 @@ func TestRPCProtocReport(t *testing.T) {
+ 		}
+ 	}
+ 	write := func(path, data string) { require.NoError(t, os.WriteFile(path, []byte(data), 0644)) }
+-	write("go.mod", "module example.com/demo\n")
+ 	const source = `syntax="proto3"; package demo; option go_package="./pb";
+  message Key {}
+  service Store { rpc Get(Key) returns(Key); `
++	const imported = `syntax="proto3"; package demo; option go_package="./pb";
++ import "common.proto";
++ service Store { rpc Get(common.Key) returns(common.Key); }`
++	write("demo.proto", imported)
++	var result map[string]any
++	require.NoError(t, json.Unmarshal([]byte(run(1, "--json")), &result))
++	require.Equal(t, false, result["success"])
++	require.Contains(t, result["error"], "common.proto")
++	require.Empty(t, result["created"])
++	require.Empty(t, result["regenerated"])
++	require.Empty(t, result["preserved"])
++	require.NoFileExists(t, "go.mod")
++	require.NoDirExists(t, "etc")
++	require.NoDirExists(t, "internal")
++	require.NoDirExists(t, "store")
 +
-+	for _, tc := range []struct {
-+		name         string
-+		attempts     int
-+		timeout      time.Duration
-+		wantCalls    int
-+		wantElapsed  time.Duration
-+		wantDeadline bool
-+	}{
-+		{"single attempt", 1, 0, 1, 0, false},
-+		{"three attempts", 3, 0, 3, 2 * interval, false},
-+		{"deadline after last failure", 1, interval / 2, 1, 0, false},
-+		{"deadline between attempts", 3, interval / 2, 1, interval / 2, true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			synctest.Test(t, func(t *testing.T) {
-+				start := time.Now()
-+				var calls int
-+				err := DoWithRetry(func() error {
-+					calls++
-+					return failure
-+				}, WithRetry(tc.attempts), WithInterval(interval), WithTimeout(tc.timeout))
++	write("go.mod", "module example.com/demo\n")
+ 	write("demo.proto", source+"}")
+ 	require.JSONEq(t, `{
+   "success": true,
+@@ -98,12 +114,16 @@ func TestRPCProtocReport(t *testing.T) {
+   "regenerated": [],
+   "preserved": []
+ }`, run(0, "--json", "--multiple", "--client-only"))
+-	write("demo.proto", source+"rpc Bad(Missing) returns(Key);}")
+-	var result map[string]any
++	// A later server write failure should still report the completed scaffold files.
++	require.NoError(t, os.MkdirAll("fresh/internal/server/storeserver.go", 0755))
++	result = nil
+ 	require.NoError(t, json.Unmarshal([]byte(run(1, "--json", "--zrpc_out=fresh")), &result))
+ 	require.Equal(t, false, result["success"])
+-	require.NotEmpty(t, result["error"])
+-	require.Equal(t, []any{"etc/demo.yaml"}, result["created"])
++	require.Contains(t, result["error"], "storeserver.go")
++	require.Equal(t, []any{
++		"etc/demo.yaml", "internal/config/config.go", "internal/logic/getlogic.go",
++		"internal/logic/putlogic.go", "internal/svc/servicecontext.go",
++	}, result["created"])
+ 	require.FileExists(t, "fresh/etc/demo.yaml")
+ 	require.Empty(t, result["preserved"])
+ 	require.Empty(t, result["regenerated"])
+```
+
+---
+
+### Incident Patch 2: `b24ee074` (2026-12-21)
+**Commit Message**: fix(goctl): reject directories at MongoDB model output paths before writing (#6007)
+
+**File**: `tools/goctl/model/internal/output/path.go` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++package output
 +
-+				assert.Equal(t, tc.wantCalls, calls)
-+				assert.Equal(t, tc.wantElapsed, time.Since(start))
-+				assert.ErrorIs(t, err, failure)
-+				assert.Equal(t, tc.wantDeadline, errors.Is(err, context.DeadlineExceeded))
++import (
++	"fmt"
++	"os"
++)
++
++// CheckPath rejects directories at model file paths before generation.
++func CheckPath(path string) error {
++	info, err := os.Stat(path)
++	if os.IsNotExist(err) {
++		return nil
++	}
++	if err != nil {
++		return err
++	}
++	if info.IsDir() {
++		return fmt.Errorf("model output %q is a directory", path)
++	}
++	return nil
++}
+```
+
+**File**: `tools/goctl/model/internal/output/path_test.go` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++package output
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestCheckPathStatError(t *testing.T) {
++	// An invalid path must not be treated as a missing file.
++	require.Error(t, CheckPath("invalid\x00.go"))
++}
++
++func TestCheckPath(t *testing.T) {
++	dir := t.TempDir()
++	require.ErrorContains(t, CheckPath(dir), "directory")
++
++	path := filepath.Join(dir, "model.go")
++	require.NoError(t, CheckPath(path))
++	require.NoError(t, os.WriteFile(path, nil, 0644))
++	require.NoError(t, CheckPath(path))
++}
+```
+
+**File**: `tools/goctl/model/mongo/generate/generate.go` (modified, +11/-1)
+```diff
+@@ -7,13 +7,16 @@ import (
+ 
+ 	"github.com/zeromicro/go-zero/tools/goctl/config"
+ 	"github.com/zeromicro/go-zero/tools/goctl/internal/version"
++	"github.com/zeromicro/go-zero/tools/goctl/model/internal/output"
+ 	"github.com/zeromicro/go-zero/tools/goctl/model/mongo/template"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/format"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/stringx"
+ )
+ 
++const errorFile = "error.go"
++
+ // Context defines the model generation data what they needs
+ type Context struct {
+ 	Types  []string
+@@ -41,9 +44,16 @@ func Do(ctx *Context) error {
+ 				return fmt.Errorf("types %q and %q generate the same file %q", prev, typ, name+".go")
+ 			}
+ 			owners[name] = typ
++			if err := output.CheckPath(filepath.Join(ctx.Output, name+".go")); err != nil {
++				return err
++			}
+ 		}
+ 	}
+ 
++	if err := output.CheckPath(filepath.Join(ctx.Output, errorFile)); err != nil {
++		return err
++	}
++
+ 	if err := generateTypes(ctx); err != nil {
+ 		return err
+ 	}
+@@ -143,7 +153,7 @@ func generateError(ctx *Context) error {
+ 		return err
+ 	}
+ 
+-	output := filepath.Join(ctx.Output, "error.go")
++	output := filepath.Join(ctx.Output, errorFile)
+ 
+ 	return util.With("error").Parse(text).GoFmt(true).SaveTo(ctx, output, false)
+ }
+```
+
+**File**: `tools/goctl/model/mongo/generate/generate_test.go` (modified, +25/-0)
+```diff
+@@ -93,3 +93,28 @@ func TestDoFilenameCollision(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestDoOutputDirectoryConflict(t *testing.T) {
++	for _, name := range []string{"user_types.go", "user_model_gen.go", "user_model.go", "error.go"} {
++		t.Run(name, func(t *testing.T) {
++			dir := t.TempDir()
++			require.NoError(t, os.Mkdir(filepath.Join(dir, name), 0755))
++			sibling := filepath.Join(dir, "order_model_gen.go")
++			require.NoError(t, os.WriteFile(sibling, []byte("original"), 0644))
++
++			err := Do(&Context{
++				Types:  []string{"Order", "User"},
++				Output: dir,
++				Cfg:    &config.Config{NamingFormat: "go_zero"},
 +			})
++			require.ErrorContains(t, err, name)
++			require.ErrorContains(t, err, "directory")
++			data, err := os.ReadFile(sibling)
++			require.NoError(t, err)
++			require.Equal(t, "original", string(data))
++			entries, err := os.ReadDir(dir)
++			require.NoError(t, err)
++			require.Len(t, entries, 2)
 +		})
 +	}
 +}
-+
- func TestRetryWithWithIgnoreErrors(t *testing.T) {
- 	ignoreErr1 := errors.New("ignore error1")
- 	ignoreErr2 := errors.New("ignore error2")
 ```
 
----
-
-### Incident Patch 2: `ee4269fd` (2026-12-20)
-**Commit Message**: fix(goctl): stop Kubernetes manifest generation when remote template cloning fails (#5994)
-
-**File**: `tools/goctl/kube/kube.go` (modified, +4/-3)
+**File**: `tools/goctl/model/sql/gen/gen.go` (modified, +3/-16)
 ```diff
-@@ -56,10 +56,11 @@ func deploymentCommand(_ *cobra.Command, _ []string) error {
- 	remote := varStringRemote
- 	branch := varStringBranch
- 	if len(remote) > 0 {
--		repo, _ := util.CloneIntoGitHome(remote, branch)
--		if len(repo) > 0 {
--			home = repo
-+		repo, err := util.CloneIntoGitHome(remote, branch)
-+		if err != nil {
-+			return fmt.Errorf("clone kube templates: %w", err)
+@@ -11,6 +11,7 @@ import (
+ 	"strings"
+ 
+ 	"github.com/zeromicro/go-zero/tools/goctl/config"
++	"github.com/zeromicro/go-zero/tools/goctl/model/internal/output"
+ 	"github.com/zeromicro/go-zero/tools/goctl/model/sql/model"
+ 	"github.com/zeromicro/go-zero/tools/goctl/model/sql/parser"
+ 	"github.com/zeromicro/go-zero/tools/goctl/model/sql/template"
+@@ -196,7 +197,7 @@ func (g *defaultGenerator) createFile(modelList map[string]*codeTuple) error {
+ 			return fmt.Errorf("tables %q and %q generate the same file %q", prev, table, base+"_gen.go")
  		}
-+		home = repo
+ 		for _, name := range []string{base + "_gen.go", base + ".go"} {
+-			if err := checkOutputPath(filepath.Join(dirAbs, name)); err != nil {
++			if err := output.CheckPath(filepath.Join(dirAbs, name)); err != nil {
+ 				return err
+ 			}
+ 		}
+@@ -208,7 +209,7 @@ func (g *defaultGenerator) createFile(modelList map[string]*codeTuple) error {
+ 		return err
+ 	}
+ 	varsPath := filepath.Join(dirAbs, varFilename+".go")
+-	if err := checkOutputPath(varsPath); err != nil {
++	if err := output.CheckPath(varsPath); err != nil {
+ 		return err
  	}
  
- 	if len(home) > 0 {
-```
-
-**File**: `tools/goctl/kube/remote_test.go` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+package kube
-+
-+import (
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
-+)
-+
-+func TestDeploymentCommandRemoteTemplates(t *testing.T) {
-+	if _, err := exec.LookPath("git"); err != nil {
-+		t.Skip("git is unavailable")
-+	}
-+
-+	oldOutput, oldTargetPort := varStringO, varIntTargetPort
-+	pathx.RegisterGoctlHome(t.TempDir())
-+	oldHome, oldRemote, oldBranch := varStringHome, varStringRemote, varStringBranch
-+	t.Cleanup(func() {
-+		pathx.RegisterGoctlHome("")
-+		varStringO, varIntTargetPort = oldOutput, oldTargetPort
-+		varStringHome, varStringRemote, varStringBranch = oldHome, oldRemote, oldBranch
-+	})
-+
-+	varStringO = filepath.Join(t.TempDir(), "deployment.yaml")
-+	varStringHome = t.TempDir()
-+	repo := filepath.Join(t.TempDir(), "templates")
-+	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
-+	require.NoError(t, os.MkdirAll(filepath.Join(repo, category), 0755))
-+	const custom = "name: custom\n"
-+	require.NoError(t, os.WriteFile(filepath.Join(repo, category, deployTemplateFile), []byte(custom), 0644))
-+	git := func(args ...string) {
-+		t.Helper()
-+		cmd := exec.Command("git", args...)
-+		cmd.Dir = repo
-+		out, err := cmd.CombinedOutput()
-+		require.NoError(t, err, "%s", out)
-+	}
-+	git("init", "-q", "-b", "custom")
-+	git("add", category)
-+	git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "fixture")
-+
-+	for _, tc := range []struct{ remote, branch string }{
-+		{repo + ".missing", ""},
-+		{repo, "missing"},
-+	} {
-+		varStringRemote, varStringBranch = tc.remote, tc.branch
-+		err := deploymentCommand(nil, nil)
-+		require.ErrorContains(t, err, "clone kube templates")
-+		var exit *exec.ExitError
-+		require.ErrorAs(t, err, &exit)
-+		require.NoFileExists(t, varStringO)
-+	}
-+
-+	varStringRemote, varStringBranch = repo, "custom"
-+	require.NoError(t, deploymentCommand(nil, nil))
-+	data, err := os.ReadFile(varStringO)
-+	require.NoError(t, err)
-+	require.Equal(t, custom, string(data))
-+}
-```
-
----
-
-### Incident Patch 3: `f07e5e15` (2026-12-20)
-**Commit Message**: fix(goctl): stop Dockerfile generation when remote template cloning fails (#5993)
-
-**File**: `tools/goctl/docker/docker.go` (modified, +3/-3)
-```diff
-@@ -53,9 +53,9 @@ func dockerCommand(_ *cobra.Command, _ []string) (err error) {
- 	branch := varStringBranch
- 	timezone := varStringTZ
- 	if len(remote) > 0 {
--		repo, _ := util.CloneIntoGitHome(remote, branch)
--		if len(repo) > 0 {
--			home = repo
-+		home, err = util.CloneIntoGitHome(remote, branch)
-+		if err != nil {
-+			return fmt.Errorf("clone docker templates: %w", err)
- 		}
- 	}
+@@ -255,20 +256,6 @@ func (g *defaultGenerator) saveModel(name, code string, overwrite bool) error {
+ 	return nil
+ }
  
+-func checkOutputPath(path string) error {
+-	info, err := os.Stat(path)
+-	if os.IsNotExist(err) {
+-		return nil
+-	}
+-	if err != nil {
+-		return err
+-	}
+-	if info.IsDir() {
+-		return fmt.Errorf("model output %q is a directory", path)
+-	}
+-	return nil
+-}
+-
+ // ret1: key-table name,value-code
+ func (g *defaultGenerator) genFromDDL(filename string, withCache, strict bool, database string) (
+ 	map[string]*codeTuple, error,
 ```
 
-**File**: `tools/goctl/docker/remote_test.go` (added, +60/-0)
+**File**: `tools/goctl/model/sql/gen/gen_test.go` (modified, +0/-5)
 ```diff
-@@ -0,0 +1,60 @@
-+package docker
-+
-+import (
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
-+)
-+
-+func TestDockerCommandRemoteTemplates(t *testing.T) {
-+	if _, err := exec.LookPath("git"); err != nil {
-+		t.Skip("git is unavailable")
-+	}
-+
-+	t.Chdir(t.TempDir())
-+	pathx.RegisterGoctlHome(t.TempDir())
-+	oldHome, oldRemote, oldBranch := varStringHome, varStringRemote, varStringBranch
-+	t.Cleanup(func() {
-+		pathx.RegisterGoctlHome("")
-+		varStringHome, varStringRemote, varStringBranch = oldHome, oldRemote, oldBranch
-+	})
-+
-+	varStringHome = t.TempDir()
-+	repo := filepath.Join(t.TempDir(), "templates")
-+	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
-+	require.NoError(t, os.MkdirAll(filepath.Join(repo, category), 0755))
-+	const custom = "FROM custom\n"
-+	require.NoError(t, os.WriteFile(filepath.Join(repo, category, dockerTemplateFile), []byte(custom), 0644))
-+	git := func(args ...string) {
-+		t.Helper()
-+		cmd := exec.Command("git", args...)
-+		cmd.Dir = repo
-+		out, err := cmd.CombinedOutput()
-+		require.NoError(t, err, "%s", out)
-+	}
-+	git("init", "-q", "-b", "custom")
-+	git("add", category)
-+	git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "fixture")
-+
-+	for _, tc := range []struct{ remote, branch string }{
-+		{repo + ".missing", ""},
-+		{repo, "missing"},
-+	} {
-+		varStringRemote, varStringBranch = tc.remote, tc.branch
-+		err := dockerCommand(nil, nil)
-+		require.ErrorContains(t, err, "clone docker templates")
-+		var exit *exec.ExitError
-+		require.ErrorAs(t, err, &exit)
-+		require.NoFileExists(t, dockerfileName)
-+	}
-+
-+	varStringRemote, varStringBranch = repo, "custom"
-+	require.NoError(t, dockerCommand(nil, nil))
-+	data, err := os.ReadFile(dockerfileName)
-+	require.NoError(t, err)
-+	require.Equal(t, custom, string(data))
-+}
+@@ -264,8 +264,3 @@ func TestModelOutputDirectoryConflict(t *testing.T) {
+ 		})
+ 	}
+ }
+-
+-func TestCheckOutputPathStatError(t *testing.T) {
+-	// An invalid path must not be treated as a missing file.
+-	require.Error(t, checkOutputPath("invalid\x00.go"))
+-}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6005** (2026-12-21): fix(goctl): reject directories at SQL model output paths before writing (@kevwan)
-- **PR #6004** (2026-12-20): fix(fx): skip the retry interval after the last failed attempt (@CL0UD6LOCK)
-- **PR #6002** (2026-12-20): feat(goctl): report RPC generation file operations with --json (@kevwan)
-- **PR #6001** (2026-12-20): feat(goctl): inspect RPC methods and expected Go files without protoc (@kevwan)
-- **PR #6000** (2026-12-20): feat(goctl): include declared API fields in inspect JSON with --types (@kevwan)
-- **PR #5999** (2026-12-20): feat(goctl): report server-sent events in api inspect JSON (@kevwan)
+- **PR #6015** (closed): chore(deps): bump k8s.io/apimachinery from 0.35.9 to 0.38.0 (@dependabot[bot])
+- **PR #6014** (closed): chore(deps): bump k8s.io/client-go from 0.35.9 to 0.38.0 (@dependabot[bot])
+- **PR #6013** (2026-12-21): chore(deps): bump github/codeql-action from 4.39.6 to 4.39.7 (@dependabot[bot])
+- **PR #6012** (closed): chore(deps): bump golang.org/x/mod from 0.38.0 to 0.44.0 in /tools/goctl (@dependabot[bot])
+- **PR #6011** (closed): chore(deps): bump go.etcd.io/etcd/client/v3 from 3.6.14 to 3.7.5 (@dependabot[bot])
+- **PR #6010** (2026-12-21): docs(goctl): explain response verification and RPC failure behavior (@kevwan)
 
 ---
 
@@ -1596,31 +1705,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fx): skip the retry interval after the last failed attempt
+## X. goctl): run protoc before creating the RPC module and scaffold
 
 **RULE**:
-When implementing operations in `core/fx/retry.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/goctl/rpc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `477ff4c7`: fx): skip the retry interval after the last failed attempt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9758fae5`: goctl): run protoc before creating the RPC module and scaffold. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/fx/retry.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/goctl/rpc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if options.interval > 0 && i+1 < options.times {
+On success, `success` is true. If generation fails, the command exits nonzero and returns `success: false`, an `error` string and the operations completed before failure. Files already written remain on disk. A failed protoc command leaves no new Go module or service scaffold. Output directories and any files written by protoc itself may remain.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if options.interval > 0 {
+On success, `success` is true. If generation fails, the command exits nonzero and returns `success: false`, an `error` string and the operations completed before failure. Files already written remain on disk.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `477ff4c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9758fae5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

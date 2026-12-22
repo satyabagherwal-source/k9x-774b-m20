@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T12:24:28.087Z",
+  "last_updated": "2026-12-22T12:55:21.522Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179462,6 +179462,59 @@
       "source_repo": "pingcap-tidb-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-EKS6-ddl-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-I7VH",
+      "directive_title": "never overwrite or delete an edited agent copy silently",
+      "source_repo": "xingkongliang-skills-manager-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I7VH-never-overwrite-or-delete-an-edited-agent-copy-silently.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-I0O9",
+      "directive_title": "run protoc before creating the RPC module and scaffold",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "b548535e",
+      "staged_file": "11_INBOX/candidate-directives/CD-I0O9-run-protoc-before-creating-the-rpc-module-and-scaffold.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-I3EE",
+      "directive_title": "gateway-api: test the Gateway API CRDs installed by the operator",
+      "source_repo": "cilium/cilium",
+      "source_commit": "1741f0c3",
+      "staged_file": "11_INBOX/candidate-directives/CD-I3EE-gateway-api-test-the-gateway-api-crds-installed-by-the-operator.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-B59880",
+      "directive_title": "never overwrite or delete an edited agent copy silently",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "xingkongliang-skills-manager",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B59880-never-overwrite-or-delete-an-edited-agen.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-IAWH",
+      "directive_title": "goctl): run protoc before creating the RPC module and scaffold",
+      "source_repo": "zeromicro-go-zero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IAWH-goctl-run-protoc-before-creating-the-rpc-module-and-scaffold.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",

@@ -21007,3 +21007,7 @@
 | `CYCLE-20261222-E52F` | `2026-12-22T12:24:07.719Z` | `LiquidAI/LFM3-Omni-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md` | Yes (`f0146d2e...`) |
 | `CYCLE-20261222-E6H5` | `2026-12-22T12:24:09.545Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15441` | Yes (`3facee07...`) |
 | `CYCLE-20261222-EDAK` | `2026-12-22T12:24:18.380Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15442` | Yes (`ecf09cf6...`) |
+| `CYCLE-20261222-HRC2` | `2026-12-22T12:54:56.162Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`e55661df...`) |
+| `CYCLE-20261222-HTV9` | `2026-12-22T12:54:59.445Z` | `xingkongliang/skills-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15443` | Yes (`656deffe...`) |
+| `CYCLE-20261222-I0BL` | `2026-12-22T12:55:07.809Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15444` | Yes (`fbdc0509...`) |
+| `CYCLE-20261222-I31M` | `2026-12-22T12:55:11.338Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15445` | Yes (`7c36e699...`) |

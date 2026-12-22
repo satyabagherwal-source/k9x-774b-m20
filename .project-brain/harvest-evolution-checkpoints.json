@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T12:24:29.312Z",
+  "last_updated": "2026-12-22T12:55:22.825Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -2308,7 +2308,7 @@
       "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
-      "processed_at": "2026-12-21T07:28:11.643Z",
+      "processed_at": "2026-12-22T12:55:19.998Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2983,7 +2983,7 @@
       "staged_for_review": 1
     },
     "hf-liquidai-lfm3-vl-2b-learnings.md": {
-      "processed_at": "2026-12-16T16:54:11.711Z",
+      "processed_at": "2026-12-22T12:55:18.923Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5201,9 +5201,14 @@
       "processed_at": "2026-12-22T10:26:59.104Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "xingkongliang-skills-manager-learnings.md": {
+      "processed_at": "2026-12-22T12:55:16.121Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12930,
+  "total_dossiers_evaluated": 12933,
   "total_canonical_promoted": 1154,
-  "total_staged_for_review": 9589
+  "total_staged_for_review": 9591
 }

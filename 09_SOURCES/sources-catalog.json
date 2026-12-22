@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "a290ffee",
+    "sourceVersion": "1741f0c3",
     "license": "Apache-2.0",
-    "contentHash": "af03656a2682b56361c5e5f87daf5ec5c4072e85b52dd87f6d93e7ddb80a1335",
-    "lastHarvestedAt": "2026-12-21T21:38:43.511Z",
+    "contentHash": "7c36e699e22d10f53eab10af89dc29fb456b0b8ebf52daf37de0ca3140fdc420",
+    "lastHarvestedAt": "2026-12-22T12:55:11.344Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "8eca9df7",
+    "sourceVersion": "b548535e",
     "license": "MIT",
-    "contentHash": "c047372260d410da1fe6fbcc99fbd03c34c41c3bb80a6d07132093ad701ec098",
-    "lastHarvestedAt": "2026-12-21T07:28:03.002Z",
+    "contentHash": "fbdc050911fd144c1011ada2f2840027243dbbfec3fad477b8fe251cdba1b2bb",
+    "lastHarvestedAt": "2026-12-22T12:55:07.815Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
@@ -11455,8 +11455,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
     "sourceVersion": "hf-liquidai-lfm3-vl-2b",
     "license": "Open-Source",
-    "contentHash": "67eecb0bc5f52ace951ad401d60eaff8fe3d78698071f757b583d2e82a7ebb39",
-    "lastHarvestedAt": "2026-12-16T16:53:52.666Z",
+    "contentHash": "e55661dfd4fec45412ec6cf575359ca111ec9183259e30b6e671616bc6fac12c",
+    "lastHarvestedAt": "2026-12-22T12:54:56.168Z",
     "learningId": "learn-huggingface-liquidai-lfm3-vl-2b"
   },
   "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf": {
@@ -15308,5 +15308,15 @@
     "contentHash": "0d6b695d3b438f76d9e9e730f0f5ba5eb44912a3e9b69693711ce95466e743f0",
     "lastHarvestedAt": "2026-12-22T10:26:02.310Z",
     "learningId": "learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4"
+  },
+  "xingkongliang-skills-manager": {
+    "repository": "xingkongliang/skills-manager",
+    "platform": "github",
+    "sourceUrl": "https://github.com/xingkongliang/skills-manager",
+    "sourceVersion": "3c22d13c",
+    "license": "MIT",
+    "contentHash": "656deffe80f43f259345899bdd50fe9ddb7d1ffaad1d453260f0020711fd8ac6",
+    "lastHarvestedAt": "2026-12-22T12:54:59.451Z",
+    "learningId": "learn-github-xingkongliang-skills-manager"
   }
 }
