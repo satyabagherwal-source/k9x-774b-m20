@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T07:06:36.750Z",
+  "last_updated": "2026-12-22T07:22:11.178Z",
   "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39528,
+  "total_items": 39532,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222268,8 +222268,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "73851134",
-      "content_hash": "a411d6f2a25d7826175ca3743f978813d3bdf18604b4d41bea574f59c76bb465",
+      "source_version": "201fe206",
+      "content_hash": "81a1854108cddfe7f9dafc977e267ddf6dbb09b180fb43dd884b400f8ad92245",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -222417,6 +222417,11 @@
           "number": 15024,
           "title": "short-circuit vector search when the filter admits no rows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15408,
+          "title": "ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from s",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222424,7 +222429,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T18:39:42.756Z",
+      "verified_at": "2026-12-22T07:21:59.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222478,10 +222483,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "73851134",
-      "content_hash": "76f68af4b2b33c84fdd7d6b6ca7b9038b8b736ae55b6b0002e4967ff5c97364d",
+      "source_version": "201fe206",
+      "content_hash": "d58249845ce0e0c776dd8abf6bbfd3f249b52c4a90fef98791fd8bb8debc69d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:39:44.073Z"
+      "persisted_at": "2026-12-22T07:22:01.736Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -222766,9 +222771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d0f02ab740bf7a64eef22f13f9a7ff7830d20995f1a5a1e8660f0968a460828",
+      "content_hash": "cc27db18390788c61409e8a7bd0ac4a92ab51aea481d94345750332374d16ce8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T10:18:41.321Z"
+      "persisted_at": "2026-12-22T07:22:11.178Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -301338,7 +301343,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
       "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
-      "content_hash": "bc0ce822890ce76478fadd6125462ea2c7a6471ce1f764d939670e919b65f106",
+      "content_hash": "8abf812c402772d4aa423092e59c41a71c0494763823fffdceca0ae5d48529a1",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
       "promoted_rules": [
@@ -301363,7 +301368,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T11:38:12.795Z",
+      "verified_at": "2026-12-22T07:21:44.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301380,9 +301385,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
       "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
-      "content_hash": "f65d2b202c571fbba0edd42df5e5d0c7c7afddd8ac98bd8786ea78d4a8d77a10",
+      "content_hash": "8e422d838381ca63b56f28642ef5e594aa2712ea768824660bb2606b38305a91",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:02:02.637Z"
+      "persisted_at": "2026-12-22T07:21:45.529Z"
     },
     "rule-9026": {
       "learning_id": "rule-9026",
@@ -301418,9 +301423,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e15fcdb469645b13a66d8909632ec9a015daecbf43e7b731a0fd55c527c66cc6",
+      "content_hash": "3af863bd40053d2923c8ef1ce3384926d886a330e71a904805de610ef81abd88",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:02:20.617Z"
+      "persisted_at": "2026-12-22T07:22:05.753Z"
     },
     "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf": {
       "learning_id": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
@@ -322690,10 +322695,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "73851134",
-      "content_hash": "8ce1cc810703bbec2544b0e4f0ab337e59905fb7191f49aa2899f965b0a2cca9",
+      "source_version": "201fe206",
+      "content_hash": "a434fdc003d68a75353aac0e748670f9b1794062a3a4e7fa885b991d2810b618",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T18:39:43.793Z"
+      "persisted_at": "2026-12-22T07:22:01.248Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -335190,13 +335195,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "597c9c32",
-      "content_hash": "d9729328d123e8039eecc0edf6bbffef0247639e1b8549ccf9dae7d7841a7d70",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "b9439cf1",
+      "content_hash": "5734a250fc11f9f6e18fa6644fdb426eb94278ee4f181b1ad2e5fc8d9c22dd65",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -335362,6 +335367,11 @@
           "number": 15306,
           "title": "bump version to v3.28.55 [skip-release] [skip ci]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15407,
+          "title": "bump version to v3.28.57 [skip-release] [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -335369,7 +335379,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T17:32:58.821Z",
+      "verified_at": "2026-12-22T07:21:54.228Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -335394,13 +335404,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "597c9c32",
-      "content_hash": "a2523ae4e83d8dfe76a561968679722c13f149c7bc9d78279bf1c66248fe7949",
+      "source_version": "b9439cf1",
+      "content_hash": "1e175d84316c93a7635e11c8a066389b2f72b5bfb72f38c27236a5f3a2d4fe18",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:33:00.496Z"
+      "persisted_at": "2026-12-22T07:21:56.379Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -335474,9 +335484,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4360ab876857e4c77491b8b25e72ec2bc978f76b9601fd3c8a54b79cf2f4b9d",
+      "content_hash": "2d5674c2e74b7ba5fdaad41a9ffba1c67b48d7470b12d0e0d6d6b13598a0ae17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T03:50:28.460Z"
+      "persisted_at": "2026-12-22T07:22:08.014Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -343351,9 +343361,9 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "2696e5217701153e0c0c41fde7e6b67d5aa5de0ddc70f406fd16f401aaf74255",
+      "content_hash": "91eae2c3a2854f024f3837e376fb0a53ca38c4b30122d89fdd44d367e3ddfc90",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T22:54:24.294Z"
+      "persisted_at": "2026-12-22T07:22:10.703Z"
     },
     "rule-9884": {
       "learning_id": "rule-9884",
@@ -343388,10 +343398,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "7f7229e9",
-      "content_hash": "ad55d4328a3169e3013c199cfe1b0576e22b0c397226a71ca431c9c5304dae74",
+      "source_version": "b9439cf1",
+      "content_hash": "555608ce50eaafeb94a2cf462fc625ae4abde07e9234ccc29b2c7c64d1393c81",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T03:50:15.444Z"
+      "persisted_at": "2026-12-22T07:21:55.848Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -344160,9 +344170,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "61b19ed7f904c9ab3001c93eeade2008c036221b0307f0f7e32c614b2882a10a",
+      "content_hash": "05d5645480ba8d17f31ef81622934deb4eae6ca18fe470fc0c49e7b84708ec1e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T03:50:28.141Z"
+      "persisted_at": "2026-12-22T07:22:07.574Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -555558,6 +555568,58 @@
       "content_hash": "851a29592b09fd279af43e5dd82d6bf9fd6b18bf7296ef6df9530194e793e991",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T06:53:04.912Z"
+    },
+    "rule-15407": {
+      "learning_id": "rule-15407",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15407,
+      "title": "bump version to v3.28.57 [skip-release] [skip ci]",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "b9439cf1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T07:21:54.228Z"
+    },
+    "candidate_directive-bump-version-to-v3-28-57-skip-release-skip-ci": {
+      "item_id": "candidate_directive-bump-version-to-v3-28-57-skip-release-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LR1S-bump-version-to-v3-28-57-skip-release-skip-ci.md",
+      "title": "bump version to v3.28.57 [skip-release] [skip ci]",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ac1d754a0566cd973cef35f18847f6f2b2e1d75d83aec102cafd793096bbdeb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T07:22:07.026Z"
+    },
+    "rule-15408": {
+      "learning_id": "rule-15408",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15408,
+      "title": "ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from s",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "201fe206",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T07:21:59.641Z"
+    },
+    "candidate_directive-ci-rust-engine-drop-the-c-ci-workflows-and-build-the-gate-c-reference-from-s": {
+      "item_id": "candidate_directive-ci-rust-engine-drop-the-c-ci-workflows-and-build-the-gate-c-reference-from-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LTHU-ci-rust-engine-drop-the-c-ci-workflows-and-build-the-gate-c-reference-from-s.md",
+      "title": "ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from s",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c0d1d10ec040b16edd81d0e983378ee25d61f0199b6eebd59dbb27efdc37ea48",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T07:22:10.195Z"
     }
   },
   "ai-builder-brain": {

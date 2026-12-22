@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "73851134",
+    "sourceVersion": "201fe206",
     "license": "Apache-2.0",
-    "contentHash": "a411d6f2a25d7826175ca3743f978813d3bdf18604b4d41bea574f59c76bb465",
-    "lastHarvestedAt": "2026-12-19T18:39:43.151Z",
+    "contentHash": "81a1854108cddfe7f9dafc977e267ddf6dbb09b180fb43dd884b400f8ad92245",
+    "lastHarvestedAt": "2026-12-22T07:22:00.249Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -10675,8 +10675,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "bc0ce822890ce76478fadd6125462ea2c7a6471ce1f764d939670e919b65f106",
-    "lastHarvestedAt": "2026-12-16T11:38:13.178Z",
+    "contentHash": "8abf812c402772d4aa423092e59c41a71c0494763823fffdceca0ae5d48529a1",
+    "lastHarvestedAt": "2026-12-22T07:21:45.041Z",
     "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf"
   },
   "makecindy-cindy": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "7f7229e9",
+    "sourceVersion": "b9439cf1",
     "license": "Apache-2.0",
-    "contentHash": "84ddb64ca4e8d59ce338c131f0279d14af460193ea7e00381fe11fd5b41fbad0",
-    "lastHarvestedAt": "2026-12-21T03:50:14.770Z",
+    "contentHash": "5734a250fc11f9f6e18fa6644fdb426eb94278ee4f181b1ad2e5fc8d9c22dd65",
+    "lastHarvestedAt": "2026-12-22T07:21:54.834Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

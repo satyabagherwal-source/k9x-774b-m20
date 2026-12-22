@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T06:53:09.034Z",
+  "updated_at": "2026-12-22T07:22:09.575Z",
   "stats": {
-    "total_discovered": 21630,
-    "approved_pending_harvest": 20565,
+    "total_discovered": 21633,
+    "approved_pending_harvest": 20568,
     "harvested_count": 0,
     "rejected_count": 1065,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20512,
-      "OFFICIAL_DOCUMENTATION": 663,
+      "COMMUNITY_AND_EXPERT": 20513,
+      "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 168,
@@ -468436,6 +468436,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
         "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-CE1A86927185": {
+      "id": "SRC-CE1A86927185",
+      "url": "https://docs.github.com/zh/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows",
+      "title": "https://docs.github.com/zh/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T07:22:09.016Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
+        "fileName": "infiniflow-infinity-learnings.md"
+      }
+    },
+    "SRC-9AE7A93B46E4": {
+      "id": "SRC-9AE7A93B46E4",
+      "url": "https://docs.github.com/en/actions/using-jobs/using-concurrency",
+      "title": "https://docs.github.com/en/actions/using-jobs/using-concurrency",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T07:22:09.294Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
+        "fileName": "infiniflow-infinity-learnings.md"
+      }
+    },
+    "SRC-43BA1E75D62F": {
+      "id": "SRC-43BA1E75D62F",
+      "url": "https://pypi.tuna.tsinghua.edu.cn/simple",
+      "title": "https://pypi.tuna.tsinghua.edu.cn/simple",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T07:22:09.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
+        "fileName": "infiniflow-infinity-learnings.md"
       }
     }
   }

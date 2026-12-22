@@ -20991,3 +20991,6 @@ Every entry in this ledger must capture:
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `b4cf8549` | Multi-dimensional audit evidence | 2026-12-22T06:52:52.508Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `66906666` | Multi-dimensional audit evidence | 2026-12-22T06:52:58.799Z |
 | `learn-huggingface-ornith-ai-ornith-1-5-122b` | `https://huggingface.co/ornith-ai/Ornith-1.5-122B` | `hf-ornith-` | Multi-dimensional audit evidence | 2026-12-22T07:06:19.343Z |
+| `learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf` | `https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-22T07:21:45.041Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `b9439cf1` | Multi-dimensional audit evidence | 2026-12-22T07:21:54.834Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `201fe206` | Multi-dimensional audit evidence | 2026-12-22T07:22:00.249Z |

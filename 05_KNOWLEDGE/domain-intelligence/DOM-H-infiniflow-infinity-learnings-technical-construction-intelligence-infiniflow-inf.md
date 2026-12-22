@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T22:54:23.751Z",
+  "timestamp": "2026-12-22T07:22:09.954Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infiniflow-infinity-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infiniflow-infinity-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T22:54:23.751Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T07:22:09.954Z`  
 > **Learning ID**: `LEARN-EVO-infiniflow-infinity-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow-infinity-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `28a00a56`  
+> **Source Version**: `201fe206`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:54:16.124Z  
+> **Timestamp**: 2026-12-22T07:21:57.909Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:54:16.118Z  
+> **Harvest Timestamp**: 2026-12-22T07:21:57.901Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4797 stars
+- **Stars / Engagement**: 4803 stars
 
 ---
 
@@ -1409,450 +1409,811 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `68b4cdae` (2026-12-15)
-**Commit Message**: perf(rust-engine): speed up crash recovery (#3654)
+### Incident Patch 1: `d30c3af8` (2026-12-22)
+**Commit Message**: ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from source (#3679)
 
-**File**: `python/restart_test/test_cross_engine_typed_embedding.py` (added, +85/-0)
+**File**: `.github/mergify.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,85 @@
-+"""Typed Float32 embeddings: WAL replay -> Rust checkpoint -> C++ read.
-+
-+The crash test next door only counts rows. This one writes known Float32
-+vectors, keeps them in the WAL (the phase never calls `flush_data`), kills the
-+Rust process, lets the Rust binary replay the WAL into its typed buffer and
-+checkpoint, then opens the same directory with the C++ reference and compares
-+every element. That is the path a typed WAL frame takes when it is later
-+written to a block: replay -> typed buffer -> checkpoint -> block file.
-+"""
-+
-+import os
-+import shutil
-+import time
-+
-+import pytest
-+from bytes_common import (
-+    CPP_BIN,
-+    ROOT,
-+    RUST_BIN,
-+    _spawn_and_run,
-+    _wait_port_free,
-+    _write_config,
-+)
-+from infinity.common import ConflictType
-+
-+TABLE = "typed_embedding_crash"
-+DIM = 4
-+ROWS = 8
-+
-+
-+def _vectors():
-+    # Exactly representable in float32, so a correct round trip is exact.
-+    return [[float(i), i + 0.25, -float(i), 1.5] for i in range(ROWS)]
-+
-+
-+def _write_only_wal(conn):
-+    db = conn.get_database("default_db")
-+    db.drop_table(TABLE, ConflictType.Ignore)
-+    t = db.create_table(
-+        TABLE,
-+        {"id": {"type": "int"}, "vec": {"type": f"vector,{DIM},float"}},
-+        ConflictType.Error,
-+    )
-+    t.insert([{"id": i, "vec": v} for i, v in enumerate(_vectors())])
-+    # No `flush_data`: the rows and the table record stay in the WAL, and the
-+    # generated config disables the checkpoint timer.
-+    time.sleep(1)
-+
-+
-+def _recover_and_checkpoint(conn):
-+    # Opening the directory replays the WAL; this checkpoint writes the blocks.
-+    conn.flush_data()
-+    time.sleep(1)
-+
-+
-+def _read_and_compare(conn):
-+    t = conn.get_database("default_db").get_table(TABLE)
-+    data, _, _ = t.output(["id", "vec"]).to_result()
-+    got = sorted(zip(data["id"], data["vec"]), key=lambda pair: pair[0])
-+    assert len(got) == ROWS, f"the reference read {len(got)} of {ROWS} rows"
-+    for row, (seq, vector) in enumerate(got):
-+        assert int(seq) == row, f"row {row} has id {seq}"
-+        assert [float(x) for x in vector] == pytest.approx(_vectors()[row], abs=1e-6), (
-+            f"row {row}: {vector} != {_vectors()[row]}"
-+        )
-+
-+
-+@pytest.mark.skipif(
-+    not os.access(CPP_BIN, os.X_OK), reason=f"{CPP_BIN} is not executable"
-+)
-+@pytest.mark.skipif(
-+    not os.access(RUST_BIN, os.X_OK), reason=f"{RUST_BIN} is not executable"
-+)
-+def test_typed_embeddings_survive_a_wal_replay_and_a_checkpoint():
-+    root = os.path.join(ROOT, "typed_embedding_crash")
-+    _wait_port_free()
-+    shutil.rmtree(root, ignore_errors=True)
-+    _write_config("rust", root, 5433)
-+    # Phase 1: rows only in the WAL, then SIGKILL.
-+    _spawn_and_run("rust", root, _write_only_wal)
-+    # Phase 2: the same Rust binary replays the WAL and checkpoints.
-+    _spawn_and_run("rust", root, _recover_and_checkpoint, graceful=True)
-+    # Phase 3: the reference reads the checkpointed blocks.
-+    _write_config("cpp", root, 5432)
-+    _spawn_and_run("cpp", root, _read_and_compare, graceful=True)
+@@ -7,7 +7,7 @@ pull_request_rules:
+     conditions:
+       # Mergify receives an PR event(`opened`, `reopened` and etc.), does some actions(`queue` here) if following conditions are all true.
+       - "#approved-reviews-by>=2"
+-      # `tests` is the workflow name of .github/workflows/tests.yml; the
++      # `tests` is the aggregate job in .github/workflows/rust_engine.yml; the
+       # earlier `debug_tests` / "release_tests and benchmark" conditions named
+       # checks no workflow produces, so the rule could never fire.
+       - "check-success=tests"
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/column.rs` (modified, +32/-0)
+**File**: `.github/workflows/rust_engine.yml` (modified, +48/-47)
 ```diff
-@@ -337,6 +337,38 @@ pub(crate) fn encode_value(
-     encode_value_with_shape(type_text, embedding_shape(type_text), column_type, value)
- }
+@@ -2,9 +2,8 @@ name: rust_engine
  
-+/// One embedding cell's stored bytes, written **straight from the `f32`s** the
-+/// buffer's side map holds.
-+///
-+/// The text route renders `[a,b,c]` and parses every element back, which for a
-+/// 1024-dimension column is 1024 formats and 1024 parses per row - twice per
-+/// checkpoint, once here and once in the parse. A cell that is already typed
-+/// pays neither. The bytes are the ones `encode_value_with_shape` produces for
-+/// the same vector: `dim` elements, zero-padded/truncated, raw little-endian,
-+/// including the `BIT` packing.
-+pub(crate) fn encode_embedding_f32(dim: usize, elem: i32, vector: &[f32]) -> Vec<u8> {
-+    if elem == 0 {
-+        // `BIT`: `ceil(dim/8)` bytes, value `j` at byte `j/8`, bit `j%8`,
-+        // LSB-first - the same packing the text arm does.
-+        let mut bytes = vec![0u8; embedding_size(elem, dim)];
-+        for k in 0..dim.min(vector.len()) {
-+            if vector[k] != 0.0 {
-+                bytes[k / 8] |= 1 << (k % 8);
-+            }
-+        }
-+        return bytes;
-+    }
-+    let mut bytes = Vec::with_capacity(embedding_size(elem, dim));
-+    for k in 0..dim {
-+        push_embedding_element(
-+            &mut bytes,
-+            elem,
-+            vector.get(k).copied().unwrap_or(0.0) as f64,
-+        );
-+    }
-+    bytes
-+}
-+
- /// [`encode_value`] with the column's embedding shape already resolved.
- ///
- /// `embedding_shape` upper-cases the whole type string, so calling it per cell
+ # CI for the Rust rewrite (RUST_REWRITE_PLAN.md M0/M6).
+ #
+-# This workflow tests the rewrite alone: the reference engine, the
+-# cross-engine format gate and the C++ suites belong to the reference's own
+-# workflows (tests.yml / slow_tests.yml), so nothing here builds C++.
++# This workflow tests the rewrite. The nightly slow lane builds the C++
++# reference for the Gate C cross-engine suites; the other lanes build no C++.
+ #
+ # Each suite is written once and run per architecture; every trigger covers
+ # both amd64 and arm64. `macos` builds the workspace on Apple Silicon, and the
+@@ -202,9 +201,8 @@ jobs:
+         working-directory: ${{ github.workspace }}
+         run: |
+           # The Ubuntu archive does not carry clang-format-20 on every image;
+-          # apt.llvm.org publishes it. When neither works the C++ job is
+-          # skipped (code_static_check still runs clang-format-20 in the
+-          # builder container).
++          # apt.llvm.org publishes it. When neither works, C++ formatting is
++          # skipped.
+           sudo apt-get update -qq
+           sudo apt-get install -y -qq clang-format-20 || true
+           if ! command -v clang-format-20 >/dev/null 2>&1; then
+@@ -1185,10 +1183,9 @@ jobs:
+           retention-days: 7
+ 
+   slow:
+-    # slow_tests.yml runs, nightly, what a pull request never pays for:
+-    # SLOW_-marked gtests, repeated kill -9 loops, sanitizer builds, MinIO,
+-    # the cross-engine byte suites (they need the C++ binary) and Gate E.
+-    # The port's equivalents live here.
++    # Nightly/manual slow lane: ignored/slow Rust cases, repeated kill -9
++    # loops, sanitizer builds, MinIO, Gate E and the cross-engine suites
++    # (C++ reference built below).
+     #
+     # The sanitizer surface is deliberately narrow: nine crates are
+     # #![forbid(unsafe_code)], there is no `unsafe impl`, and the only unsafe
+@@ -1201,9 +1198,6 @@ jobs:
+     runs-on: ubuntu-latest
+     permissions:
+       contents: read
+-      # `gh run download` below fetches the reference binary from the tests
+-      # workflow's artifact.
+-      actions: read
+     steps:
+       - uses: actions/checkout@v6
+         with:
+@@ -1292,9 +1286,8 @@ jobs:
+           RUSTFLAGS="-Zsanitizer=address" cargo test --target x86_64-unknown-linux-gnu \
+             -p storage --lib
+       - name: Ignored tests (every ignored case, reported)
+-        # These mirror the reference's DISABLED_/SLOW_ gtests, which
+-        # slow_tests.yml runs nightly, plus the cases the unit lane drops for its
+-        # wall time: the ColBERT-SaR training ports and the `rabitq::tests::diag_*`
++        # These cover the cases the unit lane drops for its wall time: the
++        # ColBERT-SaR training ports and the `rabitq::tests::diag_*`
+         # diagnostics. Each `#[ignore]` carries a category prefix, and the test's
+         # own body names the reference case it mirrors:
+         #
+@@ -1365,27 +1358,41 @@ jobs:
+         # the script falls back to comparing the engine against itself, which
+         # cannot detect a regression.
+         run: rust_engine/scripts/run_gate_e.sh rust_engine/golden/cpp_0.7.4_bench.txt
++      - name: Free disk space for the C++ reference build
++        run: |
++          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk /opt/ghc /opt/hostedtoolcache/CodeQL
++          df -h /
++      - name: Restore C++ sccache cache
++        uses: actions/cache@v4
++        with:
++          path: .cpp-sccache
++          key: cpp-sccache-debug-amd64-${{ github.sha }}
++          restore-keys: |
++            cpp-sccache-debug-amd64-
++      - name: Build the C++ reference (Gate C)
++        # The cross-engine suites need the C++ reference; build the debug
++        # `infinity` target with the x64 builder image.
++        run: |
++          mkdir -p .cpp-sccache
++          docker run -d --name infinity_builder \
++            -v "${PWD}:/infinity" \
++            -v "${PWD}/resource:/usr/share/infinity/resource" \
++            -v "${PWD}/.cpp-sccache:/sccache-cache" \
++            infiniflow/infinity-x64-x64-v2-builder:latest
++          docker cp "$(command -v sccache)" infinity_builder:/usr/local/bin/sccache
++          docker exec infinity_builder chmod +x /usr/local/bin/sccache
++          docker exec infinity_builder bash -c "cp /infinity/.github/workflows/x64-x64-libstdc++.modules.json /x86_64-linux-gnu/lib/gcc/x86_64-linux-gnu/15.2.0/libstdc++.modules.json"
++          docker exec -e SCCACHE_DIR=/sccache-cache infinity_builder bash -c "git config --global safe.directory \"*\" && cd /infinity && rm -rf cmake-build-debug && mkdir -p cmake-build-debug && SYS_ROOT=/x86_64-linux-gnu/x86_64-linux-gnu/sysroot/ GCC_TOOLCHAIN=/x86_64-linux-gnu cmake -G Ninja -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20 -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache -DCMAKE_TOOLCHAIN_FILE=\$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=\$PWD/cma
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +417/-45)
+**File**: `.github/workflows/slow_tests.yml` (removed, +0/-510)
 ```diff
-@@ -100,6 +100,44 @@ pub(crate) enum RowCells<'a> {
-     /// back. On a 960-dimension column that round trip is 19 KB of text per
-     /// row, twice (the render and the parse), for a 3.8 KB slot.
-     Slots(Vec<Option<Vec<u8>>>),
-+    /// A buffered row whose embedding columns are still **typed**: the
-+    /// `Value`s plus `(column position, f32s)` for the cells the append
-+    /// buffer's side map holds.
-+    ///
-+    /// The cell's `Value` is `Value::Null` (a placeholder that keeps every
-+    /// column vector `len()` long), so the encoder must ask for the vector
-+    /// itself - rendering it here would put the cost the typed buffer just
-+    /// removed straight back into the checkpoint.
-+    ///
-+    /// The placeholder is also safe for the block filter: it builds no boundary
-+    /// on an embedding column (`fast_rough_filter::variant_of` returns `None`
-+    /// for it and `add_row` skips that slot).
-+    BorrowedTyped {
-+        values: &'a Vec<Value>,
-+        typed: &'a [(usize, Vec<f32>)],
-+    },
-+}
-+
-+pub(crate) enum BufferedVectorCell {
-+    Typed(Vec<f32>),
-+    Stored(Value),
-+}
-+
-+impl BufferedVectorCell {
-+    pub(crate) fn into_vector(self, bit: bool) -> Option<Vec<f32>> {
-+        match self {
-+            Self::Typed(vector) => Some(vector),
-+            Self::Stored(Value::Str(text)) if bit => Some(
-+                crate::parse_bit_leaves(&text)
-+                    .into_iter()
-+                    .flatten()
-+                    .map(|bit| bit as f32)
-+                    .collect(),
-+            ),
-+            Self::Stored(Value::Str(text)) => Some(crate::parse_vec_f32(&text)),
-+            Self::Stored(_) => None,
-+        }
-+    }
+@@ -1,510 +0,0 @@
+-name: slow_tests
+-
+-on:
+-  # Schedule the workflow to run at 00:30 UTC+8 every day
+-  # https://docs.github.com/zh/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule
+-  schedule:
+-    - cron: '30 16 * * *' # utc-8: 16:30
+-  # The only difference between pull_request and pull_request_target is the context in which the workflow runs:
+-  # — pull_request_target workflows use the workflow files from the default branch, and secrets are available.
+-  # — pull_request workflows use the workflow files from the pull request branch, and secrets are unavailable.
+-  pull_request:
+-    types: [ synchronize, ready_for_review, labeled ]
+-    paths-ignore:
+-      - 'docs/**'
+-      - '*.md'
+-      - '*.mdx'
+-
+-permissions:
+-  contents: read
+-  actions: read
+-  checks: write
+-  statuses: write
+-
+-# https://docs.github.com/en/actions/using-jobs/using-concurrency
+-concurrency:
+-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'slow-test' && format('-ignore-{0}', github.run_id) || '' }}
+-  cancel-in-progress: true
+-
+-jobs:
+-  download_code:
+-    name: download_code
+-    if: ${{ github.event_name != 'pull_request' || (github.event.pull_request.draft == false && contains(github.event.pull_request.labels.*.name, 'slow-test') && (github.event.action != 'labeled' || github.event.label.name == 'slow-test')) }}
+-    runs-on: [ "self-hosted", "slow-test" ]
+-    steps:
+-      - name: Ensure workspace ownership
+-        if: ${{ !cancelled() && !failure() }}
+-        run: |
+-          echo "Workflow triggered by ${GITHUB_EVENT_NAME}"
+-          if [[ ${GITHUB_EVENT_NAME} == 'pull_request' ]]; then
+-            echo "PR labels: ${{ join(github.event.pull_request.labels.*.name, ', ') }}"
+-          fi
+-          echo "chown -R ${USER} ${GITHUB_WORKSPACE}" && sudo chown -R ${USER} ${GITHUB_WORKSPACE}
+-
+-      - name: Check out code
+-        uses: actions/checkout@v6
+-        with:
+-          ref: ${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && format('refs/pull/{0}/merge', github.event.pull_request.number) || github.sha }}
+-          fetch-depth: 0
+-          fetch-tags: false
+-          submodules: recursive
+-
+-      - name: Backup code
+-        run: |
+-          tar --create --gzip --file=infinity.tgz .git $(git ls-files --recurse-submodules)
+-          ARTIFACTS_DIR=${RUNNER_WORKSPACE_PREFIX}/artifacts/${GITHUB_REPOSITORY}/${GITHUB_RUN_ID}
+-          echo "ARTIFACTS_DIR=${ARTIFACTS_DIR}" >> ${GITHUB_ENV}
+-          rm -rf ${ARTIFACTS_DIR} && mkdir -p ${ARTIFACTS_DIR} && cp infinity.tgz ${ARTIFACTS_DIR}/
+-
+-  debug_build:
+-    name: debug_build
+-    runs-on: [ "self-hosted", "infinity-build" ]
+-    needs: download_code
+-    steps:
+-      - name: Prepare code
+-        if: ${{ !cancelled() && !failure() }}
+-        run: |
+-          echo "chown -R ${USER} ${GITHUB_WORKSPACE}" && sudo chown -R ${USER} ${GITHUB_WORKSPACE}
+-          ARTIFACTS_DIR=${RUNNER_WORKSPACE_PREFIX}/artifacts/${GITHUB_REPOSITORY}/${GITHUB_RUN_ID}
+-          echo "ARTIFACTS_DIR=${ARTIFACTS_DIR}" >> ${GITHUB_ENV}
+-          tar --extract --gzip --file=${ARTIFACTS_DIR}/infinity.tgz && git reset --hard && git clean -ffdx
+-
+-      - name: Start builder container
+-        if: ${{ !cancelled() && !failure() }}
+-        run: |
+-          BUILDER_CONTAINER=infinity_build_$(od -An -N4 -tx4 /dev/urandom | tr -d ' ')
+-          echo "BUILDER_CONTAINER=${BUILDER_CONTAINER}" >> ${GITHUB_ENV}
+-          TZ=${TZ:-$(readlink -f /etc/localtime | awk -F '/zoneinfo/' '{print $2}')}
+-          sudo docker run --privileged -d --name ${BUILDER_CONTAINER} -e TZ=${TZ} -e UV_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple -v ${PWD}:/infinity -v ${PWD}/resource:/usr/share/infinity/resource infiniflow/infinity_builder:ubuntu22_clang20
+-
+-      - name: Build debug version
+-        if: ${{ !cancelled() && !failure() }}
+-        run: sudo docker exec ${BUILDER_CONTAINER} bash -c "git config --global safe.directory \"*\" && cd /infinity && rm -rf cmake-build-debug && mkdir -p cmake-build-debug && cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug -S /infinity -B /infinity/cmake-build-debug && cmake --build /infinity/cmake-build-debug -j 6 --target infinity test_main"
+-
+-      - name: Build debug-tsan version
+-        if: ${{ !cancelled() && !failure() }}
+-        run: sudo docker exec ${BUILDER_CONTAINER} bash -c "git config --global safe.directory \"*\" && cd /infinity && rm -rf cmake-build-debug-tsan && mkdir -p cmake-build-debug-tsan && cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug -DENABLE_SANITIZER_THREAD=ON -S /infinity -B /infinity/cmake-build-debug-tsan && cmake --build /infinity/cmake-build-debug-tsan -j 6 --target infinity"
+-
+-      - name: Build debug-ubsan version
+-        if: ${{ !cancelled() && !failure() }}
+-        run: sudo docker exec ${BUILDER_CONTAINER} bash -c "git config --global safe.dir
+```
+
+**File**: `AGENTS.md` (modified, +0/-1)
+```diff
+@@ -58,7 +58,6 @@ supported way — and the only one CI uses — is to build inside a builder imag
+ 
+ | Image | Triplet | Arch | Used by |
+ |---|---|---|---|
+-| `infiniflow/infinity-x64-x64-v2-builder:latest` | `x64-linux-v2` | x86-64 (AVX2) | `tests.yml` (PR/push tests) |
+ | `infiniflow/infinity-x64-x64-v3-builder:latest` | `x64-linux-v3` | x86-64-v3 | `release.yml` (release packaging) |
+ | `infiniflow/infinity-x64-arm64-builder:latest` | `arm64-linux` | aarch64 | cross-compile |
+ 
+```
+
+**File**: `rust_engine/docs/MANUAL_ACCEPTANCE.md` (modified, +3/-3)
+```diff
+@@ -100,7 +100,7 @@ cd ..
+ ls -l cmake-build-reldeb/src/infinity
+ ```
+ 
+-参考版如果不存在，用 CI builder 镜像重编（`.github/workflows/tests.yml` 的 `reldeb_amd64_benchmark_build`），
++参考版如果不存在，用 release builder 镜像按 `scripts/ymake.sh rd infinity` 重编，
+ 不要拿 debug 版和 release 版比。两端的构建类型必须写进记录：参考 `RelWithDebInfo`，重写版 `--release`。
+ 
+ ### 2.3 依赖
+@@ -206,7 +206,7 @@ mkdir -p .scratch/manual/{ft,ft33,knn,bytes,bin}
+ （`bmw_long_query_ut` 的 8 个在其中）不通过就是行为差异。`#[ignore]` 的理由串是分类依据，写法见
+ [`TEST_AUDIT.md`](TEST_AUDIT.md) 开头。
+ 
+-`.github/workflows/tests.yml` 的 `reldeb_amd64_benchmark` 是参考版自己的 SIFT 黄金基线：
++`reldeb_amd64_benchmark` 是参考版自己的 SIFT 黄金基线（原 CI workflow 已删除，需要本地复现）：
+ `knn_import_benchmark` + `knn_query_benchmark`，1 线程和 8 线程。`tools/perf_sift.py` 把同一组语句
+ 改成走 SQL/PG 协议，因此同一台机上可以同时跑 C++ 和 Rust，而不是拿两套客户端比。
+ 
+@@ -273,7 +273,7 @@ mark() { echo "MARK $1 $(date +%s.%N)" >> "${RSS:?set RSS first}"; }
+ | `test_cross_engine_bytes_30_segments.py` | 多段、压缩、cleanup、15 万行一次 COPY | 8.39M/16.7M HUGE、33M 的段布局 sanity |
+ | `test_cross_engine_bytes_40_wal.py` / `_50_mutations.py` | WAL 帧、删除/更新/崩溃后恢复 | 33M 导入/建索引中途 kill -9（§9） |
+ | `test_multiple_index_types_import.py`（5.toml） | 9,999 行 × 25 轮、8 列 6 索引，长导入 | 33M 全文的长时间导入/内存曲线 |
+-| `tools/perf_sift.py` + CI `reldeb_amd64_benchmark` | C++ SIFT 1M 黄金、SQL 口径 | SIFT/GIST 1M、LSP-HNSW/暴力、峰值内存、互读 |
++| `tools/perf_sift.py` + `reldeb_amd64_benchmark`（本地复现） | C++ SIFT 1M 黄金、SQL 口径 | SIFT/GIST 1M、LSP-HNSW/暴力、峰值内存、互读 |
+ | `tools/run_index_bench.sh`（`index-types`／`secondary-*`） | 2 万–20 万行的各索引 build/query | 不在本文放大；只作为小规模交叉核对 |
+ 
+ ## 4 通用测量方法
+```
+
+**File**: `scripts/ymake.sh` (modified, +9/-9)
+```diff
+@@ -12,7 +12,7 @@
+ # Outside a checkout it stops with an error instead of guessing a path.
+ #
+ # The image and every cmake argument are copied from
+-# .github/workflows/tests.yml (build) and release.yml (packaging), so a local
++# .github/workflows/release.yml (packaging), so a local
+ # build resolves its dependencies exactly the way CI does. The parts that
+ # matter, and that are easy to get wrong:
+ #
+@@ -55,7 +55,7 @@ sys_root="/x86_64-linux-gnu/x86_64-linux-gnu/sysroot/"
+ gcc_toolchain="/x86_64-linux-gnu/"
+ stdlib_modules_json="/x86_64-linux-gnu/lib/gcc/x86_64-linux-gnu/15.2.0/libstdc++.modules.json"
+ # The checkout copy placed at $stdlib_modules_json inside the container,
+-# exactly as tests.yml does it.
++# exactly as the release workflow does it.
+ stdlib_modules_source=".github/workflows/x64-x64-libstdc++.modules.json"
+ 
+ # Resolve the checkout root from the current directory, or stop. Two marker
+@@ -120,7 +120,7 @@ function get_link_pool_size() {
+ function create_container() {
+     docker rm -f $container 2>/dev/null
+     TZ=$(readlink -f /etc/localtime | awk -F '/zoneinfo/' '{print $2}')
+-    # Same mounts as tests.yml, plus $HOME and the checkout root so both are
++    # Same mounts as the CI builder, plus $HOME and the checkout root so both are
+     # visible at the same paths inside the container. When the checkout is not
+     # under $HOME it needs its own mount, or cmake would be handed a path that
+     # does not exist there. Deliberately absent: any mount over
+@@ -140,9 +140,9 @@ function create_container() {
+     fix_stdlib_modules
  }
  
- impl RowCells<'_> {
-@@ -112,6 +150,7 @@ impl RowCells<'_> {
-             // `slot()` first and only falls back here for a column the row
-             // does not carry.
-             RowCells::Slots(_) => std::borrow::Cow::Borrowed(""),
-+            RowCells::BorrowedTyped { values, .. } => value_cell_text(values, col),
-         }
-     }
+-# libstdc++'s C++23 module metadata is not in the image; tests.yml copies it
+-# from the checkout into the sysroot. Doing it here means `ymake init` works on
+-# a fresh container without a separate step.
++# libstdc++'s C++23 module metadata is not in the image; the CI builder
++# workflow copies it from the checkout into the sysroot. Doing it here means
++# `ymake init` works on a fresh container without a separate step.
+ function fix_stdlib_modules() {
+     if docker exec "$container" bash -c \
+         "cp '$root/$stdlib_modules_source' '$stdlib_modules_json'" 2>/dev/null; then
+@@ -236,9 +236,9 @@ function ymake() {
+         init)
+             rm -rf "$build_dir" 2>/dev/null || sudo rm -rf "$build_dir"
+             mkdir -p "$build_dir"
+-            # The cmake line from tests.yml, with the build directory and type
+-            # parameterised. $VCPKG_ROOT is expanded inside the container, so it
+-            # stays escaped here.
++            # The cmake line from the CI release build, with the build directory
++            # and type parameterised. $VCPKG_ROOT is expanded inside the
++            # container, so it stays escaped here.
+             docker exec "$container" bash -c "\
+                 git config --global safe.directory \"*\" && \
+                 cd '$root' && \
+```
+
+**File**: `tools/perf_sift.py` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-"""CI benchmark (tests.yml: reldeb_amd64_benchmark) reproduced over SQL.
++"""Benchmark (reldeb_amd64_benchmark) reproduced over SQL.
  
-@@ -122,6 +161,17 @@ impl RowCells<'_> {
-             _ => None,
-         }
-     }
-+
-+    /// One cell's `f32`s, when the buffer kept the vector typed.
-+    fn cell_vector(&self, col: usize) -> Option<&[f32]> {
-+        match self {
-+            RowCells::BorrowedTyped { typed, .. } => typed
-+                .iter()
-+                .find(|(at, _)| *at == col)
-+                .map(|(_, vector)| vector.as_slice()),
-+            _ => None,
-+        }
-+    }
- }
- 
- /// The embedding column a [`BlocksEngine::decode_vectors_of_block`] walk wants.
-@@ -195,6 +245,12 @@ trait CellSource {
-     fn varchar(&self, _row: usize, _col: usize) -> Option<&str> {
-         None
-     }
-+
-+    /// The cell's `f32`s, when the source kept an embedding typed.
-+    fn vector(&self, row: usize, col: usize) -> Option<&[f32]> {
-+        let _ = (row, col);
-+        None
-+    }
- }
- 
- impl CellSource for &[Vec<String>] {
-@@ -221,6 +277,7 @@ impl CellSource for &[(usize, RowCells<'_>)] {
-     fn varchar(&self, row: usize, col: usize) -> Option<&str> {
-         let cells = match &self.get(row)?.1 {
-             RowCells::Borrowed(cells) => *cells,
-+            RowCells::BorrowedTyped { values, .. } => values,
-             RowCells::Owned(cells) => cells,
-             RowCells::Slots(_) => return None,
+ The CI job runs `knn_import_benchmark` / `knn_query_benchmark` against the SIFT
+ or GIST 1M dataset with an HNSW index (`M=16`, `ef_construction=200`,
+```
+
+---
+
+### Incident Patch 2: `40058da6` (2026-12-22)
+**Commit Message**: fix(storage): use each secondary index's own cardinality (#3678)
+
+**File**: `rust_engine/crates/executor/src/blocks/chunk.rs` (modified, +54/-22)
+```diff
+@@ -47,6 +47,7 @@ pub(crate) fn publish_secondary_chunks_from_dir(
+     kind: storage::secondary_segment::KeyKind,
+     segment: u32,
+ ) -> Vec<IndexChunk> {
++    use storage::secondary_lowcard::LowCardReader;
+     use storage::secondary_segment::SecondarySegmentReader;
+     let Ok(entries) = std::fs::read_dir(seg_dir) else {
+         return Vec::new();
+@@ -62,34 +63,65 @@ pub(crate) fn publish_secondary_chunks_from_dir(
+             continue;
          };
-@@ -229,6 +286,10 @@ impl CellSource for &[(usize, RowCells<'_>)] {
-             _ => None,
-         }
-     }
-+
-+    fn vector(&self, row: usize, col: usize) -> Option<&[f32]> {
-+        self.get(row).and_then(|(_, cells)| cells.cell_vector(col))
-+    }
- }
- 
- /// Calls `each` for every row of `rows` whose id falls in `[first, last)`.
-@@ -362,6 +423,7 @@ impl Engine {
-         end: u64,
-         extra: &'a [(usize, Vec<Value>)],
-         extra_ordered: bool,
-+        typed: &'a std::collections::HashMap<usize, Vec<(usize, Vec<f32>)>>,
-     ) -> Result<Vec<(usize, RowCells<'a>)>> {
-         let first = ((segment_id as usize) << 32) | start as usize;
-         let last = ((segment_id as usize) << 32) | end as usize;
-@@ -443,7 +505,16 @@ impl Engine {
-             journal
-                 .into_iter()
-                 .filter(|(seq, _)| !from_block.contains(seq))
--                .map(|(seq, cells)| (seq, RowCells::Borrowed(cells))),
-+                .map(|(seq, cells)| match typed.get(&seq) {
-+                    Some(typed) => (
-+                        seq,
-+                        RowCells::BorrowedTyped {
-+                            values: cells,
-+                            typed: typed.as_slice(),
-+                        },
-+                    ),
-+                    None => (seq, RowCells::Borrowed(cells)),
-+                }),
-         );
-         out.sort_unstable_by_key(|(seq, _)| *seq);
-         Ok(out)
-@@ -850,7 +921,7 @@ impl Engine {
-     pub(crate) fn write_blocks_mode(
-         &self,
-         table: &str,
--        extra: &[(usize, Vec<Value>)],
-+        caller_rows: &[(usize, Vec<Value>)],
-         full: bool,
-    
-```
-
-**File**: `rust_engine/crates/executor/src/blocks/misc.rs` (modified, +29/-67)
-```diff
-@@ -464,31 +464,15 @@ impl<'a> BlockCursor<'a> {
-                 return Ok(());
-             }
-         }
--        // Rows a commit appended since the last checkpoint: text in the buffer,
--        // decoded here so the caller scores them the same way.
--        for (seq, values) in self.engine.pending_rows_of(&self.table) {
--            {
--                if self.dead.contains(seq as u64) {
--                    continue;
--                }
--                let Some(Value::Str(text)) = values.get(col) else {
--                    continue;
--                };
--                let parsed: Vec<f32> = if element_type == 0 {
--                    crate::parse_bit_leaves(text)
--                        .into_iter()
--                        .flatten()
--                        .map(|bit| bit as f32)
--                        .collect()
--                } else {
--                    crate::parse_vec_f32(text)
--                };
--                if parsed.len() != dim {
--                    continue;
--                }
--                if !each_block(seq, &parsed, &[0]) {
--                    return Ok(());
--                }
-+        for (seq, cell) in self.engine.pending_vector_cells(&self.table, col, None)? {
-+            if self.dead.contains(seq as u64) {
-+                continue;
-+            }
-+            let Some(vector) = cell.into_vector(element_type == 0) else {
+         let path = entry.path();
+-        let Ok(bytes) = storage::chunk_store::read_file(&path) else {
++        if let Ok(reader) = SecondarySegmentReader::open_with_kind(&path, kind) {
++            let Ok(bytes) = storage::chunk_store::read_file(&path) else {
 +                continue;
 +            };
-+            if vector.len() == dim && !each_block(seq, &vector, &[0]) {
-+                return Ok(());
++            let width = kind.key_width();
++            let stride = width + 4;
++            let n = reader.row_count();
++            if bytes.len() < n * stride {
++                continue;
++            }
++            let mut min_offset = u32::MAX;
++            let mut max_offset = 0u32;
++            for i in 0..n {
++                let at = n * width + i * 4;
++                let offset = u32::from_le_bytes(bytes[at..at + 4].try_into().unwrap());
++                min_offset = min_offset.min(offset);
++                max_offset = max_offset.max(offset);
++            }
++            let base_offset = if min_offset != u32::MAX {
++                min_offset
++            } else {
++                0
++            };
++            let span = if min_offset != u32::MAX {
++                u64::from(max_offset) + 1 - u64::from(min_offset)
++            } else {
++                0
++            };
++            let row_count = n as u64;
++            chunks.push(IndexChunk {
++                chunk_id: id,
++                base_name: String::new(),
++                base_row_id: (u64::from(segment) << 32) | u64::from(base_offset),
++                row_count,
++                term_count: catalog::layout::secondary_span_hint(row_count, span),
++                index_size: 0,
++                commit_ts: 0,
++            });
+             continue;
+-        };
+-        let Ok(reader) = SecondarySegmentReader::open_with_kind(&path, kind) else {
++        }
++        // A chunk of the other layout (a bitmap chunk under an index whose own
++        // cardinality says high, or the reverse) is recorded too: retiring it
++        // merely because its bytes are not the expected layout would drop the
++        // rows it still covers.
++        let Ok(reader) = LowCardReader::open_with_kind(&path, kind) else {
+             continue;
+         };
+-        let width = kind.key_width();
+-        let stride = width + 4;
+-        let n = reader.row_count();
+-        if bytes.len() < n * stride {
+-            continue;
+-        }
+-        let mut base_row_id = u64::from(segment) << 32;
+-        let mut min_offset = u32::MAX;
+-        for i in 0..n {
+-            let at = n * width + i * 4;
+-            let offset = u32::from_le_bytes(bytes[at..at + 4].try_into().unwrap());
+-            min_offset = min_offset.min(offset);
+-        }
+-        if min_offset != u32::MAX {
+-            base_row_id |= u64::from(min_offset);
+-        }
++        let offsets = reader.offsets();
++        let (base_offset, span) = match (offsets.first(), offsets.last()) {
++            (Some(&first), Some(&last)) => (first, u64::from(last) + 1 - u64::from(first)),
++            _ => (0, 0),
++        };
++        let row_count = offsets.len() as u64;
+         chunks.push(IndexChunk {
+             chunk_id: id,
+             base_name: String::new(),
+-            base_row_id,
+-            row_count: n as u64,
+-            term_count: 0,
++            base_row_id: (u64::from(segment) << 32) | u64::from(base_offset),
++            row_count,
++            term_count: catalog::layout::secondary_span_hint(row_count, span),
+             index_size: 0,
+             commit_ts: 0,
+         });
+```
+
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +19/-10)
+```diff
+@@ -263,22 +263,31 @@ impl Engine {
+                 segment_id: segment as u32,
+                 chunks: vec![record.clone()],
+             };
+-            if self
++            // Open the file **before** publishing the catalog record: the
++            // catalog is the source of truth for readers (`catalog_index_files`),
++            // so a record whose file cannot be opened would make a later reload
++            // drop the segment's rows. A failed append after a successful open
++            // leaves at most an orphan chunk file (the id is consumed and never
++            // reused), which is inert.
++            let Ok(reader) =
++                storage::secondary_segment::SecondarySegmentReader::open_with_kind(&path, kind)
++            else {
++                continue;
++            };
++            if let Err(error) = self
+                 .storage
+                 .catalog
+                 .append_index_chunk(&set, &index, &record)
+-                .is_err()
+             {
++                common::log_error!(
++                    "secondary pgm dump: {table} index {index_id} segment {segment}: {error}"
++                );
+                 continue;
              }
-         }
-         Ok(())
-@@ -737,10 +721,10 @@ impl<'a> BlockCursor<'a> {
-             }
-             // A row the append buffer holds has no block bytes; it is collected
-             // for the final batch instead of being looked for in the block.
--            let pending = self.engine.buffered_rows_for(&self.table, &live)?;
-+            let pending = self.engine.buffered_row_ids_for(&self.table, &live);
-             let mut wanted: std::collections::HashSet<usize> = Default::default();
-             for seq in &live {
--                if pending.contains_key(seq) {
-+                if pending.contains(seq) {
-                     buffered.push(*seq as u64);
-                 } else {
-                     wanted.insert(*seq);
-@@ -785,20 +769,15 @@ impl<'a> BlockCursor<'a> {
-         if !buffered.is_empty() {
-             let wanted: std::collections::HashSet<usize> =
-                 buffered.iter().map(|s| *s as usize).collect();
--            let pending = self.engine.buffered_rows_for(&self.table, &wanted)?;
--            let mut batch: Vec<(u64, Vec<f32>)> = Vec::with_capacity(buffered.len());
--            for seq in &buffered {
--                let Some(values) = pending.get(&(*seq as usize)) else {
--                    continue;
--                };
--                let Some(Value::Str(text)) = values.get(col) else {
--                    continue;
--                };
--                let parsed = crate::parse_vec_f32(text);
--                if parsed.len() == dim {
--                    batch.push((*seq, parsed));
--                }
+-            if let Ok(reader) =
+-                storage::secondary_segment::SecondarySegmentReader::open_with_kind(&path, kind)
+-            {
+-                // The chunk's offsets are already segment-relative, so the base
+-                // is the segment alone; its `ChunkIndexMetaInfo` covers every
+-                // row the segment holds.
+-                readers.push((segment << 32, Arc::new(reader)));
 -            }
-+            let mut batch: Vec<_> = self
-+                .engine
-+                .pending_vector_cells(&self.table, col, Some(&wanted))?
-+                .into_iter()
-+                .filter_map(|(seq, cell)| {
-+                    let vector = cell.into_vector(false)?;
-+                    (vector.len() == dim).then_some((seq as u64, vector))
-+                })
-+                .collect();
-             batch.sort_by_key(|(seq, _)| *seq);
-             if !batch.is_empty() {
-                 each(&batch);
-@@ -841,34 +820,17 @@ impl<'a> BlockCursor<'a> {
-                 .copied()
-                 .filter(|seq| !self.dead.contains(*seq as u64))
-                 .collect();
--            let mut pending = self.engine.buffered_rows_for(&self.table, &live)?;
--            let mut wanted: std::collections::HashSet<usize> = Default::default();
--            for seq in &live {
--                if let Some(values) = pending.remove(seq) {
--                    if let Some(Value::Str(text)) = values.get(col) {
--                        // A row that is still in the append buffer is text, and a
--                        // `BIT` cell's text is a bit string (`[0100…]`): the
--                        // numeric reader turns that into one number, so the row
--                        // was dropped and a query over a table nobody had
--                        // checkpointed scored nothing (`test_knn_binary_hamming`).
--                        // Read it as bits, the same way the block body is
--                        // decoded (`decode_embedding_f32`).
--                        let parsed: Vec<f32> = if element_type == 0 {
--                            crate::parse_bit_leaves(text)
--                                .into_iter()
--                                .flatten()
--                                .map(|bit| bit as f32)
--                                .colle
++            // The chunk's offsets are already segment-relative, so the base
++            // is the segment alone; its `ChunkIndexMetaInfo` covers every
++            // row the segment holds.
++            readers.push((segment << 32, Arc::new(reader)));
+         }
+         readers
+     }
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/vector_column.rs` (modified, +10/-12)
+**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +386/-150)
 ```diff
-@@ -298,7 +298,8 @@ impl Engine {
-         let sealed = ids.len();
-         let mut buffered: Vec<Vec<f32>> = Vec::new();
-         if rows != Rows::Sealed && buffered_rows > 0 {
--            for (seq, values) in self.pending_rows_of(&table) {
-+            use crate::blocks::engine::BufferedVectorCell;
-+            for (seq, cell) in self.pending_vector_cells(&table, column, None).ok()? {
-                 let seq = seq as u64;
-                 if segments.is_some_and(|set| !set.contains(&((seq >> 32) as u32))) {
-                     continue;
-@@ -310,18 +311,15 @@ impl Engine {
-                 // block body of a NULL slot is zeroed), so it is one here too -
-                 // a row that dropped out of the build would leave the chunk's
-                 // row count short and rebuild forever.
--                let vector = match values.get(column) {
--                    Some(Value::Null) | None => vec![0.0; dim],
--                    Some(Value::Str(text)) => {
--                        let parsed = crate::parse_vec_f32(text);
--                        if parsed.len() != dim {
--                            return None;
--                        }
--                        parsed
--                    }
--                    // An embedding column only ever reaches the buffer as text.
--                    Some(_) => return None,
-+                let vector = match cell {
-+                    BufferedVectorCell::Typed(vector) => vector,
-+                    BufferedVectorCell::Stored(Value::Null) => vec![0.0; dim],
-+                    BufferedVectorCell::Stored(Value::Str(text)) => crate::parse_vec_f32(&text),
-+                    BufferedVectorCell::Stored(_) => return None,
-                 };
-+                if vector.len() != dim {
-+                    return None;
+@@ -69,6 +69,103 @@ pub(crate) fn chunk_prefix(
+     Ok(end)
+ }
+ 
++/// A secondary chunk opened with the reader for the layout it actually has.
++///
++/// An index's layout follows its own `CARDINALITY` option, but a database a
++/// previous build wrote can name chunks of the other layout under the same
++/// index. Recovery and the optimize merge therefore decode a chunk with the
++/// expected reader first and the other one on fallback, and publish it under
++/// the layout that actually opened the file.
++enum SecondaryChunkReader {
++    Low(std::sync::Arc<storage::secondary_lowcard::LowCardReader>),
++    Disk(std::sync::Arc<storage::secondary_segment::SecondarySegmentReader>),
++}
++
++fn open_secondary_chunk(
++    path: &std::path::Path,
++    kind: storage::secondary_segment::KeyKind,
++    prefer_low: bool,
++) -> Option<SecondaryChunkReader> {
++    use storage::secondary_lowcard::LowCardReader;
++    use storage::secondary_segment::SecondarySegmentReader;
++    if prefer_low {
++        match LowCardReader::open_with_kind(path, kind) {
++            Ok(reader) => Some(SecondaryChunkReader::Low(std::sync::Arc::new(reader))),
++            Err(_) => SecondarySegmentReader::open_with_kind(path, kind)
++                .ok()
++                .map(|reader| SecondaryChunkReader::Disk(std::sync::Arc::new(reader))),
++        }
++    } else {
++        match SecondarySegmentReader::open_with_kind(path, kind) {
++            Ok(reader) => Some(SecondaryChunkReader::Disk(std::sync::Arc::new(reader))),
++            Err(_) => LowCardReader::open_with_kind(path, kind)
++                .ok()
++                .map(|reader| SecondaryChunkReader::Low(std::sync::Arc::new(reader))),
++        }
++    }
++}
++
++/// Which offsets of one segment a secondary index's readable chunks cover.
++///
++/// `intervals` are the half-open `[start, end)` spans of the immutable chunk
++/// records that opened; a gap is any row not inside one of them. `prefix_end`
++/// is the contiguous tiling from offset 0 and only decides whether a gap scan
++/// is needed at all.
++struct SecondaryChunkCoverage {
++    prefix_end: u64,
++    intervals: Vec<(u64, u64)>,
++}
++
++/// Whether a segment's derived chunk records tile it contiguously from offset
++/// 0. Anything else (a leading hole, an interior hole or an overlap) cannot be
++/// published as the segment's chunk list: the next recovery would reject it.
++fn chunks_cover_prefix_from_zero(segment: u32, chunks: &[catalog::layout::IndexChunk]) -> bool {
++    let mut spans: Vec<(u64, u64)> = chunks
++        .iter()
++        .map(|chunk| {
++            let span = if chunk.term_count == 0 {
++                chunk.row_count
++            } else {
++                chunk.term_count
++            };
++            (chunk.base_row_id, span)
++        })
++        .collect();
++    spans.sort_unstable_by_key(|(base, _)| *base);
++    let mut end = 0u64;
++    for (base, span) in spans {
++        let offset = u64::from(base as u32);
++        if base >> 32 != u64::from(segment) || offset != end || span == 0 {
++            return false;
++        }
++        end += span;
++    }
++    true
++}
++
++/// A low-cardinality chunk's postings as `(key, offset)` pairs, the shape a
++/// high-cardinality chunk and its merger use. `None` when the chunk holds
++/// variable-length `Bytes` keys: a PGM chunk has no representation for them,
++/// and dropping them silently would lose those rows.
++fn lowcard_pairs(
++    reader: &storage::secondary_lowcard::LowCardReader,
++) -> Option<Vec<(storage::secondary_segment::Key, u32)>> {
++    use storage::secondary_lowcard::LowCardKey;
++    let mut pairs = Vec::new();
++    for i in 0..reader.len() {
++        match reader.key_at(i) {
++            Some(LowCardKey::Fixed(key)) => {
++                for offset in reader.lookup(key) {
++                    pairs.push((key, offset));
 +                }
-                 seen.insert(seq);
-                 ids.push(seq);
-                 buffered.push(vector);
++            }
++            Some(LowCardKey::Bytes(_)) => return None,
++            None => continue,
++        }
++    }
++    Some(pairs)
++}
++
+ /// One registered tail and a fixed scan boundary for all segments of a build.
+ struct SecondaryBuild {
+     table: String,
+@@ -349,7 +446,7 @@ impl Engine {
+             .or_else(|| meta.types.get(ci).cloned())
+             .unwrap_or_default();
+         let kind = secondary_key_kind(&ty);
+-        let is_low = self.secondary_low_cardinality(&table, &im.column, &ty);
++        let is_low = self.secondary_low_cardinality(&table, im.id, &ty);
+         let dir = self
+             .blocks_root()
+             .join(format!("db_{db_id}/tbl_{table_id}/idx_{}", im.id));
+@@ -389,42 +486,45 @@ impl Engine {
+         };
+         let mut prefixes = HashMap::new();
+         for (segment, entries) in chunks {
++            let extent = facts.extents.get(&segment).copied().unwrap_or(0);
++            let mut records = entries;
++            records.sort_unstable_by_key(|(_, info)| info.base_row_id);
+             let mut readable = Vec::new();
+-            for (chunk_id, mut info) in entries {
++            let mut d
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +1/-1)
+**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +189/-0)
 ```diff
-@@ -942,7 +942,7 @@ impl Engine {
-                     let tkey = self.table_key(table);
-                     let mut tables = self.tables.lock().unwrap();
-                     if let Some(entry) = tables.get_mut(&tkey) {
--                        entry.retain_buffered(|(seq, _)| !sources.contains(&((*seq >> 32) as u32)));
-+                        entry.retain_buffered(|seq| !sources.contains(&((seq >> 32) as u32)));
-                     }
-                 }
-                 let merged: Vec<(usize, Vec<u8>)> = rows
+@@ -12256,6 +12256,195 @@ mod tests {
+         );
+     }
+ 
++    /// A COPY rebuilds only the segment it wrote. Installing that restricted
++    /// build must not evict the low-cardinality readers of earlier segments.
++    #[tokio::test]
++    async fn copy_into_next_segment_keeps_earlier_low_card_readers() {
++        let dir = tempdir().unwrap();
++        let first = dir.path().join("lc_first.csv");
++        let second = dir.path().join("lc_second.csv");
++        std::fs::write(&first, "1,7\n2,8\n").unwrap();
++        std::fs::write(&second, "3,7\n4,9\n").unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE lcc (id INT, v INT);")
++            .await
++            .unwrap();
++        e.execute("CREATE INDEX lcc_v ON lcc (v) WITH (cardinality='low');")
++            .await
++            .unwrap();
++        let copy = |path: &std::path::Path| {
++            format!(
++                "COPY lcc FROM '{}' WITH (DELIMITER ',', FORMAT CSV);",
++                path.display()
++            )
++        };
++        e.execute(&copy(&first)).await.unwrap();
++        e.execute(&copy(&second)).await.unwrap();
++
++        let q = "SELECT id FROM lcc WHERE v = 7;";
++        assert_eq!(
++            rows(&e, q).await,
++            vec![vec!["1".to_string()], vec!["3".to_string()]]
++        );
++        {
++            let tables = e.tables.lock().unwrap();
++            let low = tables
++                .values()
++                .find_map(|t| t.secondary.low.get(&e.test_secondary_id("lcc", "v")))
++                .expect("a low-cardinality index has bitmap readers");
++            let bases: Vec<u64> = low.iter().map(|(base, _)| *base).collect();
++            assert!(
++                bases.contains(&0),
++                "segment 0's readers were dropped: {bases:?}"
++            );
++            assert!(
++                bases.contains(&(1u64 << 32)),
++                "segment 1's readers are missing: {bases:?}"
++            );
++            let meta = tables
++                .values()
++                .find_map(|t| t.secondary.chunk_meta.get(&e.test_secondary_id("lcc", "v")))
++                .expect("a low-cardinality index has chunk metadata");
++            let segments: Vec<u64> = meta.iter().map(|(base, _)| *base >> 32).collect();
++            assert!(
++                segments.contains(&0),
++                "segment 0's chunk metadata was dropped: {segments:?}"
++            );
++            assert!(
++                segments.contains(&1),
++                "segment 1's chunk metadata is missing: {segments:?}"
++            );
++        }
++    }
++
++    /// Recovery can register a legacy PGM chunk for a low-declared index. A
++    /// restricted COPY must keep that non-target reader answerable.
++    #[tokio::test]
++    async fn restricted_low_build_keeps_recovered_pgm_readers() {
++        use storage::secondary_segment::Key;
++
++        let dir = tempdir().unwrap();
++        let second = dir.path().join("lc_pgm_second.csv");
++        std::fs::write(&second, "3,7\n").unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE lcp (id INT, v INT);")
++            .await
++            .unwrap();
++        e.execute("CREATE INDEX lcp_v ON lcp (v) WITH (cardinality='low');")
++            .await
++            .unwrap();
++        e.execute("INSERT INTO lcp VALUES (1, 7);").await.unwrap();
++
++        let table = "default_db.lcp";
++        let id = e.test_secondary_id("lcp", "v");
++        let spans = std::collections::BTreeMap::from([(0u64, (0u32, 0u32))]);
++        let by_segment = std::collections::HashMap::from([(0u64, vec![(Key::I32(7), 0u32)])]);
++        let readers = e.write_secondary_pgm_chunks(
++            table,
++            id,
++            storage::secondary_segment::KeyKind::I32,
++            by_segment,
++            &spans,
++        );
++        assert!(!readers.is_empty(), "the legacy PGM chunk was not written");
++        {
++            let mut tables = e.tables.lock().unwrap();
++            let entry = tables.entry(e.table_key(table)).or_default();
++            // Simulate recovery: segment 0's only chunk is the legacy PGM one,
++            // so its low reader and tail are both empty.
++            entry.secondary.low.insert(id, Vec::new());
++            entry.secondary.disk.insert(id, readers);
++            entry.secondary.chunk_meta.insert(id, vec![(0, 1)]);
++            entry
++                .secondary
++                .indexes
++                .insert(id, std::sync::Arc::new(index::SecondaryIndex::default()));
++        }
++        assert_eq!(
++            e.index_lookup("lcp", "v", &Literal::Int(7)).unwrap(),
++            vec![0],
++            "the recovered PGM reader must answer before the restricted build"
++        );
++
++        e.execute(&format!(
++            "COPY lcp FROM '{}' WITH (DELIMITER ',', FORMAT CSV);",
++            second
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/bad_tail_ut.rs` (added, +142/-0)
+**File**: `rust_engine/crates/executor/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,142 @@
+@@ -126,6 +126,8 @@ mod replay_txn_ut;
+ #[cfg(test)]
+ mod request_ut;
+ mod scheduler;
++#[cfg(test)]
++mod secondary_cardinality_ut;
+ pub use scheduler::{block_on, scheduler, set_worker_limit, sleep, TaskScheduler};
+ #[cfg(test)]
+ mod select_ddl_ut;
+```
+
+**File**: `rust_engine/crates/executor/src/memory.rs` (modified, +21/-14)
+```diff
+@@ -1221,8 +1221,9 @@ mod tests {
+     #[tokio::test]
+     #[allow(clippy::await_holding_lock)] // the guard serialises the *whole* test
+     async fn a_reclaim_pass_gives_back_the_idle_block_mappings() {
+-        // `mapped_bytes` is process-wide, so an exact reading needs no other
+-        // test mapping a file while this one runs.
++        // The guard keeps this test from unmapping another exact-count test's
++        // idle objects. The measurement itself is per-file so unrelated tests
++        // mapping their own files cannot perturb it.
+         let _serialised = storage::mapped::test_guard();
+         storage::mapped::unmap_idle_mappings();
+         let dir = tempfile::tempdir().unwrap();
+@@ -1234,37 +1235,43 @@ mod tests {
+         e.flush().await.unwrap();
+         let root = e.blocks_root();
+         let id = e.visible_block_ids("default_db.memu")[0];
+-        let _ = e.block_map("default_db.memu", &root, id).unwrap();
++        let block = e.block_map("default_db.memu", &root, id).unwrap();
++        let block_dir = block.dir(&root);
++        drop(block);
+         assert_eq!(e.buffer_objects().len(), 1);
++        let files: Vec<std::path::PathBuf> = std::fs::read_dir(&block_dir)
++            .unwrap()
++            .map(|entry| entry.unwrap().path())
++            .filter(|path| path.is_file())
++            .collect();
++        assert!(!files.is_empty(), "the block has mapped files");
++        let mapped_for_block =
++            || -> usize { files.iter().map(storage::mapped::mapped_file_bytes).sum() };
++        assert!(
++            mapped_for_block() > 0,
++            "the block's files are mapped while its symbol is cached"
++        );
+ 
+         // A one-byte ceiling: the process is certainly over its middle
+         // watermark, so the pass runs and has to reach the block map rather than
+         // stop once the cheap steps reported something.
+         e.set_memory_limit(1);
+-        let before = storage::mapped::mapped_bytes();
+         // The pass's own figure is a net resident delta, and a dump allocates
+         // while it runs, so it is not the measure of *this* lever. What the lever
+-        // did is asserted directly: the symbols go, and the mapped bytes drop.
++        // did is asserted directly: the symbols go, and this block's mappings go.
+         let _ = e.reclaim_memory().await;
+         assert!(
+             e.buffer_objects().is_empty(),
+             "the block symbols were dropped, which is what makes the mapping idle"
+         );
+-        assert!(
+-            storage::mapped::mapped_bytes() < before,
+-            "the address space came back: {before} -> {}",
+-            storage::mapped::mapped_bytes()
+-        );
++        assert_eq!(mapped_for_block(), 0, "the block's address space came back");
+ 
+         // The rows are untouched: the next read maps the block again.
+         assert_eq!(
+             e.execute("SELECT COUNT(*) FROM memu;").await.unwrap().len(),
+             1
+         );
+-        assert!(
+-            storage::mapped::mapped_bytes() > 0,
+-            "the read remapped the block"
+-        );
++        assert!(mapped_for_block() > 0, "the read remapped the block");
+     }
+ 
+     /// A mapping a reader still holds stays **valid** across a reclaim pass.
+```
+
+**File**: `rust_engine/crates/executor/src/secondary_cardinality_ut.rs` (added, +843/-0)
+```diff
+@@ -0,0 +1,843 @@
 +// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1867,521 +2228,724 @@ Observed empirical fixes and code patches:
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+//! A chunk record whose range overlaps a sibling must be **rejected** by the
-+//! coverage check without rewriting the catalog.
++//! Reproductions for the secondary-index cardinality reopen issue.
 +//!
-+//! `recovery_prefixes` is a read path shared by recovery and online
-+//! maintenance (HNSW dump, IVF write, secondary merge): repairing records
-+//! from inside it would race the writers the check is meant to vouch for.
-+//! The overlap contract is the write path's job (chunk recording is ordered
-+//! by the index's own gate); this test pins the read side to its contract —
-+//! the broken list is rejected, the catalog is untouched, and the index is
-+//! simply not mounted for this run.
++//! Every committed row must stay queryable after a dump + reopen, and the
++//! layout of a chunk must come from the index's own `WITH (cardinality=...)`
++//! option / column type, as in C++.
 +
-+use super::*;
++use crate::{Engine, QueryResult};
++use parser::Literal;
++use storage::{
++    secondary_lowcard::LowCardReader,
++    secondary_segment::{KeyKind, SecondarySegmentReader},
++};
++use tempfile::tempdir;
 +
-+#[tokio::test]
-+async fn an_overlapping_chunk_record_is_rejected_and_the_catalog_is_untouched() {
-+    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
-+    tokio::fs::create_dir_all(&scratch).await.unwrap();
-+    let dir = tempfile::tempdir_in(scratch).unwrap();
-+    let e = Engine::open_async(dir.path(), Default::default())
-+        .await
-+        .unwrap();
-+    e.execute("CREATE TABLE hv (id INT, v EMBEDDING(FLOAT,4));")
-+        .await
-+        .unwrap();
-+    e.execute("CREATE INDEX hv_i ON hv (v) USING HNSW WITH (metric = l2);")
-+        .await
-+        .unwrap();
-+    let mut sql = String::from("INSERT INTO hv VALUES ");
-+    for i in 0..8 {
-+        sql.push_str(&format!("({i}, [{i}.0, 0.0, 0.0, 0.0]),"));
++async fn rows(engine: &Engine, sql: &str) -> Vec<Vec<String>> {
++    for result in engine.execute(sql).await.unwrap() {
++        if let QueryResult::Rows { .. } = result {
++            return result.rows_text();
++        }
 +    }
-+    sql.pop();
-+    sql.push(';');
-+    e.execute(&sql).await.unwrap();
-+    e.dump_index_transaction("hv", "hv_i").await.unwrap();
++    Vec::new()
++}
 +
-+    let set = e.index_segment_set("hv");
-+    let qualified = e.qualified_table("hv");
-+    let index_id = e
-+        .storage
-+        .catalog
-+        .indexes_of_table(&qualified)
-+        .unwrap()
++fn int_rows(n: i64) -> Vec<Vec<Literal>> {
++    (0..n)
++        .map(|i| vec![Literal::Int(i), Literal::Int(i % 5)])
++        .collect()
++}
++
++/// The `.idx` chunk files of one index.
++fn chunk_files(engine: &Engine, index: &str) -> Vec<std::path::PathBuf> {
++    let mut files: Vec<_> = engine
++        .index_files("default_db.t", index)
 +        .into_iter()
-+        .find(|im| im.index_type.eq_ignore_ascii_case("HNSW"))
-+        .unwrap()
-+        .id;
++        .filter(|p| p.extension().is_some_and(|e| e == "idx"))
++        .collect();
++    files.sort();
++    files
++}
 +
-+    // A healthy chunk record is on file (the dump wrote it). Hand-write a
-+    // second one for the same segment whose range overlaps it — the shape a
-+    // double-publish leaves behind.
-+    let overlap = catalog::layout::IndexChunk {
-+        chunk_id: e
-+            .storage
-+            .catalog
-+            .take_next_chunk_id(&set.db_id, &set.table_id, index_id, 0)
-+            .unwrap() as u32,
-+        base_name: format!("ft_{:016x}", 0),
-+        base_row_id: 0,
-+        row_count: 4,
-+        term_count: 0,
-+        index_size: 0,
-+        commit_ts: 0,
-+    };
-+    let overlap2 = catalog::layout::IndexChunk {
-+        chunk_id: e
-+            .storage
-+            .catalog
-+            .take_next_chunk_id(&set.db_id, &set.table_id, index_id, 0)
-+            .unwrap() as u32,
-+        base_name: format!("ft_{:016x}", 2),
-+        base_row_id: 2,
-+        row_count: 4,
-+        term_count: 0,
-+        index_size: 0,
-+        commit_ts: 0,
-+    };
-+    let count_before = catalog::layout::read_index_chunks(
-+        e.storage.catalog.store().as_ref(),
-+        &set.db_id,
-+        &set.table_id,
-+        &index_id.to_string(),
-+    )
-+    .unwrap()
-+    .iter()
-+    .map(|(_, chunks)| chunks.len())
-+    .sum::<usize>();
-+    for (seg, record) in [(0u32, &overlap), (0u32, &overlap2)] {
-+        let index = catalog::layout::IndexSegment {
-+            index_id,
-+            segment_id: seg,
-+            chunks: vec![record.clone()],
-+        };
-+        e.storage
-+            .catalog
-+            .append_index_chunk(&set, &index, record)
-+            .unwrap();
++/// What the `INT` chunk actually holds: a low-cardinality bitmap file with
++/// 1,000 offsets, a PGM file, or something neither reader accepts.
++fn chunk_layout(path: &std::path::Path) -> &'static str {
++    let pgm = SecondarySegmentReader::open_with_kind(path, KeyKind::I32)
++        .map(|r| r.offsets().len())
++        .ok();
++    let low = LowCardReader::open_with_kind(path, KeyKind::I32)
++        .map(|r| r.offsets().len())
++        .ok();
++    match (pgm, low) {
++        (Some(1000), _) => "pgm",
++        (_, Some(1000)) => "low",
++        _ => "unknown",
 +    }
++}
 +
-+    drop(e);
++async fn reopen(engine: Engine, dir: &std::path::Path) -> Engine {
++    crate::new_catalog_ut::reopen(engine, dir).await
++}
++
++/// A low-cardinality index must map its chunk on reopen, not index all rows
++/// again from the table.
++#[tokio::test]
++#[allow(clippy::await_holding_lock)] // the guard serialises the whole test
++async fn low_cardinality_int_chunk_is_mapped_on_reopen() {
++    let _serialised = storage::mapped::test_guard();
++    let dir = tempdir().unwrap();
 +    let e = Engine::open_async(dir.path(), Default::default())
 +        .await
 +        .unwrap();
-+
-+    // The read contract: the broken list is rejected (the index is skipped for
-+    // this run) and the catalog is left exactly as it was found.
-+    let count_after = catalog::layout::read_index_chunks(
-+        e.storage.catalog.store().as_ref(),
-+        &set.db_id,
-+        &set.table_id,
-+        &index_id.to_string(),
-+    )
-+    .unwrap()
-+    .iter()
-+    .map(|(_, chunks)| chunks.len())
-+    .sum::<usize>();
-+    assert_eq!(
-+        count_after, count_before,
-+        "the recovery rewrote a catalog it only reads"
++    e.execute("CREATE TABLE t (id INT, v INT);").await.unwrap();
++    e.import_literals("default_db.t", None, int_rows(1000))
++        .await
++        .unwrap();
++    e.execute("CREATE INDEX a ON t (v) WITH (cardinality = low);")
++        .await
++        .unwrap();
++    e.dump_index_transaction("default_db.t", "a").await.unwrap();
++    let before = e.secondary_index_state("default_db.t", "v").unwrap();
++    let files = chunk_files(&e, "a");
++    let layout: Vec<_> = files.iter().map(|p| chunk_layout(p)).collect();
++    println!(
++        "before reopen: tail={:?} built-in chunks={:?} files={layout:?}",
++        before.tail, before.chunks
 +    );
-+    // The rejected index must not pretend to be loaded: the memory graph is
-+    // empty for the run, which is what keeps a broken list from answering.
-+    let indexed = e
-+        .index_tail("hv",
++    assert!(before.tail.is_none(), "the dump emptied the memory tail");
++    assert!(!files.is_empty(), "the dump wrote a chunk file");
++    assert_eq!(layout, vec!["low"]);
++    assert_eq!(
++        rows(&e, "SELECT count(*) FROM default_db.t WHERE v = 3;").await[0][0],
++        "200"
++    );
++
++    let e = reopen(e, dir.path()).await;
++    let after = e.secondary_index_state("default_db.t", "v").unwrap();
++    println!(
++        "after reopen: tail={:?} built-in chunks={:?}",
++        after.tail, after.chunks
++    );
++    assert!(
++        after.tail.is_none(),
++        "no row may be indexed again at open (tail={:?})",
++        after.tail
++    );
++    assert_eq!(
++        rows(&e, "SELECT count(*) FROM default_db.t WHERE v = 3;").await[0][0],
++        "200"
++    );
++}
++
++/// The layout must follow the index's own definition, not another index on
++/// the same column: `b` asked for `low`, so its chunk must be a bitmap file.
++#[tokio::test]
++#[allow(clippy::await_holding_lock)] // the guard serialises the whole test
++async fn low_cardinality_layout_follows_the_index_not_its_sibling() {
++    let _serialised = storage::mapped::test_guard();
++    let dir = tempdir().unwrap();
++    let e = Engine::open_async(dir.path(), Default::default())
++        .await
++        .unwrap();
++    e.execute("CREATE TABLE t (id INT, 
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +11/-3)
+**File**: `rust_engine/crates/index/src/lib.rs` (modified, +40/-0)
 ```diff
-@@ -2939,6 +2939,13 @@ impl Engine {
-                 // ticket's `Drop` would re-enter the lock.)
-                 index.finish_publish(first_row);
-                 let seal = index.should_seal(capacity);
-+                if crate::engine::ft_trace_enabled("FT seal-check") {
-+                    common::log_info!(
-+                        "[FT] seal-check source=insert_capacity table={table} idx={index_id} prepared={} total_docs={} capacity={capacity} seal={seal}",
-+                        prepared.len(),
-+                        index.total_docs()
-+                    );
-+                }
-                 drop(index);
-                 // The chunk above may already have been sealed inside the
-                 // index, but the rows are unsealed from this loop's point of
-@@ -2968,7 +2975,7 @@ impl Engine {
-                     // deadlock and was not. A skipped seal is harmless: the
-                     // tail stays in memory, readers merge it, and the next
-                     // write or checkpoint seals the same rows.
--                    if let Some(_serial) = Self::try_text_dir_gate(&shared).await {
-+                    if let Some(serial) = Self::try_text_dir_gate(&shared).await {
-                         let _ = crate::engine::state::seal_text_index_gated(&shared).await;
-                         // Only this index's own chunks. The recorder is reached
-                         // under this index's gate, but a column-wide record
-@@ -2978,6 +2985,7 @@ impl Engine {
-                         // rebuilt from a catalog missing a finished chunk.
-                         self.record_sealed_text_chunks_of_at(table, index_id, None)
-                             .await;
-+                        drop(serial);
-                     }
-                 }
-                 drop(ticket);
-@@ -3229,7 +3237,7 @@ impl Engine {
-         let Some(entry) = tables.get_mut(&key) else {
-             return;
-         };
--        entry.retain_buffered(|(seq, _)| !drop.contains(seq));
-+        entry.retain_buffered(|seq| !drop.contains(&seq));
-         entry.pending_bytes = entry.pending_rows.bytes();
+@@ -467,6 +467,29 @@ impl SecondaryIndex {
+         begin.map(|b| (b, count))
      }
  
-@@ -3281,7 +3289,7 @@ impl Engine {
-                 if let Some(imports) = &mut entry.imports {
-                     imports.retain(|(segment, _, _)| !segments.contains(segment));
++    /// A copy of this tail without `segment`, for a build restricted to other
++    /// segments. The rebuilt segment's rows are re-read from its blocks into a
++    /// new chunk, so its tail entries must go; every other segment's live tail
++    /// entries, including keyless bounds, stay answerable.
++    pub fn without_segment(&self, segment: u32) -> Self {
++        let segment = u64::from(segment);
++        let out = Self::default();
++        self.for_each_in_order(|key, ids| {
++            for &id in ids {
++                if id >> 32 != segment {
++                    out.insert(key, id);
++                }
++            }
++        });
++        for (&seg, &(lo, hi)) in self.unindexed.lock().unwrap().iter() {
++            if seg != segment {
++                out.note_unindexed((seg << 32) | u64::from(lo));
++                out.note_unindexed((seg << 32) | u64::from(hi));
++            }
++        }
++        out
++    }
++
+     /// Persists to `path` (length-prefixed entries, ascending key order).
+     /// Durable via `sync_all`.
+     pub fn flush_to(&self, path: impl AsRef<Path>) -> Result<()> {
+@@ -761,6 +784,23 @@ mod tests {
+         assert_eq!(idx.row_count(), 4);
+     }
+ 
++    /// A restricted build keeps the other segments' live tail entries.
++    #[test]
++    fn without_segment_keeps_other_segments_tail_entries() {
++        let idx = SecondaryIndex::new();
++        let seg1 = 1u64 << 32;
++        idx.insert(b"a", 1);
++        idx.insert(b"a", seg1);
++        idx.insert(b"b", seg1 | 1);
++
++        let kept = idx.without_segment(1);
++        assert_eq!(kept.lookup(b"a"), vec![1]);
++        assert!(kept.lookup(b"b").is_empty());
++        assert_eq!(kept.row_count(), 1);
++        assert_eq!(kept.segment_begin_and_count(0), Some((1, 1)));
++        assert_eq!(kept.segment_begin_and_count(1), None);
++    }
++
+     /// Keys are order-preserving encodings, so a numeric range is a real
+     /// `BTreeMap::range` and not a walk that decodes every key: `10 > 9` here,
+     /// while their *display texts* sort the other way round.
+```
+
+---
+
+### Incident Patch 3: `4899e293` (2026-12-21)
+**Commit Message**: fix(rust-engine): fix filter_fulltext multi-field, named-index, and threshold semantics (#3673)
+
+**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +49/-14)
+```diff
+@@ -5968,7 +5968,7 @@ impl Engine {
+         let mut pending = vec![predicate];
+         while let Some(expr) = pending.pop() {
+             match expr {
+-                expression::Expr::FullText(column, text, _) => {
++                expression::Expr::FullText(column, text, options) => {
+                     let Some(name) = columns.get(*column).cloned() else {
+                         continue;
+                     };
+@@ -5985,16 +5985,28 @@ impl Engine {
+                         .any(|im| {
+                             im.column == name && im.index_type.eq_ignore_ascii_case("FULLTEXT")
+                         });
++                    let named_record = self.fulltext_filter_record(table, &name, options)?;
+                     if indexed {
+                         // The analyzer maps, read fallibly: a failed read left
+                         // them unfilled, and the text was analyzed with the
+                         // default analyzer.
+                         self.try_hydrate_analyzers(table)?;
+-                        let tokenizer = self.index_tokenizer(table, &name);
++                        // An explicitly named index answers even when its
++                        // analyzer emits no terms: keep the request bound to
++                        // that index with an empty term list rather than
++                        // substituting unnamed (default) analysis.
++                        let (tokenizer, index) = match named_record {
++                            Some((_, tokenizer)) => (
++                                tokenizer,
++                                planner::fulltext_index_option(options).map(str::to_owned),
++                            ),
++                            None => (self.index_tokenizer(table, &name), None),
++                        };
+                         out.push(planner::index_scan::FulltextTerms {
+                             column: name,
+                             text: text.clone(),
+                             terms: tokenize_text(text, &tokenizer),
++                            index,
+                         });
+                     }
                  }
--                entry.retain_buffered(|(seq, _)| !segments.contains(&((*seq >> 32) as u32)));
-+                entry.retain_buffered(|seq| !segments.contains(&((seq >> 32) as u32)));
-                 entry.pending_bytes = entry.pending_rows.bytes();
-                 entry
-                     .staged_import_blocks
+@@ -6629,8 +6641,9 @@ impl Engine {
+ 
+     /// The `FULLTEXT` record of `column` that a `filter_fulltext` names with
+     /// `index=<name>` in `options`: its catalog id and the tokenizer it was
+-    /// created with. `None` when the options name no index, or one that is
+-    /// not a `FULLTEXT` index of `column`.
++    /// created with. `None` when the options name no index; an index named on
++    /// the wrong column or missing entirely is an error rather than a silent
++    /// fallback to the column's default record.
+     ///
+     /// The `regex()` rewrite names the sparse-gram index this way
+     /// (`RegexIndexRewrite`). Resolving the column instead gave the record a
+@@ -6641,26 +6654,48 @@ impl Engine {
+         table: &str,
+         column: &str,
+         options: &str,
+-    ) -> Option<(u64, TextTokenizer)> {
+-        let name = options.split(';').find_map(|part| {
+-            let (key, value) = part.split_once('=')?;
+-            key.trim()
+-                .eq_ignore_ascii_case("index")
+-                .then(|| value.trim())
+-        })?;
++    ) -> Result<Option<(u64, TextTokenizer)>> {
++        let Some(name) = planner::fulltext_index_option(options) else {
++            return Ok(None);
++        };
+         let record = self
+             .storage
+             .catalog
+-            .indexes_of_table(&self.qualified_table(table))
+-            .ok()?
++            .indexes_of_table(&self.qualified_table(table))?
+             .into_iter()
+             .find(|im| {
+                 im.name == name
+                     && im.column == column
+                     && im.index_type.eq_ignore_ascii_case("FULLTEXT")
++            })
++            .ok_or_else(|| {
++                Error::Invalid(format!(
++                    "FULLTEXT index '{name}' doesn't exist on column '{column}'"
++                ))
+             })?;
+         let tokenizer = TextTokenizer::of_record(&record, self.index_tokenizer(table, column));
+-        Some((record.id, tokenizer))
++        Ok(Some((record.id, tokenizer)))
++    }
++
++    /// Rejects a `filter_fulltext` naming a `FULLTEXT` index missing from its column.
++    pub(crate) fn validate_fulltext_filter_indexes(
++        &self,
++        table: &str,
++        filter: &Expr,
++    ) -> Result<()> {
++        let columns = self.table_schema(table)?;
++        for (column, index) in crate::engine::state::fulltext_columns_with_index(filter) {
++            let Some(index_name) = index else {
++                continue;
++            };
++            let Some(name) = columns.get(column) else {
++                return Err(Error::Invalid(
++                    "filter_fulltext names no column of the table".into(),
++                ));
++            };
++            self.fulltext_filter_record(table, name, &format!("index={index_name}"))?;
++        }
++        Ok(())
+     }
+ }
+ 
 ```
 
----
-
-### Incident Patch 2: `28a00a56` (2026-12-15)
-**Commit Message**: fix(go-sdk): ignore parentheses inside string literals when grouping (#3661)
-
-**File**: `go/expression_parser.go` (modified, +46/-6)
+**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +84/-5)
 ```diff
-@@ -1062,20 +1062,25 @@ func isAlphaNum(ch byte) bool {
- 	return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '_'
- }
- 
--// isBalancedParentheses checks if all parentheses in the expression are balanced
-+// isBalancedParentheses checks if all parentheses in the expression are balanced.
-+// Parentheses inside string literals are text, not grouping, so they are skipped
-+// the same way splitByOperator skips them.
- func isBalancedParentheses(expr string) bool {
- 	count := 0
--	for _, ch := range expr {
-+	balanced := true
-+	scanOutsideStringLiterals(expr, func(_ int, ch byte) bool {
- 		if ch == '(' {
- 			count++
- 		} else if ch == ')' {
- 			count--
- 			if count < 0 {
-+				balanced = false
- 				return false
- 			}
- 		}
--	}
--	return count == 0
-+		return true
-+	})
-+	return balanced && count == 0
- }
- 
- // isOuterParentheses checks if the first and last parentheses are a matching pair
-@@ -1087,18 +1092,53 @@ func isOuterParentheses(expr string) bool {
- 
- 	// Track parentheses depth - the outermost pair should close at the end
- 	depth := 0
--	for i, ch := range expr {
-+	outer := true
-+	scanOutsideStringLiterals(expr, func(i int, ch byte) bool {
- 		if ch == '(' {
- 			depth++
- 		} else if ch == ')' {
- 			depth--
- 			// If we close back to 0 before the end, the outer parens don't match
- 			if depth == 0 && i < len(expr)-1 {
-+				outer = false
- 				return false
- 			}
- 		}
-+		return true
-+	})
-+	return outer && depth == 0
-+}
-+
-+// scanOutsideStringLiterals calls visit for every byte of expr that is not part
-+// of a string literal. Literals are delimited by ' or ", and a doubled quote
-+// inside a literal is an escaped quote, as in splitByOperator.
-+// Scanning stops when visit returns false. Quotes and parentheses are ASCII, so
-+// a byte scan never splits a multi-byte rune that could be mistaken for them.
-+func scanOutsideStringLiterals(expr string, visit func(i int, ch byte) bool) {
-+	inString := false
-+	stringQuote := byte(0)
-+	for i := 0; i < len(expr); i++ {
-+		ch := expr[i]
-+		if inString {
-+			if ch == stringQuote {
-+				if i+1 < len(expr) && expr[i+1] == stringQuote {
-+					i++ // Skip the escaped quote
-+					continue
-+				}
-+				inString = false
-+				stringQuote = 0
-+			}
-+			continue
-+		}
-+		if ch == '\'' || ch == '"' {
-+			inString = true
-+			stringQuote = ch
-+			continue
-+		}
-+		if !visit(i, ch) {
-+			return
-+		}
- 	}
--	return depth == 0
- }
- 
- // mapSQLTypeToDataType maps SQL type names to thrift DataType
-```
-
-**File**: `go/tests/expression_parser_test.go` (modified, +33/-0)
-```diff
-@@ -1073,3 +1073,36 @@ func TestParsedExprToStringReEscapesStringConstants(t *testing.T) {
- 		}
- 	}
- }
-+
-+// TestParseExprParenthesesInsideStringLiterals checks that a parenthesis inside
-+// a string literal does not count towards the grouping around it. An unmatched
-+// one used to make the enclosing group look unbalanced, so the group was not
-+// unwrapped and the predicate inside it was lost or misparsed.
-+func TestParseExprParenthesesInsideStringLiterals(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		expr     string
-+		expected string
-+	}{
-+		{"open paren in group", "(name = 'draft (v2')", "=(name, 'draft (v2')"},
-+		{"close paren in group", "(name = 'v2)')", "=(name, 'v2)')"},
-+		{"close paren ends literal", "(name = ')') AND (c1 = 1)", "and(=(name, ')'), =(c1, 1))"},
-+		{"double-quoted literal", `(name = "a (b")`, "=(name, 'a (b')"},
-+		{"escaped quote before paren", "(name = 'it''s (draft')", "=(name, 'it''s (draft')"},
-+		{"like in nested group", "kb_id IN ('kb1') AND ((title LIKE 'draft (v2%'))", "and(kb_id IN ('kb1'), like(title, 'draft (v2%', '\\'))"},
-+		{"function in nested group", "kb_id IN ('kb1') AND ((json_contains(meta, '$.a', '\"x (y\"')))", "and(kb_id IN ('kb1'), json_contains(meta, '$.a', '\"x (y\"'))"},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			parsed, err := infinity.ParseExpr(tt.expr)
-+			if err != nil {
-+				t.Fatalf("Failed to parse expression '%s': %v", tt.expr, err)
-+			}
-+			result := infinity.ParsedExprToString(parsed)
-+			if result != tt.expected {
-+				t.Errorf("Expression '%s': expected '%s', got '%s'", tt.expr, tt.expected, result)
-+			}
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `0ce5b9bd` (2026-12-15)
-**Commit Message**: fix(rust-engine): query each column's full-text index for cross-column filter_fulltext (#3663)
-
-**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +13/-6)
-```diff
-@@ -3336,12 +3336,19 @@ impl Engine {
+@@ -3620,16 +3620,20 @@ impl Engine {
                      }),
                      None => None,
                  });
--        // The column a full-text index filter reads, if the candidate has one:
--        // its inverted index is what the evaluator must query.
--        let fulltext_index_column: Option<String> = candidate
-+        // Every full-text column the index filter reads.
-+        let fulltext_index_columns: Vec<(usize, String)> = candidate
+-        // Every full-text column the index filter reads.
+-        let fulltext_index_columns: Vec<(usize, String)> = candidate
++        // Every full-text column and effective index the index filter reads.
++        let fulltext_index_columns: Vec<(usize, String, Option<String>)> = candidate
              .as_ref()
--            .and_then(|candidate| fulltext_column(&candidate.index_filter))
--            .and_then(|i| plan_scan_of(&plan).and_then(|(_, columns)| columns.get(i).cloned()));
-+            .map(|candidate| {
-+                let scan_columns = plan_scan_of(&plan)
-+                    .map(|(_, columns)| columns)
-+                    .unwrap_or_default();
-+                crate::engine::state::fulltext_columns(&candidate.index_filter)
-+                    .into_iter()
-+                    .filter_map(|i| scan_columns.get(i).cloned().map(|name| (i, name)))
-+                    .collect()
-+            })
-+            .unwrap_or_default();
-         // The production optimizer: the C++ rule order (`optimizer_impl.cpp`).
-         // The first two rules ran before the range lookup; the bound plan was
-         // already re-stacked by the binder (`optimize::normalize`).
-@@ -3437,7 +3444,7 @@ impl Engine {
-                         candidate,
-                         index_positions,
-                         index_columns,
--                        fulltext_index_column,
-+                        fulltext_index_columns,
-                         fulltext_substring,
-                         prune,
-                     },
+             .map(|candidate| {
+                 let scan_columns = plan_scan_of(&plan)
+                     .map(|(_, columns)| columns)
+                     .unwrap_or_default();
+-                crate::engine::state::fulltext_columns(&candidate.index_filter)
++                candidate
++                    .evaluator
++                    .fulltext_selections()
+                     .into_iter()
+-                    .filter_map(|i| scan_columns.get(i).cloned().map(|name| (i, name)))
++                    .filter_map(|(i, index)| {
++                        scan_columns.get(i).cloned().map(|name| (i, name, index))
++                    })
+                     .collect()
+             })
+             .unwrap_or_default();
+@@ -3648,7 +3652,15 @@ impl Engine {
+                 (Some(catalog), false) => planner::optimize::Optimizer::with_catalog(catalog, None),
+                 (None, false) => planner::optimize::Optimizer::with_default_rules(),
+             };
+-            optimizer.optimize(plan)?
++            let plan = optimizer.optimize(plan)?;
++            // SEARCH already applied its WHERE predicate through the exact
++            // index-aware row mask. Leaving the planner's Filter in place
++            // re-evaluates full-text leaves with the raw tokenizer fallback.
++            if search.is_some() {
++                strip_search_where_filter(plan)
++            } else {
++                plan
++            }
+         };
+         // `ResultCacheGetter` is registered last in the reference's optimizer
+         // list, so it keys the *rewritten* nodes the scan actually produces.
+@@ -3841,3 +3853,70 @@ fn expr_has_fulltext_call(e: &ExprAst) -> bool {
+         _ => false,
+     }
+ }
++
++/// Removes the planner's `WHERE` filter from a `SEARCH` plan: the search
++/// executor already applied that predicate with index-aware full-text
++/// semantics, so keeping the `Filter` would re-evaluate full-text leaves via
++/// the raw tokenizer fallback. A `HAVING` filter (directly above `Aggregate`)
++/// is preserved.
++fn strip_search_where_filter(plan: LogicalPlan) -> LogicalPlan {
++    match plan {
++        LogicalPlan::Filter { input, predicate } => {
++            let input = strip_search_where_filter(*input);
++            if matches!(input, LogicalPlan::Aggregate { .. }) {
++                LogicalPlan::Filter {
++                    input: Box::new(input),
++                    predicate,
++                }
++            } else {
++                input
++            }
++        }
++        LogicalPlan::Projection {
++            input,
++            exprs,
++            names,
++        } => LogicalPlan::Projection {
++            input: Box::new(strip_search_where_filter(*input)),
++            exprs,
++            names,
++        },
++        LogicalPlan::Aggregate {
++            input,
++            group_keys,
++            group_names,
++            aggs,
++        } => LogicalPlan::Aggregate {
++            input: Box::new(strip_search_where_filter(*input)),
++            group_keys,
++            group_names,
++            aggs,
++        },
++        LogicalPlan::Sort { input, keys } => LogicalPlan::Sort {
++            input: Box::new(strip_search_where_filter(*input)),
++            keys,
++        },
++        LogicalPlan::Limit { input, n } => LogicalPlan::Limit {
++            input: Box::new(strip_search_where_filter(*input)),
++            n,
++        },
++        LogicalPlan::Offset { input, n } => LogicalPlan::Offset {
++            input: Box::new(strip_search_where_filter(*input)),
++            n,
++        },
++        LogicalPlan::Join {
++            left,
++            right,
++            left_key,
++            right_key,
++            left_width,
++        } => LogicalPlan::Join {
++            left: Box::new(strip_search_where_filter(*left)),
++            right: Box::new(strip_search_where_filter(*right)),
++            left_key,
++            right_key,
++            left_width,
++        },
++        other => other,
++    }
++}
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +50/-26)
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +169/-51)
 ```diff
-@@ -9506,22 +9506,28 @@ impl planner::index_scan::SecondaryIndexProvider for RowSecondaryProvider<'_> {
- /// candidates instead of waving every row through.
- pub(crate) struct RowFulltextProvider<'a> {
-     pub(crate) rows: &'a [Vec<Value>],
--    pub(crate) column: usize,
-+    /// Expression column id -> position in the materialised row.
-+    pub(crate) positions: &'a [usize],
-     /// The storage sequence id of each row, aligned with `rows`. The inverted
+@@ -499,14 +499,29 @@ pub(crate) fn fulltext_index_call(p: &Predicate) -> Option<(String, String, Stri
+         _ => None,
+     };
+     let column = s(0)?;
+-    let (col, hint) = match column.split_once('@') {
+-        Some((c, i)) => (c.to_string(), Some(i.to_string())),
+-        None => (column, None),
++    let query = s(1)?;
++    let options = s(2)?;
++    let field = column.trim();
++    // Multi-field lists, boosts and `index=` compile to per-field nodes; this
++    // fast path only handles one plain `col` / `col@index`.
++    if field.is_empty()
++        || field.contains(',')
++        || field.contains('^')
++        || planner::fulltext_index_option(&options).is_some()
++    {
++        return None;
++    }
++    let (col, hint) = match field.split_once('@') {
++        Some((c, i)) => (c.trim().to_string(), Some(i.trim().to_string())),
++        None => (field.to_string(), None),
+     };
++    if col.is_empty() {
++        return None;
++    }
+     Some((
+         col,
+-        s(1)?,
+-        format!("{}\u{1}{}", s(2)?, hint.unwrap_or_default()),
++        query,
++        format!("{}\u{1}{}", options, hint.unwrap_or_default()),
+     ))
+ }
+ 
+@@ -10078,16 +10093,35 @@ pub(crate) struct RowFulltextProvider<'a> {
      /// index is keyed by it, so a posting can only select a row the scan
      /// actually materialised (a stale posting must not admit a foreign row).
      pub(crate) row_ids: Option<&'a [usize]>,
--    /// The column's inverted index and the tokeniser the filter asks for. The
--    /// index was built with the analyzer its column was created with; a column
--    /// may carry two full-text indexes, so only a matching tokeniser proves it
--    /// can answer this filter.
--    pub(crate) index: Option<&'a (SharedTextIndex, TextTokenizer)>,
-+    /// Inverted index and tokeniser per expression full-text column.
-+    pub(crate) indexes: &'a std::collections::BTreeMap<usize, (SharedTextIndex, TextTokenizer)>,
-     /// A sparse-gram index matches a literal run contiguously; a term index
-     /// matches whole tokens.
+-    /// Inverted index and tokeniser per expression full-text column.
+-    pub(crate) indexes: &'a std::collections::BTreeMap<usize, (SharedTextIndex, TextTokenizer)>,
+-    /// A sparse-gram index matches a literal run contiguously; a term index
+-    /// matches whole tokens.
++    /// Inverted index and tokenizer per `(column, named index)`.
++    pub(crate) indexes:
++        &'a std::collections::BTreeMap<(usize, Option<String>), (SharedTextIndex, TextTokenizer)>,
++    /// Fallback sparse-gram flag when no per-index tokenizer is available.
      pub(crate) substring: bool,
++    /// Read guards already held on `indexes`, used by `score` without locking.
++    pub(crate) locked:
++        Option<&'a std::collections::BTreeMap<(usize, Option<String>), &'a TextIndex>>,
  }
  
  impl RowFulltextProvider<'_> {
-+    fn index_for(&self, column: usize) -> Option<&(SharedTextIndex, TextTokenizer)> {
-+        self.indexes.get(&column)
+-    fn index_for(&self, column: usize) -> Option<&(SharedTextIndex, TextTokenizer)> {
+-        self.indexes.get(&column)
++    fn index_for(
++        &self,
++        column: usize,
++        index: Option<&str>,
++    ) -> Option<&(SharedTextIndex, TextTokenizer)> {
++        self.indexes.get(&(column, index.map(str::to_owned)))
 +    }
 +
-+    fn row_position(&self, column: usize) -> usize {
-+        self.positions.get(column).copied().unwrap_or(0)
-+    }
-+
-     /// The dictionary terms `term` is looked up as.
-     ///
-     /// C++ runs the *analyzer* over the `filter_fulltext` text before the query
-@@ -9534,14 +9540,14 @@ impl RowFulltextProvider<'_> {
++    /// Whether `column`/`index` matches literal runs contiguously (sparse-gram)
++    /// rather than by analyzed token.
++    fn is_substring(&self, column: usize, index: Option<&str>) -> bool {
++        match self.index_for(column, index) {
++            Some((_, tokenizer)) => tokenizer
++                .analyzer
++                .as_deref()
++                .is_some_and(|analyzer| analyzer.to_ascii_lowercase().starts_with("sparsegram")),
++            None => self.substring,
++        }
+     }
+ 
+     fn row_position(&self, column: usize) -> usize {
+@@ -10106,14 +10140,19 @@ impl RowFulltextProvider<'_> {
      /// both. The analyzer emits a word *and* its stem at one offset; the query
      /// keeps one term per offset (see [`fold_to_shorter_per_offset`]) and the
      /// caller's boolean tree decides the rest.
--    pub(crate) fn query_terms(&self, term: &str) -> Vec<String> {
-+    pub(crate) fn query_terms(&self, column: usize, term: &str) -> Vec<String> {
+-    pub(crate) fn query_terms(&self, column: usize, term: &str) -> Vec<String> {
++    pub(crate) fn query_terms(
++        &self,
++        column: usize,
++        index: Option<&str>,
++        term: &str,
++    ) -> Vec<String> {
          let needle = term.to_lowercase();
          // A sparse-gram index is a literal-run test over the text, not a term
          // lookup: its analyzer emits grams, which would never match `needle`.
-         if self.substring {
+-        if self.substring {
++        if self.is_substring(column, index) {
              return vec![needle];
          }
--        let Some((_, tokenizer)) = self.index else {
-+        let Some((_, tokenizer)) = self.index_for(column) else {
+-        let Some((_, tokenizer)) = self.index_for(column) else {
++        let Some((_, tokenizer)) = self.index_for(column, index) else {
              return vec![needle];
          };
          // The reference builds the filter's query tree with the same
-@@ -9564,8 +9570,8 @@ impl RowFulltextProvider<'_> {
+@@ -10136,8 +10175,13 @@ impl RowFulltextProvider<'_> {
  
      /// C++ `ColumnIndexReader::Lookup(term, false)`: the row ids whose documents
      /// contain `term`, with stale copies of re-indexed rows removed.
--    pub(crate) fn index_postings(&self, term: &str) -> TermPostings {
--        let Some((index, tokenizer)) = self.index else {
-+    pub(crate) fn index_postings(&self, column: usize, term: &str) -> TermPostings {
-+        let Some((index, tokenizer)) = self.index_for(column) else {
+-    pub(crate) fn index_postings(&self, column: usize, term: &str) -> TermPostings {
+-        let Some((index, tokenizer)) = self.index_for(column) else {
++    pub(crate) fn index_postings(
++        &self,
++        column: usize,
++        index_name: Option<&str>,
++        term: &str,
++    ) -> TermPostings {
++        let Some((index, tokenizer)) = self.index_for(column, index_name) else {
              return TermPostings::Unusable;
          };
          if self.row_ids.is_none() {
-@@ -9591,10 +9597,10 @@ impl RowFulltextProvider<'_> {
+@@ -10163,10 +10207,10 @@ impl RowFulltextProvider<'_> {
      }
  
-     /// [`Self::index_postings`] over every form the analyzer emitted.
--    fn analyzed_postings(&self, term: &str) -> TermPostings {
-+    fn analyzed_postings(&self, column: usize, term: &str) -> TermPostings {
-         let mut out: std::collections::HashSet<usize> = Default::default();
--        for analyzed in self.query_terms(term) {
--            match self.index_postings(&analyzed) {
-+        for analyzed in self.query_terms(column, term) {
-+            match self.index_postings(column, &analyzed) {
-                 TermPostings::Hits(hits) => out.extend(hits),
-                 // A property of the column (`Unusable`) or of this moment
-                 // (`Busy`): one probe is enough, the answer does not change.
-@@ -9612,16 +9618,16 @@ impl RowFulltextProvider<'_> {
-     /// that admits everything is not a filter - and there is no residual
-     /// predicate to correct it afterwards. The text and the column's analyzer are
-     /// both in hand, so the term is matched the way the index would have.
--    fn local_hit(&self, row: &[Value], terms: &[String], needle: &str) -> bool {
--        let text = match row.get(self.column) {
-+    fn local_hit(&self, column: usize, row: &[Value], terms: &[String], needle: &str) -> bool {
-+        let text = match row.get(self.row_position(column)) {
-             Some(Value::Str(s)) => s.as_str(),
-             Some(other) => return other.to_slt_string().to_lowercase().contains(needle),
-             None => return false,
-         };
-         if self.substring {
-             return text.to_lowercase().contains(needle);
-         }
--        let Some((_, tokenizer)) = self.index else {
-+        let Some((_, toke
+     /// [`Self::index_posting
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +1/-1)
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +470/-73)
 ```diff
-@@ -14641,7 +14641,7 @@ struct LockedFulltext<'a> {
- }
- 
- impl planner::index_scan::FulltextIndex for LockedFulltext<'_> {
--    fn postings(&self, term: &str) -> Vec<u32> {
-+    fn postings(&self, _column: usize, term: &str) -> Vec<u32> {
-         let mut cursor = self.guard.term_cursor(term);
-         let mut positions = Vec::new();
-         while let Some(doc) = cursor.doc() {
-```
-
-**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +83/-12)
-```diff
-@@ -5933,6 +5933,72 @@ mod tests {
-         assert_eq!(got, vec![1]);
+@@ -4125,6 +4125,34 @@ impl Engine {
+                             .any(|o| o.trim().to_ascii_lowercase().starts_with("threshold="));
+                         if !sparsegram && !has_threshold {
+                             override_rows = None;
++                        } else if !hint.is_empty() && has_threshold {
++                            // A positive threshold needs the index-aware BM25
++                            // score, and a named `col@index` must validate and
++                            // use that record's analyzer instead of falling back
++                            // to the column default. Use the exact provider so
++                            // the bare named form agrees with the indexed-scan
++                            // path.
++                            let schema = self.table_schema(t)?;
++                            let expr = planner::predicate_expr(p, &schema)?;
++                            let mut ids: Vec<u64> = self
++                                .fulltext_filter_rows(t, &expr)
++                                .await?
++                                .into_iter()
++                                .collect();
++                            ids.sort_unstable();
++                            let wanted = if dependent.is_none() {
++                                plan_wanted_schema_cols(&schema, &plan, None)
++                            } else {
++                                None
++                            };
++                            let mut out =
++                                self.fetch_rows_by_ids_wanted(t, &ids, wanted.as_deref())?;
++                            if rowid_col {
++                                for (r, id) in out.iter_mut().zip(ids.iter()) {
++                                    r.push(Value::Int(*id as i64));
++                                }
++                            }
++                            override_rows = Some(out);
+                         } else if sparsegram {
+                             let schema = self.table_schema(t)?;
+                             let needle = query.trim().trim_matches('"').to_lowercase();
+@@ -4278,12 +4306,14 @@ impl Engine {
+                         plan = index_optimizer.optimize(plan)?;
+                         rough_filter_done = true;
+                         if let Some(pushed) = plan_index_candidate(&plan) {
+-                            // A sparse-gram index answers a literal run by
+-                            // substring; a term index answers by token.
+-                            fulltext_substring = fulltext_options(&pushed.index_filter)
+-                                .is_some_and(|opts| opts.to_ascii_lowercase().contains("index="))
+-                                && fulltext_column(&pushed.index_filter)
+-                                    .is_some_and(|i| regex.columns.contains_key(&i));
++                            // A sparse-gram leaf needs the whole-scan cache bypass;
++                            // per-leaf matching still follows each index's tokenizer.
++                            fulltext_substring = fulltext_has_sparsegram(
++                                self,
++                                t,
++                                scan_columns,
++                                &pushed.index_filter,
++                            );
+                             candidate = Some((*pushed).clone());
+                         }
+                     }
+@@ -7350,6 +7380,41 @@ impl Engine {
+         Ok(out)
      }
  
-+    /// `filter_fulltext` on different columns must query each column's own
-+    /// index; merging them made cross-column `AND` match no rows.
++    /// Exact row set for predicates that mix `filter_fulltext` groups with
++    /// shapes the columnar evaluator cannot answer (`IN`, `LIKE`, a negated
++    /// full-text predicate, ...). Maximal all-fulltext subexpressions are
++    /// resolved together so multi-field `__threshold_group` scores are not
++    /// split across leaves; the rest of the boolean tree is evaluated per row.
++    async fn fulltext_aware_filter_rows(
++        &self,
++        table: &str,
++        filters: &[&Expr],
++    ) -> Result<std::collections::HashSet<u64>> {
++        let mut subexpressions: Vec<&Expr> = Vec::new();
++        for filter in filters {
++            collect_fulltext_subexpressions(filter, &mut subexpressions);
++        }
++        let mut resolved: Vec<(&Expr, std::collections::HashSet<u64>)> =
++            Vec::with_capacity(subexpressions.len());
++        for subexpression in subexpressions {
++            let rows = self.fulltext_filter_rows(table, subexpression).await?;
++            resolved.push((subexpression, rows));
++        }
++        let mut out = std::collections::HashSet::new();
++        for (seq, row) in self.fetch_rows_with_ids(table).await? {
++            let seq = seq as u64;
++            if filters.iter().all(|filter| {
++                matches!(
++                    eval_filter_with_fulltext(filter, &row, seq, &resolved),
++                    Value::Bool(true)
++                )
++            }) {
++                out.insert(seq);
++            }
++        }
++        Ok(out)
++    }
++
+ 
+```
+
+**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +1084/-15)
+```diff
+@@ -5836,6 +5836,1017 @@ mod tests {
+         assert!(none.is_empty());
+     }
+ 
++    /// `threshold=` filters by index score and still applies the residual predicate.
 +    #[tokio::test]
-+    async fn filter_fulltext_across_columns_queries_each_columns_index() {
++    async fn fulltext_threshold_filter_with_residual_predicate() {
 +        let dir = tempdir().unwrap();
 +        let e = Engine::open_async(dir.path(), Default::default())
 +            .await
 +            .unwrap();
-+        e.execute("CREATE TABLE xcol (id INT, a VARCHAR, b VARCHAR);")
++        e.execute("CREATE TABLE ftr (id INT, doc VARCHAR);")
 +            .await
 +            .unwrap();
-+        e.execute(
-+            "INSERT INTO xcol VALUES \
-+             (1, 'alpha one', 'beta one'), \
-+             (2, 'alpha two', 'gamma two'), \
-+             (3, 'delta three', 'beta three');",
-+        )
-+        .await
-+        .unwrap();
-+        e.execute("CREATE INDEX xcol_a ON xcol (a) USING FULLTEXT;")
++        e.execute("INSERT INTO ftr VALUES (1,'alpha'), (2,'alpha beta'), (3,'gamma');")
 +            .await
 +            .unwrap();
-+        e.execute("CREATE INDEX xcol_b ON xcol (b) USING FULLTEXT;")
++        e.execute("CREATE INDEX ftr_idx ON ftr (doc) USING FULLTEXT;")
 +            .await
 +            .unwrap();
-+        e.flush().await.unwrap();
-+
 +        assert_eq!(
-+            ids_of(&e, "xcol", "filter_fulltext('a','alpha')").await,
++            ids_of(
++                &e,
++                "ftr",
++                "id > 0 AND filter_fulltext('doc','alpha','threshold=0.0001')"
++            )
++            .await,
 +            vec![1, 2]
-+        );
-+        assert_eq!(
-+            ids_of(&e, "xcol", "filter_fulltext('b','beta')").await,
-+            vec![1, 3]
 +        );
 +        assert_eq!(
 +            ids_of(
 +                &e,
-+                "xcol",
-+                "filter_fulltext('a','alpha') AND filter_fulltext('b','beta')"
++                "ftr",
++                "id > 1 AND filter_fulltext('doc','alpha','threshold=0.0001')"
++            )
++            .await,
++            vec![2]
++        );
++        assert!(ids_of(
++            &e,
++            "ftr",
++            "id > 0 AND filter_fulltext('doc','alpha','threshold=999')"
++        )
++        .await
++        .is_empty());
++    }
++
++    /// Field boosts in `filter_fulltext` multiply the index score before the
++    /// threshold is applied.
++    #[tokio::test]
++    async fn fulltext_threshold_applies_field_boost_before_score_filter() {
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE fboost (id INT, title VARCHAR);")
++            .await
++            .unwrap();
++        e.execute(
++            "INSERT INTO fboost VALUES (1,'rare alpha'), (2,'beta gamma'), \
++             (3,'delta epsilon'), (4,'zeta eta');",
++        )
++        .await
++        .unwrap();
++        e.execute("CREATE INDEX fboost_idx ON fboost (title) USING FULLTEXT;")
++            .await
++            .unwrap();
++        // Four equal-length documents with 'rare' in one: BM25 is ~1.204.
++        // With title^2 the weighted score is ~2.408, so thresholds between
++        // 1.204 and 2.408 must distinguish the boosted query from the plain one.
++        assert_eq!(
++            ids_of(
++                &e,
++                "fboost",
++                "filter_fulltext('title^2','rare','threshold=2')"
 +            )
 +            .await,
 +            vec![1]
@@ -2389,480 +2953,312 @@ Observed empirical fixes and code patches:
 +        assert_eq!(
 +            ids_of(
 +                &e,
-+                "xcol",
-+                "filter_fulltext('a','alpha') OR filter_fulltext('b','beta')"
++                "fboost",
++                "filter_fulltext('title^2','rare','threshold=2.4')"
 +            )
 +            .await,
-+            vec![1, 2, 3]
++            vec![1]
 +        );
-+        // A mix of a full-text column and a scalar comparison on another column
-+        // must also keep working.
++        assert!(ids_of(
++            &e,
++            "fboost",
++            "filter_fulltext('title^2','rare','threshold=2.5')"
++        )
++        .await
++        .is_empty());
++        assert!(ids_of(
++            &e,
++            "fboost",
++            "filter_fulltext('title','rare','threshold=2')"
++        )
++        .await
++        .is_empty());
++    }
++
++    /// A multi-field `filter_fulltext` applies `threshold=` once to the sum of
++    /// the field scores, not separately to each field.
++    #[tokio::test]
++    async fn fulltext_threshold_combines_field_scores_before_filtering() {
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE fcomb (id INT, title VARCHAR, body VARCHAR);")
++            .await
++            .unwrap();
++        e.execute(
++            "INSERT INTO fcomb VALUES \
++             (1,'rare alpha','rare beta'), \
++             (2,'gamma delta','epsilon zeta'), \
++             (3,'eta theta','iota kappa'), \
++             (4,'lambda mu','nu xi');",
++        )
++        .await
++        .unwrap();
++        e.execute("CREATE INDEX fcomb_title ON fcomb (title) USING FULLTEXT;")
++            .await
++            .unwrap();
++        e.execute("CREATE INDEX fcomb_body ON fcomb (body) USING FULLTEXT;")
++            .await
++            .unwrap();
++        // Each field scores 'rare' at ~1.204; the combined score is ~2.408.
++        // Thresholding each field separately would reject both masks.
 +        assert_eq!(
 +            ids_of(
 +                &e,
-+                "xcol",
-+                "filter_fulltext('b','beta') AND a = 'delta three'"
++                "fcomb",
++                "id > 0 AND filter_fulltext('title,body','rare','threshold=2')"
 +            )
 +            .await,
-+            vec![3]
++            vec![1]
 +        );
++        assert!(ids_of(
++            &e,
++            "fcomb",
++            "id > 0 AND filter_fulltext('title,body','rare','threshold=2.5')"
++        )
++        .await
++        .is_empty());
 +    }
 +
-     /// A column-free conjunct in an `AND` with `filter_fulltext` must still be
-     /// evaluated.
-     ///
-@@ -6158,37 +6224,42 @@ mod tests {
-         let ids = vec![7usize, 9];
-         let tokenizer = TextTokenizer::default();
-         let index = (index, tokenizer.clone());
-+        let positions = [0usize];
-+        let mut indexes = std::collections::BTreeMap::new();
-+        indexes.insert(0usize, index.clone());
-         let provider = RowFulltextProvider {
-             rows: &rows,
--            column: 0,
-+            positions: &positions,
-             row_ids: Some(&ids),
--            index: Some(&index),
-+            indexes: &indexes,
-             substring: false,
-         };
--        assert_eq!(provider.postings("alpha"), vec![0]);
--        assert_eq!(provider.postings("gamma"), vec![1]);
--        assert!(provider.postings("absent").is_empty());
-+        assert_eq!(provider.postings(0, "alpha"), vec![0]);
-+        assert_eq!(provider.postings(0, "gamma"), vec![1]);
-+        assert!(provider.postings(0, "absent").is_empty());
-         // An index built with another analyzer cannot answer this filter, so the
-         // rows stay and the residual predicate decides.
-         let other = TextTokenizer::new(Some(Vec::new()), None);
--        let mismatched = (index.0.clone(), other);
-+        let mut mismatched = std::collections::BTreeMap::new();
-+        mismatched.insert(0usize, (index.0.clone(), other));
-         let provider = RowFulltextProvider {
-             rows: &rows,
--            column: 0,
-+            positions: &positions,
-             row_ids: Some(&ids),
--            index: Some(&mismatched),
-+            indexes: &mismatched,
-             substring: false,
-         };
--        assert_eq!(provider.postings("alpha"), vec![0, 1]);
-+        assert_eq!(provider.postings(0, "alpha"), vec![0, 1]);
-         // Without an index (or ids) the term cannot be resolved either.
-+        let indexes = std::collections::BTreeMap::new();
-         let blind = RowFulltextProvider {
-             rows: &rows,
--            column: 0,
-+            positions: &positions,
-             row_ids: None,
--            index: None,
-+            indexes: &indexes,
-             substring: false,
-         };
--        assert_eq!(blind.postings("alpha"), vec![0, 1]);
-+        assert_eq!(blind.postings(0, "alpha"), vec![0, 1]);
-     }
- 
-     #[test]
++    /// Regrouping an existing threshold group under an outer OR must preserve
++    /
 ```
 
-**File**: `rust_engine/crates/executor/src/operator/scan.rs` (modified, +18/-20)
+**File**: `rust_engine/crates/executor/src/knn_scan.rs` (modified, +4/-1)
 ```diff
-@@ -54,8 +54,9 @@ pub struct TableScan {
+@@ -650,9 +650,12 @@ impl Engine {
+             let mut covered: std::collections::HashSet<usize> = Default::default();
+             let mut candidates: std::collections::HashSet<usize> = Default::default();
+             // The memory segment: q.rows written since the last mirror dump.
++            let allowed = |seq: u64| q.allowed.is_none_or(|mask| mask.contains(seq));
+             for seq in mem {
+                 covered.insert(seq as usize);
+-                candidates.insert(seq as usize);
++                if allowed(seq) {
++                    candidates.insert(seq as usize);
++                }
+             }
+             for seg in &segments {
+                 let rows = seg.row_count();
+```
+
+**File**: `rust_engine/crates/executor/src/operator/scan.rs` (modified, +68/-11)
+```diff
+@@ -54,9 +54,8 @@ pub struct TableScan {
      /// The candidate's columns, in the evaluator's own order: the secondary
      /// filter asks the engine for `index_columns[column_id]`.
      pub index_columns: Option<Vec<String>>,
--    /// The full-text column the candidate's index filter reads.
--    pub fulltext_index_column: Option<String>,
-+    /// Every full-text column the candidate's index filter reads, as
-+    /// `(expression column id, column name)`.
-+    pub fulltext_index_columns: Vec<(usize, String)>,
+-    /// Every full-text column the candidate's index filter reads, as
+-    /// `(expression column id, column name)`.
+-    pub fulltext_index_columns: Vec<(usize, String)>,
++    /// Full-text `(column id, column name, named index)` pairs read by the filter.
++    pub fulltext_index_columns: Vec<(usize, String, Option<String>)>,
      pub fulltext_substring: bool,
      /// The predicate's comparisons, for the block prefilter: a block whose
      /// `blk|…|fast_rough_filter` record refutes one of them is not read.
-@@ -97,7 +98,7 @@ impl TableScan {
+@@ -98,7 +97,7 @@ impl TableScan {
                  let schema_idx = schema.iter().position(|s| s == col_name)?;
                  wanted.push(schema_idx);
              }
--            if let Some(ft_col) = &self.fulltext_index_column {
-+            for (_, ft_col) in &self.fulltext_index_columns {
+-            for (_, ft_col) in &self.fulltext_index_columns {
++            for (_, ft_col, _) in &self.fulltext_index_columns {
                  let schema_idx = schema.iter().position(|s| s == ft_col)?;
                  wanted.push(schema_idx);
              }
-@@ -183,23 +184,20 @@ impl TableScan {
-             // The index filter refers to the pre-`LazyLoad` scan layout, so it maps
+@@ -185,19 +184,77 @@ impl TableScan {
              // back onto the unpruned row before the rows compact.
              if let (Some(candidate), Some(positions)) = (&self.candidate, &self.index_positions) {
--                let tokenizer = self
--                    .fulltext_index_column
--                    .as_ref()
--                    .map(|column| engine.index_tokenizer(&self.table, column));
--                let fulltext_index = match (&self.fulltext_index_column, &row_ids, &tokenizer) {
--                    (Some(column), Some(_), Some(tokenizer)) if !self.fulltext_substring => Some((
--                        engine
-+                let mut fulltext_indexes = std::collections::BTreeMap::new();
-+                if row_ids.is_some() && !self.fulltext_substring {
-+                    for (column_id, column) in &self.fulltext_index_columns {
-+                        let tokenizer = engine.index_tokenizer(&self.table, column);
-+                        let index = engine
-                             .text_index_for(&self.table, column, tokenizer.clone())
--                            .await?,
--                        tokenizer.clone(),
--                    )),
--                    _ => None,
--                };
-+                            .await?;
-+                        fulltext_indexes.insert(*column_id, (index, tokenizer));
-+                    }
-+                }
-                 rows = crate::apply_index_filter(
-                     rows,
-                     row_ids.as_deref(),
--                    fulltext_index.as_ref(),
-+                    &fulltext_indexes,
-                     candidate,
-                     positions,
-                     self.fulltext_substring,
-@@ -496,7 +494,7 @@ mod tests {
-             candidate: None,
-             index_positions: None,
-             index_columns: None,
--            fulltext_index_column: None,
-+            fulltext_index_columns: Vec::new(),
-             fulltext_substring: false,
-             prune: Vec::new(),
-         };
-@@ -520,7 +518,7 @@ mod tests {
-             candidate: None,
-             index_positions: None,
-             index_columns: None,
--            fulltext_index_column: None,
-+            fulltext_index_columns: Vec::new(),
-             fulltext_substring: false,
-             prune: Vec::new(),
-         };
-@@ -542,7 +540,7 @@ mod tests {
-             candidate: None,
-             index_positions: None,
-             index_columns: None,
--            fulltext_index_column: None,
-+            fulltext_index_columns: Vec::new(),
-             fulltext_substring: false,
-             prune: Vec::new(),
-         };
-@@ -573,7 +571,7 @@ mod tests {
-             candidate: None,
-             index_positions: None,
-             index_columns: None,
--            fulltext_index_column: None,
-+            fulltext_index_columns: Vec::new(),
-             fulltext_substring: false,
-             prune: Vec::new(),
-         };
+                 let mut fulltext_indexes = std::collections::BTreeMap::new();
+-                if row_ids.is_some() && !self.fulltext_substring {
+-                    for (column_id, column) in &self.fulltext_index_columns {
+-                        let tokenizer = engine.index_tokenizer(&self.table, column);
+-                        let index = engine
+-                            .text_index_for(&self.table, column, tokenizer.clone())
+-                            .await?;
+-                        fulltext_indexes.insert(*column_id, (index, tokenizer));
++                if row_ids.is_some() {
++                    for (column_id, column, index_name) in &self.fulltext_index_columns {
++                        let (index, tokenizer) = match index_name {
++                            Some(index_name) => {
++                                let options = format!("index={index_name}");
++                                match engine.fulltext_filter_record(
++                                    &self.table,
++                                    column,
++                                    &options,
++                                )? {
++                                    Some((record_id, tokenizer)) => {
++                                        engine
++                                            .text_index_with_tokenizer_of_id(
++                                                &self.table,
++                                                record_id,
++                                                column,
++                                                tokenizer,
++                                            )
++                                            .await?
++                                    }
++                                    None => {
++                                        let tokenizer = engine.index_tokenizer(&self.table, column);
++                                        let index = engine
++                                            .text_index_for(&self.table, column, tokenizer.clone())
++                                            .await?;
++                                        (index, tokenizer)
++                                    }
++                                }
++                            }
++                            None => {
++                                let tokenizer = engine.index_tokenizer(&self.table, column);
++                                let index = engine
++                                    .text_index_for(&self.table, column, tokenizer.clone())
++                                    .await?;
++                                (index, tokenizer)
++                            }
++                        };
++                        fulltext_indexes
++                            .insert((*column_id, index_name.clone()), (index, tokenizer));
+                     }
+                 }
++                // Only threshold scoring needs a pre-held guard: `score` is
++                // synchronous, while other filters keep their `try_read` path.
++                // Logical keys can name the same cached index (the default
++                // selection and a named one), so lock each physical index once
++                // and in a fixed order; acquiring the same RwLock twice with a
++                // writer queued between the reads deadlocks.
++                let locked_fulltext =
++                    if candidate.evaluator.fulltext_needs_score() && !fulltext_indexes.is_empty() {
++                        Some(
++                            crate::engine::text_query::LockedTextIndexes::read(
++                                fulltext_index
 ```
 
-**File**: `rust_engine/crates/index/src/parallel_build.rs` (modified, +20/-24)
+**File**: `rust_engine/crates/planner/src/index_scan.rs` (modified, +296/-34)
 ```diff
-@@ -20,12 +20,9 @@
- //! stores the vectors, splits the range with [`buckets_of`], and builds each
- //! bucket with [`build_serial`] on its own tokio task.
- //!
--//! Safety comes from one lock per vertex, as in the reference's
--//! `DataStore::UniqueLock(vertex)`: a thread writes only the vertex it is
--//! building plus the reverse links of neighbours it already found, each under
--//! that neighbour's write lock. `Build` only ever links to vertices with a
--//! lower index (its search results are the ones already inserted), so the wait
--//! graph is acyclic and there is no lock-order deadlock.
-+//! The reference holds `DataStore::UniqueLock(vertex)` across all layers of a
-+//! build. Here each layer has its own lock. A bucket finishes the vertex's
-+//! outgoing lists before publishing reverse links, taking one lock at a time.
- 
- use std::cmp::{Ordering, Reverse};
- use std::sync::RwLock;
-@@ -151,11 +148,18 @@ impl<'a> Builder<'a> {
-     pub(crate) fn build_range(&self, start: usize, end: usize, skip: Option<usize>) {
-         let mut scratch = SearchScratch::new();
-         let mut select = SelectScratch::default();
-+        let mut reverse_links = Vec::new();
-         for node in start..end {
-             if Some(node) == skip {
-                 continue;
-             }
--            self.build(node, &mut scratch, &mut select);
-+            self.build(node, &mut scratch, &mut select, &mut reverse_links);
-+            // An upper-layer backlink lets another bucket descend through this
-+            // node. Publishing it earlier could leave that bucket searching an
-+            // empty base layer and its only backlink overwritten by our build.
-+            for (layer, neighbor) in reverse_links.drain(..) {
-+                self.connect_neighbors(neighbor, node, layer, &mut select);
-+            }
-         }
-     }
- 
-@@ -245,7 +249,13 @@ impl<'a> Builder<'a> {
-     }
- 
-     /// `Build(vertex_i)`: the vertex is already stored and levelled.
--    fn build(&self, node: usize, scratch: &mut SearchScratch, select: &mut SelectScratch) {
-+    fn build(
-+        &self,
-+        node: usize,
-+        scratch: &mut SearchScratch,
-+        select: &mut SelectScratch,
-+        reverse_links: &mut Vec<(usize, usize)>,
-+    ) {
-         let q_layer = self.levels[node];
-         let query = QueryRef::for_node(self.store, node);
-         let mut ep = self.entry;
-@@ -271,13 +281,7 @@ impl<'a> Builder<'a> {
-                 own.clear();
-                 own.extend(neighbors.iter().map(|&n| n as u32));
-             }
--            // A reverse-link prune runs the heuristic again, which reuses
--            // `select`'s buffers, so the loop walks its own copy of the list
--            // (the slice borrows `select` and cannot outlive that call).
--            let neighbors: Vec<usize> = neighbors.to_vec();
--            for nb in neighbors {
--                self.connect_neighbors(nb, node, layer, select);
--            }
-+            reverse_links.extend(neighbors.iter().map(|&neighbor| (layer, neighbor)));
-             l -= 1;
-         }
-     }
-@@ -295,10 +299,6 @@ impl<'a> Builder<'a> {
-             .write()
-             .unwrap_or_else(|e| e.into_inner());
-         if list.contains(&(node as u32)) {
--            // Already a neighbour. The serial path cannot see this (a vertex is
--            // only ever linked once, by its own build), but in a batch the entry
--            // vertex is built before its neighbours exist, so its list can
--            // already hold the vertex whose build now looks at it.
-             return;
-         }
-         if list.len() < max_m {
-@@ -420,11 +420,7 @@ impl<'a> Builder<'a> {
-             ..
-         } = scratch;
-         candidate.push(Reverse(Cand(ep_d, ep)));
--        // The vertex being built must never enter its own result set. The
--        // serial path is safe by construction (a vertex has no links until it
--        // is built, so nothing points at it); in a batch the entry vertex is
--        // built first and back-links into vertices that are still unbuilt, so
--        // searching from it does reach the vertex currently being built.
-+        // The vertex being built must never enter its own result set.
-         if ep != self_id {
-             result.push(Cand(ep_d, ep));
-         }
-```
-
-**File**: `rust_engine/crates/index/src/vector.rs` (modified, +23/-8)
-```diff
-@@ -2070,20 +2070,20 @@ impl HnswIndex {
-         let entry = top;
-         self.entry = Some(entry);
- 
--        // Phase A: the top vertex, alone, starting from an older vertex (or, in
--        // an empty index, from itself - it then has nothing to link to, which is
--        // what the reference's first `Build` does too). It must be finished
--        // before the buckets start: every other vertex searches from it.
--        if entry != from {
-+        // Phase A: on an empty graph the top vertex stands alone. Linking it
-+        // to the first unbuilt row would expose that row to other buckets
-+        // before its links exist. On an existing graph, only the old layers
-+        // have neighbours for the new entry (C++ TryUpdateEnterPoint).
-+        if let Some(previous) = existing_entry.filter(|&old| old != entry) {
-             let builder = crate::parallel_build::Builder::new(
-                 &self.store,
-                 self.lsg.as_ref(),
-                 self.m,
-                 self.ef_construction,
-                 &levels,
-                 &links,
--                from,
--                top_level,
-+                previous,
-+                self.max_level,
-             );
-             crate::parallel_build::build_serial(&builder, entry, entry + 1, None);
-         }
-@@ -2126,7 +2126,7 @@ impl HnswIndex {
-         // that batch on one thread, and the graph it produced was not
-         // reproducible run to run.
-         //
--        // Phase A already built `entry`, so it must not appear in a bucket: it
-+        // Phase A already initialized `entry`, so it must not appear in a bucket: it
-         // is the vertex whose neighbour list every other build searched from,
-         // and building it a second time replaces that list (and lets reverse
-         // pruning drop links the first build had). It is skipped inside its
-@@ -2848,6 +2848,21 @@ mod tests {
-         let recall = hits as f64 / (40 * 5) as f64;
-         assert!(recall >= 0.9, "parallel graph diverged: recall {recall}");
-         parallel.check().expect("parallel graph is well formed");
-+
-+        // A search can descend through any upper-layer neighbour. Each must
-+        // exist on that layer and have a path back into the base graph.
-+        for node in 0..parallel.len() {
-+            for layer in 1..=parallel.level_of(node) {
-+                for neighbor in parallel.neighbors(layer, node) {
-+                    assert!(
-+                        parallel.level_of(neighbor) >= layer,
-+                        "{node} -> {neighbor} on layer {layer}"
-+                    );
-+                }
-+            }
-+        }
-+        let reachable = parallel.search_candidates(&data[0], data.len());
-+        assert_eq!(reachable.len(), data.len(), "unreachable layer-0 vertices");
-     }
- 
-     /// A quantized store takes the same bucket-parallel build as the plain one.
-```
-
-**File**: `rust_engine/crates/planner/src/index_scan.rs` (modified, +88/-14)
-```diff
-@@ -1222,12 +1222,11 @@ pub trait SecondaryIndexProvider {
-     fn range_rows(&self, column_id: usize, start: &Value, end: &Value) -> Vec<u32>;
+@@ -129,6 +129,8 @@ pub struct FulltextTerms {
+     pub text: String,
+     /// The analyzer's terms, in order.
+     pub terms: Vec<String>,
++    /// `FULLTEXT` index these terms were analyzed with (`None` = default).
++    pub index: Option<String>,
  }
  
--/// A full-text index queried by term.
-+/// A full-text index queried by term in `column`'s inverted index.
+ /// A functional index: the base column it reads, and the kind of value it
+@@ -1224,9 +1226,9 @@ pub trait SecondaryIndexProvider {
+ 
+ /// A full-text index queried by term in `column`'s inverted index.
  pub trait FulltextIndex {
--    fn postings(&self, term: &str) -> Vec<u32>;
--    /// BM25 score for `doc` over the query's terms; only consulted when a
--    /// score threshold is set.
--    fn score(&self, _doc: u32, _terms: &[String]) -> f32 {
-+    fn postings(&self, column: usize, term: &str) -> Vec<u32>;
-+    /// BM25 score for `doc` over the query's terms in `column`.
-+    fn score(&self, _column: usize, _doc: u32, _terms: &[String]) -> f32 {
+-    fn postings(&self, column: usize, term: &str) -> Vec<u32>;
++    fn postings(&self, column: usize, index: Option<&str>, term: &str) -> Vec<u32>;
+     /// BM25 score for `doc` over the query's terms in `column`.
+-    fn score(&self, _column: usize, _doc: u32, _terms: &[String]) -> f32 {
++    fn score(&self, _column: usize, _index: Option<&str>, _doc: u32, _terms: &[String]) -> f32 {
          0.0
      }
  }
-@@ -1331,6 +1330,8 @@ impl FulltextQuery {
- #[derive(Debug, Clone, PartialEq)]
- pub struct IndexFilterEvaluatorFulltext {
+@@ -1332,9 +1334,17 @@ pub struct IndexFilterEvaluatorFulltext {
      pub src_expr: Expr,
-+    /// Column whose inverted index answers this evaluator.
-+    pub column: usize,
+     /// Column whose inverted index answers this evaluator.
+     pub column: usize,
++    /// Named `FULLTEXT` index on `column`; `None` is the column's default.
++    pub index: Option<String>,
      pub query_tree: FulltextQuery,
      pub minimum_should_match: usize,
      pub score_threshold: f32,
-@@ -1340,8 +1341,10 @@ pub struct IndexFilterEvaluatorFulltext {
- 
- impl IndexFilterEvaluatorFulltext {
-     pub fn new(src_expr: Expr, query_tree: FulltextQuery) -> Self {
-+        let column = first_fulltext_column(&src_expr).unwrap_or(0);
++    /// Field weight from `field^weight`; multiplied into the index score
++    /// before threshold comparison.
++    pub boost: f32,
++    /// Identifies leaves produced by one multi-field `filter_fulltext`
++    /// expansion so their scores are summed before applying the threshold.
++    pub threshold_group: Option<u64>,
+     pub similarity: FulltextSimilarity,
+     pub optimized: bool,
+ }
+@@ -1345,9 +1355,12 @@ impl IndexFilterEvaluatorFulltext {
          Self {
              src_expr,
-+            column,
+             column,
++            index: None,
              query_tree,
              minimum_should_match: 0,
              score_threshold: 0.0,
-@@ -1391,7 +1394,7 @@ impl IndexFilterEvaluatorFulltext {
++            boost: 1.0,
++            threshold_group: None,
+             similarity: FulltextSimilarity::Bm25,
+             optimized: false,
+         }
+@@ -1394,7 +1407,10 @@ impl IndexFilterEvaluatorFulltext {
      ) -> Result<Bitmask> {
          let set_for = |child: &FulltextQuery| -> Result<BTreeSet<u32>> {
              if let FulltextQuery::Term(term) = child {
--                let rows = index.postings(term);
-+                let rows = index.postings(self.column, term);
+-                let rows = index.postings(self.column, term);
++                if term.is_empty() {
++                    return Ok(BTreeSet::new());
++                }
++                let rows = index.postings(self.column, self.index.as_deref(), term);
                  reserve_fulltext_rows(reserve, rows.len())?;
                  Ok(rows.into_iter().collect())
              } else {
-@@ -1401,7 +1404,7 @@ impl IndexFilterEvaluatorFulltext {
+@@ -1404,7 +1420,8 @@ impl IndexFilterEvaluatorFulltext {
              }
          };
          let docs = match query {
--            FulltextQuery::Term(t) => index.postings(t),
-+            FulltextQuery::Term(t) => index.postings(self.column, t),
+-            FulltextQuery::Term(t) => index.postings(self.column, t),
++            FulltextQuery::Term(t) if t.is_empty() => Vec::new(),
++            FulltextQuery::Term(t) => index.postings(self.column, self.index.as_deref(), t),
              FulltextQuery::And(children) => {
                  let mut acc: Option<BTreeSet<u32>> = None;
                  for child in children {
-@@ -1450,7 +1453,7 @@ impl IndexFilterEvaluatorFulltext {
-             }
-             if terms
-                 .as_ref()
--                .is_some_and(|terms| index.score(doc, terms) < self.score_threshold)
-+                .is_some_and(|terms| index.score(self.column, doc, terms) < self.score_threshold)
-             {
+@@ -1451,10 +1468,10 @@ impl IndexFilterEvaluatorFulltext {
+             if doc >= row_count {
                  continue;
              }
-@@ -1774,7 +1777,8 @@ fn merge_fulltext(
-         *target = Some(input);
-         return;
-     };
--    let mergeable = !current.have_minimum_should_match_option()
-+    let mergeable = current.column == input.column
-+        && !current.have_minimum_should_match_option()
-         && !input.have_minimum_should_match_option()
-         && current.score_threshold <= 0.0
-         && input.score_threshold <= 0.0
-@@ -1790,13 +1794,32 @@ fn merge_fulltext(
-         _ => return,
-     };
-     current.query_tree = new_tree;
--    current.src_expr = Expr::And(
--        Box::new(current.src_expr.clone()),
--        Box::new(input.src_expr.clone()),
--    );
-+    let combined = match op {
-+        EvaluatorType::And => Expr::And(
-+            Box::new(current.src_expr.clone()),
-+            Box::new(input.src_expr.clone()),
-+        ),
-+        _ => Expr::Or(
-+            Box::new(current.src_expr.clone()),
-+            Box::new(input.src_expr.clone()),
-+        ),
-+    };
-+    current.src_expr = combined;
-     current.optimized = false;
+-            if terms
+-                .as_ref()
+-                .is_some_and(|terms| index.score(self.column, doc, terms) < self.score_threshold)
+-            {
++            if terms.as_ref().is_some_and(|terms| {
++                index.score(self.column, self.index.as_deref(), doc, terms) * self.boost
++                    < self.score_threshold
++            }) {
+                 continue;
+             }
+             mask.set_true(doc);
+@@ -1469,6 +1486,53 @@ fn reserve_fulltext_rows(reserve: &impl Fn(usize) -> Result<()>, rows: usize) ->
+     reserve(rows.saturating_mul(size_of::<[usize; 4]>()))
  }
  
-+/// The first `filter_fulltext` column in `expr`.
-+fn first_fulltext_column(expr: &Expr) -> Option<usize> {
-+    match expr {
-+        Expr::FullText(column, _, _) => Some(*column),
-+        Expr::And(a, b) | Expr::Or(a, b) => {
-+            first_fulltext_column(a).or_else(|| first_fulltext_column(b))
-+        }
-+        Expr::Not(a) => first_fulltext_column(a),
-+        _ => None,
-+    }
++/// One scoring boundary for the fields of a multi-field `filter_fulltext`.
++#[derive(Debug, Clone, PartialEq)]
++pub struct IndexFilterEvaluatorFulltextGroup {
++    pub fields: Vec<IndexFilterEvaluatorFulltext>,
++    pub score_threshold: f32,
++    pub threshold_group: Option<u64>,
 +}
 +
- /// C++ `IndexFilterEvaluatorBuildFromAnd`.
- pub fn index_filter_evaluator_build_from_and(
-     candidates: Vec<IndexFilterEvaluator>,
-@@ -3502,7 +3525,7 @@ mod tests {
-     }
- 
-     impl FulltextIndex for TestFulltext {
--        fn postings(&self, term: &str) -> Vec<u32> {
-+        fn postings(&self, _column: usize, term: &str) -> Vec<u32> {
-             self.docs
-                 .iter()
-                 .find(|(t, _)| *t == term)
-@@ -3542,6 +3565,57 @@ mod tests {
-         assert!(mask.is_true(1));
-     }
- 
-+    /// Full-text evaluators on different columns must not merge into one tree.
-+    #[test]
-+    fn fulltext_evaluators_on_different_columns_do_not_merge() {
-+        let left = IndexFilterEvaluatorFulltext::new(
-+            Expr::FullText(0, "alpha".into(), String::new()),
-+            FulltextQuery::Term("alpha".into()),
-+        );
-+        let 
++impl IndexFilterEvaluatorFulltextGroup {
++    /// Evaluate each field without thresholding, sum the field scores for every
++    /// matched row, then apply the threshold once to the combined score.
++    pub fn evaluate_with_budget(
++        &self,
++        ctx: &IndexEvalContext<'_>,
++        reserve: impl Fn(usize) -> Result<()>,
++    ) -> Result<Bitmask> {
++        let index = ctx
++            .fulltext
++            .ok_or_else(|| Error::Unexpected("full-text evaluator needs an index".into()))?;
++        reserve((ctx.row_count as usize).saturating_mul(size_of::<f32>()))?;
++        let mut scores = vec![0.0_f32; ctx.row_count as usize];
++        let mut candidates = Bitmask::all_false(ctx.row_count);
++        for field in &self.fields {
++            let mask = field.evalua
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3666** (2026-12-15): docs: align PR and issue templates and workflows with RAGFlow (@yuzhichang)
-- **PR #3664** (2026-12-15): fix(rust-engine): accept bare json_contains() and json_exists_path() as filter predicates (@qinling0210)
-- **PR #3663** (2026-12-15): fix(rust-engine): query each column's full-text index for cross-column filter_fulltext (@qinling0210)
-- **PR #3661** (2026-12-15): fix(go-sdk): ignore parentheses inside string literals when grouping (@linkangjun)
-- **PR #3660** (2026-12-12): feat(rust): add PostgreSQL protocol compatibility for DBX (@yuzhichang)
-- **PR #3659** (2026-12-11): fix(storage): limit durability syncs to written files (@yuzhichang)
+- **PR #3680** (2026-12-22): feat(rust-engine): production-harden sparse BMP and SMVE indexes (@yingfeng)
+- **PR #3679** (2026-12-22): ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from source (@qinling0210)
+- **PR #3678** (2026-12-22): fix(storage): use each secondary index's own cardinality (@qinling0210)
+- **PR #3677** (2026-12-22): test: assert drop_table results in Python SDK table tests (@luxiaoyu070)
+- **PR #3676** (2026-12-19): feat(rust-engine): harden SPANN chunk chains, coverage and filtering (@yingfeng)
+- **PR #3674** (2026-12-18): fix(rust-engine): short-circuit vector search when the filter admits no rows (@qinling0210)
 
 ---
 
@@ -2882,72 +3278,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): speed up crash recovery
+## X. ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from s
 
 **RULE**:
-When implementing operations in `python/restart_test/test_cross_engine_typed_embedding.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/mergify.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `68b4cdae`: rust-engine): speed up crash recovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d30c3af8`: ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/restart_test/test_cross_engine_typed_embedding.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/mergify.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-"""Typed Float32 embeddings: WAL replay -> Rust checkpoint -> C++ read.
-
-The crash test next door only counts rows. This one writes known Float32
-vectors, keeps them in the WAL (the phase never calls `flush_data`), kills the
-Rust process, lets the Rust binary replay the WAL into its typed buffer and
-checkpoint, then opens the same directory with the C++ reference and compares
-every element. That is the path a typed WAL frame takes when it is later
-written to a block: replay -> typed buffer -> checkpoint -> block file.
-"""
-
-import os
-import shutil
-import time
-
-import pytest
-from bytes_common import (
-    CPP_BIN,
-    ROOT,
-    RUST_BIN,
-    _spawn_and_run,
-    _wait_port_free,
-    _write_config,
-)
-from infinity.common import ConflictType
-
-TABLE = "typed_embedding_crash"
-DIM = 4
-ROWS = 8
-
-
-def _vectors():
-    # Exactly representable in float32, so a correct round trip is exact.
-    return [[float(i), i + 0.25, -float(i), 1.5] for i in range(ROWS)]
-
-
-def _write_only_wal(conn):
-    db = conn.get_database("default_db")
-    db.drop_table(TABLE, ConflictType.Ignore)
-    t = db.create_table(
-        TABLE,
-        {"id": {"type": "int"}, "vec": {"type": f"vector,{DIM},float"}},
-        Con
+      # `tests` is the aggregate job in .github/workflows/rust_engine.yml; the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      # `tests` is the workflow name of .github/workflows/tests.yml; the
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `68b4cdae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d30c3af8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

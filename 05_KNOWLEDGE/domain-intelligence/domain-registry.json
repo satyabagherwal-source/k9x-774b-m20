@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T07:06:36.408Z",
+  "last_updated": "2026-12-22T07:22:10.703Z",
   "total_records": 4604,
   "domains": {
     "A": {
@@ -30914,8 +30914,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-research-knowledge-intel.md",
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-      "content_hash": "f65d2b202c571fbba0edd42df5e5d0c7c7afddd8ac98bd8786ea78d4a8d77a10",
-      "created_at": "2026-12-08T07:02:02.637Z"
+      "content_hash": "8e422d838381ca63b56f28642ef5e594aa2712ea768824660bb2606b38305a91",
+      "created_at": "2026-12-22T07:21:45.529Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-abliterat": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-abliterat",
@@ -30923,8 +30923,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-learnings-research-knowl.md",
       "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
-      "content_hash": "e15fcdb469645b13a66d8909632ec9a015daecbf43e7b731a0fd55c527c66cc6",
-      "created_at": "2026-12-08T07:02:20.617Z"
+      "content_hash": "3af863bd40053d2923c8ef1ce3384926d886a330e71a904805de610ef81abd88",
+      "created_at": "2026-12-22T07:22:05.753Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-co",
@@ -36325,8 +36325,8 @@
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "8ce1cc810703bbec2544b0e4f0ab337e59905fb7191f49aa2899f965b0a2cca9",
-      "created_at": "2026-12-19T18:39:43.793Z"
+      "content_hash": "a434fdc003d68a75353aac0e748670f9b1794062a3a4e7fa885b991d2810b618",
+      "created_at": "2026-12-22T07:22:01.248Z"
     },
     "DOM-D-2BF9F19D": {
       "record_id": "DOM-D-2BF9F19D",
@@ -41299,17 +41299,17 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-learnings-technical-construction-intelligence-infiniflow-inf.md",
       "repository": "infiniflow-infinity-learnings",
-      "content_hash": "2696e5217701153e0c0c41fde7e6b67d5aa5de0ddc70f406fd16f401aaf74255",
-      "created_at": "2026-12-15T22:54:24.294Z"
+      "content_hash": "91eae2c3a2854f024f3837e376fb0a53ca38c4b30122d89fdd44d367e3ddfc90",
+      "created_at": "2026-12-22T07:22:10.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "9ae754bbcf35d6dba857246a72ca6df608b03c84c7852c45b3854b32e3fb220a",
-      "created_at": "2026-12-21T17:33:00.138Z"
+      "content_hash": "555608ce50eaafeb94a2cf462fc625ae4abde07e9234ccc29b2c7c64d1393c81",
+      "created_at": "2026-12-22T07:21:55.848Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -41534,8 +41534,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "61b19ed7f904c9ab3001c93eeade2008c036221b0307f0f7e32c614b2882a10a",
-      "created_at": "2026-12-21T03:50:28.141Z"
+      "content_hash": "05d5645480ba8d17f31ef81622934deb4eae6ca18fe470fc0c49e7b84708ec1e",
+      "created_at": "2026-12-22T07:22:07.574Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",

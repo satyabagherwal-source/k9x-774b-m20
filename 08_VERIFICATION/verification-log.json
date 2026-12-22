@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-X58P",
-    "timestamp": "2026-12-19T18:51:48.553Z",
-    "repository": "oshai/kotlin-logging",
-    "learningId": "learn-github-oshai-kotlin-logging",
-    "contentHash": "4f0fb5f784a4d682aad289ec7e7b4d03ff95bfb52ee11365495f9e88c095addb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-G6X4",
-    "timestamp": "2026-12-19T19:06:37.192Z",
-    "repository": "argmaxinc/whisperkit-coreml",
-    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-    "contentHash": "00f97ff1740484593e1c3e20c9287a7ee409fba1ae7980ced99770b9136eaba7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-GC4M",
-    "timestamp": "2026-12-19T19:06:43.942Z",
-    "repository": "GeoPortApp/geoport-desktop",
-    "learningId": "learn-github-geoportapp-geoport-desktop",
-    "contentHash": "4323a8ea0e4be3c0cbf10d6f924f88f501aa1f165696bb530fe765bcfbdebc28",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-GISZ",
     "timestamp": "2026-12-19T19:06:52.595Z",
     "repository": "crate/crate",
@@ -7492,6 +7447,51 @@
     "contentHash": "5d90eed87ef0f433c92b7dfc325f6f3d9d9fb8bf72f350cc628e167cb5552f8e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-LA2Q",
+    "timestamp": "2026-12-22T07:21:45.026Z",
+    "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+    "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
+    "contentHash": "8abf812c402772d4aa423092e59c41a71c0494763823fffdceca0ae5d48529a1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-LHMZ",
+    "timestamp": "2026-12-22T07:21:54.827Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "5734a250fc11f9f6e18fa6644fdb426eb94278ee4f181b1ad2e5fc8d9c22dd65",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-LLTD",
+    "timestamp": "2026-12-22T07:22:00.241Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "81a1854108cddfe7f9dafc977e267ddf6dbb09b180fb43dd884b400f8ad92245",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

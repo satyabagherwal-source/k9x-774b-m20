@@ -20958,3 +20958,6 @@
 | `CYCLE-20261222-K592` | `2026-12-22T06:52:52.502Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`d54e7ae6...`) |
 | `CYCLE-20261222-KA3U` | `2026-12-22T06:52:58.794Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15406` | Yes (`e5675159...`) |
 | `CYCLE-20261222-1FSW` | `2026-12-22T07:06:19.328Z` | `ornith-ai/Ornith-1.5-122B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md` | Yes (`5d90eed8...`) |
+| `CYCLE-20261222-LA2Q` | `2026-12-22T07:21:45.026Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`8abf812c...`) |
+| `CYCLE-20261222-LHMZ` | `2026-12-22T07:21:54.827Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15407` | Yes (`5734a250...`) |
+| `CYCLE-20261222-LLTD` | `2026-12-22T07:22:00.241Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15408` | Yes (`81a18541...`) |
