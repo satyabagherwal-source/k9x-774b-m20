@@ -4,22 +4,22 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "050dc9a2",
+  "source_version": "05ac3e28",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T23:26:59.920Z",
+  "timestamp": "2026-12-22T06:39:31.741Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `050dc9a2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T23:26:59.920Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `05ac3e28`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T06:39:31.741Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `databendlabs/databend` (Commit: `050dc9a2`)
+- **Target Repository**: `databendlabs/databend` (Commit: `05ac3e28`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T23:26:57.975Z  
+> **Harvest Timestamp**: 2026-12-22T06:39:29.536Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9538 stars
+- **Stars / Engagement**: 9540 stars
 
 ---
 
@@ -1276,11 +1276,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21543** (2026-12-20): **chore(query): remove local Python binding (bendpy), embedded_mode, and SessionType::Local**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Remove the unmaintained local embedded Python binding crate (`src/bendpy`), its CI workflows/actions, and workspace `disable_initial_exec_tls` hooks so `--workspace` builds no longer unify `tikv-jemalloc-sys/disable_initial_exec_tls` or `arrow-pyarrow`. - Remove the `query.embedded_mode` (`GlobalConfig::is_embedded_mode()`) config and cluster/session branches that existed solely for `bendpy`. - Remove the unused `SessionType::Local` enum variant and its RBAC/ownership/tenant-override bypass branches, migrating multi-tenant `KILL` tests to `internal_enable_sandbox_tenant`.  | Area | `main` | This PR | | --- | --- | --- | | Local Python binding (`src/bendpy` & CI) | In workspace; unifies `arrow-pyarrow` and `disable_initial_exec_tls` on `--workspace` builds | Removed | | `query.embedded_mode` | Config flag + `ClusterDiscovery` / `Session` branches only set by `bendpy` | Removed | | `SessionType::Local` | Dead variant (0 production callers) bypassing RBAC, ownership, and tenant override checks | Removed |  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [x] Tests, CI, or build - [x] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking cha
+- **Issue #21556** (2026-12-22): **fix(query): allow [query.settings] in config file together with QUERY_SETTINGS_* env**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  When the config file has `[query.settings]` and any `QUERY_SETTINGS_*` env var is also set, `databend-query` failed at startup with `default must contain key`, even if the two sources set different settings. The panic came from serfig's `merge_map`, which required every map key to exist in the default value. This PR bumps serfig to the fix in datafuse-extras/serfig#1.  ```toml # config file [query.settings] aggregate_spilling_memory_ratio = 60 join_spilling_memory_ratio = 60 ``` ```bash QUERY_SETTINGS_AGGREGATE_SPILLING_MEMORY_RATIO=50 QUERY_SETTINGS_ENABLE_AUTO_MATERIALIZE_CTE=0 databend-query -c query.toml ```  | Setting | `main` | This PR | | --- | --- | --- | | startup | panic: `default must contain key` | starts | | `aggregate_spilling_memory_ratio` (file and env) | - | `50`, env wins | | `join_spilling_memory_ratio` (file only) | - | `60` | | `enable_auto_materialize_cte` (env only) | - | `0` |  Checked on a debug build with S3 storage: the scenario above starts, `system.settings` shows the values in the table as `LOCAL`, and a table write and read on S3 work.  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [x] Dependency or tooling update - [ ] Documentation - [ ] Ot
 
-- **Issue #21542** (2026-12-20): **feat(query): skip local-probe mutation _row_id shuffle and track stored-value stream changes**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Unify distributed `Mutation` (copy-on-write) and `MutationInPlace` target-locality analysis in `mutation_locality` keyed by `target_scan_id`, skipping `_row_id` hash `Exchange` across probe-preserving broadcast-build joins and folded-constant inputs. - Unify physical stored-value equality and hashing (`same_stored_value` / `hash_stored_value`) across `databend-common-expression` (`Expr` / `RemoteExpr` constants and `DataBlock` constant kernels), `MutationInPlace` block patching, and `StreamMode::Standard` change tracking so standard streams retain `UPDATE` / `MERGE` rows whose physical representation changes under equal `=` (`INTERVAL '1 month'` -> `'30 days'`, `VARIANT` `25` -> `25.00`, `TIMESTAMP_TZ` offsets, `-0.0` -> `0.0`). - Implement `Domain::merge` for `TimestampTz`, prevent singleton collapse on `TimestampTz`, `Interval`, and mixed signed-zero float domains, and block logical `=` substitution inside `same_stored_value`. - fixes: #21480 - fixes: #21322  ```text -- 2-node cluster: UPDATE orders SET status = 'VIP' WHERE cust_id IN (SELECT id FROM vip) -- orders: 2M rows (40 blocks); vip: 5K rows (broadcast); 500K matched rows  main:   Scan(orders 2M) -> LeftSemiJoin(Broadcast vip 5K) [500K]                   -> Exchange(Hash block_id) [500K] -> Mutation(CoW)  this PR:   Scan(orders 2M) -> LeftSemiJoin(Broadcast vip 5K) [500K, local]                   -> Mutati
+- **Issue #21555** (2026-12-22): **chore(query): retire unused settings and server config options with silent compatibility**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Remove 18 zero-reader SQL settings (and 5 unused setter methods) from `DefaultSettings` and `system.settings` while keeping legacy `SET`, `UNSET`, `CREATE TASK`, HTTP session, and admin mutations as silent no-ops. - Remove 45 dead or long-deprecated server configuration fields and error stubs across `[query]`, `[cache]`, `[spill]`, `[log]`, `[meta]`, `[storage]`, and `[catalog]`, keeping legacy TOML keys, environment variables, and hidden CLI flags accepted without startup errors. - Harden persisted task execution to ignore unknown historical `session_params` keys on upgrade, and remove 4 duplicate no-op `MERGE INTO` logic test wrappers.  ```sql -- Retired settings are omitted from system.settings, while legacy statements remain no-ops: SET enable_distributed_merge_into = 1; UNSET enable_distributed_merge_into; SELECT count() FROM system.settings WHERE name = 'enable_distributed_merge_into'; -- 0 ```  | Surface | `main` | `This PR` | | --- | --- | --- | | 18 unused SQL settings (`enable_distributed_merge_into`, `collation`, `use_parquet2`, etc.) | Listed in `system.settings` with no runtime effect | Omitted from `system.settings`; `SET` / `UNSET` / `TASK` / HTTP / admin remain silent no-ops | | Persisted `TASK` with retired `session_params` | Fails task run with `UnknownVariable` if setting is removed | Logs warning and skips unknown setting key without failing run 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1297,774 +1297,389 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f45fb375` (2026-12-20)
-**Commit Message**: fix(query): revoke ownership, policy references and tags of the table replaced by CTAS/CLONE REPLACE (#21530)
+### Incident Patch 1: `55c20254` (2026-12-21)
+**Commit Message**: fix(query): lex quoted strings in a loop instead of a regex (#21546)
 
-* fix(query): revoke previous table ownership when publishing CTAS REPLACE
+* fix(query): lex quoted strings in a loop instead of a regex
 
-* fix(query): revoke replaced table ownership for CLONE and dictionary-index REPLACE
+logos lexes the regex of a quoted string with a call per byte. Debug
+builds do not turn those calls into a loop, so a literal of a few hundred
+KiB overflows the stack. `INSERT ... SELECT repeat('a', 1000000)` crashed
+the query server this way when the plan, holding the folded 1 MB literal,
+was masked for the log.
 
-CREATE OR REPLACE TABLE ... CLONE and CREATE OR REPLACE TABLE with a
-user_dictionary inverted index publish through the same staged
-commit_table_meta as CTAS, but passed revoke_previous_ownership = false,
-so the replaced table's owner stayed in SHOW GRANTS.
+Lex single-quoted, double-quoted and backquoted strings with a `memchr`
+loop, as block comments already are. It matches the replaced regexes,
+including logos treating a doubled quote as part of the string, so `'''`
+stays an error; a test compares both on every short input.
 
-Set the flag from the create option on both paths, and document why the
-commit cannot infer a replace from the visible table: a concurrent
-UNDROP restores the history tail without changing the history list, so
-prev_table_id still matches and a plain CREATE can commit.
+* fix(query): rewrite the quoted string regexes instead of lexing in a loop
 
-* test(query): expect replaced table ownership to be revoked before vacuum
+`(a|b)*` written as `a*(ba*)*` matches the same strings, and logos lexes
+the `[^']*` runs in a loop, so the hand-written lexer is not needed.
 
-* refactor(query): pass replaced table catalog to staged commit like CREATE OR REPLACE
+* docs(query): say only the plain runs of a quoted string are lexed in a loop
 
-CommitTableMetaReq now carries catalog_name, set only for CREATE OR REPLACE,
-matching CreateTableReq::catalog_name. The staged CTAS, CLONE and
-dictionary-index paths reuse the value from their CreateTableReq, so the
-revoked ownership 
-
-**File**: `src/meta/api/src/api_impl/schema_api.rs` (modified, +82/-51)
+**File**: `src/query/ast/src/parser/token.rs` (modified, +27/-3)
 ```diff
-@@ -246,10 +246,89 @@ pub(crate) async fn construct_drop_table_txn_operations(
+@@ -217,9 +217,13 @@ pub enum TokenKind {
+     #[regex(r#"\$[0-9]+"#)]
+     ColumnPosition,
  
-     tb_meta.drop_on = Some(Utc::now());
+-    #[regex(r#"`([^`]|``)*`"#)]
+-    #[regex(r#""([^"\\]|\\.|"")*""#)]
+-    #[regex(r#"'([^'\\]|\\.|'')*'"#)]
++    // `(a|b)*` written as `a*(ba*)*`: logos lexes each repetition of `(a|b)*` with a call, which
++    // overflows the stack of a debug build on a literal of a few hundred KiB. Only the plain
++    // `[^']*` runs are lexed in a loop: each escape or doubled quote still takes a call, and so
++    // does each character of `$$ ... $$` below. Release builds turn the calls into a loop.
++    #[regex(r#"`[^`]*(``[^`]*)*`"#)]
++    #[regex(r#""[^"\\]*((\\.|"")[^"\\]*)*""#)]
++    #[regex(r#"'[^'\\]*((\\.|'')[^'\\]*)*'"#)]
+     LiteralString,
  
-+    construct_table_reference_cleanup_operations(
-+        kv_api,
-+        tenant,
-+        catalog_name,
-+        db_id,
-+        table_id,
-+        &tb_meta,
-+        txn,
-+        mv_changes,
-+    )
-+    .await?;
-+
-+    // There must NOT be concurrent txn(b) that list-then-delete tables:
-+    // Otherwise, (b) may not delete all of the tables, if this txn(a) is operating on some table.
-+    // We guarantee there is no `(b)` so we do not have to assert db seq.
-+    txn.condition.extend(vec![
-+        // assert db_meta seq so that no other txn can delete this db
-+        txn_cond_seq(&DatabaseId { db_id }, Eq, db_meta_seq),
-+        // table is not changed
-+        txn_cond_seq(&tbid, Eq, tb_meta_seq),
-+    ]);
-+
-+    txn.if_then.extend(vec![
-+        // update db_meta seq so that no other txn can delete this db
-+        txn_put_pb(&DatabaseId { db_id }, &db_meta), // (db_id) -> db_meta
-+        txn_put_pb(&tbid, &tb_meta),                 // (tenant, db_id, tb_id) -> tb_meta
-+    ]);
-+    if if_delete {
-+        // still this table id
-+        txn.condition
-+            .push(txn_cond_seq(&dbid_tbname, Eq, tb_id_seq));
-+        // (db_id, tb_name) -> tb_id
-+        txn.if_then.push(txn_del(&dbid_tbname));
-+    }
-+
-+    // add TableIdListKey if not exist
-+    if if_delete {
-+        // get table id list from _fd_table_id_list/db_id/table_name
-+        let dbid_tbname_idlist = TableIdHistoryIdent {
-+            database_id: db_id,
-+            table_name: dbid_tbname.table_name.clone(),
-+        };
-+        let (tb_id_list_seq, _tb_id_list_opt) =
-+            kv_api.get_pb_seq_and_value(&dbid_tbname_idlist).await?;
-+        if tb_id_list_seq == 0 {
-+            let mut tb_id_list = TableIdList::new();
-+            tb_id_list.append(table_id);
-+
-+            warn!(
-+                "drop table:{:?}, table_id:{:?} has no TableIdList",
-+                dbid_tbname, table_id
-+            );
-+
-+            txn.condition
-+                .push(txn_cond_seq(&dbid_tbname_idlist, Eq, tb_id_list_seq));
-+            txn.if_then
-+                .push(txn_put_pb(&dbid_tbname_idlist, &tb_id_list));
-+        }
-+    }
-+
-+    Ok((tb_id_seq, table_id))
-+}
-+
-+/// Appends the operations that remove what a table leaving its name keeps outside its meta:
-+/// policy references, materialized view relationships, ownership and tags.
-+///
-+/// The table meta itself is not written: a dropped table also needs `drop_on` and its meta
-+/// written by the caller, while a table superseded by a staged replace keeps its meta untouched.
-+/// The caller must guard `tb_meta` with a seq condition on its `TableId`.
-+pub(crate) async fn construct_table_reference_cleanup_operations(
-+    kv_api: &(impl kvapi::KVApi<Error = MetaError> + ?Sized),
-+    tenant: &Tenant,
-+    catalog_name: Option<String>,
-+    db_id: u64,
-+    table_id: u64,
-+    tb_meta: &TableMeta,
-+    txn: &mut TxnRequest,
-+    mv_changes: &mut MVSourceChanges,
-+) -> Result<(), KVAppError> {
-     // Delete table-policy references when dropping table
-     //
-     // Concurrency safety:
--    // - The `table_meta.seq` condition below protects against concurrent modifications
-+    // - The caller's `table_meta.seq` condition protects against concurrent modifications
-     // - Using `txn_del` (instead of `txn_delete_exact`) is safe here because:
-     //   1. Any concurrent unset/modify of policies will change `table_meta.seq`, causing this txn to fail
-     //   2. Deleting a non-existent reference is idempotent and won't cause errors (returns success=false)
-@@ -286,7 +365,7 @@ pub(crate) async fn construct_drop_table_txn_operations(
+     #[regex(r#"\$\$([^\$]|(\$[^\$]))*\$\$"#)]
+@@ -2114,8 +2118,28 @@ pub fn all_reserved_keywords() -> impl Iterator<Item = String> {
  
-     if is_materialized_view_engine(&tb_meta.engine) {
-         // MVDefinition and the source relationship are immutable and owned by
--        // this table ID. The TableId seq condition below prevents a concurrent
-+        // this table ID. The caller's TableId seq condition prevents a concurrent
-         // MV lifecycle change; txn_del is idempotent when either key is absent.
-         let source_table_id = tb_meta.materialized_view_source_table_id()?;
-         let def_ident = MVDefinitionIdent::new(tenant, table_id);
-@@ -298,54 +377,6 @@ pub(crate) async fn construct_drop_table_txn_operations(
-         mv_changes.remove(source_table_id, table_id);
-     }
- 
--    // There must NOT be concurrent txn(b) that list-then-delete tables:
--    // Otherwise, (b) may not delete all of the tables, if this txn(a) is operating on some table.
--    // We guarantee there is no `(b)` so we do not have to assert db seq.
--    txn.condition.extend(vec![
--        // assert db_meta seq so that no other txn can delete this db
--        txn_cond_seq(&DatabaseId { db_id }, Eq, db_meta_seq),
--        // table is not changed
--        txn_cond_seq(&tbid, Eq, tb_meta_seq),
--    ]);
--
--    txn.if_then.extend(vec![
--        // update db_meta seq so that no other t
-```
-
-**File**: `src/meta/api/src/api_impl/table_api.rs` (modified, +23/-0)
-```diff
-@@ -154,6 +154,7 @@ use super::materialized_view_api::put_source_table_metas;
- use super::materialized_view_api::records_materialized_view_count;
- use super::schema_api::VersionedTable;
- use super::schema_api::construct_drop_table_txn_operations;
-+use super::schema_api::construct_table_reference_cleanup_operations;
- use super::schema_api::get_db_by_id_or_err;
- use super::schema_api::get_history_table_metas;
- use super::schema_api::handle_undrop_table;
-@@ -1477,6 +1478,28 @@ where
-                     txn_req
-                         .condition
-                         .push(txn_cond_seq(&visible_table_id, Eq, previous.seq));
-+
-+                    // A concurrent UNDROP can make a table visible during a plain CREATE.
-+                    // Only clean up the predecessor for CREATE OR REPLACE.
-+                    //
-+                    // Keep the predecessor's meta untouched to preserve the table history
-+                    // semantics established in #20562.
-+                    if req.catalog_name.is_some() {
-+                        // `TableEngineMismatch` above rules out replacing a materialized view,
-+                        // so `mv_changes` stays empty and no source MV count needs rewriting.
-+                        let mut mv_changes = MVSourceChanges::default();
-+                        construct_table_reference_cleanup_operations(
-+                            self,
-+                            &tenant_dbname_tbname.tenant,
-+                            req.catalog_name.clone(),
-+                            db_id,
-+                            visible_table_id.table_id,
-+                            &previous.data,
-+                            &mut txn_req,
-+                            &mut mv_changes,
-+                        )
-+                        .await?;
-+                    }
-                 }
- 
-                 // undrop a table with no drop_on time
-```
-
-**File**: `src/meta/app/src/schema/table/mod.rs` (modified, +9/-0)
-```diff
-@@ -702,6 +702,15 @@ pub struct CommitTableMetaReq {
-     pub db_id: MetaId,
-     pub table_id: MetaId,
-     pub prev_table_id: Option<MetaId>,
-+    /// Catalog of the visible table replaced by this commit. The replaced table keeps its meta
-+    /// and `drop_on = NULL`, but loses its ownership, policy references and tags, as the table
-+    /// replaced by CREATE OR REPLACE does.
-+    ///
-+    /// Same convention as `CreateTableReq::catalog_name`: set only for CREATE OR REPLACE.
-+    /// A visible table at commit time does not imply a replace: a concurrent UNDROP can
-+    /// restore the history tail without changing the history list, so `prev_table_id`
-+    /// still matches and a plain CREATE commits.
-+    pub catalog_name: Option<String>,
-     pub orphan_table_name: Option<String>,
- }
- 
-```
-
-**File**: `src/meta/schema-api-test-suite/src/schema_api_test_suite.rs` (modified, +10/-0)
-```diff
-@@ -1981,6 +1981,7 @@ impl SchemaApiTestSuite {
-             db_id: reply.db_id,
-             table_id: reply.table_id,
-             prev_table_id: reply.prev_table_id,
-+            catalog_name: None,
-             orphan_table_name: reply.orphan_table_name.clone(),
-         };
- 
-@@ -3418,6 +3419,7 @@ impl SchemaApiTestSuite {
-                     db_id: create_table_as_dropped_resp.db_id,
-                     table_id: create_table_as_dropped_resp.table_id,
-                     prev_table_id: create_table_as_dropped_resp.prev_table_id,
-+                    catalog_name: None,
-                     orphan_table_name: create_table_as_dropped_resp.orphan_table_name.clone(),
-                 };
- 
-@@ -7219,6 +7221,7 @@ impl SchemaApiTestSuite {
-                 db_id: create_table_as_dropped_resp.db_id,
-                 table_id: create_table_as_dropped_resp.table_id,
-                 prev_table_id: Some(1111),
-+                catalog_name: None,
-                 orphan_table_name: create_table_as_dropped_resp.orphan_table_name.clone(),
-             };
-             let resp = mt.commit_table_meta(commit_table_req).await;
-@@ -7254,6 +7257,7 @@ impl SchemaApiTestSuite {
-                 db_id: create_table_as_dropped_resp.db_id,
-                 table_id: create_table_as_dropped_resp.table_id,
-                 prev_table_id: create_table_as_dropped_resp.prev_table_id,
-+                catalog_name: None,
-                 orphan_table_name: create_table_as_dropped_resp.orphan_table_name.clone(),
-             };
-             let resp = mt.commit_table_meta(commit_table_req).await;
-@@ -7299,6 +7303,7 @@ impl SchemaApiTestSuite {
-             };
-             let commit_table_req = CommitTableMetaReq {
-                 name_ident: table_name_ident,
-+                catalog_name: None,
-                 db_id: create_table_as_dropped_resp.db_id,
-                 table_id: create_table_as_dropped_resp.table_id,
-                 prev_table_id: create_table_as_dropped_resp.prev_table_id,
-@@ -7363,6 +7368,7 @@ impl SchemaApiTestSuite {
-                 db_id: create_table_as_dropped_resp.db_id,
-                 table_id: create_table_as_dropped_resp.table_id,
-                 prev_table_id: create_table_as_dropped_resp.prev_table_id,
-+                catalog_name: None,
-                 orphan_table_name: create_table_as_dropped_resp.orphan_table_name.clone(),
-             };
-             mt.commit_table_meta(commit_table_req).await?;
-@@ -7514,6 +7520,7 @@ impl SchemaApiTestSuite {
-                 db_id: resp.db_id,
-                 table_id: resp.table_id,
-                 prev_table_id: resp.prev_table_id,
-+                catalog_name: None,
-                 orphan_table_name: resp.orphan_table_name.clone(),
-             })
-             .await?;
-@@ -7922,6 +7929,7 @@ impl SchemaApiTestSuite {
-             db_id: create_reply.db_id,
-             table_id: create_reply.table_id,
-             prev_table_id: create_reply.prev_table_id,
-+            catalog_name: None,
-             orphan_table_name: create_reply.orphan_table_name,
-         })
-         .await?;
-@@ -7996,6 +8004,7 @@ impl SchemaApiTestSuite {
-                 db_id: create_reply.db_id,
-                 table_id: create_reply.table_id,
-                 prev_table_id: create_reply.prev_table_id,
-+                catalog_name: None,
-                 orphan_table_name: create_reply.orphan_table_name,
-             })
-             .await
-@@ -8099,6 +8108,7 @@ impl SchemaApiTestSuite {
-                     db_id: *db_id,
-                     table_id: resp.table_id,
-                     prev_table_id: resp.prev_table_id,
-+                    catalog_name: None,
-                     orphan_table_name: resp.orphan_table_name.clone(),
-                 };
-                 let resp = arc_mt.commit_table_meta(commit_table_req).await;
-```
-
-**File**: `src/query/ee/tests/it/storages/fuse/operations/vacuum.rs` (modified, +3/-2)
-```diff
-@@ -1495,10 +1495,11 @@ async fn test_vacuum_drop_create_or_replace_impl(vacuum_stmts: &[&str]) -> anyho
-     let items = meta.list_kv_collect(ListOptions::unlimited(prefix)).await?;
-     assert_eq!(items.len(), 6);
- 
--    // there should be ownerships for 2 db ids and 5 table ids, one of the ownership is revoked by drop table
-+    // there should be ownerships for 2 db ids and 1 table id: CREATE OR REPLACE revokes the
-+    // replaced table's ownership, and DROP TABLE revokes db2.t1's
-     let prefix = "__fd_object_owners";
-     let items = meta.list_kv_collect(ListOptions::unlimited(prefix)).await?;
--    assert_eq!(items.len(), 7);
-+    assert_eq!(items.len(), 3);
- 
-     for sql in vacuum_stmts {
-         fixture.execute_command(sql).await?;
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_table_create.rs` (modified, +13/-2)
-```diff
-@@ -301,6 +301,7 @@ impl CreateTableInterpreter {
-         // The prefix is moved into the pipeline's 'static finish hook, while the request itself can
-         // be consumed by the catalog.
-         let temp_prefix = req.table_meta.options.get(OPT_KEY_TEMP_PREFIX).cloned();
-+        let catalog_name = req.catalog_name.clone();
-         let reply = catalog.create_table(req).await?;
-         if !reply.new_table && self.plan.create_option != CreateOption::CreateOrReplace {
-             self.ctx.attach_query_lineage(None);
-@@ -469,6 +470,7 @@ impl CreateTableInterpreter {
-                             db_id,
-                             table_id,
-                             prev_table_id,
-+                            catalog_name,
-                             orphan_table_name,
-                         };
-                         catalog.commit_table_meta(req).await
-@@ -540,7 +542,7 @@ impl CreateTableInterpreter {
-         // if the tag changed between attempts.
-         let mut source_info = clone.table_info.clone();
-         let mut attempts = 0;
--        let (reply, mut staged_table_meta, source_snapshot, dictionaries) = loop {
-+        let (reply, mut staged_table_meta, source_snapshot, dictionaries, catalog_name) = loop {
-             let (req, source_snapshot) = self.build_clone_request(&source_info, clone).await?;
-             // Read immutable dictionary snapshots before the source CAS. After it succeeds,
-             // the source may drop its index and vacuum the old dictionary while we stage ours.
-@@ -549,9 +551,16 @@ impl CreateTableInterpreter {
-             let source = FuseTable::try_from_table(source_table.as_ref())?;
-             let dictionaries = Self::read_clone_dictionaries(source, &req.table_meta).await?;
-             let staged_table_meta = req.table_meta.clone();
-+            let catalog_name = req.catalog_name.clone();
-             match catalog.create_table(req).await {
-                 Ok(reply) => {
--                    break (reply, staged_table_meta, source_snapshot, dictionaries);
-+                    break (
-+                        reply,
-+                        staged_table_meta,
-+                        source_snapshot,
-+                        dictionaries,
-+                        catalog_name,
-+                    );
-                 }
-                 Err(err)
-                     if attempts < CLONE_SOURCE_REFRESH_ATTEMPTS
-@@ -642,6 +651,7 @@ impl CreateTableInterpreter {
-             db_id: reply.db_id,
-             table_id,
-             prev_table_id: reply.prev_table_id,
-+            catalog_name,
-             orphan_table_name: reply.orphan_table_name.clone(),
-         };
-         catalog.commit_table_meta(commit_req).await?;
-@@ -961,6 +971,7 @@ impl CreateTableInterpreter {
-                     db_id: reply.db_id,
-                     table_id: reply.table_id,
-                     prev_table_id: reply.prev_table_id,
-+                    catalog_name: req.catalog_name.clone(),
-                     orphan_table_name: reply.orphan_table_name.clone(),
-                 })
-                 .await?;
-```
-
-**File**: `src/query/storages/common/session/src/temp_table.rs` (modified, +1/-0)
-```diff
-@@ -807,6 +807,7 @@ mod tests {
-             db_id: reply.db_id,
-             table_id: reply.table_id,
-             prev_table_id: reply.prev_table_id,
-+            catalog_name: None,
-             orphan_table_name: reply.orphan_table_name.clone(),
-         }
-     }
-```
-
-**File**: `tests/sqllogictests/suites/base/05_ddl/05_0072_ctas_replace_ownership.test` (added, +134/-0)
-```diff
-@@ -0,0 +1,134 @@
-+statement ok
-+DROP TABLE IF EXISTS ctas_owned
-+
-+statement ok
-+DROP TABLE IF EXISTS ctas_owned_new
-+
-+statement ok
-+DROP TABLE IF EXISTS clone_owned
-+
-+statement ok
-+DROP TABLE IF EXISTS clone_src
-+
-+statement ok
-+DROP ROLE IF EXISTS ctas_old_role
-+
-+statement ok
-+DROP TAG IF EXISTS ctas_replace_tag
-+
-+statement ok
-+CREATE ROLE ctas_old_role
-+
-+statement ok
-+CREATE TAG ctas_replace_tag
-+
-+statement ok
-+CREATE TABLE ctas_owned AS SELECT 1 AS x
-+
-+statement ok
-+GRANT OWNERSHIP ON ctas_owned TO ROLE ctas_old_role
-+
-+statement ok
-+ALTER TABLE ctas_owned SET TAG ctas_replace_tag = 'old'
-+
-+# A failed pipeline must leave the visible table, its owner and its tag intact.
-+statement error divided by zero
-+CREATE OR REPLACE TABLE ctas_owned AS SELECT 1 DIV number AS x FROM numbers(2)
-+
-+query T
-+SELECT owner FROM system.tables WHERE database = current_database() AND name = 'ctas_owned'
-+----
-+ctas_old_role
-+
-+query I
-+SELECT count(*) FROM TAG_REFERENCES('ctas_owned', 'TABLE')
-+----
-+1
-+
-+statement ok
-+CREATE OR REPLACE TABLE ctas_owned AS SELECT 2 AS x
-+
-+query I
-+SELECT count(*) FROM show_grants('role', 'ctas_old_role') WHERE privileges = 'OWNERSHIP'
-+----
-+0
-+
-+query I
-+SELECT count(*) FROM system.tables WHERE database = current_database() AND name = 'ctas_owned' AND owner = current_role()
-+----
-+1
-+
-+# Moving the replacement makes the old ID restorable, but not its old ownership or tags,
-+# as for a table replaced by CREATE OR REPLACE without AS SELECT.
-+statement ok
-+ALTER TABLE ctas_owned RENAME TO ctas_owned_new
-+
-+statement ok
-+UNDROP TABLE ctas_owned
-+
-+query I
-+SELECT x FROM ctas_owned
-+----
-+1
-+
-+query I
-+SELECT count(*) FROM system.tables WHERE database = current_database() AND name = 'ctas_owned' AND owner IS NULL
-+----
-+1
-+
-+query I
-+SELECT count(*) FROM TAG_REFERENCES('ctas_owned', 'TABLE')
-+----
-+0
-+
-+statement ok
-+DROP TABLE ctas_owned
-+
-+statement ok
-+DROP TABLE ctas_owned_new
-+
-+# CREATE OR REPLACE ... CLONE publishes through the same staged commit.
-+statement ok
-+SET enable_experimental_clone_table = 1
-+
-+statement ok
-+CREATE TABLE clone_src AS SELECT 3 AS x
-+
-+statement ok
-+CREATE TABLE clone_owned AS SELECT 1 AS x
-+
-+statement ok
-+GRANT OWNERSHIP ON clone_owned TO ROLE ctas_old_role
-+
-+query I
-+SELECT count(*) FROM show_grants('role', 'ctas_old_role') WHERE privileges = 'OWNERSHIP'
-+----
-+1
-+
-+statement ok
-+CREATE OR REPLACE TABLE clone_owned CLONE clone_src
-+
-+query I
-+SELECT count(*) FROM show_grants('role', 'ctas_old_role') WHERE privileges = 'OWNERSHIP'
-+----
-+0
-+
-+query I
-+SELECT count(*) FROM system.tables WHERE database = current_database() AND name = 'clone_owned' AND owner = current_role()
-+----
-+1
-+
-+statement ok
-+SET enable_experimental_clone_table = 0
-+
-+statement ok
-+DROP TABLE clone_owned
-+
-+statement ok
-+DROP TABLE clone_src
-+
-+statement ok
-+DROP ROLE ctas_old_role
-+
-+statement ok
-+DROP TAG ctas_replace_tag
-```
-
----
-
-### Incident Patch 2: `616b991e` (2026-12-20)
-**Commit Message**: fix: meta: decode the admin status response in metactl (#21534)
-
-# Summary
-
-The Lua admin client's `client:status()` returns the node status that
-`/v1/cluster/status` reports, instead of failing to decode it.
-
-# Details
-
-`MetaAdminClient::status()` decoded the response into
-`AdminStatusResponse`, whose one field, `name`, the server's
-`MetaNodeStatus` does not have, so every call failed. It now returns the
-JSON object as a `serde_json::Value`: `MetaNodeStatus` is
-serialize-only, and its fields differ across server versions, so a Lua
-script gets every field that a node of any version reports.
-`AdminStatusResponse` is removed.
-
-Lua gets the value through `LuaJson`, which serializes each JSON number
-as a number. A dependency turns on serde_json's `arbitrary_precision`,
-with which a `serde_json::Number` serializes as a one-entry map, so Lua
-would get a table in place of each number.
-
-**File**: `src/meta/control/src/admin.rs` (modified, +6/-6)
-```diff
-@@ -165,7 +165,12 @@ impl MetaAdminClient {
-         Ok(resp.json().await?)
-     }
- 
--    pub async fn status(&self) -> anyhow::Result<AdminStatusResponse> {
-+    /// The status of this node, as the JSON object the server sends.
-+    ///
-+    /// The server's status type is serialize-only, and its fields differ
-+    /// across server versions, so the client keeps the JSON as it is: a Lua
-+    /// script gets every field the node reports, from a node of any version.
-+    pub async fn status(&self) -> anyhow::Result<serde_json::Value> {
-         self.get_json("/v1/cluster/status").await
-     }
- 
-@@ -211,11 +216,6 @@ impl MetaAdminClient {
-     }
- }
- 
--#[derive(Serialize, Deserialize, Debug)]
--pub struct AdminStatusResponse {
--    pub name: String,
--}
--
- #[derive(Serialize, Deserialize, Debug)]
- pub struct AdminTransferLeaderResponse {
-     pub from: u64,
-```
-
-**File**: `src/meta/control/src/lua_support.rs` (modified, +83/-1)
-```diff
-@@ -12,6 +12,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+use std::borrow::Borrow;
- use std::cell::RefCell;
- use std::future::Future;
- use std::rc::Rc;
-@@ -37,6 +38,7 @@ use mlua::UserData;
- use mlua::UserDataMethods;
- use mlua::Value;
- use serde::Serialize;
-+use serde::Serializer;
- use tokio::time;
- 
- use crate::admin::MetaAdminClient;
-@@ -296,6 +298,39 @@ where
-     }
- }
- 
-+/// A JSON value that Lua gets with every number as a Lua number.
-+///
-+/// A dependency turns on serde_json's `arbitrary_precision`, with which a
-+/// `serde_json::Number` serializes as a one-entry map: `lua.to_value` of a
-+/// `serde_json::Value` would give a table in place of each number. This
-+/// serializes a number as an integer when it is one, and as a float otherwise.
-+struct LuaJson<V>(V);
-+
-+impl<V: Borrow<serde_json::Value>> Serialize for LuaJson<V> {
-+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-+        use serde_json::Value as Json;
-+
-+        match self.0.borrow() {
-+            Json::Null => serializer.serialize_unit(),
-+            Json::Bool(b) => serializer.serialize_bool(*b),
-+            Json::Number(n) => {
-+                if let Some(i) = n.as_i64() {
-+                    serializer.serialize_i64(i)
-+                } else if let Some(u) = n.as_u64() {
-+                    serializer.serialize_u64(u)
-+                } else {
-+                    serializer.serialize_f64(n.as_f64().unwrap_or(f64::NAN))
-+                }
-+            }
-+            Json::String(s) => serializer.serialize_str(s),
-+            Json::Array(items) => serializer.collect_seq(items.iter().map(LuaJson)),
-+            Json::Object(fields) => {
-+                serializer.collect_map(fields.iter().map(|(k, v)| (k, LuaJson(v))))
-+            }
-+        }
-+    }
-+}
-+
- pub struct LuaGrpcClient {
-     client: Arc<ClientHandle<DatabendRuntime>>,
- }
-@@ -352,7 +387,10 @@ impl UserData for LuaAdminClient {
-         });
- 
-         methods.add_async_method("status", |lua, this, ()| async move {
--            lua_call(&lua, "Admin API error", || this.client.status()).await
-+            lua_call(&lua, "Admin API error", || async {
-+                this.client.status().await.map(LuaJson)
-+            })
-+            .await
-         });
- 
-         methods.add_async_method("transfer_leader", |lua, this, to: Option<u64>| async move {
-@@ -724,6 +762,50 @@ pub async fn run_lua_script_with_result(
+ #[cfg(test)]
  mod tests {
-     use super::*;
++    use logos::Logos;
++
++    use super::TokenKind;
+     use super::all_reserved_keywords;
  
-+    /// Lua gets every number of a JSON value as a number, with or without
-+    /// serde_json's `arbitrary_precision`.
 +    #[test]
-+    fn test_lua_json_numbers() -> mlua::Result<()> {
-+        let lua = Lua::new();
-+        let json = serde_json::json!({
-+            "id": 1,
-+            "big": u64::MAX,
-+            "negative": -2,
-+            "ratio": 0.5,
-+            "leader": null,
-+            "voters": [{"id": 3}],
-+        });
-+        lua.globals()
-+            .set("status", lua.to_value(&LuaJson(&json))?)?;
-+        lua.globals().set("null", lua.null())?;
-+
-+        let checks: Vec<String> = lua
-+            .load(
-+                r#"
-+                return {
-+                    math.type(status.id) .. " " .. status.id,
-+                    math.type(status.big),
-+                    math.type(status.negative) .. " " .. status.negative,
-+                    math.type(status.ratio) .. " " .. status.ratio,
-+                    tostring(status.leader == null),
-+                    math.type(status.voters[1].id) .. " " .. status.voters[1].id,
-+                }
-+                "#,
-+            )
-+            .set_name("test_lua_json_numbers")
-+            .eval()?;
-+
-+        assert_eq!(checks, vec![
-+            "integer 1",
-+            "float",
-+            "integer -2",
-+            "float 0.5",
-+            "true",
-+            "integer 3",
-+        ]);
-+        Ok(())
++    fn test_long_quoted_string() {
++        let source = format!("SELECT '{}'", "a".repeat(1_000_000));
++        let tokens = std::thread::Builder::new()
++            .stack_size(256 * 1024)
++            .spawn(move || {
++                TokenKind::lexer(&source)
++                    .spanned()
++                    .map(|(token, span)| (token, span.len()))
++                    .collect::<Vec<_>>()
++            })
++            .unwrap()
++            .join()
++            .unwrap();
++        assert_eq!(tokens[1..], [(TokenKind::LiteralString, 1_000_002)]);
 +    }
 +
      #[test]
-     fn test_grpc_client_options_inherit_auth() -> anyhow::Result<()> {
-         let temp_dir = tempfile::tempdir()?;
-```
-
-**File**: `tests/metactl/subcommands/cmd_status.py` (modified, +24/-0)
-```diff
-@@ -64,6 +64,28 @@ def verify_status_format(result):
-     )
- 
- 
-+def verify_lua_admin_status(admin_addr):
-+    """The Lua admin client's status() returns the fields the node reports."""
-+    lua = (
-+        f'local client = metactl.new_admin_client("{admin_addr}")\n'
-+        "local status, err = client:status()\n"
-+        "assert(err == nil, err)\n"
-+        'print("id=" .. status.id)\n'
-+        'print("state=" .. status.state)\n'
-+        'print("is_leader=" .. tostring(status.is_leader))\n'
-+        'print("binary_version=" .. status.binary_version)\n'
-+    )
-+    output = run_command([metactl_bin, "lua", "--script", lua])
-+    lines = output.splitlines()
-+    assert "id=1" in lines, f"Lua status() did not report id=1: {output}"
-+    states = ["state=Leader", "state=Follower", "state=Candidate", "state=Learner"]
-+    assert any(s in lines for s in states), f"no raft state in: {output}"
-+    assert "is_leader=true" in lines or "is_leader=false" in lines, output
-+    versions = [line for line in lines if line.startswith("binary_version=")]
-+    assert versions and versions[0] != "binary_version=", output
-+    print("✓ Lua admin client status() returns the node status")
-+
-+
- def test_status_subcommand():
-     """Test status subcommand functionality."""
-     print_title("Test status subcommand")
-@@ -86,6 +108,8 @@ def test_status_subcommand():
-     # Simple format verification
-     verify_status_format(result)
- 
-+    verify_lua_admin_status("127.0.0.1:28101")
-+
-     print("✓ Status subcommand test passed")
- 
-     # Clean up only on success
+     fn test_is_ident_or_keyword_token() {
+         use super::is_ident_or_keyword_token;
 ```
 
 ---
 
-### Incident Patch 3: `006ea3d2` (2026-12-20)
-**Commit Message**: Revise '## Summary' guidelines in AGENTS.md
+### Incident Patch 2: `e6cb74f5` (2026-12-21)
+**Commit Message**: fix(storage): prune by runtime inlist filters off the IO runtime (#21547)
 
-Updated the guidelines for the '## Summary' section in AGENTS.md to clarify formatting and content restrictions.
+* fix(storage): prune by runtime inlist filters off the IO runtime
 
-**File**: `AGENTS.md` (modified, +1/-1)
+The scan pruned each block by the runtime inlist filters on the IO
+runtime, and for the bloom index check it digested every inlist value
+again for each block. With the bloom filters cached nothing yields, so
+one poll checked many blocks; 3000 values over 100 blocks took over the
+200 ms debug budget of an IO poll.
+
+- Run `ExprRuntimePruner::prune` on the pruning runtime, as the bloom
+  pruning of the plan does; the IO runtime only awaits it.
+- Compute the bloom columns and value digests of a filter once per
+  pruner (`RuntimeInlistBloomProbe`) instead of once per block.
+
+* fix(storage): only move runtime filter pruning to the pruning runtime
+
+Drop the per-pruner digest cache and spawn from the scan instead of inside
+ExprRuntimePruner, which keeps the fix to the scan and its tests unchanged.
+
+* fix(storage): abort offloaded runtime filter pruning with the scan and charge its CPU time
+
+Await the pruning task through `Runtime::try_join_all`, which aborts it when
+the scan is dropped, and charge the polls of the task to the `CpuTime` of
+the scan, 
+
+**File**: `src/query/storages/fuse/src/operations/read/read_data_transform.rs` (modified, +18/-5)
 ```diff
-@@ -16,5 +16,5 @@
-   - Unit tests: single-unit isolation or states SQL cannot produce (e.g. corrupted metadata)—never create tables, commit snapshots, or run full SQL.
- - **Storage & Sandbox Verification**: Run `databend-query` verification, reproductions, and A/B benchmarks in a sandbox against real S3 (`[storage] type = "s3"`, using preconfigured `~/.aws/config` bucket/root/region without static keys; ask if unavailable), and clean up temporary S3 data afterward. State the storage backend and related-path non-regression results in PRs.
- - **PRs**: Follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and [`AI_POLICY.md`](AI_POLICY.md); fetch the current PR body before editing, preserve untouched sections/checkboxes, and clear placeholders before marking ready.
--  - `## Summary` uses up to three compact blocks (1–2 sentence lead-in or 2–4 single-line bullets): (1) **What & Why**; (2) optional minimal synthetic **SQL** or **`Execution Paths (main vs this PR)` ASCII diagram** (only when pipeline/data-flow topology changes: `<= 12` lines of short `OpA -> OpB` tokens—no sentences, `Step N:` prose, or long parenthetical notes); (3) compact **`main` vs `This PR` table** (behavior diff or S3 latency/IO + non-regression).
-+  - `## Summary` uses up to three compact blocks: (1) **What & Why** (1–2 sentence lead-in or 2–4 single-line bullets); (2) optional **`Execution Paths (main vs this PR)` ASCII diagram** when runtime plan/dataflow changes (`<= 12` lines, `<= 88` cols: start with a 1–2 line synthetic SQL scenario + scale, keep one abstraction level, and align `main` vs `this PR` stage-for-stage with data/count changes and short `[delta]` tags—no internal helper names, `Step N:` labels, or sentences; for SQL-surface-only changes, show a minimal synthetic SQL snippet instead); (3) compact **`main` vs `This PR` table** (behavior diff or S3 latency/IO + non-regression).
-   - Hard bans in `## Summary`: NO walls of prose (outside or inside diagrams), NO `Key Changes` / `Subsystems` / file-by-file diff lists, NO `Validation` / `Test Plan` command dumps, and NEVER include customer/org names or non-synthetic identifiers.
+@@ -16,6 +16,8 @@ use std::any::Any;
+ use std::future::Future;
+ use std::sync::Arc;
+ 
++use databend_common_base::runtime::GlobalPruningRuntime;
++use databend_common_base::runtime::Runtime;
+ use databend_common_base::runtime::profile::Profile;
+ use databend_common_base::runtime::profile::ProfileStatisticsName;
+ use databend_common_catalog::plan::InternalColumnType;
+@@ -82,7 +84,7 @@ pub struct ReadDataTransform {
+     index_score: Option<InternalColumnType>,
+     context: Arc<dyn TableContext>,
+     runtime_scan_filters: RuntimeScanFilters,
+-    expr_runtime_pruner: Option<ExprRuntimePruner>,
++    expr_runtime_pruner: Option<Arc<ExprRuntimePruner>>,
+     two_phase_rf_gate: Arc<TwoPhaseRfGate>,
+     two_phase_rf: Option<TwoPhaseRfPlan>,
+     two_phase_rf_initialized: bool,
+@@ -166,7 +168,7 @@ impl ReadDataTransform {
+         Ok(())
+     }
+ 
+-    fn create_runtime_pruners(&self) -> Result<ExprRuntimePruner> {
++    fn create_runtime_pruners(&self) -> Result<Arc<ExprRuntimePruner>> {
+         let read_settings = self.read_block_context.read_settings();
+         let inlist_bloom_prune_threshold =
+             self.context
+@@ -187,7 +189,7 @@ impl ReadDataTransform {
+                 .collect(),
+         );
+ 
+-        Ok(runtime_filter)
++        Ok(Arc::new(runtime_filter))
+     }
+ 
+     fn consume(&mut self, mut data: DataBlock) -> Result<()> {
+@@ -249,15 +251,26 @@ impl ReadDataTransform {
+         }
+     }
+ 
++    async fn prune_by_runtime_filters(&self, part: &PartInfoPtr) -> Result<bool> {
++        let pruner = self.expr_runtime_pruner.clone().unwrap();
++        if pruner.is_empty() {
++            return pruner.prune(part).await;
++        }
++        let runtime = GlobalPruningRuntime::try_instance()
++            .ok_or_else(|| ErrorCode::Internal("the global pruning runtime is not set up"))?;
++        let part = part.clone();
++        let task = runtime.spawn(async move { pruner.prune(&part).await });
++        Runtime::try_join_all([task]).await?.pop().unwrap()
++    }
++
+     async fn read_next(&mut self) -> Result<()> {
+         // Batch only the metadata. Return each block before reading the next one so downstream
+         // backpressure bounds both the read concurrency and the buffered block data.
+         while let Some(part) = self.parts.next() {
+-            let expr_runtime_pruner = self.expr_runtime_pruner.as_ref().unwrap();
+             let part_info = FuseBlockPartInfo::from_part(&part)?;
+             let stats = Self::runtime_scan_stats(part_info);
+             if self.runtime_scan_filters.should_prune(stats)
+-                || expr_runtime_pruner.prune(&part).await?
++                || self.prune_by_runtime_filters(&part).await?
+             {
+                 continue;
+             }
+```
+
+**File**: `src/query/storages/fuse/src/pruning/expr_runtime_pruner.rs` (modified, +4/-0)
+```diff
+@@ -227,6 +227,10 @@ impl ExprRuntimePruner {
+         }
+     }
+ 
++    pub fn is_empty(&self) -> bool {
++        self.exprs.is_empty()
++    }
++
+     /// Prune a partition based on expressions.
+     /// Returns true if the partition should be pruned.
+     pub async fn prune(&self, part: &PartInfoPtr) -> Result<bool> {
+```
+
+---
+
+### Incident Patch 3: `afc74c3b` (2026-12-21)
+**Commit Message**: fix(query): bind masking policies by column identity, on names resolved before type checking (#21491)
+
+* refactor(query): lower named windows with the clauses of their SELECT
+
+Add `AstPool`, a pool of AST expressions shared by the binders of a
+statement, and lower the named windows of a SELECT into the arena of its
+clauses, with their expressions moved into the pool. A window function that
+names a window binds the lowered definition, so it shares node ids and the
+grouping-key memo with the rest of the query block instead of an arena of
+its own.
+
+- `AstPool` owns `Expr`s that keep their addresses while it grows. It is
+  `Share`: a handle shares the pool, which `Binder` holds without a
+  lifetime and passes to the binders of subqueries, materialized views and
+  table functions.
+- `CoreExprArena` borrows the pool, and gives it to the binders of the
+  subqueries in its nodes.
+- `count(*) OVER` binds with the arena of the call instead of an empty one.
+
+* refactor(query): resolve the names of a query block before type checking
+
+Name resolution is a phase of its own that runs before an expression is
+bound. The binder of a SELECT resolves the names of all its clauses in
+the arena they are 
+
+**File**: `src/meta/app/src/data_mask/mod.rs` (modified, +5/-0)
+```diff
+@@ -41,6 +41,11 @@ pub struct DatamaskMeta {
+     pub comment: Option<String>,
+     pub create_on: DateTime<Utc>,
+     pub update_on: Option<DateTime<Utc>>,
++    /// Whether the policy was created with the strict syntax, whose body is
++    /// checked to read only its parameters; false for the compatible syntax,
++    /// the only one before the check existed.
++    #[serde(default)]
++    pub strict: bool,
+ }
+ 
+ #[derive(Clone, Debug, PartialEq, Eq)]
+```
+
+**File**: `src/meta/proto-conv/src/impls/data_mask.rs` (modified, +2/-0)
+```diff
+@@ -57,6 +57,7 @@ impl FromToProto for mt::DatamaskMeta {
+             comment: p.comment.clone(),
+             create_on: DateTime::<Utc>::from_pb(p.create_on)?,
+             update_on: p.update_on.from_pb_opt()?,
++            strict: p.strict,
+         };
+         Ok(v)
+     }
+@@ -82,6 +83,7 @@ impl FromToProto for mt::DatamaskMeta {
+             comment: self.comment.clone(),
+             create_on: self.create_on.to_pb(),
+             update_on: self.update_on.to_pb_opt(),
++            strict: self.strict,
+         }
+     }
+ }
+```
+
+**File**: `src/meta/proto-conv/src/util.rs` (modified, +1/-0)
+```diff
+@@ -224,6 +224,7 @@ const META_CHANGE_LOG: &[(u64, &str)] = &[
+     (192, "2026-10-29: Add: Python script UDF external access integrations"),
+     (193, "2026-11-02: Add: CsvFileFormatParams quote_non_numeric quote style"),
+     (194, "2026-11-25: Add: TableDataType TimestampNtz"),
++    (195, "2026-12-16: Add: data_mask.proto/DatamaskMeta.strict"),
+     // Dear developer:
+     //      If you're gonna add a new metadata version, you'll have to add a test for it.
+     //      You could just copy an existing test file(e.g., `../tests/it/v024_table_meta.rs`)
+```
+
+**File**: `src/meta/proto-conv/tests/it/main.rs` (modified, +1/-0)
+```diff
+@@ -186,3 +186,4 @@ mod v191_masking_where_unmasked_value;
+ mod v192_script_external_access;
+ mod v193_csv_quote_non_numeric;
+ mod v194_type_timestamp_ntz;
++mod v195_data_mask_strict;
+```
+
+**File**: `src/meta/proto-conv/tests/it/proto_conv.rs` (modified, +1/-0)
+```diff
+@@ -258,6 +258,7 @@ fn new_data_mask_meta() -> databend_common_meta_app::data_mask::DatamaskMeta {
+         comment: Some("some comment".to_string()),
+         create_on: Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap(),
+         update_on: Some(Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap()),
++        strict: false,
+     }
+ }
+ 
+```
+
+**File**: `src/meta/proto-conv/tests/it/v039_data_mask.rs` (modified, +1/-0)
+```diff
+@@ -48,6 +48,7 @@ fn test_decode_v39_data_mask() -> anyhow::Result<()> {
+         comment: Some("some comment".to_string()),
+         create_on: Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap(),
+         update_on: Some(Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap()),
++        strict: false,
+     };
+ 
+     common::test_pb_from_to(func_name!(), want())?;
+```
+
+**File**: `src/meta/proto-conv/tests/it/v156_data_mask_args.rs` (modified, +1/-0)
+```diff
+@@ -52,6 +52,7 @@ fn test_decode_v156_data_mask() -> anyhow::Result<()> {
+         comment: Some("some comment".to_string()),
+         create_on: Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap(),
+         update_on: Some(Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap()),
++        strict: false,
+     };
+ 
+     common::test_pb_from_to(func_name!(), want())?;
+```
+
+**File**: `src/meta/proto-conv/tests/it/v195_data_mask_strict.rs` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
++// Copyright 2023 Datafuse Labs.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use chrono::TimeZone;
++use chrono::Utc;
++use databend_common_proto_conv::FromToProto;
++use databend_common_proto_conv::MIN_READER_VER;
++use fastrace::func_name;
++
++use crate::common;
++
++// These bytes are built when a new version in introduced,
++// and are kept for backward compatibility test.
++//
++// *************************************************************
++// * These messages should never be updated,                   *
++// * only be added when a new version is added,                *
++// * or be removed when an old version is no longer supported. *
++// *************************************************************
++//
++// The message bytes are built from the output of `test_pb_from_to()`
++#[test]
++fn test_decode_v195_data_mask_strict() -> anyhow::Result<()> {
++    let datamask_meta_v195: Vec<u8> = vec![
++        18, 6, 83, 116, 114, 105, 110, 103, 26, 23, 105, 102, 40, 118, 105, 115, 105, 98, 108, 101,
++        44, 32, 118, 97, 108, 44, 32, 39, 42, 42, 42, 39, 41, 42, 23, 50, 48, 50, 54, 45, 49, 50,
++        45, 49, 54, 32, 49, 50, 58, 48, 48, 58, 48, 57, 32, 85, 84, 67, 58, 13, 10, 3, 118, 97,
++        108, 18, 6, 83, 116, 114, 105, 110, 103, 58, 18, 10, 7, 118, 105, 115, 105, 98, 108, 101,
++        18, 7, 66, 111, 111, 108, 101, 97, 110, 64, 1, 160, 6, 195, 1, 168, 6, 24,
++    ];
++
++    let want = || databend_common_meta_app::data_mask::DatamaskMeta {
++        args: vec![
++            ("val".to_string(), "String".to_string()),
++            ("visible".to_string(), "Boolean".to_string()),
++        ],
++        return_type: "String".to_string(),
++        body: "if(visible, val, '***')".to_string(),
++        comment: None,
++        create_on: Utc.with_ymd_and_hms(2026, 12, 16, 12, 0, 9).unwrap(),
++        update_on: None,
++        strict: true,
++    };
++
++    common::test_pb_from_to(func_name!(), want())?;
++    common::test_load_old(func_name!(), datamask_meta_v195.as_slice(), 195, want())?;
++
++    // A reader that does not know the flag applies the policy as before,
++    // which a strict body allows, so it is not locked out.
++    assert_eq!(want().to_pb().min_reader_ver, MIN_READER_VER);
++
++    Ok(())
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21543** (2026-12-20): chore(query): remove local Python binding (bendpy), embedded_mode, and SessionType::Local (@bohutang)
-- **PR #21542** (2026-12-20): feat(query): skip local-probe mutation _row_id shuffle and track stored-value stream changes (@bohutang)
-- **PR #21541** (2026-12-20): docs: redesign README around analytics, search, incremental ETL, and AI agents (@bohutang)
-- **PR #21540** (2026-12-20): refactor(query): unify mutation planning and bitmap short-circuit matched evaluation (@bohutang)
-- **PR #21539** (2026-12-20): docs: ban verbose prose inside Execution Paths ASCII diagrams (@bohutang)
-- **PR #21537** (2026-12-20): feat(storage): single-pass dirty-page splice and precomputed plans for in-place patch (@bohutang)
+- **PR #21556** (2026-12-22): fix(query): allow [query.settings] in config file together with QUERY_SETTINGS_* env (@zhang2014)
+- **PR #21555** (2026-12-22): chore(query): retire unused settings and server config options with silent compatibility (@bohutang)
+- **PR #21552** (2026-12-22): refactor(query): gate test_kits, consolidate ee_features crates, and deduplicate deps (@bohutang)
+- **PR #21551** (2026-12-21): chore(query): remove external dictionary and clean up dead code and scripts (@bohutang)
+- **PR #21550** (closed): feat(storage): multi-stage S3 cold warmup and tail-page reuse for inverted index (@bohutang)
+- **PR #21549** (2026-12-22): fix(query): reclaim shared memory caches before operator spilling (@bohutang)
 
 ---
 
@@ -2084,77 +1699,59 @@ Updated the guidelines for the '## Summary' section in AGENTS.md to clarify form
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): revoke ownership, policy references and tags of the table replaced by CT
+## X. query): lex quoted strings in a loop instead of a regex
 
 **RULE**:
-When implementing operations in `src/meta/api/src/api_impl/schema_api.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/ast/src/parser/token.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f45fb375`: query): revoke ownership, policy references and tags of the table replaced by CTAS/CLONE REPLACE. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55c20254`: query): lex quoted strings in a loop instead of a regex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/api/src/api_impl/schema_api.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/ast/src/parser/token.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    construct_table_reference_cleanup_operations(
-        kv_api,
-        tenant,
-        catalog_name,
-        db_id,
-        table_id,
-        &tb_meta,
-        txn,
-        mv_changes,
-    )
-    .await?;
+    // `(a|b)*` written as `a*(ba*)*`: logos lexes each repetition of `(a|b)*` with a call, which
+    // overflows the stack of a debug build on a literal of a few hundred KiB. Only the plain
+    // `[^']*` runs are lexed in a loop: each escape or doubled quote still takes a call, and so
+    // does each character of `$$ ... $$` below. Release builds turn the calls into a loop.
+    #[regex(r#"`[^`]*(``[^`]*)*`"#)]
+    #[regex(r#""[^"\\]*((\\.|"")[^"\\]*)*""#)]
+    #[regex(r#"'[^'\\]*((\\.|'')[^'\\]*)*'"#)]
+    use logos::Logos;
 
-    // There must NOT be concurrent txn(b) that list-then-delete tables:
-    // Otherwise, (b) may not delete all of the tables, if this txn(a) is operating on some table.
-    // We guarantee there is no `(b)` so we do not have to assert db seq.
-    txn.condition.extend(vec![
-        // assert db_meta seq so that no other txn can delete this db
-        txn_cond_seq(&DatabaseId { db_id }, Eq, db_meta_seq),
-        // table is not changed
-        txn_cond_seq(&tbid, Eq, tb_meta_seq),
-    ]);
+    use super::TokenKind;
+    #[test]
+    fn test_long_quoted_string() {
+        let source = format!("SELECT '{}'", "a".repeat(1_000_000));
+        let tokens = std::thread::Builder::new()
+            .stack_size(256 * 1024)
+            .spawn(move || {
+                TokenKind::lexer(&source)
+                    .spanned()
+                    .map(|(token, span)| (token, span.len()))
+                    .collect::<Vec<_>>()
+            })
+            .unwrap()
+            .join()
+            .unwrap();
+        assert_eq!(tokens[1..], [(TokenKind::LiteralString, 1_000_002)]);
+    }
 
-    txn.if_then.extend(vec![
-        // update db_meta seq so that no other txn can delete this db
-        txn_put_pb(&DatabaseId { db_id }, &db_meta), // (db_id) -> db_meta
-        txn_put_pb(&tbid, &tb_meta),                 // (tenant, db_id, tb_id) -> tb_meta
-    ]);
-    if if_delete {
-        // still this table id
-        txn.condition
-            .push(txn_cond_seq(&dbid_tbname, Eq, tb_id_seq));
-        // (db_id, tb_name) -> tb_id
-        txn.if_then.push(txn_del(&dbid_tbname));
-    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // - The `table_meta.seq` condition below protects against concurrent modifications
-        // this table ID. The TableId seq condition below prevents a concurrent
-    // There must NOT be concurrent txn(b) that list-then-delete tables:
-    // Otherwise, (b) may not delete all of the tables, if this txn(a) is operating on some table.
-    // We guarantee there is no `(b)` so we do not have to assert db seq.
-    txn.condition.extend(vec![
-        // assert db_meta seq so that no other txn can delete this db
-        txn_cond_seq(&DatabaseId { db_id }, Eq, db_meta_seq),
-        // table is not changed
-        txn_cond_seq(&tbid, Eq, tb_meta_seq),
-    ]);
-
-    txn.if_then.extend(vec![
-        // update db_meta seq so that no other t
+    #[regex(r#"`([^`]|``)*`"#)]
+    #[regex(r#""([^"\\]|\\.|"")*""#)]
+    #[regex(r#"'([^'\\]|\\.|'')*'"#)]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f45fb375` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55c20254` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

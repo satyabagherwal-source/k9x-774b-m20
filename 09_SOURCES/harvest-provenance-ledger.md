@@ -20984,3 +20984,5 @@ Every entry in this ledger must capture:
 | `learn-dom-k-e3284f75` | `project://envoyproxy-envoy` | `41dddb2e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | 2026-12-22T06:10:56.668Z |
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-22T06:26:12.312Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `cff990fc` | Multi-dimensional audit evidence | 2026-12-22T06:26:24.078Z |
+| `learn-huggingface-comfy-org-fibo-2-0` | `https://huggingface.co/Comfy-Org/Fibo-2.0` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-22T06:39:16.749Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `05ac3e28` | Multi-dimensional audit evidence | 2026-12-22T06:39:31.358Z |

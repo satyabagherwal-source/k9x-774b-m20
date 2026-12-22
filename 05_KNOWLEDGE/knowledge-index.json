@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T06:26:36.781Z",
+  "last_updated": "2026-12-22T06:39:39.668Z",
   "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39521,
+  "total_items": 39524,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220843,8 +220843,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "050dc9a2",
-      "content_hash": "5968166e449acb5a83e337374c4d91eec87440b10afdfdfeb9f8b07467c7f981",
+      "source_version": "05ac3e28",
+      "content_hash": "19a398ba0ed14c5b43912d3897c859e948e2261c7b264e5119acabcc1d416aca",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -221032,6 +221032,11 @@
           "number": 15187,
           "title": "revoke ownership, policy references and tags of the table replaced by CT",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15404,
+          "title": "lex quoted strings in a loop instead of a regex",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221039,7 +221044,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T23:26:59.154Z",
+      "verified_at": "2026-12-22T06:39:30.956Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221081,10 +221086,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "c6fa0dd1",
-      "content_hash": "4d2fc0dc958f7b36c2dbce035e8781805c6fbfa188a50b011e5f009d233b9c07",
+      "source_version": "05ac3e28",
+      "content_hash": "141e4fb55b0621abc5dc59d96db029d797cd9a572276ac2c0659a16e68416013",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T09:23:51.479Z"
+      "persisted_at": "2026-12-22T06:39:32.093Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend",
@@ -221093,10 +221098,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "050dc9a2",
-      "content_hash": "561004d3e76dc8e995b5926c891c324b66f11d46224dd4a72aa00f2b1abf87b8",
+      "source_version": "05ac3e28",
+      "content_hash": "1110aab88e333049db3eb86ce432e5d153389cf9f459e57f48c0e71f0c055d70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:27:00.628Z"
+      "persisted_at": "2026-12-22T06:39:32.456Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -237315,9 +237320,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1a2732c0594ceec3ddcf02c93c13592e99e6bc318db1d38aea1157cf5b83160",
+      "content_hash": "033aee9819b24746fd51544d91f38f93dca570987ade65654c65e4845bb86ce7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T06:11:01.259Z"
+      "persisted_at": "2026-12-22T06:39:39.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237327,9 +237332,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d85674fc12e6710c6ace772fc2ad304b151f4c0c280286258209b7bb93193b46",
+      "content_hash": "3cd3a1e851630fa145019c6b42bf4161fefc890b7b28c7794e38439d306a204a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T06:11:01.726Z"
+      "persisted_at": "2026-12-22T06:39:39.668Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -264404,9 +264409,9 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "3601affc9cc9fb9054a585c9b6e80e698a1735692882be511ea14167713a7389",
+      "content_hash": "94dd2ecf12d7e9237f14629c07372fd22b506fc95ebbefca125333b505543a99",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T09:23:58.173Z"
+      "persisted_at": "2026-12-22T06:39:37.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning",
@@ -264416,9 +264421,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4a33ac8c89237ffa384d2db8fab3a421e2b436e598c5a79b25a3e59448c6d40",
+      "content_hash": "19d59dfbb0cf0e2860a01b55e775e0c82c0d48b7d03c19f980f619d066f0043f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:27:06.808Z"
+      "persisted_at": "2026-12-22T06:39:37.730Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -300962,7 +300967,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "992c7b852e62846b7b2f8370da24521a245b00645eb0e9edb72dc2bde02fb928",
+      "content_hash": "52fb31a411ec96900d8581e6d8a2e2f7e5888b75265e50fde36e0b592cf68e8b",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "promoted_rules": [],
@@ -300971,7 +300976,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:12:40.874Z",
+      "verified_at": "2026-12-22T06:39:16.321Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300988,9 +300993,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "repository": "Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "4afe562f17ba1b1db74357ae2d2632c5126303f163a69b718be0a9376cb99e84",
+      "content_hash": "67c00371d0fcdbdc9c00004e3278710f60d533f75130f921a3f7c551fc99607d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T10:12:41.906Z"
+      "persisted_at": "2026-12-22T06:39:17.156Z"
     },
     "rule-9022": {
       "learning_id": "rule-9022",
@@ -301026,9 +301031,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "e42d7c0d6d70bb51a47538d9c47a1a37506cc6f5ccb806ee8a0f8a0fa0287c92",
+      "content_hash": "635ec0add95aa7bb4c05ff75337f29c62cf1cbbf2ffe415e014d133a8adf841a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T10:22:06.096Z"
+      "persisted_at": "2026-12-22T06:39:35.952Z"
     },
     "learn-huggingface-krafton-raon-1-mini-preview": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
@@ -461714,13 +461719,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2B60-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-34ZJ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "92e0b08e24806b27f49f99c1ae11b7afda2ba8963c6b9ed964f267a7e680d779",
+      "content_hash": "4b570b45cf299dd9952391b670b18b4505532b3fbacf1687fb1270b98729e3ae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T06:11:00.745Z"
+      "persisted_at": "2026-12-22T06:39:39.008Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -555448,6 +555453,44 @@
       "content_hash": "944ce5ed8e30cadc49365e172cc5d3b5b44f688ec825e94442c29e7937c97208",
       "domain_letter": "D",
       "persisted_at": "2026-12-22T06:26:31.816Z"
+    },
+    "rule-15404": {
+      "learning_id": "rule-15404",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15404,
+      "title": "lex quoted strings in a loop instead of a regex",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "05ac3e28",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T06:39:30.956Z"
+    },
+    "candidate_directive-lex-quoted-strings-in-a-loop-instead-of-a-regex": {
+      "item_id": "candidate_directive-lex-quoted-strings-in-a-loop-instead-of-a-regex",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ZDP-lex-quoted-strings-in-a-loop-instead-of-a-regex.md",
+      "title": "lex quoted strings in a loop instead of a regex",
+      "repository": "databendlabs/databend",
+      "source_version": "05ac3e28",
+      "content_hash": "9b91166e53d0ee6d06f568f5027615c88e464dfe618e520871bf44fbdb09c644",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T06:39:31.742Z"
+    },
+    "candidate_directive-query-lex-quoted-strings-in-a-loop-instead-of-a-regex": {
+      "item_id": "candidate_directive-query-lex-quoted-strings-in-a-loop-instead-of-a-regex",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-33GU-query-lex-quoted-strings-in-a-loop-instead-of-a-regex.md",
+      "title": "query): lex quoted strings in a loop instead of a regex",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e08495a2f68e02b4f22f07f2985bbdc0721a3896731af6a83561327ba9f00be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T06:39:37.039Z"
     }
   },
   "ai-builder-brain": {

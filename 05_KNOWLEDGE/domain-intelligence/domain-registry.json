@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T06:26:36.033Z",
+  "last_updated": "2026-12-22T06:39:39.354Z",
   "total_records": 4604,
   "domains": {
     "A": {
@@ -13593,8 +13593,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "4d2fc0dc958f7b36c2dbce035e8781805c6fbfa188a50b011e5f009d233b9c07",
-      "created_at": "2026-12-18T09:23:51.479Z"
+      "content_hash": "141e4fb55b0621abc5dc59d96db029d797cd9a572276ac2c0659a16e68416013",
+      "created_at": "2026-12-22T06:39:32.093Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -17395,8 +17395,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "d1a2732c0594ceec3ddcf02c93c13592e99e6bc318db1d38aea1157cf5b83160",
-      "created_at": "2026-12-22T06:11:01.259Z"
+      "content_hash": "033aee9819b24746fd51544d91f38f93dca570987ade65654c65e4845bb86ce7",
+      "created_at": "2026-12-22T06:39:39.354Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -23384,8 +23384,8 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-learnings-technical-construction-intelligence-databendlabs.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "3601affc9cc9fb9054a585c9b6e80e698a1735692882be511ea14167713a7389",
-      "created_at": "2026-12-18T09:23:58.173Z"
+      "content_hash": "94dd2ecf12d7e9237f14629c07372fd22b506fc95ebbefca125333b505543a99",
+      "created_at": "2026-12-22T06:39:37.414Z"
     },
     "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants",
@@ -30833,8 +30833,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-research-knowledge-intelligence-comfy-org-fibo-2-0-core-in.md",
       "repository": "Comfy-Org/Fibo-2.0",
-      "content_hash": "4afe562f17ba1b1db74357ae2d2632c5126303f163a69b718be0a9376cb99e84",
-      "created_at": "2026-12-16T10:12:41.906Z"
+      "content_hash": "67c00371d0fcdbdc9c00004e3278710f60d533f75130f921a3f7c551fc99607d",
+      "created_at": "2026-12-22T06:39:17.156Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants",
@@ -30842,8 +30842,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-learnings-research-knowledge-intelligence-hf-comfy-org-fib.md",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
-      "content_hash": "e42d7c0d6d70bb51a47538d9c47a1a37506cc6f5ccb806ee8a0f8a0fa0287c92",
-      "created_at": "2026-12-16T10:22:06.096Z"
+      "content_hash": "635ec0add95aa7bb4c05ff75337f29c62cf1cbbf2ffe415e014d133a8adf841a",
+      "created_at": "2026-12-22T06:39:35.952Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants",
