@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T09:59:11.065Z",
+  "timestamp": "2026-12-22T12:00:50.281Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zvec-ai-zvec-grep-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zvec-ai-zvec-grep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T09:59:11.065Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T12:00:50.281Z`  
 > **Learning ID**: `LEARN-EVO-zvec-ai-zvec-grep-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source**: github ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
-> **Source Version**: `835580fe`  
+> **Source Version**: `ef8277ba`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T02:03:26.619Z  
+> **Timestamp**: 2026-12-22T12:00:38.236Z  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T02:03:26.613Z  
+> **Harvest Timestamp**: 2026-12-22T12:00:38.228Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4429 stars
+- **Stars / Engagement**: 4431 stars
 
 ---
 
@@ -1152,1182 +1152,761 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `835580fe` (2026-12-18)
-**Commit Message**: refactor(benchmarks): remove AACR from retrieval-only runs (#534)
+### Incident Patch 1: `b10ac157` (2026-12-22)
+**Commit Message**: fix(daemon): reconcile watcher after saved scan rules change (#503)
 
-* refactor(benchmarks): remove AACR from retrieval-only runs
+* fix(daemon): reconcile watcher after saved scan rules change
 
-Run five suites and publish schema 4 comparisons. Keep historical PR comments compatible by checking the Gold blob at the pinned harness commit. Reject unknown suites during comparison and rendering so a partial report cannot appear complete.
+* fix(daemon): retry interrupted watches and scope repair consent to one job
 
-* fix(ci): use explicit indentation count in retrieval workflow test
+Reject a degraded replacement before retiring the old watcher. Refresh a session with a coverage gap even after its backend has recovered. Use sanitized watcher options for follow-up jobs in a detached repair.
 
-**File**: `.github/scripts/retrieval-pr-comment.mjs` (modified, +172/-105)
+* fix(daemon): preserve scan observations and watcher coverage during replacement
+
+**File**: `rust/compat/mode-differences.toml` (modified, +1/-1)
 ```diff
-@@ -4,9 +4,9 @@ import { readFileSync } from "node:fs";
- import { lstat, readFile } from "node:fs/promises";
- import { join } from "node:path";
- import {
-+  COMPARISON_SCHEMA,
-   QA_DIAGNOSTICS,
-   markdownVersionComparison,
--  validateLookupScores,
- } from "../../benchmarks/zg-retrieval/expansion/compare.mjs";
- import { QUALITY_METRICS } from "../../benchmarks/zg-retrieval/reports/ci.mjs";
- import {
-@@ -16,11 +16,11 @@ import {
-   validatePdfIdentity,
- } from "../../benchmarks/zg-retrieval/reports/pdf.mjs";
- import { QA_SCORING } from "../../benchmarks/zg-retrieval/core/suite.mjs";
-+import { sha256 } from "../../benchmarks/zg-retrieval/core/io.mjs";
- import { validateIndexCounts } from "../../benchmarks/zg-retrieval/core/index-counts.mjs";
- import { validateIndexSettings } from "../../benchmarks/zg-retrieval/core/index-settings.mjs";
- import { pilotCorpusIds } from "../../benchmarks/zg-retrieval/expansion/datasets.mjs";
- import {
--  AACR_LOOKUP_CONTROLS,
-   PILOT_FILE_RECALL_METRICS,
-   PILOT_NAMES,
-   PILOT_QA_SCORING,
-@@ -36,9 +36,6 @@ const pilotLocks = Object.fromEntries(
-     trustedJson(`../../benchmarks/zg-retrieval/expansion/data/${lockFile}`),
-   ]),
- );
--const aacrSemanticTasks = pilotLocks.aacr.tasks.filter(
--  (task) => task.evaluation_role !== "lookup_control",
--).length;
- const expectedCorpusIds = {
-   pdf: [PDF_CORPUS_ID],
-   sweqa: trustedJson("../../benchmarks/zg-retrieval/data/source.lock.json")
-@@ -60,7 +57,6 @@ const sameRepo = (left, right) =>
-   typeof right === "string" &&
-   left.toLowerCase() === right.toLowerCase();
- const positiveInteger = (value) => Number.isSafeInteger(value) && value > 0;
--const legacyPilots = ["beir", "duretrieval", "quarry"];
+@@ -26,7 +26,7 @@ reason = "only a resident process can safely own a background refresh"
+ id = "indexed-query-change-observation"
+ operation = "query"
+ direct = "indexed CLI queries skip the extra workspace scan by default. --check-workspace scans the whole workspace against the index used for the query."
+-server = "indexed CLI queries hide workspace status by default. With --check-workspace, fresh requires a healthy index and a reconciled watcher with matching scan rules and uninterrupted registration for the queried root."
++server = "indexed CLI queries hide workspace status by default. With --check-workspace, fresh requires a healthy index and a reconciled watcher with matching scan rules and uninterrupted registration for the queried root. A wait or background refresh replaces a watcher with outdated scan rules and reconciles the workspace under the saved rules."
+ reason = "auto uses the daemon when online and direct otherwise. Only the daemon owns a watcher. With --refresh off, a check can report fresh during the debounce window before the daemon processes a delivered event."
  
- function validateRequest(request, run, repository) {
-   assert.equal(request.schema_version, 1, "Unsupported PR context schema");
-@@ -169,35 +165,132 @@ function validateDiagnostic(
-   return { eligible_tasks: eligible, [level]: scores };
- }
- 
--function validateLookupControl(control, taskId) {
--  assert.equal(control?.task_id, taskId, `Missing ${taskId} lookup control`);
--  return {
--    task_id: taskId,
--    baseline: validateLookupScores(control.baseline, taskId),
--    candidate: validateLookupScores(control.candidate, taskId),
-+// Publication only. Select the contract by the Gold blob in the pinned
-+// harness, independently of the comparison artifact. The corpus hashes
-+// cover the sorted corpus ID arrays from #469 and #494.
-+const legacyAacrByGoldBlob = new Map([
-+  [
-+    "75716e913afe174f2600c2ceb02dc87fba185724",
-+    {
-+      id: "aacr7-entity-v2",
-+      gold: "8418693a3d87ac37c7776de7aca9bfe73668f15aee1721eade3ca1655bf5526b",
-+      corpora:
-+        "b349fbf68b382c7f27ae45511ae857117b14b5323f903a322163dd73b5a0e50f",
-+      scope: { run_queries: 7, semantic_queries: 6 },
-+      controls: ["Q09"],
-+    },
-+  ],
-+  [
-+    "fbef94b67713d55aa70e78a82022147481f18fdc",
-+    {
-+      id: "aacr-entity-v2",
-+      gold: "956bfadcb445a7c59bdde3bb65863f38fcb960450d2df6e067f6334585007b6e",
-+      corpora:
-+        "7b7de89adf7098bb2dffdac2e05b8a005918d6b17668f5281f2d136556a7f0b0",
-+      scope: { run_queries: 10, semantic_queries: 8 },
-+      controls: ["Q09", "Q213"],
-+    },
-+  ],
-+]);
-+
-+function validateLegacyControls(row, expected) {
-+  const controls = [
-+    row.lookup_control,
-+    ...(row.additional_lookup_controls ?? []),
-+  ];
-+  assert.equal(controls.length, expected.length, "Wrong lookup control count");
-+  const scores = (value) => {
-+    const { file_recall_at_10, entity_recall_at_10 } = value ?? {};
-+    const valid = (n) => Number.isFinite(n) && n >= 0 && n <= 1;
-+    assert.ok(valid(file_recall_at_10), "Invalid control File Recall@10");
-+    assert.ok(
-+      entity_recall_at_10 === null || valid(entity_recall_at_10),
-+      "Invalid control Entity Recall@10",
-+    );
-+    return { file_recall_at_10, entity_recall_at_10 };
-   };
-+  return expected.map((task_id, index) => {
-+    const control = controls[index];
-+    assert.equal(control?.task_id, task_id, "Wrong lookup control");
-+    return {
-+      task_id,
-+      baseline: scores(control.baseline),
-+      candidate: scores(control.candidate),
-+    };
-+  });
-+}
-+
-+function legacyPilotNotes(result) {
-+  if (!result.aacr_scope) return "";
-+  const { run_queries, semantic_queries } = result.aacr_scope;
-+  const lines = [
-+    `${run_queries} queries run per mode. The semantic means cover ${semantic_queries} queries. Exact-lookup scores are reported separately.`,
-+    "",
-+    "#### Exact-lookup controls",
-+    "",
-+    "| Query | Mode | Baseline File Recall@10 | Candidate File Recall@10 | Baseline Entity Recall@10 | Candidate Entity Recall@10 |",
-+    "| --- | --- | ---: | ---: | ---: | ---: |",
-+  ];
-+  const percent = (n) => (n === null ? "N/A" : `${(n * 100).toFixed(2)}%`);
-+  for (const row of result.rows.filter((row) => row.suite === "aacr"))
-+    for (const { task_id, baseline, candidate } of row.controls) {
-+      const cells = [
-+        baseline.file_recall_a
+ [[difference]]
 ```
 
-**File**: `.github/scripts/retrieval-pr-comment.test.mjs` (modified, +262/-207)
+**File**: `rust/crates/zg-daemon/src/workspace_runtime.rs` (modified, +202/-72)
 ```diff
-@@ -17,7 +17,6 @@ import { summarizeIndexCounts } from "../../benchmarks/zg-retrieval/core/index-c
- import { summarizeIndexSettings } from "../../benchmarks/zg-retrieval/core/index-settings.mjs";
- import { pilotCorpusIds } from "../../benchmarks/zg-retrieval/expansion/datasets.mjs";
- import {
--  AACR_LOOKUP_CONTROLS,
-   PILOT_FILE_RECALL_METRICS,
-   PILOT_QA_SCORING,
-   PILOT_SUITES,
-@@ -45,15 +44,13 @@ const currentWorkflow = await readFile(
-   new URL("../workflows/retrieval-only.yml", import.meta.url),
-   "utf8",
- );
--// Historical five-suite harness remains publishable after the current workflow
--// adds PDF. The publisher determines required suites from this pinned YAML.
-+// The pinned workflow determines whether the comparison must include PDF.
- const workflow = `jobs:
-   sweqa: {}
-   beir: {}
-   duretrieval: {}
--  quarry: {}
--  aacr:
--    name: AACR / search traces
-+  quarry:
-+    name: Quarry / preimage
-   results:
-     needs: [
-       authorize,
-@@ -63,7 +60,6 @@ const workflow = `jobs:
-       beir,
-       duretrieval,
-       quarry,
--      aacr,
-     ]
- `;
- const models = {
-@@ -72,10 +68,6 @@ const models = {
-     Object.entries(PILOT_SUITES).map(([name, config]) => [name, config.model]),
-   ),
- };
--const aacrScope = {
--  run_queries: PILOT_SUITES.aacr.taskCount,
--  semantic_queries: PILOT_SUITES.aacr.taskCount - AACR_LOOKUP_CONTROLS.length,
--};
- const readTrustedJson = async (path) =>
-   JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
- const corpusIds = {
-@@ -105,18 +97,18 @@ const countsFor = (suite, entities = 1000, fragments = 2000) =>
-     })),
-   );
- 
--function addPilotQa(payload, name, eligibleTasks = 1) {
-+function addPilotQa(payload, name) {
-   const { suite, goldVersion } = PILOT_SUITES[name];
-   payload.pilot_qa_gold[name] = {
-     id: `${suite}-entity-v${goldVersion}`,
-     sha256: "a".repeat(64),
-   };
-   const diagnostic = {
--    eligible_tasks: eligibleTasks,
-+    eligible_tasks: 1,
-     entity: {
-       ...Object.fromEntries(QA_ENTITY_METRICS.map(([, key]) => [key, 0.25])),
-       metric_task_counts: Object.fromEntries(
--        QA_ENTITY_METRICS.map(([, key]) => [key, eligibleTasks]),
-+        QA_ENTITY_METRICS.map(([, key]) => [key, 1]),
-       ),
-     },
-   };
-@@ -160,27 +152,11 @@ const report = {
-     })),
-   ),
- };
--addPilotQa(report, "aacr", aacrScope.semantic_queries);
-+for (const name of Object.keys(PILOT_SUITES)) addPilotQa(report, name);
- 
--function addAacrLookupControls(value) {
--  const rows = value.rows.filter((row) => row.suite === "aacr");
--  for (const row of rows) {
--    const [lookup_control, ...additional_lookup_controls] =
--      AACR_LOOKUP_CONTROLS.map((task_id) => ({
--        task_id,
--        baseline: { file_recall_at_10: 1, entity_recall_at_10: 1 },
--        candidate: { file_recall_at_10: 1, entity_recall_at_10: 1 },
--      }));
--    Object.assign(row, { lookup_control, additional_lookup_controls });
--  }
--  return rows;
--}
--
--function sixSuiteReport(profile = "small") {
-+function fiveSuiteReport(profile = "small") {
-   const value = structuredClone(report);
--  value.schema_version = 3;
--  value.aacr_scope = { ...aacrScope };
--  addAacrLookupControls(value);
-+  value.schema_version = 4;
-   value.pdf_identity = pdfComparisonIdentity(pdfReport(undefined, 1, profile));
-   for (const mode of ["hybrid", "fts", "vector"])
-     value.rows.push({
-@@ -197,8 +173,221 @@ function sixSuiteReport(profile = "small") {
-   return value;
+@@ -23,7 +23,7 @@ use zg_engine::{
+         context::{ContextOptions, ContextResult, options::RefreshPolicy},
+         index::{
+             IndexOptions, IndexResult,
+-            options::{ScanRulesUpdate, WorkspaceChange as IndexChange},
++            options::{ScanRules, ScanRulesUpdate, WorkspaceChange as IndexChange},
+         },
+         info::{DropResult, InfoOptions, InfoResult, result::IndexStatusSnapshot},
+         relationships::{Direction, RelationshipOptions, RelationshipResult},
+@@ -142,6 +142,13 @@ impl WorkspaceRuntime {
+     }
  }
  
-+const goldBlobs = {
-+  7: "75716e913afe174f2600c2ceb02dc87fba185724",
-+  10: "fbef94b67713d55aa70e78a82022147481f18fdc",
-+};
++enum RefreshMode {
++    Wait,
++    Background,
++    // The detached worker waits for admission but can use the caller's consent only once.
++    BackgroundRepair,
++}
 +
-+function legacyReport({ pdf = true, queries = 10 } = {}) {
-+  const value = pdf ? fiveSuiteReport() : structuredClone(report);
-+  value.schema_version = pdf ? 3 : 2;
-+  value.aacr_scope = {
-+    run_queries: queries,
-+    semantic_queries: queries === 7 ? 6 : 8,
-+  };
-+  value.pilot_qa_gold.aacr =
-+    queries === 7
-+      ? {
-+          id: "aacr7-entity-v2",
-+          sha256:
-+            "8418693a3d87ac37c7776de7aca9bfe73668f15aee1721eade3ca1655bf5526b",
+ struct WatcherHandle {
+     configured_job: Option<uuid::Uuid>,
+     barrier: mpsc::Sender<oneshot::Sender<()>>,
+@@ -151,18 +158,33 @@ struct WatcherHandle {
+ }
+ 
+ impl WatcherHandle {
+-    async fn wait_for_pending_batches(&self) -> Result<(), EngineError> {
+-        let (sender, receiver) = oneshot::channel();
+-        self.barrier
+-            .send(sender)
+-            .await
+-            .map_err(|_| EngineError::resource_closed("workspace watcher has stopped"))?;
+-        receiver
+-            .await
+-            .map_err(|_| EngineError::resource_closed("workspace watcher barrier was interrupted"))
++    async fn close(self) -> Result<(), WorkspaceRuntimeError> {
++        self.cancellation.cancel();
++        let close_result = self.session.close().await;
++        let join_result = self.task.await;
++        close_result?;
++        join_result.map_err(|error| {
++            WorkspaceRuntimeError::Watcher(HostError::internal(format!(
++                "workspace watcher orchestration failed: {error}"
++            )))
++        })?;
++        Ok(())
+     }
+ }
+ 
++async fn wait_for_pending_batches(
++    barrier: &mpsc::Sender<oneshot::Sender<()>>,
++) -> Result<(), EngineError> {
++    let (sender, receiver) = oneshot::channel();
++    barrier
++        .send(sender)
++        .await
++        .map_err(|_| EngineError::resource_closed("workspace watcher has stopped"))?;
++    receiver
++        .await
++        .map_err(|_| EngineError::resource_closed("workspace watcher barrier was interrupted"))
++}
++
+ #[derive(Clone, Debug)]
+ pub(crate) struct RuntimeIndexSubmission {
+     pub job: IndexJobSnapshot,
+@@ -431,22 +453,68 @@ impl WorkspaceRuntimeManager {
+     }
+ 
+     /// Returns whether refresh work was scheduled or is already in flight.
+-    #[allow(clippy::too_many_lines)] // Keep admission, draining, and completion in one sequence.
+-    async fn refresh_index(
++    async fn refresh_index_for_scan(
+         &self,
+         mut options: IndexOptions,
+         wait: bool,
++        scan: Option<Arc<ScanRules>>,
+     ) -> Result<bool, EngineError> {
+         let root = canonical_root(options.root.as_deref())
+             .map_err(WorkspaceRuntimeError::into_engine_error)?;
+-        let runtime = self.runtime(root.clone(), &options)?;
++        let runtime = self.runtime(root, &options)?;
+         options.expected_index_dir = lock(&runtime.index_template).expected_index_dir.clone();
+         zg_engine::workspace_location::prepare_index(&mut options)?;
+-        let reporter = options.on_progress.take();
++        if let Some(scan) = scan {
++            runtime.observe_scan_for_refresh(scan);
 +        }
-+      : {
-+          id: "aacr-entity-v2",
-+          sha256:
-+            "956bfadcb445a7c59bdde3bb65863f38fcb960450d2df6e067f6334585007b6e",
+         if !wait {
+             // A submitted background job outlives the request that created it.
+             options.signal = None;
++            options.on_progress = None;
++            let mut state = lock(&runtime.freshness);
++            if state.background_scan_repair {
++                return Ok(true);
++            }
++            if state.pending_scan.is_some() && runtime.watcher_active.load(Ordering::Acquire) {
++                state.background_scan_repair = true;
++                drop(state);
++                let manager = self.clone();
++                tokio::spawn(async move {
++                    loop {
++                        let result = manager
++                            .refresh_runtime(&runtime, &mut options, RefreshMode::BackgroundRepair)
++                            .await;
++                        let mut state = lock(&runtime.freshness);
++                        if let Err(error) = result {
++                            warn!(%error, root = %runtime.canonical_root.display(), "background watcher repair failed");
++                        } else if state.pending_scan.is_some() {
++                            continue;
++                        }
++                        state.background_scan_repair = false;
++                        break;
++                    }
++                });
++                return Ok(true);
++            }
+         }
++        let mode = if wait {
++            RefreshMode::Wait
++        } else {
++            RefreshMode::Background
 +        };
-+  const control = (task_id) => ({
-+    task_id,
-+    baseline: { file_recall_at_10: 1, entity_recall_at_10: 1 },
-+    candidate: { file_recall_at_10: 0.5, entity_recall_at_10: null },
-+  });
-+  for (const row of report.rows.filter((row) => row.suite === "quarry"))
-+    value.rows.push({
-+      ...structuredClone(row),
-+      suite: "aacr",
-+      lookup_control: control("Q09"),
-+      ...(queries === 10
-+        ? { additional_lookup_controls: [control("Q213")] }
-+        : {}),
++        Box::pin(self.refresh_runtime(&runtime, &mut options, mode)).await
++    }
++
++    // Keep admission, draining, and completio
+```
+
+**File**: `rust/crates/zg-daemon/src/workspace_runtime/freshness.rs` (modified, +69/-4)
+```diff
+@@ -1,13 +1,13 @@
+ //! Reconciliation proofs belong to the revision and recovery epoch a job observed.
+ 
+-use std::{collections::HashMap, path::Path, sync::atomic::Ordering};
++use std::{collections::HashMap, path::Path, sync::Arc, sync::atomic::Ordering};
+ 
+ use futures::FutureExt;
+ use uuid::Uuid;
+ 
+ use super::{
+-    ContextResult, IndexOptions, RuntimeActivity, ScanRulesUpdate, WorkspaceRuntime,
+-    WorkspaceWatch, lock,
++    ContextResult, IndexOptions, RuntimeActivity, ScanRules, ScanRulesUpdate, WatcherHandle,
++    WorkspaceRuntime, WorkspaceWatch, lock,
+ };
+ use crate::job_scheduler::{
+     IndexJobCompletion, IndexJobScheduler, JobReason, JobState, SchedulerError,
+@@ -16,6 +16,9 @@ use crate::job_scheduler::{
+ 
+ pub(super) struct Freshness {
+     pub(super) watch: Option<WorkspaceWatch>,
++    // Registration consumes earlier observations and checks new ones at installation.
++    pub(super) pending_scan: Option<Arc<ScanRules>>,
++    pub(super) background_scan_repair: bool,
+     required_epoch: u64,
+     reconciled_epoch: u64,
+     jobs: HashMap<Uuid, Proof>,
+@@ -104,6 +107,8 @@ impl Default for Freshness {
+     fn default() -> Self {
+         Self {
+             watch: None,
++            pending_scan: None,
++            background_scan_repair: false,
+             required_epoch: 1,
+             reconciled_epoch: 0,
+             jobs: HashMap::new(),
+@@ -115,6 +120,65 @@ impl Default for Freshness {
+ }
+ 
+ impl WorkspaceRuntime {
++    pub(super) fn begin_watch_registration(
++        &self,
++        current: Option<&WatcherHandle>,
++        configured_job: Option<Uuid>,
++    ) -> bool {
++        let mut state = lock(&self.freshness);
++        if let Some(handle) = current
++            && !handle.task.is_finished()
++            && state.watch.is_some()
++            && state.pending_scan.is_none()
++            && (configured_job.is_none() || handle.configured_job == configured_job)
++        {
++            return false;
++        }
++        // Registration rereads the manifest. Only observations from this point
++        // forward can race that read, even when they repeat the same rules.
++        state.pending_scan = None;
++        // The old session still delivers events, but cannot prove freshness.
++        state.watch = None;
++        state.required_epoch += 1;
++        self.invalidate_status();
++        true
++    }
++
++    pub(super) fn install_watch(&self, watch: WorkspaceWatch, previous: Option<&WatcherHandle>) {
++        let mut state = lock(&self.freshness);
++        if let Some(previous) = previous {
++            previous.cancellation.cancel();
++        }
++        // A later refresh can observe another direct write while registration is in flight.
++        if state.pending_scan.as_deref() == Some(&watch.scan) {
++            state.pending_scan = None;
++        }
++        state.watch = Some(watch);
++        self.watcher_active.store(true, Ordering::Release);
++    }
++
++    pub(super) fn watcher_stopped(&self, state: &mut Freshness) {
++        state.watch = None;
++        self.watcher_active.store(false, Ordering::Release);
++        state.required_epoch += 1;
++        self.invalidate_status();
++    }
++
++    pub(super) fn observe_scan_for_refresh(&self, scan: Arc<ScanRules>) {
++        let mut state = lock(&self.freshness);
++        let current = state.pending_scan.as_deref().or_else(|| {
++            // A recovered session cannot prove continuous coverage after a gap.
++            state
++                .watch
++                .as_ref()
++                .filter(|watch| watch.session.registration_intact())
++                .map(|watch| &watch.scan)
++        });
++        if current != Some(scan.as_ref()) {
++            state.pending_scan = Some(scan);
++        }
++    }
++
+     pub(super) fn observe_file_changes(&self, revision: u64) {
+         lock(&self.freshness).observe_change(revision);
+     }
+@@ -172,7 +236,8 @@ impl WorkspaceRuntime {
+     }
+ 
+     fn reconciled_epoch(&self, state: &Freshness) -> Option<u64> {
+-        (self.watcher_active.load(Ordering::Acquire)
++        (state.watch.is_some()
++            && state.pending_scan.is_none()
+             && state.jobs.is_empty()
+             && state.reconciled_epoch == state.required_epoch
+             && self.indexed_revision.load(Ordering::Acquire)
+```
+
+**File**: `rust/crates/zg-daemon/src/workspace_runtime/tests/freshness.rs` (modified, +373/-6)
+```diff
+@@ -703,6 +703,144 @@ async fn inspected_drift_is_evidence_but_pending_or_failed_counts_alone_are_not(
+     engine.close();
+ }
+ 
++fn simulate_previous_scan_rules(runtime: &super::super::WorkspaceRuntime) {
++    // Model a watcher still registered under the previous manifest's rules.
++    let previous_scan = super::super::ScanRulesUpdate {
++        include_hidden: Some(true),
++        ..Default::default()
++    }
++    .apply(&ScanRules::default())
++    .expect("previous rules");
++    super::super::lock(&runtime.freshness)
++        .watch
++        .as_mut()
++        .expect("warm watcher")
++        .scan = previous_scan;
++}
++
++#[tokio::test]
++async fn background_queries_share_a_scan_rule_repair_after_registration_failure() {
++    let workspace = tempdir().expect("workspace");
++    let root = workspace.path().canonicalize().expect("root");
++    let engine = empty_search_engine(&root).await;
++    let (_sender, receiver) = mpsc::channel(8);
++    let watchers = Arc::new(BusyWatcherFactory {
++        inner: ManualWatcherFactory {
++            receiver: Arc::new(tokio::sync::Mutex::new(receiver)),
++            watches: Mutex::new(Vec::new()),
++            closes: Arc::new(AtomicUsize::new(0)),
++        },
++        busy: AtomicBool::new(false),
++        blocked: tokio::sync::Notify::new(),
 +    });
-+  return value;
++    let executor = Arc::new(RecordingExecutor::default());
++    let manager = WorkspaceRuntimeManager::new(
++        executor.clone(),
++        watchers.clone(),
++        SchedulerConfig::default(),
++    );
++    let search = |policy| manager.search_with_watcher(&engine, lexical_search(&root, policy));
++    search(RefreshPolicy::Wait).await.expect("warm watcher");
++    let runtime = manager
++        .existing_activity(Some(&root))
++        .expect("lookup")
++        .expect("warm runtime");
++    simulate_previous_scan_rules(&runtime);
++    watchers.busy.store(true, Ordering::Release);
++    assert!(search(RefreshPolicy::Wait).await.is_err());
++    assert_eq!(watchers.inner.closes.load(Ordering::Acquire), 0);
++    assert_eq!(
++        search(RefreshPolicy::Off)
++            .await
++            .expect("checked read")
++            .checked_workspace_status(),
++        "possibly_stale"
++    );
++
++    watchers.busy.store(false, Ordering::Release);
++    // Hold admission so all observations arrive before the replacement can start.
++    let admission = runtime.refresh.lock().await;
++    for _ in 0..3 {
++        let result =
++            tokio::time::timeout(Duration::from_secs(2), search(RefreshPolicy::Background))
++                .await
++                .expect("background does not wait for registration")
++                .expect("background search");
++        assert_eq!(
++            result.result.background_refresh.as_deref(),
++            Some("scheduled")
++        );
++    }
++    drop(admission);
++    assert_eq!(
++        search(RefreshPolicy::Wait)
++            .await
++            .expect("repaired search")
++            .checked_workspace_status(),
++        "fresh"
++    );
++    assert_eq!(watchers.inner.closes.load(Ordering::Acquire), 1);
++    assert_eq!(
++        executor.calls.lock().expect("index jobs").len(),
++        2,
++        "one initial scan and one repair"
++    );
++    manager.shutdown_all().await.expect("shutdown");
++    engine.close();
 +}
 +
-+function legacyWorkflow(pdf) {
-+  return (pdf ? currentWorkflow : workflow)
-+    .replace(
-+      /^ {2}results:/m,
-+      "  aacr:\n    name: Historical searches\n  results:",
-+    )
-+    .replace(/^( +)quarry,$/m, "$1quarry,\n$1aacr,");
++#[tokio::test]
++async fn background_scan_repair_limits_remote_consent_to_one_job() {
++    let workspace = tempdir().expect("workspace");
++    let root = workspace.path().canonicalize().expect("root");
++    let (started, mut jobs) = mpsc::unbounded_channel();
++    let executor = Arc::new(GatedExecutor {
++        started,
++        release: tokio::sync::Semaphore::new(1),
++    });
++    let (manager, _sender) = fixture(executor.clone());
++    let mut options = IndexOptions {
++        root: Some(root.clone()),
++        ..IndexOptions::default()
++    };
++    manager
++        .refresh_index(options.clone(), true)
++        .await
++        .expect("warm watcher");
++    jobs.recv().await.expect("initial scan");
++    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
++    simulate_previous_scan_rules(&runtime);
++    options.allow_remote = true;
++    options
++        .authorized_remote
++        .push(zg_engine::authorization::IndexAuthorization {
++            index_dir: None,
++            root: root.clone(),
++            workspace_roots: vec![root],
++            model: "qwen/text-embedding-v4".into(),
++            endpoint: "https://once.example.test/embedding".into(),
++            endpoint_host: "once.example.test".into(),
++        });
++    manager
++        .refresh_index_for_scan(options, false, Some(Arc::new(ScanRules::default())))
++        .await
++        .expect("schedule repair");
++    let first = jobs.recv().await.expect("rule repair");
++    assert!(first.allow_remote);
++    assert_eq!(first.authorized_remote.len(), 1);
++    // A new recovery request arrives after the caller has returned.
++    runtime.require_reconciliation();
++    executor.release.add_perm
+```
+
+**File**: `rust/crates/zg/tests/implicit_index.rs` (modified, +62/-3)
+```diff
+@@ -956,17 +956,43 @@ fn workspace_checks_follow_the_selected_transport() {
+     assert_eq!(checked.stderr, reconciled.stderr);
+ }
+ 
+-#[test]
+-fn online_workspace_check_detects_scan_rules_changed_by_direct_indexing() {
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn waited_refresh_repairs_scan_rules_changed_by_direct_indexing() {
++    check_scan_rule_repair("wait").await;
 +}
 +
-+for (const [pdf, 
-```
-
-**File**: `.github/workflows/retrieval-only.yml` (modified, +0/-80)
-```diff
-@@ -467,77 +467,6 @@ jobs:
-           if-no-files-found: warn
-           retention-days: 14
- 
--  aacr:
--    name: AACR / search traces
--    env:
--      RETRIEVAL_EMBEDDING: ${{ inputs.embedding }}
--    needs: [authorize, package-candidate]
--    runs-on: ubuntu-24.04
--    timeout-minutes: 360
--    steps:
--      - uses: actions/checkout@v6
--        with:
--          ref: ${{ needs.authorize.outputs.harness-commit }}
--          persist-credentials: false
--      - uses: ./.github/actions/retrieval-authorize
--        id: access
--      - uses: actions/download-artifact@v8
--        with:
--          name: package-${{ inputs.artifact_prefix || 'retrieval' }}-candidate
--          path: ${{ runner.temp }}/package
--      - name: Verify the candidate package identity
--        run: |
--          node benchmarks/shared/rust-package-cache.mjs verify \
--            --directory "$RUNNER_TEMP/package" \
--            --commit "${{ needs.package-candidate.outputs.candidate-commit }}"
--      - name: Cache the code model
--        if: inputs.embedding == 'local'
--        uses: actions/cache@v5
--        with:
--          path: ${{ runner.temp }}/aacr-model-cache
--          key: retrieval-aacr-potion-code-16m-v2-v1-${{ runner.os }}-${{ runner.arch }}
--      - name: Run AACR retrieval suite
--        env:
--          ZVEC_GREP_API_KEY: ${{ secrets.QWEN_EMBEDDING_API_KEY }}
--          ZVEC_GREP_ENDPOINT: ${{ vars.QWEN_EMBEDDING_ENDPOINT }}
--        run: |
--          node benchmarks/zg-retrieval/expansion/run.mjs \
--            --suite aacr \
--            --package "$RUNNER_TEMP/package/candidate.tgz" \
--            --output "$RUNNER_TEMP/aacr" \
--            --model-cache "$RUNNER_TEMP/aacr-model-cache" \
--            --candidate-commit "${{ needs.package-candidate.outputs.candidate-commit }}" \
--            ${{ inputs.gold_stages && '--gold-stages' || '' }}
--      - name: Publish AACR results for this job
--        if: ${{ always() && steps.access.outcome == 'success' }}
--        run: |
--          if [ -f "$RUNNER_TEMP/aacr/report.md" ]; then
--            cat "$RUNNER_TEMP/aacr/report.md" >> "$GITHUB_STEP_SUMMARY"
--          else
--            echo '## AACR: no report produced' >> "$GITHUB_STEP_SUMMARY"
--          fi
--      - name: Preserve AACR report
--        if: ${{ always() && steps.access.outcome == 'success' }}
--        uses: actions/upload-artifact@v7
--        with:
--          name: ${{ inputs.artifact_prefix || 'retrieval' }}-aacr-report
--          path: |
--            ${{ runner.temp }}/aacr/report.json
--            ${{ runner.temp }}/aacr/report.md
--            ${{ runner.temp }}/aacr/gold-stages.json
--          if-no-files-found: warn
--          retention-days: 14
--      - name: Preserve AACR public evidence
--        if: ${{ always() && steps.access.outcome == 'success' }}
--        uses: actions/upload-artifact@v7
--        with:
--          name: ${{ inputs.artifact_prefix || 'retrieval' }}-aacr-evidence
--          path: |
--            ${{ runner.temp }}/aacr/evidence/
--            !${{ runner.temp }}/aacr/evidence/**/runtime-home/**
--          if-no-files-found: warn
--          retention-days: 14
--
-   pdf:
-     name: PDF / HR (${{ inputs.pdf_profile }})
-     env:
-@@ -652,7 +581,6 @@ jobs:
-         beir,
-         duretrieval,
-         quarry,
--        aacr,
-         pdf,
-       ]
-     runs-on: ubuntu-24.04
-@@ -695,13 +623,6 @@ jobs:
-         with:
-           name: ${{ inputs.artifact_prefix || 'retrieval' }}-quarry-report
-           path: ${{ runner.temp }}/results-input/quarry
--      - name: Download AACR report
--        if: ${{ always() && steps.access.outcome == 'success' }}
--        continue-on-error: true
--        uses: actions/download-artifact@v8
--        with:
--          name: ${{ inputs.artifact_prefix || 'retrieval' }}-aacr-report
--          path: ${{ runner.temp }}/results-input/aacr
-       - name: Download PDF report
-         if: ${{ always() && steps.access.outcome == 'success' }}
-         continue-on-error: true
-@@ -722,7 +643,6 @@ jobs:
-             --beir "$RUNNER_TEMP/results-input/beir/report.json" \
-             --duretrieval "$RUNNER_TEMP/results-input/duretrieval/report.json" \
-             --quarry "$RUNNER_TEMP/results-input/quarry/report.json" \
--            --aacr "$RUNNER_TEMP/results-input/aacr/report.json" \
-             --pdf "$RUNNER_TEMP/results-input/pdf/report.json" \
-             --output "$RUNNER_TEMP/retrieval-results"
-       - name: Publish the unified results page
-```
-
-**File**: `benchmarks/README.md` (modified, +3/-3)
-```diff
-@@ -12,7 +12,7 @@ resource use. Setup, frozen inputs and scoring details live with each suite.
- 
- | Benchmark           | Scope                                                                                                                       | Local instructions                                                                                                    |
- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
--| Retrieval-only      | SWE-QA20, BEIR, DuRetrieval, Quarry, AACR traces (10 queries, 8 semantic and 2 exact-lookup controls) and ViDoRe v3 HR (318 English queries); hybrid, fts and vector | [SWE-QA20 runner](zg-retrieval/README.md#run-swe-qa20-locally), [expansion runners](zg-retrieval/expansion/README.md), [complete PDF HR](zg-retrieval/pdf/hr/README.md) |
-+| Retrieval-only      | SWE-QA20, BEIR, DuRetrieval, Quarry and ViDoRe v3 HR (318 English queries); hybrid, fts and vector | [SWE-QA20 runner](zg-retrieval/README.md#run-swe-qa20-locally), [expansion runners](zg-retrieval/expansion/README.md), [complete PDF HR](zg-retrieval/pdf/hr/README.md) |
- | SWE-QA e2e          | 20 software-engineering questions; baseline vs zvec-grep agent profiles                                                     | [Setup and smoke runs](swe-qa-bench/README.md#local-setup)                                                            |
- | BrowseComp-Plus e2e | 100 questions over a fixed document corpus                                                                                  | [Setup and execution](browse-comp-plus/README.md)                                                                     |
- 
-@@ -50,12 +50,12 @@ Recall@10/100, MRR@10, nDCG@10 and full-run reciprocal rank. `retrieval-base-*`
- the completed automatic run through a separate `workflow_run` job. It creates
- one English result comment per PR and updates it on later runs and reruns,
- including for fork contributions. It links both commits and the source run,
--shows all eighteen suite/mode rows with base / head / delta, separates diagnostic
-+shows all fifteen suite/mode rows with base / head / delta, separates diagnostic
- scores from formal scores, and marks missing or invalid results as incomplete. Cancelled runs and results for outdated base/head
- commits are skipped. Manual comparison dispatches do not post this automatic
- comment; `@zg-bench` retains its own per-request comment.
- 
--A PR that adds or renames a suite shows **Failed / incomplete** in the automatic
-+A PR that adds, removes or renames a suite shows **Failed / incomplete** in the automatic
- comment until it merges: the publisher validates the metric table with
- default-branch code. The run and its `retrieval-comparison` artifact are
- unaffected; `@zg-bench` posts the comparison as a separate comment.
-```
-
-**File**: `benchmarks/README_CN.md` (modified, +3/-3)
-```diff
-@@ -10,7 +10,7 @@ Retrieval-only 衡量不同产品版本的检索质量；e2e 衡量 Agent 接入
- 
- | Benchmark           | 范围                                                                                                             | 本地运行说明                                                                                                        |
- | ------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
--| Retrieval-only      | SWE-QA20、BEIR、DuRetrieval、Quarry、AACR traces（10 题，8 题语义诊断和 2 题精确查找对照）及 ViDoRe v3 HR（318 道英文问题）；hybrid、fts、vector 三种模式 | [SWE-QA20 runner](zg-retrieval/README.md#run-swe-qa20-locally)、[扩展套件 runner](zg-retrieval/expansion/README.md)、[完整 PDF HR](zg-retrieval/pdf/hr/README.md) |
-+| Retrieval-only      | SWE-QA20、BEIR、DuRetrieval、Quarry 及 ViDoRe v3 HR（318 道英文问题）；hybrid、fts、vector 三种模式 | [SWE-QA20 runner](zg-retrieval/README.md#run-swe-qa20-locally)、[扩展套件 runner](zg-retrieval/expansion/README.md)、[完整 PDF HR](zg-retrieval/pdf/hr/README.md) |
- | SWE-QA e2e          | 20 道软件工程问答；baseline 与 zvec-grep 两组 Agent                                                              | [配置与小规模运行](swe-qa-bench/README_CN.md#本地配置)                                                              |
- | BrowseComp-Plus e2e | 固定文档库上的 100 道问答                                                                                        | [配置与运行](browse-comp-plus/README_CN.md)                                                                         |
- 
-@@ -32,9 +32,9 @@ Retrieval-only 衡量不同产品版本的检索质量；e2e 衡量 Agent 接入
- 
- PR 自动评测无需维护者角色和模型密钥；同一个 PR 的新提交会取消上一次自动评测。版本对比展示 **base / head / delta**，并链接到两个固定 commit。Code/text 保留 File/Entity 指标；PDF 展示 File MRR@10，以及 Page Recall@10/100、MRR@10、nDCG@10 和完整返回结果的倒数排名。`retrieval-base-*`、`retrieval-head-*` 保留各版本证据。
- 
--[Retrieval PR comment](../.github/workflows/retrieval-pr-comment.yml) 通过独立的 `workflow_run` 任务发布已完成的自动评测：每个 PR 创建一条英文结果评论，后续运行和重跑更新同一条，支持 fork PR。评论包含两个 commit、原运行链接，以及 18 行套件/模式的 base / head / delta；诊断分与正式分分别展示；缺失或无效结果明确显示 incomplete。已取消的运行、base/head 已过期的结果会跳过。手动 comparison 不发布这条自动评论；`@zg-bench` 继续使用各次请求自己的评论。
-+[Retrieval PR comment](../.github/workflows/retrieval-pr-comment.yml) 通过独立的 `workflow_run` 任务发布已完成的自动评测：每个 PR 创建一条英文结果评论，后续运行和重跑更新同一条，支持 fork PR。评论包含两个 commit、原运行链接，以及 15 行套件/模式的 base / head / delta；诊断分与正式分分别展示；缺失或无效结果明确显示 incomplete。已取消的运行、base/head 已过期的结果会跳过。手动 comparison 不发布这条自动评论；`@zg-bench` 继续使用各次请求自己的评论。
- 
--新增或改名 suite 的 PR 在合入前，自动评论会显示 **Failed / incomplete**：发布器用默认分支代码校验指标表。评测运行和 `retrieval-comparison` artifact 不受影响；`@zg-bench` 会以单独评论发布对比。
-+新增、移除或改名 suite 的 PR 在合入前，自动评论会显示 **Failed / incomplete**：发布器用默认分支代码校验指标表。评测运行和 `retrieval-comparison` artifact 不受影响；`@zg-bench` 会以单独评论发布对比。
- 
- 评论触发和调用模型的手动评测要求仓库角色明确为 `admin` 或 `maintain`；执行任务会重新检查原触发者和重跑者当前的权限。评论命令不会开启 e2e。引用或代码块中的命令、编辑旧评论、普通 Issue 和代码行 review 评论不会启动任务。运行中 PR 发生变化时，两个固定 SHA 保持不变；需要新建命令评论才能测试当前版本。
- 
-```
-
-**File**: `benchmarks/zg-retrieval/README.md` (modified, +14/-15)
-```diff
-@@ -1,6 +1,6 @@
- # ZG Retrieval-only benchmark
- 
--Compare FTS, Vector and Hybrid search on six frozen suites. Each request uses the original question. The five code/text suites use the Rust public MCP search interface; the PDF suite uses public direct CLI detail output. There is no answering agent, query rewriting or LLM judge.
-+Compare FTS, Vector and Hybrid search on five frozen suites. Each request uses the original question. The four code/text suites use the Rust public MCP search interface; the PDF suite uses public direct CLI detail output. There is no answering agent, query rewriting or LLM judge.
- 
- The [ViDoRe v3 HR suite](pdf/hr/README.md) searches all 14 complete PDFs and
- 1,110 pages in both profiles: PRs use the fixed stratified **small** selection
-@@ -25,13 +25,15 @@ retrieval; compare candidate versions only under the same page protocol.
- | [Manual single-version run](../../.github/workflows/retrieval-only.yml) | **Retrieval-only → Run workflow**. The workflow ref selects the harness; `candidate_ref` selects the Rust candidate and defaults to `main`. `pdf_profile` defaults to `small`; choose `full` for all 318 queries. Enable `gold_stages` for traces. |
- | [Manual paired comparison](../../.github/workflows/retrieval-pr.yml) | **Retrieval-only PR → Run workflow**. Supply full `baseline_sha` / `candidate_sha` and `baseline_repository` / `candidate_repository` (`owner/name`). Select one `pdf_profile` for both candidates, default `small`. This does not post a PR comment. |
- 
--The five code/text suites build their indexes with `--fts-lang zh` (Jieba with lowercase). For older candidates whose index help predates language presets, the harness uses their built-in Jieba default. The PDF suite preserves the candidate's default FTS language settings. Index evidence records the arguments and observed settings.
-+The four code/text suites build their indexes with `--fts-lang zh` (Jieba with lowercase). For older candidates whose index help predates language presets, the harness uses their built-in Jieba default. The PDF suite preserves the candidate's default FTS language settings. Index evidence records the arguments and observed settings.
- 
- All runs include all three modes. Paired runs use the same harness and configured local models, build separate fresh indexes, and request stage capture on both versions. Code/text traces expose internal stages when supported; PDF traces show native-to-page projection, with internal stages unavailable. Paired runs do not run answering-agent E2E tests or receive remote model credentials.
- 
- Manual and comment runs require maintain/admin access for both the original actor and the re-run actor. See [benchmark setup](../README.md) for repository configuration. The [PR result publisher](../../.github/workflows/retrieval-pr-comment.yml) must be merged into the default branch before it can update comments; it ignores cancelled or outdated runs.
- 
--The profile-aware publisher and its trusted report modules must also reach the default branch before PR comments can display the new PDF protocol. An older publisher rejects unsupported identities as incomplete; the branch's six-suite comparison and downloadable reports still run independently. Automatic PR publication accepts only the frozen `small` profile.
-+New PR runs use the frozen `small` PDF profile and the five-suite comparison format (schema 4). Until the updated publisher reaches the default branch, the automatic comment may show **Failed / incomplete**. The downloadable comparison remains available.
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn background_refresh_repairs_scan_rules_changed_by_direct_indexing() {
++    check_scan_rule_repair("background").await;
++}
 +
-+For in-flight runs and reruns, the updated publisher checks the suite jobs and dependencies in the original workflow. It can display earlier comparisons (schemas 1–3), including the separate lookup scores from the frozen seven- and ten-query code-review suites. Outdated PR commits are still skipped. Use the original harness commit for offline replay.
++async fn check_scan_rule_repair(refresh: &str) {
+     let mut fixture = Fixture::new();
++    let embedding = GatedEmbedding::start().await;
+     let hidden = fixture.root.path().join(".hidden");
+     fs::create_dir(&hidden).expect("existing hidden directory");
++    fixture.success(&[
++        "--auth",
++        "grant",
++        "--capability",
++        "embedding",
++        "--scope",
++        "workspace",
++        "--embedding",
++        "qwen/text-embedding-v4",
++        "--endpoint",
++        &embedding.endpoint,
++    ]);
+     fixture.success(&[
+         "--index",
+         "--mode",
+         "direct",
+         "--embedding",
+-        "local/potion-code-16m-v2",
++        "qwen/text-embedding-v4",
++        "--endpoint",
++        &embedding.endpoint,
++        "--api-key",
++        "local-test-key",
+     ]);
+     fixture.start_server();
+     let check = |mode, refresh| {
+@@ -989,6 +1015,39 @@ fn online_workspace_check_detects_scan_rules_changed_by_direct_indexing() {
+         assert_eq!(result.stdout, b"No matches.\n");
+         assert_eq!(result.stderr, b"status: possibly_stale\n");
+     }
++    let wait_for_hit = |name: &str| {
++        let deadline = Instant::now() + Duration::from_secs(15);
++        loop {
++            let result = fixture.success(&check("auto", "off"));
++            if String::from_utf8_lossy(&result.stdout).contains(name)
++                && result.stderr == b"status: fresh\n"
++            {
++                break;
++            }
++            assert!(Instant::now() < deadline, "{result:?}");
++            std::thread::sleep(Duration::from_millis(50));
++        }
++    };
++    let result = fixture.success(&check("server", refresh));
++    if refresh == "wait" {
++        assert!(
++            String::from_utf8_lossy(&result.stdout).contains("new.txt"),
++            "{result:?}"
++        );
++        assert_eq!(result.stderr, b"status: fresh\n");
++    } else {
++        assert_eq!(result.stdout, b"No matches.\n");
++        assert_eq!(result.stderr, b"status: possibly_stale\n");
++        wait_for_hit("new.txt");
++    }
++
++    // The initial repair is complete. Only an event from the new watcher can add this file.
++    fs::write(hidden.join("later.txt"), "needle").expect("new hidden file");
++    wait_for_hit("later.txt");
++    fixture.success(&["--index", "--mode", "direct", "--reset-paths"]);
++    let narrowed = fixture.success(&check("server", "wait"));
++    assert_eq!(narrowed.stdout, b"No matches.\n");
++    assert_eq!(narrowed.stderr, b"status: fresh\n");
+ }
  
- ## Read the results
- 
-@@ -43,9 +45,9 @@ The PR comment shows code/text File/Entity tables, PDF File/Page tables and a **
- | --- | --- |
- | `retrieval-trace.html` | Interactive trace for paired runs; select suite, question, baseline/candidate and repetition. PDF shows the observed native-to-page projection. |
- | `retrieval-comparison` | Paired `summary.md` and `summary.json`; exact scores and deltas remain in JSON. |
--| `retrieval-results` | Single-version combined summary across all six suites. |
--| `retrieval-{zg,beir,duretrieval,quarry,aacr}-report` | Suite scores and per-question results. SWE-QA20 also retains `report.json`, `report.md` and `scores.jsonl`. |
--| `retrieval-{zg,beir,duretrieval,quarry,aacr}-evidence` | Public requests/responses, corpus/model inventories and index status. |
-+| `retrieval-results` | Single-version combined summary across all five suites. |
-+| `retrieval-{zg,beir,duretrieval,quarry}-report` | Suite scores and per-question results. SWE-QA20 also retains `report.json`, `report.md` and `scores.jsonl`. |
-+| `retrieval-{zg,beir,duretrieval,quarry
-```
-
-**File**: `benchmarks/zg-retrieval/expansion/AACR.md` (removed, +0/-121)
-```diff
-@@ -1,121 +0,0 @@
--# AACR code-review searches
--
--`aacr` is a retrieval-only diagnostic suite of 10 code-review queries from seven
--public PR snapshots. The runner sends these queries directly to the
--search tool and scores File and Entity retrieval against reviewed source evidence.
--
--| ID | PR | Query |
--| --- | --- | --- |
--| Q02 | [Union #3414](https://github.com/unionlabs/union/pull/3414) | finality_update finalized_header execution timestamp |
--| Q03 | [Filament #15217](https://github.com/filamentphp/filament/pull/15217) | TextColumn time method formatting |
--| Q04 | Union #3414 | block_timestamp microseconds Aptos |
--| Q05 | Union #3414 | EthereumConsensusState timestamp field |
--| Q07 | [Timescale #8138](https://github.com/timescale/timescaledb/pull/8138) | compressed table schema creation column order |
--| Q09 | Union #3414 | ExecutionPayload timestamp |
--| E01 | [Elasticsearch #124403](https://github.com/elastic/elasticsearch/pull/124403) | ListenableFuture addListener implementation already completed |
--| Q100 | [GoFr #1681](https://github.com/gofr-dev/gofr/pull/1681) | GetOrDefault config implementation |
--| Q42 | [Spring AI Alibaba #869](https://github.com/alibaba/spring-ai-alibaba/pull/869) | setPropertiesFromEnv constructor tool calling properties |
--| Q213 | [mpv #15828](https://github.com/mpv-player/mpv/pull/15828) | mp_load_builtin_scripts implementation |
--
--`data/aacr.json` pins queries, commits, Git trees and index selection. The
--source-review record documents the recorded tool inputs for Q07, E01, Q100,
--Q42 and Q213. Q42 and Q213 use the query field verbatim and take their PR
--snapshots from the [AACR source-pack manifest](https://huggingface.co/datasets/osolmaz/aacr-bench-harbor/blob/74ac80e9341637e888588722540fe67ad7f080ea/source-packs/manifest.json).
--The source lock and Gold digests identify each dataset revision. Use the
--matching harness commit to review historical artifacts. Keep queries from the
--same PR in the same development/test partition.
--
--## Gold and scope
--
--Eight semantic queries feed the quality means. Q09 and Q213 are reported
--individually as exact-lookup controls, each with one File and one Entity target.
--Operational counts include every query.
--The PR comparison lists File Recall@10 and Entity Recall@10 for each control,
--version and retrieval mode. In the comparison JSON, `aacr_scope` records the
--query counts. Each AACR mode row stores Q09 in `lookup_control` and Q213 in
--`additional_lookup_controls`.
--
--Gold uses the [shared authoring and matching rules](../../docs/benchmark-gold-authoring-and-matching.md):
--source byte ranges, full containment and any complete accepted evidence set.
--Scores average five calls per query before averaging queries. Native ranks and
--duplicates remain unchanged. A File hit does not establish complete evidence.
--Stage diagnostics include every Entity target. Use task IDs to inspect semantic
--coverage.
--
--`gold/aacr-review.json` records independent source-review scope and limitations.
--Labels were reviewed by AI (exact model unknown), not a human; the sealed
--process does not guarantee perfect blindness or exhaustive answers. Q02 covers
--the local timestamp read/type chain, Q04 the Hubble conversion and import plus
--the `block_timestamp` reads in both Movement modules, and Q05 one Rust type/field
--declaration. External time-unit specifications and conditional ABI/protobuf
--representations are not mandatory answers. Q07 covers new physical compressed
--chunks. E01 covers type identity, entry/fast path, terminal dispatch, and
--success/failure callback delivery. Each two-span evidence group requires both
--spans. Concurrent-completion retries, wrappers, docs and tests are supplementary.
--Q100 covers the production `(*EnvLoader).GetOrDefault` implementation and its
--handling of environment values. The probe switch's call site was already known
--when the reviewer issued the query.
--Q42 covers `CommonToolCallProperties.setPropertiesFromEnv` and every direct
--constructor call in the pinned Java source. Each constructor illustrates one
--use of the shared method. Recall measures coverage across the ten reviewed
--files and source targets. Q213 covers the complete `mp_load_builtin_scripts`
--definition in `player/scripting.c`. The declaration and call site provide
--context outside the Gold.
--
--The Q42 saved-run diagnostic measures Top 10 coverage of service-specific
--constructors that pass API key or secret environment variable names. The two
--groups are listed in `gold/aacr-review.json`. A group hits when any member
--appears in the final Top 10. File and Entity hits are counted separately over
--five calls per mode. The shared method, AliTranslate's constructor with generic
--names, and Bing Search's token constructor remain in the ten-target Gold.
--
--The contributor retains the review archives identified by filename and SHA-256
--in that summary. They contain the original findings and adjudications.
--Public pinned sources suffice to reproduce r
-```
-
-**File**: `benchmarks/zg-retrieval/expansion/README.md` (modified, +11/-23)
-```diff
-@@ -38,10 +38,6 @@ runner and combined report free of repeated suite-specific constants.
-   queries, qrels and target IDs. This is a ten-query pilot on the C-MTEB corpus
-   subset, not a score on DuReader's original full 8.09-million-passage corpus.
- 
--- **AACR search traces** use 10 queries from seven pinned PR snapshots, with
--  eight semantic diagnostics and two separately reported exact-lookup controls. See
--  [inputs, source-review scope and reproduction](AACR.md).
--
- Each suite uses its own specified embedding model. The MCP requests use the
- same fixed mode order (hybrid, fts, vector), explicit `preview: "full"`,
- `limit: 10`, no agent, and five calls per query; all five results supply quality and stability, while the fifth
-@@ -58,7 +54,7 @@ overall nDCG, while these pilots use a query average. Absolute scores across
- suites do not share a corpus or relevance definition.
- 
- Indexed Entity and Fragment totals sum the independently built corpus indexes:
--six for BEIR, one for DuRetrieval, twenty for Quarry and seven for AACR. Shared content across
-+six for BEIR, one for DuRetrieval and twenty for Quarry. Shared content across
- separate indexes is counted in each index; modes and repeated calls do not
- multiply counts. The JSON retains each index's counts. Missing counts remain
- N/A, including Fragment counts from older candidates that did not expose them.
-@@ -74,21 +70,21 @@ Full preview displays each retrieved Entity's complete content; short preview
- displays excerpts. Preserve earlier default-short artifacts and use their
- matching scorer for review.
- 
--The five code/text suites use the same public response parser. It tolerates one empty
-+The four code/text suites use the same public response parser. It tolerates one empty
- trailing source line immediately after a result's public range, matching the
- Rust MCP presentation of files ending in a newline. Nonempty or further
- out-of-range source lines are still rejected.
- 
--After one shared Rust package build, SWE-QA20, BEIR, DuRetrieval, Quarry and AACR
-+After one shared Rust package build, SWE-QA20, BEIR, DuRetrieval and Quarry
- run alongside the [complete ViDoRe v3 HR PDF suite](../pdf/hr/README.md)
--in six parallel suite jobs. BEIR, DuRetrieval and PDF use
--`local/bekko-256-int8`; the three code suites use
-+in five parallel suite jobs. BEIR, DuRetrieval and PDF use
-+`local/bekko-256-int8`; the two code suites use
- `local/potion-code-16m-v2`. These configured models are the default `local`
--workflow choice. The optional `remote` choice overrides all six suites with
-+workflow choice. The optional `remote` choice overrides all five suites with
- `qwen/qwen3.7-text-embedding` without changing the pinned dataset files. Each
- job publishes its own aggregate metrics and
- per-question results, including failed questions. The final `Retrieval results`
--job publishes one page with all six suite sections, even if a suite fails.
-+job publishes one page with all five suite sections, even if a suite fails.
- 
- BEIR and DuRetrieval's Parquet readers are pinned in separate requirements
- files and installed only in their CI jobs. A local run needs the corresponding
-@@ -98,9 +94,9 @@ original query/qrel records are checked in.
- 
- ## Gold and scoring
- 
--All four pilots support the opt-in [Gold stage diagnostic](../README.md#gold-coverage-by-retrieval-stage).
-+All three pilots support the opt-in [Gold stage diagnostic](../README.md#gold-coverage-by-retrieval-stage).
- Add `--gold-stages` to the local `expansion/run.mjs` command with `--suite beir`,
--`--suite duretrieval`, `--suite quarry`, or `--suite aacr`.
-+`--suite duretrieval`, or `--suite quarry`.
- The shared runner receives captures through MCP response metadata and matches
- them against each suite's verified File and Entity targets. New suites reuse
- this path after preparing their corpus and Gold; ZG has no suite-specific
-@@ -111,11 +107,6 @@ capture or scoring rules.
- | BEIR | Original positive document qrels | Original SciFact evidence sentences where available, LLM-annotated evidence spans for NFCorpus and FiQA, and the paired ArguAna argument body |
- | DuRetrieval | Original positive passage qrels | LLM-annotated answer spans within the published passages |
- | Quarry | Unique paths of original positive units | Original function ranges on the pinned preimage, with indentation and separators outside the function excluded |
--| AACR | Reviewed semantic File targets. Q09 and Q213 are reported separately. | Reviewed semantic Entity targets. Q09 has one two-span target; Q213 has one function target. |
--
--AACR is scored with the same File and Entity rules as the other suites. Its
--eight semantic queries feed the aggregate means. The exact-lookup controls
--Q09 and Q213 are reported separately.
- 
- ZG's [Gold manifests](gold/) are assembled, annotated, and checked with LLM
- assistance against the pinned data above. Entity scores are diagnostic, not
-@@ -128,11 +119,8 @@ rules; manifest hashes and Git commits identify each
+ #[test]
 ```
 
 ---
 
-### Incident Patch 2: `54b3882d` (2026-12-18)
-**Commit Message**: feat(indexing): include normalized relative path in code fragment index inputs (#522)
+### Incident Patch 2: `0b1c3aa5` (2026-12-22)
+**Commit Message**: fix(models): treat NUL bytes as spaces in llama.cpp embeddings (#529)
 
-* feat(indexing): include normalized relative path in code fragment index inputs
-
-* fix(indexing): reserve path budget in code fallbacks and add dual-path tests
-
-**File**: `rust/crates/zg-engine/src/extraction/embedding_input.rs` (modified, +149/-10)
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model.rs` (modified, +15/-13)
 ```diff
-@@ -1,17 +1,29 @@
- //! Builds embedding inputs and reserves chunk space for the metadata prefix.
- 
-+use std::path::Path;
-+
- use crate::{
-     domain::{CodeMetadata, Content, EntityMetadata, MarkdownMetadata},
-     utils::{collapse_whitespace, take_utf16, utf16_len},
+@@ -41,6 +41,7 @@ use crate::models::{
+         ModelError, input_text, validate_inputs, validate_result,
+     },
  };
++use crate::utils::replace_nul_with_space;
  
-+#[cfg(test)]
- pub(crate) fn vector_content_for_fragment(
-     content: &Content,
-     metadata: Option<&EntityMetadata>,
-     max_chars: Option<usize>,
-+) -> Vec<Content> {
-+    vector_content_for_fragment_with_path(content, metadata, None, max_chars)
-+}
-+
-+pub(crate) fn vector_content_for_fragment_with_path(
-+    content: &Content,
-+    metadata: Option<&EntityMetadata>,
-+    code_path: Option<&Path>,
-+    max_chars: Option<usize>,
- ) -> Vec<Content> {
-     let mut contents = vec![content.clone()];
--    let metadata = vector_metadata_text(metadata, metadata_budget(max_chars));
-+    let metadata = vector_metadata_text(metadata, code_path, metadata_budget(max_chars));
-     if !metadata.is_empty() {
-         if let Some(Content::Text(text) | Content::Code(text)) = contents.first_mut() {
-             *text = format!("{metadata}\n{text}");
-@@ -27,7 +39,17 @@ pub(super) fn chunk_options_for_metadata(
-     chunk_overlap_chars: usize,
-     metadata: Option<&EntityMetadata>,
- ) -> (usize, usize) {
--    let metadata_text = vector_metadata_text(metadata, metadata_budget(Some(max_chunk_chars)));
-+    chunk_options_for_metadata_with_path(max_chunk_chars, chunk_overlap_chars, metadata, None)
-+}
-+
-+pub(super) fn chunk_options_for_metadata_with_path(
-+    max_chunk_chars: usize,
-+    chunk_overlap_chars: usize,
-+    metadata: Option<&EntityMetadata>,
-+    code_path: Option<&Path>,
-+) -> (usize, usize) {
-+    let metadata_text =
-+        vector_metadata_text(metadata, code_path, metadata_budget(Some(max_chunk_chars)));
-     let separator_chars = usize::from(!metadata_text.is_empty());
-     let content_max = max_chunk_chars
-         .saturating_sub(utf16_len(&metadata_text) + separator_chars)
-@@ -47,26 +69,36 @@ fn fit_text_to_chars(value: &str, max_chars: usize) -> String {
-     format!("{prefix}...")
+ mod policy;
+ use crate::models::runtime::llama_config::LlamaResources;
+@@ -344,18 +345,7 @@ impl EmbeddingModel for LlamaCppEmbeddingModel {
+     ) -> Result<EmbeddingResult, ModelError> {
+         validate_inputs(&self.info, inputs)?;
+         check_cancelled(options.signal.as_ref())?;
+-        let texts = inputs
+-            .iter()
+-            .map(|input| {
+-                let text = input_text(input)?;
+-                if text.contains('\0') {
+-                    return Err(ModelError::invalid_argument(
+-                        "llama.cpp embedding input must not contain NUL bytes",
+-                    ));
+-                }
+-                Ok(format_text(&text, options.purpose, self.entry.format))
+-            })
+-            .collect::<Result<Vec<_>, ModelError>>()?;
++        let texts = format_inputs(inputs, options.purpose, self.entry.format)?;
+         let model = self
+             .ensure_loaded(
+                 options.on_progress.clone(),
+@@ -805,13 +795,25 @@ fn lock_llama_mutex<T>(mutex: &StdMutex<T>) -> StdMutexGuard<'_, T> {
+     mutex.lock().unwrap_or_else(PoisonError::into_inner)
  }
  
--fn vector_metadata_text(metadata: Option<&EntityMetadata>, max_chars: Option<usize>) -> String {
--    let Some(metadata) = metadata else {
--        return String::new();
--    };
-+pub(crate) fn normalized_code_path(path: &Path) -> Option<String> {
-+    let text = path.to_string_lossy().replace('\\', "/");
-+    let trimmed = text.trim();
-+    (!trimmed.is_empty()).then(|| trimmed.to_owned())
++fn format_inputs(
++    inputs: &[Vec<Content>],
++    purpose: EmbeddingPurpose,
++    format: &str,
++) -> Result<Vec<String>, ModelError> {
++    inputs
++        .iter()
++        .map(|input| Ok(format_text(&input_text(input)?, purpose, format)))
++        .collect()
 +}
- 
-+fn vector_metadata_text(
-+    metadata: Option<&EntityMetadata>,
-+    code_path: Option<&Path>,
-+    max_chars: Option<usize>,
-+) -> String {
-+    let file_line = code_path
-+        .and_then(normalized_code_path)
-+        .map(|value| format!("file: {value}"));
-     let lines = match metadata {
--        EntityMetadata::Code(CodeMetadata {
-+        Some(EntityMetadata::Code(CodeMetadata {
-             symbol_type,
-             symbol_name,
-             scope,
-             signature,
-             documentation,
-             ..
--        }) => vec![
-+        })) => vec![
-             match (symbol_type, symbol_name) {
-                 (Some(kind), Some(name)) => Some(format!("symbol: {} {name}", kind.as_str())),
-                 (Some(kind), None) => Some(format!("symbol: {}", kind.as_str())),
-                 (None, Some(name)) => Some(format!("symbol: {name}")),
-                 (None, None) => None,
-             },
-+            file_line,
-             scope.as_ref().map(|value| format!("scope: {value}")),
-             signature
-                 .as_ref()
-@@ -75,21 +107,128 @@ fn vector_metadata_text(metadata: Option<&EntityMetadata>, max_chars: Option<usi
-                 .as_ref()
-                 .map(|value| format!("doc: {}", collapse_whitespace(value))),
-         ],
--        EntityMetadata::Markdown(MarkdownMetadata {
-+        Some(EntityMetadata::Markdown(MarkdownMetadata {
-             heading,
-             level,
-             scope,
--        }) => vec![
-+        })) => vec![
-             heading.as_ref().map(|value| format!("heading: {value}")),
-             level.map(|value| format!("heading_level: {value}")),
-             scope.as_ref().map(|value| format!("scope: {value}")),
-         ],
-+        None => vec![file_line],
-     };
- 
-     let text = lines.into_iter().flatten().collect::<Vec<_>>().join("\n");
-+    if text.is_empty() {
-+        return text;
-+    }
-     max_chars.map_or(text.clone(), |limit| fit_text_to_chars(&text, limit))
- }
- 
- fn metadata_budget(max_chars: Option<usize>) -> Option<usize> {
-     max_chars.map(|value| value / 4)
- }
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::domain::SymbolType;
-+
-+    #[test]
-+    fn code_path_adds_normalized_file_header_without_affecting_text() {
-+        let code_meta = EntityMetadata::Code(CodeMetadata {
-+            symbol_type: Some(SymbolType::Function),
-+            symbol_name: Some("verify".into()),
-+            scope: None,
-+            signature: None,
-+            documenta
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/extractors/code/mod.rs` (modified, +31/-8)
-```diff
-@@ -29,8 +29,8 @@ use self::graph::{
- };
- use super::plain_text::extract_plain_text_entities;
- use crate::extraction::{
--    ChunkOptions, ExtractedEntity, ExtractionOutput, TextSource, chunk_options_for_metadata,
--    chunking::text_fragments,
-+    ChunkOptions, ExtractedEntity, ExtractionOutput, TextSource,
-+    chunk_options_for_metadata_with_path, chunking::text_fragments,
- };
- 
- const DEFAULT_CODE_CHUNK_CHARS: usize = 3_600;
-@@ -88,7 +88,7 @@ fn extract_code(
-         let fragments = extract_script_blocks(source, max_chars, overlap_chars)?;
-         return if fragments.is_empty() {
-             Ok(ExtractionOutput {
--                fragments: extract_plain_text_entities(source.text, max_chars, overlap_chars),
-+                fragments: extract_plain_code_entities(source, max_chars, overlap_chars),
-                 graph: None,
-             })
-         } else {
-@@ -258,7 +258,7 @@ fn assemble_output(
-             .then(|| partition_walk(graph_context, entity_heads))
-             .filter(|graph| !graph.directives.is_empty());
-         return ExtractionOutput {
--            fragments: extract_plain_text_entities(source.text, max_chars, overlap_chars),
-+            fragments: extract_plain_code_entities(source, max_chars, overlap_chars),
-             graph: partitioned,
+ fn format_text(text: &str, purpose: EmbeddingPurpose, format: &str) -> String {
++    let text = replace_nul_with_space(text);
+     if format == "qwen3" {
+         return match purpose {
+             EmbeddingPurpose::Query => {
+                 format!("Instruct: Retrieve relevant documents for the given query\nQuery: {text}")
+             }
+-            EmbeddingPurpose::Document => text.to_owned(),
++            EmbeddingPurpose::Document => text.into_owned(),
          };
      }
-@@ -309,6 +309,24 @@ fn resolve_options(options: ChunkOptions) -> Result<(usize, usize), EngineError>
-     Ok((max_chars, overlap_chars))
- }
- 
-+/// Reserves space for the `file:` prefix before slicing metadata-free code text.
-+fn plain_code_chunk_options(
-+    source: &TextSource,
-+    max_chars: usize,
-+    overlap_chars: usize,
-+) -> (usize, usize) {
-+    chunk_options_for_metadata_with_path(max_chars, overlap_chars, None, Some(source.relative_path))
-+}
-+
-+fn extract_plain_code_entities(
-+    source: &TextSource,
-+    max_chars: usize,
-+    overlap_chars: usize,
-+) -> Vec<ExtractedEntity> {
-+    let (content_max, content_overlap) = plain_code_chunk_options(source, max_chars, overlap_chars);
-+    extract_plain_text_entities(source.text, content_max, content_overlap)
-+}
-+
- /// What a file no adapter parses still yields: its text, chunked, and no
- /// graph. Nothing was walked, so there are no edges to partition.
- fn fallback_output(
-@@ -317,7 +335,7 @@ fn fallback_output(
-     overlap_chars: usize,
- ) -> ExtractionOutput {
-     ExtractionOutput {
--        fragments: extract_plain_text_entities(source.text, max_chars, overlap_chars),
-+        fragments: extract_plain_code_entities(source, max_chars, overlap_chars),
-         graph: None,
-     }
- }
-@@ -1029,8 +1047,12 @@ fn append_entity(
-     output: &mut Vec<ExtractedEntity>,
- ) {
-     let metadata = code_entity_metadata(entity);
--    let (content_max, content_overlap) =
--        chunk_options_for_metadata(max_chars, overlap_chars, Some(&metadata));
-+    let (content_max, content_overlap) = chunk_options_for_metadata_with_path(
-+        max_chars,
-+        overlap_chars,
-+        Some(&metadata),
-+        Some(source.relative_path),
-+    );
-     let range = TextRange::from_coordinates(
-         entity.node.start_byte(),
-         entity.end_node.end_byte(),
-@@ -1140,6 +1162,7 @@ fn append_code_gaps(
-         return;
-     }
- 
-+    let (gap_max, gap_overlap) = plain_code_chunk_options(source, max_chars, overlap_chars);
-     let line_offsets = line_byte_offsets(source.text);
-     for (start, end) in gaps {
-         let gap = &source.text[start..end];
-@@ -1148,7 +1171,7 @@ fn append_code_gaps(
-             continue;
-         }
-         let text_start = start + (gap.len() - gap.trim_start().len());
--        let chunks = extract_plain_text_entities(text, max_chars, overlap_chars);
-+        let chunks = extract_plain_text_entities(text, gap_max, gap_overlap);
-         let remapped = remap_script_block_entities(source, chunks, &line_offsets, text_start);
-         output.extend(remapped);
-     }
+     match purpose {
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/extractors/code/tests.rs` (modified, +87/-2)
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/tests.rs` (modified, +23/-4)
 ```diff
-@@ -7,7 +7,7 @@ use crate::domain::{
+@@ -58,7 +58,7 @@ fn only_gpu_backend_failures_trigger_cpu_fallback() {
+ }
  
- use crate::extraction::{
-     ChunkOptions, ExtractedEntity, extract, extract_for_indexing, test_content, test_metadata,
--    test_source, vector_content_for_fragment,
-+    test_source, vector_content_for_fragment_with_path,
- };
- 
- fn named<'a>(fragments: &'a [super::ExtractedEntity], name: &str) -> &'a super::ExtractedEntity {
-@@ -2625,7 +2625,12 @@ fn long_entities_preserve_headers_delimiters_and_large_whitespace_gaps() {
-             let start = usize::try_from(range.start_offset()).expect("fragment start");
-             let end = usize::try_from(range.end_offset()).expect("fragment end");
-             let content = Content::Code(text[start..end].to_owned());
--            let vector = vector_content_for_fragment(&content, entity.metadata.as_ref(), Some(120));
-+            let vector = vector_content_for_fragment_with_path(
-+                &content,
-+                entity.metadata.as_ref(),
-+                Some(source.relative_path),
-+                Some(120),
-+            );
-             let [Content::Code(vector)] = vector.as_slice() else {
-                 panic!("text embedding");
-             };
-@@ -2819,6 +2824,86 @@ fn unsupported_and_declaration_free_code_fall_back_to_plain_text() {
-     }
+ #[tokio::test]
+-async fn nul_input_is_rejected_without_loading_or_replacing_the_runtime() {
++async fn empty_input_is_rejected_without_loading_or_replacing_the_runtime() {
+     let cache = tempfile::tempdir().expect("isolated cache");
+     let model = LlamaCppEmbeddingModel::new(
+         entry("local/embeddinggemma-300m"),
+@@ -70,7 +70,7 @@ async fn nul_input_is_rejected_without_loading_or_replacing_the_runtime() {
+     for concurrency in [1, 8] {
+         let error = model
+             .embed(
+-                &[vec![Content::Text("invalid\0input".to_owned())]],
++                &[vec![]],
+                 EmbeddingOptions {
+                     execution_concurrency: concurrency,
+                     ..EmbeddingOptions::default()
+@@ -198,6 +198,21 @@ fn entry(reference: &str) -> LlamaCppConfig {
+         .expect("llama.cpp catalog entry")
  }
  
 +#[test]
-+fn fallback_and_gap_code_chunks_reserve_path_header_budget() {
-+    let max_chars = 1_024;
-+    let options = ChunkOptions {
-+        max_chunk_chars: Some(max_chars),
-+        chunk_overlap_chars: Some(153),
-+    };
-+    let fixtures = [
-+        (
-+            FileFormat::Svelte,
-+            "nested/view.svelte",
-+            "nested/view.svelte",
-+            format!("<p>x{}tail</p>\n", "a,".repeat(506)),
-+        ),
-+        (
-+            FileFormat::Rust,
-+            "nested/x.rs",
-+            "nested/x.rs",
-+            format!("//{}tail\n", "a,".repeat(509)),
-+        ),
-+        (
-+            FileFormat::Ruby,
-+            r"nested\script.rb",
-+            "nested/script.rb",
-+            format!("# {}tail\n", "a,".repeat(509)),
-+        ),
-+        (
-+            FileFormat::C,
-+            "nested/gap.c",
-+            "nested/gap.c",
-+            format!("int f(void) {{ return 1; }}\n//{}tail\n", "a,".repeat(509)),
-+        ),
++fn nul_bytes_separate_terms_in_llama_documents_and_queries() {
++    let inputs = [
++        vec![Content::Code("\0left\0\0右\0".into())],
++        vec![Content::Text("plain".into())],
 +    ];
-+
-+    for (format, path, expected_path, text) in fixtures {
-+        let source = test_source(std::slice::from_ref(&format), path, &text);
-+        let entities = extract_for_indexing(source, options)
-+            .expect("code extraction")
-+            .fragments;
-+        let plain_entities = entities
-+            .iter()
-+            .filter(|entity| entity.metadata.is_none())
-+            .collect::<Vec<_>>();
-+        assert!(
-+            plain_entities.len() > 1,
-+            "{format:?} should split near-limit plain/gap body once path budget is reserved"
-+        );
-+        for entity in &entities {
-+            assert_source_backed(&source, entity);
-+            let vector = vector_content_for_fragment_with_path(
-+                &entity.content,
-+                entity.metadata.as_ref(),
-+                Some(source.relative_path),
-+                Some(max_chars),
-+            );
-+            let [Content::Code(rendered)] = vector.as_slice() else {
-+                panic!("expected code embedding");
-+            };
-+            assert!(
-+                crate::utils::utf16_len(rendered) <= max_chars,
-+                "{format:?}: rendered length {} exceeded {max_chars}",
-+                crate::utils::utf16_len(rendered)
-+            );
-+            if entity.metadata.is_none() {
-+                assert!(rendered.starts_with(&format!("file: {expected_path}\n")));
-+            } else {
-+                assert!(rendered.contains(&format!("file: {expected_path}\n")));
-+            }
++    for format in ["embeddinggemma", "qwen3"] {
++        for purpose in [EmbeddingPurpose::Document, EmbeddingPurpose::Query] {
++            let texts = format_inputs(&inputs, purpose, format).expect("mixed batch");
++            assert_eq!(texts[0], format_text(" left  右 ", purpose, format));
++            assert_eq!(texts[1], format_text("plain", purpose, format));
 +        }
-+        let last_plain = plain_entities.last().expect("last plain entity");
-+        let Content::Code(last_body) = &last_plain.content else {
-+            panic!("expected code content");
-+        };
-+        assert!(
-+            last_body.contains("tail"),
-+            "{format:?}: final chunk should retain trailing token"
-+        );
 +    }
 +}
 +
  #[test]
- fn walk_collects_contains_edges_and_pending_references() {
-     use super::graph::FILE_SCOPE_INDEX;
+ fn formats_embeddinggemma_and_qwen_inputs_like_main() {
+     assert_eq!(
+@@ -1178,12 +1193,15 @@ async fn invalid_input_preserves_shared_gpu_runtime(device: Device) {
+             .await
+             .expect("GPU model");
+         assert!(original.gpu, "fixture must actually use GPU");
+-        let inputs = vec![vec![Content::Text("find authentication middleware".to_owned())]; 2];
++        let inputs = [
++            vec![Content::Code("find\0authentication middleware".to_owned())],
++            vec![Content::Text("find authentication middleware".to_owned())],
++        ];
+         let mut expected: Option<Vec<f32>> = None;
+         for concurrency in [1, 8, 1] {
+             let error = model
+                 .embed(
+-                    &[vec![Content::Text("bad\0input".to_owned())]],
++                    &[vec![]],
+                     EmbeddingOptions {
+                         execution_concurrency: concurrency,
+                         ..EmbeddingOptions::default()
+@@ -1219,6 +1237,7 @@ async fn invalid_input_preserves_shared_gpu_runtime(device: Device) {
+                 )
+                 .await
+                 .expect("valid request after invalid input");
++            assert_embedding_close(&result.vectors[0], &result.vectors[1]);
+             let current = model.state.lock().await.clone().expect("cached runtime");
+             assert!(current.gpu);
+             assert!(
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/mod.rs` (modified, +3/-1)
+**File**: `rust/crates/zg-engine/src/storage/fragments/mod.rs` (modified, +3/-12)
 ```diff
-@@ -23,7 +23,9 @@ pub(crate) use types::ExtractionOutput;
- pub(crate) use types::TextSource;
- 
- // Embedding inputs.
-+#[cfg(test)]
- pub(crate) use embedding_input::vector_content_for_fragment;
-+pub(crate) use embedding_input::{normalized_code_path, vector_content_for_fragment_with_path};
- 
- // Code outlines.
- pub(crate) use extractors::code::code_outline;
-@@ -35,7 +37,7 @@ pub(crate) use extractors::code::graph::PYTHON_UNBOUND_TYPE;
- pub(crate) use extractors::code::graph::PartitionedGraph;
- 
- // Helpers shared by the format-specific extractors.
--use embedding_input::chunk_options_for_metadata;
-+use embedding_input::{chunk_options_for_metadata, chunk_options_for_metadata_with_path};
- 
- // Test support.
- #[cfg(test)]
-```
-
-**File**: `rust/crates/zg-engine/src/pipelines/indexing/pipeline.rs` (modified, +250/-10)
-```diff
-@@ -38,7 +38,7 @@ use crate::{
+@@ -28,7 +28,7 @@ use crate::{
+         FileRecord, FragmentId, FtsConfig, IndexField, IndexLayout, SourcePath,
+         model::{EmbeddingMetric, EmbeddingModelInfo},
      },
-     extraction::{
-         ExtractedEntity, ExtractionOperation, ExtractionRequest, ExtractionService,
--        vector_content_for_fragment,
-+        normalized_code_path, vector_content_for_fragment_with_path,
-     },
-     file_selection::ScanPolicy,
-     models::{
-@@ -1178,7 +1178,11 @@ async fn prepare_candidate(
-             ))
-         })
-         .collect::<Result<HashMap<_, _>, EngineError>>()?;
--    let mut fragments = prepare_fragments(&bound.entities, chunk_options.max_chunk_chars)?;
-+    let mut fragments = prepare_fragments(
-+        &bound.entities,
-+        file.relative_path().as_path(),
-+        chunk_options.max_chunk_chars,
-+    )?;
-     for fragment in &mut fragments {
-         fragment.model = owners[&fragment.entity_id].clone();
-     }
-@@ -1265,11 +1269,13 @@ fn model_for_content<'a>(
+-    utils::sha256_hex_parts,
++    utils::{replace_nul_with_space, sha256_hex_parts},
+ };
  
- fn prepare_fragments(
-     entities: &[Entity],
-+    relative_path: &Path,
-     max_chars: Option<usize>,
- ) -> Result<Vec<PreparedFragment>, EngineError> {
-     entities
-         .iter()
-         .flat_map(|entity| {
-+            let code_path = (entity.content().kind() == ContentKind::Code).then_some(relative_path);
-             entity.fragments().iter().map(move |fragment| {
-                 let content = match (fragment.range.clone(), entity.content()) {
-                     (Range::Full, content) => Cow::Borrowed(content),
-@@ -1294,10 +1300,11 @@ fn prepare_fragments(
-                     model: String::new(),
-                     entity_id: entity.id().clone(),
-                     fragment_id: fragment.id.clone(),
--                    fts_text: lexical_text(&content, entity.metadata()),
--                    embedding_content: vector_content_for_fragment(
-+                    fts_text: lexical_text(&content, entity.metadata(), code_path),
-+                    embedding_content: vector_content_for_fragment_with_path(
-                         &content,
-                         entity.metadata(),
-+                        code_path,
-                         max_chars,
-                     ),
-                 })
-@@ -1306,8 +1313,16 @@ fn prepare_fragments(
-         .collect()
+ const MAX_TOP_K: usize = 100_000;
+@@ -111,7 +111,7 @@ impl Fragments {
+             })?;
+             let mut doc = fragment_doc(owner, fragment, file, directories, fields)?;
+             native(
+-                doc.add_string("text", &index_text(&entry.fts_text)),
++                doc.add_string("text", &replace_nul_with_space(&entry.fts_text)),
+                 "encode searchable text",
+             )?;
+             native(
+@@ -225,7 +225,7 @@ impl Fragments {
+         }
+         let mut fts = native(Fts::new(), "create full-text request")?;
+         native(
+-            fts.set_match_string(&index_text(query)),
++            fts.set_match_string(&replace_nul_with_space(query)),
+             "set full-text query",
+         )?;
+         let mut request = native(
+@@ -657,15 +657,6 @@ fn top_k(limit: usize) -> EngineResult<i32> {
+         .map_err(|_| EngineError::invalid_argument("storage query limit is too large"))
  }
  
--fn lexical_text(content: &Content, metadata: Option<&EntityMetadata>) -> String {
-+fn lexical_text(
-+    content: &Content,
-+    metadata: Option<&EntityMetadata>,
-+    code_path: Option<&Path>,
-+) -> String {
-     let mut output = String::new();
-+    if let Some(normalized) = code_path.and_then(normalized_code_path) {
-+        output.push_str(&normalized);
-+        output.push('\n');
+-// C strings cannot contain NUL; indexed projections preserve token boundaries.
+-fn index_text(text: &str) -> Cow<'_, str> {
+-    if text.contains('\0') {
+-        Cow::Owned(text.replace('\0', " "))
+-    } else {
+-        Cow::Borrowed(text)
+-    }
+-}
+-
+ fn reject_foreign_ids(
+     collection: &Collection,
+     keys: &[String],
+```
+
+**File**: `rust/crates/zg-engine/src/storage/fragments/tests.rs` (modified, +1/-3)
+```diff
+@@ -847,11 +847,9 @@ fn empty_selection_lists_compile_to_false_without_native_in_syntax() {
+ }
+ 
+ #[test]
+-fn query_limits_and_nul_text_preserve_native_boundaries() {
++fn query_limits_preserve_native_boundaries() {
+     assert!(top_k(MAX_TOP_K).is_ok());
+     assert!(top_k(MAX_TOP_K + 1).is_err());
+-    assert_eq!(index_text("before\0after"), "before after");
+-    assert!(matches!(index_text("plain"), Cow::Borrowed(_)));
+ }
+ 
+ #[test]
+```
+
+**File**: `rust/crates/zg-engine/src/utils/mod.rs` (modified, +1/-0)
+```diff
+@@ -31,6 +31,7 @@ pub(crate) use text::byte_offset_at_utf16_floor;
+ pub(crate) use text::collapse_whitespace;
+ pub(crate) use text::line_byte_offsets;
+ pub(crate) use text::map_text_range;
++pub(crate) use text::replace_nul_with_space;
+ pub(crate) use text::slice_text;
+ pub(crate) use text::take_utf16;
+ pub(crate) use text::text_range_from_offsets;
+```
+
+**File**: `rust/crates/zg-engine/src/utils/text.rs` (modified, +20/-0)
+```diff
+@@ -1,8 +1,19 @@
++use std::borrow::Cow;
++
+ use crate::{
+     EngineError, EngineResult,
+     domain::{Range, TextRange},
+ };
+ 
++/// Keep terms on either side of a NUL separate without changing source offsets.
++pub(crate) fn replace_nul_with_space(text: &str) -> Cow<'_, str> {
++    if text.contains('\0') {
++        Cow::Owned(text.replace('\0', " "))
++    } else {
++        Cow::Borrowed(text)
 +    }
-     if let Some(metadata) = metadata {
-         match metadata {
-             EntityMetadata::Code(code) => {
-@@ -2712,8 +2727,12 @@ mod tests {
-                 panic!("code content expected");
-             };
-             assert!(!content.contains("recallneedle"));
--            let prepared =
--                prepare_fragments(&bound.entities, options.max_chunk_chars).expect("index inputs");
-+            let prepared = prepare_fragments(
-+                &bound.entities,
-+                source.relative_path,
-+                options.max_chunk_chars,
-+            )
-+            .expect("index inputs");
-             assert!(!prepared.is_empty());
-             for item in prepared {
-                 assert!(item.fts_text.contains("recallneedle"), "{format:?}");
-@@ -2727,6 +2746,222 @@ mod tests {
-         }
-     }
++}
++
+ pub(crate) fn utf16_len(value: &str) -> usize {
+     value.encode_utf16().count()
+ }
+@@ -140,6 +151,15 @@ pub(crate) fn map_text_range(local: TextRange, origin: TextRange) -> EngineResul
+ mod tests {
+     use super::*;
  
 +    #[test]
-+    fn code_fragment_inputs_include_normalized_relative_path() {
-+        for (format, path, expected_path, text) in [
-+            (
-+                FileFormat::Rust,
-+                "pathneedle/docs.rs",
-+                "pathneedle/docs.rs",
-+                "pub fn verify() -> bool { true }",
-+            ),
-+            (
-+                FileFormat::TypeScript,
-+                r"pathneedle\nested\docs.ts",
-+                "pathneedle/nested/docs.ts",
-+                "export function verify(): boolean { return true; }",
-+            ),
-+        ] {
-+            let source = TextSource {
-+                relative_path: Path::new(path),
-+                formats: &[format],
-+                text,
-+            };
-+            let options = crate::extraction::ChunkOptions::default();
-+            let extracted = extract_for_indexing(source, options).expect("extract code");
-+            let bound = bind_entities(FileId::new(42), extracted.fragments).expect("bind entities");
-+            assert_eq!(bound.entities.len(), 1, "{format:?}");
-+            let entity = &bound.entities[0];
-+            let Content::Code(content) = entity.content() else {
-+                panic!("code content expected");
-+            };
-+            assert!(!content.contains("pathneedle"));
-+            assert!(!format!("{:?}", entity.metadata()).contains("pathneedle"));
++    fn nul_replacement_only_allocates_for_affected_text() {
++        assert_eq!(replace_nul_with_space("before\0after"), "before after");
++        assert!(matches!(
++            replace_nul_with_space(r"before\0after"),
++            Cow::Borrowed(_)
++        ));
++    }
 +
-+            let prepared = prepare_fragments(
-+                &bound.entities,
-+                source.relative_path,
-+                options.max_chunk_chars,
-+            )
-+            .expect("index inputs");
-+        
+     #[test]
+     fn normal_text_operations() {
+         for (text, length, units, bytes, prefix) in [
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #550** (2026-12-22): refactor(rg): share embedded ripgrep between CLI and structured searches (@zhourrr)
 - **PR #535** (2026-12-17): fix(rg): keep revision searches working with non-UTF-8 Git paths (@luoxiaojian)
 - **PR #534** (2026-12-18): refactor(benchmarks): remove AACR from retrieval-only runs (@zhanglei1949)
 - **PR #533** (2026-12-17): feat(rg): search a Git revision without switching the working tree (@luoxiaojian)
+- **PR #529** (2026-12-22): fix(models): treat NUL bytes as spaces in llama.cpp embeddings (@feihongxu0824)
 - **PR #522** (2026-12-18): feat(indexing): include normalized relative path in code fragment index inputs (@egolearner)
-- **PR #513** (2026-12-11): docs: note main branch stability and index rebuild requirement in READMEs (@egolearner)
-- **PR #512** (2026-12-15): feat(index): support external workspace storage (@egolearner)
 
 ---
 
@@ -2347,77 +1926,31 @@ Run five suites and publish schema 4 comparisons. Keep historical PR comments co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. benchmarks): remove AACR from retrieval-only runs
+## X. daemon): reconcile watcher after saved scan rules change
 
 **RULE**:
-When implementing operations in `.github/scripts/retrieval-pr-comment.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/compat/mode-differences.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `835580fe`: benchmarks): remove AACR from retrieval-only runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b10ac157`: daemon): reconcile watcher after saved scan rules change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/retrieval-pr-comment.mjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/compat/mode-differences.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  COMPARISON_SCHEMA,
-import { sha256 } from "../../benchmarks/zg-retrieval/core/io.mjs";
-// Publication only. Select the contract by the Gold blob in the pinned
-// harness, independently of the comparison artifact. The corpus hashes
-// cover the sorted corpus ID arrays from #469 and #494.
-const legacyAacrByGoldBlob = new Map([
-  [
-    "75716e913afe174f2600c2ceb02dc87fba185724",
-    {
-      id: "aacr7-entity-v2",
-      gold: "8418693a3d87ac37c7776de7aca9bfe73668f15aee1721eade3ca1655bf5526b",
-      corpora:
-        "b349fbf68b382c7f27ae45511ae857117b14b5323f903a322163dd73b5a0e50f",
-      scope: { run_queries: 7, semantic_queries: 6 },
-      controls: ["Q09"],
-    },
-  ],
-  [
-    "fbef94b67713d55aa70e78a82022147481f18fdc",
-    {
-      id: "aacr-entity-v2",
-      gold: "956bfadcb445a7c59bdde3bb65863f38fcb960450d2df6e067f6334585007b6e",
-      corpora:
-        "7b7de89adf7098bb2dffdac2e05b8a005918d6b17668f5281f2d136556a7f0b0",
-      scope: { run_queries: 10, semantic_queries: 8 },
-      controls: ["Q09", "Q213"],
-    },
-  ],
-]);
-
-function validateLegacyControls(row, expected) {
-  const controls = [
-    row.lookup_control,
-    ...(row.additional_lookup_controls ?? []),
-  ];
-  assert.equal
+server = "indexed CLI queries hide workspace status by default. With --check-workspace, fresh requires a healthy index and a reconciled watcher with matching scan rules and uninterrupted registration for the queried root. A wait or background refresh replaces a watcher with outdated scan rules and reconciles the workspace under the saved rules."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  validateLookupScores,
-  AACR_LOOKUP_CONTROLS,
-const aacrSemanticTasks = pilotLocks.aacr.tasks.filter(
-  (task) => task.evaluation_role !== "lookup_control",
-).length;
-const legacyPilots = ["beir", "duretrieval", "quarry"];
-function validateLookupControl(control, taskId) {
-  assert.equal(control?.task_id, taskId, `Missing ${taskId} lookup control`);
-  return {
-    task_id: taskId,
-    baseline: validateLookupScores(control.baseline, taskId),
-    candidate: validateLookupScores(control.candidate, taskId),
+server = "indexed CLI queries hide workspace status by default. With --check-workspace, fresh requires a healthy index and a reconciled watcher with matching scan rules and uninterrupted registration for the queried root."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `835580fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b10ac157` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

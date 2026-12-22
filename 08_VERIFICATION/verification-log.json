@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-P6EB",
-    "timestamp": "2026-12-19T21:33:34.499Z",
-    "repository": "kubeshark/kubeshark",
-    "learningId": "learn-github-kubeshark-kubeshark",
-    "contentHash": "6946808180af692e66cdb700a978e09e21450a058a1116185dc3c9d1cdaad19f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-59L4",
-    "timestamp": "2026-12-19T21:46:05.128Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-    "contentHash": "7f6aa97250d914fb2e3479c98b1a1b497c48499f015c6db7cd9a4f0c14c75cde",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-5ASN",
     "timestamp": "2026-12-19T21:46:06.695Z",
     "repository": "Kuddev/pebrel",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "fce85b4999889b340b2ad40de8977e9d2f456225ada512a45d682bc2ca7898fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-JX2H",
+    "timestamp": "2026-12-22T12:00:37.673Z",
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
+    "contentHash": "748b3754101d0b400a686b26d6ad54d654cd0b30fe962a2050794aea12bb7ba9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-JZ5E",
+    "timestamp": "2026-12-22T12:00:40.370Z",
+    "repository": "zvec-ai/zvec-grep",
+    "learningId": "learn-github-zvec-ai-zvec-grep",
+    "contentHash": "28ea37a068ef29338ffbe22b8c7382f38c72cfffe387726324a04e3845e38a57",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

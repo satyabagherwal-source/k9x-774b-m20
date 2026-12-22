@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "835580fe",
+    "sourceVersion": "ef8277ba",
     "license": "Apache-2.0",
-    "contentHash": "12b71351dfc0b78206426bff2a3284e06f1df84c5d04d6c1ec3fcbbe17c24c76",
-    "lastHarvestedAt": "2026-12-19T02:03:28.176Z",
+    "contentHash": "28ea37a068ef29338ffbe22b8c7382f38c72cfffe387726324a04e3845e38a57",
+    "lastHarvestedAt": "2026-12-22T12:00:40.376Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -11425,8 +11425,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
     "license": "Open-Source",
-    "contentHash": "7889a1a7574f282002d21b36657e0e34395c77cbbd86e7d74062a8ac88c4e8fa",
-    "lastHarvestedAt": "2026-12-16T16:23:20.773Z",
+    "contentHash": "748b3754101d0b400a686b26d6ad54d654cd0b30fe962a2050794aea12bb7ba9",
+    "lastHarvestedAt": "2026-12-22T12:00:37.679Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b"
   },
   "hf-liquidai-lfm3-omni-2b": {

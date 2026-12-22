@@ -21002,3 +21002,5 @@
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T11:17:13.898Z` | `hf-prithivmlmods-gender-classifier-mini` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6397D1C0` [Domain H] | Yes (`fbaa46ca...`) |
 | `CYCLE-20261222-O9DO` | `2026-12-22T11:36:00.636Z` | `openbmb/MiniCPM-OCR-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md` | Yes (`5414ce3e...`) |
 | `CYCLE-20261222-ONBI` | `2026-12-22T11:36:18.702Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15439` | Yes (`fce85b49...`) |
+| `CYCLE-20261222-JX2H` | `2026-12-22T12:00:37.673Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`748b3754...`) |
+| `CYCLE-20261222-JZ5E` | `2026-12-22T12:00:40.370Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15440` | Yes (`28ea37a0...`) |

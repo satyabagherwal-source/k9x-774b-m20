@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T11:36:29.180Z",
+  "last_updated": "2026-12-22T12:00:54.942Z",
   "total_records": 4627,
   "domains": {
     "A": {
@@ -20286,8 +20286,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-research-knowledge-intelligence.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-      "content_hash": "fc84530c732d9f0199cc7a66978caaa2da28a4a5c2b8fa3b63cf64f2cf0ba071",
-      "created_at": "2026-12-16T16:23:21.202Z"
+      "content_hash": "13b2589e8ac9be43ff5a70d6e8a1248fb34996fa573829b9fa04838719e56f98",
+      "created_at": "2026-12-22T12:00:38.165Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -20295,8 +20295,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-learnings-research-knowledge-in.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
-      "content_hash": "357e67922f65c0ee2c3d8033ab1c6111e129fe7be41cf86e27cd586c1a7966a5",
-      "created_at": "2026-12-16T16:23:39.404Z"
+      "content_hash": "5595bffc9517c66ddd189d26908eb083d6f17ac3c851878a442168c5e933db0d",
+      "created_at": "2026-12-22T12:00:52.701Z"
     },
     "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants",
@@ -35748,8 +35748,8 @@
       "title": "Architecture Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-architecture-intelligence-zvec-ai-zvec-grep-core-invariants.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "d47e01b27e9e4018bfb64306c9d384aedc6e49e8cbf0860c72a25e9a2ece694e",
-      "created_at": "2026-12-17T10:07:23.182Z"
+      "content_hash": "4ee98aa27d78c86c9686d0abe3ca57620d43abc5c73a2fcb19cdb5b9564ce7ea",
+      "created_at": "2026-12-22T12:00:41.370Z"
     },
     "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -35757,8 +35757,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d69c4755b81616968bec56d70053edfb415aea8d2d727dfa99f63fb99b2f883e",
-      "created_at": "2026-12-19T00:28:56.552Z"
+      "content_hash": "32b80b82d966676648d5b3e9c33144f4590b7e8b3b620243c2dd6dcb9f80c53a",
+      "created_at": "2026-12-22T12:00:50.962Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -81034,8 +81034,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "0f7080893430afede63ec3a3db7bad8ad34fdbfee54786a4cefca7505198820c",
-      "created_at": "2026-12-22T10:42:53.537Z"
+      "content_hash": "097fe99425db9d32e1442f467328d344cdd34245492520ef44aec0127019b485",
+      "created_at": "2026-12-22T12:00:54.942Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

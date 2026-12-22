@@ -21035,3 +21035,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-6397d1c0` | `project://hf-prithivmlmods-gender-classifier-mini` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | 2026-12-22T11:17:13.898Z |
 | `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-22T11:36:00.641Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c7efa957` | Multi-dimensional audit evidence | 2026-12-22T11:36:18.707Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T12:00:37.679Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `ef8277ba` | Multi-dimensional audit evidence | 2026-12-22T12:00:40.376Z |

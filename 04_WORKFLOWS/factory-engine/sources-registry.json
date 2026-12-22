@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-22T10:26:15.962Z",
-    "lastVerified": "2026-12-22T10:26:15.962Z",
+    "lastChecked": "2026-12-22T12:00:48.476Z",
+    "lastVerified": "2026-12-22T12:00:48.476Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T11:36:23.058Z",
-    "lastVerified": "2026-12-22T11:36:23.058Z",
+    "lastChecked": "2026-12-22T12:00:48.490Z",
+    "lastVerified": "2026-12-22T12:00:48.490Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1196,9 +1196,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-21T06:56:37.994Z",
+    "lastChecked": "2026-12-22T12:00:41.177Z",
     "revisionIdentifier": "0bc04b2f",
-    "lastVerified": "2026-12-21T06:56:37.994Z"
+    "lastVerified": "2026-12-22T12:00:41.177Z"
   },
   "provablehq-snarkos": {
     "name": "snarkOS",
@@ -1809,8 +1809,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T03:50:04.973Z",
-    "lastVerified": "2026-12-22T03:50:04.973Z",
+    "lastChecked": "2026-12-22T12:00:43.630Z",
+    "lastVerified": "2026-12-22T12:00:43.630Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -3420,12 +3420,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "vasu-devs-justhireme": {
-    "name": "vasu-devs/JustHireMe",
+    "name": "JustHireMe",
     "officialUrl": "https://github.com/vasu-devs/JustHireMe",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T04:20:48.740Z",
-    "lastVerified": "2026-12-21T04:20:48.740Z",
+    "lastChecked": "2026-12-22T12:00:45.975Z",
+    "lastVerified": "2026-12-22T12:00:45.975Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vasu-devs-justhireme",
@@ -3434,7 +3434,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "70d811de"
   },
   "kuberwastaken-claurst": {
     "name": "claurst",
@@ -7366,22 +7367,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zvec-ai-zvec-grep": {
-    "name": "zvec-grep",
+    "name": "zvec-ai/zvec-grep",
     "officialUrl": "https://github.com/zvec-ai/zvec-grep",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T19:37:38.453Z",
-    "lastVerified": "2026-12-20T19:37:38.453Z",
+    "lastChecked": "2026-12-22T12:00:38.228Z",
+    "lastVerified": "2026-12-22T12:00:38.228Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "12b71351dfc0b78206426bff2a3284e06f1df84c5d04d6c1ec3fcbbe17c24c76",
+    "contentHash": "28ea37a068ef29338ffbe22b8c7382f38c72cfffe387726324a04e3845e38a57",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "835580fe"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-autotrust-jev-27b-vl": {
     "name": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -11247,9 +11247,9 @@
   "sparrowcode-alertkit": {
     "name": "AlertKit",
     "officialUrl": "https://github.com/sparrowcode/AlertKit",
-    "lastChecked": "2026-12-19T00:28:32.289Z",
+    "lastChecked": "2026-12-22T12:00:38.684Z",
     "revisionIdentifier": "b8f3dff0",
-    "lastVerified": "2026-12-19T00:28:32.289Z"
+    "lastVerified": "2026-12-22T12:00:38.684Z"
   },
   "nodejs-undici": {
     "name": "nodejs/undici",
@@ -13649,12 +13649,12 @@
     "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T16:23:19.477Z",
-    "lastVerified": "2026-12-16T16:23:19.477Z",
+    "lastChecked": "2026-12-22T12:00:36.452Z",
+    "lastVerified": "2026-12-22T12:00:36.452Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-    "contentHash": "7889a1a7574f282002d21b36657e0e34395c77cbbd86e7d74062a8ac88c4e8fa",
+    "contentHash": "748b3754101d0b400a686b26d6ad54d654cd0b30fe962a2050794aea12bb7ba9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
