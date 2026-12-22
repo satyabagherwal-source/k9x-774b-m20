@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `498fe258`  
+> **Source Version**: `bfe4c247`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T22:14:51.895Z  
+> **Timestamp**: 2026-12-22T05:54:16.705Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T22:14:51.885Z  
+> **Harvest Timestamp**: 2026-12-22T05:54:16.698Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25167 stars
+- **Stars / Engagement**: 25204 stars
 
 ---
 
@@ -2101,328 +2101,410 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9c5a290` (2026-12-18)
-**Commit Message**: Fix CHASM placeholder task recovery and component lookup (#14007)
+### Incident Patch 1: `bfe4c247` (2026-12-21)
+**Commit Message**: Apply pending Worker Deployment signals before Continue-As-New (#13750)
 
-## What changed?
-Reset physical task statuses when a replicated component replaces a
-placeholder created by an earlier child update.
-Return a component-not-found error when a placeholder has no component
-value.
+Handle pending signals in the coroutine that decides when to continue as new so the next run includes their effects. Preserve the previous scheduling when replaying older histories. Cover both single and multiple completion signals arriving with the final update.
 
-## Why?
-A source cluster's task status does not mean that the destination
-cluster has generated its own task. With child-first replication, the
-destination could retain the source's status and skip generating its own
-task.
-Looking up an empty placeholder could also panic while formatting its
-missing component type; return an error instead.
+Fixes #11842.
 
-## How did you test it?
-- [x] built
-- [ ] run locally and tested manually
-- [x] covered by existing tests
-- [x] added new unit test(s)
-- [ ] added new functional test(s)
-
-Ran `go test -tags test_dep ./chasm -count=1`, the regression test with
-`-race`, and `make GOLANGCI_LINT_BASE_REV=origin/main
-GOLANGCI_LINT_FIX=false lint-code-fast`. The regression tests verify
-task regeneration and the missing-component error; both fail without
-their respective fixes.
-
-## Potential risks
-Resetting task statuses for a placeholder causes the destination cluster
-to regenerate the componen
-
-**File**: `chasm/tree.go` (modified, +9/-5)
+**File**: `service/worker/workerdeployment/workflow.go` (modified, +53/-33)
 ```diff
-@@ -3812,15 +3812,16 @@ func (n *Node) applyUpdates(
- 		) != 0 {
- 			localComponentAttr := node.serializedNode.GetMetadata().GetComponentAttributes()
- 			updatedComponentAttr := updatedNode.GetMetadata().GetComponentAttributes()
--			if localComponentAttr != nil && updatedComponentAttr != nil {
-+			if updatedComponentAttr != nil {
-+				// A placeholder has no local tasks, so all incoming task statuses are reset.
- 				n.carryOverTaskStatus(
--					localComponentAttr.SideEffectTasks,
--					updatedComponentAttr.SideEffectTasks,
-+					localComponentAttr.GetSideEffectTasks(),
-+					updatedComponentAttr.GetSideEffectTasks(),
- 					compareSideEffectTasks,
- 				)
- 				n.carryOverTaskStatus(
--					localComponentAttr.PureTasks,
--					updatedComponentAttr.PureTasks,
-+					localComponentAttr.GetPureTasks(),
-+					updatedComponentAttr.GetPureTasks(),
- 					comparePureTasks,
- 				)
- 			}
-@@ -4896,6 +4897,9 @@ func (n *Node) ComponentByPath(
- 		return nil, err
+@@ -142,7 +142,7 @@ func shouldUseVersionDemotionSignal(
+ 	return enabled, nil
+ }
+ 
+-func (d *WorkflowRunner) listenToSignals(ctx workflow.Context) {
++func (d *WorkflowRunner) registerSignalHandlers(ctx workflow.Context) {
+ 	forceCANSignalChannel := workflow.GetSignalChannel(ctx, ForceCANSignalName)
+ 	syncVersionSummaryChannel := workflow.GetSignalChannel(ctx, SyncVersionSummarySignal)
+ 	propagationCompleteChannel := workflow.GetSignalChannel(ctx, PropagationCompleteSignal)
+@@ -176,11 +176,6 @@ func (d *WorkflowRunner) listenToSignals(ctx workflow.Context) {
+ 		d.handlePropagationComplete(completion)
+ 		d.setStateChanged()
+ 	})
+-
+-	// Keep waiting for signals, when it's time to CaN the main goroutine will exit.
+-	for {
+-		d.signalHandler.signalSelector.Select(ctx)
+-	}
+ }
+ 
+ // syncVersionSummary ensures the version summary in the deployment workflow stays consistent
+@@ -432,36 +427,21 @@ func (d *WorkflowRunner) run(ctx workflow.Context) error {
+ 		return err
  	}
  
-+	if node.value == nil {
-+		return nil, errComponentNotFound
-+	}
- 	componentValue, ok := node.value.(Component)
- 	if !ok {
- 		return nil, softassert.UnexpectedInternalErr(
-```
-
-**File**: `chasm/tree_test.go` (modified, +80/-0)
-```diff
-@@ -2312,6 +2312,19 @@ func (s *nodeSuite) TestGetComponent_ClosedTargetSucceeds() {
- 	s.NotNil(component)
+-	// Listen to signals in a different goroutine to make business logic clearer
+-	workflow.Go(ctx, d.listenToSignals)
+-
+-	// Wait until we can continue as new or are cancelled. The workflow will continue-as-new iff
+-	// there are no pending updates/signals and the state has changed.
+-	err = workflow.Await(ctx, func() bool {
+-		canContinue := d.deleteDeployment || // deployment is deleted -> it's ok to drop all signals and updates.
+-			// There is no pending signal or update, but the state is dirty or forceCaN is requested:
+-			(!d.signalHandler.signalSelector.HasPending() && d.signalHandler.processingSignals == 0 && workflow.AllHandlersFinished(ctx) &&
+-				(d.forceCAN || d.stateChanged || workflow.GetInfo(ctx).GetContinueAsNewSuggested()))
+-
+-		// TODO(carlydf): remove verbose logging
+-		if canContinue {
+-			d.logger.Info("Workflow can continue as new",
+-				"workflow_id", workflow.GetInfo(ctx).WorkflowExecution.ID,
+-				"run_id", workflow.GetInfo(ctx).WorkflowExecution.RunID,
+-				"delete_deployment", d.deleteDeployment,
+-				"has_pending_signals", d.signalHandler.signalSelector.HasPending(),
+-				"processing_signals", d.signalHandler.processingSignals,
+-				"all_handlers_finished", workflow.AllHandlersFinished(ctx),
+-				"force_can", d.forceCAN,
+-				"state_changed", d.stateChanged,
+-				"routing_config", d.State.GetRoutingConfig())
+-		}
+-		return canContinue
+-	})
+-	if err != nil {
++	if err := d.waitForSignalsAndUpdates(ctx); err != nil {
+ 		return err
+ 	}
+ 
++	d.logger.Info("Workflow can continue as new",
++		"workflow_id", workflow.GetInfo(ctx).WorkflowExecution.ID,
++		"run_id", workflow.GetInfo(ctx).WorkflowExecution.RunID,
++		"delete_deployment", d.deleteDeployment,
++		"has_pending_signals", d.signalHandler.signalSelector.HasPending(),
++		"processing_signals", d.signalHandler.processingSignals,
++		"all_handlers_finished", workflow.AllHandlersFinished(ctx),
++		"force_can", d.forceCAN,
++		"state_changed", d.stateChanged,
++		"routing_config", d.State.GetRoutingConfig())
++
+ 	if d.deleteDeployment {
+ 		return nil
+ 	}
+@@ -492,6 +472,46 @@ func (d *WorkflowRunner) run(ctx workflow.Context) error {
+ 	return workflow.NewContinueAsNewError(ctx, WorkerDeploymentWorkflowType, d.WorkerDeploymentWorkflowArgs)
  }
  
-+func (s *nodeSuite) TestComponentByPath_PlaceholderReturnsNotFound() {
-+	root, err := s.newTestTree(nil)
-+	s.Require().NoError(err)
-+	child := &persistencespb.ChasmNode{Metadata: &persistencespb.ChasmNodeMetadata{
-+		Attributes: &persistencespb.ChasmNodeMetadata_DataAttributes{DataAttributes: &persistencespb.ChasmDataAttributes{}},
-+	}}
-+	s.Require().NoError(root.applyUpdates(map[string]*persistencespb.ChasmNode{"parent/child": child}, false))
++func (d *WorkflowRunner) waitForSignalsAndUpdates(ctx workflow.Context) error {
++	selector := d.signalHandler.signalSelector
++	shouldContinueAsNew := func() bool {
++		if !workflow.AllHandlersFinished(ctx) {
++			return false
++		}
++		return d.forceCAN || d.stateChanged || workflow.GetInfo(ctx).GetContinueAsNewSuggested()
++	}
 +
-+	component, err := root.ComponentByPath(NewContext(context.Background(), root), []string{"parent"})
-+	s.ErrorIs(err, errComponentNotFound)
-+	s.Nil(component)
++	if workflow.GetVersion(ctx, "deployment-inline-signals", workflow.DefaultVersion, 0) == workflow.DefaultVersion {
++		// Preserve signal scheduling for histories recorded before the change.
++		workflow.Go(ctx, func(ctx workflow.Context) {
++			d.registerSignalHandlers(ctx)
++			for {
++				selector.Select(ctx)
++			}
++		})
++		return workflow.Await(ctx, func() bool {
++			signalsDrained := !selector.HasPending() && d.signalHandler.processingSignals == 0
++			return d.deleteDeployment || (signalsDrained && shouldContinueAsNew())
++		})
++	}
++
++	// A blocked Select in another coroutine can reserve a signal before its handler runs.
++	// Apply each signal here before deciding whether to snapshot the next run's state.
++	d.registerSignalHandlers(ctx)
++	for {
++		err := workflow.Await(ctx, func() bool {
++			return d.deleteDeployment || selector.HasPending() || shouldContinueAsNew()
++		})
++		if err != nil {
++			return err
++		}
++		if d.deleteDeployment || !selector.HasPending() {
++			return nil
++		}
++		selector.Select(ctx)
++	}
 +}
 +
- func (s *nodeSuite) TestGetComponent() {
- 	errValidation := errors.New("some random validation error")
- 
-@@ -4030,6 +4043,73 @@ func (s *nodeSuite) TestCloseTransaction_NewComponentTasks() {
- 	}, chasmTask.Info)
+ func (d *WorkflowRunner) preUpdateChecks(ctx workflow.Context) error {
+ 	err := d.ensureNotDeleted()
+ 	if err != nil {
+```
+
+**File**: `service/worker/workerdeployment/workflow_test.go` (modified, +75/-0)
+```diff
+@@ -1134,6 +1134,81 @@ func (s *WorkerDeploymentSuite) Test_HandlePropagationComplete() {
+ 	s.NotContains(state.State.PropagatingRevisions[buildID].RevisionNumbers, revisionNumber)
+ 	s.Contains(state.State.PropagatingRevisions[buildID].RevisionNumbers, int64(3))
+ 	s.Contains(state.State.PropagatingRevisions[buildID].RevisionNumbers, int64(7))
++
++	s.Equal([]int64{3, 7}, s.nextRunState().GetPropagatingRevisions()[buildID].GetRevisionNumbers())
++}
++
++func (s *WorkerDeploymentSuite) Test_PropagationCompleteWithFinalUpdate() {
++	// The old listener could reserve the only signal before applying it.
++	// The next run must carry only revision 99, even when the update finishes in the same task.
++	s.checkPropagationWithFinalUpdate([]int64{98}, 99)
++}
++
++func (s *WorkerDeploymentSuite) Test_MultiplePropagationCompletionsWithFinalUpdate() {
++	// Both completions must be applied in the same workflow task. Only revision 100 stays pending.
++	s.checkPropagationWithFinalUpdate([]int64{98, 99}, 100)
++}
++
++func (s *WorkerDeploymentSuite) checkPropagationWithFinalUpdate(completed []int64, pending int64) {
++	s.T().Helper()
++	s.skipBeforeVersion(AsyncSetCurrentAndRamping)
++	s.env.OnUpsertMemo(mock.Anything).Return(nil)
++	tv := testvars.New(s.T())
++	currentVersion := tv.DeploymentVersionString()
++	const previousBuild = "previous"
++
++	// Queue the signals without starting a workflow task. Completing this activity
++	// delivers them in the same task that finishes SetCurrentVersion.
++	var a *Activities
++	s.env.OnActivity(a.IsVersionMissingTaskQueues, mock.Anything, mock.Anything).Run(func(mock.Arguments) {
++		for _, revision := range completed {
++			s.env.SignalWorkflowSkippingWorkflowTask(PropagationCompleteSignal, &deploymentspb.PropagationCompletionInfo{
++				BuildId:        previousBuild,
++				RevisionNumber: revision,
++			})
++		}
++	}).Return(&deploymentspb.IsVersionMissingTaskQueuesResult{}, nil).Once()
++
++	// Start the update after the workflow has installed its signal listener.
++	updateCompleted := false
++	s.env.RegisterDelayedCallback(func() {
++		s.env.UpdateWorkflow(SetCurrentVersion, "set-current", &testsuite.TestUpdateCallback{
++			OnReject: func(err error) { s.Fail("update rejected", "%v", err) },
++			OnComplete: func(_ any, err error) {
++				s.NoError(err)
++				updateCompleted = err == nil
++			},
++		}, &deploymentspb.SetCurrentVersionArgs{Version: currentVersion, Identity: tv.ClientIdentity()})
++	}, time.Millisecond)
++	s.env.ExecuteWorkflow(WorkerDeploymentWorkflowType, &deploymentspb.WorkerDeploymentWorkflowArgs{
++		NamespaceName:  tv.NamespaceName().String(),
++		NamespaceId:    tv.NamespaceID().String(),
++		DeploymentName: tv.DeploymentSeries(),
++		State: &deploymentspb.WorkerDeploymentLocalState{
++			RoutingConfig: &deploymentpb.RoutingConfig{
++				CurrentVersion: currentVersion, //nolint:staticcheck // The deployment workflow reads this persisted field.
++				RevisionNumber: 100,
++			},
++			Versions: map[string]*deploymentspb.WorkerDeploymentVersionSummary{
++				currentVersion: {Version: currentVersion},
++			},
++			PropagatingRevisions: map[string]*deploymentspb.PropagatingRevisions{
++				previousBuild: {RevisionNumbers: append(completed, pending)},
++			},
++		},
++	})
++
++	s.Require().True(updateCompleted)
++	s.Equal([]int64{pending}, s.nextRunState().GetPropagatingRevisions()[previousBuild].GetRevisionNumbers())
++}
++
++func (s *WorkerDeploymentSuite) nextRunState() *deploymentspb.WorkerDeploymentLocalState {
++	s.T().Helper()
++	var canErr *workflow.ContinueAsNewError
++	s.Require().ErrorAs(s.env.GetWorkflowError(), &canErr)
++	var nextArgs deploymentspb.WorkerDeploymentWorkflowArgs
++	s.Require().NoError(sdk.PreferProtoDataConverter.FromPayloads(canErr.Input, &nextArgs))
++	return nextArgs.GetState()
  }
  
-+func (s *nodeSuite) TestApplyUpdates_ChildBeforeParentResetsTaskStatus() {
-+	transition := &persistencespb.VersionedTransition{TransitionCount: 1}
-+	parent := &persistencespb.ChasmNode{Metadata: &persistencespb.ChasmNodeMetadata{
-+		InitialVersionedTransition:    transition,
-+		LastUpdateVersionedTransition: transition,
-+		Attributes: &persistencespb.ChasmNodeMetadata_ComponentAttributes{ComponentAttributes: &persistencespb.ChasmComponentAttributes{
-+			TypeId: testSubComponent1TypeID,
-+			SideEffectTasks: []*persistencespb.ChasmComponentAttributes_Task{{
-+				TypeId: testSideEffectTaskTypeID, VersionedTransition: transition, VersionedTransitionOffset: 1,
-+			}},
-+			PureTasks: []*persistencespb.ChasmComponentAttributes_Task{{
-+				TypeId: testPureTaskTypeID, ScheduledTime: timestamppb.New(s.timeSource.Now().Add(time.Hour)),
-+				VersionedTransition: transition, VersionedTransitionOffset: 2,
-+			}},
-+		}},
-+	}}
-+	child := &persistencespb.ChasmNode{Metadata: &persistencespb.ChasmNodeMetadata{
-+		InitialVersionedTransition: transition, LastUpdateVersionedTransition: transition,
-+		Attributes: &persistencespb.ChasmNodeMetadata_DataAttributes{DataAttributes: &persistencespb.ChasmDataAttributes{}},
-+	}}
-+
-+	root := &persistencespb.ChasmNode{Metadata: &persistencespb.ChasmNodeMetadata{
-+		InitialVersionedTransition: transition, LastUpdateVersionedTransition: transition,
-+		Attributes: &persistencespb.ChasmNodeMetadata_ComponentAttributes{ComponentAttributes: &persistencespb.ChasmComponentAttributes{TypeId: testComponentTypeID}},
-+	}}
-+	// Cluster A generates its physical tasks before the component is replicated.
-+	source, err := s.newTestTree(map[string]*persistencespb.ChasmNode{"": root, "parent": parent, "parent/child": child})
-+	s.Require().NoError(err)
-+	_, err = source.CloseTransaction(context.Background(), true)
-+	s.Require().NoError(err)
-+	sourceTasks := s.nodeBackend.TasksByCategory
-+	s.Require().Len(sourceTasks[tasks.CategoryTransfer], 1)
-+	s.Require().Len(sourceTasks[tasks.CategoryTimer], 1)
-+	sourceParentNode, ok := source.findNode([]string{"parent"})
-+	s.Require().True(ok)
-+	sourceParent := proto.Clone(sourceParentNode.serializedNode).(*persistencespb.ChasmNode)
-+	s.Equal(physicalTaskStatusCreated, sourceParent.GetMetadata().GetComponentAttributes().GetSideEffectTasks()[0].GetPhysicalTaskStatus())
-+	s.Equal(physicalTaskStatusCreated, sourceParent.GetMetadata().GetComponentAttributes().GetPureTasks()[0].GetPhysicalTaskStatus())
-+
-+	// Cluster B receives the child first, creating a placeholder for the parent.
-+	s.nodeBackend.TasksByCategory = nil
-+	destination, err := s.newTestTree(map[string]*persistencespb.ChasmNode{"": proto.Clone(root).(*persistencespb.ChasmNode)})
-+	s.Require().NoError(err)
-+	s.Require().NoError(destination.applyUpdates(map[string]*persistencespb.ChasmNode{"parent/child": proto.Clone(child).(*persistencespb.ChasmNode)}, false))
-+	s.Require().NoError(destination.applyUpdates(map[string]*persistencespb.ChasmNode{"parent": proto.Clone(sourceParent).(*persistencespb.ChasmNode)}, false))
-+	destinationParentNode, ok := destination.findNode([]string{"parent"})
-+	s.Require().True(ok)
-+	destinationAttrs := destinationParentNode.serializedNode.GetMetadata().GetComponentAttributes()
-+	s.Equal(physicalTaskStatusNone, destinationAttrs.GetSideEffectTasks()[0].GetPhysicalTaskStatus())
-+	s.Equal(physicalTaskStatusNone, destinationAttrs.GetPureTasks()[0].GetPhysicalTaskStatus())
-+	_, err = destination.CloseTransaction(context.Background(), true)
-+	s.Require().NoError(err)
-+
-+	// The destination creates equivalent physical tasks and reaches the same task state.
-+	destinationTasks := s.nodeBackend.TasksByCategory
-+	s.Require().Len(destinationTasks[tasks.CategoryTransfer], 1)
-+	s.Require().Len(destinationTasks[tasks.CategoryTimer], 1)
-+	sourceSideEffect := sourceTasks[tasks.CategoryTransfer][0].(*tasks.ChasmTask)
-+	destinationSideEffect := destinationTasks[tasks.CategoryTransfer][0].(*tasks.ChasmTask)
-+	s.Equal(sourceSideEffect.WorkflowKey, destinationSideEffect.WorkflowKey
+ // Test_HandlePropagationComplete_RemovesEmptyBuildId tests that the deployment workflow
 ```
 
 ---
 
-### Incident Patch 2: `30ea4af1` (2026-12-18)
-**Commit Message**: Bump Go SDK to v1.51.0 and Fix Tests (#14048)
+### Incident Patch 2: `8e93fea2` (2026-12-21)
+**Commit Message**: let shared cluster logging in tests run concurrently (#14068)
 
 ## What changed?
-Bump Go SDK to v1.51.0 and fix functional tests as some of them rely on
-the timeout parameters of SDK API call.
+`sharedClusterT` guards its active tests with a `sync.RWMutex` instead
+of a `sync.Mutex`. `Log`, `Logf`, `Errorf` and `Fail` take it for
+reading, so many goroutines can log at once. `addTest`, `removeTest` and
+the cleanup list still take it for writing.
 
 ## Why?
-Fix `QueryWhileBackoff` by setting the Query RPC deadline explicitly,
-since Go SDK v1.51.0 stopped halving caller deadlines and caused the
-test to time out instead of receiving `WorkflowNotReady` before the
-first Workflow Task was scheduled.
+In [this `main`
+run](https://github.com/temporalio/temporal/actions/runs/50373680785),
+`Functional test (postgres12, shard3)` hit the 35 minute `go test`
+timeout. The goroutine dump shows 615 goroutines waiting on the
+`sharedClusterT` mutex, all inside `Logf`, which held the lock while it
+forwarded each line to the active tests.
 
-After this new functional tests can use APIs provided by new SDK
-versions.
+Server goroutines log constantly, and in CI each line goes to every
+active test, so logging serialized the shard. The dump shows progress,
+not a deadlock, but I could not prove from the log alone that this was
+the first slow step, so this may not be the whole story.
 
-**File**: `go.mod` (modified, +1/-1)
+`removeTest` keeps the exclusive lock so that a test cannot finish while
+a line is being sent to it. Releasing the lock before calling `t.Logf`
+would have been faster but would allow a log call on a finished test.
+
+---------
+
+Co-authored-by: Claude Sonnet 5
+
+**File**: `tests/testcore/shared_cluster_t.go` (modified, +13/-10)
 ```diff
-@@ -70,7 +70,7 @@ require (
- 	go.opentelemetry.io/proto/otlp v1.11.0
- 	go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f
- 	go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475
--	go.temporal.io/sdk v1.49.0
-+	go.temporal.io/sdk v1.51.0
- 	go.temporal.io/testx v0.0.0-20261216213007-82f48cad5394
- 	go.uber.org/fx v1.24.0
- 	go.uber.org/goleak v1.3.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -485,8 +485,8 @@ go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f h1:lWUjoYf9Ugr+sfdnDfTH
- go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
- go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475 h1:/AcD6Z+ekc2y3BDYI+enFUNWAjDix4JGoh7LDVwvjbk=
- go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475/go.mod h1:Wcxj1DAGbC/tQwcfX8VjGhVKM9+/idGDQIvYx/gf13Y=
--go.temporal.io/sdk v1.49.0 h1:CtGI0BUe/SCo3eoqTwuWWtXKueii9GBVus7KrKKH1Vo=
--go.temporal.io/sdk v1.49.0/go.mod h1:xP0FulN5JJSfisESUP60LlWsrKz2tLSStGjVdk8r5cc=
-+go.temporal.io/sdk v1.51.0 h1:RsEghFfg91qWgNaecRgPrms9TA7iXskSzSQO2BwhJRs=
-+go.temporal.io/sdk v1.51.0/go.mod h1:Gj2KwnQAlMhPRSX1RoqV3Zez8Y0U+6dCGxn1sg+j9kg=
- go.uber.org/atomic v1.5.0/go.mod h1:sABNBOSYdrvTF6hTgEIbc7YasKWGhgEQZyfxyTvoXHQ=
- go.uber.org/atomic v1.7.0/go.mod h1:fEN4uk6kAWBTFdckzkM89CLk9XfWZrxpCo0nPH17wJc=
- go.uber.org/atomic v1.11.0 h1:ZvwS0R+56ePWxUNi+Atn9dWONBPp/AUETXlHW0DxSjE=
-```
-
-**File**: `tests/query_workflow_test.go` (modified, +34/-39)
-```diff
-@@ -3,7 +3,6 @@ package tests
- import (
- 	"context"
- 	"errors"
--	"fmt"
- 	"maps"
- 	"slices"
- 	"sync"
-@@ -371,64 +370,60 @@ func (s *QueryWorkflowSuite) TestQueryWorkflowResult_ContainsWorkflowLink() {
- func (s *QueryWorkflowSuite) TestQueryWorkflow_QueryWhileBackoff() {
- 	env := testcore.NewEnv(s.T())
- 	tv := testvars.New(s.T())
-+	const queryResult = "query handled"
- 	workflowFn := func(ctx workflow.Context) error {
--		_ = workflow.SetQueryHandler(ctx, tv.QueryType(), func() (string, error) {
--			return tv.Any().String(), nil
-+		return workflow.SetQueryHandler(ctx, tv.QueryType(), func() (string, error) {
-+			return queryResult, nil
- 		})
--		return nil
- 	}
- 	env.SdkWorker().RegisterWorkflow(workflowFn)
+@@ -19,7 +19,10 @@ type sharedClusterT struct {
+ 	// In CI, fanout Log/Logf to every active t
+ 	logFanout bool
  
- 	testCases := []struct {
--		testName       string
--		contextTimeout time.Duration
--		startDelay     time.Duration
--		err            error
-+		name         string
-+		queryTimeout time.Duration
-+		startDelay   time.Duration
-+		wantErr      error
- 	}{
- 		{
--			testName:       "backoff query will fail",
--			contextTimeout: 10 * time.Second,
--			startDelay:     5 * time.Second,
--			err:            nil,
-+			name:         "query waits for the first workflow task",
-+			queryTimeout: 30 * time.Second,
-+			startDelay:   5 * time.Second,
- 		},
- 		{
--			testName:       "backoff query will pass",
--			contextTimeout: 8 * time.Second,
--			startDelay:     10 * time.Second,
--			err:            consts.ErrWorkflowTaskNotScheduled,
-+			name:         "query deadline precedes the first workflow task",
-+			queryTimeout: 5 * time.Second,
-+			startDelay:   30 * time.Second,
-+			wantErr:      consts.ErrWorkflowTaskNotScheduled,
- 		},
- 	}
+-	mu          sync.Mutex
++	// mu guards activeTests and cleanups. Logging takes it for reading, so many
++	// goroutines can log at once, while addTest and removeTest take it for writing and
++	// so wait for lines in flight: a test never finishes while a line is sent to it.
++	mu          sync.RWMutex
+ 	activeTests []testlogger.CleanupCapableT
+ 	cleanups    []func()
  
--	for tci, tc := range testCases {
--		tvi := tv.WithWorkflowIDNumber(tci)
--		s.Run(tc.testName, func(s *QueryWorkflowSuite) {
--			workflowOptions := sdkclient.StartWorkflowOptions{
-+	for i, tc := range testCases {
-+		tvi := tv.WithWorkflowIDNumber(i)
-+		s.Run(tc.name, func(s *QueryWorkflowSuite) {
-+			run, err := env.SdkClient().ExecuteWorkflow(s.Context(), sdkclient.StartWorkflowOptions{
- 				ID:         tvi.WorkflowID(),
- 				TaskQueue:  env.WorkerTaskQueue(),
- 				StartDelay: tc.startDelay,
--			}
-+			}, workflowFn)
-+			s.NoError(err)
+@@ -46,7 +49,7 @@ func (s *sharedClusterT) removeTest(t testlogger.CleanupCapableT) (wasLast bool)
  
--			// contextTimeout is not going to be the provided timeout.
--			// It is going to be timeout / 2. See newGRPCContext implementation.
--			ctx, cancel := context.WithTimeout(context.Background(), 2*tc.contextTimeout)
-+			// Use the frontend RPC so the test controls the deadline seen by the server.
-+			queryCtx, cancel := context.WithTimeout(s.Context(), tc.queryTimeout)
- 			defer cancel()
-+			resp, err := env.FrontendClient().QueryWorkflow(queryCtx, &workflowservice.QueryWorkflowRequest{
-+				Namespace: env.Namespace().String(),
-+				Execution: tvi.WithRunID(run.GetRunID()).WorkflowExecution(),
-+				Query:     &querypb.WorkflowQuery{QueryType: tv.QueryType()},
-+			})
+ // logTargets returns the tests that should receive Log/Logf, or nil when no
+ // test target applies and the caller should write to stderr. The caller must
+-// hold s.mu while using the returned slice.
++// hold s.mu, for reading at least, while using the returned slice.
+ func (s *sharedClusterT) logTargets() []testlogger.CleanupCapableT {
+ 	if s.logFanout {
+ 		if len(s.activeTests) > 0 {
+@@ -61,8 +64,8 @@ func (s *sharedClusterT) logTargets() []testlogger.CleanupCapableT {
+ }
  
--			env.Logger.Info(fmt.Sprintf("Start workflow with delay %v", tc.startDelay))
--			workflowRun, err := env.SdkClient().ExecuteWorkflow(ctx, workflowOptions, workflowFn)
--			s.NoError(err, "Start workflow failed")
--			s.NotNil(workflowRun)
--			s.NotEmpty(workflowRun.GetRunID())
--
--			queryResp, err := env.SdkClient().QueryWorkflow(ctx, tvi.WorkflowID(), workflowRun.GetRunID(), tvi.QueryType())
--
--			if tc.err != nil {
--				s.Error(err)
--				s.ErrorContains(err, tc.err.Error())
--				s.Nil(queryResp)
--			} else {
--				s.NoError(err)
--				s.NotNil(queryResp)
-+			if tc.wantErr != nil {
-+				var notReady *serviceerror.WorkflowNotReady
-+				s.ErrorAs(err, &notReady)
-+				s.Equal(tc.wantErr.Error(), notReady.Error())
-+				return
- 			}
-+			s.NoError(err)
-+			s.Equal(queryResult, testcore.DecodeString(s.T(), resp.GetQueryResult()))
- 		})
+ func (s *sharedClusterT) Logf(format string, args ...any) {
+-	s.mu.Lock()
+-	defer s.mu.Unlock()
++	s.mu.RLock()
++	defer s.mu.RUnlock()
+ 	targets := s.logTargets()
+ 	if targets == nil {
+ 		fmt.Fprintf(os.Stderr, format+"\n", args...)
+@@ -74,8 +77,8 @@ func (s *sharedClusterT) Logf(format string, args ...any) {
+ }
+ 
+ func (s *sharedClusterT) Log(args ...any) {
+-	s.mu.Lock()
+-	defer s.mu.Unlock()
++	s.mu.RLock()
++	defer s.mu.RUnlock()
+ 	targets := s.logTargets()
+ 	if targets == nil {
+ 		fmt.Fprintln(os.Stderr, args...)
+@@ -87,16 +90,16 @@ func (s *sharedClusterT) Log(args ...any) {
+ }
+ 
+ func (s *sharedClusterT) Errorf(format string, args ...any) {
+-	s.mu.Lock()
+-	defer s.mu.Unlock()
++	s.mu.RLock()
++	defer s.mu.RUnlock()
+ 	for _, t := range s.activeTests {
+ 		t.Errorf(format, args...)
  	}
  }
+ 
+ func (s *sharedClusterT) Fail() {
+-	s.mu.Lock()
+-	defer s.mu.Unlock()
++	s.mu.RLock()
++	defer s.mu.RUnlock()
+ 	for _, t := range s.activeTests {
+ 		t.Fail()
+ 	}
+```
+
+**File**: `tests/testcore/shared_cluster_t_test.go` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++package testcore
++
++import (
++	"sync"
++	"testing"
++	"time"
++
++	"go.temporal.io/server/common/testing/parallelsuite"
++	"go.temporal.io/server/common/testing/testlogger"
++)
++
++// heldLogT is an active test whose Logf reports when it is entered and then waits.
++type heldLogT struct {
++	testlogger.CleanupCapableT
++	entered chan struct{}
++	release chan struct{}
++	// releaseAll lets every waiting Logf return; it is safe to call more than once.
++	releaseAll func()
++}
++
++func newHeldLogT(buffer int) *heldLogT {
++	held := &heldLogT{entered: make(chan struct{}, buffer), release: make(chan struct{})}
++	held.releaseAll = sync.OnceFunc(func() { close(held.release) })
++	return held
++}
++
++func (h *heldLogT) Logf(string, ...any) {
++	h.entered <- struct{}{}
++	<-h.release
++}
++
++type SharedClusterTSuite struct {
++	parallelsuite.Suite[*SharedClusterTSuite]
++}
++
++func TestSharedClusterTSuite(t *testing.T) {
++	parallelsuite.Run(t, &SharedClusterTSuite{})
++}
++
++func (s *SharedClusterTSuite) TestLogsConcurrently() {
++	active := newHeldLogT(2)
++	s.T().Cleanup(active.releaseAll)
++	cluster := &sharedClusterT{}
++	cluster.addTest(active)
++
++	var wg sync.WaitGroup
++	for range 2 {
++		wg.Go(func() { cluster.Logf("line") })
++	}
++	// Both calls must be inside Logf at once: a second call must not wait for the first.
++	s.Rcv(active.entered)
++	s.Rcv(active.entered)
++	active.releaseAll()
++	s.Join(&wg)
++}
++
++func (s *SharedClusterTSuite) TestRemoveTestWaitsForLinesInFlight() {
++	active := newHeldLogT(1)
++	s.T().Cleanup(active.releaseAll)
++	cluster := &sharedClusterT{}
++	cluster.addTest(active)
++
++	var wg sync.WaitGroup
++	wg.Go(func() { cluster.Logf("line") })
++	s.Rcv(active.entered)
++
++	removed := make(chan bool, 1)
++	wg.Go(func() { removed <- cluster.removeTest(active) })
++	select {
++	case <-removed:
++		s.FailNow("removeTest returned while a line was still being sent to the test")
++	case <-time.After(50 * time.Millisecond):
++	}
++
++	active.releaseAll()
++	s.True(s.Rcv(removed))
++	s.Join(&wg)
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14073** (closed): Resume a session worker queue drain after the queue reloads (@Shivs11)
+- **PR #14068** (2026-12-21): tests: let shared cluster logging run concurrently (@stephanos)
 - **PR #14058** (2026-12-18): Remove all guards from carryTaskStatus in chasm applyUpdates (@awln-temporal)
 - **PR #14049** (2026-12-18): Preserve pending Updates when an in-flight limit is reached (@prathyushpv)
 - **PR #14048** (2026-12-18): Bump Go SDK to v1.51.0 and Fix Tests (@feiyang3cat)
 - **PR #14037** (closed): update dependency (@feiyang3cat)
-- **PR #14031** (2026-12-18): Revert "Enable AI review agent with automatic reviews" (@yiminc)
-- **PR #14024** (2026-12-17): [v1.33.x] Pin admin-tools to CLI v1.11.0 (@chanric)
 
 ---
 
@@ -2442,40 +2524,75 @@ versions.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CHASM placeholder task recovery and component lookup
+## X. Apply pending Worker Deployment signals before Continue-As-New
 
 **RULE**:
-When implementing operations in `chasm/tree.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `service/worker/workerdeployment/workflow.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9c5a290`: CHASM placeholder task recovery and component lookup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bfe4c247`: Apply pending Worker Deployment signals before Continue-As-New. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/tree.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/worker/workerdeployment/workflow.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if updatedComponentAttr != nil {
-				// A placeholder has no local tasks, so all incoming task statuses are reset.
-					localComponentAttr.GetSideEffectTasks(),
-					updatedComponentAttr.GetSideEffectTasks(),
-					localComponentAttr.GetPureTasks(),
-					updatedComponentAttr.GetPureTasks(),
-	if node.value == nil {
-		return nil, errComponentNotFound
+func (d *WorkflowRunner) registerSignalHandlers(ctx workflow.Context) {
+	if err := d.waitForSignalsAndUpdates(ctx); err != nil {
+	d.logger.Info("Workflow can continue as new",
+		"workflow_id", workflow.GetInfo(ctx).WorkflowExecution.ID,
+		"run_id", workflow.GetInfo(ctx).WorkflowExecution.RunID,
+		"delete_deployment", d.deleteDeployment,
+		"has_pending_signals", d.signalHandler.signalSelector.HasPending(),
+		"processing_signals", d.signalHandler.processingSignals,
+		"all_handlers_finished", workflow.AllHandlersFinished(ctx),
+		"force_can", d.forceCAN,
+		"state_changed", d.stateChanged,
+		"routing_config", d.State.GetRoutingConfig())
+
+func (d *WorkflowRunner) waitForSignalsAndUpdates(ctx workflow.Context) error {
+	selector := d.signalHandler.signalSelector
+	shouldContinueAsNew := func() bool {
+		if !workflow.AllHandlersFinished(ctx) {
+			return false
+		}
+		return d.forceCAN || d.stateChanged || workflow.GetInfo(ctx).GetContinueAsNewSuggested()
 	}
+
+	if workflow.GetVersion(ctx, "deployment-inline-signals", workflow.DefaultVersion, 0) == workflow.DefaultVersion {
+		// Preserve signal scheduling for histories recorded before the change.
+		workflow.Go(ctx, func(ctx workflow.Context) {
+			
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if localComponentAttr != nil && updatedComponentAttr != nil {
-					localComponentAttr.SideEffectTasks,
-					updatedComponentAttr.SideEffectTasks,
-					localComponentAttr.PureTasks,
-					updatedComponentAttr.PureTasks,
+func (d *WorkflowRunner) listenToSignals(ctx workflow.Context) {
+
+	// Keep waiting for signals, when it's time to CaN the main goroutine will exit.
+	for {
+		d.signalHandler.signalSelector.Select(ctx)
+	}
+	// Listen to signals in a different goroutine to make business logic clearer
+	workflow.Go(ctx, d.listenToSignals)
+
+	// Wait until we can continue as new or are cancelled. The workflow will continue-as-new iff
+	// there are no pending updates/signals and the state has changed.
+	err = workflow.Await(ctx, func() bool {
+		canContinue := d.deleteDeployment || // deployment is deleted -> it's ok to drop all signals and updates.
+			// There is no pending signal or update, but the state is dirty or forceCaN is requested:
+			(!d.signalHandler.signalSelector.HasPending() && d.signalHandler.processingSignals == 0 && workflow.AllHandlersFinished(ctx) &&
+				(d.forceCAN || d.stateChanged || workflow.GetInfo(ctx).GetContinueAsNewSuggested()))
+
+		// TODO(carlydf): remove verbose logging
+		if canContinue {
+			d.logger.Info("Workflow can continue as new",
+				"workflow_id", workflow.GetInfo(ctx).WorkflowExecution.ID,
+				"run_id", workflow.GetInfo(ctx).WorkflowExecution.RunID,
+				"delete_deploymen
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9c5a290` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bfe4c247` are properly handled with clean fallback behavior.

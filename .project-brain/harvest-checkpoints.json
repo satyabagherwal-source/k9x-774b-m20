@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T05:40:54.813Z",
+  "last_updated": "2026-12-22T05:54:22.874Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "2b5190e8b0f32ce4d39212e330fe144a0cfb97a9686fbc9f6af010bdd4d3a689",
-      "verified_at": "2026-12-19T22:14:54.467Z",
+      "content_hash": "2b33414f40382eb4f744854e321895c1ccdb42bc8a03633682cee859af4abcde",
+      "verified_at": "2026-12-22T05:54:18.653Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:14:54.467Z"
+      "last_updated": "2026-12-22T05:54:18.653Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "957975a80d4e501fdbc98a914d582a58ddcfe1879653ffe45056baef2ffed2c8",
-      "verified_at": "2026-12-20T22:52:31.679Z",
+      "content_hash": "6c904f5940669ef5f7c64f992d1f1cf745454f18a58dbc85657a6cb7e62e5841",
+      "verified_at": "2026-12-22T05:54:22.873Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T22:52:31.679Z"
+      "last_updated": "2026-12-22T05:54:22.873Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -15891,14 +15891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "content_hash": "a781d5dd717b46efaee863957fa7052b039ef69fb138de06b4ad7fce13e7d887",
-      "verified_at": "2026-12-16T09:34:56.776Z",
+      "content_hash": "c2afe567dbc86d539edf2b5d09ef389ab74a052c45c96faeea6afcf5118ddf2e",
+      "verified_at": "2026-12-22T05:54:08.134Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T09:34:56.776Z"
+      "last_updated": "2026-12-22T05:54:08.134Z"
     },
     "NomaDamas/CozyClay": {
       "repository": "NomaDamas/CozyClay",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T22:52:40.524Z",
+  "timestamp": "2026-12-22T05:54:31.049Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lancedb-lancedb-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lancedb-lancedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T22:52:40.524Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T05:54:31.049Z`  
 > **Learning ID**: `LEARN-EVO-lancedb-lancedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `29f39574`  
+> **Source Version**: `6cb4cb52`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T22:52:29.484Z  
+> **Timestamp**: 2026-12-22T05:54:20.871Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T22:52:29.477Z  
+> **Harvest Timestamp**: 2026-12-22T05:54:20.865Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12115 stars
+- **Stars / Engagement**: 12119 stars
 
 ---
 
@@ -403,6 +403,13 @@ pub fn validate_arrow_extension_schemas(source: Buffer, target: Buffer) -> napi:
     let source = ipc_file_to_schema(source.to_vec()).default_error()?;
     let target = ipc_file_to_schema(target.to_vec()).default_error()?;
     validate_schema_cast_extensions(&source, &target).default_error()
+}
+
+pub fn parse_document_granularity(
+    value: &str,
+) -> napi::Result<lancedb::index::scalar::DocumentGranularity> {
+    lancedb::index::scalar::DocumentGranularity::try_from(value)
+        .map_err(|err| napi::Error::from_reason(err.to_string()))
 }
 
 pub fn parse_distance_type(distance_type: impl AsRef<str>) -> napi::Result<DistanceType> {
@@ -826,9 +833,18 @@ IMAGES = Union[
 AUDIO = Union[str, bytes, List[str], List[bytes], pa.Array, pa.ChunkedArray, np.ndarray]
 
 
+_FLOAT32_MAX = float(np.finfo(np.float32).max)
+
+
+def _is_float32_coordinate(value: object) -> bool:
+    # Compare before casting so oversized JSON integers cannot overflow.
+    return type(value) in (int, float) and -_FLOAT32_MAX <= value <= _FLOAT32_MAX
+
+
 def _validated_embedding_rows(result: np.ndarray, count: int, provider: str) -> list:
     if (
         not isinstance(result, np.ndarray)
+        or np.ma.is_masked(result)
         or result.ndim != 2
         or result.shape[0] != count
         or result.shape[1] == 0
@@ -1059,14 +1075,7 @@ def weak_lru(maxsize=128):
 
         @functools.wraps(func)
         def inner(self, *args, **kwargs):
-            instance_hash = hash(self)
-            with lock:
-                for group in tuple(groups.get(instance_hash, ())):
-                    if group.matches(self):
-                        break
-                else:
-                    group = CacheGroup()
-                # A weakref
+ 
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -1138,8 +1147,32 @@ def _normalize_drop_namespace_behavior(behavior: Optional[str]) -> Optional[str]
 
 import math
 import struct
+from typing import TYPE_CHECKING, cast
 
 import pyarrow as pa
+
+if TYPE_CHECKING:
+    from ..query import LanceVectorQueryBuilder
+
+
+def vector_results_to_tables(
+    results: list[pa.Table] | list["LanceVectorQueryBuilder"],
+) -> list[pa.Table]:
+    # Import lazily because query imports these utilities.
+    from ..query import LanceVectorQueryBuilder
+
+    if not results:
+        raise ValueError("vector_results must not be empty")
+    if all(isinstance(result, pa.Table) for result in results):
+        return cast(list[pa.Table], results)
+    if all(isinstance(result, LanceVectorQueryBuilder) for result in results):
+        return [
+            result.to_arrow() for result in cast(list[LanceVectorQueryBuilder], results)
+        ]
+    raise ValueError(
+        "vector_results must contain only pyarrow.Table values or only "
+        "LanceVectorQueryBuilder values"
+    )
 
 
 def check_reranker_result(result):
@@ -1651,11 +1684,11 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6646** (2026-12-20): **fix(python): replace withdrawn default model in WatsonxReranker**
-  *Symptoms*: This PR fixes [issue #6645](https://github.com/lancedb/lancedb/issues/6645).  - Changes `WatsonxReranker`'s default model to the available `intfloat/multilingual-e5-large` reranker. - Stops advertising the two deprecated slate v2 embedding models for new tables while preserving their dimension lookups for existing tables. - Updates the Watsonx reranking and embedding documentation. - Adds regression coverage for the new reranker default and the deprecated embedding-model list.  ## Behavior notes  - Relevance scores now come from a different model, so their absolute values can differ from ms-marco's scores. - Anyone who passes `model_name` explicitly is unaffected. - The default Watsonx embedding `name` is unchanged so existing tables with stored metadata continue to reload with the same model.  IBM's model-lifecycle page and public model-list endpoint identify `intfloat/multilingual-e5-large` as an available reranker, but IBM's embedding and reranking task table still marks only ms-marco for reranking. This PR follows the public model-list endpoint because the task-table model was withdrawn in August 2026.  ## Validation  Local layout: `source/` is this branch, `pristine/` is base commit 0d9962ca, `venv/` has the `lancedb` 0.43.0b15 wheel, pytest and ruff 0.9.9. The wheel's native module was copied next to each checkout's Python sources, so the tests run the checked-out Python code without a Rust build.  From `source/python`:  ```bash PYTHONPATH=$PWD/python ../../venv/bin/pyt
+- **Issue #6803** (2026-12-22): **fix(nodejs): reject queryParallelism on Enterprise before preparing embeddings**
+  *Symptoms*: A deferred vector or hybrid search on an Enterprise table could fetch the schema and compute a query embedding before reporting that `queryParallelism` is unsupported.  Check the effective setting before preparing the query. Resetting it with `null` still works, including when a query chains a promised vector.  Build, lint, test type checking and docs passed. The query parallelism and scan memory suites passed all 15 tests against a mock HTTP server and an embedding provider that counts calls. 
 
-- **Issue #6643** (2026-12-20): **fix(python): accept Arrow list scalars as query vectors in search**
-  *Symptoms*: `Table.search()` and `AsyncTable.search()` don't accept a PyArrow list scalar as the query vector. Indexing a vector column of an Arrow table returns one (`FixedSizeListScalar` for a fixed-size vector column), so searching with a vector taken from an existing row fails:  ```python import lancedb  db = lancedb.connect("memory://") table = db.create_table("items", [{"id": i, "vector": [float(i), 0.0]} for i in range(3)]) table.search(table.to_arrow()["vector"][2]).limit(1).to_list() # TypeError: Unsupported query type: <class 'pyarrow.lib.FixedSizeListScalar'> ```  The async `search()` raises `Column 'vector' has no registered embedding function` for the same value, although `table.query().nearest_to(scalar)` already accepts it. This is the Arrow counterpart of #6587, which fixed the same thing for pandas and polars Series.  Both `search()` methods now unwrap a `ListScalar`, `LargeListScalar`, `FixedSizeListScalar` or list-view scalar to the Arrow array it holds, which the existing vector path already handles. A list scalar of vectors becomes a batch query. A null scalar raises `ValueError("Query vector must not be null")`. Without that check, `.values` would be `None` and the call would silently turn into an unfiltered scan. `MapScalar` (a `ListScalar` subclass) is left alone.  **Testing**  - New tests in `test_query.py` cover fixed-size, list and large-list scalars (sync and async, `auto` and `vector` query types), a vector read back from the table, a batch scalar, null and e
+- **Issue #6802** (2026-12-22): **fix(python): restore AsyncTable embedding functions off the event loop**
+  *Symptoms*: Calling `await table.embedding_functions()` can construct providers on the asyncio event loop. A slow constructor stalls unrelated tasks even though `search()` already uses the dedicated embedding executor (#6123).  Restore functions on that executor and keep the empty-metadata case immediate. The method still returns independently restored functions.  The recording provider ran on the event loop before the fix. Six focused tests passed afterward. Python lint passed. Root `ruff check .` reported 47 existing errors under `docs/web-tests`. Direct compilation and undefined-name checks passed for both files after a supplemental local check skipped the large table module. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1672,553 +1705,294 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a253d160` (2026-12-20)
-**Commit Message**: fix(python): refresh and exclude cached AssetFeed client on copy and pickle (#6621)
+### Incident Patch 1: `ab9e2936` (2026-12-22)
+**Commit Message**: fix(python): run namespace existence checks off the asyncio event loop (#6799)
 
-### Summary
-Refresh or exclude the cached `_client` on `AssetFeedEmbeddings` during
-`model_copy`, `copy.deepcopy`, and `pickle` (matching `#6483`, `#6597`,
-`#6602`, and `#6617`).
+The async Python namespace client still calls synchronous `table_exists`
+and `namespace_exists` methods on the event loop. A slow lookup blocks
+other coroutines. This is another path beside the reads covered in
+#6790.
 
-### Root cause
-`AssetFeedEmbeddings._client` is a `@cached_property` holding an
-`openai.OpenAI` client (with an HTTP connection pool and locks), built
-from `self.api_key` (or `ASSETFEED_API_KEY` env fallback) against
-`ASSETFEED_BASE_URL` with `max_retries=0`.
-- `model_copy(update={"api_key": ...})` kept the original `_client`,
-silently sending requests with the previous API key.
-- `model_copy(deep=True)`, `copy.deepcopy(provider)`, and
-`pickle.dumps(provider)` crashed on the live client's locks (for
-example, `TypeError: cannot pickle '_thread.RLock' object`).
+Run both calls in worker threads. The Rust path and the mapping of
+missing tables and namespaces to False stay unchanged.
 
-### Changes
-- `python/python/lancedb/embeddings/assetfeed.py`:
-- `model_copy`: strips `_client` from a shallow copy *before*
-`super(AssetFeedEmbeddings, source).model_copy(...)` when `deep=True` or
-when `update` includes `api_key` (leaving `self` untouched and reusing
-`_client` for unrelated updates such as `batch_size`, matching `#6602`
-and `#6606`).
-- `__deepcopy_
+The custom client test caught both calls on the event loop before the
+fix. Afterward all eight focused existence and dispatch tests passed.
+Python lint passed. Root `ruff check .` reported 47 existing errors
+under `docs/web-tests`.
 
-**File**: `python/python/lancedb/embeddings/assetfeed.py` (modified, +29/-1)
+Signed-off-by: Greg Lum <[REDACTED_EMAIL]>
+
+**File**: `python/python/lancedb/namespace.py` (modified, +3/-2)
 ```diff
-@@ -5,7 +5,7 @@
- import os
- import threading
- from functools import cached_property
--from typing import List, Literal, Optional
-+from typing import Any, List, Literal, Optional
+@@ -10,6 +10,7 @@
  
- from pydantic import Field
+ from __future__ import annotations
  
-@@ -154,6 +154,34 @@ def _request(self, batch: List[str], input_type: str):
++import asyncio
+ import json
+ import sys
+ import warnings
+@@ -2235,7 +2236,7 @@ async def namespace_exists(self, namespace_id: List[str]) -> bool:
+             return await self._inner.namespace_exists(namespace_id)
+         request = NamespaceExistsRequest(id=namespace_id)
+         try:
+-            self._namespace_client.namespace_exists(request)
++            await asyncio.to_thread(self._namespace_client.namespace_exists, request)
+             return True
+         except NamespaceNotFoundError:
+             return False
+@@ -2259,7 +2260,7 @@ async def table_exists(self, table_id: List[str]) -> bool:
+             return await self._inner.table_exists(table_id)
+         request = TableExistsRequest(id=table_id)
+         try:
+-            self._namespace_client.table_exists(request)
++            await asyncio.to_thread(self._namespace_client.table_exists, request)
+             return True
+         except TableNotFoundError:
+             return False
+```
+
+**File**: `python/python/tests/test_namespace.py` (modified, +11/-0)
+```diff
+@@ -78,22 +78,33 @@ def describe_table(self, request):
+ @pytest.mark.asyncio
+ @pytest.mark.parametrize("table_id", [["events"], ["analytics", "events"], ["missing"]])
+ async def test_custom_namespace_table_exists_uses_namespace_api(table_id):
++    from threading import get_ident
++
++    threads = []
++
+     class ExistenceNamespace(LanceNamespace):
+         def namespace_id(self):
+             return "existence-test"
+ 
+         def table_exists(self, request):
++            threads.append(get_ident())
+             if request.id == ["missing"]:
+                 raise TableNotFoundError("Table not found")
+ 
++        def namespace_exists(self, request):
++            threads.append(get_ident())
++
+         def describe_table(self, request):
+             raise AssertionError("Custom existence checks must not open tables")
+ 
+     namespace = ExistenceNamespace()
+     db = LanceNamespaceDBConnection(namespace)
+     adb = lancedb.AsyncLanceNamespaceDBConnection(namespace)
+     assert db.table_exists(table_id) is (table_id != ["missing"])
++    threads.clear()
+     assert await adb.table_exists(table_id) is (table_id != ["missing"])
++    assert await adb.namespace_exists(["analytics"])
++    assert len(threads) == 2 and get_ident() not in threads
+ 
+ 
+ def test_directory_namespace_exists(tmp_path):
+```
+
+---
+
+### Incident Patch 2: `d812cce0` (2026-12-22)
+**Commit Message**: fix(python): keep synchronous namespace reads off the asyncio event loop (#6790)
+
+Follow-up to #5038. With a custom Python namespace and QueryTable
+enabled, a slow synchronous client call can stall unrelated tasks on the
+caller's event loop.
+
+Run the blocking query and count helpers through `asyncio.to_thread`.
+Snapshot capture still happens before dispatch and branch validation
+still runs after the response. Sync tables and Rust dispatch are
+unchanged. Custom clients can now receive these calls on worker threads,
+and cancelling the await does not stop an in-flight synchronous request.
+
+On ee4ba1b41 the new test recorded the event loop thread inside all
+three paths (query, scalar count and QueryTable count fallback). All
+three now run off that thread. The namespace, query parallelism and
+direct sync suites passed with 297 tests and one skip. Python Ruff
+passed. Root Ruff also reports 47 existing issues on main.
+
+**File**: `python/python/lancedb/namespace.py` (modified, +8/-2)
+```diff
+@@ -1619,7 +1619,10 @@ def __init__(
+             Supported values:
+ 
+             - "QueryTable": Execute queries on the namespace server via
+-              namespace.query_table() instead of locally. The request
++              ``namespace.query_table()``. Synchronous Python client calls
++              for queries and row counts run on worker threads. Cancelling
++              the await does not stop a request already in progress.
++              The request
+               carries the table handle's branch and any explicitly pinned
+               version, so branch and checked-out reads run server-side on
+               the selected snapshot. Queries with a
+@@ -2548,7 +2551,10 @@ def connect_namespace_async(
+         Supported values:
+ 
+         - "QueryTable": Execute queries on the namespace server via
+-          namespace.query_table() instead of locally. The request carries
++          ``namespace.query_table()``. Synchronous Python client calls
++          for queries and row counts run on worker threads. Cancelling
++          the await does not stop a request already in progress.
++          The request carries
+           the table handle's branch and any explicitly pinned version, so
+           branch and checked-out reads run server-side on the selected
+           snapshot. Queries with a nonempty
+```
+
+**File**: `python/python/lancedb/table.py` (modified, +9/-3)
+```diff
+@@ -11460,7 +11460,8 @@ async def count_rows(self, filter: Optional[Union[str, Expr]] = None) -> int:
+             from lancedb.namespace import _count_via_namespace
+ 
+             branch, version, guard, bounded = await self._capture_count_snapshot()
+-            count = _count_via_namespace(
++            count = await asyncio.to_thread(
++                _count_via_namespace,
+                 self._namespace_client,
+                 self._namespace_path + [self.name],
+                 sql,
+@@ -12886,8 +12887,13 @@ async def _execute_python_query_pushdown(
+         else:
+             pinned = getattr(query, "_namespace_pinned_version", None)
+             branch, version, guard = await self._capture_snapshot_selectors(pinned)
+-        reader = _execute_server_side_query(
+-            self._namespace_client, table_id, query, branch=branch, version=version
++        reader = await asyncio.to_thread(
++            _execute_server_side_query,
++            self._namespace_client,
++            table_id,
++            query,
++            branch=branch,
++            version=version,
          )
-         return getattr(response, "data", None)
- 
-+    def model_copy(self, *, update=None, deep=False):
-+        source = self
-+        if deep or (update and not update.keys().isdisjoint({"api_key"})):
-+            # Remove the live client before Pydantic copies its locks or reuses
-+            # credentials from the original instance.
-+            source = self.__copy__()
-+            source.__dict__.pop("_client", None)
-+        return super(AssetFeedEmbeddings, source).model_copy(update=update, deep=deep)
-+
-+    def __deepcopy__(self, memo=None):
-+        # Deep-copy the configuration without copying the live HTTP pool.
-+        if memo is None:
-+            memo = {}
-+        source = self.__copy__()
-+        source.__dict__.pop("_client", None)
-+        copied = super(AssetFeedEmbeddings, source).__deepcopy__(memo)
-+        memo.pop(id(source), None)
-+        memo[id(self)] = copied
-+        return copied
-+
-+    def __getstate__(self) -> dict[str, Any]:
-+        # The SDK client owns an HTTP connection pool and thread locks.
-+        state = super().__getstate__()
-+        state["__dict__"] = {
-+            k: v for k, v in state["__dict__"].items() if k != "_client"
-+        }
-+        return state
-+
-     @cached_property
-     def _client(self):
-         openai = attempt_import_or_raise("openai")
+         await self._validate_snapshot_branch_guard(guard)
+         return reader
 ```
 
-**File**: `python/python/tests/test_assetfeed_embeddings.py` (modified, +105/-0)
+**File**: `python/python/tests/test_namespace.py` (modified, +22/-0)
 ```diff
-@@ -223,3 +223,108 @@ def test_no_retry_on_auth_error(assetfeed_api, monkeypatch):
-     with pytest.raises(Exception):
-         func.compute_source_embeddings_with_retry(["alpha"])
-     assert len(requests) == 1
+@@ -4665,6 +4665,28 @@ def count_table_rows(self, request):
+         return super().count_table_rows(request)
+ 
+ 
++@pytest.mark.asyncio
++@pytest.mark.parametrize("operation", ["query", "scalar_count", "fallback_count"])
++async def test_async_namespace_dispatch_off_event_loop(tmp_path, operation):
++    """A synchronous namespace request must leave the caller's loop free."""
++    from threading import get_ident
++
++    pytest.importorskip("lance.namespace")
++    lancedb.connect(tmp_path).create_table("t", [{"id": 1}])
++    ns = _HookDirectoryNamespace(tmp_path, scalar_count=operation != "fallback_count")
++    table = await lancedb.AsyncLanceNamespaceDBConnection(
++        ns, namespace_client_pushdown_operations=["QueryTable"]
++    ).open_table("t")
++    dispatch_threads = []
++    ns.before_dispatch = lambda: dispatch_threads.append(get_ident())
++
++    if operation == "query":
++        assert (await table.to_arrow())["id"].to_pylist() == [1]
++    else:
++        assert await table.count_rows() == 1
++    assert dispatch_threads and get_ident() not in dispatch_threads
 +
 +
-+def test_assetfeed_client_copy_deepcopy_pickle_with_fake_client(monkeypatch):
-+    import copy
-+    import pickle
-+    import threading
-+    from types import SimpleNamespace
-+
-+    class FakeOpenAI:
-+        def __init__(self, *, base_url, api_key, max_retries):
-+            self.base_url = base_url
-+            self.api_key = api_key
-+            self.max_retries = max_retries
-+            self._lock = threading.Lock()
-+
-+    monkeypatch.setattr(
-+        "lancedb.embeddings.assetfeed.attempt_import_or_raise",
-+        lambda name: SimpleNamespace(OpenAI=FakeOpenAI),
-+    )
-+    registry = get_registry()
-+    monkeypatch.setattr(registry, "_variables", {})
-+    registry.set_var("k1", "secret-one")
-+    registry.set_var("k2", "secret-two")
-+
-+    provider = AssetFeedEmbeddings.create(api_key="$var:k1")
-+    orig_client = provider._client
-+    assert orig_client.api_key == "secret-one"
-+
-+    # Unrelated copies reuse the existing client/pool.
-+    assert provider.model_copy()._client is orig_client
-+    assert provider.model_copy(update={})._client is orig_client
-+    assert provider.model_copy(update={"batch_size": 2})._client is orig_client
-+
-+    # Changing api_key drops _client without leaking secrets into metadata.
-+    rekeyed = provider.model_copy(update={"api_key": "$var:k2"})
-+    assert "_client" not in rekeyed.__dict__
-+    rekeyed_client = rekeyed._client
-+    assert rekeyed_client is not orig_client
-+    assert rekeyed_client.api_key == "secret-two"
-+    assert provider._client is orig_client
-+    assert "secret-two" not in str(rekeyed.safe_model_dump())
-+
-+    # deep=True strips _client before Pydantic deep-copies locks.
-+    deep_copied = provider.model_copy(deep=True)
-+    assert "_client" not in deep_copied.__dict__
-+    assert provider._client is orig_client
-+    deep_updated = provider.model_copy(deep=True, update={"batch_size": 4})
-+    assert "_client" not in deep_updated.__dict__
-+    assert deep_updated.batch_size == 4
-+    assert provider._client is orig_client
-+
-+    # copy.deepcopy drops _client and preserves DAG memo identity.
-+    pair = copy.deepcopy([provider, provider])
-+    assert pair[0] is pair[1]
-+    assert "_client" not in pair[0].__dict__
-+    assert provider._client is orig_client
-+    assert pair[0]._client is not orig_client
-+
-+    # pickle excludes _client without mutating provider.
-+    restored = pickle.loads(pickle.dumps(provider))
-+    assert provider._client is orig_client
-+    assert "_client" not in restored.__dict__
-+    assert restored.safe_model_dump() == provider.safe_model_dump()
-+    restored_client = restored._client
-+    assert restored_client is not orig_client
-+    assert restored_client.api_key == "secret-one"
-+
-+
-+def test_assetfeed_api_client_copy_deepcopy_pickle(assetfeed_api, monkeypatch):
-+    import copy
-+    import pickle
-+
-+    requests, _ = assetfeed_api
-+    registry = get_registry()
-+    monkeypatch.setattr(registry, "_variables", {})
-+    registry.set_var("rotated", "rotated-assetfeed-key")
-+    provider = AssetFeedEmbeddings.create()
-+    provider.compute_query_embeddings("alpha")
-+    orig_client = provider._client
-+
-+    rekeyed = provider.model_copy(update={"api_key": "$var:rotated"})
-+    rekeyed.compute_query_embeddings("alpha")
-+    provider.compute_query_embeddings("alpha")
-+
-+    deep_copied = copy.deepcopy(provider)
-+    assert "_client" not in deep_copied.__dict__
-+    deep_copied.compute_query_embeddings("alpha")
-+
-+    model_deep_copied = provider.model_copy(deep=True)
-+    assert "_client" not in model_deep_copied.__dict__
-+    model_deep_copied.compute_query_embeddings("alpha")
-+
-+    restored = pickle.loads(pickle.dumps(provider))
-+    assert "_client" not in restored.__dict__
-+    restored.compute_query_embeddings("alpha")
-+
-+    assert provider._client is orig_client
-+    assert [r.headers["authorization"] for r in requests] == [
-+        "Bearer test-assetfeed-key",
-+        "Bearer rotated-assetfeed-key",
-+        "Bearer test-assetfeed-key",
-+        "Bearer test-assetfeed-key",
-+        "Bearer test-assetfeed-key",
-+        "Bearer test-assetfeed-key",
-+    ]
+ def _replace_exp_branch(source):
+     source.branches.delete("exp")
+     source.branches.create("exp", from_version=1).add([{"id": 777}, {"id": 888}])
 ```
 
 ---
 
-### Incident Patch 2: `4adf1484` (2026-12-20)
-**Commit Message**: fix(python): refresh and exclude cached Cohere v2 client on copy and pickle (#6617)
+### Incident Patch 3: `f5937204` (2026-12-22)
+**Commit Message**: fix(python): propagate attribute errors from namespace count implementations (#6789)
 
-### Summary
-Refresh or exclude the cached `_v2_client` on `CohereEmbeddingFunction`
-during `model_copy`, `copy.deepcopy`, and `pickle` (matching `#6483`,
-`#6597`, and `#6602`).
+Follow-up to #5038. When a custom namespace implements
+`count_table_rows` but raises `AttributeError` while reading its
+response, `table.count_rows()` silently issues a QueryTable scan and
+returns a count. This hides the original error and can transfer a column
+for every matching row.
 
-### Root cause
-`CohereEmbeddingFunction._v2_client` is a `@cached_property` holding a
-`cohere.ClientV2` with an `httpx.Client` connection pool and locks,
-built from `self.base_url` and `self.api_key`.
-- `model_copy(update={"base_url": ...})` and
-`model_copy(update={"api_key": ...})` kept the original `_v2_client`,
-silently sending requests to the old endpoint or with the old key.
-- `model_copy(deep=True)`, `copy.deepcopy(provider)`, and
-`pickle.dumps(provider)` crashed on the live client's locks/queues (for
-example, `TypeError: cannot pickle '_queue.SimpleQueue' object` on
-`cohere 7.4.0`).
+Look up the method separately so errors inside it reach the caller.
+Clients without the method or with an explicit unsupported response
+still get the fallback. QueryTable-only clients can inherit the default
+implementation.
 
-### Changes
-- `python/python/lancedb/embeddings/cohere.py`:
-- `model_copy`: strips `_v2_client` from a shallow copy *before*
-`super(CohereEmbeddingFunction, source).model_copy(...)` when
-`deep=True` or when `update` includes `base_url` or `api_key` (leaving
-`self` untouched and reusing `_v2_client` for non-connection updates
-such as `bat
+The new public API test failed on ee4ba1b41 because no error reached the
+caller. It now checks the original exception and that no query was sent.
+All 244 namespace tests passed. Ruff passed for Python. Repository-wide
+Ruff reports the same 47 unrelated findings on main.
 
-**File**: `python/python/lancedb/embeddings/cohere.py` (modified, +31/-1)
+**File**: `python/python/lancedb/namespace.py` (modified, +13/-9)
 ```diff
-@@ -7,7 +7,7 @@
- import threading
- from functools import cached_property, partial
- from importlib.metadata import version
--from typing import ClassVar, List, Literal, Optional, Union
-+from typing import Any, ClassVar, List, Literal, Optional, Union
- from urllib.parse import urlsplit
+@@ -539,15 +539,19 @@ def _count_via_namespace(
+         kwargs["version"] = version
+     if filter_sql is not None:
+         kwargs["predicate"] = filter_sql
+-    try:
+-        response = namespace_client.count_table_rows(CountTableRowsRequest(**kwargs))
+-    except (AttributeError, NotImplementedError):
+-        pass
+-    except Exception as exc:
+-        if not _is_unsupported_count_error(exc):
+-            raise
+-    else:
+-        return _normalize_count_table_rows_response(response)
++    # A missing method permits fallback. AttributeError inside a client
++    # implementation is a request failure and must reach the caller.
++    count_table_rows = getattr(namespace_client, "count_table_rows", None)
++    if count_table_rows is not None:
++        try:
++            response = count_table_rows(CountTableRowsRequest(**kwargs))
++        except NotImplementedError:
++            pass
++        except Exception as exc:
++            if not _is_unsupported_count_error(exc):
++                raise
++        else:
++            return _normalize_count_table_rows_response(response)
+     from lancedb.query import Query
  
- import numpy as np
-@@ -419,6 +419,36 @@ def embed_slice(start: int, stop: int) -> List[List[float]]:
- 
-         return self._run_slices(bounds, embed_slice, failed)
- 
-+    def model_copy(self, *, update=None, deep=False):
-+        source = self
-+        if deep or (update and not update.keys().isdisjoint({"base_url", "api_key"})):
-+            # Remove the live client before Pydantic copies its locks or reuses
-+            # connection settings from the original instance.
-+            source = self.__copy__()
-+            source.__dict__.pop("_v2_client", None)
-+        return super(CohereEmbeddingFunction, source).model_copy(
-+            update=update, deep=deep
-+        )
-+
-+    def __deepcopy__(self, memo=None):
-+        # Deep-copy the configuration without copying the live HTTP pool.
-+        if memo is None:
-+            memo = {}
-+        source = self.__copy__()
-+        source.__dict__.pop("_v2_client", None)
-+        copied = super(CohereEmbeddingFunction, source).__deepcopy__(memo)
-+        memo.pop(id(source), None)
-+        memo[id(self)] = copied
-+        return copied
-+
-+    def __getstate__(self) -> dict[str, Any]:
-+        # The SDK client owns an HTTP connection pool and thread locks.
-+        state = super().__getstate__()
-+        state["__dict__"] = {
-+            k: v for k, v in state["__dict__"].items() if k != "_v2_client"
-+        }
-+        return state
-+
-     @cached_property
-     def _v2_client(self):
-         cohere = attempt_import_or_raise(
+     query = Query(filter=filter_sql) if filter_sql is not None else Query()
 ```
 
-**File**: `python/python/tests/test_cohere_embeddings.py` (modified, +132/-0)
+**File**: `python/python/tests/test_namespace.py` (modified, +18/-0)
 ```diff
-@@ -577,3 +577,135 @@ def test_cohere_rejects_boolean_dimension():
-     with pytest.raises(ValueError, match="output_dimension"):
-         CohereEmbeddingFunction(**settings, output_dimension=True)
-     assert CohereEmbeddingFunction(**settings, output_dimension=1).ndims() == 1
-+
-+
-+def test_cohere_v2_client_copy_deepcopy_pickle(monkeypatch):
-+    import copy
-+    import pickle
-+    import threading
-+    from lancedb.embeddings import cohere as cohere_mod
-+
-+    created = []
-+
-+    class FakeHttpClient:
-+        def __init__(self, *, follow_redirects, timeout):
-+            self.follow_redirects = follow_redirects
-+            self.timeout = timeout
-+            self._lock = threading.Lock()
-+
-+    class FakeClientV2:
-+        def __init__(self, *, base_url, api_key, timeout, httpx_client):
-+            self.base_url = base_url
-+            self.api_key = api_key
-+            self.timeout = timeout
-+            self.httpx_client = httpx_client
-+            created.append(self)
-+
-+    monkeypatch.setitem(sys.modules, "cohere", SimpleNamespace(ClientV2=FakeClientV2))
-+    monkeypatch.setitem(sys.modules, "httpx", SimpleNamespace(Client=FakeHttpClient))
-+    monkeypatch.setattr(cohere_mod, "version", lambda pkg: "5.15.0")
-+
-+    registry = get_registry()
-+    monkeypatch.setattr(registry, "_variables", {})
-+    registry.set_var("k1", "secret-one")
-+    registry.set_var("k2", "secret-two")
-+
-+    first_url = "https://first.example/providers/cohere"
-+    second_url = "https://second.example/providers/cohere"
-+    provider = CohereEmbeddingFunction.create(
-+        name="my-embed-v4-deployment",
-+        base_url=first_url,
-+        output_dimension=128,
-+        api_key="$var:k1",
-+    )
-+    orig_client = provider._v2_client
-+    assert orig_client.base_url == first_url
-+    assert orig_client.api_key == "secret-one"
-+    assert orig_client.httpx_client.follow_redirects is False
-+
-+    # Unrelated copies reuse the existing client/pool.
-+    assert provider.model_copy()._v2_client is orig_client
-+    assert provider.model_copy(update={})._v2_client is orig_client
-+    assert provider.model_copy(update={"batch_size": 2})._v2_client is orig_client
-+
-+    # Changing base_url drops _v2_client and keeps the original intact.
-+    moved = provider.model_copy(update={"base_url": second_url})
-+    assert "_v2_client" not in moved.__dict__
-+    moved_client = moved._v2_client
-+    assert moved_client is not orig_client
-+    assert moved_client.base_url == second_url
-+    assert moved_client.api_key == "secret-one"
-+    assert provider._v2_client is orig_client
-+
-+    # Changing api_key drops _v2_client without leaking secrets into metadata.
-+    rekeyed = provider.model_copy(update={"api_key": "$var:k2"})
-+    assert "_v2_client" not in rekeyed.__dict__
-+    rekeyed_client = rekeyed._v2_client
-+    assert rekeyed_client is not orig_client
-+    assert rekeyed_client.api_key == "secret-two"
-+    assert provider._v2_client is orig_client
-+    assert "secret-two" not in str(rekeyed.safe_model_dump())
-+
-+    # deep=True strips _v2_client before Pydantic deep-copies locks.
-+    deep_copied = provider.model_copy(deep=True)
-+    assert "_v2_client" not in deep_copied.__dict__
-+    assert provider._v2_client is orig_client
-+    deep_updated = provider.model_copy(deep=True, update={"batch_size": 4})
-+    assert "_v2_client" not in deep_updated.__dict__
-+    assert deep_updated.batch_size == 4
-+    assert provider._v2_client is orig_client
-+
-+    # copy.deepcopy drops _v2_client and preserves DAG memo identity.
-+    pair = copy.deepcopy([provider, provider])
-+    assert pair[0] is pair[1]
-+    assert "_v2_client" not in pair[0].__dict__
-+    assert provider._v2_client is orig_client
-+    assert pair[0]._v2_client is not orig_client
-+
-+    # pickle excludes _v2_client without mutating provider.
-+    restored = pickle.loads(pickle.dumps(provider))
-+    assert provider._v2_client is orig_client
-+    assert "_v2_client" not in restored.__dict__
-+    assert restored.safe_model_dump() == provider.safe_model_dump()
-+    restored_client = restored._v2_client
-+    assert restored_client is not orig_client
-+    assert restored_client.base_url == first_url
-+    assert restored_client.api_key == "secret-one"
-+
-+
-+def test_foundry_cohere_client_copy_deepcopy_pickle(foundry_cohere):
-+    import copy
-+    import pickle
-+
-+    options, requests, _ = foundry_cohere
-+    registry = get_registry()
-+    registry.set_var("rotated", "rotated-foundry-key")
-+    provider = registry.get("cohere").create(**options)
-+    provider.compute_query_embeddings("matching query")
-+    orig_client = provider._v2_client
-+
-+    rekeyed = provider.model_copy(update={"api_key": "$var:rotated"})
-+    rekeyed.compute_query_embeddings("matching query")
-+    provider.compute_query_embeddings("matching query")
-+
-+    deep_copied = copy.deepcopy(provider)
-+    assert "_v2_client" not in deep_copied.__dict__
-+    deep_copied.compute_query_embeddings("matching query")
-+
-+    mode
-```
-
----
-
-### Incident Patch 3: `4a45a241` (2026-12-20)
-**Commit Message**: fix(nodejs): make JsHeaderProvider ThreadsafeFunction weak so Node exits cleanly (#6618)
-
-## Summary
-- Switch `JsHeaderProvider`'s `ThreadsafeFunction` (`GetHeadersFn`) to
-`Weak = true` (`.weak::<true>()`) in `nodejs/src/header.rs`, matching
-`nodejs/src/rerankers.rs` and `nodejs/src/scannable.rs`.
-- Previously, `JsHeaderProvider` created a strong `ThreadsafeFunction`
-whose libuv handle kept the Node.js event loop pinned indefinitely —
-causing scripts using `connect(..., headerProvider)` (even after
-`db.close()`), `connectCatalog(..., { headerProvider })`, or `new
-NativeJsHeaderProvider(...)` to hang instead of exiting cleanly.
-- Making the `ThreadsafeFunction` weak unrefs the idle libuv handle
-without changing callback lifetime while active async requests are in
-flight.
-
-## Test Plan
-- Verified before the fix that a Node script calling
-`connect("db://test-db", ..., headerProvider)` + `db.close()` hung until
-killed by timeout.
-- Added a subprocess exit test in `nodejs/__test__/remote.test.ts`
-covering `connect(..., headerProvider)` + `db.close()`,
-`connectCatalog(..., { headerProvider })`, and `new
-NativeJsHeaderProvider(...)`.
-- Ran `rustfmt --edition 2024 --check nodejs/src/header
-
-**File**: `nodejs/__test__/remote.test.ts` (modified, +79/-0)
-```diff
-@@ -3,6 +3,8 @@
+@@ -4168,6 +4168,24 @@ def query_table(self, request):
+         _count_via_namespace(DeniedNamespace(), ["t"], None, bounded_column="id")
  
- import * as http from "http";
- import { RequestListener } from "http";
-+import { spawn } from "node:child_process";
-+import * as path from "node:path";
- import { tableFromArrays } from "apache-arrow";
- import packageJson = require("../package.json");
- import {
-@@ -3368,6 +3370,83 @@ describe("remote connection", () => {
-         },
-       );
-     });
-+
-+    it("does not keep the Node.js event loop alive", async () => {
-+      const script = `
-+import { connect, connectCatalog, NativeJsHeaderProvider } from "./dist/index.js";
-+
-+const db = await connect(
-+  "db://test-db",
-+  { apiKey: "k", hostOverride: "http://127.0.0.1:1" },
-+  () => ({ "x-test": "1" }),
-+);
-+db.close();
-+
-+const catalog = await connectCatalog("http://127.0.0.1:1", {
-+  apiKey: "k",
-+  headerProvider: () => ({ "x-test": "2" }),
-+});
-+void catalog;
-+
-+const provider = new NativeJsHeaderProvider(async () => ({ "x-test": "3" }));
-+void provider;
-+`;
-+
-+      await new Promise<void>((resolve, reject) => {
-+        const child = spawn(
-+          process.execPath,
-+          ["--input-type=module", "-e", script],
-+          {
-+            cwd: path.resolve(__dirname, ".."),
-+            stdio: ["ignore", "pipe", "pipe"],
-+          },
-+        );
-+
-+        let stdout = "";
-+        let stderr = "";
-+        child.stdout.on("data", (chunk) => {
-+          stdout += chunk.toString();
-+        });
-+        child.stderr.on("data", (chunk) => {
-+          stderr += chunk.toString();
-+        });
-+
-+        const timeout = setTimeout(() => {
-+          child.kill();
-+          reject(
-+            new Error(
-+              `child process did not exit in time\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-+            ),
-+          );
-+        }, 20_000);
-+
-+        child.on("error", (err) => {
-+          clearTimeout(timeout);
-+          reject(err);
-+        });
-+
-+        child.on("exit", (code, signal) => {
-+          clearTimeout(timeout);
-+          if (signal !== null) {
-+            reject(
-+              new Error(
-+                `child process exited with signal ${signal}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-+              ),
-+            );
-+            return;
-+          }
-+          if (code !== 0) {
-+            reject(
-+              new Error(
-+                `child process exited with code ${code}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-+              ),
-+            );
-+            return;
-+          }
-+          resolve();
-+        });
-+      });
-+    }, 30_000);
-   });
  
-   describe("renameTable", () => {
-```
-
-**File**: `nodejs/src/header.rs` (modified, +3/-1)
-```diff
-@@ -6,7 +6,8 @@ use napi_derive::napi;
- use std::collections::HashMap;
- use std::sync::Arc;
- 
--type GetHeadersFn = ThreadsafeFunction<(), Promise<HashMap<String, String>>, (), Status, false>;
-+type GetHeadersFn =
-+    ThreadsafeFunction<(), Promise<HashMap<String, String>>, (), Status, false, true>;
- 
- /// JavaScript HeaderProvider implementation that wraps a JavaScript callback.
- /// This is the only native header provider - all header provider implementations
-@@ -33,6 +34,7 @@ impl JsHeaderProvider {
-     ) -> Result<Self> {
-         let get_headers_fn = get_headers_callback
-             .build_threadsafe_function()
-+            .weak::<true>()
-             .build()
-             .map_err(|e| {
-                 Error::new(
++def test_namespace_count_rows_propagates_client_attribute_error(tmp_path):
++    pytest.importorskip("lance.namespace")
++
++    class BrokenCountNamespace(_RecordingDirectoryNamespace):
++        def count_table_rows(self, request):
++            raise AttributeError("missing count response field")
++
++    lancedb.connect(tmp_path).create_table("t", [{"id": 1}])
++    ns = BrokenCountNamespace(tmp_path)
++    table = LanceNamespaceDBConnection(
++        ns, namespace_client_pushdown_operations=["QueryTable"]
++    ).open_table("t")
++
++    with pytest.raises(AttributeError, match="missing count response field"):
++        table.count_rows()
++    assert not ns.requests
++
++
+ def test_namespace_count_rows_does_not_transfer_payloads(tmp_path):
+     """count_rows must not download payload columns (gatekeeper #5038)."""
+     pytest.importorskip("lance.namespace")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6647** (2026-12-20): docs(python): point watsonx docs at IBM's live model list (@leninworld)
-- **PR #6646** (2026-12-20): fix(python): replace withdrawn default model in WatsonxReranker (@leninworld)
-- **PR #6643** (2026-12-20): fix(python): accept Arrow list scalars as query vectors in search (@falakahuja)
-- **PR #6641** (2026-12-20): fix(python): validate min_window_size <= window in Contextualizer (@Lucky-Lodhi2004)
-- **PR #6638** (2026-12-20): fix(python): replace stale relevance scores before hybrid rank fusion (@xixi-box)
-- **PR #6636** (2026-12-20): fix(python): raise ValueError on closed BlobReader readable() and seekable() (@Lucky-Lodhi2004)
+- **PR #6803** (2026-12-22): fix(nodejs): reject queryParallelism on Enterprise before preparing embeddings (@greglum)
+- **PR #6802** (2026-12-22): fix(python): restore AsyncTable embedding functions off the event loop (@greglum)
+- **PR #6801** (2026-12-22): fix(python): honor embedding provider overrides during batched retries (@greglum)
+- **PR #6800** (2026-12-22): fix(nodejs): keep embedding caches warm when reusing an allowed endpoint (@greglum)
+- **PR #6799** (2026-12-22): fix(python): run namespace existence checks off the asyncio event loop (@greglum)
+- **PR #6798** (2026-12-22): fix(python): stop retrying conflicting watsonx project and space settings (@greglum)
 
 ---
 
@@ -2238,59 +2012,34 @@ NativeJsHeaderProvider(...)`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): refresh and exclude cached AssetFeed client on copy and pickle
+## X. python): run namespace existence checks off the asyncio event loop
 
 **RULE**:
-When implementing operations in `python/python/lancedb/embeddings/assetfeed.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/namespace.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a253d160`: python): refresh and exclude cached AssetFeed client on copy and pickle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab9e2936`: python): run namespace existence checks off the asyncio event loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/embeddings/assetfeed.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/namespace.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-from typing import Any, List, Literal, Optional
-    def model_copy(self, *, update=None, deep=False):
-        source = self
-        if deep or (update and not update.keys().isdisjoint({"api_key"})):
-            # Remove the live client before Pydantic copies its locks or reuses
-            # credentials from the original instance.
-            source = self.__copy__()
-            source.__dict__.pop("_client", None)
-        return super(AssetFeedEmbeddings, source).model_copy(update=update, deep=deep)
-
-    def __deepcopy__(self, memo=None):
-        # Deep-copy the configuration without copying the live HTTP pool.
-        if memo is None:
-            memo = {}
-        source = self.__copy__()
-        source.__dict__.pop("_client", None)
-        copied = super(AssetFeedEmbeddings, source).__deepcopy__(memo)
-        memo.pop(id(source), None)
-        memo[id(self)] = copied
-        return copied
-
-    def __getstate__(self) -> dict[str, Any]:
-        # The SDK client owns an HTTP connection pool and thread locks.
-        state = super().__getstate__()
-        state["__dict__"] = {
-            k: v for k, v in state["__dict__"].items() if k != "_client"
-        }
-        return state
-
+import asyncio
+            await asyncio.to_thread(self._namespace_client.namespace_exists, request)
+            await asyncio.to_thread(self._namespace_client.table_exists, request)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-from typing import List, Literal, Optional
+            self._namespace_client.namespace_exists(request)
+            self._namespace_client.table_exists(request)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a253d160` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab9e2936` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

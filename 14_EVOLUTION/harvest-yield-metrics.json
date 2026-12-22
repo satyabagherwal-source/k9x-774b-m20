@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T05:40:54.809Z",
-  "total_cycles_completed": 19663,
-  "total_learnings_persisted": 19663,
-  "total_rules_promoted": 16653,
+  "last_updated": "2026-12-22T05:54:22.869Z",
+  "total_cycles_completed": 19666,
+  "total_learnings_persisted": 19666,
+  "total_rules_promoted": 16655,
   "history": [
-    {
-      "timestamp": "2026-12-21T08:42:48.726Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T08:42:57.778Z",
-      "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
-      "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T08:47:15.375Z",
-      "repository": "HelixDB/helix-db",
-      "learningId": "learn-github-helixdb-helix-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T09:20:34.852Z",
       "repository": "sindresorhus/got",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T05:40:54.809Z",
       "repository": "opentofu/opentofu",
       "learningId": "learn-github-opentofu-opentofu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T05:54:08.130Z",
+      "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
+      "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T05:54:18.649Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T05:54:22.869Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

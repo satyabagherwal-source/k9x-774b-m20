@@ -20942,3 +20942,6 @@
 | `CYCLE-20261222-IRFB` | `2026-12-22T05:27:49.079Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15398` | Yes (`0df8a72f...`) |
 | `CYCLE-20261222-ZEDZ` | `2026-12-22T05:40:45.335Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md` | Yes (`bb49ca0c...`) |
 | `CYCLE-20261222-ZLOS` | `2026-12-22T05:40:54.796Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15399` | Yes (`41344646...`) |
+| `CYCLE-20261222-GLT8` | `2026-12-22T05:54:08.108Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`c2afe567...`) |
+| `CYCLE-20261222-GTXN` | `2026-12-22T05:54:18.635Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15400` | Yes (`2b33414f...`) |
+| `CYCLE-20261222-GX6W` | `2026-12-22T05:54:22.856Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15401` | Yes (`6c904f59...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T05:41:05.719Z",
-  "total_records": 4598,
+  "last_updated": "2026-12-22T05:54:31.724Z",
+  "total_records": 4600,
   "domains": {
     "A": {
-      "total": 55,
+      "total": 57,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -61,7 +61,9 @@
         "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants",
         "domain_intelligence-human-need-intelligence-mattermost-mattermost-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-archivebox-archivebox-core-invariants",
-        "domain_intelligence-human-need-intelligence-archivebox-archivebox-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-archivebox-archivebox-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-temporalio-temporal-core-invariants",
+        "domain_intelligence-human-need-intelligence-temporalio-temporal-learnings-core-invariants"
       ]
     },
     "B": {
@@ -30782,8 +30784,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-M3.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-research-knowledge-intelligence-minimaxai-minima.md",
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "content_hash": "a0f4a8f4a10d701aa70c881407bd6b0f4f93b112ce863e247a494a4ed1ffc0cc",
-      "created_at": "2026-12-16T09:34:57.257Z"
+      "content_hash": "3e17c1ecaa7571b41063391ab6322138d3b840b97a70d9bc851b3f50c84cd956",
+      "created_at": "2026-12-22T05:54:08.599Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i",
@@ -30791,8 +30793,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-m3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-learnings-research-knowledge-intelligence-hf-min.md",
       "repository": "hf-minimaxai-minimax-m3.1-flash-learnings",
-      "content_hash": "d9afa721fd0654648e74c01aa7edf87cf7e2dd2073faffae5436f34db9a1d205",
-      "created_at": "2026-12-16T09:35:04.894Z"
+      "content_hash": "1dc3cb6940d388efadd2cee393b5a37e8d48aff48f3ae2a212198bd5f12203ee",
+      "created_at": "2026-12-22T05:54:27.774Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu",
@@ -39057,8 +39059,8 @@
       "title": "Architecture Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-architecture-intelligence-lancedb-lancedb-core-invariants.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "a5b29cdbe9f30ed92ceadc1d9137c4f254d00c3b6ba37f7c4bfb5fb6f2bc63aa",
-      "created_at": "2026-12-20T22:52:32.653Z"
+      "content_hash": "8cedbc9875876006f1c989585f638dac64a60287e88dc0400c2264504ef9b219",
+      "created_at": "2026-12-22T05:54:23.768Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -39066,8 +39068,8 @@
       "title": "Architecture Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-learnings-architecture-intelligence-lancedb-lancedb-learnings-co.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "1a4fcfa902d3594496bbdeba2cef4f6617af0826949e2a32724df622aa4f3464",
-      "created_at": "2026-12-20T22:52:41.238Z"
+      "content_hash": "13c53489a8d00186415acd0e157ee25dc0f127770a268b4cb095e77a696ecb9f",
+      "created_at": "2026-12-22T05:54:31.724Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rdflib-rdflib-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rdflib-rdflib-core-invariants",
@@ -83070,6 +83072,24 @@
       "repository": "langchain4j-langchain4j-learnings",
       "content_hash": "1a6c1b4a9e26ed2f3a0aaa4b3b02127304ecc46ec9a89e8c4addbab4ec9d0505",
       "created_at": "2026-12-22T05:27:55.837Z"
+    },
+    "domain_intelligence-human-need-intelligence-temporalio-temporal-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-temporalio-temporal-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: temporalio/temporal Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-temporalio-temporal-human-need-intelligence-temporalio-temporal-core-invariants.md",
+      "repository": "temporalio/temporal",
+      "content_hash": "a37e05629652440abb895ef714fdb03bce4b2197f61c8d0803d061b16008566a",
+      "created_at": "2026-12-22T05:54:19.618Z"
+    },
+    "domain_intelligence-human-need-intelligence-temporalio-temporal-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-temporalio-temporal-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: temporalio-temporal-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-temporalio-temporal-learnings-human-need-intelligence-temporalio-temporal-learni.md",
+      "repository": "temporalio-temporal-learnings",
+      "content_hash": "69ef81e3150814446998881f80d69c7db0faec6191edba43f41617371b70f9b4",
+      "created_at": "2026-12-22T05:54:29.875Z"
     }
   }
 }

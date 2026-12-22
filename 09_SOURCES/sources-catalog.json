@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "498fe258",
+    "sourceVersion": "bfe4c247",
     "license": "MIT",
-    "contentHash": "2b5190e8b0f32ce4d39212e330fe144a0cfb97a9686fbc9f6af010bdd4d3a689",
-    "lastHarvestedAt": "2026-12-19T22:14:54.435Z",
+    "contentHash": "2b33414f40382eb4f744854e321895c1ccdb42bc8a03633682cee859af4abcde",
+    "lastHarvestedAt": "2026-12-22T05:54:18.641Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "29f39574",
+    "sourceVersion": "6cb4cb52",
     "license": "Apache-2.0",
-    "contentHash": "957975a80d4e501fdbc98a914d582a58ddcfe1879653ffe45056baef2ffed2c8",
-    "lastHarvestedAt": "2026-12-20T22:52:31.667Z",
+    "contentHash": "6c904f5940669ef5f7c64f992d1f1cf745454f18a58dbc85657a6cb7e62e5841",
+    "lastHarvestedAt": "2026-12-22T05:54:22.862Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -10575,8 +10575,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
     "sourceVersion": "hf-minimaxai-minimax-m3.1-flash",
     "license": "Open-Source",
-    "contentHash": "a781d5dd717b46efaee863957fa7052b039ef69fb138de06b4ad7fce13e7d887",
-    "lastHarvestedAt": "2026-12-16T09:34:56.765Z",
+    "contentHash": "c2afe567dbc86d539edf2b5d09ef389ab74a052c45c96faeea6afcf5118ddf2e",
+    "lastHarvestedAt": "2026-12-22T05:54:08.123Z",
     "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash"
   },
   "nomadamas-cozyclay": {

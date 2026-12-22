@@ -20975,3 +20975,6 @@ Every entry in this ledger must capture:
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `c732e6e7` | Multi-dimensional audit evidence | 2026-12-22T05:27:49.084Z |
 | `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-22T05:40:45.349Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `923192f4` | Multi-dimensional audit evidence | 2026-12-22T05:40:54.802Z |
+| `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-22T05:54:08.123Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `bfe4c247` | Multi-dimensional audit evidence | 2026-12-22T05:54:18.641Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `6cb4cb52` | Multi-dimensional audit evidence | 2026-12-22T05:54:22.862Z |

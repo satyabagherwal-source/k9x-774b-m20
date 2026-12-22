@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T05:12:42.632Z",
+  "updated_at": "2026-12-22T05:54:28.824Z",
   "stats": {
-    "total_discovered": 21617,
-    "approved_pending_harvest": 20562,
+    "total_discovered": 21618,
+    "approved_pending_harvest": 20563,
     "harvested_count": 0,
     "rejected_count": 1055,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20500,
+      "COMMUNITY_AND_EXPERT": 20501,
       "OFFICIAL_DOCUMENTATION": 663,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -468220,6 +468220,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
         "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-1D0D7004605F": {
+      "id": "SRC-1D0D7004605F",
+      "url": "https://github.com/temporalio/temporal/actions/runs/50373680785",
+      "title": "https://github.com/temporalio/temporal/actions/runs/50373680785",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T05:54:28.823Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
+        "fileName": "temporalio-temporal-learnings.md"
       }
     }
   }
