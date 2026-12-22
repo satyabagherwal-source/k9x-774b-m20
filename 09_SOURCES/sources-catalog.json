@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "a6b342e6",
+    "sourceVersion": "34a53e09",
     "license": "NOASSERTION",
-    "contentHash": "8577f16dd12b357bad574ee6b6c298090b723c70cc3465b4c6954358dc1eae93",
-    "lastHarvestedAt": "2026-12-22T02:25:58.565Z",
+    "contentHash": "9a3f378db9d0bbf1371b0a1c56f2af873ae8d07f678e63e98ba8978b56ea1934",
+    "lastHarvestedAt": "2026-12-22T09:35:59.121Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "db4647a8",
+    "sourceVersion": "bca22474",
     "license": "Apache-2.0",
-    "contentHash": "45cc30af94c6974d4e1014ecb7e3662f4c83478c4ecc325632ae953ace16b809",
-    "lastHarvestedAt": "2026-12-21T05:29:48.639Z",
+    "contentHash": "c1fe4f668ee5bb3e440a568026ff0963b97d52d0890f96a6795e3ef9af937494",
+    "lastHarvestedAt": "2026-12-22T09:35:56.660Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "c166b906",
+    "sourceVersion": "c9ec13e6",
     "license": "NOASSERTION",
-    "contentHash": "694dbfca3be7e940d651904bc76a3f90fe6dbb41a93d6dfe74606b17cb13bea4",
-    "lastHarvestedAt": "2026-12-20T18:12:06.603Z",
+    "contentHash": "e01b1d176e0c04050eb68503caf7a0b45565931f0e169836a4da516eee50e088",
+    "lastHarvestedAt": "2026-12-22T09:35:49.876Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -10915,8 +10915,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
     "sourceVersion": "hf-baidu-unlimited-ocr-2",
     "license": "Open-Source",
-    "contentHash": "f479232f1971272bf0fa2a89644bd0443f92eb05f176b2cb658d2729477d0772",
-    "lastHarvestedAt": "2026-12-16T14:20:59.226Z",
+    "contentHash": "cdecae1b3c88c447fac9a7bd4c1c091b997abd5ef7d27dcc34e0fde24165135a",
+    "lastHarvestedAt": "2026-12-22T09:35:46.571Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr-2"
   },
   "joooook-12306-mcp": {

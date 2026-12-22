@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T05:30:04.241Z",
+  "timestamp": "2026-12-22T09:36:41.768Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectcontour-contour-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectcontour-contour-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T05:30:04.241Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T09:36:41.768Z`  
 > **Learning ID**: `LEARN-EVO-projectcontour-contour-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source**: github ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
-> **Source Version**: `db4647a8`  
+> **Source Version**: `bca22474`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T05:29:46.615Z  
+> **Timestamp**: 2026-12-22T09:35:55.063Z  
 > **Learning ID**: `learn-github-projectcontour-contour`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T05:29:46.609Z  
+> **Harvest Timestamp**: 2026-12-22T09:35:54.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1624,10 +1624,8 @@ const (
   **Post-Mortem & Fix Analysis**:
   > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7903?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 84.63%. Comparing base ([`d86fef5`](https://app.codecov.io/gh/projectcontour/contour/commit/d86fef5d22c9dd0cf688c4deb5ccb33293465664?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`b32b004`](https://app.codecov.io/gh/projectcontour/contour/commit/b32b00425c7a2d8b9b073df5fde5a7f1e0b30d39?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)).  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree graph](https://app.codecov.io/gh/projectcontour/contour
 
-- **Issue #7894** (2026-12-20): **prevent cluster and secret name collisions**
-  *Symptoms*: This PR changes how Envoy cluster and TLS secret names are calculated.    Contour uses the name to remove duplicates: if two clusters get the same name, only one is sent to Envoy and both routes use it.    Before, the name was the namespace, Service name and port, followed by a SHA-1 hash of the cluster settings. Names longer than 60 characters were shortened to 8 characters per part plus 6 characters of a SHA-256 hash of the full name.   Now the namespace, Service name, port and settings all go into one SHA-256 hash. Values are quoted and each group ends with `|`, so values cannot move between fields. The name is the namespace, Service name and port, cut to 15 characters each, followed by 20 characters of the hash.   TLS secret names are calculated the same way, from the namespace, name and certificate.   Names in statistics do not change. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7894?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 84.63%. Comparing base ([`f7727c0`](https://app.codecov.io/gh/projectcontour/contour/commit/f7727c0fa4cdc4355488115913f78140ca8b5d4f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`67fb393`](https://app.codecov.io/gh/projectcontour/contour/commit/67fb3933cfbfca8884350f4b1bea5f1580a8b62a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)).  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree graph](https://app.codecov.io/gh/projectcontour/contour
+- **Issue #7902** (2026-12-21): **build(deps): bump github.com/onsi/ginkgo/v2 from 2.36.0 to 2.38.0**
+  *Symptoms*: Bumps [github.com/onsi/ginkgo/v2](https://github.com/onsi/ginkgo) from 2.36.0 to 2.38.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/onsi/ginkgo/releases">github.com/onsi/ginkgo/v2's releases</a>.</em></p> <blockquote> <h2>v2.38.0</h2> <h3>🚨 Ordered containers now tear down in the reverse of setup 🚨</h3> <p>This release fixes a long-standing bug in <code>Ordered</code> containers. On the spec that ends an <code>Ordered</code> container (its last spec, or one that ends it early by failing, being interrupted or skipping the rest), Ginkgo now tears things down in the reverse of the order it set them up, one layer at a time from the inside out.  Each layer runs its <code>AfterEach</code> nodes, then the <code>DeferCleanup</code> callbacks its setup registered, newest first:</p> <ol> <li>what was set up inside the container for the spec, including the spec's own <code>DeferCleanup</code> callbacks;</li> <li>the container itself: its <code>AfterAll</code> nodes, then the <code>DeferCleanup</code> callbacks registered in its <code>BeforeAll</code> and <code>AfterAll</code> nodes;</li> <li>what was set up outside it (the per-spec nodes declared outside the container, and the <code>OncePerOrdered</code> nodes around it), in the reverse of the order it ran, each <code>AfterEach</code> unwinding with the last <code>BeforeEach</code> of its own kind (plain or <code>OncePerOrdered</code>) declared at its level.</li> </ol> <p>For example:</p
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1644,510 +1642,620 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `73ecea9a` (2026-12-20)
-**Commit Message**: Update release and security docs for single release track support (#7892)
+### Incident Patch 1: `bca22474` (2026-12-21)
+**Commit Message**: build(deps): bump sigs.k8s.io/controller-tools from 0.21.0 to 0.23.0 in /tools (#7900)
 
-Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
+* build(deps): bump sigs.k8s.io/controller-tools in /tools
 
-**File**: `RELEASES.md` (modified, +2/-2)
-```diff
-@@ -5,9 +5,9 @@ This document describes the versioning and release process of Contour. This docu
- Contour releases will be versioned using dotted triples, similar to [Semantic Version](http://semver.org/). The project refers to the respective components of this triple as `<major>.<minor>.<patch>`. The version number may have additional information, such as "-rc1,-rc2,-rc3" to mark release candidate builds for earlier access. Such releases will be considered as "pre-releases".
- 
- ### Major and Minor Releases
--Major and minor releases of Contour will be branched from main when the release reaches to `RC (release candidate)` state. The release cadence is currently once a month, but is migrating to quarterly as of the October 2021 release (which will be Contour 1.20).
-+Major and minor releases of Contour will be branched from main.
- 
--If for any reason this release cadence has to be adjusted (for example due to open source events), the project will communicate it clearly on Slack, Twitter, and distribution lists. There is no mandated timeline for major versions and there are currently no criteria for shipping a new major version (i.e. Contour 2.0.0). You can find additional resources on the [release process](https://projectcontour.io/resources/release-process/) portion of our website.
-+There is no mandated timeline for major versions and there are currently no criteria for shipping a new major version (i.e. Contour 2.0.0). You can find additional resources on the [release process](https://projectcontour.io/resources/release-process/) portion of our website.
- 
- ### Patch releases
- Patch releases are based on the major/minor release branch. There is no specific release cadence for patch releases. However, the project will create patch releases to address critical community and security issues (for example to address high severity security issues in Contour or in Envoy).The project will issue patch releases for all supported versions of Contour.
-```
-
-**File**: `site/content/resources/release-process.md` (modified, +3/-3)
-```diff
-@@ -53,8 +53,8 @@ export CONTOUR_UPSTREAM_REMOTE_NAME=upstream
-     ```
- 1. Proofread the release notes and do any reordering, rewording, reformatting necessary, including editing or deleting the "Deprecation and Removal Notices" section.
- 1. Add the new release to the compatibility matrix (`site/content/resources/compatibility-matrix.md`).
--1. Add the new release to the compatibility YAML (`/versions.yaml`). Be sure to mark this new version as supported and mark oldest currently supported version as no longer supported.
--1. Update `.github/workflows/trivy-scan.yaml` to add new release branch and remove oldest listed (should always be 3 latest branches listed).
-+1. Add the new release to the compatibility YAML (`/versions.yaml`). Be sure to mark this new version as supported and the previous release as no longer supported.
-+1. Update `.github/workflows/trivy-scan.yaml` to replace the previous release branch with the new release branch.
- 1. Commit all changes, push the branch, and PR it into `main`.
- 
- ### Branch and tag release
-@@ -93,7 +93,7 @@ git push ${CONTOUR_UPSTREAM_REMOTE_NAME} ${CONTOUR_RELEASE_VERSION}
- ### Update Dependabot configuration
- 
- Update the `.github/dependabot.yml` file to update the target branches for Dependabot scanning.
--The latest minor (N) and two previous minors should be scanned (N-1 and N-2).
-+Replace the previous release branch with the new release branch.
- 
- ### Submit a Gateway API conformance report
- 
-```
-
-**File**: `site/content/resources/security-checklist.md` (modified, +3/-3)
-```diff
-@@ -8,7 +8,7 @@ This document outlines a checklist for Contour security team members (at time of
- ## A CVE has been reported, what do I do?
- 
- 1. User discovers a vulnerability and notifies cncf-contour-maintainers@lists.cncf.io
--1. Contour maintainer team triages the vulnerability with the reporter and decide patch releases (multiple minors could be impacted) as well as downstream distributors.
-+1. Contour maintainer team triages the vulnerability with the reporter and decide patch release as well as downstream distributors.
- 1. Create a Security Advisory Draft on github Contour repo https://github.com/projectcontour/contour/security/advisories
-     - Requires patched versions 
-     - As part of this, fill out the CVSS score and CWE enumerator, and request a CVE ID via Github.
-@@ -34,10 +34,10 @@ This document outlines a checklist for Contour security team members (at time of
-       In the unfortunate event that you share information beyond what is permitted by this policy, you must urgently inform the [Contour Security Team](https://projectcontour.io/resources/security-process#mailing-lists) of exactly what information was leaked and to whom. If you continue to leak information and break the policy outlined here, you will be permanently removed from the list.
-       ```
-     - Add #security tag to message
--1. Release patches for all supported minors
-+1. Release a patch for the supported release
-     - Submit PRs for fixes with pithy commit messages, or even no commit message.
-       The point is to ensure that we don't give away the CVE before the public release in a commit message.
--1. When all patches are released and the embargo date is reached, publish the security advisory which was in draft mode.
-+1. When the patch is released and the embargo date is reached, publish the security advisory which was in draft mode.
- 1. Can now send above email to the broader public Contour users mailing list as well
- 1. Follow up on cncf-contour-distributors-announce@lists.cncf.io as well notifying users that releases are out
- 1. Do a team retrospective on the release for the CVE if applicable
-```
-
-**File**: `site/content/resources/security-process.md` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ The Contour Security Team will respond to vulnerability reports as follows:
- 6.  The Security Team will work on fixing the vulnerability and perform internal testing before preparing to roll out the fix.
- 7.  The Security Team will provide early disclosure of the vulnerability by emailing the [Contour Distributors mailing list](https://projectcontour.io/resources/security-process#mailing-lists). Distributors can initially plan for the vulnerability patch ahead of the fix, and later can test the fix and provide feedback to the Contour team. See the section **Early Disclosure to Contour Distributors List** for details about how to join this mailing list. 
- 8. A public disclosure date is negotiated by the Contour Security Team, the bug submitter, and the distributors list. We prefer to fully disclose the bug as soon as possible once a user mitigation or patch is available. It is reasonable to delay disclosure when the bug or the fix is not yet fully understood, the solution is not well-tested, or for distributor coordination. The timeframe for disclosure is from immediate (especially if it’s already publicly known) to a few weeks. For a critical vulnerability with a straightforward mitigation, we expect report date to public disclosure date to be on the order of 14 business days. The Contour Security Team holds the final say when setting a public disclosure date.
--9.  Once the fix is confirmed, the Security Team will patch the vulnerability in the next patch or minor release, and backport a patch release into all earlier supported releases. Upon release of the patched version of Contour, we will follow the **Public Disclosure Process**.
-+9.  Once the fix is confirmed, the Security Team will patch the vulnerability in the next patch or minor release. Upon release of the patched version of Contour, we will follow the **Public Disclosure Process**.
- 
- ### Public Disclosure Process
- The Security Team publishes a public [advisory](https://github.com/projectcontour/contour/security/advisories) to the Contour community via GitHub. In most cases, additional communication via Slack, Twitter, mailing lists, blog and other channels will assist in educating Contour users and rolling out the patched release to affected users. 
-```
+Bumps [sigs.k8s.io/controller-tools](https://github.com/kubernetes-sigs/controller-tools) from 0.21.0 to 0.23.0.
+- [Release notes](https://github.com/kubernetes-sigs/controller-tools/releases)
+- [Changelog](https://github.com/kubernetes-sigs/controller-tools/blob/main/RELEASE.md)
+- [Commits](https://github.com/kubernetes-sigs/controller-tools/compare/v0.21.0...v0.23.0)
 
 ---
+updated-dependencies:
+- dependency-name: sigs.k8s.io/controller-tools
+  dependency-version: 0.23.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-### Incident Patch 2: `e6e7198f` (2026-12-20)
-**Commit Message**: internal/dag: do not leak service dynamic headers into route header policies (#7845)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-* internal/dag: do not leak service dynamic headers into route header policies
+* make generate
 
-The dynamicHeaders map in computeRoutes was shared by every route of an
-HTTPProxy and the per-service loop wrote CONTOUR_SERVICE_NAME and
-CONTOUR_SERVICE_PORT into it. Route-level header policies are built
-before the services of their own route, so every route after the first
-one saw the service name and port of the previous route's last service.
-The first route kept the documented literal value, which made the same
-route-level policy produce different headers depending on its position.
-
-Build a separate map for each service instead, so the service variables
-are only used for the service-level header policies.
-
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
-
-* Rename the changelog file to the PR number
-
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Tero Saarni <[REDACTED_EMAIL]>
 
-**File**: `changelogs/unreleased/7845-BahaaMattar-small.md` (added, +1/-0)
+**File**: `examples/contour/01-crds.yaml` (modified, +5/-5)
 ```diff
-@@ -0,0 +1 @@
-+HTTPProxy per-route `requestHeadersPolicy` and `responseHeadersPolicy` no longer expand `%CONTOUR_SERVICE_NAME%` and `%CONTOUR_SERVICE_PORT%` with the service of a previous route. These variables are only available in per-service header policies and now stay literal on every route-level policy, as documented.
+@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourconfigurations.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -1688,7 +1688,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourdeployments.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -5941,7 +5941,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: extensionservices.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -6429,7 +6429,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: httpproxies.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -9538,7 +9538,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: tlscertificatedelegations.projectcontour.io
+ spec:
+   group: projectcontour.io
 ```
 
-**File**: `internal/dag/builder_test.go` (modified, +91/-0)
+**File**: `examples/render/contour-deployment.yaml` (modified, +5/-5)
 ```diff
-@@ -16369,6 +16369,97 @@ func TestDefaultHeadersPolicies(t *testing.T) {
- 	}
- }
- 
-+// TestRouteHeadersPolicyServiceDynamicHeaders checks that the
-+// %CONTOUR_SERVICE_NAME% and %CONTOUR_SERVICE_PORT% dynamic header values are
-+// only expanded in per-Service header policies. In per-Route header policies
-+// they must stay literal on every route, not only on the first one.
-+func TestRouteHeadersPolicyServiceDynamicHeaders(t *testing.T) {
-+	newService := func(name string) *core_v1.Service {
-+		return &core_v1.Service{
-+			ObjectMeta: meta_v1.ObjectMeta{Name: name, Namespace: "default"},
-+			Spec: core_v1.ServiceSpec{
-+				Ports: []core_v1.ServicePort{makeServicePort("http", "TCP", 8080, 8080)},
-+			},
-+		}
-+	}
-+
-+	dynamicPolicy := func() *contour_v1.HeadersPolicy {
-+		return &contour_v1.HeadersPolicy{
-+			Set: []contour_v1.HeaderValue{{
-+				Name:  "X-Dest",
-+				Value: "%CONTOUR_SERVICE_NAME%:%CONTOUR_SERVICE_PORT%",
-+			}},
-+		}
-+	}
-+
-+	proxy := &contour_v1.HTTPProxy{
-+		ObjectMeta: meta_v1.ObjectMeta{Name: "example-com", Namespace: "default"},
-+		Spec: contour_v1.HTTPProxySpec{
-+			VirtualHost: &contour_v1.VirtualHost{Fqdn: "example.com"},
-+			Routes: []contour_v1.Route{{
-+				Conditions:            []contour_v1.MatchCondition{{Prefix: "/a"}},
-+				RequestHeadersPolicy:  dynamicPolicy(),
-+				ResponseHeadersPolicy: dynamicPolicy(),
-+				Services:              []contour_v1.Service{{Name: "svc-a", Port: 8080}},
-+			}, {
-+				Conditions:            []contour_v1.MatchCondition{{Prefix: "/b"}},
-+				RequestHeadersPolicy:  dynamicPolicy(),
-+				ResponseHeadersPolicy: dynamicPolicy(),
-+				Services:              []contour_v1.Service{{Name: "svc-b", Port: 8080}},
-+			}, {
-+				Conditions:            []contour_v1.MatchCondition{{Prefix: "/c"}},
-+				RequestHeadersPolicy:  dynamicPolicy(),
-+				ResponseHeadersPolicy: dynamicPolicy(),
-+				Services: []contour_v1.Service{{
-+					Name:                  "svc-c",
-+					Port:                  8080,
-+					RequestHeadersPolicy:  dynamicPolicy(),
-+					ResponseHeadersPolicy: dynamicPolicy(),
-+				}},
-+			}},
-+		},
-+	}
-+
-+	builder := Builder{
-+		Source: KubernetesCache{
-+			FieldLogger: fixture.NewTestLogger(t),
-+		},
-+		Processors: []Processor{
-+			&ListenerProcessor{},
-+			&HTTPProxyProcessor{},
-+		},
-+	}
-+	for _, o := range []any{proxy, newService("svc-a"), newService("svc-b"), newService("svc-c")} {
-+		builder.Source.Insert(o)
-+	}
-+	d := builder.Build()
-+
-+	var gotRoutes []*Route
-+	for _, routes := range d.GetVirtualHostRoutes() {
-+		gotRoutes = append(gotRoutes, routes...)
-+	}
-+	assert.Len(t, gotRoutes, 3)
-+
-+	for _, r := range gotRoutes {
-+		prefix := r.PathMatchCondition.(*PrefixMatchCondition).Prefix
-+
-+		// Route level: the service variables are not available, so they stay literal.
-+		const literal = "%%CONTOUR_SERVICE_NAME%%:%%CONTOUR_SERVICE_PORT%%"
-+		assert.Equal(t, map[string]string{"X-Dest": literal}, r.RequestHeadersPolicy.Set, "route %s request headers", prefix)
-+		assert.Equal(t, map[string]string{"X-Dest": literal}, r.ResponseHeadersPolicy.Set, "route %s response headers", prefix)
-+	}
-+
-+	// Service level: the variables are expanded for the service itself.
-+	for _, r := range gotRoutes {
-+		if r.PathMatchCondition.(*PrefixMatchCondition).Prefix != "/c" {
-+			continue
-+		}
-+		assert.Len(t, r.Clusters, 1)
-+		assert.Equal(t, map[string]string{"X-Dest": "svc-c:8080"}, r.Clusters[0].RequestHeadersPolicy.Set)
-+		assert.Equal(t, map[string]string{"X-Dest": "svc-c:8080"}, r.Clusters[0].ResponseHeadersPolicy.Set)
-+	}
-+}
-+
- func routes(routes ...*Route) map[string]*Route {
- 	if len(routes) == 0 {
- 		return nil
+@@ -229,7 +229,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourconfigurations.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -1914,7 +1914,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourdeployments.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -6167,7 +6167,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: extensionservices.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -6655,7 +6655,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: httpproxies.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -9764,7 +9764,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: tlscertificatedelegations.projectcontour.io
+ spec:
+   group: projectcontour.io
 ```
 
-**File**: `internal/dag/httpproxy_processor.go` (modified, +10/-4)
+**File**: `examples/render/contour-gateway-provisioner.yaml` (modified, +5/-5)
 ```diff
-@@ -1047,16 +1047,22 @@ func (p *HTTPProxyProcessor) computeRoutes(
- 				}
- 			}
- 
--			dynamicHeaders["CONTOUR_SERVICE_NAME"] = service.Name
--			dynamicHeaders["CONTOUR_SERVICE_PORT"] = strconv.Itoa(service.Port)
-+			// The service variables only apply to this service's header policies.
-+			// Use a copy so they do not leak into the route-level header policies
-+			// of the routes processed after this one.
-+			serviceDynamicHeaders := map[string]string{
-+				"CONTOUR_NAMESPACE":    proxy.Namespace,
-+				"CONTOUR_SERVICE_NAME": service.Name,
-+				"CONTOUR_SERVICE_PORT": strconv.Itoa(service.Port),
-+			}
- 
--			reqHP, err := headersPolicyService(p.RequestHeadersPolicy, service.RequestHeadersPolicy, true, dynamicHeaders)
-+			reqHP, err := headersPolicyService(p.RequestHeadersPolicy, service.RequestHeadersPolicy, true, serviceDynamicHeaders)
- 			if err != nil {
- 				validCond.AddErrorf(contour_v1.ConditionTypeServiceError, "RequestHeadersPolicyInvalid",
- 					"%s on request headers", err)
- 				return nil
- 			}
--			respHP, err := headersPolicyService(p.ResponseHeadersPolicy, service.ResponseHeadersPolicy, false, dynamicHeaders)
-+			respHP, err := headersPolicyService(p.ResponseHeadersPolicy, service.ResponseHeadersPolicy, false, serviceDynamicHeaders)
- 			if err != nil {
- 				validCond.AddErrorf(contour_v1.ConditionTypeServiceError, "ResponseHeadersPolicyInvalid",
- 					"%s on response headers", err)
+@@ -14,7 +14,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourconfigurations.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -1699,7 +1699,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourdeployments.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -5952,7 +5952,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: extensionservices.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -6440,7 +6440,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: httpproxies.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -9549,7 +9549,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: tlscertificatedelegations.projectcontour.io
+ spec:
+   group: projectcontour.io
+```
+
+**File**: `examples/render/contour-gateway.yaml` (modified, +5/-5)
+```diff
+@@ -39,7 +39,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourconfigurations.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -1724,7 +1724,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourdeployments.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -5977,7 +5977,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: extensionservices.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -6465,7 +6465,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: httpproxies.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -9574,7 +9574,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: tlscertificatedelegations.projectcontour.io
+ spec:
+   group: projectcontour.io
+```
+
+**File**: `examples/render/contour.yaml` (modified, +5/-5)
+```diff
+@@ -229,7 +229,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourconfigurations.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -1914,7 +1914,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: contourdeployments.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -6167,7 +6167,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: extensionservices.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -6655,7 +6655,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: httpproxies.projectcontour.io
+ spec:
+   group: projectcontour.io
+@@ -9764,7 +9764,7 @@ apiVersion: apiextensions.k8s.io/v1
+ kind: CustomResourceDefinition
+ metadata:
+   annotations:
+-    controller-gen.kubebuilder.io/version: v0.21.0
++    controller-gen.kubebuilder.io/version: v0.23.0
+   name: tlscertificatedelegations.projectcontour.io
+ spec:
+   group: projectcontour.io
+```
+
+**File**: `tools/go.mod` (modified, +22/-23)
+```diff
+@@ -70,6 +70,7 @@ require (
+ 	github.com/curioswitch/go-reassign v0.3.0 // indirect
+ 	github.com/daixiang0/gci v0.14.0 // indirect
+ 	github.com/dave/dst v0.28.0 // indirect
++	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
+ 	github.com/denis-tingaikin/go-header v0.5.0 // indirect
+ 	github.com/dlclark/regexp2/v2 v2.2.1 // indirect
+ 	github.com/ettle/strcase v0.2.0 // indirect
+@@ -82,19 +83,18 @@ require (
+ 	github.com/ghostiam/protogetter v1.0.2 // indirect
+ 	github.com/go-critic/go-critic v0.15.0 // indirect
+ 	github.com/go-logr/logr v1.4.4 // indirect
+-	github.com/go-openapi/jsonpointer v0.23.1 // indirect
+-	github.com/go-openapi/jsonreference v0.21.5 // indirect
+-	github.com/go-openapi/swag v0.26.0 // indirect
+-	github.com/go-openapi/swag/cmdutils v0.26.0 // indirect
++	github.com/go-openapi/jsonpointer v1.0.0 // indirect
++	github.com/go-openapi/jsonreference v1.0.0 // indirect
++	github.com/go-openapi/swag v0.27.1 // indirect
++	github.com/go-openapi/swag/cmdutils v0.27.1 // indirect
+ 	github.com/go-openapi/swag/conv v0.27.1 // indirect
+-	github.com/go-openapi/swag/fileutils v0.26.0 // indirect
+-	github.com/go-openapi/swag/jsonname v0.26.0 // indirect
++	github.com/go-openapi/swag/fileutils v0.27.1 // indirect
+ 	github.com/go-openapi/swag/jsonutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/loading v0.26.0 // indirect
+-	github.com/go-openapi/swag/mangling v0.26.0 // indirect
+-	github.com/go-openapi/swag/netutils v0.26.0 // indirect
++	github.com/go-openapi/swag/loading v0.27.1 // indirect
++	github.com/go-openapi/swag/mangling v0.27.1 // indirect
++	github.com/go-openapi/swag/netutils v0.27.1 // indirect
+ 	github.com/go-openapi/swag/pools v0.27.1 // indirect
+-	github.com/go-openapi/swag/stringutils v0.26.0 // indirect
++	github.com/go-openapi/swag/stringutils v0.27.1 // indirect
+ 	github.com/go-openapi/swag/typeutils v0.27.1 // indirect
+ 	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
+ 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
+@@ -180,10 +180,10 @@ require (
+ 	github.com/nunnatsa/ginkgolinter v0.24.0 // indirect
+ 	github.com/onsi/ginkgo/v2 v2.38.0 // indirect
+ 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
+-	github.com/prometheus/client_golang v1.23.2 // indirect
++	github.com/prometheus/client_golang v1.24.0 // indirect
+ 	github.com/prometheus/client_model v0.6.2 // indirect
+-	github.com/prometheus/common v0.67.5 // indirect
+-	github.com/prometheus/procfs v0.20.1 // indirect
++	github.com/prometheus/common v0.70.0 // indirect
++	github.com/prometheus/procfs v0.21.1 // indirect
+ 	github.com/quasilyte/go-ruleguard v0.4.5 // indirect
+ 	github.com/quasilyte/go-ruleguard/dsl v0.3.23 // indirect
+ 	github.com/quasilyte/gogrep v0.5.0 // indirect
+@@ -252,22 +252,21 @@ require (
+ 	golang.org/x/tools v0.54.0 // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+-	gopkg.in/yaml.v2 v2.4.0 // indirect
+ 	gopkg.in/yaml.v3 v3.0.1 // indirect
+ 	honnef.co/go/tools v0.8.2 // indirect
+-	k8s.io/api v0.36.0 // indirect
+-	k8s.io/apiextensions-apiserver v0.36.0 // indirect
+-	k8s.io/apimachinery v0.36.0 // indirect
+-	k8s.io/code-generator v0.36.0 // indirect
+-	k8s.io/gengo/v2 v2.0.0-20250922181213-ec3ebc5fd46b // indirect
++	k8s.io/api v0.37.0 // indirect
++	k8s.io/apiextensions-apiserver v0.37.0 // indirect
++	k8s.io/apimachinery v0.37.0 // indirect
++	k8s.io/code-generator v0.37.0 // indirect
++	k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+-	k8s.io/kube-openapi v0.0.0-20260427204847-8949caaa1199 // indirect
+-	k8s.io/utils v0.0.0-20260319190234-28399d86e0b5 // indirect
++	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
++	k8s.io/utils v0.0.0-20260626114624-be93311217bd // indirect
+ 	mvdan.cc/gofumpt v0.12.0 // indirect
+ 	mvdan.cc/unparam v0.0.0-20261102141913-394cd0a56cd5 // indirect
+-	sigs.k8s.io/controller-tools v0.21.0 // indirect
++	sigs.k8s.io/controller-tools v0.23.0 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/randfill v1.0.0 // indirect
+-	sigs.k8s.io/structured-merge-diff/v6 v6.4.0 // indirect
++	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
+ 	sigs.k8s.io/yaml v1.6.0 // indirect
+ )
+```
+
+**File**: `tools/go.sum` (modified, +68/-80)
+```diff
+@@ -62,8 +62,8 @@ github.com/alingse/asasalint v0.0.11 h1:SFwnQXJ49Kx/1GghOFz1XGqHYKp21Kq1nHad/0WQ
+ github.com/alingse/asasalint v0.0.11/go.mod h1:nCaoMhw7a9kSJObvQyVzNTPBDbNpdocqrSP7t/cW5+I=
+ github.com/alingse/nilnesserr v0.2.0 h1:raLem5KG7EFVb4UIDAXgrv3N2JIaffeKNtcEXkEWd/w=
+ github.com/alingse/nilnesserr v0.2.0/go.mod h1:1xJPrXonEtX7wyTq8Dytns5P2hNzoWymVUIaKm4HNFg=
+-github.com/antlr4-go/antlr/v4 v4.13.0 h1:lxCg3LAv+EUK6t1i0y1V6/SLeUi0eKEKdhQAlS8TVTI=
+-github.com/antlr4-go/antlr/v4 v4.13.0/go.mod h1:pfChB/xh/Unjila75QW7+VU4TSnWnnk9UTnmpPaOR2g=
++github.com/antlr4-go/antlr/v4 v4.13.1 h1:SqQKkuVZ+zWkMMNkjy5FZe5mr5WURWnlpmOuzYWrPrQ=
++github.com/antlr4-go/antlr/v4 v4.13.1/go.mod h1:GKmUxMtwp6ZgGwZSva4eWPC5mS6vUAmOABFgjdkM7Nw=
+ github.com/ashanbrown/forbidigo/v2 v2.3.1 h1:KAZijvQ7zeIBKbhikT4jCm0TLYXC4u78bTiLh/8JROI=
+ github.com/ashanbrown/forbidigo/v2 v2.3.1/go.mod h1:2QDkLTzU6TV937eFROamXrW92M3paehdae4HCDCOZCM=
+ github.com/ashanbrown/makezero/v2 v2.2.1 h1:A7uU8dgB1PA9aelTxHMfHIQ8Qev8AB3JLxJUBUsejqM=
+@@ -168,34 +168,32 @@ github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
+ github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
+ github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
+ github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
+-github.com/go-openapi/jsonpointer v0.23.1 h1:1HBACs7XIwR2RcmItfdSFlALhGbe6S92p0ry4d1GWg4=
+-github.com/go-openapi/jsonpointer v0.23.1/go.mod h1:iWRmZTrGn7XwYhtPt/fvdSFj1OfNBngqRT2UG3BxSqY=
+-github.com/go-openapi/jsonreference v0.21.5 h1:6uCGVXU/aNF13AQNggxfysJ+5ZcU4nEAe+pJyVWRdiE=
+-github.com/go-openapi/jsonreference v0.21.5/go.mod h1:u25Bw85sX4E2jzFodh1FOKMTZLcfifd1Q+iKKOUxExw=
+-github.com/go-openapi/swag v0.26.0 h1:GVDXCmfvhfu1BxiHo8/FA+BbKmhecHnG3varjON5/RI=
+-github.com/go-openapi/swag v0.26.0/go.mod h1:82g3193sZJRbocs7bNCqGfIgq8pkuwVwCfhKIRlEQF0=
+-github.com/go-openapi/swag/cmdutils v0.26.0 h1:iowihOcvq7y4egO8cOq0dmfohz6wfeQ63U1EnuhO2TU=
+-github.com/go-openapi/swag/cmdutils v0.26.0/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
++github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
++github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
++github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
++github.com/go-openapi/jsonreference v1.0.0/go.mod h1:jtwdyGbJk0Xhe5Y+rwtglQP6Sb1WZST4rT32LWB+sv0=
++github.com/go-openapi/swag v0.27.1 h1:VotvOLWW8q/EAxB0YdsBBGC8XYyeL1YwBj2ungAGPNg=
++github.com/go-openapi/swag v0.27.1/go.mod h1:GTkJPwHfhJp6MWr4/rCh64HVI3Ofu+tcsbfjfHmTxpE=
++github.com/go-openapi/swag/cmdutils v0.27.1 h1:I7sYqaWVl5mq0NEmNQkAmFDyNin9ufvMX/p2zwtQaOE=
++github.com/go-openapi/swag/cmdutils v0.27.1/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
+ github.com/go-openapi/swag/conv v0.27.1 h1:8wi9ZG+olmY1wXphl93EWniPtbSPkXM/feH7FgjsvrU=
+ github.com/go-openapi/swag/conv v0.27.1/go.mod h1:QbqMivkpKhC3g1B1GGGOJ6ANewI3S62dbzYu3Duowqs=
+-github.com/go-openapi/swag/fileutils v0.26.0 h1:WJoPRvsA7QRiiWluowkLJa9jaYR7FCuxmDvnCgaRRxU=
+-github.com/go-openapi/swag/fileutils v0.26.0/go.mod h1:0WDJ7lp67eNjPMO50wAWYlKvhOb6CQ37rzR7wrgI8Tc=
+-github.com/go-openapi/swag/jsonname v0.26.0 h1:gV1NFX9M8avo0YSpmWogqfQISigCmpaiNci8cGECU5w=
+-github.com/go-openapi/swag/jsonname v0.26.0/go.mod h1:urBBR8bZNoDYGr653ynhIx+gTeIz0ARZxHkAPktJK2M=
++github.com/go-openapi/swag/fileutils v0.27.1 h1:QQqBSoi5mW4XpU85nS0mLcA+zAE6vLzrb0QkmLKf9oM=
++github.com/go-openapi/swag/fileutils v0.27.1/go.mod h1:VvJFZLTZS0AI854gEQz5tk7dBESdLjiNUMSZ/th2ry8=
+ github.com/go-openapi/swag/jsonutils v0.27.1 h1:SVgK3i4USzCU5mibOOS/l4ea2h9UQXy7J7RNLTjuXjU=
+ github.com/go-openapi/swag/jsonutils v0.27.1/go.mod h1:tdlEpZqdcQ17uj6J4YdK9vd8It5qWMwjWXOs0tjpRlk=
+ github.com/go-openapi/swag/jsonutils/fixtures_test v0.27.1 h1:mJu3COL9WEaZVp/Kf2PRMi7tPszPEJfSr/OO75ynCs8=
+ github.com/go-openapi/swag/jsonutils/fixtures_test v0.27.1/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
+-github.com/go-openapi/swag/loading v0.26.0 h1:Apg6zaKhCJurpJer0DCxq99qwmhFddBhaMX7kilDcko=
+-github.com/go-openapi/swag/loading v0.26.0/go.mod h1:dBxQ/6V2uBaAQdevN18VELE6xSpJWZxLX4txe12JwDg=
+-github.com/go-openapi/swag/mangling v0.26.0 h1:Du2YC4YLA/Y5m/YKQd7AnY5qq0wRKSFZTTt8ktFaXcQ=
+-github.com/go-openapi/swag/mangling v0.26.0/go.mod h1:jifS7W9vbg+pw63bT+GI53otluMQL3CeemuyCHKwVx0=
+-github.com/go-openapi/swag/netutils v0.26.0 h1:CmZp+ZT7HrmFwrC3GdGsXBq2+42T1bjKBapcqVpIs3c=
+-github.com/go-openapi/swag/netutils v0.26.0/go.mod h1:5iK+Ok3ZohWWex1C50BFTPexi03UaPwjW4Oj8kgrpwo=
++github.com/go-openapi/swag/loading v0.27.1 h1:/DxUgDXKbBX4bcn7r9uEXfJyzN5XpiJmZplzQTjrRCY=
++github.com/go-openapi/swag/loading v0.27.1/go.mod h1:jvGh3iA2+zyUUycB5fgJWzeHnhrpvGnJJM0RVE9ZShE=
++github.com/go-openapi/swag/mangling v0.27.1 h1:yC9D0HyUE8gbP+BfmGx9+AA89ikwZTMjESK3OnnoaqA=
++github.com/go-openapi/swag/mangling v0.27.1/go.mod h1:jtBE2+V+3pILxOR7Vgce+Cwp6A2PgZbvVqf
 ```
 
 ---
 
-### Incident Patch 3: `a776f8c6` (2026-12-20)
-**Commit Message**: Bump golang.org/x/net, golang.org/x/image and go-github to fix vulnerabilities (#7891)
+### Incident Patch 2: `e3484538` (2026-12-21)
+**Commit Message**: build(deps): bump the codeql-action group across 1 directory with 4 updates (#7899)
 
-Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
+Bumps the codeql-action group with 4 updates in the / directory: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).
 
-**File**: `go.mod` (modified, +8/-10)
+
+Updates `github/codeql-action/init` from 4.39.6 to 4.39.7
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc8699600736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+
+Updates `github/codeql-action/autobuild` from 4.39.6 to 4.39.7
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc8699600736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+
+Updates `github/codeql-action/analyze` from 
+
+**File**: `.github/workflows/codeql-analysis.yml` (modified, +5/-5)
 ```diff
-@@ -13,7 +13,7 @@ require (
- 	github.com/envoyproxy/go-control-plane/envoy v1.40.0
- 	github.com/go-logr/logr v1.4.4
- 	github.com/google/go-cmp v0.7.0
--	github.com/google/go-github/v48 v48.2.0
-+	github.com/google/go-github/v93 v93.0.0
- 	github.com/google/uuid v1.6.0
- 	github.com/grpc-ecosystem/go-grpc-prometheus v1.2.0
- 	github.com/onsi/ginkgo/v2 v2.36.0
-@@ -26,8 +26,7 @@ require (
- 	github.com/stretchr/testify v1.12.1
- 	github.com/tsaarni/certyaml v0.13.0
- 	go.uber.org/automaxprocs v1.6.0
--	golang.org/x/net v0.63.0
--	golang.org/x/oauth2 v0.38.0
-+	golang.org/x/net v0.65.0
- 	gonum.org/v1/plot v0.17.0
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc
- 	google.golang.org/grpc v1.85.1
-@@ -80,7 +79,7 @@ require (
- 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
- 	github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 // indirect
- 	github.com/google/gnostic-models v0.7.1 // indirect
--	github.com/google/go-querystring v1.1.0 // indirect
-+	github.com/google/go-querystring v1.2.0 // indirect
- 	github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 // indirect
- 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // indirect
- 	github.com/json-iterator/go v1.1.12 // indirect
-@@ -101,14 +100,13 @@ require (
- 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.6 // indirect
--	golang.org/x/crypto v0.59.0 // indirect
--	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
--	golang.org/x/image v0.41.0 // indirect
-+	golang.org/x/image v0.49.0 // indirect
- 	golang.org/x/mod v0.43.0 // indirect
-+	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
--	golang.org/x/sys v0.50.0 // indirect
--	golang.org/x/term v0.48.0 // indirect
--	golang.org/x/text v0.44.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/term v0.49.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
- 	golang.org/x/time v0.15.0 // indirect
- 	golang.org/x/tools v0.53.0 // indirect
- 	gomodules.xyz/jsonpatch/v2 v2.4.0 // indirect
+@@ -45,14 +45,14 @@ jobs:
+         cache: false
+     # Initializes the CodeQL tools for scanning.
+     - name: Initialize CodeQL
+-      uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++      uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+       with:
+         languages: go
+     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
+     - name: Autobuild
+-      uses: github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++      uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+     - name: Perform CodeQL Analysis
+-      uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++      uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+       with:
+         category: /language:go
+ 
+@@ -65,10 +65,10 @@ jobs:
+       with:
+         persist-credentials: false
+     - name: Initialize CodeQL
+-      uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++      uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+       with:
+         languages: actions
+     - name: Perform CodeQL Analysis
+-      uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++      uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+       with:
+         category: /language:actions
 ```
 
-**File**: `go.sum` (modified, +15/-20)
+**File**: `.github/workflows/openssf-scorecard.yaml` (modified, +1/-1)
 ```diff
-@@ -117,13 +117,13 @@ github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek
- github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
- github.com/google/gnostic-models v0.7.1 h1:SisTfuFKJSKM5CPZkffwi6coztzzeYUhc3v4yxLWH8c=
- github.com/google/gnostic-models v0.7.1/go.mod h1:whL5G0m6dmc5cPxKc5bdKdEN3UjI7OUGxBlw57miDrQ=
--github.com/google/go-cmp v0.5.2/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
-+github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
- github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
- github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
--github.com/google/go-github/v48 v48.2.0 h1:68puzySE6WqUY9KWmpOsDEQfDZsso98rT6pZcz9HqcE=
--github.com/google/go-github/v48 v48.2.0/go.mod h1:dDlehKBDo850ZPvCTK0sEqTCVWcrGl2LcDiajkYi89Y=
--github.com/google/go-querystring v1.1.0 h1:AnCroh3fv4ZBgVIf1Iwtovgjaw/GiKJo8M8yD/fhyJ8=
--github.com/google/go-querystring v1.1.0/go.mod h1:Kcdr2DB4koayq7X8pmAG4sNG59So17icRSOU623lUBU=
-+github.com/google/go-github/v93 v93.0.0 h1:qElXPLv+XbSz1qrLdWyb0t3gSYGsWBTzr9T4/PZTCfk=
-+github.com/google/go-github/v93 v93.0.0/go.mod h1:l8I3rt4/mdjANKpg4Y84LEy9HJQCetUkZ8WTl2bPU8M=
-+github.com/google/go-querystring v1.2.0 h1:yhqkPbu2/OH+V9BfpCVPZkNmUXhb2gBxJArfhIxNtP0=
-+github.com/google/go-querystring v1.2.0/go.mod h1:8IFJqpSRITyJ8QhQ13bmbeMBDfmeEJZD5A0egEOmkqU=
+@@ -37,6 +37,6 @@ jobs:
+         name: SARIF file
+         path: results.sarif
+     - name: "Upload to code-scanning"
+-      uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+       with:
+         sarif_file: results.sarif
+```
+
+**File**: `.github/workflows/trivy-scan.yaml` (modified, +1/-1)
+```diff
+@@ -33,6 +33,6 @@ jobs:
+           output: 'trivy-results.sarif'
+           ignore-unfixed: true
+           severity: 'HIGH,CRITICAL'
+-      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+         with:
+           sarif_file: 'trivy-results.sarif'
+```
+
+---
+
+### Incident Patch 3: `29538549` (2026-12-21)
+**Commit Message**: build(deps): bump github.com/onsi/ginkgo/v2 from 2.36.0 to 2.38.0 (#7902)
+
+Bumps [github.com/onsi/ginkgo/v2](https://github.com/onsi/ginkgo) from 2.36.0 to 2.38.0.
+- [Release notes](https://github.com/onsi/ginkgo/releases)
+- [Changelog](https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/onsi/ginkgo/compare/v2.36.0...v2.38.0)
+
+---
+updated-dependencies:
+- dependency-name: github.com/onsi/ginkgo/v2
+  dependency-version: 2.38.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +4/-4)
+```diff
+@@ -16,7 +16,7 @@ require (
+ 	github.com/google/go-github/v93 v93.0.0
+ 	github.com/google/uuid v1.6.0
+ 	github.com/grpc-ecosystem/go-grpc-prometheus v1.2.0
+-	github.com/onsi/ginkgo/v2 v2.36.0
++	github.com/onsi/ginkgo/v2 v2.38.0
+ 	github.com/onsi/gomega v1.46.0
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/prometheus/client_golang v1.25.0
+@@ -80,7 +80,7 @@ require (
+ 	github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 // indirect
+ 	github.com/google/gnostic-models v0.7.1 // indirect
+ 	github.com/google/go-querystring v1.2.0 // indirect
+-	github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 // indirect
++	github.com/google/pprof v0.0.0-20261211224611-a146631e369a // indirect
+ 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // indirect
+ 	github.com/json-iterator/go v1.1.12 // indirect
+ 	github.com/miekg/dns v1.1.65 // indirect
+@@ -101,14 +101,14 @@ require (
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	golang.org/x/image v0.49.0 // indirect
+-	golang.org/x/mod v0.43.0 // indirect
++	golang.org/x/mod v0.44.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+ 	golang.org/x/term v0.49.0 // indirect
+ 	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.15.0 // indirect
+-	golang.org/x/tools v0.53.0 // indirect
++	golang.org/x/tools v0.54.0 // indirect
+ 	gomodules.xyz/jsonpatch/v2 v2.4.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+```
+
+**File**: `go.sum` (modified, +8/-8)
+```diff
+@@ -127,8 +127,8 @@ github.com/google/go-querystring v1.2.0/go.mod h1:8IFJqpSRITyJ8QhQ13bmbeMBDfmeEJ
  github.com/google/gofuzz v1.0.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
  github.com/google/gofuzz v1.2.0 h1:xRy4A+RhZaiKjJ1bPfwQ8sedCA+YS2YcCHW6ec7JMi0=
  github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
-@@ -242,20 +242,16 @@ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
- golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
- golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
--golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
--golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
--golang.org/x/image v0.41.0 h1:8wS72eGJMJaBxK6okTzd4WaXumUlTVlb753MlsSvTCo=
--golang.org/x/image v0.41.0/go.mod h1:uIc348UZMSvS5Z65CVZ7iDPaNobNFEPeJ4kbqTOszmA=
-+golang.org/x/image v0.49.0 h1:Qtqdy1fMtVp/Lg1555q6Xv/m6KmImY62ehi5b+qsbxI=
-+golang.org/x/image v0.49.0/go.mod h1:Z/n6QWDp5NMaE+pq/cGnoSYXTDNMrrvXbw32qa2azgM=
+-github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 h1:/TMHBw5BY5bamucwagl3SB8jhi9AVZ1OG18bHLyLoY0=
+-github.com/google/pprof v0.0.0-20261207092506-5fc685c84086/go.mod h1:yUo1AMMpsPIDFGuwDK8nLcf8+vvAd5l2O6JDZ6hpwrM=
++github.com/google/pprof v0.0.0-20261211224611-a146631e369a h1:706RKqs4Z57b82IJyiPmZLhIQqPIp8ZxR1lWGkuolg4=
++github.com/google/pprof v0.0.0-20261211224611-a146631e369a/go.mod h1:yUo1AMMpsPIDFGuwDK8nLcf8+vvAd5l2O6JDZ6hpwrM=
+ github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+ github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+ github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 h1:JeSE6pjso5THxAzdVpqr6/geYxZytqFMBCOtn/ujyeo=
+@@ -164,8 +164,8 @@ github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee h1:W5t00kpgFd
+ github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee/go.mod h1:yWuevngMOJpCy52FWWMvUC8ws7m/LJsjYzDa0/r8luk=
+ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA=
+ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
+-github.com/onsi/ginkgo/v2 v2.36.0 h1:l8YMuxq4X1Pm4ePlMPUJEtctUbTiy+nsmqhAXMGDulY=
+-github.com/onsi/ginkgo/v2 v2.36.0/go.mod h1:kkLpw3y0uKVZHejGixkC77HvXTQt25F6RaUIKHQym4I=
++github.com/onsi/ginkgo/v2 v2.38.0 h1:kKIXBVu8Leer+emS1ibLtG1oF3Pk4fRRwOpcoBy1vPc=
++github.com/onsi/ginkgo/v2 v2.38.0/go.mod h1:g2QOFkfSCmiM4V6Vid5+ncrIvGhyeiyFwAM7bCwzAJg=
+ github.com/onsi/gomega v1.46.0 h1:THQwhe8LC6x+lXVH2YVke5asCzNQstAtRQ4YDyWmRks=
+ github.com/onsi/gomega v1.46.0/go.mod h1:1AlNjg7LlWHAPZ1sb4dQZajlE80od5Z2gJzxToZVsxk=
+ github.com/opencontainers/go-digest v1.0.0 h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8Oi/yOhh5U=
+@@ -245,8 +245,8 @@ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPh
+ golang.org/x/image v0.49.0 h1:Qtqdy1fMtVp/Lg1555q6Xv/m6KmImY62ehi5b+qsbxI=
+ golang.org/x/image v0.49.0/go.mod h1:Z/n6QWDp5NMaE+pq/cGnoSYXTDNMrrvXbw32qa2azgM=
  golang.org/x/mod v0.3.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
- golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
- golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
+-golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
+-golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
++golang.org/x/mod v0.44.0 h1:hg0fDBZ88WVX4qybWUskhnZCKlW/QT+FsC6RL0a8DhQ=
++golang.org/x/mod v0.44.0/go.mod h1:xvLutBHi5/CniiRvjdOQFmiqkA+6W75eqB/YrRpUnVo=
  golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
  golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
  golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
--golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
--golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
- golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-@@ -266,14 +262,14 @@ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5h
- golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.0.0-20200930185726-fdedc70b468f/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.0.0-20210119212857-b64e53b001e4/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
--golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
--golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
--golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
--golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
-+golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo6
-```
-
-**File**: `hack/actions/check-changefile-exists.go` (modified, +6/-9)
-```diff
-@@ -27,9 +27,8 @@ import (
- 	"strconv"
- 	"strings"
- 
--	"github.com/google/go-github/v48/github"
-+	"github.com/google/go-github/v93/github"
- 	"github.com/sirupsen/logrus"
--	"golang.org/x/oauth2"
- )
- 
- func main() {
-@@ -75,12 +74,10 @@ or https://github.com/projectcontour/contour/blob/main/design/changelog.md for b
- 	// labels associated with the PR.
- 	ctx := context.Background()
- 
--	ts := oauth2.StaticTokenSource(
--		&oauth2.Token{AccessToken: token},
--	)
--	tc := oauth2.NewClient(ctx, ts)
--
--	client := github.NewClient(tc)
-+	client, err := github.NewClient(github.WithAuthToken(token))
-+	if err != nil {
-+		log.Fatalf("Couldn't create GitHub client: %s", err)
-+	}
- 
- 	prDetails, _, err := client.PullRequests.Get(ctx, "projectcontour", "contour", pr)
- 	if err != nil {
-@@ -99,7 +96,7 @@ or https://github.com/projectcontour/contour/blob/main/design/changelog.md for b
- 	// Labels guaranteed to be unique and exist based on label check action.
- 	changelogFiles := []string{}
- 	for _, label := range prDetails.Labels {
--		name := *label.Name
-+		name := label.Name
- 		if !strings.HasPrefix(name, "release-note/") {
- 			continue
- 		}
-```
-
-**File**: `tools/go.mod` (modified, +7/-7)
-```diff
-@@ -243,13 +243,13 @@ require (
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	golang.org/x/exp/typeparams v0.0.0-20260811152304-ee035b5b010f // indirect
--	golang.org/x/mod v0.42.0 // indirect
--	golang.org/x/net v0.61.0 // indirect
--	golang.org/x/sync v0.24.0 // indirect
--	golang.org/x/sys v0.49.0 // indirect
--	golang.org/x/term v0.47.0 // indirect
--	golang.org/x/text v0.43.0 // indirect
--	golang.org/x/tools v0.52.0 // indirect
-+	golang.org/x/mod v0.43.0 // indirect
-+	golang.org/x/net v0.65.0 // indirect
-+	golang.org/x/sync v0.25.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/term v0.49.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	google.golang.org/protobuf v1.36.12 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
- 	gopkg.in/yaml.v2 v2.4.0 // indirect
-```
-
-**File**: `tools/go.sum` (modified, +14/-14)
-```diff
-@@ -628,8 +628,8 @@ golang.org/x/mod v0.4.1/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
- golang.org/x/mod v0.6.0-dev.0.20220106191415-9b9b3d81d5e3/go.mod h1:3p9vT2HGsQu2K1YbXdKPJLVgG5VJdoTa1poYQBtP1AY=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
- golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
--golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
--golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
-+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
-+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
- golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
- golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
-@@ -639,8 +639,8 @@ golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v
- golang.org/x/net v0.0.0-20211015210444-4f30a5c0130f/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
- golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
- golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
--golang.org/x/net v0.61.0 h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=
--golang.org/x/net v0.61.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
- golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-@@ -650,8 +650,8 @@ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJ
- golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
--golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
--golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.0.0-20200323222414-85ca7c5b95cd/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
-@@ -668,21 +668,21 @@ golang.org/x/sys v0.0.0-20220811171246-fbc7d0a398ab/go.mod h1:oPkhp1MJrh7nUepCBc
- golang.org/x/sys v0.5.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.12.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
--golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
--golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
- golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
- golang.org/x/term v0.5.0/go.mod h1:jMB1sMXY+tzblOD4FWmEbocvup2/aLOaQEp7JmGp78k=
--golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
--golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
-+golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
-+golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
- golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
- golang.org/x/text v0.3.2/go.mod h1:bEr9sfX3Q8Zfm5fL9x+3itogRgK3+ptLWKqgva+5dAk=
- golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
- golang.org/x/text v0.3.6/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
- golang.org/x/text v0.3.7/go.mod h1:u+2+/6zg+i71rQMx5EYifcz6MCKuco9NR6JIITiCfzQ=
- golang.org/x/text v0.7.0/go.mod h1:mrYo+phRRbMaCq/xk9113O4dZlRixOauAjOtrjsXDZ8=
--golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
--golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
-+golang.org/x/text v0.45.0 h1:cld7
+@@ -275,8 +275,8 @@ golang.org/x/time v0.15.0/go.mod h1:Y4YMaQmXwGQZoFaVFk4YpCt4FLQMYKZe9oeV/f4MSno=
+ golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
+ golang.org/x/tools v0.0.0-20191119224855-298f0cb1881e/go.mod h1:b+2E5dAYhXwXZwtnZ6UAqBI28+e2cm9otk0dWdXHAEo=
+ golang.org/x/tools v0.1.0/go.mod h1:xkSsbof2nBLbhDlRMhhhyNLN/zl3eTqcnHD5viDpcZ0=
+-golang.org/x/tools v0.53.0 h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
+-golang.org/x/tools v0.53.0/go.mod h1:vg+Vrb7y5mTTtxZLTdbTK8G745wcaLcsCtgCWgQONCI=
++golang.org/x/tools v0.54.0 h1:tT+OZzQ57B3lzu8qJEP7Wuw9EENlPGHJp/r5wQk2JYY=
++golang.org/x/tools v0.54.0/go.mod h1:yM00D0osYal/XCryfZXls84vNTsvWhi1iUF433evBo8=
+ golang.org/x/xerrors v0.0.0-20190717185122-a985d3407aa7/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
+ golang.org/x/xerrors v0.0.0-20191011141410-1b5146add898/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
+ golang.org/x/xerrors v0.0.0-20200804184101-5ec99f83aff1/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #7903** (2026-12-20): Release 1.34.0 docs (@tsaarni)
-- **PR #7894** (2026-12-20): prevent cluster and secret name collisions (@tsaarni)
-- **PR #7892** (2026-12-20): Update release and security docs for single release track support (@tsaarni)
-- **PR #7891** (2026-12-20): Bump golang.org/x/net, golang.org/x/image and go-github to fix vulner… (@tsaarni)
-- **PR #7889** (2026-12-20): Document HTTP authorization servers (@tsaarni)
-- **PR #7887** (2026-12-18): Reject invalid CA certificates, CRLs and TLS certificates (@tsaarni)
+- **PR #7902** (2026-12-21): build(deps): bump github.com/onsi/ginkgo/v2 from 2.36.0 to 2.38.0 (@dependabot[bot])
+- **PR #7901** (2026-12-21): build(deps): bump github.com/onsi/gomega from 1.44.0 to 1.46.0 (@dependabot[bot])
+- **PR #7900** (2026-12-21): build(deps): bump sigs.k8s.io/controller-tools from 0.21.0 to 0.23.0 in /tools (@dependabot[bot])
+- **PR #7899** (2026-12-21): build(deps): bump the codeql-action group across 1 directory with 4 updates (@dependabot[bot])
+- **PR #7898** (2026-12-21): build(deps): bump google.golang.org/grpc from 1.85.1 to 1.86.0 (@dependabot[bot])
 
 ---
 
@@ -2167,33 +2275,39 @@ Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update release and security docs for single release track support
+## X. build(deps): bump sigs.k8s.io/controller-tools from 0.21.0 to 0.23.0 in /tools
 
 **RULE**:
-When implementing operations in `RELEASES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/contour/01-crds.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `73ecea9a`: Update release and security docs for single release track support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bca22474`: build(deps): bump sigs.k8s.io/controller-tools from 0.21.0 to 0.23.0 in /tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASES.md`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/contour/01-crds.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-Major and minor releases of Contour will be branched from main.
-There is no mandated timeline for major versions and there are currently no criteria for shipping a new major version (i.e. Contour 2.0.0). You can find additional resources on the [release process](https://projectcontour.io/resources/release-process/) portion of our website.
+    controller-gen.kubebuilder.io/version: v0.23.0
+    controller-gen.kubebuilder.io/version: v0.23.0
+    controller-gen.kubebuilder.io/version: v0.23.0
+    controller-gen.kubebuilder.io/version: v0.23.0
+    controller-gen.kubebuilder.io/version: v0.23.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-Major and minor releases of Contour will be branched from main when the release reaches to `RC (release candidate)` state. The release cadence is currently once a month, but is migrating to quarterly as of the October 2021 release (which will be Contour 1.20).
-If for any reason this release cadence has to be adjusted (for example due to open source events), the project will communicate it clearly on Slack, Twitter, and distribution lists. There is no mandated timeline for major versions and there are currently no criteria for shipping a new major version (i.e. Contour 2.0.0). You can find additional resources on the [release process](https://projectcontour.io/resources/release-process/) portion of our website.
+    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.21.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `73ecea9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bca22474` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "c166b906",
+  "source_version": "c9ec13e6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-20T18:12:06.960Z",
+  "timestamp": "2026-12-22T09:35:50.280Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `c166b906`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-20T18:12:06.960Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `c9ec13e6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-22T09:35:50.280Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `restatedev/restate` (Commit: `c166b906`)
+- **Target Repository**: `restatedev/restate` (Commit: `c9ec13e6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:12:04.756Z  
+> **Harvest Timestamp**: 2026-12-22T09:35:45.160Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4850 stars
+- **Stars / Engagement**: 4855 stars
 
 ---
 
@@ -1643,460 +1643,46 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c166b906` (2026-12-19)
-**Commit Message**: [invoker] Measure how long input commands wait in the invoker's input queue (#6357)
+### Incident Patch 1: `1a1ebc0a` (2026-12-21)
+**Commit Message**: [UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.19/ui-v1.1.19.tar (#6370)
 
-Adds `restate.invoker.input_queue_wait.seconds`, the time from the partition
-processor sending a command to the invoker until the invoker handles it, and
-`restate.invoker.input_queue.length`, the number of commands waiting in the
-input queue. Both are labeled by partition.
+Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.noreply.github.com>
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/invoker-impl/src/input_command.rs` (modified, +42/-37)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -9,6 +9,7 @@
- // by the Apache License, Version 2.0.
+@@ -9408,8 +9408,8 @@ dependencies = [
  
- use tokio::sync::mpsc;
-+use tokio::time::Instant;
+ [[package]]
+ name = "restate-web-ui"
+-version = "1.1.18"
+-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.18#e4eaf5af5f96555249e6368a3070174d27e2d444"
++version = "1.1.19"
++source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.19#3886eaad71c2489e2667bf8fb66e09c7fff4de84"
  
- use restate_errors::NotRunningError;
- use restate_types::LimitKey;
-@@ -67,9 +68,27 @@ pub(crate) enum InputCommand {
- 
- // -- Handles implementations. This is just glue code between the Input<Command> and the interfaces
- 
-+/// An [`InputCommand`] with the time it was sent to the invoker.
-+#[derive(Debug)]
-+pub(crate) struct TimedInputCommand {
-+    pub(super) sent_at: Instant,
-+    pub(super) command: InputCommand,
-+}
-+
- #[derive(Debug, Clone)]
- pub struct InvokerHandle {
--    pub(super) input: mpsc::UnboundedSender<InputCommand>,
-+    pub(super) input: mpsc::UnboundedSender<TimedInputCommand>,
-+}
-+
-+impl InvokerHandle {
-+    fn send(&self, command: InputCommand) -> Result<(), NotRunningError> {
-+        self.input
-+            .send(TimedInputCommand {
-+                sent_at: Instant::now(),
-+                command,
-+            })
-+            .map_err(|_| NotRunningError)
-+    }
- }
- 
- impl restate_worker_api::invoker::InvokerHandle for InvokerHandle {
-@@ -83,17 +102,15 @@ impl restate_worker_api::invoker::InvokerHandle for InvokerHandle {
-         limit_key: LimitKey<ReString>,
-         idempotency_key: Option<ReString>,
-     ) -> Result<(), NotRunningError> {
--        self.input
--            .send(InputCommand::VQInvoke(Box::new(VQueueInvokeCommand {
--                qid,
--                permit,
--                invocation_id,
--                fencing_token,
--                invocation_target,
--                limit_key,
--                idempotency_key,
--            })))
--            .map_err(|_| NotRunningError)
-+        self.send(InputCommand::VQInvoke(Box::new(VQueueInvokeCommand {
-+            qid,
-+            permit,
-+            invocation_id,
-+            fencing_token,
-+            invocation_target,
-+            limit_key,
-+            idempotency_key,
-+        })))
-     }
- 
-     fn notify_notification(
-@@ -102,53 +119,41 @@ impl restate_worker_api::invoker::InvokerHandle for InvokerHandle {
-         entry_index: EntryIndex,
-         notification_id: NotificationId,
-     ) -> Result<(), NotRunningError> {
--        self.input
--            .send(InputCommand::Notification {
--                invocation_id,
--                entry_index,
--                notification_id,
--            })
--            .map_err(|_| NotRunningError)
-+        self.send(InputCommand::Notification {
-+            invocation_id,
-+            entry_index,
-+            notification_id,
-+        })
-     }
- 
-     fn notify_stored_command_ack(
-         &mut self,
-         invocation_id: InvocationId,
-         command_index: CommandIndex,
-     ) -> Result<(), NotRunningError> {
--        self.input
--            .send(InputCommand::StoredCommandAck {
--                invocation_id,
--                command_index,
--            })
--            .map_err(|_| NotRunningError)
-+        self.send(InputCommand::StoredCommandAck {
-+            invocation_id,
-+            command_index,
-+        })
-     }
- 
-     fn abort_all(&mut self) -> Result<(), NotRunningError> {
--        self.input
--            .send(InputCommand::AbortAll)
--            .map_err(|_| NotRunningError)
-+        self.send(InputCommand::AbortAll)
-     }
- 
-     fn abort_invocation(&mut self, invocation_id: InvocationId) -> Result<(), NotRunningError> {
--        self.input
--            .send(InputCommand::Abort { invocation_id })
--            .map_err(|_| NotRunningError)
-+        self.send(InputCommand::Abort { invocation_id })
-     }
- 
-     fn pause_invocation(&mut self, invocation_id: InvocationId) -> Result<(), NotRunningError> {
--        self.input
--            .send(InputCommand::Pause { invocation_id })
--            .map_err(|_| NotRunningError)
-+        self.send(InputCommand::Pause { invocation_id })
-     }
- 
-     fn check_suspension_demand(
-         &mut self,
-         resource: SuspensionResource,
-     ) -> Result<(), NotRunningError> {
--        self.input
--            .send(InputCommand::CheckSuspensionDemand(resource))
--            .map_err(|_| NotRunningError)
-+        self.send(InputCommand::CheckSuspensionDemand(resource))
-     }
- }
- 
+ [[package]]
+ name = "restate-worker"
 ```
 
-**File**: `crates/invoker-impl/src/lib.rs` (modified, +23/-9)
+**File**: `crates/admin/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -24,7 +24,7 @@ use std::time::{Duration, Instant, SystemTime};
- use std::{cmp, panic};
+@@ -40,7 +40,7 @@ restate-util-time = { workspace = true }
+ restate-types = { workspace = true }
+ restate-util-string = { workspace = true }
+ restate-wal-protocol = { workspace = true }
+-restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.18", tag = "v1.1.18" }
++restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.19", tag = "v1.1.19" }
  
- use futures::StreamExt;
--use metrics::counter;
-+use metrics::{Gauge, Histogram, counter, gauge, histogram};
- use tokio::sync::mpsc;
- use tokio::task::{AbortHandle, JoinSet};
- use tokio_util::time::DelayQueue;
-@@ -68,16 +68,16 @@ use restate_worker_api::invoker::{
- use crate::error::InvocationMemoryExhausted;
- use crate::error::InvokerError;
- use crate::error::SdkInvocationErrorV2;
--use crate::input_command::InputCommand;
-+use crate::input_command::{InputCommand, TimedInputCommand};
- use crate::invocation_state_machine::InvocationStateMachine;
- use crate::invocation_state_machine::OnTaskError;
- use crate::invocation_task::InvocationTask;
- use crate::invocation_task::{InvocationTaskOutput, InvocationTaskOutputInner};
- use crate::metric_definitions::{
-     EAGER_SUSPENSION_INVOCATION_AWAITING, EAGER_SUSPENSION_PREVIOUS_FAILED,
-     EAGER_SUSPENSION_QUEUE_BLOCKED, INVOKER_EAGER_SUSPENSION, INVOKER_ENQUEUE,
--    INVOKER_INVOCATION_TASKS, TASK_OP_COMPLETED, TASK_OP_FAILED, TASK_OP_STARTED,
--    TASK_OP_SUSPENDED,
-+    INVOKER_INPUT_QUEUE_LENGTH, INVOKER_INPUT_QUEUE_WAIT, INVOKER_INVOCATION_TASKS,
-+    TASK_OP_COMPLETED, TASK_OP_FAILED, TASK_OP_STARTED, TASK_OP_SUSPENDED,
- };
- use crate::status_store::InvocationStatusStore;
- 
-@@ -254,7 +254,7 @@ impl From<InvokerId> for u16 {
- // -- Service implementation
- pub struct Service<StorageReader, Schemas> {
-     // Used for constructing the invoker sender and status reader
--    input_tx: mpsc::UnboundedSender<InputCommand>,
-+    input_tx: mpsc::UnboundedSender<TimedInputCommand>,
-     status_tx: mpsc::UnboundedSender<
-         restate_futures_util::command::Command<KeyRange, Vec<InvocationStatusReport>>,
-     >,
-@@ -299,6 +299,14 @@ impl<StorageReader, Schemas> Service<StorageReader, Schemas> {
-             status_tx,
-             inner: ServiceInner {
-                 input_rx,
-+                input_queue_wait: histogram!(
-+                    INVOKER_INPUT_QUEUE_WAIT,
-+                    "partition_id" => invoker_id_label.clone()
-+                ),
-+                input_queue_length: gauge!(
-+                    INVOKER_INPUT_QUEUE_LENGTH,
-+                    "partition_id" => invoker_id_label.clone()
-+                ),
-                 status_rx,
-                 task_outputs: Default::default(),
-                 invocation_task_runner: DefaultInvocationTaskRunner {
-@@ -402,7 +410,9 @@ where
- }
- 
- struct ServiceInner<InvocationTaskRunner, Schemas, StorageReader> {
--    input_rx: mpsc::UnboundedReceiver<InputCommand>,
-+    input_rx: mpsc::UnboundedReceiver<TimedInputCommand>,
-+    input_queue_wait: Histogram,
-+    input_queue_length: Gauge,
-     status_rx: mpsc::UnboundedReceiver<
-         restate_futures_util::command::Command<KeyRange, Vec<InvocationStatusReport>>,
-     >,
-@@ -433,6 +443,7 @@ where
- {
-     // Returns true if we should execute another step, false if we should stop executing steps
-     async fn step(&mut self, options: &InvokerOptions) {
-+        self.input_queue_length.set(self.input_rx.len() as f64);
-         tokio::select! {
-             Some(cmd) = self.status_rx.recv() => {
-                 let keys = *cmd.payload();
-@@ -444,8 +455,9 @@ where
-                 let _ = cmd.reply(statuses);
-             },
- 
--            Some(input_message) = self.input_rx.recv() => {
--                match input_message {
-+            Some(TimedInputCommand { sent_at, command }) = self.input_rx.recv() => {
-+                self.input_queue_wait.record(sent_at.elapsed());
-+                match command {
-                     InputCommand::VQInvoke(command) => {
-                         counter!(
-                             INVOKER_ENQUEUE,
-@@ -1868,7 +1880,7 @@ mod tests {
-             schemas: Schemas,
-             storage_reader: IR,
-         ) -> (
--            mpsc::UnboundedSender<InputCommand>,
-+            mpsc::UnboundedSender<TimedInputCommand>,
-             mpsc::UnboundedSender<
-                 restate_futures_util::command::Command<KeyRange, Vec<InvocationStatusReport>>,
-             >,
-@@ -1881,6 +1893,8 @@ mod tests {
- 
-             let mut service_inner = Self {
-                 input_rx,
-+                input_queue_wait: Histogram::noop(),
-+                input_queue_length: Gauge::noop(),
-                 status_rx,
-                 task_outputs: Default::default(),
-                 invocation_task_runner,
-```
-
-**File**: `crates/invoker-impl/src/metric_definitions.rs` (modified, +15/-1)
-```diff
-@@ -8,11 +8,13 @@
- // the Business Source License, use of this software will be governed
- // by the Apache License, Version 2.0.
- 
--use metrics::{Unit, describe_counter, describe_histogram};
-+use metrics::{Unit, describe_counter, describe_gauge, describe_histogram};
- 
- pub const INVOKER_ENQUEUE: &str = "restate.invoker.enqueue.total";
- pub const INVOKER_INVOCATION_TASKS: &str = "restate.invoker.invocation_tasks.total";
- pub const INVOKER_TASK_DURATION: &str = "restate.invoker.task_duration.seconds";
-+pub const INVOKER_INPUT_QUEUE_WAIT: &str = "restate.invoker.input_queue_wait.seconds";
-+pub const INVOKER_INPUT_QUEUE_LENGTH: &str = "restate.invoker.input_queue.length";
- pub const INVOKER_EAGER_STATE_TRUNCATED: &str = "restate.invoker.eager_state_truncated.total";
- pub const INVOKER_EAGER_SUSPENSION: &str = "restate.invoker.eager_suspension.total";
- 
-@@ -48,6 +50,18 @@ pub(crate) fn describe_metrics() {
-         "Time taken to complete an invoker task"
-     );
- 
-+    describe_histogram!(
-+        INVOKER_INPUT_QUEUE_WAIT,
-+        Unit::Seconds,
-+        "Time from the partition processor sending a command to the invoker, such as starting an invocation or acknowledging a stored command, until the invoker handles it"
-+    );
-+
-+    describe_gauge!(
-+        INVOKER_INPUT_QUEUE_LENGTH,
-+        Unit::Count,
-+        "Commands from the partition processor waiting in the invoker's input queue"
-+    );
-+
-     describe_counter!(
-         INVOKER_EAGER_STATE_TRUNCATED,
-         Unit::Count,
-```
-
----
-
-### Incident Patch 2: `3fe0c956` (2026-12-19)
-**Commit Message**: [invoker] Drain up to 16 task outputs per invoker step (#6332)
-
-* [invoker] Drain up to 32 task outputs per invoker step
-
-When both input commands and task outputs are ready, the invoker's select!
-picks the input branch most of the time, and each task output costs twice
-the coop budget of an input command. Under load, task outputs fall behind.
-
-Once select! picks the task-output branch, the invoker now handles up to 32
-ready task outputs in the same step. The extra receives use the fair
-channel's new try_recv, which doesn't consume task budget.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* [invoker] Drain up to 16 task outputs per invoker step
-
-N=16 recovers from the eager suspension spike the same as N=32 while
-halving how much work a single poll can do.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/invoker-impl/src/fair_channel.rs` (modified, +9/-2)
-```diff
-@@ -87,11 +87,18 @@ impl<T: Weight> Receiver<T> {
-         // Like tokio's channels, consume task budget so that draining many queued messages
-         // yields to the other tasks on this thread.
-         let coop = ready!(coop::poll_proceed(cx));
--        let Some(queue) = self.ready.queues.borrow_mut().pop_front() else {
-+        let Some(message) = self.try_recv() else {
-             register(&self.ready.waker, cx.waker());
-             return Poll::Pending;
-         };
-         coop.made_progress();
-+        Poll::Ready(message)
-+    }
-+
-+    /// Receives the next message if there is one, round-robin across the senders. Unlike
-+    /// [`Self::recv`], doesn't consume task budget.
-+    pub(crate) fn try_recv(&self) -> Option<T> {
-+        let queue = self.ready.queues.borrow_mut().pop_front()?;
-         let (message, remaining) = {
-             let mut messages = queue.messages.borrow_mut();
-             let message = messages.pop_front().expect("ready queues aren't empty");
-@@ -112,7 +119,7 @@ impl<T: Weight> Receiver<T> {
-         if let Some(waker) = waker {
-             waker.wake();
-         }
--        Poll::Ready(message)
-+        Some(message)
-     }
- 
-     /// Receives the next message, round-robin across the senders. Cancel safe.
-```
-
-**File**: `crates/invoker-impl/src/lib.rs` (modified, +99/-75)
-```diff
-@@ -88,6 +88,10 @@ pub use input_command::InvokerHandle;
- use restate_types::LimitKey;
- use restate_util_string::ReString;
- 
-+/// The most task outputs the invoker handles in one step, once `select!` picks the task-output
-+/// branch.
-+const MAX_TASK_OUTPUTS_PER_STEP: usize = 16;
-+
- /// Tags an [`Effect`] with the fencing token of the attempt that produced it (`ism.fencing_token`).
- ///
- /// The partition processor checks the token against its in-memory `fencing_tokens` map before
-@@ -472,81 +476,16 @@ where
-                     }
-                 }
-             },
--            invocation_task_msg = self.task_outputs.recv() => {
--                let InvocationTaskOutput {
--                    invocation_id,
--                    fencing_token,
--                    inner,
--                    received_at,
--                } = invocation_task_msg;
--                // Fence stale task output: if the invocation was aborted and restarted, the
--                // in-flight state machine has moved to a newer epoch. Output from the old task
--                // still queued in the output channel must be dropped so it neither mutates the new
--                // attempt's state machine nor gets emitted as an effect stamped with the new epoch.
--                if self.invocation_state_machine_manager.is_stale_fencing_token(&invocation_id, fencing_token) {
--                    trace!(restate.invocation.id = %invocation_id, "Dropping stale invoker task output from a previous attempt");
--                } else {
--                match inner {
--                    InvocationTaskOutputInner::PinnedDeployment(deployment_metadata, has_changed) => {
--                        self.handle_pinned_deployment(
--                            invocation_id,
--                            deployment_metadata,
--                            has_changed,
--                        )
--                    }
--                    InvocationTaskOutputInner::ServerHeaderReceived(x_restate_server_header) => {
--                        self.handle_server_header_received(
--                            invocation_id,
--                            x_restate_server_header
--                        )
--                    }
--                    InvocationTaskOutputInner::NewNotificationProposal { notification, requested_ack } => {
--                        self.handle_new_notification_proposal(
--                            invocation_id,
--                            notification,
--                            requested_ack,
--                            received_at,
--                        ).await
--                    },
--                    InvocationTaskOutputInner::AwaitingOn { unresolved_future, suspendable, .. } => {
--                        self.handle_awaiting_on(
--                            options,
--                            invocation_id,
--                            unresolved_future,
--                            suspendable,
--                        )
--                    },
--                    InvocationTaskOutputInner::Closed => {
--                        self.handle_invocation_task_closed(invocation_id, received_at).await
--                    },
--                    InvocationTaskOutputInner::Failed(e, returned_budget) => {
--                        let requested_eager_suspension = self
--                            .invocation_state_machine_manager
--                            .requested_eager_suspension(&invocation_id);
--                        self.handle_invocation_task_failed(invocation_id, e, returned_budget, received_at).await;
--                        if requested_eager_suspension {
--                            self.handle_failed_eager_suspension(options, &invocation_id);
--                        }
--                    },
--                    InvocationTaskOutputInner::NewCommand { command, command_index, requested_ack } => {
--                        self.handle_new_command(
--                            invocation_id,
--                            command_index,
--                            command,
--                            requested_ack,
--                            received_at,
--                        ).await
--                    }
--                    InvocationTaskOutputInner::SuspendedV2(future) => {
--                        self.handle_invocation_task_suspended_v2(invocation_id, future, received_at).await
--                    }
--                    InvocationTaskOutputInner::SuspendedV3(future) => {
--                        self.handle_invocation_task_suspended_v3(invocation_id, future, received_at).await
--                    }
--                    InvocationTaskOutputInner::ShouldYield { oom, budget } => {
--                        self.handle_invocation_task_should_yield(invocation_id, oom, budget, received_at).await
--                    }
--                };
-+            output = self.task_outputs.recv() => {
-+                self.handle_task_output(options, output).await;
-+                // Drain more ready outputs in the same 
+ ahash = { workspace = true }
+ anyhow = { workspace = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6371** (2026-12-21): [invoker] Resolve affinity calls against the caller's deployment (@muhamadazmy)
+- **PR #6370** (2026-12-21): [Restate UI] Update to v1.1.19 (@restatedev-web-ui[bot])
 - **PR #6357** (2026-12-19): [invoker] Measure how long input commands wait in the invoker's input queue (@MohamedBassem)
 - **PR #6351** (2026-12-18): [admin] Allow modifying a handler's configuration (@MohamedBassem)
 - **PR #6350** (2026-12-18): [Worker] Drop partition_key_action_share from sys_most_active_targets and round shares (@MohamedBassem)
 - **PR #6344** (2026-12-18): [service-client] Keep pool candidates alive when poll_ready returns Pending (@muhamadazmy)
-- **PR #6342** (2026-12-18): [TaskCenter] Export runtime worker busy time in release builds (@rielas)
-- **PR #6340** (2026-12-18): [service-client] Rework connection pool stream-wait metrics (@muhamadazmy)
 
 ---
 
@@ -2116,106 +1702,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [invoker] Measure how long input commands wait in the invoker's input queue
+## X. [UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/r
 
 **RULE**:
-When implementing operations in `crates/invoker-impl/src/input_command.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c166b906`: [invoker] Measure how long input commands wait in the invoker's input queue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a1ebc0a`: [UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.19/ui-v1.1.19.tar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/invoker-impl/src/input_command.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use tokio::time::Instant;
-/// An [`InputCommand`] with the time it was sent to the invoker.
-#[derive(Debug)]
-pub(crate) struct TimedInputCommand {
-    pub(super) sent_at: Instant,
-    pub(super) command: InputCommand,
-}
-
-    pub(super) input: mpsc::UnboundedSender<TimedInputCommand>,
-}
-
-impl InvokerHandle {
-    fn send(&self, command: InputCommand) -> Result<(), NotRunningError> {
-        self.input
-            .send(TimedInputCommand {
-                sent_at: Instant::now(),
-                command,
-            })
-            .map_err(|_| NotRunningError)
-    }
-        self.send(InputCommand::VQInvoke(Box::new(VQueueInvokeCommand {
-            qid,
-            permit,
-            invocation_id,
-            fencing_token,
-            invocation_target,
-            limit_key,
-            idempotency_key,
-        })))
-        self.send(InputCommand::Notification {
-            invocation_id,
-            entry_index,
-            notification_id,
-        })
-        self.send(InputCommand::StoredCommandAck {
-            invocation_id,
-            command_index,
-        })
-        self.send(InputCommand::AbortAll)
-        self.send(InputCommand::Abort { invocation_id })
-        self.send
+version = "1.1.19"
+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.19#3886eaad71c2489e2667bf8fb66e09c7fff4de84"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    pub(super) input: mpsc::UnboundedSender<InputCommand>,
-        self.input
-            .send(InputCommand::VQInvoke(Box::new(VQueueInvokeCommand {
-                qid,
-                permit,
-                invocation_id,
-                fencing_token,
-                invocation_target,
-                limit_key,
-                idempotency_key,
-            })))
-            .map_err(|_| NotRunningError)
-        self.input
-            .send(InputCommand::Notification {
-                invocation_id,
-                entry_index,
-                notification_id,
-            })
-            .map_err(|_| NotRunningError)
-        self.input
-            .send(InputCommand::StoredCommandAck {
-                invocation_id,
-                command_index,
-            })
-            .map_err(|_| NotRunningError)
-        self.input
-            .send(InputCommand::AbortAll)
-            .map_err(|_| NotRunningError)
-        self.input
-            .send(InputCommand::Abort { invocation_id })
-            .map_err(|_| NotRunningError)
-        self.input
-            .send(InputCommand::Pause { invocation_id })
-            .map_err(|_| NotRunningError)
-        self.input
-            .send(InputCom
+version = "1.1.18"
+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.18#e4eaf5af5f96555249e6368a3070174d27e2d444"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c166b906` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a1ebc0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

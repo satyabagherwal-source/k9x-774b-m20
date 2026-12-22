@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T09:17:33.404Z",
+  "updated_at": "2026-12-22T09:36:32.676Z",
   "statistics": {
-    "total_nodes": 1165,
-    "total_edges": 403,
+    "total_nodes": 1166,
+    "total_edges": 404,
     "domain_distribution": {
       "D": 557,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 105,
       "L": 34,
       "G": 1,
-      "F": 73,
+      "F": 74,
       "B": 15,
       "E": 3,
       "I": 24,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 390,
+      "CONSTRAINED_BY_ARCHITECTURE": 391,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -25961,6 +25961,29 @@
       ],
       "created_at": "2026-12-22T09:17:33.404Z",
       "updated_at": "2026-12-22T09:17:33.404Z"
+    },
+    "DOM-F-A6779D38": {
+      "id": "DOM-F-A6779D38",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "[UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/r",
+      "summary": "Prevents defects observed in production commit `1a1ebc0a`: [UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/re -> When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concur",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://restatedev-restate/restatedev-restate-learnings.md",
+        "source_version": "c9ec13e6",
+        "observed_at": "2026-12-22T09:35:48.187Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (restatedev-restate)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-22T09:36:32.675Z",
+      "updated_at": "2026-12-22T09:36:32.675Z"
     }
   },
   "edges": [
@@ -29993,6 +30016,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-37496605 [D] with Domain M",
       "created_at": "2026-12-22T07:36:02.888Z"
+    },
+    {
+      "id": "EDGE-C2ECA6FC6666",
+      "sourceId": "DOM-F-A6779D38",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-A6779D38 [F] with Domain G",
+      "created_at": "2026-12-22T09:36:32.675Z"
     }
   ]
 }

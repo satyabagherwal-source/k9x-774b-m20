@@ -21015,3 +21015,8 @@ Every entry in this ledger must capture:
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `fa575298` | Multi-dimensional audit evidence | 2026-12-22T09:14:41.322Z |
 | `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-12-22T09:16:52.195Z |
 | `learn-dom-h-55889a35` | `project://hf-fastvideo-fasth3-omni-comfy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | 2026-12-22T09:17:33.409Z |
+| `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-22T09:35:46.571Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `c9ec13e6` | Multi-dimensional audit evidence | 2026-12-22T09:35:49.876Z |
+| `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `bca22474` | Multi-dimensional audit evidence | 2026-12-22T09:35:56.660Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `34a53e09` | Multi-dimensional audit evidence | 2026-12-22T09:35:59.121Z |
+| `learn-dom-f-a6779d38` | `project://restatedev-restate` | `c9ec13e6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-22T09:36:32.680Z |

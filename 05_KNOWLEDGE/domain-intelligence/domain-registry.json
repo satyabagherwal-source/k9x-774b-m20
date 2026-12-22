@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T09:17:42.274Z",
-  "total_records": 4616,
+  "last_updated": "2026-12-22T09:36:42.337Z",
+  "total_records": 4617,
   "domains": {
     "A": {
       "total": 57,
@@ -1644,7 +1644,7 @@
       ]
     },
     "F": {
-      "total": 216,
+      "total": 217,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1861,7 +1861,8 @@
         "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva",
         "domain_intelligence-design-intelligence-kubai087-kubai-icons-core-invariants",
         "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants",
-        "DOM-F-1FDCF823"
+        "DOM-F-1FDCF823",
+        "DOM-F-A6779D38"
       ]
     },
     "G": {
@@ -11982,8 +11983,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "ccc00292e1c856edbbb595c2565297acdceceff3ab4b2db7f5da076364548854",
-      "created_at": "2026-12-22T02:25:59.293Z"
+      "content_hash": "d8f9feff88f922a069a6a2c311c867cfc8a336d94ebc4d1f962442f4df9e6db3",
+      "created_at": "2026-12-22T09:35:59.833Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -16074,8 +16075,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "d2b27831631a55b0d7698c5e774377ace61892984285c82392863fc18c5010df",
-      "created_at": "2026-12-20T18:12:07.319Z"
+      "content_hash": "bac2deebe3c9ee7452f2954108fd923acd922b781ce0caa61e94c2a0f18fee62",
+      "created_at": "2026-12-22T09:35:50.722Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -16151,8 +16152,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "cf09c9a3c02974d968fe87ae7b707102f6a7c43728a1be3aabedd0f8cabb3e69",
-      "created_at": "2026-12-20T18:12:16.867Z"
+      "content_hash": "5f8d4ddc628cfa0cf658378a6fb7bdc4f63853b75220970ab23dfdf91dbd0f8b",
+      "created_at": "2026-12-22T09:36:36.827Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -31185,8 +31186,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-research-knowledge-intelligence-baidu-unlimited-ocr-2-c.md",
       "repository": "baidu/Unlimited-OCR-2",
-      "content_hash": "be79101e1977d86479481f8160159a60c5287de057a8c2d5334d4d1c20a9fd25",
-      "created_at": "2026-12-16T14:20:59.744Z"
+      "content_hash": "677b1778239ec314d3527424f7eaa1aa4436e71ed0c013359de7bfc83f6232d1",
+      "created_at": "2026-12-22T09:35:47.035Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian",
@@ -31194,8 +31195,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-learnings-research-knowledge-intelligence-hf-baidu-unli.md",
       "repository": "hf-baidu-unlimited-ocr-2-learnings",
-      "content_hash": "85f9e4d980840f09d706ddeea923174775cafe464838bbede1705f1be5124956",
-      "created_at": "2026-12-16T14:21:14.933Z"
+      "content_hash": "ac7e2783e1a2b2a3eceb016836c6b4e6459b2b441109f68b21053b19cffc7119",
+      "created_at": "2026-12-22T09:36:38.003Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants",
@@ -33463,8 +33464,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "4a79cd8ae768238753276a6ccb4e38bc4e5507808ca893e3eb93f81e07419cb7",
-      "created_at": "2026-12-21T05:29:49.550Z"
+      "content_hash": "8aab927833300a89aad34a9fd515e4683abe4311f745c8943d81a1102d04d6b6",
+      "created_at": "2026-12-22T09:35:57.396Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -33472,8 +33473,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "0fea1dad5fcbc464e78939482d1a91d27b98627b7dfed93e076cba55157d3a53",
-      "created_at": "2026-12-21T05:30:04.820Z"
+      "content_hash": "2a5d3882608c12633c9cae1a5d1a4c69e4b0c8a95bfc10a5f1cfcfa2cf050bb5",
+      "created_at": "2026-12-22T09:36:42.337Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",
@@ -83432,6 +83433,48 @@
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
       "content_hash": "61cc23f2faf3264b2eef08dbe756e1f22d14263e9a12b0b58ebb05ff7028ecc3",
       "created_at": "2026-12-22T09:17:35.729Z"
+    },
+    "DOM-F-A6779D38": {
+      "record_id": "DOM-F-A6779D38",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "[UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/r",
+      "content": "When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "625d2c4e0edab724a001e96bc7857af50867f8e4696f9e3f8c7525f799d2f17b",
+      "summary": "Prevents defects observed in production commit `1a1ebc0a`: [UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/re -> When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concur",
+      "provenance": {
+        "source_uri": "project://restatedev-restate/restatedev-restate-learnings.md",
+        "source_version": "c9ec13e6",
+        "observed_at": "2026-12-22T09:35:48.187Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (restatedev-restate)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of restatedev-restate"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T09:36:32.625Z"
     }
   }
 }

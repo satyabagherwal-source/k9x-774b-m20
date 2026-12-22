@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T09:16:52.207Z",
+  "last_updated": "2026-12-22T09:35:59.131Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "8577f16dd12b357bad574ee6b6c298090b723c70cc3465b4c6954358dc1eae93",
-      "verified_at": "2026-12-22T02:25:58.575Z",
+      "content_hash": "9a3f378db9d0bbf1371b0a1c56f2af873ae8d07f678e63e98ba8978b56ea1934",
+      "verified_at": "2026-12-22T09:35:59.130Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T02:25:58.575Z"
+      "last_updated": "2026-12-22T09:35:59.130Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -10251,14 +10251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectcontour-contour",
-      "content_hash": "45cc30af94c6974d4e1014ecb7e3662f4c83478c4ecc325632ae953ace16b809",
-      "verified_at": "2026-12-21T05:29:48.649Z",
+      "content_hash": "c1fe4f668ee5bb3e440a568026ff0963b97d52d0890f96a6795e3ef9af937494",
+      "verified_at": "2026-12-22T09:35:56.671Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:29:48.649Z"
+      "last_updated": "2026-12-22T09:35:56.671Z"
     },
     "topoteretes/cognee": {
       "repository": "topoteretes/cognee",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "694dbfca3be7e940d651904bc76a3f90fe6dbb41a93d6dfe74606b17cb13bea4",
-      "verified_at": "2026-12-20T18:12:06.612Z",
+      "content_hash": "e01b1d176e0c04050eb68503caf7a0b45565931f0e169836a4da516eee50e088",
+      "verified_at": "2026-12-22T09:35:49.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T18:12:06.612Z"
+      "last_updated": "2026-12-22T09:35:49.884Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -16401,14 +16401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr-2",
-      "content_hash": "f479232f1971272bf0fa2a89644bd0443f92eb05f176b2cb658d2729477d0772",
-      "verified_at": "2026-12-16T14:20:59.249Z",
+      "content_hash": "cdecae1b3c88c447fac9a7bd4c1c091b997abd5ef7d27dcc34e0fde24165135a",
+      "verified_at": "2026-12-22T09:35:46.580Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T14:20:59.249Z"
+      "last_updated": "2026-12-22T09:35:46.580Z"
     },
     "Joooook/12306-mcp": {
       "repository": "Joooook/12306-mcp",

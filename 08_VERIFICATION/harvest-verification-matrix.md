@@ -20982,3 +20982,8 @@
 | `CYCLE-20261222-MIP0` | `2026-12-22T09:14:41.316Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15424` | Yes (`a17115ff...`) |
 | `CYCLE-20261222-PBOE` | `2026-12-22T09:16:52.190Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15425, Rule 15426, Rule 15427` | Yes (`1fe02913...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T09:17:33.409Z` | `hf-fastvideo-fasth3-omni-comfy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-55889A35` [Domain H] | Yes (`1d31cef5...`) |
+| `CYCLE-20261222-DMYU` | `2026-12-22T09:35:46.566Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`cdecae1b...`) |
+| `CYCLE-20261222-DPIN` | `2026-12-22T09:35:49.871Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15428` | Yes (`e01b1d17...`) |
+| `CYCLE-20261222-DUR3` | `2026-12-22T09:35:56.655Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15429` | Yes (`c1fe4f66...`) |
+| `CYCLE-20261222-DWNG` | `2026-12-22T09:35:59.116Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15430` | Yes (`9a3f378d...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T09:36:32.680Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-A6779D38` [Domain F] | Yes (`625d2c4e...`) |
