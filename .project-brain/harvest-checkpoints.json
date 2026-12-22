@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T08:06:22.369Z",
+  "last_updated": "2026-12-22T08:30:26.724Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ee6f1dc48b50ad11e1b24ec619719c90707d935d7dd1a48a5b638dd0bc007665",
-      "verified_at": "2026-12-22T00:41:29.159Z",
+      "content_hash": "fbd4fc04f5d4119f6fb75728ef33fce5336ba120827278cd2e70ce9e906ac005",
+      "verified_at": "2026-12-22T08:22:08.437Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T00:41:29.159Z"
+      "last_updated": "2026-12-22T08:22:08.437Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "2772a33c3a63c580f6bab36b433d574f79b0cceee66f312390363455d180541f",
-      "verified_at": "2026-12-18T21:20:32.409Z",
+      "content_hash": "a01ad8cd82508b49b70de553ccd0b65e3a1638515c5890cd1b8cb5a9a4d7ab04",
+      "verified_at": "2026-12-22T08:30:26.724Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T21:20:32.409Z"
+      "last_updated": "2026-12-22T08:30:26.724Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "8a81d7031b8bf3ddd4371e0434ff3d5844f114e6097ae76a7af1da6c31a02611",
-      "verified_at": "2026-12-20T17:34:01.107Z",
+      "content_hash": "96813b7c6cc02f2773d53a370008475e6b9374430f50902bcee641033ea86608",
+      "verified_at": "2026-12-22T08:21:55.124Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T17:34:01.107Z"
+      "last_updated": "2026-12-22T08:21:55.124Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -13956,14 +13956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-0xcub3-wblock",
-      "content_hash": "761c5d39629e2fe9d7415592f7a00eee51c0136d0ab77480c63ac28bd36ecf9f",
-      "verified_at": "2026-12-18T22:17:20.224Z",
+      "content_hash": "22fcdd79c84850f83162a970563b6451f4bee988a7d7af4a4cc25e63c5aeb33a",
+      "verified_at": "2026-12-22T08:22:01.757Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T22:17:20.224Z"
+      "last_updated": "2026-12-22T08:22:01.757Z"
     },
     "ArchiveBox/ArchiveBox": {
       "repository": "ArchiveBox/ArchiveBox",
@@ -16251,14 +16251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "content_hash": "7c04a526c7343ffdaabf43014fc7c046565fba5e70bfd52b142c9cb56cdb8971",
-      "verified_at": "2026-12-16T13:19:24.820Z",
+      "content_hash": "c4b004331ea93f71dbf649664d730d02ee271941f23915d7e6d90ad3ada23635",
+      "verified_at": "2026-12-22T08:22:03.863Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T13:19:24.820Z"
+      "last_updated": "2026-12-22T08:22:03.863Z"
     },
     "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB": {
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",

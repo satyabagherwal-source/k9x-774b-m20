@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T08:07:02.632Z",
+  "updated_at": "2026-12-22T08:30:38.069Z",
   "stats": {
-    "total_discovered": 21635,
-    "approved_pending_harvest": 20570,
+    "total_discovered": 21645,
+    "approved_pending_harvest": 20578,
     "harvested_count": 0,
-    "rejected_count": 1065,
+    "rejected_count": 1067,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20515,
+      "COMMUNITY_AND_EXPERT": 20525,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -468546,6 +468546,213 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md",
         "fileName": "hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md"
+      }
+    },
+    "SRC-F38936F2EEA4": {
+      "id": "SRC-F38936F2EEA4",
+      "url": "https://github.com/signpath/github-action-submit-signing-request",
+      "title": "https://github.com/signpath/github-action-submit-signing-request",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:30:32.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
+        "fileName": "domcyrus-rustnet-learnings.md"
+      }
+    },
+    "SRC-9D24259F9E23": {
+      "id": "SRC-9D24259F9E23",
+      "url": "https://github.com/signpath/github-action-submit-signing-request/releases",
+      "title": "https://github.com/signpath/github-action-submit-signing-request/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:30:32.364Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
+        "fileName": "domcyrus-rustnet-learnings.md"
+      }
+    },
+    "SRC-2DD1C0946A35": {
+      "id": "SRC-2DD1C0946A35",
+      "url": "https://github.com/signpath/github-action-submit-signing-request/compare/a2c5b60d9c75f073142b653c354b632eedce097b...f6fab66967157cd0cb21458b70a4dcf0d0c273eb",
+      "title": "https://github.com/signpath/github-action-submit-signing-request/compare/a2c5b60d9c75f073142b653c354b632eedce097b...f6fab66967157cd0cb21458b70a4dcf0d0c273eb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:30:32.551Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
+        "fileName": "domcyrus-rustnet-learnings.md"
+      }
+    },
+    "SRC-6328C3C7A300": {
+      "id": "SRC-6328C3C7A300",
+      "url": "https://github.com/user-attachments/assets/b09b9d42-36d4-4ae4-86f2-9709d200c9c8",
+      "title": "https://github.com/user-attachments/assets/b09b9d42-36d4-4ae4-86f2-9709d200c9c8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:30:36.774Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-94DE0C37FCFB": {
+      "id": "SRC-94DE0C37FCFB",
+      "url": "http://*/*",
+      "title": "http://*/*",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS",
+        "ANONYMOUS_OR_MISSING_PUBLISHER"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-22T08:30:37.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-93274E8E8D95": {
+      "id": "SRC-93274E8E8D95",
+      "url": "https://*/*",
+      "title": "https://*/*",
+      "status": "REJECTED_ANONYMOUS_OR_MISSING_PUBLISHER",
+      "rejection_reasons": [
+        "ANONYMOUS_OR_MISSING_PUBLISHER"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-22T08:30:37.229Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-35B438E9D46D": {
+      "id": "SRC-35B438E9D46D",
+      "url": "https://raw.githubusercontent.com/0xCUB3/wBlock-userscripts/main/packages/redirect-guard/dist/redirect-guard.user.js",
+      "title": "https://raw.githubusercontent.com/0xCUB3/wBlock-userscripts/main/packages/redirect-guard/dist/redirect-guard.user.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:30:37.405Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-226B6097BFC1": {
+      "id": "SRC-226B6097BFC1",
+      "url": "https://site.example/",
+      "title": "https://site.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:30:37.604Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-DF1DD982C758": {
+      "id": "SRC-DF1DD982C758",
+      "url": "https://www.youtube.com/redirect?q=https%3A%2F%2Fstore.steampowered.com%2F&html_redirect=1",
+      "title": "https://www.youtube.com/redirect?q=https%3A%2F%2Fstore.steampowered.com%2F&html_redirect=1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:30:37.873Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-893E44CC5169": {
+      "id": "SRC-893E44CC5169",
+      "url": "https://yxsu5ufd2m.kameleoon.eu/engine.js",
+      "title": "https://yxsu5ufd2m.kameleoon.eu/engine.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:30:38.069Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
       }
     }
   }

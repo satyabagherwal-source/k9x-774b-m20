@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T08:07:03.225Z",
+  "last_updated": "2026-12-22T08:30:39.287Z",
   "total_verified_learnings": 9384,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39551,
+  "total_items": 39565,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221991,8 +221991,8 @@
       "slug": "nginx-kubernetes-ingress",
       "platform": "github",
       "source_url": "https://github.com/nginx/kubernetes-ingress",
-      "source_version": "97bd66e4",
-      "content_hash": "2772a33c3a63c580f6bab36b433d574f79b0cceee66f312390363455d180541f",
+      "source_version": "f1832325",
+      "content_hash": "a01ad8cd82508b49b70de553ccd0b65e3a1638515c5890cd1b8cb5a9a4d7ab04",
       "dossier_path": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "promoted_rules": [
@@ -222095,6 +222095,21 @@
           "number": 14845,
           "title": "Update pre-commit hook psf/black-pre-commit-mirror to v26.12.0 (main)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15417,
+          "title": "POSIX Atomic File Replacement with Syntax Verification Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15418,
+          "title": "Informer Cache Mutation Shielding Invariant (Defensive DeepCopy)",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15419,
+          "title": "Loopback Isolation for Containerized Test Clusters Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222102,7 +222117,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T21:20:32.044Z",
+      "verified_at": "2026-12-22T08:30:26.279Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222144,10 +222159,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-nginx-kubernetes-ingress-quality-verification-intelligence-nginx-kubernetes-ingr.md",
       "title": "Quality & Verification Intelligence: nginx/kubernetes-ingress Core Invariants",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "8c5b0b9d",
-      "content_hash": "907c2974e902e1f4b2d34770423a0207e7a88ecd79425bcbd238d46cfa214d4d",
+      "source_version": "f1832325",
+      "content_hash": "61befe03bbfd1cc32681a633b6cbd0ef5499407811f0f931e7f19335e39f5329",
       "domain_letter": "K",
-      "persisted_at": "2026-11-13T22:17:40.166Z"
+      "persisted_at": "2026-12-22T08:30:28.353Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nginx-kubernetes-ingress": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nginx-kubernetes-ingress",
@@ -222156,10 +222171,10 @@
       "relative_path": "08_VERIFICATION/nginx-kubernetes-ingress-verification-protocol-empirical-defect-shield-for-nginx.md",
       "title": "Verification Protocol: Empirical Defect Shield for nginx/kubernetes-ingress",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "97bd66e4",
-      "content_hash": "e104c31092179f07fd1c5d0442d76cded76897ed0553f9c4810822710350d46f",
+      "source_version": "f1832325",
+      "content_hash": "f4581af73e97c3a18688559e10d9bb0758580d316c2dff6ed7ea9b86021c1159",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T21:20:33.362Z"
+      "persisted_at": "2026-12-22T08:30:28.802Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria",
@@ -231531,8 +231546,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "e2da3d96",
-      "content_hash": "8a81d7031b8bf3ddd4371e0434ff3d5844f114e6097ae76a7af1da6c31a02611",
+      "source_version": "cb875191",
+      "content_hash": "96813b7c6cc02f2773d53a370008475e6b9374430f50902bcee641033ea86608",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -231630,6 +231645,11 @@
           "number": 15157,
           "title": "Sign Windows executables and MSI installers with SignPath",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15414,
+          "title": "bump SignPath/github-action-submit-signing-request",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231637,7 +231657,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T17:34:00.619Z",
+      "verified_at": "2026-12-22T08:21:54.550Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231679,10 +231699,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "e2da3d96",
-      "content_hash": "fad90b55866c1efd8daa74537f3188848cae9c3f4cd644d74f50abac73f1a3fc",
+      "source_version": "cb875191",
+      "content_hash": "a364dde165ca7300318fd11e06611ebcd6ee3479a0e7718a568f4e4f2447e5a8",
       "domain_letter": "B",
-      "persisted_at": "2026-12-20T17:34:02.046Z"
+      "persisted_at": "2026-12-22T08:21:55.928Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -231691,10 +231711,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "e2da3d96",
-      "content_hash": "795797e964b4306c4837e4e206df71a802e125c44353401fc1cf5cfe1b455ffd",
+      "source_version": "cb875191",
+      "content_hash": "5c7c4ba30503d4bdb07bc6484fc240f98d5f6ff5c775dc2340b16ecc15458350",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:34:02.521Z"
+      "persisted_at": "2026-12-22T08:21:56.269Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -231822,9 +231842,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "1de2c43e7f9696f61eb3afd27ae35a70c6bf4fc8e7176fb615286e86a898bbac",
+      "content_hash": "21c76136a0c0fb2dfb91711eb211f8df502dab1fa95bcb4a7f547195eb3714eb",
       "domain_letter": "B",
-      "persisted_at": "2026-12-20T17:34:21.306Z"
+      "persisted_at": "2026-12-22T08:30:34.832Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -231834,9 +231854,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "50f7812a30eb37ed93087951a23ff0165161c03484e75ff2aae794b07372ef2a",
+      "content_hash": "fa713eba24dd5145d5de2b89ffad73f4b88935a22071a18e83b28e36291287a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:34:21.706Z"
+      "persisted_at": "2026-12-22T08:30:35.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -238721,8 +238741,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "d9b01204",
-      "content_hash": "ee6f1dc48b50ad11e1b24ec619719c90707d935d7dd1a48a5b638dd0bc007665",
+      "source_version": "97968e7a",
+      "content_hash": "fbd4fc04f5d4119f6fb75728ef33fce5336ba120827278cd2e70ce9e906ac005",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239530,6 +239550,11 @@
           "number": 15367,
           "title": "Draft NUC 247 Graphviz Logic Graph Output",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15416,
+          "title": "Draft NUC 248 Interactive Graphviz Output",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239537,7 +239562,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T00:41:28.711Z",
+      "verified_at": "2026-12-22T08:22:07.961Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239591,10 +239616,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d9b01204",
-      "content_hash": "448ebb8c936727db88559a1c6d64a4fec824a6e8fa5d965d0c6e88bdb2a3569f",
+      "source_version": "97968e7a",
+      "content_hash": "e4b2a2d508391914e25663eb163bebecae437f6e573a92e9b5bb3e5def60e9c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T00:41:30.182Z"
+      "persisted_at": "2026-12-22T08:22:09.554Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241795,10 +241820,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7cac1397",
-      "content_hash": "837dae7bb0a457fc9f5cb61d7b7c79d3a58c1562d3ac9783ea4ef0eca5e9422c",
+      "source_version": "97968e7a",
+      "content_hash": "780f7cd748f63d0631ccc55824d176eeeb3389968ebfb8931d876f22b17fe0dc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T07:16:34.614Z"
+      "persisted_at": "2026-12-22T08:22:09.118Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -278715,8 +278740,8 @@
       "slug": "0xcub3-wblock",
       "platform": "github",
       "source_url": "https://github.com/0xCUB3/wBlock",
-      "source_version": "f23c6139",
-      "content_hash": "761c5d39629e2fe9d7415592f7a00eee51c0136d0ab77480c63ac28bd36ecf9f",
+      "source_version": "dedc42f7",
+      "content_hash": "22fcdd79c84850f83162a970563b6451f4bee988a7d7af4a4cc25e63c5aeb33a",
       "dossier_path": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "promoted_rules": [
@@ -278769,6 +278794,11 @@
           "number": 14851,
           "title": "validate filter-list redirects and absolute Diff-Path URLs against SS",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15415,
+          "title": "skip YouTube /redirect bounce pages and scale blocked banner on",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278776,7 +278806,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T22:17:19.756Z",
+      "verified_at": "2026-12-22T08:22:01.264Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278818,10 +278848,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "repository": "0xCUB3/wBlock",
-      "source_version": "f23c6139",
-      "content_hash": "78b7f1039ceaca6836264adc5ff65e080987f0093aae7ea12dd0cc0a606e9cc1",
+      "source_version": "dedc42f7",
+      "content_hash": "ac219a4ff76ba43946a2349959b9121d5049c04f7259fc727dbbcb649b69f6b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T22:17:21.117Z"
+      "persisted_at": "2026-12-22T08:22:02.511Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock",
@@ -278830,10 +278860,10 @@
       "relative_path": "08_VERIFICATION/0xcub3-wblock-verification-protocol-empirical-defect-shield-for-0xcub3-wblock.md",
       "title": "Verification Protocol: Empirical Defect Shield for 0xCUB3/wBlock",
       "repository": "0xCUB3/wBlock",
-      "source_version": "f23c6139",
-      "content_hash": "c506a3eea6ea3bfce1395d0e91c6821286becadf429b99f9a197ffe62fe2c7ac",
+      "source_version": "dedc42f7",
+      "content_hash": "bc265d0f2508486ddc93357ac4308cbd70f2c8cf4079e5f530dfad5a41d2a455",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:17:21.445Z"
+      "persisted_at": "2026-12-22T08:22:02.847Z"
     },
     "candidate_directive-update-cilium-runtime-builder": {
       "item_id": "candidate_directive-update-cilium-runtime-builder",
@@ -279065,9 +279095,9 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "38d8551809b002e3d322867f5e75816f792c44d710051fabb11ef8f35e82246d",
+      "content_hash": "bc5ff9d92193c96b0de61d97f17ffa4f06fea87a89536aa90de81ccc15ca88a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T22:17:30.868Z"
+      "persisted_at": "2026-12-22T08:30:38.916Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings",
@@ -279077,9 +279107,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 0xcub3-wblock-learnings",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4d63c1a6962b1af235464069f67cc75dc24a00f86004d13b2b8c9bf5f883c87",
+      "content_hash": "8b5d7fe2ac5fc5d2cb334de7283e900c3aeb209298fe19cb3b765f1c7da30289",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:17:31.195Z"
+      "persisted_at": "2026-12-22T08:30:39.287Z"
     },
     "learn-github-louis-cfm-coucou": {
       "learning_id": "learn-github-louis-cfm-coucou",
@@ -302184,7 +302214,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
       "source_version": "hf-xhtoken-spark-x2.6-4b-gguf",
-      "content_hash": "7c04a526c7343ffdaabf43014fc7c046565fba5e70bfd52b142c9cb56cdb8971",
+      "content_hash": "c4b004331ea93f71dbf649664d730d02ee271941f23915d7e6d90ad3ada23635",
       "dossier_path": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -302193,7 +302223,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T13:19:24.340Z",
+      "verified_at": "2026-12-22T08:22:03.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302210,9 +302240,9 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
       "source_version": "hf-xhtoken-spark-x2.6-4b-gguf",
-      "content_hash": "8fe321937e7a85b5744c125434729e31d28e98c5336a8848353e8522934e456e",
+      "content_hash": "f9acb98d3bbc389247142bb27efc3829f04caeb28fe451602fa048e07bf7f348",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T13:19:25.281Z"
+      "persisted_at": "2026-12-22T08:22:04.235Z"
     },
     "rule-9035": {
       "learning_id": "rule-9035",
@@ -302284,9 +302314,9 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac515296dcc53d22a6191dd9c918d89f5651fb79abcbfabb97f8d702867ec618",
+      "content_hash": "7db43e0811bfbeeab7f9671c11b3a811ef0dc24946b7a5aacc922b74e0026593",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T13:19:51.810Z"
+      "persisted_at": "2026-12-22T08:30:36.024Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
@@ -555913,6 +555943,186 @@
       "content_hash": "080893c968aeae07e081be0000dba3d131cc97a7d2f6ce552e7d35ecee4da327",
       "domain_letter": "D",
       "persisted_at": "2026-12-22T08:07:03.225Z"
+    },
+    "rule-15414": {
+      "learning_id": "rule-15414",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15414,
+      "title": "bump SignPath/github-action-submit-signing-request",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "cb875191",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T08:21:54.550Z"
+    },
+    "candidate_directive-bump-signpath-github-action-submit-signing-request": {
+      "item_id": "candidate_directive-bump-signpath-github-action-submit-signing-request",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QNXM-bump-signpath-github-action-submit-signing-request.md",
+      "title": "bump SignPath/github-action-submit-signing-request",
+      "repository": "domcyrus/rustnet",
+      "source_version": "cb875191",
+      "content_hash": "dbefbe58aec639b3f98b5ccdc09eddc24f724fcd886e6f7b18e39178717eaadf",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-22T08:21:55.499Z"
+    },
+    "rule-15415": {
+      "learning_id": "rule-15415",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15415,
+      "title": "skip YouTube /redirect bounce pages and scale blocked banner on",
+      "source_url": "https://github.com/0xCUB3/wBlock",
+      "source_version": "dedc42f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T08:22:01.264Z"
+    },
+    "candidate_directive-skip-youtube-redirect-bounce-pages-and-scale-blocked-banner-on": {
+      "item_id": "candidate_directive-skip-youtube-redirect-bounce-pages-and-scale-blocked-banner-on",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QT19-skip-youtube-redirect-bounce-pages-and-scale-blocked-banner-on.md",
+      "title": "skip YouTube /redirect bounce pages and scale blocked banner on",
+      "repository": "0xCUB3/wBlock",
+      "source_version": "dedc42f7",
+      "content_hash": "f7440e9b9924dfc941158ee6d5504bf60eabf7b0f82fd2c0278f394ec3f7991b",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-22T08:22:02.111Z"
+    },
+    "rule-15416": {
+      "learning_id": "rule-15416",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15416,
+      "title": "Draft NUC 248 Interactive Graphviz Output",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "97968e7a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T08:22:07.961Z"
+    },
+    "candidate_directive-draft-nuc-248-interactive-graphviz-output": {
+      "item_id": "candidate_directive-draft-nuc-248-interactive-graphviz-output",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QY72-draft-nuc-248-interactive-graphviz-output.md",
+      "title": "Draft NUC 248 Interactive Graphviz Output",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "97968e7a",
+      "content_hash": "c3c6b34ee27e4477e3039e29aa5eb6e9886d651e24c5f7646008b894de4145b1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T08:22:08.799Z"
+    },
+    "rule-15417": {
+      "learning_id": "rule-15417",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15417,
+      "title": "POSIX Atomic File Replacement with Syntax Verification Invariant",
+      "source_url": "https://github.com/nginx/kubernetes-ingress",
+      "source_version": "f1832325",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T08:30:26.279Z"
+    },
+    "rule-15418": {
+      "learning_id": "rule-15418",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15418,
+      "title": "Informer Cache Mutation Shielding Invariant (Defensive DeepCopy)",
+      "source_url": "https://github.com/nginx/kubernetes-ingress",
+      "source_version": "f1832325",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T08:30:26.279Z"
+    },
+    "rule-15419": {
+      "learning_id": "rule-15419",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15419,
+      "title": "Loopback Isolation for Containerized Test Clusters Invariant",
+      "source_url": "https://github.com/nginx/kubernetes-ingress",
+      "source_version": "f1832325",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T08:30:26.279Z"
+    },
+    "candidate_directive-posix-atomic-file-replacement-with-syntax-verification-invariant": {
+      "item_id": "candidate_directive-posix-atomic-file-replacement-with-syntax-verification-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1MOE-posix-atomic-file-replacement-with-syntax-verification-invariant.md",
+      "title": "POSIX Atomic File Replacement with Syntax Verification Invariant",
+      "repository": "nginx/kubernetes-ingress",
+      "source_version": "f1832325",
+      "content_hash": "57f1c997193c8335b17733daf19841fe00cc086bf00a6f4d12de5483f435ff40",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T08:30:27.088Z"
+    },
+    "candidate_directive-informer-cache-mutation-shielding-invariant-defensive-deepcopy": {
+      "item_id": "candidate_directive-informer-cache-mutation-shielding-invariant-defensive-deepcopy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1MOF-informer-cache-mutation-shielding-invariant-defensive-deepcopy.md",
+      "title": "Informer Cache Mutation Shielding Invariant (Defensive DeepCopy)",
+      "repository": "nginx/kubernetes-ingress",
+      "source_version": "f1832325",
+      "content_hash": "6a211aac919f587ede024f89438fa38d719628f8f28625289b932e833f28f6c3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T08:30:27.528Z"
+    },
+    "candidate_directive-loopback-isolation-for-containerized-test-clusters-invariant": {
+      "item_id": "candidate_directive-loopback-isolation-for-containerized-test-clusters-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1MOF-loopback-isolation-for-containerized-test-clusters-invariant.md",
+      "title": "Loopback Isolation for Containerized Test Clusters Invariant",
+      "repository": "nginx/kubernetes-ingress",
+      "source_version": "f1832325",
+      "content_hash": "e476f9b597dc35137790be0412d0f259608fc64122f3dad96a05b8ec17adea21",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T08:30:27.912Z"
+    },
+    "candidate_directive-deps-bump-signpath-github-action-submit-signing-request": {
+      "item_id": "candidate_directive-deps-bump-signpath-github-action-submit-signing-request",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1SA1-deps-bump-signpath-github-action-submit-signing-request.md",
+      "title": "deps): bump SignPath/github-action-submit-signing-request",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "470086d9539db5286904cc71dc9e6b0cad1778edf587ac1ac30b9d173b621e45",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-22T08:30:34.346Z"
+    },
+    "candidate_directive-redirect-guard-skip-youtube-redirect-bounce-pages-and-scale-blocked-banner-on": {
+      "item_id": "candidate_directive-redirect-guard-skip-youtube-redirect-bounce-pages-and-scale-blocked-banner-on",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1VI1-redirect-guard-skip-youtube-redirect-bounce-pages-and-scale-blocked-banner-on.md",
+      "title": "redirect-guard): skip YouTube /redirect bounce pages and scale blocked banner on",
+      "repository": "0xcub3-wblock-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da2b59637b97dafc425ff40ca2624e03e61512cb83b0ba758a287a6eafd13738",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-22T08:30:38.522Z"
     }
   },
   "ai-builder-brain": {

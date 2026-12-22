@@ -20971,3 +20971,8 @@
 | `CYCLE-20261222-3VMY` | `2026-12-22T08:04:12.394Z` | `DataifyResearch/Minimax-h3_Singularity_V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md` | Yes (`13957b1a...`) |
 | `CYCLE-20261222-6NX0` | `2026-12-22T08:06:22.356Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15411, Rule 15412, Rule 15413` | Yes (`cedb57c1...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T08:07:02.527Z` | `hf-dataifyresearch-minimax-h3_singularity_v3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-83D0CFDD` [Domain D] | Yes (`84883d18...`) |
+| `CYCLE-20261222-QNMV` | `2026-12-22T08:21:55.111Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15414` | Yes (`96813b7c...`) |
+| `CYCLE-20261222-QSR4` | `2026-12-22T08:22:01.744Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15415` | Yes (`22fcdd79...`) |
+| `CYCLE-20261222-QUDC` | `2026-12-22T08:22:03.840Z` | `XHToken/Spark-X2.6-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md` | Yes (`c4b00433...`) |
+| `CYCLE-20261222-QXWP` | `2026-12-22T08:22:08.425Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15416` | Yes (`fbd4fc04...`) |
+| `CYCLE-20261222-1MDX` | `2026-12-22T08:30:26.709Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15417, Rule 15418, Rule 15419` | Yes (`a01ad8cd...`) |

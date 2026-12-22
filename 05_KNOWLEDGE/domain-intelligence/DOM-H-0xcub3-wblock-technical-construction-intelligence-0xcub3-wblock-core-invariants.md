@@ -4,24 +4,24 @@
 {
   "source_repository": "0xCUB3/wBlock",
   "source_url": "https://github.com/0xCUB3/wBlock",
-  "source_version": "f23c6139",
+  "source_version": "dedc42f7",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-18T22:17:20.652Z",
+  "timestamp": "2026-12-22T08:22:02.110Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-0xcub3-wblock",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [0xCUB3/wBlock](https://github.com/0xCUB3/wBlock) (Revision: `f23c6139`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-18T22:17:20.652Z`  
+> **Provenance**: Harvested from [0xCUB3/wBlock](https://github.com/0xCUB3/wBlock) (Revision: `dedc42f7`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-22T08:22:02.110Z`  
 > **Learning ID**: `learn-github-0xcub3-wblock`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 0xCUB3/wBlock:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T22:17:18.337Z  
+> **Harvest Timestamp**: 2026-12-22T08:21:55.553Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source Safari ad blocker for macOS, iOS, iPadOS and visionOS. Up to 750,000 rules, custom filter lists, userscripts and userstyles. No subscription.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3456 stars
+- **Stars / Engagement**: 3464 stars
 
 ---
 
@@ -2174,13 +2174,11 @@ fn just_origin(r: &NetworkRule) -> bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1281** (2026-12-18): **[BUG] Leeres Feld in Safari Webview**
-  *Symptoms*: ### Describe the bug  I don't know if this is related to d’iOS 27.3 or woblock 4.0.1, but when I browse using NetNewsWire, blank spaces appear on the generation-nt.com website, even though I never had this problem before! And I can't use the “Zapper” feature because they're firmly blocked in the Safari browser.   <img width="603" height="1311" alt="IMG_8083" src="https://github.com/user-attachments/assets/d262ef02-6623-4a70-b6b4-b37082d681df" /> <img width="603" height="1311" alt="IMG_8084" src="https://github.com/user-attachments/assets/3b37e966-5728-4896-ba16-c4befe411cd8" />
-  **Post-Mortem & Fix Analysis**:
-  > Thanks! `generation-nt.com` has an inline script that inserts a `div.pub` element at least 250px high before Google Publisher Tag loads. `wBlock Scripts` runs a GPT redirect shim that collapses those down, which only works in Safari. In an app's Safari webview (including NetNewsWire), only the native Safari Content Blocker runs (which is why Element Zapper isn't available there).  I added native Content Blocker rules for `generation-nt.com` to hide `div.pub` and `div[id^="gam-"]`. This fix is scheduled for wBlock 4.0.2.
+- **Issue #1287** (2026-12-21): **[BUG] redirect protection**
+  *Symptoms*: ### Describe the bug  When clicking url in youtube APP(very important) it blocks the redirect by default  <img width="1179" height="2461" alt="image" src="https://github.com/user-attachments/assets/b09b9d42-36d4-4ae4-86f2-9709d200c9c8" />  ### To reproduce  Go yt app Click some url from video See the bug  ### Expected behavior  Yt allowlisted and only dangerous domains from badware filters (for example urlhas phishing and suspicious list, ubo badware, dandelions sprout malware list, tif and others) blacklisted (with a potential threat warning with explanation)  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  Also idk if it should be that small its ha
 
-- **Issue #1279** (2026-12-18): **[BUG] script viewer**
-  *Symptoms*: ### Describe the bug  <img width="1179" height="2349" alt="image" src="https://github.com/user-attachments/assets/719be3be-c459-4e1a-a315-75452840fc29" /> Hard to read colors on dark mode  ### To reproduce  Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error   ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
+- **Issue #1284** (2026-12-20): **[BUG]**
+  *Symptoms*: ### Describe the bug  The Reader function of Safari on iOS isn’t working on the website heise.de if I open a news article. I have all recommended filter lists on any category activated. Without an tracking blocker the Reader function on this website is working properly.  ### To reproduce  Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error   ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  iOS 27.3 wBlock 4.0.1  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [x] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [x] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [x] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2197,528 +2195,522 @@ fn just_origin(r: &NetworkRule) -> bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f23c6139` (2026-12-18)
-**Commit Message**: fix(security): validate filter-list redirects and absolute Diff-Path URLs against SSRF
+### Incident Patch 1: `14d740b3` (2026-12-21)
+**Commit Message**: fix(redirect-guard): skip YouTube /redirect bounce pages and scale blocked banner on zoomed-out viewports
 
-**File**: `scripts/test_filter_downloads_and_validation.swift` (modified, +90/-3)
+Refs #1287
+
+**File**: `extension-src/background.js` (modified, +2/-1)
 ```diff
-@@ -30,8 +30,9 @@ private final class FilterDownloadProtocol: URLProtocol, @unchecked Sendable {
- }
- 
- private final class ChainProtocol: URLProtocol, @unchecked Sendable {
--    nonisolated(unsafe) static var statuses: [Int] = [], bodies: [Data?] = [], requests: [URLRequest] = [], holdHosts: Set<String> = [], held: [ChainProtocol] = [], stopped = 0
-+    nonisolated(unsafe) static var statuses: [Int] = [], bodies: [Data?] = [], redirects: [URL?] = [], requests: [URLRequest] = [], holdHosts: Set<String> = [], held: [ChainProtocol] = [], stopped = 0
-     private static let lock = NSLock()
-+    private var isStopped = false
-     override class func canInit(with request: URLRequest) -> Bool { true }
-     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-     override func startLoading() {
-@@ -42,10 +43,24 @@ private final class ChainProtocol: URLProtocol, @unchecked Sendable {
-         if hold { return }
-         let status = Self.statuses.isEmpty ? 500 : Self.statuses.removeFirst()
-         let body = Self.bodies.isEmpty ? (status == 200 ? Data("||example.com^".utf8) : Data()) : (Self.bodies.removeFirst() ?? Data())
-+        let redirect = Self.redirects.isEmpty ? nil : Self.redirects.removeFirst()
-+        if let target = redirect {
-+            let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: ["Location": target.absoluteString])!
-+            client?.urlProtocol(self, wasRedirectedTo: URLRequest(url: target), redirectResponse: response)
-+            DispatchQueue.global().asyncAfter(deadline: .now() + 0.02) { [weak self] in
-+                guard let self, !Self.lock.withLock({ self.isStopped }) else { return }
-+                self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-+                self.client?.urlProtocolDidFinishLoading(self)
-+            }
-+            return
-+        }
-         respond(status: status, body: body)
-     }
-     override func stopLoading() {
--        Self.lock.withLock { if let idx = Self.held.firstIndex(where: { $0 === self }) { Self.held.remove(at: idx); Self.stopped += 1 } }
-+        Self.lock.withLock {
-+            self.isStopped = true
-+            if let idx = Self.held.firstIndex(where: { $0 === self }) { Self.held.remove(at: idx); Self.stopped += 1 }
-+        }
-     }
-     private func respond(status: Int, body: Data) {
-         client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
-@@ -196,6 +211,21 @@ struct FilterDownloadsAndValidationSuite {
-         expectEqual(FilterDiffUpdater.resolvePatchURL(metadata: meta, listURL: listURL)?.absoluteString, "https://cdn.example/patches/2025.11.10.1.patch", "absolute patch URL")
-         let rel = FilterDiffMetadata(diffPath: "../patches/2025.11.10.1.patch", diffName: "easylist", diffExpiresSeconds: 0, raw: .init(diffPath: nil, diffName: nil, diffExpires: nil))
-         expectEqual(FilterDiffUpdater.resolvePatchURL(metadata: rel, listURL: listURL)?.absoluteString, "https://subscribe.example.com/patches/2025.11.10.1.patch", "relative patch URL")
-+        let disallowedPatches = [
-+            "http://127.0.0.1:18081/patch", "https://127.0.0.1:18081/patch", "//127.0.0.1:18081/patch",
-+            "https://[::1]:18081/patch", "https://localhost:18081/patch", "https://printer.local/patch",
-+            "https://169.254.169.254/latest/meta-data/", "https://10.0.0.1/patch", "https://192.168.1.1/patch",
-+            "http://cdn.example/patches/a.patch", "http://subscribe.example.com/patches/a.patch",
-+            "https://user:pass@cdn.example/patches/a.patch", "file:///etc/passwd",
-+        ]
-+        for badPath in disallowedPatches {
-+            let badMeta = FilterDiffMetadata(diffPath: badPath, diffName: "poc", diffExpiresSeconds: 0, raw: .init(diffPath: nil, diffName: nil, diffExpires: nil))
-+            expect(FilterDiffUpdater.resolvePatchURL(metadata: badMeta, listURL: listURL) == nil, "rejected Diff-Path \(badPath)")
-+        }
-+        let localList = URL(string: "http://127.0.0.1:8080/lists/dev.txt")!
-+        let portHop = FilterDiffMetadata(diffPath: "http://127.0.0.1:18081/admin", diffName: "poc", diffExpiresSeconds: 0, raw: .init(diffPath: nil, diffName: nil, diffExpires: nil))
-+        expect(FilterDiffUpdater.resolvePatchURL(metadata: portHop, listURL: localList) == nil, "rejected local port-hop Diff-Path")
-+        expectEqual(FilterDiffUpdater.resolvePatchURL(metadata: rel, listURL: localList)?.absoluteString, "http://127.0.0.1:8080/patches/2025.11.10.1.patch", "same-origin local relative patch URL")
- 
-         var comps = DateComponents(year: 2025, month: 11, day: 10, hour: 0, minute: 0, second: 0)
-         comps.timeZone = TimeZone(identifier: "UTC")
-@@ -350,7 +380,9 @@ struct FilterDownloadsAndValidationSuite {
-         let session = URLSession(configuration: config)
-         defer
+@@ -1192,7 +1192,8 @@
+   const REDIRECT_GUARD_SCRIPT_ID = "wblock-redirect-guard";
+   const REDIRECT_GUARD_DEFAULT_MATCHES = ["http://*/*", "https://*/*"];
+   const REDIRECT_GUARD_DEFAULT_EXCLUDES = [
+-    "*://search.brave.com/go/*", "*://www.bing.com/ck/a*", "*://duckduckgo.com/l/*", "*://*.duckduckgo.com/l/*"
++    "*://search.brave.com/go/*", "*://www.bing.com/ck/a*", "*://duckduckgo.com/l/*", "*://*.duckduckgo.com/l/*",
++    "*://youtube.com/redirect*", "*://*.youtube.com/redirect*"
+   ];
+   const ZAPPER_HAS_RULES_CACHE_KEY = "wblock.zapperHasRules.v1";
+   const ZAPPER_MAX_EXPLICIT_HOSTS = 128;
 ```
 
-**File**: `wBlockCoreService/FilterDiffUpdater.swift` (modified, +11/-3)
+**File**: `extension-src/redirect-guard.js` (modified, +57/-10)
 ```diff
-@@ -132,14 +132,22 @@ public enum FilterDiffUpdater {
-     }
+@@ -1,7 +1,7 @@
+ // ==UserScript==
+ // @name         Cross-Site Redirect Protection
+ // @namespace    com.skula.wblock
+-// @version      0.1.3
++// @version      0.1.4
+ // @description  Blocks unsolicited cross-site redirects on Safari 26.2+ while allowing normal clicks, same-site navigation, and per-site exceptions.
+ // @description:ar  يحظر عمليات إعادة التوجيه غير المرغوب فيها بين المواقع على Safari 26.2 والأحدث مع السماح بالنقرات العادية والتنقل داخل الموقع نفسه والاستثناءات الخاصة بكل موقع.
+ // @description:de  Blockiert unerwünschte websiteübergreifende Weiterleitungen ab Safari 26.2 und erlaubt gleichzeitig normale Klicks, Navigation innerhalb derselben Website sowie websitebezogene Ausnahmen.
+@@ -28,6 +28,8 @@
+ // @exclude      *://www.bing.com/ck/a*
+ // @exclude      *://duckduckgo.com/l/*
+ // @exclude      *://*.duckduckgo.com/l/*
++// @exclude      *://youtube.com/redirect*
++// @exclude      *://*.youtube.com/redirect*
+ // @run-at       document-start
+ // @grant        none
+ // @downloadURL  https://raw.githubusercontent.com/0xCUB3/wBlock-userscripts/main/packages/redirect-guard/dist/redirect-guard.user.js
+@@ -40,15 +42,17 @@
+     if (window.top !== window) return;
+     if (!/^https?:$/.test(location.protocol)) return;
  
-     /// Resolves `diffPath` (relative or absolute) against the filter list URL,
--    /// mirroring uBO's `new URL(path, cdnURL)`.
-+    /// mirroring uBO's `new URL(path, cdnURL)`, while rejecting non-public,
-+    /// credentialed, non-HTTP(S), or protocol-downgraded destinations.
-     public static func resolvePatchURL(metadata: FilterDiffMetadata, listURL: URL) -> URL? {
-         let trimmed = metadata.diffPath.trimmingCharacters(in: .whitespaces)
-         guard !trimmed.isEmpty else { return nil }
-+        let resolved: URL?
-         if let absolute = URL(string: trimmed), absolute.scheme != nil {
--            return absolute
-+            resolved = absolute
-+        } else {
-+            resolved = URL(string: trimmed, relativeTo: listURL)?.absoluteURL
-         }
--        return URL(string: trimmed, relativeTo: listURL)?.absoluteURL
-+        guard let patchURL = resolved,
-+              UserScriptDownloadRedirectDelegate.allowsDestination(patchURL, from: listURL) else {
-+            return nil
+-    // Skip search-engine client-side outbound bounce pages (for example Brave
+-    // Search's WASM URL-cloak /go/v1#<token> page) whose sole purpose is to
+-    // forward a clicked search result to its destination on a fresh document.
++    // Skip client-side outbound bounce pages (for example Brave Search's WASM
++    // URL-cloak /go/v1#<token> page or YouTube's /redirect?html_redirect=1
++    // app-handoff page) whose sole purpose is to forward a clicked link to its
++    // destination on a fresh document.
+     var pageHost = location.hostname.toLowerCase();
+     var pagePath = location.pathname;
+     if (
+         (pageHost === 'search.brave.com' && pagePath.indexOf('/go/') === 0) ||
+         (pageHost === 'www.bing.com' && (pagePath === '/ck/a' || pagePath.indexOf('/ck/a/') === 0)) ||
+-        ((pageHost === 'duckduckgo.com' || pageHost.endsWith('.duckduckgo.com')) && pagePath.indexOf('/l/') === 0)
++        ((pageHost === 'duckduckgo.com' || pageHost.endsWith('.duckduckgo.com')) && pagePath.indexOf('/l/') === 0) ||
++        ((pageHost === 'youtube.com' || pageHost.endsWith('.youtube.com')) && (pagePath === '/redirect' || pagePath.indexOf('/redirect/') === 0))
+     ) return;
+ 
+     // Requires Safari 26.2+ Navigation API. On older Safari versions, do
+@@ -202,15 +206,44 @@
+ 
+     var bannerHost = null;
+     var bannerShadow = null;
++    var bannerBar = null;
++    var bannerScaleCleanup = null;
+     var pendingUrl = null;
+     var blockedCount = 0;
+ 
++    function computeBannerScale() {
++        var vv = window.visualViewport;
++        if (vv && typeof vv.scale === 'number' && vv.scale > 0 && vv.scale < 1) {
++            return Math.min(4, Math.max(1, 1 / vv.scale));
 +        }
-+        return patchURL
-     }
- 
-     /// Extracts the embedded `YYYY.M.D.H` date-version from the patch path, if any,
-```
-
-**File**: `wBlockCoreService/FilterListFetchChain.swift` (modified, +72/-12)
-```diff
-@@ -28,7 +28,10 @@ public actor FilterPatchCache {
- 
-     public init() {}
- 
--    func download(_ url: URL, session: URLSession, timeout: TimeInterval) async throws -> (Data, URLResponse) {
-+    func download(_ url: URL, session: URLSession, timeout: TimeInterval, requirePublicHTTPS: Bool = false) async throws -> (Data, URLResponse) {
-+        if requirePublicHTTPS, !UserScriptDownloadRedirectDelegate.isPublicHTTPS(url) {
-+            throw URLError(.unsupportedURL)
-+        }
-         let task: Task<(Data, URLResponse), Error>
-         if let existing = downloads[url] {
-             downloads[url]?.waiters += 1
-@@ -37,7 +40,8 @@ public actor FilterPatchCache {
-             task = Task {
-                 let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: timeout)
-                 let (data, response) = try await FilterListFetchChain.loadBounded(
--                    request, session: session, maxBytes: FilterListTooLargeError.maxBytes
-+                    request, session: session, maxBytes: FilterListTooLargeError.maxBytes,
-+                    requirePublicHTTPS: requirePublicHTTPS
-                 )
-                 return (data, response as URLResponse)
-             }
-@@ -303,15 +307,26 @@ public enum FilterListFetchChain {
-     }
- 
-     /// Streams a response in chunks and aborts the transfer immediately if the
--    /// declared or received size exceeds `maxBytes`. When `allowRedirect` is set,
--    /// any redirect hop it rejects is declined before being requested.
-+    /// declared or received size exceeds `maxBytes`. Redirect hops are always
-+    /// validated: custom `allowRedirect` if supplied, otherwise public-HTTPS /
-+    /// same-origin rules via `UserScriptDownloadRedirectDelegate` (plus peer-IP
-+    /// checks on cross-host or public-HTTPS fetches).
-     public static func loadBounded(
-         _ request: URLRequest,
-         session: URLSession,
-         maxBytes: Int,
-+        requirePublicHTTPS: Bool = false,
-         allowRedirect: (@Sendable (URL) -> Bool)? = nil
-     ) async throws -> (Data, HTTPURLResponse) {
--        let delegate = BoundedDownloadDelegate(maxBytes: maxBytes, allowRedirect: allowRedirect)
-+        if requirePublicHTTPS, let url = request.url, !UserScriptDownloadRedirectDelegate.isPublicHTTPS(url) {
-+            throw URLError(.unsupportedURL)
-+        }
-+        let delegate = BoundedDownloadDelegate(
-+            requestedURL: request.url,
-+            maxBytes: maxBytes,
-+            requirePublicHTTPS: requirePublicHTTPS,
-+            allowRedirect: allowRedirect
-+        )
-         let task = session.dataTask(with: request)
-         task.delegate = delegate
-         return try await withTaskCancellationHandler {
-@@ -328,16 +343,27 @@ public enum FilterListFetchChain {
-     }
- 
-     final class BoundedDownloadDelegate: NSObject, URLSessionDataDelegate, @unchecked Sendable {
-+        private static let maxRedirects = 10
-         private let maxBytes: Int
-+        private let redirectGuard: UserScriptDownloadRedirectDelegate?
-         private let allowRedirect: (@Sendable (URL) -> Bool)?
-         private let lock = NSLock()
-         private var continuation: CheckedContinuation<(Data, HTTPURLResponse), Error>?
-         private var response: HTTPURLResponse?
-         private var buffer = Data()
-+        private var redirectCount = 0
-         private var settled = false
- 
--        init(maxBytes: Int, allowRedirect: (@Sendable (URL) -> Bool)? = nil) {
-+        init(
-+            requestedURL: URL? = nil,
-+            maxBytes: Int,
-+            requirePublicHTTPS: Bool = false,
-+            allowRedirect: (@Sendable (URL) -> Bool)? = nil
-+        ) {
-             self.maxBytes = maxBytes
-+            self.redirectGuard = requestedURL.map {
-+                UserScriptDownloadRedirectDelegate(requestedURL: $0, requirePublicHTTPS: requirePublicHTTPS)
-+            }
-             self.allowRedirect = allowRedirect
-         }
- 
-@@ -348,15 +374,39 @@ public enum FilterListFetchChain {
-             newRequest request: URLRequest,
-             completionHandler: @escaping (URLRequest?) -> Void
-         ) {
--            guard let allowRedirect else {
--                completionHandler(request)
-+            lock.lock()
-+            redirectCount += 1
-+            let exceeded = redirectCount > Self.maxRedirects
-+            lock.unlock()
-+            guard !exceeded, let url = request.url, url.user == nil, url.password == nil else {
-+                completionHandler(nil)
-                 return
-             }
--            guard let url = request.url, allowRedirect(url) else {
-+            let allowed: Bool
-+            if let allowRedirect {
-+                allowed = allowRedirect(url)
-+            } else if let redirectGuard {
-+                allowed = redirectGuard.allows(url)
-+            } else {
-+                allowed = UserScriptDownloadRedirectDelegate.isPublicHTTPS(url)
-+            }
-+            guard allowed else {
-       
-```
-
-**File**: `wBlockCoreService/UserScript.swift` (modified, +20/-6)
-```diff
-@@ -485,17 +485,31 @@ final class UserScriptDownloadRedirectDelegate: NSObject, URLSessionTaskDelegate
-     }
- 
-     static func isPublicHTTPS(_ url: URL) -> Bool {
--        url.scheme?.lowercased() == "https" && url.host.map(isPublicHost) == true
-+        url.scheme?.lowercased() == "https"
-+            && url.user == nil && url.password == nil
-+            && url.host.map(isPublicHost) == true
-     }
- 
--    func allows(_ url: URL) -> Bool {
-+    static func allowsDestination(_ url: URL, from requestedURL: URL, requirePublicHTTPS: Bool = false) -> Bool {
-         guard let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme),
-+              url.user == nil, url.password == nil,
-               let host = url.host else { return false }
--        if requirePublicHTTPS { return scheme == "https" && Self.isPublicHost(host) }
--        if Self.normalizedHost(host) == requestedURL.host.map(Self.normalizedHost) {
--            return requestedURL.scheme?.lowercased() != "https" || scheme == "https"
-+        if requirePublicHTTPS { return scheme == "https" && isPublicHost(host) }
-+        if normalizedHost(host) == requestedURL.host.map(normalizedHost) {
-+            let requestedScheme = requestedURL.scheme?.lowercased()
-+            guard requestedScheme != "https" || scheme == "https" else { return false }
-+            if !isPublicHost(host) {
-+                let targetPort = url.port ?? (scheme == "https" ? 443 : 80)
-+                let sourcePort = requestedURL.port ?? (requestedScheme == "https" ? 443 : 80)
-+                guard targetPort == sourcePort else { return false }
-+            }
-+            return true
-         }
--        return scheme == "https" && Self.isPublicHost(host)
-+        return scheme == "https" && isPublicHost(host)
++        return 1;
 +    }
 +
-+    func allows(_ url: URL) -> Bool {
-+        Self.allowsDestination(url, from: requestedURL, requirePublicHTTPS: requirePublicHTTPS)
++    function updateBannerScale() {
++        if (!bannerHost || !bannerBar) return;
++        var scale = computeBannerScale();
++        var pad = Math.round(16 * scale);
++        if (bannerHost.style && typeof bannerHost.style.setProperty === 'function') {
++            bannerHost.style.setProperty('left', pad + 'px', 'important');
++            bannerHost.style.setProperty('right', pad + 'px', 'important');
++            bannerHost.style.setProperty('bottom', 'max(' + pad + 'px,env(safe-area-inset-bottom,' + pad + 'px))', 'important');
++        }
++        if (bannerBar.style && typeof bannerBar.style.setProperty === 'function') {
++            bannerBar.style.setProperty('--s', String(scale));
++        }
++    }
++
+     function dismissBanner() {
+         pendingUrl = null;
+         blockedCount = 0;
++        if (bannerScaleCleanup) {
++            bannerScaleCleanup();
++            bannerScaleCleanup = null;
++        }
+         if (bannerHost && bannerHost.parentNode) bannerHost.parentNode.removeChild(bannerHost);
+         bannerHost = null;
+         bannerShadow = null;
++        bannerBar = null;
      }
  
-     func urlSession(_ session: URLSession, task: URLSessionTask,
+     function proceedTo(url) {
+@@ -244,19 +277,20 @@
+             var style = document.createElement('style');
+             style.textContent =
+                 ':host{all:initial}' +
+-                '.bar{pointer-events:auto;box-sizing:border-box;max-width:520px;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border-radius:14px;font:500 13px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#111;background:rgba(248,248,250,0.96);border:1px solid rgba(0,0,0,0.12);box-shadow:0 8px 28px rgba(0,0,0,0.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}' +
++                '.bar{pointer-events:auto;box-sizing:border-box;max-width:calc(520px * var(--s,1));width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0.6em 0.75em;padding:0.75em 0.9em;border-radius:1em;font-family:-apple-system,BlinkMacSystemFont,sys
 ```
 
----
-
-### Incident Patch 2: `8e48afd8` (2026-12-16)
-**Commit Message**: fix(scripts): re-register dynamic content scripts on Safari restart and self-heal missed userscript injections (#1275)
-
-**File**: `extension-src/background.js` (modified, +59/-18)
+**File**: `scripts/test_background_dnr_and_tabs.mjs` (modified, +28/-2)
 ```diff
-@@ -1137,7 +1137,21 @@
-       : await readNativeRecently({ action: "getNoAutoplayState" }).catch(() => null);
-     return typeof response?.active === "boolean" ? response.active : (cachedEnabled || null);
-   };
--  const injectFiles = (target, files) => browser.scripting.executeScript({ target, files, injectImmediately: true }).catch(() => {});
-+  const injectFiles = async (target, files) => {
-+    if (typeof browser.scripting?.executeScript !== "function") return false;
-+    try {
-+      await browser.scripting.executeScript({ target, files, injectImmediately: true });
-+      return true;
-+    } catch (_) {
-+      if (typeof target?.tabId === "number" && Array.isArray(target.frameIds) && target.frameIds.length === 1 && target.frameIds[0] === 0) {
-+        try {
-+          await browser.scripting.executeScript({ target: { tabId: target.tabId }, files, injectImmediately: true });
-+          return true;
-+        } catch (_) {}
-+      }
-+      return false;
-+    }
-+  };
-   const injectNoAutoplay = target => injectFiles(target, NO_AUTOPLAY_SCRIPT.js);
-   const FEATURE_SYNC_REVALIDATE_INTERVAL_MS = 30000;
-   let noAutoplaySync = Promise.resolve();
-@@ -1210,6 +1224,8 @@
-   const DYNAMIC_SCRIPTS_RETRY_INTERVAL_MS = 2000;
-   let dynamicScriptsSync = Promise.resolve();
-   let lastDynamicScriptsSync = 0;
-+  let lastUserscriptReRegisterAt = 0;
-+  let userscriptReRegisterPromise = null;
-   let dynamicScriptsSyncEpoch = 0;
-   let lastSyncedDynamicScriptsSignature = null;
-   let zapperAllUrlsFallbackKey = null;
-@@ -1238,8 +1254,25 @@
-     && sameStringList(existing.excludeMatches, spec.excludeMatches)
-     && (!checkRuntime || (existing.world === spec.world && existing.allFrames === spec.allFrames && existing.runAt === spec.runAt))
-   ));
--  const syncDynamicContentScripts = (force = false, preloaded = null) => {
--    if (!force && !preloaded && Date.now() - lastDynamicScriptsSync < FEATURE_SYNC_REVALIDATE_INTERVAL_MS) return dynamicScriptsSync;
-+  const reRegisterUserscriptsScript = () => {
-+    if (!canRegisterNoAutoplay || userScriptsActiveState !== true) return Promise.resolve(false);
-+    const now = Date.now();
-+    if (userscriptReRegisterPromise || now - lastUserscriptReRegisterAt < 10000) return userscriptReRegisterPromise || Promise.resolve(false);
-+    lastUserscriptReRegisterAt = now;
-+    userscriptReRegisterPromise = (async () => {
-+      await browser.scripting.unregisterContentScripts({ ids: [USERSCRIPTS_SCRIPT.id] }).catch(() => {});
-+      if (userScriptsActiveState !== true) return false;
-+      await browser.scripting.registerContentScripts([USERSCRIPTS_SCRIPT]);
-+      return true;
-+    })().catch(error => {
-+      console.warn("[wBlock] Userscript content script re-registration failed:", error);
-+      return false;
-+    }).finally(() => { userscriptReRegisterPromise = null; });
-+    return userscriptReRegisterPromise;
-+  };
-+  const syncDynamicContentScripts = (force = false, preloaded = null, options = null) => {
-+    const reRegister = options?.reRegister === true;
-+    if (!force && !reRegister && !preloaded && Date.now() - lastDynamicScriptsSync < FEATURE_SYNC_REVALIDATE_INTERVAL_MS) return dynamicScriptsSync;
-     lastDynamicScriptsSync = Date.now();
-     const epoch = dynamicScriptsSyncEpoch, mutationEpoch = dynamicMutationEpoch;
-     dynamicScriptsSync = dynamicScriptsSync.then(async () => {
-@@ -1317,29 +1350,29 @@
-       }
-       const sigObj = matches => JSON.stringify({ userScriptsActive, redirectGuardActive, redirectGuardMatches, redirectGuardExcludeMatches, zapperActive, zapperMatches: matches });
-       const initialSignature = sigObj(effectiveZapperMatches);
--      if (!force && lastSyncedDynamicScriptsSignature === initialSignature) return;
-+      if (!force && !reRegister && lastSyncedDynamicScriptsSignature === initialSignature) return;
-       if (canRegisterNoAutoplay) {
-         const ids = [USERSCRIPTS_SCRIPT.id, REDIRECT_GUARD_SCRIPT_ID, ZAPPER_SCRIPT_ID];
-         const installed = await browser.scripting.getRegisteredContentScripts({ ids }).catch(() => []);
-         const byId = new Map((installed || []).filter(s => typeof s?.id === "string").map(s => [s.id, s]));
-         const existingUS = byId.get(USERSCRIPTS_SCRIPT.id);
--        if (!isRegisteredScriptCurrent(existingUS, userScriptsActive, USERSCRIPTS_SCRIPT)) {
-+        if ((reRegister && userScriptsActive) || !isRegisteredScriptCurrent(existingUS, userScriptsActive, USERSCRIPTS_SCRIPT)) {
-           await browser.scripting.unregisterContentScripts({ ids: [USERSCRIPTS_SCRIPT.id] }).catch(() => {});
-           if (userScriptsActive) {
-             await browser.scripting.registerContentScripts([USERSCRIPTS_SCRIPT]).catch(error => console.warn("[wBlock] Userscript content script registration failed:", error));
-           }
-         }
-         const existingRG = byId.get(REDIRECT_GUARD_SCRIPT_ID);
-         const rgSpec = { id: REDIRECT_GUARD_SCRIPT_ID, js: ["redirect-guard.js"], matches: redirectGuardMatches, excludeMatches
-```
-
-**File**: `extension-src/content.js` (modified, +9/-2)
-```diff
-@@ -186,8 +186,15 @@
-     const configPromise = requestInitialization();
-     initializationStatePromise = configPromise.then(stateFromInitResponse);
-     const response = await configPromise;
--    if (response?.userScriptsActive === true && !window.wBlockUserscriptInjectorHasRun && /^https?:$/.test(location.protocol) && !isCloudflareChallenge()) {
--      void browser.runtime.sendMessage({ action: "wblock:ensureUserscriptInjector" }).catch(() => {});
-+    if (response?.userScriptsActive !== false && !window.wBlockUserscriptInjectorHasRun && /^https?:$/.test(location.protocol) && !isCloudflareChallenge()) {
-+      void (async () => {
-+        for (const delay of [0, 150, 500, 1500]) {
-+          if (delay) await sleep(delay);
-+          if (window.wBlockUserscriptInjectorHasRun || isCloudflareChallenge()) return;
-+          const reply = await browser.runtime.sendMessage({ action: "wblock:ensureUserscriptInjector" }).catch(() => null);
-+          if (reply?.injected === true || reply?.active === false) return;
-+        }
-+      })();
-     }
-     if (await initializationStatePromise) {
-       if (window.top === window && (response?.disabled === true || response?.paused === true)) {
-```
-
-**File**: `scripts/test_dynamic_content_scripts.mjs` (modified, +56/-1)
-```diff
-@@ -15,14 +15,15 @@ const { check } = suite;
- const defaultDynamicState = { userScriptsActive: false, zapperActive: false, zapperHosts: [], zapperPaused: false, hasAnyZapperHostState: false };
- const loadDynamicBg = ({
-   source, canRegister = true, dynamicState = defaultDynamicState, storage = {}, tabs = [], initialRegisteredScripts = [],
--  rejectHostMatches = false, rejectMatchOriginAsFallback = false, rejectUserscriptRegister = false, removeParamHandler = null, nativeHandler = null,
-+  rejectHostMatches = false, rejectMatchOriginAsFallback = false, rejectUserscriptRegister = false, removeParamHandler = null, nativeHandler = null, onRegister = null,
- }) => {
-   let cur = { ...defaultDynamicState, ...dynamicState };
-   const h = makeBackgroundHarness({
-     source, canRegister, storage, tabs, removeParamHandler, initialRegisteredScripts, isAllowedIncognito: true,
-     tabsGet: (id) => tabs.find((t) => t.id === id) || { id, url: "https://example.com/" },
-     executeScript: async () => [{ result: false }],
-     registerScriptValidator: (s) => {
-+      if (onRegister) onRegister(s);
-       if (rejectMatchOriginAsFallback && Object.hasOwn(s, "matchOriginAsFallback")) throw new Error("matchOriginAsFallback unsupported");
-       if (rejectUserscriptRegister && s.id === "wblock-userscripts") throw new Error("userscript registration failed");
-       if (rejectHostMatches && s.id === "wblock-zapper" && !s.matches.includes("<all_urls>")) throw new Error("invalid host pattern");
-@@ -330,6 +331,60 @@ for (const [label, bgPath] of BACKGROUND_FILES) {
-       hadWarmInitially && clearedByDnrPort && rgAfterDnr?.excludeMatches?.includes("*://*.news.example/*")
-         && clearedOnPausedWake && !hManyRG.getRegistered().some((s) => s.id === "wblock-redirect-guard"));
-   }
-+
-+  // 5f. Safari 17.4 restart recovery: onStartup re-registers stale dynamic scripts and
-+  // wblock:ensureUserscriptInjector self-heals stale registration + falls back when native sync failed (#1275)
-+  {
-+    const staleUS = {
-+      id: "wblock-userscripts",
-+      js: ["userscript-injector.js"],
-+      matches: ["<all_urls>"],
-+      excludeMatches: [
-+        "*://challenges.cloudflare.com/*",
-+        "*://*.challenges.cloudflare.com/*",
-+        "*://*/cdn-cgi/challenge*",
-+      ],
-+      allFrames: true,
-+      runAt: "document_start",
+@@ -917,19 +917,45 @@ for (const [label, source] of [['source', canonicalSource], ['bundle', bundleSou
+ 
+   const rgSrc = readRepo("wBlock Scripts (iOS)", "Resources", "redirect-guard.js");
+   let navHandler = null, blocked = false;
++  const rgStyles = [];
++  const makeEl = () => {
++    const props = {};
++    const el = {
++      setAttribute() {}, appendChild() {}, addEventListener() {},
++      attachShadow: () => ({ appendChild() {}, querySelector: () => null }),
++      style: { setProperty(k, v) { props[k] = v; } },
++      _props: props,
 +    };
-+    let registerCalls = 0;
-+    const h = loadDynamicBg({
-+      source,
-+      storage: { "wblock.userScriptsActive.v1": true },
-+      dynamicState: { userScriptsActive: true },
-+      initialRegisteredScripts: [staleUS],
-+      tabs: [{ id: 91, url: "https://restart.example/" }],
-+      onRegister: (s) => { if (s.id === "wblock-userscripts") registerCalls += 1; },
-+    });
-+    await settle(20);
-+    // Initial wake sees staleUS as matching, so 0 re-registers before onStartup or ensureUserscriptInjector.
-+    const sender = { tab: { id: 91, url: "https://restart.example/" }, frameId: 0, url: "https://restart.example/" };
-+    h.executed.length = 0;
-+    const ensureHeal = await h.onMessage({ action: "wblock:ensureUserscriptInjector" }, sender);
-+    await settle(20);
-+    const healedByEnsure = ensureHeal?.ok === true && ensureHeal?.injected === true && registerCalls === 1
-+      && h.executed.some((c) => c.target?.tabId === 91 && c.files?.includes("userscript-injector.js"));
++    rgStyles.push(props);
++    return el;
++  };
+   const rgCtx = vm.createContext({
+     location: { protocol: "https:", hostname: "site.example", pathname: "/", href: "https://site.example/" },
+     localStorage: { getItem: () => "1", setItem() {}, removeItem() {} },
+     navigation: { addEventListener: (_t, fn) => { navHandler = fn; } },
+-    document: { documentElement: null, body: null, addEventListener() {}, querySelectorAll: () => [], createTextNode: () => ({}), createElement: () => ({ setAttribute() {}, appendChild() {}, addEventListener() {}, attachShadow: () => ({ appendChild() {}, querySelector: () => null }), style: {} }) },
+-    MutationObserver: class { observe() {} }, addEventListener() {}, URL, Object, Date, Math, performance: { now: () => 1000 },
++    visualViewport: { scale: 0.4, addEventListener() {}, removeEventListener() {} },
++    document: { documentElement: null, body: null, addEventListener() {}, querySelectorAll: () => [], createTextNode: () => ({}), createElement: makeEl },
++    MutationObserver: class { observe() {} }, addEventListener() {}, removeEventListener() {}, URL, Object, Date, Math, performance: { now: () => 1000 },
+   });
+   rgCtx.window = rgCtx.top = rgCtx.globalThis = rgCtx;
+   vm.runInContext(rgSrc, rgCtx);
+   navHandler?.({ destination: { url: "https://evil.example/" }, navigationType: "push", userInitiated: false, cancelable: true, preventDefault: () => { blocked = true; } });
+   check("redirect-guard ignores localStorage trusted flag and removes debug bypasses (M2T5F1WJ)",
+     blocked && rgCtx.__wblockRedirectGuardDebug.state().trusted === false
+       && !("trustSite" in rgCtx.__wblockRedirectGuardDebug) && !("allowPending" in rgCtx.__wblockRedirectGuardDebug));
++  check("redirect-guard scales blocked banner for zoomed-out non-viewport pages (#1287)",
++    rgStyles.some((p) => p.left === "40px") && rgStyles.some((p) => p["--s"] === "2.5"));
 +
-+    registerCalls = 0; h.executed.length = 0;
-+    await Promise.all(h.events.onStartup.emit());
-+    await settle(25);
-+    const reregisteredOnStartup = registerCalls === 1
-+      && h.executed.some((c) => c.target?.tabId === 91 && c.files?.includes("userscript-injector.js"));
-+
-+    // Even when startup native state fails completely, persisted userScriptsActive still injects on demand.
-+    const hNativeFail = loadDynamicBg({
-+      source,
-+      storage: { "wblock.userScriptsActive.v1": true },
-+      nativeHandler: (m) => (m.action === "getExtensionStartupState" || m.action === "getDynamicScriptsState" ? { ok: false } : undefined),
-+    });
-+    await settle(20);
-+    const failInit = await hNativeFail.onMessage({ type: "InitContentScript", includeUserScripts: false }, sender);
-+    const failEnsure = await hNativeFail.onMessage({ action: "wblock:ensureUserscriptInjector" }, sender);
-+    check(`[${label}] Safari 17.4 restart recovery re-registers onStartup, self-heals on ensure, and honors persisted state (#1275)`,
-+      healedByEnsure && reregisteredOnStartup
-+        && failInit?.userScriptsActive === true && failEnsure?.ok === true && failEnsure?.injected === true
-+        && hNativeFail.executed.some((c) => c.target?.tabId === 91 && c.files?.includes("userscript-injector.js")));
-+  }
++  const ytBounceCtx = vm.createContext({
++    location: { protocol: "https:", hostname: "www.youtube.com", pathname: "/redirect", href: "https://www.youtube.com/redirect?q=https%3A%2F%2Fstore.steampowered.com%2F&html_redirect=1" },
++    navigation: { addEventListener() {} },
++    document: { documentElement: null, body: null, addEventListener() {}, querySelectorAll: () => [] },
++    MutationObserver: class { observe() {} }, addEventListener() {}, URL, Object, Date, Math, performance: { now: () => 1000 },
++  });
++  ytBounceCtx.window = ytBounceCtx.top = ytBounceCtx.globalThis = ytBounceCtx;
++  vm.runInContext(rgSrc, ytBounceCtx);
++  check("redirect-guard skips YouTube /redirect outbound bounce pages (#1287)",
++    !ytBounceCtx.__wblockRedirectGuardInstalled);
  }
  
- // 6. content.js wblock:pageSupportProbe & contextmenu target capture (canonical & minified)
+ // 10. Safari address-bar search redirects respect per-rule priority (keyword rules beat general search redirect, #1270).
 ```
 
-**File**: `wBlock Scripts (iOS)/Resources/content.js` (modified, +19/-19)
+**File**: `scripts/test_dynamic_content_scripts.mjs` (modified, +1/-0)
 ```diff
-@@ -1,20 +1,20 @@
- /*! Generated artifact — do not edit. Edit extension-src/content.js and run scripts/minify-extension-js.sh */
--(function(u){"use strict";const S={InitContentScript:"InitContentScript"};if(!u||!u.runtime||!u.runtime.sendMessage)return;const m=t=>new Promise(e=>setTimeout(e,t));let h=!1;const x=/just a moment|verifying you are human|attention required|enable cookies/i,k=()=>{h||(h=!0,console.info("[wBlock] Cloudflare challenge context detected \u2014 skipping content script."))},L=()=>{try{const t=typeof window.location?.hostname=="string"?window.location.hostname:"",e=typeof window.location?.pathname=="st\
--ring"?window.location.pathname:"";return t==="challenges.cloudflare.com"||t.endsWith(".challenges.cloudflare.com")||e.startsWith("/cdn-cgi/challenge")}catch{return!1}};if(L()){k();return}const f=(t=!1)=>(!h&&(L()||x.test(document.title||"")||t&&document.querySelector("#challenge-form,#challenge-stage,#challenge-runner"))&&k(),h),v=[0,50,150,400,1e3,2500],P=/"type"\s*:\s*"matches-(?:prop|property)"/,C=async(t,e,n,i)=>{for(const o of v){o&&await m(o);const a=await u.runtime.sendMessage({action:t,[e]:n}).
--catch(()=>null);if(a?.injected)return;i&&(n=i(a,n))}};let E=!1;const T=async()=>{for(const t of v){if(t&&await m(t),M()||f(!0))return!0;const e=await u.runtime.sendMessage({action:"wblock:restoreFrameStyles"}).catch(()=>null);if(e?.restored||e?.state==="empty"||e?.state==="inactive")return!0}if(document.visibilityState&&document.visibilityState!=="visible"){const t=e=>{!e||!e.isTrusted||document.visibilityState!=="visible"||(document.removeEventListener("visibilitychange",t),_())};document.addEventListener(
--"visibilitychange",t)}return!1},R=t=>{if(typeof t!="string")return null;const e=t.trim(),n=e.indexOf("{"),i=e.lastIndexOf("}");if(n<=0||i<=n)return null;const o=e.slice(0,n).trim(),a=e.slice(n+1,i).trim();if(o.startsWith("@")){const c=R(a);return c?{...c,prefix:`${o} { ${c.prefix}`,suffix:`${c.suffix} }`}:null}const r=o.match(/^(.*?)(::[a-z-]+(?:\([^)]*\))?)$/i),s=(r?r[1]:o).trim(),l=r?r[2]:"";return s&&a?{prefix:"",suffix:"",selector:s,pseudo:l,decl:a}:null},$=(t,e)=>{const n=[...e.map(R).filter(
--Boolean),...t.filter(r=>typeof r=="string"&&r.trim()).map(r=>({prefix:"",suffix:"",selector:r.trim(),pseudo:"",decl:"display: none !important;"}))];if(n.length===0)return;let i=null;const o=new Set,a=()=>{let r=!1;for(let s=0;s<n.length;s+=1){const l=`data-wblock-r-${s}`;let c=[];try{c=document.querySelectorAll(n[s].selector)}catch{continue}for(let d=0;d<c.length;d+=1)typeof c[d].setAttribute=="function"&&c[d].setAttribute(l,"1");c.length>0&&!o.has(s)&&(o.add(s),r=!0)}r&&(i||(i=document.createElement(
--"style"),i.setAttribute("type","text/css"),(document.head||document.documentElement).appendChild(i),E=!0),i.textContent=[...o].map(s=>{const l=n[s];return`${l.prefix}[data-wblock-r-${s}="1"]${l.pseudo} { ${l.decl} }${l.suffix}`}).join(`
--`))};a(),typeof MutationObserver=="function"&&(document.documentElement||document)&&new MutationObserver(a).observe(document.documentElement||document,{childList:!0,subtree:!0})},U=t=>{try{const e=location.protocol.startsWith("http"),n=t.css||[],i=t.styles||[];(n.length>0||i.length>0)&&(e?T():$(n,i));const o=t.procedural||[];if(o.length>0){const r=[],s=[];for(const d of o)(P.test(d)?s:r).push(d);const l=typeof window.wbeProcedural?.apply=="function";l&&r.length>0&&window.wbeProcedural.apply(r);const c=l?
--s:o;c.length>0&&e&&C("wblock:injectProcedural","procedural",c)}const a=t.scriptlets||[];a.length>0&&e&&C("wblock:injectScriptlets","scriptlets",a,(r,s)=>Array.isArray(r?.failedScriptlets)?r.failedScriptlets:s)}catch(e){console.error(`[wBlock] Failed to apply configuration in content script: ${e&&e.stack||e}`)}};let w;const y=[250,1e3,3e3,6e3],A=t=>Promise.resolve(t?.state==="error"||!(t&&typeof t.disabled=="boolean"&&typeof t.paused=="boolean")||t.disabled||t.paused),I=async()=>{if(f())return;const t={
--type:S.InitContentScript,includeUserScripts:!1,origin:window.origin},n=(async()=>{for(let o=0;;o+=1){const a=await u.runtime.sendMessage(t).catch(r=>({type:S.InitContentScript,state:"error",error:String(r?.message||r)}));if(a?.state!=="error"||o>=y.length||f())return a;await m(y[o])}})();w=n.then(A);const i=await n;if(i?.userScriptsActive===!0&&!window.wBlockUserscriptInjectorHasRun&&/^https?:$/.test(location.protocol)&&!f()&&u.runtime.sendMessage({action:"wblock:ensureUserscriptInjector"}).catch(
--()=>{}),await w){if(window.top===window&&(i?.disabled===!0||i?.paused===!0))try{localStorage.removeItem("__wblock_scriptlets_v1")}catch{}return}if(window.top===window&&/(^|\.)youtube\.com$/.test(window.location.hostname)){const o=()=>{u.runtime.sendMessage({action:"wblock:youtubeQuality"}).catch(()=>{})};document.addEventListener("playing",a=>{a.target.matches?.("video.html5-main-video")&&o()},!0),document.addEventListener("yt-navigate-finish",o),document.querySelector("video.html5-main-video")?.
--readyState>=2&&o()}i?.payload&&!f(!0)&&U(i.payload)};let g;const M=
+@@ -253,6 +253,7 @@ for (const [label, bgPath] of BACKGROUND_FILES) {
+         && rg?.world === "MAIN" && rg?.runAt === "document_start" && rg?.allFrames === false
+         && rg.excludeMatches.includes("*://*.trusted.example/*") && rg.excludeMatches.includes("*://challenges.cloudflare.com/*")
+         && rg.excludeMatches.includes("*://search.brave.com/go/*")
++        && rg.excludeMatches.includes("*://youtube.com/redirect*") && rg.excludeMatches.includes("*://*.youtube.com/redirect*")
+         && JSON.stringify(rgOnly?.matches) === '["*://*.only-here.example/*"]'
+         && !h.getRegistered().some((s) => s.id === "wblock-redirect-guard"));
+   }
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/background.js` (modified, +67/-67)
+```diff
+@@ -10,15 +10,15 @@ clear(),Ve=()=>{_r(),Ft()},J=e=>{if(typeof e!="string")return null;try{const t=n
+ ck_scriptlets_v1",JSON.stringify(r))}catch{}const n=globalThis[Symbol.for("wbe.warmScriptletKeys")],s=globalThis.__wbeScriptletCalls||(globalThis.__wbeScriptletCalls={}),i=[];for(const o of e){if(n)try{if(n.has(JSON.stringify(o)))continue}catch{}const[a,...u]=o,d=s[a]||(s[a]=[]);d.some(f=>f.length===u.length&&f.every((g,h)=>g===u[h]))||d.push(u),i.includes(a)||i.push(a)}return i.join(`
+ `)}catch{return""}},Ir="adg:";let Rn;const Ts=()=>Rn||(Rn=import("./scriptlets/adguard.js").then(()=>globalThis.wbeAdguardScriptlets||null).catch(e=>(Me("[wBlock] Failed to load AdGuard scriptlets",e),null))),Ps=(e,t)=>{try{if(t&&location.origin!==t)return!1;const r=document.head||document.documentElement;if(!r)return!1;const n=Symbol.for("wBlock.pageScriptPolicy");let s=window[n];if(s===void 0){try{s=window.trustedTypes?window.trustedTypes.createPolicy("wblock-scripts",{createScript:o=>o}):null}catch{
+ s=null}try{Object.defineProperty(window,n,{value:s})}catch{}}const i=document.createElement("script");return i.textContent=s?s.createScript(e):e,r.appendChild(i),i.remove(),!0}catch{return!1}},Bs=async(e,t,r)=>{const n=t.some(([s])=>s!=="adg:js")?await Ts():null;return Promise.all(t.map(async([s,...i])=>{const o=s.slice(Ir.length);if(o==="js")return ce({target:e,world:"MAIN",injectImmediately:!0,func:Ps,args:[i[0],r||""]});const a=n&&n.getScriptletFunction(o);if(!(!a||await wn(e,r)))return ce({target:e,
+-world:"MAIN",injectImmediately:!0,func:a,args:[{name:o,args:i,engine:"extension",version:"",verbose:!1},i]})}))},An=async(e,t,r,n=!1,s=!1)=>{const i=t.filter(([h])=>h.startsWith(Ir)),o=i.length>0?t.filter(([h])=>!h.startsWith(Ir)):t,a=J(r)||"",u=Array.isArray(e?.frameIds)&&e.frameIds.length===1&&e.frameIds[0]===0,d=u&&!s?o.filter(([h])=>typeof h=="string"&&h&&!h.startsWith("trusted-")):[],f=u&&!s&&r?Ns(r,d):null,g=i.map(async h=>(await Bs(e,[h],a))[0]?[]:[h]);if(o.length>0){const h=u&&!s?d.length>
++world:"MAIN",injectImmediately:!0,func:a,args:[{name:o,args:i,engine:"extension",version:"",verbose:!1},i]})}))},bn=async(e,t,r,n=!1,s=!1)=>{const i=t.filter(([h])=>h.startsWith(Ir)),o=i.length>0?t.filter(([h])=>!h.startsWith(Ir)):t,a=J(r)||"",u=Array.isArray(e?.frameIds)&&e.frameIds.length===1&&e.frameIds[0]===0,d=u&&!s?o.filter(([h])=>typeof h=="string"&&h&&!h.startsWith("trusted-")):[],f=u&&!s&&r?Ns(r,d):null,g=i.map(async h=>(await Bs(e,[h],a))[0]?[]:[h]);if(o.length>0){const h=u&&!s?d.length>
+ 0?{exp:Date.now()+Is,url:r||"",hostWide:n===!0,calls:d}:null:void 0,k=await ce({target:e,world:"MAIN",injectImmediately:!0,func:Ms,args:h===void 0?[o,a]:[o,a,h]});if(!k)g.push(o);else{const v=[...new Set(o.map(([T])=>T))],R=typeof k.result=="string"?k.result?k.result.split(`
+ `):[]:Array.isArray(k.result)?k.result:null,M=R?v.filter(T=>R.includes(T)):v;if(f&&M.some(T=>T.endsWith("-reload"))&&await f,M.length>0&&!await ce({target:e,world:"MAIN",injectImmediately:!0,files:M.map(l=>`scriptlets/${l}.js`)}))if(M.length===1)g.push(o.filter(l=>l[0]===M[0]));else for(const l of M){const p=await ce({target:e,world:"MAIN",injectImmediately:!0,files:[`scriptlets/${l}.js`]});g.push(p?[]:o.filter(m=>m[0]===l))}}}return(await Promise.all(g)).flat()},Ls=e=>{if(e instanceof Error)return e.
+ stack||e.message||String(e);if(typeof e=="string")return e;try{return JSON.stringify(e)}catch{return String(e)}},Me=(...e)=>console.error(e.map(Ls).join(" ")),Fs=["permission","not allowed","denied","cannot access","not granted","not permitted","does not have access","not found","invalid frame"],pt=e=>{const t=String(e&&e.message||e||"").toLowerCase();return Fs.some(r=>t.includes(r))},ce=async e=>{let t;try{t=await c.scripting.executeScript(e)}catch(r){pt(r)||Me("[wBlock] Failed to execute scrip\
+-t in target",e.target,"error",r);return}if(t?.[0]?.error){pt(t[0].error)||Me("[wBlock] Failed to execute script in target",e.target,"error",t[0].error);return}return t?.[0]},xs=":root { --wblock-frame-styles: 1 !important; }",bn=async(e,t,r=null)=>{const n=[...t.styles||[],...(t.css||[]).map(s=>`${s} { display: none !important; }`)];if(n.length===0)return{state:"empty"};if(await wn(e,r))return{state:"stale"};n.push(xs);try{for(let s=0;s<n.length;s+=gn)await c.scripting.insertCSS({target:e,origin:"\
++t in target",e.target,"error",r);return}if(t?.[0]?.error){pt(t[0].error)||Me("[wBlock] Failed to execute script in target",e.target,"error",t[0].error);return}return t?.[0]},xs=":root { --wblock-frame-styles: 1 !important; }",An=async(e,t,r=null)=>{const n=[...t.styles||[],...(t.css||[]).map(s=>`${s} { display: none !important; }`)];if(n.length===0)return{state:"empty"};if(await wn(e,r))return{state:"stale"};n.push(xs);try{for(let s=0;s<n.length;s+=gn)await c.scripting.insertCSS({target:e,origin:"\
+ USER",css:n.slice(s,s+gn).join(`
+ `)})}catch(s){return pt(s)?{state:"skipped"}:(Me("[wBlock] Failed to insert styles in target",e,"error",s),{state:"error",error:N(s)})}return{state:"
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/redirect-guard.js` (modified, +19/-17)
+```diff
+@@ -1,18 +1,20 @@
+ /*! Generated artifact — do not edit. Edit extension-src/redirect-guard.js and run scripts/minify-extension-js.sh */
+-(function(){"use strict";if(window.top!==window||!/^https?:$/.test(location.protocol))return;var g=location.hostname.toLowerCase(),f=location.pathname;if(g==="search.brave.com"&&f.indexOf("/go/")===0||g==="www.bing.com"&&(f==="/ck/a"||f.indexOf("/ck/a/")===0)||(g==="duckduckgo.com"||g.endsWith(".duckduckgo.com"))&&f.indexOf("/l/")===0)return;var h=window.navigation;if(!h||typeof h.addEventListener!="function"||window.__wblockRedirectGuardInstalled)return;window.__wblockRedirectGuardInstalled=!0;
+-var N=1500,O={gestureGrace:N},T={"co.uk":1,"org.uk":1,"ac.uk":1,"gov.uk":1,"me.uk":1,"net.uk":1,"com.au":1,"net.au":1,"org.au":1,"edu.au":1,"gov.au":1,"co.jp":1,"ne.jp":1,"or.jp":1,"ac.jp":1,"go.jp":1,"co.kr":1,"or.kr":1,"go.kr":1,"ac.kr":1,"com.br":1,"net.br":1,"org.br":1,"gov.br":1,"com.cn":1,"net.cn":1,"org.cn":1,"gov.cn":1,"edu.cn":1,"com.tw":1,"org.tw":1,"gov.tw":1,"edu.tw":1,"com.hk":1,"org.hk":1,"gov.hk":1,"edu.hk":1,"com.sg":1,"org.sg":1,"gov.sg":1,"edu.sg":1,"co.nz":1,"org.nz":1,"govt.n\
+-z":1,"ac.nz":1,"co.za":1,"org.za":1,"gov.za":1,"ac.za":1,"com.mx":1,"org.mx":1,"gob.mx":1,"edu.mx":1,"co.in":1,"net.in":1,"org.in":1,"gov.in":1,"ac.in":1,"com.tr":1,"org.tr":1,"gov.tr":1,"edu.tr":1,"com.pl":1,"net.pl":1,"org.pl":1,"gov.pl":1,"com.ar":1,"org.ar":1,"gob.ar":1,"com.es":1,"org.es":1,"gob.es":1,"co.il":1,"org.il":1,"gov.il":1,"ac.il":1,"com.ua":1,"org.ua":1,"gov.ua":1,"com.vn":1,"org.vn":1,"gov.vn":1,"co.id":1,"or.id":1,"go.id":1,"ac.id":1,"co.th":1,"or.th":1,"go.th":1,"ac.th":1,"com\
+-.my":1,"org.my":1,"gov.my":1,"com.ph":1,"org.ph":1,"gov.ph":1,"com.sa":1,"org.sa":1,"gov.sa":1,"com.eg":1,"org.eg":1,"gov.eg":1,"com.co":1,"org.co":1,"gov.co":1,"com.pe":1,"org.pe":1,"gob.pe":1,"com.pk":1,"org.pk":1,"gov.pk":1,"com.ng":1,"org.ng":1,"gov.ng":1,"co.ke":1,"or.ke":1,"go.ke":1};function M(e,r,t){var n=t.op,a=t.t,c=r.gestureSeen&&a<=r.gestureAt+e.gestureGrace,i=n==="navigate"&&t.cancelable&&!r.trusted&&!t.sameSite&&!t.traversal&&!t.userInitiated&&!c&&!r.allowOnce;return{trusted:n==="t\
+-rustSite"?!0:n==="untrustSite"?!1:r.trusted,gestureSeen:n==="gesture"?!0:r.gestureSeen,gestureAt:n==="gesture"?a:r.gestureAt,allowOnce:n==="allowOnce"?!0:n==="navigate"?!1:r.allowOnce,block:i}}function I(){return Math.round(typeof performance<"u"&&typeof performance.now=="function"?performance.now():Date.now())}function b(e){return!e||e==="localhost"||e.indexOf(":")!==-1?!0:/^\d{1,3}(?:\.\d{1,3}){3}$/.test(e)}function w(e){var r=String(e||"").toLowerCase().replace(/\.+$/,"");if(!r||b(r))return r;
+-var t=r.split(".");if(t.length<=2)return r;var n=t[t.length-2]+"."+t[t.length-1];return T[n]&&t.length>=3?t[t.length-3]+"."+n:n}function x(e){try{var r=new URL(e,location.href);if(r.protocol!=="http:"&&r.protocol!=="https:")return!0;var t=location.hostname.toLowerCase(),n=r.hostname.toLowerCase();return t===n?!0:b(t)||b(n)?!1:w(t)===w(n)}catch{return!0}}var m={trusted:!1,gestureSeen:!1,gestureAt:0,allowOnce:!1,block:!1};function v(e){return m=M(O,m,{op:e.op,t:I(),sameSite:!!e.sameSite,traversal:!!e.
+-traversal,userInitiated:!!e.userInitiated,cancelable:!!e.cancelable}),m}function U(e){if(!(!e||e.isTrusted!==!0)&&!(o&&(e.target===o||typeof o.contains=="function"&&o.contains(e.target)))){if(e.type==="keydown"){var r=e.key;if(r!=="Enter"&&r!==" ")return}else if(e.type==="pointerup"){var t=e.target;if(!t||typeof t.closest!="function"||!t.closest('a[href], button, input, select, textarea, summary, [role="button"], [role="link"]'))return}v({op:"gesture"})}}["click","auxclick","submit","keydown","p\
+-ointerup"].forEach(function(e){window.addEventListener(e,U,!0)});var o=null,u=null,p=null,s=0;function E(){p=null,s=0,o&&o.parentNode&&o.parentNode.removeChild(o),o=null,u=null}function R(e){if(e){v({op:"allowOnce"}),E();try{location.assign(e)}catch{location.href=e}}}function L(e){var r=e;try{r=new URL(e,location.href).hostname||e}catch{}if(p===e?s++:(p=e,s=1),!o){o=document.createElement("div"),o.setAttribute("data-wblock-redirect-guard","1"),o.style.cssText="position:fixed!important;left:16px!\
+-important;right:16px!important;bottom:max(16px,env(safe-area-inset-bottom,16px))!important;z-index:2147483647!important;display:flex!important;justify-content:center!important;pointer-events:none!important;",u=o.attachShadow({mode:"closed"});var t=document.createElement("style");t.textContent=":host{all:initial}.bar{pointer-events:auto;box-sizing:border-box;max-width:520px;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border-radius:14px;font:500 13px/1.\
+-35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#111;background:rgba(248,248,250,0.96);border:1px solid rgba(0,0,0,0.12);box-shadow:0 8px 28px rgba(0,0,0,0.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}@media (prefers-color-scheme:dark){.bar{color:#f5f5f7;background:rgba(28,28,30,0.95);border-color
 ```
 
 ---
 
-### Incident Patch 3: `e8398812` (2026-12-18)
-**Commit Message**: fix(blocking): hide Generation-NT reserved ad slots in Safari Content Blockers (#1281)
+### Incident Patch 2: `38392b9e` (2026-12-20)
+**Commit Message**: fix(blocking): keep Safari Reader working on heise.de when Kameleoon is blocked (#1284)
 
-**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +12/-0)
+**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +14/-0)
 ```diff
-@@ -491,6 +491,18 @@ struct ContentBlockerPipelineTests {
-             check(!safariBlocks("https://adservice.google.com/adsid/integrator.js", on: "www.paramountplus.com", type: "script", in: blockers), "Paramount adservice integrator allowed")
-             check(safariBlocks("https://pubads.g.doubleclick.net/ondemand/hls/content/123/vid/456/streams/789/time-events.json", on: "www.paramountplus.com", type: "raw", in: blockers), "Paramount DAI time-events.json still blocked")
-             check(safariBlocks("https://pubads.g.doubleclick.net/ondemand/hls/content/123/vid/456/streams/789/master.m3u8", on: "example.com", type: "media", in: blockers), "Unrelated site pubads still blocked")
+@@ -460,6 +460,7 @@ struct ContentBlockerPipelineTests {
+             try writeFilter(privacy, """
+                 ||adservice.google.
+                 .doubleclick.net/$image
++                ||kameleoon.eu^$third-party
+                 """, in: container)
+             let selected = [ads, privacy]
+             let ordered = ContentBlockerMappingService.orderedForCompilation(selected)
+@@ -503,6 +504,19 @@ struct ContentBlockerPipelineTests {
+             }
+             check(gntCssSelectors.contains(where: { $0.contains("div.pub") })
+                   && gntCssSelectors.contains(where: { $0.contains("div[id^=\"gam-\"]") }), "Generation-NT native css-display-none rules emitted (#1281)")
 +
-+            // 4. Generation-NT GAM ad wrappers compile to native css-display-none rules for SFSafariViewController (#1281).
-+            let gntCssSelectors = blockers.flatMap { $0 }.compactMap { rule -> String? in
-+                guard (rule["action"] as? [String: Any])?["type"] as? String == "css-display-none",
-+                      let trigger = rule["trigger"] as? [String: Any],
-+                      let domains = trigger["if-domain"] as? [String],
-+                      domains.contains(where: { $0 == "*generation-nt.com" || $0 == "generation-nt.com" })
-+                else { return nil }
-+                return (rule["action"] as? [String: Any])?["selector"] as? String
-+            }
-+            check(gntCssSelectors.contains(where: { $0.contains("div.pub") })
-+                  && gntCssSelectors.contains(where: { $0.contains("div[id^=\"gam-\"]") }), "Generation-NT native css-display-none rules emitted (#1281)")
++            // 5. Heise Kameleoon anti-flicker compatibility keeps Safari Reader working without unblocking tracking (#1284).
++            let allAdvanced = targets.compactMap {
++                try? String(contentsOf: container.appendingPathComponent($0.rulesFilename + ".advanced.txt"), encoding: .utf8)
++            }.joined(separator: "\n")
++            let allBaseAdvanced = targets.compactMap {
++                let baseName = $0.rulesFilename.replacingOccurrences(of: ".json", with: ".base.json.advanced.txt")
++                return try? String(contentsOf: container.appendingPathComponent(baseName), encoding: .utf8)
++            }.joined(separator: "\n")
++            let combinedAdvanced = allAdvanced + "\n" + allBaseAdvanced
++            check(combinedAdvanced.contains("kameleoonDisplayPageTimeOut"), "Heise Kameleoon set-constant scriptlet emitted (#1284)")
++            check(combinedAdvanced.contains("kameleoonLoadingStyleSheet"), "Heise Kameleoon style removal emitted (#1284)")
++            check(safariBlocks("https://yxsu5ufd2m.kameleoon.eu/engine.js", on: "www.heise.de", type: "script", in: blockers), "Heise Kameleoon tracker remains blocked (#1284)")
          }
      }
  
 ```
 
-**File**: `wBlockCoreService/wBlockCoreService.swift` (modified, +7/-1)
+**File**: `wBlockCoreService/wBlockCoreService.swift` (modified, +9/-1)
 ```diff
-@@ -173,7 +173,8 @@ private struct StoredTargetSourceRuleProvenance: Codable, Equatable {
-     // 24: strip Facebook Watch/Reels ad breaks and sponsored entries and close ghost_owl DOM iframe bypasses (#1264).
+@@ -174,7 +174,8 @@ private struct StoredTargetSourceRuleProvenance: Codable, Equatable {
      // 25: block sgalinski TYPO3 Cookie Optin (sg_cookie_optin / cookieOptin.js) when AdGuard Cookie Notices is enabled so hiding #SgCookieOptin does not leave pages inert (#1209).
      // 26: block Admiral's rotated truescuba.com CDN, disable uBlock's broad .mp4 media redirect on tubitv.com for Safari native HLS fMP4 playback, and restore Paramount+ Google DAI compatibility rules (#1278).
--    public static let embeddedCompatibilityRulesVersion = "26"
-+    // 27: hide Generation-NT's reserved-height GAM ad slots via native Content Blocker CSS so SFSafariViewController leaves no blank gaps (#1281).
-+    public static let embeddedCompatibilityRulesVersion = "27"
+     // 27: hide Generation-NT's reserved-height GAM ad slots via native Content Blocker CSS so SFSafariViewController leaves no blank gaps (#1281).
+-    public static let embeddedCompatibilityRulesVersion = "27"
++    // 28: prevent Heise's Kameleoon anti-flicker stylesheet from holding visibility: hidden across Safari Reader detection when EasyPrivacy blocks kameleoon.eu (#1284).
++    public static let embeddedCompatibilityRulesVersion = "28"
      /// The engine and Safari level outputs are compiled for; see SafariVersionDetection.
      public static var compilerIdentity: String { SafariVersionDetection.compilerIdentity }
      public static var upgradeSignature: String {
-@@ -290,6 +291,11 @@ pornhub.*##div:has(> ins.adsbytrafficjunky)
- xnxx.*,xvideos.*###content-ad-top-zone-contener
- xnxx.*,xvideos.*###content-ad-top-zone
+@@ -296,6 +297,13 @@ xnxx.*,xvideos.*###content-ad-top-zone
+ generation-nt.com##div.pub
+ generation-nt.com##div[id^="gam-"]
  
-+! Generation-NT reserves 250px min-height on inline GAM ad slots before gpt.js loads (#1281).
-+! Collapse them with native Content Blocker CSS so SFSafariViewController (no Web Extension GPT shim) leaves no blank gaps.
-+generation-nt.com##div.pub
-+generation-nt.com##div[id^="gam-"]
++! Heise injects a 1s anti-flicker stylesheet (* { visibility: hidden !important }) when
++! Kameleoon consent is stored, waiting for yxsu5ufd2m.kameleoon.eu/engine.js to remove it.
++! When EasyPrivacy blocks kameleoon.eu, the page stays visibility: hidden across page load
++! and Safari Reader detection finds no visible article (#1284).
++heise.de#%#//scriptlet('set-constant', 'kameleoonDisplayPageTimeOut', 'true')
++heise.de##style#kameleoonLoadingStyleSheet:remove()
 +
  ! NameMC Ad-Shield/Network N compatibility
  ||html-load.com^$script,domain=namemc.com
  ||kumo.network-n.com^$script,domain=namemc.com
 ```
 
+---
+
+### Incident Patch 3: `dde2d844` (2026-12-20)
+**Commit Message**: fix(ios,editor): pin iOS 15-16 search bar and sticky CodeMirror line numbers
+
+**File**: `scripts/codemirror-build/editor.js` (modified, +35/-4)
+```diff
+@@ -87,6 +87,7 @@ function theme() {
+     ".cm-selectionBackground": { backgroundColor: "var(--cm-selection)" },
+     // Line numbers select their line on tap; they aren't text to select (#975).
+     ".cm-gutters": { backgroundColor: "var(--cm-gutter-background)", color: "var(--cm-gutter-foreground)", border: "none", paddingRight: "8px", userSelect: "none", WebkitUserSelect: "none", cursor: "default" },
++    "&.cm-scrolled-x .cm-gutters": { backgroundColor: "var(--cm-gutter-scrolled-background)", boxShadow: "inset -0.5px 0 0 var(--cm-border)" },
+     ".cm-activeLine": { backgroundColor: "var(--cm-active-line)" },
+     ".cm-activeLineGutter": { backgroundColor: "var(--cm-active-line)" },
+     ".cm-search": { backgroundColor: "var(--cm-panel-background)", borderBottom: "1px solid var(--cm-border)", padding: "8px 12px", color: "var(--cm-foreground)" },
+@@ -223,9 +224,10 @@ function selectLine(view, line, event) {
+ function baseExtensions() {
+   return [
+     history(),
+-    // The gutter shares the transparent sheet background, so pinning it with
+-    // position: sticky lets horizontally scrolled lines slide underneath it.
+-    gutters({ fixed: false }),
++    // Keep line numbers pinned on horizontal scroll; stickyGutterBackdrop gives
++    // the gutter an opaque surface once scrolled so code never bleeds through.
++    gutters({ fixed: true }),
++    stickyGutterBackdrop,
+     lineNumbers({ domEventHandlers: { mousedown: selectLine } }),
+     isTouch ? [] : drawSelection(),
+     highlightActiveLine(),
+@@ -281,6 +283,32 @@ function baseExtensions() {
+   ];
+ }
+ 
++// Keep the gutter transparent at rest so the sheet's own surface shows through
++// cleanly, then apply an opaque surface and hairline once scrolled horizontally
++// so scrolled lines never overlap the sticky line numbers.
++const stickyGutterBackdrop = ViewPlugin.fromClass(class {
++  constructor(editorView) {
++    this.view = editorView;
++    this.scrolled = false;
++    this.onScroll = () => this.sync();
++    editorView.scrollDOM.addEventListener("scroll", this.onScroll, { passive: true });
++    this.sync();
++  }
++  update(update) {
++    if (update.geometryChanged || update.docChanged) this.sync();
++  }
++  sync() {
++    const next = this.view.scrollDOM.scrollLeft > 0.5;
++    if (next === this.scrolled) return;
++    this.scrolled = next;
++    this.view.dom.classList.toggle("cm-scrolled-x", next);
++  }
++  destroy() {
++    this.view.scrollDOM.removeEventListener("scroll", this.onScroll);
++    this.view.dom.classList.remove("cm-scrolled-x");
++  }
++});
++
+ // "3 of 120" beside the Find field (#1100). The count is kept per query and
+ // document; moving between matches only looks up the selected one.
+ const matchCounter = ViewPlugin.fromClass(class {
+@@ -438,7 +466,10 @@ window.wblockEditor = {
+   setLineWrapping(enabled) {
+     reconfigure(lineWrappingCompartment, enabled ? EditorView.lineWrapping : []);
+     document.body.classList.toggle("cm-wrap-lines", !!enabled);
+-    if (enabled && view) view.scrollDOM.scrollLeft = 0;
++    if (enabled && view) {
++      view.scrollDOM.scrollLeft = 0;
++      view.dom.classList.remove("cm-scrolled-x");
++    }
+   },
+   setDocument(text, markClean = false, lineKinds = {}) {
+     if (!view) return;
+```
+
+**File**: `scripts/test_design_engineering.mjs` (modified, +11/-3)
+```diff
+@@ -106,9 +106,17 @@ const check = (name, cond, detail = '') => { if (!cond) failures.push(detail ? `
+   const cm = read('wBlock/Resources/CodeMirror/codemirror.html'), zapperVC = read('wBlock Zapper (iOS)/ZapperViewController.swift');
+   check('codemirror.html uses Apple system colors and hover media guard', cm.includes('-apple-system-label') && cm.includes('@media (hover: hover)'),
+     'Use Apple system label colors and @media (hover: hover) in codemirror.html');
+-  check('CodeMirror uses non-sticky gutters so transparent line numbers do not overlap scrolled text',
+-    read('scripts/codemirror-build/editor.js').includes('gutters({ fixed: false })') && read('wBlock/Resources/CodeMirror/codemirror.bundle.js').includes('fixed:!1'),
+-    'Keep gutters({ fixed: false }) in scripts/codemirror-build/editor.js and rebuild codemirror.bundle.js');
++  check('CodeMirror uses sticky gutters with opaque scrolled backdrop so line numbers stay pinned without overlapping text',
++    read('scripts/codemirror-build/editor.js').includes('gutters({ fixed: true })')
++      && read('scripts/codemirror-build/editor.js').includes('cm-scrolled-x')
++      && cm.includes('--cm-gutter-scrolled-background')
++      && read('wBlock/Resources/CodeMirror/codemirror.bundle.js').includes('cm-scrolled-x')
++      && !read('wBlock/Resources/CodeMirror/codemirror.bundle.js').includes('fixed:!1'),
++    'Keep sticky gutters({ fixed: true }) with cm-scrolled-x opaque backdrop in editor.js and codemirror.html and rebuild codemirror.bundle.js');
++  check('iOS < 17 compact search pins an inline bar instead of ignoring isPresented',
++    read('wBlock/SwiftUICompatibility.swift').includes('LegacyInlineSearchBarModifier')
++      && read('wBlock/SwiftUICompatibility.swift').includes('#available(iOS 17.0, macOS 14.0, *)'),
++    'Keep LegacyInlineSearchBarModifier for compact iOS 15-16 and #available(iOS 17.0, macOS 14.0, *) in SwiftUICompatibility.swift');
+   check('CodeMirror uses adaptive dark/light syntax colors instead of light-only defaultHighlightStyle (#1279)',
+     cm.includes('--cm-syntax-keyword') && cm.split('@media (prefers-color-scheme: dark)')[1]?.includes('--cm-syntax-keyword')
+       && !read('scripts/codemirror-build/editor.js').includes('defaultHighlightStyle')
+```
+
+**File**: `wBlock/Resources/CodeMirror/codemirror.html` (modified, +2/-0)
+```diff
+@@ -19,6 +19,7 @@
+   /* One flat color, so a sheet's rounded corners clip only background, not a
+      separate line-number column. */
+   --cm-gutter-background: var(--cm-background);
++  --cm-gutter-scrolled-background: #ffffff;
+   --cm-gutter-foreground: -apple-system-secondary-label;
+   --cm-active-line: rgba(0, 122, 255, 0.08);
+   --cm-panel-background: #ffffff;
+@@ -60,6 +61,7 @@
+     --cm-active-line: rgba(10, 132, 255, 0.12);
+     --cm-panel-background: #2c2c2e;
+     --cm-input-background: #1c1c1e;
++    --cm-gutter-scrolled-background: #1c1c1e;
+     --cm-button-background: rgba(120, 120, 128, 0.28);
+     --cm-button-hover: rgba(120, 120, 128, 0.4);
+     --cm-bracket-match: rgba(250, 204, 21, 0.26);
+```
+
+**File**: `wBlock/SwiftUICompatibility.swift` (modified, +89/-1)
+```diff
+@@ -156,11 +156,21 @@ private struct SearchableCompatModifier: ViewModifier {
+         if #available(iOS 26.0, macOS 26.0, *), usesToolbarSearchField {
+             content
+                 .modifier(SearchKeyboardDismissal(isPresented: isPresented))
+-        } else if #available(iOS 17.1, macOS 14.1, *) {
++        } else if #available(iOS 17.0, macOS 14.0, *) {
+             content
+                 .searchable(text: text, isPresented: isPresented, placement: placement, prompt: prompt)
+                 .searchKeepsBarCompat()
+                 .modifier(SearchKeyboardDismissal(isPresented: isPresented))
++        } else if usesToolbarSearchField {
++            #if os(iOS)
++            content
++                .modifier(LegacyInlineSearchBarModifier(text: text, isPresented: isPresented, prompt: prompt))
++                .modifier(SearchKeyboardDismissal(isPresented: isPresented))
++            #else
++            content
++                .searchable(text: text, placement: placement, prompt: prompt)
++                .modifier(SearchKeyboardDismissal(isPresented: isPresented))
++            #endif
+         } else {
+             content
+                 .searchable(text: text, placement: placement, prompt: prompt)
+@@ -169,6 +179,84 @@ private struct SearchableCompatModifier: ViewModifier {
+     }
+ }
+ 
++#if os(iOS)
++/// Compact iPhone search on iOS 15–16, where `.searchable` has no `isPresented`
++/// binding and stays hidden at the top of a scrolled list when the toolbar
++/// search button is tapped. Keeps `if isPresented` inside `safeAreaInset` so
++/// the wrapped list never loses its identity or scroll position.
++private struct LegacyInlineSearchBarModifier: ViewModifier {
++    @Binding var text: String
++    @Binding var isPresented: Bool
++    let prompt: LocalizedStringKey
++
++    func body(content: Content) -> some View {
++        content
++            .safeAreaInset(edge: .top, spacing: 0) {
++                if isPresented {
++                    LegacyInlineSearchBar(text: $text, isPresented: $isPresented, prompt: prompt)
++                        .background(.bar)
++                        .overlay(alignment: .bottom) { Divider() }
++                        .transition(.move(edge: .top).combined(with: .opacity))
++                }
++            }
++            .animation(Motion.fade, value: isPresented)
++    }
++}
++
++private struct LegacyInlineSearchBar: View {
++    @Binding var text: String
++    @Binding var isPresented: Bool
++    let prompt: LocalizedStringKey
++    @FocusState private var isFocused: Bool
++
++    var body: some View {
++        HStack(spacing: 8) {
++            HStack(spacing: 6) {
++                Image(systemName: "magnifyingglass")
++                    .foregroundStyle(.secondary)
++                    .accessibilityHidden(true)
++                TextField(prompt, text: $text)
++                    .focused($isFocused)
++                    .submitLabel(.search)
++                    .autocorrectionDisabled()
++                    .textInputAutocapitalization(.never)
++                if !text.isEmpty {
++                    Button {
++                        text = ""
++                        isFocused = true
++                    } label: {
++                        Image(systemName: "xmark.circle.fill")
++                            .foregroundStyle(.secondary)
++                    }
++                    .buttonStyle(.plain)
++                    .accessibilityLabel(Text("Clear"))
++                }
++            }
++            .padding(.horizontal, 10)
++            .frame(height: 36)
++            .background(
++                RoundedRectangle(cornerRadius: 10, style: .continuous)
++                    .fill(Color(uiColor: .tertiarySystemFill))
++            )
++
++            Button("Cancel") {
++                isFocused = false
++                text = ""
++                withAnimation(Motion.fade) { isPresented = false }
++            }
++        }
++        .padding(.horizontal, 16)
++        .padding(.vertical, 8)
++        .onAppear {
++            isFocused = true
++            DispatchQueue.main.async {
++                if isPresented { isFocused = true }
++            }
++        }
++    }
++}
++#endif
++
+ extension View {
+     @ViewBuilder
+     func hideEditorBackgroundCompat() -> some View {
+```
+
 #### Recent Merged Pull Requests:
+- **PR #1286** (2026-12-21): ci: keep the job token out of the signing and release builds (@Totara-thib)
+- **PR #1283** (2026-12-20): Improve Japanese translation (@Lark8037)
 - **PR #1280** (2026-12-18): Translate the YouTube video quality strings (@mountaa)
 - **PR #1269** (2026-12-15): perf(extension): cut iOS DNR/userscript memory spikes and cold-start storms (@huseyinbal05)
 - **PR #1268** (2026-12-14): fix: address Anthropic OSS Scanner findings across engine, extension, core, and app (-10.7k LOC) (@0xCUB3)
 - **PR #1263** (2026-12-13): Reduce iOS apply memory, eliminate double compiles, and make background scans no-compile (@huseyinbal05)
-- **PR #1261** (2026-12-13): perf(dnr): isolate disabled-site rules and skip advanced rules on site toggles (@huseyinbal05)
-- **PR #1260** (2026-12-13): perf(extension): host-key rule cache and eliminate double XPC on stale hits (@huseyinbal05)
 
 ---
 
@@ -2738,49 +2730,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): validate filter-list redirects and absolute Diff-Path URLs against SS
+## X. redirect-guard): skip YouTube /redirect bounce pages and scale blocked banner on
 
 **RULE**:
-When implementing operations in `scripts/test_filter_downloads_and_validation.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `extension-src/background.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f23c6139`: security): validate filter-list redirects and absolute Diff-Path URLs against SSRF. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14d740b3`: redirect-guard): skip YouTube /redirect bounce pages and scale blocked banner on zoomed-out viewports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/test_filter_downloads_and_validation.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `extension-src/background.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    nonisolated(unsafe) static var statuses: [Int] = [], bodies: [Data?] = [], redirects: [URL?] = [], requests: [URLRequest] = [], holdHosts: Set<String> = [], held: [ChainProtocol] = [], stopped = 0
-    private var isStopped = false
-        let redirect = Self.redirects.isEmpty ? nil : Self.redirects.removeFirst()
-        if let target = redirect {
-            let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: ["Location": target.absoluteString])!
-            client?.urlProtocol(self, wasRedirectedTo: URLRequest(url: target), redirectResponse: response)
-            DispatchQueue.global().asyncAfter(deadline: .now() + 0.02) { [weak self] in
-                guard let self, !Self.lock.withLock({ self.isStopped }) else { return }
-                self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-                self.client?.urlProtocolDidFinishLoading(self)
-            }
-            return
-        }
-        Self.lock.withLock {
-            self.isStopped = true
-            if let idx = Self.held.firstIndex(where: { $0 === self }) { Self.held.remove(at: idx); Self.stopped += 1 }
-        }
-        let
+    "*://search.brave.com/go/*", "*://www.bing.com/ck/a*", "*://duckduckgo.com/l/*", "*://*.duckduckgo.com/l/*",
+    "*://youtube.com/redirect*", "*://*.youtube.com/redirect*"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    nonisolated(unsafe) static var statuses: [Int] = [], bodies: [Data?] = [], requests: [URLRequest] = [], holdHosts: Set<String> = [], held: [ChainProtocol] = [], stopped = 0
-        Self.lock.withLock { if let idx = Self.held.firstIndex(where: { $0 === self }) { Self.held.remove(at: idx); Self.stopped += 1 } }
+    "*://search.brave.com/go/*", "*://www.bing.com/ck/a*", "*://duckduckgo.com/l/*", "*://*.duckduckgo.com/l/*"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f23c6139` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14d740b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

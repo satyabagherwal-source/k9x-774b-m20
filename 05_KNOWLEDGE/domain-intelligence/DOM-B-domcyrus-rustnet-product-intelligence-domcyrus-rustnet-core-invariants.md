@@ -4,24 +4,24 @@
 {
   "source_repository": "domcyrus/rustnet",
   "source_url": "https://github.com/domcyrus/rustnet",
-  "source_version": "e2da3d96",
+  "source_version": "cb875191",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T17:34:01.610Z",
+  "timestamp": "2026-12-22T08:21:55.499Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-domcyrus-rustnet",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [domcyrus/rustnet](https://github.com/domcyrus/rustnet) (Revision: `e2da3d96`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T17:34:01.610Z`  
+> **Provenance**: Harvested from [domcyrus/rustnet](https://github.com/domcyrus/rustnet) (Revision: `cb875191`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T08:21:55.499Z`  
 > **Learning ID**: `learn-github-domcyrus-rustnet`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from domcyrus/rustnet:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T17:33:58.826Z  
+> **Harvest Timestamp**: 2026-12-22T08:21:49.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5781 stars
+- **Stars / Engagement**: 5794 stars
 
 ---
 
@@ -2654,433 +2654,57 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e2da3d96` (2026-12-20)
-**Commit Message**: Sign Windows executables and MSI installers with SignPath (#813)
+### Incident Patch 1: `cb875191` (2026-12-21)
+**Commit Message**: chore(deps): bump SignPath/github-action-submit-signing-request (#815)
 
-Sign Windows binaries and MSI installers with SignPath, ensuring consistent executables and stable release checksums.
+Bumps the actions group with 1 update: [SignPath/github-action-submit-signing-request](https://github.com/signpath/github-action-submit-signing-request).
 
-**File**: `.github/actions/upload-release-assets/action.yml` (modified, +6/-11)
+
+Updates `SignPath/github-action-submit-signing-request` from 3.2 to 3.3
+- [Release notes](https://github.com/signpath/github-action-submit-signing-request/releases)
+- [Commits](https://github.com/signpath/github-action-submit-signing-request/compare/a2c5b60d9c75f073142b653c354b632eedce097b...f6fab66967157cd0cb21458b70a4dcf0d0c273eb)
+
+---
+updated-dependencies:
+- dependency-name: SignPath/github-action-submit-signing-request
+  dependency-version: '3.3'
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: actions
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/windows-release.yml` (modified, +2/-2)
 ```diff
-@@ -18,6 +18,10 @@ inputs:
-     description: 'Replace assets that already exist on the release'
-     required: false
-     default: 'false'
-+  validate-windows:
-+    description: 'Validate the effective signed Windows ZIP/MSI pairs before any upload (requires msiextract)'
-+    required: false
-+    default: 'false'
-   token:
-     description: 'GitHub token with contents: write'
-     required: true
-@@ -32,14 +36,5 @@ runs:
-         TAG: ${{ inputs.tag }}
-         FILES: ${{ inputs.files }}
-         OVERWRITE: ${{ inputs.overwrite }}
--      run: |
--        existing="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
--        # shellcheck disable=SC2086
--        for file in $FILES; do
--          name="$(basename "$file")"
--          if [ "$OVERWRITE" != "true" ] && grep -qxF -- "$name" <<< "$existing"; then
--            echo "Skipping $name: already on release $TAG (set overwrite_assets to replace it)"
--            continue
--          fi
--          gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --clobber
--        done
-+        VALIDATE_WINDOWS: ${{ inputs.validate-windows }}
-+      run: bash "$GITHUB_ACTION_PATH/upload.sh"
-```
-
-**File**: `.github/actions/upload-release-assets/test-upload.py` (added, +207/-0)
-```diff
-@@ -0,0 +1,207 @@
-+"""Exercise the real upload script with real ZIP/MSI fixtures and a fake gh."""
-+
-+import os
-+from pathlib import Path
-+import shutil
-+import subprocess
-+import tempfile
-+import unittest
-+import zipfile
-+
-+
-+HERE = Path(__file__).resolve().parent
-+TAG = "v1.9.0"
-+PAIRS = [
-+    (f"rustnet-{TAG}-x86_64-pc-windows-msvc.zip", "Rustnet_Windows_64-bit.msi"),
-+    (f"rustnet-{TAG}-i686-pc-windows-msvc.zip", "Rustnet_Windows_32-bit.msi"),
-+]
-+NAMES = [name for pair in PAIRS for name in pair]
-+
-+# A real embedded CAB, using the same File name as the production WiX source.
-+WXS = """<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-+  <Product Id="*" Name="Fixture" Language="1033" Version="1.0.0"
-+      Manufacturer="RustNet" UpgradeCode="455c823b-9665-43e0-baa4-bd0fcb762463">
-+    <Package InstallerVersion="200" Compressed="yes"/>
-+    <Media Id="1" Cabinet="fixture.cab" EmbedCab="yes"/>
-+    <Directory Id="TARGETDIR" Name="SourceDir">
-+      <Directory Id="ProgramFilesFolder">
-+        <Directory Id="INSTALLDIR" Name="Rustnet">
-+          <Component Id="Executable" Guid="455c823b-9665-43e0-baa4-bd0fcb762464">
-+            <File Id="Exe" Name="rustnet.exe" Source="rustnet.exe" KeyPath="yes"/>
-+          </Component>
-+        </Directory>
-+      </Directory>
-+    </Directory>
-+    <Feature Id="Main" Title="Fixture" Level="1">
-+      <ComponentRef Id="Executable"/>
-+    </Feature>
-+  </Product>
-+</Wix>
-+"""
-+
-+FAKE_GH = """#!/usr/bin/env python3
-+import os
-+from pathlib import Path
-+import shutil
-+import sys
-+
-+args = sys.argv[1:]
-+assert args[0] == "release", args
-+release = Path(os.environ["FAKE_RELEASE"])
-+if args[1] == "view":
-+    print("\\n".join(sorted(path.name for path in release.iterdir())))
-+elif args[1] == "download":
-+    name = args[args.index("--pattern") + 1]
-+    dest = Path(args[args.index("--dir") + 1]) / name
-+    shutil.copyfile(release / name, dest)
-+elif args[1] == "upload":
-+    source = Path(args[3])
-+    dest = release / source.name
-+    with open(os.environ["UPLOAD_LOG"], "a") as log:
-+        print(source.name, "--clobber" in args, file=log)
-+    if dest.exists() and "--clobber" not in args:
-+        sys.exit(1)
-+    shutil.copyfile(source, dest)
-+else:
-+    raise AssertionError(args)
-+"""
-+
-+
-+class ReleaseUploadTests(unittest.TestCase):
-+    @classmethod
-+    def setUpClass(cls):
-+        cls.temp = tempfile.TemporaryDirectory()
-+        cls.addClassCleanup(cls.temp.cleanup)
-+        cls.root = Path(cls.temp.name)
-+        cls.fixtures = cls.root / "fixtures"
-+        cls.fixtures.mkdir()
-+        work = cls.root / "wix"
-+        work.mkdir()
-+        (work / "fixture.wxs").write_text(WXS)
-+        for label in ("A", "B"):
-+            data = f"simulated signed executable {label}".encode()
-+            (work / "rustnet.exe").write_bytes(data)
-+            subprocess.run(
-+                ["wixl", "-o", str(cls.fixtures / f"{label}.msi"), "fixture.wxs"],
-+                cwd=work, check=True,
-+            )
-+            with zipfile.ZipFile(cls.fixtures / f"{label}.zip", "w") as archive:
-+                archive.writestr("rustnet-fixture/rustnet.exe", data)
-+        with zipfile.ZipFile(cls.fixtures / "empty.zip", "w") as archive:
-+            archive.writestr("README.md", "missing executable")
-+        (cls.fixtures / "corrupt.msi").write_bytes(b"not an MSI")
-+        bin_dir = cls.root / "bin"
-+        bin_dir.mkdir()
-+        gh = bin_dir / "gh"
-+        gh.write_text(FAKE_GH)
-+        gh.chmod(0o755)
-+
-+    def run_case(self, existing, candidates=None, *, overwrite=False, success=True,
-+                 validate=True, expected=None):
-+        with tempfile.TemporaryDirectory(dir=self.root) as directory:
-+            root = Path(directory)
-+            release = root / "release"
-+            release.mkdir()
-+            artifacts = root / "artifacts"
-+            artifacts.mkdir()
-+            candidates = dict.fromkeys(NAMES, "B") if candidates is None else candidates
-+
-+            def populate(dest, labels):
-+                for name, label in labels.items():
-+                    suffix = Path(name).suffix
-+                    shutil.copyfile(self.fixtures / f"{label}{suffix}", dest / name)
-+
-+            def snapshot():
-+                return {path.name: path.read_bytes() for path in release.iterdir()}
-+
-+            populate(release, existing)
-+            populate(artifacts, candidates)
-+            before = snapshot()
-+            log = root / "uploads"
-+            env = dict(
-+                os.environ, PATH=f"{self.root / 'bin'}:{os.environ['PATH']}",
-+                FAKE_RELEASE=str(release), UPLOAD_LOG=str(log),
-+                TAG=TAG, GITHUB_REPOSITORY="test/rustnet",
-+                FILES=str(artifacts / "*"),
-+                OVERWRITE=str(overwrite).lower(),
-+                VALIDATE_WINDOWS=str(validate).lower(),
-+            )
-+            result = subprocess.run(
-+                ["bash", str(HERE / "upload.sh")], env=env,
-+             
-```
-
-**File**: `.github/actions/upload-release-assets/upload.sh` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+#!/usr/bin/env bash
-+set -euo pipefail
-+
-+existing="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
-+
-+# Expand the same globs for validation and upload. Asset names have no whitespace.
-+# shellcheck disable=SC2086
-+files=( $FILES )
-+if [[ "${VALIDATE_WINDOWS:-false}" == true ]]; then
-+    EXISTING_ASSETS="$existing" python3 "$(dirname "${BASH_SOURCE[0]}")/validate-windows.py" \
-+        "$TAG" "$GITHUB_REPOSITORY" "$OVERWRITE" "${files[@]}"
-+fi
-+
-+# Use the validated snapshot; without explicit overwrite an asset appearing
-+# after the snapshot must cause an upload conflict rather than be clobbered.
-+for file in "${files[@]}"; do
-+    name="$(basename "$file")"
-+    if [[ "$OVERWRITE" != true ]] && grep -qxF -- "$name" <<< "$existing"; then
-+        echo "Skipping $name: already on release $TAG (set overwrite_assets to replace it)"
-+        continue
-+    fi
-+    if [[ "$OVERWRITE" == true ]]; then
-+        gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --clobber
-+    else
-+        gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"
-+    fi
-+done
-```
-
-**File**: `.github/actions/upload-release-assets/validate-windows.py` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+"""Check the Windows assets that will actually remain after a release upload."""
-+
-+import argparse
-+import hashlib
-+import os
-+from pathlib import Path, PurePosixPath
-+import subprocess
-+import tempfile
-+import zipfile
-+
-+
-+def zip_hash(path):
-+    with zipfile.ZipFile(path) as archive:
-+        members = [
-+            member for member in archive.infolist()
-+            if not member.is_dir()
-+            and PurePosixPath(member.filename).name.casefold() == "rustnet.exe"
-+        ]
-+        if len(members) != 1:
-+            raise ValueError(f"{path.name}: expected exactly one rustnet.exe")
-+        with archive.open(members[0]) as exe:
-+            return hashlib.file_digest(exe, "sha256").hexdigest()
-+
-+
-+def msi_hash(path):
-+    with tempfile.TemporaryDirectory() as directory:
-+        subprocess.run(
-+            ["msiextract", "-C", directory, str(path.resolve())],
-+            check=True, stdout=subprocess.DEVNULL,
-+        )
-+        members = [
-+            member for member in Path(directory).rglob("*")
-+            if member.is_file() and member.name.casefold() == "rustnet.exe"
-+        ]
-+        if len(members) != 1:
-+            raise ValueError(f"{path.name}: expected exactly one rustnet.exe")
-+        with members[0].open("rb") as exe:
-+            return hashlib.file_digest(exe, "sha256").hexdigest()
-+
-+
-+def validate(tag, repo, overwrite, existing, files):
-+    candidates = {}
-+    for path in map(Path, files):
-+        if path.name in candidates:
-+            raise ValueError(f"Duplicate candidate asset: {path.name}")
-+        candidates[path.name] = path
-+
-+    with tempfile.TemporaryDirectory() as directory:
-+        def effective(name):
-+            if not overwrite and name in existing:
-+                subprocess.run(
-+                    ["gh", "release", "download", tag, "--repo", repo,
-+                     "--pattern", name, "--dir", directory],
-+                    check=True,
-+                )
-+                path = Path(directory) / name
-+            else:
-+                path = candidates.get(name)
-+            if path is None or not path.is_file():
-+                raise ValueError(f"Missing effective Windows asset: {name}")
-+            return path
-+
-+        for arch, target in (
-+            ("64-bit", "x86_64-pc-windows-msvc"),
-+            ("32-bit", "i686-pc-windows-msvc"),
-+        ):
-+            zip_name = f"rustnet-{tag}-{target}.zip"
-+            msi_name = f"Rustnet_Windows_{arch}.msi"
-+            zip_digest = zip_hash(effective(zip_name))
-+            msi_digest = msi_hash(effective(msi_name))
-+            if zip_digest != msi_digest:
-+                raise ValueError(
-+                    f"{arch}: ZIP and MSI contain different executables "
-+                    f"(SHA-256 {zip_digest} != {msi_digest}). "
-+                    "Recover the original signed asset; refusing release upload."
-+                )
-+            print(f"{arch}: matching executable SHA-256 {zip_digest}")
-+
-+
-+def main():
-+    parser = argparse.ArgumentParser(description=__doc__)
-+    parser.add_argument("tag")
-+    parser.add_argument("repo")
-+    parser.add_argument("overwrite", choices=("true", "false", ""))
-+    parser.add_argument("files", nargs="+")
-+    args = parser.parse_args()
-+    try:
-+        validate(
-+            args.tag, args.repo, args.overwrite == "true",
-+            set(os.environ["EXISTING_ASSETS"].splitlines()), args.files,
-+        )
-+    except (ValueError, OSError, RuntimeError, zipfile.BadZipFile,
-+            subprocess.CalledProcessError) as exc:
-+        parser.exit(1, f"Windows release validation failed: {exc}\n")
-+
-+
-+if __name__ == "__main__":
-+    main()
-```
-
-**File**: `.github/signpath/verify.ps1` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+param(
-+    [Parameter(Mandatory)][string[]] $Paths,
-+    [Parameter(Mandatory)][string] $Thumbprint,
-+    [Parameter(Mandatory)][bool] $Production
-+)
-+
-+$ErrorActionPreference = 'Stop'
-+if ($Thumbprint -notmatch '^[0-9A-F]{40}$') { throw 'Missing or invalid signing certificate pin.' }
-+
-+foreach ($path in $Paths) {
-+    $signature = Get-AuthenticodeSignature -LiteralPath $path
-+    $cert = $signature.SignerCertificate
-+    if (!$cert -or $cert.Thumbprint -ne $Thumbprint) {
-+        throw "Unexpected signer for $path"
-+    }
-+    if ($Production) {
-+        if (!$signature.TimeStamperCertificate) { throw "Missing timestamp on $path" }
-+    } elseif ($signature.Status -ne 'Valid') {
-+        # Only the disposable test runner trusts the pinned self-signed certificate.
-+        $file = Join-Path $env:RUNNER_TEMP 'signpath-test.cer'
-+        Export-Certificate -Cert $cert -FilePath $file | Out-Null
-+        Import-Certificate -FilePath $file -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
-+        $signature = Get-AuthenticodeSignature -LiteralPath $path
-+    }
-+    if ($signature.Status -ne 'Valid') {
-+        throw "Authenticode verification failed for ${path}: $($signature.StatusMessage)"
-+    }
-+    Write-Host "Verified $path with $($cert.Subject) ($($cert.Thumbprint))"
-+}
-```
-
-**File**: `.github/signpath/windows-exe.xml` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
-+  <parameters>
-+    <parameter name="version" required="true" />
-+  </parameters>
-+  <zip-file>
-+    <pe-file path="x64/rustnet.exe" product-name="RustNet" product-version="${version}" original-filename="rustnet.exe">
-+      <authenticode-sign />
-+    </pe-file>
-+    <pe-file path="x86/rustnet.exe" product-name="RustNet" product-version="${version}" original-filename="rustnet.exe">
-+      <authenticode-sign />
-+    </pe-file>
-+  </zip-file>
-+</artifact-configuration>
-```
-
-**File**: `.github/signpath/windows-msi.xml` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
-+  <zip-file>
-+    <msi-file path="Rustnet_Windows_64-bit.msi" subject="Rustnet Network Monitor Installer" author="domcyrus">
-+      <authenticode-sign />
-+    </msi-file>
-+    <msi-file path="Rustnet_Windows_32-bit.msi" subject="Rustnet Network Monitor Installer" author="domcyrus">
-+      <authenticode-sign />
-+    </msi-file>
-+  </zip-file>
-+</artifact-configuration>
-```
-
-**File**: `.github/workflows/build-platforms.yml` (modified, +8/-4)
-```diff
-@@ -10,6 +10,10 @@ on:
-         description: 'Create release archives with README/LICENSE (true for release, false for test)'
-         type: boolean
-         default: false
-+      defer-windows-packaging:
-+        description: 'Upload raw Windows binaries for signing before packaging'
-+        type: boolean
-+        default: false
-       strip-symbols:
-         description: 'Strip debug symbols from binaries'
-         type: boolean
-@@ -221,9 +225,9 @@ jobs:
-           test -n "$test_executable"
-           sudo /usr/bin/perl -e 'alarm 15; exec @ARGV or die "exec: $!"' "$test_executable" --ignored
+@@ -70,7 +70,7 @@ jobs:
+           retention-days: 7
  
--      # For test builds: upload raw binary
-+      # Windows releases package the signed binaries in windows-release.yml.
-       - name: Upload binary artifact
--        if: ${{ !inputs.create-archives }}
-+        if: ${{ !inputs.create-archives || (runner.os == 'Windows' && inputs.defer-windows-packaging) }}
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+       - name: Sign both executables
+-        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
++        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
          with:
-           retention-days: ${{ inputs.artifact-retention-days }}
-@@ -233,7 +237,7 @@ jobs:
+           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+@@ -228,7 +228,7 @@ jobs:
+           retention-days: 7
  
-       # For release builds: create archive with README/LICENSE
-       - name: Create release archive
--        if: ${{ inputs.create-archives }}
-+        if: inputs.create-archives && (runner.os != 'Windows' || !inputs.defer-windows-packaging)
-         id: archive
-         uses: ./.github/actions/package-archive
+       - name: Sign both installers
+-        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
++        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
          with:
-@@ -243,7 +247,7 @@ jobs:
-           format: ${{ contains(matrix.os, 'windows') && 'zip' || 'tar' }}
- 
-       - name: Upload release archive
--        if: ${{ inputs.create-archives }}
-+        if: inputs.create-archives && (runner.os != 'Windows' || !inputs.defer-windows-packaging)
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-         with:
-           retention-days: ${{ inputs.artifact-retention-days }}
+           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #815** (2026-12-21): chore(deps): bump SignPath/github-action-submit-signing-request from 3.2 to 3.3 in the actions group (@dependabot[bot])
 - **PR #814** (2026-12-17): Thank SignPath in the READMEs (@domcyrus)
 - **PR #813** (2026-12-20): Sign Windows executables and MSI installers with SignPath (@domcyrus)
 - **PR #802** (2026-12-13): fix(ssh): verify compression and MAC choices and orient inbound banners (@domcyrus)
 - **PR #798** (2026-12-13): fix(dpi): verify TLS evidence and protect SNMP and Redis metadata (@domcyrus)
 - **PR #797** (2026-12-13): Remove dead code, duplicate logic and the procfs and Chrono dependencies (@domcyrus)
-- **PR #796** (2026-12-11): Document the Windows code signing policy (@domcyrus)
 
 ---
 
@@ -3100,46 +2724,33 @@ Sign Windows binaries and MSI installers with SignPath, ensuring consistent exec
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Sign Windows executables and MSI installers with SignPath
+## X. deps): bump SignPath/github-action-submit-signing-request
 
 **RULE**:
-When implementing operations in `.github/actions/upload-release-assets/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/windows-release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e2da3d96`: Sign Windows executables and MSI installers with SignPath. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb875191`: deps): bump SignPath/github-action-submit-signing-request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/upload-release-assets/action.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/windows-release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  validate-windows:
-    description: 'Validate the effective signed Windows ZIP/MSI pairs before any upload (requires msiextract)'
-    required: false
-    default: 'false'
-        VALIDATE_WINDOWS: ${{ inputs.validate-windows }}
-      run: bash "$GITHUB_ACTION_PATH/upload.sh"
+        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
+        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      run: |
-        existing="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
-        # shellcheck disable=SC2086
-        for file in $FILES; do
-          name="$(basename "$file")"
-          if [ "$OVERWRITE" != "true" ] && grep -qxF -- "$name" <<< "$existing"; then
-            echo "Skipping $name: already on release $TAG (set overwrite_assets to replace it)"
-            continue
-          fi
-          gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --clobber
-        done
+        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
+        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e2da3d96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb875191` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

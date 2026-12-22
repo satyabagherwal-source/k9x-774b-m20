@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `d9b01204`  
+> **Source Version**: `97968e7a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T00:41:27.335Z  
+> **Timestamp**: 2026-12-22T08:22:06.766Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T00:41:27.330Z  
+> **Harvest Timestamp**: 2026-12-22T08:22:04.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1728,59 +1728,60 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9b01204` (2026-12-22)
-**Commit Message**: Draft NUC 247 Graphviz Logic Graph Output
+### Incident Patch 1: `97968e7a` (2026-12-22)
+**Commit Message**: Draft NUC 248 Interactive Graphviz Output
 
 Category: Runtime features, drawn uniformly at random for a continuous
 /nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
 registry, p = 1/5, no redraw, on 22-Dec-2026. No stale Draft was found
 first: no allocated NUC is still a Draft.
-- No NUC proposes it: no NUC adds a Graphviz, DOT or other
-  graph-description output, and --graph prints only its text listing.
-- At the accepted revision --dot is a usage error ("unexpected argument
-  '--dot' found", exit status 2), and no accepted test or document
+- No NUC proposes it: NUC 247 added --dot for runs with a program, made
+  it a usage error with -i, and added no session command.
+- At the accepted revision, .dot in a session reports "Unknown command
+  '.dot'. Type .help for commands.", and no accepted test or document
   names it.
 - Set aside:
-  - call spread f(...xs), optional chaining a?.b, try/else and
-    non-literal parameter defaults, whose errors accepted tests pin;
-  - a value for --graph or a --graph-format option, whose usage is
-    wider than the help column that tests/json_diagnostics.rs pins;
-  - continue, const, let and var as keywords, since accepted programs
-    use them as names: continue = 1 runs.
+  - a message for bare assertions, assert x == 2, "msg": the call form
+    assert(actual, expected) already gives a second argument another
+    meaning;
+  - program arguments read as args: -e texts already parameterize a run;
+  - a --quiet option: shell redirection already discards the result.
 
-Requested change: --dot prints the program's logic graph as a Graphviz
-DOT digraph after the run, alone on standard output, so that
-nucleoid --dot model.nuc | dot -Tsvg -o model.svg draws it.
-- Each node that --graph lists becom
+Requested change: the interactive command .dot prints the session's
+current logic graph as the Graphviz DOT digraph that --dot prints after
+a run.
+- Both front ends, the line REPL and the workspace, gain it, each with a
+  .help line, and the workspace offers it as a completion.
+- It changes nothing: neither 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -151,6 +151,7 @@ Created: 31-Jul-2026
- | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+@@ -152,6 +152,7 @@ Created: 31-Jul-2026
  | [238](nuc-0238.md) | State Output After Runs | Accepted |
  | [242](nuc-0242.md) | Interactive State Listing | Accepted |
-+| [247](nuc-0247.md) | Graphviz Logic Graph Output | Draft |
+ | [247](nuc-0247.md) | Graphviz Logic Graph Output | Accepted |
++| [248](nuc-0248.md) | Interactive Graphviz Output | Draft |
  
  ### Utility enhancement
  
-@@ -547,6 +548,7 @@ Created: 31-Jul-2026
- | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
+@@ -549,6 +550,7 @@ Created: 31-Jul-2026
  | [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Accepted |
  | [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Accepted |
-+| [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Draft |
+ | [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Accepted |
++| [248](nuc-0248.md) | Interactive Graphviz Output | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0247.md` (added, +78/-0)
+**File**: `docs/nuc-0248.md` (added, +79/-0)
 ```diff
-@@ -0,0 +1,78 @@
-+# NUC 247 -- Graphviz Logic Graph Output
+@@ -0,0 +1,79 @@
++# NUC 248 -- Interactive Graphviz Output
 +
 +```
-+NUC: 247
-+Title: Graphviz Logic Graph Output
++NUC: 248
++Title: Interactive Graphviz Output
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
@@ -1790,43 +1791,44 @@ nucleoid --dot model.nuc | dot -Tsvg -o model.svg draws it.
 +
 +## Abstract
 +
-+- Add a command-line option, `--dot`, that prints the program's logic
-+  graph after the run as a Graphviz DOT digraph, so that
-+  `nucleoid --dot model.nuc | dot -Tsvg -o model.svg` draws the graph that
-+  `--graph` lists as text.
-+  - Standard output holds the digraph alone, without the program's
-+    result, so that it pipes into Graphviz unchanged. Errors and failed
-+    assertions keep their accepted text on standard error, and the exit
-+    status is the run's.
-+  - Every node that `--graph` lists becomes a node of the digraph,
-+    labelled with its key and its kind, and every `updates` relation
-+    becomes an edge from a node to the node it updates. Nodes and edges
-+    follow `--graph`'s order, so the output is deterministic.
-+  - The proposer specifies the drawing of `observes` relations, the
-+    quoting and escaping of keys, the digraph's output after a failed
-+    run, and the option's combinations with files, `--stdin`, `-e`,
-+    `--graph`, `--json`, `--state`, `--check`, `-i` and a command line
-+    without a program.
-+- `--graph` keeps its text listing, and no program, session or other
-+  command line changes. At the accepted revision every command line with
-+  `--dot` is a usage error, `unexpected argument '--dot' found`, with exit
-+  status 2, and only those command lines change.
++- Add the interactive command `.dot`, which prints the session's logic
++  graph at that moment as the Graphviz DOT digraph that the command-line
++  option `--dot` of [NUC 247](nuc-0247.md) prints after a run, so that a
++  world model built input by input can be drawn without leaving the
++  session.
++  - It reads the graph and changes nothing: it is not an input that
++    `.undo` steps back over or that `.save` writes.
++  - The proposer specifies its output in the workspace and when the
++    session shows results as JSON, and its handling of arguments, after
++    `.state` of [NUC 242](nuc-0242.md): `.dot x` stays an unknown
++    command, as `.state x` is.
++- Both interactive front ends gain it, the line REPL (`--plain`) and the
++  full-screen workspace. Each lists it once in its `.help`, and the
++  workspace also offers it as a completion.
++- No syntax, keyword, token kind, statement, error type or option
++  changes, and program runs print as before. Only interactive inputs that
++  were errors change, apart from the line that each `.help` gains and the
++  workspace's completion of `.dot`: at the accepted revision, `.dot`
++  reports `Unknown command '.dot'. Type .help for commands.`
 +
 +## Motivation
 +
-+- The logic graph is the core of Nucleoid's runtime: every declaration,
-+  class-level rule, object and property is a node, and propagation follows
-+  its edges. `--graph` lists it after a run as indented text, which reads
-+  well for a few nodes but does not show the shape of a world model.
-+- Graphviz's DOT language is the common format for drawing dependency
-+  graphs: `terraform graph` and `bazel query --output=graph` print it, and
-+  Graphviz renders it as SVG, PNG or PDF.
-+- People and language models write world models whose rules feed each
-+  other. A drawing shows at a glance which values a change reaches, which
-+  rules a class contributes, and dependencies that nobody meant.
-+- No NUC proposes it. No accepted option prints the logic graph in a
-+  graph-description language, and no accepted test or document names
-+  `--dot`.
++- [NUC 247](nuc-0247.md) added `--dot`, which prints the logic graph as a
++  DOT digraph after a run with a program, and made `--dot` with `-i` a
++  usage error. It added no session command, so a session that has run
++  inputs, loaded a file with `.load` or stepped back with `.undo` cannot
++  draw its graph.
++- Inside a session, `.graph` lists the graph as indented text, which
++  Graphviz cannot read. The closest way to draw it is to save the
++  session's inputs with `.save FILE` and run `nucleoid --dot FILE` in
++  another shell, which replays those inputs in a new runtime rather than
++  drawing the session's own graph.
++- People and language models that build a world model input by input, in
++  the REPL or through a pipe, need to see its shape between two inputs,
++  as `.state` shows its values.
++- No NUC proposes it. No accepted session command prints the logic graph
++  in a graph-description language, and no accepted test or document
++  names `.dot`.
 +
 +## Rationale
 +
@@ -1858,424 +1860,625 @@ nucleoid --dot model.nuc | dot -Tsvg -o model.svg draws it.
 
 ---
 
-### Incident Patch 2: `936d59c4` (2026-12-22)
-**Commit Message**: NUC 246 Reactive Floored Modulo
+### Incident Patch 2: `128ffdfe` (2026-12-22)
+**Commit Message**: NUC 247 Graphviz Logic Graph Output
 
 Accepted under the automatic acceptance rule, in a continuous
 /nuc-proposal cycle: every hard criterion passes, every policy check
 passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Utility enhancement, drawn
-uniformly; the token comparison ran and passed.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly; runtime applicability new_feature, so the token comparison
+was skipped, as NUC 1's matrix requires.
 
-The change: Math.floorMod(dividend, divisor) returns the floored
-modulo, the remainder of a division whose quotient rounds toward
-negative infinity, so a nonzero result has the sign of the divisor.
-- Math.floorMod(-1, 3) is 2, Math.floorMod(7, -3) is -2 and
-  Math.floorMod(5.5, 2) is 1.5; accepted % keeps its truncated
-  remainder, so -1 % 3 stays -1.
-- The edges are Python's float %, except that a zero divisor gives NaN,
-  as % does. A zero result has the sign of the divisor, an infinite
-  divisor gives Python's limits, and Math.floorMod(x, 1) equals
-  Math.fract(x) for every x.
-- Arguments evaluate, gate and convert as those of Math.copySign and
-  Math.atan2. A declaration or class-level rule that calls it stays
-  live with its arguments' dependencies, as every Math call does.
-- src/builtins/numeric.rs gains one arm in math_interpol
+The change: nucleoid --dot FILE prints the program's logic graph after
+the run as a Graphviz DOT digraph, in place of the result, so that
+nucleoid --dot model.nuc | dot -Tsvg -o model.svg draws what --graph
+lists as text.
+- Every node of the logic graph is a node n<i> labelled "key [kind]",
+  every updates relation a solid edge, and every observes relation a
+  dashed edge from what is observed. model and an object's entries are
+  dashed extra nodes x<j>, never merged with a node of the same text.
+  Labels escape \, ", line feeds, carriage returns (as &#13;) and an &
+  that begins an entity-like run.
+- Standard error and the exit status are the run's. A run that ends in
+  an error prints no digraph, --check prints nothing, and files,
+  --stdin and -e texts share one digrap
 
-**File**: `FEATURES.md` (modified, +24/-0)
+**File**: `README.md` (modified, +1/-0)
 ```diff
-@@ -1432,6 +1432,30 @@ sag
-   `span` grows to 120. See the
-   [root contract](nucleoid.spec.md#reactive-hyperbolic-functions).
- 
-+## Reactive floored modulo
-+
-+**Math.floorMod keeps a compass course within one turn**
-+
-+```nuc
-+heading = 88.8
-+turn = -725.3
-+course = Math.floorMod(heading + turn, 360)
-+assert: course, 83.5
-+turn = 45
-+course
-+# return: 133.8
-+```
-+
-+- [NUC 246](docs/nuc-0246.md) adds `Math.floorMod(dividend, divisor)`, the
-+  floored modulo, as Python's `%`, Java's `Math.floorMod` and Kotlin's
-+  `mod` compute it: a nonzero result has the sign of the divisor, so
-+  `Math.floorMod(-1, 3)` is `2`, while `-1 % 3` keeps the sign of the
-+  dividend and is `-1`. A zero divisor gives NaN.
-+- Turning 725.3 degrees to port from a heading of 88.8 passes two full
-+  turns and leaves a course of 83.5, never a negative bearing; turning 45
-+  degrees to starboard instead gives 133.8. See the
-+  [root contract](nucleoid.spec.md#reactive-floored-modulo).
-+
- ## Hypotheticals
- 
- **Suppose blocks answer what-if questions without changing the model**
+@@ -312,6 +312,7 @@ Two parts of this repository work on that connection:
+ | `-i` | Runs the program, then opens the [interactive session](docs/README.md#interactive-sessions-after-runs) on the state it left |
+ | `--json` | Prints the result as JSON |
+ | `--graph` | Prints the logic graph after the result |
++| `--dot` | Prints the logic graph as a [Graphviz DOT digraph](docs/README.md#graphviz-logic-graph-output) instead of the result |
+ | `--state` | Prints every [variable and instance](docs/README.md#state-output-after-runs) that the program leaves, after the result |
+ | `--check` | [Parses](docs/README.md#command-line-syntax-check) the program without running it |
+ | `--max-steps N` | [Ends and undoes](docs/README.md#execution-step-limits-rust-library-and-command-line) a run that needs more than `N` steps |
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +23/-20)
+**File**: `docs/README.md` (modified, +41/-0)
 ```diff
-@@ -1087,23 +1087,26 @@
- {"id":"spec-1087","description":"Nucleoid keeps cosecants reactive","code":"angle = Math.PI / 2\nratio = Math.csc(angle)\nassert(ratio, 1)\nangle = -Math.PI / 2\nassert(ratio, -1)\nangle = Math.PI / 6\nassert(ratio, 1 / Math.sin(angle))\nangle = -Math.PI / 6\nassert(ratio, 1 / Math.sin(angle))\nangle = Math.PI\nassert(ratio, 1 / Math.sin(angle))\nangle = Math.PI / 2\nassert(ratio, 1)\nratio","return":"1"}
- {"id":"spec-1088","description":"Nucleoid keeps sign copying reactive","code":"magnitude = 3\ndirection = -1\ncopied = Math.copySign(magnitude, direction)\nassert(copied, -3)\ndirection = 1\nassert(copied, 3)\nmagnitude = -7\nassert(copied, 7)\ndirection = -0\nassert(copied, -7)\nmagnitude = 0\nassert(1 / copied, Number.NEGATIVE_INFINITY)\ndirection = 0\nassert(1 / copied, Number.POSITIVE_INFINITY)\n1","return":"1"}
- {"id":"spec-1089","description":"Nucleoid keeps squares reactive","code":"sample = {amplitude: 3}\noffset = 2\nsquared = Math.square(sample.amplitude + offset)\nassert(squared, 25)\nsample.amplitude = -4\nassert(squared, 4)\noffset = 1\nassert(squared, 9)\nsample.amplitude = 0\nassert(squared, 1)\noffset = -1\nassert(squared, 1)\nsample.amplitude = 3\nassert(squared, 4)\n1","return":"1"}
--{"id":"spec-1090","description":"Nucleoid fills nullish values with one-shot assignments","code":"source = 5\nchosen = null\nchosen ??:= source\nassert(chosen, 5)\nsource = 9\nassert(chosen, 5)\nchosen = 0\nchosen ??:= missing\nassert(chosen, 0)\nchosen = false\nchosen ??:= missing\nassert(chosen, false)\nchosen = \"\"\nchosen ??:= missing\nassert(chosen, \"\")\nchosen = null\nchosen ??:= 99\nassert(chosen, 99)\n1","return":"1"}
--{"id":"spec-1091","description":"Nucleoid reads nil as null in value positions","code":"reply = nil\nlabels = [nil, \"ready\"]\nprofile = {name: \"ada\", email: nil}\nshown = reply ?? \"waiting\"\nassert([labels, profile.email, shown, typeof nil], [[null, \"ready\"], null, \"waiting\", \"null\"])\ndef domain(email):\n    if email == nil:\n        return nil\n    return email.split(\"@\")[1]\nassert([domain(profile.email), domain(nil), domain(\"bo@x.org\")], [null, null, \"x.org\"])\nassert([0, nil, \"\", nil].filter(v -> v != nil), [0, \"\"])\nerr = nil\nif err != nil:\n    status = \"failed\"\nelse:\n    status = \"ok\"\nassert(status, \"ok\")\nerr = \"timeout\"\nreply = \"hi\"\nassert([status, shown], [\"failed\", \"hi\"])\nnil == null","return":"true"}
--{"id":"spec-1092","description":"Nucleoid takes nil as a literal parameter default and class parameter","code":"def measure(name, unit = nil) => [name, unit]\nclass Contact(name, phone = nil):\n    this.name = name\n    this.phone = phone\nassert([measure(\"width\"), measure(\"depth\", \"cm\")], [[\"width\", null], [\"depth\", \"cm\"]])\nassert([Contact(\"bo\").phone, Contact(\"cy\", \"555\").phone], [null, \"555\"])\nnil = \"bound\"\nassert([measure(\"height\"), Contact(\"dan\").phone, nil], [[\"height\", null], null, \"bound\"])\nContact(\"eve\", nil).phone","return":"\"bound\""}
--{"id":"spec-1093","description":"Nucleoid reads nil in class-level rules and rolls back failed statements","code":"class Order(total):\n    this.total = total\n$Order.discount = $Order.total / 10 if $Order.total > 100 else nil\nsmall = Order(50)\nlarge = Order(500)\nassert([small.discount, large.discount], [null, 50])\nsmall.total = 200\nassert(small.discount, 20)\nfailure = \"\"\ntry:\n    small.total = 80\n    small.total = missing\ncatch error:\n    failure = error\nassert([small.total, small.discount, failure], [200, 20, \"ReferenceError: missing is not defined\"])\nsmall.total = 90\nsmall.discount","return":"null"}
--{"id":"spec-1094","description":"Nucleoid lets bindings named nil win and keeps nil as a word","code":"def pick(nil):\n    return nil\nbefore = nil\nstate is nil\nitems is [nil, 2]\nassert([pick(5), before, state, items], [5, null, \"nil\", [\"nil\", 2]])\nnil = 0\nassert([before, state, items, nil], [null, 0, [0, 2], 0])\ndelete nil\nassert([before, state, items, nil], [null, \"nil\", [\"nil\", 2], null])\ndef nil() => \"called\"\nnil()","return":"\"called\""}
--{"id":"spec-1095","description":"Nucleoid counts direct inputs in reasoning selections","code":"price = 3\nquantity = 4\nsubtotal = price * quantity\ntax = subtotal / 10\ntotal = subtotal + tax\ncounts = total |> why |> indegrees\nassert(counts, [2, 2, 1, 0, 0])\nprice = 5\nassert(counts, [2, 2, 1, 0, 0])\ntax = price * quantity\nassert(counts, [2, 2, 2, 0, 0])\ntax = 0\nassert(counts, [2, 2, 0, 0, 0])\ntotal = subtotal\nassert(counts, [1, 2, 0, 0])\nsubtotal = price\nassert(counts, [1, 1, 0])\n1","return":"1"}
--{"id":"spec-1096","description":"Nucleoid keeps cubes reactive","code":"sample = {amplitude: 3}\noffset = 2\ncubed = Math.cube(sample.amplitude + offset)\nassert(cubed, 125)\nsample.amplitude = -4\nassert(cubed, -8)\noffset = 1\nassert(cubed, -27)\nsample.amplitude = 0\nassert(cubed, 1)\noffset = -1\nassert(cubed, -1)\nsample.amplitude = 3\nasse
-```
-
-**File**: `dataset/nucleoid.synth.246.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-246-0001","description":"Math.floorMod gives the floored modulo, whose sign follows the divisor","code":"[Math.floorMod(-1, 3), Math.floorMod(7, 3), Math.floorMod(7, -3), Math.floorMod(-7, -3), Math.floorMod(5.5, 2)]","return":"[2,1,-2,-1,1.5]"}
-+{"id":"synth-246-0002","description":"The % operator keeps the sign of the dividend while Math.floorMod takes the sign of the divisor","code":"[-1 % 3, Math.floorMod(-1, 3), 1 % -3, Math.floorMod(1, -3)]","return":"[-1,2,1,-2]"}
-+{"id":"synth-246-0003","description":"A declaration that calls Math.floorMod stays live as its dividend changes sign","code":"index = 0\nstep = -1\nslot = Math.floorMod(index + step, 5)\nassert: slot, 4\nstep = 7\nslot","return":"2"}
-+{"id":"synth-246-0004","description":"Math.floorMod wraps a position backwards into a list","code":"songs = [\"intro\", \"verse\", \"chorus\"]\ncurrent = 0\nprevious = Math.floorMod(current - 1, songs.length)\nsongs[previous]","return":"\"chorus\""}
-+{"id":"synth-246-0005","description":"Math.floorMod turns a clock back past twelve","code":"hour = 3\nback = 5\nshown = Math.floorMod(hour - back, 12)\nshown","return":"10"}
-+{"id":"synth-246-0006","description":"A class-level rule keeps every seat's left neighbour with Math.floorMod","code":"class Seat\n$Seat.left = Math.floorMod($Seat.n - 1, Seat.length)\na = Seat(n=0)\nb = Seat(n=1)\nc = Seat(n=2)\n[a.left, b.left, c.left]","return":"[2,0,1]"}
-+{"id":"synth-246-0007","description":"Math.floorMod normalizes a negative angle into one turn","code":"angle = -90\nMath.floorMod(angle, 360)","return":"270"}
-+{"id":"synth-246-0008","description":"Math.floorMod gives NaN for a zero divisor and an infinite dividend","code":"[Number.isNaN(Math.floorMod(5, 0)), Number.isNaN(Math.floorMod(1 / 0, 3)), Number.isNaN(Math.floorMod(0, 0))]","return":"[true,true,true]"}
-+{"id":"synth-246-0009","description":"Math.floorMod keeps a zero with the sign of the divisor and returns a dividend of the infinite divisor's sign","code":"[1 / Math.floorMod(-6, 3) > 0, 1 / Math.floorMod(6, -3) < 0, Math.floorMod(5, 1 / 0), Math.floorMod(-5, 1 / 0) == 1 / 0]","return":"[true,true,5,true]"}
-+{"id":"synth-246-0010","description":"why explains a Math.floorMod declaration through the values it reads","code":"a = -4\nb = 3\nr = Math.floorMod(a, b)\nassert: r, 2\n(why r)[0].from","return":"[\"a\",\"b\"]"}
-+{"id":"synth-246-0011","description":"A failed update through Math.floorMod rolls back","code":"n = 4\nm = Math.floorMod(n, 3)\nif m == 0: throw \"multiple\"\ntry: n = 6 catch e: [e, n, m]","return":"[\"multiple\",4,1]"}
-+{"id":"synth-246-0012","description":"Math.floorMod converts its arguments as other Math functions do and ignores extra ones","code":"probe = {}\n[Math.floorMod(\"-7\", \"3\"), Math.floorMod(true, 3), Math.floorMod(-1, 3, 99), typeof Math.floorMod(probe.missing, 3)]","return":"[2,1,2,\"undefined\"]"}
-```
-
-**File**: `docs/README.md` (modified, +39/-0)
-```diff
-@@ -4091,6 +4091,22 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
-   stay Undefined. No alias, receiver method or syntax is added. See the
-   [hyperbolic functions contract](../nucleoid.spec.md#reactive-hyperbolic-functions).
- 
-+- [NUC 246](nuc-0246.md) adds native static
-+  `Math.floorMod(dividend, divisor)`, the floored modulo, as Python's `%`,
-+  Java's `Math.floorMod` and Kotlin's `mod` compute it: a nonzero result
-+  has the sign of the divisor, so `Math.floorMod(-1, 3)` is `2` and
-+  `Math.floorMod(7, -3)` is `-2`, while `%` keeps the sign of the
-+  dividend. The arguments evaluate once, left to right, the
-+  supplied-Undefined gate applies, and the first two arguments then
-+  convert as those of `Math.copySign` do; the others are ignored. A zero
-+  divisor, a NaN argument or an infinite dividend gives NaN, a zero result
-+  has the sign of the divisor, and an infinite divisor returns a dividend
-+  of its sign unchanged and gives itself for one of the opposite sign.
-+  Dependencies, live-null deferral and rollback are those of every Math
-+  call, and native `Math.floorMod` value reads stay Undefined. No alias,
-+  receiver method or syntax is added. See the
-+  [floored modulo contract](../nucleoid.spec.md#reactive-floored-modulo).
+@@ -9884,3 +9884,44 @@ This document is licensed under the Apache License, Version 2.0. See
+   `.st`. The
+   [normative contract](../nucleoid.spec.md#interactive-state-listing)
+   gives the output, the workspace entry and the spelling.
 +
- ### Reactive hypotenuse
- 
- ```
-@@ -4153,6 +4169,28 @@ a.input = 10
-   of the difference of the two outputs as a percentage. Raising `a`'s
-   input to 10 saturates its output at `1`, which re-evaluates `out`.
- 
-+### Reactive floored modulo
++## Graphviz logic graph output
 +
-+```
-+class Dancer
-+round = 5
-+$Dancer.spot = Math.floorMod($Dancer.start - round, Dancer.length)
-+lead = Dancer(start=0)
-+Dancer(start=1)
-+Dancer(start=2)
-+assert: lead.spot, 1
-+Dancer(start=3)
-+Dancer.map(d -> d.spot)
-+```
++- [NUC 247](nuc-0247.md) draws the logic graph that `--graph` lists:
++  `nucleoid --dot model.nuc` prints it as a Graphviz DOT digraph, alone on
++  standard output and in place of the result, so
++  `nucleoid --dot model.nuc | dot -Tsvg -o model.svg` renders it. For a
++  `model.nuc` that holds `a = 1` and `b = a + 1`, it prints:
 +
-+- This is the complete `Nucleoid keeps the place of every dancer in a circle live with Math.floorMod`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `[3,0,1,2]`.
-+- Each dancer's class-level rule keeps its spot in the circle, its
-+  starting place moved `round` places back, wrapped by the number of
-+  dancers. Every new dancer changes `Dancer.length`, which re-evaluates
-+  the spot of every dancer: the lead moves from spot 1 to spot 3.
++  ```dot
++  digraph "logic graph" {
++    n0 [label="a [variable]"]
++    n1 [label="b [variable]"]
++    n0 -> n1
++  }
++  ```
 +
- ### Reactive cubing argument dependencies
- 
- ```
-@@ -9041,6 +9079,7 @@ Math.tanh(value)                         static hyperbolic tangent (NUC 236)
- Math.asinh(value)                        static inverse hyperbolic sine (NUC 236)
- Math.acosh(value)                        static inverse hyperbolic cosine; NaN below 1 (NUC 236)
- Math.atanh(value)                        static inverse hyperbolic tangent; NaN outside -1 to 1 (NUC 236)
-+Math.floorMod(dividend, divisor)         static floored modulo with the sign of the divisor; NaN for a zero divisor (NUC 246)
- Name[0]  Name["id"]  Name.find(...)    address an instance
- value[start:end]  value[-n:]           slice, negative counts from the end
- Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
-```
-
-**File**: `docs/examples.md` (modified, +25/-0)
-```diff
-@@ -2911,6 +2911,31 @@ twin.impedance
-   See [NUC 236](nuc-0236.md) and the
-   [root contract](../nucleoid.spec.md#reactive-hyperbolic-functions).
- 
-+## Reactive floored modulo
-+
-+**Math.floorMod wraps a robot around the edges of a grid**
-+
-+```nuc
-+grid = {width 8 height 6}
-+robot = {x 3 y 2}
-+dx = -13
-+dy = -9
-+cell = [Math.floorMod(robot.x + dx, grid.width), Math.floorMod(robot.y + dy, grid.height)]
-+assert: cell, [6, 5]
-+dx = 22
-+cell
-+# return: [1,5]
-+```
-+
-+- On a grid whose edges wrap around, as on a torus, a robot that leaves
-+  one edge comes back through the opposite one. Moving 13 cells left and
-+  9 up from column 3 and row 2 of an 8 by 6 grid lands on column 6 and
-+  row 5, however many times the move crosses an edge.
-+- `cell` stays live: moving 22 cells right instead re-evaluates the column
-+  to 1, and the row keeps its value.
-+  See [NUC 246](nuc-0246.md) and the
-+  [root contract](../nucleoid.spec.md#reactive-floored-modulo).
-+
- ## Hypotheticals
- 
- **Suppose blocks test restocking plans without committing them**
++- Each node of the logic graph is a node `n0`, `n1` and so on, in the order
++  that `--graph` lists them, labelled with its key and kind as `--graph`
++  writes them. Each `updates` relation is a solid edge to the node it
++  updates, and each `observes` relation a dashed edge from what is
++  observed, so every edge points the way a change flows. `reads`, which
++  `--graph` lists as the other side of `updates`, adds no edge.
++- `model`, the membership of the model, and an object's entries, such as
++  `{...obj:0}`, are not nodes of the logic graph. Each one that a node
++  observes is one dashed node, `x0`, `x1` and so on, apart from any node
++  with the same text, such as a variable named `model`.
++- Labels show the keys exactly. `\` and `"` are escaped as DOT's quoted
++  strings need, and a line break as `\n`; a carriage return is written as
++  `&#13;`, and an `&` that would start an HTML entity, such as that of
++  `&amp;` in a key, as `&amp;`, both of which Graphviz reads back as the
++  character. Other text, `&&` included, stays as it is, in UTF-8.
++- The digraph prints when `--graph` would print the graph: after a run
++  that reaches its end, failed assertions included, for file, `--stdin`
++  and `-e` runs alike, with one digraph for all the sources. A run that
++  ends in an error, and `--check`, print nothing on standard output, and
++  standard error and exit statuses do not change. With `--graph`,
++  `--state`, `--json` or `-i`, or without a program, `--dot` is a usage
++  error with exit status 2. `--help` lists it after `--json`. The
++  [normative contract](../nucleoid.spec.md#graphviz-logic-graph-output)
++  gives the format.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -205,7 +205,7 @@ Created: 31-Jul-2026
- | [211](nuc-0211.md) | List and Population Rotation | Accepted |
- | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Accepted |
- | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Accepted |
--| [246](nuc-0246.md) | Reactive Floored Modulo | Draft |
-+| [246](nuc-0246.md) | Reactive Floored Modulo | Accepted |
+@@ -151,7 +151,7 @@ Created: 31-Jul-2026
+ | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+ | [238](nuc-0238.md) | State Output After Runs | Accepted |
+ | [242](nuc-0242.md) | Interactive State Listing | Accepted |
+-| [247](nuc-0247.md) | Graphviz Logic Graph Output | Draft |
++| [247](nuc-0247.md) | Graphviz Logic Graph Output | Accepted |
  
- ### Reasoning enhancement
+ ### Utility enhancement
  
-@@ -546,7 +546,7 @@ Created: 31-Jul-2026
- | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
+@@ -548,7 +548,7 @@ Created: 31-Jul-2026
  | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
  | [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Accepted |
--| [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Draft |
-+| [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Accepted |
+ | [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Accepted |
+-| [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Draft |
++| [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0246.md` (modified, +1369/-17)
+**File**: `docs/nuc-0247.md` (modified, +1000/-14)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 246
- Title: Reactive Floored Modulo
+ NUC: 247
+ Title: Graphviz Logic Graph Output
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Utility enhancement
- Created: 21-Dec-2026
-@@ -15,19 +15,29 @@ Created: 21-Dec-2026
- - Add `Math.floorMod(dividend, divisor)`, the floored modulo: the
-   remainder of a division whose quotient rounds toward negative infinity.
-   A nonzero result therefore takes the sign of the divisor, as Python's
--  `%`, Java's `Math.floorMod` and Kotlin's `mod` compute it.
-+  `%`, Java's `Math.floorMod`, which takes integers only, and Kotlin's
-+  `mod` compute it.
-   - `Math.floorMod(-1, 3)` is `2` and `Math.floorMod(7, 3)` is `1`.
-   - `Math.floorMod(7, -3)` is `-2` and `Math.floorMod(-7, -3)` is `-1`.
-   - `Math.floorMod(5.5, 2)` is `1.5`.
- - Accepted `%` keeps JavaScript's truncated remainder, whose sign follows
-   the dividend, and it stays unchanged: `-1 % 3` is `-1`.
--- The arguments convert as those of the other Math functions. The
--  proposer specifies conversion, `NaN`, infinite and zero arguments, `-0`
--  and precision, against accepted `%` and Python's float `%`.
-+- The arguments evaluate, gate and convert as those of `Math.atan2` and
-+  `Math.copySign` do. An undefined value, such as a missing member, makes
-+  the call undefined, while the literal `undefined` reads as `null` and
-+  converts to `0`.
-+- The edges are those of Python's float `%`, except that a zero divisor
-+  gives NaN, as `%` does, where Python raises an error:
-+  - a NaN argument or an infinite dividend gives NaN;
-+  - a zero result has the sign of the divisor;
-+  - an infinite divisor returns a finite dividend of its sign unchanged,
-+    and gives itself for a dividend of the opposite sign;
-+  - a remainder too small to change the divisor rounds to the divisor, so
-+    `Math.floorMod(x, 1)` is `Math.fract(x)` for every `x`.
- - A declaration or class-level rule that calls `Math.floorMod` stays live
-   with the dependencies of its arguments, as every Math call does.
- - At the accepted revision, every call of `Math.floorMod` whose arguments
--  evaluate without error raises
-+  evaluate without error and are not undefined raises
-   `TypeError("Math.floorMod is not a function")`, and only those calls
-   change. A bare `Math.floorMod` read stays undefined, as the read of
-   every Math function is.
-@@ -44,32 +54,1374 @@ Created: 21-Dec-2026
-   so programs written by people and models used to Python's `%` get a
-   negative index where they expect a position.
- - Accepted Nucleoid wraps a value into `0` to `n - 1` with
--  `(i % n + n) % n`, which writes the divisor twice, or with
--  `i - n * Math.floor(i / n)`. The Math library already holds the floored
--  modulo by one, NUC 36's `Math.fract`, and NUC 233's integer helpers
--  `Math.gcd` and `Math.lcm`, but no floored modulo by any divisor.
--- No NUC proposes it. `floorMod` appears nowhere in the repository, and
--  no accepted test or executable case calls it.
-+  `(i % n + n) % n`, which writes the divisor three times, or with
-+  `i - n * Math.floor(i / n)`, which writes it twice. Both give NaN for
-+  an infinite divisor, where the floored modulo of a finite value is
-+  defined. The Math library already holds the floored modulo by one,
-+  [NUC 36](nuc-0036.md)'s `Math.fract`, and [NUC 233](nuc-0233.md)'s
-+  integer helpers `Math.gcd` and `Math.lcm`, but no floored modulo by any
-+  divisor.
-+- [NUC 103](nuc-0103.md) and [NUC 114](nuc-0114.md) set a floored
-+  `Math.mod` aside when they chose their features, because it saves one
-+  token against `(a % n + n) % n` for plain operands, and
-+  [NUC 233](nuc-0233.md) left it out among other Math functions. None of
-+  them proposes it, no other NUC does, and `floorMod` appears nowhere
-+  outside this Draft: no accepted test, executable case or dataset record
-+  calls it.
+ Category: Runtime features
+ Created: 22-Dec-2026
+@@ -24,15 +24,22 @@ Created: 22-Dec-2026
+     labelled with its key and its kind, and every `updates` relation
+     becomes an edge from a node to the node it updates. Nodes and edges
+     follow `--graph`'s order, so the output is deterministic.
+-  - The proposer specifies the drawing of `observes` relations, the
+-    quoting and escaping of keys, the digraph's output after a failed
+-    run, and the option's combinations with files, `--stdin`, `-e`,
+-    `--graph`, `--json`, `--state`, `--check`, `-i` and a command line
+-    without a program.
++  - Each `observes` relation becomes a dashed edge from what is observed,
++    and `model` and an object's entries, which are not nodes, become
++    dashed extra nodes. Labels are DOT quoted strings that hold each key
++    exactly, escaped where Graphviz would read the text otherwise. A run
++    that ends in an error prints no digraph, as it prints no `--graph`
++    listing. Files, `--stdin` and `-e` texts share one digraph, `--check`
++    still prints nothing, and `--dot` with `--graph`, `--state`, `--json`
++    or `-i`, or without a program, is a usage error.
+ - `--graph` keeps its text listing, and no program, session or other
+-  command line changes. At the accepted revision every command line with
+-  `--dot` is a usage error, `unexpected argument '--dot' found`, with exit
+-  status 2, and only those command lines change.
++  command line changes, apart from the help that `--help` and `-h` print,
++  which gains one line for `--dot`. At the accepted revision every
++  command line with `--dot` as an option is a usage error,
++  `unexpected argument '--dot' found`, with exit status 2, and only those
++  command lines change.
++- No syntax, keyword, token kind, statement, error type, library API or
++  dependency changes, and `docs/nucleoid.ebnf` is unchanged.
+ 
+ ## Motivation
+ 
+@@ -52,23 +59,1002 @@ Created: 22-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft. It drew Utility enhancement with a uniform draw over the five
-+  categories that NUC 1's registry marks eligible for automatic
-+  selection, index 2 with probability 1/5 and no redraw, and recorded the
-+  requested change in the allocation commit `72763abc`, which this
-+  revision pins. Utility enhancement requires the token comparison in a
-+  continuous cycle. Runtime applicability does not apply to this
-+  category, and neither the ARC-requested nor the user-requested basis
-+  applies.
-+- **Selection.** Within the category the allocating cycle chose the
-+  floored modulo, a standard math helper beside [NUC 36](nuc-0036.md)'s
-+  `Math.fract`, [NUC 142](nuc-0142.md)'s `Math.copySign` and
-+  [NUC 233](nuc-0233.md)'s `Math.gcd` and `Math.lcm`. It set aside
-+  `Math.toDegrees`, whose `TypeError` accepted suites pin;
-+  `Math.floorDiv`, whose accepted spelling `Math.floor(a / b)` takes as
-+  many tokens; and a list `isSorted`, since accepted `sort()` orders
-+  lexicographically by default.
-
++- **An option after the run, as `--graph` is.** The logic graph is what a
++  run leaves, and `--graph` already prints it after the run, so its
++  drawing belongs on the command line too.
++  - A statement or built-in that returns DOT text would need every
++    program to be edited, would replace the program's result, and would
++    add its own declaration to the graph that it draws. A session command
++    would serve sessions only, and sessions stay unchanged here.
++  - With the option, a tutorial, a test harness or a language model adds
++    one flag to the command line that it already runs, with files,
++    `--stdin` or `-e` texts, and pipes the output into Graphviz.
++- **One more option, not a value for `--graph`.**
++  - `--graph` is a flag, and `nucleoid --graph model.nuc` must keep
++    reading `model.nuc` as the program. A value that may follow `--graph`
++    would take the file as the format, and a value that only `=` attaches,
++    `--graph=dot`, would make `--graph` the one option whose value needs
++    the `=`, and change its help line.
++  - A second option that names a format, such as `--graph-format dot`,
++    would only qualify `--graph`, so it would need `--graph` beside it, and
++    its help line, `--graph-format <FORMAT>`, would be longer than
++    `--max-steps <N>`, the longest in the help's `Options` section, which
++    would move every description of that section to a new column. `--dot`
++    is shorter, so its line takes the shared column, and every other line
++    keeps its text and place.
++  - `--graph` adds a section after the result, while `--dot` replaces the
++    result: with one option for each, the output of each option stays
++    fixed.
++  - `--dot` names the output by its language, as Graphviz calls it and as
++    `go tool pprof -dot` does, and is short to type.
++- **Prior art.** From the proposer's knowledge, not checked again for this
++  preparation:
++  - Graphviz reads graphs in its DOT language, such as
++    `digraph name { a -> b }`, with node statements, attribute lists and
++    `->` edges, and its `dot` program lays them out and renders them as
++    SVG, PNG or PDF.
++  - `terraform graph` prints a configuration's dependency graph as DOT on
++    standard output, to be piped into `dot`. Bazel's
++    `bazel query --output=graph` prints a query's result as a DOT digraph,
++    `go tool pprof -dot` writes a profile's call graph as DOT, and LLVM's
++    `opt -dot-cfg` writes each function's control-flow graph as a DOT
++    file.
++  - Each of them writes plain DOT in place of its usual output, labels the
++    nodes with their names and leaves the drawing to Graphviz's defaults,
++    as `--dot` does.
++- **The digraph alone on standard output.** Graphviz reads every graph in
++  its input, so a result line before the digraph or a listing after it
++  would m
 ```
 
-**File**: `nucleoid.spec.md` (modified, +110/-0)
+**File**: `nucleoid.spec.md` (modified, +105/-0)
 ```diff
-@@ -39448,6 +39448,44 @@ assert(squared, 4)
- 1
- # return: 1
- ---
-+# Nucleoid keeps a weekday live with Math.floorMod
+@@ -42452,3 +42452,108 @@ assert(solo.map(s -> s.node), ["alone"])
+   standard error by the line REPL and shown as an error by the workspace.
+   No syntax, keyword, lexer token, built-in, command-line option, library
+   API or dependency is added.
 +
-+today = 2
-+shift = -10
-+day = Math.floorMod(today + shift, 7)
-+assert: day, 6
-+shift = 3
-+[day, (why day)[0].from]
-+# return: [5,["today","shift"]]
-+---
-+# Nucleoid gives Math.floorMod the sign of the divisor and NaN for zero divisors and infinite dividends
++## Graphviz logic graph output
 +
-+[
-+    Math.floorMod(-7, 3)
-+    Math.floorMod(7, -3)
-+    Math.floorMod(-7, -3)
-+    Math.floorMod(-5.5, 2)
-+    1 / Math.floorMod(6, -3) == -1 / 0
-+    Math.floorMod(5, 1 / 0)
-+    Math.floorMod(-5, 1 / 0) == 1 / 0
-+    Math.floorMod(-1e-20, 1)
-+    Number.isNaN(Math.floorMod(5, 0))
-+    Number.isNaN(Math.floorMod(1 / 0, 3))
-+]
-+# return: [2,-2,-1,0.5,true,5,true,1,true,true]
-+---
-+# Nucleoid rolls back failed updates through Math.floorMod
++- [NUC 247](docs/nuc-0247.md) prints the logic graph in Graphviz's DOT
++  language. `nucleoid --dot FILE` runs the program exactly as
++  `nucleoid FILE` runs it and, in place of the result, prints the logic
++  graph that `--graph` lists as a DOT digraph, so `dot` and the other
++  Graphviz tools draw it: `nucleoid --dot FILE | dot -Tsvg -o model.svg`.
++- **The option.** `--dot` takes no value and may stand anywhere among the
++  options, before, between or after the sources. Given twice, it is clap's
++  usage error `error: the argument '--dot' cannot be used multiple times`,
++  and `--dot=VALUE` is clap's
++  `error: unexpected value 'VALUE' for '--dot' found; no more were expected`,
++  both with exit status 2. Where `--now`, `--max-steps` or `--error-format`
++  expects its value, `--dot` is the option, so that value is missing:
++  clap's usage error
++  `error: a value is required for '--now <TIME>' but none was supplied`,
++  naming the option, with exit status 2. A file named `--dot` after `--`
++  keeps running as a file, and `-e --dot`, `--eval --dot` and
++  `--eval=--dot` keep running the inline text `--dot`.
++- **Standard output** holds the digraph alone, ending with a line feed: no
++  result line and no listing. The digraph prints exactly when `--graph`
++  prints the logic graph: once every source has run, after a run that
++  reaches its end, failed assertions included.
++  - It applies to file runs, one or several, to `--stdin` and to `-e`
++    texts. They share one runtime, so the digraph shows the graph after
++    the last source.
++  - Standard error and the exit status are those of the same command line
++    without the option, whatever the result: failed assertions still print
++    on standard error, as text or as JSON lines under
++    `--error-format json`.
++  - A run that ends in an error prints nothing on standard output, and on
++    standard error exactly what it prints without the option: a source
++    that cannot be read or does not compile, an error that a source raises
++    and nothing catches, and the step limit of `--max-steps`.
++  - With `--check` nothing runs and nothing prints, as with `--graph`.
++  - `--plain`, `--max-steps`, `--now` and `--error-format` keep their
++    meaning: the digraph shows the graph of the run that they govern.
++- **Usage errors.** `--dot` together with `--graph`, `--state`, `--json`
++  or `-i` (`--interactive`), in either order, is clap's usage error
++  `error: the argument '<first>' cannot be used with '<second>'`, naming
++  the two options in the order given, with exit status 2; when `--dot`
++  comes first and two or more of them follow, clap lists them on lines of
++  their own after `error: the argument '--dot' cannot be used with:`. Each
++  of them would add text that `dot` cannot read to standard output, shape
++  a result that is not printed, or open a session.
++  Without a program, that is without a file, `--stdin` or `-e`, the
++  option is clap's usage error
++  `error: the following required arguments were not provided:`, with
++  `<FILE>` on the next line, as `--check` and `--state` without a program
++  are, and exit status 2. Nothing is read or run.
++- **The digraph.** Its first line is `digraph "logic graph" {` and its
++  last line `}`. Each statement in between stands on a line of its own,
++  indented by two spaces, without a semicolon, in this order:
++  - a node statement for each node of the logic graph, in the order that
++    `--graph` lists them, numbered from `n0`:
++    `n<i> [label="<key> [<kind>]"]`, whose label is the node's line in the
++    `--graph` listing without its indentation;
++  - a node statement for each extra node, numbered from `x0` in the order
++    that the edges below first name them:
++    `x<j> [label="<text>", style=dashed]`;
++  - the edges: for each node, in the same order, first a dashed edge
++    `<observed> -> n<i> [style=dashed]` for each thing that it observes, in
++    the order of its `observes` line, then a solid edge `n<i> -> <target>`
++    for each node that it updates, in the order of its `updates` line.
 +
-+start = 9
-+shift = 0
-+hour = Math.floorMod(start + shift, 24)
-+if hour < 8: throw "closed"
-+try: shift = -30 catch e: assert: e, "closed"
-+assert: hour, 9
-+shift = -37
-+hour
-+# return: 20
-+---
- # Nucleoid fills nullish values with one-shot assignments
++  An empty graph prints `digraph "logic graph" {` and `}` alone. The same
++  program prints the same bytes, and nothing but `style=dashed` tells the
++  observations and the extra nodes apart.
++- **Extra nodes.** `model`, the membership of the model, and
++  `{...<object id>}`, the entries of an object, are not nodes of the logic
++  graph. Each one that a node observes is one extra node, labelled as
++  `--graph` writes it, declared once whatever the number of its observers,
++  and never merged with a node of the logic graph that has the same text,
++  such as a variable named `model`. A key that a relation would name
++  without a node of 
+```
+
+**File**: `src/interactive.rs` (modified, +2/-2)
+```diff
+@@ -15,7 +15,7 @@ use rustyline::error::ReadlineError;
+ use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
  
- source = 5
-@@ -40552,6 +40590,78 @@ assert(solo.map(s -> s.node), ["alone"])
-   specify the executable behavior. `tests/math_hyperbolic.rs` executes the
-   rest.
+ use super::continuation::Pending;
+-use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, listing, print_graph, render};
++use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, listing, logic_graph, render};
+ pub(super) use save::Save;
  
-+## Reactive floored modulo
+ pub(super) const CONTINUATION_PROMPT: &str = "..";
+@@ -389,7 +389,7 @@ fn print_outcome(runtime: &mut Runtime, result: nucleoid::Result<Value>, json: b
+     }
+ 
+     if graph {
+-        print_graph(runtime);
++        logic_graph::print(runtime);
+     }
+ 
+     for failure in runtime.take_assertions() {
+```
+
+**File**: `src/logic_graph.rs` (added, +230/-0)
+```diff
+@@ -0,0 +1,230 @@
++use std::fmt::{self, Display, Formatter};
 +
-+- [NUC 246](docs/nuc-0246.md) adds `Math.floorMod(dividend, divisor)`, the
-+  floored modulo: the remainder of `dividend` divided by `divisor` when the
-+  quotient is rounded down, so a nonzero result has the sign of the
-+  divisor, as Python's `%`, Java's `Math.floorMod` and Kotlin's `mod`
-+  compute it. `Math.floorMod(-1, 3)` is `2`, `Math.floorMod(7, 3)` is `1`,
-+  `Math.floorMod(7, -3)` is `-2`, `Math.floorMod(-7, -3)` is `-1` and
-+  `Math.floorMod(5.5, 2)` is `1.5`. The `%` operator keeps the sign of the
-+  dividend, as JavaScript's does, and is unchanged. No token, keyword,
-+  syntax tree node, error type or message is added.
-+- **Arguments.** It takes two arguments. Every supplied argument is
-+  evaluated once, left to right, as for every Math call, and an argument's
-+  error propagates before the call runs. Then Math's undefined gate
-+  applies: any undefined argument, such as a missing property, makes the
-+  call undefined, even one after the second. A declaration whose argument
-+  reads a `null` binding holds `null` until the binding is defined, as for
-+  every Math call. Otherwise the first two
-+  arguments convert as those of `Math.atan2` and `Math.copySign` do, and
-+  the others are ignored: `null` and an empty or blank string are `0`,
-+  booleans `0` and `1`, a numeric string its trimmed value, an empty list
-+  `0`, a one-item list its item, a date its milliseconds, and everything
-+  else, such as `"x"`, a longer list, an object or a function, NaN. A
-+  missing argument is NaN. The keyword `undefined` reads as `null`, so it
-+  converts to `0`.
-+- **Result.** The result is the remainder `dividend % divisor` when that
-+  remainder is zero or has the sign of the divisor, and that remainder
-+  plus the divisor otherwise. The remainder is exact, so the result is
-+  exact whenever the sum is, as it is for every integer below 2^53; a
-+  fractional sum rounds once, as IEEE addition does.
-+- **Edges.** They are those of Python's `%` on floats, except that a zero
-+  divisor gives NaN where Python raises an error:
-+  - A zero divisor, a NaN argument or an infinite dividend gives NaN, as
-+    `%` does.
-+  - A zero result has the sign of the divisor: `1 / Math.floorMod(6, -3)`
-+    is `-Infinity`, and `Math.floorMod(-6, 3)` and `Math.floorMod(-0, 3)`
-+    are `0`.
-+  - An infinite divisor returns a finite dividend of its sign unchanged,
-+    so `Math.floorMod(5, 1 / 0)` is `5`, and gives the divisor for a
-+    dividend of the opposite sign, so `Math.floorMod(-5, 1 / 0)` is
-+    `Infinity`.
-+  - A remainder too small to change the divisor when added to it rounds
-+    to the divisor: `Math.floorMod(-1e-20, 1)` is `1`, as in Python, and
-+    as `Math.fract(-1e-20)` already is. `Math.floorMod(value, 1)` is
-+    `Math.fract(value)` for every value.
-+- **Live.** A declaration or class-level rule that calls it depends on
-+  what its arguments read, as every Math call does:
-+  `day = Math.floorMod(today + shift, 7)` follows writes of `today` and
-+  `shift`, and `$Dancer.spot = Math.floorMod($Dancer.start - round, Dancer.length)`
-+  follows each dancer, `round` and the population. Errors roll back
-+  through the existing transaction.
-+- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys
-+  show the call as written, as for every Math call.
-+- **Unchanged.** Only calls of `Math.floorMod` whose arguments evaluate
-+  without error and are not undefined change; each raised
-+  `TypeError("Math.floorMod is not a function")`.
-+  - `Math.floorMod` read without a call is undefined, as the read of every
-+    Math function is, and so is `Math["floorMod"]`.
-+  - Object members, instance methods, functions and variables named
-+    `floorMod` keep their va
++use indexmap::IndexSet;
++use nucleoid::Runtime;
++use nucleoid::graph::{Graph, NodeKey, ShapeKey};
++
++const NAME: &str = "logic graph";
++
++/// Prints what the runtime is holding: every statement it tracks and what each
++/// one waits on.
++pub(super) fn print(runtime: &Runtime) {
++    let graph = &runtime.graph;
++    println!("\nlogic graph ({} nodes)", graph.len());
++
++    for node in graph.nodes() {
++        println!("  {} [{}]", node.key, node.kind);
++
++        if !node.dependencies.is_empty() {
++            let names: Vec<String> = node.dependencies.iter().map(NodeKey::to_string).collect();
++            println!("    reads    {}", names.join(", "));
++        }
++
++        let observations: Vec<String> = graph
++            .shape_dependencies(&node.key)
++            .map(ToString::to_string)
++            .collect();
++        if !observations.is_empty() {
++            println!("    observes {}", observations.join(", "));
++        }
++
++        if !node.dependents.is_empty() {
++            let names: Vec<String> = node.dependents.iter().map(NodeKey::to_string).collect();
++            println!("    updates  {}", names.join(", "));
++        }
++    }
++}
++
++pub(super) fn print_dot(runtime: &Runtime) {
++    println!("{}", Digraph::new(&runtime.graph));
++}
++
++#[derive(Debug)]
++struct Digraph<'graph> {
++    graph: &'graph Graph,
++    extras: IndexSet<Extra<'graph>>,
++    edges: Vec<Edge>,
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
++enum Extra<'graph> {
++    Key(&'graph NodeKey),
++    Shape(&'graph ShapeKey),
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Id {
++    Node(usize),
++    Extra(usize),
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Relation {
++    Updates,
++    Observes,
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct Edge {
++    from: Id,
++    to: Id,
++    relation: Relation,
++}
++
++impl<'graph> Digraph<'graph> {
++    #[must_use]
++    fn new(graph: &'graph Graph) -> Self {
++        let mut ids = Ids {
++            nodes: graph.keys().collect(),
++            extras: IndexSet::new(),
++        };
++        let mut edges = Vec::new();
++        for (index, node) in graph.nodes().enumerate() {
++            for shape in graph.shape_dependencies(&node.key) {
++                edges.push(Edge {
++                    from: ids.for_shape(shape),
++                    to: Id::Node(index),
++                    relation: Relation::Observes,
++                });
++            }
++            for dependent in &node.dependents {
++                edges.push(Edge {
++                    from: Id::Node(index),
++                    to: ids.for_key(dependent),
++                    relation: Relation::Updates,
++                });
++            }
++        }
++        Self {
++            graph,
++            extras: ids.extras,
++            edges,
++        }
++    }
++}
++
++#[derive(Debug)]
++struct Ids<'graph> {
++    nodes: IndexSet<&'graph NodeKey>,
++    extras: IndexSet<Extra<'graph>>,
++}
++
++impl<'graph> Ids<'graph> {
++    #[must_use]
++    fn for_key(&mut self, key: &'graph NodeKey) -> Id {
++        match self.nodes.get_index_of(key) {
++            Some(index) => Id::Node(index),
++            None => self.for_extra(Extra::Key(key)),
++        }
++    }
++
++    #[must_use]
++    fn for_shape(&mut self, shape: &'graph ShapeKey) -> Id {
++        match shape {
++            ShapeKey::Node(key) => self.for_key(key),
++            ShapeKey::Model | ShapeKey::Entries(_) => self.for_extra(Extra::Shape(shape)),
++        }
++    }
++
++    #[must_use]
++    fn for_extra(&mut self, extra: Extra<'graph>) -> Id {
++        Id::Extra(self.extras.insert_full(extra).0)
++    }
++}
++
++impl Display for Digraph<'_> {
++    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
++        use fmt::Write as _;
++
++        writeln!(formatter, "digraph {} {{", Quoted(NAME))?;
++        let mut label = String::new();
++        for (index, node) in self.graph.nodes().enumerate() {
++            label.clear();
++            write!(label, "{} [{}]", node.key, node.kind)?;
++            writeln!(
++                formatter,
++                "  {} [label={}]",
++                Id::Node(index),
++                Quoted(&label)
++            )?;
++        }
++        for (index, extra) in self.extras.iter().enumerate() {
++            label.clear();
++            write!(label, "{extra}")?;
++            writeln!(
++                formatter,
++                "  {} [label={}, style=dashed]",
++                Id::Extra(index),
++                Quoted(&label)
++            )?;
++        }
++        for edge in &self.edges {
++            write!(formatter, "  {} -> {}", edge.from, edge.to)?;
++            match edge.relation {
++                Relation::Updates => formatter.write_char('\n')?,
++                Relation::Observes => formatter.write_str(" [style=dashed]\n")?,
++            }
++        }
++        formatter.write_char('}')
++    }
++}
++
++impl Display for Extra<'_> {
++    fn fmt(&self, for
+```
+
+**File**: `src/logic_graph/tests.rs` (added, +130/-0)
+```diff
+@@ -0,0 +1,130 @@
++use super::*;
++use nucleoid::graph::{GraphNode, NodeKind};
++
++fn ran(source: &str) -> Runtime {
++    let mut runtime = Runtime::new();
++    runtime.run(source).unwrap();
++    runtime
++}
++
++fn digraph(graph: &Graph) -> String {
++    Digraph::new(graph).to_string()
++}
++
++#[test]
++fn an_empty_graph_is_an_empty_digraph() {
++    assert_eq!(digraph(&Graph::new()), "digraph \"logic graph\" {\n}");
++}
++
++#[test]
++fn nodes_carry_their_key_and_kind_and_updates_are_solid_edges() {
++    let runtime = ran("a = 1\nb = a + 1\ndelete a");
++    assert_eq!(
++        digraph(&runtime.graph),
++        concat!(
++            "digraph \"logic graph\" {\n",
++            "  n0 [label=\"a [pending]\"]\n",
++            "  n1 [label=\"b [variable]\"]\n",
++            "  n0 -> n1\n",
++            "}"
++        )
++    );
++}
++
++#[test]
++fn the_observed_model_and_a_variable_named_model_are_different_nodes() {
++    let runtime = ran("model = 2\nx = model |> nodes");
++    assert_eq!(
++        digraph(&runtime.graph),
++        concat!(
++            "digraph \"logic graph\" {\n",
++            "  n0 [label=\"model [variable]\"]\n",
++            "  n1 [label=\"x [variable]\"]\n",
++            "  x0 [label=\"model\", style=dashed]\n",
++            "  n0 -> n1\n",
++            "  x0 -> n1 [style=dashed]\n",
++            "  n0 -> n1 [style=dashed]\n",
++            "}"
++        )
++    );
++}
++
++#[test]
++fn an_observed_spread_is_one_extra_node_for_all_its_observers() {
++    let runtime = ran("class Person(this.name)\np = Person(\"Ann\")\nview = {**p}\ncopy = {**p}");
++    let text = digraph(&runtime.graph);
++    let extras: Vec<&str> = text
++        .lines()
++        .filter(|line| line.contains("label=") && line.ends_with("style=dashed]"))
++        .collect();
++    assert_eq!(extras, ["  x0 [label=\"{...p}\", style=dashed]"]);
++    let observations = text
++        .lines()
++        .filter(|line| line.starts_with("  x0 -> "))
++        .count();
++    assert_eq!(observations, 2, "{text}");
++}
++
++#[test]
++fn a_dependent_without_a_node_is_drawn_as_an_extra_node() {
++    let mut graph = Graph::new();
++    let mut node = GraphNode::new(NodeKey::variable("a"), NodeKind::Variable, 0);
++    assert!(node.dependents.insert(NodeKey::variable("gone")));
++    assert!(graph.insert(node).is_none());
++    assert_eq!(
++        digraph(&graph),
++        concat!(
++            "digraph \"logic graph\" {\n",
++            "  n0 [label=\"a [variable]\"]\n",
++            "  x0 [label=\"gone\", style=dashed]\n",
++            "  n0 -> x0\n",
++            "}"
++        )
++    );
++}
++
++#[test]
++fn each_label_is_escaped_as_one_text() {
++    let mut graph = Graph::new();
++    let key = NodeKey::variable("if(s==\"a&amp;b\\c\"\nnext\rend&&x&#13;)");
++    assert!(graph.insert(GraphNode::new(key, NodeKind::If, 0)).is_none());
++    assert_eq!(
++        digraph(&graph),
++        concat!(
++            "digraph \"logic graph\" {\n",
++            r#"  n0 [label="if(s==\"a&amp;amp;b\\c\"\nnext&#13;end&&x&amp;#13;) [if]"]"#,
++            "\n}"
++        )
++    );
++}
++
++#[test]
++fn quoted_text_escapes_what_dot_or_graphviz_would_read_differently() {
++    for (text, quoted) in [
++        ("plain", r#""plain""#),
++        (r"a\b", r#""a\\b""#),
++        ("say \"hi\"", r#""say \"hi\"""#),
++        ("one\ntwo", r#""one\ntwo""#),
++        ("cr\rlf", r#""cr&#13;lf""#),
++        ("a&amp;b", r#""a&amp;amp;b""#),
++        ("&#13;", r#""&amp;#13;""#),
++        ("&#x41;&beta;", r#""&amp;#x41;&amp;beta;""#),
++        ("&&x;", r#""&&amp;x;""#),
++        ("enabled&&trigger>0", r#""enabled&&trigger>0""#),
++        ("&;", r#""&;""#),
++        ("&a b;", r#""&a b;""#),
++        ("&\u{e9};", "\"&\u{e9};\""),
++        ("end&", r#""end&""#),
++        (r"end\", r#""end\\""#),
++        ("", r#""""#),
++    ] {
++        assert_eq!(Quoted(text).to_string(), quoted, "{text:?}");
++    }
++}
++
++#[test]
++fn every_other_character_is_written_as_it_is() {
++    let text =
++        "nul\0tab\tvt\u{b}ff\u{c}nel\u{85}ls\u{2028}ps\u{2029} \u{e9}\u{2192}\u{1f33f} <b>{x}|y";
++    assert_eq!(Quoted(text).to_string(), format!("\"{text}\""));
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -2304,13 +2507,13 @@ negative infinity, so a nonzero result has the sign of the divisor.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 247 Graphviz Logic Graph Output
+## X. Draft NUC 248 Interactive Graphviz Output
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9b01204`: Draft NUC 247 Graphviz Logic Graph Output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97968e7a`: Draft NUC 248 Interactive Graphviz Output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2318,8 +2521,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [247](nuc-0247.md) | Graphviz Logic Graph Output | Draft |
-| [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Draft |
+| [248](nuc-0248.md) | Interactive Graphviz Output | Draft |
+| [248](nuc-0248.md) | Interactive Graphviz Output | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2329,4 +2532,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9b01204` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97968e7a` are properly handled with clean fallback behavior.

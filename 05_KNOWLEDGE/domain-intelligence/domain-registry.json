@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T08:07:03.225Z",
+  "last_updated": "2026-12-22T08:30:38.916Z",
   "total_records": 4610,
   "domains": {
     "A": {
@@ -13809,8 +13809,8 @@
       "title": "Quality & Verification Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-nginx-kubernetes-ingress-quality-verification-intelligence-nginx-kubernetes-ingr.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "907c2974e902e1f4b2d34770423a0207e7a88ecd79425bcbd238d46cfa214d4d",
-      "created_at": "2026-11-13T22:17:40.166Z"
+      "content_hash": "61befe03bbfd1cc32681a633b6cbd0ef5499407811f0f931e7f19335e39f5329",
+      "created_at": "2026-12-22T08:30:28.353Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria",
@@ -15731,8 +15731,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "fad90b55866c1efd8daa74537f3188848cae9c3f4cd644d74f50abac73f1a3fc",
-      "created_at": "2026-12-20T17:34:02.046Z"
+      "content_hash": "a364dde165ca7300318fd11e06611ebcd6ee3479a0e7718a568f4e4f2447e5a8",
+      "created_at": "2026-12-22T08:21:55.928Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -15749,8 +15749,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "1de2c43e7f9696f61eb3afd27ae35a70c6bf4fc8e7176fb615286e86a898bbac",
-      "created_at": "2026-12-20T17:34:21.306Z"
+      "content_hash": "21c76136a0c0fb2dfb91711eb211f8df502dab1fa95bcb4a7f547195eb3714eb",
+      "created_at": "2026-12-22T08:30:34.832Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -18373,8 +18373,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "837dae7bb0a457fc9f5cb61d7b7c79d3a58c1562d3ac9783ea4ef0eca5e9422c",
-      "created_at": "2026-12-21T07:16:34.614Z"
+      "content_hash": "780f7cd748f63d0631ccc55824d176eeeb3389968ebfb8931d876f22b17fe0dc",
+      "created_at": "2026-12-22T08:22:09.118Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -26576,8 +26576,8 @@
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "repository": "0xCUB3/wBlock",
-      "content_hash": "78b7f1039ceaca6836264adc5ff65e080987f0093aae7ea12dd0cc0a606e9cc1",
-      "created_at": "2026-12-18T22:17:21.117Z"
+      "content_hash": "ac219a4ff76ba43946a2349959b9121d5049c04f7259fc727dbbcb649b69f6b2",
+      "created_at": "2026-12-22T08:22:02.511Z"
     },
     "DOM-L-497D3321": {
       "record_id": "DOM-L-497D3321",
@@ -26628,8 +26628,8 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-learnings-technical-construction-intelligence-0xcub3-wblock-learni.md",
       "repository": "0xcub3-wblock-learnings",
-      "content_hash": "38d8551809b002e3d322867f5e75816f792c44d710051fabb11ef8f35e82246d",
-      "created_at": "2026-12-18T22:17:30.868Z"
+      "content_hash": "bc5ff9d92193c96b0de61d97f17ffa4f06fea87a89536aa90de81ccc15ca88a2",
+      "created_at": "2026-12-22T08:30:38.916Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants",
@@ -31098,8 +31098,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-research-knowledge-intelligence-xhtoken-spark-x2-6.md",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "content_hash": "8fe321937e7a85b5744c125434729e31d28e98c5336a8848353e8522934e456e",
-      "created_at": "2026-12-16T13:19:25.281Z"
+      "content_hash": "f9acb98d3bbc389247142bb27efc3829f04caeb28fe451602fa048e07bf7f348",
+      "created_at": "2026-12-22T08:22:04.235Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar",
@@ -31125,8 +31125,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-learnings-research-knowledge-intelligence-hf-xhtok.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
-      "content_hash": "ac515296dcc53d22a6191dd9c918d89f5651fb79abcbfabb97f8d702867ec618",
-      "created_at": "2026-12-16T13:19:51.810Z"
+      "content_hash": "7db43e0811bfbeeab7f9671c11b3a811ef0dc24946b7a5aacc922b74e0026593",
+      "created_at": "2026-12-22T08:30:36.024Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv",

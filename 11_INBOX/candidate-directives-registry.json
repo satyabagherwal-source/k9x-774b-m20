@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T08:06:29.815Z",
+  "last_updated": "2026-12-22T08:30:38.522Z",
   "directives": [
     {
       "id": "CD-001",
@@ -178992,6 +178992,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-89ADBC-empty-section-outline-in-completed-progr.md",
       "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-QNXM",
+      "directive_title": "bump SignPath/github-action-submit-signing-request",
+      "source_repo": "domcyrus/rustnet",
+      "source_commit": "cb875191",
+      "staged_file": "11_INBOX/candidate-directives/CD-QNXM-bump-signpath-github-action-submit-signing-request.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-QT19",
+      "directive_title": "skip YouTube /redirect bounce pages and scale blocked banner on",
+      "source_repo": "0xCUB3/wBlock",
+      "source_commit": "dedc42f7",
+      "staged_file": "11_INBOX/candidate-directives/CD-QT19-skip-youtube-redirect-bounce-pages-and-scale-blocked-banner-on.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-QY72",
+      "directive_title": "Draft NUC 248 Interactive Graphviz Output",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "97968e7a",
+      "staged_file": "11_INBOX/candidate-directives/CD-QY72-draft-nuc-248-interactive-graphviz-output.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1MOE",
+      "directive_title": "POSIX Atomic File Replacement with Syntax Verification Invariant",
+      "source_repo": "nginx/kubernetes-ingress",
+      "source_commit": "f1832325",
+      "staged_file": "11_INBOX/candidate-directives/CD-1MOE-posix-atomic-file-replacement-with-syntax-verification-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-1MOF",
+      "directive_title": "Loopback Isolation for Containerized Test Clusters Invariant",
+      "source_repo": "nginx/kubernetes-ingress",
+      "source_commit": "f1832325",
+      "staged_file": "11_INBOX/candidate-directives/CD-1MOF-loopback-isolation-for-containerized-test-clusters-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-1SA1",
+      "directive_title": "deps): bump SignPath/github-action-submit-signing-request",
+      "source_repo": "domcyrus-rustnet-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1SA1-deps-bump-signpath-github-action-submit-signing-request.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-1VI1",
+      "directive_title": "redirect-guard): skip YouTube /redirect bounce pages and scale blocked banner on",
+      "source_repo": "0xcub3-wblock-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1VI1-redirect-guard-skip-youtube-redirect-bounce-pages-and-scale-blocked-banner-on.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "L"
     }
   ]
 }

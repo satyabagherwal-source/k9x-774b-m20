@@ -21004,3 +21004,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-dataifyresearch-minimax-h3_singularity_v3` | `https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3` | `hf-dataify` | Multi-dimensional audit evidence | 2026-12-22T08:04:12.399Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `323e132d` | Multi-dimensional audit evidence | 2026-12-22T08:06:22.361Z |
 | `learn-dom-d-83d0cfdd` | `project://hf-dataifyresearch-minimax-h3_singularity_v3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md` | 2026-12-22T08:07:02.527Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `cb875191` | Multi-dimensional audit evidence | 2026-12-22T08:21:55.115Z |
+| `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `dedc42f7` | Multi-dimensional audit evidence | 2026-12-22T08:22:01.748Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-22T08:22:03.855Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `97968e7a` | Multi-dimensional audit evidence | 2026-12-22T08:22:08.429Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `f1832325` | Multi-dimensional audit evidence | 2026-12-22T08:30:26.714Z |

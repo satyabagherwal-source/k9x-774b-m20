@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d9b01204",
+    "sourceVersion": "97968e7a",
     "license": "Apache-2.0",
-    "contentHash": "ee6f1dc48b50ad11e1b24ec619719c90707d935d7dd1a48a5b638dd0bc007665",
-    "lastHarvestedAt": "2026-12-22T00:41:29.150Z",
+    "contentHash": "fbd4fc04f5d4119f6fb75728ef33fce5336ba120827278cd2e70ce9e906ac005",
+    "lastHarvestedAt": "2026-12-22T08:22:08.429Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "97bd66e4",
+    "sourceVersion": "f1832325",
     "license": "Apache-2.0",
-    "contentHash": "2772a33c3a63c580f6bab36b433d574f79b0cceee66f312390363455d180541f",
-    "lastHarvestedAt": "2026-12-18T21:20:32.401Z",
+    "contentHash": "a01ad8cd82508b49b70de553ccd0b65e3a1638515c5890cd1b8cb5a9a4d7ab04",
+    "lastHarvestedAt": "2026-12-22T08:30:26.714Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "e2da3d96",
+    "sourceVersion": "cb875191",
     "license": "Apache-2.0",
-    "contentHash": "8a81d7031b8bf3ddd4371e0434ff3d5844f114e6097ae76a7af1da6c31a02611",
-    "lastHarvestedAt": "2026-12-20T17:34:01.095Z",
+    "contentHash": "96813b7c6cc02f2773d53a370008475e6b9374430f50902bcee641033ea86608",
+    "lastHarvestedAt": "2026-12-22T08:21:55.115Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {
@@ -9273,10 +9273,10 @@
     "repository": "0xCUB3/wBlock",
     "platform": "github",
     "sourceUrl": "https://github.com/0xCUB3/wBlock",
-    "sourceVersion": "f23c6139",
+    "sourceVersion": "dedc42f7",
     "license": "GPL-3.0",
-    "contentHash": "761c5d39629e2fe9d7415592f7a00eee51c0136d0ab77480c63ac28bd36ecf9f",
-    "lastHarvestedAt": "2026-12-18T22:17:20.213Z",
+    "contentHash": "22fcdd79c84850f83162a970563b6451f4bee988a7d7af4a4cc25e63c5aeb33a",
+    "lastHarvestedAt": "2026-12-22T08:22:01.748Z",
     "learningId": "learn-github-0xcub3-wblock"
   },
   "archivebox-archivebox": {
@@ -10815,8 +10815,8 @@
     "sourceUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
     "sourceVersion": "hf-xhtoken-spark-x2.6-4b-gguf",
     "license": "Open-Source",
-    "contentHash": "7c04a526c7343ffdaabf43014fc7c046565fba5e70bfd52b142c9cb56cdb8971",
-    "lastHarvestedAt": "2026-12-16T13:19:24.799Z",
+    "contentHash": "c4b004331ea93f71dbf649664d730d02ee271941f23915d7e6d90ad3ada23635",
+    "lastHarvestedAt": "2026-12-22T08:22:03.855Z",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf"
   },
   "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb": {
