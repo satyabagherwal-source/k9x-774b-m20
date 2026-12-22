@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T05:43:27.907Z",
+  "timestamp": "2026-12-22T23:57:13.787Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-neuralnomadsai-codenomad-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [neuralnomadsai-codenomad-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T05:43:27.907Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T23:57:13.787Z`  
 > **Learning ID**: `LEARN-EVO-neuralnomadsai-codenomad-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `052db14c`  
+> **Source Version**: `f3c13072`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T05:43:15.266Z  
+> **Timestamp**: 2026-12-22T23:56:58.884Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T05:43:15.090Z  
+> **Harvest Timestamp**: 2026-12-22T23:56:58.874Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2714 stars
+- **Stars / Engagement**: 2723 stars
 
 ---
 
@@ -421,6 +421,13 @@ fn workspace_event_bytes(event: &WorkspaceEvent) -> usize {
         | WorkspaceEvent::WorktreesChanged { workspace_id }
         | WorkspaceEvent::ShellExited { workspace_id }
         | WorkspaceEvent::Stopped { workspace_id, .. } => workspace_id.len() + 64,
+        WorkspaceEvent::SessionJobsChanged {
+            workspace_id,
+            session_id,
+        } => workspace_id
+            .len()
+            .saturating_add(session_id.len())
+            .saturating_add(64),
         WorkspaceEvent::IntegrationsChanged {
             workspace_id,
             directory,
@@ -2062,11 +2069,11 @@ export async function prepareDesktopPluginPresence(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3088** (2026-12-20): **[Bug]: Session hierarchy visual glitch**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.0.3  ### OpenCode Version  2.6.5  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  Session nesting hierarchy glitches visually under certain circumstances  ### Steps to Reproduce  1. Create a sessnion hierarchy where A is the main session, B is a child of A, and C is a child of B 2. Ensure A, B, and C are all "working" 3. Expand the hierarchy and click session B 4. Session B now moves to the top, out from under its parent A 5. Close the tab for the project and then reopen it 6. Observe that A > B > C hierarchy is still in place (confirming this is a visual display glitch not an opencode problem)  ### Expected Behavior  Hierarchy should not change just by clicking around  ### Logs & Screenshots  Correct display:  <img width="403" height="175" alt="image" src="https://github.com/user-attachments/assets/56c01a1f-4425-4735-8f74-2e7de28dc5ab" />  Incorrect display:  <img width="413" height="177" alt="image" src="https://github.com/user-attachments/assets/3cb42878-7b6f-4509-9727-9b9b6f9e2467" />  ### Additional Context  I only see this clicking the first layer child sessions (B in my example). I don't see this clicking the second or subsequent layers (in my example clicking "Baseline" items does not cause the problem).
+- **Issue #3252** (2026-12-22): **[Bug]: Status indicators do not reliably update across open tabs**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  v2.0.4-dev-20261221-120203-6592b2c3  ### OpenCode Version  2.6.5  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  The WORKING indicator gets stuck even when tasks complete in other tabs  ### Steps to Reproduce  1. Open two tabs each pointing at a different remote CodeNomad server (tab A and tab B) 2. Launch an activity in tab B that opens a child session 3. Switch back to tab A and wait a bit (you're waiting for the task in tab B to finish) 4. Switch back to tab B and you'll see that the parent task is done but the child task is still WORKING, and the yellow "heartbeat" icon is still displayed in the tab for tab B as well  ### Expected Behavior  When child session in tab B finishes the WORKING should be removed and the yellow "heartbeat" icon in the tab should be removed as well if there's no other activity  ### Logs & Screenshots  I have an explorer subagent and gave the prompt in tab B: > Delegate research to see what the latest release of https://github.com/NeuralNomadsAI/CodeNomad is. Do not do the work yourself. You must use an explore agent.  ### Additional Context  I do not see this bug when there is no delegation to a subagent in tab B. If the task is accomplished in a single session, the indicators update properly.  I'm not using a proxy or anything special. Remote CodeNomad servers are on the same local network.  My agent thinks the problem is this. This is unverified, take it with a grain of salt.  > Ba
 
-- **Issue #3037** (2026-12-19): **[Bug]: new chinese font style and can't change by stylus**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  v2  ### OpenCode Version  v2  ### Operating System & Version  win11  ### Issue Summary   font style and can't change by stylus  ### Steps to Reproduce  new version has no class name for hack css and new version's chinese font is very...not good for view  <img width="1328" height="968" alt="圖片_b19103cd5cab29cd" src="https://github.com/user-attachments/assets/e8e96713-6d99-4617-882d-bf72fb72c5e0" />    ### Expected Behavior  <img width="1751" height="964" alt="圖片_33699d749d943c41" src="https://github.com/user-attachments/assets/5dc9f0b9-d0b3-4e73-9de6-10ec3432bde0" />  ```css /* @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap'); */  /* cyrillic-ext */ @font-face {   font-family: 'JetBrains Mono';   font-style: italic;   font-weight: 100 800;   font-display: swap;   src: local("JetBrains Mono"), url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-Cw6nSHrV.woff2) format('woff2');   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; } /* cyrillic */ @font-face {   font-family: 'JetBrains Mono';   font-style: italic;   font-weight: 100 800;   font-display: swap;   src: local("JetBrains Mono"), url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-CwenSHrV.woff2) format('woff2');   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; } /* greek */ @font-face {   font-fam
+- **Issue #3182** (2026-12-21): **[Bug]: Status intermittently doesn't update (Working stays showing even when session complete)**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.0.4  ### OpenCode Version  2.6.5  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  Sessions intermittently stay marked "Working" even after they've finished work  ### Steps to Reproduce  I've noticed this in a couple cases but it seems intermittent.  Case 1 - Launched several top level sessions programmatically. They all stayed as WORKING until the last session completed, at which point they were all simultaneously marked as idle.  Case 2 - Child session: parent launched a child which completed it work. Child session stayed marked as WORKING even when it finished. Parent session got the result from the child and was correctly no longer marked as WORKING.  Case 3 - Parent session with no children and nothing else unusual: the parent stayed WORKING even after it completed. Other unrelated sessions were running at the time.  In each case: - OpenCode CLI shows correct status - the sessions as not working / no active subagents - Closing CodeNomad tab then re-opening it shows correct status (clears WORKING for finished sessions)  ### Expected Behavior  WORKING should appear when a session is working, and not appear when that session is complete.  ### Logs & Screenshots  _No response_  ### Additional Context  I run the CodeNomad UI against remote CodeNomad servers.  If I discover any discernable pattern I'll let you know.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2083,604 +2090,530 @@ export async function prepareDesktopPluginPresence(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c67759db` (2026-12-21)
-**Commit Message**: feat(direct): add Direct channel UI in Rune shell across desktop, mobile, and web (#3164)
+### Incident Patch 1: `767d457f` (2026-12-22)
+**Commit Message**: fix(recovery): save edits made while another window clears startup state (#3548)
 
-I added the Direct channel ("Fil direct") UI across desktop, mobile, and
-WebAssembly in `packages/rune-app` and `crates/rune-theme-codenomad`,
-wired live `direct.threadUpdated` SSE invalidation in
-`crates/codenomad-client`, and added `direct.*` translations across all
-10 locale catalogues.
+During a profile quit a window could drop a new draft even after cleanup succeeded. Only the local Settings command was awaited, leaving the other window frozen until a UI poll that never ran.
 
-Direct sits between Notifications and Remote Control in the tab strip,
-launcher header, command palette, and narrow-viewport overflow menu
-(with `last_item_key` falling back to Direct when Remote Control is
-absent, a combined unread badge on the collapsed trigger, and separate
-counters in the menu). The floating panel (bottom sheet on mobile `<=
-720 px`) integrates the inbox and thread views with Back, Escape, focus
-restoration to the trigger, preserved per-thread drafts, `sourceRef`
-(`mission-run`) preservation on quick-reply choices and replies,
-idempotent `clientMessageId` retry on failed replies, and read receipts
-scoped strictly to the last rendered message ID.
+Apply the result of an already started profile reset before releasing previews. Use the existing five-second wait and the same revision checks and cache cleanup as the live window. Keep writes blocked on timeout and leave queued policy changes with no edit baseline alone.
 
-Verified with `node scripts/check-structure.mjs`, `cargo run --locked -p
-rune-style-policy`, `cargo test --locked` (`codenomad-client` `direc
+Cover a changed draft and an unchanged draft across two window stores and a restart, plus timeout. Update the developer guide and the backup instructions in all ten help locales.
 
-**File**: `AGENTS.md` (modified, +1/-1)
+**File**: `dev-docs/SESSION_RECOVERY.md` (modified, +35/-25)
 ```diff
-@@ -29,7 +29,7 @@ Paths are under `packages/rune-app/src/` (Rune), `packages/server-rs/src/` (serv
- - **Shell, panels, tabs, session sidebar and native menus** (Rune `shell/`, `platform/titlebar.rs`, `platform/titlebar/`): `dev-docs/UI_SHELL.md`.
- - **Session state and recovery** (saved activity reconciliation, blank-session cleanup): `dev-docs/SESSION_RECOVERY.md`.
- - **Agent memory** (server `memory/`; plugins `memory/`, `opencode/memory/`; Rune `settings/memory.rs`, `settings/memory/`): `dev-docs/AGENT_MEMORY.md`.
--- **Direct channel** (server `direct/`; client `crates/codenomad-client/src/direct.rs`; plugins `opencode/direct/`): `dev-docs/DIRECT_CHANNEL.md`.
-+- **Direct channel** (server `direct/`; client `crates/codenomad-client/src/direct.rs`; plugins `opencode/direct/`; Rune `shell/direct.rs`, `shell/direct/`; theme `crates/rune-theme-codenomad/src/shell/direct.rs`): `dev-docs/DIRECT_CHANNEL.md`.
- - **Web Push** (server `push/`; client `crates/codenomad-client/src/push.rs`): `dev-docs/WEB_PUSH.md`.
- - **Settings and Preferences** (settings rows/actions, Preferences window and project context, Providers/Web search, Stats, notifications, bug report): `dev-docs/SETTINGS.md`; provider accounts and usage `dev-docs/PROVIDER_ACCOUNTS.md`; hotkeys `dev-docs/HOTKEYS.md`; palettes `dev-docs/PALETTE_SOURCES.md`; plugin controls `dev-docs/PLUGIN_CONTROLS.md`; right-panel customization and panel extensions `dev-docs/PANEL_EXTENSIONS.md`.
- - **Projects and tabs** (closing tabs, temporary workspaces, new-instance launcher, Git-unavailable mode): `dev-docs/PROJECTS.md`.
-```
-
-**File**: `crates/codenomad-client/src/settings/watch.rs` (modified, +13/-3)
-```diff
-@@ -115,19 +115,25 @@ impl PreferencesWatch {
-                                         opened = true;
-                                         connected_state.store(true, SeqCst);
-                                         if e > 1 {
--                                            11 | 16 | 32 | 128 | 256
-+                                            11 | 16 | 32 | 128 | 256 | 512
-                                         } else {
--                                            11 | 32 | 256
-+                                            11 | 32 | 256 | 512
-                                         }
-                                     }
--                                    Input::Hint(_, _, _) => 11 | 16 | 32 | 128 | 256,
-+                                    Input::Hint(_, _, _) => 11 | 16 | 32 | 128 | 256 | 512,
-                                     Input::Preferences(Owner::Config) => 1,
-                                     Input::Preferences(Owner::State) => 2,
-                                     Input::Preferences(Owner::Server) => 32,
-                                     Input::Workspace(
-                                         _,
-                                         crate::transport::WorkspaceEvent::MemoryChanged,
-                                     ) => 8,
-+                                    Input::Workspace(
-+                                        _,
-+                                        crate::transport::WorkspaceEvent::DirectThreadUpdated {
-+                                            ..
-+                                        },
-+                                    ) => 512,
-                                     Input::Workspace(
-                                         _,
-                                         crate::transport::WorkspaceEvent::DeviceRequestsChanged,
-@@ -270,6 +276,10 @@ impl PreferencesWatch {
-         self.dirty.fetch_and(!256, SeqCst) & 256 != 0
-     }
+@@ -668,23 +668,24 @@ so the incomplete draft cannot go out silently.
  
-+    pub fn take_direct_changed(&self) -> bool {
-+        self.dirty.fetch_and(!512, SeqCst) & 512 != 0
-+    }
-+
-     pub fn take_missions(&self) -> (bool, Vec<crate::transport::WorkspaceEvent>) {
-         let reconnect = self.dirty.fetch_and(!16, SeqCst) & 16 != 0;
-         (
-```
-
-**File**: `crates/codenomad-client/src/stream/routing.rs` (modified, +10/-0)
-```diff
-@@ -307,6 +307,16 @@ fn backend_wide_event(value: &Value) -> Option<WorkspaceEvent> {
-     if value["type"] == "remoteControl.deviceRequestsChanged" {
-         return Some(WorkspaceEvent::DeviceRequestsChanged);
-     }
-+    if value["type"] == "direct.threadUpdated"
-+        && let Some(thread_id) = value["threadId"]
-+            .as_str()
-+            .map(str::trim)
-+            .filter(|s| !s.is_empty())
-+    {
-+        return Some(WorkspaceEvent::DirectThreadUpdated {
-+            thread_id: thread_id.to_owned(),
-+        });
-+    }
-     if value["type"] == "storage.stateChanged"
-         && matches!(
-             value["owner"].as_str(),
-```
-
-**File**: `crates/codenomad-client/src/transport.rs` (modified, +3/-0)
-```diff
-@@ -62,6 +62,9 @@ pub enum WorkspaceEvent {
-         connected: bool,
-     },
-     MemoryChanged,
-+    DirectThreadUpdated {
-+        thread_id: String,
-+    },
-     PanelScriptsChanged,
-     DeviceRequestsChanged,
-     /// A panel script wrote a note: package `id`'s panels read their notes again.
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/de.json` (modified, +23/-0)
-```diff
-@@ -231,6 +231,29 @@
-   "contextUsagePanel.labels.totalReasoning": "Gesamt Denken",
-   "contextUsagePanel.partialTotal": "Teilsumme der Unterhaltung",
-   "contextUsagePanel.totalUnavailable": "Gesamtsumme der Unterhaltung nicht verfügbar",
-+  "direct.back": "Zurück zum Posteingang",
-+  "direct.badge.decision": "Entscheidung",
-+  "direct.badge.needsReply": "Antwort",
-+  "direct.badge.question": "Frage",
-+  "direct.close": "Direkt schließen",
-+  "direct.command.open": "Direkt öffnen",
-+  "direct.delivery.delivered": "Zugestellt",
-+  "direct.delivery.failed": "Fehlgeschlagen",
-+  "direct.delivery.pending": "Wird gesendet",
-+  "direct.empty": "Keine Direkt-Threads",
-+  "direct.empty.needsReply": "Keine Threads warten auf Antwort",
-+  "direct.error.load": "Direkt-Threads konnten nicht geladen werden",
-+  "direct.error.send": "Antwort fehlgeschlagen",
-+  "direct.filter.all": "Alle",
-+  "direct.filter.label": "Direkt-Threads filtern",
-+  "direct.filter.needsReply": "Antwort nötig",
-+  "direct.loading": "Wird geladen...",
-+  "direct.reply.placeholder": "Antworten...",
-+  "direct.reply.send": "Senden",
-+  "direct.retry": "Erneut versuchen",
-+  "direct.source.missionRun": "Lauf",
-+  "direct.title": "Direkt",
-+  "direct.unread": "{count} ungelesen",
-   "directoryBrowser.close": "Schließen",
-   "directoryBrowser.createFolder.cancelLabel": "Abbrechen",
-   "directoryBrowser.createFolder.confirmLabel": "Erstellen",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/en.json` (modified, +23/-0)
-```diff
-@@ -231,6 +231,29 @@
-   "contextUsagePanel.labels.totalReasoning": "Total Reasoning",
-   "contextUsagePanel.partialTotal": "Partial conversation total",
-   "contextUsagePanel.totalUnavailable": "Conversation total unavailable",
-+  "direct.back": "Back to inbox",
-+  "direct.badge.decision": "Decision",
-+  "direct.badge.needsReply": "Reply",
-+  "direct.badge.question": "Question",
-+  "direct.close": "Close Direct",
-+  "direct.command.open": "Open Direct",
-+  "direct.delivery.delivered": "Delivered",
-+  "direct.delivery.failed": "Failed",
-+  "direct.delivery.pending": "Sending",
-+  "direct.empty": "No direct threads",
-+  "direct.empty.needsReply": "No threads awaiting reply",
-+  "direct.error.load": "Unable to load direct threads",
-+  "direct.error.send": "Reply failed",
-+  "direct.filter.all": "All",
-+  "direct.filter.label": "Filter direct threads",
-+  "direct.filter.needsReply": "Needs reply",
-+  "direct.loading": "Loading...",
-+  "direct.reply.placeholder": "Reply...",
-+  "direct.reply.send": "Send",
-+  "direct.retry": "Retry",
-+  "direct.source.missionRun": "Run",
-+  "direct.title": "Direct",
-+  "direct.unread": "{count} unread",
-   "directoryBrowser.close": "Close",
-   "directoryBrowser.createFolder.cancelLabel": "Cancel",
-   "directoryBrowser.createFolder.confirmLabel": "Create",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/es.json` (modified, +23/-0)
-```diff
-@@ -231,6 +231,29 @@
-   "contextUsagePanel.labels.totalReasoning": "Razonamiento total",
-   "contextUsagePanel.partialTotal": "Total parcial de la conversación",
-   "contextUsagePanel.totalUnavailable": "Total de la conversación no disponible",
-+  "direct.back": "Volver a la bandeja",
-+  "direct.badge.decision": "Decisión",
-+  "direct.badge.needsReply": "Responder",
-+  "direct.badge.question": "Pregunta",
-+  "direct.close": "Cerrar Directo",
-+  "direct.command.open": "Abrir Directo",
-+  "direct.delivery.delivered": "Entregado",
-+  "direct.delivery.failed": "Error",
-+  "direct.delivery.pending": "Enviando",
-+  "direct.empty": "Sin hilos directos",
-+  "direct.empty.needsReply": "Sin hilos pendientes de respuesta",
-+  "direct.error.load": "No se pudieron cargar los hilos directos",
-+  "direct.error.send": "Error al enviar la respuesta",
-+  "direct.filter.all": "Todos",
-+  "direct.filter.label": "Filtrar hilos directos",
-+  "direct.filter.needsReply": "Requiere respuesta",
-+  "direct.loading": "Cargando...",
-+  "direct.reply.placeholder": "Responder...",
-+  "direct.reply.send": "Enviar",
-+  "direct.retry": "Reintentar",
-+  "direct.source.missionRun": "Ejecución",
-+  "direct.title": "Directo",
-+  "direct.unread": "{count} sin leer",
-   "directoryBrowser.close": "Cerrar",
-   "directoryBrowser.createFolder.cancelLabel": "Cancelar",
-   "directoryBrowser.createFolder.confirmLabel": "Crear",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/fr.json` (modified, +23/-0)
-```diff
-@@ -231,6 +231,29 @@
-   "contextUsagePanel.labels.totalReasoning": "Raisonnement total",
-   "contextUsagePanel.partialTotal": "Total partiel de la conversation",
-   "contextUsagePanel.totalUnavailable": "Total de la conversation indisponible",
-+  "direct.back": "Retour à la boîte",
-+  "direct.badge.decision": "Décision",
-+  "direct.badge.needsReply": "Répondre",
-+  "direct.badge.question": "Question",
-+  "direct.close": "Fermer le fil direct",
-+  "direct.command.open": "Ouvrir le fil direct",
-+  "direct.delivery.delivered": "Remis",
-+  "direct.delivery.failed": "Échec",
-+  "direct.delivery.pending": "Envoi",
-+  "direct.empty": "Aucun fil direct",
-+  "direct.empty.needsReply": "Aucun fil en attente de réponse",
-+  "direct.error.load": "Impossible de charger les fils directs",
-+  "direct.error.send": "Échec de l’envoi",
-+  "direct.filter.all": "Tous",
-+  "direct.filter.label": "Filtrer les fils directs",
-+  "direct.filter.needsReply": "Réponse attendue",
-+  "direct.loading": "Chargement...",
-+  "direct.reply.placeholder": "Répondre...",
-+  "direct.reply.send": "Envoyer",
-+  "direct.retry": "Réessayer",
-+  "direct.source.missionRun": "Exécution",
-+  "direct.title": "Fil direct",
-+  "direct.unread": "{count} non lus",
-   "directoryBrowser.close": "Fermer",
-   "directoryBrowser.createFolder.cancelLabel": "Annuler",
-   "directoryBrowser.createFolder.confirmLabel": "Créer",
-```
-
----
-
-### Incident Patch 2: `1b141b48` (2026-12-21)
-**Commit Message**: docs: trace selection during blank session cleanup (#3156)
-
-I followed two selections during cleanup to show when the launcher can
-cancel verification and when it must wait for an outstanding request.
-The guide also explains why an uncertain native deletion can block later
-writes.
-
-I checked both paths against the manual and automatic cleanup fixtures
-and the server settlement cases.
-
-**File**: `dev-docs/SESSION_RECOVERY.md` (modified, +23/-0)
-```diff
-@@ -229,6 +229,29 @@ Keep explicit row deletion on its own confirmed mutation path.
- See [busy-session revert recovery](SESSION_HISTORY_NAVIGATION.md#busy-session-revert-recovery)
- for staged undo.
+ ### What is saved when a desktop window closes during a clear?
  
-+### Selecting a session during cleanup
+-Choose **Clear saved startup state**, edit `a.rs`, type a message, open
+-another page in the Web preview, then close the window before the result
+-arrives. Follow the [shutdown callback](../packages/rune-app/src/lifecycle.rs)
+-in order:
++With **Restore previous state** enabled, choose **Clear saved startup state**,
++edit `a.rs`, type a message, open another page in the Web preview, then
++quit before the result arrives. Follow the
++[shutdown callback](../packages/rune-app/src/lifecycle.rs) in order:
+ 
+ 1. [`preview::close_all`](../packages/rune-app/src/preview/session.rs) waits
+-   up to five seconds for a change this window started, applies its
+-   result, records which file and preview are open, then releases the pages.
++   up to five seconds for the [local command or a profile change already
++   being applied](../packages/rune-app/src/settings/startup_state.rs).
++   It applies the result, records which file and preview are open, then releases the pages.
+    A successful clear keeps the history of pages that still have an owner,
+    and the saved tab reopens its preview only if it was recorded as open.
+    Both steps therefore come before the release.
+ 2. [`workspace::finish`](../packages/rune-app/src/workspace/persistence/exit.rs)
+    captures the drafts, then writes panel widths, preview history, file
+    drafts and the workspace snapshot. The snapshot holds the unsent messages.
+-3. When the snapshot and file drafts are saved or unchanged and no oversized draft
+-   remains, the window releases its projects on the server. Otherwise the
+-   projects stay registered.
++3. If the snapshot and file drafts are saved in full or need no write,
++   and no oversized draft remains, the window releases its projects on
++   the server. Otherwise the projects stay registered.
+ 
+ If the clear succeeds in time, the message, the edit and the visit all have
+ newer revisions than the clear and are written. Compare the outcome when
+@@ -695,22 +696,31 @@ newer revisions than the clear and are written. Compare the outcome when
+ | Panel widths | Written; this writer has no `mutating` check. |
+ | Preview history | [`flush_preview_history`](../packages/rune-app/src/workspace/persistence/preview_history.rs) returns without writing. |
+ | File edits | [`flush_file_drafts`](../packages/rune-app/src/workspace/persistence/file_drafts.rs) reports a failure. A [recovery window](../packages/rune-app/src/files/document/recovery.rs) lists each edited file with a **Copy** button for its unsaved text. With no edited file, it shows only the save error. |
+-| Workspace and unsent messages | [`flush`](../packages/rune-app/src/workspace/persistence/snapshot.rs) refuses the snapshot. The unsent messages are missing from both the saved state and the recovery window. |
+-
+-Two paths reach that state. The five-second wait can expire. A change made
+-in another window also arrives through
+-[`poll_profile_policy`](../packages/rune-app/src/workspace/persistence/mutations.rs),
+-whose result is held in `resetting_profile`; shutdown waits only for the
+-[command in `startup.flight`](../packages/rune-app/src/settings/startup_state.rs).
+-To tell them apart, check which of the two receivers was pending before the
+-window closed.
+-
+-When adding a step to the callback, place it after the results it depends
+-on and before the owners it reads are released. `workspace::finish` also
+-waits for the command, so a test that calls it alone can pass while the
+-pages still have their owners. Call `preview::close_all` before it, as in the [startup fixture](../packages/rune-app/src/settings/view/tests/palettes_startup.rs)
+-while Clear is running and the [restore fixture](../packages/rune-app/src/workspace/state/surface_restore_tests.rs)
+-for an open preview.
++| Workspace and unsent messages | [`flush`](../packages/rune-app/src/workspace/persistence/snapshot.rs) refuses the snapshot. Text typed during the clear is missing from both the saved state and the recovery window. |
 +
-+Start with the [Scrub Sessions fixture](../packages/rune-app/src/shell/blank_cleanup/tests/confirm_and_sweep.rs).
-+Of six sessions, only two reach the cleanup POST. The active session, the
-+one with a draft and the schedule carrier need no request. The message read
-+rules out `ses_non_empty`.
++On timeout, check which result was pending: the window's own `startup.flight`
++or a change from another window in `resetting_profile`.
 +
-+Now select a candidate. The [launcher](../packages/rune-app/src/launcher/sessions/select.rs)
-+checks manual and automatic cleanup. Compare the two sessions in the
-+[automatic sweep fixture](../packages/rune-app/src/workspace/state/blank_cleanup/sweep_tests.rs):
++### Another window starts the clear
 +
-+| Selection timing | Outcome |
++Window A clears startup state while B stays open in the same profile. Distinguish
++[closing B from quitting the app](../packages/rune-app/src/platform/storage/native/windows.rs).
++Closing B while A remains open removes B from the restart list. Quitting
++keeps the registered windows. Clear resets that list, so check when B
++can publish its state and rejoin it.
++
++| When B quits | What happens to its draft |
 +|---|---|
-+| `ses_preflight` is waiting for its message page. | [`abort_for_session`](../packages/rune-app/src/shell/blank_cleanup/mod.rs) cancels verification. The session remains listed and sends no cleanup POST. |
-+| `ses_dispatch` already has a cleanup POST in flight. | Selection is blocked. The client keeps the request and removes the session after `deleted: true`. |
-+
-+That POST starts a second set of checks on the server. When investigating
-+a missing reply, distinguish it from the native DELETE in
-+[`settle_delete`](../packages/server-rs/src/sessions/cleanup.rs). For example,
-+a native 202 without observed deletion leaves the backend uncertain. The
-+cleanup caller can receive 503 while the backend still blocks addressed
-+proxy writes for that session.
-+
- ## Undo and redo on a message
++| Before B starts applying the change | The profile generation has changed. `publish_window` rejects a write under B's old generation. The [watcher](../packages/rune-app/src/platform/window_restore.rs) checks for quit before reading the policy. |
++| While B applies the change | [`po
+```
+
+**File**: `docs/help/de/desktop.md` (modified, +2/-2)
+```diff
+@@ -44,9 +44,9 @@ Desktop-Profil und Konfiguration wählen Sie vor dem Start mit `CODENOMAD_PROFIL
  
- Take user message `prompt` and reply `answer`
+ 1. Öffnen Sie **Einstellungen** aus dem Desktop-Fenster, das Sie konfigurieren möchten. Das native Fenster verwendet den Standort des aktiven Projekts, auch bei einem gespeicherten entfernten Projekt.
+ 2. Schalten Sie unter **Allgemein** die Option **Vorherigen Zustand wiederherstellen** ein oder aus.
+-3. Verwenden Sie **Gespeicherten Startzustand löschen**, um die Wiederherstellungsdaten dieses Fensters zu löschen, die gespeicherte Fensterliste des Profils zurückzusetzen und die gespeicherten Positionen seiner anderen Fenster zu löschen. Die Aktion wirkt sofort und ohne Bestätigung.
++3. Bevor Sie **Gespeicherten Startzustand löschen** wählen, sichern Sie wichtige ungesendete Entwürfe aus allen offenen Fenstern dieses Profils an anderer Stelle. Die Aktion setzt die gespeicherte Fensterliste zurück und löscht die gespeicherten Startdaten und Fensterpositionen ohne Rückfrage.
+ 
+-Die Wiederherstellung kann Arbeitsbereichs- und SideCar-Tabs, aktive Sitzungen, ungesendeten Text, Scrollpositionen, Panels, Fensterposition und Zoom wiederherstellen. Tabs, Entwürfe und Layout werden pro Fenster gespeichert. Das Löschen des Startzustands entfernt diese gespeicherten Elemente für dieses Fenster und erhält die CodeNomad-Konfiguration und OpenCode-Unterhaltungen. Sichern Sie wichtige ungesendete Entwürfe zuerst an anderer Stelle.
++Die Wiederherstellung kann Arbeitsbereichs- und SideCar-Tabs, aktive Sitzungen, ungesendeten Text, Scrollpositionen, Panels, Fensterposition und Zoom wiederherstellen. Tabs, Entwürfe und Layout werden pro Fenster gespeichert. Jedes offene Fenster führt den Löschvorgang separat aus. Die CodeNomad-Konfiguration und die OpenCode-Unterhaltungen bleiben erhalten.
+ 
+ Jeder Projekt-Tab stellt seine eigene Auswahl im rechten Panel, seinen Dateien-Modus und seine Missionsleseansicht und -auswahl wieder her, auch bei mehreren Tabs derselben Unterhaltung.
+ 
+```
+
+**File**: `docs/help/en/desktop.md` (modified, +2/-2)
+```diff
+@@ -44,9 +44,9 @@ For desktop profiles and configuration, set `CODENOMAD_PROFILE` and `CLI_CONFIG`
+ 
+ 1. Open **Settings** from the desktop window you want to configure. The native window uses the active project's Location, including for a saved remote project.
+ 2. In **General**, turn **Restore previous state** on or off.
+-3. Use **Clear saved startup state** to clear this window’s saved restore data, reset the profile’s saved window list, and clear saved placements for its other windows. It applies immediately, without a confirmation.
++3. Before choosing **Clear saved startup state**, back up important unsent drafts from every open window in this profile. The action resets the saved window list and clears saved startup data and window positions without asking for confirmation.
+ 
+-Restore can reopen workspace/SideCar tabs and active sessions, unsent text, scroll positions, panels, window placement and zoom. Tabs, drafts and layout are saved per window. Clearing startup state removes those saved items from this window and preserves CodeNomad configuration and OpenCode conversations. Save any important unsent draft elsewhere first.
++Restore can reopen workspace/SideCar tabs and active sessions, unsent text, scroll positions, panels, window placement and zoom. Tabs, drafts and layout are saved per window. Each open window applies the clear separately. CodeNomad settings and OpenCode conversations are preserved.
+ 
+ Each project tab restores its own right-panel selection, Files mode and Mission reader/selection, including duplicate tabs for the same conversation.
+ 
+```
+
+**File**: `docs/help/es/desktop.md` (modified, +2/-2)
+```diff
+@@ -44,9 +44,9 @@ Para perfiles y configuración, define `CODENOMAD_PROFILE` y `CLI_CONFIG` antes
+ 
+ 1. Abre **Configuración** desde la ventana de escritorio que quieras configurar. La ventana nativa usa la ubicación del proyecto activo, incluidos los proyectos remotos guardados.
+ 2. En **General**, activa o desactiva **Restaurar el estado anterior**.
+-3. Usa **Borrar el estado de inicio guardado** para borrar los datos de restauración de esta ventana, restablecer la lista de ventanas guardada del perfil y borrar las posiciones guardadas de sus otras ventanas. Se aplica al instante, sin confirmación.
++3. Antes de elegir **Borrar el estado de inicio guardado**, guarda en otro lugar los borradores importantes sin enviar de todas las ventanas abiertas de este perfil. La acción restablece la lista de ventanas y borra los datos de inicio y las posiciones guardadas sin pedir confirmación.
+ 
+-La restauración puede recuperar pestañas de espacios de trabajo o SideCars, sesiones activas, texto sin enviar, posiciones de desplazamiento, paneles, posición de ventanas y zoom. Las pestañas, los borradores y la disposición se guardan por ventana. Borrar el estado de inicio elimina esos datos guardados de esta ventana y conserva la configuración de CodeNomad y las conversaciones de OpenCode. Guarda antes en otro lugar los borradores importantes sin enviar.
++La restauración puede recuperar pestañas de espacios de trabajo o SideCars, sesiones activas, texto sin enviar, posiciones de desplazamiento, paneles, posición de ventanas y zoom. Las pestañas, los borradores y la disposición se guardan por ventana. Cada ventana abierta aplica el borrado por separado. Se conservan la configuración de CodeNomad y las conversaciones de OpenCode.
+ 
+ Cada pestaña de proyecto restaura su propia selección del panel derecho, modo de Archivos y lector y selección de Misión, incluidas las pestañas duplicadas de la misma conversación.
+ 
+```
+
+**File**: `docs/help/fr/desktop.md` (modified, +2/-2)
+```diff
+@@ -44,9 +44,9 @@ Pour les profils desktop et la configuration, définissez `CODENOMAD_PROFILE` et
+ 
+ 1. Ouvrez **Paramètres** depuis la fenêtre de bureau à configurer. La fenêtre native utilise l’emplacement du projet actif, y compris pour un projet distant enregistré.
+ 2. Dans **Général**, activez ou désactivez **Restaurer l’état précédent**.
+-3. Utilisez **Effacer l’état de démarrage enregistré** pour effacer les données de restauration de cette fenêtre, réinitialiser la liste des fenêtres du profil et effacer les positions enregistrées de ses autres fenêtres. L’action s’applique immédiatement, sans confirmation.
++3. Avant de choisir **Effacer l’état de démarrage enregistré**, sauvegardez ailleurs les brouillons importants de toutes les fenêtres ouvertes dans ce profil. L’action réinitialise la liste des fenêtres et efface les données de démarrage et les positions enregistrées, sans demander de confirmation.
+ 
+-La restauration peut rouvrir les onglets d’espaces de travail ou de SideCars et les sessions actives, et rétablir les textes non envoyés, le défilement, les panneaux, la position des fenêtres et le zoom. Les onglets, brouillons et dispositions sont enregistrés par fenêtre. Effacer l’état de démarrage retire ces éléments enregistrés pour cette fenêtre et conserve la configuration de CodeNomad et les conversations OpenCode. Enregistrez d’abord ailleurs tout brouillon important.
++La restauration peut rouvrir les onglets d’espaces de travail ou de SideCars et les sessions actives, et rétablir les textes non envoyés, le défilement, les panneaux, la position des fenêtres et le zoom. Les onglets, brouillons et dispositions sont enregistrés par fenêtre. Chaque fenêtre ouverte applique l’effacement séparément. La configuration de CodeNomad et les conversations OpenCode sont conservées.
+ 
+ Chaque onglet de projet retrouve sa propre sélection du panneau droit, son mode Fichiers ainsi que son lecteur et sa sélection de Mission, y compris lorsque plusieurs onglets affichent la même conversation.
+ 
+```
+
+**File**: `docs/help/he/desktop.md` (modified, +2/-2)
+```diff
+@@ -44,9 +44,9 @@
+ 
+ 1. פתחו את **הגדרות** מחלון שולחן העבודה שברצונכם להגדיר. החלון המקורי משתמש במיקום הפרויקט הפעיל, גם אם זה פרויקט מרוחק שמור.
+ 2. ב־**כללי**, הפעילו או כבו את **שחזור המצב הקודם**.
+-3. בחרו **ניקוי מצב ההפעלה השמור** כדי לנקות את נתוני השחזור של החלון, לאפס את רשימת החלונות השמורה בפרופיל ולנקות את מיקומי החלונות האחרים שנשמרו בו. הפעולה מיידית וללא אישור.
++3. לפני בחירה באפשרות **ניקוי מצב ההפעלה השמור**, שמרו במקום אחר טיוטות חשובות שלא נשלחו מכל החלונות הפתוחים בפרופיל הזה. הפעולה מאפסת את רשימת החלונות ומוחקת את נתוני ההפעלה ואת מיקומי החלונות שנשמרו, ללא בקשת אישור.
+ 
+-שחזור יכול לפתוח מחדש לשוניות של מרחבי עבודה ו־SideCar ושיחות פעילות, ולשחזר טקסט שלא נשלח, מיקומי גלילה, לוחות, מיקום חלון וזום. לשוניות, טיוטות ופריסה נשמרות לכל חלון. ניקוי מצב ההפעלה מסיר את הפריטים שנשמרו לחלון הזה ושומר על תצורת CodeNomad ושיחות OpenCode. שמרו מראש טיוטות חשובות שלא נשלחו במקום אחר.
++שחזור יכול לפתוח מחדש לשוניות של מרחבי עבודה ו־SideCar ושיחות פעילות, ולשחזר טקסט שלא נשלח, מיקומי גלילה, לוחות, מיקום חלון וזום. לשוניות, טיוטות ופריסה נשמרות לכל חלון. כל חלון פתוח מבצע את הניקוי בנפרד. ההגדרות של CodeNomad והשיחות ב־OpenCode נשמרות.
+ 
+ כל לשונית פרויקט משחזרת את הבחירה שלה בלוח הימני, מצב קבצים ובחירת המשימה והקורא שלה, כולל לשוניות כפולות לאותה שיחה.
+ 
+```
+
+**File**: `docs/help/ja/desktop.md` (modified, +2/-2)
+```diff
+@@ -44,9 +44,9 @@ Windows ショートカットの **リンク先** には `"C:\path\to\CodeNomad.
+ 
+ 1. 設定するデスクトップウィンドウから **設定** を開きます。ネイティブウィンドウは、保存済みのリモートプロジェクトでもアクティブなプロジェクトの Location を使います。
+ 2. **一般** で **前回の状態を復元** をオンまたはオフにします。
+-3. **保存された起動状態を消去** を使うと、このウィンドウの復元データが消去され、プロファイルの保存済みウィンドウ一覧がリセットされ、同じプロファイル内の他のウィンドウの保存位置も消去されます。確認なしで直ちに適用されます。
++3. **保存された起動状態を消去** を選ぶ前に、このプロファイルで開いているすべてのウィンドウの重要な未送信の下書きを別の場所に保存してください。確認なしでウィンドウ一覧がリセットされ、保存済みの起動データとウィンドウ位置が消去されます。
+ 
+-復元では、ワークスペースや SideCar のタブ、アクティブなセッション、未送信テキスト、スクロール位置、パネル、ウィンドウ位置、ズームを戻せます。タブ、下書き、レイアウトはウィンドウごとに保存されます。起動状態を消去すると、このウィンドウの保存済み項目が消去され、CodeNomad の設定と OpenCode の会話は保持されます。重要な未送信の下書きは先に別の場所へ保存してください。
++復元では、ワークスペースや SideCar のタブ、アクティブなセッション、未送信テキスト、スクロール位置、パネル、ウィンドウ位置、ズームを戻せます。タブ、下書き、レイアウトはウィンドウごとに保存されます。消去処理は開いているウィンドウごとに行われます。CodeNomad の設定と OpenCode の会話は保持されます。
+ 
+ 各プロジェクトタブは、同じ会話を表示する複数のタブも含め、独自の右パネルの選択、ファイルのモード、ミッションのリーダーと選択を復元します。
+ 
+```
+
+**File**: `docs/help/ne/desktop.md` (modified, +2/-2)
+```diff
+@@ -44,9 +44,9 @@ Windows सर्टकटको **Target** मा `"C:\path\to\CodeNomad.exe" -
+ 
+ 1. कन्फिगर गर्ने डेस्कटप सञ्झ्यालबाट **सेटिङहरू** खोल्नुहोस्। नेटिभ सञ्झ्यालले बचत गरिएको रिमोट परियोजनासहित सक्रिय परियोजनाको स्थान प्रयोग गर्छ।
+ 2. **सामान्य** मा **अघिल्लो अवस्था पुनर्स्थापना गर्नुहोस्** खोल्नुहोस् वा बन्द गर्नुहोस्।
+-3. यस सञ्झ्यालको पुनर्स्थापना डेटा मेटाउन, प्रोफाइलको बचत गरिएको सञ्झ्याल सूची रिसेट गर्न र यसका अन्य सञ्झ्यालको बचत गरिएको स्थान मेटाउन **सुरक्षित गरिएको सुरुआती अवस्था मेटाउनुहोस्** प्रयोग गर्नुहोस्। पुष्टि नलिई तुरुन्त लागू हुन्छ।
++3. **सुरक्षित गरिएको सुरुआती अवस्था मेटाउनुहोस्** रोज्नुअघि यस प्रोफाइलका सबै खुला सञ्झ्यालमा भएका महत्त्वपूर्ण नपठाइएका मस्यौदाहरू अर्को ठाउँमा बचत गर्नुहोस्। यो कार्यले पुष्टि नमागी सञ्झ्यालको सूची रिसेट गर्छ र बचत गरिएका सुरुआती डेटा र सञ्झ्यालका स्थानहरू मेटाउँछ।
+ 
+-पुनर्स्थापनाले कार्यक्षेत्र वा SideCar ट्याब र सक्रिय सत्र फेरि खोल्न सक्छ र नपठाएको पाठ, स्क्रोल स्थान, प्यानल, सञ्झ्यालको स्थान र जुम फर्काउन सक्छ। ट्याब, मस्यौदा र लेआउट हरेक सञ्झ्यालका लागि छुट्टै बचत हुन्छन्। सुरुआती अवस्था मेटाउँदा यस सञ्झ्यालका ती बचत वस्तु हट्छन् र CodeNomad कन्फिगरेसन र OpenCode कुराकानी कायम रहन्छन्। महत्वपूर्ण नपठाइएका मस्यौदा पहिले अर्को ठाउँमा बचत गर्नुहोस्।
++पुनर्स्थापनाले कार्यक्षेत्र वा SideCar ट्याब र सक्रिय सत्र फेरि खोल्न सक्छ र नपठाएको पाठ, स्क्रोल स्थान, प्यानल, सञ्झ्यालको स्थान र जुम फर्काउन सक्छ। ट्याब, मस्यौदा र लेआउट हरेक सञ्झ्यालका लागि छुट्टै बचत हुन्छन्। हरेक खुला सञ्झ्यालले छुट्टाछुट्टै डेटा मेटाउँछ। CodeNomad का सेटिङ र OpenCode का कुराकानी कायम रहन्छन्।
+ 
+ प्रत्येक परियोजना ट्याबले आफ्नै दायाँ प्यानल चयन, फाइलहरू मोड र मिसन reader/चयन पुनर्स्थापित गर्छ, उही कुराकानी भएका धेरै ट्याबसमेत।
+ 
 ```
 
 ---
 
-### Incident Patch 3: `0c1451ad` (2026-12-21)
-**Commit Message**: fix(missions): reflect live coordinator permissions and activity in panel rows (#3165)
+### Incident Patch 2: `3924fbea` (2026-12-22)
+**Commit Message**: fix(recovery): keep drafts when an old disable arrives after re-enabling restore (#3554)
 
-Reflect live coordinator Permission/Form and running states from
-Panel::cached_session_activity in Panel::row_activity and
-mission_row_state so unselected and Missions v3 rows display coordinator
-waits without reactivating settled requests, fabricating RequestIdentity
-entries, or mixing worker sessions into the coordinator mark.
+A desktop window can observe restoration as disabled just before its own
+enable command completes. Replaying that observation can erase the draft
+again when the window quits.
 
-Verified before merge with rustfmt --edition 2024 --check, static
-inspection, unit tests in
-packages/rune-app/src/missions/directory/tests/coordinator_activity.rs,
-and an independent blind review (APPROVE, no blocking findings);
-post-merge CI and targeted verification follow on dev.
+I recheck the profile on disk before cleanup and keep writes blocked if
+the read fails. The guide and desktop help cover the handoff.
 
-**File**: `dev-docs/MISSIONS.md` (modified, +1/-1)
+Checked formatting and the diff. The new restart and unreadable-marker
+regressions will run after integration.
+
+**File**: `dev-docs/SETTINGS.md` (modified, +15/-5)
 ```diff
-@@ -57,7 +57,7 @@ Ready or running tasks take priority over an autonomous child wait, including ta
+@@ -66,8 +66,8 @@ During a [cold Servers opening](COMMAND_PALETTE.md#why-did-preferences-open-on-g
+ delay `GET /api/meta` and tab to **Restore previous state**. A supported
+ destination replaces General. If support is withdrawn on a verified local
+ host, General stays open and the switch should keep focus as Memory appears.
+-For a disabled switch, check primary workspace ownership and pending startup
+-commands before investigating focus.
++For a disabled switch, check [profile ownership](../packages/rune-app/src/workspace/state/persistence_state.rs),
++pending startup commands and any profile change or reload in progress.
  
- The panel's compatibility routes bind creation and control receipts to the workspace occurrence. A calendar pause sends the captured `missionID` and `expectedRevision` on the first mutation; the resume step sends the revision acknowledged by Start. A `409` with `code: "revision-conflict"` confirms rejection. Recover an uncertain creation by its request ID; a replayed creation POST never triggers another automatic Start.
+ ## Only one draft returns after turning restoration back on
  
--During a graceful pause, the detail header exposes `root.gracefulPause` and the bounded `root.runningTaskSessionIDs` across task pages. The panel checks native activity before offering or sending an immediate interruption. A task report can advance the revision and invalidate the exact control receipt while the pause remains in effect.
-+During a graceful pause, the detail header exposes `root.gracefulPause` and the bounded `root.runningTaskSessionIDs` across task pages. The panel checks native activity before offering or sending an immediate interruption. A task report can advance the revision and invalidate the exact control receipt while the pause remains in effect. Mission row marks (`row_activity` and `mission_row_state`) combine observed Mission activity with the workspace's live coordinator session activity cache (`Permission`, `Form`, and running states) for both selected and unselected rows, keeping worker sessions on the child disclosure badge.
+@@ -91,9 +91,19 @@ without changing either workspace. Compare the two `state.json` files:
+   the newer revision lets B save the message and
+   [rejoin the restart list](SESSION_RECOVERY.md#another-window-starts-the-clear).
  
- Stop keeps the Mission paused until interrupts are confirmed throughout its subtree. `pendingStopSessionIDs` records remaining sessions in storage; an empty list waits for descendants. The inventory, detail header and agent tools expose this state as `stopPending`. Accepted reports during Stop and late reports bound to a task remain evidence only. After Stop, the native Goal driver records late coordinator reports as evidence; the autonomous driver rejects coordinator reports outside a running pass. Resume checks the reserved subtree for incomplete stops before waking any coordinator. Retry Stop with a fresh confirmation at the current revision.
+-If the preference was unreadable, check the generation first. With the
+-same generation, [repair](../packages/rune-app/src/platform/storage/native/profile_policy.rs)
+-reloads the existing data. The [repair test](../packages/rune-app/src/workspace/persistence/tests.rs)
++### A notification arrives during a local change
++
++If A also loses its draft, trace the [watcher](../packages/rune-app/src/platform/window_restore.rs).
++It can read the new generation while `restore-enabled.json` still says
++`false`. The [restart test](../packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs)
++queues that observation, confirms the local command, then delivers the final
++policy. Check the message after reopening A without another edit.
++
++Before removing files, the [store](../packages/rune-app/src/platform/storage/native/profile_policy.rs)
++rereads both values. A stale notification leaves the live draft eligible
++for saving. If the read fails, [writes stay blocked](../packages/rune-app/src/platform/storage/native/windows/tests.rs).
++Repairing an unreadable preference within the same generation reloads the
++existing files. The [repair test](../packages/rune-app/src/workspace/persistence/tests.rs)
+ blocks a blank revision 8 from overwriting revision 7 during that read.
  
+ ## Why did a file draft return after clearing startup state?
 ```
 
-**File**: `packages/rune-app/src/missions/directory/row_activity.rs` (modified, +38/-8)
+**File**: `docs/help/de/desktop.md` (modified, +1/-1)
 ```diff
-@@ -71,6 +71,10 @@ impl RowObservation {
-     }
- }
+@@ -43,7 +43,7 @@ Desktop-Profil und Konfiguration wählen Sie vor dem Start mit `CODENOMAD_PROFIL
+ ## Einstellungen und Startwiederherstellung {#preferences-startup}
  
-+fn valid_coordinator_session_id(id: &str) -> bool {
-+    !id.is_empty() && id != "global" && !id.starts_with("pending:")
+ 1. Öffnen Sie **Einstellungen** aus dem Desktop-Fenster, das Sie konfigurieren möchten. Das native Fenster verwendet den Standort des aktiven Projekts, auch bei einem gespeicherten entfernten Projekt.
+-2. Schalten Sie unter **Allgemein** die Option **Vorherigen Zustand wiederherstellen** ein oder aus.
++2. Schalten Sie unter **Allgemein** die Option **Vorherigen Zustand wiederherstellen** ein oder aus. Ist der Schalter während einer Änderung ausgegraut, warten Sie mit dem Beenden, bis er wieder verfügbar ist.
+ 3. Bevor Sie **Gespeicherten Startzustand löschen** wählen, sichern Sie wichtige ungesendete Entwürfe aus allen offenen Fenstern dieses Profils an anderer Stelle. Die Aktion setzt die gespeicherte Fensterliste zurück und löscht die gespeicherten Startdaten und Fensterpositionen ohne Rückfrage.
+ 
+ Die Wiederherstellung kann Arbeitsbereichs- und SideCar-Tabs, aktive Sitzungen, ungesendeten Text, Scrollpositionen, Panels, Fensterposition und Zoom wiederherstellen. Tabs, Entwürfe und Layout werden pro Fenster gespeichert. Jedes offene Fenster führt den Löschvorgang separat aus. Die CodeNomad-Konfiguration und die OpenCode-Unterhaltungen bleiben erhalten.
+```
+
+**File**: `docs/help/en/desktop.md` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ For desktop profiles and configuration, set `CODENOMAD_PROFILE` and `CLI_CONFIG`
+ ## Settings and startup restore {#preferences-startup}
+ 
+ 1. Open **Settings** from the desktop window you want to configure. The native window uses the active project's Location, including for a saved remote project.
+-2. In **General**, turn **Restore previous state** on or off.
++2. In **General**, turn **Restore previous state** on or off. If the switch is disabled while the window applies a change, wait for it to become available before quitting.
+ 3. Before choosing **Clear saved startup state**, back up important unsent drafts from every open window in this profile. The action resets the saved window list and clears saved startup data and window positions without asking for confirmation.
+ 
+ Restore can reopen workspace/SideCar tabs and active sessions, unsent text, scroll positions, panels, window placement and zoom. Tabs, drafts and layout are saved per window. Each open window applies the clear separately. CodeNomad settings and OpenCode conversations are preserved.
+```
+
+**File**: `docs/help/es/desktop.md` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ Para perfiles y configuración, define `CODENOMAD_PROFILE` y `CLI_CONFIG` antes
+ ## Configuración y restauración al iniciar {#preferences-startup}
+ 
+ 1. Abre **Configuración** desde la ventana de escritorio que quieras configurar. La ventana nativa usa la ubicación del proyecto activo, incluidos los proyectos remotos guardados.
+-2. En **General**, activa o desactiva **Restaurar el estado anterior**.
++2. En **General**, activa o desactiva **Restaurar el estado anterior**. Si el interruptor se deshabilita mientras la ventana aplica un cambio, espera a que vuelva a estar disponible antes de salir.
+ 3. Antes de elegir **Borrar el estado de inicio guardado**, guarda en otro lugar los borradores importantes sin enviar de todas las ventanas abiertas de este perfil. La acción restablece la lista de ventanas y borra los datos de inicio y las posiciones guardadas sin pedir confirmación.
+ 
+ La restauración puede recuperar pestañas de espacios de trabajo o SideCars, sesiones activas, texto sin enviar, posiciones de desplazamiento, paneles, posición de ventanas y zoom. Las pestañas, los borradores y la disposición se guardan por ventana. Cada ventana abierta aplica el borrado por separado. Se conservan la configuración de CodeNomad y las conversaciones de OpenCode.
+```
+
+**File**: `docs/help/fr/desktop.md` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ Pour les profils desktop et la configuration, définissez `CODENOMAD_PROFILE` et
+ ## Paramètres et restauration au lancement {#preferences-startup}
+ 
+ 1. Ouvrez **Paramètres** depuis la fenêtre de bureau à configurer. La fenêtre native utilise l’emplacement du projet actif, y compris pour un projet distant enregistré.
+-2. Dans **Général**, activez ou désactivez **Restaurer l’état précédent**.
++2. Dans **Général**, activez ou désactivez **Restaurer l’état précédent**. Si le bouton est grisé pendant que la fenêtre applique un changement, attendez qu’il soit de nouveau disponible avant de quitter.
+ 3. Avant de choisir **Effacer l’état de démarrage enregistré**, sauvegardez ailleurs les brouillons importants de toutes les fenêtres ouvertes dans ce profil. L’action réinitialise la liste des fenêtres et efface les données de démarrage et les positions enregistrées, sans demander de confirmation.
+ 
+ La restauration peut rouvrir les onglets d’espaces de travail ou de SideCars et les sessions actives, et rétablir les textes non envoyés, le défilement, les panneaux, la position des fenêtres et le zoom. Les onglets, brouillons et dispositions sont enregistrés par fenêtre. Chaque fenêtre ouverte applique l’effacement séparément. La configuration de CodeNomad et les conversations OpenCode sont conservées.
+```
+
+**File**: `docs/help/he/desktop.md` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@
+ ## הגדרות ושחזור בהפעלה {#preferences-startup}
+ 
+ 1. פתחו את **הגדרות** מחלון שולחן העבודה שברצונכם להגדיר. החלון המקורי משתמש במיקום הפרויקט הפעיל, גם אם זה פרויקט מרוחק שמור.
+-2. ב־**כללי**, הפעילו או כבו את **שחזור המצב הקודם**.
++2. ב־**כללי**, הפעילו או כבו את **שחזור המצב הקודם**. אם המתג מושבת בזמן שהחלון מחיל שינוי, המתינו עד שיהיה זמין שוב לפני היציאה.
+ 3. לפני בחירה באפשרות **ניקוי מצב ההפעלה השמור**, שמרו במקום אחר טיוטות חשובות שלא נשלחו מכל החלונות הפתוחים בפרופיל הזה. הפעולה מאפסת את רשימת החלונות ומוחקת את נתוני ההפעלה ואת מיקומי החלונות שנשמרו, ללא בקשת אישור.
+ 
+ שחזור יכול לפתוח מחדש לשוניות של מרחבי עבודה ו־SideCar ושיחות פעילות, ולשחזר טקסט שלא נשלח, מיקומי גלילה, לוחות, מיקום חלון וזום. לשוניות, טיוטות ופריסה נשמרות לכל חלון. כל חלון פתוח מבצע את הניקוי בנפרד. ההגדרות של CodeNomad והשיחות ב־OpenCode נשמרות.
+```
+
+**File**: `docs/help/ja/desktop.md` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ Windows ショートカットの **リンク先** には `"C:\path\to\CodeNomad.
+ ## 設定と起動時の復元 {#preferences-startup}
+ 
+ 1. 設定するデスクトップウィンドウから **設定** を開きます。ネイティブウィンドウは、保存済みのリモートプロジェクトでもアクティブなプロジェクトの Location を使います。
+-2. **一般** で **前回の状態を復元** をオンまたはオフにします。
++2. **一般** で **前回の状態を復元** をオンまたはオフにします。ウィンドウが変更を適用している間にスイッチが操作できなくなった場合は、再び操作できるようになってから終了してください。
+ 3. **保存された起動状態を消去** を選ぶ前に、このプロファイルで開いているすべてのウィンドウの重要な未送信の下書きを別の場所に保存してください。確認なしでウィンドウ一覧がリセットされ、保存済みの起動データとウィンドウ位置が消去されます。
+ 
+ 復元では、ワークスペースや SideCar のタブ、アクティブなセッション、未送信テキスト、スクロール位置、パネル、ウィンドウ位置、ズームを戻せます。タブ、下書き、レイアウトはウィンドウごとに保存されます。消去処理は開いているウィンドウごとに行われます。CodeNomad の設定と OpenCode の会話は保持されます。
+```
+
+**File**: `docs/help/ne/desktop.md` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ Windows सर्टकटको **Target** मा `"C:\path\to\CodeNomad.exe" -
+ ## सेटिङ र सुरुवाती पुनर्स्थापना {#preferences-startup}
+ 
+ 1. कन्फिगर गर्ने डेस्कटप सञ्झ्यालबाट **सेटिङहरू** खोल्नुहोस्। नेटिभ सञ्झ्यालले बचत गरिएको रिमोट परियोजनासहित सक्रिय परियोजनाको स्थान प्रयोग गर्छ।
+-2. **सामान्य** मा **अघिल्लो अवस्था पुनर्स्थापना गर्नुहोस्** खोल्नुहोस् वा बन्द गर्नुहोस्।
++2. **सामान्य** मा **अघिल्लो अवस्था पुनर्स्थापना गर्नुहोस्** खोल्नुहोस् वा बन्द गर्नुहोस्। सञ्झ्यालले परिवर्तन लागू गर्दा स्विच निष्क्रिय भएमा, बाहिर निस्कनुअघि स्विच फेरि उपलब्ध नभएसम्म पर्खनुहोस्।
+ 3. **सुरक्षित गरिएको सुरुआती अवस्था मेटाउनुहोस्** रोज्नुअघि यस प्रोफाइलका सबै खुला सञ्झ्यालमा भएका महत्त्वपूर्ण नपठाइएका मस्यौदाहरू अर्को ठाउँमा बचत गर्नुहोस्। यो कार्यले पुष्टि नमागी सञ्झ्यालको सूची रिसेट गर्छ र बचत गरिएका सुरुआती डेटा र सञ्झ्यालका स्थानहरू मेटाउँछ।
+ 
+ पुनर्स्थापनाले कार्यक्षेत्र वा SideCar ट्याब र सक्रिय सत्र फेरि खोल्न सक्छ र नपठाएको पाठ, स्क्रोल स्थान, प्यानल, सञ्झ्यालको स्थान र जुम फर्काउन सक्छ। ट्याब, मस्यौदा र लेआउट हरेक सञ्झ्यालका लागि छुट्टै बचत हुन्छन्। हरेक खुला सञ्झ्यालले छुट्टाछुट्टै डेटा मेटाउँछ। CodeNomad का सेटिङ र OpenCode का कुराकानी कायम रहन्छन्।
+```
+
+---
+
+### Incident Patch 3: `7a4b4677` (2026-12-22)
+**Commit Message**: fix(preview): keep deletion events on their originating server (#3535)
+
+A sidebar deletion or a queued session event could close a live page owned by an independent copy of the session on another server. Carry the originating connection and its server identity through both paths and check the owner and browser holds before releasing them. Keep the event independent of the HTTP client and its stream subscription.
+
+Reuse the same local match for blank cleanup. Keep the draft recovery scope and native delete requests unchanged. Cover a late event after tab changes, an unrelated browser hold at the same address and a deleted parent with an active child. Document the behavior in the developer guides and ten help locales.
+
+**File**: `crates/codenomad-client/src/http/mod.rs` (modified, +32/-0)
+```diff
+@@ -116,6 +116,38 @@ pub struct Http(
+     Arc<crate::stream::Hub>,
+     Option<Arc<RelayAuthority>>,
+ );
++
++/// Origin of an already observed result. A queued event can keep this identity
++/// without holding the HTTP client, credentials or its own stream subscription.
++#[derive(Clone)]
++pub struct ServerSource {
++    base: String,
++    connection: Arc<OnceLock<String>>,
 +}
 +
- pub(super) fn flag_probe_wanted(row: &Summary) -> bool {
-     row.status == Status::Active
-         && !matches!(
-@@ -248,18 +252,44 @@ impl Panel {
-         }
-     }
- 
-+    pub(in crate::missions) fn cached_coordinator_state(
-+        &self,
-+        item: &Summary,
-+    ) -> Option<ActorState> {
-+        let id = item.coordinator_session_id.as_str();
-+        valid_coordinator_session_id(id)
-+            .then(|| self.cached_session_activity.get(id).copied())
-+            .flatten()
++impl From<&crate::backend::Backend> for ServerSource {
++    fn from(backend: &crate::backend::Backend) -> Self {
++        Self {
++            base: backend.base.clone(),
++            connection: backend.client.1.clone(),
++        }
 +    }
-+
-     pub(in crate::missions) fn row_activity(&self, item: &Summary) -> Option<RowActivity> {
--        if self.selected.as_deref() == Some(item.id.as_str())
-+        let base = if self.selected.as_deref() == Some(item.id.as_str())
-             && let Some(live) = self.observation.row_activity(&item.coordinator_session_id)
-         {
--            return Some(live);
-+            Some(live)
-+        } else {
-+            self.row_activities
-+                .get(&item.id)
-+                .map(|(_, _, activity)| RowActivity {
-+                    has_permission: self.closed_row_question(&item.id).is_some(),
-+                    ..activity.display
-+                })
-+        };
-+        match self.cached_coordinator_state(item) {
-+            Some(state @ (ActorState::Permission | ActorState::Form)) => {
-+                let mut activity = base.unwrap_or_default();
-+                activity.has_permission = true;
-+                activity.coordinator_state = Some(state);
-+                Some(activity)
-+            }
-+            Some(state @ (ActorState::Running | ActorState::Queued | ActorState::Background)) => {
-+                let mut activity = base.unwrap_or_default();
-+                activity.has_working = true;
-+                activity.coordinator_state = Some(state);
-+                Some(activity)
-+            }
-+            _ => base,
-         }
--        self.row_activities
--            .get(&item.id)
--            .map(|(_, _, activity)| RowActivity {
--                has_permission: self.closed_row_question(&item.id).is_some(),
--                ..activity.display
--            })
-     }
- 
-     pub(in crate::missions) fn child_activity(&self, item: &Summary) -> Option<SessionBadgeKind> {
-```
-
-**File**: `packages/rune-app/src/missions/directory/tests.rs` (modified, +1/-0)
-```diff
-@@ -1,3 +1,4 @@
-+mod coordinator_activity;
- mod pause_activity;
- mod selection_refresh;
- 
-```
-
-**File**: `packages/rune-app/src/missions/directory/tests/coordinator_activity.rs` (added, +458/-0)
-```diff
-@@ -0,0 +1,458 @@
-+use super::*;
-+use crate::missions::{detail::Snapshot, task_rows::TaskRows, view::mission_status_and_tone};
-+use codenomad_client::missions::{
-+    Activity, CalendarView, Coverage, MissionQuestion, RequestIdentity, RunState, Task, Window,
-+};
-+use rune_theme_codenomad::missions::StatusTone;
-+use serde_json::json;
-+use std::rc::Rc;
-+
-+fn row_status_and_tone(state: &Panel, id: &str, fallback: Status) -> (&'static str, StatusTone) {
-+    crate::strings::with_locale("en", || {
-+        mission_status_and_tone(state, id, fallback, Some(RunState::Running))
-+    })
 +}
 +
-+fn empty_observation(revision: u64, coverage: Coverage, requests: Coverage) -> Activity {
-+    Activity {
-+        revision,
-+        observed_at: 1.0,
-+        window: Window {
-+            order: "order".into(),
-+            offset: 0,
-+            end: 0,
-+            total: 0,
-+        },
-+        coverage,
-+        requests,
-+        questions: Vec::new(),
-+        actors: Vec::new(),
-+        family_sessions: None,
-+        native_children: Vec::new(),
++impl ServerSource {
++    /// A closed stream can expire live attestation after a write has succeeded.
++    /// Only use this for local reconciliation, never to authorize another request.
++    pub fn matches(&self, target: &crate::backend::Backend) -> bool {
++        self.base == target.base
++            && !target.client.server_identity_mismatch()
++            && (Arc::ptr_eq(&self.connection, &target.client.1)
++                || self
++                    .connection
++                    .get()
++                    .is_some_and(|id| target.client.server_identity() == Some(id)))
 +    }
 +}
 +
-+#[test]
-+fn unselected_row_reflects_live_coordinator_permission_without_row_probe_and_clears_on_resolution()
-+{
-+    let mut state = panel();
-+    state.summaries.push(summary("m", "Mission"));
-+
-+    assert_eq!(state.row_activity(&state.summaries[0]), None);
-+    assert_eq!(
-+        row_status_and_tone(&state, "m", Status::Active),
-+        ("In progress", StatusTone::Idle)
-+    );
-+
-+    let fake_request = RequestIdentity {
-+        session_id: "ses_fixture".into(),
-+        id: "perm-1".into(),
-+        form: false,
-+    };
-+    for pending in [ActorState::Permission, ActorState::Form] {
-+        state.session_activity(HashMap::from([("ses_fixture".into(), pending)]));
-+        assert_eq!(
-+            state.row_activity(&state.summaries[0]),
-+            Some(RowActivity {
-+                has_permission: true,
-+                has_working: false,
-+                coordinator_state: Some(pending),
-+            }),
-+            "{pending:?}"
-+        );
-+        assert_eq!(
-+            row_status_and_tone(&state, "m", Status::Active),
-+            ("In progress", StatusTone::Blocked),
-+            "{pending:?}"
-+        );
-+        assert!(state.closed_row_question("m").is_none());
-+        assert!(state.selected_question().is_none());
-+        assert!(!state.matches_active_question(&fake_request));
-+    }
-+
-+    state.session_activity(HashMap::new());
-+    assert_eq!(state.row_activity(&state.summaries[0]), None);
-+    assert_eq!(
-+        row_status_and_tone(&state, "m", Status::Active),
-+        ("In progress", StatusTone::Idle)
-+    );
-+
-+    // Settled flag_questions never reactivate display.has_permission once cleared.
-+    let settled = RequestIdentity {
-+        session_id: "ses_fixture".into(),
-+        id: "flag-1".into(),
-+        form: true,
-+    };
-+    state.row_activities.insert(
-+        "m".into(),
-+        (
-+            0,
-+            state.row_activity_epoch,
-+            RowObservation {
-+                display: RowActivity {
-+                    has_permission: true,
-+                    ..RowActivity::default()
-+                },
-+                flag_questions: vec![MissionQuestion {
-+                    request: settled.clone(),
-+                    actor_session_id: "ses_fixture".into(),
-+                    coordinator_child: None,
-+                    decision_tasks: vec![],
-+                }],
-+                ..RowObservation::default()
-+            },
-+        ),
-+    );
-+    assert_eq!(
-+        row_status_and_tone(&state, "m", Status::Active),
-+        ("In progress", StatusTone::Blocked)
-+    );
-+    state.settle_question(&settled);
-+    assert_eq!(
-+        state.row_activity(&state.summaries[0]),
-+        Some(RowActivity::default())
-+    );
-+    assert_eq!(
-+        row_status_and_tone(&state, "m", Status::Active),
-+        ("In progress", StatusTone::Idle)
-+    );
-+}
-+
-+#[test]
-+fn selected_row_with_incomplete_v3_observation_reflects_and_clears_live_coordinator_permission() {
-+    for (coverage, requests) in [
-+        (Coverage::Unknown, Coverage::Unknown),
-+        (Coverage::Observed, Coverage::Observed),
-+    ] {
-+        let mut state = panel();
-+        let mut row = summary("m", "Mission");
-+        row.revision = 1;
-+        state.summaries.push(row);
-+        state.selected = Some("m".into());
-+        state
-+            .observation
-+            .fixture_page(empty_observation(1, coverage, requests));
-+
-+        assert_eq!(
-+            state.row_activity(&state.summaries[0]),
-+            Some(RowActivity {
-+                has_permission: false,
-+                has_working: false,
-+                coordinator_state: None,
-+            })
-+        );
-+        assert_eq!(
-+            row_status_and_tone(&state, "m", Status::Active),
-+            ("In progress", StatusTone::Idle)
-+        );
-+
-+        let fake_request = RequestIdentity {
-+            session_id: "ses_fixture".into(),
-+            id: "f
+ struct RelayAuthority {
+     base: String,
+     proof: reqwest::header::HeaderValue,
 ```
 
-**File**: `packages/rune-app/src/missions/view/detail.rs` (modified, +15/-2)
+**File**: `dev-docs/BROWSER_AUTOMATION.md` (modified, +16/-0)
 ```diff
-@@ -275,10 +275,23 @@ pub(super) fn mission_row_state<'a>(
- ) {
-     let activity = ui.row_activity(item);
-     let question = if ui.selected.as_deref() == Some(item.id.as_str()) {
--        ui.questions().mission.is_some()
-+        let questions = ui.questions();
-+        let carried_by_task = |state: ActorState| {
-+            ui.is_mission_expanded(&item.id)
-+                && questions.by_task.values().any(|request| {
-+                    request.session_id == item.coordinator_session_id
-+                        && request.form == (state == ActorState::Form)
-+                })
-+        };
-+        let live_coord_permission = ui
-+            .cached_coordinator_state(item)
-+            .filter(|state| matches!(state, ActorState::Permission | ActorState::Form))
-+            .is_some_and(|state| !carried_by_task(state));
-+        questions.mission.is_some()
-             || !ui.observation.questions_complete() && ui.closed_row_question(&item.id).is_some()
-+            || live_coord_permission
-     } else {
--        ui.closed_row_question(&item.id).is_some()
-+        activity.is_some_and(|a| a.has_permission)
-     };
-     let launch_mark = if question {
-         MissionMark::Permission
+@@ -273,6 +273,22 @@ by connection and closes a live page only for its owning tab. The
+ [parked preview fixture](../packages/rune-app/src/preview/tests/ownership_and_proxy.rs)
+ delivers the same deletion first to another tab, then to the owner.
+ 
++### A deletion arrives after switching servers
++
++If a page closes when another tab deletes a conversation, check which
++server sent the result. A [sidebar deletion](../packages/rune-app/src/shell/session_actions/poll.rs)
++keeps the backend that performed the write. A [reader event](../packages/rune-app/src/chat/transport.rs)
++captures its [source](../crates/codenomad-client/src/http/mod.rs) when the
++stream starts. Both compare that source with the [owner's tab](../packages/rune-app/src/workspace/state/cleanup.rs)
++before closing an open preview.
++
++In the [late event fixture](../packages/rune-app/src/workspace/state/tests/drafts/recovery.rs),
++the second tab owns `ses_copy` when the first tab's deletion arrives.
++The page closes on the original connection and stays open on another
++server. Check [browser holds](../packages/rune-app/src/preview/native_browser_hold/tests.rs)
++separately: two connections can share a URL before their identities are
++known. Only the originating connection loses its hold.
++
+ ### Forward after reopening a native session preview
+ 
+ Visit A, B and C, go Back to B, then close and reopen the preview.
+```
+
+**File**: `dev-docs/SESSION_RECOVERY.md` (modified, +5/-0)
+```diff
+@@ -549,6 +549,8 @@ If the active session belongs to a deleted subtree, the
+ [parent deletion fixture](../packages/rune-app/src/shell/session_actions/tests/deletion.rs)
+ shows why the client skips `ses_deleting` and selects `ses_survivor`.
+ The fallback uses the displayed order captured before removing favorites.
++Each member of the subtree retains the deletion's server when the client
++checks [which preview to close](BROWSER_AUTOMATION.md#a-deletion-arrives-after-switching-servers).
+ The same file checks that a confirmed deletion can
+ [recover an unsent draft](#transfer-after-session-deletion) without waiting
+ for a deletion event.
+@@ -693,6 +695,9 @@ to see which draft appears first and where to find the other.
+    if the slot is available across tabs.
+ 
+ An active editor can defer transfer until leaving the conversation.
++The [window queue](../packages/rune-app/src/workspace/state/drafts/deletion.rs)
++keeps the originating project for draft recovery and the stream's server
++for [preview ownership](BROWSER_AUTOMATION.md#a-deletion-arrives-after-switching-servers).
+ When unselecting or switching conversations, or closing a tab and keeping
+ its drafts, Rune drains queued confirmations and captures the draft state
+ before processing deletion recovery. This keeps a confirmed prompt from
+```
+
+**File**: `docs/help/de/history.md` (modified, +3/-1)
+```diff
+@@ -89,7 +89,9 @@ Das Löschen einer übergeordneten Sitzung löscht auch deren nachgeordnete Unte
+ 1. Bevorzugen Sie **Sitzung löschen** in einer bestimmten Zeile, wenn Sie genau wissen, welche Unterhaltung entfernt werden soll.
+ 2. Führen Sie für umfassendere Wartung **Sitzungen bereinigen** aus und lesen Sie die Bestätigung **Tiefenbereinigung der Sitzungen**.
+ 
+-Die automatische Bereinigung und **Sitzungen bereinigen** löschen nur nachweislich leere, inaktive Sitzungen ohne Untersitzungen. Favoriten und ihre übergeordneten Sitzungen bleiben ordnerübergreifend erhalten. Webvorschauen auf anderen Servern bleiben geöffnet.
++Die automatische Bereinigung und **Sitzungen bereinigen** löschen nur nachweislich leere, inaktive Sitzungen ohne Untersitzungen. Favoriten und ihre übergeordneten Sitzungen bleiben ordnerübergreifend erhalten.
++
++Beim Löschen einer Sitzung schließt sich ihre Webvorschau. Vorschauen auf anderen Servern bleiben geöffnet, auch wenn zwei Sitzungen dieselbe ID haben.
+ 
+ Wenn eine Unterhaltung beim Bereinigen verschwindet, finden Sie ihren Entwurf und ihre Anhänge im Eingabefeld für eine neue Unterhaltung im Projekt. Mit **Entwurf wechseln** öffnen Sie einen gespeicherten Entwurf, ohne den aktuellen zu überschreiben. Das gilt auch beim erneuten Öffnen des Projekts.
+ 
+```
+
+**File**: `docs/help/en/history.md` (modified, +3/-1)
+```diff
+@@ -89,7 +89,9 @@ Deleting a parent session also deletes its descendant subsessions and their hist
+ 1. Prefer a specific row's **Delete session** when you know exactly which conversation should go.
+ 2. For broader maintenance, run **Scrub Sessions** and read the **Deep Clean Sessions** confirmation.
+ 
+-Automatic cleanup and **Scrub Sessions** remove only verified empty, inactive sessions without children. Favorites and their ancestors are kept across folders. Cleanup leaves web previews on other servers open.
++Automatic cleanup and **Scrub Sessions** remove only verified empty, inactive sessions without children. Favorites and their ancestors are kept across folders.
++
++Deleting a session closes its web preview. Previews on other servers stay open, even when two sessions share an ID.
+ 
+ If a conversation disappears during cleanup, look for its unsent text and attachments in the project’s new-conversation composer. Use **Switch draft** to open a saved draft without replacing the current one. This also works when you reopen the project.
+ 
+```
+
+**File**: `docs/help/es/history.md` (modified, +3/-1)
+```diff
+@@ -89,7 +89,9 @@ Eliminar una sesión padre también elimina sus subsesiones descendientes y su h
+ 1. Prefiere **Eliminar sesión** en una fila específica cuando sepas exactamente qué conversación debe desaparecer.
+ 2. Para un mantenimiento más amplio, ejecuta **Depurar sesiones** y lee la confirmación **Limpieza profunda de sesiones**.
+ 
+-La limpieza automática y **Depurar sesiones** solo eliminan sesiones verificadas como vacías, inactivas y sin subsesiones. Los favoritos y sus antecesores se conservan incluso si están marcados en otra carpeta. Las vistas previas web de otros servidores permanecen abiertas.
++La limpieza automática y **Depurar sesiones** solo eliminan sesiones verificadas como vacías, inactivas y sin subsesiones. Los favoritos y sus antecesores se conservan incluso si están marcados en otra carpeta.
++
++Al eliminar una sesión se cierra su vista previa web. Las vistas previas de otros servidores permanecen abiertas, incluso si dos sesiones tienen el mismo identificador.
+ 
+ Si una conversación desaparece durante la limpieza, encontrarás el texto sin enviar y sus adjuntos en el cuadro de nueva conversación del proyecto. Usa **Cambiar de borrador** para abrir un borrador guardado sin sobrescribir el actual. También puedes recuperarlos al volver a abrir el proyecto.
+ 
+```
+
+**File**: `docs/help/fr/history.md` (modified, +3/-1)
+```diff
+@@ -89,7 +89,9 @@ Supprimer une session parente supprime aussi ses sous-sessions descendantes et l
+ 1. Préférez **Supprimer la session** sur une ligne précise lorsque vous savez exactement quelle conversation doit disparaître.
+ 2. Pour une maintenance plus large, exécutez **Nettoyer les sessions** et lisez la confirmation **Nettoyage approfondi des sessions**.
+ 
+-Le nettoyage automatique et **Nettoyer les sessions** suppriment uniquement les sessions vérifiées comme vides, inactives et sans sous-session. Les favoris et leurs ancêtres sont préservés même s’ils sont marqués dans un autre dossier. Les aperçus web des autres serveurs restent ouverts.
++Le nettoyage automatique et **Nettoyer les sessions** suppriment uniquement les sessions vérifiées comme vides, inactives et sans sous-session. Les favoris et leurs ancêtres sont préservés même s’ils sont marqués dans un autre dossier.
++
++Supprimer une session ferme son aperçu web. Les aperçus des autres serveurs restent ouverts, même si deux sessions ont le même identifiant.
+ 
+ Si une conversation disparaît pendant le nettoyage, retrouvez son texte non envoyé et ses pièces jointes dans le composeur de nouvelle conversation du projet. Utilisez **Changer de brouillon** pour ouvrir un brouillon enregistré sans écraser celui en cours. La récupération fonctionne aussi à la réouverture du projet.
+ 
+```
+
+**File**: `docs/help/he/history.md` (modified, +3/-1)
+```diff
+@@ -89,7 +89,9 @@ CodeNomad קורא את השימוש בהקשר רק כשפותחים או מר
+ 1. העדיפו **מחק סשן** של שורה מסוימת כשאתם יודעים בדיוק איזו שיחה צריכה להימחק.
+ 2. לתחזוקה רחבה יותר, הפעילו **נקה סשנים** וקראו את אישור **ניקוי עמוק של סשנים**.
+ 
+-הניקוי האוטומטי והפקודה **נקה סשנים** מוחקים רק סשנים שאומתו כריקים, לא פעילים וללא תת־סשנים. מועדפים והסשנים שמעליהם נשמרים גם כשהם מסומנים בתיקייה אחרת. תצוגות מקדימות של אתרים בשרתים אחרים נשארות פתוחות.
++הניקוי האוטומטי והפקודה **נקה סשנים** מוחקים רק סשנים שאומתו כריקים, לא פעילים וללא תת־סשנים. מועדפים והסשנים שמעליהם נשמרים גם כשהם מסומנים בתיקייה אחרת.
++
++מחיקת סשן סוגרת את תצוגת האינטרנט המקדימה שלו. תצוגות מקדימות בשרתים אחרים נשארות פתוחות גם אם לשני סשנים יש אותו מזהה.
+ 
+ אם שיחה נעלמת במהלך הניקוי, הטקסט שלא נשלח והקבצים המצורפים נמצאים בעורך של שיחה חדשה בפרויקט. השתמשו ב־**מעבר לטיוטה אחרת** כדי לפתוח טיוטה שמורה בלי לדרוס את הטיוטה הנוכחית. אפשר לשחזר אותם גם כשפותחים את הפרויקט מחדש.
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3178** (2026-12-21): test(server): reserve refused ports during OpenCode connection checks (@pascalandr)
-- **PR #3177** (2026-12-21): fix(a11y): expose menu bindings through Rune shortcut metadata (@pascalandr)
-- **PR #3176** (2026-12-21): chore(rune): return to upstream at 1e46fcb9042b (@pascalandr)
-- **PR #3175** (2026-12-21): docs: follow a partial bulk session deletion (@pascalandr)
-- **PR #3174** (2026-12-21): docs: follow a child session favorite through refresh and deletion (@pascalandr)
-- **PR #3173** (2026-12-21): docs: follow a Direct read receipt past a newer message (@pascalandr)
+- **PR #3558** (2026-12-22): fix(history): fix LayoutMode visibility and outline input parsing in server-rs (@pascalandr)
+- **PR #3557** (2026-12-22): fix(recovery): save open content when Retry finishes a failed reactivation (@pascalandr)
+- **PR #3556** (2026-12-22): feat(history): read the timeline from the OpenCode database in the server (@pascalandr)
+- **PR #3555** (2026-12-22): fix(recovery): bring back every open window's draft when restore is turned on again (@pascalandr)
+- **PR #3554** (2026-12-22): fix(recovery): keep drafts when an old disable arrives after re-enabling restore (@pascalandr)
+- **PR #3553** (2026-12-22): refactor(install): read the service identity in Rust instead of Bun (@pascalandr)
 
 ---
 
@@ -2700,31 +2633,65 @@ post-merge CI and targeted verification follow on dev.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. direct): add Direct channel UI in Rune shell across desktop, mobile, and web
+## X. recovery): save edits made while another window clears startup state
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `dev-docs/SESSION_RECOVERY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c67759db`: direct): add Direct channel UI in Rune shell across desktop, mobile, and web. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `767d457f`: recovery): save edits made while another window clears startup state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `dev-docs/SESSION_RECOVERY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **Direct channel** (server `direct/`; client `crates/codenomad-client/src/direct.rs`; plugins `opencode/direct/`; Rune `shell/direct.rs`, `shell/direct/`; theme `crates/rune-theme-codenomad/src/shell/direct.rs`): `dev-docs/DIRECT_CHANNEL.md`.
+With **Restore previous state** enabled, choose **Clear saved startup state**,
+edit `a.rs`, type a message, open another page in the Web preview, then
+quit before the result arrives. Follow the
+[shutdown callback](../packages/rune-app/src/lifecycle.rs) in order:
+   up to five seconds for the [local command or a profile change already
+   being applied](../packages/rune-app/src/settings/startup_state.rs).
+   It applies the result, records which file and preview are open, then releases the pages.
+3. If the snapshot and file drafts are saved in full or need no write,
+   and no oversized draft remains, the window releases its projects on
+   the server. Otherwise the projects stay registered.
+| Workspace and unsent messages | [`flush`](../packages/rune-app/src/workspace/persistence/snapshot.rs) refuses the snapshot. Text typed during the clear is missing from both the saved state and the recovery window. |
+
+On timeout, check which result was pending: the window's own `startup.flight`
+or a change from another window in `resetting_profile`.
+
+### Another window starts the clear
+
+Window A clears startup state while B stays open in the same profile. Distinguish
+[closing B from quitting the ap
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- **Direct channel** (server `direct/`; client `crates/codenomad-client/src/direct.rs`; plugins `opencode/direct/`): `dev-docs/DIRECT_CHANNEL.md`.
+Choose **Clear saved startup state**, edit `a.rs`, type a message, open
+another page in the Web preview, then close the window before the result
+arrives. Follow the [shutdown callback](../packages/rune-app/src/lifecycle.rs)
+in order:
+   up to five seconds for a change this window started, applies its
+   result, records which file and preview are open, then releases the pages.
+3. When the snapshot and file drafts are saved or unchanged and no oversized draft
+   remains, the window releases its projects on the server. Otherwise the
+   projects stay registered.
+| Workspace and unsent messages | [`flush`](../packages/rune-app/src/workspace/persistence/snapshot.rs) refuses the snapshot. The unsent messages are missing from both the saved state and the recovery window. |
+
+Two paths reach that state. The five-second wait can expire. A change made
+in another window also arrives through
+[`poll_profile_policy`](../packages/rune-app/src/workspace/persistence/mutations.rs),
+whose result is held in `resetting_profile`; shutdown waits only for the
+[command in `startup.flight`](../packages/rune-app/src/settings/startup_state.rs).
+To tell them apart, check which of the two receivers was pending be
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c67759db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `767d457f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

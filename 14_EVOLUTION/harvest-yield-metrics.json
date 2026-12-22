@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T23:40:49.333Z",
-  "total_cycles_completed": 19850,
-  "total_learnings_persisted": 19850,
-  "total_rules_promoted": 16790,
+  "last_updated": "2026-12-22T23:57:08.100Z",
+  "total_cycles_completed": 19853,
+  "total_learnings_persisted": 19853,
+  "total_rules_promoted": 16791,
   "history": [
-    {
-      "timestamp": "2026-12-22T04:34:23.259Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T04:48:21.103Z",
-      "repository": "XHToken/Spark-X2.6-4B",
-      "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T04:48:32.734Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T04:59:32.892Z",
       "repository": "InternScience/Sage-A1.5",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T23:40:49.333Z",
       "repository": "citusdata/citus",
       "learningId": "learn-github-citusdata-citus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T23:56:59.134Z",
+      "repository": "baidu/ERNIE-5.5-Flash-Base",
+      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T23:57:00.599Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T23:57:08.100Z",
+      "repository": "electron/electron",
+      "learningId": "learn-github-electron-electron",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

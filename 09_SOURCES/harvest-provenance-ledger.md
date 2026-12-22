@@ -21180,3 +21180,6 @@ Every entry in this ledger must capture:
 | `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `cb1e194f` | Multi-dimensional audit evidence | 2026-12-22T23:40:43.767Z |
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `6d61d146` | Multi-dimensional audit evidence | 2026-12-22T23:40:49.325Z |
 | `learn-dom-h-1aa7f0f5` | `project://tauri-apps-tauri` | `cb1e194f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md` | 2026-12-22T23:41:37.963Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-22T23:56:59.122Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `f3c13072` | Multi-dimensional audit evidence | 2026-12-22T23:57:00.365Z |
+| `learn-github-electron-electron` | `https://github.com/electron/electron` | `54b8578b` | Multi-dimensional audit evidence | 2026-12-22T23:57:08.091Z |

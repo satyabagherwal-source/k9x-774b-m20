@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T23:40:53.656Z",
-    "lastVerified": "2026-12-22T23:40:53.656Z",
+    "lastChecked": "2026-12-22T23:57:12.686Z",
+    "lastVerified": "2026-12-22T23:57:12.686Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-22T22:57:15.714Z",
+    "lastChecked": "2026-12-22T23:57:10.651Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-22T22:57:15.714Z"
+    "lastVerified": "2026-12-22T23:57:10.651Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -702,9 +702,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-22T16:40:36.827Z",
+    "lastChecked": "2026-12-22T23:57:05.408Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-22T16:40:36.827Z"
+    "lastVerified": "2026-12-22T23:57:05.408Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant/qdrant",
@@ -4229,9 +4229,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-21T19:15:14.929Z",
+    "lastChecked": "2026-12-22T23:57:02.980Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-21T19:15:14.929Z"
+    "lastVerified": "2026-12-22T23:57:02.980Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -6156,9 +6156,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-21T16:37:42.581Z",
+    "lastChecked": "2026-12-22T23:57:07.687Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-21T16:37:42.581Z"
+    "lastVerified": "2026-12-22T23:57:07.687Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -9414,14 +9414,14 @@
     "officialUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T05:43:15.090Z",
-    "lastVerified": "2026-12-21T05:43:15.090Z",
+    "lastChecked": "2026-12-22T23:56:58.874Z",
+    "lastVerified": "2026-12-22T23:56:58.874Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "f8d26d60ef51d30b1333b8f9d9d0b47087ce86132f3619e4510f2274309deb7d",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "contentHash": "c703176cac20056ea1238f4a35edb398174bad00a3d4c243425a1e58cb1837d7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 21,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12291,14 +12291,14 @@
     "officialUrl": "https://github.com/electron/electron",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-19T11:08:10.952Z",
-    "lastVerified": "2026-12-19T11:08:10.952Z",
+    "lastChecked": "2026-12-22T23:57:05.588Z",
+    "lastVerified": "2026-12-22T23:57:05.588Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-electron-electron",
-    "contentHash": "b208fb005aef0503ca3e05e7f736684fef855cfdc05147868d3a3cc1115580da",
+    "contentHash": "a9068e8280638faa3c1a3c701b68eae7442149033214e88d27e20f8654c6277f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14381,12 +14381,12 @@
     "officialUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T01:36:38.664Z",
-    "lastVerified": "2026-12-17T01:36:38.664Z",
+    "lastChecked": "2026-12-22T23:56:57.758Z",
+    "lastVerified": "2026-12-22T23:56:57.758Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
-    "contentHash": "f394d23a73bc56b708205a3c2ff4d1a14e390a4db1c7217acb342fe80e25d9cc",
+    "contentHash": "accbbafae9eda0a16a74bc9810c177df702f7fa73de4138b878883da667c5821",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

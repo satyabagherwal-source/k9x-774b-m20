@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T23:40:49.338Z",
+  "last_updated": "2026-12-22T23:57:08.106Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12711,14 +12711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-electron-electron",
-      "content_hash": "b208fb005aef0503ca3e05e7f736684fef855cfdc05147868d3a3cc1115580da",
-      "verified_at": "2026-12-19T11:08:12.765Z",
+      "content_hash": "a9068e8280638faa3c1a3c701b68eae7442149033214e88d27e20f8654c6277f",
+      "verified_at": "2026-12-22T23:57:08.105Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T11:08:12.765Z"
+      "last_updated": "2026-12-22T23:57:08.105Z"
     },
     "mistralai/Timestral-209M": {
       "repository": "mistralai/Timestral-209M",
@@ -18186,14 +18186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-base",
-      "content_hash": "f394d23a73bc56b708205a3c2ff4d1a14e390a4db1c7217acb342fe80e25d9cc",
-      "verified_at": "2026-12-17T01:36:39.619Z",
+      "content_hash": "accbbafae9eda0a16a74bc9810c177df702f7fa73de4138b878883da667c5821",
+      "verified_at": "2026-12-22T23:56:59.139Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T01:36:39.619Z"
+      "last_updated": "2026-12-22T23:56:59.139Z"
     },
     "github/squad": {
       "repository": "github/squad",
@@ -21486,14 +21486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuralnomadsai-codenomad",
-      "content_hash": "f8d26d60ef51d30b1333b8f9d9d0b47087ce86132f3619e4510f2274309deb7d",
-      "verified_at": "2026-12-21T05:43:16.945Z",
+      "content_hash": "c703176cac20056ea1238f4a35edb398174bad00a3d4c243425a1e58cb1837d7",
+      "verified_at": "2026-12-22T23:57:00.604Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:43:16.945Z"
+      "last_updated": "2026-12-22T23:57:00.604Z"
     },
     "black-forest-labs/flung-8b": {
       "repository": "black-forest-labs/flung-8b",

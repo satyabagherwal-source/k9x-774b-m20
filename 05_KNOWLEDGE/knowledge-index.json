@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T23:41:43.639Z",
+  "last_updated": "2026-12-22T23:57:18.731Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39874,
+  "total_items": 39879,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112334,10 +112334,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-architecture-intelligence-electron-electron-core-invariants.md",
       "title": "Architecture Intelligence: electron/electron Core Invariants",
       "repository": "electron/electron",
-      "source_version": "fb5aa93d",
-      "content_hash": "5e73a74a484160125357c4d8340052e0d12f0d910a15a83bcf289c84e3faf514",
+      "source_version": "54b8578b",
+      "content_hash": "d4eb9cbe74514b03acf4f0f262b1c327fc6a57f8df3de855619c1b9fba6259e3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:40:42.475Z"
+      "persisted_at": "2026-12-22T23:57:09.172Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron",
@@ -112346,10 +112346,10 @@
       "relative_path": "08_VERIFICATION/electron-electron-verification-protocol-empirical-defect-shield-for-electron-ele.md",
       "title": "Verification Protocol: Empirical Defect Shield for electron/electron",
       "repository": "electron/electron",
-      "source_version": "c2fa0af3",
-      "content_hash": "54ef1cb6609a827bc181b2c9061b12b6f0dca2b9d1dfe359948c29dd2610a36f",
+      "source_version": "54b8578b",
+      "content_hash": "39ab992d9448266668aaaa6dc00fdf8f6c36891db6a5e4c67bfc8fc331fe33d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T11:08:13.727Z"
+      "persisted_at": "2026-12-22T23:57:09.703Z"
     },
     "candidate_directive-runtimes-finish-internal-call-request-on-validation-error": {
       "item_id": "candidate_directive-runtimes-finish-internal-call-request-on-validation-error",
@@ -112491,9 +112491,9 @@
       "title": "Architecture Intelligence: electron-electron-learnings Core Invariants",
       "repository": "electron-electron-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b536a0bbaeca21f8137abadcc9621c06945056decd2e93aa8b391b6ac989923",
+      "content_hash": "356cfae07f2bb77bdbb884dca01fd5fbad7d6784a64a5fc507f2f67e0a6e0ff6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:41:33.517Z"
+      "persisted_at": "2026-12-22T23:57:18.300Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron-learnings",
@@ -112503,9 +112503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for electron-electron-learnings",
       "repository": "electron-electron-learnings",
       "source_version": "HEAD",
-      "content_hash": "de13341c20a5a359030d50c96059c8f096e6e6fbfd6a2af210f86024660be676",
+      "content_hash": "87351ab16754da61098027b83610551924e95509c4d4cc7b7169ba56d16d63f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T11:08:57.244Z"
+      "persisted_at": "2026-12-22T23:57:18.731Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants",
@@ -274589,7 +274589,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
       "source_version": "hf-baidu-ernie-5.5-flash-base",
-      "content_hash": "f394d23a73bc56b708205a3c2ff4d1a14e390a4db1c7217acb342fe80e25d9cc",
+      "content_hash": "accbbafae9eda0a16a74bc9810c177df702f7fa73de4138b878883da667c5821",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md",
       "promoted_rules": [
@@ -274614,7 +274614,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T01:36:39.252Z",
+      "verified_at": "2026-12-22T23:56:58.578Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274631,9 +274631,9 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Base Core Invariants",
       "repository": "baidu/ERNIE-5.5-Flash-Base",
       "source_version": "hf-baidu-ernie-5.5-flash-base",
-      "content_hash": "c45228cc90ea8a30baea3d788db3bc075a3af4984ffc311a7c9d517aa7514f0c",
+      "content_hash": "a624b435328acc8c84d60e1ebeb13051342a49526ff48cbc9864f115843f7616",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T01:36:39.927Z"
+      "persisted_at": "2026-12-22T23:56:59.734Z"
     },
     "rule-8699": {
       "learning_id": "rule-8699",
@@ -274707,9 +274707,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-base-learnings Core Invariants",
       "repository": "hf-baidu-ernie-5.5-flash-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "077680512228aa3ca216a9883888545fe592fc093769463891c277d87a480564",
+      "content_hash": "f3ad2ff86ea6244bf6233d6aed2342aaf3d87d27de03a8a47fcfcbbe4fbf64ef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T01:37:01.811Z"
+      "persisted_at": "2026-12-22T23:57:16.047Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -289812,8 +289812,8 @@
       "slug": "electron-electron",
       "platform": "github",
       "source_url": "https://github.com/electron/electron",
-      "source_version": "c2fa0af3",
-      "content_hash": "b208fb005aef0503ca3e05e7f736684fef855cfdc05147868d3a3cc1115580da",
+      "source_version": "54b8578b",
+      "content_hash": "a9068e8280638faa3c1a3c701b68eae7442149033214e88d27e20f8654c6277f",
       "dossier_path": "07_PROJECT_LEARNING/electron-electron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/electron-electron-learnings.md",
       "promoted_rules": [
@@ -289856,6 +289856,11 @@
           "number": 14971,
           "title": "detach guest WebContents on dispose to prevent crash after window.close()",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15532,
+          "title": "update PGO profiles",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289863,7 +289868,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T11:08:12.324Z",
+      "verified_at": "2026-12-22T23:57:07.549Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -451038,10 +451043,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "052db14c",
-      "content_hash": "e5fd13a68c4a844b87ac4252a892c3337ffddc34f4210480a61a10dd77b6b6f0",
+      "source_version": "f3c13072",
+      "content_hash": "ef95feed7a06f24ecbfae3e9fa9b963e2cf6aa8577e6d5522c1ee4ca61e13d7b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T05:43:17.619Z"
+      "persisted_at": "2026-12-22T23:57:01.805Z"
     },
     "learn-github-addy0-com-free-open-technical-seo-crawler": {
       "learning_id": "learn-github-addy0-com-free-open-technical-seo-crawler",
@@ -451182,9 +451187,9 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4f82163ba264c772b1c3ff117897d42fd26695b48771a3870a44d423fba94e1",
+      "content_hash": "0d92940eaa91436df51862b02078c7020bffaecb78b18be2efec4ddd4ffe07ce",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T05:43:28.397Z"
+      "persisted_at": "2026-12-22T23:57:14.529Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn",
@@ -451194,9 +451199,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5eeed0e6800fe8c0c2a698fc9eb51a94fd5a93a3adfe16933c49908238461a6",
+      "content_hash": "4ce550ee733c49626926629142ced0ec14806d4cc77fc57e7392d515a7ee25dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:43:28.662Z"
+      "persisted_at": "2026-12-22T23:57:14.966Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -461015,10 +461020,10 @@
       "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
       "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "052db14c",
-      "content_hash": "962352ddd526f3fe25c5dde8c28ae6dce40645d58da7e735c7469b73015dd1a1",
+      "source_version": "f3c13072",
+      "content_hash": "3b67f0984efc366123b5949ba0539d29df77576c46d4b68bff8ba8a4f8518ca9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:43:17.909Z"
+      "persisted_at": "2026-12-22T23:57:02.286Z"
     },
     "rule-12869": {
       "learning_id": "rule-12869",
@@ -560709,6 +560714,68 @@
       "content_hash": "235e26da051d486bbb666ce205666f9171cb7ee8eca5279922e006dbba480f68",
       "domain_letter": "I",
       "persisted_at": "2026-12-22T23:41:42.705Z"
+    },
+    "candidate_directive-save-edits-made-while-another-window-clears-startup-state": {
+      "item_id": "candidate_directive-save-edits-made-while-another-window-clears-startup-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-57F6-save-edits-made-while-another-window-clears-startup-state.md",
+      "title": "save edits made while another window clears startup state",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "f3c13072",
+      "content_hash": "2210e98eb46783f758ec56c25026463ed4ee58c055082c1aff025e115e3f13db",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T23:57:01.269Z"
+    },
+    "rule-15532": {
+      "learning_id": "rule-15532",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15532,
+      "title": "update PGO profiles",
+      "source_url": "https://github.com/electron/electron",
+      "source_version": "54b8578b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T23:57:07.549Z"
+    },
+    "candidate_directive-update-pgo-profiles": {
+      "item_id": "candidate_directive-update-pgo-profiles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5D4O-update-pgo-profiles.md",
+      "title": "update PGO profiles",
+      "repository": "electron/electron",
+      "source_version": "54b8578b",
+      "content_hash": "96ee3272b3a0302b999fd657f22822f31782e51924c3df2cd5eb9948fe70ba6c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T23:57:08.666Z"
+    },
+    "candidate_directive-recovery-save-edits-made-while-another-window-clears-startup-state": {
+      "item_id": "candidate_directive-recovery-save-edits-made-while-another-window-clears-startup-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5H9U-recovery-save-edits-made-while-another-window-clears-startup-state.md",
+      "title": "recovery): save edits made while another window clears startup state",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "32540cc8e604e5379f225166741ce2c6697be4108b0a090ee0aca4d9dccbc86e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T23:57:14.035Z"
+    },
+    "candidate_directive-build-update-pgo-profiles": {
+      "item_id": "candidate_directive-build-update-pgo-profiles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5K6R-build-update-pgo-profiles.md",
+      "title": "build: update PGO profiles",
+      "repository": "electron-electron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f42f379cf8abae6f2c7ac70a4608a7cf639fc383671f0b0765ada7818d1b7585",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T23:57:17.811Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T23:41:43.200Z",
+  "last_updated": "2026-12-22T23:57:18.300Z",
   "total_records": 4654,
   "domains": {
     "A": {
@@ -10523,8 +10523,8 @@
       "title": "Architecture Intelligence: electron/electron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-architecture-intelligence-electron-electron-core-invariants.md",
       "repository": "electron/electron",
-      "content_hash": "5e73a74a484160125357c4d8340052e0d12f0d910a15a83bcf289c84e3faf514",
-      "created_at": "2026-12-16T01:40:42.475Z"
+      "content_hash": "d4eb9cbe74514b03acf4f0f262b1c327fc6a57f8df3de855619c1b9fba6259e3",
+      "created_at": "2026-12-22T23:57:09.172Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-core-invariants",
@@ -10610,8 +10610,8 @@
       "title": "Architecture Intelligence: electron-electron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-learnings-architecture-intelligence-electron-electron-learning.md",
       "repository": "electron-electron-learnings",
-      "content_hash": "4b536a0bbaeca21f8137abadcc9621c06945056decd2e93aa8b391b6ac989923",
-      "created_at": "2026-12-16T01:41:33.517Z"
+      "content_hash": "356cfae07f2bb77bdbb884dca01fd5fbad7d6784a64a5fc507f2f67e0a6e0ff6",
+      "created_at": "2026-12-22T23:57:18.300Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants",
@@ -25904,8 +25904,8 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-base-research-knowledge-intelligence-baidu-ernie-5-5-fl.md",
       "repository": "baidu/ERNIE-5.5-Flash-Base",
-      "content_hash": "c45228cc90ea8a30baea3d788db3bc075a3af4984ffc311a7c9d517aa7514f0c",
-      "created_at": "2026-12-17T01:36:39.927Z"
+      "content_hash": "a624b435328acc8c84d60e1ebeb13051342a49526ff48cbc9864f115843f7616",
+      "created_at": "2026-12-22T23:56:59.734Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -25922,8 +25922,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-base-learnings-research-knowledge-intelligence-hf-baidu.md",
       "repository": "hf-baidu-ernie-5.5-flash-base-learnings",
-      "content_hash": "077680512228aa3ca216a9883888545fe592fc093769463891c277d87a480564",
-      "created_at": "2026-12-17T01:37:01.811Z"
+      "content_hash": "f3ad2ff86ea6244bf6233d6aed2342aaf3d87d27de03a8a47fcfcbbe4fbf64ef",
+      "created_at": "2026-12-22T23:57:16.047Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -62316,8 +62316,8 @@
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "content_hash": "e5fd13a68c4a844b87ac4252a892c3337ffddc34f4210480a61a10dd77b6b6f0",
-      "created_at": "2026-12-21T05:43:17.619Z"
+      "content_hash": "ef95feed7a06f24ecbfae3e9fa9b963e2cf6aa8577e6d5522c1ee4ca61e13d7b",
+      "created_at": "2026-12-22T23:57:01.805Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
@@ -62334,8 +62334,8 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-learnings-architecture-intelligence-neuralnomadsai-code.md",
       "repository": "neuralnomadsai-codenomad-learnings",
-      "content_hash": "b4f82163ba264c772b1c3ff117897d42fd26695b48771a3870a44d423fba94e1",
-      "created_at": "2026-12-21T05:43:28.397Z"
+      "content_hash": "0d92940eaa91436df51862b02078c7020bffaecb78b18be2efec4ddd4ffe07ce",
+      "created_at": "2026-12-22T23:57:14.529Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
