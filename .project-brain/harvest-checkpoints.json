@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T21:38:39.938Z",
+  "last_updated": "2026-12-22T21:55:27.426Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17916,14 +17916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "e1e03ccbd779890c1cfb922b760726de6e682502eba3f1a40040f43c3712e9c8",
-      "verified_at": "2026-12-16T23:43:33.875Z",
+      "content_hash": "121f809215bf16647aeed2614655c5dde6cc7aac201092744d0b044747ece3f0",
+      "verified_at": "2026-12-22T21:55:23.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:43:33.875Z"
+      "last_updated": "2026-12-22T21:55:23.275Z"
     },
     "matthart1983/netwatch": {
       "repository": "matthart1983/netwatch",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "c2b97b4c6175e248ffebc4ce16f1606158c78dc2ccd0363836e00c4f1b82581d",
-      "verified_at": "2026-12-21T04:07:44.734Z",
+      "content_hash": "cbfa22795a01525d28d3ca5dcbdaff305a161c68d910d87103538c3e736d9373",
+      "verified_at": "2026-12-22T21:55:27.425Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T04:07:44.734Z"
+      "last_updated": "2026-12-22T21:55:27.425Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",

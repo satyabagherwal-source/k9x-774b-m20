@@ -21149,3 +21149,5 @@ Every entry in this ledger must capture:
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `1d001527` | Multi-dimensional audit evidence | 2026-12-22T21:38:34.838Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `28851d94` | Multi-dimensional audit evidence | 2026-12-22T21:38:36.474Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `f85a0b35` | Multi-dimensional audit evidence | 2026-12-22T21:38:39.927Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-22T21:55:23.261Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `4c85f238` | Multi-dimensional audit evidence | 2026-12-22T21:55:27.411Z |

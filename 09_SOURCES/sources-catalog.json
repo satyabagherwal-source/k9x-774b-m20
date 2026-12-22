@@ -11905,8 +11905,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "e1e03ccbd779890c1cfb922b760726de6e682502eba3f1a40040f43c3712e9c8",
-    "lastHarvestedAt": "2026-12-16T23:43:33.855Z",
+    "contentHash": "121f809215bf16647aeed2614655c5dde6cc7aac201092744d0b044747ece3f0",
+    "lastHarvestedAt": "2026-12-22T21:55:23.261Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf"
   },
   "matthart1983-netwatch": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "46080161",
+    "sourceVersion": "4c85f238",
     "license": "NOASSERTION",
-    "contentHash": "c2b97b4c6175e248ffebc4ce16f1606158c78dc2ccd0363836e00c4f1b82581d",
-    "lastHarvestedAt": "2026-12-21T04:07:44.724Z",
+    "contentHash": "cbfa22795a01525d28d3ca5dcbdaff305a161c68d910d87103538c3e736d9373",
+    "lastHarvestedAt": "2026-12-22T21:55:27.411Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

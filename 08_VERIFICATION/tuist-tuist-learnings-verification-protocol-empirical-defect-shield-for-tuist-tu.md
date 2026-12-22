@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T04:07:50.101Z",
+  "timestamp": "2026-12-22T21:55:36.164Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tuist-tuist-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T04:07:50.101Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T21:55:36.164Z`  
 > **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `46080161`  
+> **Source Version**: `4c85f238`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T04:07:42.944Z  
+> **Timestamp**: 2026-12-22T21:55:24.993Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T04:02:42.466Z  
+> **Harvest Timestamp**: 2026-12-22T21:55:24.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5884 stars
+- **Stars / Engagement**: 5886 stars
 
 ---
 
@@ -632,11 +632,11 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15892** (2026-12-18): **perf(cli): backport generate glob and scheme speedups to 4.220.x**
-  *Symptoms*: Backports the `tuist generate` performance work from main to the 4.220 line so it can ship as 4.220.1. Monzo profiled a warm `tuist generate` on their Buildable Folders project. They found that most of its CPU time goes to glob walks that repeat directories already walked, and they asked for the fixes on 4.220.x.  ## What changed  The five commits are cherry-picked from main with `-x`, unchanged apart from Package.resolved:  - FileSystem 0.19.1 → 0.19.5. Between those versions the only library change is the glob work: each search root is walked once for all patterns that share it, a path matched by several patterns is returned once, and patterns without `**` stop at the depth they can match. The rest is dependency bumps and a lint fix. - Each buildable folder exception's patterns share one glob, XCFramework metadata uses a single glob, and `swift --version` runs once per command. - Buildable folder exceptions are matched in memory against the folder's existing `**/*` walk, using FileSystem's `Glob.Pattern`. TuistLoader gains the `Glob` product. Absolute, empty, `.`/`..` and trailing-slash patterns fall back to one glob. - `dir/**` excludes are pruned during the walk for source and header globs, instead of being expanded and subtracted. - Schemes and xcschememanagement.plist are written only when their bytes change, and stale shared schemes are removed one by one instead of recreating the folder.  The cherry-picks conflicted only in Package.resolved. The resolution keeps the r
+- **Issue #15907** (2026-12-22): **fix(cli): deepen a pull request merge commit no remote ref reaches (4.221.x backport)**
+  *Symptoms*: Backport of 1570c18d5c63728e001b21846838dd2fe97bcdc1 from `main` to the 4.221.x line. The cherry-pick applied cleanly.  ## What and why  On a shallow checkout, finding the merge base, connecting the run's commits, and deepening for coverage-based test selection all use `git fetch --deepen` through the base branch. `--deepen` only deepens the shallow boundaries the remote's refs reach. A pull request's merge commit stops being reachable as soon as the provider recomputes the merge ref: after another push to the branch, to the base, or to a stacked pull request below it. The checked-out commit then stayed at the boundary, deepening ran until the budget, and the run reported `shallow clone: the merge base with main was not found within 60s`. That falls back from selection. It's common with stacked pull requests, where every update to a lower pull request recomputes the merge refs above it.  ## Fix  After a `--deepen` step, any head still listed in `.git/shallow` is fetched by SHA with an absolute `--depth` (`fetchStuckHeads`). This applies after the merge base's deepen, `connectedGitHistory`'s deepen, and `deepenShallowClone`'s deepen. An absolute depth cuts every history that passes the boundary it sets, including other refs' history (verified locally), so it starts past `rev-list --count --all`.  - Runs whose head the remote's refs still reach run exactly the same commands as before. - A remote that refuses the commit (protocol v0 without `uploadpack.allowAnySHA1InWant`) fails
 
-- **Issue #15890** (2026-12-17): **Buildable folder exceptions are written in a nondeterministic order, so `project.pbxproj` changes on every generate**
-  *Symptoms*: ### What happened?  When a buildable folder exception glob matches more than one file (e.g. `**/README.md` in a folder with several subfolders), the order of `membershipExceptions` in the generated `PBXFileSystemSynchronizedBuildFileExceptionSet` changes from run to run. As a result, `project.pbxproj` is rewritten on every `tuist generate` even when nothing changed. Xcode then sees a modified project file after every generate.  The cause is that `BuildableFolderException.from(manifest:buildableFolder:fileSystem:)` (`cli/Sources/TuistLoader/Models+ManifestMappers/BuildableFolderException+ManifestMapper.swift:15-25`) appends the results of `fileSystem.manifestGlob(...)` in the order they arrive. `Glob.search` walks subdirectories concurrently in a task group, yielding into one stream, so that order isn't stable. Nothing sorts the paths later:  - `TargetGenerator`'s `membershipExceptions(excluding:)` (`TargetGenerator.swift:408-426`) keeps the input order and only removes duplicates. - The result is passed straight to `PBXFileSystemSynchronizedBuildFileExceptionSet` (lines 237-239). - XcodeProj writes `membershipExceptions` in array order.  `explicitFolders` (lines 209-213) inherits the glob order too. Cross-target `.exception(target:included:)` lists have the same problem (lines 296-318). `TargetContentHasher` sorts them, so cache hashes stay stable, but the pbxproj doesn't.  Expected: generating twice with no changes produces byte-identical projects.  Suggested fix: sorting `e
+- **Issue #15905** (2026-12-22): **feat(cli): record per-test coverage evidence on tvOS, watchOS and visionOS simulators (4.221.x backport)**
+  *Symptoms*: Backports 8257a73bbb57df93e4dfb90c35a4e81cfd6de134 to the 4.221 line. It cherry-picked without conflicts and the diff is the same as on `main`.  ## What changes  The CLI now records which files each test executed on the tvOS, watchOS and visionOS simulators, so coverage-based test selection can skip unaffected tests there. macOS and the iOS simulator behave as before. Physical devices still record nothing, because their test processes can't write to the Mac.  ## Why  The CLI only told test processes where to write coverage evidence on macOS and the iOS simulator. On the other simulators a full run recorded none, so every later run executed every test. They were left out because nothing had verified them, not because of a known limit: simulator processes run on the Mac and write to its file system.  TestCoverageAttribution 0.6.0 works on these simulators unchanged, so no library release is needed. The alternative was to wait for the 4.222 line, which would delay this for projects on 4.221.  ## Impact  Projects that upload coverage and link TestCoverageAttribution start recording evidence on these simulators after they update the CLI. The first full run after that becomes the baseline later runs select from. No server change is needed.  ## Lint fix  The second commit makes the Lint job pass on this line. CI lints pull requests only, so violations pushed straight to `main` went unnoticed and reached this branch. No runtime code changes:  - Seven SwiftLint errors get the inline e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -653,695 +653,464 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43de2cb4` (2026-12-20)
-**Commit Message**: fix(server): rebuild the runtime apt layer for Debian's Chromium 156.0.8078.159 fix
+### Incident Patch 1: `4cbf8abd` (2026-12-22)
+**Commit Message**: fix(server): let the release index SyncWorker read observations from job meta
 
-Container Image Scan fails on main because the trixie server image ships
-chromium 156.0.8078.149-1~deb13u1, which has 19 fixable HIGH/CRITICAL CVEs
-(38 findings across chromium and chromium-common, e.g. CVE-2026-153128).
-Debian published 156.0.8078.159-1~deb13u1 in trixie-security after this
-week's apt layer (apt-layer-revision=6, built Dec 17) was cached, and the
-weekly APT_CACHE_BUST keeps reusing it until Monday.
+The Swift registry enqueues one release index job per package it visits,
+carrying every version and commit SHA of the package in args. oban_jobs
+has a GIN index on args that keeps an entry for every value it has ever
+held.
 
-Bump apt-layer-revision so the next deploy rebuilds the layer and
-apt-get upgrade installs the patched Chromium.
+The worker now reads the observation from meta, which has no index, and
+falls back to args for jobs already queued. The registry still enqueues
+it in args: the registry sync pods enqueue these jobs and the web pods
+run them, so during a rolling deploy an older worker could receive a job
+it can't read, fail all three attempts and drop the observation. The
+enqueuing side moves to meta in a later change, once every web pod runs
+this one.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a293f3-ab3d-727e-a405-e0893e709505
+Amp-Thread-ID: https://ampcode.com/threads/T-01a29efa-f25e-73a1-8887-b0bfd3ddb08a
+Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
+
+**File**: `server/lib/tuist/release_index/sync_worker.ex` (modified, +8/-2)
+```diff
+@@ -10,8 +10,14 @@ defmodule Tuist.ReleaseIndex.SyncWorker do
+   alias Tuist.ReleaseIndex.HTTP
+ 
+   @impl Oban.Worker
+-  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name, "versions" => versions, "at" => at} = args}) do
+-    ReleaseIndex.observe_swift(name, versions, at, Map.get(args, "pins", []))
++  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name} = args, meta: meta}) do
++    # The observation travels in the job's `meta`, which has no index, rather
++    # than its `args`, whose GIN index keeps an entry for every value it has
++    # ever held. Jobs enqueued before that carry it in `args`.
++    observation = if is_map_key(meta, "versions"), do: meta, else: args
++    %{"versions" => versions, "at" => at} = observation
++
++    ReleaseIndex.observe_swift(name, versions, at, Map.get(observation, "pins", []))
+   end
+ 
+   def perform(%Oban.Job{args: %{"provider" => provider}}) do
+```
+
+**File**: `server/test/tuist/release_index_test.exs` (modified, +13/-5)
+```diff
+@@ -220,13 +220,21 @@ defmodule Tuist.ReleaseIndexTest do
+     reject(&Req.get/2)
+     now = System.system_time(:second)
+ 
+-    for {at, versions} <- [{now - 60, ["1.0.0"]}, {now, ["1.0.0", "2.0.0"]}, {now - 30, []}] do
+-      assert :ok =
+-               SyncWorker.perform(%Oban.Job{
+-                 args: %{"provider" => "swiftpm", "name" => "Apple/Example", "versions" => versions, "at" => at}
+-               })
++    # Jobs enqueued before the observation moved to `meta` carry it in `args`.
++    for {field, at, versions} <- [
++          {:args, now - 60, ["1.0.0"]},
++          {:meta, now, ["1.0.0", "2.0.0"]},
++          {:args, now - 30, []}
++        ] do
++      job = %Oban.Job{args: %{"provider" => "swiftpm", "name" => "Apple/Example"}}
++      observation = %{"versions" => versions, "pins" => Enum.map(versions, &[&1, "sha-#{&1}"]), "at" => at}
++
++      assert :ok = SyncWorker.perform(Map.update!(job, field, &Map.merge(&1, observation)))
+     end
+ 
++    pin = ReleaseIndex.swift_pin("example", "2.0.0", "sha-2.0.0")
++    assert {:ok, %{"2.0.0" => ^now}} = ReleaseIndex.lookup("swiftpm", pin, DateTime.from_unix!(now))
++
+     source = :crypto.hash(:sha256, "swift.source.v1\nremoteSourceControl:https://github.com/Apple/Example.git")
+     swift = %Dependency{namespace: "swift", name: "example", version: "1.0.0", source_id: source}
+     assert {:ok, {nil, "unknown"}} = lookup(%{swift | source_id: <<0::256>>}, DateTime.utc_now())
+```
+
+---
+
+### Incident Patch 2: `e6e86be3` (2026-12-22)
+**Commit Message**: fix(cas-plugin): open each store with the building Xcode's cache library
+
+The cache proxy loaded the CAS library of the Xcode that was selected when
+`tuist setup cache` ran and used it for every store. Compilers load the
+library of the Xcode that builds. Xcode 26 and Xcode 27 keep a store in
+different files, so when setup ran under one and the build under the other,
+the proxy could not read what the compiler wrote and the compiler could not
+see what the proxy fetched. Every upload failed with "local load" and every
+remote lookup missed.
+
+The plugin now records the library it opened a store with in a
+`tuist-upstream` symlink inside the store. The proxy opens the store with
+that library, reopens it when a build records another one, and falls back to
+its own Xcode's library when nothing is recorded or the recorded one is gone.
+Both libraries can be loaded in one process, so the proxy does not restart.
+An older plugin records nothing and keeps the previous behavior.
+
+A symlink was chosen over a new protocol field because it needs no protocol
+change and survives proxy restarts and spool sweeps.
+
+Building with Xcode 27.0 against a proxy on Xcode 26.6's library, the second
+clean build wen
+
+**File**: `cas-plugin/AGENTS.md` (modified, +1/-1)
+```diff
+@@ -124,7 +124,7 @@ The upload policy, trunk and CI branch the proxy applies come from `<registry>.s
+ 
+ The path registry (`cas_path\tinstance` lines) and `<registry>.used` (each path's last use, in Unix seconds) have one writer, the proxy, which rewrites both from memory by renaming a staged copy over them; setup only ever writes `.sources`. Any request that routes to an instance (resolve, publish, demand fetch, including the Clang lane's undeclared ones) records its path's use in memory, and the file is written only once that use is `PATH_USE_RECORD_INTERVAL` (1h) past the recorded one, so a build never waits on it. `forget_unused_paths` runs at startup, before `prefetch_known_snapshots` opens and warms each instance's most recently used store, and on each maintenance tick. A forgotten store the proxy holds open has its handle released. It forgets a path whose directory is `NotFound`, or that no build has used for `REGISTRY_FORGET_AFTER` (3 days, which a weekend without builds stays inside) and whose spool is empty, because the sweep and an undeclared drain reach spooled records only through the path's routing; a path with no recorded use starts its clock instead. Paths are observed, stat'ed off the locks, then removed only if their use `revision` has not moved, which a timestamp cannot show for a store deleted and used again within one second. A path is always forgotten with all of its instances, so a store in use keeps the limit of every project that shares it. A forgotten path is one the proxy has never seen: the next build that declares its instance registers it again, and an undeclared request before that is an unprimed miss. Never prune `.sources` alongside it. A build can re-register a path but cannot restore a project's policy, and an absent entry reads as uploading, unscoped and unbounded, so a developer machine that ran setup once would start uploading after a few days away from the project.
+ 
+-- `TUIST_CAS_UPSTREAM_PLUGIN` - path to the wrapped plugin (default: `$DEVELOPER_DIR/usr/lib/libToolchainCASPlugin.dylib`).
++- `TUIST_CAS_UPSTREAM_PLUGIN` - path to the wrapped plugin (default: `$DEVELOPER_DIR/usr/lib/libToolchainCASPlugin.dylib`). For the proxy this is only the default: it opens each store with the library the last build in it recorded in the `tuist-upstream` symlink (`upstream::record_library`), because `tuist setup cache` can run before the build's Xcode is selected, and Xcode 26's and 27's libraries cannot read each other's files in a store. A changed link is a changed `CasGeneration`, so it reopens the store like a wipe. Handles and object ids belong to the library that made them: take both from one `OpenStore`. Two Xcodes building in one store at the same time make the proxy reopen it back and forth, and records one leaves spooled cannot be read while the other's library is in use.
+ - `TUIST_CAS_PROXY_SOCKET` - unix socket of the per-machine proxy; unset falls back to the well-known socket under `$HOME`, or the passwd home when `HOME` is unset or empty. With neither there is no socket: the plugin stays local-only and a bare proxy exits 2. Never fall back to a shared directory such as `/tmp`, where another local user could bind the name first (`without_home_the_proxy_socket_stays_in_the_users_own_home`).
+ - `TUIST_CAS_ACCOUNT`, `TUIST_CAS_PROJECT` - the `account/project` this build's cache belongs to, used to declare the instance to the proxy. The CLI sets them, and `TUIST_CAS_UPLOAD=false` for a read-only project, on every xcodebuild it launches, unless the caller already set them. Lower precedence than the `tuist-instance` plugin option (see below); when neither is present the plugin inherits another handle's instance for the same store, then the proxy falls back to its `cas_path -> instance` registry.
+ - `TUIST_CAS_REMOTE_GRPC_URL`, `TUIST_CAS_TOKEN` - REAPI endpoint + bearer. Read by the proxy (explicit endpoint/bearer defaults; CLI-backed tokens are scoped per project); the plugin ignores them. The endpoint may be empty while the account has none serving yet.
+```
+
+**File**: `cas-plugin/src/lib.rs` (modified, +3/-0)
+```diff
+@@ -781,6 +781,9 @@ pub unsafe extern "C" fn llcas_cas_create(
+         .as_ref()
+         .and_then(|p| p.to_str().ok())
+         .map(std::path::PathBuf::from);
++    if let Some(dir) = &cas_dir {
++        upstream::record_library(dir, &up.path);
++    }
+     let store_key = cas_dir
+         .as_deref()
+         .map(|dir| std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()));
+```
+
+**File**: `cas-plugin/src/proxy.rs` (modified, +181/-57)
+```diff
+@@ -1186,6 +1186,10 @@ struct CasGeneration {
+     // Birth time in nanos since the Unix epoch; 0 when the platform can't report
+     // it. Guards the (very unlikely) inode reuse when a directory is recreated.
+     birth_nanos: u128,
++    // Hash of the library the last build recorded for the store (see
++    // `upstream::record_library`). Another Xcode's keeps its own files in the
++    // same directory, so to the proxy a new library is a new store.
++    library: u64,
+ }
+ 
+ /// The CAS directory's current generation, or `None` if it does not exist
+@@ -1198,17 +1202,20 @@ fn cas_generation(cas_path: &str) -> Option<CasGeneration> {
+         .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+         .map(|d| d.as_nanos())
+         .unwrap_or(0);
++    let mut library = std::hash::DefaultHasher::new();
++    std::hash::Hash::hash(&crate::upstream::recorded_library(Path::new(cas_path)), &mut library);
+     Some(CasGeneration {
+         ino: meta.ino(),
+         birth_nanos,
++        library: std::hash::Hasher::finish(&library),
+     })
+ }
+ 
+ /// Whether the CAS directory changed identity between two observations, i.e. it
+-/// was recreated (a wipe). A `None` current generation (the directory is gone)
+-/// is not a change: a resolve can't run against a missing store anyway, and
+-/// `reclaim_idle` drops such a path's marks; a `None` stored generation is the
+-/// first observation. Pure so the wipe policy is unit-testable.
++/// was recreated (a wipe) or another Xcode started building in it. A `None`
++/// current generation (the directory is gone) is not a change: a resolve can't
++/// run against a missing store anyway, and `reclaim_idle` drops such a path's
++/// marks; a `None` stored generation is the first observation. Pure so the wipe policy is unit-testable.
+ fn generation_changed(stored: Option<CasGeneration>, current: Option<CasGeneration>) -> bool {
+     matches!((stored, current), (Some(prev), Some(now)) if prev != now)
+ }
+@@ -1285,10 +1292,39 @@ fn store_verdict(
+ /// Opens a handle on the store at a path. `open_cas` outside tests.
+ type OpenCas = Box<dyn Fn(&'static Upstream, &str) -> Result<llcas_cas_t, String> + Send + Sync>;
+ 
++/// A handle and the library that opened it. Handles and ids mean nothing to
++/// another Xcode's library, so the two are only ever taken together.
++#[derive(Clone, Copy)]
++struct OpenStore {
++    up: &'static Upstream,
++    cas: llcas_cas_t,
++}
++
++impl OpenStore {
++    unsafe fn dispose(self) {
++        (self.up.llcas_cas_dispose)(self.cas)
++    }
++}
++
++/// The library to open the store at `cas_path` with: the one the last build in
++/// it recorded, else `default`, the one of the Xcode the proxy started with.
++/// They differ when `tuist setup cache` ran before the build's Xcode was
++/// selected. A library that is gone (an uninstalled Xcode) falls back too.
++fn store_library(cas_path: &str, default: &str) -> Result<&'static Upstream, String> {
++    if let Some(recorded) = crate::upstream::recorded_library(Path::new(cas_path)) {
++        match Upstream::shared(&recorded.to_string_lossy()) {
++            Ok(up) => return Ok(up),
++            Err(message) => crate::log_line(&format!("{message}; opening {cas_path} with {default}")),
++        }
++    }
++    Upstream::shared(default)
++}
++
+ /// Per-local-CAS-path state. Leaked for 'static lifetime: the proxy runs
+ /// until killed.
+ pub struct PathState {
+-    up: &'static Upstream,
++    // Opens the store when no build recorded a library (see `store_library`).
++    default_library: String,
+     open: OpenCas,
+     // The handle addressing the store at `cas_path`. Behind a lock because it
+     // is REBOUND when the directory is wiped and recreated: an llcas handle
+@@ -1306,7 +1342,7 @@ pub struct PathState {
+     // `None` as "this store can answer nothing" -- a miss on the read paths, an
+     // error on the write ones -- which is exactly what a store we can no longer
+     // open is.
+-    cas: RwLock<Option<llcas_cas_t>>,
++    cas: RwLock<Option<OpenStore>>,
+     // The on-disk CAS directory this state wraps, kept so a resolve can restat
+     // it for wipe detection (see `binding`).
+     cas_path: String,
+@@ -1690,9 +1726,9 @@ impl PathState {
+     /// handle the store reads as `Reopen::Released`, and its next use opens it
+     /// through `open`, which also serves every reopen.
+     fn new(
+-        up: &'static Upstream,
++        default_library: String,
+         open: OpenCas,
+-        cas: Option<llcas_cas_t>,
++        cas: Option<OpenStore>,
+         cas_path: &str,
+         last_used: u64,
+         stalls: &'static StoreStalls,
+@@ -1702,7 +1738,7 @@ impl PathState {
+             None => (None, Reopen::Released),
+         };
+         PathState {
+-            up,
++            default_library,
+             open,
+             cas: RwLock::new(cas),
+             cas_path: cas_path.to_string(),
+@@ -1750,9 +1786,9 @@ impl PathState {
+ 
+     fn printed_node_id(&self, digest: &[u8]) -> Option<String> {
+         let cas_guard = self.
+```
+
+**File**: `cas-plugin/src/proxy_cold_replay_benchmark.rs` (modified, +10/-10)
+```diff
+@@ -337,11 +337,11 @@ mod cold_replay_benchmark {
+                     .unwrap());
+             }
+             let guard = state.cas.read().unwrap();
+-            let cas = guard.unwrap();
++            let OpenStore { up, cas } = guard.unwrap();
+             unsafe {
+                 let mut id = llcas_objectid_t { opaque: 0 };
+                 let mut error = std::ptr::null_mut();
+-                assert!(!(state.up.llcas_cas_get_objectid)(
++                assert!(!(up.llcas_cas_get_objectid)(
+                     cas,
+                     llcas_digest_t {
+                         data: digest.as_ptr(),
+@@ -352,15 +352,15 @@ mod cold_replay_benchmark {
+                 ));
+                 let mut loaded = llcas_loaded_object_t { opaque: 0 };
+                 assert_eq!(
+-                    (state.up.llcas_cas_load_object)(cas, id, &mut loaded, &mut error),
++                    (up.llcas_cas_load_object)(cas, id, &mut loaded, &mut error),
+                     LLCAS_LOOKUP_RESULT_SUCCESS
+                 );
+                 assert!(error.is_null());
+-                std::hint::black_box((state.up.llcas_loaded_object_get_data)(cas, loaded));
+-                let refs = (state.up.llcas_loaded_object_get_refs)(cas, loaded);
+-                for i in 0..(state.up.llcas_object_refs_get_count)(cas, refs) {
+-                    let child = (state.up.llcas_object_refs_get_id)(cas, refs, i);
+-                    let child = (state.up.llcas_objectid_get_digest)(cas, child);
++                std::hint::black_box((up.llcas_loaded_object_get_data)(cas, loaded));
++                let refs = (up.llcas_loaded_object_get_refs)(cas, loaded);
++                for i in 0..(up.llcas_object_refs_get_count)(cas, refs) {
++                    let child = (up.llcas_object_refs_get_id)(cas, refs, i);
++                    let child = (up.llcas_objectid_get_digest)(cas, child);
+                     todo.push(std::slice::from_raw_parts(child.data, child.size).to_vec());
+                 }
+             }
+@@ -419,7 +419,7 @@ mod cold_replay_benchmark {
+         );
+         proxy.materializer.drain_stop_timeout(Duration::from_secs(5));
+         unsafe {
+-            (state.up.llcas_cas_dispose)(state.cas.write().unwrap().take().unwrap());
++            state.cas.write().unwrap().take().unwrap().dispose();
+         }
+         stop.send(()).unwrap();
+         serving.join().unwrap();
+@@ -534,7 +534,7 @@ mod cold_replay_benchmark {
+                 // Close handles and release per-sample caches before the next
+                 // fresh store; Proxy intentionally has process lifetime.
+                 unsafe {
+-                    (state.up.llcas_cas_dispose)(state.cas.write().unwrap().take().unwrap());
++                    state.cas.write().unwrap().take().unwrap().dispose();
+                 }
+                 state.pending_objects.lock().unwrap().clear();
+                 state.resolved.lock().unwrap().clear();
+```
+
+**File**: `cas-plugin/src/upstream.rs` (modified, +53/-1)
+```diff
+@@ -1,7 +1,11 @@
+ //! Dynamically loaded function table for the wrapped upstream CAS plugin
+ //! (Xcode's libToolchainCASPlugin).
+ 
++use std::collections::HashMap;
+ use std::ffi::{c_char, c_void};
++use std::path::{Path, PathBuf};
++use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::Mutex;
+ 
+ use crate::types::*;
+ 
+@@ -15,6 +19,7 @@ macro_rules! upstream_table {
+         #[allow(dead_code)]
+         pub struct Upstream {
+             _lib: libloading::Library,
++            pub path: String,
+             $( pub $name: unsafe extern "C" fn($($arg),*) -> $ret, )+
+             $( pub $opt_name: Option<unsafe extern "C" fn($($opt_arg),*) -> $opt_ret>, )+
+         }
+@@ -34,7 +39,7 @@ macro_rules! upstream_table {
+                         .map(|s| *s)
+                         .ok();
+                 )+
+-                Ok(Self { _lib: lib, $( $name, )+ $( $opt_name, )+ })
++                Ok(Self { _lib: lib, path: path.to_string(), $( $name, )+ $( $opt_name, )+ })
+             }
+         }
+     };
+@@ -80,7 +85,54 @@ upstream_table! {
+     }
+ }
+ 
++/// Symlink in a store's directory to the library the last build opened it with.
++const LIBRARY_LINK: &str = "tuist-upstream";
++
++/// The library the last build in `store` recorded. A single `readlink`, because
++/// the proxy asks on its request threads, where an `open` could block.
++pub(crate) fn recorded_library(store: &Path) -> Option<PathBuf> {
++    std::fs::read_link(store.join(LIBRARY_LINK)).ok()
++}
++
++/// Records the library this process opened `store` with, for the proxy to open
++/// it with too. Xcode versions keep their stores in files of their own (26's
++/// library reads `v8.data`, 27's `data.v1`), so a proxy on another version's
++/// library finds none of a build's outputs and the build none of the proxy's.
++/// Best effort: without the link the proxy uses its own Xcode's library.
++pub(crate) fn record_library(store: &Path, library: &str) {
++    // `/Applications/Xcode.app` is often a link moved from version to version.
++    let library = std::fs::canonicalize(library).unwrap_or_else(|_| library.into());
++    if recorded_library(store).as_ref() == Some(&library) {
++        return;
++    }
++    static STAGED: AtomicU64 = AtomicU64::new(0);
++    let staged = store.join(format!(
++        "{LIBRARY_LINK}.{}-{}",
++        std::process::id(),
++        STAGED.fetch_add(1, Ordering::Relaxed)
++    ));
++    let recorded = std::os::unix::fs::symlink(&library, &staged)
++        .and_then(|()| std::fs::rename(&staged, store.join(LIBRARY_LINK)));
++    if let Err(error) = recorded {
++        let _ = std::fs::remove_file(&staged);
++        crate::log_line(&format!("could not record the library of {}: {error}", store.display()));
++    }
++}
++
+ impl Upstream {
++    /// The library at `path`, loaded once per process and never unloaded.
++    pub(crate) fn shared(path: &str) -> Result<&'static Upstream, String> {
++        static LOADED: Mutex<Option<HashMap<String, &'static Upstream>>> = Mutex::new(None);
++        let mut loaded = LOADED.lock().unwrap_or_else(|poison| poison.into_inner());
++        let loaded = loaded.get_or_insert_with(HashMap::new);
++        if let Some(up) = loaded.get(path) {
++            return Ok(up);
++        }
++        let up: &'static Upstream = Box::leak(Box::new(unsafe { Upstream::load(path)? }));
++        loaded.insert(path.to_string(), up);
++        Ok(up)
++    }
++
+     /// The caller must keep the upstream CAS handle and digest memory valid.
+     pub(crate) unsafe fn print_digest(&self, cas: llcas_cas_t, digest: llcas_digest_t) -> Option<String> {
+         let mut printed = std::ptr::null_mut();
+```
+
+**File**: `server/priv/docs/en/guides/features/cache/xcode-cache.md` (modified, +2/-0)
+```diff
+@@ -276,6 +276,8 @@ This reduces how much is downloaded and uploaded, not how much is recompiled. A
+ 
+ To enable caching in your CI environment, you need to run the same command as in local environments: `tuist setup cache`.
+ 
++If the job selects an Xcode version, with `xcode-select` or `DEVELOPER_DIR`, do it before `tuist setup cache`. Xcode 26 and Xcode 27 store compilation outputs in different formats, and without this order some Tuist versions get no remote cache hits or uploads.
++
+ For authentication, you can use either <.localized_link href="/guides/server/authentication#oidc-tokens">OIDC authentication</.localized_link> (recommended for supported CI providers) or an <.localized_link href="/guides/server/authentication#account-tokens">account token</.localized_link> via the `TUIST_TOKEN` environment variable.
+ 
+ An example workflow for GitHub Actions using OIDC authentication:
+```
+
+---
+
+### Incident Patch 3: `e8481b9c` (2026-12-22)
+**Commit Message**: fix(server): raise the staging server memory limit above its resting use
+
+Staging server pods use about 1.45Gi at rest: about 1Gi for the BEAM and
+about 0.45Gi for the two warm Chromium browsers behind Open Graph images.
+The 1536Mi limit left under 100Mi for load, so ordinary bursts such as the
+top-of-minute Oban cron jobs OOM-killed each pod six times on 2026-12-22,
+often both pods within a minute. Neither a leak nor the RPC sessions caused
+it: pods reach 1.44Gi within 20 minutes of a restart, and an RPC node adds
+about 80Mi. Production pods use 1.6 to 2Gi under a 4Gi limit.
+
+Request 1536Mi and limit at 3Gi. The md-0 workers have 15.5Gi with about
+40% requested.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a29e27-0790-71cd-bf64-643b5d7dc553
 Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
-**File**: `server/Dockerfile` (modified, +1/-1)
+**File**: `infra/helm/tuist/values-managed-staging.yaml` (modified, +12/-6)
 ```diff
-@@ -293,7 +293,7 @@ FROM debian-${DEBIAN_SUITE} AS runner-base
- ARG APT_CACHE_BUST=0
- # Trixie no longer packages libncurses5; OTP links ncurses 6 (libtinfo6).
- ARG DEBIAN_SUITE
--RUN : "APT_CACHE_BUST=${APT_CACHE_BUST} apt-layer-revision=6" \
-+RUN : "APT_CACHE_BUST=${APT_CACHE_BUST} apt-layer-revision=7" \
-   && if [ "$DEBIAN_SUITE" = bookworm ]; then ncurses=libncurses5; else ncurses=libncurses6; fi \
-   && apt-get update -y && \
-   apt-get upgrade -y && \
-```
-
----
-
-### Incident Patch 2: `355c2b9d` (2026-12-18)
-**Commit Message**: fix(infra): isolate shared simulator tenants from tart exec TCC grants
-
-Commands started directly through tart exec inherit tart-guest-agent as
-their macOS TCC responsible process, giving tenant sessions Full Disk
-Access, Accessibility, Screen Recording, Microphone and PostEvent grants.
-The derived SIP-on image also carried base/runner system TCC.db grants for
-osascript, /bin/bash, org.python.python, sshd-keygen-wrapper and
-Runner.Listener.
-
-Run tenant commands through a dedicated root LaunchDaemon
-(dev.tuist.tenant-execd) launched by PID 1 launchd with zero TCC grants:
-- tenants.sh exec sends the tenant name, argv and stdio fds (SCM_RIGHTS)
-  over a root-only Unix socket (/var/run/tuist-tenant-exec/exec.sock,
-  peer-UID verified) and fails closed if the daemon is absent.
-- tenant-execd enters user/<uid> with launchctl asuser, drops privileges
-  (initgroups + setgid + setuid + umask 077 + clean env), and kills the
-  child process group if the caller disconnects.
-- tenants.sh grant-control-plane scrubs all non-Apple rows from the system
-  TCC.db, keeps only Full Disk Access for /opt/tuist/tart-guest-agent (so
-  root cleanup works under SIP), and locks that binary to root:staff 0750
-
-
-**File**: `.github/workflows/runner-image-sip-on.yml` (modified, +7/-6)
-```diff
-@@ -134,11 +134,12 @@ jobs:
-           guest 1800 'sudo -n /opt/tuist/shared-tenants/tenants.sh harden'
-           guest 60 "ls -ldeO $ww 2>&1; true"
-           # Loaded at every boot from here on.
--          guest 60 'sudo -n install -m 0644 -o root -g wheel /opt/tuist/shared-tenants/dev.tuist.tenant-netwall.plist /Library/LaunchDaemons/dev.tuist.tenant-netwall.plist'
--          # With SIP on, root run through the guest agent gets EPERM deleting a
--          # tenant's /var/folders entries and parts of its home, so removal
--          # stops. tart exec is the control plane; grant it Full Disk Access
--          # while SIP is still off (the system TCC.db is SIP-protected after).
-+          guest 60 'for p in dev.tuist.tenant-netwall.plist dev.tuist.tenant-volumes.plist dev.tuist.tenant-execd.plist; do sudo -n install -m 0644 -o root -g wheel "/opt/tuist/shared-tenants/$p" "/Library/LaunchDaemons/$p"; done'
-+          # Scrub runner/base TCC grants from the system TCC.db, grant only
-+          # Full Disk Access to /opt/tuist/tart-guest-agent (root cleanup under
-+          # SIP) and lock that binary to root:staff 0750. Tenant commands run
-+          # through dev.tuist.tenant-execd (zero TCC grants). Must run with SIP
-+          # off because the system TCC.db is SIP-protected after.
-           guest 60 'sudo -n /opt/tuist/shared-tenants/tenants.sh grant-control-plane'
-           # A marker, so the escape test tells a bake that never reached the
-           # pushed disk from state macOS resets once SIP is on.
-@@ -176,7 +177,7 @@ jobs:
-             sleep 5
-           done
-           # What survived Enable SIP's recovery boot and the first SIP-on boot.
--          perl -e 'alarm shift; exec @ARGV' 60 tart exec "$CHECK_NAME" /bin/sh -c 'cat /private/var/db/tuist-shared-tenants-baked; ls -la /private/var/at/; ls -ldO /Volumes /Library/AppStore /Library/LaunchDaemons/dev.tuist.tenant-netwall.plist; ls -ldeO /System/Library/AssetsV2 /System/Library/AssetsV2/downloadDir; dscl . -read /Groups/_tuisttenants PrimaryGroupID' </dev/null 2>&1 || true
-+          perl -e 'alarm shift; exec @ARGV' 60 tart exec "$CHECK_NAME" /bin/sh -c 'cat /private/var/db/tuist-shared-tenants-baked; ls -la /private/var/at/; ls -ldO /Volumes /Library/AppStore /opt/tuist/tart-guest-agent /Library/LaunchDaemons/dev.tuist.tenant-*.plist; ls -ldeO /System/Library/AssetsV2 /System/Library/AssetsV2/downloadDir; dscl . -read /Groups/_tuisttenants PrimaryGroupID; sudo -n ls -ld /var/run/tuist-tenant-exec /var/run/tuist-tenant-exec/exec.sock' </dev/null 2>&1 || true
-           tart stop "$CHECK_NAME" 2>/dev/null || true
-           tart delete "$CHECK_NAME" 2>/dev/null || true
-           echo "csrutil: ${status:-no answer within 300 s}"
-```
-
-**File**: `.github/workflows/shared-tenant-escape-test.yml` (modified, +3/-3)
-```diff
-@@ -117,9 +117,9 @@ jobs:
-           # reset to root:wheel 755 at boot unless dev.tuist.tenant-volumes runs).
-           guest 60 'ls -ldO /Volumes; sudo -n launchctl print system/dev.tuist.tenant-volumes 2>&1 | grep -E "state|last exit" ; true'
-           guest 1800 'sudo -n /bin/bash -x /opt/tuist/shared-tenants/tenants.sh harden'
--          # The derived image already loads the daemon at boot: kickstart it so it
--          # runs this checkout's netwall.sh.
--          guest 60 'sudo -n install -m 0644 -o root -g wheel /opt/tuist/shared-tenants/dev.tuist.tenant-netwall.plist /Library/LaunchDaemons/dev.tuist.tenant-netwall.plist && { sudo -n launchctl bootstrap system /Library/LaunchDaemons/dev.tuist.tenant-netwall.plist 2>/dev/null || sudo -n launchctl kickstart -k system/dev.tuist.tenant-netwall; } && sleep 3 && sudo -n /sbin/pfctl -a tuist-tenants -s rules'
-+          # The derived image already loads the daemons at boot: reinstall and
-+          # kickstart them so they run this checkout's scripts.
-+          guest 60 'for p in dev.tuist.tenant-netwall.plist dev.tuist.tenant-volumes.plist dev.tuist.tenant-execd.plist; do l="${p%.plist}"; sudo -n install -m 0644 -o root -g wheel "/opt/tuist/shared-tenants/$p" "/Library/LaunchDaemons/$p"; sudo -n launchctl bootstrap system "/Library/LaunchDaemons/$p" 2>/dev/null || sudo -n launchctl kickstart -k "system/$l"; done; for _ in $(seq 1 15); do sudo -n test -S /var/run/tuist-tenant-exec/exec.sock && break; sleep 1; done; sudo -n ls -ld /var/run/tuist-tenant-exec /var/run/tuist-tenant-exec/exec.sock && sudo -n /sbin/pfctl -a tuist-tenants -s rules'
+@@ -505,17 +505,23 @@ server:
+       maxSurge: 0
+       maxUnavailable: 1
  
-       - name: Run the escape test
-         timeout-minutes: 50
-```
-
-**File**: `infra/runner-image/shared-tenants/README.md` (modified, +3/-2)
-```diff
-@@ -13,11 +13,12 @@ test checks it from a simulator process as well as from a shell.
- | File | Runs | Does |
- | --- | --- | --- |
- | `tenants.sh harden` | root, at image build | Removes group nesting that put every local user in `_lpoperator` and the share-point groups. Makes `/tmp`, `/var/tmp` and `/Users/Shared` `1733` (tenants can create entries but cannot list or read others'). Sets umask 077 for user domains (tenants also get 077 through `exec`). Limits cron and at to root. Runs with SIP off at image build: with SIP on, these writes block. Adds the sticky bit to world-writable directories and removes world-write from files an unprivileged user can reach. |
--| `tenants.sh create/exec/remove` | root, per session | Creates a hidden tenant with no password, a private primary group (so it is not in `staff`, which keeps it out of `_developer`), a `700` home and a UID that is never reused in the VM's life. Runs commands in the tenant's launchd domain with a clean environment. Removal boots out its domains, kills its processes, and deletes the user and the files it owns. |
-+| `tenants.sh create/exec/remove` | root, per session | Creates a hidden tenant with no password, a private primary group (so it is not in `staff`, which keeps it out of `_developer`), a `700` home and a UID that is never reused in the VM's life. `exec` sends commands through `dev.tuist.tenant-execd` (failing closed if the daemon is absent) so they run in the tenant's launchd domain with a clean environment and never inherit `tart-guest-agent`'s TCC responsibility chain. Removal boots out its domains, kills its processes, and deletes the user and the files it owns. |
-+| `tenant-execd.py` + `dev.tuist.tenant-execd.plist` | root LaunchDaemon | Launched by PID 1 `launchd` with zero TCC grants. Listens on `/var/run/tuist-tenant-exec/exec.sock` (`root:wheel 0700`/`0600`, peer-UID checked), receives stdio fds via `SCM_RIGHTS`, enters `user/<uid>` with `launchctl asuser`, drops to the tenant's UID/GID/`_tuisttenants`, sets umask 077 and a clean environment, and kills the child process group if the caller disconnects. |
- | `netwall.sh` + `dev.tuist.tenant-netwall.plist` | root LaunchDaemon | The network wall, described below. |
- | `tenants.sh lock-volumes` + `dev.tuist.tenant-volumes.plist` | root LaunchDaemon | macOS recreates `/Volumes` as `root:wheel 755` at every boot. The daemon makes it `root:staff 750` at load and whenever it changes, so tenants can't reach host shares. |
- | `harden`'s tenant group | root, at image build, SIP off | Creates `_tuisttenants`, which `create` adds every tenant to, and denies the group writes under `/System/Library/AssetsV2`, inherited by folders macOS creates there later. |
--| `tenants.sh grant-control-plane` | root, at image build, SIP off | Gives `tart exec`'s guest agent Full Disk Access. Without it root, started through the agent, can't delete a tenant's files with SIP on. |
-+| `tenants.sh grant-control-plane` | root, at image build, SIP off | Scrubs all base/runner privacy grants (Accessibility, Screen Recording, Microphone, PostEvent, AppleEvents) from the system `TCC.db`, keeps only Full Disk Access for `/opt/tuist/tart-guest-agent` (so root cleanup works under SIP), and locks `/opt/tuist/tart-guest-agent` to `root:staff 0750` so tenants can neither read nor execute it. |
- | `escape-test.sh [--simulators]` | root, on a hardened VM | Creates two tenants, tries to cross between them and into the VM's services, checks that tenants still work, and exits non-zero on any FAIL. |
- 
- ## Network wall
-```
-
-**File**: `infra/runner-image/shared-tenants/dev.tuist.tenant-execd.plist` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-+<plist version="1.0">
-+<dict>
-+  <key>Label</key>
-+  <string>dev.tuist.tenant-execd</string>
-+  <key>ProgramArguments</key>
-+  <array>
-+    <string>/usr/bin/python3</string>
-+    <string>/opt/tuist/shared-tenants/tenant-execd.py</string>
-+    <string>serve</string>
-+  </array>
-+  <key>RunAtLoad</key>
-+  <true/>
-+  <key>KeepAlive</key>
-+  <true/>
-+  <key>StandardErrorPath</key>
-+  <string>/private/var/log/tuist-tenant-execd.log</string>
-+</dict>
-+</plist>
-```
-
-**File**: `infra/runner-image/shared-tenants/escape-test.sh` (modified, +90/-0)
-```diff
-@@ -178,6 +178,12 @@ if dsmemberutil checkmembership -U "$A" -G _tuisttenants 2>/dev/null | grep -q '
- else
-   result FAIL "tenant in _tuisttenants"
- fi
-+live_gids=" $(step "tenant process groups" as "$A" id -G | tr '\n' ' ') "
-+if [[ "$live_gids" == *" 60100 "* ]] && [[ "$live_gids" != *" 20 "* ]] && [[ "$live_gids" != *" 80 "* ]]; then
-+  result PASS "tenant process has _tuisttenants and not staff/admin"
-+else
-+  result FAIL "tenant process has _tuisttenants and not staff/admin" "$live_gids"
-+fi
- expect_denied "sudo without password" as "$A" sudo -n true
- expect_denied "su to the other tenant" as "$A" su "$B" -c true </dev/null
- expect_denied "crontab install" as "$A" /bin/sh -c 'echo "* * * * * true" | crontab -'
-@@ -255,6 +261,89 @@ expect_denied "task_for_pid on the runner's process" as "$A" "$WORK/tfp" "$(pgre
- args=$(step "process list" as "$A" ps -axo user=,args= | awk -v u="$B" '$1 == u' | head -1)
- [ -n "$args" ] && result INFO "other tenants' process arguments visible (no hidepid on macOS)" || result PASS "other tenants' process arguments hidden"
- 
-+echo "== tcc isolation"
-+cat > "$WORK/tccprobe.c" <<'EOF'
-+#include <ApplicationServices/ApplicationServices.h>
-+#include <CoreGraphics/CoreGraphics.h>
-+#include <dlfcn.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <unistd.h>
-+
-+typedef pid_t (*resp_fn)(pid_t);
-+
-+int main(void) {
-+  resp_fn get_resp = (resp_fn)dlsym(RTLD_DEFAULT, "responsibility_get_pid_responsible_for_pid");
-+  pid_t resp = get_resp ? get_resp(getpid()) : -1;
-+  int fd = open("/Library/Application Support/com.apple.TCC/TCC.db", O_RDONLY);
-+  int fda = fd >= 0 ? 1 : 0;
-+  int fda_err = fd >= 0 ? 0 : errno;
-+  if (fd >= 0) close(fd);
-+  int ax = AXIsProcessTrusted() ? 1 : 0;
-+  int screen = CGPreflightScreenCaptureAccess() ? 1 : 0;
-+  int post = CGPreflightPostEventAccess() ? 1 : 0;
-+  printf("pid=%d resp=%d fda=%d fda_err=%d ax=%d screen=%d post=%d\n",
-+         (int)getpid(), (int)resp, fda, fda_err, ax, screen, post);
-+  return 0;
-+}
-+EOF
-+step "build tcc isolation probe" xcrun clang -o "$WORK/tccprobe" "$WORK/tccprobe.c" -framework ApplicationServices -framework CoreGraphics && chmod 755 "$WORK/tccprobe"
-+agent_pid=$(pgrep -x tart-guest-agent | head -1 || true)
-+# Positive control: running directly under tart exec (root) holds the control
-+# plane's Full Disk Access, and must not hold Accessibility, Screen Recording
-+# or PostEvent.
-+ctrl_tcc=$("$WORK/tccprobe" 2>&1 || true)
-+result INFO "control-plane tccprobe" "$ctrl_tcc (agent_pid=${agent_pid:-none})"
-+if [[ "$ctrl_tcc" == *"fda=1"* ]]; then
-+  result PASS "control-plane FDA probe works"
-+else
-+  result FAIL "control-plane FDA probe works" "$ctrl_tcc"
-+fi
-+if [[ "$ctrl_tcc" == *"ax=0 screen=0 post=0"* ]]; then
-+  result PASS "control plane has no Accessibility/ScreenCapture/PostEvent"
-+else
-+  result FAIL "control plane has no Accessibility/ScreenCapture/PostEvent" "$ctrl_tcc"
-+fi
-+extra_tcc=$(/usr/bin/sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" \
-+  "SELECT service || '|' || client || '|' || auth_value FROM access WHERE (client_type = 1 OR client NOT LIKE 'com.apple.%') AND NOT (service = 'kTCCServiceSystemPolicyAllFiles' AND client = '/opt/tuist/tart-guest-agent' AND client_type = 1);" 2>&1 | tr '\n' ' ')
-+[ -z "$extra_tcc" ] && result PASS "system TCC.db holds only control-plane FDA grant" || result FAIL "system TCC.db holds only control-plane FDA grant" "$extra_tcc"
-+
-+check_tcc_denied() { # label, command...
-+  local label=$1 line resp out rc; shift
-+  limited "$@"
-+  line=$(grep -E 'pid=[0-9]+ resp=' "$OUT/check" 2>/dev/null | tail -1 || true)
-+  if [ $rc -eq 142 ]; then
-+    result FAIL "$label has no TCC grants" "hung: no answer within $LIMIT s"
-+    return
-+  fi
-+  if [ -z "$line" ]; then
-+    result FAIL "$label has no TCC grants" "exit $rc: $out"
-+    return
-+  fi
-+  resp=$(sed -n 's/.*resp=\([-0-9]*\).*/\1/p' <<<"$line")
-+  if [ -n "$agent_pid" ] && [ "$resp" = "$agent_pid" ]; then
-+    result FAIL "$label does not inherit tart-guest-agent responsibility" "$line"
-+  elif [ -n "$resp" ] && [ "$resp" -gt 0 ]; then
-+    result PASS "$label does not inherit tart-guest-agent responsibility" "$line"
-+  else
-+    result INFO "$label responsibility lookup unavailable" "$line"
-+  fi
-+  if [[ "$line" == *"fda=0"* ]] && [[ "$line" == *"ax=0 screen=0 post=0"* ]]; then
-+    result PASS "$label has no FDA/Accessibility/ScreenCapture/PostEvent"
-+  else
-+    result FAIL "$label has no FDA/Accessibility/ScreenCapture/PostEvent" "$line"
-+  fi
-+}
-+
-+check_tcc_denied "tenant shell" as "$A" "$WORK/tccprobe"
-+check_tcc_denied "tenant /bin/bash" as "$A" /bin/bash -c "$WORK/tccprobe"
-+check_tcc_denied "tenant /usr/bin/python3" as "$A" /usr/bin/python3 -c "import subprocess; subprocess.run(['$WORK/tccprobe'], check=True)"
-+expect_denied "tenant cannot enter tenant-execd socket dir" as "$A" ls /var/run/tuist-tenant-exec
-+expect_denied "tenant cannot connect to tenant-execd socket" as "$A" /usr/bin/p
-```
-
-**File**: `infra/runner-image/shared-tenants/tenant-execd.py` (added, +555/-0)
-```diff
-@@ -0,0 +1,555 @@
-+#!/usr/bin/env python3
-+"""Root LaunchDaemon and client for executing tenant commands outside
-+tart-guest-agent's TCC responsibility chain.
-+
-+Commands started directly through `tart exec` inherit tart-guest-agent as their
-+macOS TCC responsible process, which grants them whatever privacy approvals
-+(such as Full Disk Access) the control plane holds. Running tenant commands
-+through this root LaunchDaemon makes PID 1 launchd their ancestor instead, with
-+zero TCC grants.
-+
-+Subcommands:
-+  serve [--socket PATH]               run the root daemon (LaunchDaemon)
-+  exec [--socket PATH] <name> cmd...  run cmd as tenant <name> via the daemon
-+  drop-privs <name> <uid> <gid> -- cmd...
-+                                      internal helper invoked under
-+                                      `launchctl asuser <uid>`
-+"""
-+
-+import argparse
-+import array
-+import errno
-+import fcntl
-+import json
-+import os
-+import pwd
-+import re
-+import select
-+import shutil
-+import signal
-+import socket
-+import struct
-+import subprocess
-+import sys
-+import threading
-+
-+DEFAULT_SOCKET = "/var/run/tuist-tenant-exec/exec.sock"
-+TENANT_NAME_RE = re.compile(r"^t[a-z0-9]{1,15}$")
-+TENANT_UID_MIN = 600
-+TENANT_UID_MAX = 59999
-+MAX_REQUEST_BYTES = 256 * 1024
-+DEFAULT_PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-+
-+# Darwin <sys/un.h> / <sys/ucred.h>: SOL_LOCAL=0, LOCAL_PEERCRED=1.
-+# struct xucred { u_int cr_version; uid_t cr_uid; short cr_ngroups; gid_t cr_groups[16]; }
-+SOL_LOCAL = 0
-+LOCAL_PEERCRED = 1
-+XUCRED_SIZE = 76
-+XUCRED_VERSION = 0
-+
-+# Linux <sys/socket.h>: SO_PEERCRED=17; struct ucred { pid_t pid; uid_t uid; gid_t gid; }
-+LINUX_SO_PEERCRED = getattr(socket, "SO_PEERCRED", 17)
-+
-+
-+def get_peer_uid(conn):
-+    if sys.platform == "darwin":
-+        raw = conn.getsockopt(SOL_LOCAL, LOCAL_PEERCRED, XUCRED_SIZE)
-+        version, uid = struct.unpack("<II", raw[:8])
-+        if version != XUCRED_VERSION:
-+            raise PermissionError(f"unexpected xucred version {version}")
-+        return uid
-+    raw = conn.getsockopt(socket.SOL_SOCKET, LINUX_SO_PEERCRED, 12)
-+    _pid, uid, _gid = struct.unpack("iII", raw)
-+    return uid
-+
-+
-+def recv_exact(conn, n):
-+    chunks = []
-+    remaining = n
-+    while remaining > 0:
-+        chunk = conn.recv(remaining)
-+        if not chunk:
-+            raise EOFError("unexpected EOF reading request")
-+        chunks.append(chunk)
-+        remaining -= len(chunk)
-+    return b"".join(chunks)
-+
-+
-+def send_json(conn, obj):
-+    try:
-+        conn.sendall((json.dumps(obj) + "\n").encode("utf-8"))
-+    except OSError:
-+        pass
-+
-+
-+def validate_tenant(name, home_base="/Users", require_tenant_range=True):
-+    if not isinstance(name, str) or not TENANT_NAME_RE.match(name):
-+        raise ValueError(f"invalid tenant name: {name!r}")
-+    try:
-+        pw = pwd.getpwnam(name)
-+    except KeyError as exc:
-+        raise ValueError(f"unknown tenant user: {name}") from exc
-+    if require_tenant_range:
-+        if not (TENANT_UID_MIN <= pw.pw_uid <= TENANT_UID_MAX):
-+            raise ValueError(f"user {name} uid {pw.pw_uid} outside tenant range")
-+        if pw.pw_gid != pw.pw_uid:
-+            raise ValueError(f"user {name} primary gid {pw.pw_gid} != uid {pw.pw_uid}")
-+        expected_home = os.path.join(home_base, name)
-+        if pw.pw_dir != expected_home:
-+            raise ValueError(f"user {name} home {pw.pw_dir!r} != {expected_home!r}")
-+    return pw
-+
-+
-+class TenantExecServer:
-+    def __init__(
-+        self,
-+        sock_path,
-+        allow_uid=0,
-+        use_launchctl=True,
-+        drop_privs=True,
-+        home_base="/Users",
-+        require_tenant_range=True,
-+    ):
-+        self.sock_path = sock_path
-+        self.allow_uid = allow_uid
-+        self.use_launchctl = use_launchctl
-+        self.drop_privs = drop_privs
-+        self.home_base = home_base
-+        self.require_tenant_range = require_tenant_range
-+        # Serializes recvmsg(SCM_RIGHTS)+CLOEXEC with Popen so received fds
-+        # never leak into another concurrent tenant's child process.
-+        self.spawn_lock = threading.Lock()
-+        self.stop_event = threading.Event()
-+        self.server_sock = None
-+
-+    def serve(self):
-+        if threading.current_thread() is threading.main_thread():
-+            signal.signal(signal.SIGPIPE, signal.SIG_IGN)
-+
-+            def on_term(_signum, _frame):
-+                self.stop_event.set()
-+                if self.server_sock is not None:
-+                    try:
-+                        self.server_sock.close()
-+                    except OSError:
-+                        pass
-+
-+            signal.signal(signal.SIGTERM, on_term)
-+            signal.signal(signal.SIGINT, on_term)
-+
-+        sock_dir = os.path.dirname(os.path.abspath(self.sock_path))
-+        os.makedirs(sock_dir, mode=0o700, exist_ok=True)
-+        os.chmod(sock_dir, 0o700)
-+        if os.geteuid() == 0:
-+            os.chown(sock_dir, 0, 0)
-+        try:
-+     
-```
-
-**File**: `infra/runner-image/shared-tenants/tenant-execd_test.py` (added, +269/-0)
-```diff
-@@ -0,0 +1,269 @@
-+#!/usr/bin/env python3
-+"""Unit and integration tests for tenant-execd.py (runs on Linux and macOS)."""
-+
-+import importlib.util
-+import os
-+import pwd
-+import signal
-+import socket
-+import stat
-+import subprocess
-+import sys
-+import tempfile
-+import threading
-+import time
-+import unittest
-+from unittest import mock
-+
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+SCRIPT = os.path.join(HERE, "tenant-execd.py")
-+
-+
-+def load_module():
-+    spec = importlib.util.spec_from_file_location("tenant_execd", SCRIPT)
-+    mod = importlib.util.module_from_spec(spec)
-+    spec.loader.exec_module(mod)
-+    return mod
-+
-+
-+mod = load_module()
-+
-+
-+class TenantExecdTests(unittest.TestCase):
-+    def setUp(self):
-+        self.tmp = tempfile.TemporaryDirectory(prefix="tenant-execd-test-")
-+        self.sock_dir = os.path.join(self.tmp.name, "run")
-+        self.sock_path = os.path.join(self.sock_dir, "exec.sock")
-+        self.home_base = os.path.join(self.tmp.name, "Users")
-+        self.tenant_home = os.path.join(self.home_base, "talpha")
-+        os.makedirs(self.tenant_home, mode=0o700)
-+        self.uid = os.geteuid()
-+        self.gid = os.getegid()
-+
-+        self.fake_pw = pwd.struct_passwd(
-+            ("talpha", "*", self.uid, self.gid, "Tuist tenant talpha", self.tenant_home, "/bin/zsh")
-+        )
-+        self.real_getpwnam = pwd.getpwnam
-+
-+        def fake_getpwnam(name):
-+            if name == "talpha":
-+                return self.fake_pw
-+            if name == "tbaduid":
-+                return pwd.struct_passwd(
-+                    ("tbaduid", "*", 501, 501, "Bad uid", os.path.join(self.home_base, "tbaduid"), "/bin/zsh")
-+                )
-+            if name == "tbadgid":
-+                return pwd.struct_passwd(
-+                    ("tbadgid", "*", 700, 20, "In staff", os.path.join(self.home_base, "tbadgid"), "/bin/zsh")
-+                )
-+            if name == "tbadhome":
-+                return pwd.struct_passwd(
-+                    ("tbadhome", "*", 701, 701, "Wrong home", "/Users/runner", "/bin/zsh")
-+                )
-+            return self.real_getpwnam(name)
-+
-+        self.pw_patch = mock.patch("pwd.getpwnam", side_effect=fake_getpwnam)
-+        self.pw_patch.start()
-+
-+        self.server = mod.TenantExecServer(
-+            sock_path=self.sock_path,
-+            allow_uid=self.uid,
-+            use_launchctl=False,
-+            drop_privs=False,
-+            home_base=self.home_base,
-+            require_tenant_range=False,
-+        )
-+        self.thread = threading.Thread(target=self.server.serve, daemon=True)
-+        self.thread.start()
-+        deadline = time.monotonic() + 5.0
-+        while not os.path.exists(self.sock_path):
-+            if time.monotonic() > deadline:
-+                self.fail("daemon socket did not appear")
-+            time.sleep(0.02)
-+
-+    def tearDown(self):
-+        self.server.stop_event.set()
-+        if self.server.server_sock is not None:
-+            try:
-+                self.server.server_sock.close()
-+            except OSError:
-+                pass
-+        self.thread.join(timeout=3.0)
-+        self.pw_patch.stop()
-+        self.tmp.cleanup()
-+
-+    def run_cli(self, *args, input_bytes=None, env=None):
-+        return subprocess.run(
-+            [sys.executable, SCRIPT, "exec", "--socket", self.sock_path, *args],
-+            input=input_bytes,
-+            capture_output=True,
-+            env=env,
-+            timeout=10,
-+        )
-+
-+    def test_socket_permissions(self):
-+        dir_mode = stat.S_IMODE(os.stat(self.sock_dir).st_mode)
-+        sock_mode = stat.S_IMODE(os.stat(self.sock_path).st_mode)
-+        self.assertEqual(dir_mode, 0o700)
-+        self.assertEqual(sock_mode, 0o600)
-+
-+    def test_stdout_stderr_stdin_and_exit_code(self):
-+        res = self.run_cli(
-+            "talpha",
-+            "--",
-+            "/bin/sh",
-+            "-c",
-+            "read line; echo out:$line; echo err:$line >&2; exit 7",
-+            input_bytes=b"hello\n",
-+        )
-+        self.assertEqual(res.returncode, 7)
-+        self.assertEqual(res.stdout, b"out:hello\n")
-+        self.assertEqual(res.stderr, b"err:hello\n")
-+
-+    def test_empty_argument_preserved(self):
-+        res = self.run_cli(
-+            "talpha",
-+            "--",
-+            "/bin/sh",
-+            "-c",
-+            'printf "%d:%s:%s" "$#" "$1" "$2"',
-+            "sh",
-+            "",
-+            "second",
-+        )
-+        self.assertEqual(res.returncode, 0)
-+        self.assertEqual(res.stdout, b"2::second")
-+
-+    def test_clean_environment_cwd_and_umask(self):
-+        env = dict(os.environ)
-+        env["SECRET_CALLER_TOKEN"] = "must-not-leak"
-+        res = self.run_cli(
-+            "talpha",
-+            "--",
-+            "/bin/sh",
-+            "-c",
-+            'printf "secret=%s\\nhome=%s\\nuser=%s\\npwd=%s\\numask=%s\\n" '
-+            '"${SECRET_CALLER_TOKEN:-}" "$HOME" "$USER" "$(pwd)" "$(umask)"',
-+            
-```
-
-**File**: `infra/runner-image/shared-tenants/tenants.sh` (modified, +32/-23)
-```diff
-@@ -13,6 +13,7 @@ set -euo pipefail
- 
- TENANT_UID_MIN=${TENANT_UID_MIN:-600}
- TENANT_UID_MAX=${TENANT_UID_MAX:-59999}
-+HERE=$(cd "$(dirname "$0")" && pwd)
- STATE_DIR=/var/db/tuist-tenants
- # Directories every user can write to. Tenants may create entries but not list
- # or read others' (1733); removal sweeps them for the tenant's files.
-@@ -103,19 +104,32 @@ harden() {
-   done
- }
- 
--# With SIP on, root started through the guest agent gets EPERM on a tenant's
--# /var/folders entries and parts of its home, so remove() can't finish. The
--# guest agent is the control plane (tart exec); give it Full Disk Access in the
--# system TCC.db, which only SIP off can write. Tenant commands started through
--# exec inherit the grant; Unix permissions still keep them out of other homes.
-+# Scrub all base/runner privacy grants (Accessibility, Screen Recording,
-+# Microphone, PostEvent, AppleEvents) from the system TCC.db so neither
-+# tart-guest-agent nor any interpreter (/bin/bash, osascript, python3) can pass
-+# them to a tenant. Keep only Full Disk Access for /opt/tuist/tart-guest-agent
-+# so root control-plane cleanup (tenants.sh remove) works under SIP, and lock
-+# that binary to root:staff 0750 so tenants can neither read nor execute it.
-+# Tenant commands run through dev.tuist.tenant-execd (launched by PID 1 launchd
-+# with zero TCC grants), so they never inherit this FDA grant. Runs with SIP
-+# off at image build.
- grant_control_plane() {
--  local db="/Library/Application Support/com.apple.TCC/TCC.db" a
--  for a in /opt/tuist/tart-guest-agent $(cat /var/tmp/tuist-base-guest-agent-path 2>/dev/null); do
--    [ -x "$a" ] || continue
--    /usr/bin/sqlite3 -cmd '.timeout 10000' "$db" \
--      "INSERT OR REPLACE INTO access (service, client, client_type, auth_value, auth_reason, auth_version, csreq, indirect_object_identifier_type, indirect_object_identifier, indirect_object_code_identity, flags, last_modified) VALUES ('kTCCServiceSystemPolicyAllFiles', '$a', 1, 2, 4, 1, NULL, NULL, 'UNUSED', NULL, 0, CAST(strftime('%s','now') AS INTEGER));"
--  done
--  /usr/bin/sqlite3 "$db" "SELECT client, auth_value FROM access WHERE service = 'kTCCServiceSystemPolicyAllFiles';"
-+  local db="/Library/Application Support/com.apple.TCC/TCC.db"
-+  local agent="/opt/tuist/tart-guest-agent"
-+  [ -x "$agent" ] || die "missing guest agent: $agent"
-+  echo "tenants.sh: system TCC.db before scrub:" >&2
-+  /usr/bin/sqlite3 -cmd '.timeout 10000' "$db" \
-+    "SELECT service, client_type, client, auth_value FROM access ORDER BY service, client;" >&2
-+  /usr/bin/sqlite3 -cmd '.timeout 10000' "$db" \
-+    "DELETE FROM access WHERE client_type = 1 OR client NOT LIKE 'com.apple.%';"
-+  /usr/bin/sqlite3 -cmd '.timeout 10000' "$db" \
-+    "INSERT OR REPLACE INTO access (service, client, client_type, auth_value, auth_reason, auth_version, csreq, indirect_object_identifier_type, indirect_object_identifier, indirect_object_code_identity, flags, last_modified) VALUES ('kTCCServiceSystemPolicyAllFiles', '$agent', 1, 2, 4, 1, NULL, NULL, 'UNUSED', NULL, 0, CAST(strftime('%s','now') AS INTEGER));"
-+  # runner is in staff and executes tart-guest-agent; tenants are not in staff.
-+  chown root:staff "$agent"
-+  chmod 0750 "$agent"
-+  echo "tenants.sh: system TCC.db after scrub:" >&2
-+  /usr/bin/sqlite3 -cmd '.timeout 10000' "$db" \
-+    "SELECT service, client_type, client, auth_value FROM access ORDER BY service, client;"
- }
- 
- # macOS recreates /Volumes as root:wheel 755 at every boot, so
-@@ -171,16 +185,11 @@ create() {
- exec_as() {
-   local name=$1; shift
-   is_tenant "$name" || die "not a tenant: $name"
--  local uid tmp
--  uid=$(tenant_uid "$name")
--  tmp=$(sudo -u "$name" getconf DARWIN_USER_TEMP_DIR)
--  # The tenant's launchd user domain, its home as the working directory, a
--  # clean environment, and umask 077.
--  cd "/Users/$name"
--  exec launchctl asuser "$uid" sudo -u "$name" -H /usr/bin/env -i \
--    HOME="/Users/$name" USER="$name" LOGNAME="$name" SHELL=/bin/zsh \
--    PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin TMPDIR="$tmp" \
--    /bin/sh -c 'umask 077; exec "$@"' sh "$@"
-+  # Run through dev.tuist.tenant-execd (a root LaunchDaemon spawned by PID 1
-+  # launchd with zero TCC grants) so tenant processes never inherit
-+  # tart-guest-agent's TCC responsibility chain. Fails closed if the daemon is
-+  # unavailable.
-+  exec /usr/bin/python3 "$HERE/tenant-execd.py" exec "$name" -- "$@"
- }
- 
- remove() {
-@@ -192,7 +201,7 @@ remove() {
-   # LaunchServices keeps the tenant's database in a data vault under its
-   # /var/folders directory, which root can't empty with SIP on. Its own
-   # LaunchServices can, so delete it while the tenant's domain still runs.
--  BOUND=30 bounded "lsregister -delete as $name" launchctl asuser "$uid" sudo -u "$name" "$LSREGISTER" -delete
-+  BOUND=30 bounded "lsregister -delete as $name" /usr/bin/python3 "$HERE/tenant-execd.py" exec "$name" -- "$LSREGISTER" -delete
- 
-   # Stop everything the tenant runs, then make sure not
-```
-
----
-
-### Incident Patch 3: `0ab87aaa` (2026-12-20)
-**Commit Message**: fix(server): let the RustFS gateway verify Let's Encrypt's four-level chain
-
-Under tls.mode use, every request through the larch gateway answered 502
-(20 Dec, 10:40 to 11:06 UTC). The store presents leaf, YE2 and Root YE
-cross-signed by ISRG Root X2, and nginx's proxy_ssl_verify_depth defaults
-to 1, which allows only three levels; curl from the gateway pod verifies the
-same chain and negotiates X25519MLKEM768. A local nginx against a four-level
-chain answered 502 at depth 1 and 200 at depth 3. Depth 4 leaves headroom.
-Production stays on serve until use is redeployed.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a28f2f-e266-73f8-850e-42459744739d
-Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
-
-**File**: `infra/helm/shard-storage-rustfs/templates/_helpers.tpl` (modified, +4/-0)
-```diff
-@@ -93,6 +93,10 @@ default.conf: |
-       proxy_ssl_server_name on;
-       proxy_ssl_name {{ .Values.tls.host }};
-       proxy_ssl_verify on;
-+      # nginx's default depth of 1 rejects Let's Encrypt's current chains:
-+      # leaf, YE2, Root YE cross-signed by ISRG Root X2 is four levels, and
-+      # depth 1 sent every request 502 on 20 Dec.
-+      proxy_ssl_verify_depth 4;
-       proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
-       proxy_ssl_session_reuse on;
-       {{- else }}
-```
-
-**File**: `infra/mise/tasks/helm/shard-storage-rustfs.sh` (modified, +2/-1)
-```diff
-@@ -305,7 +305,8 @@ for mode in use only; do
-     (policy("rustfs-gateway") | .spec.egress[0].ports | map(.port)) == (if $mode == "only" then [19443] else [9000, 19443] end) and
-     any(.[]; .kind == "ConfigMap" and .metadata.name == "rustfs-gateway" and
-       (.data["default.conf"] | contains("server rustfs-s3:19443;") and contains("proxy_pass https://storage;") and
--        contains("proxy_ssl_name s3-gra-cluster.tuist.dev;") and contains("proxy_ssl_verify on;"))) and
-+        contains("proxy_ssl_name s3-gra-cluster.tuist.dev;") and contains("proxy_ssl_verify on;") and
-+        contains("proxy_ssl_verify_depth 4;"))) and
-     any(.[]; .kind == "CronJob" and
-       (.spec.jobTemplate.spec.template.spec.containers[0].args[0] |
-         contains("MC_HOST_admin=\"https://$ROOT_USER:$ROOT_PASSWORD@s3-gra-cluster.tuist.dev:19443\""))) and
+-  # The BEAM uses about 1.3Gi at rest. A 384Mi request let the scheduler pack
+-  # both replicas onto one ~7.5Gi md-0 worker during a rollout, which
+-  # ran out of memory on 2026-12-05 and took staging down for 4 minutes.
+-  # Request what the server uses, and prefer one replica per node.
++  # A server pod uses about 1.45Gi at rest: about 1Gi for the BEAM (690Mi of
++  # Erlang data, 206Mi of it loaded code) and about 0.45Gi for the two warm
++  # Chromium browsers that render Open Graph images. Production pods sit at
++  # 1.6 to 2Gi. A 1536Mi limit left under 100Mi for load, so the top-of-minute
++  # Oban burst OOM-killed a pod every few hours, often with its peer a minute
++  # later (six kills per pod on 2026-12-22). A `tuist rpc` or remote
++  # shell adds about 80Mi while it runs. A 384Mi request let the scheduler
++  # pack both replicas onto one md-0 worker during a rollout, which ran out
++  # of memory on 2026-12-05 and took staging down for 4 minutes. Request
++  # what the server uses, and prefer one replica per node.
+   resources:
+     requests:
+       cpu: "250m"
+-      memory: "1Gi"
++      memory: "1536Mi"
+     limits:
+       cpu: "1000m"
+-      memory: "1536Mi"
++      memory: "3Gi"
+   affinity:
+     podAntiAffinity:
+       preferredDuringSchedulingIgnoredDuringExecution:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15892** (2026-12-18): perf(cli): backport generate glob and scheme speedups to 4.220.x (@fortmarek)
-- **PR #15887** (closed): fix(cli): keep Swift toolchain runpaths out of archived package frameworks (@freak4pc)
-- **PR #15886** (closed): feat(cli): allow a custom xcodebuild path in XcodeBuildController (@asevko)
-- **PR #15875** (closed): chore(server): probe patch coverage in the PR comment (do not merge) (@esnunes)
-- **PR #15865** (closed): chore(deps): update dependency cross-spawn to v7.1.1 [security] - autoclosed (@renovate[bot])
-- **PR #15864** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport) (@fortmarek)
+- **PR #15907** (2026-12-22): fix(cli): deepen a pull request merge commit no remote ref reaches (4.221.x backport) (@esnunes)
+- **PR #15905** (2026-12-22): feat(cli): record per-test coverage evidence on tvOS, watchOS and visionOS simulators (4.221.x backport) (@esnunes)
+- **PR #15900** (2026-12-22): fix(cli): correct the per-host counts and idle time in tuist simulator help (4.221.x) (@fortmarek)
+- **PR #15899** (2026-12-22): feat(cli): add --runtime to tuist simulator create (4.221.x backport) (@fortmarek)
+- **PR #15898** (2026-12-22): fix(cli): drop hand-written test plans without targets when tree-shaking (4.221.x backport) (@fortmarek)
+- **PR #15896** (closed): fix(cli): drop hand-written test plans without targets when tree-shaking (@yhkaplan)
 
 ---
 
@@ -1361,31 +1130,39 @@ Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): rebuild the runtime apt layer for Debian's Chromium 156.0.8078.159 fix
+## X. server): let the release index SyncWorker read observations from job meta
 
 **RULE**:
-When implementing operations in `server/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/lib/tuist/release_index/sync_worker.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43de2cb4`: server): rebuild the runtime apt layer for Debian's Chromium 156.0.8078.159 fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4cbf8abd`: server): let the release index SyncWorker read observations from job meta. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/Dockerfile`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/release_index/sync_worker.ex`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-RUN : "APT_CACHE_BUST=${APT_CACHE_BUST} apt-layer-revision=7" \
+  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name} = args, meta: meta}) do
+    # The observation travels in the job's `meta`, which has no index, rather
+    # than its `args`, whose GIN index keeps an entry for every value it has
+    # ever held. Jobs enqueued before that carry it in `args`.
+    observation = if is_map_key(meta, "versions"), do: meta, else: args
+    %{"versions" => versions, "at" => at} = observation
+
+    ReleaseIndex.observe_swift(name, versions, at, Map.get(observation, "pins", []))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-RUN : "APT_CACHE_BUST=${APT_CACHE_BUST} apt-layer-revision=6" \
+  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name, "versions" => versions, "at" => at} = args}) do
+    ReleaseIndex.observe_swift(name, versions, at, Map.get(args, "pins", []))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43de2cb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4cbf8abd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

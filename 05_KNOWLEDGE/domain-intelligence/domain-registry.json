@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T21:38:48.930Z",
+  "last_updated": "2026-12-22T21:55:40.621Z",
   "total_records": 4645,
   "domains": {
     "A": {
@@ -22981,8 +22981,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "f7d35736258ef9f6119833b6b154b917b815721b91c7f4404b63b1a7bf19f035",
-      "created_at": "2026-12-21T04:07:45.416Z"
+      "content_hash": "5b49a4b9d55be33602be0c404e013be9703e6ed9f88048174cceafa6f276c21f",
+      "created_at": "2026-12-22T21:55:28.401Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -23008,8 +23008,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "da920ae44411754d792baa0ed3462df3bcb7a6e02bcd94c39d445c27cb8d50d1",
-      "created_at": "2026-12-21T04:07:50.618Z"
+      "content_hash": "24768cc6cf14f5ef7519db7963f75170852cf78bcf86277a1fc0ee6f3d450136",
+      "created_at": "2026-12-22T21:55:36.841Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -30853,11 +30853,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
-      "content_hash": "c2ab11f2cd7e699012949a2eac7687519fbda78242ad8e4cd267941f9b286807",
-      "created_at": "2026-12-22T06:26:29.436Z"
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "content_hash": "ea73ba12827dd6966c7e37b9413b21a7ff4e9e55c32e810b293f73f0185e3b7b",
+      "created_at": "2026-12-22T21:55:38.285Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -30910,8 +30910,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-research-knowledge-in.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-      "content_hash": "862103ffb8718a3201c93777358ca0a1b0c4a4aa4fcb818fa228c9723d45a5d7",
-      "created_at": "2026-12-16T23:43:34.262Z"
+      "content_hash": "59c9306ba465411873b0ccd8cce0f522f356c09594d4f1a9c1aeb36526bf7271",
+      "created_at": "2026-12-22T21:55:23.853Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -81052,8 +81052,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "f93276ec9f98bced02e000cd244ea4397bb9b1fc3c07084dfb5b84e90b2593d5",
-      "created_at": "2026-12-22T19:08:23.298Z"
+      "content_hash": "93d4fdb7c3f9a4252479a54507c85fc54d9ee150cdd3c31216764e43edccf5c9",
+      "created_at": "2026-12-22T21:55:40.621Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

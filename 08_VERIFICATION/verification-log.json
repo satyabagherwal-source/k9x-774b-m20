@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-0A1W",
-    "timestamp": "2026-12-20T09:50:02.468Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "c36948c27ab813b70d1808120165454536cc4b48c92ba17b820477198cc207c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-0J87",
-    "timestamp": "2026-12-20T09:50:14.359Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7120584d6ad6f454c20afad524c9709d29410cd4c4f02cada81ee23df76691f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-MG69",
     "timestamp": "2026-12-20T10:35:16.449Z",
     "repository": "wcandillon/react-native-skia",
@@ -7490,6 +7460,36 @@
     "repository": "etcd-io/etcd",
     "learningId": "learn-github-etcd-io-etcd",
     "contentHash": "3151b3221c3b95ad54c22195b5813d94c75ca4d8765dbebf714db2f92dba7264",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-SS8N",
+    "timestamp": "2026-12-22T21:55:23.255Z",
+    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+    "contentHash": "121f809215bf16647aeed2614655c5dde6cc7aac201092744d0b044747ece3f0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-SVFX",
+    "timestamp": "2026-12-22T21:55:27.405Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "cbfa22795a01525d28d3ca5dcbdaff305a161c68d910d87103538c3e736d9373",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

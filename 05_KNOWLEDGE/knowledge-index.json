@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T21:38:49.323Z",
+  "last_updated": "2026-12-22T21:55:41.023Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39825,
+  "total_items": 39828,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -262734,8 +262734,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "46080161",
-      "content_hash": "c2b97b4c6175e248ffebc4ce16f1606158c78dc2ccd0363836e00c4f1b82581d",
+      "source_version": "4c85f238",
+      "content_hash": "cbfa22795a01525d28d3ca5dcbdaff305a161c68d910d87103538c3e736d9373",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -262888,6 +262888,11 @@
           "number": 15216,
           "title": "rebuild the runtime apt layer for Debian's Chromium 156.0.8078.159 fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15514,
+          "title": "let the release index SyncWorker read observations from job meta",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262895,7 +262900,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T04:07:44.311Z",
+      "verified_at": "2026-12-22T21:55:26.784Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262937,10 +262942,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "46080161",
-      "content_hash": "f7d35736258ef9f6119833b6b154b917b815721b91c7f4404b63b1a7bf19f035",
+      "source_version": "4c85f238",
+      "content_hash": "5b49a4b9d55be33602be0c404e013be9703e6ed9f88048174cceafa6f276c21f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T04:07:45.416Z"
+      "persisted_at": "2026-12-22T21:55:28.401Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -262949,10 +262954,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "46080161",
-      "content_hash": "99dd2a1e4c416513f380bc946239925c618d10b5a895f9b376a9608b30c71404",
+      "source_version": "4c85f238",
+      "content_hash": "e55dc419acde1d12f98754c2e14e346930d509d7046bdce75a306d353d76377f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:07:45.711Z"
+      "persisted_at": "2026-12-22T21:55:28.808Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -263275,9 +263280,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "da920ae44411754d792baa0ed3462df3bcb7a6e02bcd94c39d445c27cb8d50d1",
+      "content_hash": "24768cc6cf14f5ef7519db7963f75170852cf78bcf86277a1fc0ee6f3d450136",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T04:07:50.618Z"
+      "persisted_at": "2026-12-22T21:55:36.841Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -263287,9 +263292,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "46f4b0fa6a1356e221121c729f179c0d85adecd63954ee53cbc2f6a718468e1a",
+      "content_hash": "3bad09696694e5bd9d5e72594c5bd0142b12573a9b39dd6c075ad68cf946ccf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:07:50.895Z"
+      "persisted_at": "2026-12-22T21:55:37.239Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -301347,13 +301352,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2ab11f2cd7e699012949a2eac7687519fbda78242ad8e4cd267941f9b286807",
+      "content_hash": "ea73ba12827dd6966c7e37b9413b21a7ff4e9e55c32e810b293f73f0185e3b7b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T06:26:29.436Z"
+      "persisted_at": "2026-12-22T21:55:38.285Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -301542,7 +301547,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "e1e03ccbd779890c1cfb922b760726de6e682502eba3f1a40040f43c3712e9c8",
+      "content_hash": "121f809215bf16647aeed2614655c5dde6cc7aac201092744d0b044747ece3f0",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -301551,7 +301556,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:43:33.404Z",
+      "verified_at": "2026-12-22T21:55:22.756Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301568,9 +301573,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "862103ffb8718a3201c93777358ca0a1b0c4a4aa4fcb818fa228c9723d45a5d7",
+      "content_hash": "59c9306ba465411873b0ccd8cce0f522f356c09594d4f1a9c1aeb36526bf7271",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T23:43:34.262Z"
+      "persisted_at": "2026-12-22T21:55:23.853Z"
     },
     "rule-9024": {
       "learning_id": "rule-9024",
@@ -544115,13 +544120,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U0DK-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T5A7-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b0634c1cefc8fd7204d5af2f2d2183c46ecd89a58e4d81cd9b382b57284b179",
+      "content_hash": "1f998efbc04c7b50937e5ec811d331c1866cb6e131172af611b85cdeb71af9c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T19:08:22.761Z"
+      "persisted_at": "2026-12-22T21:55:40.160Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544131,9 +544136,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f93276ec9f98bced02e000cd244ea4397bb9b1fc3c07084dfb5b84e90b2593d5",
+      "content_hash": "93d4fdb7c3f9a4252479a54507c85fc54d9ee150cdd3c31216764e43edccf5c9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T19:08:23.298Z"
+      "persisted_at": "2026-12-22T21:55:40.621Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -544143,9 +544148,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "892e3dc259eb1599dc4426671a5e1a9c903a14d4e4651c5b2e1f805a5734b437",
+      "content_hash": "39d13dfc210438f5a650772cd1804be02e6d2a693e40e4691f4ef89f4ab700a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T19:08:23.771Z"
+      "persisted_at": "2026-12-22T21:55:41.023Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -559980,6 +559985,44 @@
       "content_hash": "9324a7aeab9d4c5b70ee51408cd4ca5b0d120774ec43997861e79faf4482cab1",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T21:38:46.354Z"
+    },
+    "rule-15514": {
+      "learning_id": "rule-15514",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15514,
+      "title": "let the release index SyncWorker read observations from job meta",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "4c85f238",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T21:55:26.784Z"
+    },
+    "candidate_directive-let-the-release-index-syncworker-read-observations-from-job-meta": {
+      "item_id": "candidate_directive-let-the-release-index-syncworker-read-observations-from-job-meta",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SVV4-let-the-release-index-syncworker-read-observations-from-job-meta.md",
+      "title": "let the release index SyncWorker read observations from job meta",
+      "repository": "tuist/tuist",
+      "source_version": "4c85f238",
+      "content_hash": "1546c4397dd59151f7a36113d172f50256a51b6a9273133a5b6dbb07e0355e15",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-22T21:55:27.953Z"
+    },
+    "candidate_directive-server-let-the-release-index-syncworker-read-observations-from-job-meta": {
+      "item_id": "candidate_directive-server-let-the-release-index-syncworker-read-observations-from-job-meta",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T2DC-server-let-the-release-index-syncworker-read-observations-from-job-meta.md",
+      "title": "server): let the release index SyncWorker read observations from job meta",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7750d9d88f2cb529757132aabf1811f098ca6f0354def704cd3d0a69626e452",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-22T21:55:36.386Z"
     }
   },
   "ai-builder-brain": {

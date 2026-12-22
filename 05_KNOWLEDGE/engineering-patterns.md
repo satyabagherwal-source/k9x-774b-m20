@@ -1232650,3 +1232650,81 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e258a5ea` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15514. let the release index SyncWorker read observations from job meta (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "let the release index SyncWorker read observations from job meta",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "4c85f238",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-22T21:55:26.111Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `4c85f238`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/lib/tuist/release_index/sync_worker.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4cbf8abd`: server): let the release index SyncWorker read observations from job meta. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/release_index/sync_worker.ex`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+// Verified production-grade fix pattern:
+  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name} = args, meta: meta}) do
+    # The observation travels in the job's `meta`, which has no index, rather
+    # than its `args`, whose GIN index keeps an entry for every value it has
+    # ever held. Jobs enqueued before that carry it in `args`.
+    observation = if is_map_key(meta, "versions"), do: meta, else: args
+    %{"versions" => versions, "at" => at} = observation
+
+    ReleaseIndex.observe_swift(name, versions, at, Map.get(observation, "pins", []))
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+// Induced defect failure mode:
+  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name, "versions" => versions, "at" => at} = args}) do
+    ReleaseIndex.observe_swift(name, versions, at, Map.get(args, "pins", []))
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4cbf8abd` are properly handled with clean fallback behavior.

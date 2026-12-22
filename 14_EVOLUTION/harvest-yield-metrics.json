@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T21:38:39.934Z",
-  "total_cycles_completed": 19822,
-  "total_learnings_persisted": 19822,
-  "total_rules_promoted": 16771,
+  "last_updated": "2026-12-22T21:55:27.419Z",
+  "total_cycles_completed": 19824,
+  "total_learnings_persisted": 19824,
+  "total_rules_promoted": 16772,
   "history": [
-    {
-      "timestamp": "2026-12-22T02:12:26.509Z",
-      "repository": "Checkmarx/kics",
-      "learningId": "learn-github-checkmarx-kics",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T02:12:31.200Z",
-      "repository": "qdrant/qdrant",
-      "learningId": "learn-github-qdrant-qdrant",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T02:25:45.236Z",
       "repository": "mistralai/Timestral-209M",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-22T21:38:39.934Z",
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T21:55:23.270Z",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T21:55:27.419Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

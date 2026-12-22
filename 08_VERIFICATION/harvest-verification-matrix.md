@@ -21116,3 +21116,5 @@
 | `CYCLE-20261222-764V` | `2026-12-22T21:38:34.831Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15511` | Yes (`da7d0030...`) |
 | `CYCLE-20261222-77ED` | `2026-12-22T21:38:36.469Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15512` | Yes (`b105d871...`) |
 | `CYCLE-20261222-7A29` | `2026-12-22T21:38:39.921Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15513` | Yes (`3151b322...`) |
+| `CYCLE-20261222-SS8N` | `2026-12-22T21:55:23.255Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md` | Yes (`121f8092...`) |
+| `CYCLE-20261222-SVFX` | `2026-12-22T21:55:27.405Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15514` | Yes (`cbfa2279...`) |
