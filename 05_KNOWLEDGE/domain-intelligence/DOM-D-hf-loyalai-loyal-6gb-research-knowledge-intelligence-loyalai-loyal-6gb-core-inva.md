@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/LoyalAI/loyal-6gb",
   "source_version": "hf-loyalai-loyal-6gb",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T19:59:27.425Z",
+  "timestamp": "2026-12-22T17:10:51.672Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-loyalai-loyal-6gb",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [LoyalAI/loyal-6gb](https://huggingface.co/LoyalAI/loyal-6gb) (Revision: `hf-loyalai`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T19:59:27.425Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T17:10:51.672Z`  
 > **Learning ID**: `learn-huggingface-loyalai-loyal-6gb`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/LoyalAI/loyal-6gb](https://huggingface.co/LoyalAI/loyal-6gb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T19:59:25.749Z  
+> **Harvest Timestamp**: 2026-12-22T17:10:50.283Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1856 downloads | 203 likes
+- **Stars / Engagement**: 340642 downloads | 791 likes
 
 ---
 

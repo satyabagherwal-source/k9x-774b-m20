@@ -21088,3 +21088,8 @@ Every entry in this ledger must capture:
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `d39a18ff` | Multi-dimensional audit evidence | 2026-12-22T16:55:51.790Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `04015731` | Multi-dimensional audit evidence | 2026-12-22T16:55:54.045Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e0e8e0b6` | Multi-dimensional audit evidence | 2026-12-22T16:55:58.513Z |
+| `learn-huggingface-loyalai-loyal-6gb` | `https://huggingface.co/LoyalAI/loyal-6gb` | `hf-loyalai` | Multi-dimensional audit evidence | 2026-12-22T17:10:51.279Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `a09cc877` | Multi-dimensional audit evidence | 2026-12-22T17:10:55.814Z |
+| `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `2bf52297` | Multi-dimensional audit evidence | 2026-12-22T17:11:00.756Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `6149f9dd` | Multi-dimensional audit evidence | 2026-12-22T17:11:02.766Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `ab733d22` | Multi-dimensional audit evidence | 2026-12-22T17:11:08.786Z |

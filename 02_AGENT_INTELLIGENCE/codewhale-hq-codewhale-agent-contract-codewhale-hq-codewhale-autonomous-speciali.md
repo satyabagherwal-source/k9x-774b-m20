@@ -4,17 +4,17 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/codewhale-hq/Codewhale",
-  "source_version": "22c83275",
+  "source_version": "a09cc877",
   "license": "MIT",
-  "timestamp": "2026-12-20T22:52:19.913Z",
+  "timestamp": "2026-12-22T17:10:56.209Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `22c83275`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T22:52:19.913Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `a09cc877`).  
+> **License**: MIT | **Timestamp**: `2026-12-22T17:10:56.209Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T22:52:17.011Z  
+> **Harvest Timestamp**: 2026-12-22T17:10:53.942Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41296 stars
+- **Stars / Engagement**: 41310 stars
 
 ---
 
@@ -443,9 +443,9 @@ use codewhale_command_contract::handler::{
 use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
 use codewhale_command_contract::outcome::CommandResult;
 
-pub const SECURITY_POLICY_URL: &str = "https://github.com/codewhale-hq/CodeWhale/security/policy";
+pub const SECURITY_POLICY_URL: &str = "https://github.com/codewhale-hq/Codewhale/security/policy";
 pub const FEATURE_URL: &str =
-    "https://github.com/codewhale-hq/CodeWhale/issues/new?template=feature_request.yml";
+    "https://github.com/codewhale-hq/Codewhale/issues/new?template=feature_request.yml";
 
 pub struct ClearCmd;
 impl<A: From<ClearedConversation>> RegisterCommand<CommandResult<A>> for ClearCmd {
@@ -1886,11 +1886,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7886** (2026-12-21): **Runtime API returns 500 on session save when source costs sum one ULP above the stored total**
+  *Symptoms*: ## What happened  After a turn completed, `PUT /v1/sessions` returned HTTP 500 with this message.  ```text Failed to reconcile thread source accounting: session cost has no exact legacy/source decomposition ```  The reply was present in the runtime thread, but the saved session still ended at the previous turn. I reproduced this directly against the local Runtime API with an isolated profile, without a desktop client or a model request.  ## Reproduction  1. Resume a saved session with multiple settled primary usage sources. The session total was accumulated as the turns completed. 2. Save the resumed thread with `PUT /v1/sessions` and its `thread_id`. 3. When summing the same contributions in fingerprint order produces a slightly higher CNY subtotal, the save can fail before publication. In my isolated replay, changing only the traversal order gave HTTP 200. Raising the test total by one representable step also gave HTTP 200.  This minimal Rust example reproduces the failing comparison using synthetic values.  ```rust let total = (0.1_f64 + 0.4) + 1.8; let old = (0.1_f64 + 1.8) + 0.4; assert_eq!(old, total.next_up()); assert!(total + f64::EPSILON < old); ```  The gap is 4.44e-16. At this magnitude, adding the fixed absolute epsilon to the smaller value still leaves it below the larger one.  ## Expected behavior  A rounding difference from reordering the same nonnegative costs should allow the save to complete. Real deficits, invalid amounts and inconsistent coverage counters 
+
 - **Issue #7755** (2026-12-10): **bug(tui): resumed sessions drop saved tool cards except plan and data**
   *Symptoms*: ## Summary  Resuming a tool-heavy session drops most saved tool cards. The replay projection rebuilds only `update_plan` and `show_data`, so read, shell, write/edit/patch, review, MCP, image and search work disappears from the resumed transcript.  ## Evidence  - `crates/tui/src/tui/history.rs:955-989` handles only those two tool families. - PR #7745 restores the other tool cards, marks unpaired calls stopped, preserves saved failures, and restores workspace-relative labels and locale. - The PR reports 139 focused history tests passing, but no live `/resume` PTY acceptance has run.  ## Acceptance  - Merge #7745 after review. - Resume a saved 0.10.5 session containing every supported tool family. - Verify completed, failed and interrupted/unpaired calls render honestly and keep their output readable. - Verify path labels and locale remain stable after resume. 
-
-- **Issue #7752** (2026-12-10): **bug(tui): pending Work projections are reported as session save failures**
-  *Symptoms*: ## Summary  A pending Work/to-do projection can surface as `Session <id> could not be saved (a newer Work update remains pending). Recent work may not be saved.` even though the session persistence write succeeds.  Observed in 0.10.5 session `0ab39e59`: the main session had 436 messages and the newer checkpoint had 440 messages, with a later timestamp. Both documents parsed and retained their Work graph.  ## Cause  `publish_saved_work_projection` and `publish_saved_work_state` return `a newer Work update remains pending` when the active Work graph no longer matches the saved projection (`crates/tui/src/tui/ui/session_state.rs:108-127`, `crates/tui/src/tui/app.rs:7900-7913`). The stale-projection rejection is correct, but `persist_with_pending_work_boundary` propagates it through the session-save failure surface, which reports a generic persistence alarm.  ## Expected  - A stale Work projection remains pending and never rewinds newer Work state. - The UI distinguishes `session saved; Work views pending` from `session save failed`. - The generic SessionSaveFailed alarm is reserved for actual snapshot/build/actor failures. - A later successful save or matching Work publication retires the warning.  ## Acceptance  - Regression test: queue a stale session projection while a newer Work update is pending; assert no save-failure toast/standing alarm is emitted and the pending Work update survives. - Regression test: a real persistence actor failure still emits SessionSaveFailed and r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1907,699 +1907,546 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `687d2cdb` (2026-12-19)
-**Commit Message**: feat(tui): add workbar drag-to-dock grip and raise resize stretch ceilings
+### Incident Patch 1: `b6eba4a1` (2026-12-22)
+**Commit Message**: fix(security): tighten command review, path rules and session access
 
-Raise work_surface_top_height max from 16 to 40 (60% of terminal height,
-still bounded by rail_budget) and work_surface_side_width max from 80 to
-120 (60% of host width, preserving SIDE_RAIL_MIN_CHAT_WIDTH). Share the
-side-width constants from codewhale-runtime so settings, schema, and TUI
-stay aligned.
+Auto-Review runs a command without a reviewer only when it recognizes the
+whole argument list. Command and file rules follow the program and file a
+call reaches. Git reads start no programs named by the repository. Sessions
+with limited access cannot hand work to a conversation that has more. Logs,
+exports and crash reports hide credentials.
 
-Add a top-left dock grip handle (⠿ in Unicode, :: in ASCII-safe mode) on
-framed workbars >= 16 columns wide without shifting the resize divider
-or overlapping tab hitboxes. Dragging past a 2-cell threshold previews
-the target edge (Top/Bottom/Left/Right with narrow-terminal fallback)
-with a static contrast-safe outline; MouseUp commits and persists via
-Settings::transact, and Esc or clicking without dragging cancels.
+Also fixes composer selection, mixed line endings in patches, the prompt
+cache after steps with many tool calls, and several smaller reports.
 
-Update stale doc comments in mod.rs/model.rs and keep grandfathered
-files within budget. Update dock_80x24 golden and ascii-safe border
-assertion for the new grip handle.
+Credits for each report are in CHANGELOG.md and docs/CONTRIBUTORS.md.
 
-Checks:
-- scripts/dev-test.sh crates/tui/src/tui/work_surface/mod.rs work_surface: 174 passed, 2 failed initially (dock_80x24 golden & ascii border col 1); both updated and re-run: 1/1 and 1/1 passed
-- scripts/dev-test.sh cr
+Co-authored-by: 7jrxt42BxFZo4iAnN4CX <[REDACTED_EMAIL]>
+Co-authored-by: Android-Login-Analysis <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `changes/workbar-drag-dock-and-stretch.md` (added, +5/-0)
+**File**: `Cargo.lock` (modified, +3/-0)
+```diff
+@@ -1376,11 +1376,13 @@ name = "codewhale-execpolicy"
+ version = "0.10.6"
+ dependencies = [
+  "anyhow",
++ "codewhale-paths",
+  "codewhale-protocol",
+  "regex",
+  "serde",
+  "serde_json",
+  "shlex 2.0.1",
++ "tempfile",
+  "toml 1.2.1+spec-1.1.0",
+ ]
+ 
+@@ -2041,6 +2043,7 @@ dependencies = [
+  "codewhale-models",
+  "codewhale-paths",
+  "codewhale-protocol",
++ "codewhale-sanitize",
+  "codewhale-telemetry",
+  "futures-util",
+  "gix",
+```
+
+**File**: `changes/ask-rules-every-spelling.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+section: Added
++section: Security
++credit: @Android-Login-Analysis
 +---
-+
-+- Drag the workbar's top-left grip handle (`⠿` / `::`) to dock it to the Top, Bottom, Left, or Right edge with a static edge preview, and stretch Bottom/Top bars up to 40 rows (60% of terminal height) and Left/Right rails up to 120 columns (60% of terminal width).
++A command `ask` rule in `permissions.toml` now prompts for every spelling of that command, including a full path, quoting, a wrapper or a chained command, as `deny` rules already did.
 ```
 
-**File**: `crates/runtime/src/config_keys.rs` (modified, +2/-1)
+**File**: `changes/auto-review-known-arguments.md` (added, +5/-0)
 ```diff
-@@ -482,7 +482,8 @@ mod tests {
-         assert_eq!(properties["max_input_history"]["type"], "integer");
-         assert_eq!(properties["max_input_history"]["minimum"], 0);
-         assert_eq!(properties["work_surface_top_height"]["minimum"], 5);
--        assert_eq!(properties["work_surface_side_width"]["maximum"], 80);
-+        assert_eq!(properties["work_surface_top_height"]["maximum"], 40);
-+        assert_eq!(properties["work_surface_side_width"]["maximum"], 120);
-         assert_eq!(properties["auto_compact_threshold_percent"]["maximum"], 100);
-         assert!(!properties.contains_key("max_history"));
-         assert!(!properties.contains_key("provider"));
+@@ -0,0 +1,5 @@
++---
++section: Security
++credit: @manus-pi, @zachary-satterly
++---
++Auto-Review now runs a shell command without review only when it recognizes the whole argument list. Options that run other programs, package installers such as `npm install` and `pip install`, `cmake`, `ninja`, programs named by path, commands that change shell variables or settings, and options it does not know go to the reviewer. Ordinary reads, tests, builds and simple workspace writes still run on their own.
 ```
 
-**File**: `crates/runtime/src/settings.rs` (modified, +3/-3)
+**File**: `changes/auto-review-target-directory.md` (added, +5/-0)
 ```diff
-@@ -26,9 +26,9 @@ use codewhale_config::settings_schema::DEFAULT_TUI_THEME;
- /// keyboard state. Older releases accepted two rows, which left only one
- /// content row and could hide every actionable item behind the goal title.
- pub const WORK_SURFACE_TOP_HEIGHT_MIN: u16 = 5;
--pub const WORK_SURFACE_TOP_HEIGHT_MAX: u16 = 16;
--pub(crate) const WORK_SURFACE_SIDE_WIDTH_MIN: u16 = 26;
--pub(crate) const WORK_SURFACE_SIDE_WIDTH_MAX: u16 = 80;
-+pub const WORK_SURFACE_TOP_HEIGHT_MAX: u16 = 40;
-+pub const WORK_SURFACE_SIDE_WIDTH_MIN: u16 = 26;
-+pub const WORK_SURFACE_SIDE_WIDTH_MAX: u16 = 120;
- pub(crate) const THINKING_PREVIEW_LINES_MAX: usize = 40;
- pub(crate) const COMPACT_THRESHOLD_MIN: u8 = 10;
- pub(crate) const COMPACT_THRESHOLD_MAX: u8 = 100;
+@@ -0,0 +1,5 @@
++---
++section: Security
++credit: @yjhannis
++---
++Auto-Review reads the target directory of `cp`, `mv`, `ln` and `install` in every spelling the tools accept, so copies into protected folders or outside the workspace are held.
 ```
 
-**File**: `crates/runtime/src/settings/tests.rs` (modified, +6/-1)
+**File**: `changes/automation-due-trigger-retry-pause.md` (added, +4/-0)
 ```diff
-@@ -497,8 +497,13 @@ fn work_surface_drag_sizes_round_trip_with_bounded_values() {
-     let restored: Settings = toml::from_str(&body).expect("restore settings");
-     assert_eq!(restored.work_surface_top_height, 9);
-     assert_eq!(restored.work_surface_side_width, 54);
--    assert!(settings.set("work_surface_top_height", "17").is_err());
-+    settings.set("work_surface_top_height", "40").unwrap();
-+    settings.set("work_surface_side_width", "120").unwrap();
-+    assert_eq!(settings.work_surface_top_height, 40);
-+    assert_eq!(settings.work_surface_side_width, 120);
-+    assert!(settings.set("work_surface_top_height", "41").is_err());
-     assert!(settings.set("work_surface_top_height", "4").is_err());
-+    assert!(settings.set("work_surface_side_width", "121").is_err());
-     assert!(settings.set("work_surface_side_width", "25").is_err());
+@@ -0,0 +1,4 @@
++---
++section: Fixed
++---
++When a delayed task is due but cannot start yet, Codewhale now pauses for a second before trying again instead of retrying nonstop and using a full CPU core.
+```
+
+**File**: `changes/deny-rules-run-time-subcommand.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++section: Security
++---
++A `deny` or `ask` command rule such as `git push` now holds when the subcommand is a variable, substitution or glob that is only known when the command runs. Commands with run-time arguments elsewhere, such as `git log $FLAGS`, still run.
+```
+
+**File**: `changes/fix-composer-collapsed-selection.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++section: Fixed
++---
++Text you type or paste after pressing Shift with an arrow, Home or End key that selected nothing no longer disappears on the next keystroke.
+```
+
+**File**: `changes/fix-config-edit-editor-arguments.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++section: Fixed
++---
++`codewhale config edit` now accepts an editor with arguments on macOS and Linux, such as `EDITOR="code --wait"`. It ignores a blank `VISUAL` and says so when the setting names no editor to run.
+```
+
+---
+
+### Incident Patch 2: `c626c661` (2026-12-22)
+**Commit Message**: fix(trust): apply folder trust to Fleet selection everywhere and say so
+
+The merged fix gated a folder's Fleet at three launch sites. Sub-agents,
+app-server and the manager resolved it through load_effective_roster without
+that check. The decision now lives in resolve_selected_fleet, so every caller
+gets the same answer, and --no-project-config is honoured there too. The
+personal selection still applies in every folder.
+
+A skipped .env or Fleet was silent. Startup, exec and serve now name what was
+ignored and how to trust the folder. Choosing a Fleet for an untrusted folder
+is refused with the reason instead of saving a choice that would not apply.
+
+The .env loader moves from lib.rs to workspace_dotenv.rs unchanged apart from
+reading and applying being separate steps, which keeps lib.rs under budget.
+Tests that select a folder Fleet now trust the folder first.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `changes/fix-folder-trust-env-and-fleet.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++section: Security
++credit: @Zechariah-0703
++---
++**Trust a folder before its keys and Fleet apply.** Codewhale now uses the API keys in a folder's `.env`, and the Fleet that folder selects, only when you trust the folder. This also covers sub-agents. If something was ignored, Codewhale says what and how to trust the folder: run `/trust on --save` there, then start Codewhale again. Your own keys and Fleet choice work everywhere, as before.
+```
+
+**File**: `crates/engine/src/fleet/identity.rs` (modified, +2/-0)
+```diff
+@@ -591,6 +591,7 @@ model = "qwen/qwen3.7-plus"
+         )
+         .unwrap();
+         save_fleet(&fleet, FleetScope::Workspace, workspace.path()).unwrap();
++        crate::test_support::trust_workspace(workspace.path());
+         set_selected(&fleet.name, FleetScope::Workspace, workspace.path()).unwrap();
+         let roster = load_effective_roster(&Default::default(), workspace.path(), None);
+         assert!(
+@@ -886,6 +887,7 @@ model = "qwen/qwen3.7-plus"
+         let workspace = tempfile::TempDir::new().expect("workspace");
+         let fleets = workspace.path().join(".codewhale/fleets");
+         std::fs::create_dir_all(&fleets).unwrap();
++        crate::test_support::trust_workspace(workspace.path());
+         std::fs::write(fleets.join("selected"), "Broken\n").unwrap();
+         std::fs::write(
+             fleets.join("broken.toml"),
+```
+
+**File**: `crates/engine/src/fleet/manager.rs` (modified, +5/-5)
+```diff
+@@ -3753,7 +3753,6 @@ mod tests {
+         provider: Option<&str>,
+     ) {
+         use crate::fleet::store::{FleetFile, FleetMember, FleetScope, save_fleet, set_selected};
+-
+         let mut fleet = FleetFile::new("Manager Test Fleet".to_string(), None).unwrap();
+         fleet.members = members
+             .iter()
+@@ -3770,6 +3769,7 @@ mod tests {
+             })
+             .collect();
+         save_fleet(&fleet, FleetScope::Workspace, workspace).unwrap();
++        crate::test_support::trust_workspace(workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, workspace).unwrap();
+     }
+ 
+@@ -6937,6 +6937,7 @@ esac
+         let tmp = TempDir::new().unwrap();
+         let fleets = tmp.path().join(".codewhale/fleets");
+         std::fs::create_dir_all(&fleets).unwrap();
++        crate::test_support::trust_workspace(tmp.path());
+         std::fs::write(fleets.join("selected"), "Broken\n").unwrap();
+         std::fs::write(
+             fleets.join("broken.toml"),
+@@ -6958,11 +6959,10 @@ esac
+             )
+             .expect_err("a broken explicit Fleet must block dispatch");
+ 
++        let message = format!("{error:#}");
+         assert!(
+-            error
+-                .to_string()
+-                .contains("Selected folder Fleet `Broken` is invalid or unreadable"),
+-            "{error:#}"
++            message.contains("Selected folder Fleet `Broken` is invalid or unreadable"),
++            "{message}"
+         );
+         assert!(manager.rebuild_state().unwrap().runs.is_empty());
+     }
+```
+
+**File**: `crates/engine/src/fleet/members.rs` (modified, +3/-0)
+```diff
+@@ -700,6 +700,7 @@ mod tests {
+         let model = "shared-wire-model";
+         let fleet = fleet_with(Some(("TeamA", model)), &[]);
+         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
++        crate::test_support::trust_workspace(&workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
+         assert!(matches!(
+             add_fleet_model(&workspace, "teama", model, &[]).unwrap(),
+@@ -729,6 +730,7 @@ mod tests {
+         let (_temp, _home, workspace) = isolated_workspace();
+         let fleet = fleet_with(Some(("meta", "muse-spark-1.3")), &[]);
+         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
++        crate::test_support::trust_workspace(&workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
+         assert!(matches!(
+             add_fleet_model(&workspace, "MUSE", "muse-spark-1.3", &[]).unwrap(),
+@@ -885,6 +887,7 @@ mod tests {
+         let lower = "preview-fixture";
+         let fleet = fleet_with(Some(("openrouter", upper)), &[]);
+         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
++        crate::test_support::trust_workspace(&workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
+         assert!(matches!(
+             add_fleet_model(&workspace, "openrouter", lower, &[]).unwrap(),
+```
+
+**File**: `crates/engine/src/fleet/store.rs` (modified, +53/-3)
+```diff
+@@ -279,6 +279,10 @@ pub enum FleetStoreError {
+     Parse { path: String, message: String },
+     #[error("a fleet named `{name}` already exists at {path}; rename it or choose another name")]
+     NameTaken { name: String, path: String },
++    #[error(
++        "this folder cannot choose a Fleet because it is not trusted, or --no-project-config is on; run /trust on --save first, or select the Fleet for yourself"
++    )]
++    FolderNotTrusted,
  }
  
-```
-
-**File**: `crates/tui/src/tui/goldens/dock_80x24.txt` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--╭─ Tasks 3 ── Fleet 1 ── Terminal ── Context ── Git ── Cost ──────────────── × ╮
-+╭⠿ ─ Tasks 3 ── Fleet 1 ── Terminal ── Context ── Git ── Cost ────────────── × ╮
- │ To-do · 0/3 · 3 left                                                         │
- │ 1 · ▸ work item 0                                                in progress │
- │ 2 · ○ work item 1                                                    pending │
-```
-
-**File**: `crates/tui/src/tui/ui/frame.rs` (modified, +1/-0)
-```diff
-@@ -2363,6 +2363,7 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
-         app.effective_low_motion_for_status(),
-         &app.ui_theme,
-     );
-+    crate::tui::work_surface::render_dock_preview(f, shell_area, app);
-     if !app.view_stack.is_empty() {
-         // The live transcript overlay snapshots the app's history + active
-         // cell on each render so streaming mutations propagate. Other views
-```
-
-**File**: `crates/tui/src/tui/work_surface/dock_drag.rs` (added, +508/-0)
-```diff
-@@ -0,0 +1,508 @@
-+use ratatui::{
-+    Frame,
-+    layout::Rect,
-+    style::{Modifier, Style},
-+    widgets::{Block, BorderType, Borders, Widget},
-+};
-+
-+use crate::tui::app::{App, StatusToastLevel};
-+
-+use super::model::{SIDE_WIDTH_MIN, TOP_HEIGHT_MIN, WorkSurfacePlacement};
-+use super::render::layout::effective_placement;
-+
-+pub(super) const GRIP_WIDTH: u16 = 2;
-+pub(super) const GRIP_MIN_BAR_WIDTH: u16 = 16;
-+const DRAG_THRESHOLD_CELLS: u16 = 2;
-+
-+#[derive(Debug, Clone, Default)]
-+pub(super) struct DockDragState {
-+    pub(super) active: bool,
-+    pub(super) hovered: bool,
-+    pub(super) grip_area: Option<Rect>,
-+    pub(super) viewport: Option<Rect>,
-+    pub(super) start_column: u16,
-+    pub(super) start_row: u16,
-+    pub(super) target: Option<WorkSurfacePlacement>,
+ impl FleetStoreError {
+@@ -305,6 +309,9 @@ impl FleetStoreError {
+             Self::NameTaken { name, path } => tr(locale, MessageId::FleetStoreErrorNameTaken)
+                 .replace("{name}", name)
+                 .replace("{path}", path),
++            Self::FolderNotTrusted => {
++                tr(locale, MessageId::FleetStoreErrorFolderNotTrusted).into_owned()
++            }
+         }
+     }
+ }
+@@ -995,16 +1002,34 @@ pub fn delete_fleet(
+ /// The active selection: workspace selection wins, then the personal
+ /// user-global default. Each file is scope-explicit; a workspace selection
+ /// can never hide the personal Fleet — the personal default is only overridden
+-/// for this folder, visibly.
++/// for this folder, visibly. A folder that is not trusted, or a session started
++/// with `--no-project-config`, uses only the personal selection.
+ pub fn resolve_selected_fleet(workspace: &Path) -> Result<Option<SelectedFleet>, FleetStoreError> {
+-    resolve_selected_fleet_with_workspace(workspace, true)
++    resolve_selected_fleet_with_workspace(workspace, workspace_selection_allowed(workspace))
 +}
 +
-+impl DockDragState {
-+    pub(super) fn cancel(&mut self) {
-+        self.active = false;
-+        self.target = None;
-+    }
-+
-+    pub(super) fn clear_all(&mut self) {
-+        self.active = false;
-+        self.hovered = false;
-+        self.grip_area = None;
-+        self.target = None;
-+    }
++fn workspace_selection_allowed(workspace: &Path) -> bool {
++    super::roster::project_agent_profiles_enabled()
++        && codewhale_runtime::config::is_workspace_trusted(workspace)
 +}
 +
-+pub(super) fn grip_rect(area: Rect, framed: bool) -> Option<Rect> {
-+    if framed && area.width >= GRIP_MIN_BAR_WIDTH && area.height >= 3 {
-+        Some(Rect::new(area.x.saturating_add(1), area.y, GRIP_WIDTH, 1))
-+    } else {
-+        None
-+    }
-+}
-+
-+pub(super) fn moved_past_threshold(drag: &DockDragState, column: u16, row: u16) -> bool {
-+    let dx = column.abs_diff(drag.start_column);
-+    let dy = row.abs_diff(drag.start_row);
-+    dx.saturating_add(dy) >= DRAG_THRESHOLD_CELLS
-+}
-+
-+pub(super) fn target_edge(viewport: Rect, column: u16, row: u16) -> WorkSurfacePlacement {
-+    if viewport.width == 0 || viewport.height == 0 {
-+        return WorkSurfacePlacement::Bottom;
-+    }
-+    let clamped_x = column.clamp(viewport.left(), viewport.right().saturating_sub(1));
-+    let clamped_y = row.clamp(viewport.top(), viewport.bottom().saturating_sub(1));
-+
-+    let norm_x = f32::from(clamped_x.saturating_sub(viewport.left()))
-+        / f32::from(viewport.width.saturating_sub(1).max(1));
-+    let norm_y = f32::from(clamped_y.saturating_sub(viewport.top()))
-+        / f32::from(viewport.height.saturating_sub(1).max(1));
-+
-+    let dist_left = norm_x;
-+    let dist_right = 1.0 - norm_x;
-+    let dist_top = norm_y;
-+    let dist_bottom = 1.0 - norm_y;
-+
-+    let min_vertical = dist_top.min(dist_bottom);
-+    let min_horizontal = dist_left.min(dist_right);
-+
-+    let candidate = if min_horizontal < min_vertical {
-+        if dist_left <= dist_right {
-+            WorkSurfacePlacement::Left
-+        } else {
-+            WorkSurfacePlacement::Right
-+        }
-+    } else if dist_top <= dist_bottom {
-+        WorkSurfacePlacement::Top
-+    } else {
-+        WorkSurfacePlacement::Bottom
-+    };
-+
-+    let resolved = effective_placement(candidate, viewport.width);
-+    if resolved != candidate {
-+        if dist_top <= dist_bottom {
-+            WorkSurfacePlacement::Top
-+        } else {
-+            WorkSurfacePlacement::Bottom
-+        }
-+    } else {
-+        candidate
-+    }
-+}
-+
-+pub(super) fn preview_rect(
-+    viewport: Rect,
-+    target: WorkSurfacePlacement,
-+    top_height: u16,
-+    side_width: u16,
-+) -> Option<Rect> {
-+    if viewport.width < 4 || viewport.height < 3 {
++/// The Fleet this folder selects but an untrusted session does not use.
++#[must_use]
++pub fn ignored_workspace_selection(workspace: &Path) -> Option<String> {
++    let dir = workspace_fleets_dir(workspace);
++    if workspace_selection_allowed(workspace)
++        || personal_fleets_dir().is_ok_and(|personal| personal == dir)
++    {
 +        return None;
 +    }
-+    match target {
-+        WorkSurfacePlacement::Top => {
-+            let h = top_height
-+                .max(TOP_HEIGHT_MIN)
-+                .min(viewport.height.saturating_div(2).max(3))
-+                .min(viewport.height);
-+            Some(Rect::new(viewport.x, viewport.y, viewport.width, h))
-+        }
-+        WorkSurfacePlacement::Bottom => {
-+            let h = top_height
-+                .max(TOP_HEIGHT_MIN)
-+                .min(viewport.height.saturating_div(2).max(3))
-+                .min(viewport.height);
-+            Some(Rect::new(
-+                viewport.x,
-+                viewport.bottom().saturating_sub(h),
-+                viewport.width,
-+                h,
-+            ))
-+        }
-+        WorkSurfacePlacement::Left => {
-+            let w = side_width
-+                .max(SIDE_WIDTH_MIN)
-+                .min(viewport.width.saturating_div(2).max(4))
-+                .min(viewport.width);
-+            Some(Rect::new(viewport.x, viewport.y, w, viewport.height))
-+        }
-+        WorkSurfacePlacement::Right => {
-+            let w = side_width
-+                .max(SIDE_WIDTH_MIN)
-+                .min(viewport.width.saturating_div(2).max(4))
-+                .min(viewport.width);
-+            Some(Rect::new(
-+                viewport.right().saturating_sub(w),
-+                viewport.y,
-+                w,
-+                viewport.height,
-+            ))
-+        }
-+        WorkSurfacePlacement::Off => None,
-+    }
-+}
-+
-+pub(super) fn render_grip(frame: &mut Frame, grip: Rect, app: &App, ascii: bool) {
-+    let active = app.work_surface.dock_drag.active || app.work_surface.dock_drag.hovere
-```
-
-**File**: `crates/tui/src/tui/work_surface/input.rs` (modified, +87/-5)
-```diff
-@@ -102,6 +102,11 @@ pub fn handle_key(app: &mut App, key: KeyEvent) -> Option<Option<SidebarRowActio
-         }
-         return None;
-     }
-+    if app.work_surface.dock_drag.active && key.code == KeyCode::Esc {
-+        app.work_surface.dock_drag.cancel();
-+        app.needs_redraw = true;
-+        return Some(None);
-+    }
-     if app.focus() == crate::tui::shell_key_routing::Focus::TerminalPanel {
-         return super::terminal::handle_key(app, key).then_some(None);
-     }
-@@ -235,7 +240,12 @@ pub fn handle_mouse(app: &mut App, mouse: MouseEvent) -> MouseOutcome {
-     };
-     let placement = app.work_surface.effective_placement;
-     let framed = area.width >= 4 && area.height >= 3;
--    let on_divider = if framed {
-+    let on_grip = app
-+        .work_surface
-+        .dock_drag
-+        .grip_area
-+        .is_some_and(|grip| grip.contains((mouse.column, mouse.row).into()));
-+    let on_divider = if framed && !on_grip {
-         match placement {
-             WorkSurfacePlacement::Off => false,
-             WorkSurfacePlacement::Top => {
-@@ -263,13 +273,85 @@ pub fn handle_mouse(app: &mut App, mouse: MouseEvent) -> MouseOutcome {
-         false
-     };
- 
--    if matches!(mouse.kind, MouseEventKind::Moved) && app.work_surface.divider_hovered != on_divider
--    {
--        app.work_surface.divider_hovered = on_divider;
--        app.needs_redraw = true;
-+    if matches!(mouse.kind, MouseEventKind::Moved) {
-+        let mut changed = false;
-+        if app.work_surface.dock_drag.hovered != on_grip {
-+            app.work_surface.dock_drag.hovered = on_grip;
-+            changed = true;
-+        }
-+        if app.work_surface.divider_hovered != on_divider {
-+            app.work_surface.divider_hovered = on_divider;
-+            changed = true;
-+        }
-+        if changed {
-+            app.needs_redraw = true;
-+        }
-     }
- 
-     match mouse.kind {
-+        MouseEventKind::Moved if on_grip => {
-+            if app.work_surface.hovered_tab.take().is_some()
-+                || app.work_surface.hovered.take().is_some()
-+            {
-+                app.needs_redraw = true;
-+            }
-+            return MouseOutcome {
-+                consumed: true,
-+                action: None,
-+            };
-+        }
-+        MouseEventKind::Down(MouseButton::Left) if on_grip => {
-+            app.work_surface.hovered_tab = None;
-+            app.work_surface.hovered = None;
-+            app.work_surface.divider_hovered = false;
-+            app.work_surface.dock_drag.active = true;
-+            app.work_surface.dock_drag.hovered = true;
-+            app.work_surface.dock_drag.start_column = mouse.column;
-+            app.work_surface.dock_drag.start_row = mouse.row;
-+            app.work_surface.dock_drag.target = None;
-+            app.needs_redraw = true;
-+            return MouseOutcome {
-+                consumed: true,
-+                action: None,
-+            };
-+        }
-+        MouseEventKind::Drag(MouseButton::Left) if app.work_surface.dock_drag.active => {
-+            let viewport = app.work_surface.dock_drag.viewport.unwrap_or(area);
-+            let target = if super::dock_drag::moved_past_threshold(
-+                &app.work_surface.dock_drag,
-+                mouse.column,
-+                mouse.row,
-+            ) {
-+                Some(super::dock_drag::target_edge(
-+                    viewport,
-+                    mouse.column,
-+                    mouse.row,
-+                ))
-+            } else {
-+                None
-+            };
-+            if app.work_surface.dock_drag.target != target {
-+                app.work_surface.dock_drag.target = target;
-+                app.needs_redraw = true;
-+            }
-+            return MouseOutcome {
-+                consumed: true,
-+                action: None,
-+            };
-+        }
-+        MouseEventKind::Up(MouseButton::Left) if app.work_surface.dock_drag.active => {
-+            let target = app.work_surface.dock_drag.target.take();
-+            app.work_surface.dock_drag.active = false;
-+            app.work_surface.dock_drag.hovered = on_grip;
-+            if let Some(target) = target {
-+                super::dock_drag::commit_placement(app, target);
-+            }
-+            app.needs_redraw = true;
-+            return MouseOutcome {
-+                consumed: true,
-+                action: None,
-+            };
-+        }
-         MouseEventKind::Moved if on_divider => {
-             if app.work_surface.hovered_tab.take().is_some()
-                 || app.work_surface.hovered.take().is_some()
-```
-
----
-
-### Incident Patch 2: `fd981977` (2026-12-19)
-**Commit Message**: perf(tui): eliminate redundant per-frame scans, redraws, and hover reallocations
-
-1. Short-circuit attached_image_paths when app.input lacks "[Attached "
-   (exact prefix checked by codewhale_core::media_attachment_references)
-   and reuse the computed slice via AttachmentPreviewWidget::for_paths
-   instead of scanning app.input up to three times per frame.
-2. In update_selection_drag, only mark app.needs_redraw = true when the
-   resolved selection head changes, selection_autoscroll is cleared, or
-   selection_autoscroll direction/column changes. Add a regression test
-   for same-cell vs different-cell drag redraw behavior.
-3. Add SidebarHoverState::clear() to clear sections in place and reuse
-   its heap capacity each frame instead of assigning default().
-
-Checks (observed on this commit):
-- cargo fmt --check: pass
-- python3 scripts/check-file-size-budget.py: pass (88 grandfathered, none grew)
-- python3 scripts/check-blocking-calls-budget.py: pass (692 sites across 187 files)
-- python3 scripts/release/compile-changelog.py --check: pass (31 pending, all valid)
-- scripts/dev-test.sh crates/tui/src/tui/widgets/attachment_preview.rs attachment_preview: 5 passed, 0 failed
-- scripts/de
-
-**File**: `crates/tui/src/tui/app.rs` (modified, +6/-0)
-```diff
-@@ -1315,6 +1315,12 @@ pub struct SidebarHoverState {
-     pub sections: Vec<SidebarHoverSection>,
++    read_selection(&dir)
  }
  
-+impl SidebarHoverState {
-+    pub fn clear(&mut self) {
-+        self.sections.clear();
+ /// Resolve the active Fleet selection, ignoring workspace-local
+ /// `.codewhale/fleets/selected` when `allow_workspace_selection` is `false`
+ /// (untrusted workspace or `--no-project-config`). Personal user-global
+ /// selection still applies.
+-pub fn resolve_selected_fleet_with_workspace(
++fn resolve_selected_fleet_with_workspace(
+     workspace: &Path,
+     allow_workspace_selection: bool,
+ ) -> Result<Option<SelectedFleet>, FleetStoreError> {
+@@ -1101,6 +1126,9 @@ pub fn set_selected(
+     scope: FleetScope,
+     workspace: &Path,
+ ) -> Result<PathBuf, FleetStoreError> {
++    if scope == FleetScope::Workspace && !workspace_selection_allowed(workspace) {
++        return Err(FleetStoreError::FolderNotTrusted);
 +    }
-+}
-+
- #[derive(Debug, Clone, Default)]
- pub struct LiveFleetBoardState {
-     pub plan: Option<codewhale_engine::tools::subagent::FleetPlan>,
-```
-
-**File**: `crates/tui/src/tui/mouse_ui.rs` (modified, +39/-9)
-```diff
-@@ -1278,9 +1278,12 @@ const SELECTION_AUTOSCROLL_INTERVAL: Duration = Duration::from_millis(30);
- /// fixed cadence; when the mouse returns inside, disarm it.
- pub(crate) fn update_selection_drag(app: &mut App, mouse: MouseEvent) {
-     if let Some(point) = selection_point_from_mouse(app, mouse) {
-+        let head_changed = app.viewport.transcript_selection.head != Some(point);
-+        let autoscroll_cleared = app.viewport.selection_autoscroll.take().is_some();
-         app.viewport.transcript_selection.head = Some(point);
--        app.viewport.selection_autoscroll = None;
--        app.needs_redraw = true;
-+        if head_changed || autoscroll_cleared {
-+            app.needs_redraw = true;
-+        }
-         return;
-     }
+     let (root, dir) = ensure_fleets_dir(scope, workspace)?;
+     let name = name.trim();
+     let exists_in_scope = |target: FleetScope| {
+@@ -1352,6 +1380,7 @@ mod tests {
+         .unwrap();
+         let fleet = sample_fleet();
+         assert!(save_fleet(&fleet, FleetScope::Workspace, linked.path()).is_err());
++        crate::test_support::trust_workspace(linked.path());
+         assert!(set_selected("DeepSeek Flash", FleetScope::Workspace, linked.path()).is_err());
+         assert!(delete_fleet("DeepSeek Flash", FleetScope::Workspace, linked.path()).is_err());
+         assert_eq!(std::fs::read_dir(outside.path()).unwrap().count(), 0);
+@@ -1909,6 +1938,26 @@ role = "scout"
  
-@@ -1303,13 +1306,19 @@ pub(crate) fn update_selection_drag(app: &mut App, mouse: MouseEvent) {
-     let max_col = area.x.saturating_add(area.width.saturating_sub(1));
-     let column = mouse.column.clamp(area.x, max_col);
- 
--    // Fire on the next tick immediately by setting `next_tick` to now.
--    app.viewport.selection_autoscroll = Some(SelectionAutoscroll {
--        direction,
--        column,
--        next_tick: Instant::now(),
--    });
--    app.needs_redraw = true;
-+    let unchanged = matches!(
-+        app.viewport.selection_autoscroll,
-+        Some(existing) if existing.direction == direction && existing.column == column
-+    );
-+    if !unchanged {
-+        // Fire on the next tick immediately by setting `next_tick` to now.
-+        app.viewport.selection_autoscroll = Some(SelectionAutoscroll {
-+            direction,
-+            column,
-+            next_tick: Instant::now(),
-+        });
-+        app.needs_redraw = true;
-+    }
- }
- 
- /// Advance the drag-edge auto-scroll one step if its cadence has elapsed.
-@@ -4821,6 +4830,27 @@ mod tests {
-         assert!(entries[0].primary);
-         assert_eq!(entries[0].hint, "y");
-     }
-+
-+    #[test]
-+    fn selection_drag_skips_redraw_on_same_cell() {
-+        let root = tempdir().expect("tempdir");
-+        let mut app = app_with_answer(root.path(), "alpha beta gamma");
-+        let drag = |column, row| MouseEvent {
-+            kind: MouseEventKind::Drag(MouseButton::Left),
-+            column,
-+            row,
-+            modifiers: KeyModifiers::NONE,
-+        };
-+        let point = super::selection_point_from_mouse(&app, drag(2, 0)).expect("point");
-+        app.viewport.transcript_selection.head = Some(point);
-+        app.needs_redraw = false;
-+
-+        super::update_selection_drag(&mut app, drag(2, 0));
-+        assert!(!app.needs_redraw);
-+
-+        super::update_selection_drag(&mut app, drag(5, 0));
-+        assert!(app.needs_redraw);
-+    }
- }
- 
- #[cfg(test)]
-```
-
-**File**: `crates/tui/src/tui/ui/frame.rs` (modified, +11/-5)
-```diff
-@@ -1738,7 +1738,7 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
-     app.view_stack
-         .set_focus_texture(app.focus_texture, app.ui_theme);
-     app.view_stack.set_locale(app.ui_locale);
--    app.sidebar_hover = crate::tui::app::SidebarHoverState::default();
-+    app.sidebar_hover.clear();
-     app.viewport.last_prompt_area = None;
-     app.viewport.interaction_targets.clear();
-     crate::tui::agent_view::sync_from_app(app);
-@@ -1940,9 +1940,12 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
-     let desired_attachment_preview_height = if (mini && !mini_cfg.keep_input) || pet_main {
-         0
-     } else {
--        crate::tui::widgets::attachment_preview::AttachmentPreviewWidget::for_app(app)
--            .map(|widget| widget.desired_height(shell_area.width))
--            .unwrap_or(0)
-+        crate::tui::widgets::attachment_preview::AttachmentPreviewWidget::for_paths(
-+            app,
-+            &attached_images,
+         // Workspace selection overrides for this folder only.
+         save_fleet(&fleet, FleetScope::Workspace, ws.path()).unwrap();
++        assert!(matches!(
++            set_selected("DeepSeek Flash", FleetScope::Workspace, ws.path()),
++            Err(FleetStoreError::FolderNotTrusted)
++        ));
++        std::fs::write(
++            workspace_fleets_dir(ws.path()).join(SELECTED_FILE),
++            "DeepSeek Flash\n",
 +        )
-+        .map(|widget| widget.desired_height(shell_area.width))
-+        .unwrap_or(0)
-     };
-     let attachment_preview_height = desired_attachment_preview_height
-         .min(body_height / 4)
-@@ -2173,7 +2176,10 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
-     // picture is visible before the turn is sent.
-     if attachment_preview_height > 0
-         && let Some(widget) =
--            crate::tui::widgets::attachment_preview::AttachmentPreviewWidget::for_app(app)
-+            crate::tui::widgets::attachment_preview::AttachmentPreviewWidget::for_paths(
-+                app,
-+                &attached_images,
-+            )
-     {
-         let area = body_chunks[attachment_preview_slot];
-         widget.render(area, f.buffer_mut());
++        .unwrap();
++        assert_eq!(
++            selected_fleet(ws.path()).map(|selected| selected.scope),
++            Some(FleetScope::Personal),
++            "an untrusted folder's selection is not used"
++        );
++        assert_eq!(
++            ignored_workspace_selection(ws.path()).as_deref(),
++            Some("DeepSeek Flash")
++        );
++        crate::test_support::trust_workspace(ws.path());
++        assert_eq!(ignored_workspace_selection(ws.path()), None);
+         set_selected("DeepSeek Flash", FleetScope::Workspace, ws.path()).unwrap();
+         let sel = selected_fleet(ws.path()).expect("selected");
+         assert_eq!(sel.scope, FleetScope::Workspace);
+@@ -1927,6 +1976,7 @@ role = "scout"
+         let dir = workspace_fleets_dir(ws.path());
+         std::fs::create_dir_all(&dir).unwrap();
+         std::fs::write(dir.join(SELECTED_FILE), "Missing Fleet\n").unwrap();
++        crate::test_support::trust_workspace(ws.path());
+ 
+         let erro
 ```
 
-**File**: `crates/tui/src/tui/widgets/attachment_preview.rs` (modified, +18/-3)
+**File**: `crates/engine/src/tools/subagent/tests/roster_routes.rs` (modified, +5/-0)
 ```diff
-@@ -11,6 +11,7 @@
- //! running, or when the terminal is in ASCII-safe mode, so the transcript
- //! never loses rows to a preview that cannot be drawn.
+@@ -498,6 +498,7 @@ async fn selected_fleet_capability_and_broken_selection_refuse_actual_start() {
+         "id":"visual-review", "role":"reviewer", "provider":"deepseek", "model":"deepseek-v4-flash", "requires":["vision"]
+     })).unwrap());
+     let path = save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 1);
+     let context =
+@@ -552,6 +553,7 @@ async fn selected_models_reach_exact_provider_and_off_list_refuses_before_admiss
+         "id":"review-choice", "role":"reviewer", "provider":"openrouter", "model":"qwen/qwen3.7-plus"
+     })).unwrap());
+     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 2);
+     let context = ToolContext::new(root.path()).with_state_namespace("shortlist-consumer");
+@@ -688,6 +690,7 @@ async fn shortlisted_model_on_multiple_providers_requires_exact_selector() {
+         );
+     }
+     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 1);
+     let context = ToolContext::new(root.path()).with_state_namespace("ambiguous-model-consumer");
+@@ -823,6 +826,7 @@ async fn fleet_editor_save_reload_reaches_type_only_admission_without_a_model_re
+         .unwrap(),
+     );
+     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
  
-+use std::borrow::Cow;
- use std::path::PathBuf;
- 
- use ratatui::buffer::Buffer;
-@@ -32,6 +33,9 @@ const MIN_SLOT_COLS: u16 = 6;
- /// The image files the draft currently attaches, in attachment order.
- #[must_use]
- pub fn attached_image_paths(app: &App) -> Vec<PathBuf> {
-+    if !app.input.contains("[Attached ") {
-+        return Vec::new();
-+    }
-     codewhale_core::media_attachment_references(&app.input)
-         .into_iter()
-         .filter(|reference| reference.kind == "image")
-@@ -42,15 +46,26 @@ pub fn attached_image_paths(app: &App) -> Vec<PathBuf> {
- /// Widget drawing every attached image as a row of cell thumbnails.
- pub struct AttachmentPreviewWidget<'a> {
-     app: &'a App,
--    paths: Vec<PathBuf>,
-+    paths: Cow<'a, [PathBuf]>,
+     drop(fixture_client);
+@@ -945,6 +949,7 @@ model = "deepseek-v4-pro"
+         fleet.members.push(serde_json::from_value(member).unwrap());
+     }
+     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+     let config = codewhale_plugins::providers::load_config(Some(config_path), None).unwrap();
+     let overrides = config.subagent_model_overrides();
+```
+
+**File**: `crates/engine/src/tools/workflow/shortlist_tests.rs` (modified, +2/-0)
+```diff
+@@ -30,6 +30,7 @@ impl RouteFixture {
+         // refuses another thread's environment guard.
+         let fleet = FleetFile::new("Workflow fixture".into(), None).expect("empty saved Fleet");
+         save_fleet(&fleet, FleetScope::Workspace, workspace).expect("save fixture Fleet");
++        crate::test_support::trust_workspace(workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, workspace).expect("select fixture Fleet");
+         let (parent, parent_calls, _, _) = tests::fake_chat_client_capturing("parent route").await;
+         let (target, target_calls, target_bodies, _) =
+@@ -181,6 +182,7 @@ fn select_role(workspace: &Path, model: &str, provider: &str) {
+     ))
+     .expect("saved roster");
+     save_fleet(&fleet, FleetScope::Workspace, workspace).expect("save selected roster");
++    crate::test_support::trust_workspace(workspace);
+     set_selected(&fleet.name, FleetScope::Workspace, workspace).expect("select roster");
  }
  
- impl<'a> AttachmentPreviewWidget<'a> {
-     /// `None` when the draft has no image to preview.
-     #[must_use]
-     pub fn for_app(app: &'a App) -> Option<Self> {
-         let paths = attached_image_paths(app);
--        (!paths.is_empty()).then_some(Self { app, paths })
-+        (!paths.is_empty()).then_some(Self {
-+            app,
-+            paths: Cow::Owned(paths),
-+        })
-+    }
-+
-+    #[must_use]
-+    pub fn for_paths(app: &'a App, paths: &'a [PathBuf]) -> Option<Self> {
-+        (!paths.is_empty()).then_some(Self {
-+            app,
-+            paths: Cow::Borrowed(paths),
-+        })
-     }
- 
-     /// Width one thumbnail gets when `count` pictures share `width`.
-@@ -158,7 +173,7 @@ impl Renderable for AttachmentPreviewWidget<'_> {
-         }
-         let slot = Self::slot_width(width, self.paths.len());
-         let mut max_rows = 0u16;
--        for path in &self.paths {
-+        for path in self.paths.iter() {
-             let Some(thumbnail) = self.app.attachment_preview.get(path) else {
-                 continue;
-             };
+```
+
+**File**: `crates/localization/locales/ca.json` (modified, +1/-0)
+```diff
+@@ -1808,6 +1808,7 @@
+   "FleetStoreErrorIo": "no s'ha pogut llegir {path}: {message}",
+   "FleetStoreErrorParse": "no s'ha pogut analitzar {path}: {message}",
+   "FleetStoreErrorNameTaken": "ja existeix un equip anomenat `{name}` a {path}; canvia-li el nom o tria'n un altre",
++  "FleetStoreErrorFolderNotTrusted": "Aquesta carpeta no pot triar un Fleet perquè no és de confiança o perquè --no-project-config està activat. Executeu primer /trust on --save o seleccioneu el Fleet per a vós.",
+   "FleetModelsEmpty": "El teu equip és només el model de la sessió. Afegeix-ne un: /fleet add <provider> <model> [role…] (o ⇧F en una fila de /model).",
+   "FleetResultFinished": "Finalitzada",
+   "FleetResultPassed": "Superada",
 ```
 
 ---
 
-### Incident Patch 3: `e41f4c82` (2026-12-19)
-**Commit Message**: refactor(tui): drop unused AttachmentPreviewWidget::for_app and Cow
+### Incident Patch 3: `a09cc877` (2026-12-22)
+**Commit Message**: Update QuickJS for RUSTSEC-2026-0709
 
-AttachmentPreviewWidget::for_app became dead code in non-test builds after
-frame.rs switched to for_paths, failing RUSTFLAGS=-Dwarnings. Drop for_app
-and Cow so AttachmentPreviewWidget borrows &[PathBuf] directly and update
-its three unit tests.
+rquickjs-sys before 0.15.0 bundles a QuickJS snapshot with known
+memory-safety bugs. The advisory was published while the 0.10.6 release
+checks were running, and cargo-deny now fails on 0.14.0. Move rquickjs,
+rquickjs-core, rquickjs-macro and rquickjs-sys to 0.15.0.
 
-Observed:
-- RUSTFLAGS=-Dwarnings cargo check -p codewhale-tui --lib --locked: pass
-- scripts/dev-test.sh crates/tui/src/tui/widgets/attachment_preview.rs attachment_preview: 5/5 passed
-- cargo fmt --check: pass
+Only tests use the engine now: the terminal whale has been drawn natively
+since the dots module became test-only. v0.10.5 locks the same 0.14.0 and
+does run its own bundled whale script in it.
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Checks on macOS: cargo deny advisories pass; clippy is clean for
+codewhale-tui and codewhale-app-server with all targets and features;
+7,292 library tests in those two packages pass, 6 skipped; the
+OpenHarmony dependency check passes.
 
-**File**: `crates/tui/src/tui/widgets/attachment_preview.rs` (modified, +8/-18)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -11,7 +11,6 @@
- //! running, or when the terminal is in ASCII-safe mode, so the transcript
- //! never loses rows to a preview that cannot be drawn.
+@@ -292,6 +292,7 @@ Codewhale v0.10.6 adds Agent View (`F6` or `/view`), which lists every conversat
  
--use std::borrow::Cow;
- use std::path::PathBuf;
+ ### Security
  
- use ratatui::buffer::Buffer;
-@@ -46,26 +45,14 @@ pub fn attached_image_paths(app: &App) -> Vec<PathBuf> {
- /// Widget drawing every attached image as a row of cell thumbnails.
- pub struct AttachmentPreviewWidget<'a> {
-     app: &'a App,
--    paths: Cow<'a, [PathBuf]>,
-+    paths: &'a [PathBuf],
- }
++- The QuickJS dependency moves to a release with memory-safety fixes (RUSTSEC-2026-0709). 0.10.5 used the affected version to draw the terminal whale from its own bundled script. The whale no longer uses QuickJS, and this version runs no JavaScript through it.
+ - Bundled web and extension dependencies move to patched `semver` releases, closing a denial-of-service advisory in version-range parsing (GHSA-rfgr-cjwv-66j6).
+ - When a request to Feishu fails, the bridge's log no longer contains the app secret or an access token. If you have shared a Feishu bridge log, reset the app secret.
+ - Credential files for Grok CLI, DeepSeek Harness and user-consented external provider logins stay unreachable from agent tools. MCP OAuth endpoints must be HTTPS or loopback HTTP, browser sign-in URLs are validated clean, unsafe MCP server and tool names are rejected, and reserved MCP metadata is stripped from tool responses.
+```
+
+**File**: `Cargo.lock` (modified, +8/-8)
+```diff
+@@ -6879,19 +6879,19 @@ dependencies = [
  
- impl<'a> AttachmentPreviewWidget<'a> {
-     /// `None` when the draft has no image to preview.
--    #[must_use]
--    pub fn for_app(app: &'a App) -> Option<Self> {
--        let paths = attached_image_paths(app);
--        (!paths.is_empty()).then_some(Self {
--            app,
--            paths: Cow::Owned(paths),
--        })
--    }
--
-     #[must_use]
-     pub fn for_paths(app: &'a App, paths: &'a [PathBuf]) -> Option<Self> {
--        (!paths.is_empty()).then_some(Self {
--            app,
--            paths: Cow::Borrowed(paths),
--        })
-+        (!paths.is_empty()).then_some(Self { app, paths })
-     }
+ [[package]]
+ name = "rquickjs"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a0a22bf72f515cc4189dd7c63d016f6de92a11eee98ddf7dd64794198f6eb34e"
++checksum = "7a4dcc7db1e888829a16605ecec1c3a9a77aced8f768f2edd8206aabfeeef5eb"
+ dependencies = [
+  "rquickjs-core",
+  "rquickjs-macro",
+ ]
  
-     /// Width one thumbnail gets when `count` pictures share `width`.
-@@ -227,13 +214,15 @@ mod tests {
-             test_tui_options("."),
-             &codewhale_runtime::config::Config::default(),
-         );
--        assert!(AttachmentPreviewWidget::for_app(&app).is_none());
-+        let paths = attached_image_paths(&app);
-+        assert!(AttachmentPreviewWidget::for_paths(&app, &paths).is_none());
-     }
+ [[package]]
+ name = "rquickjs-core"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6657979a24d543e5fc66f32cef2f47ca82ce8eb55cec5f7d59a12b7b570bbf24"
++checksum = "4e1d41096cc0f517c0549e590c4aeca7ddde905b5e8db4a30b184210378f5bc5"
+ dependencies = [
+  "async-lock",
+  "hashbrown 0.17.1",
+@@ -6901,9 +6901,9 @@ dependencies = [
  
-     #[test]
-     fn an_undecoded_attachment_takes_no_rows() {
-         let app = app_with_attachments(&["/tmp/never-decoded.png"]);
--        let widget = AttachmentPreviewWidget::for_app(&app).expect("widget");
-+        let paths = attached_image_paths(&app);
-+        let widget = AttachmentPreviewWidget::for_paths(&app, &paths).expect("widget");
-         assert_eq!(widget.desired_height(80), 0);
-     }
+ [[package]]
+ name = "rquickjs-macro"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0a2ea9adb03b669c933482ff740b683cd36be7cef23891657a8ccb850401d286"
++checksum = "81590547a29773caee283d5c11185a51d3f3e7b99a311276ec57ffdd15c18e14"
+ dependencies = [
+  "convert_case 0.12.0",
+  "indexmap 2.14.2",
+@@ -6916,9 +6916,9 @@ dependencies = [
  
-@@ -247,7 +236,8 @@ mod tests {
-     #[test]
-     fn a_widget_keeps_every_attached_path() {
-         let app = app_with_attachments(&["/tmp/a.png", "/tmp/b.png", "/tmp/c.png"]);
--        let widget = AttachmentPreviewWidget::for_app(&app).expect("widget");
-+        let paths = attached_image_paths(&app);
-+        let widget = AttachmentPreviewWidget::for_paths(&app, &paths).expect("widget");
-         assert_eq!(widget.paths.len(), 3);
-     }
- }
+ [[package]]
+ name = "rquickjs-sys"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cee271d0eeba64f0915b846cb7ae02e16faf3dfdffdca91731101d9d30fe3423"
++checksum = "a0204d8d85764c3e52c58764a91cfcd962d4f3eeb7cba6f37f570e86d4c3a940"
+ dependencies = [
+  "bindgen",
+  "cc",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ monty = "1.7.0"
+ monty-types = "1.7.0"
+ ruff_python_parser = "=0.0.21"
+ reqwest = { version = "0.13.1", default-features = false, features = ["json", "rustls-no-provider", "socks"] }
+-rquickjs = { version = "0.14", features = ["futures"] }
++rquickjs = { version = "0.15", features = ["futures"] }
+ rustls = { version = "0.23.36", default-features = false, features = ["ring", "std", "tls12"] }
+ rusqlite = { version = "0.43.0", features = ["bundled"] }
+ serde = { version = "1.0.228", features = ["derive"] }
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -292,6 +292,7 @@ Codewhale v0.10.6 adds Agent View (`F6` or `/view`), which lists every conversat
+ 
+ ### Security
+ 
++- The QuickJS dependency moves to a release with memory-safety fixes (RUSTSEC-2026-0709). 0.10.5 used the affected version to draw the terminal whale from its own bundled script. The whale no longer uses QuickJS, and this version runs no JavaScript through it.
+ - Bundled web and extension dependencies move to patched `semver` releases, closing a denial-of-service advisory in version-range parsing (GHSA-rfgr-cjwv-66j6).
+ - When a request to Feishu fails, the bridge's log no longer contains the app secret or an access token. If you have shared a Feishu bridge log, reset the app secret.
+ - Credential files for Grok CLI, DeepSeek Harness and user-consented external provider logins stay unreachable from agent tools. MCP OAuth endpoints must be HTTPS or loopback HTTP, browser sign-in URLs are validated clean, unsafe MCP server and tool names are rejected, and reserved MCP metadata is stripped from tool responses.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7867** (2026-12-19): fix(engine): keep isolated envelope timeouts out of foreground retry state (@Hmbown)
-- **PR #7863** (2026-12-20): fix(engine): bound untimed HTTP error-body reads before retry classification (@NieZhuZhu)
-- **PR #7859** (2026-12-19): fix(skills): keep a description for every skill under the default budget (@Hmbown)
-- **PR #7858** (2026-12-19): fix(engine): bound blocking Gemini calls across SSE keepalives (@Hmbown)
-- **PR #7856** (closed): Preserve an explicit search restriction across configuration refreshes (@Hmbown)
-- **PR #7855** (closed): Expect the app's own MCP path in the reload failure test (@Hmbown)
+- **PR #7897** (closed): add PROJECT_OVERVIEW.md (@gaoxinghui2014-beep)
+- **PR #7896** (2026-12-22): fix(engine): treat omitted tool parameters as undeclared, not unsupported (@SparkofSpike)
+- **PR #7894** (2026-12-21): fix(telegram-bridge): avoid resurrecting cleared activeTurnId on interrupt (@NieZhuZhu)
+- **PR #7892** (2026-12-21): fix(memory): match opening fence marker and length in markdown import (@NieZhuZhu)
+- **PR #7891** (2026-12-21): fix(wecom-bridge): keep streaming turn events if the start notice fails (@NieZhuZhu)
+- **PR #7890** (2026-12-21): fix(runtime-sdk): bound HTTP error body reads before buffering (@NieZhuZhu)
 
 ---
 
@@ -2619,25 +2466,23 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tui): add workbar drag-to-dock grip and raise resize stretch ceilings
+## X. security): tighten command review, path rules and session access
 
 **RULE**:
-When implementing operations in `changes/workbar-drag-dock-and-stretch.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `687d2cdb`: tui): add workbar drag-to-dock grip and raise resize stretch ceilings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6eba4a1`: security): tighten command review, path rules and session access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/workbar-drag-dock-and-stretch.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-section: Added
----
-
-- Drag the workbar's top-left grip handle (`⠿` / `::`) to dock it to the Top, Bottom, Left, or Right edge with a static edge preview, and stretch Bottom/Top bars up to 40 rows (60% of terminal height) and Left/Right rails up to 120 columns (60% of terminal width).
+ "codewhale-paths",
+ "tempfile",
+ "codewhale-sanitize",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2647,7 +2492,7 @@ section: Added
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `687d2cdb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6eba4a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

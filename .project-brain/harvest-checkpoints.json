@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T16:55:58.529Z",
+  "last_updated": "2026-12-22T17:11:08.796Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "f93ae6e5ecadff87fd851853f43f370e553837707312ee24a5dce96965b66352",
-      "verified_at": "2026-12-19T03:10:10.091Z",
+      "content_hash": "6371198d85022d4892f20d863dd8b73ef997feb5e3292e218a94f24dab849b1d",
+      "verified_at": "2026-12-22T17:11:02.775Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T03:10:10.091Z"
+      "last_updated": "2026-12-22T17:11:02.775Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "5561d4d7b35fbd712d9f5eb51bde35dbc1250f33ce577d2aeb24746786bd3ae9",
-      "verified_at": "2026-12-21T10:29:43.321Z",
+      "content_hash": "e8d6f6d4945b293eeae532096104217a2fd86e1ad5dba5d6dfa54f6550b9ab21",
+      "verified_at": "2026-12-22T17:10:55.824Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T10:29:43.321Z"
+      "last_updated": "2026-12-22T17:10:55.824Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "392b4bd15379ed846cada8c8e267fa56038c1b0fca9311e3ac5fff4fb7284047",
-      "verified_at": "2026-12-21T08:24:06.513Z",
+      "content_hash": "ec76d008374eb4816c8ab6bc5e99af2257d91fea3cf81ecd16cbc943dcf62b53",
+      "verified_at": "2026-12-22T17:11:08.795Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T08:24:06.513Z"
+      "last_updated": "2026-12-22T17:11:08.796Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -14721,14 +14721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sozercan-kaset",
-      "content_hash": "b3b305e9503ab2b28b7af354287cc42ccbbd57f15f08c085dc7c79d3ce438491",
-      "verified_at": "2026-12-15T19:54:55.691Z",
+      "content_hash": "9be0f358472beccc3326db03be93b9e5b93c381ce7b14705247084723300aba2",
+      "verified_at": "2026-12-22T17:11:00.770Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T19:54:55.691Z"
+      "last_updated": "2026-12-22T17:11:00.770Z"
     },
     "digitalbazaar/pyld": {
       "repository": "digitalbazaar/pyld",
@@ -22671,14 +22671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-loyalai-loyal-6gb",
-      "content_hash": "dfec0c0af4808c1641145c6671d245266fe7f7d546aa0ca7b29e1fdfd43dc4b4",
-      "verified_at": "2026-12-16T19:59:26.940Z",
+      "content_hash": "e3be679685d3c31822a5901f38d6467328f0c57e64492b8dfdf3c2ca01104224",
+      "verified_at": "2026-12-22T17:10:51.290Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:59:26.940Z"
+      "last_updated": "2026-12-22T17:10:51.290Z"
     },
     "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF": {
       "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",

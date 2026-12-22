@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
-> **Source Version**: `c1987b6b`  
+> **Source Version**: `6149f9dd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T03:10:08.202Z  
+> **Timestamp**: 2026-12-22T17:11:00.742Z  
 > **Learning ID**: `learn-github-nats-io-nats-go`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T03:10:08.193Z  
+> **Harvest Timestamp**: 2026-12-22T17:11:00.734Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Golang client for NATS, the cloud native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6835 stars
+- **Stars / Engagement**: 6834 stars
 
 ---
 
@@ -1561,200 +1561,197 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1987b6b` (2026-12-18)
-**Commit Message**: [FIXED] Preserve newer KV revisions during delete marker cleanup (#2316)
+### Incident Patch 1: `6149f9dd` (2026-12-21)
+**Commit Message**: [FIXED] Expand the seed file path in UserCredentials (#2329)
 
-Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
+Signed-off-by: Harjot Singh <[REDACTED_EMAIL]>
 
-**File**: `jetstream/kv.go` (modified, +9/-5)
+**File**: `nats.go` (modified, +6/-1)
 ```diff
-@@ -1638,13 +1638,17 @@ func (kv *kvs) PurgeDeletes(ctx context.Context, opts ...KVPurgeOpt) error {
- 	var b strings.Builder
- 	// Do actual purges here.
- 	for _, entry := range deleteMarkers {
-+		// The purge sequence is exclusive. Preserve revisions written after the scan.
-+		seq := entry.Revision()
-+		if olderThan <= 0 || !entry.Created().After(limit) {
-+			seq++
-+		} else if seq == 1 {
-+			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
-+			continue
-+		}
- 		b.WriteString(kv.pre)
- 		b.WriteString(entry.Key())
--		purgeOpts := []StreamPurgeOpt{WithPurgeSubject(b.String())}
--		if olderThan > 0 && entry.Created().After(limit) {
--			purgeOpts = append(purgeOpts, WithPurgeKeep(1))
--		}
--		if err := kv.stream.Purge(ctx, purgeOpts...); err != nil {
-+		if err := kv.stream.Purge(ctx, WithPurgeSubject(b.String()), WithPurgeSequence(seq)); err != nil {
- 			return err
- 		}
- 		b.Reset()
-```
-
-**File**: `jetstream/test/kv_test.go` (modified, +52/-0)
-```diff
-@@ -971,6 +971,58 @@ func TestKeyValuePurgeDeletesMarkerThreshold(t *testing.T) {
- 	})
+@@ -7258,7 +7258,12 @@ func expandPath(p string) (string, error) {
  }
  
-+func TestKeyValuePurgeDeletesPreservesNewerRevisions(t *testing.T) {
-+	for _, tc := range []struct {
-+		name string
-+		age  time.Duration
-+	}{
-+		{"remove marker", -1},
-+		{"keep marker", time.Hour},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
-+				ctx := newTesterCtx(t, 10*time.Second)
-+				kv, err := js.CreateKeyValue(ctx, jetstream.KeyValueConfig{Bucket: "TEST", History: 10})
-+				expectOk(t, err)
-+				_, err = kv.PutString(ctx, "key", "old")
-+				expectOk(t, err)
-+				expectOk(t, kv.Delete(ctx, "key"))
-+				updates := []string{"recreated", "updated"}
-+
-+				// Recreate and update the key after the scan observes its delete marker.
-+				beforePurge := func(subject string, _ []byte) {
-+					if subject == "$JS.API.STREAM.PURGE.KV_TEST" {
-+						for _, value := range updates {
-+							_, err := kv.PutString(ctx, "key", value)
-+							expectOk(t, err)
-+						}
-+					}
-+				}
-+				tracedJS, err := jetstream.New(nc, jetstream.WithClientTrace(&jetstream.ClientTrace{RequestSent: beforePurge}))
-+				expectOk(t, err)
-+				bucket, err := tracedJS.KeyValue(ctx, "TEST")
-+				expectOk(t, err)
-+				err = bucket.PurgeDeletes(ctx, jetstream.DeleteMarkersOlderThan(tc.age))
-+				expectOk(t, err)
-+
-+				history, err := kv.History(ctx, "key")
-+				expectOk(t, err)
-+				want := updates
-+				if tc.age > 0 {
-+					want = append([]string{""}, updates...) // delete marker
-+				}
-+				var got []string
-+				for _, entry := range history {
-+					got = append(got, string(entry.Value()))
-+				}
-+				if !reflect.DeepEqual(got, want) {
-+					t.Fatalf("Expected remaining values %q, got %q", want, got)
-+				}
-+			})
-+		})
+ func nkeyPairFromSeedFile(seedFile string) (nkeys.KeyPair, error) {
+-	contents, err := os.ReadFile(seedFile)
++	path, err := expandPath(seedFile)
++	if err != nil {
++		return nil, fmt.Errorf("nats: %w", err)
 +	}
-+}
 +
- func TestKeyValueKeys(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
- 		ctx := newTesterCtx(t, 5*time.Second)
-```
-
-**File**: `kv.go` (modified, +8/-4)
-```diff
-@@ -931,13 +931,17 @@ func (kv *kvs) PurgeDeletes(opts ...PurgeOpt) error {
- 		purgeOpts = append(purgeOpts, Context(o.ctx))
++	contents, err := os.ReadFile(path)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("nats: %w", err)
  	}
- 	for _, entry := range deleteMarkers {
-+		// The purge sequence is exclusive. Preserve revisions written after the scan.
-+		pr.Sequence = entry.Revision()
-+		if olderThan <= 0 || !entry.Created().After(limit) {
-+			pr.Sequence++
-+		} else if pr.Sequence == 1 {
-+			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
-+			continue
-+		}
- 		b.WriteString(kv.pre)
- 		b.WriteString(entry.Key())
- 		pr.Subject = b.String()
--		pr.Keep = 0
--		if olderThan > 0 && entry.Created().After(limit) {
--			pr.Keep = 1
--		}
- 		if err := kv.js.purgeStream(kv.stream, &pr, purgeOpts...); err != nil {
- 			return err
- 		}
 ```
 
-**File**: `test/kv_test.go` (modified, +55/-0)
+**File**: `test/nats_test.go` (modified, +44/-0)
 ```diff
-@@ -810,6 +810,61 @@ func TestKeyValuePurgeDeletesMarkerThreshold(t *testing.T) {
- 	})
+@@ -19,6 +19,7 @@ import (
+ 	"fmt"
+ 	"net"
+ 	"os"
++	"path/filepath"
+ 	"runtime"
+ 	"strings"
+ 	"sync"
+@@ -246,6 +247,49 @@ func TestUserCredentialsChainedFile(t *testing.T) {
+ 	}
  }
  
-+func TestKeyValuePurgeDeletesPreservesNewerRevisions(t *testing.T) {
-+	for _, tc := range []struct {
-+		name string
-+		age  time.Duration
++func TestUserCredentialsExpandPath(t *testing.T) {
++	c := newTester(t)
++	inst := c.CreateServer(t, false, trustServerOpts(t)...)
++	t.Cleanup(func() { inst.Destroy(t) })
++
++	home := t.TempDir()
++	t.Setenv("HOME", home)
++	t.Setenv("USERPROFILE", home)
++	t.Setenv("HOMEDRIVE", "")
++	t.Setenv("HOMEPATH", "")
++	t.Setenv("NATS_TEST_CREDS_DIR", home)
++
++	files := map[string][]byte{
++		"user.creds": []byte(nstsChained),
++		"user.jwt":   []byte(nstsUJWT),
++		"user.nk":    tsUSeed,
++	}
++	for name, content := range files {
++		if err := os.WriteFile(filepath.Join(home, name), content, 0600); err != nil {
++			t.Fatalf("Error writing %s: %v", name, err)
++		}
++	}
++
++	clientURL := inst.Servers[0].URL
++	for _, test := range []struct {
++		name  string
++		files []string
 +	}{
-+		{"remove marker", -1},
-+		{"keep marker", time.Hour},
++		{"chained file with tilde", []string{"~/user.creds"}},
++		{"chained file with env var", []string{"$NATS_TEST_CREDS_DIR/user.creds"}},
++		{"two files with tilde", []string{"~/user.jwt", "~/user.nk"}},
++		{"two files with env var", []string{"${NATS_TEST_CREDS_DIR}/user.jwt", "${NATS_TEST_CREDS_DIR}/user.nk"}},
 +	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			withJSServer(t, func(t *testing.T, nc *nats.Conn) {
-+				ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-+				defer cancel()
-+				js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
-+				expectOk(t, err)
-+				kv, err := js.CreateKeyValue(&nats.KeyValueConfig{Bucket: "TEST", History: 10})
-+				expectOk(t, err)
-+				_, err = kv.PutString("key", "old")
-+				expectOk(t, err)
-+				expectOk(t, kv.Delete("key"))
-+				updates := []string{"recreated", "updated"}
++		t.Run(test.name, func(t *testing.T) {
++			nc, err := nats.Connect(clientURL, nats.UserCredentials(test.files[0], test.files[1:]...))
++			if err != nil {
++				t.Fatalf("Expected to connect, got %v", err)
++			}
++			nc.Close()
++		})
++	}
++}
 +
-+				// Recreate and update the key after the scan observes its delete marker.
-+				beforePurge := func(subject string, _ []byte) {
-+					if subject == "$JS.API.STREAM.PURGE.KV_TEST" {
-+						for _, value := range updates {
-+							_, err := kv.PutString("key", value)
-+							expectOk(t, err)
-+						}
+ func TestReconnectMissingCredentials(t *testing.T) {
+ 	c := newTester(t)
+ 	inst := c.CreateServer(t, false, trustServerOpts(t)...)
+```
+
+---
+
+### Incident Patch 2: `05c4f140` (2026-12-21)
+**Commit Message**: [FIXED] Deliver push consumer messages that have a Status header (#2317)
+
+The push consumer took every message with a "Status" header for a status
+from the server and did not pass it to the handler. A stream message whose
+publisher set its own "Status" header was dropped, with or without a
+payload, and kept being redelivered.
+
+The server sends a push consumer only idle heartbeats and flow control
+requests, both with status 100 and no payload. Treat only those as status
+messages, as the legacy push subscriptions do.
+
+Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
+
+**File**: `jetstream/push.go` (modified, +4/-1)
+```diff
+@@ -90,7 +90,10 @@ func (p *pushConsumer) Consume(handler MessageHandler, opts ...PushConsumeOpt) (
+ 			}
+ 		}()
+ 		status, descr := msg.Header.Get("Status"), msg.Header.Get("Description")
+-		if status == "" {
++		// The server only sends idle heartbeats and flow control requests
++		// to a push consumer, with status 100 and no payload. Anything else
++		// is a stream message, even if it has its own "Status" header.
++		if len(msg.Data) > 0 || status != statusControlMsg {
+ 			jsMsg := p.js.toJSMsg(msg)
+ 			handler(jsMsg)
+ 			return
+```
+
+**File**: `jetstream/test/push_test.go` (modified, +59/-0)
+```diff
+@@ -520,3 +520,62 @@ func TestPushConsumerErrHandlerStopNoDeadlock(t *testing.T) {
+ 		}
+ 	})
+ }
++
++func TestPushConsumerMessageWithStatusHeader(t *testing.T) {
++	// A stream message may have its own "Status" header. It must be
++	// delivered, not taken for a status message from the server.
++	for _, test := range []struct {
++		name        string
++		data        []byte
++		headersOnly bool
++	}{
++		{"with payload", []byte("order 1"), false},
++		{"no payload", nil, false},
++		{"headers only", []byte("order 1"), true},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++				ctx := newTesterCtx(t, 10*time.Second)
++				s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO"}})
++				if err != nil {
++					t.Fatalf("Unexpected error: %v", err)
++				}
++				msg := nats.NewMsg("FOO")
++				msg.Header.Set("Status", "active")
++				msg.Data = test.data
++				if _, err := js.PublishMsg(ctx, msg); err != nil {
++					t.Fatalf("Unexpected error during publish: %v", err)
++				}
++				c, err := s.CreatePushConsumer(ctx, jetstream.ConsumerConfig{
++					DeliverSubject: nats.NewInbox(),
++					AckPolicy:      jetstream.AckExplicitPolicy,
++					HeadersOnly:    test.headersOnly,
++				})
++				if err != nil {
++					t.Fatalf("Unexpected error: %v", err)
++				}
++
++				msgs := make(chan jetstream.Msg, 1)
++				cc, err := c.Consume(func(msg jetstream.Msg) {
++					msgs <- msg
++				})
++				if err != nil {
++					t.Fatalf("Unexpected error: %v", err)
++				}
++				defer cc.Stop()
++
++				select {
++				case msg := <-msgs:
++					if status := msg.Headers().Get("Status"); status != "active" {
++						t.Fatalf("Expected Status header %q; got %q", "active", status)
 +					}
-+				}
-+				tracedJS, err := nc.JetStream(nats.ClientTrace{RequestSent: beforePurge})
-+				expectOk(t, err)
-+				bucket, err := tracedJS.KeyValue("TEST")
-+				expectOk(t, err)
-+				err = bucket.PurgeDeletes(nats.Context(ctx), nats.DeleteMarkersOlderThan(tc.age))
-+				expectOk(t, err)
-+
-+				history, err := kv.History("key", nats.Context(ctx))
-+				expectOk(t, err)
-+				want := updates
-+				if tc.age > 0 {
-+					want = append([]string{""}, updates...) // delete marker
-+				}
-+				var got []string
-+				for _, entry := range history {
-+					got = append(got, string(entry.Value()))
-+				}
-+				if !reflect.DeepEqual(got, want) {
-+					t.Fatalf("Expected remaining values %q, got %q", want, got)
++					if err := msg.Ack(); err != nil {
++						t.Fatalf("Unexpected error on ack: %v", err)
++					}
++				case <-time.After(2 * time.Second):
++					t.Fatal("Timed out waiting for the message")
 +				}
 +			})
 +		})
 +	}
 +}
-+
- func TestKeyValueKeys(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
- 		js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2329** (2026-12-21): [FIXED] Expand the seed file path in UserCredentials (@imharjot)
+- **PR #2326** (closed): [FIXED] Return range error for overflowing int32 in DefaultEncoder.Decode (@mdabydeen)
 - **PR #2321** (closed): [FIXED] Preserve concurrent KV writes during PurgeDeletes (@ktsoator)
+- **PR #2317** (2026-12-21): [FIXED] Deliver push consumer messages that have a Status header (@QuantIntellect)
 - **PR #2316** (2026-12-18): [FIXED] Preserve newer KV revisions during delete marker cleanup (@Grivn)
 - **PR #2314** (2026-12-14): [FIXED] Avoid panic in Header.Get for empty value slices (@CJstate)
-- **PR #2313** (2026-12-16): [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start (@Tidehyc)
-- **PR #2312** (2026-12-14): [FIXED] Preserve the destination on object lookup errors (@Grivn)
-- **PR #2311** (closed): Fix the JetStream guide link to the Consume callback example (@dchaudhari7177)
 
 ---
 
@@ -1774,40 +1771,33 @@ Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Preserve newer KV revisions during delete marker cleanup
+## X. [FIXED] Expand the seed file path in UserCredentials
 
 **RULE**:
-When implementing operations in `jetstream/kv.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `nats.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1987b6b`: [FIXED] Preserve newer KV revisions during delete marker cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6149f9dd`: [FIXED] Expand the seed file path in UserCredentials. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/kv.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `nats.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// The purge sequence is exclusive. Preserve revisions written after the scan.
-		seq := entry.Revision()
-		if olderThan <= 0 || !entry.Created().After(limit) {
-			seq++
-		} else if seq == 1 {
-			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
-			continue
-		}
-		if err := kv.stream.Purge(ctx, WithPurgeSubject(b.String()), WithPurgeSequence(seq)); err != nil {
+	path, err := expandPath(seedFile)
+	if err != nil {
+		return nil, fmt.Errorf("nats: %w", err)
+	}
+
+	contents, err := os.ReadFile(path)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		purgeOpts := []StreamPurgeOpt{WithPurgeSubject(b.String())}
-		if olderThan > 0 && entry.Created().After(limit) {
-			purgeOpts = append(purgeOpts, WithPurgeKeep(1))
-		}
-		if err := kv.stream.Purge(ctx, purgeOpts...); err != nil {
+	contents, err := os.ReadFile(seedFile)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1987b6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6149f9dd` are properly handled with clean fallback behavior.

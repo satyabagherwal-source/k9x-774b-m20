@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T16:56:10.844Z",
+  "last_updated": "2026-12-22T17:11:17.937Z",
   "directives": [
     {
       "id": "CD-001",
@@ -180066,6 +180066,72 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7107B9-validate-remaining-graph-cursor-offsets.md",
       "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-MZ80",
+      "directive_title": "tighten command review, path rules and session access",
+      "source_repo": "codewhale-hq/Codewhale",
+      "source_commit": "a09cc877",
+      "staged_file": "11_INBOX/candidate-directives/CD-MZ80-tighten-command-review-path-rules-and-session-access.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-N31X",
+      "directive_title": "honor start times in incoming video links",
+      "source_repo": "sozercan/kaset",
+      "source_commit": "2bf52297",
+      "staged_file": "11_INBOX/candidate-directives/CD-N31X-honor-start-times-in-incoming-video-links.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-N4KJ",
+      "directive_title": "[FIXED] Expand the seed file path in UserCredentials",
+      "source_repo": "nats-io/nats.go",
+      "source_commit": "6149f9dd",
+      "staged_file": "11_INBOX/candidate-directives/CD-N4KJ-fixed-expand-the-seed-file-path-in-usercredentials.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-N985",
+      "directive_title": "fix the blank auth page after a rejected password, and reuse shared com",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "ab733d22",
+      "staged_file": "11_INBOX/candidate-directives/CD-N985-fix-the-blank-auth-page-after-a-rejected-password-and-reuse-shared-com.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-NCYH",
+      "directive_title": "security): tighten command review, path rules and session access",
+      "source_repo": "codewhale-hq-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NCYH-security-tighten-command-review-path-rules-and-session-access.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NFZL",
+      "directive_title": "youtube): honor start times in incoming video links",
+      "source_repo": "sozercan-kaset-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NFZL-youtube-honor-start-times-in-incoming-video-links.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T19:55:44.163Z",
+  "timestamp": "2026-12-22T17:11:17.738Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sozercan-kaset-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sozercan-kaset-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T19:55:44.163Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T17:11:17.738Z`  
 > **Learning ID**: `LEARN-EVO-sozercan-kaset-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sozercan-kaset-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source**: github ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
-> **Source Version**: `23ed2dbf`  
+> **Source Version**: `2bf52297`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T19:54:54.828Z  
+> **Timestamp**: 2026-12-22T17:10:58.830Z  
 > **Learning ID**: `learn-github-sozercan-kaset`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T19:54:54.823Z  
+> **Harvest Timestamp**: 2026-12-22T17:10:58.825Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📼 The missing YouTube and YouTube Music macOS app
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2744 stars
+- **Stars / Engagement**: 2763 stars
 
 ---
 
@@ -886,6 +886,7 @@ final class MusicQueueLoader {
         if case let .shuffled(original) = self.player.playbackQueue.order {
             self.player.playbackQueue.order = .shuffled(original: original + entries)
         }
+        self.player.nativeAudio?.prepareNext()
         if !self.isQueueLoading {
             self.player.session.save()
         }
@@ -1038,8 +1039,7 @@ final class MusicQueueLoader {
     }
 }
 
-private extension MusicQueueLoader {
-    func beginContex
+private ex
 ```
 
 
@@ -1069,605 +1069,292 @@ private extension MusicQueueLoader {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bafde99a` (2026-12-12)
-**Commit Message**: fix(youtube): stop stale Home cards overlapping rails on launch (#689)
-
-Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
-
-**File**: `Sources/Kaset/Views/YouTube/YouTubeHomeView.swift` (modified, +0/-3)
-```diff
-@@ -50,7 +50,6 @@ struct YouTubeHomeView: View {
-             LazyVStack(alignment: .leading, spacing: 32) {
-                 ForEach(self.viewModel.sections) { section in
-                     self.sectionRail(section)
--                        .transition(.opacity)
-                 }
- 
-                 if self.viewModel.hasMoreTopicRails || self.viewModel.isLoadingTopicRails {
-@@ -63,15 +62,13 @@ struct YouTubeHomeView: View {
-                     ) {
-                         await self.viewModel.loadMoreTopicRails()
-                     }
--                    .transition(.opacity)
-                 }
- 
-                 if !self.viewModel.videos.isEmpty || self.viewModel.hasMoreVideos {
-                     self.forYouGrid
-                 }
-             }
-             .padding(.vertical, 20)
--            .animation(AppAnimation.smooth, value: self.viewModel.sections.map(\.id))
-         }
-         .pullToRefresh {
-             await self.viewModel.refresh()
-```
-
----
-
-### Incident Patch 2: `d5e6a414` (2026-12-12)
-**Commit Message**: fix(player): start the next track while the window is hidden (#654)
+### Incident Patch 1: `35fa89de` (2026-12-22)
+**Commit Message**: fix(youtube): honor start times in incoming video links (#690)
 
 Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
 Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
-**File**: `Sources/Kaset/AppDelegate.swift` (modified, +1/-0)
+**File**: `Sources/Kaset/AppServices.swift` (modified, +3/-2)
 ```diff
-@@ -62,6 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
- 
-     func applicationDidBecomeActive(_: Notification) {
-         SingletonPlayerWebView.shared.reassertMediaControlOverride()
-+        self.playerService?.webSync.startRecovery.resumeIfStalled()
-         let application = NSApplication.shared
-         guard !self.revealMiniPlayer(),
-               ![application.keyWindow, application.mainWindow].contains(where: { $0.map(Self.isAuxiliary) == true })
+@@ -178,9 +178,10 @@ struct AppServices {
+             settings.appSource = .music
+             let intent = self.player.beginMusicPlaybackIntent()
+             Task { await self.player.playWithRadio(song: Song.placeholder(videoId: videoId), intent: intent) }
+-        case let .youtubeVideo(videoId):
++        case let .youtubeVideo(videoId, startAt):
+             settings.appSource = .video
+-            self.youtubePlayer.watchRequest = YouTubeVideo(videoId: videoId, title: String(localized: "YouTube video"))
++            let video = YouTubeVideo(videoId: videoId, title: String(localized: "YouTube video"))
++            self.youtubePlayer.watchRequest = .init(video: video, startAt: startAt)
+         case .playlist, .album, .artist:
+             DiagnosticsLogger.app.info("URL scheme only supports song playback")
+         }
 ```
 
-**File**: `Sources/Kaset/Services/Player/MusicStartRecovery.swift` (added, +103/-0)
+**File**: `Sources/Kaset/Services/Player/YouTubePlayerService.swift` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,103 @@
-+import Foundation
+@@ -23,7 +23,13 @@ final class YouTubePlayerService {
+     private(set) var skipNavigationRequest: YouTubeVideo?
+     private(set) var upNext: [YouTubeVideo] = []
+     var activeInlineVideoId: String?
+-    var watchRequest: YouTubeVideo?
++    var watchRequest: WatchRequest?
 +
-+@MainActor
-+final class MusicStartRecovery {
-+    private struct Attempt: Equatable {
-+        let token: String
-+        let videoId: String
-+
-+        init(_ load: MusicWebLoad) {
-+            self.token = load.token
-+            self.videoId = load.videoId
-+        }
++    struct WatchRequest: Equatable {
++        let video: YouTubeVideo
++        let startAt: Double?
 +    }
 +
-+    static let startWindow: TimeInterval = 3
-+
-+    var delays: [Duration] = [.milliseconds(1500), .seconds(3), .seconds(6), .seconds(12)]
-+
-+    private unowned let player: PlayerService
-+    private var observed: MusicWebState?
-+    private var current: Attempt?
-+    private var retries = 0
-+    private var settled: Attempt?
-+    private var task: Task<Void, Never>?
-+
-+    init(player: PlayerService) {
-+        self.player = player
-+    }
-+
-+    var isRetryScheduled: Bool {
-+        self.task != nil
-+    }
-+
-+    var isStalled: Bool {
-+        guard case let .loaded(load) = self.player.binding, load.wantsPlayback,
-+              !self.player.isShowingAd, self.player.state != .ended, self.settled != Attempt(load),
-+              let state = self.observed, state.token == load.token, state.videoId == load.videoId,
-+              !state.isPlaying, state.progress < load.startAt + Self.startWindow
-+        else { return false }
-+        return true
-+    }
-+
-+    func observe(_ state: MusicWebState) {
-+        self.observed = state
-+        guard let load = self.player.binding.load, state.token == load.token, state.videoId == load.videoId else { return }
-+        let attempt = Attempt(load)
-+        if self.current != attempt {
-+            self.cancel()
-+            self.current = attempt
-+            self.retries = 0
-+        }
-+        if state.isPlaying, state.progress >= load.startAt + Self.startWindow {
-+            self.settled = attempt
-+        }
-+        guard self.isStalled, self.task == nil, self.retries < self.delays.count else { return }
-+        self.scheduleRetries(for: attempt)
-+    }
-+
-+    func resumeIfStalled() {
-+        guard self.isStalled else { return }
-+        DiagnosticsLogger.player.info("Resuming a track that did not start while the app was inactive")
-+        self.player.webPlayer.play()
-+    }
-+
-+    func retire() {
-+        guard let load = self.player.binding.load else { return }
-+        self.settled = Attempt(load)
-+        self.cancel()
-+    }
-+
-+    func reset() {
-+        self.cancel()
-+        self.current = nil
-+        self.retries = 0
-+        self.settled = nil
-+        self.observed = nil
-+    }
-+
-+    private func cancel() {
-+        self.task?.cancel()
-+        self.task = nil
-+    }
-+
-+    private func scheduleRetries(for attempt: Attempt) {
-+        self.task = Task { [weak self] in
-+            while let delay = self?.nextDelay(for: attempt) {
-+                try? await Task.sleep(for: delay)
-+                guard !Task.isCancelled, let self else { return }
-+                guard self.current == attempt, self.isStalled else { break }
-+                self.retries += 1
-+                DiagnosticsLogger.player.info("Track did not start after loading; requesting native playback")
-+                self.player.webPlayer.play()
+     var windowFullscreenPhase = YouTubeVideoWindowFullscreenPhase.windowed
+     let playback: YouTubeVideoPlayback
+     let options: YouTubeVideoOptions
+```
+
+**File**: `Sources/Kaset/Services/URLHandler.swift` (modified, +15/-3)
+```diff
+@@ -6,7 +6,7 @@ enum URLHandler {
+         case playlist(id: String)
+         case album(id: String)
+         case artist(id: String)
+-        case youtubeVideo(videoId: String)
++        case youtubeVideo(videoId: String, startAt: Double? = nil)
+     }
+ 
+     static func parse(_ url: URL) -> ParsedContent? {
+@@ -19,10 +19,10 @@ enum URLHandler {
+             return self.parseYouTubeMusic(path: url.path, query: query)
+         }
+         if host == "youtu.be" {
+-            return url.pathComponents.dropFirst().first.map { .youtubeVideo(videoId: $0) }
++            return url.pathComponents.dropFirst().first.map { .youtubeVideo(videoId: $0, startAt: query.startTime) }
+         }
+         guard ["youtube.com", "www.youtube.com", "m.youtube.com"].contains(host), url.path.lowercased() == "/watch" else { return nil }
+-        return query["v"].map { .youtubeVideo(videoId: $0) }
++        return query["v"].map { .youtubeVideo(videoId: $0, startAt: query.startTime) }
+     }
+ 
+     private static func parseKaset(host: String, query: Query) -> ParsedContent? {
+@@ -71,6 +71,18 @@ enum URLHandler {
+             self.items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+         }
+ 
++        var startTime: Double? {
++            guard let value = self["t"] ?? self["start"], !value.isEmpty, value.utf8.count <= 10 else { return nil }
++            if value.wholeMatch(of: /[0-9]+/) != nil {
++                return Double(value)
 +            }
-+            guard !Task.isCancelled else { return }
-+            self?.task = nil
++            guard let match = value.wholeMatch(of: /(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?/) else { return nil }
++            let hours = match.1.flatMap { Double($0) } ?? 0
++            let minutes = match.2.flatMap { Double($0) } ?? 0
++            let seconds = match.3.flatMap { Double($0) } ?? 0
++            return hours * 3600 + minutes * 60 + seconds
++        }
++
+         subscript(name: String) -> String? {
+             self.items.first { $0.name == name }?.value.flatMap { $0.isEmpty ? nil : $0 }
+         }
+```
+
+**File**: `Sources/Kaset/Views/YouTube/YouTubeContentView.swift` (modified, +8/-9)
+```diff
+@@ -65,8 +65,9 @@ struct YouTubeContentView: View {
+         self.store.navigationPath.append(YouTubeRoute.watch(video))
+     }
+ 
+-    private func handleWatchRequest(_ request: YouTubeVideo?, replacingPath: Bool) {
+-        guard let video = request, self.selection != nil else { return }
++    private func handleWatchRequest(_ request: YouTubePlayerService.WatchRequest?, replacingPath: Bool) {
++        guard let request, self.selection != nil else { return }
++        let video = request.video
+         defer {
+             self.youtubePlayer.watchRequest = nil
+         }
+@@ -75,10 +76,6 @@ struct YouTubeContentView: View {
+             self.youtubePlayer.stop()
+         }
+ 
+-        let isPausedCurrentVideo = self.youtubePlayer.currentVideo?.videoId == video.videoId
+-            && !self.youtubePlayer.isPlaying
+-            && !self.youtubePlayer.isPlaybackLoading
+-
+         if replacingPath {
+             self.store.navigationPath = NavigationPath([YouTubeRoute.watch(video)])
+         } else if self.youtubePlayer.activeInlineVideoId != video.videoId
+@@ -89,9 +86,11 @@ struct YouTubeContentView: View {
+             self.youtubePlayer.dockInline()
+         }
+ 
+-        if isPausedCurrentVideo {
+-            self.youtubePlayer.resume()
+-        }
++        YouTubeWatchPlaybackLifecycle.openLink(
++            request,
++            player: self.youtubePlayer,
++            usesCookieFreeDataStore: self.authService.shouldUseCookieFreePlaybackDataStore
++        )
+     }
+ 
+     private func handlePopInRequest(_ request: YouTubeVideo?) {
+```
+
+**File**: `Sources/Kaset/Views/YouTube/YouTubeWatchPlaybackLifecycle.swift` (modified, +26/-0)
+```diff
+@@ -1,5 +1,31 @@
+ @MainActor
+ enum YouTubeWatchPlaybackLifecycle {
++    static func openLink(
++        _ request: YouTubePlayerService.WatchRequest,
++        player: YouTubePlayerService,
++        usesCookieFreeDataStore: Bool
++    ) {
++        guard let current = player.currentVideo, current.videoId == request.video.videoId else {
++            if let startAt = request.startAt {
++                player.play(video: request.video, usesCookieFreeDataStore: usesCookieFreeDataStore, startAt: startAt)
++            }
++            return
++        }
++        if let startAt = request.startAt {
++            if player.isShowingAd || player.isPlaybackLoading {
++                let data = WatchNextData(related: player.upNext, chapters: player.options.chapters)
++                player.play(video: current, usesCookieFreeDataStore: usesCookieFreeDataStore, startAt: startAt)
++                self.synchronizeLoadedData(videoId: current.videoId, player: player, data: data)
++                return
++            }
++            player.seek(to: startAt)
++            guard player.playback.resumePoint != nil else { return }
++        }
++        if !player.isPlaying, !player.isPlaybackLoading {
++            player.resume()
 +        }
 +    }
 +
-+    private func nextDelay(for attempt: Attempt) -> Duration? {
-+        guard self.current == attempt, self.retries < self.delays.count else { return nil }
-+        return self.delays[self.retries]
-+    }
-+}
+     static func presentSurface(
+         video: YouTubeVideo,
+         player: YouTubePlayerService,
 ```
 
-**File**: `Sources/Kaset/Services/Player/MusicTransport.swift` (modified, +1/-0)
+**File**: `Tests/KasetTests/GuestModePlaybackTests.swift` (modified, +1/-1)
 ```diff
-@@ -164,6 +164,7 @@ final class MusicTransport {
-             load.startAt = time
-             player.binding = .loading(load)
-         case .loaded:
-+            player.webSync.startRecovery.retire()
-             self.seekLoaded(to: time)
-             return
+@@ -287,7 +287,7 @@ extension GuestModePlaybackTests {
+         if paused {
+             video.pause()
          }
+-        video.watchRequest = MockYouTubeClient.makeVideo(videoId: "pending")
++        video.watchRequest = .init(video: MockYouTubeClient.makeVideo(videoId: "pending"), startAt: nil)
+         await auth.enterGuestMode()
+         #expect(video.currentVideo == nil)
+         #expect(video.surfaceLocation == .none)
 ```
 
-**File**: `Sources/Kaset/Services/Player/MusicWebSync.swift` (modified, +4/-0)
+**File**: `Tests/KasetTests/PlaybackSessionStoreTests.swift` (modified, +2/-2)
 ```diff
-@@ -22,6 +22,7 @@ final class MusicWebSync {
-     var adStallGrace: Duration = .seconds(15)
-     var injectionRetryDelay: Duration = .seconds(2)
- 
-+    let startRecovery: MusicStartRecovery
-     private unowned let player: PlayerService
-     private(set) var injection: Injection = .none
-     private var retryTask: Task<Void, Never>?
-@@ -31,6 +32,7 @@ final class MusicWebSync {
- 
-     init(player: PlayerService) {
-         self.player = player
-+        self.startRecovery = MusicStartRecovery(player: player)
-     }
- 
-     var isHandingOff: Bool {
-@@ -49,6 +51,7 @@ final class MusicWebSync {
-         self.endingToken = nil
-         self.injection = .none
-         self.lastAdProgress = nil
-+        self.startRecovery.reset()
-     }
- 
-     func handle(_ event: MusicBridgeEvent) {
-@@ -113,6 +116,7 @@ final class MusicWebSync {
-         default:
-             return
-         }
-+        self.startRecovery.observe(state)
-     }
- 
-     private func confirm(_ load: MusicWebLoad, state: MusicWebState) {
+@@ -234,7 +234,7 @@ extension PlaybackSessionStoreTests {
+         self.harness.confirm(progress: 24)
+         let initial = self.harness.load
+         video.play(video: MockYouTubeClient.makeVideo())
+-        video.watchRequest = MockYouTubeClient.makeVideo(videoId: "pending")
++        video.watchRequest = .init(video: MockYouTubeClient.makeVideo(videoId: "pending"), startAt: nil)
+         auth.sessionExpired()
+         try #require(player.session.usesCookieFreeDataStore && self.harness.load?.token != initial?.token)
+         try self.harness.confirm(progress: #require(self.harness.load?.startAt))
+@@ -243,7 +243,7 @@ extension PlaybackSessionStoreTests {
+         #expect(await auth.signOut() == false)
+         #expect(player.isPlaying)
+         #expect(video.currentVideo != nil)
+-        #expect(video.watchRequest?.videoId == "pending")
++        #expect(video.watchRequest?.video.videoId == "pending")
+         let saved = self.restored()
+         try #require(saved.session.restore())
+         #expect(saved.currentTrack?.videoId == "a")
 ```
 
-**File**: `Tests/KasetTests/MusicStartRecoveryTests.swift` (added, +153/-0)
+**File**: `Tests/KasetTests/URLHandlerTests.swift` (modified, +11/-2)
 ```diff
-@@ -0,0 +1,153 @@
-+import Foundation
-+import Testing
-+@testable import Kaset
-+
-+@Suite("Music start recovery", .serialized, .tags(.service))
-+@MainActor
-+struct MusicStartRecoveryTests {
-+    private let harness = PlayerHarness()
-+
-+    private var player: PlayerService {
-+        self.harness.player
+@@ -18,14 +18,23 @@ struct URLHandlerTests {
+         ("kaset://artist?id=UCchannel", .artist(id: "UCchannel")),
+         ("https://www.youtube.com/watch?v=dQw4w9WgXcQ", .youtubeVideo(videoId: "dQw4w9WgXcQ")),
+         ("https://youtu.be/dQw4w9WgXcQ", .youtubeVideo(videoId: "dQw4w9WgXcQ")),
+-        ("kaset://open?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ%26list%3DPL1%26t%3D4s", .youtubeVideo(videoId: "dQw4w9WgXcQ")),
++        ("kaset://open?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ%26list%3DPL1%26t%3D4s", .youtubeVideo(videoId: "dQw4w9WgXcQ", startAt: 4)),
+     ])
+     func parses(rawURL: String, expected: URLHandler.ParsedContent) throws {
+         #expect(try URLHandler.parse(#require(URL(string: rawURL))) == expected)
+     }
+ 
++    @Test("YouTube links carry an optional playback offset", arguments: [
++        ("t=0", 0.0), ("t=1h2m3s", 3723), ("t=90s", 90), ("start=15", 15),
++        ("t=", nil), ("t=-2", nil), ("t=2m3", nil), ("t=999999999999999999999", nil),
++    ])
++    func timestamp(query: String, expected: Double?) throws {
++        let url = try #require(URL(string: "https://youtu.be/abc?\(query)"))
++        #expect(URLHandler.parse(url) == .youtubeVideo(videoId: "abc", startAt: expected))
 +    }
 +
-+    private func startConfirmed(_ ids: String...) async {
-+        await self.player.playQueue(ids.map { TestFixtures.makeSong(id: $0, duration: 200) }, startingAt: 0)
-+        self.harness.confirm()
-+    }
-+
-+    private var playCalls: Int {
-+        self.harness.web.calls.count(where: { $0 == .play })
-+    }
-+
-+    private func startStalled(retries: Int) async {
-+        self.player.webSync.startRecovery.delays = Array(repeating: .milliseconds(10), count: retries)
-+        await self.player.playQueue(PlayerHarness.songs("a", "b"), startingAt: 0)
-+        self.harness.web.reset()
-+        self.harness.confirm(playing: false)
-+    }
-+
-+    @Test("A track that loads but does not start gets bounded native play retries until it plays")
-+    func stalledStartRetriesNativePlay() async {
-+        defer { self.harness.tearDown() }
-+        await self.startStalled(retries: 3)
-+        #expect(self.playCalls == 1)
-+        #expect(await eventually { self.playCalls == 4 && !self.player.webSync.startRecovery.isRetryScheduled })
-+        #expect(self.playCalls == 4)
-+    }
-+
-+    @Test("Start recovery stops once the track plays")
-+    func stalledStartStopsWhenPlaying() async {
-+        defer { self.harness.tearDown() }
-+        await self.startStalled(retries: 3)
-+        self.harness.confirm(playing: true, progress: 0.2)
-+
-+        #expect(await eventually { !self.player.webSync.startRecovery.isRetryScheduled })
-+        #expect(self.playCalls == 1)
-+        #expect(self.player.state == .playing)
-+    }
-+
-+    @Test("A track that starts and then stalls within its first seconds keeps its full retry budget")
-+    func startRecoveryKeepsBudgetAfterBriefPlayback() async {
-+        defer { self.harness.tearDown() }
-+        await self.startStalled(retries: 2)
-+        self.harness.confirm(playing: true, progress: 0.1)
-+        #expect(await eventually { !self.player.webSync.startRecovery.isRetryScheduled })
-+        #expect(self.playCalls == 1)
-+
-+        self.harness.confirm(playing: false, progress: 0.3)
-+        #expect(self.player.webSync.startRecovery.isRetryScheduled)
-+        #expect(await eventually { self.playCalls == 3 && !self.player.webSync.startRecovery.isRetryScheduled })
-+        #expect(self.playCalls == 3)
-+    }
-+
-+    @Test("Seeking back into the first seconds after the track has played does not reopen start recovery")
-+    func startRecoveryRetiresAfterStartWindow() async {
-+        defer { self.harness.tearDown() }
-+        self.player.webSync.startRecovery.delays = [.milliseconds(10)]
-+        await self.startConfirmed("a", "b")
-+        self.harness.confirm(progress: 4)
-+        self.harness.web.reset()
-+
-+        self.harness.confirm(playing: false, progress: 1)
-+        try? await Task.sleep(for: .milliseconds(30))
-+        #expect(!self.player.webSync.startRecovery.isStalled)
-+        self.player.webSync.startRecovery.resumeIfStalled()
-+        #expect(self.playCalls == 0)
-+    }
-+
-+    @Test("A stalled restore recovers relative to its start position, including after a pending seek")
-+    func restoredStartRecoversAtPosition() async {
-+        defer { self.harness.tearDown() }
-+        self.player.webSync.startRecovery.delays = [.milliseconds(10)]
-+        await self.startConfirmed("a")
-+        self.player.transport.reload(at: 120, playing: true)
-+        await self.player.seek(to: 150)
-+        self.harness.web.reset()
-+
-+        self.harness.confirm(playing: false, progress: 150.5)
-+        #expect(self.playCalls == 1)
-+        #expect(self.player.webSync.startRecovery.isRetryScheduled)
-+        #expect(await eventually { self.playCalls == 2 })
-+    }
-+
-+    @Test("A user seek after a restored start retires start recovery")
-+    func userSeekRetiresStartRecovery() async {
-+        defer { self.harness.tearDown() }
-+        self.player.webSync.startRecovery.delays = [.milliseconds(10)]
-+        await self.startConfirmed("a", "b")
-+        self.player.transport.reload(at: 120, playing: true)
-+        self.harness.confirm(progress: 120.5)
-+        await self.player.seek(to: 30)
-+        self.harness.confirm(progress: 60)
-+        self.harness.web.reset()
-+
-+        self.harness.confirm(playing: false, progress: 60)
-+        try? await Task.sleep(for: .milliseconds(30))
-+        self.player.webSync.startRecovery.resumeIfStalled()
-+        #expect(self.playCalls == 0)
-+    }
-+
-+    @Test("A pause right after the start is recovered, but a mid-track pause and a user pause are not")
-+    func startRecoveryRespectsPauses() async {
-+        defer { self.harness.tearDown() }
-+        self.player.webSync.startRecovery.delays = [.milliseconds(10), .milliseconds(10)]
-+        await self.startConfirmed
+     @Test("kaset://open routes a wrapped web link", arguments: [
+-        ("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLtest&t=42", URLHandler.ParsedContent.youtubeVideo(videoId: "dQw4w9WgXcQ")),
++        ("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLtest&t=42", URLHandler.ParsedContent.youtubeVideo(videoId: "dQw4w9WgXcQ", startAt: 42)),
+         ("https://youtu.be/dQw4w9WgXcQ?si=share", .youtubeVideo(videoId: "dQw4w9WgXcQ")),
+         ("https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RDAMVM", .song(videoId: "dQw4w9WgXcQ")),
+         ("https://music.youtube.com/playlist?list=PLtest123", .playlist(id: "PLtest123")),
 ```
 
 ---
 
-### Incident Patch 3: `6b4f1df1` (2026-12-11)
-**Commit Message**: fix(player): play song video counterparts (#687)
+### Incident Patch 2: `3e4ad27c` (2026-12-22)
+**Commit Message**: fix(tests): make the Copy Link test pass in Turkish locales (#694)
 
-Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
-
-**File**: `Sources/Kaset/Models/MusicVideoType.swift` (modified, +1/-1)
+**File**: `Tests/KasetTests/CopyLinkSharingPickerDelegateTests.swift` (modified, +1/-1)
 ```diff
-@@ -8,6 +8,6 @@ enum MusicVideoType: String, Codable {
-     case podcastEpisode = "MUSIC_VIDEO_TYPE_PODCAST_EPISODE"
+@@ -35,7 +35,7 @@ struct CopyLinkSharingPickerDelegateTests {
+     @Test("Copy Link is not added when the system already proposes one")
+     func skipsDuplicateCopyLink() throws {
+         let url = try #require(URL(string: Self.link))
+-        let proposed = [self.service(titled: String(localized: "Copy Link").uppercased()), self.service(titled: "Mail")]
++        let proposed = [self.service(titled: String(localized: "Copy Link").localizedUppercase), self.service(titled: "Mail")]
  
-     var hasVideoContent: Bool {
--        self == .omv
-+        [.omv, .ugc, .officialSourceMusic].contains(self)
-     }
- }
-```
-
-**File**: `Sources/Kaset/Models/Song.swift` (modified, +6/-1)
-```diff
-@@ -18,6 +18,7 @@ struct Song: Identifiable, Codable, Hashable {
-     var isExplicit: Bool?
-     var playlistSetVideoId: String?
-     var audioTrackVideoId: String?
-+    var videoCounterpartId: String?
- 
-     static func == (lhs: Song, rhs: Song) -> Bool {
-         lhs.videoId == rhs.videoId
-@@ -36,7 +37,7 @@ struct Song: Identifiable, Codable, Hashable {
-     }
- 
-     var hasVideoContent: Bool {
--        self.musicVideoType?.hasVideoContent ?? self.hasVideo ?? false
-+        (self.musicVideoType?.hasVideoContent ?? self.hasVideo ?? false) || self.videoCounterpartId != nil
-     }
- 
-     func replacingDisplayMetadata(title: String, artists: [Artist], thumbnailURL: URL?) -> Song {
-@@ -84,6 +85,10 @@ extension Song {
-         self.isExplicit = try container.decodeIfPresent(Bool.self, forKey: .isExplicit)
-         self.playlistSetVideoId = try container.decodeIfPresent(String.self, forKey: .playlistSetVideoId)
-         self.audioTrackVideoId = try container.decodeIfPresent(String.self, forKey: .audioTrackVideoId)
-+        self.videoCounterpartId = try container.decodeIfPresent(String.self, forKey: .videoCounterpartId)
-+        if self.musicVideoType == .atv, self.videoCounterpartId == nil, self.hasVideo == false {
-+            self.hasVideo = nil
-+        }
-     }
- }
+         let services = self.services(for: [url], proposed: proposed)
  
 ```
 
-**File**: `Sources/Kaset/Services/API/Parsers/MusicItemParser.swift` (modified, +1/-1)
+---
+
+### Incident Patch 3: `61ebfcd1` (2026-12-22)
+**Commit Message**: fix(l10n): align the Portuguese extension download error with the download status (#652)
+
+**File**: `Sources/Kaset/Resources/Localizable.xcstrings` (modified, +1/-1)
 ```diff
-@@ -207,7 +207,7 @@ enum MusicItemParser {
-             thumbnailURL: song.thumbnailURL, videoId: song.videoId, isPlayable: song.isPlayable, hasVideo: song.hasVideo,
-             musicVideoType: song.musicVideoType, likeStatus: song.likeStatus, isInLibrary: song.isInLibrary,
-             feedbackTokens: song.feedbackTokens, isExplicit: song.isExplicit, playlistSetVideoId: song.playlistSetVideoId,
--            audioTrackVideoId: song.audioTrackVideoId
-+            audioTrackVideoId: song.audioTrackVideoId, videoCounterpartId: song.videoCounterpartId
-         )
-     }
- }
+@@ -70518,7 +70518,7 @@
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Não foi possível baixar a extensão. Verifique sua conexão e tente novamente."
++            "value": "Não foi possível transferir a extensão. Verifique a ligação e tente novamente."
+           }
+         },
+         "ru": {
 ```
 
-**File**: `Sources/Kaset/Services/API/Parsers/SearchResponseParser.swift` (modified, +2/-2)
+**File**: `Sources/Kaset/Resources/pt.lproj/Localizable.strings` (modified, +1/-1)
 ```diff
-@@ -126,7 +126,7 @@ enum SearchResponseParser {
-             return .podcastEpisode(Self.episode(renderer, title: title, videoId: playable.videoId))
-         }
-         let song = Self.song(renderer, title: title, videoId: playable.videoId, type: playable.type)
--        return kind == .video || [.omv, .ugc, .officialSourceMusic].contains(playable.type) ? .video(song) : .song(song)
-+        return kind == .video || playable.type?.hasVideoContent == true ? .video(song) : .song(song)
-     }
- 
-     private static func playable(_ renderer: JSON, endpoints: [JSON]) -> (videoId: String, type: MusicVideoType?)? {
-@@ -205,7 +205,7 @@ enum SearchResponseParser {
-             thumbnailURL: renderer.thumbnailURL,
-             videoId: videoId,
-             isPlayable: renderer.isPlayable,
--            hasVideo: type?.hasVideoContent,
-+            hasVideo: type?.hasVideoContent == true ? true : nil,
-             musicVideoType: type,
-             isExplicit: renderer.isExplicit
-         )
-```
-
-**File**: `Sources/Kaset/Services/API/Parsers/SongMetadataParser.swift` (modified, +14/-1)
-```diff
-@@ -5,11 +5,16 @@ enum SongMetadataParser {
-     private static let removeIcons: Set = ["LIBRARY_REMOVE", "BOOKMARK"]
- 
-     static func parse(_ json: JSON, videoId: String) throws -> Song {
--        let panel = MusicItemParser.panelRenderer(json.queuePanel["contents"][0])
-+        let item = json.queuePanel["contents"][0]
-+        let panel = MusicItemParser.panelRenderer(item)
-         guard var song = MusicItemParser.panelSong(panel, videoId: videoId) else {
-             throw YTMusicError.parseError(message: "Failed to parse song metadata for \(videoId)")
-         }
-         song.musicVideoType = panel["navigationEndpoint", "watchEndpoint"].watchMusicVideoType
-+        if let type = song.musicVideoType {
-+            song.videoCounterpartId = type == .atv ? Self.videoCounterpartId(item) : nil
-+            song.hasVideo = type.hasVideoContent || song.videoCounterpartId != nil
-+        }
-         song.isInLibrary = false
-         for item in panel["menu", "menuRenderer", "items"].array {
-             Self.applyServiceItem(item["menuServiceItemRenderer"], to: &song)
-@@ -18,6 +23,14 @@ enum SongMetadataParser {
-         return song
-     }
- 
-+    private static func videoCounterpartId(_ item: JSON) -> String? {
-+        item["playlistPanelVideoWrapperRenderer", "counterpart"].array.lazy.compactMap { counterpart -> String? in
-+            let renderer = counterpart["counterpartRenderer", "playlistPanelVideoRenderer"]
-+            guard renderer["navigationEndpoint", "watchEndpoint"].watchMusicVideoType?.hasVideoContent == true else { return nil }
-+            return renderer["videoId"].string
-+        }.first
-+    }
-+
-     static func queue(_ json: JSON) -> RadioQueueResult {
-         let panel = json.queuePanel
-         let source = panel.exists ? panel : json["continuationContents", "playlistPanelContinuation"]
-```
-
-**File**: `Sources/Kaset/Services/Player/CurrentTrackLibrary.swift` (modified, +4/-4)
-```diff
-@@ -28,7 +28,7 @@ final class CurrentTrackLibrary {
-     }
- 
-     func needsPlaybackMetadata(_ track: Song) -> Bool {
--        track.feedbackTokens == nil || self.manager.status(for: track) == nil || (track.musicVideoType == nil && track.hasVideo == nil)
-+        track.feedbackTokens == nil || self.manager.status(for: track) == nil || (track.hasVideo == nil && track.musicVideoType?.hasVideoContent != true)
-     }
- 
-     var canPerformAccountMutation: Bool {
-@@ -189,9 +189,7 @@ final class CurrentTrackLibrary {
-         if libraryIsCurrent {
-             self.applyLibraryState(videoId: videoId, inLibrary: fetched.isInLibrary ?? false, tokens: fetched.feedbackTokens)
-         }
--        if let type = fetched.musicVideoType {
--            player.updateVideoAvailability(hasVideo: type.hasVideoContent)
--        }
-+        player.updateVideoAvailability(hasVideo: track.hasVideoContent)
-         self.applyVideoMetadata(from: fetched, videoId: videoId)
-         if let owner = player.queueEntryIDOwningCurrentPlayback {
-             player.playbackQueue.updateSong(id: owner) { song in
-@@ -207,6 +205,7 @@ final class CurrentTrackLibrary {
-                 return merged
-             }
-         }
-+        player.transport.syncVideoRecording()
-         player.session.save()
-         return fetched
-     }
-@@ -302,6 +301,7 @@ private extension CurrentTrackLibrary {
-             var updated = song
-             updated.musicVideoType = fetched.musicVideoType ?? song.musicVideoType
-             updated.hasVideo = fetched.hasVideo ?? song.hasVideo
-+            updated.videoCounterpartId = fetched.videoCounterpartId ?? song.videoCounterpartId
-             return updated
-         }
-     }
-```
-
-**File**: `Sources/Kaset/Services/Player/MusicTransport.swift` (modified, +22/-3)
-```diff
-@@ -49,7 +49,7 @@ final class MusicTransport {
- 
-     func start(_ item: Item, at startAt: TimeInterval? = nil, playing: Bool = true) {
-         let player = self.player
--        if case let .loaded(load) = player.binding, load.videoId == item.song.videoId,
-+        if case .loaded = player.binding, player.currentTrack?.videoId == item.song.videoId,
-            player.playingEntryID == item.entryID, player.currentEpisode == item.episode
-         {
-             if let startAt {
-@@ -93,6 +93,18 @@ final class MusicTransport {
-         self.issueLoad(at: position, playing: playing)
-     }
- 
-+    func syncVideoRecording() {
-+        let player = self.player
-+        guard let track = player.currentTrack, let load = player.binding.load, load.videoId != self.webVideoId(for: track),
-+              load.videoId == track.videoId || load.videoId == track.videoCounterpartId
-+        else { return }
-+        guard player.state != .ended else {
-+            player.binding = .deferred(resumeAt: 0)
-+            return
-+        }
-+        self.issueLoad(at: player.progress, playing: load.wantsPlayback)
-+    }
-+
-     func clearBackStack() {
-         self.backStack.removeAll()
-     }
-@@ -145,6 +157,9 @@ final class MusicTransport {
-             return
-         case .deferred:
-             player.binding = .deferred(resumeAt: time)
-+            if player.state == .ended {
-+                player.state = .paused
-+            }
-         case var .loading(load):
-             load.startAt = time
-             player.binding = .loading(load)
-@@ -325,8 +340,8 @@ private extension MusicTransport {
- 
-     func issueLoad(at startAt: TimeInterval, playing: Bool) {
-         let player = self.player
--        guard let videoId = player.currentTrack?.videoId else { return }
--        let load = MusicWebLoad(videoId: videoId, startAt: startAt, wantsPlayback: playing)
-+        guard let track = player.currentTrack else { return }
-+        let load = MusicWebLoad(videoId: self.webVideoId(for: track), startAt: startAt, wantsPlayback: playing)
-         player.binding = .loading(load)
-         player.progress = startAt
-         player.state = playing ? .loading : .paused
-@@ -335,6 +350,10 @@ private extension MusicTransport {
-         self.afterTrackChange()
-     }
- 
-+    func webVideoId(for song: Song) -> String {
-+        self.player.showVideo ? song.videoCounterpartId ?? song.videoId : song.videoId
-+    }
-+
-     func afterTrackChange() {
-         let player = self.player
-         self.metadataTask?.cancel()
-```
-
-**File**: `Sources/Kaset/Services/Player/MusicWebSync.swift` (modified, +4/-2)
-```diff
-@@ -133,20 +133,21 @@ final class MusicWebSync {
-     private func applyClock(_ state: MusicWebState, progress: TimeInterval? = nil) {
-         let player = self.player
-         let wantsPlayback = player.binding.wantsPlayback
-+        let videoId = player.currentTrack.flatMap { $0.videoCounterpartId == state.videoId ? $0.videoId : nil } ?? state.videoId
-         if state.isPlaying, !wantsPlayback {
-             player.webPlayer.pause()
-         }
-         player.updatePlaybackState(
-             isPlaying: state.isPlaying && wantsPlayback,
-             progress: progress ?? state.progress,
-             duration: state.duration,
--            observedVideoId: state.videoId
-+            observedVideoId: videoId
-         )
-         player.lyricsTimeline.observePlayback(
-             progress: progress ?? state.progress,
-             isPlaying: state.isPlaying && wantsPlayback,
-             rate: state.playbackRate,
--            videoId: state.videoId,
-+            videoId: videoId,
-             at: .now
-         )
-         player.library.applyWebMetadata(state)
-@@ -161,6 +162,7 @@ final class MusicWebSync {
-             player.transport.adopt(next, token: load.token)
-             self.applyClock(state)
-             self.syncInjection()
-+            player.transport.syncVideoRecording()
-             return
-         }
-         guard !self.isHandingOff else { return }
+@@ -713,7 +713,7 @@
+ "Blocks ads and trackers." = "Bloqueia anúncios e rastreadores.";
+ "Skips sponsored segments in YouTube videos." = "Pula segmentos patrocinados em vídeos do YouTube.";
+ "No compatible release was found for this extension." = "Nenhuma versão compatível desta extensão foi encontrada.";
+-"The extension could not be downloaded. Check your connection and try again." = "Não foi possível baixar a extensão. Verifique sua conexão e tente novamente.";
++"The extension could not be downloaded. Check your connection and try again." = "Não foi possível transferir a extensão. Verifique a ligação e tente novamente.";
+ "The downloaded extension did not match its published checksum." = "A extensão baixada não corresponde à soma de verificação publicada.";
+ "The downloaded extension could not be opened." = "Não foi possível abrir a extensão baixada.";
+ "Extension Update Needs Review" = "A atualização da extensão precisa de revisão";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #692** (closed): feat: add artwork to track change notifications (@Arinjay-Tayde)
-- **PR #689** (2026-12-12): fix(youtube): stop stale Home cards overlapping rails on launch (@sozercan)
-- **PR #688** (2026-12-12): chore(lint): remove baseline and expand auth coverage (@sozercan)
-- **PR #687** (2026-12-11): fix(player): play song video counterparts (@sozercan)
-- **PR #684** (2026-12-12): chore(autoreview): use the installed sozercan/skills autoreview instead of a vendored copy (@sozercan)
-- **PR #683** (2026-12-10): refactor: simplify architecture with typed JSON, state enums and a strict lint ratchet (@sozercan)
+- **PR #716** (closed): perf(playback): guard unchanged @Observable writes in PlayerService and bridges (@google-labs-stitch[bot])
+- **PR #715** (2026-12-22): perf(library): load library sections in parallel (@google-labs-stitch[bot])
+- **PR #714** (closed): perf(youtube): isolate progress observers and guard playback state writes (@google-labs-stitch[bot])
+- **PR #712** (2026-12-22): fix(equalizer): keep the output-device listener off the main actor (@annismckenzie)
+- **PR #711** (2026-12-21): ci(release): pass workflow inputs via env and validate tags (@google-labs-stitch[bot])
+- **PR #710** (2026-12-21): chore(deps): bump actions/upload-pages-artifact from 5.0.0 to 5.0.1 in the github-actions group (@dependabot[bot])
 
 ---
 
@@ -1681,6 +1368,40 @@ Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. youtube): honor start times in incoming video links
+
+**RULE**:
+When implementing operations in `Sources/Kaset/AppServices.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sozercan/kaset. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `35fa89de`: youtube): honor start times in incoming video links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Kaset/AppServices.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+        case let .youtubeVideo(videoId, startAt):
+            let video = YouTubeVideo(videoId: videoId, title: String(localized: "YouTube video"))
+            self.youtubePlayer.watchRequest = .init(video: video, startAt: startAt)
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+        case let .youtubeVideo(videoId):
+            self.youtubePlayer.watchRequest = YouTubeVideo(videoId: videoId, title: String(localized: "YouTube video"))
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `35fa89de` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

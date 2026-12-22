@@ -21055,3 +21055,8 @@
 | `CYCLE-20261222-3LD1` | `2026-12-22T16:55:51.781Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15469` | Yes (`ccf12995...`) |
 | `CYCLE-20261222-3N3Q` | `2026-12-22T16:55:54.038Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15470` | Yes (`44bd162f...`) |
 | `CYCLE-20261222-3QJU` | `2026-12-22T16:55:58.506Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15471` | Yes (`bf03c593...`) |
+| `CYCLE-20261222-MVEX` | `2026-12-22T17:10:51.273Z` | `LoyalAI/loyal-6gb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md` | Yes (`e3be6796...`) |
+| `CYCLE-20261222-MYWW` | `2026-12-22T17:10:55.808Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15472` | Yes (`e8d6f6d4...`) |
+| `CYCLE-20261222-N2Q4` | `2026-12-22T17:11:00.748Z` | `sozercan/kaset` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15473` | Yes (`9be0f358...`) |
+| `CYCLE-20261222-N49Z` | `2026-12-22T17:11:02.759Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15474` | Yes (`6371198d...`) |
+| `CYCLE-20261222-N8X7` | `2026-12-22T17:11:08.779Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15475` | Yes (`ec76d008...`) |

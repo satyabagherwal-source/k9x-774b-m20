@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T16:56:11.740Z",
+  "last_updated": "2026-12-22T17:11:18.602Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39717,
+  "total_items": 39727,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235307,8 +235307,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "b60d5c5e",
-      "content_hash": "392b4bd15379ed846cada8c8e267fa56038c1b0fca9311e3ac5fff4fb7284047",
+      "source_version": "ab733d22",
+      "content_hash": "ec76d008374eb4816c8ab6bc5e99af2257d91fea3cf81ecd16cbc943dcf62b53",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -235501,6 +235501,11 @@
           "number": 15248,
           "title": "Cargo Workspace Feature Unification Invariant for Distributed Caches",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15475,
+          "title": "fix the blank auth page after a rejected password, and reuse shared com",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235508,7 +235513,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T08:24:06.122Z",
+      "verified_at": "2026-12-22T17:11:08.382Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235562,10 +235567,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "b60d5c5e",
-      "content_hash": "7d421a6869a08908d3212f11455e988198184a268615cf6f3dc16ab24e6e90ba",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-21T08:24:08.223Z"
+      "source_version": "ab733d22",
+      "content_hash": "dcbabff0a58eadbf9e5c0e1513048cb427aa80fbd15c5592e27f47645c68fedf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T17:11:09.885Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -235574,10 +235579,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "b60d5c5e",
-      "content_hash": "61e249d62f62ef94fd709cf5b9552237b1b467f889b5863204d9dece72f1d1fe",
+      "source_version": "ab733d22",
+      "content_hash": "c2aea85f070658d6a6c4e5f10b0e145d91476e2966caafe28d79beb6e5dd0662",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T08:24:08.490Z"
+      "persisted_at": "2026-12-22T17:11:10.160Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -242034,13 +242039,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "db09d0d9",
-      "content_hash": "5561d4d7b35fbd712d9f5eb51bde35dbc1250f33ce577d2aeb24746786bd3ae9",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "a09cc877",
+      "content_hash": "e8d6f6d4945b293eeae532096104217a2fd86e1ad5dba5d6dfa54f6550b9ab21",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -242306,6 +242311,11 @@
           "number": 15255,
           "title": "keep two engine tests off fixed real-time budgets on slow Windows runners",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15472,
+          "title": "tighten command review, path rules and session access",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242313,7 +242323,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T10:29:42.911Z",
+      "verified_at": "2026-12-22T17:10:55.405Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242352,37 +242362,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "db09d0d9",
-      "content_hash": "1561a65ad4e97f9f47fec538d07091c7fb9bd4d4368d28295f4c0019b4689758",
+      "source_version": "a09cc877",
+      "content_hash": "54c2e7a6f33778589895ca422a37f7456708fc374f6c26c4695c27c91493661d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T10:29:44.074Z"
+      "persisted_at": "2026-12-22T17:10:56.566Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "db09d0d9",
-      "content_hash": "097fd9a7f70b1de37b2d17ed2ceb7161957a3f0d4161256b3880bb191282868f",
+      "source_version": "a09cc877",
+      "content_hash": "0560a6650d7b56220b6d87311dddb287de0b94fc0ec71d328c35aae680081cb1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T10:29:44.450Z"
+      "persisted_at": "2026-12-22T17:10:56.931Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "db09d0d9",
-      "content_hash": "58d3a1bf45cfdaf40e00909547dde2eef560b8965b558fd0cd4c5f24bb1bb7c0",
+      "source_version": "a09cc877",
+      "content_hash": "45d6922c1b0350b7355bca3051c7e49eb6244b95b3b87985c7b64f5f46bc9842",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T10:29:44.729Z"
+      "persisted_at": "2026-12-22T17:10:57.224Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -242404,9 +242414,9 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "b00b4c8608aa36f34ddd264893ed48268f8ba834d62b33bd41686434ddadc7cd",
+      "content_hash": "c434c2c9fa22a367aa77eed56023d58876e81455d1f2147ddef7315488a2cf62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T22:52:37.706Z"
+      "persisted_at": "2026-12-22T17:11:14.375Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona",
@@ -242416,9 +242426,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e934c754166ecc679e7e5aad4d53a41d4c066c11078415145c8090c0c494f85",
+      "content_hash": "2e594b127db7cc8eebe190f11eaaa24de24f9238b0639d471905eeec8c57875c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T22:52:38.194Z"
+      "persisted_at": "2026-12-22T17:11:14.679Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -242428,9 +242438,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b3b329b9ea9f2233a5b5ce7d52b730dd57ff23e6a7d9d7e945813566618f02e",
+      "content_hash": "b05a714dc24ee590ac41e044d0eeb1d58f2f672180ab8dbd06d158c67512f2f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T22:52:38.587Z"
+      "persisted_at": "2026-12-22T17:11:14.946Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -267432,8 +267442,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "c1987b6b",
-      "content_hash": "f93ae6e5ecadff87fd851853f43f370e553837707312ee24a5dce96965b66352",
+      "source_version": "6149f9dd",
+      "content_hash": "6371198d85022d4892f20d863dd8b73ef997feb5e3292e218a94f24dab849b1d",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -267541,6 +267551,11 @@
           "number": 14886,
           "title": "[FIXED] Preserve newer KV revisions during delete marker cleanup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15474,
+          "title": "[FIXED] Expand the seed file path in UserCredentials",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267548,7 +267563,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T03:10:09.720Z",
+      "verified_at": "2026-12-22T17:11:02.301Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267590,10 +267605,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "c1987b6b",
-      "content_hash": "fca8c0e9ea814f8d43f963947786f5fcebd844f84c3dd1bbe1d38b39d79d2922",
+      "source_version": "6149f9dd",
+      "content_hash": "c6662b2aefa0e7e477ec6feef75ec0d27560a69297844e2dbafe913873a7db02",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T03:10:10.767Z"
+      "persisted_at": "2026-12-22T17:11:03.491Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -267602,10 +267617,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "c1987b6b",
-      "content_hash": "9369dc92cd445e81aa50ba18247aca3f6d1672aec52197c7efa64515ac9c4a7d",
+      "source_version": "6149f9dd",
+      "content_hash": "e135a80af81577854c878a94e3140e7496ae1c6c695279d01c1b70c59a67f604",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T03:10:11.112Z"
+      "persisted_at": "2026-12-22T17:11:03.803Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -283947,8 +283962,8 @@
       "slug": "sozercan-kaset",
       "platform": "github",
       "source_url": "https://github.com/sozercan/kaset",
-      "source_version": "23ed2dbf",
-      "content_hash": "b3b305e9503ab2b28b7af354287cc42ccbbd57f15f08c085dc7c79d3ce438491",
+      "source_version": "2bf52297",
+      "content_hash": "9be0f358472beccc3326db03be93b9e5b93c381ce7b14705247084723300aba2",
       "dossier_path": "07_PROJECT_LEARNING/sozercan-kaset-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sozercan-kaset-learnings.md",
       "promoted_rules": [
@@ -283981,6 +283996,11 @@
           "number": 12992,
           "title": "align music views with native macOS styling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15473,
+          "title": "honor start times in incoming video links",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283988,7 +284008,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T19:54:55.316Z",
+      "verified_at": "2026-12-22T17:11:00.289Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284042,10 +284062,10 @@
       "relative_path": "08_VERIFICATION/sozercan-kaset-verification-protocol-empirical-defect-shield-for-sozercan-kaset.md",
       "title": "Verification Protocol: Empirical Defect Shield for sozercan/kaset",
       "repository": "sozercan/kaset",
-      "source_version": "8d39ad05",
-      "content_hash": "e1f0265dce2c082487503548e8c69704de1c7c1923b1c0fab1c73c273ed0803e",
+      "source_version": "2bf52297",
+      "content_hash": "8ce64be7b1b6743f8d5c7a1d51228b594f79c6e1a41433a0dc2a11950feeb0fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:10:44.278Z"
+      "persisted_at": "2026-12-22T17:11:01.869Z"
     },
     "rule-8808": {
       "learning_id": "rule-8808",
@@ -284141,9 +284161,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sozercan-kaset-learnings",
       "repository": "sozercan-kaset-learnings",
       "source_version": "HEAD",
-      "content_hash": "da0c108a2b53a01cb970e5d744d09d6f107cb9be39e081f56cac913195d0bf72",
+      "content_hash": "a904904d6e8124b312f271b133931fbfd75fb060269f9775379ce272b8e02b8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:11:35.283Z"
+      "persisted_at": "2026-12-22T17:11:18.602Z"
     },
     "learn-github-urllib3-urllib3": {
       "learning_id": "learn-github-urllib3-urllib3",
@@ -288652,10 +288672,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "b9d735e3",
-      "content_hash": "e1460958fc2125e96eae8292f566312f84e610b03acbb6d15a31f179f915098b",
+      "source_version": "ab733d22",
+      "content_hash": "9b79d85df5173f07df155f93353a7ddeba0d6a5a1b867837dd3718eafa6f58d0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T01:22:49.300Z"
+      "persisted_at": "2026-12-22T17:11:09.526Z"
     },
     "candidate_directive-docs-document-the-use-of-merman-for-mermaid-graphs": {
       "item_id": "candidate_directive-docs-document-the-use-of-merman-for-mermaid-graphs",
@@ -424589,10 +424609,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sozercan-kaset-architecture-intelligence-sozercan-kaset-core-invariants.md",
       "title": "Architecture Intelligence: sozercan/kaset Core Invariants",
       "repository": "sozercan/kaset",
-      "source_version": "23ed2dbf",
-      "content_hash": "7b8d898b684b80f9a6538453423b7709bbe439265830d0c2370ed909eeda520b",
+      "source_version": "2bf52297",
+      "content_hash": "d6c80827e8611d0c3491a4a824e61283887d080b670c58f76e71d85b05dab0a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:54:56.068Z"
+      "persisted_at": "2026-12-22T17:11:01.537Z"
     },
     "candidate_directive-tests-give-ui-test-launch-flags-values-so-the-app-opens-a-window": {
       "item_id": "candidate_directive-tests-give-ui-test-launch-flags-values-so-the-app-opens-a-window",
@@ -424614,9 +424634,9 @@
       "title": "Architecture Intelligence: sozercan-kaset-learnings Core Invariants",
       "repository": "sozercan-kaset-learnings",
       "source_version": "HEAD",
-      "content_hash": "50966ad574067b48ec691d1e5029fad9ef71f9051da477a2eac6731e566d5263",
+      "content_hash": "85316175c0ea1b06b128baa3dd69eb7a86970ec1a3faab95bbbbef099e6333ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:55:44.363Z"
+      "persisted_at": "2026-12-22T17:11:18.288Z"
     },
     "rule-11931": {
       "learning_id": "rule-11931",
@@ -521262,7 +521282,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LoyalAI/loyal-6gb",
       "source_version": "hf-loyalai-loyal-6gb",
-      "content_hash": "dfec0c0af4808c1641145c6671d245266fe7f7d546aa0ca7b29e1fdfd43dc4b4",
+      "content_hash": "e3be679685d3c31822a5901f38d6467328f0c57e64492b8dfdf3c2ca01104224",
       "dossier_path": "07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md",
       "promoted_rules": [],
@@ -521271,7 +521291,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T19:59:26.466Z",
+      "verified_at": "2026-12-22T17:10:50.869Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -521288,9 +521308,9 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/loyal-6gb Core Invariants",
       "repository": "LoyalAI/loyal-6gb",
       "source_version": "hf-loyalai-loyal-6gb",
-      "content_hash": "d278d1a505b63847553a6543951ed0fef33c1553f51d5d685c65e3a9365d95e0",
+      "content_hash": "07347e495bc62bd85194b891c5ba93ffdefb2f89442e641e42e6cb5d18a565b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T19:59:27.426Z"
+      "persisted_at": "2026-12-22T17:10:51.673Z"
     },
     "rule-14475": {
       "learning_id": "rule-14475",
@@ -521352,9 +521372,9 @@
       "title": "Research & Knowledge Intelligence: hf-loyalai-loyal-6gb-learnings Core Invariants",
       "repository": "hf-loyalai-loyal-6gb-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c83240a2306e5035d1c38e0392400c9155292a70b5d70e29a70850882524d90",
+      "content_hash": "93a625a85719c833edcf8e2b22229e4d4dc71f61be9cb00b142fb4e705f5f7f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T20:00:26.623Z"
+      "persisted_at": "2026-12-22T17:11:15.697Z"
     },
     "candidate_directive-repl-timeout-also-covers-a-replica-receiving-a-full-sync": {
       "item_id": "candidate_directive-repl-timeout-also-covers-a-replica-receiving-a-full-sync",
@@ -558389,6 +558409,134 @@
       "content_hash": "5e8fc450ba91ee19f67247fb65f1c5f4e5ee45468bd6ffaa4aa17adda2ec9969",
       "domain_letter": "K",
       "persisted_at": "2026-12-22T16:56:06.287Z"
+    },
+    "rule-15472": {
+      "learning_id": "rule-15472",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15472,
+      "title": "tighten command review, path rules and session access",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "a09cc877",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:10:55.405Z"
+    },
+    "candidate_directive-tighten-command-review-path-rules-and-session-access": {
+      "item_id": "candidate_directive-tighten-command-review-path-rules-and-session-access",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MZ80-tighten-command-review-path-rules-and-session-access.md",
+      "title": "tighten command review, path rules and session access",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "a09cc877",
+      "content_hash": "1f5fa84199d4a682fbc43eaa7ea1e0e3c739a297cdfc7386855a3700372d70d4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T17:10:56.210Z"
+    },
+    "rule-15473": {
+      "learning_id": "rule-15473",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15473,
+      "title": "honor start times in incoming video links",
+      "source_url": "https://github.com/sozercan/kaset",
+      "source_version": "2bf52297",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:11:00.289Z"
+    },
+    "candidate_directive-honor-start-times-in-incoming-video-links": {
+      "item_id": "candidate_directive-honor-start-times-in-incoming-video-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N31X-honor-start-times-in-incoming-video-links.md",
+      "title": "honor start times in incoming video links",
+      "repository": "sozercan/kaset",
+      "source_version": "2bf52297",
+      "content_hash": "b38e2ce099209d456b7835f73e9ccf67ea66c9f98a85bba0d18352e50f694a3f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T17:11:01.174Z"
+    },
+    "rule-15474": {
+      "learning_id": "rule-15474",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15474,
+      "title": "[FIXED] Expand the seed file path in UserCredentials",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "6149f9dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:11:02.301Z"
+    },
+    "candidate_directive-fixed-expand-the-seed-file-path-in-usercredentials": {
+      "item_id": "candidate_directive-fixed-expand-the-seed-file-path-in-usercredentials",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N4KJ-fixed-expand-the-seed-file-path-in-usercredentials.md",
+      "title": "[FIXED] Expand the seed file path in UserCredentials",
+      "repository": "nats-io/nats.go",
+      "source_version": "6149f9dd",
+      "content_hash": "f8558a21c05a6e77a0b98b053898a36b7837c24798d7a88bdba1dd06ff6d01d4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T17:11:03.140Z"
+    },
+    "rule-15475": {
+      "learning_id": "rule-15475",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15475,
+      "title": "fix the blank auth page after a rejected password, and reuse shared com",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "ab733d22",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:11:08.383Z"
+    },
+    "candidate_directive-fix-the-blank-auth-page-after-a-rejected-password-and-reuse-shared-com": {
+      "item_id": "candidate_directive-fix-the-blank-auth-page-after-a-rejected-password-and-reuse-shared-com",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N985-fix-the-blank-auth-page-after-a-rejected-password-and-reuse-shared-com.md",
+      "title": "fix the blank auth page after a rejected password, and reuse shared com",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "ab733d22",
+      "content_hash": "8f269058bca9877b41378a4838d12c8e4a426db8f8394a43b39f94aec127d061",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T17:11:09.175Z"
+    },
+    "candidate_directive-security-tighten-command-review-path-rules-and-session-access": {
+      "item_id": "candidate_directive-security-tighten-command-review-path-rules-and-session-access",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NCYH-security-tighten-command-review-path-rules-and-session-access.md",
+      "title": "security): tighten command review, path rules and session access",
+      "repository": "codewhale-hq-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d9a455ddb4198bb7aada2184150b62e666ab51b7e04771509850a1f33a37c05f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T17:11:14.011Z"
+    },
+    "candidate_directive-youtube-honor-start-times-in-incoming-video-links": {
+      "item_id": "candidate_directive-youtube-honor-start-times-in-incoming-video-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NFZL-youtube-honor-start-times-in-incoming-video-links.md",
+      "title": "youtube): honor start times in incoming video links",
+      "repository": "sozercan-kaset-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04a46bc59361edf270a1c0d6468aec6e04647dec725ec7d365168b4d97f05d38",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T17:11:17.937Z"
     }
   },
   "ai-builder-brain": {
