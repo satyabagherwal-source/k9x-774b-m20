@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T01:41:39.500Z",
+  "last_updated": "2026-12-22T01:56:54.358Z",
   "total_verified_learnings": 9381,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -222910,9 +222910,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "00991e5146c7d6dc8c5ec57a132197ad53f5bea294639f3509392ee67d6cb276",
+      "content_hash": "cd19eea435fd9b74876b6d96bcaeea097f877c7436b19dfb6d80adb093a31f5b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:41:03.353Z"
+      "persisted_at": "2026-12-22T01:56:53.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222922,9 +222922,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d30802771e77de974358fcb16df46b461a39f85166ad302c94cda7fdb9033378",
+      "content_hash": "6d4161f3bba38ca77bb0cd8fa1400d50e41d460a55612418046e6ff55a97f058",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:41:03.650Z"
+      "persisted_at": "2026-12-22T01:56:54.358Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -297656,7 +297656,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/z_image_turbo",
       "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "e74695e3071b1dd29c34985274f5cb2e701790c08ae2889552a3f95acf944ab8",
+      "content_hash": "48b80f69cca48969ab49e3502f376f590d3a2b78aeefe6ac76de5e9c5918c712",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "promoted_rules": [],
@@ -297665,7 +297665,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:31:23.878Z",
+      "verified_at": "2026-12-22T01:56:36.985Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297682,9 +297682,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "5aa8d545e27d8c3c910679a700bccaa7c9b84d5c46421e4b25fe3751043cf3ab",
+      "content_hash": "9373c7f4f90055abdcb43e413833bd5919bf7258fa676a7745286d86d206e081",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T05:31:24.788Z"
+      "persisted_at": "2026-12-22T01:56:38.021Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -368004,9 +368004,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z_image_turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z_image_turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7dbc9a72b2e67518b4450e59e87df0309bcb18690e417e8a6960f348362c5c0",
+      "content_hash": "30ea48294477ede5ef0265c6ca688844c04c2557b858d1e64f8d24a303c17520",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T02:59:23.976Z"
+      "persisted_at": "2026-12-22T01:56:52.060Z"
     },
     "rule-10463": {
       "learning_id": "rule-10463",
@@ -483240,13 +483240,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZJ52-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZIA9-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3fab37328c1e550c8d09f27510eaa294dc48b9dad43826055f7efe94ccd1f60",
+      "content_hash": "076bcd8fc69192847b1e91ba98eefa0b5f85f8f6eed67e52c980f551aef2d9c0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T15:41:03.014Z"
+      "persisted_at": "2026-12-22T01:56:53.457Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -516913,25 +516913,25 @@
       "item_id": "candidate_directive-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-68I6-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZF4Q-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant.md",
       "title": "Invariant Outlier Rotation for Low-Bit Integer Quantization (ConvRot Invariant)",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "a01d21b1590489aedc66a0d25956bb3f1aa4a049226e92c37e1d301700699054",
+      "content_hash": "d9d00c34bbf0b1421a01ac77a5f8e7ed5d6277f212d044653fd6b00242f30954",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:52:00.271Z"
+      "persisted_at": "2026-12-22T01:56:49.372Z"
     },
     "candidate_directive-heterogeneous-safetensors-layout-partitioning": {
       "item_id": "candidate_directive-heterogeneous-safetensors-layout-partitioning",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-68I7-heterogeneous-safetensors-layout-partitioning.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZF4Q-heterogeneous-safetensors-layout-partitioning.md",
       "title": "Heterogeneous Safetensors Layout Partitioning",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "daf4b27bd808de712cedada3a5d1f82347670d95818d1615d49ddd6691707051",
+      "content_hash": "5c676bc3b5fe2247cf1a3bbefdac238491db7c49b399382d46387471e7c54f60",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T08:52:00.656Z"
+      "persisted_at": "2026-12-22T01:56:49.822Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in": {
       "item_id": "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in",
@@ -516941,9 +516941,9 @@
       "title": "Technical Construction Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad93a37bb26d419211742bf403624f985093d315eb4919560331daa4f163f829",
+      "content_hash": "f4d7ef7bd54422fe07d5e6e5e5b0eedae3b84b7d4d547ae9ba6bbc318bfbf883",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T08:52:01.030Z"
+      "persisted_at": "2026-12-22T01:56:50.271Z"
     },
     "agent_contract-agent-contract-hf-comfy-org-z-image-turbo-learnings-autonomous-specialist-person": {
       "item_id": "agent_contract-agent-contract-hf-comfy-org-z-image-turbo-learnings-autonomous-specialist-person",
@@ -516953,9 +516953,9 @@
       "title": "Agent Contract: hf-comfy-org-z-image-turbo-learnings Autonomous Specialist Persona",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e8d89354fe073ec48c39e553aa70d31ea19e06100c6699108a544002f465fe4",
+      "content_hash": "a9bbe0e5e95fea01d7bb7d70174b0f5221d793d6f4fb32d6280c932096d5dbbf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T08:52:01.389Z"
+      "persisted_at": "2026-12-22T01:56:50.674Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hf-comfy-org-z-image-turbo-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-comfy-org-z-image-turbo-lea",
@@ -516965,9 +516965,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-comfy-org-z-image-turbo-learnings",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "877e0a7c16d012471bae4f34e1296e37673f3ea828d910da7d3f228af8361a1e",
+      "content_hash": "8285936818cc5468cb3fe865a34ce10ffcaafb5c03df844bf8a4e6af66fc94ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:52:01.766Z"
+      "persisted_at": "2026-12-22T01:56:51.026Z"
     },
     "learn-github-kubeshark-kubeshark": {
       "learning_id": "learn-github-kubeshark-kubeshark",

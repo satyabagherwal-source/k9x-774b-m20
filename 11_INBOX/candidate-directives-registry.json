@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T01:41:38.574Z",
+  "last_updated": "2026-12-22T01:56:53.457Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,14 +134382,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-ZJ52",
+      "id": "CD-ZIA9",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZJ52-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZIA9-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-21",
+      "date_staged": "2026-12-22",
       "domain_letter": "I"
     },
     {
@@ -155724,15 +155724,15 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-68I6",
-      "directive_title": "Invariant Outlier Rotation for Low-Bit Integer Quantization (ConvRot Invariant)",
+      "id": "CD-ZF4Q",
+      "directive_title": "Heterogeneous Safetensors Layout Partitioning",
       "source_repo": "hf-comfy-org-z-image-turbo-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-68I6-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZF4Q-heterogeneous-safetensors-layout-partitioning.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-16",
-      "domain_letter": "K"
+      "date_staged": "2026-12-22",
+      "domain_letter": "F"
     },
     {
       "id": "CD-68I7",
@@ -178030,6 +178030,15 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B48A57-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-B934FC",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B934FC-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-22"
     }
   ]

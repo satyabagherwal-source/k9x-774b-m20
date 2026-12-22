@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-G7UQ",
-    "timestamp": "2026-12-19T13:58:42.626Z",
-    "repository": "kirillzyusko/react-native-keyboard-controller",
-    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-    "contentHash": "8689d06e539ab706d7ba746503a74322aa579375be795691ead0c41c4237c2ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-GA5L",
     "timestamp": "2026-12-19T13:58:45.609Z",
     "repository": "pulumi/pulumi",
@@ -7492,6 +7477,21 @@
     "contentHash": "52e42eaf9d584a139196061dde9cca21844d0aad7549fcb4fb5572142affab11",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-Z5XS",
+    "timestamp": "2026-12-22T01:56:37.456Z",
+    "repository": "Comfy-Org/Z-Image-Turbo",
+    "learningId": "learn-huggingface-comfy-org-z_image_turbo",
+    "contentHash": "48b80f69cca48969ab49e3502f376f590d3a2b78aeefe6ac76de5e9c5918c712",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

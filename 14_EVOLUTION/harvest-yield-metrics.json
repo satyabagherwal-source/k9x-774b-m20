@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T01:41:15.737Z",
-  "total_cycles_completed": 19619,
-  "total_learnings_persisted": 19619,
+  "last_updated": "2026-12-22T01:56:37.480Z",
+  "total_cycles_completed": 19620,
+  "total_learnings_persisted": 19620,
   "total_rules_promoted": 16625,
   "history": [
-    {
-      "timestamp": "2026-12-21T03:22:19.311Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T03:50:12.472Z",
       "repository": "microsoft/react-native-windows",
@@ -1403,6 +1396,13 @@
       "repository": "DNSControl/dnscontrol",
       "learningId": "learn-github-dnscontrol-dnscontrol",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T01:56:37.480Z",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "learningId": "learn-huggingface-comfy-org-z_image_turbo",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
