@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-BAMW",
-    "timestamp": "2026-12-19T12:02:54.488Z",
-    "repository": "apache/maka",
-    "learningId": "learn-github-apache-maka",
-    "contentHash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-BL5I",
-    "timestamp": "2026-12-19T12:03:08.118Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3a79d4a280155b75b90d2fef1b1e14db45cea06c0a0eee6839539f065eb15dbc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-RVY3",
-    "timestamp": "2026-12-19T12:15:48.603Z",
-    "repository": "bigscience/bloom",
-    "learningId": "learn-huggingface-bigscience-bloom",
-    "contentHash": "c49ba7d6ecf85c70ae65ece764519b72de4324ce1f6d566daaa06addb170c07b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-RWDB",
     "timestamp": "2026-12-19T12:15:49.151Z",
     "repository": "EL4CTEO/fast-anything",
@@ -7490,6 +7445,51 @@
     "repository": "StarRocks/starrocks",
     "learningId": "learn-github-starrocks-starrocks",
     "contentHash": "ed86ecbfbdc523a1b5fba041cea89c9d3cf50682b2cc0e4b46646042ae7f0b54",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-RVMU",
+    "timestamp": "2026-12-22T00:26:58.662Z",
+    "repository": "h3js/h3",
+    "learningId": "learn-github-h3js-h3",
+    "contentHash": "578dcc974bd5b46afda82c9ba9785b529fb0225a300de68f80686815e1ff3d2f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-RZGM",
+    "timestamp": "2026-12-22T00:27:03.622Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "6bf771b2e0c6dd9c26dc2d5a319a750a454155465407559a167002e60cf48d34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-S2WI",
+    "timestamp": "2026-12-22T00:27:08.082Z",
+    "repository": "Mintplex-Labs/anything-llm",
+    "learningId": "learn-github-mintplex-labs-anything-llm",
+    "contentHash": "b3e98610be6b18acd756a3094f5522bf1feb9df944393a41b0f351d9d295d276",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

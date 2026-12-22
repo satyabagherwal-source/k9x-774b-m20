@@ -2033,10 +2033,10 @@
     "repository": "h3js/h3",
     "platform": "github",
     "sourceUrl": "https://github.com/unjs/h3",
-    "sourceVersion": "98e6de0d",
+    "sourceVersion": "238aa8ae",
     "license": "MIT",
-    "contentHash": "33f9d35fa72645fd33596d6e88e4696050852867656c94ef3f1873bb88bc4f8d",
-    "lastHarvestedAt": "2026-12-16T04:16:09.799Z",
+    "contentHash": "578dcc974bd5b46afda82c9ba9785b529fb0225a300de68f80686815e1ff3d2f",
+    "lastHarvestedAt": "2026-12-22T00:26:58.671Z",
     "learningId": "learn-github-h3js-h3"
   },
   "unjs-ufo": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "76a1cc84",
+    "sourceVersion": "b8d10bd0",
     "license": "Apache-2.0",
-    "contentHash": "598728d883baf8d10b9cc5dc1c98bb006260417f47e381d932f7dddb78be47ff",
-    "lastHarvestedAt": "2026-12-20T20:03:47.962Z",
+    "contentHash": "6bf771b2e0c6dd9c26dc2d5a319a750a454155465407559a167002e60cf48d34",
+    "lastHarvestedAt": "2026-12-22T00:27:03.629Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "1fc082c0",
+    "sourceVersion": "5290caa9",
     "license": "MIT",
-    "contentHash": "1bfeb3266ff5978232a609b9d5c331617da1b0fb5f7b8341b2f70996653d599c",
-    "lastHarvestedAt": "2026-12-20T17:34:13.438Z",
+    "contentHash": "b3e98610be6b18acd756a3094f5522bf1feb9df944393a41b0f351d9d295d276",
+    "lastHarvestedAt": "2026-12-22T00:27:08.089Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {

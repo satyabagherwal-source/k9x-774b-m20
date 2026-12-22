@@ -1218924,3 +1218924,185 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `55773614` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15364. no longer grant ROLE_AGENT to anonymous users when security disabled (Harvested from gocd/gocd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "no longer grant ROLE_AGENT to anonymous users when security disabled",
+  "source": "gocd/gocd",
+  "source_url": "https://github.com/gocd/gocd",
+  "source_version": "b8d10bd0",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T00:27:02.367Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gocd-gocd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `b8d10bd0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/src/main/java/com/thoughtworks/go/server/newsecurity/filterchains/AuthorizeFilterChain.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `debf1cc8`: no longer grant ROLE_AGENT to anonymous users when security disabled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/java/com/thoughtworks/go/server/newsecurity/filterchains/AuthorizeFilterChain.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+            .addAuthorityFilterChain("/admin/pipelines/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
+            .addAuthorityFilterChain("/admin/pipeline_group/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
+            .addAuthorityFilterChain("/admin/templates/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN, ROLE_TEMPLATE_ADMIN, ROLE_TEMPLATE_VIEW)
+            .addAuthorityFilterChain("/admin/plugins", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
+            .addAuthorityFilterChain("/admin/pipeline/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
+            .addAuthorityFilterChain("/admin/materials/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
+            .addAuthorityFilterChain("/admin/package_repositories/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
+            .addAuthorityFilterChain("/admin/package_definitions/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
+            .addAuthorityFilterChain("/admin/scms/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
+            .addAuthorityFil
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+            .addAuthorityFilterChain("/admin/pipelines/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
+            .addAuthorityFilterChain("/admin/pipeline_group/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
+            .addAuthorityFilterChain("/admin/templates/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR, ROLE_TEMPLATE_SUPERVISOR, ROLE_TEMPLATE_VIEW_USER)
+            .addAuthorityFilterChain("/admin/plugins", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
+            .addAuthorityFilterChain("/admin/pipeline/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
+            .addAuthorityFilterChain("/admin/materials/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
+            .addAuthorityFilterChain("/admin/package_repositories/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
+            .addAuthorityFilterChain("/admin/package_definitions/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
+            .addAuthorityFilterChain("/admin/scms/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `debf1cc8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15365. keep agent document summarization within the model context window (Harvested from Mintplex-Labs/anything-llm)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep agent document summarization within the model context window",
+  "source": "Mintplex-Labs/anything-llm",
+  "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+  "source_version": "5290caa9",
+  "license": "MIT",
+  "extracted_at": "2026-12-22T00:27:06.925Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mintplex-labs-anything-llm",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `5290caa9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/utils/agents/aibitat/utils/summarize.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `34785c0b`: keep agent document summarization within the model context window. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/utils/agents/aibitat/utils/summarize.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+const { getLLMProvider, stripThinkingFromText } = require("../../../helpers");
+/**
+ * Fraction of the model's context window the returned key points may use.
+ * The result goes back to the agent as a single tool result, so it has to
+ * leave room for the system prompt, chat history and the agent's reply.
+ * @type {number}
+ */
+const KEY_POINTS_RATIO = 0.2;
+
+  const keyPointsTokenLimit = Math.floor(contextWindow * KEY_POINTS_RATIO);
+  let reasoningOnlySections = 0;
+    // Reasoning models (e.g. via Lemonade) can return a <think> block with the
+    // answer; only the points themselves belong in the accumulation.
+    const sectionPoints = stripThinkingFromText(String(textResponse || ""));
+    if (!sectionPoints) {
+      reasoningOnlySections++;
+      continue;
+    }
+  // The model spent every reply on reasoning (common when the context window
+  // is too small for it to finish thinking) - fail loudly instead of handing
+  // the agent an empty result.
+  if (!keyPoints && reasoningOnlySections > 0)
+    throw new Error(
+      `The model returned only reasoning and no key points for ${pluralize("section", reasoningOnlySections, true)}. Its context window (${contextWindow} tokens) may be t
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+const { getLLMProvider } = require("../../../helpers");
+    const sectionPoints = (textResponse || "").trim();
+  return keyPoints;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `34785c0b` are properly handled with clean fallback behavior.

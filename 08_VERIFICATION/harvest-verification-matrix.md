@@ -20878,3 +20878,6 @@
 | `CYCLE-20261222-85V8` | `2026-12-22T00:11:38.804Z` | `nitrojs/nitro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15361` | Yes (`ed2241ad...`) |
 | `CYCLE-20261222-8AJ7` | `2026-12-22T00:11:44.851Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15362` | Yes (`1e1b814b...`) |
 | `CYCLE-20261222-8DEB` | `2026-12-22T00:11:48.563Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15363` | Yes (`ed86ecbf...`) |
+| `CYCLE-20261222-RVMU` | `2026-12-22T00:26:58.662Z` | `h3js/h3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/unjs-h3-learnings.md` | Yes (`578dcc97...`) |
+| `CYCLE-20261222-RZGM` | `2026-12-22T00:27:03.622Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15364` | Yes (`6bf771b2...`) |
+| `CYCLE-20261222-S2WI` | `2026-12-22T00:27:08.082Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15365` | Yes (`b3e98610...`) |

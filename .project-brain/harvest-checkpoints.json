@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T00:11:48.580Z",
+  "last_updated": "2026-12-22T00:27:08.103Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3186,14 +3186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-h3js-h3",
-      "content_hash": "33f9d35fa72645fd33596d6e88e4696050852867656c94ef3f1873bb88bc4f8d",
-      "verified_at": "2026-12-16T04:16:09.811Z",
+      "content_hash": "578dcc974bd5b46afda82c9ba9785b529fb0225a300de68f80686815e1ff3d2f",
+      "verified_at": "2026-12-22T00:26:58.837Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:16:09.811Z"
+      "last_updated": "2026-12-22T00:26:58.837Z"
     },
     "unjs/ufo": {
       "repository": "unjs/ufo",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "598728d883baf8d10b9cc5dc1c98bb006260417f47e381d932f7dddb78be47ff",
-      "verified_at": "2026-12-20T20:03:47.971Z",
+      "content_hash": "6bf771b2e0c6dd9c26dc2d5a319a750a454155465407559a167002e60cf48d34",
+      "verified_at": "2026-12-22T00:27:03.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T20:03:47.971Z"
+      "last_updated": "2026-12-22T00:27:03.642Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "1bfeb3266ff5978232a609b9d5c331617da1b0fb5f7b8341b2f70996653d599c",
-      "verified_at": "2026-12-20T17:34:13.449Z",
+      "content_hash": "b3e98610be6b18acd756a3094f5522bf1feb9df944393a41b0f351d9d295d276",
+      "verified_at": "2026-12-22T00:27:08.102Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T17:34:13.449Z"
+      "last_updated": "2026-12-22T00:27:08.102Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",

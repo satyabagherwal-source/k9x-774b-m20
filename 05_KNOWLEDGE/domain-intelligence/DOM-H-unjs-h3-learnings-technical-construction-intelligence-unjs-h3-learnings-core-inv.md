@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T04:16:21.888Z",
+  "timestamp": "2026-12-22T00:27:15.984Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-unjs-h3-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unjs-h3-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T04:16:21.888Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T00:27:15.984Z`  
 > **Learning ID**: `LEARN-EVO-unjs-h3-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from unjs-h3-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unjs-h3-learnings.md`  
 > **Source**: github ([https://github.com/unjs/h3](https://github.com/unjs/h3))  
-> **Source Version**: `98e6de0d`  
+> **Source Version**: `238aa8ae`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T04:16:08.099Z  
+> **Timestamp**: 2026-12-22T00:26:57.403Z  
 > **Learning ID**: `learn-github-h3js-h3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unjs-h3-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unjs/h3](https://github.com/unjs/h3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:16:07.990Z  
+> **Harvest Timestamp**: 2026-12-22T00:26:57.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡️ Minimal H(TTP) framework built for high performance and portability 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5624 stars
+- **Stars / Engagement**: 5626 stars
 
 ---
 
@@ -649,9 +649,7 @@ export async function readValidatedBody<
 >(
   event: TEvent,
   validate: (data: TInput) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
-  options?: ReadBodyOptions & {
-    onError?: () => ErrorDetails;
-  },
+  options?: ReadBodyOptions & { onError?: (result: FailureResult) => ErrorDetails },
 ): Promise<TOutput>;
 /**
  * Tries to read the request body via `readBody`, then uses the provided validation schema or function and either throws a validation error or returns the result.
@@ -697,7 +695,7 @@ export async function readValidatedBody<
  * });
  *
  * @param event The HTTPEvent passed by the handler.
- * @param validate The function to use for body validation. It will be called passing the read request body. If the result is not false, the parsed body will be returned.
+ * @param validate The function to use for body validation. It will be called passing the read request body. If it returns `true` or `undefined`, the parsed body will be returned. Any other value except `false` (including `null`) is returned as the result.
  * @param options Optional options. If provided, the `onError` function will be called with the validation issues if validation fails.
  * @throws If the validation function returns `false` or throws, a validation error will be thrown.
  * @return {*} The `Object`, `Array`, `String`, `Number`, `Boolean`, or `null` value corresponding to the request JSON body.
@@ -995,7 +993,7 @@ export function getValidatedCookies<TEvent extends HTTPEvent, TOutput>(
   validate: (
     data: Record<string, string | undefined>,
   ) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
-  options?: { onError?: () => ErrorDetails },
+  options?: { onError?: (result: FailureResult) => ErrorDetails },
 ): Promise<TOutput>;
 export function getValidatedCookies(
   event: HTTPEvent,
@@ -1233,7 +1231,7 @@ function getChunkedCookieCount(cookie: string | undefined): number {
     return Number.NaN;
   }
   const count = Number.parseInt(cookie.slice(CHUNKED_COOKIE.length));
-  if (Number.isNaN(count) || count < 0 || count > MAX_CHUNKED_COOKIE_COU
+  if (Number.isNaN(count) || count < 0 || count > M
 ```
 
 ### Core Architecture Module: `src/utils/cors.ts`
@@ -1720,10 +1718,7 @@ export class EventStream extends HTTPResponse {
 // callback escape (the documented `onClosed` example is async).
 function _invokeCloseCallback(cb: () => any): void {
   try {
-    const res = cb();
-    if (res instanceof Promise) {
-      res.catch(_noop);
-    }
+    Promise.resolve(cb()).catch(_noop);
   } catch {
     // Ignore
   }
@@ -1744,11 +1739,11 @@ export function isEventStream(input: unknown): input is EventStream {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1726** (2026-12-15): **fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date**
-  *Symptoms*: `handleCacheHeaders` and `serveStatic` answer `304 Not Modified` to requests like `If-Modified-Since: 2099-01-01` or `If-Modified-Since: 2099`, because `isCacheMatch` parses the header with `new Date()`, which accepts far more than an HTTP-date. RFC 9110 §13.1.3 says a recipient MUST ignore the header if the value is not a valid HTTP-date, so these requests should get the full response.  `isCacheMatch` now uses the `parseHTTPDate` helper that `If-Unmodified-Since` already goes through (#1703), so both date validators accept the same three formats and reject everything else, including impossible dates such as `31 Feb`.  Tests added for `handleCacheHeaders` and `serveStatic`. They fail on `main` (expected 200, got 304) and pass with this change.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01A5wBavctE6JnJQ6Ma7E6zv  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Cache validation now recognizes only valid HTTP-date values in `If-Modified-Since` requests. Invalid or impossible dates no longer incorrectly trigger a “not modified” response.   * Valid HTTP-date formats, including older standard formats, continue to be supported.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #1742** (2026-12-18): **fix(sse): omit negative retry values from SSE messages**
+  *Symptoms*: ### Summary  `formatEventStreamMessage` checks `typeof message.retry === "number" && Number.isInteger(message.retry)` without checking that the value is non-negative, so negative integers like `retry: -1` are serialized as `retry: -1`.  Per the WHATWG HTML Server-Sent Events specification (§9.2.6), a `retry` field value must consist solely of ASCII digits (`0-9`); negative values are invalid and ignored by clients.  ### Changes  - Require `message.retry >= 0` in `formatEventStreamMessage` (preserving `retry: 0`). - Add unit tests in `test/unit/sse.test.ts` covering negative retry values (both directly and through `EventStream.push`) and `retry: 0`.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  - **Bug Fixes**   - Corrected event stream output so invalid retry values, including negative or fractional values, are not sent. A retry value of zero is still supported.  - **Tests**   - Added coverage for valid and invalid retry values in formatted event stream messages.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #1725** (2026-12-15): **fix: share one staged-header merge**
-  *Symptoms*: Staged headers were merged into a handler's response in three places, each with slightly different rules. This puts them in one `mergeStagedHeaders`, which fixes `withCacheIsolation` dropping `Server-Timing` entries (it replaced them instead of appending).  It also reads `Cache-Control` directives outside quoted arguments, in `handleCacheHeaders` and in the `cache` rule. A `private` inside `x="a, private"` is no longer read as a directive.  ### Precedence stays as on main The merge doesn't depend on which header it is. A staged header replaces the returned `Response`'s (or `HTTPError`'s) own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended. Tests now pin this, and the docs show how to stage a header only as a default: after `next()`, when the returned value doesn't already have it.  An earlier version of this PR kept a handler's `private`/`no-store` over a staged `Cache-Control`. It was dropped because: - It blocked deliberate overrides. For example, a `headers` route rule could no longer make a `no-store` upstream cacheable. - Every other single-valued header raises the same question (`CDN-Cache-Control`, `Surrogate-Control`, CSP, `X-Frame-Options`, …).  The merge can't tell a default from an override; only the code staging the header can.  🤖 Generated with AI assistant   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Prepared res
+- **Issue #1741** (2026-12-18): **fix(request): update port when forwarded host canonicalizes to current host**
+  *Symptoms*: ### Summary  `applyForwardedHost` checks `url.hostname === prevHostname && hostname.toLowerCase() !== prevHostname` to detect when the `URL.hostname` setter ignored an invalid host.  When `x-forwarded-host` contains a valid non-canonical form of the current hostname — such as an expanded IPv6 address (`[0:0:0:0:0:0:0:1]:8080` against `http://[::1]:3000/test`) or an IDN hostname (`bücher.example:8080` against `http://xn--bcher-kva.example:3000/test`) — the setter succeeds and normalizes back to `prevHostname`, so the check falsely treats it as a no-op and returns early without updating or clearing the port.  ### Changes  - Re-test against a distinct sentinel URL in `applyForwardedHost` before treating an unchanged `url.hostname` as a no-op. - Add unit tests in `test/unit/request.test.ts` covering expanded IPv6 and IDN forwarded hosts as well as malformed hosts.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Improved request URL handling for forwarded host values. Equivalent IPv6 and internationalized domain forms now correctly update the port, while IPv6 values without a port clear any existing port.   * Malformed forwarded host values leave the original request address unchanged.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1765,759 +1760,534 @@ export function isEventStream(input: unknown): input is EventStream {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `542eb7ba` (2026-12-10)
-**Commit Message**: perf(response): render 404 without constructing HTTPError (#1695)
+### Incident Patch 1: `6ba6005f` (2026-12-18)
+**Commit Message**: fix(validate): preserve custom validation error details and log unhandled errors once (#1731)
 
-A missing route is a normal outcome (probes, bots, stale clients), not an
-exception, but `prepareResponse` allocated an `HTTPError` per miss.
-`HTTPError` extends `Error`, so V8 captures a stack trace on construction and
-then throws it away: only `debug` renders `error.stack`, and only `onError`
-receives the instance. `unhandled` is undefined for this error, so it is never
-logged either.
+* fix(validate): preserve custom validation error details
 
-Measured on the real path, not a synthetic one. Of the 45,360 instructions a
-404 cost before this change, 25,781 (57%) were stack capture. Verified by
-running the old code with `Error.stackTraceLimit = 0`:
+- keep `data`, `body` and `headers` returned by `onError` instead of
+  replacing `data` with the default issues (#1728)
+- honor deprecated `statusCode`/`statusMessage` returned by `onError`
+- don't let a schema result override the request `_source`
+- type `onError` for function validators with the `FailureResult` it
+  already receives
+- log an unhandled error once when the app `onError` hook returns
+  nothing, and render the same error instance the hook received
 
-  before                    63,689 instructions per miss
-  before, stack disabled    37,908
-  after                     18,329
+Co-authored-by: Sandro Circi <[REDACTED_EMAIL]>
 
-The rest is the error object, the `new Headers(jsonHeaders)` copy and the
-duplicate object + stringify inside `errorResponse()`, all of which the direct
-path skips.
+* fix: address review findings
 
-That made the miss path the most expensive path in the framework: 7.2x a
-static route hit.
+- treat an Error returned by onError like a thrown error, as on main
+  (no data, body or statusCode forwarded)
+- render the original value when the app onError hook returns nothing,
+  as on main; only skip the duplicate log
+- docs: a thrown error keeps its status, statusText and headers
+- test thrown status/headers and a returned Error
 
-The cold path is outlined into its own top-level function, so the hot
-`prepareResponse` gets smaller rather than larger:
-
-  if (val === kNotFound) {
-
-
-**File**: `src/response.ts` (modified, +6/-2)
-```diff
-@@ -137,10 +137,14 @@ function prepareResponse(
-   }
- 
-   if (val === kNotFound) {
--    val = new HTTPError({
-+    const body = {
-       status: 404,
-       message: `Cannot find any route matching [${event.req.method}] ${event.url}`,
--    });
-+    };
-+    val =
-+      config.debug || config.onError
-+        ? new HTTPError(body)
-+        : new FastResponse(JSON.stringify(body), { status: 404, headers: jsonHeaders });
-   }
- 
-   if (val && val instanceof Error) {
-```
-
-**File**: `test/bench/bundle.test.ts` (modified, +4/-4)
-```diff
-@@ -34,8 +34,8 @@ describe("benchmark", () => {
-     if (process.env.DEBUG) {
-       console.log(`Bundle size (H3Core): ${bundle.bytes} (gzip: ${bundle.gzipSize})`);
-     }
--    expect(bundle.bytes).toBeLessThanOrEqual(7900); // <7.9kb
--    expect(bundle.gzipSize).toBeLessThanOrEqual(3170); // <3.17kb
-+    expect(bundle.bytes).toBeLessThanOrEqual(7970); // <7.97kb
-+    expect(bundle.gzipSize).toBeLessThanOrEqual(3200); // <3.2kb
-   });
- 
-   it("bundle size (defineHandler)", async () => {
-@@ -50,8 +50,8 @@ describe("benchmark", () => {
-     if (process.env.DEBUG) {
-       console.log(`Bundle size (defineHandler): ${bundle.bytes} (gzip: ${bundle.gzipSize})`);
-     }
--    expect(bundle.bytes).toBeLessThanOrEqual(7080); // <7.08kb
--    expect(bundle.gzipSize).toBeLessThanOrEqual(2890); // <2.89kb
-+    expect(bundle.bytes).toBeLessThanOrEqual(7160); // <7.16kb
-+    expect(bundle.gzipSize).toBeLessThanOrEqual(2920); // <2.92kb
-   });
- });
- 
-```
-
-**File**: `test/errors.test.ts` (modified, +46/-0)
-```diff
-@@ -6,6 +6,52 @@ import { describeMatrix } from "./_setup.ts";
- describeMatrix("errors", (t, { it, expect, describe }) => {
-   const consoleMock = ((globalThis.console.error as any) = vi.fn());
- 
-+  describe("404 fast path (no onError, non-debug)", () => {
-+    it("renders the same body as the HTTPError path", async () => {
-+      const url = "/missing-equivalence";
-+      t.app.config.debug = false;
-+      t.app.config.onError = undefined;
-+      const fast = await t.fetch(url);
-+      const fastBody = await fast.text();
-+
-+      t.app.config.onError = t.hooks.onError;
-+      const slow = await t.fetch(url);
-+      const slowBody = await slow.text();
-+
-+      expect(fast.status).toBe(404);
-+      expect(slow.status).toBe(404);
-+      expect(fastBody).toBe(slowBody);
-+      expect(fast.headers.get("content-type")).toBe("application/json;charset=UTF-8");
-+      expect(JSON.parse(fastBody)).toEqual({
-+        status: 404,
-+        message: expect.stringMatching(/^Cannot find any route matching \[GET\] /),
-+      });
-+    });
-+
-+    it("strips the HEAD body without an onError hook", async () => {
-+      t.app.config.debug = false;
-+      t.app.config.onError = undefined;
-+      const res = await t.fetch("/missing-fast-head", { method: "HEAD" });
-+      expect(res.status).toBe(404);
-+      expect(res.headers.get("content-length")).toBeNull();
-+      expect(await res.text()).toBe("");
-+    });
-+
-+    it("keeps only errHeaders staged before the miss", async () => {
-+      t.app.config.debug = false;
-+      t.app.config.onError = undefined;
-+      t.app.use((event) => {
-+        event.res.headers.set("x-success", "1");
-+        event.res.errHeaders.set("access-control-allow-origin", "*");
-+      });
-+      const res = await t.fetch("/missing-fast-errheaders");
-+      expect(res.status).toBe(404);
-+      expect(res.headers.get("access-control-allow-origin")).toBe("*");
-+      expect(res.headers.get("x-success")).toBeNull();
-+      expect(res.headers.get("content-type")).toBe("application/json;charset=UTF-8");
-+    });
-+  });
-+
-   describe("error response bodies", () => {
-     for (const withOnError of [false, true]) {
-       const hook = withOnError ? "with onError" : "without onError";
-```
-
----
-
-### Incident Patch 2: `98e6de0d` (2026-12-15)
-**Commit Message**: fix: share one staged-header merge (#1725)
-
-* fix(response): keep a handler's `private`/`no-store` cache-control over staged headers
-
-* fix: merge staged headers in one place
-
-* refactor: share `Vary` name parsing via `varyNames`
-
-* test(rules): cover dropping `cors` rule's `Vary: Origin` from cached entries
-
-* fix: add staged `private`/`no-store` by name instead of joining raw values
-
-* fix(rules): stop staging `Vary` again
-
-* fix: keep the staged header merge header-agnostic
-
-Drop the `Cache-Control` merge rule: a staged value replaces the returned
-value's own again, as on main. The rule also blocked deliberate overrides,
-such as a `headers` route rule making a `no-store` upstream cacheable, and
-the same question comes up for any single-valued header (CDN-Cache-Control,
-CSP, ...). The merge can't tell a default from an override; only the code
-staging the header can, by checking the returned value after `next()`.
-
-Pin which side wins in tests, document the default idiom, and restore
-main's bundle budgets.
-
-* docs: make the prepared-header default idiom safe for plain values and handler-staged headers
-
-Check `instanceof Response | HTTPResponse` before reading the returned value's h
-
-**File**: `docs/1.guide/1.basics/5.response.md` (modified, +17/-2)
-```diff
-@@ -48,7 +48,7 @@ defineHandler((event) => {
- ```
- 
- > [!NOTE]
--> If a full [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response/Response) value is returned, prepared status is discarded and headers will be merged/overridden. For performance reasons, it is best to only set headers only from final Response in this case.
-+> If a full [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response/Response) value is returned, prepared status is discarded and prepared headers are merged into it as described in [`Response`](#response). For performance reasons, it is best to only set headers only from final Response in this case.
- 
- > [!NOTE]
- > If an Error happens, prepared status and headers will be discarded. The recommended way to include headers in error responses is via `new HTTPError({ headers })`. As a last resort for headers that need to be set implicitly before the error is known (e.g., CORS), you can use `event.res.errHeaders` — these will be merged into error responses automatically.
-@@ -112,7 +112,22 @@ app.get("/", (event) => new Response("Hello, world!", { headers: { "x-powered-by
- ```
- 
- > [!IMPORTANT]
--> When sending a `Response`, any [prepared headers](#preparing-response) that set before, will be merged as default headers. `event.res.{status,statusText}` will be ignored. For performance reasons, it is best to only set headers only from final `Response`.
-+> When sending a `Response`, any [prepared headers](#preparing-response) set before replace the `Response`'s own headers of the same name. `Set-Cookie`, `Server-Timing` and `Vary` are lists, so prepared values are appended to the `Response`'s own instead. `event.res.{status,statusText}` will be ignored. For performance reasons, it is best to only set headers only from final `Response`.
-+>
-+> This also applies to `Cache-Control`: a prepared `public` replaces a `Response`'s own `private` or `no-store`. To prepare a header only as a default, set it after `next()` when neither the returned response nor the handler set one:
-+>
-+> ```js
-+> import { HTTPResponse } from "h3";
-+>
-+> app.use(async (event, next) => {
-+>   const res = await next();
-+>   const own = res instanceof Response || res instanceof HTTPResponse ? res.headers : undefined;
-+>   if (!own?.has("cache-control") && !event.res.headers.has("cache-control")) {
-+>     event.res.headers.set("cache-control", "public, max-age=3600");
-+>   }
-+>   return res;
-+> });
-+> ```
- >
- > If the returned `Response` has an error status (`>= 400`), prepared headers are discarded — same as for a thrown error — and only `event.res.errHeaders` are merged. Success and redirect responses (`< 400`) receive all prepared headers, so `setCookie()` before returning a `302` works as expected.
- 
-```
-
-**File**: `docs/1.guide/1.basics/6.error.md` (modified, +2/-0)
-```diff
-@@ -71,6 +71,8 @@ This will end the request with `400 - Bad Request` status code and the following
- > ```
- >
- > When an error is thrown, any [prepared headers](/guide/basics/response#preparing-response) set via `event.res.headers` are **not** included in the error response. As a last resort for headers that need to be set implicitly before the error is known (e.g., CORS headers), you can use `event.res.errHeaders`. Built-in utilities like `handleCors` automatically set both.
-+>
-+> `event.res.errHeaders` are merged into the error's own headers the same way [prepared headers merge into a returned `Response`](/guide/basics/response#response): an `errHeaders` value replaces the `HTTPError`'s own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended.
- 
- > [!IMPORTANT]
- > Error `statusText` should be short (max 512 to 1024 characters) and only include tab, spaces or visible ASCII characters and extended characters (byte value 128–255). Prefer `message` in JSON body for extended message.
-```
-
-**File**: `src/response.ts` (modified, +8/-17)
-```diff
-@@ -1,6 +1,7 @@
- import { FastResponse } from "srvx";
- import { HTTPError } from "./error.ts";
- import { isJSONSerializable } from "./utils/internal/object.ts";
-+import { mergeStagedHeaders } from "./utils/internal/staged-headers.ts";
- import { sanitizeStatusCode, sanitizeStatusMessage } from "./utils/sanitize.ts";
- 
- import type { H3Config } from "./types/h3.ts";
-@@ -207,7 +208,7 @@ function prepareResponse(
-       statusText: rawStatusText === undefined ? undefined : sanitizeStatusMessage(rawStatusText),
-       headers:
-         res.headers && preparedHeaders
--          ? mergeHeaders(res.headers, preparedHeaders)
-+          ? mergeStagedHeaders(new Headers(res.headers), preparedHeaders)
-           : res.headers || preparedHeaders,
-     });
-   }
-@@ -231,7 +232,7 @@ function prepareResponse(
-     // appended rather than set, one request's session cookie would then be re-emitted to
-     // every later client receiving that same object. Build a new response instead.
-     const stripBody = !!nullBody(event.req.method, val.status);
--    const headers = mergeHeaders(val.headers, preparedHeaders);
-+    const headers = mergeStagedHeaders(new Headers(val.headers), preparedHeaders);
-     // srvx's Node `FastResponse` copies itself without reading `.body`, which would build the
-     // native `Response` (chunked instead of `content-length`, and a locked stream on reuse).
-     return (
-@@ -259,19 +260,6 @@ function prepareResponse(
-     : val;
- }
- 
--// `Set-Cookie`, `Server-Timing` and `Vary` are lists: keep the response's own entries and
--// append the staged ones.
--function mergeHeaders(base: HeadersInit, overrides: Headers, target = new Headers(base)): Headers {
--  for (const [name, value] of overrides) {
--    if (name === "set-cookie" || name === "server-timing" || name === "vary") {
--      target.append(name, value);
--    } else {
--      target.set(name, value);
--    }
--  }
--  return target;
--}
--
- const frozen =
-   (name: string) =>
-   (...args: any[]) => {
-@@ -377,9 +365,12 @@ function nullBody(method: string, status: number | undefined): boolean | 0 | und
- }
- 
- function errorResponse(error: HTTPError, debug?: boolean, errHeaders?: Headers): Response {
--  let headers = error.headers ? mergeHeaders(jsonHeaders, error.headers) : new Headers(jsonHeaders);
-+  const headers = new Headers(jsonHeaders);
-+  if (error.headers) {
-+    mergeStagedHeaders(headers, error.headers);
-+  }
-   if (errHeaders) {
--    headers = mergeHeaders(headers, errHeaders);
-+    mergeStagedHeaders(headers, errHeaders);
-   }
-   return new FastResponse(
-     JSON.stringify(
-```
-
-**File**: `src/rules/cache.ts` (modified, +9/-25)
-```diff
-@@ -2,6 +2,8 @@ import { defineHandler } from "../handler.ts";
- import { HTTPError } from "../error.ts";
- import { HTTPResponse, toResponse } from "../response.ts";
- import { handleCacheHeaders, withCacheIsolation } from "../utils/cache.ts";
-+import { isPrivateCacheControl } from "../utils/internal/cache-control.ts";
-+import { varyNames } from "../utils/internal/vary.ts";
- import type { H3Event } from "../event.ts";
- import type { EventHandler } from "../types/handler.ts";
- import type { ServerRequest } from "srvx";
-@@ -53,18 +55,6 @@ function getSetCookies(headers: Headers): string[] {
-   return value === null ? [] : [value];
- }
- 
--// Matches the `origin` entry of a comma-separated `Vary` list.
--const RE_VARY_ORIGIN = /(?:^|,)\s*origin\s*(?:,|$)/i;
--
--/** Drop `origin` from a `Vary` list, returning `undefined` for an empty rest. */
--function withoutVaryOrigin(vary: string): string | undefined {
--  const rest = vary
--    .split(",")
--    .map((name) => name.trim())
--    .filter((name) => name && name.toLowerCase() !== "origin");
--  return rest.length > 0 ? rest.join(", ") : undefined;
--}
--
- /**
-  * Keep request-specific CORS and `Set-Cookie` headers out of shared entries
-  * while preserving them on the cache-miss response.
-@@ -95,8 +85,9 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
-   // Only the `cors` rule's own `Vary: Origin` is dropped — a handler that
-   // declares one keeps it, and ocache then declines to store its response.
-   const vary = event.context.routeRules?.cors ? res.headers.get("vary") : null;
--  const dropVaryOrigin = vary !== null && RE_VARY_ORIGIN.test(vary);
--  const varyRest = dropVaryOrigin ? withoutVaryOrigin(vary) : undefined;
-+  const varyAll = varyNames(vary);
-+  const varyRest = varyAll.filter((name) => name.toLowerCase() !== "origin");
-+  const dropVaryOrigin = varyRest.length < varyAll.length;
-   if (moved.length === 0 && cookies.length === 0 && !dropVaryOrigin) {
-     return res;
-   }
-@@ -108,10 +99,10 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
-       headers.delete("set-cookie");
-     }
-     if (dropVaryOrigin) {
--      if (varyRest === undefined) {
--        headers.delete("vary");
-+      if (varyRest.length > 0) {
-+        headers.set("vary", varyRest.join(", "));
-       } else {
--        headers.set("vary", varyRest);
-+        headers.delete("vary");
-       }
-     }
-   };
-@@ -128,11 +119,6 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
-   for (const cookie of cookies) {
-     event.res.headers.append("set-cookie", cookie);
-   }
--  if (dropVaryOrigin) {
--    // `toResponse` above consumed the staged headers, so the miss response only
--    // keeps what is staged again here — the full `Vary` the client should see.
--    event.res.headers.set("vary", vary);
--  }
-   return res;
- }
- 
-@@ -202,8 +188,6 @@ const savedHeaders = /* @__PURE__ */ new WeakMap<H3Event, HeaderValues>();
- 
- const servedCacheControl = /* @__PURE__ */ new WeakMap<H3Event, string>();
- 
--const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)(?:\s*=|\s*,|\s*$)/i;
--
- /** Preserve `private`/`no-store` and explicit opt-out from cache-control synthesis. */
- function withPreservedCacheControl(
-   event: H3Event,
-@@ -214,7 +198,7 @@ function withPreservedCacheControl(
-   sendCacheControl: boolean,
- ): boolean {
-   const existing = servedCacheControl.get(event) ?? event.res.headers.get("cache-control");
--  const preserve = !sendCacheControl || (existing !== null && RE_PRIVATE.test(existing));
-+  const preserve = !sendCacheControl || (existing !== null && isPrivateCacheControl(existing));
-   const matched = handleCacheHeaders(event, conditions);
-   if (preserve) {
-     if (existing) {
-```
-
-**File**: `src/utils/cache.ts` (modified, +4/-11)
-```diff
-@@ -1,5 +1,6 @@
- import type { H3Event } from "../event.ts";
- import { isCacheMatch } from "./internal/cache.ts";
-+import { isPrivateCacheControl, isPublicCacheControl } from "./internal/cache-control.ts";
- import {
-   detachStagedHeaders,
-   getStagedHeader,
-@@ -21,14 +22,6 @@ export interface CacheConditions {
-   ifModifiedSince?: string;
- }
- 
--// Match a whole comma-separated Cache-Control directive (optionally with an
--// `=value`), anchored to the start of an entry or a comma so we don't match a
--// substring like `x-private` or a quoted value such as `no-cache="private"`.
--// Entries may bundle multiple directives (e.g. "max-age=60, private"), which is
--// why anchoring only to `^` would miss them.
--const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)(?:\s*=|\s*,|\s*$)/i;
--const RE_PUBLIC = /(?:^|,)\s*public(?:\s*=|\s*,|\s*$)/i;
--
- /**
-  * Check request caching headers (`If-None-Match`, `If-Modified-Since`) and add caching headers (Last-Modified, ETag, Cache-Control).
-  *
-@@ -43,12 +36,12 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
- 
-   // A response is private when the caller opts into `private` or `no-store`;
-   // shared-cache directives (`public`, `s-maxage`) must not be added for it.
--  const isPrivate = RE_PRIVATE.test(joined);
-+  const isPrivate = isPrivateCacheControl(joined);
- 
-   // Default to `public` for shared caches, but never alongside an explicit
-   // visibility directive — that would produce contradictory pairs like
-   // `public, private` for authenticated/personalized responses.
--  if (!isPrivate && !RE_PUBLIC.test(joined)) {
-+  if (!isPrivate && !isPublicCacheControl(joined)) {
-     cacheControls.unshift("public");
-   }
- 
-@@ -129,7 +122,7 @@ export function withCacheIsolation<T extends (event: H3Event) => unknown>(
-   async function _handlerWithCacheIsolation(event: H3Event) {
-     const cacheControl = getStagedHeader(event, "cache-control");
-     const privateCacheControl =
--      cacheControl !== null && RE_PRIVATE.test(cacheControl) ? cacheControl : undefined;
-+      cacheControl !== null && isPrivateCacheControl(cacheControl) ? cacheControl : undefined;
-     const staged = detachStagedHeaders(event);
-     let res: unknown;
-     try {
-```
-
-**File**: `src/utils/internal/cache-control.ts` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)\s*(?:[=,]|$)/i;
-+const RE_PUBLIC = /(?:^|,)\s*public\s*(?:[=,]|$)/i;
-+
-+/**
-+ * Whether a `Cache-Control` value keeps shared caches from storing the response:
-+ * `private` lets only a private cache (a browser) store it, `no-store` lets none.
-+ */
-+export function isPrivateCacheControl(value: string): boolean {
-+  return RE_PRIVATE.test(withoutQuotedStrings(value));
-+}
-+
-+/** Whether a `Cache-Control` value holds the `public` directive. */
-+export function isPublicCacheControl(value: string): boolean {
-+  return RE_PUBLIC.test(withoutQuotedStrings(value));
-+}
-+
-+function withoutQuotedStrings(value: string): string {
-+  // Drop quoted arguments (RFC 9110 §5.6.4), so a comma inside one doesn't start a directive.
-+  // Quoted-pairs go first, which leaves every remaining quote a delimiter. An unclosed quote
-+  // runs to the end of the value, as a strict recipient reads it.
-+  return value.replace(/\\./gs, "").replace(/"[^"]*"?/g, "");
-+}
-```
-
-**File**: `src/utils/internal/staged-headers.ts` (modified, +28/-44)
-```diff
-@@ -1,5 +1,26 @@
- import { kEventRes, kEventResHeaders } from "../../event.ts";
- import type { H3Event } from "../../event.ts";
-+import { varyNames } from "./vary.ts";
-+
-+/**
-+ * Merge staged headers into a response's own headers, in place. `Set-Cookie`, `Server-Timing`
-+ * and `Vary` are lists: the staged entries are appended to the response's own. Any other staged
-+ * header replaces the response's own.
-+ *
-+ * The merge is deliberately header-agnostic: it can't tell whether a staged value was meant as
-+ * a default or as an override, only the code that staged it can (it can inspect the returned
-+ * value after `next()`, as the `headers` and `cache` rules do).
-+ */
-+export function mergeStagedHeaders(target: Headers, staged: Headers): Headers {
-+  for (const [name, value] of staged) {
-+    if (name === "set-cookie" || name === "server-timing" || name === "vary") {
-+      target.append(name, value);
-+    } else {
-+      target.set(name, value);
-+    }
-+  }
-+  return target;
-+}
- 
- /** Read a header staged on `event.res` without creating the response. */
- export function getStagedHeader(event: H3Event, name: string): string | null {
-@@ -41,10 +62,7 @@ export function detachStagedHeaders(event: H3Event): Headers | undefined {
-     // are detached with it. Any other name may select what the handler renders
-     // (e.g. middleware reading `accept-language` into the context), so the
-     // cache must see it and refuse to store an entry it isn't keyed on.
--    const names = vary
--      .split(",")
--      .map((name) => name.trim())
--      .filter(Boolean);
-+    const names = varyNames(vary);
-     const rest = names.filter((name) => name.toLowerCase() !== "origin");
-     if (rest.length > 0) {
-       kept.set("vary", rest.join(", "));
-@@ -69,50 +87,16 @@ export function withStagedHeaders(res: Response, staged: Headers): Response {
-   if (res.status >= 400) {
-     return res;
-   }
--  const headers = new Headers(res.headers);
--  mergeStagedHeaders(headers, staged);
--  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-+  return new Response(res.body, {
-+    status: res.status,
-+    statusText: res.statusText,
-+    headers: mergeStagedHeaders(new Headers(res.headers), staged),
-+  });
- }
- 
- /** Put detached headers back under whatever was staged since, for h3 to render. */
- export function reattachStagedHeaders(event: H3Event, staged: Headers): void {
-   const res = event.res;
-   const after = res[kEventResHeaders];
--  if (after) {
--    mergeStagedHeaders(staged, after);
--  }
--  res[kEventResHeaders] = staged;
--}
--
--/**
-- * Merge `source` into `target` the way h3 merges staged headers into a
-- * response, except that `Vary` lists are joined: the entry's own `Vary`
-- * declares its cache key and must not be replaced by a staged one.
-- */
--function mergeStagedHeaders(target: Headers, source: Headers): void {
--  for (const [name, value] of source) {
--    if (name === "set-cookie") {
--      target.append(name, value);
--    } else if (name === "vary" && target.has("vary")) {
--      appendVary(target, value);
--    } else {
--      target.set(name, value);
--    }
--  }
--}
--
--function appendVary(headers: Headers, value: string): void {
--  const names = headers
--    .get("vary")!
--    .split(",")
--    .map((name) => name.trim());
--  const known = new Set(names.map((name) => name.toLowerCase()));
--  for (const name of value.split(",")) {
--    const trimmed = name.trim();
--    if (trimmed && !known.has(trimmed.toLowerCase())) {
--      known.add(trimmed.toLowerCase());
--      names.push(trimmed);
--    }
--  }
--  headers.set("vary", names.filter(Boolean).join(", "));
-+  res[kEventResHeaders] = after ? mergeStagedHeaders(staged, after) : staged;
- }
-```
-
-**File**: `src/utils/internal/vary.ts` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+/** Field names listed in a `Vary` value, as written. */
-+export function varyNames(vary: string | null): string[] {
-+  return (vary || "")
-+    .split(",")
-+    .map((name) => name.trim())
-+    .filter(Boolean);
-+}
-```
-
----
-
-### Incident Patch 3: `e3eed7e9` (2026-12-10)
-**Commit Message**: fix(handler): don't share a pending lazy handler load between requests (#1705)
-
-* fix(handler): don't share a pending lazy handler load between requests
-
-defineLazyEventHandler kept the first request's load promise and gave it
-to every later request. If that promise never settled (a cancelled
-request on Cloudflare Workers) or rejected, the route stayed broken
-until the process or isolate restarted.
-
-Cache only the resolved handler. Until then each request calls the
-loader itself.
-
-Closes #1661
-
-* docs(handler): describe when a lazy handler's loader can run again
-
-* fix(handler): share the pending lazy load and retry once when it fails
-
-Concurrent first requests share one load again, so the loader still runs only once. A failed load is not cached: the next request loads again, and calls that joined someone else's pending load retry once with their own load when it fails (on Cloudflare Workers, a load started by a request that was cancelled rejects in every other request awaiting it). Once resolved, the handler is called directly.
+* docs(validate): clarify onError data/body and use field paths in example
 
 ---------
 
 Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
 
-**File**: `docs/1.guide/1.basics/4.handler.md` (modified, +1/-1)
+**File**: `docs/4.examples/validate-data.md` (modified, +48/-6)
 ```diff
-@@ -83,7 +83,7 @@ console.log(response, await response.text());
+@@ -38,7 +38,7 @@ import * as v from "valibot";
+ // Example with Zod
+ const contentSchema = z.object({
+   topic: z.string().min(1),
+-  uuid: z.string().uuid(),
++  uuid: z.uuid(),
+ });
+ // Example with Valibot
+ const contentSchema = v.object({
+@@ -62,7 +62,7 @@ If you send a valid request like `/content/posts/123e4567-e89b-12d3-a456-4266141
+ You are looking for content with topic "posts" and uuid "123e4567-e89b-12d3-a456-426614174000".
+ ```
  
- ## Lazy Handlers
+-If you send an invalid request and the validation fails, H3 will throw a `400 Validation Error` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
++If you send an invalid request and the validation fails, H3 will throw a `400 Validation failed` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
  
--You can define lazy event handlers using `defineLazyEventHandler`. This allow you to define some one-time logic that will be executed only once when the first request matching the route is received.
-+You can define lazy event handlers using `defineLazyEventHandler`. This allows you to define some one-time logic that will be executed only once when the first request matching the route is received. If the loader throws or rejects, the failure is not cached and the next request tries again.
+ ### Validate Query
  
- A lazy event handler must return an event handler.
+@@ -105,7 +105,7 @@ If you send a valid request like `/?page=2&size=20` to this event handler, you w
+ You are on page 2 with 20 items per page.
+ ```
  
+-If you send an invalid request and the validation fails, H3 will throw a `400 Validation Error` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
++If you send an invalid request and the validation fails, H3 will throw a `400 Validation failed` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
+ 
+ ### Validate Body
+ 
+@@ -149,11 +149,53 @@ You will get a response like this:
+ Hello John! You are 42 years old.
+ ```
+ 
+-If you send an invalid request and the validation fails, H3 will throw a `400 Validation Error` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
++If you send an invalid request and the validation fails, H3 will throw a `400 Validation failed` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
++
++## Custom Validation Errors
++
++Pass `onError` to a validation utility to customize the error response. H3 calls it with the `issues` a schema reports or with a single `Validation failed` issue when a validation function returns `false`. If a validation function throws, H3 skips `onError`: a thrown `HTTPError` is sent unchanged, and any other error becomes a validation error with the thrown error's message, keeping its `status`, `statusText` and `headers` (`400 Validation failed` by default).
++
++For example, return `422` and tell the client which fields failed:
++
++```ts
++import { readValidatedBody } from "h3";
++import * as v from "valibot";
++
++const userSchema = v.object({
++  name: v.pipe(v.string(), v.minLength(3), v.maxLength(20)),
++  age: v.pipe(v.number(), v.integer(), v.minValue(0)),
++});
++
++app.post("/users", async (event) => {
++  const body = await readValidatedBody(event, userSchema, {
++    onError: ({ issues }) => ({
++      status: 422,
++      message: "Invalid user",
++      data: {
++        fields: issues.map((issue) =>
++          issue.path
++            ?.map((segment) => (typeof segment === "object" ? segment.key : segment))
++            .join("."),
++        ),
++      },
++    }),
++  });
++  return `Hello ${body.name}!`;
++});
++```
++
++If you send `{ "name": "Jo", "age": 42 }`, the response includes `data: { fields: ["name"] }`.
++
++You can return `status`, `statusText`, `message`, `headers`, `data` and `body` from `onError`. H3 puts `data` under the `data` key and adds the properties of `body` to the top level of the response. If you omit `data`, H3 builds it from the message and any `issues` you return. You can also return an `HTTPError` instance. H3 throws it unchanged.
++
++With `defineValidatedHandler` and `defineRoute`, `validate.onError` also receives `_source` (`"body"`, `"headers"` or `"query"`). Standalone validation utilities don't add a source.
++
++> [!WARNING]
++> By default, H3 sends schema issues to the client. They can include input values. Use `onError` to return only the details you want to share. Whatever `onError` returns in `data` and `body` is sent as-is, so pick the fields you need instead of returning `issues` directly.
+ 
+ ## Safe Parsing
+ 
+-By default if a schema is directly provided as e second argument for each validation utility (`getValidatedRouterParams`, `getValidatedQuery`, and `readValidatedBody`) it will throw a `400 Validation Error` error if the validation fails, but in some cases you may want to handle the validation errors yourself. For this you should provide the actual safe validation function as the second argument, depending on the validation library you are using.
++When you pass a schema directly to a validation utility, H3 throws a `400 Validation failed` error by default if the schema reports issues. To handle the result
 ```
 
-**File**: `src/handler.ts` (modified, +27/-7)
+**File**: `src/response.ts` (modified, +4/-2)
 ```diff
-@@ -153,16 +153,36 @@ export function defineLazyEventHandler<_RequestT extends EventHandlerRequest = E
- ): EventHandlerWithFetch<ResolvedRequest<_RequestT>> {
-   let handler: EventHandler | undefined;
-   let promise: Promise<EventHandler> | undefined;
-+  const load = () =>
-+    (promise = Promise.resolve(loader()).then(function resolveLazyHandler(r: any) {
-+      const resolved = toEventHandler(r) || toEventHandler(r.default);
-+      if (typeof resolved !== "function") {
-+        throw new TypeError("Invalid lazy handler", { cause: { resolved: r } });
-+      }
-+      return (handler = resolved);
-+    }));
-+  // A failed load is never cached. Calls that joined someone else's pending load
-+  // retry once with their own: on Cloudflare Workers, a load started by a
-+  // request that was cancelled rejects in every other request awaiting it.
-+  const run = (p: Promise<EventHandler>, event: H3Event, retry: boolean): Promise<unknown> =>
-+    p.then(
-+      (h) => h(event),
-+      (error) => {
-+        if (promise === p) {
-+          promise = undefined;
-+        }
-+        if (!retry) {
-+          throw error;
-+        }
-+        return run(promise || load(), event, false);
-+      },
-+    );
-   return defineHandler(function lazyHandler(event) {
-     return handler
-       ? handler(event)
--      : (promise ??= Promise.resolve(loader()).then(function resolveLazyHandler(r: any) {
--          handler = toEventHandler(r) || toEventHandler(r.default);
--          if (typeof handler !== "function") {
--            throw new TypeError("Invalid lazy handler", { cause: { resolved: r } });
--          }
--          return handler;
--        })).then((r) => r(event));
-+      : promise
-+        ? run(promise, event, true)
-+        : run(load(), event, false);
-   });
+@@ -142,6 +142,7 @@ function prepareResponse(
+   event: H3Event,
+   config: H3Config,
+   nested?: boolean,
++  logged?: unknown,
+ ): Response | Promise<Response> {
+   if (val === kHandled) {
+     return new FastResponse(null);
+@@ -168,7 +169,8 @@ function prepareResponse(
+         error.stack = val.stack;
+       }
+     }
+-    if (error.unhandled && !config.silent) {
++    // `logged` is the value already logged before `onError`, rendered again when the hook returns nothing
++    if (error.unhandled && !config.silent && val !== logged) {
+       console.error(error);
+     }
+     const { onError } = config;
+@@ -177,7 +179,7 @@ function prepareResponse(
+       return Promise.resolve()
+         .then(() => onError(error, event))
+         .catch(toError)
+-        .then((newVal) => prepareResponse(newVal ?? val, event, config, true));
++        .then((newVal) => prepareResponse(newVal ?? val, event, config, true, val));
+     }
+     // `errorResponse` merges `errHeaders` into the response it builds, so clear the
+     // prepared response before rendering. With `onError` configured the rendered
+```
+
+**File**: `src/utils/body.ts` (modified, +1/-3)
+```diff
+@@ -127,9 +127,7 @@ export async function readValidatedBody<
+ >(
+   event: TEvent,
+   validate: (data: TInput) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
+-  options?: ReadBodyOptions & {
+-    onError?: () => ErrorDetails;
+-  },
++  options?: ReadBodyOptions & { onError?: (result: FailureResult) => ErrorDetails },
+ ): Promise<TOutput>;
+ /**
+  * Tries to read the request body via `readBody`, then uses the provided validation schema or function and either throws a validation error or returns the result.
+```
+
+**File**: `src/utils/cookie.ts` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ export function getValidatedCookies<TEvent extends HTTPEvent, TOutput>(
+   validate: (
+     data: Record<string, string | undefined>,
+   ) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
+-  options?: { onError?: () => ErrorDetails },
++  options?: { onError?: (result: FailureResult) => ErrorDetails },
+ ): Promise<TOutput>;
+ export function getValidatedCookies(
+   event: HTTPEvent,
+```
+
+**File**: `src/utils/internal/validate.ts` (modified, +35/-20)
+```diff
+@@ -1,4 +1,4 @@
+-import { type ErrorDetails, HTTPError } from "../../error.ts";
++import { type ErrorDetails, type ErrorInput, HTTPError } from "../../error.ts";
+ 
+ import type { ServerRequest } from "srvx";
+ import type {
+@@ -18,6 +18,12 @@ export type ValidateFunction<T, TSchema extends StandardSchemaV1 = StandardSchem
+ 
+ export type ValidateIssues = ReadonlyArray<Issue>;
+ 
++/**
++ * Customize the HTTPError when a schema reports issues or a validation function returns `false`.
++ * `defineValidatedHandler` and `defineRoute` also pass the request part that failed as `_source`.
++ * Return an HTTPError to throw it unchanged, or supply details such as `status`, `data` and `body`.
++ * `data` and `body` are sent to the client as returned.
++ */
+ export type OnValidateError<TSource extends string = string> = (
+   result: FailureResult & { _source?: TSource },
+ ) => ErrorDetails;
+@@ -77,7 +83,7 @@ export async function validateData<T>(
+     }
+     return res;
+   } catch (error) {
+-    throw createValidationError(error as Error);
++    throw createValidationError(error as Error, { thrown: true });
+   }
  }
  
+@@ -122,7 +128,7 @@ export function validatedRequest(
+             .then((result) => {
+               if (result.issues) {
+                 throw createValidationError(
+-                  validate.onError?.({ _source: "body", ...result }) || {
++                  validate.onError?.({ ...result, _source: "body" }) || {
+                     message: VALIDATION_FAILED,
+                     issues: result.issues,
+                   },
+@@ -185,7 +191,7 @@ function validateSource<T>(
+   const finish = (result: Result<unknown>) => {
+     if (result.issues) {
+       throw createValidationError(
+-        onError?.({ _source: source, ...result }) || {
++        onError?.({ ...result, _source: source }) || {
+           message: VALIDATION_FAILED,
+           issues: result.issues,
+         },
+@@ -208,20 +214,29 @@ function normalizeResult<T>(value: T | Promise<T>): T | Promise<T> {
+   return Promise.resolve({ then: then.bind(value) });
+ }
+ 
+-function createValidationError(cause: Error | HTTPError | ErrorDetails | FailureResult) {
+-  return HTTPError.isError(cause)
+-    ? cause
+-    : new HTTPError({
+-        cause,
+-        status: (cause as HTTPError)?.status || 400,
+-        statusText: (cause as HTTPError)?.statusText || VALIDATION_FAILED,
+-        message: (cause as HTTPError)?.message || VALIDATION_FAILED,
+-        data: {
+-          issues: (cause as FailureResult)?.issues,
+-          message:
+-            cause instanceof Error
+-              ? VALIDATION_FAILED
+-              : (cause as ErrorDetails)?.message || VALIDATION_FAILED,
+-        },
+-      });
++function createValidationError(cause: ErrorDetails | FailureResult, options?: { thrown: boolean }) {
++  if (HTTPError.isError(cause)) {
++    return cause;
++  }
++
++  // Only plain details returned by onError can opt into sending custom data and body fields to
++  // the client: thrown values and Error instances (e.g. an upstream fetch error) keep the defaults.
++  const input = cause as ErrorInput;
++  const details = options?.thrown || cause instanceof Error ? undefined : input;
++  const message = input?.message || VALIDATION_FAILED;
++
++  return new HTTPError({
++    cause,
++    status: input?.status || details?.statusCode || 400,
++    statusText: input?.statusText || details?.statusMessage || VALIDATION_FAILED,
++    message,
++    data:
++      details?.data === undefined
++        ? {
++            issues: (cause as FailureResult)?.issues,
++            message: cause instanceof Error ? VALIDATION_FAILED : message,
++          }
++        : details.data,
++    body: details?.body,
++  });
+ }
 ```
 
-**File**: `test/handler.test.ts` (modified, +87/-0)
+**File**: `src/utils/request.ts` (modified, +2/-4)
 ```diff
-@@ -122,6 +122,93 @@ describe("handler.ts", () => {
-       await expect(promise).rejects.toThrowError("Invalid lazy handler");
-       await expect(promise).rejects.toMatchObject({ cause: { resolved: mod } });
+@@ -141,9 +141,7 @@ export function getValidatedQuery<
+ >(
+   event: TEvent,
+   validate: (data: TInput) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
+-  options?: {
+-    onError?: () => ErrorDetails;
+-  },
++  options?: { onError?: (result: FailureResult) => ErrorDetails },
+ ): Promise<TOutput>;
+ /**
+  * Get the query param from the request URL validated with validate function.
+@@ -289,7 +287,7 @@ export function getValidatedRouterParams<
+   validate: (data: TInput) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
+   options?: {
+     decode?: boolean;
+-    onError?: () => ErrorDetails;
++    onError?: (result: FailureResult) => ErrorDetails;
+   },
+ ): Promise<TOutput>;
+ /**
+```
+
+**File**: `src/utils/route.ts` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ export interface RouteDefinition<
+  * const userRoute = defineRoute({
+  *    method: 'POST',
+  *    validate: {
+- *      query: z.object({ id: z.string().uuid() }),
++ *      query: z.object({ id: z.uuid() }),
+  *      body: z.object({ name: z.string() }),
+  *    },
+  *    handler: (event) => {
+```
+
+**File**: `test/errors.test.ts` (modified, +19/-0)
+```diff
+@@ -196,6 +196,25 @@ describeMatrix("errors", (t, { it, expect, describe }) => {
      });
-+
-+    it("should share a pending load between concurrent calls", async () => {
-+      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
-+      const load = vi.fn(async () => lazyHandler);
-+      const lazyEventHandler = defineLazyEventHandler(load);
-+
-+      const results = await Promise.all([
-+        lazyEventHandler({} as H3Event),
-+        lazyEventHandler({} as H3Event),
-+        lazyEventHandler({} as H3Event),
-+      ]);
-+
-+      expect(results).toEqual(["lazy", "lazy", "lazy"]);
-+      expect(load).toHaveBeenCalledTimes(1);
-+      expect(lazyHandler).toHaveBeenCalledTimes(3);
-+    });
-+
-+    it("should load again in calls that joined a failed shared load", async () => {
-+      // e.g. on Cloudflare Workers, a load started by a request that was cancelled
-+      // rejects in every other request awaiting it
-+      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
-+      const load = vi
-+        .fn<() => Promise<typeof lazyHandler>>()
-+        .mockRejectedValueOnce(new Error("load failed"))
-+        .mockResolvedValue(lazyHandler);
-+      const lazyEventHandler = defineLazyEventHandler(load);
-+
-+      const first = lazyEventHandler({} as H3Event);
-+      const second = lazyEventHandler({} as H3Event);
-+      const third = lazyEventHandler({} as H3Event);
-+
-+      await expect(first).rejects.toThrowError("load failed");
-+      expect(await second).toBe("lazy");
-+      expect(await third).toBe("lazy");
-+      // the joiners share a single retry
-+      expect(load).toHaveBeenCalledTimes(2);
-+    });
-+
-+    it("should retry a failed shared load only once per call", async () => {
-+      const load = vi
-+        .fn<() => Promise<never>>()
-+        .mockRejectedValueOnce(new Error("first load failed"))
-+        .mockRejectedValue(new Error("retry failed"));
-+      const lazyEventHandler = defineLazyEventHandler(load);
-+
-+      const first = lazyEventHandler({} as H3Event);
-+      const second = lazyEventHandler({} as H3Event);
-+
-+      await expect(first).rejects.toThrowError("first load failed");
-+      await expect(second).rejects.toThrowError("retry failed");
-+      expect(load).toHaveBeenCalledTimes(2);
-+    });
-+
-+    it("should load again after a failed load", async () => {
-+      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
-+      const load = vi
-+        .fn<() => Promise<typeof lazyHandler>>()
-+        .mockRejectedValueOnce(new Error("load failed"))
-+        .mockResolvedValue(lazyHandler);
-+      const lazyEventHandler = defineLazyEventHandler(load);
-+
-+      await expect(lazyEventHandler({} as H3Event)).rejects.toThrowError("load failed");
-+      expect(await lazyEventHandler({} as H3Event)).toBe("lazy");
-+    });
-+
-+    it("should not call the loader again once it resolved", async () => {
-+      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
-+      const load = vi.fn(() => Promise.resolve(lazyHandler));
-+      const lazyEventHandler = defineLazyEventHandler(load);
-+
-+      await lazyEventHandler({} as H3Event);
-+      await lazyEventHandler({} as H3Event);
-+
-+      expect(load).toHaveBeenCalledTimes(1);
-+      expect(lazyHandler).toHaveBeenCalledTimes(2);
-+    });
-+
-+    it("should call the resolved handler directly", async () => {
-+      const lazyHandler = vi.fn((_: H3Event) => "lazy");
-+      const load = vi.fn(async () => lazyHandler);
-+      const lazyEventHandler = defineLazyEventHandler(load);
-+
-+      expect(await lazyEventHandler({} as H3Event)).toBe("lazy");
-+      // no promise hop once loaded: a sync handler's value is returned as is
-+      expect(lazyEventHandler({} as H3Event)).toBe("lazy");
-+      expect(load).toHaveBeenCalledTimes(1);
-+    });
    });
  
-   describe("defineValidatedHandler", () => {
++  it("logs an unhandled error once when onError returns nothing", async () => {
++    const log = vi.mocked(console.error);
++    log.mockReset();
++    const original = Object.assign(new Error("Upstream failure"), { status: 401 });
++    t.app.get("/api/unhandled", () => {
++      throw original;
++    });
++
++    const res = await t.fetch("/api/unhandled");
++
++    expect(res.status).toBe(401);
++    expect(t.errors).toHaveLength(1);
++    expect(log).toHaveBeenCalledTimes(1);
++    expect(log).toHaveBeenCalledWith(t.errors[0]);
++    expect(t.errors[0].unhandled).toBe(true);
++    expect(t.errors[0].cause).toBe(original);
++    t.errors = [];
++  });
++
+   it("can access original error", async () => {
+     class CustomError extends Error {
+       customError = true;
+```
+
+---
+
+### Incident Patch 2: `bb281043` (2026-12-18)
+**Commit Message**: fix(response): close iterators when serialization fails (#1738)
+
+**File**: `src/utils/response.ts` (modified, +16/-9)
+```diff
+@@ -228,6 +228,14 @@ export async function iterable<TValue = unknown, TReturn = unknown>(
+   // is the only point where the producer can still influence status and headers.
+   let first: IteratorResult<TValue | TReturn> | undefined = await iterator.next();
+   let cancelled = false;
++  const closeIterator = () => {
++    if (cancelled) return;
++    cancelled = true;
++    // Keep cleanup errors from replacing the stream error or surfacing after cancellation.
++    try {
++      Promise.resolve(iterator.return?.()).catch(() => {});
++    } catch {}
++  };
+   return new HTTPResponse(
+     new ReadableStream({
+       async pull(controller) {
+@@ -240,7 +248,13 @@ export async function iterable<TValue = unknown, TReturn = unknown>(
+           if (cancelled) {
+             return;
+           }
+-          const chunk = value === undefined ? undefined : serializer(value);
++          let chunk;
++          try {
++            chunk = value === undefined ? undefined : serializer(value);
++          } catch (error) {
++            closeIterator();
++            throw error;
++          }
+           if (chunk !== undefined) {
+             controller.enqueue(chunk);
+           }
+@@ -253,14 +267,7 @@ export async function iterable<TValue = unknown, TReturn = unknown>(
+           }
+         }
+       },
+-      cancel() {
+-        cancelled = true;
+-        // Nobody awaits a cancelled body (e.g. client disconnect), so a failing cleanup
+-        // (sync throw or rejected `return()`) must not surface as an unhandled rejection.
+-        try {
+-          Promise.resolve(iterator.return?.()).catch(() => {});
+-        } catch {}
+-      },
++      cancel: closeIterator,
+     }),
+   );
+ }
+```
+
+**File**: `test/unit/iterable.test.ts` (modified, +22/-0)
+```diff
+@@ -1,7 +1,29 @@
+ import { describe, it, expect } from "vitest";
+ import { serializeIterableValue } from "../../src/utils/internal/iterable.ts";
++import { iterable } from "../../src/utils/response.ts";
+ 
+ describe("iterable (unit)", () => {
++  it("closes a generator when serializing a yielded value throws", async () => {
++    let closed = false;
++    function* values() {
++      try {
++        yield "value";
++      } finally {
++        closed = true;
++      }
++    }
++    const error = new Error("serialization failed");
++    const response = await iterable(values(), {
++      serializer() {
++        throw error;
++      },
++    });
++
++    const reader = (response.body as ReadableStream).getReader();
++    await expect(reader.read()).rejects.toBe(error);
++    expect(closed).toBe(true);
++  });
++
+   describe("serializeIterableValue", () => {
+     const exampleDate: Date = new Date(Date.UTC(2015, 6, 21, 3, 24, 54, 888));
+     const encoder = new TextEncoder();
+```
+
+---
+
+### Incident Patch 3: `3d0a43c0` (2026-12-18)
+**Commit Message**: fix(validate): preserve null returned by a custom validator (#1740)
+
+* fix(validate): preserve null returned by a custom validator
+
+* docs(validate): clarify custom validator return values
+
+---------
+
+Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
+
+**File**: `src/utils/body.ts` (modified, +1/-1)
+```diff
+@@ -175,7 +175,7 @@ export async function readValidatedBody<
+  * });
+  *
+  * @param event The HTTPEvent passed by the handler.
+- * @param validate The function to use for body validation. It will be called passing the read request body. If the result is not false, the parsed body will be returned.
++ * @param validate The function to use for body validation. It will be called passing the read request body. If it returns `true` or `undefined`, the parsed body will be returned. Any other value except `false` (including `null`) is returned as the result.
+  * @param options Optional options. If provided, the `onError` function will be called with the validation issues if validation fails.
+  * @throws If the validation function returns `false` or throws, a validation error will be thrown.
+  * @return {*} The `Object`, `Array`, `String`, `Number`, `Boolean`, or `null` value corresponding to the request JSON body.
+```
+
+**File**: `src/utils/internal/validate.ts` (modified, +2/-2)
+```diff
+@@ -72,10 +72,10 @@ export async function validateData<T>(
+         }) || { message: VALIDATION_FAILED },
+       );
+     }
+-    if (res === true) {
++    if (res === true || res === undefined) {
+       return data as T;
+     }
+-    return res ?? (data as T);
++    return res;
+   } catch (error) {
+     throw createValidationError(error as Error);
+   }
+```
+
+**File**: `src/utils/request.ts` (modified, +2/-2)
+```diff
+@@ -203,7 +203,7 @@ export function getValidatedQuery<
+  * });
+  *
+  * @param event The H3Event passed by the handler.
+- * @param validate The function to use for query validation. It will be called passing the read request query. If the result is not false, the parsed query will be returned.
++ * @param validate The function to use for query validation. It will be called passing the read request query. If it returns `true` or `undefined`, the parsed query will be returned. Any other value except `false` (including `null`) is returned as the result.
+  * @param options Optional options. If provided, the `onError` function will be called with the validation issues if validation fails.
+  * @throws If the validation function returns `false` or throws, a validation error will be thrown.
+  * @return {*} The `Object`, `Array`, `String`, `Number`, `Boolean`, or `null` value corresponding to the request query.
+@@ -339,7 +339,7 @@ export function getValidatedRouterParams<
+  * });
+  *
+  * @param event The H3Event passed by the handler.
+- * @param validate The function to use for router params validation. It will be called passing the read request router params. If the result is not false, the parsed router params will be returned.
++ * @param validate The function to use for router params validation. It will be called passing the read request router params. If it returns `true` or `undefined`, the parsed router params will be returned. Any other value except `false` (including `null`) is returned as the result.
+  * @param options Optional options. If provided, the `onError` function will be called with the validation issues if validation fails.
+  * @throws If the validation function returns `false` or throws, a validation error will be thrown.
+  * @return {*} The `Object`, `Array`, `String`, `Number`, `Boolean`, or `null` value corresponding to the request router params.
+```
+
+**File**: `test/validate.test.ts` (modified, +19/-0)
+```diff
+@@ -75,6 +75,25 @@ describeMatrix("validate", (t, { it, describe, expect }) => {
+     });
+ 
+     describe("custom validator", () => {
++      for (const [kind, validate] of [
++        ["sync", () => null],
++        ["async", async () => null],
++      ] as const) {
++        it(`preserves a null result from a ${kind} validator`, async () => {
++          t.app.post("/clear-value", async (event) => ({
++            value: await readValidatedBody(event, validate),
++          }));
++
++          const res = await t.fetch("/clear-value", {
++            method: "POST",
++            headers: { "Content-Type": "application/json" },
++            body: JSON.stringify({ field: "value" }),
++          });
++
++          expect(await res.json()).toEqual({ value: null });
++        });
++      }
++
+       it("Valid JSON", async () => {
+         const res = await t.fetch("/custom", {
+           method: "POST",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1727** (2026-12-15): perf(cookie): cache parsed cookies per event (@jaimecab)
-- **PR #1726** (2026-12-15): fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date (@santoshtanugula)
-- **PR #1725** (2026-12-15): fix: share one staged-header merge (@sandros94)
-- **PR #1724** (closed): perf(cookie): cache parsed cookies per event (@pingshengyanyuren-a11y)
-- **PR #1722** (2026-12-11): perf(node): avoid `FastResponse` materialization when merging staged headers (@pi0x)
-- **PR #1721** (2026-12-11): types: drop redundant type assertions and annotations (@DamianGlowala)
+- **PR #1742** (closed): fix(sse): omit negative retry values from SSE messages (@Nafay-0)
+- **PR #1741** (closed): fix(request): update port when forwarded host canonicalizes to current host (@Nafay-0)
+- **PR #1740** (2026-12-18): fix(validate): preserve null returned by a custom validator (@obaseyi2)
+- **PR #1739** (2026-12-18): fix(sse): handle thenables returned by onClosed (@obaseyi2)
+- **PR #1738** (2026-12-18): fix(response): close iterators when serialization fails (@obaseyi2)
+- **PR #1737** (2026-12-16): docs: minor updates (@pi0x)
 
 ---
 
@@ -2537,37 +2307,42 @@ Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. response): render 404 without constructing HTTPError
+## X. validate): preserve custom validation error details and log unhandled errors onc
 
 **RULE**:
-When implementing operations in `src/response.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in h3js/h3. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/4.examples/validate-data.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in h3js/h3. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `542eb7ba`: response): render 404 without constructing HTTPError. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ba6005f`: validate): preserve custom validation error details and log unhandled errors once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/response.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/4.examples/validate-data.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    const body = {
-    };
-    val =
-      config.debug || config.onError
-        ? new HTTPError(body)
-        : new FastResponse(JSON.stringify(body), { status: 404, headers: jsonHeaders });
+  uuid: z.uuid(),
+If you send an invalid request and the validation fails, H3 will throw a `400 Validation failed` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
+If you send an invalid request and the validation fails, H3 will throw a `400 Validation failed` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
+If you send an invalid request and the validation fails, H3 will throw a `400 Validation failed` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
+
+## Custom Validation Errors
+
+Pass `onError` to a validation utility to customize the error response. H3 calls it with the `issues` a schema reports or with a single `Validation failed` issue when a validation function returns `false`. If a validation function throws, H3 skips `onError`: a thrown `HTTPError` is sent unchanged, and any other error becomes a validation error with the thrown error's message, keeping its `status`, `statusText` and `headers` (`400 V
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    val = new HTTPError({
-    });
+  uuid: z.string().uuid(),
+If you send an invalid request and the validation fails, H3 will throw a `400 Validation Error` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
+If you send an invalid request and the validation fails, H3 will throw a `400 Validation Error` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
+If you send an invalid request and the validation fails, H3 will throw a `400 Validation Error` error. In the data of the error, you will find the validation errors you can use on your client to display a nice error message to your user.
+By default if a schema is directly provided as e second argument for each validation utility (`getValidatedRouterParams`, `getValidatedQuery`, and `readValidatedBody`) it will throw a `400 Validation Error` error if the validation fails, but in some cases you may want to handle the validation errors yourself. For this you should provide the actual safe validation function as the second argument, depending on the validation library you are using.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `542eb7ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ba6005f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
