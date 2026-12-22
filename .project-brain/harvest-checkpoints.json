@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T08:54:10.304Z",
+  "last_updated": "2026-12-22T09:16:52.207Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10191,14 +10191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
-      "content_hash": "803336a107c872d7a3f1289c3d798feb02893bc5517eaa2656dc70cd66ee696d",
-      "verified_at": "2026-12-09T19:10:46.449Z",
+      "content_hash": "a17115ffd1ac3ca86e7261ed1ee4d1e0ffab4f4f7b84d93b8d9cbe8724a88c70",
+      "verified_at": "2026-12-22T09:14:41.333Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:10:46.449Z"
+      "last_updated": "2026-12-22T09:14:41.333Z"
     },
     "chakra-ui/chakra-ui": {
       "repository": "chakra-ui/chakra-ui",
@@ -16326,14 +16326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-      "content_hash": "5062efda74ac346944f25e5a12618f5a4f00395b50d954592b5b82520647e464",
-      "verified_at": "2026-12-16T14:07:05.721Z",
+      "content_hash": "1fe02913307e34b95caaf2ea448b72e64acb3b37bebff4ae7fd51772f9bfcb8b",
+      "verified_at": "2026-12-22T09:16:52.206Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T14:07:05.721Z"
+      "last_updated": "2026-12-22T09:16:52.206Z"
     },
     "YoanWai/agent-manager": {
       "repository": "YoanWai/agent-manager",

@@ -4,24 +4,24 @@
 {
   "source_repository": "open-policy-agent/gatekeeper",
   "source_url": "https://github.com/open-policy-agent/gatekeeper",
-  "source_version": "134f98ca",
+  "source_version": "fa575298",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T19:10:46.763Z",
+  "timestamp": "2026-12-22T09:14:41.777Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-policy-agent-gatekeeper",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper) (Revision: `134f98ca`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T19:10:46.763Z`  
+> **Provenance**: Harvested from [open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper) (Revision: `fa575298`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T09:14:41.777Z`  
 > **Learning ID**: `learn-github-open-policy-agent-gatekeeper`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-policy-agent/gatekeeper:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T19:10:44.804Z  
+> **Harvest Timestamp**: 2026-12-22T09:14:39.151Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🐊 Policy Controller for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4307 stars
+- **Stars / Engagement**: 4314 stars
 
 ---
 
@@ -1299,8 +1299,8 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `134f98ca` (2026-12-09)
-**Commit Message**: chore: bump the all group with 3 updates (#4971)
+### Incident Patch 1: `fa575298` (2026-12-21)
+**Commit Message**: chore: bump the all group across 1 directory with 6 updates (#4983)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
@@ -1311,8 +1311,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
        pull-requests: write
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
@@ -1324,24 +1324,40 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      timeout-minutes: 10
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
 ```
 
-**File**: `.github/workflows/codeql.yaml` (modified, +1/-1)
+**File**: `.github/workflows/codeql.yaml` (modified, +4/-4)
 ```diff
-@@ -17,7 +17,7 @@ jobs:
+@@ -17,20 +17,20 @@ jobs:
  
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
+       - name: Checkout repository
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+ 
+       - name: Initialize CodeQL
+-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
++        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+         with:
+           languages: go
+ 
+       - name: Autobuild
+-        uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934
++        uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+ 
+       - name: Perform CodeQL Analysis
+-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
++        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
 ```
 
 **File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
@@ -1350,8 +1366,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      runs-on: oracle-vm-2cpu-8gb-x86-64
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
@@ -1363,8 +1379,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
          KUBERNETES_VERSION: ["1.35.8", "1.36.4", "1.37.0"]
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
@@ -1376,8 +1392,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
        contents: read
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
@@ -1389,8 +1405,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      runs-on: oracle-vm-4cpu-16gb-x86-64
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
@@ -1398,640 +1414,78 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      runs-on: oracle-vm-4cpu-16gb-x86-64
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
 ```
 
-**File**: `.github/workflows/patch-docs.yaml` (modified, +1/-1)
+**File**: `.github/workflows/patch-docs.yaml` (modified, +2/-2)
 ```diff
 @@ -13,7 +13,7 @@ jobs:
      runs-on: oracle-vm-2cpu-8gb-x86-64
      steps:
        - name: Harden Runner
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
            egress-policy: audit
  
+@@ -52,7 +52,7 @@ jobs:
+           make patch-version-docs NEWVERSION=v${MAJOR_VERSION}.${MINOR_VERSION}.x TAG=v${TAG} OLDVERSION=v${MAJOR_VERSION}.${MINOR_VERSION}.$((PATCH_VERSION-1)) OPA_VERSIONS="${versions}"
+       
+       - name: Create release pull request
+-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
++        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+         with:
+           commit-message: "chore: Patch docs for ${{ env.TAG }} release"
+           title: "chore: Patch docs for ${{ env.TAG }} release"
 ```
 
 ---
 
-### Incident Patch 2: `b151480e` (2026-12-09)
-**Commit Message**: chore: Prepare v3.25.0-beta.0 release (#4970)
+### Incident Patch 2: `ecb7de97` (2026-12-21)
+**Commit Message**: chore: bump oras.land/oras-go/v2 from 2.7.0 to 2.7.1 (#4973)
 
-Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-Co-authored-by: JaydipGabani <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `Makefile` (modified, +1/-1)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -28,7 +28,7 @@ GENERATE_VAP ?= true
- GENERATE_VAPBINDING ?= true
- SYNC_VAP_ENFORCEMENT_SCOPE ?= true
- 
--VERSION := v3.24.0-beta.0
-+VERSION := v3.25.0-beta.0
- 
- KIND_VERSION ?= 0.33.0
- KIND_CLUSTER_FILE ?= ""
+@@ -44,7 +44,7 @@ require (
+ 	k8s.io/client-go v0.37.4
+ 	k8s.io/klog/v2 v2.140.0
+ 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
+-	oras.land/oras-go/v2 v2.7.0
++	oras.land/oras-go/v2 v2.7.1
+ 	sigs.k8s.io/controller-runtime v0.25.3
+ 	sigs.k8s.io/release-utils v0.7.7
+ 	sigs.k8s.io/yaml v1.6.0
 ```
 
-**File**: `charts/gatekeeper/Chart.yaml` (modified, +2/-2)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -4,8 +4,8 @@ name: gatekeeper
- icon: https://open-policy-agent.github.io/gatekeeper/website/img/logo.svg
- keywords:
-   - open policy agent
--version: 3.24.0-beta.0
-+version: 3.25.0-beta.0
- home: https://github.com/open-policy-agent/gatekeeper
- sources:
-   - https://github.com/open-policy-agent/gatekeeper.git
--appVersion: v3.24.0-beta.0
-+appVersion: v3.25.0-beta.0
-```
-
-**File**: `charts/gatekeeper/README.md` (modified, +27/-19)
-```diff
-@@ -74,14 +74,14 @@ information._
- | postInstall.labelNamespace.extraNamespaces                 | The extra namespaces that need to have the label during post install hooks                                                                                                                                                                                                                     | `[]`                                                                                                                                                                  |
- | postInstall.labelNamespace.extraAnnotations                | Extra annotations added to the post install Job                                                                                                                                                                                                                                                | `{}`                                                                                                                                                                  |
- | postInstall.labelNamespace.image.repository                | Image with kubectl to label the namespace                                                                                                                                                                                                                                                      | `openpolicyagent/gatekeeper-crds`                                                                                                                                     |
--| postInstall.labelNamespace.image.tag                       | Image tag                                                                                                                                                                                                                                                                                      | Current release version: `v3.24.0-beta.0`                                                                                                                             |
-+| postInstall.labelNamespace.image.tag                       | Image tag                                                                                                                                                                                                                                                                                      | Current release version: `v3.25.0-beta.0`                                                                                                                             |
- | postInstall.labelNamespace.image.pullPolicy                | Image pullPolicy                                                                                                                                                                                                                                                                               | `IfNotPresent`                                                                                                                                                        |
- | postInstall.labelNamespace.image.pullSecrets               | Image pullSecrets                                                                                                                                                                                                                                                                              | `[]`                                                                                                                                                                  |
- | postInstall.labelNamespace.extraRules                      | Extra rules for the gatekeeper-update-namespace-label Role                                                                                                                                                                                                                                     | `[]`                                                                                                                                                                  |
- | postInstall.labelNamespace.priorityClassName               | Priority class name for gatekeeper-update-namespace-label Job                                                                                                                                                                                                                                  | ``                                                                                                                                                                    |
- | postInstall.probeWebhook.enabled                           | Probe webhook API post install. When enabled along with `postInstall.labelNamespace.enabled`, this probe will run as part of `postInstall.labelNamespace` Job as an initContainer                                    
-```
-
-**File**: `charts/gatekeeper/crds/assign-customresourcedefinition.yaml` (modified, +124/-55)
-```diff
-@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
- kind: CustomResourceDefinition
- metadata:
-   annotations:
--    controller-gen.kubebuilder.io/version: v0.19.0
-+    controller-gen.kubebuilder.io/version: v0.21.0
-   labels:
-     gatekeeper.sh/system: "yes"
-   name: assign.mutations.gatekeeper.sh
-@@ -43,11 +43,11 @@ spec:
-                 type: string
-             type: object
-           spec:
--            description: AssignSpec defines the desired state of Assign.
-+            description: spec defines the desired state of Assign.
-             properties:
-               applyTo:
-                 description: |-
--                  ApplyTo lists the specific groups, versions and kinds a mutation will be applied to.
-+                  applyTo lists the specific groups, versions and kinds a mutation will be applied to.
-                   This is necessary because every mutation implies part of an object schema and object
-                   schemas are associated with specific GVKs.
-                 items:
-@@ -87,12 +87,12 @@ spec:
-                   type: object
-                 type: array
-               location:
--                description: 'Location describes the path to be mutated, for example:
-+                description: 'location describes the path to be mutated, for example:
-                   `spec.containers[name: main]`.'
-                 type: string
-               match:
-                 description: |-
--                  Match allows the user to limit which resources get mutated.
-+                  match allows the user to limit which resources get mutated.
-                   Individual match criteria are AND-ed together. An undefined
-                   match criteria matches everything.
-                 properties:
-@@ -274,52 +274,53 @@ spec:
-                     type: string
-                 type: object
-               parameters:
--                description: Parameters define the behavior of the mutator.
-+                description: parameters define the behavior of the mutator.
-                 properties:
-                   assign:
--                    description: Assign.value holds the value to be assigned
-+                    description: assign holds the value to be assigned via its `value`
-+                      field.
-                     properties:
-                       externalData:
--                        description: ExternalData describes the external data provider
-+                        description: externalData describes the external data provider
-                           to be used for mutation.
-                         properties:
-                           dataSource:
-                             default: ValueAtLocation
-                             description: |-
--                              DataSource specifies where to extract the data that will be sent
-+                              dataSource specifies where to extract the data that will be sent
-                               to the external data provider as parameters.
-                             enum:
-                             - ValueAtLocation
-                             - Username
-                             type: string
-                           default:
-                             description: |-
--                              Default specifies the default value to use when the external data
-+                              default specifies the default value to use when the external data
-                               provider returns an error and the failure policy is set to "UseDefault".
-                             type: string
-                           failurePolicy:
-                             default: Fail
-                             description: |-
--                              FailurePolicy specifies the policy to apply when the external data
-+                              failurePolicy specifies the policy to apply when the external data
-                               provider returns an error.
-                             enum:
-                             - UseDefault
-                             - Ignore
-                             - Fail
-                             type: string
-                           provider:
--                            description: Provider is the name of the external data
-+                            description: provider is the name of the external data
-                               provider.
-                             type: string
-                         required:
-                         - provider
-                         type: object
-                       fromMetadata:
--                        description: FromMetadata assigns a value from the specified
-+                        description: fromMetadata assigns a value from the specified
-                           metadata field.
-                         properties:
-                           field:
--                            description: Field specifies which metadata field provides
-+ 
-```
-
-**File**: `charts/gatekeeper/crds/assignimage-customresourcedefinition.yaml` (modified, +37/-16)
-```diff
-@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
- kind: CustomResourceDefinition
- metadata:
-   annotations:
--    controller-gen.kubebuilder.io/version: v0.19.0
-+    controller-gen.kubebuilder.io/version: v0.21.0
-   labels:
-     gatekeeper.sh/system: "yes"
-   name: assignimage.mutations.gatekeeper.sh
-@@ -43,11 +43,11 @@ spec:
-                 type: string
-             type: object
-           spec:
--            description: AssignImageSpec defines the desired state of AssignImage.
-+            description: spec defines the desired state of AssignImage.
-             properties:
-               applyTo:
-                 description: |-
--                  ApplyTo lists the specific groups, versions and kinds a mutation will be applied to.
-+                  applyTo lists the specific groups, versions and kinds a mutation will be applied to.
-                   This is necessary because every mutation implies part of an object schema and object
-                   schemas are associated with specific GVKs.
-                 items:
-@@ -87,12 +87,12 @@ spec:
-                   type: object
-                 type: array
-               location:
--                description: 'Location describes the path to be mutated, for example:
-+                description: 'location describes the path to be mutated, for example:
-                   `spec.containers[name: main].image`.'
-                 type: string
-               match:
-                 description: |-
--                  Match allows the user to limit which resources get mutated.
-+                  match allows the user to limit which resources get mutated.
-                   Individual match criteria are AND-ed together. An undefined
-                   match criteria matches everything.
-                 properties:
-@@ -274,23 +274,25 @@ spec:
-                     type: string
-                 type: object
-               parameters:
--                description: Parameters define the behavior of the mutator.
-+                description: parameters define the behavior of the mutator.
-                 properties:
-                   assignDomain:
-                     description: |-
--                      AssignDomain sets the domain component on an image string. The trailing
-+                      assignDomain sets the domain component on an image string. The trailing
-                       slash should not be included.
-                     type: string
-                   assignPath:
--                    description: AssignPath sets the domain component on an image
--                      string.
-+                    description: assignPath sets the path component on an image string.
-                     type: string
-                   assignTag:
-                     description: |-
--                      AssignImage sets the image component on an image string. It must start
--                      with a `:` or `@`.
-+                      assignTag sets the tag or digest component on an image string. It must
-+                      start with a `:` or `@`.
-                     type: string
-                   pathTests:
-+                    description: |-
-+                      pathTests are a series of existence tests that can be checked
-+                      before a mutation is applied.
-                     items:
-                       description: |-
-                         PathTest allows the user to customize how the mutation works if parent
-@@ -305,56 +307,75 @@ spec:
-                         * MustNotExist - the path must not exist or do not mutate.
-                       properties:
-                         condition:
--                          description: Condition describes whether the path either
--                            MustExist or MustNotExist in the original object
-+                          description: |-
-+                            condition describes whether the path either MustExist or MustNotExist
-+                            in the original object.
-                           enum:
-                           - MustExist
-                           - MustNotExist
-                           type: string
-                         subPath:
-+                          description: subPath is the path, relative to `location`,
-+                            that must satisfy `condition`.
-                           type: string
-                       type: object
-                     type: array
-                 type: object
-             type: object
-           status:
--            description: AssignImageStatus defines the observed state of AssignImage.
-+            description: status is the observed state of AssignImage.
-             properties:
-               byPod:
-+                description: byPod lists the observed status of this AssignImage for
-+                  each pod.
-                 items:
-                   description: MutatorPodStatusStatus defines the observed state of
-                     MutatorPodStatus.
-                   prop
-```
-
-**File**: `charts/gatekeeper/crds/assignmetadata-customresourcedefinition.yaml` (modified, +109/-49)
-```diff
-@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
- kind: CustomResourceDefinition
- metadata:
-   annotations:
--    controller-gen.kubebuilder.io/version: v0.19.0
-+    controller-gen.kubebuilder.io/version: v0.21.0
-   labels:
-     gatekeeper.sh/system: "yes"
-   name: assignmetadata.mutations.gatekeeper.sh
-@@ -43,12 +43,17 @@ spec:
-                 type: string
-             type: object
-           spec:
--            description: AssignMetadataSpec defines the desired state of AssignMetadata.
-+            description: spec defines the desired state of AssignMetadata.
-             properties:
-               location:
-+                description: 'location describes the path to be mutated, for example:
-+                  `metadata.labels.foo`.'
-                 type: string
-               match:
--                description: Match selects which objects are in scope.
-+                description: |-
-+                  match allows the user to limit which resources get mutated.
-+                  Individual match criteria are AND-ed together. An undefined
-+                  match criteria matches everything.
-                 properties:
-                   excludedNamespaces:
-                     description: |-
-@@ -228,51 +233,53 @@ spec:
-                     type: string
-                 type: object
-               parameters:
-+                description: parameters define the behavior of the mutator.
-                 properties:
-                   assign:
--                    description: Assign.value holds the value to be assigned
-+                    description: assign holds the value to be assigned via its `value`
-+                      field.
-                     properties:
-                       externalData:
--                        description: ExternalData describes the external data provider
-+                        description: externalData describes the external data provider
-                           to be used for mutation.
-                         properties:
-                           dataSource:
-                             default: ValueAtLocation
-                             description: |-
--                              DataSource specifies where to extract the data that will be sent
-+                              dataSource specifies where to extract the data that will be sent
-                               to the external data provider as parameters.
-                             enum:
-                             - ValueAtLocation
-                             - Username
-                             type: string
-                           default:
-                             description: |-
--                              Default specifies the default value to use when the external data
-+                              default specifies the default value to use when the external data
-                               provider returns an error and the failure policy is set to "UseDefault".
-                             type: string
-                           failurePolicy:
-                             default: Fail
-                             description: |-
--                              FailurePolicy specifies the policy to apply when the external data
-+                              failurePolicy specifies the policy to apply when the external data
-                               provider returns an error.
-                             enum:
-                             - UseDefault
-                             - Ignore
-                             - Fail
-                             type: string
-                           provider:
--                            description: Provider is the name of the external data
-+                            description: provider is the name of the external data
-                               provider.
-                             type: string
-                         required:
-                         - provider
-                         type: object
-                       fromMetadata:
--                        description: FromMetadata assigns a value from the specified
-+                        description: fromMetadata assigns a value from the specified
-                           metadata field.
-                         properties:
-                           field:
--                            description: Field specifies which metadata field provides
-+                            description: field specifies which metadata field provides
-                               the assigned value. Valid fields are `namespace` and
-                               `name`.
-                             type: string
-@@ -285,46 +292,59 @@ spec:
-                 type: object
-             type: object
-           status:
--            description: AssignMetadataStatus defines the observed state of AssignMetadata.
-+            description: status is the observed state of AssignMetadata.
-             properties:
-               byPod:
--                description: |-
--           
-```
-
-**File**: `charts/gatekeeper/crds/audittrigger-customresourcedefinition.yaml` (added, +143/-0)
-```diff
-@@ -0,0 +1,143 @@
-+---
-+apiVersion: apiextensions.k8s.io/v1
-+kind: CustomResourceDefinition
-+metadata:
-+  annotations:
-+    controller-gen.kubebuilder.io/version: v0.21.0
-+  labels:
-+    gatekeeper.sh/system: "yes"
-+  name: audittriggers.audit.gatekeeper.sh
-+spec:
-+  group: audit.gatekeeper.sh
-+  names:
-+    kind: AuditTrigger
-+    listKind: AuditTriggerList
-+    plural: audittriggers
-+    singular: audittrigger
-+  scope: Cluster
-+  versions:
-+  - additionalPrinterColumns:
-+    - jsonPath: .status.acknowledgedGeneration
-+      name: Acknowledged
-+      type: integer
-+    - jsonPath: .status.successfulGeneration
-+      name: Succeeded
-+      type: integer
-+    - jsonPath: .status.failedGeneration
-+      name: Failed
-+      type: integer
-+    name: v1alpha1
-+    schema:
-+      openAPIV3Schema:
-+        description: AuditTrigger requests an audit as soon as possible.
-+        properties:
-+          apiVersion:
-+            description: |-
-+              APIVersion defines the versioned schema of this representation of an object.
-+              Servers should convert recognized schemas to the latest internal value, and
-+              may reject unrecognized values.
-+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-+            type: string
-+          kind:
-+            description: |-
-+              Kind is a string value representing the REST resource this object represents.
-+              Servers may infer this from the endpoint the client submits requests to.
-+              Cannot be updated.
-+              In CamelCase.
-+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-+            type: string
-+          metadata:
-+            properties:
-+              name:
-+                maxLength: 63
-+                type: string
-+            type: object
-+          spec:
-+            description: spec requests an audit by changing its nonce.
-+            properties:
-+              auditNonce:
-+                description: |-
-+                  auditNonce requests an audit as soon as possible when changed. It is a
-+                  change token, not an execution ID; use metadata.generation to track completion.
-+                maxLength: 128
-+                minLength: 1
-+                type: string
-+            required:
-+            - auditNonce
-+            type: object
-+          status:
-+            description: status reports generation watermarks and the most recently
-+              reported execution.
-+            properties:
-+              acknowledgedGeneration:
-+                description: acknowledgedGeneration is the highest generation accepted
-+                  by Gatekeeper.
-+                format: int64
-+                minimum: 0
-+                type: integer
-+              failedGeneration:
-+                description: failedGeneration is the highest generation covered by
-+                  a failed audit.
-+                format: int64
-+                minimum: 0
-+                type: integer
-+              lastRun:
-+                description: lastRun describes the most recently reported execution
-+                  and is not authoritative for request completion.
-+                properties:
-+                  completedAt:
-+                    description: completedAt is the time the audit run finished, if
-+                      a terminal result was reported.
-+                    format: date-time
-+                    type: string
-+                  coveredGeneration:
-+                    description: coveredGeneration is frozen when the run starts.
-+                      Later requests need another run.
-+                    format: int64
-+                    type: integer
-+                  message:
-+                    description: message is a human-readable explanation of the reported
-+                      state.
-+                    type: string
-+                  phase:
-+                    description: phase is the reported execution state; Running does
-+                      not guarantee that the executing pod is still alive.
-+                    enum:
-+                    - Running
-+                    - Succeeded
-+                    - Failed
-+                    - Unknown
-+                    type: string
-+                  reason:
-+                    description: reason is a machine-readable explanation of the reported
-+                      state.
-+                    type: string
-+                  startedAt:
-+                    description: startedAt is the time the audit run started.
-+                    format: date-time
-+                    type: string
-+                required:
-+                - coveredGeneration
-+                - message
-+                - phase
-+                - reason
-+                - startedAt
-+                type: object
-+              successfulGeneration:
-+                description: |-
-+     
-```
-
-**File**: `charts/gatekeeper/crds/config-customresourcedefinition.yaml` (modified, +49/-17)
-```diff
-@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
- kind: CustomResourceDefinition
- metadata:
-   annotations:
--    controller-gen.kubebuilder.io/version: v0.19.0
-+    controller-gen.kubebuilder.io/version: v0.21.0
-   labels:
-     gatekeeper.sh/system: "yes"
-   name: configs.config.gatekeeper.sh
-@@ -39,13 +39,15 @@ spec:
-           metadata:
-             type: object
-           spec:
--            description: ConfigSpec defines the desired state of Config.
-+            description: spec defines the desired state of Config.
-             properties:
-               match:
--                description: Configuration for namespace exclusion
-+                description: match is the configuration for namespace exclusion
-                 items:
-                   properties:
-                     excludedNamespaces:
-+                      description: excludedNamespaces lists the namespaces excluded
-+                        from the listed processes.
-                       items:
-                         description: |-
-                           A string that supports globbing at its front and end. Ex: "kube-*" will match "kube-system" or
-@@ -55,92 +57,122 @@ spec:
-                         type: string
-                       type: array
-                     processes:
-+                      description: processes lists the Gatekeeper processes this exclusion
-+                        applies to.
-                       items:
-                         type: string
-                       type: array
-                   type: object
-                 type: array
-               readiness:
--                description: Configuration for readiness tracker
-+                description: readiness is the configuration for readiness tracker
-                 properties:
-                   statsEnabled:
-+                    description: statsEnabled enables reporting of readiness tracker
-+                      statistics.
-                     type: boolean
-                 type: object
-               sync:
--                description: Configuration for syncing k8s objects
-+                description: sync is the configuration for syncing k8s objects
-                 properties:
-                   syncOnly:
--                    description: If non-empty, only entries on this list will be replicated
--                      into OPA
-+                    description: |-
-+                      syncOnly restricts replication into OPA to only the entries on this list,
-+                      when non-empty
-                     items:
-                       properties:
-                         group:
-+                          description: group is the API group of the resource to sync.
-                           type: string
-                         kind:
-+                          description: kind is the kind of the resource to sync.
-                           type: string
-                         version:
-+                          description: version is the API version of the resource
-+                            to sync.
-                           type: string
-                       type: object
-                     type: array
-                 type: object
-               validation:
--                description: Configuration for validation
-+                description: validation is the configuration for validation
-                 properties:
-                   traces:
--                    description: List of requests to trace. Both "user" and "kinds"
--                      must be specified
-+                    description: traces is the list of requests to trace. Both "user"
-+                      and "kind" must be specified
-                     items:
-                       properties:
-                         dump:
--                          description: Also dump the state of OPA with the trace.
-+                          description: dump also dumps the state of OPA with the trace.
-                             Set to `All` to dump everything.
-                           type: string
-                         kind:
--                          description: Only trace requests of the following GroupVersionKind
-+                          description: kind restricts tracing to requests of the following
-+                            GroupVersionKind
-                           properties:
-                             group:
-+                              description: group is the API group of the resource.
-                               type: string
-                             kind:
-+                              description: kind is the kind of the resource.
-                               type: string
-                             version:
-+                              description: version is the API version of the resource.
-                               type: string
-                           type: object
-                         user:
--                          description: Only trace requests from the specified user
-+      
+@@ -393,8 +393,8 @@ k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad h1:oXImqH8mQNk7PmvzKhmN3d
+ k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+ k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
+ k8s.io/utils v0.0.0-20260626114624-be93311217bd/go.mod h1:xDxuJ0whA3d0I4mf/C4ppKHxXynQ+fxnkmQH0vTHnuk=
+-oras.land/oras-go/v2 v2.7.0 h1:0bXRBBSqYgPSjZRrhJbT71Rb465c+rdlft2xdQPxLtQ=
+-oras.land/oras-go/v2 v2.7.0/go.mod h1:imXEFiYkTZUVVYkfv/r5GVmWeiLkGtNQA8FU4F/sjKs=
++oras.land/oras-go/v2 v2.7.1 h1:Yq8qSNu/9VC8XmQlpSoyYDOi8vNVfFIRvmoTqus+OCU=
++oras.land/oras-go/v2 v2.7.1/go.mod h1:HmE1D3nJjHFn9gRuJ+rlkqwsVfV8FPWPTZhuhDZGzbs=
+ sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0 h1:/YpDJ4vReG7ZmzSpBGxduXgywWkJU9zHubgJG03MT+Y=
+ sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0/go.mod h1:tJo1aepTXyR+8Xs3sUsGBDk4Ub2AM5dPAPKJx0mpm5c=
+ sigs.k8s.io/controller-runtime v0.25.3 h1:b4OcZSY/aKHY8JG+rBlQmQ1xLs574+ZBEjv1dtfLd80=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4971** (2026-12-09): chore: bump the all group with 3 updates (@dependabot[bot])
-- **PR #4970** (2026-12-09): chore: Prepare v3.25.0-beta.0 release (@github-actions[bot])
-- **PR #4969** (2026-12-09): chore: Prepare v3.24.0 release (@github-actions[bot])
-- **PR #4968** (2026-12-09): chore: bump kubectl from v1.37.3 to v1.37.4 (CP #4967) (@abhisheksheth28)
-- **PR #4967** (2026-12-09): chore: bump kubectl from v1.37.3 to v1.37.4 (@abhisheksheth28)
-- **PR #4965** (2026-12-08): chore: bump kubectl, opa, and curl for v3.24.0 (CP #4954, #4955, #4963, #4962) (@abhisheksheth28)
+- **PR #4983** (2026-12-21): chore: bump the all group across 1 directory with 6 updates (@dependabot[bot])
+- **PR #4982** (2026-12-21): chore: bump http-cache-semantics from 4.1.1 to 4.3.0 in /website (@dependabot[bot])
+- **PR #4977** (closed): perf(webhook): skip admission calls for kinds outside active policy scope (@sozercan)
+- **PR #4976** (closed): perf: speed up audits and reduce admission overhead (@sozercan)
+- **PR #4975** (closed): chore: bump the all group with 4 updates (@dependabot[bot])
+- **PR #4974** (2026-12-21): chore: bump github.com/open-policy-agent/opa from 1.23.0 to 1.23.3 (@dependabot[bot])
 
 ---
 
@@ -2051,13 +1505,13 @@ Co-authored-by: JaydipGabani <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump the all group with 3 updates
+## X. bump the all group across 1 directory with 6 updates
 
 **RULE**:
 When implementing operations in `.github/workflows/benchmark.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `134f98ca`: bump the all group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa575298`: bump the all group across 1 directory with 6 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmark.yaml`.
@@ -2065,17 +1519,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `134f98ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa575298` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

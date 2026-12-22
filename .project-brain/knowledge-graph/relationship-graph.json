@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T08:54:50.762Z",
+  "updated_at": "2026-12-22T09:17:33.404Z",
   "statistics": {
-    "total_nodes": 1164,
+    "total_nodes": 1165,
     "total_edges": 403,
     "domain_distribution": {
       "D": 557,
       "M": 1,
-      "H": 308,
+      "H": 309,
       "J": 41,
       "K": 105,
       "L": 34,
@@ -25939,6 +25939,28 @@
       ],
       "created_at": "2026-12-22T08:54:50.762Z",
       "updated_at": "2026-12-22T08:54:50.762Z"
+    },
+    "DOM-H-55889A35": {
+      "id": "DOM-H-55889A35",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Blackwell NVFP4 Matrix Multiply Misalignment on Non-Blackwell GPUs (BUG-FASTH3-02)",
+      "summary": "NVFP4 uses Blackwell-native `e2m1` and `e4m3` floating point microcode executed through new Tensor Core instructions (SM100+). Hopper (SM90) -> Architectural manifests must guard hardware-dependent quantized formats at loader entry points rather than allowing raw CUDA kernels to faul",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-fastvideo-fasth3-omni-comfy/hf-fastvideo-fasth3-omni-comfy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T09:16:57.162Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-fastvideo-fasth3-omni-comfy)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-22T09:17:33.404Z",
+      "updated_at": "2026-12-22T09:17:33.404Z"
     }
   },
   "edges": [

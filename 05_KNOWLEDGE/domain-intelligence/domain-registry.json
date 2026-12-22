@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T08:54:57.986Z",
-  "total_records": 4613,
+  "last_updated": "2026-12-22T09:17:42.274Z",
+  "total_records": 4616,
   "domains": {
     "A": {
       "total": 57,
@@ -2566,7 +2566,7 @@
       ]
     },
     "H": {
-      "total": 1251,
+      "total": 1254,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3818,7 +3818,10 @@
         "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-learnings-core-invar",
         "domain_intelligence-technical-construction-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core",
         "DOM-H-6BB3CA80",
-        "domain_intelligence-technical-construction-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-l"
+        "domain_intelligence-technical-construction-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-l",
+        "domain_intelligence-technical-construction-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
+        "DOM-H-55889A35",
+        "domain_intelligence-technical-construction-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-cor"
       ]
     },
     "I": {
@@ -17404,8 +17407,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5fcb76e1c16d4f840ffbd25dd6e4e552a4e607a1489860ac53c8f93cfeb1bc6d",
-      "created_at": "2026-12-22T08:54:57.986Z"
+      "content_hash": "0db6d753182e3e583733340935fdd5f0854536cda8d0a092f7c87e16061cb39b",
+      "created_at": "2026-12-22T09:17:42.274Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -23186,8 +23189,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "repository": "open-policy-agent/gatekeeper",
-      "content_hash": "261862d79fcf78e2d6e817d2cccbd8569a06f05ff152143b22901da9b9f6d8de",
-      "created_at": "2026-12-09T19:10:47.056Z"
+      "content_hash": "847c0859127622b5f6aa740d83b35190eae11d8bd72a9c2f0fc08354db82cb92",
+      "created_at": "2026-12-22T09:14:42.273Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants",
@@ -23264,8 +23267,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-learnings-quality-verification-intelligence-open-po.md",
       "repository": "open-policy-agent-gatekeeper-learnings",
-      "content_hash": "07e1d5208ebbe23732641564a16475733d7e986565b9c8af3740d44f6bad0bb5",
-      "created_at": "2026-12-09T19:10:55.988Z"
+      "content_hash": "6af72053aad3ef9114c845612e165451f2459a68595ac875515ef7f8fb8a554a",
+      "created_at": "2026-12-22T09:17:39.511Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants",
@@ -83377,6 +83380,58 @@
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
       "content_hash": "0f8c3765f4f9501568803a5d1b795ff9690a9a1df5a9f7f05ac64c9502c3f0c4",
       "created_at": "2026-12-22T08:54:52.574Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fastvideo-fasth3-omni-comfy-technical-construction-intelligence-fastvideo-fas.md",
+      "repository": "FastVideo/FastH3-Omni-Comfy",
+      "content_hash": "1a0339399d6b0a2f82d51a96de4cb7df974fbc13c9e3c59ef6299bcfe68ec563",
+      "created_at": "2026-12-22T09:16:53.185Z"
+    },
+    "DOM-H-55889A35": {
+      "record_id": "DOM-H-55889A35",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Blackwell NVFP4 Matrix Multiply Misalignment on Non-Blackwell GPUs (BUG-FASTH3-02)",
+      "content": "Architectural manifests must guard hardware-dependent quantized formats at loader entry points rather than allowing raw CUDA kernels to fault at runtime.",
+      "content_hash": "1d31cef5a5d190a6b57ac05b48f91dab8802b7dc678db0d8453b2c04c01e9808",
+      "summary": "NVFP4 uses Blackwell-native `e2m1` and `e4m3` floating point microcode executed through new Tensor Core instructions (SM100+). Hopper (SM90) -> Architectural manifests must guard hardware-dependent quantized formats at loader entry points rather than allowing raw CUDA kernels to faul",
+      "provenance": {
+        "source_uri": "project://hf-fastvideo-fasth3-omni-comfy/hf-fastvideo-fasth3-omni-comfy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T09:16:57.162Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-fastvideo-fasth3-omni-comfy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` explicit deployment constraint:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T09:17:33.320Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fastvideo-fasth3-omni-comfy-learnings-technical-construction-intelligence-hf-.md",
+      "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
+      "content_hash": "61cc23f2faf3264b2eef08dbe756e1f22d14263e9a12b0b58ebb05ff7028ecc3",
+      "created_at": "2026-12-22T09:17:35.729Z"
     }
   }
 }

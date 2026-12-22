@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T08:54:58.345Z",
+  "last_updated": "2026-12-22T09:17:42.746Z",
   "total_verified_learnings": 9384,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39579,
+  "total_items": 39591,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237370,9 +237370,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fcb76e1c16d4f840ffbd25dd6e4e552a4e607a1489860ac53c8f93cfeb1bc6d",
+      "content_hash": "0db6d753182e3e583733340935fdd5f0854536cda8d0a092f7c87e16061cb39b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T08:54:57.986Z"
+      "persisted_at": "2026-12-22T09:17:42.274Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237382,9 +237382,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "db4336bd37fb0277330b80c4e8f8417421a6ed7476bfe527799bbdc159ee729b",
+      "content_hash": "68a7e09dd3e80cad2b48c691a2ac0436c5bbe4f85170928138d205a4f3a8df26",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T08:54:58.345Z"
+      "persisted_at": "2026-12-22T09:17:42.746Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -264049,8 +264049,8 @@
       "slug": "open-policy-agent-gatekeeper",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/gatekeeper",
-      "source_version": "134f98ca",
-      "content_hash": "803336a107c872d7a3f1289c3d798feb02893bc5517eaa2656dc70cd66ee696d",
+      "source_version": "fa575298",
+      "content_hash": "a17115ffd1ac3ca86e7261ed1ee4d1e0ffab4f4f7b84d93b8d9cbe8724a88c70",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
       "promoted_rules": [
@@ -264113,6 +264113,11 @@
           "number": 13207,
           "title": "bump the all group with 3 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15424,
+          "title": "bump the all group across 1 directory with 6 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264120,7 +264125,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:10:46.095Z",
+      "verified_at": "2026-12-22T09:14:40.809Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264162,10 +264167,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "repository": "open-policy-agent/gatekeeper",
-      "source_version": "134f98ca",
-      "content_hash": "261862d79fcf78e2d6e817d2cccbd8569a06f05ff152143b22901da9b9f6d8de",
+      "source_version": "fa575298",
+      "content_hash": "847c0859127622b5f6aa740d83b35190eae11d8bd72a9c2f0fc08354db82cb92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:10:47.056Z"
+      "persisted_at": "2026-12-22T09:14:42.273Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper",
@@ -264174,10 +264179,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-gatekeeper-verification-protocol-empirical-defect-shield-for-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/gatekeeper",
       "repository": "open-policy-agent/gatekeeper",
-      "source_version": "134f98ca",
-      "content_hash": "1a537f839e46fbcb6e8a5be7ef03454e22eecfdf8a32d8a1c10dc99716078c73",
+      "source_version": "fa575298",
+      "content_hash": "9bcaeaee9091e5cb3f12b634b4780c93567853416a5459bdb6ed2d58ff47f335",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:10:47.339Z"
+      "persisted_at": "2026-12-22T09:14:42.813Z"
     },
     "learn-huggingface-liquidai-d1-2b": {
       "learning_id": "learn-huggingface-liquidai-d1-2b",
@@ -264274,9 +264279,9 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "repository": "open-policy-agent-gatekeeper-learnings",
       "source_version": "HEAD",
-      "content_hash": "07e1d5208ebbe23732641564a16475733d7e986565b9c8af3740d44f6bad0bb5",
+      "content_hash": "6af72053aad3ef9114c845612e165451f2459a68595ac875515ef7f8fb8a554a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:10:55.988Z"
+      "persisted_at": "2026-12-22T09:17:39.511Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper-l",
@@ -264286,9 +264291,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-gatekeeper-learnings",
       "repository": "open-policy-agent-gatekeeper-learnings",
       "source_version": "HEAD",
-      "content_hash": "2303c48c90e109bd0cf4184e35df6426dce1196362c6ce43883edb66a5e37794",
+      "content_hash": "85a3f51f5fb36a2ffeee229a1a6882f9d2415092a5431d36e2144338825b324e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:10:56.256Z"
+      "persisted_at": "2026-12-22T09:17:39.980Z"
     },
     "learn-huggingface-tencent-qwen3-8-27b-dspine-b16": {
       "learning_id": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
@@ -302449,16 +302454,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "5062efda74ac346944f25e5a12618f5a4f00395b50d954592b5b82520647e464",
+      "content_hash": "1fe02913307e34b95caaf2ea448b72e64acb3b37bebff4ae7fd51772f9bfcb8b",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 15425,
+          "title": "Decoupled Flow-Matching Shift Compensation Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15426,
+          "title": "Audio VAE FP32 Precision Invariant in Quantized Workflows",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15427,
+          "title": "Multimodal Tag Reference Injection and Cardinality Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T14:07:05.318Z",
+      "verified_at": "2026-12-22T09:16:51.676Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -461820,13 +461841,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X5BH-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QDV6-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9697a1f4fe3dd443dd76472cb8548ca2c2ad8cb643ff2351ece0628faddfde3",
+      "content_hash": "84a9538666e1659b39f9e8740fd3c72add6a20324da902c49f8b1de06f314a80",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T08:54:57.582Z"
+      "persisted_at": "2026-12-22T09:17:41.683Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -556320,6 +556341,158 @@
       "content_hash": "74ab65f4fa5e49f6e20d738723b434902b4d2fc94ed4f5e156e4d8d52cbf8427",
       "domain_letter": "K",
       "persisted_at": "2026-12-22T08:54:53.244Z"
+    },
+    "rule-15424": {
+      "learning_id": "rule-15424",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15424,
+      "title": "bump the all group across 1 directory with 6 updates",
+      "source_url": "https://github.com/open-policy-agent/gatekeeper",
+      "source_version": "fa575298",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T09:14:40.809Z"
+    },
+    "candidate_directive-bump-the-all-group-across-1-directory-with-6-updates": {
+      "item_id": "candidate_directive-bump-the-all-group-across-1-directory-with-6-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QBTV-bump-the-all-group-across-1-directory-with-6-updates.md",
+      "title": "bump the all group across 1 directory with 6 updates",
+      "repository": "open-policy-agent-gatekeeper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d5d9bf0d7ddc1552eee4253bd68e3d1021355291bed6c3e4eab3ff283ffada7f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T09:17:39.043Z"
+    },
+    "rule-15425": {
+      "learning_id": "rule-15425",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15425,
+      "title": "Decoupled Flow-Matching Shift Compensation Rule",
+      "source_url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
+      "source_version": "hf-fastvideo-fasth3-omni-comfy",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T09:16:51.676Z"
+    },
+    "rule-15426": {
+      "learning_id": "rule-15426",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15426,
+      "title": "Audio VAE FP32 Precision Invariant in Quantized Workflows",
+      "source_url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
+      "source_version": "hf-fastvideo-fasth3-omni-comfy",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T09:16:51.676Z"
+    },
+    "rule-15427": {
+      "learning_id": "rule-15427",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15427,
+      "title": "Multimodal Tag Reference Injection and Cardinality Guard",
+      "source_url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
+      "source_version": "hf-fastvideo-fasth3-omni-comfy",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T09:16:51.676Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fastvideo-fasth3-omni-comfy-technical-construction-intelligence-fastvideo-fas.md",
+      "title": "Technical Construction Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
+      "repository": "FastVideo/FastH3-Omni-Comfy",
+      "source_version": "hf-fastvideo-fasth3-omni-comfy",
+      "content_hash": "1a0339399d6b0a2f82d51a96de4cb7df974fbc13c9e3c59ef6299bcfe68ec563",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T09:16:53.185Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fastvideo-fasth3-omni-comfy": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastvideo-fasth3-omni-comfy",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-fastvideo-fasth3-omni-comfy-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for FastVideo/FastH3-Omni-Comfy",
+      "repository": "FastVideo/FastH3-Omni-Comfy",
+      "source_version": "hf-fastvideo-fasth3-omni-comfy",
+      "content_hash": "7a4e7ecad2ff876ccccdc8a9b1cb49c521df576304f8ee9e69661867572a22cc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T09:16:53.541Z"
+    },
+    "candidate_directive-decoupled-flow-matching-shift-compensation-rule": {
+      "item_id": "candidate_directive-decoupled-flow-matching-shift-compensation-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q80H-decoupled-flow-matching-shift-compensation-rule.md",
+      "title": "Decoupled Flow-Matching Shift Compensation Rule",
+      "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1928e63362b5dd9dbe84213cfc03a161dbc874b90381e33a299a983c92e14f59",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T09:17:34.099Z"
+    },
+    "candidate_directive-audio-vae-fp32-precision-invariant-in-quantized-workflows": {
+      "item_id": "candidate_directive-audio-vae-fp32-precision-invariant-in-quantized-workflows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q80H-audio-vae-fp32-precision-invariant-in-quantized-workflows.md",
+      "title": "Audio VAE FP32 Precision Invariant in Quantized Workflows",
+      "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec63effdaa374cb6c619c846f37f421c7f892a1ea22e4fc413272047241f5a95",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T09:17:34.642Z"
+    },
+    "candidate_directive-multimodal-tag-reference-injection-and-cardinality-guard": {
+      "item_id": "candidate_directive-multimodal-tag-reference-injection-and-cardinality-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q80I-multimodal-tag-reference-injection-and-cardinality-guard.md",
+      "title": "Multimodal Tag Reference Injection and Cardinality Guard",
+      "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef5f6c426db847ee7e9d2fc20f6d935c4fe6f79800c4f9303f1844d6e6d531f5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T09:17:35.182Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-cor": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fastvideo-fasth3-omni-comfy-learnings-technical-construction-intelligence-hf-.md",
+      "title": "Technical Construction Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
+      "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61cc23f2faf3264b2eef08dbe756e1f22d14263e9a12b0b58ebb05ff7028ecc3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T09:17:35.729Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-fastvideo-fasth3-omni-comfy": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-fastvideo-fasth3-omni-comfy",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-fastvideo-fasth3-omni-comfy-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-fastvideo-fasth3-omni-comfy-learnings",
+      "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "047b2d7a9b7181daa79adbbac69d236fd64310d2f57a3c164f03d2e27d8b4887",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T09:17:37.772Z"
     }
   },
   "ai-builder-brain": {

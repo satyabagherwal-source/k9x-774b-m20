@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-ES8D",
-    "timestamp": "2026-12-19T20:29:30.349Z",
-    "repository": "Bingsu/adetailer",
-    "learningId": "learn-huggingface-bingsu-adetailer",
-    "contentHash": "f3e85534ca23a544793a85287e01c85c7d40b25fc9bfcc9b9e5bde5185d33401",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-ETIF",
-    "timestamp": "2026-12-19T20:29:32.007Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "8e84a7d68ceb8f641b08220e1076124206aa0e8bf4b2bd75c3b09476cd040804",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-EZYQ",
     "timestamp": "2026-12-19T20:29:40.370Z",
     "repository": "argoproj/argo-workflows",
@@ -7490,6 +7460,36 @@
     "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
     "contentHash": "fca1e9e78780fe600a2d94fe6057bce7f40cb696bce25df6d3fcd417b614add9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-MIP0",
+    "timestamp": "2026-12-22T09:14:41.316Z",
+    "repository": "open-policy-agent/gatekeeper",
+    "learningId": "learn-github-open-policy-agent-gatekeeper",
+    "contentHash": "a17115ffd1ac3ca86e7261ed1ee4d1e0ffab4f4f7b84d93b8d9cbe8724a88c70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-PBOE",
+    "timestamp": "2026-12-22T09:16:52.190Z",
+    "repository": "FastVideo/FastH3-Omni-Comfy",
+    "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
+    "contentHash": "1fe02913307e34b95caaf2ea448b72e64acb3b37bebff4ae7fd51772f9bfcb8b",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

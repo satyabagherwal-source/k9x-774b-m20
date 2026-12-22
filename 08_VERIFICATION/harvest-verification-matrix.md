@@ -20979,3 +20979,6 @@
 | `CYCLE-20261222-Q7MS` | `2026-12-22T08:49:33.988Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15420` | Yes (`b58ae984...`) |
 | `CYCLE-20261222-W4TR` | `2026-12-22T08:54:10.287Z` | `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15421, Rule 15422, Rule 15423` | Yes (`fca1e9e7...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T08:54:50.769Z` | `hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6BB3CA80` [Domain H] | Yes (`beaab6e5...`) |
+| `CYCLE-20261222-MIP0` | `2026-12-22T09:14:41.316Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15424` | Yes (`a17115ff...`) |
+| `CYCLE-20261222-PBOE` | `2026-12-22T09:16:52.190Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15425, Rule 15426, Rule 15427` | Yes (`1fe02913...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T09:17:33.409Z` | `hf-fastvideo-fasth3-omni-comfy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-55889A35` [Domain H] | Yes (`1d31cef5...`) |

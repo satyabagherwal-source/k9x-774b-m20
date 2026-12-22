@@ -21012,3 +21012,6 @@ Every entry in this ledger must capture:
 | `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `976f5fbb` | Multi-dimensional audit evidence | 2026-12-22T08:49:33.995Z |
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T08:54:10.294Z |
 | `learn-dom-h-6bb3ca80` | `project://hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md` | 2026-12-22T08:54:50.769Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `fa575298` | Multi-dimensional audit evidence | 2026-12-22T09:14:41.322Z |
+| `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-12-22T09:16:52.195Z |
+| `learn-dom-h-55889a35` | `project://hf-fastvideo-fasth3-omni-comfy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | 2026-12-22T09:17:33.409Z |
