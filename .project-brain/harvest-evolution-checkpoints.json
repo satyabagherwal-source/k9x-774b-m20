@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T07:36:08.134Z",
+  "last_updated": "2026-12-22T07:52:47.099Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-22T07:06:31.554Z",
+      "processed_at": "2026-12-22T07:52:44.336Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1328,7 +1328,7 @@
       "staged_for_review": 1
     },
     "crate-crate-learnings.md": {
-      "processed_at": "2026-12-19T19:07:03.582Z",
+      "processed_at": "2026-12-22T07:52:42.780Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1628,8 +1628,8 @@
       "staged_for_review": 0
     },
     "hf-nanbeige-nanbeige4.3-33b-learnings.md": {
-      "processed_at": "2026-12-16T12:26:23.029Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-22T07:52:41.953Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "gluesql-gluesql-learnings.md": {
@@ -5193,7 +5193,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12891,
+  "total_dossiers_evaluated": 12894,
   "total_canonical_promoted": 1146,
-  "total_staged_for_review": 9565
+  "total_staged_for_review": 9567
 }

@@ -20998,3 +20998,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-huggingfacebio-carbon-x` | `https://huggingface.co/HuggingFaceBio/Carbon-X` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-22T07:35:15.028Z |
 | `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `c6d9b59a` | Multi-dimensional audit evidence | 2026-12-22T07:35:22.124Z |
 | `learn-dom-d-37496605` | `project://hf-facebookai-roberta-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md` | 2026-12-22T07:36:02.894Z |
+| `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-22T07:52:23.960Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `e4c21e25` | Multi-dimensional audit evidence | 2026-12-22T07:52:37.961Z |

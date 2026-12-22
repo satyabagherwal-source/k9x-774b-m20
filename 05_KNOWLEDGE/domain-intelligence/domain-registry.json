@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T07:36:06.783Z",
+  "last_updated": "2026-12-22T07:52:46.806Z",
   "total_records": 4607,
   "domains": {
     "A": {
@@ -14034,8 +14034,8 @@
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "501b64a8d0578b93de6329dab673af312e5d8a980741dc83eafb96141585d666",
-      "created_at": "2026-12-19T19:06:53.705Z"
+      "content_hash": "52e3610dab13afce636b6fa61dc95e6843eaca8a273df81cb9187cdd74b7ad96",
+      "created_at": "2026-12-22T07:52:38.643Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants",
@@ -20257,8 +20257,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "f224b0b37943b63dcab448e053478435923e40457c92072741c4f28cae614685",
-      "created_at": "2026-12-22T07:06:34.469Z"
+      "content_hash": "b0c9681df54d9224bf95bbd1f3384dd94650b41de5f5eadb1a9e9784fe91df2d",
+      "created_at": "2026-12-22T07:52:46.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -36379,8 +36379,8 @@
       "title": "Architecture Intelligence: crate-crate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-learnings-architecture-intelligence-crate-crate-learnings-core-invar.md",
       "repository": "crate-crate-learnings",
-      "content_hash": "3f45c0625e69f3f782fc465e4e47734a1b93cb3461d9b9163eee9bc01845a5fc",
-      "created_at": "2026-12-19T19:07:05.742Z"
+      "content_hash": "b05be839143f9772e704f0786e459304fd600805429b458a2cc1d0c11d61ee11",
+      "created_at": "2026-12-22T07:52:43.696Z"
     },
     "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -40286,8 +40286,8 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-research-knowledge-intelligence-nanbeige-nanbeige4-3.md",
       "repository": "Nanbeige/Nanbeige4.3-33B",
-      "content_hash": "948b9369d902af2c765bfafdb2fb559e3e0671ab6ca39f9bb9bc21e40783c043",
-      "created_at": "2026-12-08T07:28:16.803Z"
+      "content_hash": "ba893880a1fbcf427c8ab3b31ccb8191b8246c448ddecf678e00db66d7e686f6",
+      "created_at": "2026-12-22T07:52:24.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar",
@@ -40295,8 +40295,8 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-learnings-research-knowledge-intelligence-hf-nanbeig.md",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
-      "content_hash": "ccfe29403ab9aea3d4e8354c920978c09f57674a98ba85aaf0930282668ca562",
-      "created_at": "2026-12-08T07:28:29.417Z"
+      "content_hash": "fd3e159676f8d10ae68527f095501e061728c9b62105e8016527c14762384e21",
+      "created_at": "2026-12-22T07:52:42.417Z"
     },
     "DOM-H-D7B01097": {
       "record_id": "DOM-H-D7B01097",

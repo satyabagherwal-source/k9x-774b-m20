@@ -20965,3 +20965,5 @@
 | `CYCLE-20261222-2N2E` | `2026-12-22T07:35:15.014Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`600913e2...`) |
 | `CYCLE-20261222-2SJR` | `2026-12-22T07:35:22.119Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15409` | Yes (`ae232e11...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T07:36:02.894Z` | `hf-facebookai-roberta-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-37496605` [Domain D] | Yes (`7cb5167e...`) |
+| `CYCLE-20261222-OOZV` | `2026-12-22T07:52:23.947Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | Yes (`d1252373...`) |
+| `CYCLE-20261222-OZSZ` | `2026-12-22T07:52:37.955Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15410` | Yes (`570b463a...`) |

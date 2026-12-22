@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T07:36:07.719Z",
+  "last_updated": "2026-12-22T07:52:46.806Z",
   "total_verified_learnings": 9383,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39540,
+  "total_items": 39542,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223319,8 +223319,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "02a7eea3",
-      "content_hash": "5477988faa25fb98976a1b497d0d8f50dbd279e9f10c8f2557b7c954a999db90",
+      "source_version": "e4c21e25",
+      "content_hash": "570b463a9fcf2f99c8238bad6b37988e42e5fa9113496c6d1627fcc523094038",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -223443,6 +223443,11 @@
           "number": 15026,
           "title": "Change null_or_empty behavior to fix mismatch in behavior when used in SELECT vs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15410,
+          "title": "count on objects containing object arrays with NOT NULL children",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223450,7 +223455,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T19:06:52.017Z",
+      "verified_at": "2026-12-22T07:52:37.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223492,10 +223497,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "repository": "crate/crate",
-      "source_version": "02a7eea3",
-      "content_hash": "501b64a8d0578b93de6329dab673af312e5d8a980741dc83eafb96141585d666",
+      "source_version": "e4c21e25",
+      "content_hash": "52e3610dab13afce636b6fa61dc95e6843eaca8a273df81cb9187cdd74b7ad96",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T19:06:53.705Z"
+      "persisted_at": "2026-12-22T07:52:38.643Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-crate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-crate",
@@ -223504,10 +223509,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "02a7eea3",
-      "content_hash": "a0c4a0e1456cf2776397a8ba511fd60ec3a451f7c3f0ac8ba91cfad4254ff685",
+      "source_version": "e4c21e25",
+      "content_hash": "73ab9b61ef63c0746985d1e7f4a2576df63fde67c5087d311b81d4df6e6c5f92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:06:54.258Z"
+      "persisted_at": "2026-12-22T07:52:38.937Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -250765,9 +250770,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "f224b0b37943b63dcab448e053478435923e40457c92072741c4f28cae614685",
+      "content_hash": "b0c9681df54d9224bf95bbd1f3384dd94650b41de5f5eadb1a9e9784fe91df2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T07:06:34.469Z"
+      "persisted_at": "2026-12-22T07:52:46.806Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -301881,7 +301886,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "715a59f77a080de3f819cee05957b9b00b0342b1388909e0e0861fbe4dc761f5",
+      "content_hash": "d12523731486dd9edebf02ffa7f5372459f1568f60c644bee67cbed4c6fce94c",
       "dossier_path": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "promoted_rules": [
@@ -301921,7 +301926,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T12:25:46.427Z",
+      "verified_at": "2026-12-22T07:52:23.577Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314328,9 +314333,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-crate-learnings",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "91fe5467ad966fb09fdc111aafc2dd0a2b372d93e9e5c6ed1ddfd16d399651d4",
+      "content_hash": "aae864ca042676993e56cf86a3f12b5e60734703b2d09a794730cd98b069956c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:07:06.203Z"
+      "persisted_at": "2026-12-22T07:52:43.993Z"
     },
     "rule-9245": {
       "learning_id": "rule-9245",
@@ -322803,9 +322808,9 @@
       "title": "Architecture Intelligence: crate-crate-learnings Core Invariants",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f45c0625e69f3f782fc465e4e47734a1b93cb3461d9b9163eee9bc01845a5fc",
+      "content_hash": "b05be839143f9772e704f0786e459304fd600805429b458a2cc1d0c11d61ee11",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T19:07:05.742Z"
+      "persisted_at": "2026-12-22T07:52:43.696Z"
     },
     "rule-9429": {
       "learning_id": "rule-9429",
@@ -340111,9 +340116,9 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "repository": "Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "948b9369d902af2c765bfafdb2fb559e3e0671ab6ca39f9bb9bc21e40783c043",
+      "content_hash": "ba893880a1fbcf427c8ab3b31ccb8191b8246c448ddecf678e00db66d7e686f6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:28:16.803Z"
+      "persisted_at": "2026-12-22T07:52:24.330Z"
     },
     "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks": {
       "item_id": "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks",
@@ -340135,9 +340140,9 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccfe29403ab9aea3d4e8354c920978c09f57674a98ba85aaf0930282668ca562",
+      "content_hash": "fd3e159676f8d10ae68527f095501e061728c9b62105e8016527c14762384e21",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:28:29.417Z"
+      "persisted_at": "2026-12-22T07:52:42.417Z"
     },
     "rule-9808": {
       "learning_id": "rule-9808",
@@ -555738,6 +555743,32 @@
       "content_hash": "652f98fe2b6458b6f6304f44599a96ef4a50f2c13563cdf058ae61d926045890",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T07:36:07.273Z"
+    },
+    "rule-15410": {
+      "learning_id": "rule-15410",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15410,
+      "title": "count on objects containing object arrays with NOT NULL children",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "e4c21e25",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T07:52:37.536Z"
+    },
+    "candidate_directive-count-on-objects-containing-object-arrays-with-not-null-children": {
+      "item_id": "candidate_directive-count-on-objects-containing-object-arrays-with-not-null-children",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P3YW-count-on-objects-containing-object-arrays-with-not-null-children.md",
+      "title": "count on objects containing object arrays with NOT NULL children",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60ab0cf5c4677858ce9f9ae901228a93eb9cf8e5f7d791bded6b73a6c1bd0c20",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T07:52:43.352Z"
     }
   },
   "ai-builder-brain": {

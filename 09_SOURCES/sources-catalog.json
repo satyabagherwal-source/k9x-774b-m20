@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "02a7eea3",
+    "sourceVersion": "e4c21e25",
     "license": "Apache-2.0",
-    "contentHash": "5477988faa25fb98976a1b497d0d8f50dbd279e9f10c8f2557b7c954a999db90",
-    "lastHarvestedAt": "2026-12-19T19:06:52.602Z",
+    "contentHash": "570b463a9fcf2f99c8238bad6b37988e42e5fa9113496c6d1627fcc523094038",
+    "lastHarvestedAt": "2026-12-22T07:52:37.961Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -10705,8 +10705,8 @@
     "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
     "sourceVersion": "hf-nanbeige-nanbeige4.3-33b",
     "license": "Open-Source",
-    "contentHash": "715a59f77a080de3f819cee05957b9b00b0342b1388909e0e0861fbe4dc761f5",
-    "lastHarvestedAt": "2026-12-16T12:25:46.764Z",
+    "contentHash": "d12523731486dd9edebf02ffa7f5372459f1568f60c644bee67cbed4c6fce94c",
+    "lastHarvestedAt": "2026-12-22T07:52:23.960Z",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b"
   },
   "kajisho5-ffmpeg-skill": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-XBMY",
-    "timestamp": "2026-12-19T19:19:56.458Z",
-    "repository": "erkamyaman/unslop-anything",
-    "learningId": "learn-github-erkamyaman-unslop-anything",
-    "contentHash": "e6ce5d8472d9bbc12247970c3327d49ce67456712263df4009371dce69c070dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-XHX8",
-    "timestamp": "2026-12-19T19:20:04.604Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "dbedf9cb37ccebe2834ddd4c2be13d027d1a8d9d6d9736c605bd57e58079a440",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-XJD9",
     "timestamp": "2026-12-19T19:20:06.477Z",
     "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -7490,6 +7460,36 @@
     "repository": "RevenueCat/purchases-ios",
     "learningId": "learn-github-revenuecat-purchases-ios",
     "contentHash": "ae232e11bd8430a6019e768162a3087d096cf1bd0033fdec1ad65fe1da4c20c2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-OOZV",
+    "timestamp": "2026-12-22T07:52:23.947Z",
+    "repository": "Nanbeige/Nanbeige4.3-33B",
+    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
+    "contentHash": "d12523731486dd9edebf02ffa7f5372459f1568f60c644bee67cbed4c6fce94c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-OZSZ",
+    "timestamp": "2026-12-22T07:52:37.955Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "570b463a9fcf2f99c8238bad6b37988e42e5fa9113496c6d1627fcc523094038",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
