@@ -21151,3 +21151,6 @@ Every entry in this ledger must capture:
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `f85a0b35` | Multi-dimensional audit evidence | 2026-12-22T21:38:39.927Z |
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-22T21:55:23.261Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `4c85f238` | Multi-dimensional audit evidence | 2026-12-22T21:55:27.411Z |
+| `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-22T22:11:19.939Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `0e710ff5` | Multi-dimensional audit evidence | 2026-12-22T22:11:31.708Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d949889a` | Multi-dimensional audit evidence | 2026-12-22T22:11:38.227Z |

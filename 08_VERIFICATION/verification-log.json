@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-MG69",
-    "timestamp": "2026-12-20T10:35:16.449Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "91510eb5fe1ade86404b0e31db5cb30ee83f6425458fb6489d4237bb9f4c4415",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-C4A0",
-    "timestamp": "2026-12-20T10:55:14.088Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "5e855bc5aa44ad969516935c436c4c808d28f449ef7d2e1ad5723632fdc99424",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-D839",
-    "timestamp": "2026-12-20T10:56:05.685Z",
-    "repository": "ntex-rs/ntex",
-    "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "f4ae841617d88ffc2e2a871fd7b2217b3055d7438a8ca27bbad68e0661cf6185",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-11UB",
     "timestamp": "2026-12-20T11:14:37.331Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "tuist/tuist",
     "learningId": "learn-github-tuist-tuist",
     "contentHash": "cbfa22795a01525d28d3ca5dcbdaff305a161c68d910d87103538c3e736d9373",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-DAF0",
+    "timestamp": "2026-12-22T22:11:19.932Z",
+    "repository": "PrunaAI/P-Image-OSS-Comfy",
+    "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
+    "contentHash": "d0ab854b3239227e9624dde8742c8b66d20047dd1481a1fd428e7ebebc3d970c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-DJHX",
+    "timestamp": "2026-12-22T22:11:31.701Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "1e5d39fd697af489640b8b35eb31177a71f5bb893c0bfc13782676710cf8311a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-DOIW",
+    "timestamp": "2026-12-22T22:11:38.216Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "63fe4c1b541bc867aa44456e475e7e1656e20d7af6f84d08e87775d0643160fc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -21118,3 +21118,6 @@
 | `CYCLE-20261222-7A29` | `2026-12-22T21:38:39.921Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15513` | Yes (`3151b322...`) |
 | `CYCLE-20261222-SS8N` | `2026-12-22T21:55:23.255Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md` | Yes (`121f8092...`) |
 | `CYCLE-20261222-SVFX` | `2026-12-22T21:55:27.405Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15514` | Yes (`cbfa2279...`) |
+| `CYCLE-20261222-DAF0` | `2026-12-22T22:11:19.932Z` | `PrunaAI/P-Image-OSS-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md` | Yes (`d0ab854b...`) |
+| `CYCLE-20261222-DJHX` | `2026-12-22T22:11:31.701Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15515` | Yes (`1e5d39fd...`) |
+| `CYCLE-20261222-DOIW` | `2026-12-22T22:11:38.216Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15516` | Yes (`63fe4c1b...`) |

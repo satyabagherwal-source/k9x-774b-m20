@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T21:55:34.513Z",
-    "lastVerified": "2026-12-22T21:55:34.513Z",
+    "lastChecked": "2026-12-22T22:11:43.402Z",
+    "lastVerified": "2026-12-22T22:11:43.402Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -332,22 +332,21 @@
     "lastVerified": "2026-12-22T00:56:21.823Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T21:12:19.888Z",
-    "lastVerified": "2026-12-22T21:12:19.888Z",
+    "lastChecked": "2026-12-22T22:11:35.757Z",
+    "lastVerified": "2026-12-22T22:11:35.757Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
+    "contentHash": "63fe4c1b541bc867aa44456e475e7e1656e20d7af6f84d08e87775d0643160fc",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "645f5e0c"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -2414,8 +2413,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T14:43:40.105Z",
-    "lastVerified": "2026-12-22T14:43:40.105Z",
+    "lastChecked": "2026-12-22T22:11:25.499Z",
+    "lastVerified": "2026-12-22T22:11:25.499Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -3822,12 +3821,12 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T17:32:57.387Z",
-    "lastVerified": "2026-12-21T17:32:57.387Z",
+    "lastChecked": "2026-12-22T22:11:29.220Z",
+    "lastVerified": "2026-12-22T22:11:29.220Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "d9729328d123e8039eecc0edf6bbffef0247639e1b8549ccf9dae7d7841a7d70",
+    "contentHash": "1e5d39fd697af489640b8b35eb31177a71f5bb893c0bfc13782676710cf8311a",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -5664,12 +5663,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-shardingsphere": {
-    "name": "apache/shardingsphere",
+    "name": "shardingsphere",
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-21T14:45:59.209Z",
-    "lastVerified": "2026-12-21T14:45:59.209Z",
+    "lastChecked": "2026-12-22T22:11:28.063Z",
+    "lastVerified": "2026-12-22T22:11:28.063Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
@@ -5678,7 +5677,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cdf9e0b2"
   },
   "gotham-rs-gotham": {
     "name": "gotham",
@@ -9155,9 +9155,9 @@
   "folkbench-folkbench": {
     "name": "folkbench",
     "officialUrl": "https://github.com/Folkbench/folkbench",
-    "lastChecked": "2026-12-21T04:20:32.075Z",
+    "lastChecked": "2026-12-22T22:11:15.431Z",
     "revisionIdentifier": "9474530f",
-    "lastVerified": "2026-12-21T04:20:32.075Z"
+    "lastVerified": "2026-12-22T22:11:15.431Z"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -12109,9 +12109,9 @@
   "alyssaxuu-later": {
     "name": "later",
     "officialUrl": "https://github.com/alyssaxuu/later",
-    "lastChecked": "2026-12-19T08:31:51.627Z",
+    "lastChecked": "2026-12-22T22:11:20.771Z",
     "revisionIdentifier": "26e79369",
-    "lastVerified": "2026-12-19T08:31:51.627Z"
+    "lastVerified": "2026-12-22T22:11:20.771Z"
   },
   "testing-library-react-testing-library": {
     "name": "react-testing-library",
@@ -14262,12 +14262,12 @@
     "officialUrl": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T23:57:17.445Z",
-    "lastVerified": "2026-12-16T23:57:17.445Z",
+    "lastChecked": "2026-12-22T22:11:18.531Z",
+    "lastVerified": "2026-12-22T22:11:18.531Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
-    "contentHash": "43f4f8f4c91d1582cdd6381c6a085e8a8998c049001b59a0e417cfddf56b5d30",
+    "contentHash": "d0ab854b3239227e9624dde8742c8b66d20047dd1481a1fd428e7ebebc3d970c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

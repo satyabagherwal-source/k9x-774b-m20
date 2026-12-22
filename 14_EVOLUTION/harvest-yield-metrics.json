@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T21:55:27.419Z",
-  "total_cycles_completed": 19824,
-  "total_learnings_persisted": 19824,
-  "total_rules_promoted": 16772,
+  "last_updated": "2026-12-22T22:11:38.235Z",
+  "total_cycles_completed": 19827,
+  "total_learnings_persisted": 19827,
+  "total_rules_promoted": 16774,
   "history": [
-    {
-      "timestamp": "2026-12-22T02:25:45.236Z",
-      "repository": "mistralai/Timestral-209M",
-      "learningId": "learn-huggingface-mistralai-timestral-209m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T02:25:58.572Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T02:40:37.423Z",
-      "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T02:40:47.204Z",
       "repository": "architect/architect",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T21:55:27.419Z",
       "repository": "tuist/tuist",
       "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T22:11:19.948Z",
+      "repository": "PrunaAI/P-Image-OSS-Comfy",
+      "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T22:11:31.717Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T22:11:38.235Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

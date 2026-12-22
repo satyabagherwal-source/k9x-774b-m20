@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T21:55:40.160Z",
+  "last_updated": "2026-12-22T22:11:52.059Z",
   "directives": [
     {
       "id": "CD-001",
@@ -180932,6 +180932,46 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6ACB03-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-DUA0",
+      "directive_title": "bump version to v3.28.58 [skip-release] [skip ci]",
+      "source_repo": "dosco-graphjin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DUA0-bump-version-to-v3-28-58-skip-release-skip-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-DZ7D",
+      "directive_title": "Rename the reference ARC solver from ref to v0",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DZ7D-rename-the-reference-arc-solver-from-ref-to-v0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-4ACE03",
+      "directive_title": "bump version to v3.28.58 [skip-release] [skip ci]",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4ACE03-bump-version-to-v3-28-58-skip-release-sk.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-419921",
+      "directive_title": "Rename the reference ARC solver from ref to v0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-419921-rename-the-reference-arc-solver-from-ref.md",
       "staged_date": "2026-12-22"
     }
   ]

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "645f5e0c",
+    "sourceVersion": "d949889a",
     "license": "Apache-2.0",
-    "contentHash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
-    "lastHarvestedAt": "2026-12-22T20:13:09.551Z",
+    "contentHash": "63fe4c1b541bc867aa44456e475e7e1656e20d7af6f84d08e87775d0643160fc",
+    "lastHarvestedAt": "2026-12-22T22:11:38.227Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "597c9c32",
+    "sourceVersion": "0e710ff5",
     "license": "Apache-2.0",
-    "contentHash": "d9729328d123e8039eecc0edf6bbffef0247639e1b8549ccf9dae7d7841a7d70",
-    "lastHarvestedAt": "2026-12-21T17:32:59.233Z",
+    "contentHash": "1e5d39fd697af489640b8b35eb31177a71f5bb893c0bfc13782676710cf8311a",
+    "lastHarvestedAt": "2026-12-22T22:11:31.708Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -11925,8 +11925,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
     "sourceVersion": "hf-prunaai-p-h3-image-comfy",
     "license": "Open-Source",
-    "contentHash": "43f4f8f4c91d1582cdd6381c6a085e8a8998c049001b59a0e417cfddf56b5d30",
-    "lastHarvestedAt": "2026-12-16T23:57:18.616Z",
+    "contentHash": "d0ab854b3239227e9624dde8742c8b66d20047dd1481a1fd428e7ebebc3d970c",
+    "lastHarvestedAt": "2026-12-22T22:11:19.939Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy"
   },
   "jarvis322-macos-sysdata": {

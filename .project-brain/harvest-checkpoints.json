@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T21:55:27.426Z",
+  "last_updated": "2026-12-22T22:11:38.240Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
-      "verified_at": "2026-12-22T20:13:09.560Z",
+      "content_hash": "63fe4c1b541bc867aa44456e475e7e1656e20d7af6f84d08e87775d0643160fc",
+      "verified_at": "2026-12-22T22:11:38.239Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T20:13:09.560Z"
+      "last_updated": "2026-12-22T22:11:38.239Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "5734a250fc11f9f6e18fa6644fdb426eb94278ee4f181b1ad2e5fc8d9c22dd65",
-      "verified_at": "2026-12-22T07:21:54.848Z",
+      "content_hash": "1e5d39fd697af489640b8b35eb31177a71f5bb893c0bfc13782676710cf8311a",
+      "verified_at": "2026-12-22T22:11:31.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T07:21:54.848Z"
+      "last_updated": "2026-12-22T22:11:31.723Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
@@ -19836,14 +19836,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prunaai-p-h3-image-comfy",
-      "content_hash": "43f4f8f4c91d1582cdd6381c6a085e8a8998c049001b59a0e417cfddf56b5d30",
-      "verified_at": "2026-12-16T23:57:18.642Z",
+      "content_hash": "d0ab854b3239227e9624dde8742c8b66d20047dd1481a1fd428e7ebebc3d970c",
+      "verified_at": "2026-12-22T22:11:19.952Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:57:18.642Z"
+      "last_updated": "2026-12-22T22:11:19.952Z"
     },
     "PrunaAI/P-Image-OSS": {
       "repository": "PrunaAI/P-Image-OSS",

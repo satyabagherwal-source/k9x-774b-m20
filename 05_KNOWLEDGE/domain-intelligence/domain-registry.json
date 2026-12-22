@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T21:55:40.621Z",
+  "last_updated": "2026-12-22T22:11:52.622Z",
   "total_records": 4645,
   "domains": {
     "A": {
@@ -12650,8 +12650,8 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-learnings-research-knowledge-intelligence-hf-prunaai.md",
       "repository": "hf-prunaai-p-h3-image-comfy-learnings",
-      "content_hash": "b3cd780e7fc28a6b8a3f27a67a7afa0e7b477780359d4ce883f87cf6d989b784",
-      "created_at": "2026-12-16T23:57:38.398Z"
+      "content_hash": "9073fb035d973b791749aa394283b57c4452939f8ddbb2fa9b220fc31004e30a",
+      "created_at": "2026-12-22T22:11:44.319Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants",
@@ -18252,8 +18252,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "f6dfe0808ae756207493f1e96337d0b8dfdbba209bbc5e01018bacc1d92cd9bb",
-      "created_at": "2026-12-21T17:33:09.143Z"
+      "content_hash": "f4af3ca3631bbe57359f4247a39decba37cfb461309fb6b4c1b5e7c0b391eeb7",
+      "created_at": "2026-12-22T22:11:46.247Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -18408,8 +18408,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d5397dbb04475c5a4941650d5a1ad03b9ae446c04852e02194cfcb4fc34a9712",
-      "created_at": "2026-12-22T20:13:10.261Z"
+      "content_hash": "207836bc630f4e5d13e42fbf67c2c8191563b130ef186aff6da93ffe7dbd9438",
+      "created_at": "2026-12-22T22:11:39.321Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18468,8 +18468,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "e8b08f30411c8e34d48b8799077e14d50d26164230c8f286fc65af59e02eb33f",
-      "created_at": "2026-12-22T20:13:17.879Z"
+      "content_hash": "37c49aae9d885bc0e02d2c36793fa678d44f0a23e3b4738a8d13a9dcc878446f",
+      "created_at": "2026-12-22T22:11:52.622Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -41347,10 +41347,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "555608ce50eaafeb94a2cf462fc625ae4abde07e9234ccc29b2c7c64d1393c81",
-      "created_at": "2026-12-22T07:21:55.848Z"
+      "content_hash": "4aca9bce3a038003a4922a26f31c722da39acad0e321c2ccc486fc019f6de4d2",
+      "created_at": "2026-12-22T22:11:32.719Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -47305,8 +47305,8 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-research-knowledge-intelligence-prunaai-p-image-oss-.md",
       "repository": "PrunaAI/P-Image-OSS-Comfy",
-      "content_hash": "c22fcff8a2899d6e78ed462eed541a79c255509707f97fcaf634824444a939d2",
-      "created_at": "2026-12-16T23:57:19.109Z"
+      "content_hash": "ccb9e656dd8150a71de089979207ebb06cc1c0f8809b9182fe5c650cd674ba9d",
+      "created_at": "2026-12-22T22:11:20.463Z"
     },
     "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants",
