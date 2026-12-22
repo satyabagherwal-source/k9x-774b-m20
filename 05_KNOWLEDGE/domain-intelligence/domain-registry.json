@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T04:35:00.210Z",
+  "last_updated": "2026-12-22T04:48:43.954Z",
   "total_records": 4596,
   "domains": {
     "A": {
@@ -15310,8 +15310,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "47c0f4539ca0c6fc51c22dd2764ae8a49c802ef0fd27bd0c07e3e47dc994c1ef",
-      "created_at": "2026-12-21T22:05:32.744Z"
+      "content_hash": "d9de2eca93e1fffe1900fb1afee70ebb608cee60071344b0361958c13dc3faf6",
+      "created_at": "2026-12-22T04:48:33.604Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -25054,8 +25054,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "7c05b018dc7fefd11c2e7c0b60d198f67da9396b034582caaebc535a388066a0",
-      "created_at": "2026-12-21T22:06:18.427Z"
+      "content_hash": "80fd5ce26c23674b0dc40fc7a7d311bcfcb6f472750ea8f315ac55cb12ea14c0",
+      "created_at": "2026-12-22T04:48:41.248Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -30594,8 +30594,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-c.md",
       "repository": "XHToken/Spark-X2.6-4B",
-      "content_hash": "2fb9a83aa19bc4f1fb26b92abe26b9901c793c411123bf58190397c14d0c28e6",
-      "created_at": "2026-12-16T07:58:18.547Z"
+      "content_hash": "450aad0ba396dc95eb20fdf0c5666df41b9446775f6325674b1059cd8aac2d1f",
+      "created_at": "2026-12-22T04:48:21.573Z"
     },
     "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants",
@@ -30612,8 +30612,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-learnings-research-knowledge-intelligence-hf-xhtoken-sp.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
-      "content_hash": "9e5095d75da55eaf3bd5ded312eb0cfbd3e4092aa858d8fc84513d0d0c6197be",
-      "created_at": "2026-12-16T07:58:36.011Z"
+      "content_hash": "39d41485a558dfff6b5fb75439cca1289793d2ed12ef04a6e5ddd3f91ff15d07",
+      "created_at": "2026-12-22T04:48:37.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants",
@@ -81003,8 +81003,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "c6032dfca6ae97da6ed9a4829480d602f7ea9ffac1610e9baf1c258bb8143c5e",
-      "created_at": "2026-12-22T03:06:13.095Z"
+      "content_hash": "4c6cd098074629280db876c283b7c45420b672d2d432e665a55cc744bc509e50",
+      "created_at": "2026-12-22T04:48:43.954Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

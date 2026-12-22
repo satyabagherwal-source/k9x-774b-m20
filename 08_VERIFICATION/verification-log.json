@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-VXSN",
-    "timestamp": "2026-12-19T16:58:53.784Z",
-    "repository": "chocoford/ExcalidrawZ",
-    "learningId": "learn-github-chocoford-excalidrawz",
-    "contentHash": "99459d82620120529a0787e9eacb9fa50b6f14427c8dd4f52129c6ab4ff0608d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-W07O",
-    "timestamp": "2026-12-19T16:58:56.916Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "5d64450806904f9c1542d6fa703954834c67852fe85a65c92a6174ae77f55c9e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-CL5Q",
     "timestamp": "2026-12-19T17:11:50.558Z",
     "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "e819c751864b5780b58a043e96f559dae5ec51b2102032d42f95a61fc7f17a2b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-409N",
+    "timestamp": "2026-12-22T04:48:21.083Z",
+    "repository": "XHToken/Spark-X2.6-4B",
+    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
+    "contentHash": "f8e2190c4ca178d5f688c6d401140367c7cf642d4cb62380816daf92bed20c01",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-498X",
+    "timestamp": "2026-12-22T04:48:32.721Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "a39b3d33a895f05e96d7918a971e70b4d0539616c8a621a270cd9b73ec8992a6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

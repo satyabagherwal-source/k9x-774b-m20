@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-22T03:50:09.983Z",
-    "lastVerified": "2026-12-22T03:50:09.983Z",
+    "lastChecked": "2026-12-22T04:48:31.895Z",
+    "lastVerified": "2026-12-22T04:48:31.895Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T04:34:27.026Z",
-    "lastVerified": "2026-12-22T04:34:27.026Z",
+    "lastChecked": "2026-12-22T04:48:37.062Z",
+    "lastVerified": "2026-12-22T04:48:37.062Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1661,8 +1661,8 @@
     "officialUrl": "https://github.com/SeaQL/sea-orm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T21:43:14.895Z",
-    "lastVerified": "2026-12-20T21:43:14.895Z",
+    "lastChecked": "2026-12-22T04:48:29.370Z",
+    "lastVerified": "2026-12-22T04:48:29.370Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seaql-sea-orm",
@@ -2175,12 +2175,12 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T22:05:29.890Z",
-    "lastVerified": "2026-12-21T22:05:29.890Z",
+    "lastChecked": "2026-12-22T04:48:30.797Z",
+    "lastVerified": "2026-12-22T04:48:30.797Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "18be77da29f45630af441f3d9ad0888db2d723b08bd404b8f7651264b755b5f0",
+    "contentHash": "a39b3d33a895f05e96d7918a971e70b4d0539616c8a621a270cd9b73ec8992a6",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -6028,9 +6028,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-20T13:11:18.975Z",
+    "lastChecked": "2026-12-22T04:48:16.836Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-20T13:11:18.975Z"
+    "lastVerified": "2026-12-22T04:48:16.836Z"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -6806,9 +6806,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-21T00:40:45.286Z",
+    "lastChecked": "2026-12-22T04:48:24.575Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-21T00:40:45.286Z"
+    "lastVerified": "2026-12-22T04:48:24.575Z"
   },
   "mariadb-server": {
     "name": "MariaDB/server",
@@ -10712,9 +10712,9 @@
   "damascenorafael-reminders-menubar": {
     "name": "reminders-menubar",
     "officialUrl": "https://github.com/DamascenoRafael/reminders-menubar",
-    "lastChecked": "2026-12-18T18:37:37.003Z",
+    "lastChecked": "2026-12-22T04:48:22.120Z",
     "revisionIdentifier": "f5330cb5",
-    "lastVerified": "2026-12-18T18:37:37.003Z"
+    "lastVerified": "2026-12-22T04:48:22.120Z"
   },
   "scrapy-plugins-scrapy-playwright": {
     "name": "scrapy-playwright",
@@ -13127,12 +13127,12 @@
     "officialUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T07:58:16.802Z",
-    "lastVerified": "2026-12-16T07:58:16.802Z",
+    "lastChecked": "2026-12-22T04:48:19.887Z",
+    "lastVerified": "2026-12-22T04:48:19.887Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
-    "contentHash": "3f4944adeea3ab3cddc61a6562f3effbce75a6c4d53e73670e8c9d2f83305427",
+    "contentHash": "f8e2190c4ca178d5f688c6d401140367c7cf642d4cb62380816daf92bed20c01",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

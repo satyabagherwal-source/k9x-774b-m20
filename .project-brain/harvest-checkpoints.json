@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T04:34:23.263Z",
+  "last_updated": "2026-12-22T04:48:32.739Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "18be77da29f45630af441f3d9ad0888db2d723b08bd404b8f7651264b755b5f0",
-      "verified_at": "2026-12-21T22:05:31.838Z",
+      "content_hash": "a39b3d33a895f05e96d7918a971e70b4d0539616c8a621a270cd9b73ec8992a6",
+      "verified_at": "2026-12-22T04:48:32.738Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T22:05:31.838Z"
+      "last_updated": "2026-12-22T04:48:32.738Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -15771,14 +15771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
-      "content_hash": "3f4944adeea3ab3cddc61a6562f3effbce75a6c4d53e73670e8c9d2f83305427",
-      "verified_at": "2026-12-16T07:58:18.041Z",
+      "content_hash": "f8e2190c4ca178d5f688c6d401140367c7cf642d4cb62380816daf92bed20c01",
+      "verified_at": "2026-12-22T04:48:21.107Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:58:18.041Z"
+      "last_updated": "2026-12-22T04:48:21.107Z"
     },
     "InternScience/Sage-A1.5": {
       "repository": "InternScience/Sage-A1.5",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T07:58:35.774Z",
+  "timestamp": "2026-12-22T04:48:37.653Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-xhtoken-spark-x2.6-4b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-xhtoken-spark-x2.6-4b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T07:58:35.774Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T04:48:37.653Z`  
 > **Learning ID**: `LEARN-EVO-hf-xhtoken-spark-x2.6-4b-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-xhtoken-s`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T07:58:16.975Z  
+> **Timestamp**: 2026-12-22T04:48:20.047Z  
 > **Learning ID**: `learn-huggingface-xhtoken-spark-x2-6-4b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:58:16.802Z  
+> **Harvest Timestamp**: 2026-12-22T04:48:19.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 22730 downloads | 1047 likes
+- **Stars / Engagement**: 18179 downloads | 1062 likes
 
 ---
 

@@ -20930,3 +20930,5 @@
 | `CYCLE-20261222-M02D` | `2026-12-22T04:34:21.013Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15392` | Yes (`f4a7d54a...`) |
 | `CYCLE-20261222-M1SF` | `2026-12-22T04:34:23.247Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15393` | Yes (`e819c751...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T04:34:58.587Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-58831AD2` [Domain H] | Yes (`1e057a4b...`) |
+| `CYCLE-20261222-409N` | `2026-12-22T04:48:21.083Z` | `XHToken/Spark-X2.6-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md` | Yes (`f8e2190c...`) |
+| `CYCLE-20261222-498X` | `2026-12-22T04:48:32.721Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15394` | Yes (`a39b3d33...`) |

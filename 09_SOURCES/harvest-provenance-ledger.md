@@ -20963,3 +20963,5 @@ Every entry in this ledger must capture:
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `4778e5f2` | Multi-dimensional audit evidence | 2026-12-22T04:34:21.019Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `8850e878` | Multi-dimensional audit evidence | 2026-12-22T04:34:23.253Z |
 | `learn-dom-h-58831ad2` | `project://projectdiscovery-nuclei` | `8850e878` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-22T04:34:58.587Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b` | `https://huggingface.co/XHToken/Spark-X2.6-4B` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-22T04:48:21.096Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `385835b6` | Multi-dimensional audit evidence | 2026-12-22T04:48:32.727Z |
