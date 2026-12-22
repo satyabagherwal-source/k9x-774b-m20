@@ -21084,3 +21084,6 @@
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T18:49:20.459Z` | `oven-sh-bun` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-87C65ED4` [Domain D] | Yes (`e2c5f423...`) |
 | `CYCLE-20261222-TKQA` | `2026-12-22T19:08:02.482Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`b7b6d702...`) |
 | `CYCLE-20261222-TN07` | `2026-12-22T19:08:05.431Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15491` | Yes (`a4341d65...`) |
+| `CYCLE-20261222-E4BD` | `2026-12-22T19:24:00.985Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`4cb82735...`) |
+| `CYCLE-20261222-E7D6` | `2026-12-22T19:24:04.938Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15492` | Yes (`27fe9790...`) |
+| `CYCLE-20261222-EDJ6` | `2026-12-22T19:24:12.930Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15493` | Yes (`ed60b494...`) |

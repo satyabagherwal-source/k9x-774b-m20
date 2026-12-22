@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "9e64781e",
+    "sourceVersion": "8394168b",
     "license": "AGPL-3.0",
-    "contentHash": "7cc614581c40be00cfbb237fd8a8af57e61127965da0004fd2639482dd697d48",
-    "lastHarvestedAt": "2026-12-21T14:45:56.239Z",
+    "contentHash": "ed60b494c232a15b3849e108b1762659aae83bb2fdc04acb6e3d19ac82f2a5e4",
+    "lastHarvestedAt": "2026-12-22T19:24:12.936Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "4d5208aa",
+    "sourceVersion": "a241f8b7",
     "license": "MIT",
-    "contentHash": "5d3aea4a763995ccfb77bb599233a4199e125d1492a42183e06c7a2bad942fd7",
-    "lastHarvestedAt": "2026-12-19T06:58:09.242Z",
+    "contentHash": "27fe9790746c9495b6bad9541861d3af5b4b72a1062d8de902043ab298b2360e",
+    "lastHarvestedAt": "2026-12-22T19:24:04.945Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -11745,8 +11745,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b-preview",
     "license": "Open-Source",
-    "contentHash": "ab41a718a4d94262cf5295495b07f5d5f1b8cd7cb59cb574117e89c1827a7ed7",
-    "lastHarvestedAt": "2026-12-16T21:34:31.416Z",
+    "contentHash": "4cb82735ab47e3809584a7b0b142adb9fd2b412177f4e0c1b837e2c18865b4b6",
+    "lastHarvestedAt": "2026-12-22T19:24:00.991Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview"
   },
   "hf-pyannote-speaker-diarization-3.1": {

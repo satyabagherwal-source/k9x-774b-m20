@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-MPY5",
-    "timestamp": "2026-12-20T05:27:33.341Z",
-    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-    "contentHash": "7d5f932c45f619545be01ab4ede7bd47bd1623f9626f28a2325413840dd63a25",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-MV7W",
-    "timestamp": "2026-12-20T05:27:40.172Z",
-    "repository": "mtkennerly/ludusavi",
-    "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "54d2329e750e29e90384a53c72801a2af7a60d6ec11d628ae928459de5281979",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-4GFL",
-    "timestamp": "2026-12-20T05:41:20.818Z",
-    "repository": "black-forest-labs/flux-3-image-klein",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-    "contentHash": "4188d4d8b5a04840d779106d6154dabc93a7669c806acf33b5f265f6750af754",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-4MLC",
     "timestamp": "2026-12-20T05:41:28.800Z",
     "repository": "software-mansion/react-native-reanimated",
@@ -7490,6 +7445,51 @@
     "repository": "astral-sh/uv",
     "learningId": "learn-github-astral-sh-uv",
     "contentHash": "a4341d65ada8da146888297aa746d7c55d36a02712549e61ce63939e260cec35",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-E4BD",
+    "timestamp": "2026-12-22T19:24:00.985Z",
+    "repository": "sensenova/SenseNova-Loop-9B-Preview",
+    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
+    "contentHash": "4cb82735ab47e3809584a7b0b142adb9fd2b412177f4e0c1b837e2c18865b4b6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-E7D6",
+    "timestamp": "2026-12-22T19:24:04.938Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "27fe9790746c9495b6bad9541861d3af5b4b72a1062d8de902043ab298b2360e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-EDJ6",
+    "timestamp": "2026-12-22T19:24:12.930Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "ed60b494c232a15b3849e108b1762659aae83bb2fdc04acb6e3d19ac82f2a5e4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

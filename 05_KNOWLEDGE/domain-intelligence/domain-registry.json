@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T19:08:23.298Z",
+  "last_updated": "2026-12-22T19:24:22.458Z",
   "total_records": 4643,
   "domains": {
     "A": {
@@ -17027,8 +17027,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "8da389e075f0d65f39c5774744239af583b60687fb37c95bf7716bd456f3f944",
-      "created_at": "2026-12-19T04:58:24.695Z"
+      "content_hash": "d6b8dfb665a5e3fc4cb6771a97f566dc440b190b0d6f5762e96932700098c857",
+      "created_at": "2026-12-22T19:24:13.934Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -17087,8 +17087,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "998d6c70995dd6e2a10aed5886fb50b74ed9cba51ed657446274ca113f70a4ab",
-      "created_at": "2026-12-19T04:58:35.591Z"
+      "content_hash": "caee68308287eb9c94030bec2f61c4b449175c40d98b0931354927086d009a0e",
+      "created_at": "2026-12-22T19:24:22.458Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -19525,8 +19525,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "ef57ad5c8f1f5225da85b370a428b7400ed507d76c8a9612c482faf06ac1f016",
-      "created_at": "2026-12-19T06:58:10.395Z"
+      "content_hash": "254327879fd41596b5164e53da14af2448d8d52e8773df730ac18926e92b18dc",
+      "created_at": "2026-12-22T19:24:06.130Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -19543,8 +19543,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "25473fdb53a80f8083702c77a2aa0e88128de699f3973cb84777528e56f7a1d9",
-      "created_at": "2026-12-19T06:58:30.463Z"
+      "content_hash": "14b25395fedafb5b8428e854ee04e4cceb93c0af9490600a3f421a512cbc7231",
+      "created_at": "2026-12-22T19:24:19.250Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -23648,8 +23648,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-research-knowledge-intelligence-sensenova.md",
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
-      "content_hash": "0f02912f2c19a1c2c4d076a757be2d3aab53d1224bfa5f3d96a5ebea67d5c809",
-      "created_at": "2026-12-16T21:34:31.852Z"
+      "content_hash": "f1cb9bed67512db1196eab32dbbc0c7abfcc178e6942a75d42446eee1ffe46d4",
+      "created_at": "2026-12-22T19:24:01.568Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants",
@@ -23708,8 +23708,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-learnings-research-knowledge-intelligence.md",
       "repository": "hf-sensenova-sensenova-loop-9b-preview-learnings",
-      "content_hash": "1b59e34cfa07e0eb85c1dd1ef48d32721163bf9b341edcb782276188ca1bf834",
-      "created_at": "2026-12-16T21:34:51.107Z"
+      "content_hash": "520e90d3cf002aaaa394b1056bca3b0b37ceb02a9f091feecd5e5128499e8cd2",
+      "created_at": "2026-12-22T19:24:20.673Z"
     },
     "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant",

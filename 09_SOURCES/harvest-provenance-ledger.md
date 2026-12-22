@@ -21117,3 +21117,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-87c65ed4` | `project://oven-sh-bun` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md` | 2026-12-22T18:49:20.459Z |
 | `learn-huggingface-xiaomi-research-xiaomi-ocr-0` | `https://huggingface.co/xiaomi-research/Xiaomi-OCR-0` | `hf-xiaomi-` | Multi-dimensional audit evidence | 2026-12-22T19:08:02.488Z |
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `43f00e4a` | Multi-dimensional audit evidence | 2026-12-22T19:08:05.437Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-22T19:24:00.991Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `a241f8b7` | Multi-dimensional audit evidence | 2026-12-22T19:24:04.945Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `8394168b` | Multi-dimensional audit evidence | 2026-12-22T19:24:12.936Z |
