@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "5bb9cab3",
+    "sourceVersion": "3dfbbd50",
     "license": "Apache-2.0",
-    "contentHash": "9cde709ff1d22534b00cf517e6f724f9b3a34d75933ca13bfe6943e2e61af10d",
-    "lastHarvestedAt": "2026-12-17T18:30:12.048Z",
+    "contentHash": "3a9dabfea8a3a946e4c428f1f33c149a89414834dcc115f4824c2af3eeef4607",
+    "lastHarvestedAt": "2026-12-22T09:58:05.552Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {
@@ -11295,8 +11295,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-3d-coder",
     "license": "Open-Source",
-    "contentHash": "4ad34603bc2bc0f901f30218b620e3ca52e8c17a172793ba4f96f5d8c4a9d65e",
-    "lastHarvestedAt": "2026-12-16T14:45:33.514Z",
+    "contentHash": "0acd6b7e8a0830df155fbd41710e8b4cd6fee136e04f5afdc19017dd562eec85",
+    "lastHarvestedAt": "2026-12-22T09:59:01.113Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder"
   },
   "agilerl-agilerl": {

@@ -20987,3 +20987,5 @@
 | `CYCLE-20261222-DUR3` | `2026-12-22T09:35:56.655Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15429` | Yes (`c1fe4f66...`) |
 | `CYCLE-20261222-DWNG` | `2026-12-22T09:35:59.116Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15430` | Yes (`9a3f378d...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T09:36:32.680Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-A6779D38` [Domain F] | Yes (`625d2c4e...`) |
+| `CYCLE-20261222-6C4Q` | `2026-12-22T09:58:05.546Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15431, Rule 15432, Rule 15433` | Yes (`3a9dabfe...`) |
+| `CYCLE-20261222-7J03` | `2026-12-22T09:59:01.107Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`0acd6b7e...`) |

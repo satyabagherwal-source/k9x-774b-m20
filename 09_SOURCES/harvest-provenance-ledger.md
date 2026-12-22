@@ -21020,3 +21020,5 @@ Every entry in this ledger must capture:
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `bca22474` | Multi-dimensional audit evidence | 2026-12-22T09:35:56.660Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `34a53e09` | Multi-dimensional audit evidence | 2026-12-22T09:35:59.121Z |
 | `learn-dom-f-a6779d38` | `project://restatedev-restate` | `c9ec13e6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-22T09:36:32.680Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `3dfbbd50` | Multi-dimensional audit evidence | 2026-12-22T09:58:05.552Z |
+| `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-22T09:59:01.113Z |

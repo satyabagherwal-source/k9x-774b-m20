@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T09:36:42.665Z",
+  "last_updated": "2026-12-22T09:59:12.500Z",
   "total_verified_learnings": 9384,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39597,
+  "total_items": 39603,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b9de8a42558fffbc2f1068b807fc53a029dd7a676f9f80acaace6fd4b24a9c8",
+      "content_hash": "d06d1893af44a66185d1502397df8012ac450029b4986c39680129429d7bb9cf",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T06:26:36.436Z"
+      "persisted_at": "2026-12-22T09:59:12.152Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c851fa6b7ffe417d16b5733c938efeea0c77328854a1f64c9b6548764c2a76dd",
+      "content_hash": "4c672244a7f29bbf5c24d4cff4bb72b7e03c825025db6609f4c5c6835f766e89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T06:26:36.781Z"
+      "persisted_at": "2026-12-22T09:59:12.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -302672,7 +302672,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-3d-coder",
-      "content_hash": "4ad34603bc2bc0f901f30218b620e3ca52e8c17a172793ba4f96f5d8c4a9d65e",
+      "content_hash": "0acd6b7e8a0830df155fbd41710e8b4cd6fee136e04f5afdc19017dd562eec85",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -302681,7 +302681,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T14:45:33.042Z",
+      "verified_at": "2026-12-22T09:59:00.584Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302698,9 +302698,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-3D-Coder Core Invariants",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-3d-coder",
-      "content_hash": "55816e165f72018dfe42dc42d0d730c3d4f0489a1f90a1797c796d36d88964fc",
+      "content_hash": "f1d34773c681d42cf68fc691db8268df253a6bc8f50a7b9550651662f1e29a37",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T14:45:33.936Z"
+      "persisted_at": "2026-12-22T09:59:01.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva",
@@ -302710,9 +302710,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-qwen3.5-4b-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbdeeccaacf08b377fea9d5aef292c8380fad3497d9cf73e43a9d2d44089f369",
+      "content_hash": "a854a635fe78fc5abc9ed80d218c7a356cb96062aca5bf16a2a1a7d7f5401d5d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T14:45:56.544Z"
+      "persisted_at": "2026-12-22T09:59:05.500Z"
     },
     "learn-huggingface-liquidai-lfm3-1-7b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
@@ -340522,8 +340522,8 @@
       "slug": "kube-rs-kube",
       "platform": "github",
       "source_url": "https://github.com/kube-rs/kube",
-      "source_version": "7ebcf95c",
-      "content_hash": "23b99c641842fdc5f4a29e8f1ffa00db07fa1555f329a516f756a9dece148a6e",
+      "source_version": "3dfbbd50",
+      "content_hash": "3a9dabfea8a3a946e4c428f1f33c149a89414834dcc115f4824c2af3eeef4607",
       "dossier_path": "07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
       "promoted_rules": [
@@ -340581,6 +340581,21 @@
           "number": 12467,
           "title": "Release pending scheduler items in FIFO order",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15431,
+          "title": "Finite Stream Termination Invariant on Asynchronous Shutdown Signals",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15432,
+          "title": "Mandatory Structural JSON Deserialization Barrier for Optional Kubernetes Webhook Payloads",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15433,
+          "title": "Fail-Closed CRD Multi-Version Schema Coherence and Single-Storage Pinning",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -340588,7 +340603,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T17:42:53.896Z",
+      "verified_at": "2026-12-22T09:58:05.072Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -340642,10 +340657,10 @@
       "relative_path": "08_VERIFICATION/kube-rs-kube-verification-protocol-empirical-defect-shield-for-kube-rs-kube.md",
       "title": "Verification Protocol: Empirical Defect Shield for kube-rs/kube",
       "repository": "kube-rs/kube",
-      "source_version": "5bb9cab3",
-      "content_hash": "53182b34846f6c8ed9810c287f261a5bf436fd5a9c3da2494b22ac38fff23cff",
+      "source_version": "3dfbbd50",
+      "content_hash": "d08dfe6ab2126dab1d87125ebaa0320c1a770a59b39320e7e0007d0ca280d6a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:30:13.200Z"
+      "persisted_at": "2026-12-22T09:58:07.868Z"
     },
     "rule-9816": {
       "learning_id": "rule-9816",
@@ -353272,9 +353287,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kube-rs-kube-learnings",
       "repository": "kube-rs-kube-learnings",
       "source_version": "HEAD",
-      "content_hash": "39042f3ee9b45bb31b51d4c0f5605e67e7ed00e2b99007ca1330cdd7624096c2",
+      "content_hash": "5e694b547481f1b90a1fcb045a7be204222262c336172a7e633f568669eda13f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:30:25.959Z"
+      "persisted_at": "2026-12-22T09:59:08.423Z"
     },
     "rule-10101": {
       "learning_id": "rule-10101",
@@ -360836,10 +360851,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "repository": "kube-rs/kube",
-      "source_version": "5bb9cab3",
-      "content_hash": "b65a66462030955562855c65b892177b5ed928d5656ba50079aec8feec2d25ca",
+      "source_version": "3dfbbd50",
+      "content_hash": "d2e4d4699b34e3b9f8bfdf8ac5b304ba472fd1de7fd97c98004d258a731351fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T18:30:12.871Z"
+      "persisted_at": "2026-12-22T09:58:07.384Z"
     },
     "rule-10286": {
       "learning_id": "rule-10286",
@@ -360887,9 +360902,9 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "repository": "kube-rs-kube-learnings",
       "source_version": "HEAD",
-      "content_hash": "8855ffed35631ee058bd1440b833320758c8a5134e8bd320413a2b563b9a4046",
+      "content_hash": "3a0b80a04a217d02679bae93f484784eefa402b7b2202ed9faf41a1b64db43c7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T18:30:25.726Z"
+      "persisted_at": "2026-12-22T09:59:07.978Z"
     },
     "rule-10287": {
       "learning_id": "rule-10287",
@@ -416029,9 +416044,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "95f88f464ec5f11f4cf794419b8508ff777ef609f34070bb44f1faf7d393eec1",
+      "content_hash": "b44321e3067025166c76bbd5ecd1f2d285e8cb02a9dcedacef2c2b806edd82bd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T06:26:36.033Z"
+      "persisted_at": "2026-12-22T09:59:11.757Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -536462,13 +536477,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MCHR-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7QUP-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2238f9f1e3264c5e44589abc1198ccbbc098c8721856ac7cb4604edd353749bf",
+      "content_hash": "a38bcf2bf3403c1f244c084e1a65cf9deef9b912d33073c4e85ae226eee2d05e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T06:26:35.585Z"
+      "persisted_at": "2026-12-22T09:59:11.283Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -556586,6 +556601,84 @@
       "content_hash": "76bcc396ef08270f81b4c73a5b48ef88b487db2ba048d241fab0b401f07c23ad",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T09:35:59.512Z"
+    },
+    "rule-15431": {
+      "learning_id": "rule-15431",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15431,
+      "title": "Finite Stream Termination Invariant on Asynchronous Shutdown Signals",
+      "source_url": "https://github.com/kube-rs/kube",
+      "source_version": "3dfbbd50",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T09:58:05.072Z"
+    },
+    "rule-15432": {
+      "learning_id": "rule-15432",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15432,
+      "title": "Mandatory Structural JSON Deserialization Barrier for Optional Kubernetes Webhook Payloads",
+      "source_url": "https://github.com/kube-rs/kube",
+      "source_version": "3dfbbd50",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T09:58:05.072Z"
+    },
+    "rule-15433": {
+      "learning_id": "rule-15433",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15433,
+      "title": "Fail-Closed CRD Multi-Version Schema Coherence and Single-Storage Pinning",
+      "source_url": "https://github.com/kube-rs/kube",
+      "source_version": "3dfbbd50",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T09:58:05.072Z"
+    },
+    "candidate_directive-finite-stream-termination-invariant-on-asynchronous-shutdown-signals": {
+      "item_id": "candidate_directive-finite-stream-termination-invariant-on-asynchronous-shutdown-signals",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7NA9-finite-stream-termination-invariant-on-asynchronous-shutdown-signals.md",
+      "title": "Finite Stream Termination Invariant on Asynchronous Shutdown Signals",
+      "repository": "kube-rs-kube-learnings",
+      "source_version": "HEAD",
+      "content_hash": "475571f40ee34eedfcf8b3e82ab5f38c4b17f81237c67bf36c59c6de4867ac36",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T09:59:06.659Z"
+    },
+    "candidate_directive-mandatory-structural-json-deserialization-barrier-for-optional-kubernetes-webhoo": {
+      "item_id": "candidate_directive-mandatory-structural-json-deserialization-barrier-for-optional-kubernetes-webhoo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7NA9-mandatory-structural-json-deserialization-barrier-for-optional-kubernetes-webhoo.md",
+      "title": "Mandatory Structural JSON Deserialization Barrier for Optional Kubernetes Webhook Payloads",
+      "repository": "kube-rs-kube-learnings",
+      "source_version": "HEAD",
+      "content_hash": "36f6d00057d5e56aac8da55d1708b7690911153bfa4f3090102b9b15dd273d21",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T09:59:07.097Z"
+    },
+    "candidate_directive-fail-closed-crd-multi-version-schema-coherence-and-single-storage-pinning": {
+      "item_id": "candidate_directive-fail-closed-crd-multi-version-schema-coherence-and-single-storage-pinning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7NAA-fail-closed-crd-multi-version-schema-coherence-and-single-storage-pinning.md",
+      "title": "Fail-Closed CRD Multi-Version Schema Coherence and Single-Storage Pinning",
+      "repository": "kube-rs-kube-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b207efaace4931824ecb1e81e01693b90d29fd59da100223deafd49befb921f6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T09:59:07.533Z"
     }
   },
   "ai-builder-brain": {

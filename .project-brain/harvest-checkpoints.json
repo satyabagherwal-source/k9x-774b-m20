@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T09:35:59.131Z",
+  "last_updated": "2026-12-22T09:59:01.126Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10326,14 +10326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kube-rs-kube",
-      "content_hash": "9cde709ff1d22534b00cf517e6f724f9b3a34d75933ca13bfe6943e2e61af10d",
-      "verified_at": "2026-12-17T18:30:12.059Z",
+      "content_hash": "3a9dabfea8a3a946e4c428f1f33c149a89414834dcc115f4824c2af3eeef4607",
+      "verified_at": "2026-12-22T09:58:05.564Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:30:12.059Z"
+      "last_updated": "2026-12-22T09:58:05.564Z"
     },
     "weaviate/weaviate": {
       "repository": "weaviate/weaviate",
@@ -16971,14 +16971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-      "content_hash": "4ad34603bc2bc0f901f30218b620e3ca52e8c17a172793ba4f96f5d8c4a9d65e",
-      "verified_at": "2026-12-16T14:45:33.532Z",
+      "content_hash": "0acd6b7e8a0830df155fbd41710e8b4cd6fee136e04f5afdc19017dd562eec85",
+      "verified_at": "2026-12-22T09:59:01.125Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T14:45:33.532Z"
+      "last_updated": "2026-12-22T09:59:01.125Z"
     },
     "AgileRL/AgileRL": {
       "repository": "AgileRL/AgileRL",

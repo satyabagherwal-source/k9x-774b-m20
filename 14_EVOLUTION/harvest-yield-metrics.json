@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T09:35:59.127Z",
-  "total_cycles_completed": 19701,
-  "total_learnings_persisted": 19701,
-  "total_rules_promoted": 16685,
+  "last_updated": "2026-12-22T09:59:01.121Z",
+  "total_cycles_completed": 19703,
+  "total_learnings_persisted": 19703,
+  "total_rules_promoted": 16688,
   "history": [
-    {
-      "timestamp": "2026-12-21T15:03:22.579Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T15:03:26.822Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T15:19:58.841Z",
       "repository": "apple/foundationdb",
@@ -1403,6 +1389,20 @@
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T09:58:05.560Z",
+      "repository": "kube-rs/kube",
+      "learningId": "learn-github-kube-rs-kube",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T09:59:01.121Z",
+      "repository": "ccore/Qwen3.5-4B-3D-Coder",
+      "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-A585",
-    "timestamp": "2026-12-19T20:53:53.525Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "c73a50e3685da244a8635fad58b8fddd1cefc7e6aeee14baa1401da55d45a2cb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-A8X2",
-    "timestamp": "2026-12-19T20:53:58.310Z",
-    "repository": "anshpay/simbox",
-    "learningId": "learn-github-anshpay-simbox",
-    "contentHash": "9767ae6eec8c7a77207804c3c80bf5242151a92f8d1f44d37c1fa0fc54d4535a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-AAAZ",
     "timestamp": "2026-12-19T20:54:00.107Z",
     "repository": "rook/rook",
@@ -7492,6 +7462,36 @@
     "contentHash": "9a3f378db9d0bbf1371b0a1c56f2af873ae8d07f678e63e98ba8978b56ea1934",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-6C4Q",
+    "timestamp": "2026-12-22T09:58:05.546Z",
+    "repository": "kube-rs/kube",
+    "learningId": "learn-github-kube-rs-kube",
+    "contentHash": "3a9dabfea8a3a946e4c428f1f33c149a89414834dcc115f4824c2af3eeef4607",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-7J03",
+    "timestamp": "2026-12-22T09:59:01.107Z",
+    "repository": "ccore/Qwen3.5-4B-3D-Coder",
+    "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
+    "contentHash": "0acd6b7e8a0830df155fbd41710e8b4cd6fee136e04f5afdc19017dd562eec85",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

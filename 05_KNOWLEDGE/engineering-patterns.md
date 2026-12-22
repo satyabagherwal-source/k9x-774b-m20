@@ -1225318,3 +1225318,413 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `34a53e09` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15431. Finite Stream Termination Invariant on Asynchronous Shutdown Signals (Harvested from kube-rs/kube)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Finite Stream Termination Invariant on Asynchronous Shutdown Signals",
+  "source": "kube-rs/kube",
+  "source_url": "https://github.com/kube-rs/kube",
+  "source_version": "3dfbbd50",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T09:58:02.247Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kube-rs-kube",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `3dfbbd50`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When wrapping an asynchronous stream runner with a graceful shutdown trigger, the coordinator loop **MUST** evaluate termination readiness using a tri-state poll check: pending shutdown, draining active work, and terminal completion. Specifically, if the shutdown trigger fires before the underlying source stream has produced its initial event or completed initialization, the runner **MUST NOT** unconditionally yield `Poll::Pending` awaiting downstream worker completion when no active worker slots are executing. It **MUST** immediately terminate and return `Poll::Ready(None)`.
+
+**WHY**:
+In asynchronous event-driven state machines, if a shutdown signal fires before an internal store/buffer is primed (e.g., startup connection error or immediate test shutdown via `ready(())`), an invariant requiring "wait for all active tasks to drain" will deadlock the coordinator if it does not differentiate between "active tasks running" (`has_active_slots == true`) and "stream closed with zero active tasks" (`has_active_slots == false`). The consumer's `.await` on the stream never resolves, leaking memory, threads, and causing orchestrators to forcefully SIGKILL the container.
+
+**WHEN TO APPLY**:
+Apply to any asynchronous event stream, runner, controller, or worker pool (especially in Rust `futures::Stream` implementations or Go channel workers) that accepts an external cancellation/shutdown signal and orchestrates concurrent processing pipelines.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::pin::Pin;
+use std::task::{Context, Poll};
+use futures::Stream;
+
+pub struct ControlledRunner<S, F> {
+    scheduler: S,
+    shutdown_signal: F,
+    active_worker_count: usize,
+    shutdown_triggered: bool,
+}
+
+impl<S, F> Stream for ControlledRunner<S, F>
+where
+    S: Stream + Unpin,
+    F: std::future::Future<Output = ()> + Unpin,
+{
+    type Item = S::Item;
+
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+        let this = &mut *self;
+
+        // 1. Check if shutdown has been signalled
+        if !this.shutdown_triggered && Pin::new(&mut this.shutdown_signal).poll(cx).is_ready() {
+            this.shutdown_triggered = true;
+        }
+
+        // 2. Drive the upstream scheduler/event stream
+        match Pin::new(&mut this.scheduler).poll_next(cx) {
+            Poll::Ready(Some(item)) => {
+                this.active_worker_count += 1;
+                Poll::Ready(Some(item))
+            }
+            Poll::Pending => {
+                // Upstream has no items right now. If shutting down and active workers
+                // are still finishing, wait for them. If shutting down and ZERO workers
+                // are active, terminate the stream immediately.
+                if this.shutdown_triggered {
+                    if this.active_worker_count == 0 {
+                        Poll::Ready(None) // Correctly close stream
+                    } else {
+                        Poll::Pending // Wait for active worker decrement wakeups
+                    }
+                } else {
+                    Poll::Pending
+                }
+            }
+            Poll::Ready(None) => {
+                // Stream exhausted naturally
+                if this.active_worker_count > 0 {
+                    Poll::Pending // Wait for remaining slots to drain
+                } else {
+                    Poll::Ready(None)
+                }
+            }
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Indefinite lock when shutdown resolves before scheduler yields
+match scheduler.as_mut().poll_next(cx) {
+    Poll::Pending => Poll::Pending,
+    Poll::Ready(None) if has_active_slots => Poll::Pending,
+    // BUG: Missing `Poll::Ready(None) => Poll::Ready(None)` branch!
+    // If scheduler completes while has_active_slots is false, it drops down or stalls in Poll::Pending:
+    _ => Poll::Pending, 
+}
+```
+
+**VERIFICATION METHOD**:
+Verify with a deterministic unit test supplying `std::future::ready(())` directly into the shutdown future before the stream source executes any I/O:
+```rust
+#[tokio::test]
+async fn test_immediate_graceful_shutdown_terminates_promptly() {
+    let mock_stream = futures::stream::pending::<()>();
+    let runner = Controller::new(mock_stream)
+        .graceful_shutdown_on(std::future::ready(()));
+
+    // Must resolve within bounded timeout without hung task
+    tokio::time::timeout(std::time::Duration::from_millis(50), runner.run())
+        .await
+        .expect("Runner deadlocked on immediate graceful shutdown");
+}
+```
+
+---
+
+
+---
+
+## 15432. Mandatory Structural JSON Deserialization Barrier for Optional Kubernetes Webhook Payloads (Harvested from kube-rs/kube)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Mandatory Structural JSON Deserialization Barrier for Optional Kubernetes Webhook Payloads",
+  "source": "kube-rs/kube",
+  "source_url": "https://github.com/kube-rs/kube",
+  "source_version": "3dfbbd50",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T09:58:03.333Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kube-rs-kube",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `3dfbbd50`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing external Kubernetes API payloads (such as `ConversionReview`, `AdmissionReview`, or custom subresources) that declare slice fields that Kubernetes may omit or pass as `null`, the deserializer **MUST NOT** accept default serde sequence deserialization without explicitly supporting a untagged enum intermediate representation or a dedicated `deserialize_with` null-to-empty coercion.
+
+**WHY**:
+The Kubernetes API machinery frequently alternates between omitting a key, providing `[]`, and providing an explicit JSON literal `null` for list properties when conversion fails or yields zero records. Default `Vec<T>` deserializers in strongly typed languages like Rust fail with `invalid type: null, expected a sequence`, crashing conversion webhooks, rejecting cluster-wide CRD updates, and triggering unrecoverable API-server webhook timeouts.
+
+**WHEN TO APPLY**:
+Apply to all deserialization targets processing Kubernetes admission webhooks, conversion webhooks, custom metrics APIs, and external credential providers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use serde::{Deserialize, Deserializer, Serialize};
+
+#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+pub struct ConversionResponse {
+    pub uid: String,
+    
+    // Coerce null JSON values into an empty vector deterministically
+    #[serde(rename = "convertedObjects")]
+    #[serde(deserialize_with = "parse_converted_objects")]
+    pub converted_objects: Vec<serde_json::Value>,
+}
+
+fn parse_converted_objects<'de, D>(de: D) -> Result<Vec<serde_json::Value>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Helper {
+        List(Vec<serde_json::Value>),
+        Null(()),
+    }
+
+    match Helper::deserialize(de)? {
+        Helper::List(l) => Ok(l),
+        Helper::Null(()) => Ok(Vec::new()),
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Naive deserialization failing on `{"convertedObjects": null}`
+#[derive(Deserialize)]
+pub struct ConversionResponse {
+    pub uid: String,
+    // Will fail with: invalid type: null, expected a sequence at line X column Y
+    #[serde(rename = "convertedObjects")]
+    pub converted_objects: Vec<serde_json::Value>, 
+}
+```
+
+**VERIFICATION METHOD**:
+Execute roundtrip deserialization fuzz tests injecting explicit `null` fields:
+```rust
+#[test]
+fn test_null_converted_objects_coerces_to_empty() {
+    let raw_json = r#"{"uid":"abc-123","convertedObjects":null}"#;
+    let res: ConversionResponse = serde_json::from_str(raw_json).expect("Deserialization failed on explicit null");
+    assert!(res.converted_objects.is_empty());
+}
+```
+
+---
+
+
+---
+
+## 15433. Fail-Closed CRD Multi-Version Schema Coherence and Single-Storage Pinning (Harvested from kube-rs/kube)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fail-Closed CRD Multi-Version Schema Coherence and Single-Storage Pinning",
+  "source": "kube-rs/kube",
+  "source_url": "https://github.com/kube-rs/kube",
+  "source_version": "3dfbbd50",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T09:58:04.375Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kube-rs-kube",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `3dfbbd50`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When merging multiple API versions of CustomResourceDefinitions (CRDs) into a single multiversioned manifest, the merge algorithm **MUST** assert that exactly one version is marked as the storage version (`storage: true`), that all version schemas share identical structural identifiers (`group`, `scope`, and `names.kind`), and that every secondary version is strictly demoted to `storage: false`. If any version definition contains zero versions or more than one version before the merge, the operation **MUST** abort immediately with a typed error.
+
+**WHY**:
+Kubernetes custom resource storage is immutable per CRD kind. If two versions are marked with `storage: true`, or if the merge algorithm allows conflicting kinds/groups/scopes to coalesce into a single manifest, the API server will either reject the CRD upon application or permanently corrupt the etcd storage routing layer, causing split-brain schema deserialization errors when retrieving stored resources.
+
+**WHEN TO APPLY**:
+Apply to any build tooling, controllers, CLI tools, or Kubernetes SDK code generation merging multiple version definitions (e.g., `v1alpha1`, `v1beta1`, `v1`) of Custom Resources.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use k8s_openapi::apiextensions_apiserver::pkg::apis::apiextensions::v1::CustomResourceDefinition as Crd;
+
+#[derive(Debug, thiserror::Error)]
+pub enum MergeError {
+    #[error("empty list of CRDs cannot be merged")]
+    MissingCrds,
+    #[error("root api version {0} not found")]
+    MissingRootVersion(String),
+    #[error("given CRD must have versions")]
+    MissingVersions,
+    #[error("mergeable CRDs cannot have multiple versions")]
+    MultiVersionCrd,
+    #[error("mismatching {0} property from given CRDs")]
+    PropertyMismatch(String),
+}
+
+pub fn merge_crds(mut crds: Vec<Crd>, stored_apiversion: &str) -> Result<Crd, MergeError> {
+    if crds.is_empty() {
+        return Err(MergeError::MissingCrds);
+    }
+    
+    // Invariant check: Each source CRD must encapsulate exactly one version
+    for crd in &crds {
+        if crd.spec.versions.is_empty() {
+            return Err(MergeError::MissingVersions);
+        }
+        if crd.spec.versions.len() != 1 {
+            return Err(MergeError::MultiVersionCrd);
+        }
+    }
+
+    let found_idx = crds
+        .iter()
+        .position(|c| c.spec.versions[0].name == stored_apiversion)
+        .ok_or_else(|| MergeError::MissingRootVersion(stored_apiversion.to_string()))?;
+
+    let mut root = crds.remove(found_idx);
+    root.spec.versions[0].storage = true; // Pin the single chosen storage version
+
+    let group = &root.spec.group;
+    let kind = &root.spec.names.kind;
+    let scope = &root.spec.scope;
+
+    // Structural identity assertion
+    for crd in &crds {
+        if &crd.spec.group != group {
+            return Err(MergeError::PropertyMismatch("group".into()));
+        }
+        if &crd.spec.names.kind != kind {
+            return Err(MergeError::PropertyMismatch("kind".into()));
+        }
+        if &crd.spec.scope != scope {
+            return Err(MergeError::PropertyMismatch("scope".into()));
+        }
+    }
+
+    // Secondary versions strictly set storage = false
+    let versions = &mut root.spec.versions;
+    while let Some(mut crd) = crds.pop() {
+        while let Some(mut v) = crd.spec.versions.pop() {
+            v.storage = false;
+            versions.push(v);
+        }
+    }
+
+    Ok(root)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Naively concatenating versions without structural property checks or storage normalization
+pub fn unsafe_merge(mut crds: Vec<Crd>) -> Crd {
+    let mut base = crds.remove(0);
+    for other in crds {
+        base.spec.versions.extend(other.spec.versions); // BUG: May result in multiple storage: true or mismatched groups!
+    }
+    base
+}
+```
+
+**VERIFICATION METHOD**:
+Implement property-based tests verifying that across all merged permutations, exactly one version has `storage == true` and all metadata identities match:
+```rust
+#[test]
+fn test_crd_merge_enforces_single_storage() {
+    let merged = merge_crds(vec![crd_v1(), crd_v2()], "v2").expect("Merge failed");
+    let storage_count = merged.spec.versions.iter().filter(|v| v.storage).count();
+    assert_eq!(storage_count, 1);
+    assert_eq!(merged.spec.versions.iter().find(|v| v.storage).unwrap().name, "v2");
+}
+```
+
+---

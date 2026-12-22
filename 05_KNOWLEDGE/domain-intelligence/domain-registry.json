@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T09:36:42.337Z",
+  "last_updated": "2026-12-22T09:59:11.757Z",
   "total_records": 4617,
   "domains": {
     "A": {
@@ -31204,8 +31204,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4b-3d.md",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
-      "content_hash": "55816e165f72018dfe42dc42d0d730c3d4f0489a1f90a1797c796d36d88964fc",
-      "created_at": "2026-12-16T14:45:33.936Z"
+      "content_hash": "f1d34773c681d42cf68fc691db8268df253a6bc8f50a7b9550651662f1e29a37",
+      "created_at": "2026-12-22T09:59:01.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva",
@@ -31213,8 +31213,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-learnings-research-knowledge-intelligence-hf-ccore-.md",
       "repository": "hf-ccore-qwen3.5-4b-3d-coder-learnings",
-      "content_hash": "dbdeeccaacf08b377fea9d5aef292c8380fad3497d9cf73e43a9d2d44089f369",
-      "created_at": "2026-12-16T14:45:56.544Z"
+      "content_hash": "a854a635fe78fc5abc9ed80d218c7a356cb96062aca5bf16a2a1a7d7f5401d5d",
+      "created_at": "2026-12-22T09:59:05.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants",
@@ -44678,8 +44678,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "b65a66462030955562855c65b892177b5ed928d5656ba50079aec8feec2d25ca",
-      "created_at": "2026-12-17T18:30:12.871Z"
+      "content_hash": "d2e4d4699b34e3b9f8bfdf8ac5b304ba472fd1de7fd97c98004d258a731351fa",
+      "created_at": "2026-12-22T09:58:07.384Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -44729,8 +44729,8 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-learnings-technical-construction-intelligence-kube-rs-kube-learning.md",
       "repository": "kube-rs-kube-learnings",
-      "content_hash": "8855ffed35631ee058bd1440b833320758c8a5134e8bd320413a2b563b9a4046",
-      "created_at": "2026-12-17T18:30:25.726Z"
+      "content_hash": "3a0b80a04a217d02679bae93f484784eefa402b7b2202ed9faf41a1b64db43c7",
+      "created_at": "2026-12-22T09:59:07.978Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -55406,8 +55406,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "95f88f464ec5f11f4cf794419b8508ff777ef609f34070bb44f1faf7d393eec1",
-      "created_at": "2026-12-22T06:26:36.033Z"
+      "content_hash": "b44321e3067025166c76bbd5ecd1f2d285e8cb02a9dcedacef2c2b806edd82bd",
+      "created_at": "2026-12-22T09:59:11.757Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
