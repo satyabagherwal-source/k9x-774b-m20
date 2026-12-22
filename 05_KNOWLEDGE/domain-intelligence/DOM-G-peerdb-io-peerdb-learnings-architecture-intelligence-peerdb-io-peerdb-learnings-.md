@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T03:50:02.752Z",
+  "timestamp": "2026-12-22T21:38:46.170Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-peerdb-io-peerdb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [peerdb-io-peerdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T03:50:02.752Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T21:38:46.170Z`  
 > **Learning ID**: `LEARN-EVO-peerdb-io-peerdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from peerdb-io-peerdb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `e62cbe0d`  
+> **Source Version**: `1d001527`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T03:49:54.689Z  
+> **Timestamp**: 2026-12-22T21:38:32.816Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T03:49:54.682Z  
+> **Harvest Timestamp**: 2026-12-22T21:38:32.811Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3341 stars
+- **Stars / Engagement**: 3346 stars
 
 ---
 
@@ -1301,6 +1301,11 @@ import (
 const (
 	classRelation = "pg_class"
 	classType     = "pg_type"
+	// classFunction and classSequence states are those of the functions and sequences replicated
+	// relations depended on, which replication ensured on the destination: only those are changed
+	// and dropped there, not another object the destination has under the same name
+	classFunction = "pg_proc"
+	classSequence = "pg_sequence"
 )
 
 type objectKey struct {
@@ -1322,7 +1327,7 @@ type stateUpdate struct {
 	key   objectKey
 }
 
-func getState[T TableState | TypeState](s objectStates, class string, oid OID) (*T, error) {
+func getState[T TableState | TypeState | FunctionState | SequenceState](s objectStates, class string, oid OID) (*T, error) {
 	raw, ok := s[objectKey{class: class, oid: oid}]
 	if !ok {
 		return nil, nil
@@ -1334,7 +1339,7 @@ func getState[T TableState | TypeState](s objectStates, class string, oid OID) (
 	return &state, nil
 }
 
-func setState[T TableState | TypeState](s objectStates, class string, oid OID, state *T) (stateUpdate, error) {
+func setState[T TableState | TypeState | FunctionState | SequenceState](s objectStates, class string, oid OID, state *T) (stateUpdate, error) {
 	key := objectKey{class: class, oid: oid}
 	if state == nil {
 		return s.remove(key), nil
@@ -1361,6 +1366,26 @@ func (s objectStates) remove(key objectKey) stateUpdate {
 // A baseline message only updates the stored state.
 func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
 	var updates []stateUpdate
+	functionOID := func(f *FunctionState) OID { return f.OID }
+	sequenceOID := func(q *SequenceState) OID { return q.OID }
+	var droppedFunctions, droppedSequences []OID
+	for i := range msg.Dropped {
+		switch d := &msg.Dropped[i]; {
+		case d.ClassID == classFunction:
+			droppedFunctions = append(droppedFunctions, d.ObjID)
+		case d.ObjectType == "sequence":
+			droppedSequences = append(droppedSequences, d.ObjID)
+		}
+	}
+	var err error
+	if msg.managedFunctions, err = managedStates[FunctionState](states, classFunction,
+		append(oidsOf(msg.Functions, functionOID), droppedFunctions...)); err != nil {
+		return nil, err
+	}
+	if msg.managedSequences, err = managedStates[SequenceState](states, classSequence,
+		append(oidsOf(msg.Sequences, sequenceOID), droppedSequences...)); err != nil {
+		return nil, err
+	}
 
 	switch msg.Scope {
 	case ScopeACL:
@@ -1463,7 +1488,27 @@ func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
 			return nil, err
 		}
 		updates = append(updates, u)
+		if change.Post != nil {
+			fu, err := storeDepended(states, classFunction, change.Post.DependsOn.Functions, functionOID)
+			if err != nil {
+				return nil, err
+			}
+			su, err := storeDepended(states, classSequence, change.Post.DependsOn.Sequences, sequenceOID)
+			if err != nil {
+				return nil, err
+			}
+			updates = append(append(updates, fu...), su...)
+		}
 	}
+	fu, err := updateManaged(states, classFunction, msg.managedFunctions, msg.Functions, functionOID, droppedFunctions)
+	if err != nil {
+		return nil, err
+	}
+	su, err := updateManaged(states, classSequence, msg.managedSequences, msg.Sequences, sequenceOID, droppedSequences)
+	if err != nil {
+		return nil, err
+	}
+	updates = append(append(updates, fu...), su...)
 	for i := range msg.Types {
 		change := &msg.Types[i]
 		pre, err := getState[TypeState](states, classType, change.OID)
@@ -1494,121 +1539,69 @@ func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
 	return updates, nil
 }
 
+// managedStates returns the stored states of the objects among oids, before the message adds
+// any: the ones replication manages.
+func managedStates[T FunctionState | SequenceState](states objectStates, class string, oids []OID) (map[OID]*T, error) {
+	managed := make(map[OID]*T)
+	for _, oid := range oids {
+		state, err := getState[T](states, class, oid)
+		if err != nil {
+			return nil, err
+		}
+		if state != nil {
+			managed[oid] = state
+		}
+	}
+	return managed, nil
+}
+
+// storeDepended stores the objects a relation depends on that have no stored state. A stored
+// state is newer than the relation's copy, which the source reads without locking the object.
+func storeDepended[T FunctionState | SequenceState](states objectStates, class string, deps []T, oid func(*T) OID) ([]stateUpdate, error) {
+	var updates []stateUpdate
+	for i := range deps {
+		if _, ok := states[objectKey{class: class, oid: oid(&deps[i])}]; ok {
+			continue
+		}
+		u, err := setState(states, class, oid(&deps[i]), &deps[i])
+		if err != nil {
+			return nil, err
+		}
+		updates = append(updates, u)
+	}
+	return updates, nil
+}
+
+// updateManaged stores the new state of the managed objects a message changes, and forgets the
+// managed objects it drops.
+func updateManaged[T FunctionState | SequenceState](
+	states objectStates, class string, managed map[OID]*T, posts []T, oid func(*T) OID, dropped []OID,
+) ([]stateUpdate, error) {
+	var updates []stateUpdate
+	for i := range posts {
+		if _, ok := managed[oid(&posts[i])]; !ok {
+			continue
+		}
+		u, err := setState(states, class, oid(&posts[i]), &posts[i])
+		if err != nil {
+			return nil, err
+		}
+		updates = append(updates, u)
+	}
+	for _, d := range dropped {
+		if _, ok := managed[d]; ok {
+			updates = append(updates, states.remove(objectKey{class: class, oid: d}))
+		}
+	}
+	return updates, nil
+}
+
 // updateParents adds a change of the stored parent to messages that move a child into or out of
 // it and do not describe the parent: CREATE TABLE ... PARTITION OF, [NO] INHERIT, DROP TABLE and
 // renames report only the child. The parent's list of children is what the planner diffs.
 func updateParents(msg *Message, states objectStates) error {
 	described := make(map[OID]int, len(msg.Tables))
-	for i, tc := range msg.Tables {
-		described[tc.OID] = i
-	}
-	synthesized := make(map[OID]bool)
-	for i := range len(msg.Tables) {
-		if synthesized[msg.Tables[i].OID] {
-			continue
-		}
-		child := msg.Tables[i]
-		pre := child.Pre
-		if pre == nil {
-			var err error
-			if pre, err = getState[TableState](states, classRelation, child.OID); err != nil {
-				return err
-			}
-		}
-		var parents []OID
-		for _, state := range []*TableState{pre, child.Post} {
-			if state == nil {
-				continue
-			}
-			for _, ref := range state.Parents {
-				if !slices.Contains(parents, ref.OID) {
-					parents = append(parents, ref.OID)
-				}
-			}
-		}
-		for _, parent := range parents {
-			j, ok := described[parent]
-			if ok && !synthesized[parent] {
-				continue // the source described it as the statement left it
-			}
-			var current *TableState
-			if ok {
-				current = msg.Tables[j].Post
-			} else {
-				stored, err := getState[TableState](states, classRelation, parent)
-				if err != nil {
-					return err
-				}
-				if stored == nil {
-					continue
-				}
-				if current, err = copyTableState(stored); err != nil {
-					return err
-				}
-				msg.Tables = append(msg.Tables, TableChange{OID: parent, Pre: stored, Post: current})
-				j = len(msg.Tables) - 1
-				described[parent], synthesized[parent] = j, true
-			}
-			children := slices.DeleteFunc(slices.Clone(current.Children), func(c ChildRef) bool { return c.OID == child.OID })
-			if child.Post != nil && slices.ContainsFunc(child.Post.Parents, func(r RelRef) bool { return r.OID == parent }) {
-				children = append(children, ChildRef{
-					OID: child.OID, Schema: child.Post.Schema, Name: child.Post.Name, Bound: child.Post.PartitionBound,
-				})
-				slices.SortFunc(children, func(a, b ChildRef) int { return cmp.Compare(a.OID, b.OID) })
-			}
-			current.Children = children
-		}
-	}
-	// a parent whose children did not change needs no change
-	msg.Tables = slices.DeleteFunc(msg.Tables, func(tc TableChange) bool {
-		return synthesized[tc.OID] && slices.EqualFunc(tc.Pre.Children, tc.Post.Children, func(a, b ChildRef) bool {
-			return a.OID == b.OID && a.Schema == b.Schema && a.Name == b.Name && eqPtr(a.Bound, b.Bound)
-		})
-	})
-	return nil
-}
-
-// refreshDependencies replaces the types a message's relations depend on with their stored
-// state. The source reads dependencies without locking them, so a statement can read a type
-// before another transaction changes it (ALTER TYPE ... RENAME VALUE) and commit after it: its
-// snapshot is then older than the stream, and ensuring it would bring back what the change
-// removed. The stored state has every change that committed before the message, so it is never
-// older than the snapshot.
-func refreshDependencies(msg *Message, states objectStates) error {
-	for i := range msg.Tables {
-		post := msg.Tables[i].Post
-		if post == nil {
-			continue
-		}
-		for j := range post.DependsOn.Types {
-			dep := &post.DependsOn.Types[j]
-			stored, err := getState[TypeState](states, classType, dep.OID)
-			if err != nil {
-				return err
-			}
-			if stored != nil {
-				*dep = *stored
-			}
-		}
-	}
-	return nil
-}
-
-// keepUnserializedState keeps, in a message's post state, the stored state of what DDL on the
-// table can change without being ordered against the message. For a message from a REPEATABLE
-// READ or SERIALIZABLE transaction, that is the indexes: its snapshot can predate a CREATE INDEX
-// or DROP INDEX (neither is ordered with other DDL), so it only changes the indexes its own
-// statement created, altered, dropped or rebuilt.
-func keepUnserializedState(msg *Message, pre, post *TableState) {
-	keepACL(pre, post)
-	if !msg.Snapshot {
-		return
-	}
-	own := createdIndexes(msg)
-	dropped := make(map[OID]struct{})
-	for i := range msg.Dropped {
-		if msg.Dropped[i].ObjectType == "index" {
-
+	for i, tc := range msg.T
 ```
 
 ### Core Architecture Module: `flow/connectors/utils/autoenv.go`
@@ -1656,354 +1649,372 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca064b4f` (2026-12-17)
-**Commit Message**: fix(postgres): validate SELECT on child tables before snapshot (#5060)
+### Incident Patch 1: `1d001527` (2026-12-22)
+**Commit Message**: DBI-1240: Do not fail with 500 when pulling CDC table total counts stats (#5266)
 
-DBI-1322
+Endpoint providing stats on pipes that might not have been provisioned
+in ClickPipes context don't fail with 500 errors anymore, instead they
+are returned as empty objects.
 
-With CTID block partitioning, snapshots of partitioned and inherited
-tables read each child table directly, and children don't inherit the
-parent's grants. Validation only probed the parent, so mirrors and
-resyncs passed validation and then retried on `permission denied
-(42501)` for every unreadable child.
-
-- For each table whose snapshot uses CTID block partitioning,
-`CheckSourceTables` checks every non-partitioned descendant for USAGE on
-its schema and SELECT on the table or the selected columns. Other
-snapshots read through the parent and are skipped: PG < 14, compressed
-hypertables, custom partition keys, a single-partition override, or CTID
-partitioning disabled.
-- `GetQRepPartitions` and validation share the default partition key
-logic and the partitioning predicate, now in `flow/pkg/postgres`.
-- One recursive catalog query that only expands tables with
-`relhassubclass`. Stress-tested on PG 12 and PG 18: under 1s cold with
-1003 roots and about 19.5k unreadable children.
-- Mirror creation, resync and table-level resync all run the check
-through `ValidateMirrorSource`.
+Closes: https://linear.app/clickhouse/issue/DBI-1240
 
 ---------
 
-Co-authored-by: 
+Co-authored-by: Gheorghe Pucea <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `flow/connectors/postgres/cdc.go` (modified, +1/-1)
+**File**: `flow/cmd/mirror_status.go` (modified, +2/-2)
 ```diff
-@@ -163,7 +163,7 @@ func (c *PostgresConnector) NewPostgresCDCSource(ctx context.Context, cdcConfig
- 	if err != nil {
- 		return nil, fmt.Errorf("error getting major version: %w", err)
+@@ -734,10 +734,10 @@ func (h *FlowRequestHandler) CDCTableTotalCounts(
+ 	req *protos.CDCTableTotalCountsRequest,
+ ) (*protos.CDCTableTotalCountsResponse, APIError) {
+ 	config, err := h.getFlowConfigFromCatalog(ctx, req.FlowJobName)
+-	if err != nil {
++	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+ 		return nil, NewInternalApiError(fmt.Errorf("unable to get flow config: %w", err))
  	}
--	if majorVersion >= shared.POSTGRES_13 {
-+	if majorVersion >= pkg_pg.POSTGRES_13 {
- 		if err := c.conn.QueryRow(ctx,
- 			"SELECT COALESCE(pubviaroot, false) FROM pg_publication WHERE pubname=$1",
- 			cdcConfig.Publication,
+-	if config.GetBigqueryCdcConfig() != nil {
++	if config != nil && config.GetBigqueryCdcConfig() != nil {
+ 		state, apiErr := h.GetQueryCDCReplicationState(ctx, &protos.GetQueryCDCReplicationStateRequest{
+ 			FlowJobName: req.FlowJobName,
+ 		})
 ```
 
-**File**: `flow/connectors/postgres/client.go` (modified, +11/-10)
+**File**: `flow/e2e/api_suite.go` (modified, +13/-0)
 ```diff
-@@ -18,6 +18,7 @@ import (
- 	"github.com/PeerDB-io/peerdb/flow/internal"
- 	"github.com/PeerDB-io/peerdb/flow/model"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
- )
-@@ -297,19 +298,19 @@ func getSlotInfo(
- 	peerdbManagedOnly bool,
- 	customSlotNames []string,
- ) ([]*protos.SlotInfo, error) {
--	pgversion, err := shared.GetMajorVersion(ctx, conn)
-+	pgversion, err := pkg_pg.GetMajorVersion(ctx, conn)
- 	if err != nil {
- 		return nil, err
- 	}
- 	walStatusSelect := "prs.wal_status"
- 	safeWalSizeSelect := "prs.safe_wal_size"
--	if pgversion < shared.POSTGRES_13 {
-+	if pgversion < pkg_pg.POSTGRES_13 {
- 		walStatusSelect = "'unknown'"
- 		safeWalSizeSelect = "NULL::bigint"
- 	}
- 
- 	ldwMBSelect := "NULL::bigint"
--	if pgversion >= shared.POSTGRES_13 {
-+	if pgversion >= pkg_pg.POSTGRES_13 {
- 		ldwMBSelect = `(
- 			SELECT (pg_size_bytes(setting || COALESCE(unit,'')) / 1024 / 1024)::bigint
- 			FROM pg_settings WHERE name='logical_decoding_work_mem'
-@@ -323,7 +324,7 @@ func getSlotInfo(
- 		NULL::bigint
- 	`
- 	statsJoin := ""
--	if pgversion >= shared.POSTGRES_14 {
-+	if pgversion >= pkg_pg.POSTGRES_14 {
- 		statsSelect = `
- 			EXTRACT(EPOCH FROM psrs.stats_reset)::bigint,
- 			psrs.spill_txns,
-@@ -553,7 +554,7 @@ func (c *PostgresConnector) CreatePublication(
- 		return fmt.Errorf("[publication-creation] error checking Postgres version: %w", err)
- 	}
- 	var pubViaRootString string
--	if pgversion >= shared.POSTGRES_13 {
-+	if pgversion >= pkg_pg.POSTGRES_13 {
- 		pubViaRootString = " WITH(publish_via_partition_root=true)"
- 	}
- 	// Create the publication to help filter changes only for the given tables
-@@ -629,7 +630,7 @@ func (c *PostgresConnector) createSlotAndPublication(
- 				return model.SetupReplicationResult{}, fmt.Errorf("[slot] error checking if in recovery: %w", err)
- 			}
- 
--			if pgversion >= shared.POSTGRES_17 && !isInRecovery {
-+			if pgversion >= pkg_pg.POSTGRES_17 && !isInRecovery {
- 				optionsString = " (FAILOVER 'true')"
- 			}
- 		}
-@@ -652,14 +653,14 @@ func (c *PostgresConnector) createSlotAndPublication(
- 				Conn:             nil,
- 				SlotName:         res.SlotName,
- 				SnapshotName:     "",
--				SupportsTIDScans: pgversion >= shared.POSTGRES_13,
-+				SupportsTIDScans: pgversion >= pkg_pg.POSTGRES_13,
- 			}, nil
- 		}
- 		return model.SetupReplicationResult{
- 			Conn:             conn,
- 			SlotName:         res.SlotName,
- 			SnapshotName:     res.SnapshotName,
--			SupportsTIDScans: pgversion >= shared.POSTGRES_13,
-+			SupportsTIDScans: pgversion >= pkg_pg.POSTGRES_13,
- 		}, nil
- 	} else {
- 		c.logger.Info("Replication slot already exists", slog.String("slot", slot))
-@@ -783,9 +784,9 @@ func (c *PostgresConnector) jobMetadataExists(ctx context.Context, jobName strin
- 	return result.Bool, nil
+@@ -3652,6 +3652,19 @@ func (s APITestSuite) TestTotalRowsSyncedByMirror() {
+ 	RequireEnvCanceled(s.t, env)
  }
  
--func (c *PostgresConnector) MajorVersion(ctx context.Context) (shared.PGVersion, error) {
-+func (c *PostgresConnector) MajorVersion(ctx context.Context) (pkg_pg.PGVersion, error) {
- 	if c.pgVersion == 0 {
--		pgVersion, err := shared.GetMajorVersion(ctx, c.conn)
-+		pgVersion, err := pkg_pg.GetMajorVersion(ctx, c.conn)
- 		if err != nil {
- 			return 0, err
- 		}
++func (s APITestSuite) TestCDCTableTotalCountsMirrorNotCreated() {
++	tableStats, err := s.CDCTableTotalCounts(s.t.Context(), &protos.CDCTableTotalCountsRequest{
++		FlowJobName: "test_counts_not_created_" + s.suffix,
++	})
++	require.NoError(s.t, err)
++	require.NotNil(s.t, tableStats.TotalData)
++	require.Equal(s.t, int64(0), tableStats.TotalData.TotalCount)
++	require.Equal(s.t, int64(0), tableStats.TotalData.InsertsCount)
++	require.Equal(s.t, int64(0), tableStats.TotalData.UpdatesCount)
++	require.Equal(s.t, int64(0), tableStats.TotalData.DeletesCount)
++	require.Empty(s.t, tableStats.TablesData)
++}
++
+ func (s APITestSuite) TestSettings() {
+ 	newValue := "90"
+ 	firstResponse, err := s.GetDynamicSettings(s.t.Context(), &protos.GetDynamicSettingsRequest{})
 ```
 
-**File**: `flow/connectors/postgres/ddl/source.go` (modified, +3/-2)
+---
+
+### Incident Patch 2: `8c5dfbb0` (2026-12-21)
+**Commit Message**: mysql: skip the server_id uniqueness check when listing replicas is denied (#5254)
+
+## Problem
+
+When a peer pins `server_id`, mirror validation lists the source's
+replicas to check that the ID is free. MariaDB has no `SHOW REPLICAS`,
+and since 10.5.2 `SHOW SLAVE HOSTS` requires `REPLICATION MASTER ADMIN`.
+RDS doesn't grant that privilege even to the admin user, so validation
+could never pass on RDS MariaDB with a pinned `server_id`. The returned
+error also dropped the cause and only said "failed to query source for
+registered replicas".
+
+## Change
+
+- `HasReplicaWithServerId` takes a logger. When either statement fails
+with `ER_SPECIFIC_ACCESS_DENIED_ERROR` (1227), it logs a warning and
+skips the check. On MySQL this only happens without `REPLICATION SLAVE`,
+which CDC needs anyway.
+- Other failures now wrap the errors from both statements with `%w`.
+- The shared `pkg/mysql` integration test helpers move to
+`validation_integration_test.go`.
+
+## Testing
+
+- New tilt test `TestHasReplicaWithServerIdAccessDenied` in `pkg/mysql`:
+a user with only `REPLICATION CLIENT` is denied on every flavor. Passes
+against MariaDB 10.11 and MySQL 8.0.
+- With the documented grants (`REPLICATION SLAVE`, `
+
+**File**: `flow/connectors/mysql/cdc_integration_test.go` (modified, +2/-1)
+```diff
+@@ -148,7 +148,8 @@ func TestConfiguredServerID(t *testing.T) {
+ 
+ 	// The source's replica list can lag briefly after registration, so retry until it shows up.
+ 	require.EventuallyWithT(t, func(c *assert.CollectT) {
+-		found, err := mysql_validation.HasReplicaWithServerId(connector.conn.Load(), wantServerID)
++		found, err := mysql_validation.HasReplicaWithServerId(
++			connector.conn.Load(), wantServerID, connector.config.Flavor == protos.MySqlFlavor_MYSQL_MARIA, connector.logger)
+ 		assert.NoError(c, err)
+ 		assert.True(c, found, "source does not list a replica registered with server_id %d", wantServerID)
+ 	}, 15*time.Second, time.Second)
+```
+
+**File**: `flow/connectors/mysql/validate.go` (modified, +2/-1)
+```diff
+@@ -146,7 +146,8 @@ func (c *MySqlConnector) ValidateMirrorSource(ctx context.Context, cfg *protos.F
+ 	// NOTE: This error might be recoverable depending on conditions checked by the caller,
+ 	// this means that it should be last or subsequent failed checks might be ignored in those cases.
+ 	if c.config.ServerId != nil {
+-		if serverIdInUse, err := mysql_validation.HasReplicaWithServerId(conn, *c.config.ServerId); err != nil {
++		isMariaDB := c.config.Flavor == protos.MySqlFlavor_MYSQL_MARIA
++		if serverIdInUse, err := mysql_validation.HasReplicaWithServerId(conn, *c.config.ServerId, isMariaDB, c.logger); err != nil {
+ 			return fmt.Errorf("failed to check replicas registered on source peer %s: %w", cfg.SourceName, err)
+ 		} else if serverIdInUse {
+ 			return common.NewReplicaIdentifierInUseError(strconv.FormatUint(uint64(*c.config.ServerId), 10))
+```
+
+**File**: `flow/e2e/api_suite_mysql_server_id_collisions.go` (modified, +3/-1)
 ```diff
 @@ -14,6 +14,7 @@ import (
+ 	"google.golang.org/protobuf/proto"
  
- 	"github.com/PeerDB-io/peerdb/flow/internal"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
- )
-@@ -36,11 +37,11 @@ type execer interface {
- // capture, by doing what TrackTables does in a transaction that is rolled back. Logical decoding
- // messages reach pgoutput only from Postgres 14 on.
- func CheckCapture(ctx context.Context, conn *pgx.Conn, sourceTables []string) error {
--	pgVersion, err := shared.GetMajorVersion(ctx, conn)
-+	pgVersion, err := pkg_pg.GetMajorVersion(ctx, conn)
- 	if err != nil {
- 		return fmt.Errorf("failed to get Postgres version: %w", err)
- 	}
--	if pgVersion < shared.POSTGRES_14 {
-+	if pgVersion < pkg_pg.POSTGRES_14 {
- 		return fmt.Errorf("DDL replication requires Postgres 14 or later on the source, found %d", pgVersion)
- 	}
- 	installed, err := InstalledVersion(ctx, conn)
-```
-
-**File**: `flow/connectors/postgres/postgres.go` (modified, +1/-1)
-```diff
-@@ -54,7 +54,7 @@ type PostgresConnector struct {
- 	clockOffset            time.Duration
- 	replLock               sync.Mutex
- 	closeLock              sync.Mutex
--	pgVersion              shared.PGVersion
-+	pgVersion              pkg_pg.PGVersion
- 	// the destination of the mirror this connector pulls CDC for, when it's a source
- 	cdcDestinationType protos.DBType
- 	cdcStoreEnabled    bool
-```
-
-**File**: `flow/connectors/postgres/postgres_destination.go` (modified, +2/-1)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"github.com/PeerDB-io/peerdb/flow/internal"
- 	"github.com/PeerDB-io/peerdb/flow/model"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- )
- 
-@@ -363,7 +364,7 @@ func (c *PostgresConnector) NormalizeRecords(
- 			SoftDeleteColName: req.SoftDeleteColName,
- 			SyncedAtColName:   req.SyncedAtColName,
- 		},
--		supportsMerge:         pgversion >= shared.POSTGRES_15,
-+		supportsMerge:         pgversion >= pkg_pg.POSTGRES_15,
- 		metadataSchema:        c.metadataSchema,
- 		alwaysIdentityColumns: alwaysIdentityColumns,
- 	}
-```
-
-**File**: `flow/connectors/postgres/postgres_publication_test.go` (modified, +4/-3)
-```diff
-@@ -15,6 +15,7 @@ import (
  	"github.com/PeerDB-io/peerdb/flow/generated/protos"
- 	"github.com/PeerDB-io/peerdb/flow/internal"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
++	"github.com/PeerDB-io/peerdb/flow/internal"
+ 	mysql_validation "github.com/PeerDB-io/peerdb/flow/pkg/mysql"
  )
  
-@@ -182,7 +183,7 @@ func TestSourceTableMetadataProbesUseOnly(t *testing.T) {
- 	check := func(name string, exclude ...string) error {
- 		return connector.CheckSourceTables(ctx,
- 			[]*common.QualifiedTable{{Namespace: schema, Table: name}},
--			[]*protos.TableMapping{{SourceTableIdentifier: schema + "." + name, Exclude: exclude}}, "", true)
-+			[]*protos.TableMapping{{SourceTableIdentifier: schema + "." + name, Exclude: exclude}}, "", true, nil)
- 	}
- 
- 	for _, tc := range []struct {
-@@ -228,7 +229,7 @@ func TestCheckSourceTablesExceptPublication(t *testing.T) {
- 	t.Cleanup(func() { connector.Close() })
- 	version, err := connector.MajorVersion(ctx)
- 	require.NoError(t, err)
--	if version < shared.POSTGRES_19 {
-+	if version < pkg_pg.POSTGRES_19 {
- 		t.Skip("FOR ALL TABLES EXCEPT needs Postgres 19")
- 	}
- 
-@@ -254,7 +255,7 @@ func TestCheckSourceTablesExceptPublication(t *testing.T) {
- 			qualified = append(qualified, &common.QualifiedTable{Namespace: schema, Table: table})
- 			mappings = append(mappings, &protos.TableMapping{SourceTableIdentifier: schema + "." + table})
- 		}
--		return connector.CheckSourceTables(ctx, qualified, mappings, pubName, false)
-+		return connector.CheckSourceTables(ctx, qualified, mappings, pubName, false, nil)
- 	}
- 
- 	require.NoError(t, check("kept"))
+@@ -76,7 +77,8 @@ func waitForReplicaWithServerId(s APITestSuite, mySource *MySqlSource, serverID
+ 	s.t.Helper()
+ 	require.EventuallyWithT(s.t, func(c *assert.CollectT) {
+ 		// Conn() is non-nil here: the suite source has already executed queries by now.
+-		found, err := mysql_validation.HasReplicaWithServerId(mySource.Conn(), serverID)
++		found, err := mysql_validation.HasReplicaWithServerId(
++			mySource.Conn(), serverID, mySource.Config.Flavor == protos.MySqlFlavor_MYSQL_MARIA, internal.LoggerFromCtx(s.t.Context()))
+ 		assert.NoError(c, err)
+ 		assert.True(c, found, "source does not list a replica registered with server_id %d", serverID)
+ 	}, 3*time.Minute, time.Second)
 ```
 
-**File**: `flow/connectors/postgres/postgres_source.go` (modified, +3/-3)
+**File**: `flow/internal/test_env.go` (modified, +9/-11)
 ```diff
-@@ -190,7 +190,7 @@ func (c *PostgresConnector) MaybeStartReplication(
- 	slotName string,
- 	publicationName string,
- 	lastOffset int64,
--	pgVersion shared.PGVersion,
-+	pgVersion pkg_pg.PGVersion,
- ) error {
- 	if c.replState != nil && (c.replState.Offset != lastOffset ||
- 		c.replState.Slot != slotName ||
-@@ -234,7 +234,7 @@ func (c *PostgresConnector) MaybeStartReplication(
+@@ -5,7 +5,6 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
+-	"strings"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/require"
+@@ -107,17 +106,16 @@ func PostgresSSHUpstreamHostWithFallback(fallback string) string {
+ 
+ func MySQLTestFlavorAndMechanism(t *testing.T) (protos.MySqlFlavor, protos.MySqlReplicationMechanism) {
+ 	t.Helper()
+-	switch version := os.Getenv("CI_MYSQL_VERSION"); {
+-	case version == "mysql-gtid":
+-		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_GTID
+-	case version == "mysql-pos":
+-		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_FILEPOS
+-	case strings.HasPrefix(version, "maria-"):
+-		return protos.MySqlFlavor_MYSQL_MARIA, protos.MySqlReplicationMechanism_MYSQL_GTID
+-	default:
+-		require.Failf(t, "unexpected MySQL test version", "got %q", version)
+-		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_FILEPOS
++	version := testutil.MySQLTestVersionFromEnv(t)
++	flavor := protos.MySqlFlavor_MYSQL_MYSQL
++	if version.IsMariaDB {
++		flavor = protos.MySqlFlavor_MYSQL_MARIA
+ 	}
++	mechanism := protos.MySqlReplicationMechanism_MYSQL_FILEPOS
++	if version.GTID {
++		mechanism = protos.MySqlReplicationMechanism_MYSQL_GTID
++	}
++	return flavor, mechanism
+ }
+ 
+ func GetMySQLConfigFromEnv(flavor protos.MySqlFlavor, mechanism protos.MySqlReplicationMechanism) *protos.MySqlConfig {
+```
+
+**File**: `flow/pkg/mysql/schema_mapping_integration_test.go` (modified, +0/-18)
+```diff
+@@ -9,7 +9,6 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/go-mysql-org/go-mysql/client"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
+@@ -18,23 +17,6 @@ import (
+ 
+ type schemaMapping = map[common.QualifiedTable][]string
+ 
+-func init() {
+-	testutil.LoadEnv()
+-}
+-
+-func connectMySQL(t *testing.T) *client.Conn {
+-	t.Helper()
+-	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
+-	conn, err := client.Connect(addr, "root", testutil.MySQLTestRootPasswordWithFallback("cipass"), "")
+-	require.NoError(t, err)
+-	t.Cleanup(func() {
+-		if err := conn.Close(); err != nil {
+-			t.Logf("mysql connection close failed: %v", err)
+-		}
+-	})
+-	return conn
+-}
+-
+ func TestSchemaMappingCaseSensitiveIdentifiers(t *testing.T) {
+ 	t.Parallel()
+ 	conn := connectMySQL(t)
+```
+
+**File**: `flow/pkg/mysql/validation.go` (modified, +18/-5)
+```diff
+@@ -437,16 +437,29 @@ func CheckCompressedColumns(conn *client.Conn, tables []*common.QualifiedTable)
  	return nil
  }
  
--func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion shared.PGVersion,
-+func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion pkg_pg.PGVersion,
- ) (pglogrepl.StartReplicationOptions, error) {
- 	pluginArguments := append(make([]string, 0, 3), "proto_version '1'")
- 
-@@ -245,7 +245,7 @@ func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion
- 		return pglogrepl.StartReplicationOptions{}, fmt.Errorf("publication name is not set")
+-func HasReplicaWithServerId(conn *client.Conn, serverID uint32) (bool, error) {
++func HasReplicaWithServerId(conn *client.Conn, serverID uint32, isMariaDB bool, logger log.Logger) (bool, error) {
+ 	// This check assumes that the number of replicas is not beyond the order of magnitude of thousands.
+ 	// This is a reasonable assumption given that services like RDS limit them to 15 and that
+ 	// this number is constrained by concurrent connections and main server resources.
+-	rs, err := conn.Execute("SHOW REPLICAS")
+-	if err != nil {
+-		if rs, err = conn.Execute("SHOW SLAVE HOSTS"); err != nil {
+-			return false, fmt.Errorf("failed to query source for registered replicas")
++	var rs *mysql.Result
++	var err error
++	if isMariaDB {
++		rs, err = conn.Execute("SHOW SLAVE HOSTS")
++		// Requires REPLICATION MASTER ADMIN since 10.5.2, which RDS does not grant even to the admin user.
++		if mErr, ok := errors.AsType[*mysql.MyError](err); ok && mErr.Code == mysql.ER_SPECIFIC_ACCESS_DENIED_ERROR {
++			logger.Warn("not permitted to list replicas registered on the source, skipping server_id uniqueness check",
++				slog.Uint64("serverId", uint64(serverID)), slog.Any("error", err))
++			return false, nil
++		}
++	} else {
++		rs, err = conn.Execute("SHOW REPLICAS")
++		if mErr, ok := errors.AsType[*mysql.MyError](err); ok && mErr.Code == mysql.ER_PARSE_ERROR {
++			rs, err = conn.Execute("SHOW SLAVE HOSTS") // before 8.0.22
+ 		}
  	}
++	if err != nil {
++		return false, fmt.Errorf("failed to query source for registered replicas: %w", err)
++	}
  
--	if pgVersion >= shared.POSTGRES_14 {
-+	if pgVersion >= pkg_pg.POSTGRES_14 {
- 		pluginArguments = append(pluginArguments, "messages 'true'")
- 	}
- 
+ 	serverIDCol := -1
+ 	for i, field := range rs.Fields {
 ```
 
-**File**: `flow/connectors/postgres/qrep_source.go` (modified, +7/-50)
+**File**: `flow/pkg/mysql/validation_integration_test.go` (added, +72/-0)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 	"github.com/PeerDB-io/peerdb/flow/model"
- 	"github.com/PeerDB-io/peerdb/flow/otel_metrics"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
- )
-@@ -84,59 +85,15 @@ func (c *PostgresConnector) GetDefaultPartitionKeyForTables(
- ) (*protos.GetDefaultPartitionKeyForTablesOutput, error) {
- 	c.logger.Info("Evaluating if tables can perform parallel load")
- 
--	output := &protos.GetDefaultPartitionKeyForTablesOutput{
--		TableDefaultPartitionKeyMapping: make(map[string]string, len(input.TableMappings)),
-+	tables := make([]string, 0, len(input.TableMappings))
-+	for _, tm := range input.TableMappings {
-+		tables = append(tables, tm.SourceTableIdentifier)
- 	}
--
--	pgVersion, err := shared.GetMajorVersion(ctx, c.conn)
-+	keys, err := pkg_pg.DefaultSnapshotPartitionKeys(ctx, c.conn, c.logger, tables)
- 	if err != nil {
--		return nil, fmt.Errorf("failed to determine server version: %w", err)
--	}
--	supportsTidScans := pgVersion >= shared.POSTGRES_14
--
--	if supportsTidScans {
--		for _, tm := range input.TableMappings {
--			output.TableDefaultPartitionKeyMapping[tm.SourceTableIdentifier] = ctidColumnName
--		}
-+		return nil, err
- 	}
--
--	if !supportsTidScans {
--		// older versions fall back to full table partitions anyway; nothing more to do
--		c.logger.Warn("Postgres version does not support TID scans, falling back to full table partitions")
--		return output, nil
--	}
--
--	var hasTimescale bool
--	if err := c.conn.QueryRow(ctx,
--		"SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'timescaledb')").Scan(&hasTimescale); err != nil {
--		return nil, fmt.Errorf("failed to check for timescaledb extension: %w", err)
--	}
--	if !hasTimescale {
--		return output, nil
--	}
--
--	// compressed hypertables cannot do ctid scans, so disable for them
--	// NOTE: it appears that the hypercore "TAM" may give us access to ctid scans, but that's to be removed in Timescale 2.22
--	rows, err := c.conn.Query(ctx, `SELECT DISTINCT hypertable_schema, hypertable_name
--		FROM timescaledb_information.chunks
--		WHERE is_compressed='t';`)
--	if err != nil {
--		return nil, fmt.Errorf("query compressed hypertables: %w", err)
--	}
--	var schema, name string
--	if _, err := pgx.ForEachRow(rows, []any{&schema, &name}, func() error {
--		if _, ok := output.TableDefaultPartitionKeyMapping[fmt.Sprintf("%s.%s", schema, name)]; ok {
--			table := fmt.Sprintf("%s.%s", schema, name)
--			delete(output.TableDefaultPartitionKeyMapping, table)
--			c.logger.Warn("table is a compressed hypertable, falling back to full table partition",
--				slog.String("table", table))
--		}
--		return nil
--	}); err != nil {
--		return nil, fmt.Errorf("failed to get compressed hypertables: %w", err)
--	}
--
--	return output, nil
-+	return &protos.GetDefaultPartitionKeyForTablesOutput{TableDefaultPartitionKeyMapping: keys}, nil
+@@ -0,0 +1,72 @@
++//go:build tilt
++
++package mysql
++
++import (
++	"errors"
++	"fmt"
++	"log/slog"
++	"testing"
++
++	"github.com/go-mysql-org/go-mysql/client"
++	"github.com/go-mysql-org/go-mysql/mysql"
++	"github.com/stretchr/testify/require"
++	"go.temporal.io/sdk/log"
++
++	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	"github.com/PeerDB-io/peerdb/flow/pkg/testutil"
++)
++
++func init() {
++	testutil.LoadEnv()
++}
++
++func connectMySQL(t *testing.T) *client.Conn {
++	t.Helper()
++	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
++	conn, err := client.Connect(addr, "root", testutil.MySQLTestRootPasswordWithFallback("cipass"), "")
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		if err := conn.Close(); err != nil {
++			t.Logf("mysql connection close failed: %v", err)
++		}
++	})
++	return conn
++}
++
++func TestHasReplicaWithServerIdAccessDenied(t *testing.T) {
++	t.Parallel()
++	rootConn := connectMySQL(t)
++
++	user := "noreplicas_" + common.RandomString(8)
++	_, err := rootConn.Execute(fmt.Sprintf("CREATE USER '%s'@'%%' IDENTIFIED BY 'cipass'", user))
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		if _, err := rootConn.Execute(fmt.Sprintf("DROP USER '%s'@'%%'", user)); err != nil {
++			t.Logf("failed to drop user %s: %v", user, err)
++		}
++	})
++	// Denied on every flavor: MySQL needs REPLICATION SLAVE, MariaDB needs REPLICATION MASTER ADMIN.
++	_, err = rootConn.Execute(fmt.Sprintf("GRANT REPLICATION CLIENT ON *.* TO '%s'@'%%'", user))
++	require.NoError(t, err)
++
++	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
++	conn, err := client.Connect(addr, user, "cipass", "")
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		if err := conn.Close(); err != nil {
++			t.Logf("restricted connection close failed: %v", err)
++		}
++	})
++
++	isMariaDB := testutil.MySQLTestVersionFromEnv(t).IsMariaDB
++	found, err := HasReplicaWithServerId(conn, 1987, isMariaDB, log.NewStructuredLogger(slog.Default()))
++	require.False(t, found)
++	if isMariaDB {
++		require.NoError(t, err)
++	} else {
++		mErr, ok := errors.AsType[*mysql.MyError](err)
++		require.True(t, ok, "expected a MySQL server error, got %v", err)
++		require.Equal(t, uint16(mysql.ER_SPECIFIC_ACCESS_DENIED_ERROR), mErr.Code)
++	}
++}
+```
+
+**File**: `flow/pkg/testutil/env.go` (modified, +20/-0)
+```diff
+@@ -145,6 +145,26 @@ func MySQLTestRootPasswordWithFallback(fallback string) string {
+ 	return getEnvString("CI_MYSQL_ROOT_PASSWORD", fallback)
  }
  
- func (c *PostgresConnector) setTransactionSnapshot(ctx context.Context, tx pgx.Tx, snapshot string) error {
++type MySQLTestVersion struct {
++	IsMariaDB bool
++	GTID      bool
++}
++
++func MySQLTestVersionFromEnv(t *testing.T) MySQLTestVersion {
++	t.Helper()
++	switch version := os.Getenv("CI_MYSQL_VERSION"); {
++	case version == "mysql-gtid":
++		return MySQLTestVersion{GTID: true}
++	case version == "mysql-pos":
++		return MySQLTestVersion{}
++	case strings.HasPrefix(version, "maria-"):
++		return MySQLTestVersion{IsMariaDB: true, GTID: true}
++	default:
++		require.Failf(t, "unexpected MySQL test version", "got %q", version)
++		return MySQLTestVersion{}
++	}
++}
++
+ type MongoTestCredentials struct {
+ 	URI      string
+ 	Username string
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5250** (2026-12-17): Re-enable the pg_dump schema tests on Postgres 19 (@gheorghepucea)
-- **PR #5247** (closed): perf(postgres): probe source tables with FROM ONLY in validation and schema fetch (@jgao54)
-- **PR #5246** (2026-12-17): address test fake in mongodb switchboard (@jgao54)
-- **PR #5245** (2026-12-17): remove PEERDB_POSTGRES_APPLY_CTID_BLOCK_PARTITIONING_OVERRIDE (@jgao54)
-- **PR #5244** (2026-12-16): Classify MongoDB ping write timeout as recoverable (@gheorghepucea)
-- **PR #5243** (2026-12-17): feat: upgrade `docker-compose.yml` stable image tags (@github-actions[bot])
+- **PR #5266** (2026-12-22): DBI-1240: Do not fail with 500 when pulling CDC table total counts stats (@pfcoperez)
+- **PR #5264** (2026-12-21): Default local ClickHouse image to the ch-latest CI image (@gheorghepucea)
+- **PR #5262** (2026-12-21): ci: use latest-ubuntu ClickHouse image for ch-latest jobs (@gheorghepucea)
+- **PR #5261** (closed): BigQuery source: fix snapshot export for array, INTERVAL and RANGE columns (@dtunikov)
+- **PR #5260** (2026-12-21): BigQuery source: encode NaN/Inf floats in RECORD JSON (@dtunikov)
+- **PR #5255** (closed): Perf/pg validate publication fast path (@jgao54)
 
 ---
 
@@ -2023,31 +2034,33 @@ Co-authored-by:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres): validate SELECT on child tables before snapshot
+## X. DBI-1240: Do not fail with 500 when pulling CDC table total counts stats
 
 **RULE**:
-When implementing operations in `flow/connectors/postgres/cdc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/cmd/mirror_status.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca064b4f`: postgres): validate SELECT on child tables before snapshot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d001527`: DBI-1240: Do not fail with 500 when pulling CDC table total counts stats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/cdc.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/cmd/mirror_status.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if majorVersion >= pkg_pg.POSTGRES_13 {
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+	if config != nil && config.GetBigqueryCdcConfig() != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if majorVersion >= shared.POSTGRES_13 {
+	if err != nil {
+	if config.GetBigqueryCdcConfig() != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca064b4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d001527` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T21:25:22.294Z",
+  "last_updated": "2026-12-22T21:38:48.930Z",
   "total_records": 4645,
   "domains": {
     "A": {
@@ -10532,8 +10532,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "2293610d1ee1397b7c32555cf39787c6a064af98cc420ac3cbe8072bd0cd711e",
-      "created_at": "2026-12-21T22:21:48.493Z"
+      "content_hash": "48649e598d8761df4e7c01fa753c214be454afca5c65d148624aa9b2937e74fe",
+      "created_at": "2026-12-22T21:38:37.308Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -15559,8 +15559,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "19feba85068859192ce2850c3bc3b55d54d27347ca43631085ec78b51b460174",
-      "created_at": "2026-12-21T22:22:03.777Z"
+      "content_hash": "54f23fea56e649aa4f1b9eeafa112719bb5877a9642beb23e1f5c3995fe79b72",
+      "created_at": "2026-12-22T21:38:48.930Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -25279,8 +25279,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "02aefa839ca3bc48601198c7ebb82240d333109544765f1eea4a186148b148b2",
-      "created_at": "2026-12-18T23:30:24.152Z"
+      "content_hash": "3561ebbfd6fbc4e114f96a5d7183cb73badfa6202639bb23674b4bf1dbafc11d",
+      "created_at": "2026-12-22T21:38:40.815Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -30391,8 +30391,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/DeepSeek-V4.1-Flash-1017-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-research-knowledge-intelligence-nvidia-.md",
       "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-      "content_hash": "3c9ce38e63e7d000b259c1e6afcc3d5b8b76dfeabcf1428fe53266dcecb3d85a",
-      "created_at": "2026-12-16T23:29:16.766Z"
+      "content_hash": "8d6707993a82f4501e423e5eff9395e766af7ffc9e6db70983503cf064b1f6eb",
+      "created_at": "2026-12-22T21:38:23.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnin",
@@ -30400,8 +30400,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnings-research-knowledge-intelligen.md",
       "repository": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings",
-      "content_hash": "ef961231e1d43416919334a574d9f981c83a7e7c18d0c3f3d06c770cab583db8",
-      "created_at": "2026-12-16T23:29:32.524Z"
+      "content_hash": "5e574d6362bfe421f6bb25ae22413328ad4be455191cd866db30e16f1a2df121",
+      "created_at": "2026-12-22T21:38:45.019Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-nvfp4-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-nvfp4-core",
@@ -32183,8 +32183,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "4002eb1aede32e1b7163ac648ad2a7594511a643036f13fa39f1b45ae39fa140",
-      "created_at": "2026-12-21T17:06:55.976Z"
+      "content_hash": "ac7751ec0d332d2a52713bd483843249f541deef1bb3d34d16d8f420bad12ce4",
+      "created_at": "2026-12-22T21:38:35.796Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -32192,8 +32192,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "ec6499a2be2e64ca146092303d91693833020ffd3a47db09f17de2cd968192fd",
-      "created_at": "2026-12-18T03:50:03.242Z"
+      "content_hash": "480cc426a6d1566cbd8493315141a4ace58fbee537fe83d4bfc46cc5e0a1de12",
+      "created_at": "2026-12-22T21:38:46.817Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",

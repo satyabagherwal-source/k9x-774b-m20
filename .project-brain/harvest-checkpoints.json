@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T21:25:13.921Z",
+  "last_updated": "2026-12-22T21:38:39.938Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "f0f747b2fb7de8e0857d4df385718fc07b12b012db62b4a095a45b1b7e74f224",
-      "verified_at": "2026-12-21T17:06:55.145Z",
+      "content_hash": "da7d00309eaea0b5bc4ef9f081623329ccda19d998e0709462c37e44151e17b4",
+      "verified_at": "2026-12-22T21:38:34.849Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:06:55.145Z"
+      "last_updated": "2026-12-22T21:38:34.849Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "876cf1ada1315c23f2e04868383dabd3386aaedc6d061a5442dd22fc2aa458ba",
-      "verified_at": "2026-12-21T22:21:47.414Z",
+      "content_hash": "b105d871f360da45bc32c9889faf4399a97472ebc8298eedf17343119eb1ca55",
+      "verified_at": "2026-12-22T21:38:36.485Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T22:21:47.414Z"
+      "last_updated": "2026-12-22T21:38:36.485Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "cc2a5a6954b48656f4195484f62cdf2f165c909c841bc89c86a411293bcd0192",
-      "verified_at": "2026-12-18T23:30:23.281Z",
+      "content_hash": "3151b3221c3b95ad54c22195b5813d94c75ca4d8765dbebf714db2f92dba7264",
+      "verified_at": "2026-12-22T21:38:39.937Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:30:23.281Z"
+      "last_updated": "2026-12-22T21:38:39.937Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",
@@ -17886,14 +17886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-      "content_hash": "7adc731f5809186e24522a553bcd11ee757536f50fee319ed0aff2092d3f2e45",
-      "verified_at": "2026-12-16T23:29:16.416Z",
+      "content_hash": "2f3d741f2e142b33848961d15ec6c14fb481a42227abdf6e709fd5ee4893545a",
+      "verified_at": "2026-12-22T21:38:22.656Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:29:16.416Z"
+      "last_updated": "2026-12-22T21:38:22.656Z"
     },
     "moonshotai/Kimi-K3.1-Pro": {
       "repository": "moonshotai/Kimi-K3.1-Pro",

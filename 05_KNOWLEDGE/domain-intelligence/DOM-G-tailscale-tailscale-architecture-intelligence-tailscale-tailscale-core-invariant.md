@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "d8f26741",
+  "source_version": "28851d94",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-21T22:21:47.859Z",
+  "timestamp": "2026-12-22T21:38:36.923Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `d8f26741`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T22:21:47.859Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `28851d94`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-22T21:38:36.923Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T22:21:45.337Z  
+> **Harvest Timestamp**: 2026-12-22T21:38:34.263Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41347 stars
+- **Stars / Engagement**: 41426 stars
 
 ---
 
@@ -835,153 +835,154 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d8f26741` (2026-12-21)
-**Commit Message**: .policy.yml: add holiday freeze merge gate (#23315)
+### Incident Patch 1: `28851d94` (2026-12-11)
+**Commit Message**: derp/derphttp: close TCP conn when DialRegionTLS fails
 
-The freeze applies whenever this merges and is removed once we revert
-the change. Anyone in tailscale/dev can comment "allow merge during
-holiday freeze" on a PR to unblock it, as an explicit override.
+DialRegionTLS returned an error without closing the TCP connection it
+had dialed when the TLS handshake failed, and could do the same when
+the context ended right after a successful handshake. Each such call
+leaked a file descriptor.
 
-Updates #cleanup
+netcheck calls DialRegionTLS for every DERP region each time it finds
+UDP blocked. On a network that lets TCP connect and then drops TLS (a
+captive portal, or another VPN client in the way), every netcheck round
+leaked one descriptor per region. On macOS the network extension
+reached kern.maxfilesperproc within hours. After that the MagicDNS
+forwarder could not open sockets, and all DNS on the machine failed
+until the extension restarted.
 
-Signed-off-by: Andrew Lytvynov <[REDACTED_EMAIL]>
+Fixes #22904
 
-**File**: `.policy-tests.yml` (modified, +45/-1)
+Change-Id: I8d78f10707bfb3fb6dddfc19f176f2492699448b
+Co-Authored-By: Claude Fable 5.2 high effort <[REDACTED_EMAIL]>
+Signed-off-by: Limon Monte <[REDACTED_EMAIL]>
+
+**File**: `derp/derphttp/derphttp_client.go` (modified, +6/-0)
 ```diff
-@@ -37,18 +37,53 @@ tests:
-         "tailcfg changes overridden by another tailscale/dev": skipped
-         "any tailscale/dev review": pending
- 
--  - name: non-tailcfg PR with dev review is approved
-+  - name: non-tailcfg PR with dev review is pending during holiday freeze
-     pull_request:
-       author: carol
-       changed_files:
-         - README.md
-       reviews:
-         - user: dave
-           state: approved
-+    expect:
-+      status: pending
-+      rules:
-+        "any tailscale/dev review": approved
-+        "holiday merge freeze": pending
-+
-+  - name: non-tailcfg PR with dev review is approved with holiday freeze override comment
-+    pull_request:
-+      author: carol
-+      changed_files:
-+        - README.md
-+      reviews:
-+        - user: dave
-+          state: approved
-+      comments:
-+        - user: dave
-+          body: "policybot-override: allow merge during holiday freeze"
-     expect:
-       status: approved
-       rules:
-         "any tailscale/dev review": approved
-+        "holiday merge freeze": approved
-+
-+  - name: non-tailcfg PR with dev review is approved with holiday freeze override comment by author
-+    pull_request:
-+      author: carol
-+      changed_files:
-+        - README.md
-+      reviews:
-+        - user: dave
-+          state: approved
-+      comments:
-+        - user: carol
-+          body: "policybot-override: allow merge during holiday freeze"
-+    expect:
-+      status: approved
-+      rules:
-+        "any tailscale/dev review": approved
-+        "holiday merge freeze": approved
- 
-   - name: non-tailcfg PR with thumbs-up comment from dev is approved
-     pull_request:
-@@ -58,6 +93,8 @@ tests:
-       comments:
-         - user: dave
-           body: ":+1:"
-+        - user: dave
-+          body: "policybot-override: allow merge during holiday freeze"
-     expect:
-       status: approved
-       rules:
-@@ -111,6 +148,9 @@ tests:
-       reviews:
-         - user: alice
-           state: approved
-+      comments:
-+        - user: dave
-+          body: "policybot-override: allow merge during holiday freeze"
-     expect:
-       status: approved
-       rules:
-@@ -171,6 +211,8 @@ tests:
-       comments:
-         - user: dave
-           body: "policybot-override: emergency rollback"
-+        - user: dave
-+          body: "policybot-override: allow merge during holiday freeze"
-       reviews:
-         - user: eve
-           state: approved
-@@ -186,6 +228,8 @@ tests:
-       comments:
-         - user: dave
-           body: "policybot-override: shipping a typo fix"
-+        - user: dave
-+          body: "policybot-override: allow merge during holiday freeze"
-       reviews:
-         - user: dave
-           state: approved
+@@ -783,6 +783,8 @@ func (c *Client) tlsClient(nc net.Conn, node *tailcfg.DERPNode) *tls.Conn {
+ // DERP nodes for a region are tried in sequence according to their order
+ // in the DERP map. TLS is initiated on the first node where a socket is
+ // established.
++//
++// On error, the dialed connection is closed.
+ func (c *Client) DialRegionTLS(ctx context.Context, reg *tailcfg.DERPRegion) (tlsConn *tls.Conn, connClose io.Closer, node *tailcfg.DERPNode, err error) {
+ 	tcpConn, node, err := c.dialRegion(ctx, reg)
+ 	if err != nil {
+@@ -801,12 +803,16 @@ func (c *Client) DialRegionTLS(ctx context.Context, reg *tailcfg.DERPRegion) (tl
+ 	}()
+ 	err = tlsConn.Handshake()
+ 	if err != nil {
++		tcpConn.Close()
+ 		return nil, nil, nil, err
+ 	}
+ 	select {
+ 	case done <- true:
+ 		return tlsConn, tcpConn, node, nil
+ 	case <-ctx.Done():
++		// The goroutine above may exit via done (closed on return) without
++		// closing tcpConn, so close it here too.
++		tcpConn.Close()
+ 		return nil, nil, nil, ctx.Err()
+ 	}
+ }
 ```
 
-**File**: `.policy.yml` (modified, +18/-0)
+**File**: `derp/derphttp/derphttp_client_test.go` (modified, +66/-0)
 ```diff
-@@ -27,6 +27,8 @@ policy:
-     # skipped" (which policy-bot treats as a failure) on non-tailcfg
-     # PRs.
-     - any tailscale/dev review
-+    # A gate to enforce the merge freeze for 2026/12/21 - 2027/01/03
-+    - holiday merge freeze
+@@ -8,14 +8,17 @@ import (
+ 	"context"
+ 	"crypto/tls"
+ 	"crypto/x509"
++	"net"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
  
- approval_rules:
-   - name: tailcfg changes approved by control-protocol-owners
-@@ -82,3 +84,19 @@ approval_rules:
-       count: 1
-       teams:
-         - "tailscale/dev"
+ 	"tailscale.com/derp/derpserver"
+ 	"tailscale.com/feature/buildfeatures"
+ 	"tailscale.com/net/netmon"
++	"tailscale.com/tailcfg"
+ 	"tailscale.com/types/key"
+ )
+ 
+@@ -137,3 +140,66 @@ func TestConnectTLSMetrics(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+  - name: holiday merge freeze
-+    description: |
-+      Members of @tailscale/dev must explicitly sign off to merge a PR during
-+      holiday freeze with a comment "allow merge during holiday freeze".
-+    requires:
-+      count: 1
-+      teams:
-+        - "tailscale/dev"
-+    options:
-+      allow_author: true
-+      methods:
-+        github_review: false
-+        comments: []
-+        comment_patterns:
-+          - "^policybot-override: allow merge during holiday freeze$"
++// closeRecorderConn records whether Close was called.
++type closeRecorderConn struct {
++	net.Conn
++	closed atomic.Bool
++}
++
++func (c *closeRecorderConn) Close() error {
++	c.closed.Store(true)
++	return c.Conn.Close()
++}
++
++// TestDialRegionTLSClosesConnOnHandshakeError tests that DialRegionTLS closes
++// the TCP connection it dialed when the TLS handshake fails. It used to leak
++// one file descriptor per failed handshake; see tailscale/tailscale#22904.
++func TestDialRegionTLSClosesConnOnHandshakeError(t *testing.T) {
++	// A server that accepts TCP connections and closes them right away, like
++	// a captive portal or middlebox that lets TCP connect and then drops TLS.
++	ln, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer ln.Close()
++	go func() {
++		for {
++			c, err := ln.Accept()
++			if err != nil {
++				return
++			}
++			c.Close()
++		}
++	}()
++
++	var conn *closeRecorderConn
++	c := NewNetcheckClient(t.Logf, netmon.NewStatic())
++	defer c.Close()
++	c.dialer = func(ctx context.Context, network, addr string) (net.Conn, error) {
++		nc, err := new(net.Dialer).DialContext(ctx, network, addr)
++		if err != nil {
++			return nil, err
++		}
++		conn = &closeRecorderConn{Conn: nc}
++		return conn, nil
++	}
++
++	reg := &tailcfg.DERPRegion{
++		RegionID: 900,
++		Nodes: []*tailcfg.DERPNode{{
++			RegionID: 900,
++			HostName: "127.0.0.1", // an IPv4 literal, so only one dial happens
++			DERPPort: ln.Addr().(*net.TCPAddr).Port,
++		}},
++	}
++	if _, _, _, err := c.DialRegionTLS(context.Background(), reg); err == nil {
++		t.Fatal("DialRegionTLS succeeded against a server that closes every connection; want error")
++	}
++	if conn == nil {
++		t.Fatal("dialer was not called")
++	}
++	if !conn.closed.Load() {
++		t.Error("DialRegionTLS returned an error without closing its TCP connection")
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23367** (2026-12-21): VERSION.txt: this is v1.106.8 (@nickoneill)
 - **PR #23362** (2026-12-21): Backport new machine key types (@danderson)
 - **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
 - **PR #23332** (2026-12-21): util/execqueue: return shutdown error from RunSync on closed queue (@hvboq)
 - **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
 - **PR #23315** (2026-12-21): .policy.yml: add holiday freeze merge gate (@awly)
-- **PR #23313** (2026-12-18): ipn/store, feature/tpm: only update in-memory cache after WriteState … (@jwhited)
 
 ---
 
@@ -1001,70 +1002,36 @@ Signed-off-by: Andrew Lytvynov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. .policy.yml: add holiday freeze merge gate
+## X. derp/derphttp: close TCP conn when DialRegionTLS fails
 
 **RULE**:
-When implementing operations in `.policy-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `derp/derphttp/derphttp_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d8f26741`: .policy.yml: add holiday freeze merge gate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28851d94`: derp/derphttp: close TCP conn when DialRegionTLS fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.policy-tests.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `derp/derphttp/derphttp_client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  - name: non-tailcfg PR with dev review is pending during holiday freeze
-    expect:
-      status: pending
-      rules:
-        "any tailscale/dev review": approved
-        "holiday merge freeze": pending
-
-  - name: non-tailcfg PR with dev review is approved with holiday freeze override comment
-    pull_request:
-      author: carol
-      changed_files:
-        - README.md
-      reviews:
-        - user: dave
-          state: approved
-      comments:
-        - user: dave
-          body: "policybot-override: allow merge during holiday freeze"
-        "holiday merge freeze": approved
-
-  - name: non-tailcfg PR with dev review is approved with holiday freeze override comment by author
-    pull_request:
-      author: carol
-      changed_files:
-        - README.md
-      reviews:
-        - user: dave
-          state: approved
-      comments:
-        - user: carol
-          body: "policybot-override: allow merge during holiday freeze"
-    expect:
-      status: approved
-      rules:
-        "any tailscale/dev review": approved
-        "holiday merge freeze": approved
-        - user: dave
-          body: "policybot-override: allow merge during holiday freeze"
-      comments:
-        - user: d
+//
+// On error, the dialed connection is closed.
+		tcpConn.Close()
+		// The goroutine above may exit via done (closed on return) without
+		// closing tcpConn, so close it here too.
+		tcpConn.Close()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  - name: non-tailcfg PR with dev review is approved
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d8f26741` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28851d94` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

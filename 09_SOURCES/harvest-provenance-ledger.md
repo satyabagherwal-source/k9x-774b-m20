@@ -21145,3 +21145,7 @@ Every entry in this ledger must capture:
 | `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `521a433c` | Multi-dimensional audit evidence | 2026-12-22T21:25:09.763Z |
 | `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `c63e197e` | Multi-dimensional audit evidence | 2026-12-22T21:25:11.999Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `3dc82c45` | Multi-dimensional audit evidence | 2026-12-22T21:25:13.911Z |
+| `learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4` | `https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T21:38:22.646Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `1d001527` | Multi-dimensional audit evidence | 2026-12-22T21:38:34.838Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `28851d94` | Multi-dimensional audit evidence | 2026-12-22T21:38:36.474Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `f85a0b35` | Multi-dimensional audit evidence | 2026-12-22T21:38:39.927Z |

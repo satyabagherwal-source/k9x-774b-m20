@@ -21112,3 +21112,7 @@
 | `CYCLE-20261222-PWXO` | `2026-12-22T21:25:09.756Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15508` | Yes (`72c5cdd7...`) |
 | `CYCLE-20261222-PYNS` | `2026-12-22T21:25:11.992Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15509` | Yes (`c0b760c4...`) |
 | `CYCLE-20261222-Q04W` | `2026-12-22T21:25:13.904Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15510` | Yes (`f81ecbde...`) |
+| `CYCLE-20261222-6WQ8` | `2026-12-22T21:38:22.640Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`2f3d741f...`) |
+| `CYCLE-20261222-764V` | `2026-12-22T21:38:34.831Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15511` | Yes (`da7d0030...`) |
+| `CYCLE-20261222-77ED` | `2026-12-22T21:38:36.469Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15512` | Yes (`b105d871...`) |
+| `CYCLE-20261222-7A29` | `2026-12-22T21:38:39.921Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15513` | Yes (`3151b322...`) |

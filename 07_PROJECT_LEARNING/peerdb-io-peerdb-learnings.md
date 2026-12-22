@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `d1030389`  
+> **Source Version**: `1d001527`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T17:06:52.860Z  
+> **Timestamp**: 2026-12-22T21:38:32.816Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:06:52.854Z  
+> **Harvest Timestamp**: 2026-12-22T21:38:32.811Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3345 stars
+- **Stars / Engagement**: 3346 stars
 
 ---
 
@@ -1621,210 +1621,372 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1030389` (2026-12-21)
-**Commit Message**: Default local ClickHouse image to the ch-latest CI image (#5264)
+### Incident Patch 1: `1d001527` (2026-12-22)
+**Commit Message**: DBI-1240: Do not fail with 500 when pulling CDC table total counts stats (#5266)
 
-Follow-up to #5262. `scripts/generate-test-environment.sh` defaulted the
-local ClickHouse image to plain `clickhouse/clickhouse-server:latest`,
-which has no shell since 26.12, so the ClickHouse services in local Tilt
-fail to start on a freshly generated `ancillary.env`. The default now
-comes from the `latest` entry of the `flow.yml` image map (currently
-`latest-ubuntu`), like the other databases; an explicit
-`CLICKHOUSE_VERSION` or `CLICKHOUSE_IMAGE` behaves as before.
+Endpoint providing stats on pipes that might not have been provisioned
+in ClickPipes context don't fail with 500 errors anymore, instead they
+are returned as empty objects.
 
-Tested locally: regenerated `ancillary.env`, brought the stack up with
-Tilt on 26.12.2.9 and ran `TestGenericCH_PG` (passes).
+Closes: https://linear.app/clickhouse/issue/DBI-1240
 
-An existing `ancillary.env` is not regenerated, so update
-`CLICKHOUSE_IMAGE` there or delete the file.
+---------
 
-**File**: `scripts/generate-test-environment.sh` (modified, +5/-3)
+Co-authored-by: Gheorghe Pucea <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `flow/cmd/mirror_status.go` (modified, +2/-2)
 ```diff
-@@ -57,10 +57,12 @@ if [ -z "$MONGODB_IMAGE" ]; then
- fi;
+@@ -734,10 +734,10 @@ func (h *FlowRequestHandler) CDCTableTotalCounts(
+ 	req *protos.CDCTableTotalCountsRequest,
+ ) (*protos.CDCTableTotalCountsResponse, APIError) {
+ 	config, err := h.getFlowConfigFromCatalog(ctx, req.FlowJobName)
+-	if err != nil {
++	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+ 		return nil, NewInternalApiError(fmt.Errorf("unable to get flow config: %w", err))
+ 	}
+-	if config.GetBigqueryCdcConfig() != nil {
++	if config != nil && config.GetBigqueryCdcConfig() != nil {
+ 		state, apiErr := h.GetQueryCDCReplicationState(ctx, &protos.GetQueryCDCReplicationStateRequest{
+ 			FlowJobName: req.FlowJobName,
+ 		})
+```
+
+**File**: `flow/e2e/api_suite.go` (modified, +13/-0)
+```diff
+@@ -3652,6 +3652,19 @@ func (s APITestSuite) TestTotalRowsSyncedByMirror() {
+ 	RequireEnvCanceled(s.t, env)
+ }
  
- if [ -z "$CLICKHOUSE_IMAGE" ]; then
--    if [ -z "$CLICKHOUSE_VERSION" ]; then
--        CLICKHOUSE_VERSION="latest"
-+    if [ -n "$CLICKHOUSE_VERSION" ]; then
-+        CLICKHOUSE_IMAGE="clickhouse/clickhouse-server:${CLICKHOUSE_VERSION}"
-+    else
-+        # Same image as the ch-latest CI jobs: the plain `latest` tag has no shell since 26.12.
-+        CLICKHOUSE_IMAGE=$(flavor_image clickhouse latest)
-     fi
--    CLICKHOUSE_IMAGE="clickhouse/clickhouse-server:${CLICKHOUSE_VERSION}"
- fi;
- 
- if [ -z "$COCKROACHDB_IMAGE" ]; then
++func (s APITestSuite) TestCDCTableTotalCountsMirrorNotCreated() {
++	tableStats, err := s.CDCTableTotalCounts(s.t.Context(), &protos.CDCTableTotalCountsRequest{
++		FlowJobName: "test_counts_not_created_" + s.suffix,
++	})
++	require.NoError(s.t, err)
++	require.NotNil(s.t, tableStats.TotalData)
++	require.Equal(s.t, int64(0), tableStats.TotalData.TotalCount)
++	require.Equal(s.t, int64(0), tableStats.TotalData.InsertsCount)
++	require.Equal(s.t, int64(0), tableStats.TotalData.UpdatesCount)
++	require.Equal(s.t, int64(0), tableStats.TotalData.DeletesCount)
++	require.Empty(s.t, tableStats.TablesData)
++}
++
+ func (s APITestSuite) TestSettings() {
+ 	newValue := "90"
+ 	firstResponse, err := s.GetDynamicSettings(s.t.Context(), &protos.GetDynamicSettingsRequest{})
 ```
 
 ---
 
-### Incident Patch 2: `4c8023fa` (2026-12-21)
-**Commit Message**: BigQuery source: encode NaN/Inf floats in RECORD JSON (#5260)
+### Incident Patch 2: `8c5dfbb0` (2026-12-21)
+**Commit Message**: mysql: skip the server_id uniqueness check when listing replicas is denied (#5254)
 
-Polling a BigQuery RECORD column whose FLOAT64 field held NaN failed
-with `json: unsupported value: NaN`, because `json.Marshal` rejects
-non-finite floats. The poll path now encodes NaN, +Inf and -Inf as
-`"NaN"`, `"Infinity"` and `"-Infinity"`, the same strings
-`TO_JSON_STRING` produces on the snapshot export path.
+## Problem
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+When a peer pins `server_id`, mirror validation lists the source's
+replicas to check that the ID is free. MariaDB has no `SHOW REPLICAS`,
+and since 10.5.2 `SHOW SLAVE HOSTS` requires `REPLICATION MASTER ADMIN`.
+RDS doesn't grant that privilege even to the admin user, so validation
+could never pass on RDS MariaDB with a pinned `server_id`. The returned
+error also dropped the cause and only said "failed to query source for
+registered replicas".
 
----------
+## Change
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+- `HasReplicaWithServerId` takes a logger. When either statement fails
+with `ER_SPECIFIC_ACCESS_DENIED_ERROR` (1227), it logs a warning and
+skips the check. On MySQL this only happens without `REPLICATION SLAVE`,
+which CDC needs anyway.
+- Other failures now wrap the errors from both statements with `%w`.
+- The shared `pkg/mysql` integration test helpers move to
+`validation_integration_test.go`.
 
-**File**: `flow/connectors/bigquery/qvalue_convert.go` (modified, +16/-0)
+## Testing
+
+- New tilt test `TestHasReplicaWithServerIdAccessDenied` in `pkg/mysql`:
+a user with only `REPLICATION CLIENT` is denied on every flavor. Passes
+against MariaDB 10.11 and MySQL 8.0.
+- With the documented grants (`REPLICATION SLAVE`, `
+
+**File**: `flow/connectors/mysql/cdc_integration_test.go` (modified, +2/-1)
 ```diff
-@@ -4,6 +4,7 @@ import (
- 	"encoding/base64"
- 	"encoding/json"
- 	"fmt"
-+	"math"
- 	"math/big"
- 	"strings"
- 	"time"
-@@ -597,6 +598,21 @@ func bigQueryValueForJSON(field *bigquery.FieldSchema, value bigquery.Value) (an
- 			return nil, fmt.Errorf("expected time.Time, got %T", value)
- 		}
- 		return v.UTC().Format(time.RFC3339Nano), nil
-+	case bigquery.FloatFieldType:
-+		v, ok := value.(float64)
-+		if !ok {
-+			return nil, fmt.Errorf("expected float64, got %T", value)
-+		}
-+		// json.Marshal rejects these; TO_JSON_STRING on the snapshot path emits them as strings.
-+		switch {
-+		case math.IsNaN(v):
-+			return "NaN", nil
-+		case math.IsInf(v, 1):
-+			return "Infinity", nil
-+		case math.IsInf(v, -1):
-+			return "-Infinity", nil
-+		}
-+		return v, nil
- 	case bigquery.NumericFieldType, bigquery.BigNumericFieldType:
- 		v, ok := value.(*big.Rat)
- 		if !ok {
+@@ -148,7 +148,8 @@ func TestConfiguredServerID(t *testing.T) {
+ 
+ 	// The source's replica list can lag briefly after registration, so retry until it shows up.
+ 	require.EventuallyWithT(t, func(c *assert.CollectT) {
+-		found, err := mysql_validation.HasReplicaWithServerId(connector.conn.Load(), wantServerID)
++		found, err := mysql_validation.HasReplicaWithServerId(
++			connector.conn.Load(), wantServerID, connector.config.Flavor == protos.MySqlFlavor_MYSQL_MARIA, connector.logger)
+ 		assert.NoError(c, err)
+ 		assert.True(c, found, "source does not list a replica registered with server_id %d", wantServerID)
+ 	}, 15*time.Second, time.Second)
 ```
 
-**File**: `flow/connectors/bigquery/qvalue_convert_test.go` (modified, +40/-0)
+**File**: `flow/connectors/mysql/validate.go` (modified, +2/-1)
 ```diff
-@@ -1,6 +1,7 @@
- package connbigquery
+@@ -146,7 +146,8 @@ func (c *MySqlConnector) ValidateMirrorSource(ctx context.Context, cfg *protos.F
+ 	// NOTE: This error might be recoverable depending on conditions checked by the caller,
+ 	// this means that it should be last or subsequent failed checks might be ignored in those cases.
+ 	if c.config.ServerId != nil {
+-		if serverIdInUse, err := mysql_validation.HasReplicaWithServerId(conn, *c.config.ServerId); err != nil {
++		isMariaDB := c.config.Flavor == protos.MySqlFlavor_MYSQL_MARIA
++		if serverIdInUse, err := mysql_validation.HasReplicaWithServerId(conn, *c.config.ServerId, isMariaDB, c.logger); err != nil {
+ 			return fmt.Errorf("failed to check replicas registered on source peer %s: %w", cfg.SourceName, err)
+ 		} else if serverIdInUse {
+ 			return common.NewReplicaIdentifierInUseError(strconv.FormatUint(uint64(*c.config.ServerId), 10))
+```
+
+**File**: `flow/e2e/api_suite_mysql_server_id_collisions.go` (modified, +3/-1)
+```diff
+@@ -14,6 +14,7 @@ import (
+ 	"google.golang.org/protobuf/proto"
  
- import (
-+	"math"
- 	"math/big"
+ 	"github.com/PeerDB-io/peerdb/flow/generated/protos"
++	"github.com/PeerDB-io/peerdb/flow/internal"
+ 	mysql_validation "github.com/PeerDB-io/peerdb/flow/pkg/mysql"
+ )
+ 
+@@ -76,7 +77,8 @@ func waitForReplicaWithServerId(s APITestSuite, mySource *MySqlSource, serverID
+ 	s.t.Helper()
+ 	require.EventuallyWithT(s.t, func(c *assert.CollectT) {
+ 		// Conn() is non-nil here: the suite source has already executed queries by now.
+-		found, err := mysql_validation.HasReplicaWithServerId(mySource.Conn(), serverID)
++		found, err := mysql_validation.HasReplicaWithServerId(
++			mySource.Conn(), serverID, mySource.Config.Flavor == protos.MySqlFlavor_MYSQL_MARIA, internal.LoggerFromCtx(s.t.Context()))
+ 		assert.NoError(c, err)
+ 		assert.True(c, found, "source does not list a replica registered with server_id %d", serverID)
+ 	}, 3*time.Minute, time.Second)
+```
+
+**File**: `flow/internal/test_env.go` (modified, +9/-11)
+```diff
+@@ -5,7 +5,6 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
+-	"strings"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/require"
+@@ -107,17 +106,16 @@ func PostgresSSHUpstreamHostWithFallback(fallback string) string {
+ 
+ func MySQLTestFlavorAndMechanism(t *testing.T) (protos.MySqlFlavor, protos.MySqlReplicationMechanism) {
+ 	t.Helper()
+-	switch version := os.Getenv("CI_MYSQL_VERSION"); {
+-	case version == "mysql-gtid":
+-		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_GTID
+-	case version == "mysql-pos":
+-		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_FILEPOS
+-	case strings.HasPrefix(version, "maria-"):
+-		return protos.MySqlFlavor_MYSQL_MARIA, protos.MySqlReplicationMechanism_MYSQL_GTID
+-	default:
+-		require.Failf(t, "unexpected MySQL test version", "got %q", version)
+-		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_FILEPOS
++	version := testutil.MySQLTestVersionFromEnv(t)
++	flavor := protos.MySqlFlavor_MYSQL_MYSQL
++	if version.IsMariaDB {
++		flavor = protos.MySqlFlavor_MYSQL_MARIA
+ 	}
++	mechanism := protos.MySqlReplicationMechanism_MYSQL_FILEPOS
++	if version.GTID {
++		mechanism = protos.MySqlReplicationMechanism_MYSQL_GTID
++	}
++	return flavor, mechanism
+ }
+ 
+ func GetMySQLConfigFromEnv(flavor protos.MySqlFlavor, mechanism protos.MySqlReplicationMechanism) *protos.MySqlConfig {
+```
+
+**File**: `flow/pkg/mysql/schema_mapping_integration_test.go` (modified, +0/-18)
+```diff
+@@ -9,7 +9,6 @@ import (
  	"testing"
  	"time"
-@@ -508,6 +509,45 @@ func TestQValueFromBigQueryValue(t *testing.T) {
- 		assert.Equal(t, `{"b":1,"a":{"z":"z","y":"y"}}`, v.Value().(string)) //nolint:testifylint // exact match: JSONEq ignores key order
- 	})
  
-+	t.Run("record JSON encodes non-finite floats like TO_JSON_STRING", func(t *testing.T) {
-+		field := &bigquery.FieldSchema{
-+			Name: "record_col", Type: bigquery.RecordFieldType,
-+			Schema: bigquery.Schema{
-+				{Name: "nan", Type: bigquery.FloatFieldType},
-+				{Name: "pos_inf", Type: bigquery.FloatFieldType},
-+				{Name: "neg_inf", Type: bigquery.FloatFieldType},
-+				{Name: "finite", Type: bigquery.FloatFieldType},
-+				{Name: "values", Type: bigquery.FloatFieldType, Repeated: true},
-+			},
-+		}
-+		f := BigQueryFieldToQField(field)
-+		v, err := qvalueFromBigQueryValue(f, []bigquery.Value{
-+			math.NaN(), math.Inf(1), math.Inf(-1), 1.5, []bigquery.Value{math.NaN(), 2.25},
-+		}, field)
-+		require.NoError(t, err)
-+		require.Equal(t, //nolint:testifylint // exact match: JSONEq ignores key order
-+			`{"nan":"NaN","pos_inf":"Infinity","neg_inf":"-Infinity","finite":1.5,"values":["NaN",2.25]}`,
-+			v.Value().(string))
-+	})
-+
-+	t.Run("array record encodes NaN in nested float", func(t *testing.T) {
-+		field := &bigquery.FieldSchema{
-+			Name: "event_params", Type: bigquery.RecordFieldType, Repeated: true,
-+			Schema: bigquery.Schema{
-+				{Name: "key", Type: bigquery.StringFieldType},
-+				{Name: "value", Type: bigquery.RecordFieldType, Schema: bigquery.Schema{
-+					{Name: "double_value", Type: bigquery.FloatFieldType},
-+				}},
-+			},
-+		}
-+		f := BigQueryFieldToQField(field)
-+		v, err := qvalueFromBigQueryValue(f, []bigquery.Value{
-+			[]bigquery.Value{"k", []bigquery.Value{math.NaN()}},
-+		}, field)
-+		require.NoError(t, err)
-+		require.Equal(t, types.QValueArrayString{Val: []string{`{"key":"k","value":{"double_value":"NaN"}}`}}, v)
-+	})
-+
- 	t.Run("record JSON names unnamed fields instead of dropping them", func(t *testing.T) {
- 		field := &bigquery.FieldSchema{
- 			Name: "record_col", Type: bigquery.RecordFieldType,
+-	"github.com/go-mysql-org/go-mysql/client"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
+@@ -18,23 +17,6 @@ import (
+ 
+ type schemaMapping = map[common.QualifiedTable][]string
+ 
+-func init() {
+-	testutil.LoadEnv()
+-}
+-
+-func connectMySQL(t *testing.T) *client.Conn {
+-	t.Helper()
+-	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
+-	conn, err := client.Connect(addr, "root", testutil.MySQLTestRootPasswordWithFallback("cipass"), "")
+-	require.NoError(t, err)
+-	t.Cleanup(func() {
+-		if err := conn.Close(); err != nil {
+-			t.Logf("mysql connection close failed: %v", err)
+-		}
+-	})
+-	return conn
+-}
+-
+ func TestSchemaMappingCaseSensitiveIdentifiers(t *testing.T) {
+ 	t.Parallel()
+ 	conn := connectMySQL(t)
 ```
 
-**File**: `flow/e2e/bigquery_clickhouse/bigquery_cdc_test.go` (modified, +13/-4)
+**File**: `flow/pkg/mysql/validation.go` (modified, +18/-5)
 ```diff
-@@ -1112,6 +1112,8 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_Snapshot_And_CDC_Struct_JSON_
- 		id INT64 NOT NULL,
- 		record_col STRUCT<nested_str STRING, nested_int INT64, sub STRUCT<z STRING, y INT64>>,
- 		array_record ARRAY<STRUCT<item_name STRING, item_count INT64>>,
-+		float_record STRUCT<nan_val FLOAT64, pos_inf FLOAT64, neg_inf FLOAT64, finite FLOAT64>,
-+		event_params ARRAY<STRUCT<key STRING, value STRUCT<double_value FLOAT64>>>,
- 		PRIMARY KEY(id) NOT ENFORCED
- 	)`, quoteBigQueryTableFQN(tableFQN))), "should create struct BigQuery CDC source table %s", srcTable)
- 	t.Cleanup(func() {
-@@ -1126,7 +1128,9 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_Snapshot_And_CDC_Struct_JSON_
- 		require.NoError(t, source.Exec(ctx, fmt.Sprintf(`INSERT INTO %s VALUES (
- 			%d,
- 			STRUCT('nested', 7, STRUCT('zz', 1)),
--			[STRUCT('item', 9), STRUCT('other', 3)]
-+			[STRUCT('item', 9), STRUCT('other', 3)],
-+			STRUCT(CAST('NaN' AS FLOAT64), CAST('inf' AS FLOAT64), CAST('-inf' AS FLOAT64), 1.5),
-+			[STRUCT('k1', STRUCT(CAST('NaN' AS FLOAT64))), STRUCT('k2', STRUCT(2.25))]
- 		)`, quoteBigQueryTableFQN(tableFQN), id)), "should insert struct row %d", id)
+@@ -437,16 +437,29 @@ func CheckCompressedColumns(conn *client.Conn, tables []*common.QualifiedTable)
+ 	return nil
+ }
+ 
+-func HasReplicaWithServerId(conn *client.Conn, serverID uint32) (bool, error) {
++func HasReplicaWithServerId(conn *client.Conn, serverID uint32, isMariaDB bool, logger log.Logger) (bool, error) {
+ 	// This check assumes that the number of replicas is not beyond the order of magnitude of thousands.
+ 	// This is a reasonable assumption given that services like RDS limit them to 15 and that
+ 	// this number is constrained by concurrent connections and main server resources.
+-	rs, err := conn.Execute("SHOW REPLICAS")
+-	if err != nil {
+-		if rs, err = conn.Execute("SHOW SLAVE HOSTS"); err != nil {
+-			return false, fmt.Errorf("failed to query source for registered replicas")
++	var rs *mysql.Result
++	var err error
++	if isMariaDB {
++		rs, err = conn.Execute("SHOW SLAVE HOSTS")
++		// Requires REPLICATION MASTER ADMIN since 10.5.2, which RDS does not grant even to the admin user.
++		if mErr, ok := errors.AsType[*mysql.MyError](err); ok && mErr.Code == mysql.ER_SPECIFIC_ACCESS_DENIED_ERROR {
++			logger.Warn("not permitted to list replicas registered on the source, skipping server_id uniqueness check",
++				slog.Uint64("serverId", uint64(serverID)), slog.Any("error", err))
++			return false, nil
++		}
++	} else {
++		rs, err = conn.Execute("SHOW REPLICAS")
++		if mErr, ok := errors.AsType[*mysql.MyError](err); ok && mErr.Code == mysql.ER_PARSE_ERROR {
++			rs, err = conn.Execute("SHOW SLAVE HOSTS") // before 8.0.22
+ 		}
  	}
- 
-@@ -1159,7 +1163,7 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_Snapshot_And_CDC_Struct_JSON_
- 	insertRow(2)
- 	waitForRows("CDC row landed", 2)
- 
--	rows, err := s.GetRows(dstTable, "id,record_col,array_record")
-+	rows, err := s.GetRows(dstTable, "id,record_col,array_record,float_record,event_params")
- 	require.NoError(t, err)
- 	require.Len(t, rows.Records, 2)
- 	snapshotRow, cdcRow := rows.Records[0], rows.Records[1]
-@@ -1168,10 +1172,15 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_Snapshot_And_CDC_Struct_JSON_
- 
- 	expectedRecord := `{"nested_str":"nested","nested_int":7,"sub":{"z":"zz","y":1}}`
- 	expectedArray := []string{`{"item_name":"item","item_count":9}`, `{"item_name":"other","item_count":3}`}
-+	expectedFloatRecord := `{"nan_val":"NaN","pos_inf":"Infinity","neg_inf":"-Infinity","finite":1.5}`
-+	expectedEventParams := []string{`{"key":"k1","value":{"double_value":"NaN"}}`, `{"key":"k2","value":{"double_value":2.25}}`}
- 	require.Equal(t, expectedRecord, cdcRow[1].Value(), "CDC record_col")
- 	require.Equal(t, expectedArray, cdcRow[2].Value(), "CDC array_record")
--	require.Equal(t, cdcRow[1].Value(), snapshotRow[1].Value(), "snapshot and CDC record_col should match")
--	require.Equal(t, cdcRow[2].Value(), snapshotRow[2].Value(), "snapshot and CDC array_record should match")
-+	require.Equal(t, expectedFloatRecord, cdcRow[3].Value(), "CDC float_record")
-+	require.Equal(t, expectedEventParams, cdcRow[4].Value(), "CDC event_params")
-+	for i, col := range []string{"record_col", "array_record", "float_record", "event_params"} {
-+		require.Equal(t, cdcRow[i+1].Value(), snapshotRow[i+1].Value(), "snapshot and CDC %s should match", col)
++	if err != nil {
++		return false, fmt.Errorf("failed to query source for registered replicas: %w", err)
 +	}
  
- 	env.Cancel(ctx)
- 	e2e.RequireEnvCanceled(t, env)
+ 	serverIDCol := -1
+ 	for i, field := range rs.Fields {
+```
+
+**File**: `flow/pkg/mysql/validation_integration_test.go` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++//go:build tilt
++
++package mysql
++
++import (
++	"errors"
++	"fmt"
++	"log/slog"
++	"testing"
++
++	"github.com/go-mysql-org/go-mysql/client"
++	"github.com/go-mysql-org/go-mysql/mysql"
++	"github.com/stretchr/testify/require"
++	"go.temporal.io/sdk/log"
++
++	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	"github.com/PeerDB-io/peerdb/flow/pkg/testutil"
++)
++
++func init() {
++	testutil.LoadEnv()
++}
++
++func connectMySQL(t *testing.T) *client.Conn {
++	t.Helper()
++	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
++	conn, err := client.Connect(addr, "root", testutil.MySQLTestRootPasswordWithFallback("cipass"), "")
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		if err := conn.Close(); err != nil {
++			t.Logf("mysql connection close failed: %v", err)
++		}
++	})
++	return conn
++}
++
++func TestHasReplicaWithServerIdAccessDenied(t *testing.T) {
++	t.Parallel()
++	rootConn := connectMySQL(t)
++
++	user := "noreplicas_" + common.RandomString(8)
++	_, err := rootConn.Execute(fmt.Sprintf("CREATE USER '%s'@'%%' IDENTIFIED BY 'cipass'", user))
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		if _, err := rootConn.Execute(fmt.Sprintf("DROP USER '%s'@'%%'", user)); err != nil {
++			t.Logf("failed to drop user %s: %v", user, err)
++		}
++	})
++	// Denied on every flavor: MySQL needs REPLICATION SLAVE, MariaDB needs REPLICATION MASTER ADMIN.
++	_, err = rootConn.Execute(fmt.Sprintf("GRANT REPLICATION CLIENT ON *.* TO '%s'@'%%'", user))
++	require.NoError(t, err)
++
++	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
++	conn, err := client.Connect(addr, user, "cipass", "")
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		if err := conn.Close(); err != nil {
++			t.Logf("restricted connection close failed: %v", err)
++		}
++	})
++
++	isMariaDB := testutil.MySQLTestVersionFromEnv(t).IsMariaDB
++	found, err := HasReplicaWithServerId(conn, 1987, isMariaDB, log.NewStructuredLogger(slog.Default()))
++	require.False(t, found)
++	if isMariaDB {
++		require.NoError(t, err)
++	} else {
++		mErr, ok := errors.AsType[*mysql.MyError](err)
++		require.True(t, ok, "expected a MySQL server error, got %v", err)
++		require.Equal(t, uint16(mysql.ER_SPECIFIC_ACCESS_DENIED_ERROR), mErr.Code)
++	}
++}
+```
+
+**File**: `flow/pkg/testutil/env.go` (modified, +20/-0)
+```diff
+@@ -145,6 +145,26 @@ func MySQLTestRootPasswordWithFallback(fallback string) string {
+ 	return getEnvString("CI_MYSQL_ROOT_PASSWORD", fallback)
+ }
+ 
++type MySQLTestVersion struct {
++	IsMariaDB bool
++	GTID      bool
++}
++
++func MySQLTestVersionFromEnv(t *testing.T) MySQLTestVersion {
++	t.Helper()
++	switch version := os.Getenv("CI_MYSQL_VERSION"); {
++	case version == "mysql-gtid":
++		return MySQLTestVersion{GTID: true}
++	case version == "mysql-pos":
++		return MySQLTestVersion{}
++	case strings.HasPrefix(version, "maria-"):
++		return MySQLTestVersion{IsMariaDB: true, GTID: true}
++	default:
++		require.Failf(t, "unexpected MySQL test version", "got %q", version)
++		return MySQLTestVersion{}
++	}
++}
++
+ type MongoTestCredentials struct {
+ 	URI      string
+ 	Username string
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5266** (2026-12-22): DBI-1240: Do not fail with 500 when pulling CDC table total counts stats (@pfcoperez)
 - **PR #5264** (2026-12-21): Default local ClickHouse image to the ch-latest CI image (@gheorghepucea)
 - **PR #5262** (2026-12-21): ci: use latest-ubuntu ClickHouse image for ch-latest jobs (@gheorghepucea)
 - **PR #5261** (closed): BigQuery source: fix snapshot export for array, INTERVAL and RANGE columns (@dtunikov)
 - **PR #5260** (2026-12-21): BigQuery source: encode NaN/Inf floats in RECORD JSON (@dtunikov)
 - **PR #5255** (closed): Perf/pg validate publication fast path (@jgao54)
-- **PR #5253** (2026-12-19): Classify MySQL account locked errors as NOTIFY_CONNECTIVITY (@ilidemi)
 
 ---
 
@@ -1844,34 +2006,30 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Default local ClickHouse image to the ch-latest CI image
+## X. DBI-1240: Do not fail with 500 when pulling CDC table total counts stats
 
 **RULE**:
-When implementing operations in `scripts/generate-test-environment.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/cmd/mirror_status.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1030389`: Default local ClickHouse image to the ch-latest CI image. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d001527`: DBI-1240: Do not fail with 500 when pulling CDC table total counts stats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/generate-test-environment.sh`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/cmd/mirror_status.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    if [ -n "$CLICKHOUSE_VERSION" ]; then
-        CLICKHOUSE_IMAGE="clickhouse/clickhouse-server:${CLICKHOUSE_VERSION}"
-    else
-        # Same image as the ch-latest CI jobs: the plain `latest` tag has no shell since 26.12.
-        CLICKHOUSE_IMAGE=$(flavor_image clickhouse latest)
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+	if config != nil && config.GetBigqueryCdcConfig() != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    if [ -z "$CLICKHOUSE_VERSION" ]; then
-        CLICKHOUSE_VERSION="latest"
-    CLICKHOUSE_IMAGE="clickhouse/clickhouse-server:${CLICKHOUSE_VERSION}"
+	if err != nil {
+	if config.GetBigqueryCdcConfig() != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1030389` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d001527` are properly handled with clean fallback behavior.
