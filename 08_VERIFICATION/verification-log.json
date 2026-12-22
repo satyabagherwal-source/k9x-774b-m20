@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-1TXL",
-    "timestamp": "2026-12-19T12:51:32.169Z",
-    "repository": "makecindy/cindy",
-    "learningId": "learn-github-makecindy-cindy",
-    "contentHash": "681208652c5c591c572383802ab1829dc55d1293336c6d75e7d750e1e1ee0fcd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-1YJ1",
-    "timestamp": "2026-12-19T12:51:38.125Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "cbe3693140732340c97f34a5c8e45a2212ae40bdbc7a8f1e9cc13a8067b914c3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-YV2N",
-    "timestamp": "2026-12-19T13:17:13.295Z",
-    "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-    "contentHash": "fdbf551e009281b4449bec0567b9b08aa64fe8abbb245507c290a55adfbd043c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-Z7ND",
-    "timestamp": "2026-12-19T13:17:29.593Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "353fa4cc647c325025b2aaf4821883e06b50b9a66748a78fe8d98744e440817f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-POXB",
-    "timestamp": "2026-12-19T13:38:05.039Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "5bef3c7e6a72ecbda84e8437822981b1cc774566918070652723aea72df9bef4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-RCXV",
     "timestamp": "2026-12-19T13:39:22.819Z",
     "repository": "meta-llama/Llama-2-7b",
@@ -7490,6 +7415,81 @@
     "repository": "run-llama/llama_index",
     "learningId": "learn-github-run-llama-llama_index",
     "contentHash": "7ba3a7da2420d7a234310976acfb75a279b2d58037f90a9d9e3e6e1933eda821",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-V68Q",
+    "timestamp": "2026-12-22T01:25:31.610Z",
+    "repository": "autogluon/chronos-2",
+    "learningId": "learn-huggingface-autogluon-chronos-2",
+    "contentHash": "587b7327b290729f8c9caba1c09d1f506f76e00514141968522ff3686702b3d0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-V8GS",
+    "timestamp": "2026-12-22T01:25:34.492Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "99f22dbac689e0eb6fee82ccd578fd219afb57f3b3ae1369a3ec03d3e07d4662",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-VB5G",
+    "timestamp": "2026-12-22T01:25:37.972Z",
+    "repository": "yshrsmz/BuildKonfig",
+    "learningId": "learn-github-yshrsmz-buildkonfig",
+    "contentHash": "ddfffe5f6a9dafb4323d74654abe3b323da4738329edfd09a4405985b91bb17f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-VGBE",
+    "timestamp": "2026-12-22T01:25:44.666Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "1696573420fbe7d41f67c4c63c055b3d284d330081bec4905064e747230ceb4c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-VJBX",
+    "timestamp": "2026-12-22T01:25:48.573Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "9f7a43bc88bae9908b1634dddde17ea5ecc75e69af9aeafe2a17257beffb6f10",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

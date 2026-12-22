@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T01:09:43.508Z",
+  "last_updated": "2026-12-22T01:26:00.007Z",
   "directives": [
     {
       "id": "CD-001",
@@ -177936,6 +177936,72 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-V8WM",
+      "directive_title": "merge HeaderInner into HeaderValueInner",
+      "source_repo": "salvo-rs/salvo",
+      "source_commit": "c57e9e49",
+      "staged_file": "11_INBOX/candidate-directives/CD-V8WM-merge-headerinner-into-headervalueinner.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VBKI",
+      "directive_title": "update dependency com.android.tools.build:gradle to v9.5.3",
+      "source_repo": "yshrsmz/BuildKonfig",
+      "source_commit": "715242fe",
+      "staged_file": "11_INBOX/candidate-directives/CD-VBKI-update-dependency-com-android-tools-build-gradle-to-v9-5-3.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VGPU",
+      "directive_title": "Ciphey, pyWhat and gibberish-or-not in the browser, on GitHub Pages",
+      "source_repo": "bee-san/Ciphey",
+      "source_commit": "cdf18bce",
+      "staged_file": "11_INBOX/candidate-directives/CD-VGPU-ciphey-pywhat-and-gibberish-or-not-in-the-browser-on-github-pages.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-VJQQ",
+      "directive_title": "fix C++ try-build on gcc-16/clang-23 toolchains",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "b239d529",
+      "staged_file": "11_INBOX/candidate-directives/CD-VJQQ-fix-c-try-build-on-gcc-16-clang-23-toolchains.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VPGP",
+      "directive_title": "cors): merge HeaderInner into HeaderValueInner",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VPGP-cors-merge-headerinner-into-headervalueinner.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VS5J",
+      "directive_title": "deps): update dependency com.android.tools.build:gradle to v9.5.3",
+      "source_repo": "yshrsmz-buildkonfig-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VS5J-deps-update-dependency-com-android-tools-build-gradle-to-v9-5-3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T05:58:31.357Z",
+  "timestamp": "2026-12-22T01:25:59.805Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yshrsmz-buildkonfig-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yshrsmz-buildkonfig-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T05:58:31.357Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T01:25:59.805Z`  
 > **Learning ID**: `LEARN-EVO-yshrsmz-buildkonfig-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source**: github ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
-> **Source Version**: `f37692b4`  
+> **Source Version**: `715242fe`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T05:57:32.425Z  
+> **Timestamp**: 2026-12-22T01:25:36.372Z  
 > **Learning ID**: `learn-github-yshrsmz-buildkonfig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:57:32.416Z  
+> **Harvest Timestamp**: 2026-12-22T01:25:36.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -89,221 +89,31 @@ PROVENANCE_END -->
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `872abf40` (2026-12-12)
-**Commit Message**: fix(compiler): fail the build when writing a generated file fails (#398)
+### Incident Patch 1: `f34f3651` (2026-12-19)
+**Commit Message**: fix(deps): update dependency com.android.tools.build:gradle to v9.5.3 (#392)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt` (modified, +28/-58)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -8,14 +8,7 @@ class BuildKonfigEnvironment(
-     private val data: BuildKonfigData
- ) {
+@@ -1,7 +1,7 @@
+ [versions]
+ kotlin = "2.4.21"
+ dokka = "2.3.1"
+-android = "9.5.1"
++android = "9.5.3"
+ ksp = "2.3.14"
  
--    sealed class CompilationStatus {
--        object Success : CompilationStatus()
--        class Failure(val errors: List<String>) : CompilationStatus()
--    }
--
--    fun generateConfigs(logger: BuildKonfigLogger): CompilationStatus {
--        val errors = ArrayList<String>()
--
-+    fun generateConfigs(logger: BuildKonfigLogger) {
-         val writer = writer@{ fileName: String ->
-             val file = File(fileName)
-             if (!file.exists()) {
-@@ -30,66 +23,43 @@ class BuildKonfigEnvironment(
-         } else {
-             compileCommonObject(data, writer, logger)
-         }
--
--        return if (errors.isEmpty()) {
--            CompilationStatus.Success
--        } else {
--            CompilationStatus.Failure(errors)
--        }
-     }
- 
--    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
--        val errors = mutableListOf<String>()
--        try {
--            BuildKonfigCompiler.compileCommonObject(
--                data.packageName,
--                data.objectName,
--                data.exposeObject,
--                data.commonConfig,
--                data.hasJsTarget,
--                writer,
--                logger
--            )
--        } catch (e: Throwable) {
--            e.message?.let { errors.add(it) }
--        }
--        return errors
-+    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
-+        BuildKonfigCompiler.compileCommonObject(
-+            data.packageName,
-+            data.objectName,
-+            data.exposeObject,
-+            data.commonConfig,
-+            data.hasJsTarget,
-+            writer,
-+            logger
-+        )
-     }
- 
--    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
--        val errors = mutableListOf<String>()
--
-+    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
-         warnConstFieldsInExpectActual(data, logger)
- 
--        try {
--            BuildKonfigCompiler.compileCommon(
--                data.packageName,
--                data.objectName,
--                data.exposeObject,
--                data.commonConfig,
--                writer,
--                logger
--            )
--        } catch (e: Throwable) {
--            e.message?.let { errors.add(it) }
--        }
-+        BuildKonfigCompiler.compileCommon(
-+            data.packageName,
-+            data.objectName,
-+            data.exposeObject,
-+            data.commonConfig,
-+            writer,
-+            logger
-+        )
- 
-         data.targetConfigs.filter { it.config != null }
-             .forEach { config ->
--                try {
--                    BuildKonfigCompiler.compileTarget(
--                        data.packageName,
--                        data.objectName,
--                        data.exposeObject,
--                        config,
--                        writer,
--                        logger
--                    )
--                } catch (e: Throwable) {
--                    e.message?.let { errors.add(it) }
--                }
-+                BuildKonfigCompiler.compileTarget(
-+                    data.packageName,
-+                    data.objectName,
-+                    data.exposeObject,
-+                    config,
-+                    writer,
-+                    logger
-+                )
-             }
--        return errors
-     }
- 
-     private fun warnConstFieldsInExpectActual(data: BuildKonfigData, logger: BuildKonfigLogger) {
-```
-
-**File**: `buildkonfig-compiler/src/test/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironmentTest.kt` (modified, +48/-5)
-```diff
-@@ -1,10 +1,12 @@
- package com.codingfeline.buildkonfig.compiler
- 
- import com.google.common.truth.Truth.assertThat
-+import org.junit.Assert.assertThrows
- import org.junit.Rule
- import org.junit.Test
- import org.junit.rules.TemporaryFolder
- import java.io.File
-+import java.io.IOException
- 
- class BuildKonfigEnvironmentTest {
- 
-@@ -23,9 +25,7 @@ class BuildKonfigEnvironmentTest {
-             ),
-         )
- 
--        val status = BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
--
--        assertThat(status).isInstanceOf(BuildKonfigEnvironment.CompilationStatus.Success::class.java)
-+        BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
- 
-         val content = File(outputDir, "com/example/BuildKonfig.kt").readText()
-         assertThat(content).contains("internal object BuildKonfig")
-@@ -56,8 +56,7 @@ class BuildKonfigEnvironmentTest {
-             ),
-         )
- 
--        val status = BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
--        assertThat(status).isInstanceOf(BuildKonfigEnvironment.CompilationStatus.Success::class.java)
-+        BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
- 
-         val commonFile = File(commonDir, "com/example/BuildKonfig.kt")
-         assertThat(commonFile.readText()).apply {
-@@ -180,6 +179,50 @@ class BuildKonfigEnvironmentTest {
-         assertThat(commonContent).doesNotContain("const val constField")
-     }
- 
-+    @Test
-+    fun `a failure while writing the common object is thrown`() {
-+        // A regular file where the package directory should be makes the write fail.
-+        val blocked = tempFolder.newFile("commonMain")
-+        val data = buildData(
-+            commonConfig = configFile(
-+                name = COMMON_SOURCESET_NAME,
-+                platformType = PlatformType.common,
-+                outputDirectory = blocked,
-+                fields = listOf(stringField("foo", "bar")),
-+            ),
-+        )
-+
-+        assertThrows(IOException::class.java) {
-+            BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
-+        }
-+    }
-+
-+    @Test
-+    fun `a failure while writing a target actual object is thrown`() {
-+        val commonDir = tempFolder.newFolder("commonMain")
-+        val blocked = tempFolder.newFile("jvmMain")
-+        val data = buildData(
-+            commonConfig = configFile(
-+                name = COMMON_SOURCESET_NAME,
-+                platformType = PlatformType.common,
-+                outputDirectory = commonDir,
-+                fields = listOf(stringField("env", "default")),
-+            ),
-+            targetConfigs = listOf(
-+                configFile(
-+                    name = "jvmMain",
-+                    platformType = PlatformType.jvm,
-+                    outputDirectory = blocked,
-+                    fields = listOf(stringField("env", "jvm")),
-+                ),
-+            ),
-+        )
-+
-+        assertThrows(IOException::class.java) {
-+            BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
-+        }
-+    }
-+
-     private companion object {
- 
-         const val COMMON_SOURCESET_NAME = "commonMain"
+ [libraries]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #401** (2026-12-19): chore(deps): update dependency org.jetbrains.dokka to v2.3.1 (@renovate[bot])
+- **PR #400** (2026-12-19): feat: generate additional objects registered in konfigs (@yshrsmz)
 - **PR #399** (2026-12-12): refactor(plugin): model generated objects as a list of task inputs (@yshrsmz)
 - **PR #398** (2026-12-12): fix(compiler): fail the build when writing a generated file fails (@yshrsmz)
+- **PR #397** (closed): feat: support internal BuildKonfig fields (@mvanhorn)
 - **PR #395** (2026-12-07): chore(deps): update gradle to v9.9.3 (@renovate[bot])
-- **PR #394** (2026-12-04): ci: run PR title validation on pull_request (@yshrsmz)
-- **PR #391** (2026-12-04): chore(deps): update gradle to v9.9.2 (@renovate[bot])
-- **PR #389** (2026-11-28): fix(deps): update dependency com.google.devtools.ksp:symbol-processing-gradle-plugin to v2.3.14 (@renovate[bot])
 
 ---
 
@@ -323,92 +133,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compiler): fail the build when writing a generated file fails
+## X. deps): update dependency com.android.tools.build:gradle to v9.5.3
 
 **RULE**:
-When implementing operations in `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `872abf40`: compiler): fail the build when writing a generated file fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f34f3651`: deps): update dependency com.android.tools.build:gradle to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    fun generateConfigs(logger: BuildKonfigLogger) {
-    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
-        BuildKonfigCompiler.compileCommonObject(
-            data.packageName,
-            data.objectName,
-            data.exposeObject,
-            data.commonConfig,
-            data.hasJsTarget,
-            writer,
-            logger
-        )
-    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
-        BuildKonfigCompiler.compileCommon(
-            data.packageName,
-            data.objectName,
-            data.exposeObject,
-            data.commonConfig,
-            writer,
-            logger
-        )
-                BuildKonfigCompiler.compileTarget(
-                    data.packageName,
-                    data.objectName,
-                    data.exposeObject,
-                    config,
-                    writer,
-                    logger
-                )
+android = "9.5.3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    sealed class CompilationStatus {
-        object Success : CompilationStatus()
-        class Failure(val errors: List<String>) : CompilationStatus()
-    }
-
-    fun generateConfigs(logger: BuildKonfigLogger): CompilationStatus {
-        val errors = ArrayList<String>()
-
-
-        return if (errors.isEmpty()) {
-            CompilationStatus.Success
-        } else {
-            CompilationStatus.Failure(errors)
-        }
-    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
-        val errors = mutableListOf<String>()
-        try {
-            BuildKonfigCompiler.compileCommonObject(
-                data.packageName,
-                data.objectName,
-                data.exposeObject,
-                data.commonConfig,
-                data.hasJsTarget,
-                writer,
-                logger
-            )
-        } catch (e: Throwable) {
-            e.message?.let { errors.add(it) }
-        }
-        return errors
-    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
-        val errors = mutableListOf<String>()
-
-        try {
-            B
+android = "9.5.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `872abf40` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f34f3651` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

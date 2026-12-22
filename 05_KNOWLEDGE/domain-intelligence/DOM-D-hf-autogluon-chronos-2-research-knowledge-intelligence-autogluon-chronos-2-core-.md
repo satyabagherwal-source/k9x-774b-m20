@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/autogluon/chronos-2",
   "source_version": "hf-autogluon-chronos-2",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T05:05:28.216Z",
+  "timestamp": "2026-12-22T01:25:32.241Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [autogluon/chronos-2](https://huggingface.co/autogluon/chronos-2) (Revision: `hf-autoglu`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T05:05:28.216Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T01:25:32.241Z`  
 > **Learning ID**: `learn-huggingface-autogluon-chronos-2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/autogluon/chronos-2](https://huggingface.co/autogluon/chronos-2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:05:26.871Z  
+> **Harvest Timestamp**: 2026-12-22T01:25:30.306Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: time-series-forecasting
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 123139862 downloads | 57 likes
+- **Stars / Engagement**: 131930453 downloads | 64 likes
 
 ---
 

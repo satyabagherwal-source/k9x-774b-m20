@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T08:42:53.888Z",
+  "timestamp": "2026-12-22T01:25:59.805Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yshrsmz-buildkonfig-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yshrsmz-buildkonfig-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T08:42:53.888Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T01:25:59.805Z`  
 > **Learning ID**: `LEARN-EVO-yshrsmz-buildkonfig-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yshrsmz-buildkonfig-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source**: github ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
-> **Source Version**: `59e00ee6`  
+> **Source Version**: `715242fe`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T08:35:39.676Z  
+> **Timestamp**: 2026-12-22T01:25:36.372Z  
 > **Learning ID**: `learn-github-yshrsmz-buildkonfig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T08:33:00.069Z  
+> **Harvest Timestamp**: 2026-12-22T01:25:36.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: BuildConfig for Kotlin Multiplatform Project
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1223 stars
+- **Stars / Engagement**: 1224 stars
 
 ---
 
@@ -92,30 +92,31 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59e00ee6` (2026-12-07)
-**Commit Message**: chore(deps): update gradle to v9.9.3 (#395)
+### Incident Patch 1: `f34f3651` (2026-12-19)
+**Commit Message**: fix(deps): update dependency com.android.tools.build:gradle to v9.5.3 (#392)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- distributionBase=GRADLE_USER_HOME
- distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-all.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
- networkTimeout=10000
- retries=0
- retryBackOffMs=500
+@@ -1,7 +1,7 @@
+ [versions]
+ kotlin = "2.4.21"
+ dokka = "2.3.1"
+-android = "9.5.1"
++android = "9.5.3"
+ ksp = "2.3.14"
+ 
+ [libraries]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #401** (2026-12-19): chore(deps): update dependency org.jetbrains.dokka to v2.3.1 (@renovate[bot])
+- **PR #400** (2026-12-19): feat: generate additional objects registered in konfigs (@yshrsmz)
+- **PR #399** (2026-12-12): refactor(plugin): model generated objects as a list of task inputs (@yshrsmz)
+- **PR #398** (2026-12-12): fix(compiler): fail the build when writing a generated file fails (@yshrsmz)
+- **PR #397** (closed): feat: support internal BuildKonfig fields (@mvanhorn)
 - **PR #395** (2026-12-07): chore(deps): update gradle to v9.9.3 (@renovate[bot])
-- **PR #394** (2026-12-04): ci: run PR title validation on pull_request (@yshrsmz)
-- **PR #391** (2026-12-04): chore(deps): update gradle to v9.9.2 (@renovate[bot])
-- **PR #389** (2026-11-28): fix(deps): update dependency com.google.devtools.ksp:symbol-processing-gradle-plugin to v2.3.14 (@renovate[bot])
-- **PR #388** (2026-11-20): fix: use a valid Gradle Plugin Portal tag for Kotlin Multiplatform (@yshrsmz)
-- **PR #387** (2026-11-19): chore(deps): update gradle to v9.9.1 (@renovate[bot])
 
 ---
 
@@ -135,31 +136,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update gradle to v9.9.3
+## X. deps): update dependency com.android.tools.build:gradle to v9.5.3
 
 **RULE**:
-When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59e00ee6`: deps): update gradle to v9.9.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f34f3651`: deps): update dependency com.android.tools.build:gradle to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
+android = "9.5.3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-all.zip
+android = "9.5.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59e00ee6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f34f3651` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

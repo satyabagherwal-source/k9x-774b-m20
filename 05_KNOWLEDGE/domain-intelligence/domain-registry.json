@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T01:09:43.917Z",
-  "total_records": 4585,
+  "last_updated": "2026-12-22T01:26:00.481Z",
+  "total_records": 4586,
   "domains": {
     "A": {
       "total": 55,
@@ -2555,7 +2555,7 @@
       ]
     },
     "H": {
-      "total": 1237,
+      "total": 1238,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3793,7 +3793,8 @@
         "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants",
         "DOM-H-8711D572",
         "domain_intelligence-technical-construction-intelligence-faker-js-faker-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-bee-san-ciphey-core-invariants"
       ]
     },
     "I": {
@@ -11612,8 +11613,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "bd36e7ef77bffc96cebfea9ac1a6946484e83adb26e9f73504de0264817ad366",
-      "created_at": "2026-12-20T18:24:41.107Z"
+      "content_hash": "2545a39820e5e4c826747657b05a5182a7d019e8fa51bf7536964fce6dbeb018",
+      "created_at": "2026-12-22T01:25:49.553Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -12878,8 +12879,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "609c126fd70d5fed3f7ce713c4cac842c8f05c0b11a9002fb25ea07ac4fff152",
-      "created_at": "2026-12-18T17:04:33.835Z"
+      "content_hash": "6c6728c39b35295c6ebe82eb264abef5175d53c27735e96967b7a4cf5ab7471a",
+      "created_at": "2026-12-22T01:25:35.528Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -12905,8 +12906,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "da6778135341ff7206798c2e1baf6b5d41bc9b9be4b24c22101aa66cc26ecff8",
-      "created_at": "2026-12-18T17:04:51.200Z"
+      "content_hash": "4c4301bf9e618adcfcfafa9a0ac9ad01f0ac026f8ac74393d88d8404dc031fa7",
+      "created_at": "2026-12-22T01:25:56.965Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -30145,8 +30146,8 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-research-knowledge-intelligence-autogluon-chronos-2-core-.md",
       "repository": "autogluon/chronos-2",
-      "content_hash": "99df9c3ebf078b2e17ed04f0f8105fe9fc8dc3fe3f7b112bf67d0f0b7905ad1a",
-      "created_at": "2026-12-16T05:05:28.217Z"
+      "content_hash": "eed59e7576570bf8e2882eb1c2d9ffed09816b07743bf216e5120f961bf45285",
+      "created_at": "2026-12-22T01:25:32.243Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants",
@@ -30154,8 +30155,8 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-learnings-research-knowledge-intelligence-hf-autogluon-ch.md",
       "repository": "hf-autogluon-chronos-2-learnings",
-      "content_hash": "05c01bff80557b007528d1ac576724e65f583d556494866b6f344a81131700c5",
-      "created_at": "2026-12-16T05:05:54.659Z"
+      "content_hash": "2e2f42d4508a8f7c8fe180acd43bc8524f9af3eb8bbbe6054b741f1f10411425",
+      "created_at": "2026-12-22T01:25:58.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants",
@@ -56143,8 +56144,8 @@
       "title": "Architecture Intelligence: yshrsmz/BuildKonfig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-architecture-intelligence-yshrsmz-buildkonfig-core-invariant.md",
       "repository": "yshrsmz/BuildKonfig",
-      "content_hash": "5bdf58bea78a88fe8667357f41ab17fdcd0353d54c10a143690ba41fe4d0c586",
-      "created_at": "2026-12-08T08:35:41.214Z"
+      "content_hash": "af2cde98364b149cc0dfc832a522652933d9540b01bfdc34c11d8ad995e22f1f",
+      "created_at": "2026-12-22T01:25:38.962Z"
     },
     "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants",
@@ -56152,8 +56153,8 @@
       "title": "Architecture Intelligence: yshrsmz-buildkonfig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-learnings-architecture-intelligence-yshrsmz-buildkonfig-lear.md",
       "repository": "yshrsmz-buildkonfig-learnings",
-      "content_hash": "50dcf643909278729fdfb7fdae6251aa340223bc1ae78d0b8f3b71038792abff",
-      "created_at": "2026-12-08T08:42:54.286Z"
+      "content_hash": "cbedbf76908fecbebb3174d1b995f3791a543de558605f49bc37de27fa408ea2",
+      "created_at": "2026-12-22T01:26:00.481Z"
     },
     "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants",
@@ -82818,6 +82819,15 @@
       "repository": "hf-huggingfaceswarms-smolswarm-9b-learnings",
       "content_hash": "47edd1c93f6a477840e8ef6666cc53705151b3704a3226ef23a0a4b62927d4f6",
       "created_at": "2026-12-21T23:31:30.997Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bee-san-ciphey-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-bee-san-ciphey-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: bee-san/Ciphey Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bee-san-ciphey-technical-construction-intelligence-bee-san-ciphey-core-invariant.md",
+      "repository": "bee-san/Ciphey",
+      "content_hash": "886a51ce00aa020048b83e904c97a5710a095bef8be191269d357d0fc41ff524",
+      "created_at": "2026-12-22T01:25:45.631Z"
     }
   }
 }

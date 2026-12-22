@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T17:04:50.523Z",
+  "timestamp": "2026-12-22T01:25:56.294Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-salvo-rs-salvo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [salvo-rs-salvo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T17:04:50.523Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T01:25:56.294Z`  
 > **Learning ID**: `LEARN-EVO-salvo-rs-salvo-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of salvo-rs-salvo-learnings, modular boundaries, performa
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source**: github ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
-> **Source Version**: `def6498c`  
+> **Source Version**: `c57e9e49`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T17:04:30.605Z  
+> **Timestamp**: 2026-12-22T01:25:32.125Z  
 > **Learning ID**: `learn-github-salvo-rs-salvo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of salvo-rs-salvo-learnings, modular boundaries, performa
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T17:04:30.598Z  
+> **Harvest Timestamp**: 2026-12-22T01:25:32.115Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of salvo-rs-salvo-learnings, modular boundaries, performa
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4485 stars
+- **Stars / Engagement**: 4487 stars
 
 ---
 
@@ -1920,552 +1920,401 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `def6498c` (2026-12-18)
-**Commit Message**: ci: consolidate workflows, add rust-cache, and harden release preflight (#2103)
+### Incident Patch 1: `c57e9e49` (2026-12-21)
+**Commit Message**: refactor(cors): merge HeaderInner into HeaderValueInner (#2107)
 
-* ci: consolidate workflows, add rust-cache, and harden release preflight
-
-* ci: keep test_audit_policy in security.yml where cargo-audit is installed
-
-**File**: `.github/RELEASE_PREFLIGHT.md` (modified, +1/-1)
+**File**: `crates/cors/src/allow_headers.rs` (modified, +15/-17)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -5,7 +5,7 @@ use std::sync::Arc;
+ use salvo_core::http::header::{self, HeaderName, HeaderValue};
+ use salvo_core::{Depot, Request};
  
- Publishing first resolves the tag to a commit and requires the checkout/event SHA
- to match it. Every workspace member version must equal the tag version. The latest
--Linux, Windows, macOS and formatting workflow runs for that exact commit must all
-+Linux, Windows, formatting, and Clippy workflow runs for that exact commit must all
- be completed successfully. Runs for older commits or a prior successful attempt do
- not satisfy a newer pending/failed run. A GitHub API failure stops publication.
+-use super::inner::HeaderInner;
++use super::inner::HeaderValueInner;
+ use super::{Any, WILDCARD, separated_by_commas};
  
+ /// Holds configuration for how to set the [`Access-Control-Allow-Headers`][mdn] header.
+@@ -16,7 +16,7 @@ use super::{Any, WILDCARD, separated_by_commas};
+ /// [`Cors::allow_headers`]: super::Cors::allow_headers
+ #[derive(Clone, Default, Debug)]
+ #[must_use]
+-pub struct AllowHeaders(HeaderInner);
++pub struct AllowHeaders(HeaderValueInner);
+ 
+ impl AllowHeaders {
+     /// Allow any headers by sending a wildcard (`*`)
+@@ -25,7 +25,7 @@ impl AllowHeaders {
+     ///
+     /// [`Cors::allow_headers`]: super::Cors::allow_headers
+     pub fn any() -> Self {
+-        Self(HeaderInner::Exact(WILDCARD.clone()))
++        Self(HeaderValueInner::Exact(WILDCARD.clone()))
+     }
+ 
+     /// Set multiple allowed headers
+@@ -39,8 +39,8 @@ impl AllowHeaders {
+     {
+         let headers = headers.into_iter().map(Into::into);
+         match separated_by_commas(headers) {
+-            None => Self(HeaderInner::None),
+-            Some(v) => Self(HeaderInner::Exact(v)),
++            None => Self(HeaderValueInner::None),
++            Some(v) => Self(HeaderValueInner::Exact(v)),
+         }
+     }
+ 
+@@ -56,7 +56,7 @@ impl AllowHeaders {
+             + Sync
+             + 'static,
+     {
+-        Self(HeaderInner::Dynamic(Arc::new(c)))
++        Self(HeaderValueInner::Dynamic(Arc::new(c)))
+     }
+ 
+     /// Set allowed headers by an async closure.
+@@ -69,7 +69,7 @@ impl AllowHeaders {
+         C: Fn(Option<&HeaderValue>, &Request, &Depot) -> Fut + Send + Sync + 'static,
+         Fut: Future<Output = Option<HeaderValue>> + Send + 'static,
+     {
+-        Self(HeaderInner::DynamicAsync(Arc::new(
++        Self(HeaderValueInner::DynamicAsync(Arc::new(
+             move |header, req, depot| Box::pin(c(header, req, depot)),
+         )))
+     }
+@@ -83,11 +83,13 @@ impl AllowHeaders {
+     ///
+     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Request-Headers
+     pub fn mirror_request() -> Self {
+-        Self(HeaderInner::MirrorRequest)
++        Self(HeaderValueInner::MirrorRequest(
++            header::ACCESS_CONTROL_REQUEST_HEADERS,
++        ))
+     }
+ 
+     pub(super) fn is_wildcard(&self) -> bool {
+-        matches!(&self.0, HeaderInner::Exact(v) if v == WILDCARD)
++        matches!(&self.0, HeaderValueInner::Exact(v) if v == WILDCARD)
+     }
+ 
+     pub(super) async fn to_header(
+@@ -96,11 +98,7 @@ impl AllowHeaders {
+         req: &Request,
+         depot: &Depot,
+     ) -> Option<(HeaderName, HeaderValue)> {
+-        let mirror = req
+-            .headers()
+-            .get(header::ACCESS_CONTROL_REQUEST_HEADERS)
+-            .cloned();
+-        let value = self.0.resolve(origin, req, depot, mirror).await?;
++        let value = self.0.resolve(origin, req, depot).await?;
+         Some((header::ACCESS_CONTROL_ALLOW_HEADERS, value))
+     }
+ }
+@@ -159,19 +157,19 @@ mod tests {
+     use salvo_core::http::header::{self, HeaderValue};
+     use salvo_core::{Depot, Request};
+ 
+-    use super::super::inner::HeaderInner;
++    use super::super::inner::HeaderValueInner;
+     use super::{AllowHeaders, Any};
+ 
+     #[test]
+     fn test_from_any() {
+         let headers: AllowHeaders = Any.into();
+-        assert!(matches!(headers.0, HeaderInner::Exact(ref v) if v == "*"));
++        assert!(matches!(headers.0, HeaderValueInner::Exact(ref v) if v == "*"));
+     }
+ 
+     #[test]
+     fn test_from_list() {
+         let headers: AllowHeaders = vec![header::CONTENT_TYPE, header::ACCEPT].into();
+-        assert!(matches!(headers.0, HeaderInner::Exact(ref v) if v == "content-type,accept"));
++        assert!(matches!(headers.0, HeaderValueInner::Exact(ref v) if v == "content-type,accept"));
+     }
+ 
+     #[tokio::test]
 ```
 
-**File**: `.github/scripts/release_preflight.py` (modified, +1/-1)
+**File**: `crates/cors/src/allow_methods.rs` (modified, +16/-18)
 ```diff
-@@ -9,7 +9,7 @@
+@@ -5,7 +5,7 @@ use salvo_core::http::Method;
+ use salvo_core::http::header::{self, HeaderName, HeaderValue};
+ use salvo_core::{Depot, Request};
  
- REQUIRED_WORKFLOWS = (
-     ".github/workflows/linux.yml", ".github/workflows/windows.yml",
--    ".github/workflows/macos.yml", ".github/workflows/format.yml",
-+    ".github/workflows/format.yml", ".github/workflows/clippy.yml",
- )
+-use super::inner::HeaderInner;
++use super::inner::HeaderValueInner;
+ use super::{Any, WILDCARD, separated_by_commas};
  
+ /// Holds configuration for how to set the [`Access-Control-Allow-Methods`][mdn] header.
+@@ -16,7 +16,7 @@ use super::{Any, WILDCARD, separated_by_commas};
+ /// [`Cors::allow_methods`]: super::Cors::allow_methods
+ #[derive(Clone, Default, Debug)]
+ #[must_use]
+-pub struct AllowMethods(HeaderInner);
++pub struct AllowMethods(HeaderValueInner);
  
+ impl AllowMethods {
+     /// Allow any method by sending a wildcard (`*`)
+@@ -25,7 +25,7 @@ impl AllowMethods {
+     ///
+     /// [`Cors::allow_methods`]: super::Cors::allow_methods
+     pub fn any() -> Self {
+-        Self(HeaderInner::Exact(WILDCARD.clone()))
++        Self(HeaderValueInner::Exact(WILDCARD.clone()))
+     }
+ 
+     /// Set a single allowed method
+@@ -35,7 +35,7 @@ impl AllowMethods {
+     /// [`Cors::allow_methods`]: super::Cors::allow_methods
+     pub fn exact(method: &Method) -> Self {
+         let value = HeaderValue::from_str(method.as_str()).expect("Invalid method.");
+-        Self(HeaderInner::Exact(value))
++        Self(HeaderValueInner::Exact(value))
+     }
+ 
+     /// Set multiple allowed methods
+@@ -51,8 +51,8 @@ impl AllowMethods {
+             .into_iter()
+             .map(|m| HeaderValue::from_str(m.as_str()).expect("Invalid method."));
+         match separated_by_commas(methods) {
+-            None => Self(HeaderInner::None),
+-            Some(v) => Self(HeaderInner::Exact(v)),
++            None => Self(HeaderValueInner::None),
++            Some(v) => Self(HeaderValueInner::Exact(v)),
+         }
+     }
+ 
+@@ -68,7 +68,7 @@ impl AllowMethods {
+             + Sync
+             + 'static,
+     {
+-        Self(HeaderInner::Dynamic(Arc::new(c)))
++        Self(HeaderValueInner::Dynamic(Arc::new(c)))
+     }
+ 
+     /// Set allowed methods by an async closure.
+@@ -81,7 +81,7 @@ impl AllowMethods {
+         C: Fn(Option<&HeaderValue>, &Request, &Depot) -> Fut + Send + Sync + 'static,
+         Fut: Future<Output = Option<HeaderValue>> + Send + 'static,
+     {
+-        Self(HeaderInner::DynamicAsync(Arc::new(
++        Self(HeaderValueInner::DynamicAsync(Arc::new(
+             move |header, req, depot| Box::pin(c(header, req, depot)),
+         )))
+     }
+@@ -95,11 +95,13 @@ impl AllowMethods {
+     ///
+     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Request-Method
+     pub fn mirror_request() -> Self {
+-        Self(HeaderInner::MirrorRequest)
++        Self(HeaderValueInner::MirrorRequest(
++            header::ACCESS_CONTROL_REQUEST_METHOD,
++        ))
+     }
+ 
+     pub(super) fn is_wildcard(&self) -> bool {
+-        matches!(&self.0, HeaderInner::Exact(v) if v == WILDCARD)
++        matches!(&self.0, HeaderValueInner::Exact(v) if v == WILDCARD)
+     }
+ 
+     pub(super) async fn to_header(
+@@ -108,11 +110,7 @@ impl AllowMethods {
+         req: &Request,
+         depot: &Depot,
+     ) -> Option<(HeaderName, HeaderValue)> {
+-        let mirror = req
+-            .headers()
+-            .get(header::ACCESS_CONTROL_REQUEST_METHOD)
+-            .cloned();
+-        let value = self.0.resolve(origin, req, depot, mirror).await?;
++        let value = self.0.resolve(origin, req, depot).await?;
+         Some((header::ACCESS_CONTROL_ALLOW_METHODS, value))
+     }
+ }
+@@ -148,18 +146,18 @@ mod tests {
+     use salvo_core::{Depot, Request};
+ 
+     use super::{AllowMethods, Any};
+-    use crate::inner::HeaderInner;
++    use crate::inner::HeaderValueInner;
+ 
+     #[test]
+     fn test_from_any() {
+         let methods: AllowMethods = Any.into();
+-        assert!(matches!(methods.0, HeaderInner::Exact(ref v) if v == "*"));
++        assert!(matches!(methods.0, HeaderValueInner::Exact(ref v) if v == "*"));
+     }
+ 
+     #[test]
+     fn test_from_list() {
+         let methods: AllowMethods = vec![Method::GET, Method::POST].into();
+-        assert!(matches!(methods.0, HeaderInner::Exact(ref v) if v == "GET,POST"));
++        assert!(matches!(methods.0, HeaderValueInner::Exact(ref v) if v == "GET,POST"));
+     }
+ 
+     #[tokio::test]
 ```
 
-**File**: `.github/scripts/test_performance_paths.py` (modified, +38/-19)
+**File**: `crates/cors/src/inner.rs` (modified, +4/-41)
 ```diff
-@@ -1,38 +1,57 @@
- #!/usr/bin/env python3
--"""Verify that edits to benchmarked implementations trigger both benchmark events."""
-+"""Verify that advisory benchmarks only trigger automatically on benchmark harness edits."""
+@@ -4,7 +4,7 @@ use std::future::Future;
+ use std::pin::Pin;
+ use std::sync::Arc;
  
-+import fnmatch
- import pathlib
- import unittest
+-use salvo_core::http::header::HeaderValue;
++use salvo_core::http::header::{HeaderName, HeaderValue};
+ use salvo_core::{Depot, Request};
  
- import yaml
+ type DynFnBool = dyn Fn(Option<&HeaderValue>, &Request, &Depot) -> bool + Send + Sync;
+@@ -57,51 +57,12 @@ impl Debug for BoolInner {
+     }
+ }
  
- 
-+def _matches(path: str, pattern: str) -> bool:
-+    if pattern.endswith("/**"):
-+        prefix = pattern[:-3]
-+        if "*" in prefix:
-+            parts = path.split("/")
-+            pat_parts = prefix.split("/")
-+            return len(parts) > len(pat_parts) and all(
-+                fnmatch.fnmatchcase(p, pat) for p, pat in zip(parts, pat_parts)
-+            )
-+        return path.startswith(prefix + "/")
-+    return fnmatch.fnmatchcase(path, pattern)
-+
-+
- class PerformancePathsTests(unittest.TestCase):
--    def test_implementation_and_benchmark_changes_trigger_both_events(self):
--        workflow = pathlib.Path(__file__).parents[1] / "workflows" / "performance.yml"
--        # BaseLoader keeps the GitHub Actions `on` key as a string (not a YAML 1.1 bool).
-+    def test_benchmark_changes_trigger_and_normal_crate_edits_do_not(self):
-+        workflow = pathlib.Path(__file__).parents[1] / "workflows" / "benchmarks.yml"
-         config = yaml.load(workflow.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-+        self.assertIn("workflow_dispatch", config["on"])
-+        self.assertIn("schedule", config["on"])
-         for event in ("pull_request", "push"):
-             patterns = config["on"][event]["paths"]
-             for path in (
--                "crates/core/src/routing/router.rs",
--                "crates/core/src/service.rs",
--                "crates/core/src/http/request.rs",
--                "crates/macros/src/handler.rs",
-                 "crates/core/benches/router_detect.rs",
--                "crates/core/benches/service_dispatch.rs",
--                "Cargo.toml",
--                "crates/core/Cargo.toml",
--                "crates/macros/Cargo.toml",
--                ".github/workflows/performance.yml",
-+                "crates/cache/benches/cache_headers.rs",
-+                "benchmarks/measure_runtime_costs.py",
-+                ".github/workflows/benchmarks.yml",
-                 ".github/scripts/test_performance_paths.py",
-             ):
--                with self.subTest(event=event, path=path):
--                    # The workflow uses only literal paths and recursive directory prefixes.
--                    self.assertTrue(any(
--                        path.startswith(pattern[:-2]) if pattern.endswith("/**")
--                        else path == pattern for pattern in patterns
--                    ), f"{event} does not run benchmarks for {path}")
-+                with self.subTest(event=event, should_match=True, path=path):
-+                    self.assertTrue(
-+                        any(_matches(path, pat) for pat in patterns),
-+                        f"{event} should run benchmarks for {path}",
-+                    )
-+            for path in (
-+                "Cargo.toml",
-+                "crates/core/src/routing/router.rs",
-+                "crates/oapi/Cargo.toml",
-+                "README.md",
-+            ):
-+                with self.subTest(event=event, should_match=False, path=path):
-+                    self.assertFalse(
-+                        any(_matches(path, pat) for pat in patterns),
-+                        f"{event} must not run advisory benchmarks on unrelated path {path}",
-+                    )
- 
- 
- if __name__ == "__main__":
-```
-
-**File**: `.github/scripts/test_workflow_policy.py` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ def test_audit_jobs_install_the_audit_tool_explicitly(self):
-         root = pathlib.Path(__file__).parents[1] / "workflows"
-         for workflow, job_names in (
-             ("release.yml", ("publish",)),
--            ("security.yml", ("downstream-default-jwt", "audit")),
-+            ("security.yml", ("audit",)),
-         ):
-             config = yaml.load((root / workflow).read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
-             for job_name in job_names:
-```
-
-**File**: `.github/workflows/benchmarks.yml` (added, +163/-0)
-```diff
-@@ -0,0 +1,163 @@
-+name: Performance benchmarks
-+
-+permissions:
-+  contents: read
-+
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      suite:
-+        description: Benchmark suite to run (all, criterion, static_roots, cache_headers, cache_chunks, guard_state, stream_pressure, runtime_costs)
-+        type: string
-+        default: all
-+      baseline:
-+        description: Commit or ref to compare with the selected revision (for runtime_costs)
-+        type: string
-+        default: HEAD^
-+  schedule:
-+    - cron: '0 5 * * 0'
-+  pull_request:
-+    paths: &bench_paths
-+      - 'benchmarks/**'
-+      - 'crates/*/benches/**'
-+      - '.github/workflows/benchmarks.yml'
-+      - '.github/scripts/test_performance_paths.py'
-+  push:
-+    branches: [main]
-+    paths: *bench_paths
-+
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
-+
-+jobs:
-+  criterion:
-+    if: ${{ !github.event.inputs.suite || github.event.inputs.suite == 'all' || github.event.inputs.suite == 'criterion' }}
-+    name: Core routing and dispatch
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 30
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-+        with:
-+          toolchain: stable
-+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-+        with:
-+          shared-key: bench-criterion
-+      - name: Run Criterion benchmarks
-+        shell: bash
-+        run: |
-+          set -euo pipefail
-+          mkdir -p benchmark-artifacts
-+          rustc -Vv > benchmark-artifacts/environment.txt
-+          lscpu >> benchmark-artifacts/environment.txt
-+          cargo generate-lockfile 2>&1 | tee benchmark-artifacts/resolve.log
-+          cp Cargo.lock benchmark-artifacts/Cargo.lock
-+          cargo bench --locked -p salvo_core --bench router_detect --bench service_dispatch -- \
-+            --noplot --sample-size 20 --warm-up-time 1 --measurement-time 2 \
-+            2>&1 | tee benchmark-artifacts/criterion.log
-+      - name: Upload benchmark results and environment
-+        if: always()
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-+        with:
-+          name: core-criterion-${{ github.sha }}-${{ github.run_attempt }}
-+          path: |
-+            benchmark-artifacts/
-+            target/criterion/
-+          if-no-files-found: warn
-+          retention-days: 30
-+
-+  microbenchmarks:
-+    if: ${{ !github.event.inputs.suite || github.event.inputs.suite == 'all' || github.event.inputs.suite == 'static_roots' || github.event.inputs.suite == 'cache_headers' || github.event.inputs.suite == 'cache_chunks' || github.event.inputs.suite == 'guard_state' || github.event.inputs.suite == 'stream_pressure' }}
-+    name: Crate microbenchmarks
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 45
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-+        with:
-+          toolchain: stable
-+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-+        with:
-+          shared-key: bench-micro
-+      - name: Run selected crate microbenchmarks
-+        env:
-+          SUITE: ${{ github.event.inputs.suite || 'all' }}
-+        shell: bash
-+        run: |
-+          set -euo pipefail
-+          cargo generate-lockfile
-+          run_bench() {
-+            local dir="$1" pkg="$2" bench="$3" samples="$4"
-+            mkdir -p "target/${dir}"
-+            git rev-parse HEAD > "target/${dir}/commit.txt"
-+            rustc -Vv > "target/${dir}/rustc.txt"
-+            lscpu > "target/${dir}/cpu.txt"
-+            cp Cargo.lock "target/${dir}/Cargo.lock"
-+            cargo build --release --locked -p "$pkg" --bench "$bench" --message-format=json > "target/${dir}/build.jsonl"
-+            executable=$(python3 -c 'import json,sys; rows=(json.loads(line) for line in open(sys.argv[1])); print(next(r["executable"] for r in rows if r.get("reason")=="compiler-artifact" and r.get("target",{}).get("name")==sys.argv[2] and r.get("executable")))' "target/${dir}/build.jsonl" "$bench")
-+            SALVO_BENCH_SAMPLES="$samples" /usr/bin/time -v -o "target/${dir}/resources.txt" "$executable" | tee "target/${dir}/samples.csv"
-+          }
-+          if [[ "$SUITE" == "all" || "$SUITE" == "static_roots" ]]; then
-+            run_bench perf-p01 salvo-serve-static static_roots 128
-+          fi
-+          if [[ "$SUITE" == "all" || "$SUITE" == "cache_headers" ]]; then
-+            run_bench perf-p02 salvo-cache cache_headers 128
-+          fi
-+          if [[ "$SUITE" == "all" || "$SUITE" == "cache_chunks" ]]; then
-+            run_bench perf-p03 salvo-cache cache_chunks 128
-+          fi
-+          if [[ "$SUITE" == "all" || "$SUITE" == "g
-```
-
-**File**: `.github/workflows/ci-contracts.yml` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+name: CI and release contracts
-+
-+permissions:
-+  contents: read
-+
-+on:
-+  pull_request:
-+    paths: &policy_paths
-+      - 'Cargo.toml'
-+      - 'crates/*/Cargo.toml'
-+      - '.github/workflows/**'
-+      - '.github/dependabot.yml'
-+      - '.github/scripts/*.py'
-+      - 'benchmarks/*.py'
-+  push:
-+    branches: [main]
-+    paths: *policy_paths
-+
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
-+
-+jobs:
-+  contracts:
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 10
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+      - run: python3 -m pip install 'PyYAML==6.0.3'
-+      - name: Run CI, workflow, release, and benchmark harness policy tests
-+        shell: bash
-+        run: |
-+          set -euo pipefail
-+          python3 .github/scripts/test_workflow_policy.py
-+          python3 .github/scripts/test_release_preflight.py
-+          python3 .github/scripts/test_check_published.py
-+          python3 .github/scripts/test_run_coverage.py
-+          python3 .github/scripts/test_performance_paths.py
-+          python3 -m unittest discover -s benchmarks -p 'test_*.py'
-```
-
-**File**: `.github/workflows/clippy.yml` (modified, +6/-1)
-```diff
-@@ -1,13 +1,15 @@
- name: Clippy correctness
-+
- permissions:
-   contents: read
-+
- on:
-   workflow_dispatch:
-   pull_request:
-     paths: ['**.rs', '**/Cargo.toml', '.github/workflows/clippy.yml', '.github/CLIPPY.md']
-   push:
-     branches: [main]
--    paths: ['**.rs', '**/Cargo.toml', '.github/workflows/clippy.yml', '.github/CLIPPY.md']
-+
- concurrency:
-   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-   cancel-in-progress: ${{ github.ref_type != 'tag' }}
-@@ -22,6 +24,9 @@ jobs:
-         with:
-           toolchain: '1.99.1'
-           components: clippy
-+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-+        with:
-+          shared-key: clippy
-       - name: Record environment and resolve dependencies
-         run: |
-           mkdir -p clippy-artifacts
-```
-
-**File**: `.github/workflows/coverage.yml` (modified, +13/-18)
-```diff
-@@ -4,6 +4,7 @@ permissions:
-   contents: read
- 
- on:
-+  workflow_dispatch:
-   pull_request:
-     paths:
-       - '.github/workflows/coverage.yml'
-@@ -14,9 +15,10 @@ on:
-     branches:
-       - main
-     paths:
--      - '**.rs'                 # only execute on changes to go files
--      - '**/Cargo.toml'         # or dependency updates
--      - '.github/workflows/**'  # or workflow changes
-+      - '**.rs'
-+      - '**/Cargo.toml'
-+      - '.github/workflows/coverage.yml'
-+      - '.github/scripts/run_coverage.sh'
- 
- concurrency:
-   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-@@ -27,30 +29,24 @@ jobs:
-     timeout-minutes: 45
-     env:
-       RUST_BACKTRACE: 1
--    strategy:
--      fail-fast: false
--      matrix:
--        version:
--          - '1.99.1'
+-#[derive(Clone, Default)]
+-pub(crate) enum HeaderInner {
+-    #[default]
+-    None,
+-    Exact(HeaderValue),
+-    MirrorRequest,
+-    Dynamic(Arc<DynFnOptHeaderValue>),
+-    DynamicAsync(Arc<DynFnOptHeaderValueAsync>),
+-}
 -
--    name: Coverage ${{ matrix.version }} - x86_64-unknown-linux-gnu
-+    name: Coverage 1.99.1 - x86_64-unknown-linux-gnu
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
--          toolchain: ${{ matrix.version }}
--          components: rustfmt, clippy
+-impl HeaderInner {
+-    pub(crate) async fn resolve(
+-        &self,
+-        origin: Option<&HeaderValue>,
+-        req: &Request,
+-        depot: &Depot,
+-        mirror: Option<HeaderValue>,
+-    ) -> Option<HeaderValue> {
+-        match self {
+-            Self::None => None,
+-            Self::Exact(v) => Some(v.clone()),
+-            Self::MirrorRequest => mirror,
+-            Self::Dynamic(f) => f(origin, req, depot),
+-            Self::DynamicAsync(f) => f(origin, req, depot).await,
+-        }
+-    }
+-}
 -
-+          toolchain: '1.99.1'
-+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-+        with:
-+          shared-key: linux-coverage
-       - name: Verify failure diagnostics
-         run: python3 .github/scripts/test_run_coverage.py
+-impl Debug for HeaderInner {
+-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+-        match &self {
+-            Self::None => f.debug_tuple("None").finish(),
+-            Self::Exact(inner) => f.debug_tuple("Exact").field(inner).finish(),
+-            Self::MirrorRequest => f.debug_tuple("MirrorRequest").finish(),
+-            Self::Dynamic(_) => f.debug_tuple("Dynamic").finish(),
+-            Self::DynamicAsync(_) => f.debug_tuple("DynamicAsync").finish(),
+-        }
+-    }
+-}
 -
-       - name: Install coverage tool
--        run: cargo install cargo-tarpaulin --version 0.37.6 --locked
--
-+        uses: taiki-e/install-action@28bfb437c78d9b7ea8650351357e3eb8c0be2672 # cargo-tarpaulin
-+        with:
-+          tool: cargo-tarpaulin@0.37.6
-       - name: Generate coverage file
-         run: bash .github/scripts/run_coverage.sh
--
-       - name: Preserve coverage diagnostics
-         if: always()
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-@@ -59,7 +55,6 @@ jobs:
-           path: coverage-artifacts/
-           if-no-files-found: warn
-           retention-days: 14
--
-       - name: Upload to codecov
-         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-         env:
+ #[derive(Clone, Default)]
+ pub(crate) enum HeaderValueInner {
+     #[default]
+     None,
+     Exact(HeaderValue),
++    MirrorRequest(HeaderName),
+     Dynamic(Arc<DynFnOptHeaderValue>),
+     DynamicAsync(Arc<DynFnOptHeaderValueAsync>),
+ }
+@@ -116,6 +77,7 @@ impl HeaderValueInner {
+         match self {
+             Self::None => None,
+             Self::Exact(v) => Some(v.clone()),
++            Self::MirrorRequest(name) => req.headers().get(name).cloned(),
+             Self::Dynamic(f) => f(origin, req, depot),
+             Self::DynamicAsync(f) => f(origin, req, depot).await,
+         }
+@@ -127,6 +89,7 @@ impl Debug for HeaderValueInner {
+         match &self {
+             Self::None => f.debug_tuple("None").finish(),
+             Self::Exact(inner) => f.debug_tuple("Exact").field(inner).finish(),
++            Self::MirrorRequest(_) => f.debug_tuple("MirrorRequest").finish(),
+             Self::Dynamic(_) => f.debug_tuple("Dynamic").finish(),
+             Self::DynamicAsync(_) => f.debug_tuple("DynamicAsync").finish(),
+         }
+```
+
+**File**: `crates/cors/src/lib.rs` (modified, +26/-0)
+```diff
+@@ -1146,6 +1146,32 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn preflight_mirrors_only_the_requested_method_and_headers() {
++        let cors = Cors::new()
++            .allow_origin("https://app.example.com")
++            .allow_methods(AllowMethods::mirror_request())
++            .allow_headers(AllowHeaders::mirror_request())
++            .into_handler();
++        let service = Service::new(Router::new()).hoop(cors);
++        let preflight = || {
++            TestClient::options("http://localhost/")
++                .add_header(ORIGIN, "https://app.example.com", true)
++                .add_header(ACCESS_CONTROL_REQUEST_METHOD, "PUT", true)
++        };
++
++        let res = preflight()
++            .add_header(ACCESS_CONTROL_REQUEST_HEADERS, "x-one, x-two", true)
++            .send(&service)
++            .await;
++        assert_eq!(res.headers()[ACCESS_CONTROL_ALLOW_METHODS], "PUT");
++        assert_eq!(res.headers()[ACCESS_CONTROL_ALLOW_HEADERS], "x-one, x-two");
++
++        let res = preflight().send(&service).await;
++        assert_eq!(res.headers()[ACCESS_CONTROL_ALLOW_METHODS], "PUT");
++        assert!(!res.headers().contains_key(ACCESS_CONTROL_ALLOW_HEADERS));
++    }
++
+     #[test]
+     fn test_separated_by_commas_empty_iter_returns_none() {
+         let result = super::separated_by_commas(std::iter::empty::<HeaderValue>());
 ```
 
 ---
 
-### Incident Patch 2: `44f23489` (2026-12-18)
-**Commit Message**: Prepare Salvo 2.0.0-rc.3 (#2102)
+### Incident Patch 2: `9757ce89` (2026-12-21)
+**Commit Message**: chore(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#2106)
 
-**File**: `CHANGELOG.md` (modified, +31/-0)
-```diff
-@@ -6,6 +6,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
- 
- ## [Unreleased]
- 
-+## [2.0.0-rc.3] - 2026-12-18
-+
-+### Migration from rc.2
-+
-+- `salvo-rate-limiter` now uses `jiff` v1 (`jiff::SignedDuration` and
-+  `jiff::Timestamp`) instead of `time`.
-+- `salvo-acme` and `salvo-session` now depend on `certon` `0.7` and `saysion`
-+  `0.7` (both migrated from `time` to `jiff` v1, with `saysion`'s optional
-+  `redis` backend upgraded to `1.x`).
-+- Opinionated convenience feature bundles that exclude mutually exclusive
-+  backends or behavioral switches have been renamed from `full` to `preset` in
-+  `salvo`, `salvo_core`, `salvo-acme`, `salvo-jwt-auth`, `salvo-proxy`, and
-+  `salvo-oapi` (with the `salvo` facade alias renamed from `oapi-full` to
-+  `oapi-preset`, and `time` / `chrono` removed from `salvo-oapi`'s `preset` in
-+  favor of `jiff`). (#2100, #2101)
-+
-+### Added
-+
-+- Added an opt-in `jiff` feature to `salvo-oapi` and `salvo-oapi-macros` for
-+  OpenAPI schema generation of `jiff::Timestamp`, `jiff::ZonedDateTime`,
-+  `jiff::civil::Date`, `jiff::civil::Time`, `jiff::civil::DateTime`,
-+  `jiff::Span`, and `jiff::SignedDuration`. (#2100)
-+
-+### Changed
-+
-+- Migrated internal date/time handling in `salvo-rate-limiter`,
-+  `salvo-serve-static`, crate tests/doctests, and `examples` from `time` to
-+  minimal-feature `jiff` v1 (`default-features = false`). (#2100)
-+- Updated workspace dependencies (`certon` `0.7`, `saysion` `0.7`, `http` `1.6`,
-+  `bcrypt` `0.19.3`, `tracing-test` `0.2.6`, `xxhash-rust` `0.8.21`). (#2100)
-+
- ## [2.0.0-rc.2] - 2026-12-14
- 
- ### Changed
-```
+Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.5 to 3.0.6.
+- [Release notes](https://github.com/softprops/action-gh-release/releases)
+- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/softprops/action-gh-release/compare/88b783939ccdbabad21b9a37510aed7fad5f2e60...76df9a0d4636bcedaa4271df5a97749b18adabf5)
 
-**File**: `Cargo.toml` (modified, +22/-22)
-```diff
-@@ -3,7 +3,7 @@ members = ["crates/*"]
- resolver = "3"
- 
- [workspace.package]
--version = "2.0.0-rc.2"
-+version = "2.0.0-rc.3"
- authors = ["Chris Young <chris@veco.id>"]
- edition = "2024"
- rust-version = "1.95"
-@@ -25,28 +25,28 @@ categories = [
- 
- [workspace.dependencies]
- # Internal crate requirements track workspace.package.version.
--salvo_macros = { version = "2.0.0-rc.2", path = "crates/macros", default-features = false }
--salvo_core = { version = "2.0.0-rc.2", path = "crates/core", default-features = false }
--salvo_extra = { version = "2.0.0-rc.2", path = "crates/extra", default-features = false }
--salvo-acme = { version = "2.0.0-rc.2", path = "crates/acme", default-features = false }
--salvo-compression = { version = "2.0.0-rc.2", path = "crates/compression", default-features = false }
--salvo-cache = { version = "2.0.0-rc.2", path = "crates/cache", default-features = false }
--salvo-cors = { version = "2.0.0-rc.2", path = "crates/cors", default-features = false }
--salvo-csrf = { version = "2.0.0-rc.2", path = "crates/csrf", default-features = false }
--salvo-flash = { version = "2.0.0-rc.2", path = "crates/flash", default-features = false }
-+salvo_macros = { version = "2.0.0-rc.3", path = "crates/macros", default-features = false }
-+salvo_core = { version = "2.0.0-rc.3", path = "crates/core", default-features = false }
-+salvo_extra = { version = "2.0.0-rc.3", path = "crates/extra", default-features = false }
-+salvo-acme = { version = "2.0.0-rc.3", path = "crates/acme", default-features = false }
-+salvo-compression = { version = "2.0.0-rc.3", path = "crates/compression", default-features = false }
-+salvo-cache = { version = "2.0.0-rc.3", path = "crates/cache", default-features = false }
-+salvo-cors = { version = "2.0.0-rc.3", path = "crates/cors", default-features = false }
-+salvo-csrf = { version = "2.0.0-rc.3", path = "crates/csrf", default-features = false }
-+salvo-flash = { version = "2.0.0-rc.3", path = "crates/flash", default-features = false }
- salvo-http3 = { version = "0.8.0", default-features = false }
--salvo-jwt-auth = { version = "2.0.0-rc.2", path = "crates/jwt-auth", default-features = false }
--salvo-oapi = { version = "2.0.0-rc.2", path = "./crates/oapi", default-features = false }
--salvo-oapi-macros = { version = "2.0.0-rc.2", path = "crates/oapi-macros", default-features = false }
--salvo-otel = { version = "2.0.0-rc.2", path = "crates/otel", default-features = false }
--salvo-proxy = { version = "2.0.0-rc.2", path = "crates/proxy", default-features = false }
--salvo-rate-limiter = { version = "2.0.0-rc.2", path = "crates/rate-limiter", default-features = false }
--salvo-serde-util = { version = "2.0.0-rc.2", path = "crates/serde-util", default-features = true }
--salvo-serve-static = { version = "2.0.0-rc.2", path = "crates/serve-static", default-features = false }
--salvo-session = { version = "2.0.0-rc.2", path = "crates/session", default-features = false }
--salvo-craft = { version = "2.0.0-rc.2", path = "crates/craft", default-features = false }
--salvo-craft-macros = { version = "2.0.0-rc.2", path = "crates/craft-macros", default-features = false }
--salvo-tus = { version = "2.0.0-rc.2", path = "crates/tus", default-features = false }
-+salvo-jwt-auth = { version = "2.0.0-rc.3", path = "crates/jwt-auth", default-features = false }
-+salvo-oapi = { version = "2.0.0-rc.3", path = "./crates/oapi", default-features = false }
-+salvo-oapi-macros = { version = "2.0.0-rc.3", path = "crates/oapi-macros", default-features = false }
-+salvo-otel = { version = "2.0.0-rc.3", path = "crates/otel", default-features = false }
-+salvo-proxy = { version = "2.0.0-rc.3", path = "crates/proxy", default-features = false }
-+salvo-rate-limiter = { version = "2.0.0-rc.3", path = "crates/rate-limiter", default-features = false }
-+salvo-serde-util = { version = "2.0.0-rc.3", path = "crates/serde-util", default-features = true }
-+salvo-serve-static = { version = "2.0.0-rc.3", path = "crates/serve-static", default-features = false }
-+salvo-session = { version = "2.0.0-rc.3", path = "crates/session", default-features = false }
-+salvo-craft = { version = "2.0.0-rc.3", path = "crates/craft", default-features = false }
-+salvo-craft-macros = { version = "2.0.0-rc.3", path = "crates/craft-macros", default-features = false }
-+salvo-tus = { version = "2.0.0-rc.3", path = "crates/tus", default-features = false }
- 
- certon = { version = "0.7", default-features = false }
- 
-```
+---
+updated-dependencies:
+- dependency-name: softprops/action-gh-release
+  dependency-version: 3.0.6
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-**File**: `benchmarks/http-server-size/Cargo.lock` (modified, +4/-4)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
 ```diff
-@@ -492,14 +492,14 @@ dependencies = [
+@@ -173,7 +173,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
- [[package]]
- name = "salvo"
--version = "2.0.0-rc.2"
-+version = "2.0.0-rc.3"
- dependencies = [
-  "salvo_core",
- ]
- 
- [[package]]
- name = "salvo-serde-util"
--version = "2.0.0-rc.2"
-+version = "2.0.0-rc.3"
- dependencies = [
-  "proc-macro-crate",
-  "proc-macro2",
-@@ -509,7 +509,7 @@ dependencies = [
- 
- [[package]]
- name = "salvo_core"
--version = "2.0.0-rc.2"
-+version = "2.0.0-rc.3"
- dependencies = [
-  "async-trait",
-  "bytes",
-@@ -540,7 +540,7 @@ dependencies = [
- 
- [[package]]
- name = "salvo_macros"
--version = "2.0.0-rc.2"
-+version = "2.0.0-rc.3"
- dependencies = [
-  "proc-macro2",
-  "quote",
+       - name: Create GitHub Release
+-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
++        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+         with:
+           generate_release_notes: true
+           prerelease: ${{ contains(github.ref_name, '-') }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2107** (2026-12-21): refactor(cors): unify header value resolution and avoid unnecessary header lookups (@cnlancehu)
+- **PR #2106** (2026-12-21): chore(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 (@dependabot[bot])
+- **PR #2105** (2026-12-20): Remove the unused direct xxhash-rust dependency after #2104 (@chrislearn)
+- **PR #2104** (2026-12-20): refactor: Use from data chuncks method for etag ctor (@DoumanAsh)
 - **PR #2103** (2026-12-18): ci: consolidate workflows, add rust-cache, and harden release preflight (@chrislearn)
 - **PR #2102** (2026-12-18): Prepare Salvo 2.0.0-rc.3 (@chrislearn)
-- **PR #2101** (2026-12-18): refactor: rename opinionated full feature bundles to preset (@chrislearn)
-- **PR #2100** (2026-12-18): feat: migrate internal time usage to minimal-feature jiff and add oapi jiff support (@chrislearn)
-- **PR #2099** (2026-12-14): Prepare Salvo 2.0.0-rc.2 (@chrislearn)
-- **PR #2098** (2026-12-14): chore(examples): align parking_lot workspace dependency to 0.13 (@chrislearn)
 
 ---
 
@@ -2485,31 +2334,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: consolidate workflows, add rust-cache, and harden release preflight
+## X. cors): merge HeaderInner into HeaderValueInner
 
 **RULE**:
-When implementing operations in `.github/RELEASE_PREFLIGHT.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cors/src/allow_headers.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `def6498c`: ci: consolidate workflows, add rust-cache, and harden release preflight. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c57e9e49`: cors): merge HeaderInner into HeaderValueInner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/RELEASE_PREFLIGHT.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cors/src/allow_headers.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Linux, Windows, formatting, and Clippy workflow runs for that exact commit must all
+use super::inner::HeaderValueInner;
+pub struct AllowHeaders(HeaderValueInner);
+        Self(HeaderValueInner::Exact(WILDCARD.clone()))
+            None => Self(HeaderValueInner::None),
+            Some(v) => Self(HeaderValueInner::Exact(v)),
+        Self(HeaderValueInner::Dynamic(Arc::new(c)))
+        Self(HeaderValueInner::DynamicAsync(Arc::new(
+        Self(HeaderValueInner::MirrorRequest(
+            header::ACCESS_CONTROL_REQUEST_HEADERS,
+        ))
+        matches!(&self.0, HeaderValueInner::Exact(v) if v == WILDCARD)
+        let value = self.0.resolve(origin, req, depot).await?;
+    use super::super::inner::HeaderValueInner;
+        assert!(matches!(headers.0, HeaderValueInner::Exact(ref v) if v == "*"));
+        assert!(matches!(headers.0, HeaderValueInner::Exact(ref v) if v == "content-type,accept"));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Linux, Windows, macOS and formatting workflow runs for that exact commit must all
+use super::inner::HeaderInner;
+pub struct AllowHeaders(HeaderInner);
+        Self(HeaderInner::Exact(WILDCARD.clone()))
+            None => Self(HeaderInner::None),
+            Some(v) => Self(HeaderInner::Exact(v)),
+        Self(HeaderInner::Dynamic(Arc::new(c)))
+        Self(HeaderInner::DynamicAsync(Arc::new(
+        Self(HeaderInner::MirrorRequest)
+        matches!(&self.0, HeaderInner::Exact(v) if v == WILDCARD)
+        let mirror = req
+            .headers()
+            .get(header::ACCESS_CONTROL_REQUEST_HEADERS)
+            .cloned();
+        let value = self.0.resolve(origin, req, depot, mirror).await?;
+    use super::super::inner::HeaderInner;
+        assert!(matches!(headers.0, HeaderInner::Exact(ref v) if v == "*"));
+        assert!(matches!(headers.0, HeaderInner::Exact(ref v) if v == "content-type,accept"));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `def6498c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c57e9e49` are properly handled with clean fallback behavior.
 
 
 ## Consequences

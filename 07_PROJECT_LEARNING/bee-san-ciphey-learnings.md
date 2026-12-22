@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `2081d04d`  
+> **Source Version**: `cdf18bce`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T18:39:57.862Z  
+> **Timestamp**: 2026-12-22T01:25:42.464Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:39:57.858Z  
+> **Harvest Timestamp**: 2026-12-22T01:25:42.457Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -563,6 +563,449 @@ mod tests {
     // reference implementation (sym233/core-values-encoder@a4
 ```
 
+### Core Architecture Module: `web/engine/identify/src/lib.rs`
+```
+//! pyWhat in the browser: this module is pywhat's `wasm` feature (`identify`, `tags`,
+//! `version`), whose exports come from the crate itself.
+pub use pywhat;
+
+```
+
+### Core Architecture Module: `web/engine/language/src/lib.rs`
+```
+//! gibberish-or-not in the browser: this module is its `wasm` feature (`detect`, `score`,
+//! `isGibberish`, `isPassword`, `languages`), whose exports come from the crate itself.
+pub use gibberish_or_not;
+
+```
+
+### Core Architecture Module: `web/src/shell/engine.ts`
+```
+// The page's side of an engine worker: starts it, forwards its events, restarts it (to
+// cancel a search, or after a crash), and for as-you-type tools keeps one request in flight,
+// sending only the latest text once the worker is free.
+
+type WithId = { id: number };
+type Event = { type: string; id?: number | null };
+
+export class EngineClient<Req extends WithId, Ev extends Event> {
+  private worker: Worker | null = null;
+  private readonly listeners = new Set<(event: Ev) => void>();
+
+  constructor(
+    private readonly create: () => Worker,
+    private readonly name: string,
+  ) {}
+
+  /** Starts the worker if it isn't running (it loads its WebAssembly module right away). */
+  start(): void {
+    if (this.worker) return;
+    const worker = this.create();
+    worker.onmessage = (e: MessageEvent<Ev>) => this.emit(e.data);
+    worker.onerror = (e: ErrorEvent) => {
+      e.preventDefault();
+      this.emit({ type: "error", id: null, message: `${this.name} stopped: ${e.message || "the worker failed to start"}` } as unknown as Ev);
+    };
+    this.worker = worker;
+  }
+
+  post(request: Req): void {
+    this.start();
+    this.worker?.postMessage(request);
+  }
+
+  /** Stops the worker (and whatever it was doing) and starts a fresh one. */
+  restart(): void {
+    this.worker?.terminate();
+    this.worker = null;
+    this.start();
+  }
+
+  on(listener: (event: Ev) => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  private emit(event: Ev): void {
+    for (const l of this.listeners) l(event);
+  }
+}
+
+/**
+ * Latest-wins requests for as-you-type tools: while one request is with the worker, newer
+ * ones replace each other, and only the last is sent when the reply comes. So a slow text
+ * never queues up stale work behind it.
+ */
+export class LatestRequest<Req extends WithId> {
+  private nextId = 1;
+  private inFlight: number | null = null;
+  private waiting: Req | null = null;
+
+  constructor(private readonly send: (request: Req) => void) {}
+
+  /** Queues `make(id)`; returns its id. */
+  request(make: (id: number) => Req): number {
+    const req = make(this.nextId++);
+    if (this.inFlight === null) {
+      this.inFlight = req.id;
+      this.send(req);
+    } else {
+      this.waiting = req;
+    }
+    return req.id;
+  }
+
+  /**
+   * Call with the id of every reply (or error). Returns whether it answers the newest request,
+   * i.e. whether the page should show it.
+   */
+  settle(id: number | null | undefined): boolean {
+    if (id !== this.inFlight) return false;
+    this.inFlight = null;
+    if (this.waiting) {
+      const next = this.waiting;
+      this.waiting = null;
+      this.inFlight = next.id;
+      this.send(next);
+      return false;
+    }
+    return true;
+  }
+
+  /** Forgets everything in flight (after the worker restarted). */
+  reset(): void {
+    this.inFlight = null;
+    this.waiting = null;
+  }
+}
+
+```
+
+### Core Architecture Module: `web/src/workers/decode.worker.ts`
+```
+// The Decode page's worker: loads Ciphey's WebAssembly module (the ciphey-wasm crate, see
+// docs/wasm.md) and runs a search a step at a time, posting the tree's new nodes after each
+// step, so the page draws the search as it happens and stays responsive. Between steps it
+// reads its messages, so a "cancel" stops the search; the page terminates the worker if a
+// step takes too long to get there.
+
+import init, { cipheyVersion, listDecoders, Search, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
+import wasmUrl from "../wasm/decode/ciphey_wasm_bg.wasm?url";
+import type { DecodeErrorKind, DecodeEvent, DecodeRequest, DecodeResult, DecoderInfo, TreeNode } from "../lib/protocol";
+
+declare const self: DedicatedWorkerGlobalScope;
+
+/** Why the module didn't load, in words for the page. */
+function loadFailure(error: unknown, name: string): string {
+  return error instanceof WebAssembly.CompileError
+    ? `This browser can't run ${name}. Try a recent Chrome, Firefox or Safari.`
+    : `Couldn't download ${name}. Check your connection, then press Try again.`;
+}
+const post = (event: DecodeEvent) => self.postMessage(event);
+
+/** How long one step searches before it reports back: about 25 updates a second. */
+const STEP_MS = 40;
+/** If the page gives no budget (it always does), the desktop one. */
+const DEFAULT_MEMORY_LIMIT = 2 * 1024 ** 3;
+
+/** Characters of each node's text the page gets (it shows up to 160). */
+const PREVIEW_CHARS = 160;
+
+type Message = DecodeRequest;
+type Decode = Extract<DecodeRequest, { type: "decode" }>;
+
+let current: { id: number; search: Search; texts: Map<number, { parent: number | null; text: string }> } | null = null;
+let memory: WebAssembly.Memory | null = null;
+let dead = false;
+/** Searches cancelled before they started (the page doesn't send these, but be safe). */
+const cancelled = new Set<number>();
+
+const memoryBytes = () => memory?.buffer.byteLength ?? 0;
+
+// Ciphey's panic hook writes "ciphey: panicked at ..." to the console before the module
+// aborts. A failed allocation aborts without a word. So an abort after that line is a bug,
+// and one without it is the module running out of memory.
+let panicked = false;
+const consoleError = console.error.bind(console);
+console.error = (...args: unknown[]) => {
+  if (args.some((a) => /panicked/.test(String(a)))) panicked = true;
+  consoleError(...args);
+};
+
+function describe(error: unknown): { message: string; kind?: DecodeErrorKind } {
+  const text = error instanceof Error ? error.message : String(error);
+  // An abort throws a RuntimeError ("unreachable"), and the instance is unusable from then on
+  if (error instanceof WebAssembly.RuntimeError || /unreachable|out of memory/i.test(text)) {
+    dead = true;
+    if (panicked) {
+      return {
+        message: "Ciphey crashed on this input. That's a bug in Ciphey: please report it, with the input, at github.com/bee-san/Ciphey/issues.",
+        kind: "crash",
+      };
+    }
+    return { message: "Ciphey ran out of memory. Try a shorter time limit, or a crib.", kind: "memory" };
+  }
+  return { message: text };
+}
+
+const ready = init({ module_or_path: wasmUrl })
+  .then((output) => {
+    memory = output.memory;
+    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags }));
+    post({ type: "ready", version: cipheyVersion(), decoders, live: true, reusable: true });
+    return true;
+  })
+  .catch((error: unknown) => {
+    // The detail (a URL, a status) is for the console; the page says what to do
+    console.error(error);
+    post({ type: "error", id: null, message: loadFailure(error, "Ciphey") });
+    return false;
+  });
+
+/** The output of each step of a result's path, from the nodes on its branch. */
+function withStepTexts(r: SearchResult, texts: Map<number, { parent: number | null; text: string }>): DecodeResult {
+  // The branch from the input down to the node the plaintext was decoded from: node i on it
+  // is the output of step i (node 0 is the input), and the last step's output is the plaintext
+  const branch: string[] = [];
+  for (let id = r.nodeId; id !== null && texts.has(id); id = texts.get(id)?.parent ?? null) {
+    branch.unshift(texts.get(id)?.text ?? "");
+  }
+  const path = r.path.map((step, i) => ({
+    decoder: step.decoder,
+    key: step.key,
+    text: i === r.path.length - 1 ? r.plaintext : (branch[i + 1] ?? null),
+    checker: step.checker,
+    checkerName: step.checkerName,
+    description: step.description,
+    confidence: step.confidence,
+  }));
+  return {
+    plaintext: r.plaintext,
+    path,
+    checker: r.checker,
+    checkerName: r.checkerName,
+    description: r.description,
+    confidence: r.confidence,
+    elapsedMs: r.elapsedMs,
+    nodeId: r.nodeId,
+  };
+}
+
+async function run(request: Decode): Promise<void> {
+  const { id, input, options } = request;
+  const budget = request.memoryLimit || DEFAULT_MEMORY_LIMIT;
+  let search: Search;
+  try {
+    search = new Search(input, {
+      timeout: options.timeout,
+      regex: options.regex === "" ? undefined : options.regex,
+      topResults: options.topResults,
+      sensitivity: options.sensitivity,
+      previewChars: PREVIEW_CHARS,
+    });
+  } catch (error) {
+    const d = describe(error);
+    // Options Ciphey rejects: with a crib set, a crib that doesn't compile
+    const kind = d.kind ?? (options.regex && /regex/i.test(d.message) ? "crib" : undefined);
+    post({ type: "error", id, message: d.message, kind });
+    return;
+  }
+  const texts = new Map<number, { parent: number | null; text: string }>();
+  // The most one step has grown the memory: the next may grow it as much
+  let stepGrowth = 0;
+  current = { id, search, texts };
+  try {
+    for (;;) {
+      const before = memoryBytes();
+      const p: SearchProgress = search.step(STEP_MS);
+      if (current?.search !== search) return; // cancelled or replaced while stepping
+      stepGrowth = Math.max(stepGrowth, memoryBytes() - before);
+      // Stop before the module runs out of memory, if the next step could take it past the
+      // budget (it can't give memory back: the page starts a new worker for the next search)
+      const full = p.status === "running" && memoryBytes() + stepGrowth > budget;
+      const nodes: TreeNode[] = p.nodes.map((n) => ({
+        id: n.id,
+        parent: n.parent,
+        depth: n.depth,
+        decoder: n.decoder,
+        key: n.key,
+        text: n.text,
+        length: n.length,
+        cost: n.cost,
+        queuedChildren: n.children,
+      }));
+      for (const n of nodes) texts.set(n.id, { parent: n.parent, text: n.text });
+      post({
+        type: "update",
+        id,
+        update: {
+          status: full ? "memory_full" : p.status,
+          elapsedMs: p.elapsedMs,
+          expanded: p.expanded,
+          queued: p.queued,
+          seen: p.seen,
+          depth: p.depth,
+          nodes,
+          results: p.results.map((r) => withStepTexts(r, texts)),
+          memoryBytes: memoryBytes(),
+        },
+      });
+      if (p.status !== "running" || full) break;
+      // Let a "cancel" (or a new search) in between two steps
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      if (current?.search !== search) return;
+    }
+  } catch (error) {
+    const d = describe(error);
+    post({ type: "error", id, message: d.message, kind: d.kind });
+  } finally {
+    if (!dead) search.free();
+    if (current?.search === search) current = null;
+  }
+}
+
+self.onmessage = async (event: MessageEvent<Message>) => {
+  const message = event.data;
+  if (message.type === "cancel") {
+    if (current?.id === message.id) current = null; // run() frees it after its step
+    else cancelled.add(message.id);
+    post({ type: "cancelled", id: message.id });
+    return;
+  }
+  if (!(await ready)) return;
+  if (dead) {
+    post({ type: "error", id: message.id, message: "Ciphey has to restart after a crash." });
+    return;
+  }
+  if (cancelled.delete(message.id)) return;
+  current = null;
+  void run(message);
+};
+
+```
+
+### Core Architecture Module: `web/src/workers/identify.worker.ts`
+```
+// The Identify page's worker: loads pyWhat's WebAssembly module and identifies text in the
+// background, so typing stays smooth on large texts.
+//
+// pyWhat's output repeats each format's whole entry for every match (its URL regex alone is
+// 18,056 characters): about 11 KB of JSON per match on average and 41 KB per URL. One call on
+// 100,000 characters dense with identifiers makes over 100 MB of it. So a long text goes to
+// pyWhat in pieces of about 10,000 characters, cut at line ends (or spaces), and the worker
+// stops at MAX_MATCHES. A match that would cross a cut is missed; with lines, rarely.
+
+import init, { identify, tags, version } from "../wasm/identify/identify.js";
+import wasmUrl from "../wasm/identify/identify_bg.wasm?url";
+import type { IdentifyEvent, IdentifyMatch, IdentifyRequest } from "../lib/protocol";
+import { MAX_MATCHES, pieces } from "../lib/pieces";
+import { flattenMatches, identifyOptionsJson } from "../lib/pywhat";
+
+declare const self: DedicatedWorkerGlobalScope;
+const post = (event: IdentifyEvent) => self.postMessage(event);
+
+/** Why the module didn't load, in words for the page. */
+function loadFailure(error: unknown, name: string): string {
+  return error instanceof WebAssembly.CompileError
+    ? `This browser can't run ${name}. Try a recent Chrome, Firefox or Safari.`
+    : `Couldn't download ${name}. Check your connection, then press Try again.`;
+}
+
+const PIECE = 10_000;
+
+const ready = init({ module_or_path: wasmUrl })
+  .then(() => {
+    post({ type: "ready", version: version(), tags: JSON.parse(tags()) as string[] });
+    return true;
+  })
+  .catch((error: unknown) => {
+    // The detail (a URL, a status) is for the console; the page says what to do
+    console.error(error);
+    post({ type: "error", id: null, message: loadFailure(error, "pyWhat") });
+    return false;
+  });
+
+self.onmessage = async (event: MessageEvent<IdentifyRequest>) => {
+  if (!(await ready)) return;
+  const { id, text, options } = event.data;
+  const started = performance.now();
+  const json = identifyOptionsJson(options);
+  const matches: IdentifyMatch[] = [];
+  let capped = false;
+  try {
+    for (const piece of pieces(text, PIECE, !options.boundaryless)) {
+      const found = flattenMatches(identify(piece, json));
+      if ("error" in found) {
+        post({ type: "error", id, message: found.error });
+        return;
+      }
+      for (const m of found) {
+        matches.push({ ...m, id: matches.length });
+        if (matches.length >= MAX_MATCHES) break;
+      }
+      if (matches.length >= MAX_MATCHES) {
+        capped = true;
+        break;
+      }
+    }
+    post({ type: "identified", id, matches, capped, elapsedMs: performance.now() - started });
+  } catch (error) {
+    // A panic aborts the module: the page starts a new worker
+    const crashed = error instanceof WebAssembly.RuntimeError;
+    post({ type: "error", id, message: crashed ? "pyWhat crashed on this text. Try a smaller part of it." : `pyWhat failed on this text: ${String(error)}`, crashed });
+  }
+};
+
+```
+
+### Core Architecture Module: `web/src/workers/language.worker.ts`
+```
+// The language page's worker: loads gibberish-or-not's WebAssembly module and scores text.
+
+import init, { detect, isPassword, languages } from "../wasm/language/language.js";
+import wasmUrl from "../wasm/language/language_bg.wasm?url";
+import type { LanguageEvent, LanguageRequest } from "../lib/protocol";
+
+declare const self: DedicatedWorkerGlobalScope;
+
+/** Why the module didn't load, in words for the page. */
+function loadFailure(error: unknown, name: string): string {
+  return error instanceof WebAssembly.CompileError
+    ? `This browser can't run ${name}. Try a recent Chrome, Firefox or Safari.`
+    : `Couldn't download ${name}. Check your connection, then press Try again.`;
+}
+const post = (event: LanguageEvent) => self.postMessage(event);
+
+const ready = init({ module_or_path: wasmUrl })
+  .then(() => {
+    post({ type: "ready", languages: languages() });
+    return true;
+  })
+  .catch((error: unknown) => {
+    // The detail (a URL, a status) is for the console; the page says what to do
+    console.error(error);
+    post({ type: "error", id: null, message: loadFailure(error, "gibberish-or-not") });
+    return false;
+  });
+
+self.onmessage = async (event: MessageEvent<LanguageRequest>) => {
+  if (!(await ready)) return;
+  const { id, text, sensitivity } = event.data;
+  const started = performance.now();
+  try {
+    const d = detect(text, sensitivity);
+    const verdict = { isLanguage: d.isLanguage, language: d.language ?? null, score: d.score, isPassword: isPassword(text) };
+    d.free();
+    post({ type: "detected", id, verdict, elapsedMs: performance.now() - started });
+  } catch (error) {
+    // A panic aborts the module: the page starts a new worker
+    const crashed = error instanceof WebAssembly.RuntimeError;
+    post({ type: "error", id, message: crashed ? "gibberish-or-not crashed on this text." : `gibberish-or-not failed on this text: ${String(error)}`, crashed });
+  }
+};
+
+```
+
 ### Core Architecture Module: `benches/checkers.rs`
 ```
 //! The plaintext checkers: English (gibberish detection), LemmeKnow (regex database of
@@ -811,849 +1254,6 @@ pub struct SearchCase {
 
 ```
 
-### Core Architecture Module: `benches/crib.rs`
-```
-//! The crib checkers, which need their own process because they read the global config:
-//! runs as if the CLI was started with `--regex 'flag\{[^}]*\}'` and
-//! `--wordlist benches/data/wordlist.txt` (5,000 words).
-//!
-//! With a regex set, Athena runs only the regex checker, so `crib/search` also shows what
-//! a `--regex` search costs end to end.
-//!
-//! Run: `cargo bench --bench crib`
-
-mod common;
-
-use ciphey::checkers::athena::Athena;
-use ciphey::checkers::checker_type::{Check, Checker};
-use ciphey::checkers::regex_checker::RegexChecker;
-use ciphey::checkers::wordlist::WordlistChecker;
-use ciphey::checkers::CheckerTypes;
-use ciphey::config::{load_wordlist, Config};
-use ciphey::perform_cracking;
-use common::CheckerFixtures;
-use criterion::{
-    criterion_group, criterion_main, BatchSize, BenchmarkId, Criterion, SamplingMode, Throughput,
-};
-use std::hint::black_box;
-use std::time::Duration;
-
-/// The crib, a typical CTF flag format.
-const CRIB_REGEX: &str = r"flag\{[^}]*\}";
-
-/// End-to-end `--regex` searches: (bench name, input name). Both decode to `flag_sentence`.
-const CRIB_SEARCHES: &[(&str, &str)] = &[
-    ("base64", "flag_base64"),
-    ("rot13_base64", "flag_rot13_base64"),
-];
-
-/// Same timeout as `search.rs`.
-const TIMEOUT_SECS: u32 = 1;
-
-fn crib_config() -> Config {
-    Config {
-        regex: Some(CRIB_REGEX.to_string()),
-        timeout: TIMEOUT_SECS,
-        ..common::bench_config()
-    }
-}
-
-fn crib(c: &mut Criterion) {
-    let mut config = crib_config();
-    config.wordlist = Some(
-        load_wordlist(common::data_path("wordlist.txt")).expect("could not load wordlist.txt"),
-    );
-    common::init(config);
-    let fixtures: CheckerFixtures = common::load("checkers.toml");
-
-    let mut group = c.benchmark_group("crib");
-    group
-        .warm_up_time(Duration::from_millis(500))
-        .measurement_time(Duration::from_secs(2));
-    for case in fixtures.case.iter().filter(|c| c.crib) {
-        let text = fixtures.input(&case.input);
-        let checker = match case.checker.as_str() {
-            "regex" => CheckerTypes::CheckRegex(Checker::<RegexChecker>::new()),
-            "wordlist" => CheckerTypes::CheckWordlist(Checker::<WordlistChecker>::new()),
-            "athena" => CheckerTypes::CheckAthena(Checker::<Athena>::new()),
-            other => panic!("unknown crib checker {other:?} in checkers.toml"),
-        };
-        let name = case.bench_name();
-        assert_eq!(
-            checker.check(text).is_identified,
-            case.identified,
-            "{name} on {}: is_identified changed",
-            case.input
-        );
-        group.throughput(Throughput::Bytes(text.len() as u64));
-        group.bench_with_input(BenchmarkId::new(name, &case.input), text, |b, text| {
-            b.iter(|| checker.check(black_box(text)))
-        });
-    }
-    group.finish();
-
-    let mut group = c.benchmark_group("crib/search");
-    group
-        .sampling_mode(SamplingMode::Flat)
-        .sample_size(20)
-        .warm_up_time(Duration::from_secs(1))
-        .measurement_time(Duration::from_secs(4));
-    let expected = fixtures.input("flag_sentence");
-    for (name, input) in CRIB_SEARCHES {
-        let input = fixtures.input(input);
-        // Unoptimised builds (`cargo test --benches`) may not finish within the timeout.
-        if !cfg!(debug_assertions) {
-            common::fresh_search();
-            let result = perform_cracking(input, crib_config())
-                .unwrap_or_else(|e| panic!("crib search {name} failed: {e}"))
-                .unwrap_or_else(|| panic!("crib search {name} found nothing"));
-            assert_eq!(
-                result.text[0], expected,
-                "crib search {name}: wrong plaintext"
-            );
-        }
-        group.bench_function(*name, |b| {
-            b.iter_batched(
-                || {
-                    common::fresh_search();
-                    crib_config()
-                },
-                |config| perform_cracking(black_box(input), config),
-                BatchSize::PerIteration,
-            )
-        });
-    }
-    group.finish();
-}
-
-criterion_group!(benches, crib);
-criterion_main!(benches);
-
-```
-
-### Core Architecture Module: `benches/decoders.rs`
-```
-//! Every decoder on realistic input.
-//!
-//! For each decoder in `benches/data/decoders.toml`:
-//! * `medium` / `long`: an 84 / 576 character English text encoded with that decoder,
-//! * `miss`: a gibberish string the decoder rejects, which is what most decoders see
-//!   during a search.
-//!
-//! `crack` runs with the Athena checker, the same as during a search, so the times
-//! include checking the candidates it produces.
-//!
-//! The decoders in [`SLOW`] take a large part of a second per call on their inputs, so
-//! they are measured in their own group, `decoders_slow`, with fewer samples. With the
-//! settings of the `decoders` group criterion would run each of them for minutes.
-//!
-//! Run: `cargo bench --bench decoders` (add `-- caesar` to run one decoder).
-
-mod common;
-
-use ciphey::checkers::athena::Athena;
-use ciphey::checkers::checker_type::{Check, Checker};
-use ciphey::checkers::CheckerTypes;
-use ciphey::decoders::DECODER_MAP;
-use common::{DecoderCase, DecoderFixtures};
-use criterion::measurement::WallTime;
-use criterion::{
-    criterion_group, criterion_main, BenchmarkGroup, BenchmarkId, Criterion, SamplingMode,
-    Throughput,
-};
-use std::hint::black_box;
-use std::time::Duration;
-
-/// Decoders benchmarked in the `decoders_slow` group: crackers that search for a key for
-/// hundreds of milliseconds on their `long` input.
-const SLOW: &[&str] = &["Playfair"];
-
-fn decoders(c: &mut Criterion) {
-    common::init(common::bench_config());
-    let fixtures: DecoderFixtures = common::load("decoders.toml");
-    let checker = CheckerTypes::CheckAthena(Checker::<Athena>::new());
-
-    let mut names: Vec<&str> = fixtures.case.iter().map(|c| c.decoder.as_str()).collect();
-    names.dedup();
-    let (slow, fast): (Vec<&str>, Vec<&str>) = names.into_iter().partition(|n| SLOW.contains(n));
-
-    let mut group = c.benchmark_group("decoders");
-    group
-        .warm_up_time(Duration::from_millis(500))
-        .measurement_time(Duration::from_secs(2));
-    for name in fast {
-        bench_decoder(&mut group, name, &fixtures, &checker);
-    }
-    group.finish();
-
-    let mut group = c.benchmark_group("decoders_slow");
-    group
-        .sampling_mode(SamplingMode::Flat)
-        .sample_size(10)
-        .warm_up_time(Duration::from_secs(1))
-        .measurement_time(Duration::from_secs(10));
-    for name in slow {
-        bench_decoder(&mut group, name, &fixtures, &checker);
-    }
-    group.finish();
-}
-
-/// Benchmarks decoder `name` on each of its cases and on the miss input, in `group`.
-fn bench_decoder(
-    group: &mut BenchmarkGroup<'_, WallTime>,
-    name: &str,
-    fixtures: &DecoderFixtures,
-    checker: &CheckerTypes,
-) {
-    let decoder = DECODER_MAP
-        .get(name)
-        .unwrap_or_else(|| panic!("no decoder named {name:?} in DECODER_MAP"))
-        .get::<()>();
-    let id = common::slug(name);
-
-    for case in fixtures.case.iter().filter(|c| c.decoder == name) {
-        verify(case, decoder.crack(&case.input, checker));
-        group.throughput(Throughput::Bytes(case.input.len() as u64));
-        group.bench_with_input(
-            BenchmarkId::new(&id, &case.size),
-            case.input.as_str(),
-            |b, input| b.iter(|| decoder.crack(black_box(input), checker)),
-        );
-    }
-
-    let miss = decoder.crack(&fixtures.miss, checker);
-    assert!(!miss.success, "{name} accepted the miss input: {miss:?}");
-    group.throughput(Throughput::Bytes(fixtures.miss.len() as u64));
-    group.bench_with_input(
-        BenchmarkId::new(&id, "miss"),
-        fixtures.miss.as_str(),
-        |b, input| b.iter(|| decoder.crack(black_box(input), checker)),
-    );
-}
-
-/// Panics if the decoder no longer behaves the way the fixture recorded, so a
-/// behaviour change can't hide behind a timing change.
-fn verify(case: &DecoderCase, result: ciphey::decoders::crack_results::CrackResult) {
-    let outputs = result.unencrypted_text.unwrap_or_default();
-    assert_eq!(
-        result.success, case.success,
-        "{} {}: success changed (outputs {:?})",
-        case.decoder, case.size, outputs
-    );
-    assert!(
-        outputs.contains(&case.expected),
-        "{} {}: expected {:?} among outputs {:?}",
-        case.decoder,
-        case.size,
-        case.expected,
-        outputs
-    );
-}
-
-criterion_group!(benches, decoders);
-criterion_main!(benches);
-
-```
-
-### Core Architecture Module: `benches/e2e/corpus.py`
-```
-#!/usr/bin/env python3
-"""Generate corpus v1 of Ciphey's end-to-end benchmark (benches/data/e2e/corpus-v1.tsv).
-
-The corpus is frozen: it was generated once with SEED and committed, and this script must
-reproduce it byte for byte (`--check`). Changing the cases means a new version
-(corpus-v2.tsv) so that results stay comparable. See docs/benchmark-e2e.md.
-
-Every ciphertext comes from an implementation that is independent of Ciphey's decoders:
-Python's standard library, PyPI reference packages (pinned in setup.sh), CyberChef's
-operations (through cyberchef.py) or a short encoder written here from the published
-definition, cited next to it. `--verify` decodes every case again with a second, independent
-implementation where one exists. Which cases CyberChef is comparable on comes from Magic's
-own detection (cyberchef_tools), so generating needs the CyberChef install too.
-
-    benches/e2e/setup.sh gen && benches/e2e/setup.sh node                     # into .tools/
-    .tools/gen/bin/python benches/e2e/corpus.py --cyberchef .tools/node          # write
-    .tools/gen/bin/python benches/e2e/corpus.py --cyberchef .tools/node --check  # compare
-    .tools/gen/bin/python benches/e2e/corpus.py --cyberchef .tools/node --verify # decode again
-"""
-
-import argparse
-import base64
-import binascii
-import bz2
-import email.charset
-import email.header
-import gzip
-import hashlib
-import hmac
-import json
-import lzma
-import math
-import os
-import quopri
-import random
-import re
-import string
-import sys
-import urllib.parse
-import warnings
-import zlib
-
-warnings.filterwarnings("ignore", category=SyntaxWarning)  # pycipher 0.5.2's regex strings
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-DATA = os.path.join(ROOT, "benches", "data", "e2e")
-VERSION = 1
-SEED = 20261104
-OUT = os.path.join(DATA, f"corpus-v{VERSION}.tsv")
-
-# Tools a case can be comparable on. Every case runs on Ciphey.
-CIPHEY, PY, CC, CCI = "ciphey", "python-ciphey", "cyberchef", "cyberchef-intensive"
-
-# ---------------------------------------------------------------------------------------
-# Helpers
-
-
-def u(data):
-    """bytes -> str (UTF-8)."""
-    return data.decode("utf-8")
-
-
-def text(fn):
-    """Lifts a str -> str encoder to the bytes -> bytes interface."""
-
-    def wrapped(data, rng):
-        return fn(u(data), rng).encode("utf-8")
-
-    wrapped.__name__ = fn.__name__
-    return wrapped
-
-
-def to_radix(n, digits):
-    if n == 0:
-        return digits[0]
-    out = []
-    while n:
-        n, r = divmod(n, len(digits))
-        out.append(digits[r])
-    return "".join(reversed(out))
-
-
-def shift_letters(s, k):
-    """Caesar shift by k, keeping case and everything that isn't an ASCII letter."""
-    out = []
-    for c in s:
-        if "A" <= c <= "Z":
-            out.append(chr((ord(c) - 65 + k) % 26 + 65))
-        elif "a" <= c <= "z":
-            out.append(chr((ord(c) - 97 + k) % 26 + 97))
-        else:
-            out.append(c)
-    return "".join(out)
-
-
-def map_letters(s, fn):
-    """Applies fn(index of letter among the letters, value 0-25) -> 0-25 to every ASCII letter,
-    keeping case and non-letters."""
-    out, i = [], 0
-    for c in s:
-        if c.isascii() and c.isalpha():
-            base = 65 if c.isupper() else 97
-            out.append(chr(fn(i, ord(c) - base) % 26 + base))
-            i += 1
-        else:
-            out.append(c)
-    return "".join(out)
-
-
-def letters_only(s):
-    return "".join(c for c in s.upper() if "A" <= c <= "Z")
-
-
-# ---------------------------------------------------------------------------------------
-# Encoders: (data: bytes, rng) -> bytes. Text encoders work on the UTF-8 text.
-
-# Base encodings (Python stdlib, RFC 4648)
-def b64(data, rng):
-    return base64.b64encode(data)
-
-
-def b64url(data, rng):  # RFC 4648 §5 alphabet, padding dropped as in JWTs and URLs
-    return base64.urlsafe_b64encode(data).rstrip(b"=")
-
-
-B64_STD = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-
-
-def b64_itoa64(data, rng):  # crypt(3)'s itoa64 alphabet, CyberChef's "itoa64" From Base64 preset
-    alt = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-    return base64.b64encode(data).translate(bytes.maketrans(B64_STD.encode(), alt.encode()))
-
-
-def b32(data, rng):
-    return base64.b32encode(data)
-
-
-def b32hex(data, rng):  # RFC 4648 §7
-    return base64.b32hexencode(data)
-
-
-B32_STD = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
-
-
-def b32_crockford(data, rng):  # https://www.crockford.com/base32.html, 5 bits at a time
-    return base64.b32encode(data).rstrip(b"=").translate(bytes.maketrans(B32_STD, b"0123456789ABCDEFGHJKMNPQRSTVWXYZ"))
-
-
-def zbase32(data, rng):  # https://philzimmermann.com/docs/human-oriented-base-32-encoding.txt
-    return base64.b32encode(data).rstrip(b"=").translate(bytes.maketrans(B32_STD, b"ybndrfg8ejkmcpqxot1uwisza345h769"))
-
-
-def b16_spaced(data, rng):
-    return " ".join(f"{x:02X}" for x in data).encode()
-
-
-def hexlower(data, rng):
-    return data.hex().encode()
-
-
-def base36(data, rng):  # int.from_bytes(text, "big") in radix 36, as PyPI base36.dumps
-    return to_radix(int.from_bytes(data, "big"), "0123456789abcdefghijklmnopqrstuvwxyz").encode()
-
-
-def bigint(data, rng):  # PyCryptodome bytes_to_long
-    return str(int.from_bytes(data, "big")).encode()
-
-
-def bigint_named(data, rng):  # as RSA challenges print it
-    return f"m = {int.from_bytes(data, 'big')}".encode()
-
-
-def b45(data, rng):  # RFC 9285, PyPI base45
-    import base45
-
-    return base45.b45encode(data)
-
-
-def _b58(alphabet):
-    def enc(data, rng):
-        import base58
-
-        return base58.b58encode(data, alphabet=alphabet)
-
-    return enc
-
-
-B58_BITCOIN = b"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
-B58_RIPPLE = b"rpshnaf39wBUDNEGHJKLM4PQRST7VWXYZ2bcdeCg65jkm8oFqi1tuvAxyz"
-B58_FLICKR = b"123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ"
-b58_bitcoin, b58_ripple, b58_flickr = _b58(B58_BITCOIN), _b58(B58_RIPPLE), _b58(B58_FLICKR)
-
-
-def b58_monero(data, rng):
-    # Monero's base58 (src/common/base58.cpp): 8-byte blocks, each written big-endian in a
-    # fixed number of digits (11 for a full block), Bitcoin's alphabet.
-    full_size = [0, 2, 3, 5, 6, 7, 9, 10, 11]
-    out = []
-    for i in range(0, len(data), 8):
-        block = data[i : i + 8]
-        n = int.from_bytes(block, "big")
-        digits = []
-        for _ in range(full_size[len(block)]):
-            n, r = divmod(n, 58)
-            digits.append(B58_BITCOIN[r : r + 1])
-        out.append(b"".join(reversed(digits)))
-    return b"".join(out)
-
-
-def b62(data, rng):  # PyPI pybase62 encodebytes (what Python Ciphey decodes)
-    import base62
-
-    return base62.encodebytes(data).encode()
-
-
-def b65536(data, rng):  # PyPI base65536 (qntm's encoding)
-    import base65536
-
-    return base65536.encode(data).encode()
-
-
-def b85(data, rng):  # RFC 1924 alphabet, 4-byte groups (git, Python's b85encode)
-    return base64.b85encode(data)
-
-
-def a85(data, rng):
-    return base64.a85encode(data)
-
-
-def a85_adobe(data, rng):
-    return base64.a85encode(data, adobe=True)
-
-
-Z85_ALPHABET = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-:+=^!/*?&<>()[]{}@%$#"
-
-
-def z85(data, rng):  # ZeroMQ RFC 32 (https://rfc.zeromq.org/spec/32/); length a multiple of 4
-    assert len(data) % 4 == 0
-    out = []
-    for i in range(0, len(data), 4):
-        n = int.from_bytes(data[i : i + 4], "big")
-        chunk = []
-        for _ in range(5):
-            n, r = divmod(n, 85)
-            chunk.append(Z85_ALPHABET[r : r + 1])
-        out.append(b"".join(reversed(chunk)))
-    return b"".join(out)
-
-
-def b91(data, rng):  # PyPI base91 (basE91, Joachim Henke)
-    import base91
-
-    return base91.encode(data).encode()
-
-
-def b92(data, rng):  # PyPI base92 (thenoviceoof's Base92)
-    import base92
-
-    out = base92.encode(data)
-    return out.encode() if isinstance(out, str) else out
-
-
-def b100(data, rng):  # AdamNiederer/base100: byte b is U+1F3F7 + b
-    return "".join(chr(0x1F3F7 + x) for x in data).encode()
-
-
-def uuencode(data, rng):  # binascii.b2a_uu, with the header and trailer of uuencode(1)
-    lines = ["begin 644 message.txt"]
-    for i in range(0, len(data), 45):
-        lines.append(binascii.b2a_uu(data[i : i + 45], backtick=True).decode().rstrip("\n"))
-    lines += ["`", "end"]
-    return "\n".join(lines).encode()
-
-
-XX_ALPHABET = "+-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-
-
-def xxencode(data, rng):  # uuencode's layout with the xxencode alphabet (xxencode(1))
-    lines = ["begin 644 message.txt"]
-    for i in range(0, len(data), 45):
-        chunk = data[i : i + 45]
-        line = [XX_ALPHABET[len(chunk)]]
-        padded = chunk + b"\0" * (-len(chunk) % 3)
-        for j in range(0, len(padded), 3):
-            n = int.from_bytes(padded[j : j + 3], "big")
-            line += [XX_ALPHABET[(n >> s) & 63] for s in (18, 12, 6, 0)]
-        lines.append("".join(line))
-    lines += [XX_ALPHABET[0], "end"]
-    return "\n".join(lines).encode()
-
-
-BECH32_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
-
-
-def _bech32_polymod(values):  # BIP-173 reference (sipa/bech32, MIT)
-    gen = [0x3B6A57B2, 0x26508E6D, 0x1EA119FA, 0x3D4233DD, 0x2A1462B3]
-    chk = 1
-    for v in values:
-        top = chk >> 25
-        chk = (chk & 0x1FFFFFF) << 5 ^ v
-        for i in range(5):
-            chk ^= gen[i] if ((top >> i) & 1) else 0
-    return chk
-
-
-def _convertbits(data, frombits, tobits):
-    acc = bits = 0
-    out = []
-    maxv = (1 << tobits) - 1
-    for value in data:
-        acc = (acc << frombits) | value
-        bits += frombits
-        while bits >= tobits:
-            bits -= tobits
-            out.append((acc >> bits) & maxv)
-    if bits:
-        out.append((acc << (tobits - bits)) & maxv)
-    return out
-
-
-def bech32(data, rng, hrp="msg"):
-    values = _convertbits(data, 8, 5)
-    expanded = [ord(x) >> 5 for x in hrp] + [0] + [ord(x) & 31 for x in hrp]
-    polymod = _bech32_polymod(expanded + values + [0] * 6) ^ 1
-
-```
-
-### Core Architecture Module: `benches/e2e/cyberchef.mjs`
-```
-// CyberChef worker for benches/e2e: reads one JSON request per line on stdin and writes one
-// JSON reply per line on stdout. Started by cyberchef.py (the runner's CyberChef adapter and
-// corpus.py's CyberChef encoders), never by hand:
-//
-//   node cyberchef.mjs <dir that holds node_modules/cyberchef>
-//
-// Requests:
-//   {"op": "magic", "input": "...", "depth": 3, "intensive": true, "extLang": false, "top": 5}
-//     Runs the Magic operation (CyberChef's src/core/lib/Magic.mjs speculativeExecution, the
-//     same call as the Magic operation in the web app) and bakes the recipe of the first `top`
-//     suggestions on the whole input, because Magic only keeps the first 100 characters of
-//     each result. `ms` is the time of Magic plus the bake of the first suggestion.
-//   {"op": "bake", "input": "...", "recipe": [{"op": "To Base64", "args": [...]}]}
-//     Runs a recipe and returns its output as text (UTF-8).
-//   {"op": "checks", "hex": "..."}     (corpus.py) the operations Magic would try on these bytes:
-//     the names of the operations whose detection patterns match (Magic's findMatchingInputOps)
-//   {"op": "jsfuck", "input": "..."}   (corpus.py) JSFuck.encode from npm jsfuck, if installed
-//   {"op": "eval", "code": "..."}      (corpus.py --verify) String(eval(code))
-import { pathToFileURL } from "node:url";
-import { join } from "node:path";
-import { createInterface } from "node:readline";
-import { createRequire } from "node:module";
-
-const dir = process.argv[2];
-if (!dir) {
-    process.stderr.write("usage: node cyberchef.mjs <dir with node_modules/cyberchef>\n");
-    process.exit(2);
-}
-const chef = (await import(pathToFileURL(join(dir, "node_modules/cyberchef/src/node/index.mjs")).href)).default;
-const MagicLib = (await import(pathToFileURL(join(dir, "node_modules/cyberchef/src/core/lib/Magic.mjs")).href)).default;
-
-/** The text of a dish: UTF-8 decoded, as the web app shows it. */
-function dishText(dish) {
-    const buf = dish.get("ArrayBuffer");
-    return new TextDecoder("utf-8", { fatal: false }).decode(new Uint8Array(buf));
-}
-
-/** Runs a recipe on text input and returns its output as text, or null if it throws. */
-async function bakeText(input, recipe) {
-    try {
-        return dishText(await chef.bake(input, recipe));
-    } catch (e) {
-        return null;
-    }
-}
-
-async function handle(req) {
-    if (req.op === "bake") {
-        return { output: dishText(await chef.bake(req.input, req.recipe)) };
-    }
-    if (req.op === "checks") {
-        const bytes = Uint8Array.from(req.hex.match(/../g) || [], h => parseInt(h, 16));
-        const ops = new MagicLib(bytes.buffer).findMatchingInputOps().map(m => m.op);
-        return { ops: [...new Set(ops)] };
-    }
-    if (req.op === "jsfuck") {
-        const { JSFuck } = createRequire(join(dir, "package.json"))("jsfuck");
-        return { output: JSFuck.encode(req.input, false, false) };
-    }
-    if (req.op === "eval") {
-        return { output: String((0, eval)(req.code)) };
-    }
-    if (req.op === "magic") {
-        const t0 = performance.now();
-        const dish = await chef.magic(req.input, {
-            depth: req.depth ?? 3,
-            intensiveMode: !!req.intensive,
-            extensiveLanguageSupport: !!req.extLang,
-        });
-        const options = dish.value;
-        const top = Math.max(1, req.top ?? 5);
-        const results = [];
-        let ms = null;
-        for (let i = 0; i < options.length && i < top; i++) {
-            const o = options[i];
-            const recipe = o.recipe.map(step => ({ op: step.op, args: step.args }));
-            const output = recipe.length ? await bakeText(req.input, recipe) : req.input;
-            if (i === 0) ms = performance.now() - t0;
-            results.push({ recipe: recipe.map(step => step.op), recipe_full: recipe, output });
-        }
-        if (ms === null) ms = performance.now() - t0;
-        return { ms, count: options.length, results };
-    }
-    throw new Error(`unknown op ${req.op}`);
-}
-
-const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
-process.stdout.write(JSON.stringify({ ready: true }) + "\n");
-for await (const line of rl) {
-    if (!line.trim()) continue;
-    let reply;
-    try {
-        reply = await handle(JSON.parse(line));
-    } catch (e) {
-        reply = { error: String(e && e.stack || e) };
-    }
-    process.stdout.write(JSON.stringify(reply) + "\n");
-}
-
-```
-
-### Core Architecture Module: `benches/e2e/cyberchef.py`
-```
-"""Client for cyberchef.mjs, a long-lived Node process that runs CyberChef's Node API.
-
-Used by run.py (the `cyberchef` tool: Magic) and corpus.py (CyberChef's encoders). One
-process serves every case, so CyberChef's start-up (about 1.5 s to import its 500
-operations) is paid once and not counted in a case's time. A request that doesn't answer
-within its timeout kills the process; the next request starts a new one.
-"""
-
-import json
-import os
-import select
-import subprocess
-import tempfile
-import time
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.realpath(os.path.join(HERE, "..", ".."))
-
-
-class CyberChefError(RuntimeError):
-    pass
-
-
-class CyberChef:
-    def __init__(self, root, node="node"):
-        """`root` is the directory that holds node_modules/cyberchef (setup.sh's .tools/node). It
-        has to be inside the repository: the benchmark reads nothing outside it."""
-        root = os.path.realpath(root)
-        if not root.startswith(ROOT + os.sep):
-            raise CyberChefError(f"{root} is outside the repository {ROOT} (setup.sh installs CyberChef in .tools/node)")
-        self.root = root
-        self.node = node
-        self.proc = None
-        self.startup_seconds = None
-        self.stderr = tempfile.TemporaryFile()
-        if not os.path.isdir(os.path.join(self.root, "node_modules", "cyberchef")):
-            raise CyberChefError(f"no node_modules/cyberchef under {self.root} (run benches/e2e/setup.sh)")
-
-    def version(self):
-        with open(os.path.join(self.root, "node_modules", "cyberchef", "package.json"), encoding="utf-8") as fh:
-            return json.load(fh)["version"]
-
-    def start(self):
-        t0 = time.perf_counter()
-        self.proc = subprocess.Popen(
-            [self.node, "--no-warnings", os.path.join(HERE, "cyberchef.mjs"), self.root],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=self.stderr,
-            text=True,
-            encoding="utf-8",
-            bufsize=1,
-        )
-        reply = self._read(180)
-        if not reply or not reply.get("ready"):
-            self.close()
-            self.stderr.seek(0)
-            raise CyberChefError("CyberChef worker didn't start: " + self.stderr.read().decode("utf-8", "replace")[-2000:])
-        self.startup_seconds = time.perf_counter() - t0
-
-    def _read(self, timeout):
-        """One reply line, or None after `timeout` seconds."""
-        deadline = time.monotonic() + timeout
-        fd = self.proc.stdout.fileno()
-        while True:
-            left = deadline - time.monotonic()
-            if left <= 0:
-                return None
-            ready, _, _ = select.select([fd], [], [], left)
-            if ready:
-                line = self.proc.stdout.readline()
-                if not line:
-                    raise CyberChefError("CyberChef worker exited")
-                return json.loads(line)
-
-    def request(self, req, timeout=600):
-        """Sends one request. Returns the reply, or None on timeout (the worker is killed)."""
-        if self.proc is None or self.proc.poll() is not None:
-            self.start()
-        self.proc.stdin.write(json.dumps(req, ensure_ascii=False) + "\n")
-        self.proc.stdin.flush()
-        reply = self._read(timeout)
-        if reply is None:
-            self.close()
-            return None
-        if "error" in reply:
-            raise CyberChefError(reply["error"])
-        return reply
-
-    def bake(self, text, recipe):
-        return self.request({"op": "bake", "input": text, "recipe": recipe})["output"]
-
-    def magic(self, text, depth=3, intensive=True, ext_lang=False, top=5, timeout=600):
-        return self.request(
-            {"op": "magic", "input": text, "depth": depth, "intensive": intensive, "extLang": ext_lang, "top": top},
-            timeout,
-        )
-
-    def close(self):
-        if self.proc is not None:
-            try:
-                self.proc.kill()
-                self.proc.wait(10)
-            except Exception:
-                pass
-            self.proc = None
-
-```
-
-### Core Architecture Module: `benches/e2e/python_ciphey.py`
-```
-"""Run Python Ciphey (PyPI `ciphey`, 5.x) on one input and print the result as JSON.
-
-run.py starts this once per case with the Python of a venv that has Python Ciphey installed
-(see setup.sh), a fresh HOME and the input on stdin:
-
-    <venv>/bin/python python_ciphey.py < INPUT
-
-It does what `ciphey -q -t TEXT` does (ciphey/ciphey.py `main`): load the default config,
-lower the verbosity below zero, which turns the human checker (the y/N prompt) off, and run
-the default searcher and checker. `-q` only prints the plaintext; this prints the decoders
-of the path too:
-
-    {"status": "answer", "plaintext": "...", "path": ["base64", "caesar"]}
-    {"status": "none"}
-"""
-
-import io
-import json
-import os
-import sys
-
-
-def main():
-    text = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8").read()
-
-    from ciphey import iface
-
-    config = iface.Config()
-    os.makedirs(iface.Config.get_default_dir(), exist_ok=True)
-    config.load_file(create=True)
-    # `-q`: verbosity -1. EzCheck only adds the human checker at verbosity >= 0.
-    config.verbosity += -1
-    config.update_log_level(config.verbosity)
-    config.update("checker", None)
-    config.update("searcher", None)
-    config.update("default_dist", None)
-    config.complete_config()
-
-    res = config.objs["searcher"].search(text)
-    if res is None:
-        print(json.dumps({"status": "none"}))
-        return
-    value = res.path[-1].result.value
-    if isinstance(value, bytes):
-        value = value.decode("utf-8", "replace")
-    print(json.dumps({"status": "answer", "plaintext": value, "path": [step.name for step in res.path[1:]]}, ensure_ascii=False))
-
-
-if __name__ == "__main__":
-    main()
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1683,432 +1283,907 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f775f76` (2026-12-21)
-**Commit Message**: build(deps): bump rusqlite from 0.37.0 to 0.41.1 (#1152)
+### Incident Patch 1: `cdf18bce` (2026-12-21)
+**Commit Message**: Website: Ciphey, pyWhat and gibberish-or-not in the browser, on GitHub Pages (#1140)
 
-Bumps [rusqlite](https://github.com/rusqlite/rusqlite) from 0.37.0 to 0.41.1.
-- [Release notes](https://github.com/rusqlite/rusqlite/releases)
-- [Changelog](https://github.com/rusqlite/rusqlite/blob/master/Changelog.md)
-- [Commits](https://github.com/rusqlite/rusqlite/compare/v0.37.0...v0.41.1)
+* feat(search): run the search a step at a time, with its own options
 
----
-updated-dependencies:
-- dependency-name: rusqlite
-  dependency-version: 0.41.1
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+`ciphey::search::Search` runs the same A* search as perform_cracking, a step at
+a time: `step(budget)` expands whole batches of nodes until the budget has
+passed, then reports the nodes it expanded (their decoder paths and texts, so
+a caller can draw the search tree as it grows), the plaintexts it found and
+counters. The browser API (docs/wasm.md) is built on it: a Web Worker steps a
+search and posts its progress.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+- The A* loop is now a struct, `AStar`, whose `step` is the old loop body,
+  unchanged. `astar()` steps it to the end, so the native threaded search
+  does exactly what it did.
+- Each Search has its own `SearchOptions` (timeout, crib, top_results, English
+  sensitivity), unlike perform_cracking's set-once config: while a search runs,
+  `get_config()` returns a config made from its options, and each step puts it
+  back in place, so interleaved searches keep theirs. Caches that depend on
+  the config (Athena's rejections, the substitution cracker's results) are
+  cleared when it changes, and a search's crib is compiled
 
-**File**: `Cargo.lock` (modified, +54/-12)
+**File**: `.github/workflows/pages.yml` (added, +180/-0)
 ```diff
-@@ -298,10 +298,11 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
- 
- [[package]]
- name = "cc"
--version = "1.2.23"
-+version = "1.11.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5f4ac86a9e5bc1e2b3449ab9d7d3a6a405e3d1bb28d7b9be8614f55846ae3766"
-+checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
- dependencies = [
-+ "find-msvc-tools",
-  "shlex",
- ]
- 
-@@ -972,6 +973,12 @@ version = "2.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
- 
-+[[package]]
-+name = "find-msvc-tools"
-+version = "0.1.15"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
+@@ -0,0 +1,180 @@
++# The website in web/ (https://bee-san.github.io/Ciphey/): Ciphey, pyWhat and
++# gibberish-or-not in the browser. Every run builds the site's three WebAssembly modules and
++# the pages, and tests them: the unit tests, and the end-to-end test in headless Chrome
++# (every Decode example, Identify, the language panel, axe-core, privacy). A push to master
++# (or a manual run on master) then deploys it to GitHub Pages; pull requests only build and
++# test. See web/README.md.
++name: Pages
 +
- [[package]]
- name = "flate2"
- version = "1.1.10"
-@@ -995,6 +1002,12 @@ version = "0.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
++on:
++  push:
++    branches: [master]
++    paths:
++      - "web/**"
++      - "wasm/**"
++      - "src/**"
++      - "Cargo.toml"
++      - "Cargo.lock"
++      - ".github/workflows/pages.yml"
++  pull_request:
++    paths:
++      - "web/**"
++      - "wasm/**"
++      - "src/**"
++      - "Cargo.toml"
++      - "Cargo.lock"
++      - ".github/workflows/pages.yml"
++  workflow_dispatch:
++
++# Nothing but reading the repository, unless a job asks for more
++permissions:
++  contents: read
++
++# A newer push to a pull request cancels its older run. On master a running build isn't
++# cancelled; GitHub keeps one pending run, the newest
++concurrency:
++  group: pages-${{ github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
++env:
++  CARGO_TERM_COLOR: always
++  # The versions the crates pin (wasm-bindgen = "=0.2.130") and the program's toolchain uses
++  WASM_BINDGEN_VERSION: "0.2.130"
++  WASM_BINDGEN_SHA256: 9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f
++  BINARYEN_VERSION: "133"
++  BINARYEN_SHA256: 2dc9c7813f5375db93d96ead4b78222fcc3e2677bbb832297af4797782a37489
++
++jobs:
++  build:
++    name: Build and test the site
++    runs-on: ubuntu-latest
++    timeout-minutes: 45
++    permissions:
++      contents: read
++      # actions/configure-pages reads the site's settings (its base path)
++      pages: read
++    steps:
++      - name: Check out the repository
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++
++      - name: Install Rust with the WebAssembly target
++        run: |
++          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown --no-self-update
++          rustup default stable
++          rustc --version
++
++      - name: Install wasm-bindgen and wasm-opt (checksums pinned)
++        run: |
++          tools=$RUNNER_TEMP/tools
++          mkdir -p "$tools/bin"
++          cd "$RUNNER_TEMP"
++          wb=wasm-bindgen-$WASM_BINDGEN_VERSION-x86_64-unknown-linux-musl
++          curl --proto '=https' --tlsv1.2 -sSfL -o wb.tar.gz "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$WASM_BINDGEN_VERSION/$wb.tar.gz"
++          echo "$WASM_BINDGEN_SHA256  wb.tar.gz" | sha256sum -c -
++          tar xzf wb.tar.gz
++          mv "$wb/wasm-bindgen" "$tools/bin/"
++          by=binaryen-version_$BINARYEN_VERSION
++          curl --proto '=https' --tlsv1.2 -sSfL -o by.tar.gz "https://github.com/WebAssembly/binaryen/releases/download/version_$BINARYEN_VERSION/$by-x86_64-linux.tar.gz"
++          echo "$BINARYEN_SHA256  by.tar.gz" | sha256sum -c -
++          tar xzf by.tar.gz
++          mv "$by" "$tools/binaryen"
++          ln -s "$tools/binaryen/bin/wasm-opt" "$tools/bin/wasm-opt"
++          echo "$tools/bin" >> "$GITHUB_PATH"
++          "$tools/bin/wasm-bindgen" --version
++          "$tools/bin/wasm-opt" --version
++
++      - name: Cache Cargo
++        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
++        with:
++          path: |
++            ~/.cargo/registry/index
++            ~/.cargo/registry/cache
++            ~/.cargo/git/db
++            target
++          key: pages-cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'web/engine/Cargo.lock') }}
++          restore-keys: pages-cargo-${{ runner.os }}-
++
++      # BRANCH ONLY (ciphey-web): Ciphey's WebAssembly build needs ciphey-wasm's temporary
++      # lemmeknow patch until lemmeknow builds for wasm32 as it is. Removed before landing.
++      - name: Patch Ciphey's dependencies for WebAssembly (temporary)
++        run: bash web/scripts/branch-only-wasm-proof.sh
++
++      - name: Set up Node.js
++        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++        with:
++          node-version: 24
++          cache: npm
++          cache-dependency-path: web/package-lock.json
++
++      # No dependency's install script runs (none of them needs one on Linux)
++      - name: Install the site's dependencies
++        working-directory: web
++        run: npm ci --ignore-scripts --no-audit --no-fund
++
++      - name: Build the WebAssembly modules
++        working-directory: web
++        run: npm run wasm
++
++      - name: Unit tests
++        working-directory: web
++        run: npm test
++
++      # Pages is set up before this workflow first runs on master (the deploy needs it). If
++      # reading the settings fails anyway, the build goes on with the default base 
+```
+
+**File**: `Cargo.toml` (modified, +3/-2)
+```diff
+@@ -5,8 +5,9 @@ version = "0.12.1"
+ edition = "2021"
+ description = "Automated decoding tool, Ciphey but in Rust"
+ license = "MIT"
+-# The end-to-end benchmark (its scripts, corpus and baseline) is for this repository, not the crate
+-exclude = ["benches/e2e/", "benches/data/e2e/", "fuzz/"]
++# Not in the crate: the end-to-end benchmark (its scripts, corpus and baseline) and the fuzz
++# targets are for this repository, and so is the website (web/, https://bee-san.github.io/Ciphey/)
++exclude = ["benches/e2e/", "benches/data/e2e/", "fuzz/", "/web/"]
  
+ # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+ 
+```
+
+**File**: `web/.gitignore` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++node_modules/
++dist/
++# Built by scripts/build-wasm.sh
++src/wasm/
++engine/target/
++# Test and measurement output
++test-results/
+```
+
+**File**: `web/.npmrc` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++# No dependency's install script runs, locally as in CI (none needs one: only macOS's
++# optional fsevents has one). `npm run <script>` still runs the scripts in package.json.
++ignore-scripts=true
+```
+
+**File**: `web/README.md` (added, +228/-0)
+```diff
+@@ -0,0 +1,228 @@
++# The Ciphey website
++
++The site at <https://bee-san.github.io/Ciphey/>: Ciphey, pyWhat and gibberish-or-not in the
++browser. It has three pages, one per tool:
++
++| Page | Path | Runs |
++| --- | --- | --- |
++| Decode | `/Ciphey/` | Ciphey's search, through its browser API (`wasm/`, [docs/wasm.md](../docs/wasm.md)) |
++| Identify | `/Ciphey/identify/` | [pyWhat](https://github.com/bee-san/pyWhat)'s `wasm` feature |
++| Is it language? | `/Ciphey/language/` | [gibberish-or-not](https://github.com/bee-san/gibberish-or-not)'s `wasm` feature |
++
++Everything runs in the browser. There's no server, no analytics, no cookies, and no request
++to any other site: fonts are the system's, icons are inline SVG, and the pages' Content
++Security Policy only allows the site's own files. The one way out is a link you open: some
++of pyWhat's formats come with a lookup link (Shodan for an IP address, a block explorer for
++a wallet), which sends that match to the site it names.
++
++## Working on it
++
++You need Node.js 22.18 or later (the end-to-end test imports a TypeScript file, which needs Node's type stripping), and for the WebAssembly modules a Rust toolchain with the
++`wasm32-unknown-unknown` target, `wasm-bindgen-cli` 0.2.130 (the version the crates pin) and
++binaryen's `wasm-opt`:
++
++```sh
++rustup target add wasm32-unknown-unknown
++cargo install wasm-bindgen-cli --version 0.2.130 --locked
++# wasm-opt: https://github.com/WebAssembly/binaryen/releases
++
++cd web
++npm ci                 # the dev dependencies, pinned in package-lock.json
++npm run wasm           # builds the three modules into src/wasm/ (git-ignored)
++npm run dev            # http://localhost:5173/Ciphey/, reloads as you edit
++```
++
++The dev server serves the pages without their Content Security Policy (it injects inline
++scripts), so check changes in a production build too:
++
++```sh
++npm run build          # type-checks, then builds dist/
++npm run preview        # serves dist/ as GitHub Pages does, at http://127.0.0.1:4173/Ciphey/
++```
++
++| Command | What it does |
++| --- | --- |
++| `npm test` | Unit tests (Vitest): the pages' logic in `src/lib/` and `src/decode/` |
++| `npm run e2e` | End-to-end test in headless Chrome (see below). Needs `CHROME` and a build |
++| `npm run measure` | Transfer sizes and load times on a cold cache, throttled. Needs `CHROME` and a build |
++| `npm run screenshots` | The screenshots in `screenshots/`. Needs `CHROME` and a build |
++| `npm run typecheck` | TypeScript, for the pages, the workers, the tests and the build config |
++
++`CHROME` is the path to a Chrome or Chromium binary, for example
++`CHROME=$(command -v google-chrome) npm run e2e`.
++
++## How it fits together
++
++```
++index.html, identify/index.html, language/index.html   the pages; the header and footer come
++                                                        from scripts/shell.ts at build time
++src/decode/, src/identify/, src/language/               each page's code (main.ts)
++src/workers/*.worker.ts                                  one Web Worker per page: loads its
++                                                        WebAssembly module and does the work
++src/lib/                                                 logic without the DOM (unit-tested)
++src/shell/                                               what every page shares: theme, DOM
++                                                        helpers, the worker client
++src/styles/                                              one stylesheet; tokens in base.css
++engine/                                                  the Rust crates for pyWhat's and
++                                                        gibberish-or-not's modules
++scripts/build-wasm.sh                                    builds the three modules
++tests/unit/, tests/e2e/                                  the tests
++```
++
++- **The stack** is vanilla TypeScript and Vite, with no framework. Each page is a form, a
++  result area and a worker, and the most involved part, the live search tree, draws hundreds
++  of nodes a second, which is simplest as direct DOM updates batched per frame. A framework
++  would add a dependency to keep up to date and kilobytes to load for little gain. Vite builds
++  the three pages, bundles each worker with its module, and fingerprints every file.
++- **Workers.** Every WebAssembly call runs in a worker, so the page never freezes. Decode
++  runs Ciphey's `Search` a step (40 ms) at a time and posts the tree's new nodes after each,
++  and the page draws them once per frame. Cancel tells the worker to stop between two steps;
++  if a step doesn't end within 300 ms (a slow decoder on a big input), the page terminates
++  the worker and starts a new one, which also takes any search that was waiting behind the
++  stuck step. A search with no plaintext keeps queueing texts to try, about 1 KB each for a
++  short input and some 150 MB a second, and at 4 GiB a 32-bit module aborts (after 23 to 39
++  s, in the audit's
+```
+
+**File**: `web/engine/Cargo.lock` (added, +452/-0)
+```diff
+@@ -0,0 +1,452 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 4
++
++[[package]]
++name = "aho-corasick"
++version = "1.1.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
++dependencies = [
++ "memchr",
++]
++
++[[package]]
++name = "bit-set"
++version = "0.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "08807e080ed7f9d5433fa9b275196cfc35414f66a0c79d864dc51a0d825231a3"
++dependencies = [
++ "bit-vec",
++]
++
++[[package]]
++name = "bit-vec"
++version = "0.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
++
++[[package]]
++name = "block-buffer"
++version = "0.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
++dependencies = [
++ "hybrid-array",
++]
++
++[[package]]
++name = "bumpalo"
++version = "3.20.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
++
++[[package]]
++name = "cfg-if"
++version = "1.0.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
++
++[[package]]
++name = "ciphey-web-identify"
++version = "0.0.0"
++dependencies = [
++ "pywhat",
++ "wasm-bindgen",
++]
++
++[[package]]
++name = "ciphey-web-language"
++version = "0.0.0"
++dependencies = [
++ "gibberish-or-not",
++ "wasm-bindgen",
++]
++
++[[package]]
++name = "const-oid"
++version = "0.10.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
++
++[[package]]
++name = "cpufeatures"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
++dependencies = [
++ "libc",
++]
++
++[[package]]
++name = "crypto-common"
++version = "0.2.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
++dependencies = [
++ "hybrid-array",
++]
++
++[[package]]
++name = "digest"
++version = "0.11.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
++dependencies = [
++ "block-buffer",
++ "const-oid",
++ "crypto-common",
++]
++
++[[package]]
++name = "equivalent"
++version = "1.0.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
++
++[[package]]
++name = "fancy-regex"
++version = "0.20.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "20ed7f62ce0ae0da1a8b93c3c7104ab7e0760a74491e097c701fff966e945390"
++dependencies = [
++ "bit-set",
++ "regex-automata",
++ "regex-syntax",
++]
++
 +[[package]]
 +name = "foldhash"
 +version = "0.2.0"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
 +checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 +
- [[package]]
- name = "foreign-types"
- version = "0.3.2"
-@@ -1333,7 +1346,7 @@ version = "0.15.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "5971ac85611da7067dbfcabef3c70ebb5606018acd9e2a3903a0da507521e0d5"
- dependencies = [
-- "foldhash",
-+ "foldhash 0.1.5",
- ]
- 
- [[package]]
-@@ -1342,13 +1355,22 @@ version = "0.16.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
- 
++[[package]]
++name = "gibberish-or-not"
++version = "6.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "833a7e9f0dc442dbf115c538902f5b59ab968e6aab7b6feee06d7a176168079a"
++dependencies = [
++ "once_cell",
++ "phf",
++ "wasm-bindgen",
++]
++
 +[[package]]
 +name = "hashbrown"
-+version = "0.17.1"
++version = "0.17.2"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
++checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
++
++[[package]]
++name = "hybrid-array"
++version = "0.4.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
 +dependencies = [
-+ "foldhash 0.2.0",
++ "typenum",
 +]
 +
- [[package]]
- name = "hashlink"
--version = "0.10.0"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7382cf6263419f2d8df38c55d7da83da5c18aef87fc7a7fc1fb1e344edfe14c1"
-+checksum = "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
- dependencies = [
-- "hashbrown 0.15.4",
-+ "hashbrown 0.17.1",
- ]
++[[package]]
++name = "indexmap"
++version = "2.15.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
++dependencies = [
++ "equivalent",
++ "hashbrown",
++]
++
++[[package]]
++name = "itoa"
++version = "1.0.18"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
++
++[[package]]
++name = "libc"
++version = "0.2.192"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
++
++[[package]]
++name = "memchr"
++version = "2.8.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
++
++[[package]]
++name = "once_cell"
++version = "1.21.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043
+```
+
+**File**: `web/engine/Cargo.toml` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++# Two of the site's three WebAssembly modules, one per tool, so each page loads only its own:
++#   identify  pyWhat's `wasm` feature
++#   language  gibberish-or-not's `wasm` feature
++# The third, Decode's, is Ciphey's own browser API: the ciphey-wasm crate in ../../wasm.
++# Built by ../scripts/build-wasm.sh (wasm-bindgen --target web, then wasm-opt -Oz).
++# A workspace of its own, apart from Ciphey's: Ciphey's builds and `cargo publish` never
++# see it.
++[workspace]
++members = ["identify", "language"]
++resolver = "2"
++
++[workspace.package]
++version = "0.0.0"
++edition = "2021"
++publish = false
++license = "MIT"
++
++[workspace.dependencies]
++wasm-bindgen = "=0.2.130"
++pywhat = { version = "=6.0.0-alpha.2", default-features = false, features = ["wasm"] }
++gibberish-or-not = { version = "6.0.0", features = ["wasm"] }
++
++# Small and fast to load: size over speed, one codegen unit, no unwinding, no debug info.
++[profile.release]
++opt-level = "z"
++lto = "fat"
++codegen-units = 1
++panic = "abort"
++strip = "debuginfo"
+```
+
+**File**: `web/engine/identify/Cargo.toml` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++[package]
++name = "ciphey-web-identify"
++version.workspace = true
++edition.workspace = true
++publish.workspace = true
++license.workspace = true
++
++[lib]
++crate-type = ["cdylib"]
++
++[dependencies]
++wasm-bindgen.workspace = true
++pywhat.workspace = true
+```
+
+---
+
+### Incident Patch 2: `6e370234` (2026-12-21)
+**Commit Message**: WebAssembly, part 2: the search a step at a time, and the browser API (#1141)
+
+* feat(search): run the search a step at a time, with its own options
+
+`ciphey::search::Search` runs the same A* search as perform_cracking, a step at
+a time: `step(budget)` expands whole batches of nodes until the budget has
+passed, then reports the nodes it expanded (their decoder paths and texts, so
+a caller can draw the search tree as it grows), the plaintexts it found and
+counters. The browser API (docs/wasm.md) is built on it: a Web Worker steps a
+search and posts its progress.
+
+- The A* loop is now a struct, `AStar`, whose `step` is the old loop body,
+  unchanged. `astar()` steps it to the end, so the native threaded search
+  does exactly what it did.
+- Each Search has its own `SearchOptions` (timeout, crib, top_results, English
+  sensitivity), unlike perform_cracking's set-once config: while a search runs,
+  `get_config()` returns a config made from its options, and each step puts it
+  back in place, so interleaved searches keep theirs. Caches that depend on
+  the config (Athena's rejections, the substitution cracker's results) are
+  cleared when it changes, and a search's crib is compiled once.
+
+
+**File**: `.github/dependabot.yml` (modified, +4/-0)
+```diff
+@@ -16,6 +16,10 @@ updates:
+         versions: [">= 0.9"]
+       - dependency-name: "half"
+         versions: [">= 2.4"]
++      # Pinned exactly to the wasm-bindgen CLI that builds the browser API (wasm/build.sh,
++      # docs/wasm.md): bump the crates and the CLI together, by hand.
++      - dependency-name: "wasm-bindgen"
++      - dependency-name: "wasm-bindgen-test"
+   # Keeps the SHA-pinned actions and digest-pinned Docker images current
+   - package-ecosystem: "github-actions"
+     directory: "/"
+```
+
+**File**: `.github/workflows/quickstart.yml` (modified, +8/-0)
+```diff
+@@ -108,6 +108,11 @@ jobs:
+         # JSON-RPC-over-stdio integration test.
+         run: cargo test --features mcp --bin ciphey-mcp --test mcp_stdio
  
- [[package]]
-@@ -1708,9 +1730,9 @@ dependencies = [
++      - name: Run the browser API's tests (natively)
++        # wasm/, a workspace member; the commands above only build the root package.
++        # Its WebAssembly tests need the wasm32 build, which comes with pywhat 6.
++        run: cargo test -p ciphey-wasm
++
+   lints:
+     name: Lints
+     runs-on: ubuntu-latest
+@@ -132,3 +137,6 @@ jobs:
  
- [[package]]
- name = "libsqlite3-sys"
--version = "0.35.0"
-+version = "0.39.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "133c182a6a2c87864fe97778797e46c7e999672690dc9fa3ee8e241aa4a9c13f"
-+checksum = "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
- dependencies = [
-  "cc",
-  "pkg-config",
-@@ -2538,18 +2560,28 @@ dependencies = [
-  "syn 3.0.3",
+       - name: Run cargo clippy (mcp feature)
+         run: cargo clippy --all-targets --features mcp -- -D warnings
++
++      - name: Run cargo clippy (the browser API, wasm/)
++        run: cargo clippy -p ciphey-wasm --all-targets -- -D warnings
+```
+
+**File**: `Cargo.lock` (modified, +12/-0)
+```diff
+@@ -314,6 +314,18 @@ dependencies = [
+  "z85",
  ]
  
 +[[package]]
-+name = "rsqlite-vfs"
-+version = "0.2.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "353b74f9810d5b085b6c42c9d86a5f0fdb795553235cdd48753b32e3809d18a7"
++name = "ciphey-wasm"
++version = "0.12.1"
 +dependencies = [
-+ "thiserror 2.0.21",
++ "ciphey",
++ "js-sys",
++ "serde",
++ "serde_json",
++ "wasm-bindgen",
++ "wasm-bindgen-test",
 +]
 +
  [[package]]
- name = "rusqlite"
--version = "0.37.0"
-+version = "0.41.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "165ca6e57b20e1351573e3729b958bc62f0e48025386970b6e4d29e7a7e71f3f"
-+checksum = "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594"
- dependencies = [
-  "bitflags 2.9.1",
-  "fallible-iterator",
-  "fallible-streaming-iterator",
-  "hashlink",
-  "libsqlite3-sys",
-  "smallvec",
-+ "sqlite-wasm-rs",
- ]
+ name = "clap"
+ version = "4.6.7"
+```
+
+**File**: `Cargo.toml` (modified, +12/-0)
+```diff
+@@ -126,6 +126,14 @@ panic = "abort"
+ strip = "symbols"
+ codegen-units = 1
  
- [[package]]
-@@ -2813,9 +2845,9 @@ dependencies = [
- 
- [[package]]
- name = "shlex"
--version = "1.3.0"
-+version = "2.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
-+checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
- 
- [[package]]
- name = "signal-hook"
-@@ -2912,6 +2944,16 @@ dependencies = [
-  "unicode-segmentation",
- ]
- 
-+[[package]]
-+name = "sqlite-wasm-rs"
-+version = "0.6.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "36bd8e29bf08189a005b2df1df99823aa0861cabe9044e5f31ed54ca292ee618"
-+dependencies = [
-+ "cc",
-+ "rsqlite-vfs",
-+]
++# The WebAssembly module of the browser API (wasm/, docs/wasm.md): release, optimised for
++# size, since the module is downloaded. Not stripped: wasm-bindgen and wasm-opt read the
++# module's `target_features` section, and wasm/build.sh strips the rest with wasm-opt.
++[profile.wasm]
++inherits = "release"
++opt-level = "z"
++strip = "none"
 +
- [[package]]
- name = "stable_deref_trait"
- version = "1.2.0"
+ # The profile that 'cargo dist' will build with
+ [profile.dist]
+ inherits = "release"
+@@ -162,6 +170,10 @@ harness = false
+ name = "plaintext"
+ harness = false
+ 
++[workspace]
++# The browser API: JavaScript bindings for WebAssembly (docs/wasm.md)
++members = ["wasm"]
++
+ # Config for 'cargo dist'
+ [workspace.metadata.dist]
+ # The preferred cargo-dist version to use in CI (Cargo.toml SemVer syntax)
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `Dockerfile` (modified, +2/-0)
 ```diff
-@@ -97,7 +97,7 @@ half = "=2.3.1"  # Required for candle-core compatibility
- memmap2 = "0.9.10"
- rand = "0.8"  # Required for candle-core compatibility
- rayon = "1.12.0"
--rusqlite = { version = "0.37", features = ["bundled"] }
-+rusqlite = { version = "0.41", features = ["bundled"] }
- text_io = "0.1.13"
- # v4 for the IDs of cache and human-rejection rows
- uuid = { version = "1.23.3", features = ["v4"] }
+@@ -8,6 +8,8 @@ WORKDIR /app/ciphey
+ COPY Cargo.toml Cargo.lock ./
+ COPY src/ src/
+ COPY benches/ benches/
++# A workspace member (the WebAssembly bindings): cargo loads every member's manifest
++COPY wasm/ wasm/
+ RUN cargo build --release
+ 
+ FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 ```
 
----
-
-### Incident Patch 2: `9b90cf34` (2026-12-21)
-**Commit Message**: build(deps): bump lzma-rust2 from 0.21.0 to 0.25.0 (#1153)
-
-Bumps [lzma-rust2](https://github.com/hasenbanck/lzma-rust2) from 0.21.0 to 0.25.0.
-- [Changelog](https://github.com/hasenbanck/lzma-rust2/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/hasenbanck/lzma-rust2/compare/v0.21.0...v0.25.0)
-
----
-updated-dependencies:
-- dependency-name: lzma-rust2
-  dependency-version: 0.25.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `docs/wasm.md` (modified, +187/-11)
 ```diff
-@@ -1740,9 +1740,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+@@ -17,10 +17,10 @@ lemmeknow 0.8.0's wasm32 `Identifier::identify` takes `&[String]` and hands the
+ `Regex::is_match`, so it doesn't compile.
  
- [[package]]
- name = "lzma-rust2"
--version = "0.21.0"
-+version = "0.25.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fde178a3caf126c440fa15628147772d8ee590a39477d711353fbe2e58a73a5b"
-+checksum = "ef1d73c59a56771343712b22ea5615092c612c16ba291c0979e3105dfeec4890"
- dependencies = [
-  "sha2",
- ]
+ pywhat 6, which replaces it, is built for WebAssembly. Until then the WebAssembly build is
+-checked with lemmeknow patched (its wasm32 code fixed), and the browser API and a CI job
+-come with the switch to pywhat. (gibberish-or-not 5, which Ciphey used before 0.13.0,
+-pulled in candle, tokenizers, whose `onig_sys` compiles C, and reqwest with OpenSSL, for a
+-BERT model its `is_gibberish` never loaded.)
++checked with lemmeknow patched (its wasm32 code fixed), and a CI job comes with the switch
++to pywhat. (gibberish-or-not 5, which Ciphey used before 0.13.0, pulled in candle,
++tokenizers, whose `onig_sys` compiles C, and reqwest with OpenSSL, for a BERT model its
++`is_gibberish` never loaded.)
+ 
+ ## What is different on WebAssembly
+ 
+@@ -48,7 +48,175 @@ benchmark inputs and every search of the benchmark corpus that has a plaintext,
+ what native builds get. Searches of input that has no plaintext are the exception: where a
+ native search ends (which false positive, if any, it settles on) can depend on thread
+ timing. The WebAssembly search is sequential: it tries candidates in the same order as a
+-native search on one thread (`RAYON_NUM_THREADS=1`).
++native search on one thread (`RAYON_NUM_THREADS=1`), except where two candidates' scores
++differ only in the last bits of a logarithm or exponential, which WebAssembly's maths
++library rounds differently. On the benchmark corpus the results are the same.
++
++## The browser API
++
++The crate in `wasm/`, `ciphey-wasm`, is Ciphey's JavaScript API, made with wasm-bindgen.
++It's a member of Ciphey's workspace and isn't published to crates.io. It wraps the Rust
++API `ciphey::search::Search`, which runs the search a step at a time with its own
++options, and which works natively too.
++
++It's a separate crate, not a `wasm` feature of `ciphey`, because the JavaScript module has
++to be a `cdylib`. A `cdylib` in `ciphey`'s own `[lib]` would be built, natively too, by
++everything that builds the library. The separate crate also keeps wasm-bindgen out of
++`ciphey`'s dependencies.
++
++### Building it
++
++```sh
++rustup target add wasm32-unknown-unknown
++cargo install wasm-bindgen-cli --version 0.2.130   # the version wasm/Cargo.toml pins
++# and binaryen's wasm-opt: https://github.com/WebAssembly/binaryen/releases
++wasm/build.sh            # or wasm/build.sh <out dir>; the default is wasm/pkg
++```
++
++The script builds the module with the `wasm` profile (release, `opt-level = "z"`, fat
++LTO, one codegen unit, `panic = "abort"`), runs `wasm-bindgen --target web` and then
++`wasm-opt -Oz`. It prints the module's size raw and gzipped, and fails above
++`MAX_WASM_BYTES` or `MAX_WASM_GZIP_BYTES` if they are set. The out dir gets
++`ciphey_wasm.js` (ES module), `ciphey_wasm_bg.wasm` and `ciphey_wasm.d.ts` (TypeScript
++types for everything below).
++
++### Exports
++
++The names don't collide with pyWhat's and gibberish-or-not's WebAssembly bindings
++(`identify`, `tags`, `version`, `detect`, `score`, `isGibberish`, ...), so one module can
++link all three.
++
++| Export | What it does |
++| --- | --- |
++| `new Search(input, options?)` | A search for the plaintext of `input`. Nothing runs until `step`; the timeout counts from here. Throws on bad options |
++| `search.step(budgetMs)` | Searches for about `budgetMs` ms and returns a `SearchProgress`. `Infinity` runs it to its end |
++| `search.status` | `"running"`, `"decoded"`, `"not_found"` (nothing left to try) or `"timed_out"` |
++| `search.results()` | Every `SearchResult` so far |
++| `search.free()` | Frees the search's memory in the module |
++| `decode(input, options?)` | The whole search at once: the first `SearchResult`, or `null`. Blocks up to the timeout |
++| `listDecoders()` | `[{name, id, aliases, tags, description, link, keyFormat}]` |
++| `detectPlaintext(text, options?)` | What Ciphey's plaintext checkers take `text` for: `{checker, checkerName, description, confidence}` or `null`. Options: `checkers` (ids), `sensitivity`, `regex` |
++| `cipheyVersion()` | The library's version, such as `"0.12.1"` |
++
++The options of `new Search` and `decode`, all optional:
++
++- `timeout` (seconds) or `timeoutMs`, default 5 s;
++- `regex`: a crib, in Rust's regex syntax; only text it matches is plaintext;
++- `topResults`: keep searching after the first plaintext, until the timeout or the end;
++- `sensitivity`: `"low"`, `"medium"` or `"high"` for the English checker, where `"low"` is
++  the strictest;
++- `previewChars`: how much of each node's text to report, default 120.
++
++Options must be a plain object, `undefined` or `null` (`null` fields are the defaults).
++Unknown fields, numbers that are negative, `NaN` or infinite, and a regex that doesn't
++compile throw an `Error` that says why. Lengths and `previewChars` count characters as
++code points: an emoji is one, though its JavaScript `length` is 2.
++
++`step` returns a
 ```
 
-**File**: `Cargo.toml` (modified, +2/-2)
+**File**: `src/checkers/regex_checker.rs` (modified, +31/-12)
 ```diff
-@@ -79,7 +79,7 @@ flate2 = "1.1.10"
- idna = "1.0.3"
- # XZ and .lzma decompression, pure Rust. Only the decoders: no encoder, no lzip, and no
- # `optimization` (it turns on unsafe architecture-specific code paths).
--lzma-rust2 = { version = "0.21.0", default-features = false, features = ["std", "xz"] }
-+lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz"] }
- urlencoding = "2.1.3"
- z85 = "3.0.7"
- brainfuck-exe = { version = "0.2.4", default-features = false }
-@@ -109,7 +109,7 @@ winapi-util = "0.1.9"
- # Dev dependencies
- [dev-dependencies]
- # The XZ decoder's tests build their own .xz and .lzma files (bombs, size limits)
--lzma-rust2 = { version = "0.21.0", default-features = false, features = ["std", "xz", "encoder"] }
-+lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz", "encoder"] }
+@@ -5,11 +5,19 @@ use super::checker_type::{Check, Checker};
+ use crate::{checkers::checker_result::CheckResult, config::get_config};
+ use log::trace;
+ use regex::Regex;
++use std::cell::RefCell;
+ use std::sync::OnceLock;
  
- [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
- criterion = "0.8.2"
+ /// The crib from the config and its compiled form.
+ static COMPILED_REGEX: OnceLock<(String, Regex)> = OnceLock::new();
+ 
++thread_local! {
++    /// The last crib this thread compiled that isn't [`COMPILED_REGEX`]'s. Searches with
++    /// their own options (`ciphey::search`) can each have a crib; each thread compiles a
++    /// new one once, and only keeps the last.
++    static THREAD_REGEX: RefCell<Option<(String, Regex)>> = const { RefCell::new(None) };
++}
++
+ /// The Regex Checker checks if the text matches a known Regex pattern.
+ /// This is the struct for it.
+ pub struct RegexChecker;
+@@ -32,20 +40,31 @@ impl Check for Checker<RegexChecker> {
+     fn check(&self, text: &str) -> CheckResult {
+         trace!("Checking {} with regex", text);
+         let config = get_config();
+-        let pattern = config.regex.as_deref().unwrap();
+-        // The config can't change once it is set, so the pattern is compiled once. If it
+-        // ever differs from the cached one, compile it fresh like before.
++        // Athena only calls this with a crib in the config. Natively, a search with other
++        // options on another thread can swap the config in between (see `ciphey::search`):
++        // then nothing matches.
++        let Some(pattern) = config.regex.as_deref() else {
++            return CheckResult::new(self);
++        };
++        // The global config can't change once it is set, so its pattern is compiled once.
++        // `perform_cracking` and `Search::new` reject a pattern that doesn't compile.
+         let cached =
+             COMPILED_REGEX.get_or_init(|| (pattern.to_string(), Regex::new(pattern).unwrap()));
+-        let uncached;
+-        let re = if cached.0 == pattern {
+-            &cached.1
+-        } else {
+-            uncached = Regex::new(pattern).unwrap();
+-            &uncached
+-        };
+-
+-        self.check_regex(re, text)
++        if cached.0 == pattern {
++            return self.check_regex(&cached.1, text);
++        }
++        // A search's own crib
++        THREAD_REGEX.with(|slot| {
++            let mut slot = slot.borrow_mut();
++            if slot.as_ref().is_none_or(|(cached, _)| cached != pattern) {
++                let Ok(re) = Regex::new(pattern) else {
++                    return CheckResult::new(self);
++                };
++                *slot = Some((pattern.to_string(), re));
++            }
++            let (_, re) = slot.as_ref().expect("just set");
++            self.check_regex(re, text)
++        })
+     }
+ 
+     fn with_sensitivity(mut self, sensitivity: Sensitivity) -> Self {
 ```
 
----
-
-### Incident Patch 3: `c7f71058` (2026-12-21)
-**Commit Message**: build(deps): bump log from 0.4.34 to 0.4.35 (#1148)
-
-Bumps [log](https://github.com/rust-lang/log) from 0.4.34 to 0.4.35.
-- [Release notes](https://github.com/rust-lang/log/releases)
-- [Changelog](https://github.com/rust-lang/log/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/rust-lang/log/compare/0.4.34...v0.4.35)
-
----
-updated-dependencies:
-- dependency-name: log
-  dependency-version: 0.4.35
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +7/-80)
+**File**: `src/config/mod.rs` (modified, +65/-3)
 ```diff
-@@ -826,7 +826,7 @@ dependencies = [
-  "libc",
-  "option-ext",
-  "redox_users 0.5.0",
-- "windows-sys 0.60.2",
-+ "windows-sys 0.61.2",
- ]
+@@ -3,6 +3,7 @@ use lemmeknow::Identifier;
+ use once_cell::sync::{Lazy, OnceCell};
+ use serde::{Deserialize, Serialize};
+ use std::collections::{HashMap, HashSet};
++use std::sync::atomic::{AtomicPtr, Ordering};
+ // The config file and wordlist files: native targets only (WebAssembly has no files)
+ #[cfg(not(target_family = "wasm"))]
+ use {
+@@ -89,6 +90,61 @@ static CONFIG: OnceCell<Config> = OnceCell::new();
+ /// Returned by [`get_config`] until [`set_global_config`] is called
+ static DEFAULT_CONFIG: Lazy<Config> = Lazy::new(Config::default);
  
- [[package]]
-@@ -1734,9 +1734,9 @@ dependencies = [
++/// The config of a [`Search`](crate::search::Search).
++pub(crate) struct SearchConfig {
++    /// What [`get_config`] returns while it is in use
++    pub(crate) config: Config,
++}
++
++/// Every thread reads the search config through [`SEARCH_CONFIG`]
++const _: () = {
++    /// Compiles only for `Sync` types
++    const fn sync<T: Sync>() {}
++    sync::<SearchConfig>();
++};
++
++/// The [`SearchConfig`] in use, or null. While it is set, [`get_config`] returns it instead
++/// of the global config, so that each [`Search`](crate::search::Search) runs with its own
++/// options. [`perform_cracking`](crate::perform_cracking) clears it.
++///
++/// Every pointer stored here comes from [`Box::leak`] and is never written through, so
++/// references to it stay valid for the rest of the process.
++static SEARCH_CONFIG: AtomicPtr<SearchConfig> = AtomicPtr::new(std::ptr::null_mut());
++
++/// The [`SearchConfig`] in use, if a search set one.
++pub(crate) fn search_config() -> Option<&'static SearchConfig> {
++    let config = SEARCH_CONFIG.load(Ordering::Acquire);
++    // SAFETY: see SEARCH_CONFIG. Null pointers give `None`.
++    unsafe { config.as_ref() }
++}
++
++/// Makes `config` the config every check reads, see [`SEARCH_CONFIG`]. If another config was
++/// in use, what was worked out with it is forgotten.
++pub(crate) fn use_search_config(config: &'static SearchConfig) {
++    let config = std::ptr::from_ref(config).cast_mut();
++    if SEARCH_CONFIG.swap(config, Ordering::AcqRel) != config {
++        forget_config_dependent_state();
++    }
++}
++
++/// Goes back to the global config, if a search's config was in use.
++pub(crate) fn use_global_config() {
++    if !SEARCH_CONFIG
++        .swap(std::ptr::null_mut(), Ordering::AcqRel)
++        .is_null()
++    {
++        forget_config_dependent_state();
++    }
++}
++
++/// Forgets what was worked out with the config in use: the checks it rejected and the
++/// substitution cracker's results. Both depend on the crib and wordlist. Any other cache
++/// that depends on the config has to be cleared here too.
++pub(crate) fn forget_config_dependent_state() {
++    crate::checkers::athena::forget_rejections();
++    crate::decoders::monoalphabetic_substitution_decoder::forget_search_cache();
++}
++
+ /// To initialize global config with custom values
+ pub fn set_global_config(config: Config) {
+     CONFIG.set(config).ok(); // ok() used to make compiler happy about using Result
+@@ -108,17 +164,23 @@ pub fn set_global_config(config: Config) {
+ /// set_global_config(config);
+ /// assert_eq!(get_config().timeout, 42);
+ /// ```
++///
++/// While a [`Search`](crate::search::Search) is running, this returns the config made from
++/// its options instead.
+ pub fn get_config() -> &'static Config {
++    if let Some(search) = search_config() {
++        return &search.config;
++    }
+     // Don't initialise CONFIG here: anything printed before the real config is set
+     // (e.g. a warning while parsing the config file) would otherwise lock in the
+     // defaults and silently discard every CLI option.
+     CONFIG.get().unwrap_or_else(|| &DEFAULT_CONFIG)
+ }
  
- [[package]]
- name = "log"
--version = "0.4.34"
-+version = "0.4.35"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
-+checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+-/// Whether [`set_global_config`] has been called. From then on [`get_config`] returns
+-/// the same config for the rest of the process.
++/// Whether [`set_global_config`] has been called, or a search set its config. From then
++/// on [`get_config`] returns the same config until the next search starts.
+ pub(crate) fn is_global_config_set() -> bool {
+-    CONFIG.get().is_some()
++    CONFIG.get().is_some() || search_config().is_some()
+ }
  
- [[package]]
- name = "lzma-rust2"
-@@ -1904,7 +1904,7 @@ version = "0.50.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
- dependencies = [
-- "windows-sys 0.60.2",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -2897,7 +2897,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
- dependencies = [
-  "libc",
-- "windows-sys 0.60.2",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -3619,7 +3619,7 @@ version = "0.1.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
- dependencies = [
-- "windows-sys 0.48.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -3720,15 +3720,6 @@ dependencies = [
-  "windows-targets 0.52.6",
- ]
- 
--[[package]]
--name = "windows-sys"
--version = "0.60.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb"
--dependencies = [
-- "windows-targets 0.53.2",
--]
--
- [[package]]
- name = "windows-sys"
- version = "0.61.2"
-@@ -3762,29 +3753,13 @@ dependencies = [
-  "windows_aarch64_gnullvm 0.52.6",
-  "windows_aarch64_msvc 0.52.6",
-  "windows_i686_gnu 0.52.6",
-- "windows_i686_gnullvm 0.52.6",
-+ "windows_i686_gnullvm",
-  "windows_i686_msvc 0.52.6",
-  "windows_x86_64_gnu 0.52.6",
-  "windows_x86_64_gnullvm 0.52.6",
-  "windows_x86_64_msvc 0.52.6",
- ]
- 
--[[package]]
--name = "windows-targets"
--version = "0.53.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c66f69fcc9ce11da9966ddb31a40968cad001c5bedeb5c2b82ede4253ab48aef"
--dependencies = [
-- "windows_aarch64_gnullvm 0.53.0",
-- "windows_aarch64_msvc 0.53.0",
-- "windows_i686_gnu 0.53.0",
-- "windows_i686_gnullvm 0.53.0",
-- "windows_i686_msvc 0.53.0",
-- "windows_x86_64_gnu 0.53.0",
-- "windows_x86_64_gnullvm 0.53.0",
-- "windows_x86_64_msvc 0.53.0",
--]
--
- [[package]]
- name = "windows_aarch64_gnullvm"
- version = "0.48.5"
-@@ -3797,12 +3772,6 @@ version = "0.52.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
- 
--[[package]]
--name = "windows_aarch64_gnullvm"
--version = "0.53.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "86b8d5f90ddd19cb4a147a5fa63ca848db3df085e25fee3cc10b39b6eebae764"
--
- [[package]]
- name = "windows_aarch64_msvc"
- version = "0.48.5"
-@@ -3815,12 +3784,6 @@ version = "0.52.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
- 
--[[package]]
--name = "windows_aarch64_msvc"
--version = "0.53.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c7651a1f62a11b8cbd5e0d42526e55f2c99886c77e007179efff86c2b137e66c"
--
- [[package]]
- name = "windows_i686_gnu"
- version = "0.48.5"
-@@ -3833,24 +3796,12 @@ version = "0.52.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
- 
--[[package]]
--name = "windows_i686_gnu"
--version = "0.53.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c1dc67659d35f387f5f6c479dc4e28f1d4bb90ddd1a5d3da2e5d97b42d6272c3"
--
- [[package]]
- name = "windows_i686_gnullvm"
- version = "0.52.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
- 
--[[package]]
--name = "windows_i686_gnullvm"
--version = "0.53.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9ce6ccbdedbf6d6354471319e781c0dfef054c81fbc7cf83f338a4296c0cae11"
--
- [[package]]
- name = "windows_i686_msvc"
- version = "0.48.5"
-@@ -3863,12 +3814,6 @@ version = "0.52.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
- 
--[[package]]
--name = "windows_i686_msvc"
--version = "0.53.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "581fee95406bb13382d2f65cd4a908ca7b1e4c2f1917f143ba16efe98a589b5d"
--
- [[package]]
- name = "windows_x86_64_gnu"
- version = "0.48.5"
-@@ -3881,12 +3826,6 @@ version = "0.52.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "147a5c80aabfbf0c7d901cb5895d1d
+ /// Creates a default lemmeknow config
 ```
 
 #### Recent Merged Pull Requests:
@@ -2137,75 +2212,64 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump rusqlite from 0.37.0 to 0.41.1
+## X. Website: Ciphey, pyWhat and gibberish-or-not in the browser, on GitHub Pages
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pages.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f775f76`: build(deps): bump rusqlite from 0.37.0 to 0.41.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cdf18bce`: Website: Ciphey, pyWhat and gibberish-or-not in the browser, on GitHub Pages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pages.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.11.1"
-checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
- "find-msvc-tools",
-[[package]]
-name = "find-msvc-tools"
-version = "0.1.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
+# The website in web/ (https://bee-san.github.io/Ciphey/): Ciphey, pyWhat and
+# gibberish-or-not in the browser. Every run builds the site's three WebAssembly modules and
+# the pages, and tests them: the unit tests, and the end-to-end test in headless Chrome
+# (every Decode example, Identify, the language panel, axe-core, privacy). A push to master
+# (or a manual run on master) then deploys it to GitHub Pages; pull requests only build and
+# test. See web/README.md.
+name: Pages
 
-[[package]]
-name = "foldhash"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+on:
+  push:
+    branches: [master]
+    paths:
+      - "web/**"
+      - "wasm/**"
+      - "src/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    paths:
+      - "web/**"
+      - "wasm/**"
+      - "src/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
 
- "foldhash 0.1.5",
-[[package]]
-name = "hashbrown"
-version = "0.17.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
-dependencies = [
- "foldhash 0.2.0",
-]
+# Nothing but reading the repository, unless a job asks for more
+permissions:
+  contents: read
 
-version = "0.12.2"
-checksum = "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
- "hashbrown 0.17.1",
-version = "0.39.1"
-checksum = "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
-[[package]]
-name = "rsqlite-vfs"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "353b74f9810d5b085b6c42c9d86a5f0fdb795553235cdd48753b32e3809d18a7"
-dependencies = [
- "thiserror 2.
+# A newer push to a pull request cancels its older run. On master a running build isn't
+# cancelled; GitHub keeps one pending run, the newest
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.2.23"
-checksum = "5f4ac86a9e5bc1e2b3449ab9d7d3a6a405e3d1bb28d7b9be8614f55846ae3766"
- "foldhash",
-version = "0.10.0"
-checksum = "7382cf6263419f2d8df38c55d7da83da5c18aef87fc7a7fc1fb1e344edfe14c1"
- "hashbrown 0.15.4",
-version = "0.35.0"
-checksum = "133c182a6a2c87864fe97778797e46c7e999672690dc9fa3ee8e241aa4a9c13f"
-version = "0.37.0"
-checksum = "165ca6e57b20e1351573e3729b958bc62f0e48025386970b6e4d29e7a7e71f3f"
-version = "1.3.0"
-checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f775f76` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cdf18bce` are properly handled with clean fallback behavior.

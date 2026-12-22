@@ -20920,3 +20920,8 @@ Every entry in this ledger must capture:
 | `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `3f427e74` | Multi-dimensional audit evidence | 2026-12-22T01:09:21.043Z |
 | `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `53ba2f9a` | Multi-dimensional audit evidence | 2026-12-22T01:09:21.803Z |
 | `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `84453fa8` | Multi-dimensional audit evidence | 2026-12-22T01:09:29.523Z |
+| `learn-huggingface-autogluon-chronos-2` | `https://huggingface.co/autogluon/chronos-2` | `hf-autoglu` | Multi-dimensional audit evidence | 2026-12-22T01:25:31.626Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `c57e9e49` | Multi-dimensional audit evidence | 2026-12-22T01:25:34.498Z |
+| `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `715242fe` | Multi-dimensional audit evidence | 2026-12-22T01:25:37.979Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `cdf18bce` | Multi-dimensional audit evidence | 2026-12-22T01:25:44.672Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `b239d529` | Multi-dimensional audit evidence | 2026-12-22T01:25:48.583Z |
