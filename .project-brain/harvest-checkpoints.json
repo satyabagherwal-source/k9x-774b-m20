@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T05:27:49.096Z",
+  "last_updated": "2026-12-22T05:40:54.813Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "6d05905d25ccfc6a266395cc3f6ee8be0b64ab775074e62d104d717d01f09862",
-      "verified_at": "2026-12-18T18:37:44.277Z",
+      "content_hash": "41344646a3110260384dc247dd36c08b4fc6b2abe827588fb42fd6ec3ac3bd57",
+      "verified_at": "2026-12-22T05:40:54.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T18:37:44.277Z"
+      "last_updated": "2026-12-22T05:40:54.812Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -15861,14 +15861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-flint-gguf",
-      "content_hash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
-      "verified_at": "2026-12-16T09:13:51.090Z",
+      "content_hash": "bb49ca0cf410dda3f376038f3b5f1cd2b955fb99c9ae94ea6775da52ec340f7f",
+      "verified_at": "2026-12-22T05:40:45.360Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T09:13:51.090Z"
+      "last_updated": "2026-12-22T05:40:45.360Z"
     },
     "gauthierpiarrette/highball": {
       "repository": "gauthierpiarrette/highball",

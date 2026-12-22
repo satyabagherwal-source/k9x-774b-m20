@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-22T04:48:31.895Z",
-    "lastVerified": "2026-12-22T04:48:31.895Z",
+    "lastChecked": "2026-12-22T05:40:56.803Z",
+    "lastVerified": "2026-12-22T05:40:56.803Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T05:27:53.442Z",
-    "lastVerified": "2026-12-22T05:27:53.442Z",
+    "lastChecked": "2026-12-22T05:40:59.249Z",
+    "lastVerified": "2026-12-22T05:40:59.249Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2024,9 +2024,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-20T22:35:02.622Z",
+    "lastChecked": "2026-12-22T05:40:53.965Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-20T22:35:02.622Z"
+    "lastVerified": "2026-12-22T05:40:53.965Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -2516,9 +2516,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-21T23:05:16.158Z",
+    "lastChecked": "2026-12-22T05:40:51.417Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-21T23:05:16.158Z"
+    "lastVerified": "2026-12-22T05:40:51.417Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -6291,9 +6291,9 @@
   "sentrux-sentrux": {
     "name": "sentrux",
     "officialUrl": "https://github.com/sentrux/sentrux",
-    "lastChecked": "2026-12-20T14:32:26.075Z",
+    "lastChecked": "2026-12-22T05:40:41.494Z",
     "revisionIdentifier": "6f8ff3c1",
-    "lastVerified": "2026-12-20T14:32:26.075Z"
+    "lastVerified": "2026-12-22T05:40:41.494Z"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
     "name": "Qwen/Qwen3-VL-8B-Instruct",
@@ -7106,22 +7106,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "opentofu-opentofu": {
-    "name": "opentofu",
+    "name": "opentofu/opentofu",
     "officialUrl": "https://github.com/opentofu/opentofu",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T02:15:22.648Z",
-    "lastVerified": "2026-12-21T02:15:22.648Z",
+    "lastChecked": "2026-12-22T05:40:52.800Z",
+    "lastVerified": "2026-12-22T05:40:52.800Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "6d05905d25ccfc6a266395cc3f6ee8be0b64ab775074e62d104d717d01f09862",
-    "promotedRulesCount": 0,
+    "contentHash": "41344646a3110260384dc247dd36c08b4fc6b2abe827588fb42fd6ec3ac3bd57",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1e91994b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "redisearch-redisearch": {
     "name": "RediSearch/RediSearch",
@@ -10789,9 +10788,9 @@
   "lessica-trollfools": {
     "name": "TrollFools",
     "officialUrl": "https://github.com/Lessica/TrollFools",
-    "lastChecked": "2026-12-18T19:41:24.269Z",
+    "lastChecked": "2026-12-22T05:40:46.816Z",
     "revisionIdentifier": "c5c87b85",
-    "lastVerified": "2026-12-18T19:41:24.269Z"
+    "lastVerified": "2026-12-22T05:40:46.816Z"
   },
   "scrapy-plugins-scrapy-zyte-api": {
     "name": "scrapy-zyte-api",
@@ -13253,13 +13252,13 @@
     "officialUrl": "https://huggingface.co/unsloth/flint-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T09:09:32.764Z",
-    "lastVerified": "2026-12-16T09:09:32.764Z",
+    "lastChecked": "2026-12-22T05:40:44.158Z",
+    "lastVerified": "2026-12-22T05:40:44.158Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-flint-gguf",
-    "contentHash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
-    "promotedRulesCount": 2,
+    "contentHash": "bb49ca0cf410dda3f376038f3b5f1cd2b955fb99c9ae94ea6775da52ec340f7f",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

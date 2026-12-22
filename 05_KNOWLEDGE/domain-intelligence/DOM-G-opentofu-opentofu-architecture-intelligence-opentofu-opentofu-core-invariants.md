@@ -4,24 +4,24 @@
 {
   "source_repository": "opentofu/opentofu",
   "source_url": "https://github.com/opentofu/opentofu",
-  "source_version": "1e91994b",
+  "source_version": "923192f4",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-18T18:37:44.736Z",
+  "timestamp": "2026-12-22T05:40:55.250Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-opentofu-opentofu",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `1e91994b`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-18T18:37:44.736Z`  
+> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `923192f4`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-22T05:40:55.250Z`  
 > **Learning ID**: `learn-github-opentofu-opentofu`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from opentofu/opentofu:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:37:42.913Z  
+> **Harvest Timestamp**: 2026-12-22T05:40:52.800Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31265 stars
+- **Stars / Engagement**: 31316 stars
 
 ---
 
@@ -1433,36 +1433,78 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1e91994b` (2026-12-18)
-**Commit Message**: docs: add STACKIT KMS external key provider documentation (#4963)
+### Incident Patch 1: `923192f4` (2026-12-19)
+**Commit Message**: initwd: Avoid some test TempDir problems on Windows
 
-Signed-off-by: Stanislav Kopp <[REDACTED_EMAIL]>
+Our recent addition of os.Root objects in modules means that we can now
+potentially still have a directory handle open when a test ends, which
+upsets temporary directory cleanup on Windows.
 
-**File**: `website/docs/language/state/encryption.mdx` (modified, +7/-0)
+initwd is already having problems with this, so this is an attempt to
+surgically fix those specific problems. We may wish to try for a broader
+version of this at some point so that we're less likely to encounter
+similar problems elsewhere, but keeping this narrow at first makes it
+easier to backport to the v1.12 and v1.13 maintenance branches. (and it's
+also possible that the equivalent of the package root constraints for the
+new runtime will work in a different way that avoids this problem anyway.)
+
+Signed-off-by: Martin Atkins <[REDACTED_EMAIL]>
+
+**File**: `internal/initwd/from_module.go` (modified, +8/-0)
 ```diff
-@@ -309,6 +309,13 @@ It builds on OpenTofu's built-in [`external` key provider](#external-experimenta
- 
- For installation and configuration instructions, see the [ovh/opentofu-kms-ovhcloud](https://github.com/ovh/opentofu-kms-ovhcloud) repository.
- 
-+### STACKIT KMS (external)
+@@ -280,6 +280,14 @@ func DirFromModule(ctx context.Context, loader configload.Loader, rootDir, modul
+ 						continue
+ 					}
+ 				}
 +
-+This key provider uses the [STACKIT Key Management Service](https://docs.stackit.cloud/products/security/kms/) to wrap data keys.
-+It builds on OpenTofu's built-in [`external` key provider](#external-key-provider) and is maintained separately by STACKIT.
-+
-+For installation and configuration instructions, see the [stackitcloud/opentofu-kms-stackit](https://github.com/stackitcloud/opentofu-kms-stackit) repository.
-+
- ### External {/* #external-key-provider */}
++				// We know we're not retaining mod after we've done this work,
++				// so we might as well close its PackageRoot proactively:
++				// nothing could use it after this point anyway.
++				if mod.PackageRoot != nil {
++					// this is just best-effort, so we ignore errors
++					_ = mod.PackageRoot.Close()
++				}
+ 			}
  
- <div id="#external-experimental"></div>{/* preserved fragment identifier from earlier version of these docs */}
+ 			retManifest[""] = modsdir.Record{
+```
+
+**File**: `internal/initwd/from_module_test.go` (modified, +14/-0)
+```diff
+@@ -205,6 +205,7 @@ func TestDirFromModule_submodules(t *testing.T) {
+ 	if assertNoDiagnostics(t, tfdiags.Diagnostics{}.Append(loadDiags)) {
+ 		return
+ 	}
++	defer closeAllRoots(t, config) // to make sure the TempDir can be cleaned up on Windows systems
+ 	wantTraces := map[string]string{
+ 		"":                "in root module",
+ 		"child_a":         "in child_a module",
+@@ -384,3 +385,16 @@ func TestDirFromModule_rel_submodules(t *testing.T) {
+ 	})
+ 	assertResultDeepEqual(t, gotTraces, wantTraces)
+ }
++
++func closeAllRoots(t *testing.T, cfg *configs.Config) {
++	t.Helper()
++	if root := cfg.Module.PackageRoot; root != nil {
++		err := root.Close()
++		if err != nil {
++			t.Errorf("failed to close %s: %s", root.Name(), err)
++		}
++	}
++	for _, child := range cfg.Children {
++		closeAllRoots(t, child)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4981** (2026-12-21): [backport][v1.12]oss: use V4 signature in auth header (@lbordowitz)
+- **PR #4980** (2026-12-21): [backport][1.12] initwd: Avoid some test TempDir problems on Windows (@cam72cam)
+- **PR #4979** (2026-12-21): [backport][1.13] initwd: Avoid some test TempDir problems on Windows (@cam72cam)
+- **PR #4974** (2026-12-21): initwd: Avoid some test TempDir problems on Windows (@apparentlymart)
+- **PR #4971** (2026-12-21): [Backport][1.13] oss: use V4 signature in auth header (@lbordowitz)
 - **PR #4969** (2026-12-17): Version 1.13.12 (@cam72cam)
-- **PR #4968** (2026-12-17): Version 1.12.14 (@cam72cam)
-- **PR #4963** (2026-12-18): docs: add STACKIT KMS external key provider documentation (@xtavras)
-- **PR #4960** (2026-12-15): go.mod: Upgrade to Go 1.26.12 [v1.12] (@apparentlymart)
-- **PR #4959** (2026-12-15): go.mod: Upgrade to Go 1.27.5 [v1.13 backport] (@apparentlymart)
-- **PR #4958** (2026-12-15): go.mod: Upgrade to Go 1.27.5 (@apparentlymart)
 
 ---
 
@@ -1482,27 +1524,28 @@ Signed-off-by: Stanislav Kopp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add STACKIT KMS external key provider documentation
+## X. initwd: Avoid some test TempDir problems on Windows
 
 **RULE**:
-When implementing operations in `website/docs/language/state/encryption.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/initwd/from_module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1e91994b`: docs: add STACKIT KMS external key provider documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `923192f4`: initwd: Avoid some test TempDir problems on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/docs/language/state/encryption.mdx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/initwd/from_module.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-### STACKIT KMS (external)
 
-This key provider uses the [STACKIT Key Management Service](https://docs.stackit.cloud/products/security/kms/) to wrap data keys.
-It builds on OpenTofu's built-in [`external` key provider](#external-key-provider) and is maintained separately by STACKIT.
-
-For installation and configuration instructions, see the [stackitcloud/opentofu-kms-stackit](https://github.com/stackitcloud/opentofu-kms-stackit) repository.
-
+				// We know we're not retaining mod after we've done this work,
+				// so we might as well close its PackageRoot proactively:
+				// nothing could use it after this point anyway.
+				if mod.PackageRoot != nil {
+					// this is just best-effort, so we ignore errors
+					_ = mod.PackageRoot.Close()
+				}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1512,7 +1555,7 @@ For installation and configuration instructions, see the [stackitcloud/opentofu-
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1e91994b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `923192f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

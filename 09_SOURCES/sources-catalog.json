@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "1e91994b",
+    "sourceVersion": "923192f4",
     "license": "MPL-2.0",
-    "contentHash": "6d05905d25ccfc6a266395cc3f6ee8be0b64ab775074e62d104d717d01f09862",
-    "lastHarvestedAt": "2026-12-18T18:37:44.081Z",
+    "contentHash": "41344646a3110260384dc247dd36c08b4fc6b2abe827588fb42fd6ec3ac3bd57",
+    "lastHarvestedAt": "2026-12-22T05:40:54.802Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -10555,8 +10555,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/flint-GGUF",
     "sourceVersion": "hf-unsloth-flint-gguf",
     "license": "Open-Source",
-    "contentHash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
-    "lastHarvestedAt": "2026-12-16T09:13:51.081Z",
+    "contentHash": "bb49ca0cf410dda3f376038f3b5f1cd2b955fb99c9ae94ea6775da52ec340f7f",
+    "lastHarvestedAt": "2026-12-22T05:40:45.349Z",
     "learningId": "learn-huggingface-unsloth-flint-gguf"
   },
   "gauthierpiarrette-highball": {

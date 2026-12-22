@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T05:27:58.656Z",
+  "last_updated": "2026-12-22T05:41:05.719Z",
   "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39504,
+  "total_items": 39507,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217098,8 +217098,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "1e91994b",
-      "content_hash": "6d05905d25ccfc6a266395cc3f6ee8be0b64ab775074e62d104d717d01f09862",
+      "source_version": "923192f4",
+      "content_hash": "41344646a3110260384dc247dd36c08b4fc6b2abe827588fb42fd6ec3ac3bd57",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -217217,6 +217217,11 @@
           "number": 14610,
           "title": "A FIXME about early eval filesystem functions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15399,
+          "title": "Avoid some test TempDir problems on Windows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217224,7 +217229,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:37:43.495Z",
+      "verified_at": "2026-12-22T05:40:54.273Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217266,10 +217271,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "1e91994b",
-      "content_hash": "414fbe5887fa4e78c35867e0f5c15647b09e333dcd066f509333f30fee6399e2",
+      "source_version": "923192f4",
+      "content_hash": "8fe74e2f31ce72fc4b792125bebf0e83e7afb5fb30fa9db9e7899d8e8ceffa33",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T18:37:45.251Z"
+      "persisted_at": "2026-12-22T05:40:55.746Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -217278,10 +217283,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "1e91994b",
-      "content_hash": "498dbc12e4030a5a61f6aafddd28009314ee992e2a15a518c8db4bc0cf5dfcd6",
+      "source_version": "923192f4",
+      "content_hash": "6375f87b7b258ee38672e073991356d1edeba669cc2e56e95117c27778da624d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:37:45.693Z"
+      "persisted_at": "2026-12-22T05:40:56.211Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -250725,9 +250730,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "1946c233ba1c31a5e5cca02498369d7ff01ac8550643ef146748e94913b8f7b1",
+      "content_hash": "b8c1e4357c1f89a48f5a277efe3556f5fcc192644615593336b01e99d48a7bef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T04:08:43.354Z"
+      "persisted_at": "2026-12-22T05:41:05.719Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -299176,9 +299181,9 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fd1250ba97ea678b286f0829ce945d0ba326083c81a5034387c66dc3e972509",
+      "content_hash": "2a91673b0f782d30c0955e9cb1e9cd381db459df727f77b63a4cc08216d8c0c3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T18:37:59.119Z"
+      "persisted_at": "2026-12-22T05:41:01.905Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings",
@@ -299188,9 +299193,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for opentofu-opentofu-learnings",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "c90f735a7fdc7f718630ce43fcffd91ad6a2e0d0fa3ec2f8ea31e6ce8606ff3a",
+      "content_hash": "024b579b130c10abbc3cc5f6b8e5b4fa25225e61db8e724500242bb0fc879a07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:37:59.573Z"
+      "persisted_at": "2026-12-22T05:41:02.332Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -300522,7 +300527,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
+      "content_hash": "bb49ca0cf410dda3f376038f3b5f1cd2b955fb99c9ae94ea6775da52ec340f7f",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "promoted_rules": [
@@ -300542,7 +300547,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T09:13:50.736Z",
+      "verified_at": "2026-12-22T05:40:44.815Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300559,9 +300564,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/flint-GGUF Core Invariants",
       "repository": "unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "ba5089655fcc2e1840f60138f8229da89bd06702dfefcee3001d59a4bc7f08cd",
+      "content_hash": "dcd3ac5a899827b3ef4b02266a01f10d98eb5bfa8c9ca04e0feeb9526c616f2e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T05:57:42.673Z"
+      "persisted_at": "2026-12-22T05:40:45.821Z"
     },
     "rule-9016": {
       "learning_id": "rule-9016",
@@ -300633,9 +300638,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-flint-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae7fc55731667d67283feea2defd83bc7f246fa5bdd6889a35d5a53418fcfa28",
+      "content_hash": "835783051c5bf46c9ad0b1940fafb3ddb53ad5806b19ec23315eab17dc4820ac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T05:58:08.140Z"
+      "persisted_at": "2026-12-22T05:40:59.997Z"
     },
     "learn-huggingface-minimaxai-minimax-m3-1-flash": {
       "learning_id": "learn-huggingface-minimaxai-minimax-m3-1-flash",
@@ -555209,6 +555214,44 @@
       "content_hash": "1a6c1b4a9e26ed2f3a0aaa4b3b02127304ecc46ec9a89e8c4addbab4ec9d0505",
       "domain_letter": "I",
       "persisted_at": "2026-12-22T05:27:55.837Z"
+    },
+    "rule-15399": {
+      "learning_id": "rule-15399",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15399,
+      "title": "Avoid some test TempDir problems on Windows",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "923192f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T05:40:54.273Z"
+    },
+    "candidate_directive-avoid-some-test-tempdir-problems-on-windows": {
+      "item_id": "candidate_directive-avoid-some-test-tempdir-problems-on-windows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZM1E-avoid-some-test-tempdir-problems-on-windows.md",
+      "title": "Avoid some test TempDir problems on Windows",
+      "repository": "opentofu/opentofu",
+      "source_version": "923192f4",
+      "content_hash": "0a72596a41a3771ece4f50344da98490facdaa212c3daf89a4ab23cf318b2a46",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T05:40:55.251Z"
+    },
+    "candidate_directive-initwd-avoid-some-test-tempdir-problems-on-windows": {
+      "item_id": "candidate_directive-initwd-avoid-some-test-tempdir-problems-on-windows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZQSZ-initwd-avoid-some-test-tempdir-problems-on-windows.md",
+      "title": "initwd: Avoid some test TempDir problems on Windows",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd4184f93e4d9e749e5b086f21bd7c40b723eb3d78511151c02a599155c9e838",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T05:41:01.428Z"
     }
   },
   "ai-builder-brain": {
