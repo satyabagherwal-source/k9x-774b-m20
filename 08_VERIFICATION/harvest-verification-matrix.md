@@ -21137,3 +21137,8 @@
 | `CYCLE-20261222-FQ5C` | `2026-12-22T23:09:12.864Z` | `callstack/react-native-builder-bob` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15524` | Yes (`271ea630...`) |
 | `CYCLE-20261222-FWJ7` | `2026-12-22T23:09:21.139Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15525` | Yes (`6b948667...`) |
 | `CYCLE-20261222-FXUA` | `2026-12-22T23:09:22.834Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15526` | Yes (`e075ee8c...`) |
+| `CYCLE-20261222-ZVYT` | `2026-12-22T23:24:53.525Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`ce189cee...`) |
+| `CYCLE-20261222-ZXEQ` | `2026-12-22T23:24:55.394Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15527` | Yes (`04743fe6...`) |
+| `CYCLE-20261222-032P` | `2026-12-22T23:25:02.737Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15528` | Yes (`20429c2a...`) |
+| `CYCLE-20261222-03TL` | `2026-12-22T23:25:03.705Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15341` | Yes (`ddd7eb96...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T23:25:38.934Z` | `software-mansion-react-native-screens` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B5CAD322` [Domain K] | Yes (`0c8b9d39...`) |

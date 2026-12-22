@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T22:57:55.507Z",
+  "updated_at": "2026-12-22T23:25:38.928Z",
   "statistics": {
-    "total_nodes": 1175,
-    "total_edges": 410,
+    "total_nodes": 1176,
+    "total_edges": 412,
     "domain_distribution": {
       "D": 561,
       "M": 1,
       "H": 313,
       "J": 41,
-      "K": 105,
+      "K": 106,
       "L": 34,
       "G": 1,
       "F": 74,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 396,
+      "CONSTRAINED_BY_ARCHITECTURE": 398,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -26188,6 +26188,30 @@
       ],
       "created_at": "2026-12-22T22:57:55.506Z",
       "updated_at": "2026-12-22T22:57:55.506Z"
+    },
+    "DOM-K-B5CAD322": {
+      "id": "DOM-K-B5CAD322",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test",
+      "summary": "Prevents defects observed in production commit `ca5ed15f`: test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test. Unvalidat -> When implementing operations in `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts`, engineers MUST enforce rigor",
+      "confidence": 0.78,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://software-mansion-react-native-screens/software-mansion-react-native-screens-learnings.md",
+        "source_version": "44c6c209",
+        "observed_at": "2026-12-22T23:25:00.903Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (software-mansion-react-native-screens)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G",
+        "H"
+      ],
+      "created_at": "2026-12-22T23:25:38.928Z",
+      "updated_at": "2026-12-22T23:25:38.928Z"
     }
   },
   "edges": [
@@ -30290,6 +30314,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-F6A08263 [D] with Domain M",
       "created_at": "2026-12-22T22:57:55.506Z"
+    },
+    {
+      "id": "EDGE-46CCE2794FCA",
+      "sourceId": "DOM-K-B5CAD322",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-B5CAD322 [K] with Domain G",
+      "created_at": "2026-12-22T23:25:38.928Z"
+    },
+    {
+      "id": "EDGE-755B0A663DC2",
+      "sourceId": "DOM-K-B5CAD322",
+      "targetId": "NODE-H-domain-bridge-h",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-B5CAD322 [K] with Domain H",
+      "created_at": "2026-12-22T23:25:38.928Z"
     }
   ]
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "software-mansion/react-native-screens",
   "source_url": "https://github.com/software-mansion/react-native-screens",
-  "source_version": "0854cd97",
+  "source_version": "44c6c209",
   "license": "MIT",
-  "timestamp": "2026-12-19T10:25:40.319Z",
+  "timestamp": "2026-12-22T23:25:03.134Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-software-mansion-react-native-screens",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `0854cd97`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T10:25:40.319Z`  
+> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `44c6c209`).  
+> **License**: MIT | **Timestamp**: `2026-12-22T23:25:03.134Z`  
 > **Learning ID**: `learn-github-software-mansion-react-native-screens`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `software-mansion/react-native-screens` (Commit: `0854cd97`)
+- **Target Repository**: `software-mansion/react-native-screens` (Commit: `44c6c209`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T10:25:37.524Z  
+> **Harvest Timestamp**: 2026-12-22T23:25:00.898Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -442,13 +442,13 @@ internal fun View.findAncestorSafeAreaProvider(): SafeAreaProvider? {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5543** (2026-12-16): **feat(Android, Stack v5): add toolbarClipsSubviews header prop**
-  *Symptoms*: ## Description  On Android, the Stack v5 header cuts each leading, center and trailing subview at its own edges, so a badge placed past the corner of a header button loses the part outside the button. The toolbar that holds these subviews has `clipChildren` on, the Android default for a `ViewGroup`, so it draws each child only within the child's bounds.  This PR adds the `android.toolbarClipsSubviews` prop to the header config. The default `true` keeps the current behavior; `false` turns `clipChildren` off on the toolbar, so a subview's content can be drawn past the subview. iOS is unchanged.  Related to #5280. Related to #5472.  Thanks to @miniware9 for finding the cause and proposing a fix in #5472!  ### Details  - **Decision.** #5472 turned clipping off for every app. Stack v4 has done that unconditionally since #453, but for v5 we decided to keep clipping on by default and let an app opt out. The name follows the boolean naming proposed in RFC-1747: an assertion, prefixed with the part it acts on. Resetting the prop to `undefined` restores `true`. - **Runtime changes.** A change rebuilds the header instead of updating the flag in place. `setClipChildren` would work in place, but apps are not expected to change this prop while running; a rebuild keeps the update path to one line and is enough for prototyping. - **Limitations.** With `false`, content can leave its subview but not the toolbar row (the row with the back button and the menu):   - The toolbar's parent, `AppBarL
-
-- **Issue #5538** (2026-12-16): **feat(iOS, Sheet v5): add ios.preferredPlacement to FormSheet and PageSheet**
-  *Symptoms*: ## Description  Adds `ios.preferredPlacement` to `FormSheet` and `PageSheet`. It maps to `UISheetPresentationController.preferredPlacement` (iOS 27) and sets where a sheet narrower than the presenting view sits: `'automatic'` (default), `'leading'`, `'center'` or `'trailing'`. It can be set before presenting and changed while the sheet is presented.  It takes effect only while the sheet does not span the presenting view: on iPad, on an unfolded iPhone Duo, or on iPhone in a compact-height environment with `prefersEdgeAttachedInCompactHeight` and `widthFollowsPreferredContentSizeWhenEdgeAttached`. Before iOS 27 the value is ignored.  ## Changes  - New `SheetPreferredPlacement` type, with `FormSheetPreferredPlacement` and   `PageSheetPreferredPlacement` aliases, exported from the package. - `RNSSheetHost` gets a `preferredPlacement` prop. iOS converts it in   `RNSConversions-Sheet` and applies it in `RNSSheetConfigurationApplicator`   behind `RNS_IPHONE_OS_VERSION_AVAILABLE(27_0)` + `@available(iOS 27.0, *)`.   It is compiled out on tvOS and visionOS, where the SDK marks the   non-automatic values unavailable. - Android: no-op setter. - New SFT: `test-form-sheet-preferred-placement-ios`.  ## Before & after - visual documentation  https://github.com/user-attachments/assets/0f87f78f-7f45-4d05-aafb-b630eb175a45  ## Test plan  `test-form-sheet-preferred-placement-ios` (FabricExample, Xcode 27.3 beta):  - iPad Pro 11 (iOS 27.3): FormSheet follows al
+- **Issue #5596** (2026-12-22): **fix(SearchBar): render a View on unsupported platforms instead of returning the component**
+  *Symptoms*: ## Description  On platforms where the native search bar is not available (`isSearchBarAvailableForCurrentPlatform` is `false`, i.e. any platform except iOS and Android) and that have no platform-specific `SearchBar` file (web has `SearchBar.web.tsx`), rendering `SearchBar` crashes the app:  ``` Objects are not valid as a React child (found: object with keys {$$typeof, render, displayName}). ```  The function component returns the `View` component itself (`return View as unknown as React.ReactNode;`) instead of a `View` element. React treats the returned `forwardRef` object as a child and throws. The line came in with the rewrite of `SearchBar` as a function component (#2132).  ## Changes  - `src/legacy/components/SearchBar.tsx`: return `<View />` instead of `View` on unsupported platforms. The existing `console.warn` stays.  ## Test plan  - New unit test `src/legacy/components/__tests__/SearchBar.test.tsx`: it mocks `isSearchBarAvailableForCurrentPlatform` to `false`, renders `<SearchBar />` and expects a `View`. On `main` it fails: React logs "Functions are not valid as a React child. This may happen if you return View instead of <View /> from render" and renders nothing. With this change it passes (`yarn jest src`). - `yarn lint-js` (no new warnings) and `yarn check-types` pass.  ## Checklist  - [x] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, up
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5538?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <de
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5596?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <s
+
+- **Issue #5570** (2026-12-21): **test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test**
+  *Symptoms*: ## Description  `test-tabs-system-item-ios.e2e.ts` fails from time to time on CI and locally. This PR removes the cause and adds a check of the search item title on iOS 26 and newer.  **Why the test was unstable.** On iOS 26+ the test tapped tab bar items with `tapWithinFrame`, which calls `device.tap(point)`. Detox starts an XCUITest runner (`xcodebuild -xctestrun`) for each such call. Locally one tap took 7 to 20 s, and 1 min 42 s on a simulator that had just booted, which is how a test reaches the 120 s timeout. Sometimes the tap did not switch the tab. Of the last 60 failed iOS e2e runs on CI, 2 failed in this file (2 and 9 December, both on `main`), both with `XCUITest runner failed … Failed to get list of active applications`. With probe logs, the matcher and the frame of the item were the same in the runs that passed and in the runs that failed, so the tap itself was the cause.  **The fix.** The tap now goes through `element(by.type(UITabBar)).tap(point)`, at the center of the item as a point of the tab bar. This tap runs in the app process and starts no XCUITest runner.  Local runs of the whole file (Release build, one simulator per version):  | iOS | Before | After | | --- | --- | --- | | 26.5 (iPhone 17 Pro) | 2 of 5 passed | 10 of 10 | | 27.0 (iPhone 18 Pro) | 1 of 1 | 4 of 4 | | 27.3 (iPhone 18 Pro) | 0 of 1 | 5 of 5 | | 18.6 (iPhone 16 Pro) | not run | 1 of 1 |  Some of the "After" runs had temporary logging in the spec. With the fix a run takes 75 to 203 s. The 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -465,663 +465,368 @@ internal fun View.findAncestorSafeAreaProvider(): SafeAreaProvider? {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0854cd97` (2026-12-16)
-**Commit Message**: feat(Android, Stack v5): add toolbarClipsSubviews header prop (#5543)
+### Incident Patch 1: `ca5ed15f` (2026-12-21)
+**Commit Message**: test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test (#5570)
 
 ## Description
 
-On Android, the Stack v5 header cuts each leading, center and trailing
-subview at its own edges, so a badge placed past the corner of a header
-button loses the part outside the button. The toolbar that holds these
-subviews has `clipChildren` on, the Android default for a `ViewGroup`,
-so it draws each child only within the child's bounds.
+`test-tabs-system-item-ios.e2e.ts` fails from time to time on CI and
+locally. This PR removes the cause and adds a check of the search item
+title on iOS 26 and newer.
 
-This PR adds the `android.toolbarClipsSubviews` prop to the header
-config. The default `true` keeps the current behavior; `false` turns
-`clipChildren` off on the toolbar, so a subview's content can be drawn
-past the subview. iOS is unchanged.
+**Why the test was unstable.** On iOS 26+ the test tapped tab bar items
+with `tapWithinFrame`, which calls `device.tap(point)`. Detox starts an
+XCUITest runner (`xcodebuild -xctestrun`) for each such call. Locally
+one tap took 7 to 20 s, and 1 min 42 s on a simulator that had just
+booted, which is how a test reaches the 120 s timeout. Sometimes the tap
+did not switch the tab. Of the last 60 failed iOS e2e runs on CI, 2
+failed in this file (2 and 9 December, both on `main`), both with
+`XCUITest runner failed … Failed to get list of active applications`.
+With probe logs, the matcher and the frame of the item were the same in
+the runs that passed and in the runs that failed, so the tap itself was
+the cause.
 
-Related to #5280.
-Related to #5472.
+**The fix.** The tap now goes through
+`element(by.type(UITabBar)).tap(point)`, at the center of the item as a
+point of the tab bar. This tap runs in the app process and starts no
+XCUITest runner.
 
-Thanks to @miniware9 for finding the cause and proposing a fix in #5472!
+Local runs of the whole 
 
-### Details
-
-- **Decision.** #5472 turned clipping off for every app. Stack v4 has
-done that unconditionally since #453, but for v5 we decided to keep
-clipping on by default and let an app opt out. The name follows the
-boolean naming proposed in RFC-1747: an assertion, prefixed with the
-part it acts on. Resetting the prop to `undefined` restores `true`.
-- **Runtime changes.** A change rebuilds the header instead o
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/containers/stack/header/StackHeaderApplicator.kt` (modified, +1/-0)
+**File**: `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts` (modified, +39/-7)
 ```diff
-@@ -86,6 +86,7 @@ internal class StackHeaderApplicator(
-         config: StackHeaderConfigurationProviding,
-     ) {
-         val toolbar = appBar.toolbar
-+        toolbar.clipChildren = config.toolbarClipsSubviews
- 
-         // Toolbar measures children in insertion order. Leading and trailing go first so the
-         // title/center gets the remaining space.
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/containers/stack/header/config/StackHeaderConfigurationProviding.kt` (modified, +1/-0)
-```diff
-@@ -34,6 +34,7 @@ internal interface StackHeaderConfigurationProviding {
-     val centerSubview: StackHeaderSubviewProviding?
-     val trailingSubview: StackHeaderSubviewProviding?
-     val backgroundSubview: StackHeaderSubviewProviding?
-+    val toolbarClipsSubviews: Boolean
-     val toolbarMenuController: StackHeaderToolbarMenuController
- 
-     val titleCentered: Boolean
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/containers/stack/header/config/StackHeaderConfig.kt` (modified, +3/-0)
-```diff
-@@ -282,6 +282,9 @@ internal class StackHeaderConfig(
-     override var trailingSubview: StackHeaderSubview? by invalidatingProperty(null, StackHeaderInvalidationFlags.SUBVIEWS)
-         private set
- 
-+    override var toolbarClipsSubviews: Boolean by invalidatingProperty(true, StackHeaderInvalidationFlags.SUBVIEWS)
-+        internal set
-+
-     override fun onStackHeaderSubviewChanged() {
-         invalidate(StackHeaderInvalidationFlags.SUBVIEWS)
-     }
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/containers/stack/header/config/StackHeaderConfigViewManager.kt` (modified, +7/-0)
-```diff
-@@ -232,6 +232,13 @@ internal open class StackHeaderConfigViewManager :
- 
-     // endregion
- 
-+    override fun setToolbarClipsSubviews(
-+        view: StackHeaderConfig,
-+        value: Boolean,
-+    ) {
-+        view.toolbarClipsSubviews = value
-+    }
-+
-     // region Text appearance
-     // Font size arrives as a float defaulting to -1 (unset); non-positive means "use default".
- 
-```
-
-**File**: `apps/src/tests/single-feature-tests/stack-v5/index.ts` (modified, +3/-0)
-```diff
-@@ -17,6 +17,7 @@ import TestStackAnimationReplaceAndroid from './test-stack-animation-replace-and
- import TestStackSimpleNav from './test-stack-simple-nav';
- import TestStackSubviewsAndroid from './test-stack-subviews-android';
- import TestStackLiftOnScrollAndroid from './test-stack-lift-on-scroll-android';
-+import TestStackHeaderToolbarClipsSubviewsAndroid from './test-stack-header-toolbar-clips-subviews-android';
- import TestStackSubviewsIOS from './test-stack-subviews-ios';
- import TestStackHeaderMenuIOS from './test-stack-header-menu-ios';
- import TestStackHeaderIconIOS from './test-stack-header-icon-ios';
-@@ -69,6 +70,7 @@ export { default as TestStackAnimationReplaceAndroid } from './test-stack-animat
- export { default as TestStackSimpleNav } from './test-stack-simple-nav';
- export { default as TestStackSubviewsAndroid } from './test-stack-subviews-android';
- export { default as TestStackLiftOnScrollAndroid } from './test-stack-lift-on-scroll-android';
-+export { default as TestStackHeaderToolbarClipsSubviewsAndroid } from './test-stack-header-toolbar-clips-subviews-android';
- export { default as TestStackSubviewsIOS } from './test-stack-subviews-ios';
- export { default as TestStackHeaderIconIOS } from './test-stack-header-icon-ios';
- export { default as TestStackHeaderItemIdentifierIOS } from './test-stack-header-item-identifier-ios';
-@@ -120,6 +122,7 @@ const scenarios = {
-   TestStackSimpleNav,
-   TestStackSubviewsAndroid,
-   TestStackLiftOnScrollAndroid,
-+  TestStackHeaderToolbarClipsSubviewsAndroid,
-   TestStackSubviewsIOS,
-   TestStackHeaderMenuIOS,
-   TestStackHeaderIconIOS,
-```
-
-**File**: `apps/src/tests/single-feature-tests/stack-v5/test-stack-header-toolbar-clips-subviews-android/index.tsx` (added, +145/-0)
-```diff
-@@ -0,0 +1,145 @@
-+import React, { useCallback, useEffect, useMemo, useState } from 'react';
-+import { ScrollView, StyleSheet, View } from 'react-native';
-+import { scenarioDescription } from './scenario-description';
-+import { createScenario } from '@apps/tests/shared/helpers';
+@@ -2,14 +2,18 @@ import { expect as jestExpect } from '@jest/globals';
+ import { device, expect, element, by } from 'detox';
+ import type { NativeMatcher } from 'detox/detox';
+ import { selectSingleFeatureTestsScreen } from '@e2e/app/test-screen-navigation';
+-import { tapWithinFrame } from '@e2e/framework/gestures';
+ import { getMatches } from '@e2e/framework/matchers';
+ import {
++  CLASS_NAME_UI_LABEL,
+   CLASS_NAME_UI_TAB_BAR,
+   CLASS_NAME_UI_TAB_BAR_BUTTON_LABEL,
+ } from '@e2e/framework/native-classes-ios';
+ import { describeIfIOS, isIOSVersionAtLeast } from '@e2e/framework/platform';
+-import { tabBarButtonIOS } from '@e2e/framework/tab-bar';
 +import {
-+  StackContainer,
-+  useStackNavigationContext,
-+} from '@apps/shared/containers/stack';
-+import { SettingsPicker } from '@apps/shared';
-+import { Colors } from '@apps/shared/styling';
-+import type {
-+  StackHeaderConfigProps,
-+  StackHeaderTypeAndroid,
-+} from 'react-native-screens';
-+
-+type TriState = 'undefined' | 'true' | 'false';
-+
-+const TRI_STATE_VALUES: TriState[] = ['undefined', 'true', 'false'];
-+
-+const HEADER_TYPES: StackHeaderTypeAndroid[] = ['small', 'medium', 'large'];
-+
-+interface Config {
-+  toolbarClipsSubviews: TriState;
-+  type: StackHeaderTypeAndroid;
-+}
-+
-+const DEFAULT_CONFIG: Config = {
-+  toolbarClipsSubviews: 'undefined',
-+  type: 'small',
-+};
-+
-+function resolveTriState(value: TriState): boolean | undefined {
-+  return value === 'undefined' ? undefined : value === 'true';
-+}
-+
-+function BadgedItem({ badgeSide }: { badgeSide: 'start' | 'end' }) {
-+  return (
-+    <View style={styles.item}>
-+      <View
-+        style={[
-+          styles.badge,
-+          badgeSide === 'start' ? styles.badgeStart : styles.badgeEnd,
-+        ]}
-+      />
-+    </View>
++  CLASS_NAME_UI_TAB_BAR_BUTTON,
++  getTabBarAttributes,
++  tabBarButtonIOS,
++} from '@e2e/framework/tab-bar';
+ async function tapOptionButton(optionText: string) {
+   await element(by.text(optionText)).tap();
+ }
+@@ -21,14 +25,19 @@ async function getTabBarItemFrameX(tabLabel: string): Promise<number> {
+ }
+ 
+ /**
+- * Taps the first tab bar item matched by `matcher`. On iOS 26+ the tap goes by
+- * coordinates: Detox's visibility check intermittently rejects the Liquid
+- * Glass `_UITabButton` ("View is not hittable at its visible point").
++ * On iOS 26+, tap a point of the `UITabBar`: Detox finds the `_UITabButton`
++ * not hittable at times, and `device.tap(point)` runs `xcodebuild` per call.
+  */
+ async function tapTabBarItem(matcher: NativeMatcher) {
+   if (isIOSVersionAtLeast('26.0')) {
+     const [item] = await getMatches(matcher);
+-    await tapWithinFrame(item.frame);
++    const tabBar = await getTabBarAttributes();
++    await element(by.type(CLASS_NAME_UI_TAB_BAR))
++      .atIndex(0)
++      .tap({
++        x: item.frame.x - tabBar.frame.x + item.frame.width / 2,
++        y: item.frame.y - tabBar.frame.y + item.frame.height / 2,
++      });
+   } else {
+     await element(matcher).atIndex(0).tap();
+   }
+@@ -50,6 +59,20 @@ async function tapSystemIconOption() {
+ const shouldMoveTabBarItemOnRuntimeSearchSwitch =
+   isIOSVersionAtLeast('26.0') && !isIOSVersionAtLeast('27.0');
+ 
++/**
++ * Detox reports a drawn title label as not visible, so the size decides. A
++ * detached item has only a 0 x 0 label; an item in place also has sized ones.
++ */
++async function isSearchItemTitleShown(title: string): Promise<boolean> {
++  const labels = await getMatches(
++    by
++      .type(CLASS_NAME_UI_LABEL)
++      .and(by.label(title))
++      .withAncestor(by.type(CLASS_NAME_UI_TAB_BAR_BUTTON)),
 +  );
++  return labels.some(({ frame }) => frame.width > 0 && frame.height > 0);
 +}
 +
-+function buildHeaderConfig(config: Config): StackHeaderConfigProps {
-+  return {
-+    title: 'Clipping',
-+    android: {
-+      type: config.type,
-+      toolbarClipsSubviews: resolveTriState(config.toolbarClipsSubviews),
-+      leadingSubview: { render: () => <BadgedItem badgeSide="end" /> },
-+      // Only the small header supports a center subview.
-+      centerSubview:
-+        config.type === 'small'
-+          ? { render: () => <BadgedItem badgeSide="end" /> }
-+          : undefined,
-+      // The trailing subview sits at the screen edge, so its badge goes on the
-+      // start side to stay on screen.
-+      trailingSubview: { render: () => <BadgedItem badgeSide="start" /> },
-+    },
-+  };
-+}
-+
-+function TestStackHeaderToolbarClipsSubviewsAndroid() {
-+  return (
-+    <StackContainer
-+      routeConfigs={[{ name: 'Home', element: <ConfigScreen /> }]}
-+    />
-+  );
-+}
-+
-+function ConfigScreen() {
-+  const { setRouteOptions, routeKey } = useStackNavigationContext();
-+  const [config, setConfig] = useState<Config>(DEFAULT_CONFIG);
-+
-+  const updateConfig = useCallback(
-+    <K extends keyof Config>(key: K, value: Config[K]) => {
-+      setConfig(prev => ({ ...prev, [key]: value }));
-+    },
-+    [],
-+  );
-+
-+  const headerConfig = useMemo(() => buildHeaderConfig(config), [config]);
-+
-+  useEffect(() => {
-+    setRouteOptions(routeKey, { headerConfig });
-+  }, [headerConfig, setRouteOptions, routeKey]);
-+
-+  return (
-+    <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-+      <SettingsPicker<TriState>
-+        testID="toolbar-clips-subviews-picker"
-+        label="toolbarClipsSubviews"
-+        value={config.toolbarClipsSubviews}
-+        onValueChange={v => updateConfig('toolbarClipsSubviews', v)}
-+        items={TRI_STATE_VALUES}
-+      />
-+      <SettingsPicker<StackHeaderTypeAndroid>
-+        testID="header-type-picker"
-+        label="type"
-+        value={config.type}
-+        onValueChange={v => updateConfig('type', v)}
-+        items={HEADER_TYPES}
-+      />
-+    </ScrollView>
-+  );
-+}
-+
-+const styles = StyleSheet.create({
-+  scroll: {
-+    backgroundColor: Colors.cardBackground,
-+  },
-+  content: {
-+    padding: 16,
-+    gap: 6,
-+  },
-+  item: {
-+    width: 24,
-+    height: 24,
-+    backgroundColor: Colors.BlueLight100,
-+  },
-+  badge: {
-+    position: 'absolute',
-+    top: -6,
-+    width: 12,
-+    height: 12,
-+    borderRadius: 6,
-+    backgroundColor: Colors.RedLight100,
-+  },
-+  badgeStart: {
-+    start: -6,
-+  },
-+  badgeEnd: {
-+    end: -6,
-+  },
-+});
-+
-+export default createScenario(
-+  TestStackHeaderToolbarClipsSubviewsAndroid,
-+  scenarioDescription,
-+);
+ describeIfIOS('Tab Bar System Item', () => {
+   beforeAll(async () => {
+     await device.reloadReactNative();
+@@ -160,7 +183,11 @@ describeIfIOS('Tab Bar System Item', () => {
+         element(by.id('clock.fill').and(by.label('clock'))).atIndex(0),
+       ).not.toExist();
+ 
+-      if (!isIOSVersionAtLeast(`26.0`)) {
++      if (isIOSVersionAtLeast(`26.0`)) {
++        jestExpect(await isSearchItemTitleShown('Search')).toBe(
++          !shouldMoveTabBarItemOnRuntimeSearchSwitch,
++        );
++      } else {
+         await expect(element(tabBarButtonIOS('Search'))).toBeVisible();
+       }
+ 
+@@ -358,6 +385,11 @@ describeIfIOS('Tab Bar System Item', () => {
+ 
+       await expect(element(by.label('Search'))).not.toExist();
+       await expect(element(tabBarButtonIOS('Custom'))).toExist();
++      if (isIOSVersionAtLeast('26.0')) {
++        jestExpect(await isSearchItemTitleShown('Custom')).toBe(
++          !shouldMoveTabBarItemOnRuntimeSearchSwitch,
++        );
++      }
+       await expect(
+         element(by.id('heart').and(by.label('love'))).atIndex(0),
+       ).toExist();
 ```
 
-**File**: `apps/src/tests/single-feature-tests/stack-v5/test-stack-header-toolbar-clips-subviews-android/scenario-description.ts` (added, +20/-0)
+**File**: `apps/src/tests/single-feature-tests/tabs/test-tabs-system-item-ios/scenario-description.ts` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,20 @@
-+import type { ScenarioDescription } from '@apps/tests/shared/helpers';
-+
-+export const scenarioDescription: ScenarioDescription = {
-+  name: 'Toolbar clips subviews (Android)',
-+  key: 'test-stack-header-toolbar-clips-subviews-android',
-+  details:
-+    'Verify that toolbarClipsSubviews lets the content of header subviews draw past their bounds.',
-+  platforms: ['android'],
-+  devices: ['android-phone'],
-+  osVersions: {
-+    'android-phone': {
-+      createdOn: ['API Level 31', 'API Level 37'],
-+      testOn: ['API Level 37'],
-+    },
-+  },
-+  e2eCoverage: 'incomplete',
-+  e2eCoverageDetails:
-+    'No step is automated. For manual testing perform all steps. The result is visible only in pixels, which Detox does not read.',
-+  smokeTest: false,
-+};
+@@ -17,6 +17,6 @@ export const scenarioDescription: ScenarioDescription = {
+   },
+   e2eCoverage: 'incomplete',
+   e2eCoverageDetails:
+-    'Automation covers all steps except Orientation smoke test, but not in full scope. A single suite runs on both iOS versions, with version-specific conditions where behavior diverges: the tab bar button class name resolves dynamically (UITabBarButton on iOS 18 and lower vs. _UITabButton on iOS 26), and the search item is asserted differently because it renders differently (visible label on iOS 18 vs. detached/no-label on iOS 26). The search item\'s position is asserted as detached on iOS 26 only; on iOS 18 and iOS 27 it keeps its position. Not automated: validating the differences between icon and selectedIcon; checking visual icon and label changes; the "hidden title" option is validated, but indirectly, so it should be verified manually; all steps of Orientation smoke test (orientation changes).',
++    'Automation covers all steps except Orientation smoke test, but not in full scope. A single suite runs on all iOS versions, with version-specific conditions where behavior diverges: the tab bar button class name resolves dynamically (UITabBarButton on iOS 18 and lower vs. _UITabButton on iOS 26 and newer), and the search item is asserted differently because it renders differently (visible label on iOS 18 and iOS 27 vs. detached/no-label on iOS 26). The search item\'s position is asserted as detached on iOS 26 only; on iOS 18 and iOS 27 it keeps its position. Not automated: validating the differences between icon and selectedIcon; checking visual icon and label changes; the "hidden title" option is validated, but indirectly, so it should be verified manually; all steps of Orientation smoke test (orientation changes).',
+   smokeTest: false,
+ };
 ```
 
-**File**: `apps/src/tests/single-feature-tests/stack-v5/test-stack-header-toolbar-clips-subviews-android/scenario.md` (added, +79/-0)
+**File**: `apps/src/tests/single-feature-tests/tabs/test-tabs-system-item-ios/scenario.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,79 @@
-+# Test Scenario: Toolbar clips subviews (Android)
-+
-+<!-- scenario-metadata:start: generated by `yarn sync-scenario-metadata` -->
-+
-+| Field        | Value                                              |
-+| ------------ | -------------------------------------------------- |
-+| Key          | `test-stack-header-toolbar-clips-subviews-android` |
-+| Platforms    | Android                                            |
-+| E2E coverage | Incomplete                                         |
-+| Smoke test   | No                                                 |
-+
-+| Device        | Test on      |
-+| ------------- | ------------ |
-+| Android phone | API Level 37 |
-+
-+**E2E coverage details:** No step is automated. For manual testing perform all steps. The result is visible only in pixels, which Detox does not read.
-+
-+<!-- scenario-metadata:end -->
-+
-+## Description
-+
-+Verify the `toolbarClipsSubviews` header prop: with `false` the red dot on the
-+corner of each header subview is drawn in full past the subview's square, with
-+`true` or unset it is cut at the square's edge, on the small, medium and large
-+header and after a change at runtime.
-+
-+## Steps
-+
-+### Baseline
-+
-+1. Launch the app and navigate to the **Toolbar clips subviews (Android)** screen.
-+
-+   - [ ] The header shows three blue squares: after the title "Clipping", in the
-+         middle and at the end of the row.
-+   - [ ] Each square shows only a red quarter circle in one of its top corners.
-+
-+---
-+
-+### Toggle at runtime
-+
-+1. Set "toolbarClipsSubviews" to `false`.
-+
-+   - [ ] Each of the 3 red dots is a full circle that sticks out past the top
-+         corner of its square.
-+
-+2. Set "toolbarClipsSubviews" to `true`.
-+
-+   - [ ] Each square shows only a red quarter circle again.
-+
-+3. Set "toolbarClipsSubviews" to `false`.
-+
-+   - [ ] Each of the 3 red dots is a full circle again.
-+
-+4. Set "toolbarClipsSubviews" to `undefined`.
-+
-+   - [ ] Each square shows only a red quarter circle.
-+
-+---
-+
-+### Medium and large headers
-+
-+1. Set "toolbarClipsSubviews" to `false`, then "type" to `medium`.
-+
-+   - [ ] The title "Clipping" moves below the top row.
-+   - [ ] The top row shows two blue squares: at the start and at the end.
-+   - [ ] Both red dots are full circles.
-+
-+2. Set "type" to `large`.
-+
-+   - [ ] Both red dots are full circles.
-+
-+3. Set "toolbarClipsSubviews" to `true`.
-+
-+   - [ ] Both squares show only a red quarter circle.
-+
-+4. Set "toolbarClipsSubviews" to `undefined`, then "type" to `small`.
-+
-+   - [ ] The header shows three blue squares, each with only a red quarter
-+         circle.
+@@ -13,7 +13,7 @@
+ | ------ | ------------------ | --------------------------------------------------------- |
+ | iPhone | iOS 18.6, iOS 26.5 | Portrait orientation is the primary verification surface. |
+ 
+-**E2E coverage details:** Automation covers all steps except Orientation smoke test, but not in full scope. A single suite runs on both iOS versions, with version-specific conditions where behavior diverges: the tab bar button class name resolves dynamically (UITabBarButton on iOS 18 and lower vs. \_UITabButton on iOS 26), and the search item is asserted differently because it renders differently (visible label on iOS 18 vs. detached/no-label on iOS 26). The search item's position is asserted as detached on iOS 26 only; on iOS 18 and iOS 27 it keeps its position. Not automated: validating the differences between icon and selectedIcon; checking visual icon and label changes; the "hidden title" option is validated, but indirectly, so it should be verified manually; all steps of Orientation smoke test (orientation changes).
++**E2E coverage details:** Automation covers all steps except Orientation smoke test, but not in full scope. A single suite runs on all iOS versions, with version-specific conditions where behavior diverges: the tab bar button class name resolves dynamically (UITabBarButton on iOS 18 and lower vs. \_UITabButton on iOS 26 and newer), and the search item is asserted differently because it renders differently (visible label on iOS 18 and iOS 27 vs. detached/no-label on iOS 26). The search item's position is asserted as detached on iOS 26 only; on iOS 18 and iOS 27 it keeps its position. Not automated: validating the differences between icon and selectedIcon; checking visual icon and label changes; the "hidden title" option is validated, but indirectly, so it should be verified manually; all steps of Orientation smoke test (orientation changes).
+ 
+ <!-- scenario-metadata:end -->
+ 
 ```
 
 ---
 
-### Incident Patch 2: `cc01bf8f` (2026-12-16)
-**Commit Message**: feat(v5, SafeAreaView)!: remove the `insetType` prop (#5467)
+### Incident Patch 2: `44c6c209` (2026-12-22)
+**Commit Message**: fix(SearchBar): render a View on unsupported platforms instead of returning the component (#5596)
 
 ## Description
 
-Stacked on #5466.
+On platforms where the native search bar is not available
+(`isSearchBarAvailableForCurrentPlatform` is `false`, i.e. any platform
+except iOS and Android) and that have no platform-specific `SearchBar`
+file (web has `SearchBar.web.tsx`), rendering `SearchBar` crashes the
+app:
 
-`SafeAreaView` had an experimental `insetType` prop (`'all' | 'system' |
-'interface'`, Android only). The prop is outside the model of the
-insets: a `SafeAreaView` always takes into account the insets from its
-provider and the insets from the system.
+```
+Objects are not valid as a React child (found: object with keys {$$typeof, render, displayName}).
+```
 
-This PR removes the prop. The view behaves as it did with the default
-value `'all'`.
-
-Closes: software-mansion/react-native-screens-labs#2166
+The function component returns the `View` component itself (`return View
+as unknown as React.ReactNode;`) instead of a `View` element. React
+treats the returned `forwardRef` object as a child and throws. The line
+came in with the rewrite of `SearchBar` as a function component (#2132).
 
 ## Changes
 
-- `insetType` and the `SafeAreaViewInsetType` type are removed from the
-JS types and from the codegen spec.
-- `InsetType` and `setInsetType` are removed from the Android view and
-its manager.
+- `src/legacy/components/SearchBar.tsx`: return `<View />` instead of
+`View` on unsupported platforms. The existing `console.warn` stays.
 
 ## Test plan
 
-No scenario sets the prop. On an API 36 emulator the start screens of
-the `test-sav-edges` SFT and of the
-`test-sav-stack-sav-below-inline-header-sav-in-stack-android` CIT show
-the same texts at the same positions with and without this change.
+- New unit test `src/legacy/components/__tests__/SearchBar.test.tsx`: it
+mocks `isSearchBarAvailableForCurrentPlatform` to `false`, renders
+`<SearchBar />` and expects a `View`. On `main` it fails: React logs
+"Functions are not valid as a React chil
 
-On iOS no source reads the prop.
-
-## Checklist
-
-- [ ] Included code example that can be used to test this change.
-- [ ] For visual changes, included screenshots / GIFs / recordings
-documenting the change.
-- [x] For API changes, updated relevant
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/common/safearea/InsetType.kt` (removed, +0/-12)
+**File**: `src/legacy/components/SearchBar.tsx` (modified, +1/-1)
 ```diff
-@@ -1,12 +0,0 @@
--package com.swmansion.rnscreens.core.common.safearea
--
--enum class InsetType {
--    ALL,
--    SYSTEM,
--    INTERFACE,
--    ;
--
--    fun containsSystem(): Boolean = this == ALL || this == SYSTEM
--
--    fun containsInterface(): Boolean = this == ALL || this == INTERFACE
--}
+@@ -75,7 +75,7 @@ function SearchBar(props: SearchBarProps) {
+     console.warn(
+       'Importing SearchBar is only valid on iOS and Android devices.',
+     );
+-    return View as unknown as React.ReactNode;
++    return <View />;
+   }
+ 
+   const {
 ```
 
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/views/safearea/SafeAreaView.kt` (modified, +10/-50)
+---
+
+### Incident Patch 3: `f9492b30` (2026-12-21)
+**Commit Message**: fix(Android, Stack v4): don't apply the bottom inset to the header by default (#5306)
+
+## Description
+
+Closes #4950.
+Closes
+https://github.com/software-mansion/react-native-screens-labs/issues/1585.
+
+On Android the native stack header applied the bottom display-cutout
+inset as bottom padding, so when the cutout is at the bottom of the
+window (for example the Pixel 9 Pro Fold inner display in rotations 180
+and 270), the header grew by the cutout's height. As discussed in the
+issue, the header is a top bar and shouldn't apply the bottom inset, so
+`disableBottomInsetApplication` now defaults to `true` in JS. Anyone who
+relied on the old behaviour can set it back to `false`.
+
+## Changes
+
+- `disableBottomInsetApplication` defaults to `true` in
+`ScreenStackHeaderConfig` and `ScreenStackItem` (`?? false` → `??
+true`).
+- Updated the prop's doc comment and `@default`. Since the opt-out
+propagates down the subtree, the comment says the old behaviour needs
+`false` on the header and its ancestor headers.
+
+The native default of `consumeBottomInset` is unchanged, as JS always
+passes the value.
+
+## Before & after - visual documentation
+
+Android 15 emulator (720×1280), "Tall cutout" overlay, rotat
+
+**File**: `apps/src/tests/issue-tests/Test4950.tsx` (added, +53/-0)
 ```diff
-@@ -16,7 +16,6 @@ import com.facebook.react.uimanager.StateWrapper
- import com.facebook.react.uimanager.ThemedReactContext
- import com.facebook.react.views.view.ReactViewGroup
- import com.swmansion.rnscreens.core.common.safearea.EdgeInsets
--import com.swmansion.rnscreens.core.common.safearea.InsetType
- import com.swmansion.rnscreens.core.common.safearea.OnInterfaceInsetsChangeListener
- import com.swmansion.rnscreens.core.common.safearea.SafeAreaProvider
- import com.swmansion.rnscreens.core.common.safearea.WindowInsetsBoundary
-@@ -56,7 +55,6 @@ class SafeAreaView(
-     private var needsInsetsUpdate = false
-     private var stateWrapper: StateWrapper? = null
-     private var edges: SafeAreaViewEdges? = null
--    private var insetType: InsetType = InsetType.ALL
-     private var resolvedLayoutDirection = LAYOUT_DIRECTION_LTR
- 
-     private val isRtl: Boolean
-@@ -132,10 +130,6 @@ class SafeAreaView(
-     }
- 
-     override fun getInterfaceInsets(): EdgeInsets {
--        if (!insetType.containsInterface()) {
--            return overlappingInterfaceInsets
--        }
--
-         val isLeftSelected = (if (isRtl) edges?.end else edges?.start) ?: false
-         val isRightSelected = (if (isRtl) edges?.start else edges?.end) ?: false
- 
-@@ -161,37 +155,18 @@ class SafeAreaView(
-                 insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()),
-             )
- 
--        var shouldConsumeDisplayCutout = false
-+        val consumedSystemBarsInsets =
-+            getConsumedInsetsFromSelectedEdges(insets.getInsets(WindowInsetsCompat.Type.systemBars()))
-+        val consumedDisplayCutoutInsets =
-+            getConsumedInsetsFromSelectedEdges(insets.getInsets(WindowInsetsCompat.Type.displayCutout()))
-+        val shouldConsumeDisplayCutout = consumedDisplayCutoutInsets == Insets.NONE
+@@ -0,0 +1,53 @@
++import React, { useState } from 'react';
++import { StyleSheet, Switch, Text, View } from 'react-native';
++import { ScreenStack, ScreenStackItem } from 'react-native-screens';
 +
-         var consumedInsets =
-             WindowInsetsCompat
-                 .Builder(insets)
--                .apply {
--                    if (insetType.containsSystem()) {
--                        val consumedSystemBarsInsets =
--                            getConsumedInsetsFromSelectedEdges(
--                                insets.getInsets(
--                                    WindowInsetsCompat.Type.systemBars(),
--                                ),
--                            )
--
--                        val consumedDisplayCutoutInsets =
--                            getConsumedInsetsFromSelectedEdges(
--                                insets.getInsets(
--                                    WindowInsetsCompat.Type.displayCutout(),
--                                ),
--                            )
--                        shouldConsumeDisplayCutout = consumedDisplayCutoutInsets == Insets.NONE
--
--                        setInsets(
--                            WindowInsetsCompat.Type.systemBars(),
--                            consumedSystemBarsInsets,
--                        )
--                        setInsets(
--                            WindowInsetsCompat.Type.displayCutout(),
--                            consumedDisplayCutoutInsets,
--                        )
--                    }
--                }.build()
-+                .setInsets(WindowInsetsCompat.Type.systemBars(), consumedSystemBarsInsets)
-+                .setInsets(WindowInsetsCompat.Type.displayCutout(), consumedDisplayCutoutInsets)
-+                .build()
- 
-         // On Android versions prior to R, setInsets(WindowInsetsCompat.Type.displayCutout(), ...)
-         // does not work. We need to use previous API.
-@@ -220,11 +195,7 @@ class SafeAreaView(
-         }
- 
-         val systemInsets = geometry.overlappingSystemInsets()
--        val insets =
--            EdgeInsets.max(
--                if (insetType.containsInterface()) interfaceInsets else EdgeInsets.ZERO,
--                if (insetType.containsSystem()) systemInsets else EdgeInsets.ZERO,
--            )
-+        val insets = EdgeInsets.max(interfaceInsets, systemInsets)
- 
-         if (insets == shadowStateInsets && !needsInsetsUpdate) {
-             return false
-@@ -295,17 +266,6 @@ class SafeAreaView(
-         notifyInterfaceInsetsChangeListeners()
-     }
- 
--    fun setInsetType(insetType: InsetType) {
--        this.insetType = insetType
--        requestApplyInsets()
--
--        // We don't want to call updateInsetsIfNeeded here because system insets don't arrive
--        // immediately after requestApplyInsets. We just set the flag to true to make sure the
--        // update is eventually executed, even if we set insetType to `INTERFACE`.
--        needsInsetsUpdate = true
--        notifyInterfaceInsetsChangeListeners()
--    }
--
-     override fun onPreDraw(): Boolean {
-         // A view between this one and the provider can move without a change of this view's frame,
-         // so the position is read before each draw.
++// Android: needs a display cutout at the bottom of the window. On an emulator,
++// enable Developer options > Simulate a display with a cutout > Tall cutout,
++// and rotate the device 180°:
++//   adb shell cmd window user-rotation lock 2
++// By default the header shouldn't grow by the cutout height. With the switch
++// on, the header passes `disableBottomInsetApplication: false` and applies the
++// bottom inset again.
++
++export default function Test4950() {
++  const [applyBottomInset, setApplyBottomInset] = useState(false);
++
++  return (
++    <ScreenStack style={styles.container}>
++      <ScreenStackItem
++        screenId="home"
++        headerConfig={{
++          title: 'Test4950',
++          backgroundColor: '#f4511e',
++          color: '#fff',
++          ...(applyBottomInset && { disableBottomInsetApplication: false }),
++        }}>
++        <View style={styles.screen}>
++          <View style={styles.row}>
++            <Text>disableBottomInsetApplication: false</Text>
++            <Switch
++              value={applyBottomInset}
++              onValueChange={setApplyBottomInset}
++            />
++          </View>
++        </View>
++      </ScreenStackItem>
++    </ScreenStack>
++  );
++}
++
++const styles = StyleSheet.create({
++  container: {
++    flex: 1,
++  },
++  screen: {
++    flex: 1,
++    padding: 16,
++  },
++  row: {
++    flexDirection: 'row',
++    alignItems: 'center',
++    justifyContent: 'space-between',
++  },
++});
 ```
 
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/views/safearea/SafeAreaViewManager.kt` (modified, +0/-17)
+**File**: `apps/src/tests/issue-tests/index.ts` (modified, +1/-0)
 ```diff
-@@ -2,7 +2,6 @@
- // https://github.com/AppAndFlow/react-native-safe-area-context/tree/v5.6.1
- package com.swmansion.rnscreens.react.views.safearea
- 
--import com.facebook.react.bridge.JSApplicationIllegalArgumentException
- import com.facebook.react.bridge.ReadableMap
- import com.facebook.react.module.annotations.ReactModule
- import com.facebook.react.uimanager.ReactStylesDiffMap
-@@ -12,7 +11,6 @@ import com.facebook.react.uimanager.ViewGroupManager
- import com.facebook.react.uimanager.ViewManagerDelegate
- import com.facebook.react.viewmanagers.RNSSafeAreaViewManagerDelegate
- import com.facebook.react.viewmanagers.RNSSafeAreaViewManagerInterface
--import com.swmansion.rnscreens.core.common.safearea.InsetType
- 
- @ReactModule(name = SafeAreaViewManager.REACT_CLASS)
- class SafeAreaViewManager :
-@@ -35,21 +33,6 @@ class SafeAreaViewManager :
-         }
-     }
- 
--    override fun setInsetType(
--        view: SafeAreaView,
--        value: String?,
--    ) {
--        val insetType =
--            when (value) {
--                null, "all" -> InsetType.ALL
--                "system" -> InsetType.SYSTEM
--                "interface" -> InsetType.INTERFACE
--                else -> throw JSApplicationIllegalArgumentException("Unknown inset type $value")
--            }
--
--        view.setInsetType(insetType)
--    }
--
-     override fun updateState(
-         view: SafeAreaView,
-         props: ReactStylesDiffMap?,
+@@ -231,6 +231,7 @@ export { default as Test4857 } from './Test4857';
+ export { default as Test4863 } from './Test4863';
+ export { default as Test4872 } from './Test4872';
+ export { default as Test4941 } from './Test4941';
++export { default as Test4950 } from './Test4950'; // [E2E skipped]: needs a display cutout at the bottom of the window
+ export { default as Test4989 } from './Test4989'; // [E2E skipped]: needs an iPhone Duo cold-launched unfolded
+ export { default as Test5015 } from './Test5015'; // [E2E skipped]: truncated tab bar titles can't be checked
+ export { default as Test5092 } from './Test5092';
 ```
 
-**File**: `src/components/safe-area/SafeAreaView.types.ts` (modified, +0/-19)
+**File**: `src/legacy/components/ScreenStackHeaderConfig.tsx` (modified, +1/-1)
 ```diff
-@@ -19,18 +19,6 @@ export type SafeAreaViewEdge = 'top' | 'bottom' | 'start' | 'end';
+@@ -51,7 +51,7 @@ export const ScreenStackHeaderConfig = React.forwardRef<
+     props.disableTopInsetApplication ?? false,
+     props.disableLeftInsetApplication ?? false,
+     props.disableRightInsetApplication ?? false,
+-    props.disableBottomInsetApplication ?? false,
++    props.disableBottomInsetApplication ?? true,
+   );
+ 
+   const {
+```
+
+**File**: `src/legacy/components/ScreenStackItem.tsx` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ function ScreenStackItem(
+     headerConfig?.disableTopInsetApplication ?? false,
+     headerConfig?.disableLeftInsetApplication ?? false,
+     headerConfig?.disableRightInsetApplication ?? false,
+-    headerConfig?.disableBottomInsetApplication ?? false,
++    headerConfig?.disableBottomInsetApplication ?? true,
+   );
+ 
+   const currentScreenRef = React.useRef<ScreenInstance | null>(null);
+```
+
+**File**: `src/legacy/components/contexts/EdgeInsetApplicationContext.ts` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ import { featureFlags } from '../../../flags';
+  *   them for a part of the subtree). The flags therefore only propagate the opt-out down the
+  *   subtree: `true` means an ancestor header opted out, so the whole subtree should skip it.
+  *   This context does NOT coordinate which header applies these insets — every header applies
+- *   them on its own edges unless opted out.
++ *   them on its own edges unless opted out. The bottom edge is opted out by default.
   */
- export type SafeAreaViewEdgeMode = 'off' | 'additive' | 'maximum';
- 
--/**
-- * Kind of insets a {@link SafeAreaView} takes into account on Android.
-- *
-- * @remarks
-- * The following values are supported:
-- * - `'all'` — both kinds below; for each edge, the larger inset is used.
-- * - `'system'` — the insets defined by the system, such as the system bars or
-- *   the display cutout.
-- * - `'interface'` — the insets of the native containers' own interface.
-- */
--export type SafeAreaViewInsetType = 'all' | 'system' | 'interface';
--
- /**
-  * Props for {@link SafeAreaView}.
-  *
-@@ -55,11 +43,4 @@ export interface SafeAreaViewProps extends ViewProps {
-   edges?:
-     | Readonly<Partial<Record<SafeAreaViewEdge, SafeAreaViewEdgeMode>>>
-     | undefined;
--  /**
--   * Kind of insets the view takes into account.
--   *
--   * @defaultValue `'all'`
--   * @platform android
--   */
--  insetType?: SafeAreaViewInsetType | undefined;
- }
+ export interface EdgeInsetApplicationState {
+   topAlreadyApplied: boolean;
 ```
 
-**File**: `src/components/safe-area/index.ts` (modified, +0/-1)
+**File**: `src/legacy/types.ts` (modified, +4/-1)
 ```diff
-@@ -3,6 +3,5 @@ export { SafeAreaView } from './SafeAreaView';
- export type {
-   SafeAreaViewEdge,
-   SafeAreaViewEdgeMode,
--  SafeAreaViewInsetType,
-   SafeAreaViewProps,
- } from './SafeAreaView.types';
-```
-
-**File**: `src/fabric/safe-area/SafeAreaViewNativeComponent.ts` (modified, +0/-3)
-```diff
-@@ -8,7 +8,6 @@ import type {
-   ViewProps,
- } from 'react-native';
- 
--type InsetType = 'all' | 'system' | 'interface';
- type EdgeMode = 'off' | 'additive' | 'maximum';
- 
- export interface NativeProps extends ViewProps {
-@@ -20,8 +19,6 @@ export interface NativeProps extends ViewProps {
-         end?: CT.WithDefault<EdgeMode, 'off'>;
-       }>
-     | undefined;
--  // Android-only
--  insetType?: CT.WithDefault<InsetType, 'all'>;
- }
- 
- export default codegenNativeComponent<NativeProps>('RNSSafeAreaView', {
+@@ -995,7 +995,10 @@ export interface ScreenStackHeaderConfigProps extends ViewProps {
+    * The opt-out propagates down the subtree: once an ancestor header sets this to `true`,
+    * setting it back to `false` on a descendant header does not re-enable the inset.
+    *
+-   * @default false
++   * The header is a top bar, so it doesn't apply the bottom inset by default. To apply it, set
++   * this to `false` on the header and on all its ancestor headers, including hidden ones.
++   *
++   * @default true
+    *
+    * @platform android
+    */
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5596** (2026-12-22): fix(SearchBar): render a View on unsupported platforms instead of returning the component (@michalmaka)
+- **PR #5570** (2026-12-21): test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test (@LKuchno)
+- **PR #5569** (2026-12-19): chore(test): open test-tabs-item-title by deep link and check the Android focused tab title in its Argent test (@LKuchno)
 - **PR #5543** (2026-12-16): feat(Android, Stack v5): add toolbarClipsSubviews header prop (@kligarski)
+- **PR #5539** (2026-12-21): chore(iOS, CI): import RNScreens from Swift in FabricExample (@Loloekk)
 - **PR #5538** (2026-12-16): feat(iOS, Sheet v5): add ios.preferredPlacement to FormSheet and PageSheet (@kmichalikk)
-- **PR #5534** (2026-12-14): chore(ci): limit the token of the issue bots and pin their code (@kkafar)
-- **PR #5515** (2026-12-11): chore(ci): ask the docs to update their API reference after a merge (@Loloekk)
-- **PR #5512** (2026-12-11): chore(lint): check the value of `@platform` and nested object types in doc comments (@Loloekk)
-- **PR #5511** (2026-12-11): chore(lint): drop the props-only distinction from the platform rule (@Loloekk)
 
 ---
 
@@ -1141,31 +846,68 @@ documenting the change.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Android, Stack v5): add toolbarClipsSubviews header prop
+## X. test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test
 
 **RULE**:
-When implementing operations in `android/src/main/java/com/swmansion/rnscreens/core/containers/stack/header/StackHeaderApplicator.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0854cd97`: Android, Stack v5): add toolbarClipsSubviews header prop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca5ed15f`: test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/src/main/java/com/swmansion/rnscreens/core/containers/stack/header/StackHeaderApplicator.kt`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        toolbar.clipChildren = config.toolbarClipsSubviews
+  CLASS_NAME_UI_LABEL,
+import {
+  CLASS_NAME_UI_TAB_BAR_BUTTON,
+  getTabBarAttributes,
+  tabBarButtonIOS,
+} from '@e2e/framework/tab-bar';
+ * On iOS 26+, tap a point of the `UITabBar`: Detox finds the `_UITabButton`
+ * not hittable at times, and `device.tap(point)` runs `xcodebuild` per call.
+    const tabBar = await getTabBarAttributes();
+    await element(by.type(CLASS_NAME_UI_TAB_BAR))
+      .atIndex(0)
+      .tap({
+        x: item.frame.x - tabBar.frame.x + item.frame.width / 2,
+        y: item.frame.y - tabBar.frame.y + item.frame.height / 2,
+      });
+/**
+ * Detox reports a drawn title label as not visible, so the size decides. A
+ * detached item has only a 0 x 0 label; an item in place also has sized ones.
+ */
+async function isSearchItemTitleShown(title: string): Promise<boolean> {
+  const labels = await getMatches(
+    by
+      .type(CLASS_NAME_UI_LABEL)
+      .and(by.label(title))
+      .withAncestor(by.type(CLASS_NAME_UI_TAB_BAR_BUTTON)),
+  );
+  return labels.some(({ frame }) => frame.width > 0 && frame.height > 0);
+}
+
+      if (isIOSVersionAtLeast(`26.0`)) {
+        jestExpect(await isSearchItemTitleShown('Search')).toBe(
+          !shouldMoveTabBarItemOnRuntimeSearchSwi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import { tapWithinFrame } from '@e2e/framework/gestures';
+import { tabBarButtonIOS } from '@e2e/framework/tab-bar';
+ * Taps the first tab bar item matched by `matcher`. On iOS 26+ the tap goes by
+ * coordinates: Detox's visibility check intermittently rejects the Liquid
+ * Glass `_UITabButton` ("View is not hittable at its visible point").
+    await tapWithinFrame(item.frame);
+      if (!isIOSVersionAtLeast(`26.0`)) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0854cd97` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca5ed15f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T23:09:32.209Z",
-  "total_records": 4648,
+  "last_updated": "2026-12-22T23:25:40.544Z",
+  "total_records": 4651,
   "domains": {
     "A": {
       "total": 57,
@@ -4241,7 +4241,7 @@
       ]
     },
     "K": {
-      "total": 382,
+      "total": 385,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4624,7 +4624,10 @@
         "DOM-K-77496ED6",
         "DOM-K-E3284F75",
         "domain_intelligence-quality-verification-intelligence-burner22-numbat-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-hf-burner22-numbat-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-hf-burner22-numbat-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-core-inv",
+        "DOM-K-B5CAD322",
+        "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-learning"
       ]
     },
     "L": {
@@ -25273,8 +25276,8 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-research-knowledge-intelligence-webai-official-twil-8b.md",
       "repository": "webAI-Official/TwIL-8B",
-      "content_hash": "8c6b046661cc86c7d13fc18afe2051d49774f79b71df371fd519d26212d1c226",
-      "created_at": "2026-12-17T01:08:50.166Z"
+      "content_hash": "550344850b13f871b30cd0149b57ab10500c0e18ff70a602868afe4738cb1310",
+      "created_at": "2026-12-22T23:24:53.931Z"
     },
     "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants",
@@ -25333,8 +25336,8 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-learnings-research-knowledge-intelligence-hf-webai-off.md",
       "repository": "hf-webai-official-twil-8b-learnings",
-      "content_hash": "9cd7e590927bd3e58c52dc8f499827951a3470e8c973a86e9058becd9a007577",
-      "created_at": "2026-12-17T01:09:10.259Z"
+      "content_hash": "c20cc7bdc022a967a16cd1f119e1273602e5e781a96c8b51d0432e565f19f381",
+      "created_at": "2026-12-22T23:25:08.799Z"
     },
     "DOM-H-20A56733": {
       "record_id": "DOM-H-20A56733",
@@ -55834,8 +55837,8 @@
       "title": "Technical Construction Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-technical-construction-intelligence-el4cteo-fast-anything-.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "9585683f972cf948d6f6fee2a91146f2b79935403e5740f4152fafc0c3bc6aba",
-      "created_at": "2026-12-21T05:15:38.744Z"
+      "content_hash": "1611f83a130eff798bf096c50f0dd7a83f89d945ddb7ee6fc5b88af0faeac464",
+      "created_at": "2026-12-22T23:24:56.086Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria",
@@ -55843,8 +55846,8 @@
       "title": "Technical Construction Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-learnings-technical-construction-intelligence-el4cteo-fast.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "09a6f6f69d002e449b65947e22d13348057d7a9d7c263fb163c0b7e452df4fd5",
-      "created_at": "2026-12-21T05:15:47.100Z"
+      "content_hash": "093565b022c41edb68d32abdb4c5ddccff8226536906ed9527067962145b9639",
+      "created_at": "2026-12-22T23:25:07.783Z"
     },
     "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
@@ -84072,6 +84075,72 @@
       "repository": "hf-kingnish-chotu-tts-v0.3-learnings",
       "content_hash": "4ae9457a5b7fb04e0e6122d277f389cbbeeae5fd5d9d352fb1d3fff66f91cc2a",
       "created_at": "2026-12-22T22:57:56.236Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-core-inv": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-core-inv",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: software-mansion/react-native-screens Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-software-mansion-react-native-screens-quality-verification-intelligence-software.md",
+      "repository": "software-mansion/react-native-screens",
+      "content_hash": "9882e7eefd12131e38850e5a55bcd3a62fad9727e9cb615219628f0a0aa853aa",
+      "created_at": "2026-12-22T23:25:03.484Z"
+    },
+    "DOM-K-B5CAD322": {
+      "record_id": "DOM-K-B5CAD322",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test",
+      "content": "When implementing operations in `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "0c8b9d398ab060cf08a74034e23a3bde4eeb7ab5520143a1e458904305464b86",
+      "summary": "Prevents defects observed in production commit `ca5ed15f`: test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test. Unvalidat -> When implementing operations in `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts`, engineers MUST enforce rigor",
+      "provenance": {
+        "source_uri": "project://software-mansion-react-native-screens/software-mansion-react-native-screens-learnings.md",
+        "source_version": "44c6c209",
+        "observed_at": "2026-12-22T23:25:00.903Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (software-mansion-react-native-screens)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of software-mansion-react-native-screens"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.78,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T23:25:38.876Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-learning": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-learning",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-software-mansion-react-native-screens-learnings-quality-verification-intelligenc.md",
+      "repository": "software-mansion-react-native-screens-learnings",
+      "content_hash": "8c3ae9883ecba4df094258d9ce8f0fe24cff22123cbb571cdb3a83e1f12541d9",
+      "created_at": "2026-12-22T23:25:40.544Z"
     }
   }
 }

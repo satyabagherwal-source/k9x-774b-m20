@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T23:09:22.846Z",
+  "last_updated": "2026-12-22T23:25:03.721Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "5556513511aa8701994aaa65065314a82609142d3797382b15fbab56cb34909d",
-      "verified_at": "2026-12-19T08:57:46.876Z",
+      "content_hash": "ddd7eb9632f9b3311ce87384b11823665386eb49924d995a9f318c20beafb72f",
+      "verified_at": "2026-12-22T23:25:03.721Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T08:57:46.876Z"
+      "last_updated": "2026-12-22T23:25:03.721Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",
@@ -12741,14 +12741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-screens",
-      "content_hash": "213480da9fa43b52441fe40e4e40d7dbb7c84e6c12bfb44cc7ef32f73638f9bc",
-      "verified_at": "2026-12-19T10:25:39.853Z",
+      "content_hash": "20429c2a787aa181ab289672cd496c0bb30125d89eeb57ba5d589054e34ed0e8",
+      "verified_at": "2026-12-22T23:25:02.754Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T10:25:39.853Z"
+      "last_updated": "2026-12-22T23:25:02.754Z"
     },
     "speedyapply/JobSpy": {
       "repository": "speedyapply/JobSpy",
@@ -18156,14 +18156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-webai-official-twil-8b",
-      "content_hash": "c803b499308db731bf1d07e6602faea1d2b3724f2cad83217c0e46d7abb7e4d0",
-      "verified_at": "2026-12-17T01:08:49.683Z",
+      "content_hash": "ce189cee4062e2c212d1ab4f33293ebd74d50c55adb6555b03da87bbd71462c8",
+      "verified_at": "2026-12-22T23:24:53.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T01:08:49.683Z"
+      "last_updated": "2026-12-22T23:24:53.542Z"
     },
     "unsloth/Qwen3.8-Flash-Next-GGUF": {
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
@@ -19971,14 +19971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-el4cteo-fast-anything",
-      "content_hash": "5f682673ed36ec97ecf4d0c89d049fc56b4aef247bff537d5ad2a8fa0417a3bd",
-      "verified_at": "2026-12-21T05:15:37.727Z",
+      "content_hash": "04743fe6883333816ac9a4568117d960c00f1941e06fc424d5efb5030ee55da3",
+      "verified_at": "2026-12-22T23:24:55.410Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:15:37.727Z"
+      "last_updated": "2026-12-22T23:24:55.410Z"
     },
     "daveebbelaar/bama": {
       "repository": "daveebbelaar/bama",

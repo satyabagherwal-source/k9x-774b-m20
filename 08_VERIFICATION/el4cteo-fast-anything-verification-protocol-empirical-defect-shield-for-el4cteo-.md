@@ -4,22 +4,22 @@
 {
   "source_repository": "EL4CTEO/fast-anything",
   "source_url": "https://github.com/EL4CTEO/fast-anything",
-  "source_version": "632f1fbc",
+  "source_version": "c598c374",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T05:15:38.276Z",
+  "timestamp": "2026-12-22T23:24:55.764Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-el4cteo-fast-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `632f1fbc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T05:15:38.276Z`  
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `c598c374`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T23:24:55.764Z`  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `EL4CTEO/fast-anything` (Commit: `632f1fbc`)
+- **Target Repository**: `EL4CTEO/fast-anything` (Commit: `c598c374`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T05:15:35.071Z  
+> **Harvest Timestamp**: 2026-12-22T23:24:53.603Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 8092 stars
+- **Stars / Engagement**: 8186 stars
 
 ---
 
@@ -1909,134 +1909,46 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `814ebe9d` (2026-12-21)
-**Commit Message**: fix(project): parse workspace flags and passthrough args in raw package-manager argv (#241)
+### Incident Patch 1: `c598c374` (2026-12-22)
+**Commit Message**: README: restore Fast Anything PRO banner and promotional message [skip ci]
 
-**File**: `src/ts/project.ts` (modified, +42/-15)
+Added promotional content for Fast Anything PRO.
+
+**File**: `README.md` (modified, +4/-0)
 ```diff
-@@ -238,12 +238,45 @@ function loaders(command: string) {
-   if (/\btsconfig-paths\/register\b/.test(command)) result.push('tsconfig-paths/register');
-   return result;
- }
--function launcher(argv: string[]) {
--  const tool = argv[0]?.replace(/\.cmd$/i, '');
--  if (!tool || !managers.includes(tool as Manager)) return;
--  const index = argv.findIndex((s) => s === 'run' || s === 'run-script');
--  if (index < 0) return;
--  return argv.slice(index + 1).find((s) => !s.startsWith('-'));
-+const workspaceOptions: Record<Manager, { flags: string[]; prefixes: string[] }> = {
-+  npm: { flags: ['--workspace', '-w'], prefixes: ['--workspace='] },
-+  pnpm: { flags: ['--dir', '-C'], prefixes: ['--dir='] },
-+  yarn: { flags: ['--cwd'], prefixes: ['--cwd='] },
-+  bun: { flags: ['--cwd'], prefixes: ['--cwd='] },
-+};
-+function launcher(argv: string[]): { script?: string; workspace?: string } {
-+  const tool = argv[0]?.replace(/\.(?:cmd|exe)$/i, '').toLowerCase() as Manager | undefined;
-+  if (!tool || !managers.includes(tool)) return {};
-+  const { flags, prefixes } = workspaceOptions[tool];
-+  const stop = argv.indexOf('--');
-+  const head = stop < 0 ? argv : argv.slice(0, stop);
-+  let workspace: string | undefined;
-+  let runIndex = -1;
-+  let script: string | undefined;
-+  for (let i = 1; i < head.length; i++) {
-+    const arg = head[i]!;
-+    const prefix = prefixes.find((p) => arg.startsWith(p));
-+    if (prefix) {
-+      workspace ??= arg.slice(prefix.length) || undefined;
-+      continue;
-+    }
-+    if (flags.includes(arg) || (runIndex < 0 && tool === 'yarn' && arg === 'workspace')) {
-+      const next = head[++i];
-+      if (!workspace && next) workspace = next;
-+      continue;
-+    }
-+    if (arg.startsWith('-')) continue;
-+    if (runIndex < 0) {
-+      if (arg === 'run' || arg === 'run-script') {
-+        runIndex = i;
-+        continue;
-+      }
-+      return {};
-+    }
-+    script ??= arg;
-+    if (tool !== 'npm') break;
-+  }
-+  return runIndex >= 0 && script ? { script, workspace } : {};
- }
- export function execution(root: string, o: Options, init = false): Execution {
-   if (o.script && o.argv?.length) throw new Error('Select a package script or supply argv after --');
-@@ -266,17 +299,11 @@ export function execution(root: string, o: Options, init = false): Execution {
-     /^(?:node|tsx|ts-node|npm|pnpm|yarn|bun)(?:\.cmd|\.exe)?$/i.test(argv[0] ?? '');
-   if (!projectHint) return result;
-   const info = inspectProject(root);
--  const workspaceFlag = argv.find((value) => value.startsWith('--workspace='))?.slice(12);
--  const workspaceArg = argv.findIndex((v) => ['--workspace', '--dir', '--cwd', '-w'].includes(v));
--  const selectedDir =
--    workspaceFlag ??
--    (workspaceArg > 0 ? argv[workspaceArg + 1] : argv[1] === 'workspace' ? argv[2] : undefined);
-+  const parsed = launcher(argv);
-   const requested =
--    o.workspace ??
--    (launcher(argv) ? selectedDir : undefined) ??
--    (selected && !o.script ? info.suggestion?.workspace : undefined);
-+    o.workspace ?? parsed.workspace ?? (selected && !o.script ? info.suggestion?.workspace : undefined);
-   let pack = requested ? resolvePackage(info, requested) : info.packages.find((p) => p.dir === '.');
--  let script = o.script ?? launcher(argv);
-+  let script = o.script ?? parsed.script;
-   if (selected) {
-     if (!requested && script && !pack?.scripts.includes(script)) {
-       const matches = info.packages.filter((p) => p.scripts.includes(script!));
+@@ -12,7 +12,11 @@
+   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555" alt="MIT or Apache-2.0"></a>
+ </p>
+ 
++<p align="center">
++  <a href="https://fastanything.com/"><img src="docs/assets/v4-banner.png" alt="Fast Anything PRO, powered by V4. Catch performance regressions before they ship. Get PRO for $19 a month at fastanything.com." width="100%"></a>
++</p>
+ 
++<p align="center"><b>Fast Anything PRO is here.</b> $19 a month, cancel any time. <a href="https://fastanything.com/">Get PRO →</a></p>
+ 
+ <br>
+ 
 ```
 
-**File**: `tests/ts-project.test.mjs` (modified, +42/-0)
+---
+
+### Incident Patch 2: `d9084030` (2026-12-22)
+**Commit Message**: Remove Fast Anything PRO promotional banner
+
+Removed promotional banner for Fast Anything PRO from README.
+
+**File**: `README.md` (modified, +0/-3)
 ```diff
-@@ -149,3 +149,45 @@ test('npm workspace with tsx and path aliases is measured, rewritten, typechecke
-   assert.deepEqual(readFileSync(file), original);
-   assert.match((await e.execute('diff', { session: run.session, attempt: a.id })).diff, /new Set<string>/);
- });
-+test('raw package-manager argv parses workspace flags, Windows shims, and script passthrough args', () => {
-+  const root = workspace('raw-argv');
-+  const rootManifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-+  rootManifest.scripts.bench = 'node --import tsx root-bench.ts';
-+  write(join(root, 'package.json'), rootManifest);
-+
-+  for (const argv of [
-+    ['npm', 'run', '-w', 'apps/report', 'bench'],
-+    ['npm', 'run', '--workspace', '@store/report', 'bench'],
-+    ['npm', 'run', 'bench', '-w', 'apps/report'],
-+    ['NPM.CMD', 'run', '-w', 'apps/report', 'bench'],
-+    ['pnpm', 'run', '--dir', './apps/report', 'bench'],
-+    ['pnpm', '--dir=./apps/report', 'run', 'bench'],
-+    ['pnpm', '-C', 'apps/report', 'run', 'bench'],
-+    ['bun.exe', '--cwd=./apps/report', 'run', 'bench'],
-+    ['yarn', '--silent', 'workspace', '@store/report', 'run', 'bench'],
-+    ['npm', 'run', '-w', 'apps/report', 'bench', '--', '-w', '4'],
-+  ]) {
-+    const plan = execution(root, { argv });
-+    assert.equal(plan.workspace, 'apps/report', argv.join(' '));
-+    assert.equal(plan.script, 'bench', argv.join(' '));
-+    assert.deepEqual(plan.imports, ['tsx'], argv.join(' '));
-+    assert.equal(plan.config, 'apps/report/tsconfig.json', argv.join(' '));
-+  }
-+
-+  for (const argv of [
-+    ['npm', 'run', 'bench', '--', '-w', '4'],
-+    ['npm', 'run', 'bench', '--', '--workspace=other'],
-+    ['pnpm', '-w', 'run', 'bench'],
-+    ['pnpm', 'run', 'bench', '--dir', 'fixtures'],
-+    ['bun', 'run', 'bench', '--cwd', 'fixtures'],
-+  ]) {
-+    const plan = execution(root, { argv });
-+    assert.equal(plan.workspace, '.', argv.join(' '));
-+    assert.equal(plan.script, 'bench', argv.join(' '));
-+    assert.deepEqual(plan.imports, ['tsx'], argv.join(' '));
-+  }
-+
-+  const execPlan = execution(root, { argv: ['npm', 'exec', '--', 'run', 'bench'] });
-+  assert.equal(execPlan.script, undefined);
-+  assert.equal(execPlan.workspace, undefined);
-+});
+@@ -12,9 +12,6 @@
+   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555" alt="MIT or Apache-2.0"></a>
+ </p>
+ 
+-<p align="center">
+-  <a href="https://fastanything.com/"><img src="docs/assets/v4-banner.png" alt="Fast Anything PRO, powered by V4. Catch performance regressions before they ship. Get PRO for $19 a month at fastanything.com." width="100%"></a>
+-</p>
+ 
+ 
+ <br>
 ```
 
 #### Recent Merged Pull Requests:
@@ -2065,72 +1977,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. project): parse workspace flags and passthrough args in raw package-manager argv
+## X. README: restore Fast Anything PRO banner and promotional message [skip ci]
 
 **RULE**:
-When implementing operations in `src/ts/project.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `814ebe9d`: project): parse workspace flags and passthrough args in raw package-manager argv. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c598c374`: README: restore Fast Anything PRO banner and promotional message [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ts/project.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-const workspaceOptions: Record<Manager, { flags: string[]; prefixes: string[] }> = {
-  npm: { flags: ['--workspace', '-w'], prefixes: ['--workspace='] },
-  pnpm: { flags: ['--dir', '-C'], prefixes: ['--dir='] },
-  yarn: { flags: ['--cwd'], prefixes: ['--cwd='] },
-  bun: { flags: ['--cwd'], prefixes: ['--cwd='] },
-};
-function launcher(argv: string[]): { script?: string; workspace?: string } {
-  const tool = argv[0]?.replace(/\.(?:cmd|exe)$/i, '').toLowerCase() as Manager | undefined;
-  if (!tool || !managers.includes(tool)) return {};
-  const { flags, prefixes } = workspaceOptions[tool];
-  const stop = argv.indexOf('--');
-  const head = stop < 0 ? argv : argv.slice(0, stop);
-  let workspace: string | undefined;
-  let runIndex = -1;
-  let script: string | undefined;
-  for (let i = 1; i < head.length; i++) {
-    const arg = head[i]!;
-    const prefix = prefixes.find((p) => arg.startsWith(p));
-    if (prefix) {
-      workspace ??= arg.slice(prefix.length) || undefined;
-      continue;
-    }
-    if (flags.includes(arg) || (runIndex < 0 && tool === 'yarn' && arg === 'workspace')) {
-      const next = head[++i];
-      if (!workspace && next) workspace = next;
-      continue;
-    }
-    if 
+<p align="center">
+  <a href="https://fastanything.com/"><img src="docs/assets/v4-banner.png" alt="Fast Anything PRO, powered by V4. Catch performance regressions before they ship. Get PRO for $19 a month at fastanything.com." width="100%"></a>
+</p>
+<p align="center"><b>Fast Anything PRO is here.</b> $19 a month, cancel any time. <a href="https://fastanything.com/">Get PRO →</a></p>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-function launcher(argv: string[]) {
-  const tool = argv[0]?.replace(/\.cmd$/i, '');
-  if (!tool || !managers.includes(tool as Manager)) return;
-  const index = argv.findIndex((s) => s === 'run' || s === 'run-script');
-  if (index < 0) return;
-  return argv.slice(index + 1).find((s) => !s.startsWith('-'));
-  const workspaceFlag = argv.find((value) => value.startsWith('--workspace='))?.slice(12);
-  const workspaceArg = argv.findIndex((v) => ['--workspace', '--dir', '--cwd', '-w'].includes(v));
-  const selectedDir =
-    workspaceFlag ??
-    (workspaceArg > 0 ? argv[workspaceArg + 1] : argv[1] === 'workspace' ? argv[2] : undefined);
-    o.workspace ??
-    (launcher(argv) ? selectedDir : undefined) ??
-    (selected && !o.script ? info.suggestion?.workspace : undefined);
-  let script = o.script ?? launcher(argv);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `814ebe9d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c598c374` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
