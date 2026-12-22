@@ -21127,3 +21127,8 @@
 | `CYCLE-20261222-JCIH` | `2026-12-22T22:44:02.201Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`57be5f63...`) |
 | `CYCLE-20261222-JEVI` | `2026-12-22T22:44:05.262Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15519` | Yes (`98b61ac2...`) |
 | `CYCLE-20261222-JNNM` | `2026-12-22T22:44:16.642Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15520` | Yes (`21520803...`) |
+| `CYCLE-20261222-023F` | `2026-12-22T22:57:01.851Z` | `KingNish/Chotu-TTS-v0.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md` | Yes (`2970f0a3...`) |
+| `CYCLE-20261222-042I` | `2026-12-22T22:57:04.410Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`59c647ae...`) |
+| `CYCLE-20261222-09ZI` | `2026-12-22T22:57:12.078Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15521` | Yes (`819a2228...`) |
+| `CYCLE-20261222-0HKY` | `2026-12-22T22:57:21.922Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15522` | Yes (`db539fdb...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T22:57:55.511Z` | `hf-kingnish-chotu-tts-v0.3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F6A08263` [Domain D] | Yes (`bf9ed5e1...`) |

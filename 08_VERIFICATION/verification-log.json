@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-90WG",
-    "timestamp": "2026-12-20T12:16:48.592Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "6c9bb6a413634ca7be5c131c4f6419eff69595e187d87e461bc468dce0de9137",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-92HL",
-    "timestamp": "2026-12-20T12:16:50.649Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "a5516b45020f1d4d54b7bf57314a9052a541bc253ae422f1d2ac4d216214edf1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-94DN",
-    "timestamp": "2026-12-20T12:16:53.099Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "64abb63c459637ab9325ad1badcbe485f83770c9a80d58b3137254bd9d204923",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-A94G",
-    "timestamp": "2026-12-20T12:17:45.904Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "7095ac138b79edd950afa1ecd2b4fc1a4473fe3221479516859a18d4e6d8cad2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-LO6B",
     "timestamp": "2026-12-20T12:54:38.243Z",
     "repository": "Dicklesworthstone/destructive_command_guard",
@@ -7490,6 +7430,66 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "21520803d567847a3adaa1de92e44de31d2ed20f802f521f2142125f8d6434c6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-023F",
+    "timestamp": "2026-12-22T22:57:01.851Z",
+    "repository": "KingNish/Chotu-TTS-v0.3",
+    "learningId": "learn-huggingface-kingnish-chotu-tts-v0-3",
+    "contentHash": "2970f0a3ce34aa1bcc6dd1f7f75be35e26478a1895f250147a280325ca694a6d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-042I",
+    "timestamp": "2026-12-22T22:57:04.410Z",
+    "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+    "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
+    "contentHash": "59c647aef4d07fbd373fa0962dbf9f2efb507796dc5d6f339683e3e1da469a1e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-09ZI",
+    "timestamp": "2026-12-22T22:57:12.078Z",
+    "repository": "wcandillon/react-native-skia",
+    "learningId": "learn-github-wcandillon-react-native-skia",
+    "contentHash": "819a2228912eb66074c47e7a1e563657e129b2e4ed0610bd9b67a97e33022ead",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-0HKY",
+    "timestamp": "2026-12-22T22:57:21.922Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "db539fdb6fd1bc8621ea5cb0b70af908c0cc5c72418b484b2c2a2ba3210ddf97",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

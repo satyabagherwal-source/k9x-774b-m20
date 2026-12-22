@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T00:50:57.360Z",
+  "timestamp": "2026-12-22T22:57:59.886Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-wcandillon-react-native-skia-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [wcandillon-react-native-skia-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T00:50:57.360Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T22:57:59.886Z`  
 > **Learning ID**: `LEARN-EVO-wcandillon-react-native-skia-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from wcandillon-react-native-skia-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wcandillon-react-native-skia-learnings.md`  
 > **Source**: github ([https://github.com/wcandillon/react-native-skia](https://github.com/wcandillon/react-native-skia))  
-> **Source Version**: `f0f9029c`  
+> **Source Version**: `010b0faf`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T00:50:38.716Z  
+> **Timestamp**: 2026-12-22T22:57:10.441Z  
 > **Learning ID**: `learn-github-wcandillon-react-native-skia`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wcandillon-react-native-skia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wcandillon/react-native-skia](https://github.com/wcandillon/react-native-skia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T00:50:38.710Z  
+> **Harvest Timestamp**: 2026-12-22T22:57:10.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**:  High performance 2D graphics. Powered by WebGPU.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8812 stars
+- **Stars / Engagement**: 8817 stars
 
 ---
 
@@ -1718,300 +1718,376 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0f9029c` (2026-12-12)
-**Commit Message**: fix(🔭): bound GPU error storage and distinguish truncated messages
+### Incident Patch 1: `f1144837` (2026-12-19)
+**Commit Message**: fix(🐛): dispose native objects with Symbol.dispose
 
-Copy only the UTF-8 prefix into the journal and hash the omitted suffix of the latest error. Cover long shader diagnostics and count changes when the sampler test runs twice. Document validation errors that still reach release builds.
-
-**File**: `apps/docs/content/docs/webgpu.mdx` (modified, +3/-2)
+**File**: `packages/skia/cpp/api/JsiSkNativeObjects.h` (modified, +16/-3)
 ```diff
-@@ -178,9 +178,10 @@ for (const { type, message, count } of Skia.getGpuErrors()) {
- | `timestamp` | When it was last reported, in milliseconds since the epoch |
- 
- The 32 latest entries are kept, and an error that repeats the latest one counts on that entry rather than as a new one.
--Read it to report what went wrong on a user's device, when a canvas stays blank or after [a device loss](#device-loss), and tell the new entries from one read to the next by their `id`.
-+Read it to report what went wrong on a user's device when a canvas stays blank or after [a device loss](#device-loss).
-+Between reads, look for new entries by `id` and check whether the previous last entry's `count` increased.
- It covers every device React Native Skia creates, including the calls React Native WebGPU makes on [the shared device](#sharing-the-device).
--A release build skips the validation of its first device, which then reports no validation error.
-+Release builds skip some validation checks on the first device. Shader compilation errors can still appear as validation errors.
- On the Web it returns an empty array.
- 
- ### Pipeline compilation
-```
-
-**File**: `packages/skia/cpp-tests/GpuErrorsTest.cpp` (modified, +17/-0)
-```diff
-@@ -93,6 +93,23 @@ int main() {
-           "a message at the limit is kept whole");
+@@ -337,13 +337,26 @@ class JsiSkWrappingNativeObject : public JsiSkNativeObject<Derived> {
    }
  
-+  {
-+    // Shader diagnostics can first differ beyond the part shown to JS.
-+    const std::string prefix(RNSkGpuErrors::kMaxMessageLength, 'x');
-+    const auto before = RNSkGpuErrors::entries().back().id;
-+    RNSkGpuErrors::report("validation", prefix);
-+    RNSkGpuErrors::report("validation", prefix + "A");
-+    RNSkGpuErrors::report("validation", prefix + "B");
-+    RNSkGpuErrors::report("validation", prefix + "B");
-+    const auto entries = RNSkGpuErrors::entries();
-+    check(entries.back().id == before + 3, "different suffixes get new ids");
-+    check(entries.back().message == prefix && entries.back().count == 2,
-+          "only the identical long message repeats");
-+    RNSkGpuErrors::report("validation", prefix);
-+    check(RNSkGpuErrors::entries().back().id == before + 4,
-+          "the prefix alone is a different error");
+   /**
+-   * Installs dispose() on the prototype (the shared pieces — __typename__ and
+-   * the boxing reconstructor — are installed by
+-   * NativeObject::installPrototype). Must be called from definePrototype().
++   * Installs dispose() on the prototype, also under the symbol that `using`
++   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
++   * are installed by NativeObject::installPrototype). Must be called from
++   * definePrototype().
+    */
+   static void installCommon(jsi::Runtime &runtime, jsi::Object &prototype) {
+     JsiSkNativeObject<Derived>::installHostMethod(runtime, prototype, "dispose",
+                                                   &Derived::dispose);
++    const auto dispose = prototype.getProperty(runtime, "dispose");
++    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
++    auto symbol = symbolCtor.getProperty(runtime, "dispose");
++    if (symbol.isSymbol()) {
++      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
++    }
++    // What the helpers of Babel use when the runtime has no Symbol.dispose
++    Derived::defineSymbolProperty(
++        runtime, prototype,
++        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
++            runtime, symbolCtor, "Symbol.dispose"),
++        dispose);
+   }
+ 
+ protected:
+```
+
+**File**: `packages/skia/cpp/jsi/NativeObject.h` (modified, +22/-12)
+```diff
+@@ -122,19 +122,9 @@ class NativeObject : public NativeObjectBase,
+     auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
+     auto toStringTag = symbolCtor.getProperty(runtime, "toStringTag");
+     if (!toStringTag.isUndefined()) {
+-      // Use Object.defineProperty to set symbol property since setProperty
+-      // doesn't support symbols directly
+-      auto objectCtor = runtime.global().getPropertyAsObject(runtime, "Object");
+-      auto defineProperty =
+-          objectCtor.getPropertyAsFunction(runtime, "defineProperty");
+-      jsi::Object descriptor(runtime);
+-      descriptor.setProperty(
+-          runtime, "value",
++      defineSymbolProperty(
++          runtime, prototype, toStringTag,
+           jsi::String::createFromUtf8(runtime, Derived::CLASS_NAME));
+-      descriptor.setProperty(runtime, "writable", false);
+-      descriptor.setProperty(runtime, "enumerable", false);
+-      descriptor.setProperty(runtime, "configurable", true);
+-      defineProperty.call(runtime, prototype, toStringTag, descriptor);
+     }
+ 
+     // `__typename__` (CLASS_NAME) is what the JS type guards read. Worklet
+@@ -343,6 +333,26 @@ class NativeObject : public NativeObjectBase,
+   jsi::Runtime *getCreationRuntime() const { return _creationRuntime; }
+ 
+ protected:
++  /**
++   * Defines a property of the prototype under a symbol. Goes through
++   * Object.defineProperty, as setProperty does not take symbols.
++   */
++  static void defineSymbolProperty(jsi::Runtime &runtime,
++                                   jsi::Object &prototype,
++                                   const jsi::Value &symbol,
++                                   const jsi::Value &value) {
++    auto defineProperty =
++        runtime.global()
++            .getPropertyAsObject(runtime, "Object")
++            .getPropertyAsFunction(runtime, "defineProperty");
++    jsi::Object descriptor(runtime);
++    descriptor.setProperty(runtime, "value", value);
++    descriptor.setProperty(runtime, "writable", false);
++    descriptor.setProperty(runtime, "enumerable", false);
++    descriptor.setProperty(runtime, "configurable", true);
++    defineProperty.call(runtime, prototype, symbol, descriptor);
 +  }
 +
-   {
-     // Dawn reports from any thread.
-     const auto before = RNSkGpuErrors::entries().back().id;
+   explicit NativeObject(const char *name) : NativeObjectBase(name) {}
+ 
+   virtual ~NativeObject() {}
 ```
 
-**File**: `packages/skia/cpp/rnskia/RNDawnUtils.h` (modified, +3/-3)
+**File**: `packages/skia/src/renderer/__tests__/e2e/Paths.spec.tsx` (modified, +16/-0)
 ```diff
-@@ -617,9 +617,9 @@ requestDevice(dawn::native::Adapter &nativeAdapter,
-   // the device: logged, and kept for JS to read (Skia.getGpuErrors()).
-   desc.SetUncapturedErrorCallback(
-       [](const wgpu::Device &, wgpu::ErrorType type, wgpu::StringView message) {
--        auto text = toString(message);
--        RNSkia::RNSkLogger::logToConsole("Device error: " + text);
--        RNSkia::RNSkGpuErrors::report(errorTypeName(type), std::move(text));
-+        RNSkia::RNSkLogger::logToConsole("Device error: " + toString(message));
-+        RNSkia::RNSkGpuErrors::report(errorTypeName(type),
-+                                      std::string_view(message));
-       });
- 
-   return wgpu::Device::Acquire(nativeAdapter.CreateDevice(&desc));
-```
-
-**File**: `packages/skia/cpp/rnskia/RNSkGpuErrors.h` (modified, +24/-10)
-```diff
-@@ -4,8 +4,11 @@
- #include <cstddef>
- #include <cstdint>
- #include <deque>
-+#include <functional>
- #include <mutex>
-+#include <optional>
- #include <string>
-+#include <string_view>
- #include <utility>
- #include <vector>
- 
-@@ -52,21 +55,29 @@ class RNSkGpuErrors {
-   static constexpr size_t kMaxMessageLength = 4096;
- 
-   /** Reports an error, as of now. */
--  static void report(std::string type, std::string message) {
-+  static void report(std::string_view type, std::string_view message) {
-     const auto now = std::chrono::duration<double, std::milli>(
-                          std::chrono::system_clock::now().time_since_epoch())
-                          .count();
--    report(std::move(type), std::move(message), now);
-+    report(type, message, now);
-   }
- 
-   /** Reports an error as of `timestamp` (see Entry::timestamp). */
--  static void report(std::string type, std::string message, double timestamp) {
--    truncate(message);
-+  static void report(std::string_view type, std::string_view message,
-+                     double timestamp) {
-+    const auto prefix = truncate(message);
-+    // Two shader errors can share the entire prefix. Only the latest entry
-+    // needs a fingerprint of the omitted text to recognize a repeat.
-+    std::optional<size_t> suffixHash;
-+    if (prefix.size() < message.size()) {
-+      suffixHash = std::hash<std::string_view>{}(message.substr(prefix.size()));
-+    }
-     auto &journal = get();
-     std::lock_guard<std::mutex> lock(journal.mutex);
-     if (!journal.entries.empty()) {
-       auto &latest = journal.entries.back();
--      if (latest.type == type && latest.message == message) {
-+      if (latest.type == type && latest.message == prefix &&
-+          journal.lastSuffixHash == suffixHash) {
-         latest.count++;
-         latest.timestamp = timestamp;
-         return;
-@@ -77,10 +88,12 @@ class RNSkGpuErrors {
-     }
-     Entry entry;
-     entry.id = ++journal.lastId;
--    entry.type = std::move(type);
--    entry.message = std::move(message);
-+    entry.type = type;
-+    // Copy only the prefix. Resizing a long string keeps its allocation.
-+    entry.message = prefix;
-     entry.timestamp = timestamp;
-     journal.entries.push_back(std::move(entry));
-+    journal.lastSuffixHash = suffixHash;
-   }
- 
-   /** The errors kept, oldest first. */
-@@ -95,6 +108,7 @@ class RNSkGpuErrors {
-     std::mutex mutex;
-     std::deque<Entry> entries;
-     uint64_t lastId = 0;
-+    std::optional<size_t> lastSuffixHash;
-   };
- 
-   // Never destroyed: an error may be reported during process teardown.
-@@ -108,16 +122,16 @@ class RNSkGpuErrors {
-    message is UTF-8 (it can quote the source of a shader), and half a
-    character would not make a JS string.
-    */
--  static void truncate(std::string &message) {
-+  static std::string_view truncate(std::string_view message) {
-     if (message.size() <= kMaxMessageLength) {
--      return;
-+      return message;
-     }
-     size_t length = kMaxMessageLength;
-     while (length > 0 &&
-            (static_cast<unsigned char>(message[length]) & 0xC0) == 0x80) {
-       length--;
-     }
--    message.resize(length);
-+    return message.substr(0, length);
-   }
- };
- 
-```
-
-**File**: `packages/skia/src/renderer/__tests__/e2e/Gpu.spec.tsx` (modified, +13/-10)
-```diff
-@@ -231,8 +231,7 @@ describe("GPU info", () => {
- // scope. The error is made through react-native-webgpu, on the device Skia
- // shares with it: a sampler that is not valid, twice. The device tells Skia
- // alone, which is the point: the imported GPUDevice hears nothing of it. The
--// test apps are debug builds, whose device validates (a release build skips
--// the validation of its first device).
-+// test apps are debug builds, whose device validates sampler descriptors.
- describe("GPU errors", () => {
-   itRunsE2eOnly("lists the errors of the GPU device", async () => {
-     const result = await surface.eval((Skia) => {
-@@ -242,7 +241,7 @@ describe("GPU errors", () => {
-       offscreen.flush();
-       offscreen.dispose();
-       const before = Skia.getGpuErrors();
--      const lastId = before.length > 0 ? before[before.length - 1].id : 0;
-+      const last = before[before.length - 1];
-       const start = Date.now();
-       const device = RNWebGPU.importDevice(Skia.getNativeDevice());
-       device.createSampler({ maxAnisotropy: 0 });
-@@ -252,13 +251,17 @@ describe("GPU errors", () => {
-       return new Promise<void>((resolve) => setTimeout(resolve, 200)).then(
-         () => {
-           const errors = Skia.getGpuErrors();
--          const added = errors.filter((error) => error.id > lastId);
-+          // Running this test again in the same app can increment the last
-+          // entry without creating a new one.
-+          const added = errors
-+            .filter(({ id }) => !last || id >= last.id)
-+            .map((error) => ({
-+              ...error,
-+              count: error.count - (error.id === last?.id ? last.count : 0),
-+            }))
-+            .filter(({ count }) => count > 0);
-           return {
--            added: added.map(({ id, type, count }) => ({
--              id: id - lastId,
--              type,
--              count,
--            })),
-+            added: added.map(({ type, count }) => ({ type, count })),
-             hasMessage: added.every((error) => error.message.length > 0),
-             timed: added.every(
-               (error) =>
-@@ -277,7 +280,7 @@ describe("GPU errors", () => {
-       );
+@@ -332,6 +332,22 @@ describe("Paths", () => {
+       return path;
      });
-     // The same error twice in a row is one entry, counted twice.
--    expect(result.added).toEqual([{ id: 1, type: "validation", count: 2 }]);
-+    expect(result.added).toEqual([{ type: "validation", count: 2 }]);
-     expect(result.hasMessage).toBe(true);
-     expect(result.timed).toBe(true);
-     expect(result.oldestFirst).toBe(true);
-```
-
-**File**: `packages/skia/src/skia/types/Skia.ts` (modified, +3/-3)
-```diff
-@@ -315,9 +315,9 @@ export interface Skia {
-    *
-    * It covers every device Skia creates, the ones that replace a lost device
-    * included, and the calls React Native WebGPU makes on the imported
--   * device. A release build skips the validation of the first device, which
--   * then reports no validation error. Reading never starts the GPU. An
--   * empty array on the Web.
-+   * device. Release builds skip some validation checks on the first device.
-+   * Shader compilation errors can still appear as validation errors.
-+   * Reading never starts the GPU. An empty array on the Web.
-    */
-   getGpuErrors(): SkGpuError[];
-   /**
+   });
++  it("should dispose a path with the symbol that `using` looks up", async () => {
++    // Called by hand: the e2e app replaces the helpers `using` compiles to.
++    const isDisposed = await surface.eval((Skia) => {
++      const path = Skia.PathBuilder.Make().lineTo(10, 10).build();
++      const symbol: typeof Symbol.dispose =
++        Symbol.dispose ?? Symbol.for("Symbol.dispose");
++      path[symbol]();
++      try {
++        path.getBounds();
++        return false;
++      } catch (e) {
++        return true;
++      }
++    });
++    expect(isDisposed).toBe(true);
++  });
+   it("Path with default fillType", async () => {
+     const { Skia } = importSkia();
+     const path = star(Skia);
 ```
 
 ---
 
-### Incident Patch 2: `f4945228` (2026-12-09)
-**Commit Message**: docs: fix typos in installation, web and text pages
+### Incident Patch 2: `790adcee` (2026-12-20)
+**Commit Message**: Revert "fix(🐛): dispose native objects with Symbol.dispose"
 
-**File**: `apps/docs/content/docs/getting-started/installation.mdx` (modified, +1/-1)
+Moved back to #4635, to be reviewed on its own.
+
+**File**: `packages/skia/cpp/api/JsiSkNativeObjects.h` (modified, +3/-16)
 ```diff
-@@ -115,7 +115,7 @@ And then the _SDK Location_ section. It will show you the NDK path, or the optio
- For error **_CMake 'X.X.X' was not found in SDK, PATH, or by cmake.dir property._**
+@@ -337,26 +337,13 @@ class JsiSkWrappingNativeObject : public JsiSkNativeObject<Derived> {
+   }
  
- open _Tools > SDK Manager_, switch to the _SDK Tools_ tab.
--Find `CMake` and click _Show Package Details_ and download compatiable version **'X.X.X'**, and apply to install.
-+Find `CMake` and click _Show Package Details_ and download compatible version **'X.X.X'**, and apply to install.
+   /**
+-   * Installs dispose() on the prototype, also under the symbol that `using`
+-   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
+-   * are installed by NativeObject::installPrototype). Must be called from
+-   * definePrototype().
++   * Installs dispose() on the prototype (the shared pieces — __typename__ and
++   * the boxing reconstructor — are installed by
++   * NativeObject::installPrototype). Must be called from definePrototype().
+    */
+   static void installCommon(jsi::Runtime &runtime, jsi::Object &prototype) {
+     JsiSkNativeObject<Derived>::installHostMethod(runtime, prototype, "dispose",
+                                                   &Derived::dispose);
+-    const auto dispose = prototype.getProperty(runtime, "dispose");
+-    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
+-    auto symbol = symbolCtor.getProperty(runtime, "dispose");
+-    if (symbol.isSymbol()) {
+-      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
+-    }
+-    // What the helpers of Babel use when the runtime has no Symbol.dispose
+-    Derived::defineSymbolProperty(
+-        runtime, prototype,
+-        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
+-            runtime, symbolCtor, "Symbol.dispose"),
+-        dispose);
+   }
  
- ## Expo
- 
+ protected:
 ```
 
-**File**: `apps/docs/content/docs/getting-started/web.mdx` (modified, +1/-1)
+**File**: `packages/skia/cpp/jsi/NativeObject.h` (modified, +12/-22)
 ```diff
-@@ -12,7 +12,7 @@ On the Web, Skia renders with WebGL: Graphite and the [WebGPU interop](/docs/web
- We support direct integration with [Expo](#expo) and [Remotion](#remotion).
- Additionally, you'll find manual installation steps for any webpack projects.
+@@ -122,9 +122,19 @@ class NativeObject : public NativeObjectBase,
+     auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
+     auto toStringTag = symbolCtor.getProperty(runtime, "toStringTag");
+     if (!toStringTag.isUndefined()) {
+-      defineSymbolProperty(
+-          runtime, prototype, toStringTag,
++      // Use Object.defineProperty to set symbol property since setProperty
++      // doesn't support symbols directly
++      auto objectCtor = runtime.global().getPropertyAsObject(runtime, "Object");
++      auto defineProperty =
++          objectCtor.getPropertyAsFunction(runtime, "defineProperty");
++      jsi::Object descriptor(runtime);
++      descriptor.setProperty(
++          runtime, "value",
+           jsi::String::createFromUtf8(runtime, Derived::CLASS_NAME));
++      descriptor.setProperty(runtime, "writable", false);
++      descriptor.setProperty(runtime, "enumerable", false);
++      descriptor.setProperty(runtime, "configurable", true);
++      defineProperty.call(runtime, prototype, toStringTag, descriptor);
+     }
  
--It should also be mentionned that React Native Skia can be used on projects without the need to install React Native Web.
-+It should also be mentioned that React Native Skia can be used on projects without the need to install React Native Web.
+     // `__typename__` (CLASS_NAME) is what the JS type guards read. Worklet
+@@ -333,26 +343,6 @@ class NativeObject : public NativeObjectBase,
+   jsi::Runtime *getCreationRuntime() const { return _creationRuntime; }
  
- ## Expo
+ protected:
+-  /**
+-   * Defines a property of the prototype under a symbol. Goes through
+-   * Object.defineProperty, as setProperty does not take symbols.
+-   */
+-  static void defineSymbolProperty(jsi::Runtime &runtime,
+-                                   jsi::Object &prototype,
+-                                   const jsi::Value &symbol,
+-                                   const jsi::Value &value) {
+-    auto defineProperty =
+-        runtime.global()
+-            .getPropertyAsObject(runtime, "Object")
+-            .getPropertyAsFunction(runtime, "defineProperty");
+-    jsi::Object descriptor(runtime);
+-    descriptor.setProperty(runtime, "value", value);
+-    descriptor.setProperty(runtime, "writable", false);
+-    descriptor.setProperty(runtime, "enumerable", false);
+-    descriptor.setProperty(runtime, "configurable", true);
+-    defineProperty.call(runtime, prototype, symbol, descriptor);
+-  }
+-
+   explicit NativeObject(const char *name) : NativeObjectBase(name) {}
  
+   virtual ~NativeObject() {}
 ```
 
-**File**: `apps/docs/content/docs/text/text.mdx` (modified, +2/-2)
+**File**: `packages/skia/src/renderer/__tests__/e2e/Paths.spec.tsx` (modified, +0/-16)
 ```diff
-@@ -44,7 +44,7 @@ Once the fonts are loaded, we provide a `matchFont` function that given a font s
- <Callout type="info">
+@@ -332,22 +332,6 @@ describe("Paths", () => {
+       return path;
+     });
+   });
+-  it("should dispose a path with the symbol that `using` looks up", async () => {
+-    // Called by hand: the e2e app replaces the helpers `using` compiles to.
+-    const isDisposed = await surface.eval((Skia) => {
+-      const path = Skia.PathBuilder.Make().lineTo(10, 10).build();
+-      const symbol: typeof Symbol.dispose =
+-        Symbol.dispose ?? Symbol.for("Symbol.dispose");
+-      path[symbol]();
+-      try {
+-        path.getBounds();
+-        return false;
+-      } catch (e) {
+-        return true;
+-      }
+-    });
+-    expect(isDisposed).toBe(true);
+-  });
+   it("Path with default fillType", async () => {
+     const { Skia } = importSkia();
+     const path = star(Skia);
+```
+
+---
+
+### Incident Patch 3: `5c453686` (2026-12-19)
+**Commit Message**: fix(🐛): dispose native objects with Symbol.dispose
+
+From #4635.
+
+Co-authored-by: Mad Dinh <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01XNB5YQgnMeyzkpoDghQZA1
+
+**File**: `packages/skia/cpp/api/JsiSkNativeObjects.h` (modified, +16/-3)
+```diff
+@@ -337,13 +337,26 @@ class JsiSkWrappingNativeObject : public JsiSkNativeObject<Derived> {
+   }
  
- For font matching we recommend using the [Paragraph API](/docs/text/paragraph/) instead.
--The APIs belows were made available before the Paragraph API was released.
-+The APIs below were made available before the Paragraph API was released.
+   /**
+-   * Installs dispose() on the prototype (the shared pieces — __typename__ and
+-   * the boxing reconstructor — are installed by
+-   * NativeObject::installPrototype). Must be called from definePrototype().
++   * Installs dispose() on the prototype, also under the symbol that `using`
++   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
++   * are installed by NativeObject::installPrototype). Must be called from
++   * definePrototype().
+    */
+   static void installCommon(jsi::Runtime &runtime, jsi::Object &prototype) {
+     JsiSkNativeObject<Derived>::installHostMethod(runtime, prototype, "dispose",
+                                                   &Derived::dispose);
++    const auto dispose = prototype.getProperty(runtime, "dispose");
++    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
++    auto symbol = symbolCtor.getProperty(runtime, "dispose");
++    if (symbol.isSymbol()) {
++      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
++    }
++    // What the helpers of Babel use when the runtime has no Symbol.dispose
++    Derived::defineSymbolProperty(
++        runtime, prototype,
++        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
++            runtime, symbolCtor, "Symbol.dispose"),
++        dispose);
+   }
  
- </Callout>
+ protected:
+```
+
+**File**: `packages/skia/cpp/jsi/NativeObject.h` (modified, +22/-12)
+```diff
+@@ -122,19 +122,9 @@ class NativeObject : public NativeObjectBase,
+     auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
+     auto toStringTag = symbolCtor.getProperty(runtime, "toStringTag");
+     if (!toStringTag.isUndefined()) {
+-      // Use Object.defineProperty to set symbol property since setProperty
+-      // doesn't support symbols directly
+-      auto objectCtor = runtime.global().getPropertyAsObject(runtime, "Object");
+-      auto defineProperty =
+-          objectCtor.getPropertyAsFunction(runtime, "defineProperty");
+-      jsi::Object descriptor(runtime);
+-      descriptor.setProperty(
+-          runtime, "value",
++      defineSymbolProperty(
++          runtime, prototype, toStringTag,
+           jsi::String::createFromUtf8(runtime, Derived::CLASS_NAME));
+-      descriptor.setProperty(runtime, "writable", false);
+-      descriptor.setProperty(runtime, "enumerable", false);
+-      descriptor.setProperty(runtime, "configurable", true);
+-      defineProperty.call(runtime, prototype, toStringTag, descriptor);
+     }
  
-@@ -205,7 +205,7 @@ const fontSize = 32;
- const fontMgr = Skia.FontMgr.System();
- // The custom font manager is available via Skia.TypefaceFontProvider.Make()
- const customFontMgr = Skia.TypefaceFontProvider.Make();
--// typeface needs to be loaded via Skia.Data and instanciated via
-+// typeface needs to be loaded via Skia.Data and instantiated via
- // Skia.Typeface.MakeFromData()
- // customFontMgr.registerTypeface(customTypeFace, "Roboto");
+     // `__typename__` (CLASS_NAME) is what the JS type guards read. Worklet
+@@ -343,6 +333,26 @@ class NativeObject : public NativeObjectBase,
+   jsi::Runtime *getCreationRuntime() const { return _creationRuntime; }
  
+ protected:
++  /**
++   * Defines a property of the prototype under a symbol. Goes through
++   * Object.defineProperty, as setProperty does not take symbols.
++   */
++  static void defineSymbolProperty(jsi::Runtime &runtime,
++                                   jsi::Object &prototype,
++                                   const jsi::Value &symbol,
++                                   const jsi::Value &value) {
++    auto defineProperty =
++        runtime.global()
++            .getPropertyAsObject(runtime, "Object")
++            .getPropertyAsFunction(runtime, "defineProperty");
++    jsi::Object descriptor(runtime);
++    descriptor.setProperty(runtime, "value", value);
++    descriptor.setProperty(runtime, "writable", false);
++    descriptor.setProperty(runtime, "enumerable", false);
++    descriptor.setProperty(runtime, "configurable", true);
++    defineProperty.call(runtime, prototype, symbol, descriptor);
++  }
++
+   explicit NativeObject(const char *name) : NativeObjectBase(name) {}
+ 
+   virtual ~NativeObject() {}
+```
+
+**File**: `packages/skia/src/renderer/__tests__/e2e/Paths.spec.tsx` (modified, +16/-0)
+```diff
+@@ -332,6 +332,22 @@ describe("Paths", () => {
+       return path;
+     });
+   });
++  it("should dispose a path with the symbol that `using` looks up", async () => {
++    // Called by hand: the e2e app replaces the helpers `using` compiles to.
++    const isDisposed = await surface.eval((Skia) => {
++      const path = Skia.PathBuilder.Make().lineTo(10, 10).build();
++      const symbol: typeof Symbol.dispose =
++        Symbol.dispose ?? Symbol.for("Symbol.dispose");
++      path[symbol]();
++      try {
++        path.getBounds();
++        return false;
++      } catch (e) {
++        return true;
++      }
++    });
++    expect(isDisposed).toBe(true);
++  });
+   it("Path with default fillType", async () => {
+     const { Skia } = importSkia();
+     const path = star(Skia);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4604** (2026-12-12): fix(🔭): Skia.getGpuErrors() and Skia.gpu.isFallbackAdapter (@wcandillon)
-- **PR #4597** (2026-12-09): docs: fix typos in installation, web and text pages (@m3tinbekar)
-- **PR #4594** (2026-12-07): chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
-- **PR #4593** (2026-12-07): chore(🐙): copy the root README into the package at pack time (@wcandillon)
-- **PR #4589** (2026-12-03): chore(🐙): documentation update (@wcandillon)
-- **PR #4587** (2026-12-03): test(🧪): make the shared tests independent of CanvasKit (@wcandillon)
+- **PR #4654** (2026-12-22): perf: compare the props of a node by what they contain (@wcandillon)
+- **PR #4652** (2026-12-22): perf: only record the nodes a commit changes (@wcandillon)
+- **PR #4651** (2026-12-22): perf: keep the shared values of a canvas in a store that outlives commits (@wcandillon)
+- **PR #4650** (2026-12-21): feat: expose frame timings and surface memory via CanvasRef.getStats() (@wcandillon)
+- **PR #4649** (2026-12-21): refactor: standardize acronym casing in the RN Skia API (@wcandillon)
+- **PR #4648** (2026-12-21): feat(🔭): expose adapter and device capabilities with Skia.getGpuCapabilities() (@wcandillon)
 
 ---
 
@@ -2031,34 +2107,48 @@ Copy only the UTF-8 prefix into the journal and hash the omitted suffix of the l
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🔭): bound GPU error storage and distinguish truncated messages
+## X. 🐛): dispose native objects with Symbol.dispose
 
 **RULE**:
-When implementing operations in `apps/docs/content/docs/webgpu.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/skia/cpp/api/JsiSkNativeObjects.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0f9029c`: 🔭): bound GPU error storage and distinguish truncated messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1144837`: 🐛): dispose native objects with Symbol.dispose. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/docs/content/docs/webgpu.mdx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/skia/cpp/api/JsiSkNativeObjects.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-Read it to report what went wrong on a user's device when a canvas stays blank or after [a device loss](#device-loss).
-Between reads, look for new entries by `id` and check whether the previous last entry's `count` increased.
-Release builds skip some validation checks on the first device. Shader compilation errors can still appear as validation errors.
+   * Installs dispose() on the prototype, also under the symbol that `using`
+   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
+   * are installed by NativeObject::installPrototype). Must be called from
+   * definePrototype().
+    const auto dispose = prototype.getProperty(runtime, "dispose");
+    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
+    auto symbol = symbolCtor.getProperty(runtime, "dispose");
+    if (symbol.isSymbol()) {
+      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
+    }
+    // What the helpers of Babel use when the runtime has no Symbol.dispose
+    Derived::defineSymbolProperty(
+        runtime, prototype,
+        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
+            runtime, symbolCtor, "Symbol.dispose"),
+        dispose);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-Read it to report what went wrong on a user's device, when a canvas stays blank or after [a device loss](#device-loss), and tell the new entries from one read to the next by their `id`.
-A release build skips the validation of its first device, which then reports no validation error.
+   * Installs dispose() on the prototype (the shared pieces — __typename__ and
+   * the boxing reconstructor — are installed by
+   * NativeObject::installPrototype). Must be called from definePrototype().
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0f9029c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1144837` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

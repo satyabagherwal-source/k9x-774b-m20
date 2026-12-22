@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "1ad8ee0e",
+    "sourceVersion": "14e2dcf5",
     "license": "NOASSERTION",
-    "contentHash": "9e796f019230b18a792b2bfdb24e742a0099526153b3344f60a83f4c9215b93e",
-    "lastHarvestedAt": "2026-12-21T15:40:52.943Z",
+    "contentHash": "db539fdb6fd1bc8621ea5cb0b70af908c0cc5c72418b484b2c2a2ba3210ddf97",
+    "lastHarvestedAt": "2026-12-22T22:57:21.927Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -10193,10 +10193,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/wcandillon/react-native-skia",
-    "sourceVersion": "f0f9029c",
+    "sourceVersion": "010b0faf",
     "license": "MIT",
-    "contentHash": "b3d22b6df059ab37ea20afe9138e7c683c225a69468916233971221e0c6c00ff",
-    "lastHarvestedAt": "2026-12-16T00:50:39.944Z",
+    "contentHash": "819a2228912eb66074c47e7a1e563657e129b2e4ed0610bd9b67a97e33022ead",
+    "lastHarvestedAt": "2026-12-22T22:57:12.082Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "testing-library-dom-testing-library": {
@@ -12015,8 +12015,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-glb-3d-coder",
     "license": "Open-Source",
-    "contentHash": "58b540f719a4dfd56438dfd65829db9115c7dd3e2129372a3f5eaea26ff82b19",
-    "lastHarvestedAt": "2026-12-17T00:38:57.342Z",
+    "contentHash": "59c647aef4d07fbd373fa0962dbf9f2efb507796dc5d6f339683e3e1da469a1e",
+    "lastHarvestedAt": "2026-12-22T22:57:04.415Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder"
   },
   "davila7-claude-code-templates": {
@@ -15338,5 +15338,15 @@
     "contentHash": "968e7fc8cc3dba62735302fb70edcfa542deb7d92e4aecb5a152d1c3e3cbf9fd",
     "lastHarvestedAt": "2026-12-22T15:40:44.366Z",
     "learningId": "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf"
+  },
+  "hf-kingnish-chotu-tts-v0.3": {
+    "repository": "KingNish/Chotu-TTS-v0.3",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
+    "sourceVersion": "hf-kingnish-chotu-tts-v0.3",
+    "license": "Open-Source",
+    "contentHash": "2970f0a3ce34aa1bcc6dd1f7f75be35e26478a1895f250147a280325ca694a6d",
+    "lastHarvestedAt": "2026-12-22T22:57:01.856Z",
+    "learningId": "learn-huggingface-kingnish-chotu-tts-v0-3"
   }
 }

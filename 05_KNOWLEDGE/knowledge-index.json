@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T22:44:26.992Z",
-  "total_verified_learnings": 9389,
+  "last_updated": "2026-12-22T22:58:00.769Z",
+  "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39842,
+  "total_items": 39849,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234785,13 +234785,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "wcandillon/react-native-skia",
       "repository": "wcandillon/react-native-skia",
-      "slug": "shopify-react-native-skia",
+      "slug": "wcandillon-react-native-skia",
       "platform": "github",
-      "source_url": "https://github.com/Shopify/react-native-skia",
-      "source_version": "8fae13fa",
-      "content_hash": "91510eb5fe1ade86404b0e31db5cb30ee83f6425458fb6489d4237bb9f4c4415",
-      "dossier_path": "07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
+      "source_url": "https://github.com/wcandillon/react-native-skia",
+      "source_version": "010b0faf",
+      "content_hash": "819a2228912eb66074c47e7a1e563657e129b2e4ed0610bd9b67a97e33022ead",
+      "dossier_path": "07_PROJECT_LEARNING/wcandillon-react-native-skia-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/wcandillon-react-native-skia-learnings.md",
       "promoted_rules": [
         {
           "number": 8346,
@@ -234857,6 +234857,11 @@
           "number": 15125,
           "title": "Static Worker / Logging Process-Lifetime Leakage",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15521,
+          "title": "🐛): dispose native objects with Symbol.dispose",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234864,7 +234869,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T10:35:15.932Z",
+      "verified_at": "2026-12-22T22:57:11.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234903,25 +234908,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
       "repository": "wcandillon/react-native-skia",
-      "source_version": "8fae13fa",
-      "content_hash": "87bd1dfcc5e1de6203503f4768e1b9d107301a07e6f938fb472c5d8e6bac5e14",
+      "source_version": "010b0faf",
+      "content_hash": "0a4156aaffa0eefdd582befb091179ef29c6ada0e93d77c65f6c276c984c7a99",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T10:35:18.306Z"
+      "persisted_at": "2026-12-22T22:57:12.815Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/shopify-react-native-skia-verification-protocol-empirical-defect-shield-for-wcan.md",
+      "relative_path": "08_VERIFICATION/wcandillon-react-native-skia-verification-protocol-empirical-defect-shield-for-w.md",
       "title": "Verification Protocol: Empirical Defect Shield for wcandillon/react-native-skia",
       "repository": "wcandillon/react-native-skia",
-      "source_version": "8fae13fa",
-      "content_hash": "7ec3f1fa0235caca33fb23eca625b817bea0633ad3f64ce3e8b88882c2346dca",
+      "source_version": "010b0faf",
+      "content_hash": "02a0ba0ff3241199f94bd521baa96f76bfa369d0b8b8d21bc3fc56406f38bdc3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:35:19.064Z"
+      "persisted_at": "2026-12-22T22:57:13.219Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-invaria",
@@ -243808,8 +243813,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "5f06cc17",
-      "content_hash": "010a70e6d59e5984a655e1562858bd5434b9c913f1ab0e0892f306ea6f7ffe82",
+      "source_version": "14e2dcf5",
+      "content_hash": "db539fdb6fd1bc8621ea5cb0b70af908c0cc5c72418b484b2c2a2ba3210ddf97",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -243942,6 +243947,11 @@
           "number": 14640,
           "title": "Added fix for server crash issue",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15522,
+          "title": "[BTS-2566] Fix growth detection in wal_cleanup test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243949,7 +243959,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:43:05.419Z",
+      "verified_at": "2026-12-22T22:57:21.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243991,10 +244001,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "5f06cc17",
-      "content_hash": "75bf9b898683f0163e590da41299d5b66e41cbb77b60fcf60215e34fb1d06044",
+      "source_version": "14e2dcf5",
+      "content_hash": "470163052f337f0cf1b8ec8c6eeb343923a0ff711fc4fc57bf8194a9f21dfba7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T00:43:06.806Z"
+      "persisted_at": "2026-12-22T22:57:22.658Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -244003,10 +244013,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "5f06cc17",
-      "content_hash": "e9bf02191223959ca3ee4af5902cfb25a3b6e1d7ef89cc868ac9d55445a15b50",
+      "source_version": "14e2dcf5",
+      "content_hash": "baa0f5c191860f9fb07a4c9ab1603aad009196a675612eb8ae0b7a5137235bc7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:43:07.204Z"
+      "persisted_at": "2026-12-22T22:57:23.000Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -265786,7 +265796,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-glb-3d-coder",
-      "content_hash": "58b540f719a4dfd56438dfd65829db9115c7dd3e2129372a3f5eaea26ff82b19",
+      "content_hash": "59c647aef4d07fbd373fa0962dbf9f2efb507796dc5d6f339683e3e1da469a1e",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -265795,7 +265805,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T00:38:56.964Z",
+      "verified_at": "2026-12-22T22:57:03.966Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265812,9 +265822,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-glb-3d-coder",
-      "content_hash": "dfcc5b661045fe4f794b24301ee93d8fe4f90ac9953677fde724c6031ea91f9d",
+      "content_hash": "52d470bb626ba8a503653513c1472fd3086258e38da2ab1955e83be943c5b571",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T00:38:57.693Z"
+      "persisted_at": "2026-12-22T22:57:04.794Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-core-",
@@ -265824,9 +265834,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "b40dc24e95c4d83b01043969fc48f8f216105fe9665df12c4f8eee94578988f7",
+      "content_hash": "4eb5b0e4b3620372b2695adca0851047286cdef3b85c18db0e2a3ba06195b355",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T00:39:19.585Z"
+      "persisted_at": "2026-12-22T22:57:57.143Z"
     },
     "rule-8619": {
       "learning_id": "rule-8619",
@@ -288627,9 +288637,9 @@
       "title": "Technical Construction Intelligence: wcandillon-react-native-skia-learnings Core Invariants",
       "repository": "wcandillon-react-native-skia-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b5ab6349157ac93116ee61afbfda5658c0f5199f1a843d6ac8d9a60b1aedf6c",
+      "content_hash": "f68b92e34c6f9d9cc01ea13ac783d8f398d1e91dd49c50df7c18ae0e1b2e7ffc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:50:57.845Z"
+      "persisted_at": "2026-12-22T22:58:00.455Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia-l",
@@ -288639,9 +288649,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wcandillon-react-native-skia-learnings",
       "repository": "wcandillon-react-native-skia-learnings",
       "source_version": "HEAD",
-      "content_hash": "7763ba0b33db085616af57c006576064022356183f61a2cd2052178ea45d6756",
+      "content_hash": "ef1d4d857d7963234c7fff8ea2b10adee679359a4eaa62086b0edfc6ee666e45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:50:58.112Z"
+      "persisted_at": "2026-12-22T22:58:00.769Z"
     },
     "learn-github-mfontanini-presenterm": {
       "learning_id": "learn-github-mfontanini-presenterm",
@@ -560233,6 +560243,109 @@
       "content_hash": "6ba3786fb727e53bdd23044eaa7ab798b1d9c8862564eee94fd65c1d59dea186",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T22:44:22.236Z"
+    },
+    "learn-huggingface-kingnish-chotu-tts-v0-3": {
+      "learning_id": "learn-huggingface-kingnish-chotu-tts-v0-3",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "KingNish/Chotu-TTS-v0.3",
+      "repository": "KingNish/Chotu-TTS-v0.3",
+      "slug": "hf-kingnish-chotu-tts-v0.3",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
+      "source_version": "hf-kingnish-chotu-tts-v0.3",
+      "content_hash": "2970f0a3ce34aa1bcc6dd1f7f75be35e26478a1895f250147a280325ca694a6d",
+      "dossier_path": "07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-22T22:57:01.273Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-kingnish-chotu-tts-v0-3-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-kingnish-chotu-tts-v0-3-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kingnish-chotu-tts-v0-3-research-knowledge-intelligence-kingnish-chotu-tts-v0.md",
+      "title": "Research & Knowledge Intelligence: KingNish/Chotu-TTS-v0.3 Core Invariants",
+      "repository": "KingNish/Chotu-TTS-v0.3",
+      "source_version": "hf-kingnish-chotu-tts-v0.3",
+      "content_hash": "83ed345a550d7d6d3abbdf87337685107b31bdd3bdbb4ee5ca02cf104b226674",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T22:57:02.217Z"
+    },
+    "rule-15521": {
+      "learning_id": "rule-15521",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15521,
+      "title": "🐛): dispose native objects with Symbol.dispose",
+      "source_url": "https://github.com/wcandillon/react-native-skia",
+      "source_version": "010b0faf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T22:57:11.623Z"
+    },
+    "candidate_directive-dispose-native-objects-with-symbol-dispose": {
+      "item_id": "candidate_directive-dispose-native-objects-with-symbol-dispose",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1AZS-dispose-native-objects-with-symbol-dispose.md",
+      "title": "🐛): dispose native objects with Symbol.dispose",
+      "repository": "wcandillon-react-native-skia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a13ab92dfb41c60897ee9ef89f16a5d11a4ede8457b951fc37cd1e4886c3ccd2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T22:58:00.041Z"
+    },
+    "rule-15522": {
+      "learning_id": "rule-15522",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15522,
+      "title": "[BTS-2566] Fix growth detection in wal_cleanup test",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "14e2dcf5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T22:57:21.530Z"
+    },
+    "candidate_directive-bts-2566-fix-growth-detection-in-wal_cleanup-test": {
+      "item_id": "candidate_directive-bts-2566-fix-growth-detection-in-wal_cleanup-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0HVF-bts-2566-fix-growth-detection-in-wal_cleanup-test.md",
+      "title": "[BTS-2566] Fix growth detection in wal_cleanup test",
+      "repository": "arangodb/arangodb",
+      "source_version": "14e2dcf5",
+      "content_hash": "47123e567883af798372b0d70989d10332e4187ec433ebaba8e3ff762a54b5e6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T22:57:22.300Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kingnish-chotu-tts-v0-3-learnings-research-knowledge-intelligence-hf-kingnish.md",
+      "title": "Research & Knowledge Intelligence: hf-kingnish-chotu-tts-v0.3-learnings Core Invariants",
+      "repository": "hf-kingnish-chotu-tts-v0.3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ae9457a5b7fb04e0e6122d277f389cbbeeae5fd5d9d352fb1d3fff66f91cc2a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T22:57:56.236Z"
     }
   },
   "ai-builder-brain": {

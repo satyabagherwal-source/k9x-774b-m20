@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T22:44:26.517Z",
-  "total_records": 4645,
+  "last_updated": "2026-12-22T22:58:00.455Z",
+  "total_records": 4648,
   "domains": {
     "A": {
       "total": 57,
@@ -140,7 +140,7 @@
       ]
     },
     "D": {
-      "total": 1500,
+      "total": 1503,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1641,7 +1641,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-comfy-tatami-learnings-core-invaria",
         "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co",
         "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
-        "DOM-D-87C65ED4"
+        "DOM-D-87C65ED4",
+        "domain_intelligence-research-knowledge-intelligence-kingnish-chotu-tts-v0-3-core-invariants",
+        "DOM-D-F6A08263",
+        "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari"
       ]
     },
     "E": {
@@ -16561,10 +16564,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "87bd1dfcc5e1de6203503f4768e1b9d107301a07e6f938fb472c5d8e6bac5e14",
-      "created_at": "2026-12-20T10:35:18.306Z"
+      "content_hash": "0a4156aaffa0eefdd582befb091179ef29c6ada0e93d77c65f6c276c984c7a99",
+      "created_at": "2026-12-22T22:57:12.815Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -18798,8 +18801,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "a4ff7ff0a85b9bd61c47c3cb269ba4589d15ac61e4f27a8df712cc52a25e6e3e",
-      "created_at": "2026-12-21T15:40:53.712Z"
+      "content_hash": "470163052f337f0cf1b8ec8c6eeb343923a0ff711fc4fc57bf8194a9f21dfba7",
+      "created_at": "2026-12-22T22:57:22.658Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -23815,8 +23818,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4.md",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-      "content_hash": "dfcc5b661045fe4f794b24301ee93d8fe4f90ac9953677fde724c6031ea91f9d",
-      "created_at": "2026-12-17T00:38:57.693Z"
+      "content_hash": "52d470bb626ba8a503653513c1472fd3086258e38da2ab1955e83be943c5b571",
+      "created_at": "2026-12-22T22:57:04.794Z"
     },
     "DOM-D-55AF5812": {
       "record_id": "DOM-D-55AF5812",
@@ -23866,8 +23869,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
-      "content_hash": "b40dc24e95c4d83b01043969fc48f8f216105fe9665df12c4f8eee94578988f7",
-      "created_at": "2026-12-17T00:39:19.585Z"
+      "content_hash": "4eb5b0e4b3620372b2695adca0851047286cdef3b85c18db0e2a3ba06195b355",
+      "created_at": "2026-12-22T22:57:57.143Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants",
@@ -28198,8 +28201,8 @@
       "title": "Technical Construction Intelligence: wcandillon-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-learnings-technical-construction-intelligence-wcand.md",
       "repository": "wcandillon-react-native-skia-learnings",
-      "content_hash": "5b5ab6349157ac93116ee61afbfda5658c0f5199f1a843d6ac8d9a60b1aedf6c",
-      "created_at": "2026-12-16T00:50:57.845Z"
+      "content_hash": "f68b92e34c6f9d9cc01ea13ac783d8f398d1e91dd49c50df7c18ae0e1b2e7ffc",
+      "created_at": "2026-12-22T22:58:00.455Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants",
@@ -84009,6 +84012,66 @@
       "repository": "okteto-okteto-learnings",
       "content_hash": "61e6318ac6a4081134bdb956fb67bd77302da75ff53eeea96f65432fda319faf",
       "created_at": "2026-12-22T21:12:32.835Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-kingnish-chotu-tts-v0-3-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-kingnish-chotu-tts-v0-3-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: KingNish/Chotu-TTS-v0.3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kingnish-chotu-tts-v0-3-research-knowledge-intelligence-kingnish-chotu-tts-v0.md",
+      "repository": "KingNish/Chotu-TTS-v0.3",
+      "content_hash": "83ed345a550d7d6d3abbdf87337685107b31bdd3bdbb4ee5ca02cf104b226674",
+      "created_at": "2026-12-22T22:57:02.217Z"
+    },
+    "DOM-D-F6A08263": {
+      "record_id": "DOM-D-F6A08263",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): KingNish/Chotu-TTS-v0.3",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/KingNish/Chotu-TTS-v0.3](https://huggingface.co/KingNish/Chotu-TTS-v0.3))  \n> **Source Version**: `hf-kingnish-`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "bf9ed5e1a3ec794df6f113565b4a68b990204c9ecf24354546d1f17f6d207ece",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-kingnish-chotu-tts-v0.3/hf-kingnish-chotu-tts-v0.3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T22:57:26.045Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-kingnish-chotu-tts-v0.3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-kingnish-chotu-tts-v0.3"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T22:57:55.454Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-kingnish-chotu-tts-v0.3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kingnish-chotu-tts-v0-3-learnings-research-knowledge-intelligence-hf-kingnish.md",
+      "repository": "hf-kingnish-chotu-tts-v0.3-learnings",
+      "content_hash": "4ae9457a5b7fb04e0e6122d277f389cbbeeae5fd5d9d352fb1d3fff66f91cc2a",
+      "created_at": "2026-12-22T22:57:56.236Z"
     }
   }
 }

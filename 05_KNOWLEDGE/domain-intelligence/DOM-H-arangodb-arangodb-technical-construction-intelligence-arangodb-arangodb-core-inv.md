@@ -4,24 +4,24 @@
 {
   "source_repository": "arangodb/arangodb",
   "source_url": "https://github.com/arangodb/arangodb",
-  "source_version": "1ad8ee0e",
+  "source_version": "14e2dcf5",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T15:40:53.357Z",
+  "timestamp": "2026-12-22T22:57:22.300Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arangodb-arangodb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `1ad8ee0e`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T15:40:53.357Z`  
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `14e2dcf5`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-22T22:57:22.300Z`  
 > **Learning ID**: `learn-github-arangodb-arangodb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from arangodb/arangodb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:40:49.426Z  
+> **Harvest Timestamp**: 2026-12-22T22:57:20.317Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14318 stars
+- **Stars / Engagement**: 14316 stars
 
 ---
 
@@ -1655,11 +1655,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23966** (2026-12-21): **BM-1949: Disable wildcard determinization tests on sanitized builds**
-  *Symptoms*: ### Scope & Purpose  This PR disables the wildcard determinization tests on sanitized builds.  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [X] Backport for 3.12.0: https://github.com/arangodb/arangodb/pull/23967   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [X] GitHub issue / Jira ticket: https://arango.businessmap.io/ctrl_board/28/cards/1949/details/ - [ ] Design document:  
+- **Issue #23987** (2026-12-22): **fix double counting of export test failures - 3.12**
+  *Symptoms*: ### Scope & Purpose  Backport of #23904.  Fixes the export test runner counting a single execution exception twice in the aggregate failure counter (`results.failed`): the redundant increment in the exception handler of `js/client/modules/@arangodb/testsuites/export.js` is removed, so the aggregate count matches the per-test failures.  - [x] :hankey: Bugfix  #### Related Information  - [x] GitHub issue / Jira ticket: #23727 
 
-- **Issue #23965** (2026-12-21): **Fix ASan issue in ReceivedShadowRowsSharingValueTest**
-  *Symptoms*: ### Scope & Purpose  3.12 backport #23964  
+- **Issue #23985** (2026-12-22): **Generate fipsmodule.cnf at image build time**
+  *Symptoms*: ### Scope & Purpose  The FIPS Docker image (`arangodb/core-fips*`) generated `/opt/ssl/fipsmodule.cnf` in its entrypoint. The Kubernetes operator starts `arangod` directly and never runs the entrypoint, so the file was missing: with `FEDRAMP_HIGH=on` (which forces `--server.fips-enable`) the server failed with `Failed to load OpenSSL FIPS configuration`.  This PR generates `fipsmodule.cnf` when the image is built (`openssl fipsinstall -pedantic`, as before). With the 3.5.9 FIPS provider, the file holds only the settings and the checksum of `fips.so` (no `install-mac`/`install-status`; the self-tests run on every load), so it is identical on every machine. That is the same file the entrypoint generated (checked: `-pedantic` with and without `-self_test_onload` produces byte-identical output).  - The entrypoint no longer generates the file; with `USE_FIPS` set it still adds `--server.fips-enable=true`. - `/opt/ssl` no longer needs to be group-writable for OpenShift, and read-only root filesystems work. - Docs of `--server.fips-enable` and CONTRIBUTING.md updated.  Tested manually: an image based on `core-fips-preview:4.0.0` with the file generated at build time, `arangod` started directly (no entrypoint), `FEDRAMP_HIGH=on`, `--read-only`: starts with `server.fips-enable: true` and is ready for business.  - [x] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [x] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1676,56 +1676,194 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ad8ee0e` (2026-12-21)
-**Commit Message**: Merge pull request #23966 from arangodb/BM-1949-disable-determinization-tests-on-sanitized-builds
+### Incident Patch 1: `08f8027a` (2026-12-22)
+**Commit Message**: [BTS-2566] Fix growth detection in wal_cleanup test (#23973)
 
-BM-1949: Disable wildcard determinization tests on sanitized builds
+* [BTS-2566] Fix growth detection in wal_cleanup test
 
+* [BTS-2566] add a wal flush
 
+---------
 
----
+Co-authored-by: Rhea <[REDACTED_EMAIL]>
 
-### Incident Patch 2: `64550825` (2026-12-21)
-**Commit Message**: BM-1949: Disable wildcard determinization tests on sanitized builds
-
-
-
----
-
-### Incident Patch 3: `8dbdd21a` (2026-12-21)
-**Commit Message**: Merge pull request #23965 from arangodb/bugfix/ReceivedShadowRowsSharingValueTest-asan-issue
-
-Fix ASan issue in ReceivedShadowRowsSharingValueTest
-
-**File**: `tests/Aql/AqlItemBlockTest.cpp` (modified, +6/-2)
+**File**: `tests/js/client/wal_cleanup/wal-cluster-nocov.js` (modified, +3/-1)
 ```diff
-@@ -616,11 +616,15 @@ TEST_F(ReceivedShadowRowsSharingValueTest, clone_for_scatter) {
+@@ -75,10 +75,11 @@ function WalCleanupSuite () {
+       if (peak === null) {
+         peak = count;
+       } else if (steps[step] === 'growth') {
++        // measure growth from the lowest count since the last drop
+         if (count > peak) {
+-          peak = count;
+           step++;
+         }
++        peak = count;
+       } else if (count > peak) {
+         peak = count;
+       } else if (count < peak) {
+@@ -120,6 +121,7 @@ function WalCleanupSuite () {
+         for (let i = 0; i < 20; ++i) {
+           c.insert(docs);
+         }
++        require("internal").wal.flush(true, true);
+       };
  
- TEST_F(ReceivedShadowRowsSharingValueTest, move_into_separate_output_blocks) {
-   auto received = receiveTwoShadowRowsSharingValue();
-+  // OutputAqlItemRow holds references to the register sets, so they must
-+  // outlive it
-+  RegIdSet const outputRegisters{};
-   RegIdFlatSetStack const registersToKeep{RegIdFlatSet{0}, RegIdFlatSet{0}};
-+  RegIdFlatSet const registersToClear{};
+       const agents = IM.getInstancesRole(instanceRole.agent);
+```
+
+---
+
+### Incident Patch 2: `f5464ce3` (2026-12-21)
+**Commit Message**: [BTS-2566] fix flaky test wal_cleanup (#23930)
+
+* bts-2566-wal_cleanup_flaky
+
+* Give wal_cleanup more time on aarch64
+
+---------
+
+Co-authored-by: Vadim Kondratev <[REDACTED_EMAIL]>
+
+**File**: `tests/js/client/wal_cleanup/wal-cluster-nocov.js` (modified, +28/-8)
+```diff
+@@ -38,22 +38,40 @@ const {
  
-   auto moveShadowRow = [&](size_t row) {
--    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1), RegIdSet{},
--                            registersToKeep, RegIdFlatSet{}};
-+    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1),
-+                            outputRegisters, registersToKeep, registersToClear};
-     ShadowAqlItemRow source{received, row};
-     output.moveRow(source);
-     output.advanceRow();
+ const cn = "UnitTestsWalCleanup";
+ 
++// getMetric() matches by prefix, which would also sum up
++// rocksdb_archived_wal_files_size, so match the exact series name here
++let getArchivedWalFiles = function(instance) {
++  const re = /^rocksdb_archived_wal_files(\{[^}]*\})?\s+([0-9.]+)\s*$/;
++  for (const line of instance.getAllMetric('').split('\n')) {
++    const match = line.match(re);
++    if (match !== null) {
++      return Number(match[2]);
++    }
++  }
++  return NaN;
++};
++
+ function WalCleanupSuite () {
+   'use strict';
+ 
+-  // the second drop proves files archived after the first cleanup get deleted
++  // the second drop proves files archived after the first cleanup get deleted.
++  // archived files can get pruned within seconds (on agents there is no
++  // replication holding them back), so insertData must be short enough
++  // that every growth and every shrinkage is sampled at least once
+   let run = function(insertData, getPrunableCount) {
+     const steps = ['growth', 'shrinkage', 'growth', 'shrinkage'];
+     let step = 0;
+     let peak = null;
+-    const timeout = versionHas('tsan') ? 1200 : 600;
++    const timeout = (versionHas('tsan') || versionHas('arm')) ? 1200 : 600;
+     let time = require("internal").time;
+     const start = time();
++    let count = null;
+ 
+     while (true) {
+       insertData();
+ 
+-      let count = getPrunableCount();
++      count = getPrunableCount();
++      assertFalse(isNaN(count), "archived WAL files metric not found");
+       if (peak === null) {
+         peak = count;
+       } else if (steps[step] === 'growth') {
+@@ -72,7 +90,9 @@ function WalCleanupSuite () {
+         break;
+       }
+ 
+-      assertFalse(time() - start > timeout, "time's up for this test!");
++      assertFalse(time() - start > timeout,
++                  `time's up for this test! waiting for ${steps[step]} ` +
++                  `(step ${step}), peak: ${peak}, archived WAL files: ${count}`);
+     }
+   };
+ 
+@@ -97,7 +117,7 @@ function WalCleanupSuite () {
+ 
+       let insertData = function() {
+         let c = db._collection(cn);
+-        for (let i = 0; i < 200; ++i) {
++        for (let i = 0; i < 20; ++i) {
+           c.insert(docs);
+         }
+       };
+@@ -110,7 +130,7 @@ function WalCleanupSuite () {
+         try {
+           db._drop(cn);
+           db._create(cn);
+-          run(insertData, () => agent.getMetric("rocksdb_archived_wal_files"));
++          run(insertData, () => getArchivedWalFiles(agent));
+         } finally {
+           db._drop(cn);
+         }
+@@ -137,7 +157,7 @@ function WalCleanupSuite () {
+       let insertData = function() {
+         coordinator.toThisInstance(() => {
+           let c = db._collection(cn);
+-          for (let i = 0; i < 250; ++i) {
++          for (let i = 0; i < 25; ++i) {
+             c.insert(docs);
+           }
+         });
+@@ -147,7 +167,7 @@ function WalCleanupSuite () {
+         coordinator.toThisInstance(() => {
+           db._drop(cn);
+           db._create(cn, { numberOfShards: dbservers.length });
+-          run(insertData, () => dbserver.getMetric("rocksdb_archived_wal_files"));
++          run(insertData, () => getArchivedWalFiles(dbserver));
+         });
+       } finally {
+         IM.reconnectMe();
+```
+
+**File**: `tests/tests.yml` (modified, +3/-0)
+```diff
+@@ -749,10 +749,13 @@
+     options:
+       type: cluster
+       priority: 2500
++      # on aarch64 and with tsan the test waits up to 1200 s per server role
++      timeLimit: 3600
+     requires:
+       full: true
+     args:
+       dumpAgencyOnError: true
++      oneTestTimeout: 3000
+ 
+ # Common Full Tests
+ - communication:
+```
+
+---
+
+### Incident Patch 3: `14e2dcf5` (2026-12-22)
+**Commit Message**: fix double counting of export execution exceptions (#23904)
+
+Co-authored-by: ParthAggarwal16 <[REDACTED_EMAIL]>
+
+**File**: `js/client/modules/@arangodb/testsuites/export.js` (modified, +0/-1)
+```diff
+@@ -401,7 +401,6 @@ class exportRunner extends trs.runInArangoshRunner {
+             message: ex,
+             duration: time() - tStart
+           };
+-          results.failed += 1;
+         }
+         if (testCase.hasOwnProperty('validate')) {
+           print(GREEN + Date() + " Revalidating " + testCase.name + RESET);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23966** (2026-12-21): BM-1949: Disable wildcard determinization tests on sanitized builds (@k0ushal)
-- **PR #23965** (2026-12-21): Fix ASan issue in ReceivedShadowRowsSharingValueTest (@mpoeter)
-- **PR #23964** (2026-12-21): [3.12] Fix ASan issue in ReceivedShadowRowsSharingValueTest (@mpoeter)
-- **PR #23962** (closed): [BM-246] [3.12] Fix fox bundle (@jbajic)
-- **PR #23958** (2026-12-21): [BTS-2665] Update ArangoDB Starter to v0.20.1 (@KVS85)
-- **PR #23956** (2026-12-18): [3.12] CODEOWNERS: point the QA paths at team-coredb-qrm (@MarkusReadius)
+- **PR #23987** (2026-12-22): fix double counting of export test failures - 3.12 (@KVS85)
+- **PR #23985** (2026-12-22): Generate fipsmodule.cnf at image build time (@KVS85)
+- **PR #23980** (2026-12-22): python-test image: drop the Sphinx docs packages, check driver dependencies (@KVS85)
+- **PR #23977** (2026-12-22): Infrastructure pipeline: pin-images-base, docutils 0.23.2 in the python-test image (@KVS85)
+- **PR #23974** (2026-12-22): [BTS-2566] Fix growth detection in wal_cleanup test - 3.12 (@KVS85)
+- **PR #23973** (2026-12-22): [BTS-2566] Fix growth detection in wal_cleanup test (@KVS85)
 
 ---
 
@@ -1745,37 +1883,33 @@ Fix ASan issue in ReceivedShadowRowsSharingValueTest
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AqlItemBlockTest.cpp
+## X. [BTS-2566] Fix growth detection in wal_cleanup test
 
 **RULE**:
-When implementing operations in `tests/Aql/AqlItemBlockTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/js/client/wal_cleanup/wal-cluster-nocov.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8dbdd21a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08f8027a`: [BTS-2566] Fix growth detection in wal_cleanup test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/Aql/AqlItemBlockTest.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/js/client/wal_cleanup/wal-cluster-nocov.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // OutputAqlItemRow holds references to the register sets, so they must
-  // outlive it
-  RegIdSet const outputRegisters{};
-  RegIdFlatSet const registersToClear{};
-    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1),
-                            outputRegisters, registersToKeep, registersToClear};
+        // measure growth from the lowest count since the last drop
+        peak = count;
+        require("internal").wal.flush(true, true);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1), RegIdSet{},
-                            registersToKeep, RegIdFlatSet{}};
+          peak = count;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8dbdd21a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08f8027a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

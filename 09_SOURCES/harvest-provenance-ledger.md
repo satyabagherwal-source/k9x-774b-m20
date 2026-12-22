@@ -21160,3 +21160,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-22T22:44:02.209Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `833af3eb` | Multi-dimensional audit evidence | 2026-12-22T22:44:05.269Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `da2067a3` | Multi-dimensional audit evidence | 2026-12-22T22:44:16.649Z |
+| `learn-huggingface-kingnish-chotu-tts-v0-3` | `https://huggingface.co/KingNish/Chotu-TTS-v0.3` | `hf-kingnis` | Multi-dimensional audit evidence | 2026-12-22T22:57:01.856Z |
+| `learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-22T22:57:04.415Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `010b0faf` | Multi-dimensional audit evidence | 2026-12-22T22:57:12.082Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `14e2dcf5` | Multi-dimensional audit evidence | 2026-12-22T22:57:21.927Z |
+| `learn-dom-d-f6a08263` | `project://hf-kingnish-chotu-tts-v0.3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md` | 2026-12-22T22:57:55.511Z |

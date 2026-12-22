@@ -24790,5 +24790,17 @@
     "downloads": 38854,
     "qualityScore": 3900,
     "discoveredAt": "2026-12-22T15:39:16.287Z"
+  },
+  {
+    "name": "KingNish/Chotu-TTS-v0.3",
+    "fullName": "KingNish/Chotu-TTS-v0.3",
+    "url": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: KingNish/Chotu-TTS-v0.3 (322 likes, 2167 downloads)",
+    "likes": 322,
+    "downloads": 2167,
+    "qualityScore": 5220,
+    "discoveredAt": "2026-12-22T22:54:47.208Z"
   }
 ]
