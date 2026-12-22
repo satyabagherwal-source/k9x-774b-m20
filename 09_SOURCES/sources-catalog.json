@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4f276180",
+    "sourceVersion": "e0e8e0b6",
     "license": "Apache-2.0",
-    "contentHash": "326db49d806e472c6e4a44c961f6712c67ce00607792016ec36a044ff9560282",
-    "lastHarvestedAt": "2026-12-22T14:43:51.464Z",
+    "contentHash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
+    "lastHarvestedAt": "2026-12-22T16:55:58.513Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "b6322f7e",
+    "sourceVersion": "04015731",
     "license": "NOASSERTION",
-    "contentHash": "cd237ee48403f3da619f4aa2a71bb829107b4527da31fa7c25097cf082849c19",
-    "lastHarvestedAt": "2026-12-17T17:24:31.074Z",
+    "contentHash": "44bd162f19bade983f303fe9a859b96ca69fe216b3c6a42de135b3504ddef5ba",
+    "lastHarvestedAt": "2026-12-22T16:55:54.045Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "d036a892",
+    "sourceVersion": "d39a18ff",
     "license": "Apache-2.0",
-    "contentHash": "b09755b2e35ecc6d18e95f2de5bdbc5de5e0d5b55e3164acc69405c4ae65229c",
-    "lastHarvestedAt": "2026-12-17T23:15:48.545Z",
+    "contentHash": "ccf1299555b67af75b05a19311bb1e62bce2d2b2b85dee3c950d878f6c652830",
+    "lastHarvestedAt": "2026-12-22T16:55:51.790Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -7563,10 +7563,10 @@
     "repository": "Veirt/weathr",
     "platform": "github",
     "sourceUrl": "https://github.com/Veirt/weathr",
-    "sourceVersion": "7d403a0c",
+    "sourceVersion": "65f0b15a",
     "license": "GPL-3.0",
-    "contentHash": "1c863deabf5b2775e370d2d956f2ea24db5ce0a7430f75e44b914850d9216cb6",
-    "lastHarvestedAt": "2026-10-19T09:48:02.800Z",
+    "contentHash": "8288f3ef2f77c1c164f2705cbe7dd4c1d087d499de5f2f7b82a6db3fc8a2e748",
+    "lastHarvestedAt": "2026-12-22T16:55:42.849Z",
     "learningId": "learn-github-veirt-weathr"
   },
   "louiscad-splitties": {
@@ -11655,8 +11655,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "e3c02b567e00da5720ca86e884f2182a5bbf98243604d3de41fdb898bfe3d688",
-    "lastHarvestedAt": "2026-12-16T19:45:39.164Z",
+    "contentHash": "ba0faa015e86b8c6aaff0b4cda507c2b29d5697a182e857d22ccc93ed69ce396",
+    "lastHarvestedAt": "2026-12-22T16:55:40.649Z",
     "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf"
   },
   "hf-edge0-audio8-tts-realistic-0.6b": {

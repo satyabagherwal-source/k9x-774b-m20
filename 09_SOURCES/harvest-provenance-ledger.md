@@ -21083,3 +21083,8 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `49a8c554` | Multi-dimensional audit evidence | 2026-12-22T16:25:51.987Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `96fa6a05` | Multi-dimensional audit evidence | 2026-12-22T16:25:53.634Z |
 | `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-12-22T16:40:30.400Z |
+| `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-22T16:55:40.649Z |
+| `learn-github-veirt-weathr` | `https://github.com/Veirt/weathr` | `65f0b15a` | Multi-dimensional audit evidence | 2026-12-22T16:55:42.849Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `d39a18ff` | Multi-dimensional audit evidence | 2026-12-22T16:55:51.790Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `04015731` | Multi-dimensional audit evidence | 2026-12-22T16:55:54.045Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e0e8e0b6` | Multi-dimensional audit evidence | 2026-12-22T16:55:58.513Z |

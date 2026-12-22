@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T16:40:48.940Z",
-  "total_records": 4637,
+  "last_updated": "2026-12-22T16:56:11.313Z",
+  "total_records": 4639,
   "domains": {
     "A": {
       "total": 57,
@@ -1653,7 +1653,7 @@
       ]
     },
     "F": {
-      "total": 217,
+      "total": 219,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1871,7 +1871,9 @@
         "domain_intelligence-design-intelligence-kubai087-kubai-icons-core-invariants",
         "domain_intelligence-design-intelligence-kubai087-kubai-icons-learnings-core-invariants",
         "DOM-F-1FDCF823",
-        "DOM-F-A6779D38"
+        "DOM-F-A6779D38",
+        "domain_intelligence-design-intelligence-veirt-weathr-core-invariants",
+        "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants"
       ]
     },
     "G": {
@@ -14330,8 +14332,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-research-knowledge-intelligence-atomicch.md",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-      "content_hash": "40d4aa9774b9ae6c89ebd653476a6a01af302ba063bf4c45192ad5a5ae16cf92",
-      "created_at": "2026-12-16T19:45:39.515Z"
+      "content_hash": "8f49ac5cdce9d4de5f7b3d851e8e599e43b67216643415633384f0f40b66445f",
+      "created_at": "2026-12-22T16:55:41.234Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-core-invariants",
@@ -14390,8 +14392,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
-      "content_hash": "d9e6a502892f74e1d1aa9ed76ef92cbf52387bd1935811d689c0640c0ed1516b",
-      "created_at": "2026-12-16T19:45:59.404Z"
+      "content_hash": "b6483d5b0222d2056f397df6219fa6323c45a0d3f30a9c2956eb089b9fe904f8",
+      "created_at": "2026-12-22T16:56:07.346Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants",
@@ -18400,8 +18402,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "39242282078a20f3ce1b5ececead31c6c621e1e5e64de1cff144ff255bca55e9",
-      "created_at": "2026-12-22T14:43:52.456Z"
+      "content_hash": "8ed983b2383fcdf257cb3c96cf0651ea780dd2033cb1f37b200495ff75a9e0ab",
+      "created_at": "2026-12-22T16:55:59.593Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -27180,8 +27182,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "c97d007a3832ee45c1223340b5aeccbbf28675052c0bfff727c964a9ffa5409f",
-      "created_at": "2026-12-17T17:24:32.332Z"
+      "content_hash": "f31e1a3bf44c22131932f86b2d74a3d0059017bc0e386d05257ce4eef2ae4c5e",
+      "created_at": "2026-12-22T16:55:55.084Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -46793,8 +46795,8 @@
       "title": "Architecture Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-architecture-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "ca8685e543b5236da64e0cb1ad4bb3e872413a48bb9f001a71fa226e97fe003a",
-      "created_at": "2026-12-09T23:25:20.034Z"
+      "content_hash": "1b7605bd893dc1c385668d001ac17f734fd5ad7b275e32c603ca86fbec0eaf6a",
+      "created_at": "2026-12-22T16:55:52.994Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -46802,8 +46804,8 @@
       "title": "Architecture Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-learnings-architecture-intelligence-authzed-spicedb-learnings-co.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "35577fcaa5488210f14132d5ce7b3985272af7ddfb3252e9463301fbbf564ad2",
-      "created_at": "2026-12-09T23:25:26.311Z"
+      "content_hash": "089c3600e6221b8a496257b57f5fd82cde054d6f0e24e5c495ee9ec53df34f8e",
+      "created_at": "2026-12-22T16:56:11.313Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-tml-d24-varloop-research-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-tml-d24-varloop-research-core-i",
@@ -83863,6 +83865,24 @@
       "repository": "fission-fission-learnings",
       "content_hash": "668d582b2ad44918ac9912d7ea4afdea66f3fe6289e2767ee8b4196f9725be8a",
       "created_at": "2026-12-22T15:41:04.858Z"
+    },
+    "domain_intelligence-design-intelligence-veirt-weathr-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-veirt-weathr-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: Veirt/weathr Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-veirt-weathr-design-intelligence-veirt-weathr-core-invariants.md",
+      "repository": "Veirt/weathr",
+      "content_hash": "1ae3c766fb19acc50265f0d03d75493b1f3cf4cfb7dff3250ccc3e00651af5b5",
+      "created_at": "2026-12-22T16:55:43.853Z"
+    },
+    "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: veirt-weathr-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-veirt-weathr-learnings-design-intelligence-veirt-weathr-learnings-core-invariant.md",
+      "repository": "veirt-weathr-learnings",
+      "content_hash": "c56e1cf3e0983d099c2914dc89ea9c8251f936b740c1bb587f93d6d81abdfce9",
+      "created_at": "2026-12-22T16:56:05.860Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T16:25:58.994Z",
+  "updated_at": "2026-12-22T16:56:10.044Z",
   "stats": {
-    "total_discovered": 21704,
-    "approved_pending_harvest": 20634,
+    "total_discovered": 21712,
+    "approved_pending_harvest": 20642,
     "harvested_count": 0,
     "rejected_count": 1070,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20584,
+      "COMMUNITY_AND_EXPERT": 20592,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -470030,6 +470030,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
         "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-E8C7400E6EC2": {
+      "id": "SRC-E8C7400E6EC2",
+      "url": "https://github.com/Veirt/weathr",
+      "title": "https://github.com/Veirt/weathr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T16:56:03.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/veirt-weathr-learnings.md",
+        "fileName": "veirt-weathr-learnings.md"
+      }
+    },
+    "SRC-847BD88106C1": {
+      "id": "SRC-847BD88106C1",
+      "url": "https://rustyard.store/",
+      "title": "https://rustyard.store/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T16:56:04.111Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/veirt-weathr-learnings.md",
+        "fileName": "veirt-weathr-learnings.md"
+      }
+    },
+    "SRC-A0F623CAC290": {
+      "id": "SRC-A0F623CAC290",
+      "url": "https://rustyard.store/apps/weathr",
+      "title": "https://rustyard.store/apps/weathr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T16:56:04.397Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/veirt-weathr-learnings.md",
+        "fileName": "veirt-weathr-learnings.md"
+      }
+    },
+    "SRC-2872644C3AE2": {
+      "id": "SRC-2872644C3AE2",
+      "url": "https://rustyard.store/badge.svg",
+      "title": "https://rustyard.store/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T16:56:04.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/veirt-weathr-learnings.md",
+        "fileName": "veirt-weathr-learnings.md"
+      }
+    },
+    "SRC-6AAEDAC33F6C": {
+      "id": "SRC-6AAEDAC33F6C",
+      "url": "https://app.codecov.io/gh/authzed/spicedb/pull/3604?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/authzed/spicedb/pull/3604?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T16:56:08.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-53E389A1F481": {
+      "id": "SRC-53E389A1F481",
+      "url": "https://github.com/lithammer/fuzzysearch",
+      "title": "https://github.com/lithammer/fuzzysearch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T16:56:09.213Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-FB8C7E6F6AD3": {
+      "id": "SRC-FB8C7E6F6AD3",
+      "url": "https://github.com/puzpuzpuz/xsync",
+      "title": "https://github.com/puzpuzpuz/xsync",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T16:56:09.754Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-E48FAC3FCC38": {
+      "id": "SRC-E48FAC3FCC38",
+      "url": "https://github.com/sourcegraph/jsonrpc2",
+      "title": "https://github.com/sourcegraph/jsonrpc2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T16:56:10.043Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
       }
     }
   }

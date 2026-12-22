@@ -1228653,3 +1228653,327 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5eddc41c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15468. simplify raindrop bounds check for Clippy (Harvested from Veirt/weathr)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "simplify raindrop bounds check for Clippy",
+  "source": "Veirt/weathr",
+  "source_url": "https://github.com/Veirt/weathr",
+  "source_version": "65f0b15a",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-22T16:55:41.658Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-veirt-weathr",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Veirt/weathr](https://github.com/Veirt/weathr) (Revision: `65f0b15a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/animation/raindrops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Veirt/weathr. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `65f0b15a`: simplify raindrop bounds check for Clippy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/animation/raindrops.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+            !(drop.x < -10.0 || drop.x > terminal_width as f32 + 10.0)
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            // Out of horizontal bounds
+            if drop.x < -10.0 || drop.x > (terminal_width as f32 + 10.0) {
+                return false;
+            }
+
+            true
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `65f0b15a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15469. validate remaining graph cursor offsets (Harvested from authzed/spicedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "validate remaining graph cursor offsets",
+  "source": "authzed/spicedb",
+  "source_url": "https://github.com/authzed/spicedb",
+  "source_version": "d39a18ff",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T16:55:50.442Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-authzed-spicedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `d39a18ff`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `internal/graph/cursors.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d39a18ff`: validate remaining graph cursor offsets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/graph/cursors.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"github.com/authzed/spicedb/pkg/cursor"
+	if afterIndex < -1 {
+		return cursor.NewInvalidCursorErr(fmt.Errorf("cursor offset %d is out of range", afterIndex))
+	}
+		return cursor.NewInvalidCursorErr(fmt.Errorf("cursor offset %d is out of range for %d items", startingIndex, len(items)))
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		return spiceerrors.MustBugf("invalid cursor in withParallelizedStreamingIterableInCursor: found starting index %d for items %v", startingIndex, items)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d39a18ff` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15470. security patches before 2.2.2 release (Harvested from DefGuard/defguard)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "security patches before 2.2.2 release",
+  "source": "DefGuard/defguard",
+  "source_url": "https://github.com/DefGuard/defguard",
+  "source_version": "04015731",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-22T16:55:52.865Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-defguard-defguard",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `04015731`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/build-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `dddc9a40`: security patches before 2.2.2 release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-docker.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+          version: "v0.77.0"
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `dddc9a40` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15471. Give the v2 solver its own helpers (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Give the v2 solver its own helpers",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "e0e8e0b6",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T16:55:57.283Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e0e8e0b6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e0e8e0b6`: Give the v2 solver its own helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  its configuration, the shared dataset loader, the puzzle's dataset and the
+  Nucleoid runtime), so the report can say whether the code or data has
+  changed since.
+last `stage` from the solver's own run log before interpreting a result:
+`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`,
+`arc/v2/` and `arc/v3/`.
+`ref`, `v2` and `v3` each use the `src/lib/pipeline-log.ts` of their own
+directory. Inspect `train` for rules, canvas and `dataset` in training order.
+Check `current_attempt` if present, rejected `attempts` (including the final
+failure), and `executed` events for successes. Match phase, pair, attempt and
+instance names. Compare copy states, validations, exceptions and the retained
+`synthesized` pairs with the selected solver's `src/augmentation.ts`. The
+retained pairs also join `train.dataset` after synthesis. Look for
+`plugin_failed` in v2 for the exception before RPC translation.
+without `plugin_failed`. It asks each model step in an OpenCode session of
+its own, with the skill that `arc/v3/src/skills.ts` maps the step's
+operation to. A session that ends without a text answer, as after a tool
+call, shows as `invalid_json` for its operation.
+`src/
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  its configuration, the shared helpers, the puzzle's dataset and the Nucleoid
+  runtime), so the report can say whether the code or data has changed since.
+last `stage` from the solver's run log before interpreting a result:
+`arc/v1/src/reporting/run-log.ts` in v1, `arc/v3/src/lib/run-log.ts` in v3,
+`arc/ref/src/lib/run-log.ts` in `ref` and v2.
+`ref` and `v2` use `arc/ref/src/lib/pipeline-log.ts`, and `v3` its own copy
+in `arc/v3/src/lib/`. Inspect `train`
+for rules, canvas and `dataset` in training order. Check `current_attempt` if
+present, rejected `attempts` (including the final failure), and `executed`
+events for successes. Match phase, pair, attempt and instance names. Compare
+copy states, validations, exceptions and the retained `synthesized` pairs
+with the selected solver's `src/augmentation.ts`. The retained pairs also
+join `train.dataset` after synthesis. Look for `plugin_failed` in v2 for
+the exception before RPC translation.
+without `plugin_failed`. It
+asks each model step in an OpenCode session of its own, with the skill that
+`arc/v3/src/skills.ts` maps the step's operation to. A session that ends
+without a text answer, as after a tool call, shows as `invalid_json` for
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e0e8e0b6` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T16:40:48.940Z",
-  "total_verified_learnings": 9388,
+  "last_updated": "2026-12-22T16:56:11.740Z",
+  "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39704,
+  "total_items": 39717,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224370,7 +224370,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
-      "content_hash": "e3c02b567e00da5720ca86e884f2182a5bbf98243604d3de41fdb898bfe3d688",
+      "content_hash": "ba0faa015e86b8c6aaff0b4cda507c2b29d5697a182e857d22ccc93ed69ce396",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -224379,7 +224379,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T19:45:38.831Z",
+      "verified_at": "2026-12-22T16:55:40.112Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224396,9 +224396,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
-      "content_hash": "40d4aa9774b9ae6c89ebd653476a6a01af302ba063bf4c45192ad5a5ae16cf92",
+      "content_hash": "8f49ac5cdce9d4de5f7b3d851e8e599e43b67216643415633384f0f40b66445f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T19:45:39.515Z"
+      "persisted_at": "2026-12-22T16:55:41.234Z"
     },
     "learn-github-dathere-qsv": {
       "learning_id": "learn-github-dathere-qsv",
@@ -225074,9 +225074,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9e6a502892f74e1d1aa9ed76ef92cbf52387bd1935811d689c0640c0ed1516b",
+      "content_hash": "b6483d5b0222d2056f397df6219fa6323c45a0d3f30a9c2956eb089b9fe904f8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T19:45:59.404Z"
+      "persisted_at": "2026-12-22T16:56:07.346Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-provablehq-snarkos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-provablehq-snarkos-learnings",
@@ -232651,8 +232651,8 @@
       "slug": "authzed-spicedb",
       "platform": "github",
       "source_url": "https://github.com/authzed/spicedb",
-      "source_version": "d036a892",
-      "content_hash": "b09755b2e35ecc6d18e95f2de5bdbc5de5e0d5b55e3164acc69405c4ae65229c",
+      "source_version": "d39a18ff",
+      "content_hash": "ccf1299555b67af75b05a19311bb1e62bce2d2b2b85dee3c950d878f6c652830",
       "dossier_path": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "promoted_rules": [
@@ -232775,6 +232775,11 @@
           "number": 14691,
           "title": "handle self consistently across lookups and schema operations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15469,
+          "title": "validate remaining graph cursor offsets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232782,7 +232787,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T23:15:48.184Z",
+      "verified_at": "2026-12-22T16:55:51.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238841,8 +238846,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "4f276180",
-      "content_hash": "326db49d806e472c6e4a44c961f6712c67ce00607792016ec36a044ff9560282",
+      "source_version": "e0e8e0b6",
+      "content_hash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239670,6 +239675,11 @@
           "number": 15455,
           "title": "Let /arc-loop run its paid attempts without asking for approval",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15471,
+          "title": "Give the v2 solver its own helpers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239677,7 +239687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T14:43:50.976Z",
+      "verified_at": "2026-12-22T16:55:57.916Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239731,10 +239741,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4f276180",
-      "content_hash": "3f91c02c57603688334d00c90f7bd323f4b0c857efbef89e1221688c380f3401",
+      "source_version": "e0e8e0b6",
+      "content_hash": "4b1d3a6792bb249a46b8c8fc98db3c9c867d5f25c6cd217d4857df195b0fad70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T14:43:53.304Z"
+      "persisted_at": "2026-12-22T16:56:00.400Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241940,10 +241950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4f276180",
-      "content_hash": "39242282078a20f3ce1b5ececead31c6c621e1e5e64de1cff144ff255bca55e9",
+      "source_version": "e0e8e0b6",
+      "content_hash": "8ed983b2383fcdf257cb3c96cf0651ea780dd2033cb1f37b200495ff75a9e0ab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:43:52.456Z"
+      "persisted_at": "2026-12-22T16:55:59.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -282602,8 +282612,8 @@
       "slug": "defguard-defguard",
       "platform": "github",
       "source_url": "https://github.com/DefGuard/defguard",
-      "source_version": "f1e8f744",
-      "content_hash": "717f9219c0ed15fd6b8f081993120f417fab1cf7b3315d027d5e6fe684a55290",
+      "source_version": "04015731",
+      "content_hash": "44bd162f19bade983f303fe9a859b96ca69fe216b3c6a42de135b3504ddef5ba",
       "dossier_path": "07_PROJECT_LEARNING/defguard-defguard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/defguard-defguard-learnings.md",
       "promoted_rules": [
@@ -282666,6 +282676,11 @@
           "number": 14476,
           "title": "OAuth fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15470,
+          "title": "security patches before 2.2.2 release",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282673,7 +282688,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T19:59:41.961Z",
+      "verified_at": "2026-12-22T16:55:53.517Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282715,10 +282730,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "repository": "DefGuard/defguard",
-      "source_version": "b6322f7e",
-      "content_hash": "c97d007a3832ee45c1223340b5aeccbbf28675052c0bfff727c964a9ffa5409f",
+      "source_version": "04015731",
+      "content_hash": "f31e1a3bf44c22131932f86b2d74a3d0059017bc0e386d05257ce4eef2ae4c5e",
       "domain_letter": "A",
-      "persisted_at": "2026-12-17T17:24:32.332Z"
+      "persisted_at": "2026-12-22T16:55:55.084Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard",
@@ -282727,10 +282742,10 @@
       "relative_path": "08_VERIFICATION/defguard-defguard-verification-protocol-empirical-defect-shield-for-defguard-def.md",
       "title": "Verification Protocol: Empirical Defect Shield for DefGuard/defguard",
       "repository": "DefGuard/defguard",
-      "source_version": "b6322f7e",
-      "content_hash": "5acf4f52cf1af27e7387b5e03ed4e184b57570daeabe90d8d36e41ddb9df5496",
+      "source_version": "04015731",
+      "content_hash": "8b86b097d3a9796187415ee29cca5fc30de0335ba9caa59bb93c5fa7bac2694e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:24:32.801Z"
+      "persisted_at": "2026-12-22T16:55:55.514Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -285644,9 +285659,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authzed-spicedb-learnings",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b64386912e6d3b3c3335bf52c40c6822a4ffd7347910476b9869107f560afd8e",
+      "content_hash": "a3908361523138b5d2259e12df31ef3d44933fdbf6a988463bf56cac966776df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T23:16:02.243Z"
+      "persisted_at": "2026-12-22T16:56:11.740Z"
     },
     "rule-8823": {
       "learning_id": "rule-8823",
@@ -370701,9 +370716,9 @@
       "title": "Architecture Intelligence: authzed-spicedb-learnings Core Invariants",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "35577fcaa5488210f14132d5ce7b3985272af7ddfb3252e9463301fbbf564ad2",
+      "content_hash": "089c3600e6221b8a496257b57f5fd82cde054d6f0e24e5c495ee9ec53df34f8e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T23:25:26.311Z"
+      "persisted_at": "2026-12-22T16:56:11.313Z"
     },
     "learn-huggingface-thinkingmachines-tml-d24-varloop-research": {
       "learning_id": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
@@ -373609,10 +373624,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4f276180",
-      "content_hash": "f3628152ae68d8343ac2fbedadc39ea3c5632afbe7ec343b7c8c92a399360e88",
+      "source_version": "e0e8e0b6",
+      "content_hash": "2a88008691b69f9935b8c488a3c47da6910644ee92e13c455b576dcf7d7841ee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:43:52.945Z"
+      "persisted_at": "2026-12-22T16:56:00.029Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -558189,6 +558204,191 @@
       "content_hash": "0224afd1afb991ae6295d0cad4a7be03834242393a65fc83a609db2c7942f64c",
       "domain_letter": "J",
       "persisted_at": "2026-12-22T16:26:02.819Z"
+    },
+    "learn-github-veirt-weathr": {
+      "learning_id": "learn-github-veirt-weathr",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Veirt/weathr",
+      "repository": "Veirt/weathr",
+      "slug": "veirt-weathr",
+      "platform": "github",
+      "source_url": "https://github.com/Veirt/weathr",
+      "source_version": "65f0b15a",
+      "content_hash": "8288f3ef2f77c1c164f2705cbe7dd4c1d087d499de5f2f7b82a6db3fc8a2e748",
+      "dossier_path": "07_PROJECT_LEARNING/veirt-weathr-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/veirt-weathr-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15468,
+          "title": "simplify raindrop bounds check for Clippy",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-22T16:55:42.348Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15468": {
+      "learning_id": "rule-15468",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15468,
+      "title": "simplify raindrop bounds check for Clippy",
+      "source_url": "https://github.com/Veirt/weathr",
+      "source_version": "65f0b15a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T16:55:42.348Z"
+    },
+    "candidate_directive-simplify-raindrop-bounds-check-for-clippy": {
+      "item_id": "candidate_directive-simplify-raindrop-bounds-check-for-clippy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3VUL-simplify-raindrop-bounds-check-for-clippy.md",
+      "title": "simplify raindrop bounds check for Clippy",
+      "repository": "veirt-weathr-learnings",
+      "source_version": "HEAD",
+      "content_hash": "26adbe85f652c746486190390a398d98728f9c16462f4a3fe298604e72708bdb",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-22T16:56:05.377Z"
+    },
+    "domain_intelligence-design-intelligence-veirt-weathr-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-veirt-weathr-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-veirt-weathr-design-intelligence-veirt-weathr-core-invariants.md",
+      "title": "Design Intelligence: Veirt/weathr Core Invariants",
+      "repository": "Veirt/weathr",
+      "source_version": "65f0b15a",
+      "content_hash": "1ae3c766fb19acc50265f0d03d75493b1f3cf4cfb7dff3250ccc3e00651af5b5",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-22T16:55:43.853Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-veirt-weathr": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-veirt-weathr",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/veirt-weathr-verification-protocol-empirical-defect-shield-for-veirt-weathr.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Veirt/weathr",
+      "repository": "Veirt/weathr",
+      "source_version": "65f0b15a",
+      "content_hash": "880c7f0d826b16349fb10f74e575b5e181c3c2cf3c3fd4d68f509943a738ddaf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T16:55:44.379Z"
+    },
+    "rule-15469": {
+      "learning_id": "rule-15469",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15469,
+      "title": "validate remaining graph cursor offsets",
+      "source_url": "https://github.com/authzed/spicedb",
+      "source_version": "d39a18ff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T16:55:51.073Z"
+    },
+    "candidate_directive-validate-remaining-graph-cursor-offsets": {
+      "item_id": "candidate_directive-validate-remaining-graph-cursor-offsets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-402K-validate-remaining-graph-cursor-offsets.md",
+      "title": "validate remaining graph cursor offsets",
+      "repository": "authzed-spicedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "539c1a29fb3519076e039862ab39fa4255983cb1685714d840a786921b4de469",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T16:56:10.844Z"
+    },
+    "rule-15470": {
+      "learning_id": "rule-15470",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15470,
+      "title": "security patches before 2.2.2 release",
+      "source_url": "https://github.com/DefGuard/defguard",
+      "source_version": "04015731",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T16:55:53.517Z"
+    },
+    "candidate_directive-security-patches-before-2-2-2-release": {
+      "item_id": "candidate_directive-security-patches-before-2-2-2-release",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3NJI-security-patches-before-2-2-2-release.md",
+      "title": "security patches before 2.2.2 release",
+      "repository": "DefGuard/defguard",
+      "source_version": "04015731",
+      "content_hash": "672da3d96a57c772201d399009e2ccdd72de843e2220b419837678f1d69200a0",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-22T16:55:54.608Z"
+    },
+    "rule-15471": {
+      "learning_id": "rule-15471",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15471,
+      "title": "Give the v2 solver its own helpers",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "e0e8e0b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T16:55:57.916Z"
+    },
+    "candidate_directive-give-the-v2-solver-its-own-helpers": {
+      "item_id": "candidate_directive-give-the-v2-solver-its-own-helpers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3R00-give-the-v2-solver-its-own-helpers.md",
+      "title": "Give the v2 solver its own helpers",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "e0e8e0b6",
+      "content_hash": "db9a3082763009a4d9dde97cc576ca26fd02fd80187e058ea2eaa4bdc111704f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T16:55:59.090Z"
+    },
+    "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-veirt-weathr-learnings-design-intelligence-veirt-weathr-learnings-core-invariant.md",
+      "title": "Design Intelligence: veirt-weathr-learnings Core Invariants",
+      "repository": "veirt-weathr-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c56e1cf3e0983d099c2914dc89ea9c8251f936b740c1bb587f93d6d81abdfce9",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-22T16:56:05.860Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-veirt-weathr-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-veirt-weathr-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/veirt-weathr-learnings-verification-protocol-empirical-defect-shield-for-veirt-w.md",
+      "title": "Verification Protocol: Empirical Defect Shield for veirt-weathr-learnings",
+      "repository": "veirt-weathr-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e8fc450ba91ee19f67247fb65f1c5f4e5ee45468bd6ffaa4aa17adda2ec9969",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T16:56:06.287Z"
     }
   },
   "ai-builder-brain": {

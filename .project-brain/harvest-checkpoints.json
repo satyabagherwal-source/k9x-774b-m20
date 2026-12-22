@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T16:40:30.411Z",
+  "last_updated": "2026-12-22T16:55:58.529Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "326db49d806e472c6e4a44c961f6712c67ce00607792016ec36a044ff9560282",
-      "verified_at": "2026-12-22T14:43:51.477Z",
+      "content_hash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
+      "verified_at": "2026-12-22T16:55:58.528Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T14:43:51.477Z"
+      "last_updated": "2026-12-22T16:55:58.528Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "cd237ee48403f3da619f4aa2a71bb829107b4527da31fa7c25097cf082849c19",
-      "verified_at": "2026-12-17T17:24:31.265Z",
+      "content_hash": "44bd162f19bade983f303fe9a859b96ca69fe216b3c6a42de135b3504ddef5ba",
+      "verified_at": "2026-12-22T16:55:54.058Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:24:31.265Z"
+      "last_updated": "2026-12-22T16:55:54.058Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "b09755b2e35ecc6d18e95f2de5bdbc5de5e0d5b55e3164acc69405c4ae65229c",
-      "verified_at": "2026-12-17T23:15:48.555Z",
+      "content_hash": "ccf1299555b67af75b05a19311bb1e62bce2d2b2b85dee3c950d878f6c652830",
+      "verified_at": "2026-12-22T16:55:51.807Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T23:15:48.555Z"
+      "last_updated": "2026-12-22T16:55:51.807Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -11391,14 +11391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-veirt-weathr",
-      "content_hash": "1c863deabf5b2775e370d2d956f2ea24db5ce0a7430f75e44b914850d9216cb6",
-      "verified_at": "2026-10-19T09:48:02.806Z",
+      "content_hash": "8288f3ef2f77c1c164f2705cbe7dd4c1d087d499de5f2f7b82a6db3fc8a2e748",
+      "verified_at": "2026-12-22T16:55:42.863Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T09:48:02.806Z"
+      "last_updated": "2026-12-22T16:55:42.863Z"
     },
     "LouisCAD/Splitties": {
       "repository": "LouisCAD/Splitties",
@@ -17541,14 +17541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-      "content_hash": "e3c02b567e00da5720ca86e884f2182a5bbf98243604d3de41fdb898bfe3d688",
-      "verified_at": "2026-12-16T19:45:39.179Z",
+      "content_hash": "ba0faa015e86b8c6aaff0b4cda507c2b29d5697a182e857d22ccc93ed69ce396",
+      "verified_at": "2026-12-22T16:55:40.661Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:45:39.179Z"
+      "last_updated": "2026-12-22T16:55:40.661Z"
     },
     "Edge0/Audio8-TTS-Realistic-0.6b": {
       "repository": "Edge0/Audio8-TTS-Realistic-0.6b",

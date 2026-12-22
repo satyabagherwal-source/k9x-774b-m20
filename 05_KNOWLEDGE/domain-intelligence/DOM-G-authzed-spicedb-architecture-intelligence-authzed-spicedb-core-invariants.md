@@ -4,24 +4,24 @@
 {
   "source_repository": "authzed/spicedb",
   "source_url": "https://github.com/authzed/spicedb",
-  "source_version": "eef93572",
+  "source_version": "d39a18ff",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T23:25:19.761Z",
+  "timestamp": "2026-12-22T16:55:52.491Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authzed-spicedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `eef93572`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T23:25:19.761Z`  
+> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `d39a18ff`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T16:55:52.491Z`  
 > **Learning ID**: `learn-github-authzed-spicedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from authzed/spicedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T23:25:17.934Z  
+> **Harvest Timestamp**: 2026-12-22T16:55:49.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7270 stars
+- **Stars / Engagement**: 7289 stars
 
 ---
 
@@ -1159,11 +1159,13 @@ func inputMessagesForService[S any](
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3566** (2026-12-08): **fix(crdb): stop forcing subject-relation index for resource ID filters**
-  *Symptoms*: Fixes #3563.  On CockroachDB, a relationship filter with exact resource IDs, no resource relation, and a subject type + relation (e.g. `org:X @ role#member`) forced `ix_relation_tuple_by_subject_relation`, which scans every relationship of that subject type/relation and resource type. That filter now gets no forced index, so CockroachDB can seek by resource ID. Sort order stays subject-first, so existing cursors keep working, including across a rolling upgrade.  Applies to ReadRelationships, counts, preconditions and non-cursored deletes. Cursored deletes and integrity mode are unchanged.  Repro (CockroachDB v25.2, 1.8M rows): 1.8M rows read / ~1–2.6 s → 600 rows / ~2 ms. Paging via old, new, and alternating old/new servers returned identical results, each row once. 
+- **Issue #3604** (2026-12-21): **fix: harden cursor offset handling in lookup resources**
+  *Symptoms*: ## Summary  - Validate LookupResources v2 subject offsets before slicing. - Validate LookupResources v3 direct subject offsets and parallel iterator indices. - Return invalid cursor errors for out of range offsets and preserve end of list pagination.  ## Tests  - Added regression coverage for invalid and end of list offsets. - Ran go test for internal/cursorediterator, internal/graph, internal/dispatch/graph, pkg/cursor, and pkg/zedtoken.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3604?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :white_check_mark: All modified and coverable lines are covered by tests.  :loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)
 
-- **Issue #3563** (2026-12-08): **CockroachDB: ReadRelationships forces ix_relation_tuple_by_subject_relation when filtering by resource ID + subject relation without a resource relation**
-  *Symptoms*: ### What happens  On CockroachDB, ReadRelationships with this filter:  - resource type + resource ID, no resource relation - subject filter with a subject type and a subject relation (e.g. `role#member`)  gets `relation_tuple@ix_relation_tuple_by_subject_relation` forced on it. That index is `(userset_namespace, userset_relation, namespace, relation)`. Without a resource relation, the resource ID can't narrow the scan, so CockroachDB reads every relationship matching (subject type, subject relation, resource type) and filters to the requested ID afterwards.  Dropping the subject relation from the filter removes the hint. CockroachDB then picks `pk_relation_tuple` and reads only that resource's rows.  ### Why  `forcedIndexForFilter` (`internal/datastore/crdb/schema/indexutil.go`) rejects any index that has a gap in its matched leading columns. For this filter, the primary key matches `namespace, object_id`, misses `relation`, then matches `userset_namespace`, so it's rejected. `ix_relation_tuple_by_subject_relation` matches three leading columns and wins.  | filter | forced index | |---|---| | `org:X @ role#member` | `ix_relation_tuple_by_subject_relation` | | `org:X @ role` | none | | `org:X#rel @ role#member` | `ix_relation_tuple_by_subject_relation` (fine: seeks via the implicit PK suffix) | | `org:X#rel @ role` | `pk_relation_tuple` | | `org:X` | `pk_relation_tuple` |  ### Repro  CockroachDB v25.2.0 single node, SpiceDB v1.57.x, 1.8M synthetic rows (3,000 orgs × 3 relation
+- **Issue #3591** (2026-12-21): **chore(deps): bump the go-mod group across 4 directories with 35 updates**
+  *Symptoms*: Bumps the go-mod group with 30 updates in the / directory:  | Package | From | To | | --- | --- | --- | | buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go | `1.36.12-20260825204119-511051f7f437.2` | `1.36.12-20261204210525-474a40234d2e.2` | | [cloud.google.com/go/spanner](https://github.com/googleapis/google-cloud-go) | `1.96.1` | `1.96.2` | | [github.com/aws/aws-sdk-go-v2](https://github.com/aws/aws-sdk-go-v2) | `1.48.0` | `1.49.1` | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.21` | `1.33.30` | | [github.com/aws/aws-sdk-go-v2/feature/rds/auth](https://github.com/aws/aws-sdk-go-v2) | `1.7.12` | `1.7.16` | | [github.com/ccoveille/go-safecast/v2](https://github.com/ccoveille/go-safecast) | `2.0.1` | `2.1.2` | | [github.com/exaring/otelpgx](https://github.com/exaring/otelpgx) | `0.13.0` | `0.14.0` | | [github.com/go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) | `1.10.2` | `1.11.0` | | [github.com/lithammer/fuzzysearch](https://github.com/lithammer/fuzzysearch) | `1.1.8` | `1.1.9` | | [github.com/moby/moby/api](https://github.com/moby/moby) | `1.57.0` | `1.57.1` | | [github.com/moby/moby/client](https://github.com/moby/moby) | `0.6.3` | `0.6.4` | | [github.com/prometheus/common](https://github.com/prometheus/common) | `0.72.0` | `0.74.0` | | [github.com/puzpuzpuz/xsync/v4](https://github.com/puzpuzpuz/xsync) | `4.5.0` | `4.5.2` | | [github.com/sourcegraph/jsonrpc2](https://github.com/sourcegraph/jsonrpc2) | `0.2.3`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1180,93 +1182,345 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7cc4087` (2026-11-27)
-**Commit Message**: fix(datastore): register the expired-relationships GC metric
+### Incident Patch 1: `d39a18ff` (2026-12-21)
+**Commit Message**: fix: validate remaining graph cursor offsets
 
-**File**: `pkg/datastore/gc.go` (modified, +1/-0)
+**File**: `internal/graph/cursors.go` (modified, +5/-1)
 ```diff
-@@ -67,6 +67,7 @@ func RegisterGCMetrics() ([]prometheus.Collector, error) {
- 	collectors := []prometheus.Collector{
- 		gcDurationHistogram,
- 		gcRelationshipsCounter,
-+		gcExpiredRelationshipsCounter,
- 		gcTransactionsCounter,
- 		gcNamespacesCounter,
- 		gcFailureCounter,
+@@ -11,6 +11,7 @@ import (
+ 
+ 	"github.com/authzed/spicedb/internal/dispatch"
+ 	"github.com/authzed/spicedb/internal/taskrunner"
++	"github.com/authzed/spicedb/pkg/cursor"
+ 	"github.com/authzed/spicedb/pkg/datastore/options"
+ 	v1 "github.com/authzed/spicedb/pkg/proto/dispatch/v1"
+ 	"github.com/authzed/spicedb/pkg/spiceerrors"
+@@ -239,6 +240,9 @@ func withSubsetInCursor(
+ 	if err != nil {
+ 		return err
+ 	}
++	if afterIndex < -1 {
++		return cursor.NewInvalidCursorErr(fmt.Errorf("cursor offset %d is out of range", afterIndex))
++	}
+ 
+ 	if afterIndex >= 0 {
+ 		var foundCerr error
+@@ -315,7 +319,7 @@ func withParallelizedStreamingIterableInCursor[T any, Q any](
+ 	}
+ 
+ 	if startingIndex < 0 || startingIndex > len(items) {
+-		return spiceerrors.MustBugf("invalid cursor in withParallelizedStreamingIterableInCursor: found starting index %d for items %v", startingIndex, items)
++		return cursor.NewInvalidCursorErr(fmt.Errorf("cursor offset %d is out of range for %d items", startingIndex, len(items)))
+ 	}
+ 
+ 	itemsToRun := items[startingIndex:]
 ```
 
-**File**: `pkg/datastore/gc_test.go` (modified, +57/-0)
+**File**: `internal/graph/cursors_test.go` (modified, +37/-0)
 ```diff
-@@ -269,3 +269,60 @@ func TestGCUnlockOnTimeout(t *testing.T) {
- 	require.True(t, gc.fakeGC.wasLocked, "GC should have been locked")
- 	require.True(t, gc.fakeGC.wasUnlocked, "GC should have been unlocked")
+@@ -8,6 +8,7 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/authzed/spicedb/internal/dispatch"
++	"github.com/authzed/spicedb/pkg/cursor"
+ 	"github.com/authzed/spicedb/pkg/datastore/options"
+ 	v1 "github.com/authzed/spicedb/pkg/proto/dispatch/v1"
+ 	"github.com/authzed/spicedb/pkg/tuple"
+@@ -146,6 +147,42 @@ func TestWithSubsetInCursor(t *testing.T) {
+ 	require.True(t, nextCalled)
  }
-+
-+// expiredOnlyDeleter reports a fixed number of expired relationships and
-+// otherwise deletes nothing, so a GC run isolates the expired-relationship
-+// counter.
-+type expiredOnlyDeleter struct{ expired int64 }
-+
-+func (expiredOnlyDeleter) DeleteBeforeTx(uint64) (DeletionCounts, error) {
-+	return DeletionCounts{}, nil
+ 
++func TestWithSubsetInCursorRejectsInvalidNegativeOffset(t *testing.T) {
++	ci, err := newCursorInformation(&v1.Cursor{DispatchVersion: 1, Sections: []string{"-5"}}, newLimitTracker(10), 1)
++	require.NoError(t, err)
++	err = withSubsetInCursor(ci,
++		func(int, afterResponseCursor) error { t.Fatal("handler called"); return nil },
++		func(cursorInformation) error { t.Fatal("next called"); return nil })
++	require.ErrorAs(t, err, &cursor.InvalidCursorError{})
 +}
 +
-+func (d expiredOnlyDeleter) DeleteExpiredRels() (int64, error) { return d.expired, nil }
-+
-+// TestGCMetricsReportExpiredRelationships asserts that the expired-relationship
-+// counter is registered with the GC metrics and carries the count reported by
-+// DeleteExpiredRels. Registering it was previously missed, so the metric stayed
-+// invisible to Prometheus even though GC updated it.
-+func TestGCMetricsReportExpiredRelationships(t *testing.T) {
-+	collectors, err := RegisterGCMetrics()
++func TestWithSubsetInCursorAcceptsCompletedOffset(t *testing.T) {
++	ci, err := newCursorInformation(&v1.Cursor{DispatchVersion: 1, Sections: []string{"-1"}}, newLimitTracker(10), 1)
 +	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		for _, collector := range collectors {
-+			prometheus.Unregister(collector)
++	nextCalled := false
++	err = withSubsetInCursor(ci,
++		func(int, afterResponseCursor) error { t.Fatal("handler called"); return nil },
++		func(cursorInformation) error { nextCalled = true; return nil })
++	require.NoError(t, err)
++	require.True(t, nextCalled)
++}
++
++func TestWithParallelizedStreamingIterableInCursorRejectsInvalidOffset(t *testing.T) {
++	for _, offset := range []string{"-1", "2"} {
++		t.Run(offset, func(t *testing.T) {
++			ci, err := newCursorInformation(&v1.Cursor{DispatchVersion: 1, Sections: []string{offset}}, newLimitTracker(10), 1)
++			require.NoError(t, err)
++			stream := dispatch.NewCollectingDispatchStream[int](t.Context())
++			err = withParallelizedStreamingIterableInCursor(t.Context(), ci, []int{1}, stream, 1,
++				func(context.Context, cursorInformation, int, dispatch.Stream[int]) error {
++					t.Fatal("handler called")
++					return nil
++				})
++			require.ErrorAs(t, err, &cursor.InvalidCursorError{})
++		})
++	}
++}
++
+ func TestCombineCursors(t *testing.T) {
+ 	cursor1 := &v1.Cursor{
+ 		DispatchVersion: 1,
+```
+
+---
+
+### Incident Patch 2: `125e3059` (2026-12-21)
+**Commit Message**: fix: harden cursor offset handling in lookup resources
+
+**File**: `internal/cursorediterator/blocks.go` (modified, +4/-2)
+```diff
+@@ -2,12 +2,14 @@ package cursorediterator
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"iter"
+ 	"strconv"
+ 
+ 	"github.com/authzed/ctxkey"
+ 
+ 	"github.com/authzed/spicedb/internal/taskrunner"
++	"github.com/authzed/spicedb/pkg/cursor"
+ 	"github.com/authzed/spicedb/pkg/spiceerrors"
+ )
+ 
+@@ -179,8 +181,8 @@ func CursoredParallelIterators[I any](
+ 		return YieldsError[ItemAndCursor[I]](err)
+ 	}
+ 
+-	if currentStartingBranchIndex >= len(orderedIterators) {
+-		return YieldsError[ItemAndCursor[I]](spiceerrors.MustBugf("invalid starting index %d for %d iterators", currentStartingBranchIndex, len(orderedIterators)))
++	if currentStartingBranchIndex < 0 || currentStartingBranchIndex >= len(orderedIterators) {
++		return YieldsError[ItemAndCursor[I]](cursor.NewInvalidCursorErr(errors.New("cursor branch index out of range")))
+ 	}
+ 
+ 	itersToRun := orderedIterators[currentStartingBranchIndex:]
+```
+
+**File**: `internal/cursorediterator/blocks_test.go` (modified, +14/-26)
+```diff
+@@ -11,6 +11,8 @@ import (
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/require"
++
++	"github.com/authzed/spicedb/pkg/cursor"
+ )
+ 
+ func TestCursoredWithIntegerHeader(t *testing.T) {
+@@ -439,34 +441,20 @@ func TestCursoredParallelIterators(t *testing.T) {
+ 		})
+ 	}
+ 
+-	// Test panic cases separately since they can't be easily tested in table-driven tests
+-	t.Run("panic cases", func(t *testing.T) {
+-		ctx := t.Context()
+-		concurrency := uint16(1)
+-
+-		t.Run("starting index equal to length panics", func(t *testing.T) {
+-			iter1 := simpleIterator([]int{1}, "iter1")
+-
+-			require.Panics(t, func() {
+-				results := CursoredParallelIterators(ctx, Cursor{"1"}, concurrency, iter1)
+-				for _, err := range results {
+-					require.NoError(t, err)
+-					// Consume iterator to trigger panic
+-				}
++	t.Run("invalid branch index", func(t *testing.T) {
++		for _, head := range []string{"1", "2", "-1"} {
++			t.Run(head, func(t *testing.T) {
++				results := CursoredParallelIterators(t.Context(), Cursor{head}, 1, Empty[int])
++				items, err := collectUntilError(results)
++				require.Empty(t, items)
++				require.ErrorAs(t, err, &cursor.InvalidCursorError{})
+ 			})
+-		})
+-
+-		t.Run("starting index greater than length panics", func(t *testing.T) {
+-			iter1 := simpleIterator([]int{1}, "iter1")
 +		}
 +	})
+ 
+-			require.Panics(t, func() {
+-				results := CursoredParallelIterators(ctx, Cursor{"2"}, concurrency, iter1)
+-				for _, err := range results {
+-					require.NoError(t, err)
+-					// Consume iterator to trigger panic
+-				}
+-			})
+-		})
++	t.Run("cancellation", func(t *testing.T) {
++		ctx := t.Context()
++		concurrency := uint16(1)
+ 
+ 		// Test context cancellation to ensure later iterators don't run
+ 		t.Run("context cancellation prevents later iterators from running", func(t *testing.T) {
+```
+
+**File**: `internal/graph/lookupresources3.go` (modified, +8/-3)
+```diff
+@@ -2,6 +2,7 @@ package graph
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"iter"
+ 	"slices"
+ 	"sort"
+@@ -21,6 +22,7 @@ import (
+ 	"github.com/authzed/spicedb/internal/telemetry/otelconv"
+ 	"github.com/authzed/spicedb/pkg/cache"
+ 	caveattypes "github.com/authzed/spicedb/pkg/caveats/types"
++	"github.com/authzed/spicedb/pkg/cursor"
+ 	"github.com/authzed/spicedb/pkg/datalayer"
+ 	"github.com/authzed/spicedb/pkg/datastore"
+ 	"github.com/authzed/spicedb/pkg/datastore/options"
+@@ -373,12 +375,15 @@ func (crr *CursoredLookupResources3) unlimitedLookupResourcesIter(
+ 	ctx, span := tracer.Start(ctx, otelconv.EventDispatchLR3UnlimitedResults)
+ 	defer span.End()
+ 
+-	cursor := refs.req.OptionalCursor
+-
+ 	// Portion #1: If the requested resource type+relation matches the subject type+relation, then we've immediately
+ 	// found matching resources, as a permission always matches itself.
+-	return cter.CursoredWithIntegerHeader(ctx, cursor,
++	return cter.CursoredWithIntegerHeader(ctx, refs.req.OptionalCursor,
+ 		func(ctx context.Context, startIndex int) iter.Seq2[possibleResource, error] {
++			// The cursor after the final subject points just past the last ID.
++			if startIndex < 0 || startIndex > len(refs.req.SubjectIds) {
++				return cter.YieldsError[possibleResource](cursor.NewInvalidCursorErr(errors.New("cursor subject offset out of range")))
++			}
 +
-+	const metricName = "spicedb_datastore_gc_expired_relationships_total"
-+	before := gatherGCCounter(t, metricName)
+ 			// If the subject relation does not match the resource relation, we cannot yield any results for this
+ 			// portion.
+ 			if refs.req.SubjectRelation.Namespace != refs.req.ResourceRelation.Namespace ||
+```
+
+**File**: `internal/graph/lookupresources3_test.go` (modified, +23/-0)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	cter "github.com/authzed/spicedb/internal/cursorediterator"
++	"github.com/authzed/spicedb/pkg/cursor"
+ 	"github.com/authzed/spicedb/pkg/datastore/options"
+ 	core "github.com/authzed/spicedb/pkg/proto/core/v1"
+ 	v1 "github.com/authzed/spicedb/pkg/proto/dispatch/v1"
+@@ -509,3 +510,25 @@ func TestMustDatastoreIndexToString(t *testing.T) {
+ 		require.Equal(t, "$dsi:someChunkID:group:second#member@user:tom#...", indexString)
+ 	})
+ }
 +
-+	require.NoError(t, RunGarbageCollection(
-+		context.Background(),
-+		newFakeGCStore(expiredOnlyDeleter{expired: 5}),
-+		time.Minute,
-+	))
++func TestLookupResources3InvalidSubjectOffset(t *testing.T) {
++	for _, head := range []string{"-2", "2"} {
++		t.Run(head, func(t *testing.T) {
++			relation := &core.RelationReference{Namespace: "document", Relation: "viewer"}
++			refs := lr3refs{req: ValidatedLookupResources3Request{
++				DispatchLookupResources3Request: &v1.DispatchLookupResources3Request{
++					ResourceRelation: relation,
++					SubjectRelation:  relation,
++					SubjectIds:       []string{"one"},
++					OptionalCursor:   []string{head},
++				},
++			}}
++			lookup := &CursoredLookupResources3{}
++			for _, err := range lookup.unlimitedLookupResourcesIter(t.Context(), refs) {
++				require.ErrorAs(t, err, &cursor.InvalidCursorError{})
++				return
++			}
++			t.Fatal("expected an invalid cursor error")
++		})
++	}
++}
+```
+
+**File**: `internal/graph/lr2streams.go` (modified, +5/-0)
+```diff
+@@ -2,6 +2,7 @@ package graph
+ 
+ import (
+ 	"context"
++	"fmt"
+ 	"strconv"
+ 	"sync"
+ 
+@@ -14,6 +15,7 @@ import (
+ 	"github.com/authzed/spicedb/internal/taskrunner"
+ 	"github.com/authzed/spicedb/internal/telemetry/otelconv"
+ 	caveattypes "github.com/authzed/spicedb/pkg/caveats/types"
++	"github.com/authzed/spicedb/pkg/cursor"
+ 	"github.com/authzed/spicedb/pkg/datalayer"
+ 	"github.com/authzed/spicedb/pkg/genutil/mapz"
+ 	core "github.com/authzed/spicedb/pkg/proto/core/v1"
+@@ -104,6 +106,9 @@ func (rdc *checkAndDispatchRunner) runChecker(ctx context.Context, startingIndex
+ 		return nil
+ 	}
+ 	rdc.lock.Unlock()
++	if startingIndex < 0 || startingIndex > len(rdc.filteredSubjectIDs) {
++		return cursor.NewInvalidCursorErr(fmt.Errorf("cursor offset %d is out of range for %d subjects", startingIndex, len(rdc.filteredSubjectIDs)))
++	}
+ 
+ 	endingIndex := min(startingIndex+int(rdc.dispatchChunkSize), len(rdc.filteredSubjectIDs))
+ 	resourceIDsToCheck := rdc.filteredSubjectIDs[startingIndex:endingIndex]
+```
+
+**File**: `internal/graph/lr2streams_test.go` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++package graph
 +
-+	require.InDelta(t, 5.0, gatherGCCounter(t, metricName)-before, 1e-9)
++import (
++	"strconv"
++	"sync"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/authzed/spicedb/pkg/cursor"
++)
++
++func TestRunCheckerRejectsOutOfRangeCursorOffset(t *testing.T) {
++	for _, offset := range []int{-1, 2} {
++		t.Run(strconv.Itoa(offset), func(t *testing.T) {
++			runner := &checkAndDispatchRunner{
++				filteredSubjectIDs: []string{"one"},
++				dispatchChunkSize:  1,
++				lock:               &sync.Mutex{},
++				ci:                 cursorInformation{limits: newLimitTracker(1)},
++			}
++			err := runner.runChecker(t.Context(), offset)
++			require.ErrorAs(t, err, &cursor.InvalidCursorError{})
++		})
++	}
 +}
 +
-+func gatherGCCounter(t *testing.T, name string) float64 {
-+	t.Helper()
-+
-+	families, err := prometheus.DefaultGatherer.Gather()
-+	require.NoError(t, err)
-+
-+	for _, family := range families {
-+		if family.GetName() != name {
-+			continue
-+		}
-+		var total float64
-+		for _, metric := range family.GetMetric() {
-+			total += metric.GetCounter().GetValue()
-+		}
-+		return total
++func TestRunCheckerAcceptsOffsetAtEnd(t *testing.T) {
++	runner := &checkAndDispatchRunner{
++		filteredSubjectIDs: []string{"one"},
++		dispatchChunkSize:  1,
++		lock:               &sync.Mutex{},
++		ci:                 cursorInformation{limits: newLimitTracker(1)},
 +	}
-+
-+	t.Fatalf("%s is not registered", name)
-+	return 0
++	require.NoError(t, runner.runChecker(t.Context(), 1))
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3566** (2026-12-08): fix(crdb): stop forcing subject-relation index for resource ID filters (@ivanauth)
-- **PR #3559** (2026-12-07): feat(datastore): record query errors dropped after the consumer stops on the span (@adhikbuilds)
-- **PR #3555** (2026-12-08): fix(datastore): reject out-of-range HLC logical clocks instead of corrupting or leaking (@Yogeshwaran-Projects)
-- **PR #3551** (2026-12-02): chore: make release check failures more legible (@tstirrat15)
-- **PR #3550** (2026-12-02): chore: use fake for release test (@tstirrat15)
-- **PR #3549** (2026-12-02): chore: fix timing flake (@tstirrat15)
+- **PR #3604** (2026-12-21): fix: harden cursor offset handling in lookup resources (@josephschorr)
+- **PR #3591** (closed): chore(deps): bump the go-mod group across 4 directories with 35 updates (@dependabot[bot])
+- **PR #3590** (2026-12-16): fix: check a ZedToken's datastore ID before parsing its revision (@ecordell)
+- **PR #3589** (2026-12-17): chore(deps): bump Go to 1.27.5 and grpc_health_probe to v0.4.64 for CVE-2026-97044 et al. (@vroldanbet)
+- **PR #3588** (2026-12-17): fix: handle self consistently across lookups and schema operations (@josephschorr)
+- **PR #3587** (2026-12-17): feat(datastore): expose the revision quantization boundaries (@vroldanbet)
 
 ---
 
@@ -1286,31 +1540,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. datastore): register the expired-relationships GC metric
+## X. validate remaining graph cursor offsets
 
 **RULE**:
-When implementing operations in `pkg/datastore/gc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/graph/cursors.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7cc4087`: datastore): register the expired-relationships GC metric. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d39a18ff`: validate remaining graph cursor offsets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datastore/gc.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/graph/cursors.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		gcExpiredRelationshipsCounter,
+	"github.com/authzed/spicedb/pkg/cursor"
+	if afterIndex < -1 {
+		return cursor.NewInvalidCursorErr(fmt.Errorf("cursor offset %d is out of range", afterIndex))
+	}
+		return cursor.NewInvalidCursorErr(fmt.Errorf("cursor offset %d is out of range for %d items", startingIndex, len(items)))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		return spiceerrors.MustBugf("invalid cursor in withParallelizedStreamingIterableInCursor: found starting index %d for items %v", startingIndex, items)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7cc4087` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d39a18ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T16:40:41.604Z",
-    "lastVerified": "2026-12-22T16:40:41.604Z",
+    "lastChecked": "2026-12-22T16:56:03.356Z",
+    "lastVerified": "2026-12-22T16:56:03.356Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -331,22 +331,21 @@
     "lastVerified": "2026-12-22T00:56:21.823Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T15:40:56.709Z",
-    "lastVerified": "2026-12-22T15:40:56.709Z",
+    "lastChecked": "2026-12-22T16:55:56.084Z",
+    "lastVerified": "2026-12-22T16:55:56.084Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "326db49d806e472c6e4a44c961f6712c67ce00607792016ec36a044ff9560282",
+    "contentHash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4f276180"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -792,22 +791,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "defguard-defguard": {
-    "name": "defguard",
+    "name": "DefGuard/defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T07:21:51.100Z",
-    "lastVerified": "2026-12-22T07:21:51.100Z",
+    "lastChecked": "2026-12-22T16:55:51.459Z",
+    "lastVerified": "2026-12-22T16:55:51.459Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
-    "contentHash": "cd237ee48403f3da619f4aa2a71bb829107b4527da31fa7c25097cf082849c19",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "44bd162f19bade983f303fe9a859b96ca69fe216b3c6a42de135b3504ddef5ba",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b6322f7e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -2498,22 +2496,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "authzed-spicedb": {
-    "name": "spicedb",
+    "name": "authzed/spicedb",
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T12:00:32.952Z",
-    "lastVerified": "2026-12-21T12:00:32.952Z",
+    "lastChecked": "2026-12-22T16:55:49.267Z",
+    "lastVerified": "2026-12-22T16:55:49.267Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "b09755b2e35ecc6d18e95f2de5bdbc5de5e0d5b55e3164acc69405c4ae65229c",
+    "contentHash": "ccf1299555b67af75b05a19311bb1e62bce2d2b2b85dee3c950d878f6c652830",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d036a892"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rosenpass-rosenpass": {
     "name": "rosenpass",
@@ -4384,9 +4381,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-21T07:59:13.874Z",
+    "lastChecked": "2026-12-22T16:55:49.294Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-21T07:59:13.874Z"
+    "lastVerified": "2026-12-22T16:55:49.294Z"
   },
   "kucherenko-jscpd": {
     "name": "jscpd",
@@ -8205,11 +8202,21 @@
     "revisionIdentifier": "ef49367c"
   },
   "veirt-weathr": {
-    "name": "weathr",
+    "name": "Veirt/weathr",
     "officialUrl": "https://github.com/Veirt/weathr",
-    "lastChecked": "2026-12-20T22:34:49.714Z",
-    "revisionIdentifier": "7d403a0c",
-    "lastVerified": "2026-12-20T22:34:49.714Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-22T16:55:40.321Z",
+    "lastVerified": "2026-12-22T16:55:40.321Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-veirt-weathr",
+    "contentHash": "8288f3ef2f77c1c164f2705cbe7dd4c1d087d499de5f2f7b82a6db3fc8a2e748",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
     "name": "Phocinae/Phocinae-Largha-150M-v1",
@@ -11585,9 +11592,9 @@
   "kartiklabhshetwar-better-shot": {
     "name": "better-shot",
     "officialUrl": "https://github.com/KartikLabhshetwar/better-shot",
-    "lastChecked": "2026-12-19T03:48:52.856Z",
+    "lastChecked": "2026-12-22T16:55:42.300Z",
     "revisionIdentifier": "0e005e9c",
-    "lastVerified": "2026-12-19T03:48:52.856Z"
+    "lastVerified": "2026-12-22T16:55:42.300Z"
   },
   "mozilla-readability": {
     "name": "readability",
@@ -13912,12 +13919,12 @@
     "officialUrl": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T19:45:38.194Z",
-    "lastVerified": "2026-12-16T19:45:38.194Z",
+    "lastChecked": "2026-12-22T16:55:39.346Z",
+    "lastVerified": "2026-12-22T16:55:39.346Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-    "contentHash": "e3c02b567e00da5720ca86e884f2182a5bbf98243604d3de41fdb898bfe3d688",
+    "contentHash": "ba0faa015e86b8c6aaff0b4cda507c2b29d5697a182e857d22ccc93ed69ce396",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

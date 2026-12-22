@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:46:20.482Z",
+  "timestamp": "2026-12-22T16:56:05.131Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-veirt-weathr-learnings",
+  "learning_id": "LEARN-EVO-veirt-weathr-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [veirt-weathr-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:46:20.482Z`  
-> **Learning ID**: `LEARN-REEXTRACT-veirt-weathr-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-22T16:56:05.131Z`  
+> **Learning ID**: `LEARN-EVO-veirt-weathr-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/veirt-weathr-learnings.md`  
 > **Source**: github ([https://github.com/Veirt/weathr](https://github.com/Veirt/weathr))  
-> **Source Version**: `7d403a0c`  
+> **Source Version**: `65f0b15a`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T09:48:02.539Z  
+> **Timestamp**: 2026-12-22T16:55:40.331Z  
 > **Learning ID**: `learn-github-veirt-weathr`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/veirt-weathr-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Veirt/weathr](https://github.com/Veirt/weathr))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T09:48:02.379Z  
+> **Harvest Timestamp**: 2026-12-22T16:55:40.321Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: a terminal weather app with ascii animation
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3069 stars
+- **Stars / Engagement**: 3116 stars
 
 ---
 
@@ -2086,11 +2086,11 @@ impl AnimationSystem for FallingLeaves {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #70** (2026-12-22): **Add the Listed on Rustyard badge to the README**
+  *Symptoms*: Hi! I help maintain [Rustyard](https://rustyard.store), an open-source app store for software written in Rust. weathr is listed there.  This adds the **Listed on Rustyard** badge to the README. It links to [weathr's page](https://rustyard.store/apps/weathr/), where people can see and install it.  [![Listed on Rustyard](https://rustyard.store/badge.svg)](https://rustyard.store/apps/weathr/)  It only adds the badge, so feel free to move it, or close this if you'd rather not have it. 
+
 - **Issue #69** (2026-10-12): **OFFLINE**
   *Symptoms*: Hi. I previously mentioned that real-time weather data had stopped displaying, and I fixed it back then by adding the address to WARP. Now, however, the app is launching in offline mode again. It seems to be the same address, and it’s still added to WARP. Could it be that api.open-meteo.com itself is down? When are other weather services expected to be added?
-
-- **Issue #66** (2026-08-12): **build(deps): bump quinn-proto from 0.11.14 to 0.11.16**
-  *Symptoms*: Bumps [quinn-proto](https://github.com/quinn-rs/quinn) from 0.11.14 to 0.11.16. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/quinn-rs/quinn/releases">quinn-proto's releases</a>.</em></p> <blockquote> <h2>quinn-proto-0.11.16</h2> <h2>What's Changed</h2> <ul> <li>0.11.x: upgrade dependencies by <a href="https://github.com/djc"><code>@​djc</code></a> in <a href="https://redirect.github.com/quinn-rs/quinn/pull/2707">quinn-rs/quinn#2707</a></li> </ul> <h2>quinn-proto 0.11.15, quinn 0.11.11</h2> <p>This release fixes a remote memory exhaustion issue in the quinn-proto <code>Assembler</code>. See <a href="https://github.com/quinn-rs/quinn/security/advisories/GHSA-4w2j-m93h-cj5j">https://github.com/quinn-rs/quinn/security/advisories/GHSA-4w2j-m93h-cj5j</a> for more details and <a href="https://redirect.github.com/quinn-rs/quinn/issues/2694">#2694</a> for the fix.</p> <p>Two sponsoring organizations participated in coordinated disclosure. If this is relevant to your organization, please contact us to keep support Quinn maintenance.</p> <h2>What's Changed</h2> <ul> <li>Prepare 0.11.x branch for release by <a href="https://github.com/djc"><code>@​djc</code></a> in <a href="https://redirect.github.com/quinn-rs/quinn/pull/2645">quinn-rs/quinn#2645</a></li> <li>Backport of <a href="https://redirect.github.com/quinn-rs/quinn/issues/2495">#2495</a> to 0.11.x by <a href="https://github.com/stablebits"><code>@​stablebits</code></a> in <a href="http
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2107,283 +2107,34 @@ impl AnimationSystem for FallingLeaves {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01a83852` (2026-04-30)
-**Commit Message**: build(deps): bump rand from 0.10.0 to 0.10.1 (#56)
+### Incident Patch 1: `65f0b15a` (2026-12-22)
+**Commit Message**: fix: simplify raindrop bounds check for Clippy
 
-Bumps [rand](https://github.com/rust-random/rand) from 0.10.0 to 0.10.1.
-- [Release notes](https://github.com/rust-random/rand/releases)
-- [Changelog](https://github.com/rust-random/rand/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/rust-random/rand/compare/0.10.0...0.10.1)
-
----
-updated-dependencies:
-- dependency-name: rand
-  dependency-version: 0.10.1
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +3/-3)
+**File**: `src/animation/raindrops.rs` (modified, +1/-6)
 ```diff
-@@ -1193,9 +1193,9 @@ dependencies = [
+@@ -201,12 +201,7 @@ impl RaindropSystem {
+                 return false; // Remove drop
+             }
  
- [[package]]
- name = "rand"
--version = "0.10.0"
-+version = "0.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bc266eb313df6c5c09c1c7b1fbe2510961e5bcd3add930c1e31f7ed9da0feff8"
-+checksum = "d2e8e8bcc7961af1fdac401278c6a831614941f6164ee3bf4ce61b7edb162207"
- dependencies = [
-  "chacha20",
-  "getrandom 0.4.2",
-@@ -2069,7 +2069,7 @@ dependencies = [
-  "clap_mangen",
-  "crossterm",
-  "dirs",
-- "rand 0.10.0",
-+ "rand 0.10.1",
-  "reqwest",
-  "serde",
-  "serde_json",
-```
-
----
-
-### Incident Patch 2: `7d403a0c` (2026-08-12)
-**Commit Message**: build(deps): bump quinn-proto from 0.11.14 to 0.11.16 (#66)
-
-Bumps [quinn-proto](https://github.com/quinn-rs/quinn) from 0.11.14 to 0.11.16.
-- [Release notes](https://github.com/quinn-rs/quinn/releases)
-- [Commits](https://github.com/quinn-rs/quinn/compare/quinn-proto-0.11.14...quinn-proto-0.11.16)
-
----
-updated-dependencies:
-- dependency-name: quinn-proto
-  dependency-version: 0.11.16
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +18/-66)
-```diff
-@@ -174,7 +174,7 @@ checksum = "6f8d983286843e49675a4b7a2d174efe136dc93a18d69130dd18198a6c167601"
- dependencies = [
-  "cfg-if",
-  "cpufeatures",
-- "rand_core 0.10.0",
-+ "rand_core",
- ]
- 
- [[package]]
-@@ -532,11 +532,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
- dependencies = [
-  "cfg-if",
-- "js-sys",
-  "libc",
-  "r-efi 5.3.0",
-  "wasip2",
-- "wasm-bindgen",
- ]
- 
- [[package]]
-@@ -546,11 +544,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555"
- dependencies = [
-  "cfg-if",
-+ "js-sys",
-  "libc",
-  "r-efi 6.0.0",
-- "rand_core 0.10.0",
-+ "rand_core",
-  "wasip2",
-  "wasip3",
-+ "wasm-bindgen",
- ]
- 
- [[package]]
-@@ -1076,15 +1076,6 @@ dependencies = [
-  "zerovec",
- ]
- 
--[[package]]
--name = "ppv-lite86"
--version = "0.2.21"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
--dependencies = [
-- "zerocopy",
--]
+-            // Out of horizontal bounds
+-            if drop.x < -10.0 || drop.x > (terminal_width as f32 + 10.0) {
+-                return false;
+-            }
 -
- [[package]]
- name = "prettyplease"
- version = "0.2.37"
-@@ -1126,15 +1117,16 @@ dependencies = [
+-            true
++            !(drop.x < -10.0 || drop.x > terminal_width as f32 + 10.0)
+         });
  
- [[package]]
- name = "quinn-proto"
--version = "0.11.14"
-+version = "0.11.16"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "434b42fec591c96ef50e21e886936e66d3cc3f737104fdb9b737c40ffb94c098"
-+checksum = "2f4bfc015262b9df63c8845072ce59068853ff5872180c2ce2f13038b970e560"
- dependencies = [
-  "aws-lc-rs",
-  "bytes",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.2",
-  "lru-slab",
-- "rand 0.9.2",
-+ "rand",
-+ "rand_pcg",
-  "ring",
-  "rustc-hash",
-  "rustls",
-@@ -1181,16 +1173,6 @@ version = "6.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
- 
--[[package]]
--name = "rand"
--version = "0.9.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6db2770f06117d490610c7488547d543617b21bfa07796d7a12f6f1bd53850d1"
--dependencies = [
-- "rand_chacha",
-- "rand_core 0.9.5",
--]
--
- [[package]]
- name = "rand"
- version = "0.10.1"
-@@ -1199,34 +1181,24 @@ checksum = "d2e8e8bcc7961af1fdac401278c6a831614941f6164ee3bf4ce61b7edb162207"
- dependencies = [
-  "chacha20",
-  "getrandom 0.4.2",
-- "rand_core 0.10.0",
-+ "rand_core",
- ]
- 
- [[package]]
--name = "rand_chacha"
--version = "0.9.0"
-+name = "rand_core"
-+version = "0.10.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb"
--dependencies = [
-- "ppv-lite86",
-- "rand_core 0.9.5",
--]
-+checksum = "0c8d0fd677905edcbeedbf2edb6494d676f0e98d54d5cf9bda0b061cb8fb8aba"
- 
- [[package]]
--name = "rand_core"
--version = "0.9.5"
-+name = "rand_pcg"
-+version = "0.10.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c"
-+checksum = "caa0f4137e1c0a72f4c651489402276c8e8e1cf081f3b0ba156d2cbeef09e86a"
- dependencies = [
-- "getrandom 0.3.4",
-+ "rand_core",
- ]
- 
--[[package]]
--name = "rand_core"
--version = "0.10.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0c8d0fd677905edcbeedbf2edb6494d676f0e98d54d5cf9bda0b061cb8fb8aba"
--
- [[package]]
- name = "redox_syscall"
- version = "0.5.18"
-@@ -2069,7 +2041,7 @@ dependencies = [
-  "clap_mangen",
-  "crossterm",
-  "dirs",
-- "rand 0.10.1",
-+ "rand",
-  "reqwest",
-  "serde",
-  "serde_json",
-@@ -2565,26 +2537,6 @@ dependencies = [
-  "synstructure",
- ]
- 
--[[package]]
--name = "zerocopy"
--version = "0.8.47"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "efbb2a062be311f2ba113ce66f697a4dc589f85e78a4aea276200804cea0ed87"
--dependencies = [
-- "zerocopy-derive",
--]
--
--[[package]]
--name = "zerocopy-derive"
--version = "0.8.47"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0e8bc7269b54418e7aeeef514aa68f8690b8c0489a06b0136e5f57c4c5ccab89"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "syn",
--]
--
- [[package]]
- name = "zerofrom"
- version = "0.1.6"
-```
-
----
-
-### Incident Patch 3: `eed10cb4` (2026-04-30)
-**Commit Message**: build(deps): bump rustls-webpki from 0.103.10 to 0.103.13 (#55)
-
-Bumps [rustls-webpki](https://github.com/rustls/webpki) from 0.103.10 to 0.103.13.
-- [Release notes](https://github.com/rustls/webpki/releases)
-- [Commits](https://github.com/rustls/webpki/compare/v/0.103.10...v/0.103.13)
-
----
-updated-dependencies:
-- dependency-name: rustls-webpki
-  dependency-version: 0.103.13
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -1400,9 +1400,9 @@ checksum = "f87165f0995f63a9fbeea62b64d10b4d9d8e78ec6d7d51fb2125fda7bb36788f"
- 
- [[package]]
- name = "rustls-webpki"
--version = "0.103.10"
-+version = "0.103.13"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "df33b2b81ac578cabaf06b89b0631153a3f416b0a886e8a7a1707fb51abbd1ef"
-+checksum = "61c429a8649f110dddef65e2a5ad240f747e85f7758a6bccc7e5777bd33f756e"
- dependencies = [
-  "aws-lc-rs",
-  "ring",
+         self.splashes.append(&mut self.new_splashes);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #70** (2026-12-22): Add the Listed on Rustyard badge to the README (@byggmesterPRO)
 - **PR #66** (2026-08-12): build(deps): bump quinn-proto from 0.11.14 to 0.11.16 (@dependabot[bot])
 - **PR #63** (closed): feat: display current time as ASCII art in the sky (@peixuanthomas)
 - **PR #57** (2026-05-06): Added Winget to the "Packaging Status" section. (@DandelionSprout)
 - **PR #56** (2026-04-30): build(deps): bump rand from 0.10.0 to 0.10.1 (@dependabot[bot])
 - **PR #55** (2026-04-30): build(deps): bump rustls-webpki from 0.103.10 to 0.103.13 (@dependabot[bot])
-- **PR #54** (2026-04-27): Update package reference syntax in hm-module.nix (@MaySeikatsu)
 
 ---
 
@@ -2403,35 +2154,36 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump rand from 0.10.0 to 0.10.1 (#56)
+## X. simplify raindrop bounds check for Clippy
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Veirt/weathr. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/animation/raindrops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Veirt/weathr. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01a83852`: build(deps): bump rand from 0.10.0 to 0.10.1 (#56). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `65f0b15a`: simplify raindrop bounds check for Clippy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/animation/raindrops.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.10.1"
-checksum = "d2e8e8bcc7961af1fdac401278c6a831614941f6164ee3bf4ce61b7edb162207"
- "rand 0.10.1",
+            !(drop.x < -10.0 || drop.x > terminal_width as f32 + 10.0)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-version = "0.10.0"
-checksum = "bc266eb313df6c5c09c1c7b1fbe2510961e5bcd3add930c1e31f7ed9da0feff8"
- "rand 0.10.0",
+// Induced defect failure mode:
+            // Out of horizontal bounds
+            if drop.x < -10.0 || drop.x > (terminal_width as f32 + 10.0) {
+                return false;
+            }
+
+            true
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01a83852` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `65f0b15a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

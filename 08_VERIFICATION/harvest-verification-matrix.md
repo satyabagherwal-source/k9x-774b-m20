@@ -21050,3 +21050,8 @@
 | `CYCLE-20261222-10ML` | `2026-12-22T16:25:51.981Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15466` | Yes (`e646dd48...`) |
 | `CYCLE-20261222-11WC` | `2026-12-22T16:25:53.628Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15467` | Yes (`e2d41376...`) |
 | `CYCLE-20261222-JUEY` | `2026-12-22T16:40:30.394Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`fe1a0cea...`) |
+| `CYCLE-20261222-3CRM` | `2026-12-22T16:55:40.642Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`ba0faa01...`) |
+| `CYCLE-20261222-3EGR` | `2026-12-22T16:55:42.843Z` | `Veirt/weathr` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15468` | Yes (`8288f3ef...`) |
+| `CYCLE-20261222-3LD1` | `2026-12-22T16:55:51.781Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15469` | Yes (`ccf12995...`) |
+| `CYCLE-20261222-3N3Q` | `2026-12-22T16:55:54.038Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15470` | Yes (`44bd162f...`) |
+| `CYCLE-20261222-3QJU` | `2026-12-22T16:55:58.506Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15471` | Yes (`bf03c593...`) |
