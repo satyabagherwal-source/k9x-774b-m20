@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T19:43:25.637Z",
-  "total_cycles_completed": 19796,
-  "total_learnings_persisted": 19796,
-  "total_rules_promoted": 16753,
+  "last_updated": "2026-12-22T19:59:50.896Z",
+  "total_cycles_completed": 19799,
+  "total_learnings_persisted": 19799,
+  "total_rules_promoted": 16755,
   "history": [
-    {
-      "timestamp": "2026-12-21T23:45:05.506Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T23:57:57.694Z",
-      "repository": "grpc/grpc-rust",
-      "learningId": "learn-github-grpc-grpc-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T23:58:10.157Z",
-      "repository": "ShayanAbbas1/dbdelve",
-      "learningId": "learn-github-shayanabbas1-dbdelve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T00:11:34.544Z",
       "repository": "embassy-rs/embassy",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T19:43:25.637Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T19:59:36.850Z",
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T19:59:40.820Z",
+      "repository": "meta/folly",
+      "learningId": "learn-github-meta-folly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T19:59:50.896Z",
+      "repository": "slatedb/slatedb",
+      "learningId": "learn-github-slatedb-slatedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

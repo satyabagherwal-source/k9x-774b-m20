@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T19:43:38.281Z",
+  "last_updated": "2026-12-22T20:00:00.453Z",
   "total_records": 4643,
   "domains": {
     "A": {
@@ -17713,8 +17713,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "f4a0f266956f8d6e3c6a30b52c5775a8fbf47c5cbcc037fc1bcef38fe66dcb84",
-      "created_at": "2026-12-18T21:47:01.171Z"
+      "content_hash": "7df7f690e055dee0bd962da28f4f861e90cc552e76e78fff684040f531bb8532",
+      "created_at": "2026-12-22T19:59:51.886Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -24570,8 +24570,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf-research-knowledg.md",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-      "content_hash": "17cd100a86a397d265a645c1517f27f8c26f5d1b26bf87df3c9b3799583a1e46",
-      "created_at": "2026-12-16T22:03:36.349Z"
+      "content_hash": "9a75c42b2ddb3cb3a92eaf6133dd119dc500cd9048edf2213bd9d0d6f17fa9bf",
+      "created_at": "2026-12-22T19:59:37.378Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1017-uncensore": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1017-uncensore",
@@ -24579,8 +24579,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf-learnings-researc.md",
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings",
-      "content_hash": "2454e496d35af1e8a86cd9475d9eb426ed503839123f36392b469c2f146510cf",
-      "created_at": "2026-12-16T22:04:26.881Z"
+      "content_hash": "d3d1bf24a23d789aff71998e4dc8a08ec0694d197f972554460aecbea0c64a31",
+      "created_at": "2026-12-22T19:59:58.730Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants",
@@ -25083,8 +25083,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "d24598ca59e37cfb76aa57371ec303d417b60ffc0f5eb32d3210a203f5a349a4",
-      "created_at": "2026-12-18T21:47:09.057Z"
+      "content_hash": "8784c91eba920182636e9ca90b7cc6cf0a47569d2bbb3ad97f8ef47d5649a71b",
+      "created_at": "2026-12-22T20:00:00.453Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",
@@ -36277,8 +36277,8 @@
       "title": "Technical Construction Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-technical-construction-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "d8266bcdce2f598620efeabe3c107154283d68441e65acce83576d5d495a3b70",
-      "created_at": "2026-12-21T02:15:24.302Z"
+      "content_hash": "e2f70dfb41e3e940dea47b4deb4b5f7390d1008cb3e99b8564c55eb6ad3bca60",
+      "created_at": "2026-12-22T19:59:41.800Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian",
@@ -36295,8 +36295,8 @@
       "title": "Technical Construction Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-learnings-technical-construction-intelligence-facebook-folly-lear.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "6d1acf75a33ad01f03456dfded52426003645d2355bf92f280c1fe98d23978af",
-      "created_at": "2026-12-21T02:15:31.806Z"
+      "content_hash": "b70097e8de329a954d0d6d98dfccb341f514252e81b3596ff0fb14dfe6ae72d2",
+      "created_at": "2026-12-22T19:59:57.264Z"
     },
     "DOM-D-6FA503EE": {
       "record_id": "DOM-D-6FA503EE",

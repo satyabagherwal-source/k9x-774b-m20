@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T19:43:25.642Z",
+  "last_updated": "2026-12-22T19:59:50.901Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "b0060a4d9b5422c5e78b5346538d1ec619d49486da87308152646153e34cb269",
-      "verified_at": "2026-12-18T21:47:00.254Z",
+      "content_hash": "783e61c6d7c28cf607b3c60e061ab360d029e68e078abf82de36497affa8fc8a",
+      "verified_at": "2026-12-22T19:59:50.900Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T21:47:00.254Z"
+      "last_updated": "2026-12-22T19:59:50.900Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "f7b3808fcaa168b032ab1fd59c034e0de7c50e367648b1ae9f0e5b49fc63154b",
-      "verified_at": "2026-12-21T02:15:23.434Z",
+      "content_hash": "8fa670c3469396bca8241266cf7a2a21ebee6ad3f306741c2a8aefa109663667",
+      "verified_at": "2026-12-22T19:59:40.824Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T02:15:23.434Z"
+      "last_updated": "2026-12-22T19:59:40.824Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",
@@ -17706,14 +17706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "33871397b2eb09270b03ebd227a53cd7fcbfff872311949f73a37f5da0f56794",
-      "verified_at": "2026-12-16T22:03:35.951Z",
+      "content_hash": "3b53d5231dde147dfdc5107bb2e159c7629aebbd5c74cf2ca16cb257307cf759",
+      "verified_at": "2026-12-22T19:59:36.853Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:03:35.951Z"
+      "last_updated": "2026-12-22T19:59:36.853Z"
     },
     "alfa546/Crawler": {
       "repository": "alfa546/Crawler",

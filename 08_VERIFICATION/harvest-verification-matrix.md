@@ -21090,3 +21090,6 @@
 | `CYCLE-20261222-2PYL` | `2026-12-22T19:43:08.781Z` | `pyannote/speaker-diarization-3.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md` | Yes (`1cea41b6...`) |
 | `CYCLE-20261222-2SGV` | `2026-12-22T19:43:12.031Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15494` | Yes (`70bfd0ce...`) |
 | `CYCLE-20261222-32YE` | `2026-12-22T19:43:25.622Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15495` | Yes (`0e2a91d4...`) |
+| `CYCLE-20261222-NWCJ` | `2026-12-22T19:59:36.835Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`3b53d523...`) |
+| `CYCLE-20261222-NZET` | `2026-12-22T19:59:40.805Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15496` | Yes (`8fa670c3...`) |
+| `CYCLE-20261222-O76Q` | `2026-12-22T19:59:50.882Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15497` | Yes (`783e61c6...`) |

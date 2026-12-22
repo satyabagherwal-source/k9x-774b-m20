@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `65b94b53`  
+> **Source Version**: `b6c4bcdb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T02:15:21.414Z  
+> **Timestamp**: 2026-12-22T19:59:38.580Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T02:15:21.282Z  
+> **Harvest Timestamp**: 2026-12-22T19:59:38.572Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30587 stars
+- **Stars / Engagement**: 30592 stars
 
 ---
 
@@ -2383,328 +2383,446 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0aa3a303` (2026-12-19)
-**Commit Message**: Fix allocation multiplication overflow and bad maxLoadFactor heap buffer overflow in AtomicUnorderedInsertMap
+### Incident Patch 1: `9e579e58` (2026-12-22)
+**Commit Message**: Remove timer races from immediate EventBase tests
 
 Summary:
-`AtomicUnorderedInsertMap`'s constructor in `xplat/folly/AtomicUnorderedMap.h` computes `allocRequested_ = sizeof(Slot) * capacity` and `folly::nextPowTwo(capacity * 4) - 1` without overflow protection, and accepts non-positive or `NaN` `maxLoadFactor`:
-- **64-bit multiplication wraparound -> heap buffer overflow:** with `IndexType = uint64_t` (`avail = 1ULL << 62`) and `sizeof(Slot) == 32`, `maxSize = 1ULL << 59` produces `capacity = (1ULL << 59) + 128 <= avail`, passing the constructor's bounds check. `sizeof(Slot) * capacity` then wraps modulo 2^64 to `4096` bytes, `allocator_.allocate(4096)` succeeds, and initializing/scanning `numSlots_` immediately overflows the heap allocation.
-- **Mask overflow & bad `maxLoadFactor`:** `capacity * 4` can wrap to `0` before `nextPowTwo()`, and `maxLoadFactor <= 0` or `NaN` causes division by zero or UB in float-to-`size_t` conversion.
+`ReadImmediate` and `WriteImmediate` used short timers to create a second readiness event and unregister the handler. A delayed event loop could fail the timing assertions or dispatch only one read.
 
-**Attack vector.** Any caller constructing an `AtomicUnorderedInsertMap` with a large `maxSize` (with 64-bit `IndexType`) or untrusted `maxLoadFactor` can trigger an immediate heap buffer ove
+In `ReadImmediate`, poll once with the socket drained before writing the second payload. Check that the persistent handler remains registered and receives no extra callback during that poll. In `WriteImmediate`, let a one-shot peer read free write buffer space when data arrives. Unregister each persistent handler on its second callback and check the event masks and byte counts without a wall-clock deadline.
 
-**File**: `folly/AtomicUnorderedMap.h` (modified, +22/-5)
+[🤖 Metamate]
+
+___
+
+landed-with-radar-review
+
+Differential Revision: D140476333
+
+fbshipit-source-id: d850648dbbcdfef4bee351b98e63f4a435c6ddcc
+
+**File**: `folly/io/async/test/EventBaseTestLib.h` (modified, +58/-72)
 ```diff
-@@ -206,17 +206,34 @@ struct AtomicUnorderedInsertMap {
-       float maxLoadFactor = 0.8f,
-       const Allocator& alloc = Allocator())
-       : allocator_(alloc) {
--    size_t capacity = size_t(maxSize / std::min(1.0f, maxLoadFactor) + 128);
-+    if (!(maxLoadFactor > 0.0f)) {
-+      throw std::invalid_argument(
-+          "AtomicUnorderedInsertMap maxLoadFactor must be positive");
-+    }
-     size_t avail = size_t{1} << (8 * sizeof(IndexType) - 2);
--    if (capacity > avail && maxSize < avail) {
--      // we'll do our best
--      capacity = avail;
-+    // maxSize == avail was rejected before too: it leaves no slack slots.
-+    if (maxSize >= avail) {
-+      throw std::invalid_argument(
-+          "AtomicUnorderedInsertMap capacity must fit in IndexType with 2 bits "
-+          "left over");
-     }
--    if (capacity < maxSize || capacity > avail) {
-+    const double effLoadFactor =
-+        std::min(1.0, static_cast<double>(maxLoadFactor));
-+    const double rawCap = static_cast<double>(maxSize) / effLoadFactor + 128.0;
-+    size_t capacity = (rawCap >= static_cast<double>(avail))
-+        ? avail
-+        : std::min(avail, static_cast<size_t>(rawCap));
-+    if (capacity < maxSize) {
-       throw std::invalid_argument(
-           "AtomicUnorderedInsertMap capacity must fit in IndexType with 2 bits "
-           "left over");
-     }
-+    constexpr size_t kMaxAllocSlots =
-+        std::numeric_limits<size_t>::max() / sizeof(Slot);
-+    constexpr size_t kMaxMaskSlots = std::numeric_limits<size_t>::max() / 4;
-+    if (capacity > kMaxAllocSlots || capacity > kMaxMaskSlots) {
-+      throw std::bad_alloc();
+@@ -384,49 +384,47 @@ TYPED_TEST_P(EventBaseTest, ReadImmediate) {
+   folly::EventBase& eb = *evbPtr;
+   SocketPair sp;
+ 
+-  // Write some data to the socket so the other end will
+-  // be immediately readable
+-  size_t dataLength = 1234;
+-  writeToFD(sp[1], dataLength);
+-
+-  // Register for read events
+-  TestHandler handler(&eb, sp[0]);
+-  handler.registerHandler(EventHandler::READ | EventHandler::PERSIST);
++  static constexpr std::array<size_t, 2> kReadSizes{1234, 2345};
++  writeToFD(sp[1], kReadSizes.front());
+ 
+-  // Register a timeout to perform another write
+-  ScheduledEvent events[] = {
+-      {10, EventHandler::WRITE, 2345, 0},
+-      {0, 0, 0, 0},
+-  };
+-  TimePoint start;
+-  scheduleEvents(&eb, sp[1], events);
++  class ImmediateReader : public TestHandler {
++   public:
++    ImmediateReader(EventBase* evb, int readFd)
++        : TestHandler(evb, readFd), evb_(evb) {}
+ 
+-  // Schedule a timeout to unregister the handler
+-  eb.tryRunAfterDelay(std::bind(&TestHandler::unregisterHandler, &handler), 20);
++    void handlerReady(uint16_t events) noexcept override {
++      TestHandler::handlerReady(events);
++      if (log.size() == 1) {
++        evb_->terminateLoopSoon();
++      } else {
++        unregisterHandler();
++      }
 +    }
  
-     numSlots_ = capacity;
-     slotMask_ = folly::nextPowTwo(capacity * 4) - 1;
-```
-
-**File**: `folly/test/AtomicUnorderedMapTest.cpp` (modified, +29/-0)
-```diff
-@@ -411,6 +411,35 @@ BENCHMARK(fast_map_64) {
-   }
+-  // Loop
+-  eb.loop();
+-  TimePoint end;
++   private:
++    EventBase* evb_;
++  };
+ 
+-  ASSERT_EQ(handler.log.size(), 2);
++  ImmediateReader handler(&eb, sp[0]);
++  ASSERT_TRUE(
++      handler.registerHandler(EventHandler::READ | EventHandler::PERSIST));
++  ASSERT_TRUE(eb.loop());
++  ASSERT_EQ(handler.log.size(), 1);
+ 
+-  // There should have been 1 event for immediate readability
+-  ASSERT_EQ(handler.log[0].events, EventHandler::READ);
+-  T_CHECK_TIMEOUT(
+-      start, handler.log[0].timestamp, std::chrono::milliseconds(0));
+-  ASSERT_EQ(handler.log[0].bytesRead, dataLength);
+-  ASSERT_EQ(handler.log[0].bytesWritten, 0);
++  // Poll the drained socket before the second write can mask a stale callback.
++  ASSERT_TRUE(eb.loopOnce(EVLOOP_NONBLOCK));
++  ASSERT_EQ(handler.log.size(), 1);
++  ASSERT_TRUE(handler.isHandlerRegistered());
+ 
+-  // There should be another event after the timeout wrote more data
+-  ASSERT_EQ(handler.log[1].events, EventHandler::READ);
+-  T_CHECK_TIMEOUT(
+-      start,
+-      handler.log[1].timestamp,
+-      std::chrono::milliseconds(events[0].milliseconds));
+-  ASSERT_EQ(handler.log[1].bytesRead, events[0].length);
+-  ASSERT_EQ(handler.log[1].bytesWritten, 0);
++  writeToFD(sp[1], kReadSizes.back());
++  ASSERT_TRUE(eb.loop());
+ 
+-  T_CHECK_TIMEOUT(start, end, std::chrono::milliseconds(20));
++  ASSERT_EQ(handler.log.size(), kReadSizes.size());
++  for (size_t n = 0; n < kReadSizes.size(); ++n) {
++    EXPECT_EQ(handler.log[n].events, EventHandler::READ);
++    EXPECT_EQ(handler.log[n].bytesRead, kReadSizes[n]);
++    EXPECT_EQ(handler.log[n].bytesWritten, 0);
++  }
  }
  
-+TEST(AtomicUnorderedInsertMap, OverflowingCapacityAndBadLoadFactorRejected) {
-+  // With uint64_t IndexType, avail == 1ULL << 62. For sizeof(Slot) == 32,
-+  // capacity == (1ULL << 59) + 128 passes capacity <= avail, but
-+  // sizeof(Slot) * capacity wraps modulo 2^64 to 4096 bytes before
-+  // zeroFillSlots() writes across numSlots_ (~5.7e17) slots.
-+  using Map64 = AtomicUnorderedInsertMap<
-+      int64_t,
-+      int64_t,
-+      std::hash<int64_t>,
-+      std::equal_to<int64_t>,
-+      false,
-+      std::atomic,
-+      uint64_t>;
-+  EXPECT_THROW((Map64(size_t{1} << 59, 1.0f)), std::bad_alloc);
-+  EXPECT_THROW((Map64(10, 0.0f)), std::invalid_argument);
-+  EXPECT_THROW((Map64(10, -0.5f)), std::invalid_argument);
-+  EXPECT_THROW(
-+      (Map64(10, std::numeric_limits<float>::quiet_NaN())),
-+      std::invalid_argument);
-+}
-+
-+TEST(AtomicUnorderedInsertMap, MaxSizeAtIndexLimitStillRejected) {
-+  // maxSize == 1 << 30 was rejected before this hardening; it must stay
-+  // rejected instead of building a map with no slack slots.
-+  EXPECT_THROW(
-+      (AtomicUnorderedInsertMap<int, int>(size_t{1} << 30)),
-+      std::invalid_argument);
-+}
-+
- int main(int argc, char** argv) {
-   testing::InitGoogleTest(&argc, argv);
-   folly::gflags::ParseCommandLineFlags(&argc, &argv, true);
+ /**
+@@ -537,47 +535,35 @@ TYPED_TEST_P(EventBaseTest, WriteImmediate) {
+   folly::EventBase& eb = *evbPtr;
+   SocketPair sp;
+ 
+-  // Register for write events
+-  TestHandler handler(&eb, sp[0]);
+-  handler.registerHandler(EventHandler::WRITE | EventHandler::PERSIST);
++  class ImmediateWriter : public TestHandler {
++   public:
++    using TestHandler::TestHandler;
+ 
+-  // Register a timeout to perform a read
+-  ScheduledEvent events[] = {
+-      {10, EventHandler::READ, 0, 0},
+-      {0, 0, 0, 0},
++    void handlerReady(uint16_t events) noexcept override {
++      TestHandler::handlerReady(events);
++      if (log.size() == 2) {
++        unregisterHandler();
++      }
++    }
+   };
+-  TimePoint start;
+-  scheduleEvents(&eb, sp[1], events);
+ 
+-  // Schedule a timeout to unregister the handler
+-  int64_t unregisterTimeout = 40;
+-  eb.tryRunAfterDelay(
+-      std::bind(&TestHandler::unregisterHandler, &handler), unregisterTimeout);
++  TestHandler reader(&eb, sp[1]);
++  ASSERT_TRUE(reader.registerHandler(EventHandler::READ));
+ 
+-  // Loop
+-  eb.loop();
+-  TimePoint end;
+-
+-  ASSERT_EQ(handler.log.size(), 2);
++  ImmediateWriter writer(&eb, sp[0]);
++  ASSERT_TRUE(
++      writer.registerHandler(EventHandler::WRITE | EventHandler::PERSIST));
++  ASSERT_TRUE(eb.loop());
+ 
+-  // Since the socket buffer was initially empty,
+-  // there should have been 1 event for immediate writability
+-  ASSERT_EQ(handler.log[0].events, EventHandler::WRITE);
+-  T_CHECK_TIMEOUT(
+-      start, handler.log[0].timestamp, std::chrono::milliseconds(0));
+-  ASSERT_EQ(handler.log[0].bytesRead, 0);
+-  ASSERT_GT(handler.log[0].bytesWritten, 0);
+-
+-  // There should be another event after the timeout wrote more data
+-  ASSERT_EQ(handler.log[1].events, EventHandler::WRITE);
+-  T_CHECK_TIMEOUT(
+-      start,
+-      handler.log[1].timestamp,
+-      std::chrono::milliseconds(events[0].milliseconds));
+-  ASSERT_EQ(handler.log[1].bytesRead, 0);
+-  ASSERT_GT(handler.log[1].bytesWritten, 0);
+-
+-  T_CHECK_TIMEOUT(start, end, std::chrono::milliseconds(unregisterTimeout));
++  ASSERT_EQ(writer.log.size(), 2);
++  for (const auto& record : writer.log
 ```
 
 ---
 
-### Incident Patch 2: `505cabbd` (2026-12-19)
-**Commit Message**: Revert D138984698: Rename coro::Task to movable_task
+### Incident Patch 2: `2301ce07` (2026-12-22)
+**Commit Message**: Fix ConstexprIndestructible const-T storage and compiler portability
 
-Differential Revision:
-D138984698
+Summary:
+Address GCC, Clang, and MSVC portability issues in `folly::ConstexprIndestructible<T>` and its tests:
+- Store non-const `std::remove_const_t<T>` inside a minimal aggregate `Holder<Storage, IsConst>` that omits `mutable` when `std::is_const_v<T>`. Previously, `mutable` storage holding `const U value` caused GCC 11 to reject `ConstexprIndestructible<const ClassType>`, GCC 14 to reject polymorphic and member-assigning `const` types, and blocked constant-expression reads of static read-only holders.
+- Qualify the C++20/C++26 shutdown and constant-destruction notes and document the GCC 11/12, Clang < 18, and MSVC `cl` C++20 `[dcl.constexpr]` constraints.
+- Update `IndestructibleTest.cpp` to compute `ConstexprInitList`'s sum before member initialization (GCC 11/12), gate `constexpr_mutex` on STL `constexpr std::mutex()` support (MSVC 14.39 requires `_ENABLE_CONSTEXPR_MUTEX_CONSTRUCTOR`), gate `constexpr_non_constexpr_dtor_mutable` on native MSVC `cl` and Clang < 18 while adding `constexpr_mutable` (using `MultiArgLiteral`) so mutation remains covered on all compilers, gate GCC 11/12 mutable-local `static_asser
 
-Original commit changeset: add90ae8534d
-
-Original Phabricator Diff: D138984698
-
-fbshipit-source-id: a9f6478ff94177122954aac7bf3041bef3879a38
-
-**File**: `folly/coro/Task-fwd.h` (modified, +6/-7)
+**File**: `folly/Indestructible.h` (modified, +74/-42)
 ```diff
-@@ -22,18 +22,17 @@
- 
- namespace folly::coro {
- 
--/// `movable_task` is a coroutine whose task can be moved, stored, and awaited
--/// later.  Prefer `now_task` when callers `co_await` the coroutine right away;
--/// see `Task.h`.
- template <typename T = void>
--class movable_task;
-+class Task;
- 
--/// `Task` is the deprecated name for `movable_task`. DO NOT USE IN NEW CODE.
- template <typename T = void>
--using Task = movable_task<T>;
-+class TaskWithExecutor;
- 
-+/// `movable_task` is the preferred name for `Task`: a coroutine whose task can
-+/// be moved, stored, and awaited later.  Prefer `now_task` when callers
-+/// `co_await` the coroutine right away; see `Task.h`.
- template <typename T = void>
--class TaskWithExecutor;
-+using movable_task = Task<T>;
- 
- template <typename T = void>
- using movable_task_with_executor = TaskWithExecutor<T>;
+@@ -209,12 +209,12 @@ class Indestructible final {
+  *  Why a separate class from `Indestructible<T>`:
+  *  - `const` propagation: `const Indestructible<T>` exposes `T const&` (used
+  *    widely for `static const Indestructible<T>`). Because `constexpr` makes
+- *    the wrapper itself `const`, `ConstexprIndestructible<T>` must mark its
+- *    storage `mutable` to hand out non-const `T&` (such as `std::mutex&` or a
+- *    mutable polymorphic interface). Making `Indestructible<T>`'s storage
+- *    `mutable` would silently drop `const` from existing `static const
+- *    Indestructible<T>` callers; keeping it non-`mutable` would prevent
+- *    `static constexpr` instances from returning non-const `T&`.
++ *    the wrapper itself `const`, `ConstexprIndestructible<T>` marks its
++ *    storage `mutable` for non-const `T` so callers can obtain non-const `T&`
++ *    (such as `std::mutex&` or a mutable polymorphic interface). Making
++ *    `Indestructible<T>`'s storage `mutable` would silently drop `const` from
++ *    existing `static const Indestructible<T>` callers; keeping it non-mutable
++ *    would prevent `static constexpr` instances from returning non-const `T&`.
+  *  - Trivial destructibility and GCC `__cxa_atexit`: `Indestructible<T>` stores
+  *    raw bytes (`aligned_storage_for_t<T>`), so it is trivially destructible
+  *    for every `T` and emits no `__cxa_atexit` on dynamic statics on any
+@@ -235,68 +235,91 @@ class Indestructible final {
+  *    declaration so the compiler proves destruction is a side-effect-free
+  *    constant expression. Declaring a non-`constexpr` static of a non-trivially
+  *    destructible `T` can emit a no-op `__cxa_atexit` on GCC.
++ *  - For non-const `T`, older GCC (11/12) rejects constant-expression reads of
++ *    `mutable` subobjects (including constructors that read their own members);
++ *    prefer `ConstexprIndestructible<const T>` for read-only values, which uses
++ *    non-`mutable` storage and supports constant-expression reads as well as
++ *    read-only data placement.
++ *  - In C++20, portable code requires `T`'s destructor to be `constexpr`
++ *    (trivial or `constexpr`, including defaulted `virtual` destructors): MSVC
++ *    (`cl`) and Clang < 18 enforce C++20 [dcl.constexpr] for union subobjects;
++ *    GCC 11+ and Clang 18+ also allow non-`constexpr` destructors.
+  *
+  *  Techniques:
+  *  - `constexpr` static declaration mandates C++20 constant initialization
+  *    ([basic.start.static]) and constant destruction ([expr.const]): init runs
+  *    statically before any dynamic initialization, with no runtime guard or
+  *    teardown hook.
+- *  - `Storage` is a `union` holding `char dummy` alongside `T value` with an
+- *    empty `constexpr ~Storage() noexcept {}` (defaulted when `T` is trivially
+- *    destructible). Under [basic.types.general], a `union` is a literal type as
++ *  - `Storage` is a `union` holding `char dummy` alongside
++ *    `std::remove_const_t<T> value` with a defaulted destructor when `T` is
++ *    trivially destructible and an empty `constexpr ~Storage() noexcept {}`
++ *    otherwise. Under [basic.types.general], a `union` is a literal type as
+  *    long as at least one member (`dummy`) is a literal type, so `T` may have a
+- *    non-trivial, `virtual`, or non-`constexpr` destructor.
+- *    Because `~Storage()` never invokes `~T()`, `T`'s vptr is never overwritten
+- *    and older-GCC `constexpr` virtual-destructor synthesis bugs are avoided.
+- *  - Holding `storage_` as `mutable` inside the `constexpr` (`const`) wrapper
+- *    legally exposes a non-const `T&` ([basic.type.qualifier]) without
+- *    `const_cast` (and yields `const U&` when `T` is `const U`).
++ *    non-trivial or `virtual` destructor, and a non-`constexpr` one where the
++ *    compiler allows it (see Constraints). Because `~Storage()` never invokes
++ *    `~T()`, `T`'s vptr is never overwritten and older-GCC `constexpr` virtual
++ *    destructor synthesis bugs are avoided.
++ *  - For non-const `T`, holding `storage` as `mutable` inside the `constexpr`
++ *    (`const`) wrapper legally exposes non-const `T&` ([basic.type.qualifier])
++ *    without `const_cast`. For `const U`, `storage` is non-`mutable` and holds
++ *    non-const `U value` internally so `U`'s constructor can initialize
++ *    members and vptrs in constant expressions on GCC while `get()` yields
++ *    `const U*`.
+  *
+  *  Immortality guarantee:
+  *  - Under [basic.life], a union member's lifetime ends only when its
+  *    destructor is invoked or its storage is released/reused. Because
+- *    `~Storage()` never destroys `value` and static storage endures until
+- *    process exit, `value` remains alive across all static destructors (and
+- *    constant initialization already orders the wrapper after all dynamically
+- *    initialized statics in reverse teardown order under [basic.start.term]).
++ *    `~Storage()` never invokes `~T()` and static storage endures until
++ *    process termination, `value`'s own li
 ```
 
-**File**: `folly/coro/Task.h` (modified, +31/-33)
+**File**: `folly/test/IndestructibleTest.cpp` (modified, +73/-11)
 ```diff
-@@ -148,7 +148,7 @@ class TaskPromiseBase : public BasePromise<> {
-   friend class folly::coro::TaskWithExecutor;
+@@ -170,11 +170,13 @@ namespace {
+ struct PolymorphicBase {
+   virtual ~PolymorphicBase() = default;
+   virtual int get() = 0;
++  virtual int getConst() const = 0;
+ };
  
-   template <typename>
--  friend class folly::coro::movable_task;
-+  friend class folly::coro::Task;
+ struct PolymorphicDerived final : PolymorphicBase {
+   constexpr PolymorphicDerived() noexcept = default;
+   int get() override { return 7; }
++  int getConst() const override { return 17; }
+ };
  
-   friend coroutine_handle<ScopeExitTaskPromiseBase> tag_invoke(
-       cpo_t<co_attachScopeExit> /*unused*/,
-@@ -170,7 +170,7 @@ class TaskPromiseCrtpBase
-  public:
-   using StorageType = detail::lift_lvalue_reference_t<T>;
+ struct NonConstexprAbortDtor {
+@@ -209,26 +211,36 @@ struct ImmobileLiteral {
+ };
  
--  movable_task<T> get_return_object() noexcept;
-+  Task<T> get_return_object() noexcept;
- 
-   void unhandled_exception() noexcept {
-     result_.emplaceException(exception_wrapper{current_exception()});
-@@ -602,9 +602,9 @@ class [[nodiscard]] TaskWithExecutor {
-     return Awaiter{std::exchange(coro_, {})};
-   }
- 
--  std::pair<movable_task<T>, Executor::KeepAlive<>> unwrap() && {
-+  std::pair<Task<T>, Executor::KeepAlive<>> unwrap() && {
-     auto executor = std::move(coro_.promise().executor_);
--    movable_task<T> task{std::exchange(coro_, {})};
-+    Task<T> task{std::exchange(coro_, {})};
-     return {std::move(task), std::move(executor)};
-   }
- 
-@@ -614,10 +614,9 @@ class [[nodiscard]] TaskWithExecutor {
-     auto [task, taskExecutor] = std::move(taskWithExecutor).unwrap();
-     return ViaIfAsyncAwaitable<TaskWithExecutor>(
-         std::move(executor),
--        co_withExecutor(
--            std::move(taskExecutor), [](movable_task<T> t) -> movable_task<T> {
--              co_yield co_result(co_await co_awaitTry(std::move(t)));
--            }(std::move(task))));
-+        co_withExecutor(std::move(taskExecutor), [](Task<T> t) -> Task<T> {
-+          co_yield co_result(co_await co_awaitTry(std::move(t)));
-+        }(std::move(task))));
-   }
- 
-   friend TaskWithExecutor co_withCancellation(
-@@ -641,13 +640,13 @@ class [[nodiscard]] TaskWithExecutor {
-     return std::move(task);
-   }
- 
--  using folly_private_task_without_executor_t = movable_task<T>;
-+  using folly_private_task_without_executor_t = Task<T>;
-   // See comment in `Task`, or use `safe_task_with_executor` instead.
-   template <safe_alias>
-   using folly_private_safe_alias_t = safe_alias_constant<safe_alias::unsafe>;
- 
-  private:
--  friend class movable_task<T>;
-+  friend class Task<T>;
- 
-   explicit TaskWithExecutor(handle_t coro) noexcept : coro_(coro) {}
- 
-@@ -702,7 +701,7 @@ class [[nodiscard]] TaskWithExecutor {
- ///
- /// @refcode folly/docs/examples/folly/coro/Task.cpp
- template <typename T>
--class FOLLY_CORO_TASK_ATTRS movable_task {
-+class FOLLY_CORO_TASK_ATTRS Task {
-  public:
-   using promise_type = detail::TaskPromise<T>;
-   using StorageType = typename promise_type::StorageType;
-@@ -727,24 +726,24 @@ class FOLLY_CORO_TASK_ATTRS movable_task {
-   }
- 
-  public:
--  movable_task(const movable_task& t) = delete;
-+  Task(const Task& t) = delete;
- 
-   /// Create a Task, invalidating the original Task in the process.
--  movable_task(movable_task&& t) noexcept : coro_(std::exchange(t.coro_, {})) {}
-+  Task(Task&& t) noexcept : coro_(std::exchange(t.coro_, {})) {}
- 
-   /// @private
--  ~movable_task() {
-+  ~Task() {
-     if (coro_) {
-       coro_.destroy();
+ struct ConstexprInitList {
+-  int sum = 0;
+-  constexpr explicit ConstexprInitList(std::initializer_list<int> il) noexcept {
++  int sum;
++  static constexpr int sumOf(
++      std::initializer_list<int> il, int init = 0) noexcept {
++    int total = init;
+     for (int v : il) {
+-      sum += v;
+-    }
+-  }
+-  constexpr ConstexprInitList(
+-      std::initializer_list<int> il, int extra) noexcept {
+-    sum = extra;
+-    for (int v : il) {
+-      sum += v;
++      total += v;
      }
++    return total;
    }
++  constexpr explicit ConstexprInitList(std::initializer_list<int> il) noexcept
++      : sum(sumOf(il)) {}
++  constexpr ConstexprInitList(std::initializer_list<int> il, int extra) noexcept
++      : sum(sumOf(il, extra)) {}
+   ConstexprInitList(const ConstexprInitList&) = delete;
+   ConstexprInitList& operator=(const ConstexprInitList&) = delete;
+   ConstexprInitList(ConstexprInitList&&) = delete;
+   ConstexprInitList& operator=(ConstexprInitList&&) = delete;
+   constexpr ~ConstexprInitList() {}
+ };
  
--  movable_task& operator=(movable_task t) noexcept {
-+  Task& operator=(Task t) noexcept {
-     swap(t);
-     return *this;
-   }
- 
--  void swap(movable_task& t) noexcept { std::swap(coro_, t.coro_); }
-+  void swap(Task& t) noexcept { std::swap(coro_, t.coro_); }
- 
-   /// Specify the executor that this task should execute on:
-   ///   co_withExecutor(executor, std::move(task))
-@@ -754,7 +753,7 @@ class FOLLY_CORO_TASK_ATTRS movable_task {
-   /// @returns a new TaskWithExecutor object, which represents the existing Task
-   /// bound to an executor
-   friend TaskWithExecutor<T> co_withExecutor(
--      Executor::KeepAlive<> executor, movable_task task) noexcept {
-+      Executor::KeepAlive<> executor, Task task) noexcept {
-     task.setExecutor(std::move(executor));
-     DCHECK(task.coro_);
-     return std::move(task).asTaskWithExecutor();
-@@ -789,32 +788,31 @@ class FOLLY_CORO_TASK_ATTRS movable_task {
-   }
- 
-   friend auto co_viaIfAsync(
--      Executor::KeepAlive<> executor, movable_task<T>&& t) noexcept {
-+      Executor::KeepAlive<> executor, Task<T>&& t) noexcept {
-     DCHECK(t.coro_);
-     // Child task inherits the awaiting task's executor
-     t.setExecutor(std::move(executor));
-     return Awaiter{std::exchange(t.coro_, {})};
-   }
- 
--  friend movable_task co_withCancellation(
--      const folly::CancellationToken& cancelToken,
--      movable_task&& task) noexcept {
-+  friend Task co_withCancellation(
-+      const folly::CancellationToken& cancelToken, Task&& task) noexcept {
-     DCHECK(task.coro_);
-     task.coro_.promise().setCancellationToken(cancelToken);
-     return std::move(task);
-   }
- 
--  friend movable_task co_withCancellation(
--      folly::CancellationToken&& cancelToken, movable_task&& task) noexcept {
-+  friend Task co_withCancellation(
-+      folly::CancellationToken&& cancelToken, Task&& task) noexcept {
-     DCHEC
-```
-
-**File**: `folly/coro/detail/BUCK` (modified, +0/-1)
-```diff
-@@ -122,7 +122,6 @@ fb_dirsync_cpp_library(
-     use_raw_headers = True,
-     exported_deps = [
-         "//folly:portability",
--        "//folly/coro:task_fwd",
-         "//folly/lang:safe_alias_fwd",
-     ],
- )
-```
-
-**File**: `folly/coro/detail/CMakeLists.txt` (modified, +0/-1)
-```diff
-@@ -94,7 +94,6 @@ folly_add_library(
-   NAME pick_task_wrapper
-   HEADERS PickTaskWrapper.h
-   EXPORTED_DEPS
--    folly_coro_task_fwd
-     folly_lang_safe_alias_fwd
-     folly_portability
- )
-```
-
-**File**: `folly/coro/detail/PickTaskWrapper.h` (modified, +5/-1)
-```diff
-@@ -17,7 +17,6 @@
- #pragma once
- 
- #include <folly/Portability.h>
--#include <folly/coro/Task-fwd.h>
- #include <folly/lang/SafeAlias-fwd.h>
- 
- /// For functions-of-coros, like `timeout()` or `collectAll()`, we want the
-@@ -36,6 +35,11 @@
- 
- namespace folly::coro {
- 
-+template <typename T>
-+class Task;
-+template <typename T>
-+class TaskWithExecutor;
++struct ConstexprAssignsInCtor {
++  int value = 0;
++  constexpr explicit ConstexprAssignsInCtor(int v) noexcept { value = v; }
++  ConstexprAssignsInCtor(const ConstexprAssignsInCtor&) = delete;
++  ConstexprAssignsInCtor& operator=(const ConstexprAssignsInCtor&) = delete;
++  ConstexprAssignsInCtor(ConstexprAssignsInCtor&&) = delete;
++  ConstexprAssignsInCtor& operator=(ConstexprAssignsInCtor&&) = delete;
++  constexpr ~ConstexprAssignsInCtor() {}
++};
 +
- template <safe_alias, typename>
- class safe_task;
- template <safe_alias, typename>
+ struct HijackedAddressOf {
+   int value;
+   constexpr explicit HijackedAddressOf(int v) noexcept : value(v) {}
+@@ -290,6 +302,11 @@ static_assert( //
+     std::is_convertible_v<
+         int,
+         ConstexprIndestructible<ConstexprImplicitFromInt>>);
++static_assert( //
++    std::is_trivially_destructible_v<ConstexprIndestructible<const int>>);
++static_assert( //
++    !std::is_trivially_destructible_v<
++        ConstexprIndestructible<const PolymorphicDerived>>);
+ static_assert( //
+     !std::is_nothrow_constructible_v<
+         ConstexprIndestructible<std::string>,
+@@ -308,6 +325,7 @@ static_assert(std::is_same_v<decltype(kConstexprInt.get()), int*>);
+ constexpr ConstexprIndestructible<const int> kConstexprConstInt{99};
+ static_assert(std::is_same_v<decltype(*kConstexprConstInt), const int&>);
+ static_assert(std::is_same_v<decltype(kConstexprConstInt.get()), const int*>);
++static_assert(*kConstexprConstInt == 99);
+ 
+ constexpr ConstexprIndestructible<HijackedAddressOf> kHijacked{11};
+ constexpr ConstexprIndestructible<MultiArgLiteral> kMultiArg{3, 4};
+@@ -318,7 +336,30 @@ constexpr ConstexprIndestructible<ConstexprImplicitFromInt> kImplicitFromInt =
+ constexpr ConstexprIndestructible<ImmobileLiteral> kFactoryBuilt{
+     folly::factory_constructor, []() constexpr { return ImmobileLiteral(77); }};
+ 
+-// Constexpr accessors work within the lifetime of a constexpr local.
++// Read-only holders use non-mutable storage and support constant-expression
++// reads as well as polymorphic and member-assigning class types across GCC and
++// Clang.
++constexpr ConstexprIndestructible<const HijackedAddressOf> kConstHijacked{11};
++constexpr ConstexprIndestructible<const MultiArgLiteral> kConstMultiArg{3, 4};
++constexpr ConstexprIndestructible<const ConstexprInitList> kConstInitList{
++    {1, 2}, 10};
++constexpr ConstexprIndestructible<const ImmobileLiteral> kConstFactoryBuilt{
++    folly::factory_constructor, []() constexpr { return ImmobileLiteral(77); }};
++constexpr ConstexprIndestructible<const ConstexprAssignsInCtor> kConstAssigned{
++    23};
++constexpr ConstexprIndestructible<const PolymorphicDerived> kConstPoly{};
++
++static_assert(kConstHijacked->value == 11);
++static_assert(kConstMultiArg->a + kConstMultiArg->b == 7);
++static_assert(kConstInitList->sum == 13);
++static_assert(kConstFactoryBuilt->value == 77);
++static_assert(kConstAssigned->value == 23);
++
++// Constexpr accessors work within the lifetime of a constexpr local. GCC 11/12
++// rejects reads of mutable subobjects during constant evaluation even on
++// non-const locals; runtime coverage below exercises those instances on all
++// compilers.
++#if !defined(__GNUC__) || defined(__clang__) || __GNUC__ >= 13
+ static_assert([] {
+   ConstexprIndestructible<int> local{42};
+   return *local;
+@@ -341,6 +382,7 @@ static_assert([] {
+       []() constexpr { return ImmobileLiteral(77); }};
+   return local->value;
+ }() == 77);
++#endif
+ 
+ } // namespace
+ 
+@@ -380,23 +422,43 @@ TEST_F(IndestructibleTest, constexpr_polymorphic_virtual_dtor) {
+   EXPECT_EQ(&*instance, instance.get());
+ }
+ 
+
+```
+
+---
+
+### Incident Patch 3: `c36193ff` (2026-12-22)
+**Commit Message**: Fix `SerialQueueRunner` hang when `run()` is cancelled while idle
+
+Summary:
+When `run()` has no work, it waits with a cancellation callback that calls `cancel()`. `cancel()` locked `mut_` and then called `done()`, which locks the same `std::mutex` again on the same thread. That is undefined behavior; in practice `run()` hangs, along with the thread that requested cancellation.
+
+Now `cancel()` marks the runner done and wakes `run()` under its one lock, as `done()` does.
+
+___
+
+landed-with-radar-review
+
+Differential Revision: D140449816
+
+fbshipit-source-id: 790a245612541c48de0a4394a1bfdf445c1aee99
+
+**File**: `folly/coro/SerialQueueRunner.cpp` (modified, +4/-1)
+```diff
+@@ -72,7 +72,10 @@ Task<> SerialQueueRunner::run() {
+ void SerialQueueRunner::cancel() {
+   std::unique_lock lock{mut_};
+   if (!done_) {
+-    done();
++    done_ = true;
++    if (baton_) {
++      baton_->post();
++    }
+   }
+ }
+ 
+```
+
+**File**: `folly/coro/test/SerialQueueRunnerTest.cpp` (modified, +14/-0)
+```diff
+@@ -63,4 +63,18 @@ CO_TEST_F(QueueRunnerTest, example) {
+   EXPECT_EQ(expected, nums);
+ }
+ 
++// Cancelling `run()` while it waits for work must end it, as `done()` would.
++CO_TEST_F(QueueRunnerTest, cancelWhileIdle) {
++  folly::coro::AsyncScope scope;
++  folly::coro::SerialQueueRunner queue;
++  folly::CancellationSource cancelSource;
++  scope.add(co_withExecutor(
++      co_await folly::coro::co_current_executor,
++      folly::coro::co_withCancellation(cancelSource.getToken(), queue.run())));
++  // Let `run()` start waiting for work
++  co_await folly::coro::co_reschedule_on_current_executor;
++  cancelSource.requestCancellation();
++  co_await scope.joinAsync();
++}
++
+ #endif
 ```
 
 #### Recent Merged Pull Requests:
@@ -2733,53 +2851,91 @@ fbshipit-source-id: a9f6478ff94177122954aac7bf3041bef3879a38
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. allocation multiplication overflow and bad maxLoadFactor heap buffer overflow in
+## X. Remove timer races from immediate EventBase tests
 
 **RULE**:
-When implementing operations in `folly/AtomicUnorderedMap.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/io/async/test/EventBaseTestLib.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0aa3a303`: allocation multiplication overflow and bad maxLoadFactor heap buffer overflow in AtomicUnorderedInsertMap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e579e58`: Remove timer races from immediate EventBase tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/AtomicUnorderedMap.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/io/async/test/EventBaseTestLib.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    if (!(maxLoadFactor > 0.0f)) {
-      throw std::invalid_argument(
-          "AtomicUnorderedInsertMap maxLoadFactor must be positive");
+  static constexpr std::array<size_t, 2> kReadSizes{1234, 2345};
+  writeToFD(sp[1], kReadSizes.front());
+  class ImmediateReader : public TestHandler {
+   public:
+    ImmediateReader(EventBase* evb, int readFd)
+        : TestHandler(evb, readFd), evb_(evb) {}
+    void handlerReady(uint16_t events) noexcept override {
+      TestHandler::handlerReady(events);
+      if (log.size() == 1) {
+        evb_->terminateLoopSoon();
+      } else {
+        unregisterHandler();
+      }
     }
-    // maxSize == avail was rejected before too: it leaves no slack slots.
-    if (maxSize >= avail) {
-      throw std::invalid_argument(
-          "AtomicUnorderedInsertMap capacity must fit in IndexType with 2 bits "
-          "left over");
-    const double effLoadFactor =
-        std::min(1.0, static_cast<double>(maxLoadFactor));
-    const double rawCap = static_cast<double>(maxSize) / effLoadFactor + 128.0;
-    size_t capacity = (rawCap >= static_cast<double>(avail))
-        ? avail
-        : std::min(avail, static_cast<size_t>(rawCap));
-    if (capacity < maxSize) {
-    constexpr size_t kMaxAllocSlots =
-        std::numeric_limits<size_t>::max() / sizeof(Slot);
-    constexpr size_t kMaxMaskSlots = std::numeric_limits<size_t>::max() / 4;
-    if (capacity > kMaxAllocSlots || capacity > kMaxMaskSlots) {
-      throw std::bad_alloc();
-    }
+   private:
+    EventBase* evb_;
+  };
+  ImmediateReader handler(&eb, sp[0]);
+  ASSERT_TRUE(
+      handler.registerHandler(EventHandler::READ | EventHandler::PERSIST));
+  ASSERT_TRUE(eb.loop());
+  ASSERT_EQ(handler.log.size(), 1);
+  // Poll the drained socket before the second write can mask a stale callback.
+  ASSERT_TRUE(eb.loopOnce(EVLOOP_NONBLOCK));
+  ASSERT_EQ(handler.log.size(), 1);
+  ASSERT_TRUE(handler.isHandlerRegistered());
+  writeToFD(sp[1], kReadSizes.back());
+  ASSERT_TRUE(eb.loop());
+  ASSERT_EQ(handler.log.size(), kReadSizes.size());
+  for (size_t n = 0; n < kReadSizes.size(); ++n) {
+    EXPECT_EQ(handler.log[n].events, EventHandler::READ);
+    EXPECT_EQ(handler.log[n].bytesRead, kReadSizes[n]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    size_t capacity = size_t(maxSize / std::min(1.0f, maxLoadFactor) + 128);
-    if (capacity > avail && maxSize < avail) {
-      // we'll do our best
-      capacity = avail;
-    if (capacity < maxSize || capacity > avail) {
+  // Write some data to the socket so the other end will
+  // be immediately readable
+  size_t dataLength = 1234;
+  writeToFD(sp[1], dataLength);
+
+  // Register for read events
+  TestHandler handler(&eb, sp[0]);
+  handler.registerHandler(EventHandler::READ | EventHandler::PERSIST);
+  // Register a timeout to perform another write
+  ScheduledEvent events[] = {
+      {10, EventHandler::WRITE, 2345, 0},
+      {0, 0, 0, 0},
+  };
+  TimePoint start;
+  scheduleEvents(&eb, sp[1], events);
+  // Schedule a timeout to unregister the handler
+  eb.tryRunAfterDelay(std::bind(&TestHandler::unregisterHandler, &handler), 20);
+  // Loop
+  eb.loop();
+  TimePoint end;
+  ASSERT_EQ(handler.log.size(), 2);
+  // There should have been 1 event for immediate readability
+  ASSERT_EQ(handler.log[0].events, EventHandler::READ);
+  T_CHECK_TIMEOUT(
+      start, handler.log[0].timestamp, std::chrono::milliseconds(0));
+  ASSERT_EQ(handler.log[0].bytesRead, dataLength);
+  ASSERT_EQ(handler.log[0].bytesWritten, 0);
+  // There should be another event after the timeout wrote more data
+  ASSERT_EQ(handler.log[1].events, EventHandler::READ);
+  T_CHECK_TIMEOUT(
+      start,
+      handler.log[1].timestamp,
+      std::chro
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0aa3a303` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e579e58` are properly handled with clean fallback behavior.

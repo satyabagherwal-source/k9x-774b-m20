@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "5c3c3031",
+    "sourceVersion": "a04c912a",
     "license": "Apache-2.0",
-    "contentHash": "b0060a4d9b5422c5e78b5346538d1ec619d49486da87308152646153e34cb269",
-    "lastHarvestedAt": "2026-12-18T21:47:00.243Z",
+    "contentHash": "783e61c6d7c28cf607b3c60e061ab360d029e68e078abf82de36497affa8fc8a",
+    "lastHarvestedAt": "2026-12-22T19:59:50.888Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "65b94b53",
+    "sourceVersion": "b6c4bcdb",
     "license": "Apache-2.0",
-    "contentHash": "f7b3808fcaa168b032ab1fd59c034e0de7c50e367648b1ae9f0e5b49fc63154b",
-    "lastHarvestedAt": "2026-12-21T02:15:23.424Z",
+    "contentHash": "8fa670c3469396bca8241266cf7a2a21ebee6ad3f306741c2a8aefa109663667",
+    "lastHarvestedAt": "2026-12-22T19:59:40.811Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {
@@ -11765,8 +11765,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
     "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "33871397b2eb09270b03ebd227a53cd7fcbfff872311949f73a37f5da0f56794",
-    "lastHarvestedAt": "2026-12-16T22:03:35.933Z",
+    "contentHash": "3b53d5231dde147dfdc5107bb2e159c7629aebbd5c74cf2ca16cb257307cf759",
+    "lastHarvestedAt": "2026-12-22T19:59:36.841Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf"
   },
   "alfa546-crawler": {

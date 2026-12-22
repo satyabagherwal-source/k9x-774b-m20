@@ -21123,3 +21123,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-22T19:43:08.788Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `ece7b3bc` | Multi-dimensional audit evidence | 2026-12-22T19:43:12.038Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `7bc98ed0` | Multi-dimensional audit evidence | 2026-12-22T19:43:25.629Z |
+| `learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-22T19:59:36.841Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `b6c4bcdb` | Multi-dimensional audit evidence | 2026-12-22T19:59:40.811Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `a04c912a` | Multi-dimensional audit evidence | 2026-12-22T19:59:50.888Z |
