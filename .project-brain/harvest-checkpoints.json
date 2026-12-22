@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T22:57:21.936Z",
+  "last_updated": "2026-12-22T23:09:22.846Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "63fe4c1b541bc867aa44456e475e7e1656e20d7af6f84d08e87775d0643160fc",
-      "verified_at": "2026-12-22T22:11:38.239Z",
+      "content_hash": "e075ee8cee7883f97c10ac779fc8c7558f8eb04a7fc49dfba49c9400adf8bddc",
+      "verified_at": "2026-12-22T23:09:22.846Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T22:11:38.239Z"
+      "last_updated": "2026-12-22T23:09:22.846Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "abf0ebabc7a7f9f300f877361e148d1bbbed8338bf10ba3340986e8e6d9dae25",
-      "verified_at": "2026-12-21T15:57:48.460Z",
+      "content_hash": "6b948667a0f3636894f364bdbfca66432d8aa9ca5c2fa1c57139a0f2e69b45a0",
+      "verified_at": "2026-12-22T23:09:21.152Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T15:57:48.460Z"
+      "last_updated": "2026-12-22T23:09:21.152Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -12696,14 +12696,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-react-native-builder-bob",
-      "content_hash": "14ffa137cd3fb9c4ea035fbb17621404d71286a18589803d3362f6b7093117a7",
-      "verified_at": "2026-12-19T09:59:48.064Z",
+      "content_hash": "271ea63078ef211a7adcbc1babbaf4dea6a283bc35a5c2800f0d6a02a618c68d",
+      "verified_at": "2026-12-22T23:09:12.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T09:59:48.064Z"
+      "last_updated": "2026-12-22T23:09:12.876Z"
     },
     "electron/electron": {
       "repository": "electron/electron",
@@ -18141,14 +18141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
-      "content_hash": "92e0ec31bf1d3b97be3cf28742b3b667de2bcf7e1a7754aa7550733cd8b5b386",
-      "verified_at": "2026-12-17T00:53:24.023Z",
+      "content_hash": "0734af5f4aef5ca99e4b865e94b553f503182db5cf72b8fc7885ef2bd499cafd",
+      "verified_at": "2026-12-22T23:09:04.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T00:53:24.023Z"
+      "last_updated": "2026-12-22T23:09:04.860Z"
     },
     "webAI-Official/TwIL-8B": {
       "repository": "webAI-Official/TwIL-8B",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "104ebf30234c3ea40d21a91e5d79dbe0378f68415aa0c82794487b39a5c47ff3",
-      "verified_at": "2026-12-21T04:58:46.481Z",
+      "content_hash": "9fb1f3b50990d2b35aa546e1b0a7d314c04da39686b6676303b08199ad210410",
+      "verified_at": "2026-12-22T23:09:07.728Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T04:58:46.481Z"
+      "last_updated": "2026-12-22T23:09:07.728Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",

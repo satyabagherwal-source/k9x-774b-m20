@@ -4,22 +4,22 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "56789880",
+  "source_version": "8eda1632",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T15:57:48.984Z",
+  "timestamp": "2026-12-22T23:09:21.583Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `56789880`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T15:57:48.984Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `8eda1632`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T23:09:21.583Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trinodb/trino` (Commit: `56789880`)
+- **Target Repository**: `trinodb/trino` (Commit: `8eda1632`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:57:46.299Z  
+> **Harvest Timestamp**: 2026-12-22T23:09:19.638Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13621 stars
+- **Stars / Engagement**: 13623 stars
 
 ---
 
@@ -1865,306 +1865,653 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7067041` (2026-12-18)
-**Commit Message**: Count built blocks in transformed page size
+### Incident Patch 1: `e6c5874a` (2026-12-22)
+**Commit Message**: Check only null rows when building row blocks
 
-A Hive transformed page reported the retained size of its source page
-and its own wrapper, leaving out the coerced and rebuilt blocks it
-created as channels loaded, while its per-part report included them.
-Stock scans measured pages through the per-part report and were not
-affected, but a caller asking the page for its retained size
-undercounted it.
+Building a row block from field blocks, which requires the fields of
+null rows to be null, tested the row's validity bit for every field at
+every position. The check runs when exchanges read row columns, and
+when the ORC and Parquet readers and row casts build rows. Writing a
+row column to an exchange also built a list of its field blocks.
 
-Size the page from its per-part report, expanding every block so each
-part is counted once: a block reports its nested blocks whole, while
-the page can also walk the same blocks part by part.
+The check now skips rows without nulls and visits only the null rows
+of each field, and the writer takes each field block from the row
+directly.
 
-**File**: `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java` (modified, +34/-3)
+**File**: `core/trino-main/src/test/java/io/trino/block/TestRowBlock.java` (modified, +35/-0)
 ```diff
-@@ -29,11 +29,13 @@
- import java.util.List;
- import java.util.Optional;
- import java.util.OptionalLong;
-+import java.util.Set;
- import java.util.concurrent.CompletableFuture;
- import java.util.function.Function;
- import java.util.function.ObjLongConsumer;
+@@ -90,6 +90,41 @@ public void testFromFieldBlocksNoNullsDetection()
+         assertThat(hasNullsBlock.mayHaveNull()).isTrue();
+     }
  
- import static com.google.common.base.Preconditions.checkArgument;
-+import static com.google.common.collect.Sets.newIdentityHashSet;
- import static io.airlift.slice.SizeOf.instanceSize;
- import static io.airlift.slice.SizeOf.sizeOf;
- import static io.trino.plugin.base.util.Closables.closeAllSuppress;
-@@ -325,9 +327,11 @@ public long getSizeInBytes()
-         @Override
-         public long getRetainedSizeInBytes()
-         {
--            return INSTANCE_SIZE +
--                    sizeOf(blocks) +
--                    sourcePage.getRetainedSizeInBytes();
-+            // A block reports its nested blocks as whole parts, but the same nested block can also be
-+            // walked part by part as a channel, so expand every block and count each part once
-+            RetainedBytesByPartVisitor visitor = new RetainedBytesByPartVisitor();
-+            retainedBytesForEachPart(visitor);
-+            return visitor.getRetainedSizeInBytes();
-         }
++    @Test
++    public void testFromNotNullSuppressedFieldBlocksRejectsValueForNullRow()
++    {
++        boolean[] rowIsNull = new boolean[70];
++        rowIsNull[3] = true;
++        rowIsNull[63] = true;
++        rowIsNull[65] = true;
++        rowIsNull[69] = true;
++        long[] rowValidity = toValidityArray(rowIsNull);
++        Block neverNullField = new LongArrayBlock(70, Optional.empty(), new long[70]);
++
++        // field 0 is wrong only at the last null row, so the check must visit every null row of a word and the tail
++        // of the second word
++        boolean[] firstFieldIsNull = new boolean[70];
++        firstFieldIsNull[3] = true;
++        firstFieldIsNull[63] = true;
++        firstFieldIsNull[65] = true;
++        Block[] lastRowWrong = {new LongArrayBlock(70, Optional.of(toValidityArray(firstFieldIsNull)), new long[70]), neverNullField};
++        assertThatThrownBy(() -> fromNotNullSuppressedFieldBlocks(70, Optional.of(rowValidity), lastRowWrong))
++                .isInstanceOf(IllegalArgumentException.class)
++                .hasMessage("Field value for null row must be null: field 0, position 69");
++
++        // field 0 is right everywhere, so the check must stop at the end of the rows rather than read the unset bits
++        // past them; field 1 is null only at row 3, so reporting row 63 also proves bit 63 of a full word is checked
++        boolean[] secondFieldIsNull = new boolean[70];
++        secondFieldIsNull[3] = true;
++        Block[] secondFieldWrong = {
++                new LongArrayBlock(70, Optional.of(rowValidity), new long[70]),
++                new LongArrayBlock(70, Optional.of(toValidityArray(secondFieldIsNull)), new long[70]),
++        };
++        assertThatThrownBy(() -> fromNotNullSuppressedFieldBlocks(70, Optional.of(rowValidity), secondFieldWrong))
++                .isInstanceOf(IllegalArgumentException.class)
++                .hasMessage("Field value for null row must be null: field 1, position 63");
++    }
++
+     private int getExpectedEstimatedDataSize(List<Object> row)
+     {
+         if (row == null) {
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/RowBlock.java` (modified, +15/-5)
+```diff
+@@ -25,11 +25,14 @@
+ import static io.trino.spi.block.Bitmap.checkBitRange;
+ import static io.trino.spi.block.Bitmap.compactBitmap;
+ import static io.trino.spi.block.Bitmap.copyBitmapAndAppendUnset;
++import static io.trino.spi.block.Bitmap.lowBitsMask;
+ import static io.trino.spi.block.Bitmap.set;
+ import static io.trino.spi.block.BlockUtil.arraySame;
+ import static io.trino.spi.block.BlockUtil.checkArrayRange;
+ import static io.trino.spi.block.BlockUtil.checkValidPosition;
+ import static io.trino.spi.block.BlockUtil.checkValidRegion;
++import static java.lang.Long.numberOfTrailingZeros;
++import static java.lang.Math.min;
+ import static java.lang.String.format;
+ import static java.util.Objects.requireNonNull;
  
-         @Override
-@@ -399,5 +403,32 @@ private void selectLoadedBlocks(int[] positions, int offset, int size)
+@@ -68,11 +71,18 @@ public static RowBlock fromNotNullSuppressedFieldBlocks(int positionCount, Optio
+             long[] valueIsValid = valueIsValidOptional.get();
+             checkBitRange(valueIsValid, 0, positionCount);
+ 
+-            for (int fieldIndex = 0; fieldIndex < fieldBlocks.length; fieldIndex++) {
+-                Block field = fieldBlocks[fieldIndex];
+-                for (int position = 0; position < positionCount; position++) {
+-                    if (!Bitmap.isSet(valueIsValid, 0, position) && !field.isNull(position)) {
+-                        throw new IllegalArgumentException(format("Field value for null row must be null: field %s, position %s", fieldIndex, position));
++            if (Bitmap.hasUnsetBit(valueIsValid, 0, positionCount)) {
++                for (int fieldIndex = 0; fieldIndex < fieldBlocks.length; fieldIndex++) {
++                    Block field = fieldBlocks[fieldIndex];
++                    for (int wordPosition = 0; wordPosition < positionCount; wordPosition += Long.SIZE) {
++                        long nullRows = ~valueIsValid[wordPosition / Long.SIZE] & lowBitsMask(min(Long.SIZE, positionCount - wordPosition));
++                        while (nullRows != 0) {
++                            int position = wordPosition + numberOfTrailingZeros(nullRows);
++                            if (!field.isNull(position)) {
++                                throw new IllegalArgumentException(format("Field value for null row must be null: field %s, position %s", fieldIndex, position));
++                            }
++                            nullRows &= nullRows - 1;
++                        }
+                     }
                  }
              }
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/RowBlockEncoding.java` (modified, +4/-5)
+```diff
+@@ -17,7 +17,6 @@
+ import io.airlift.slice.SliceInput;
+ import io.airlift.slice.SliceOutput;
+ 
+-import java.util.List;
+ import java.util.Optional;
+ 
+ import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
+@@ -47,10 +46,10 @@ public void writeBlock(BlockEncodingSerde blockEncodingSerde, SliceOutput sliceO
+ 
+         sliceOutput.appendInt(rowBlock.getPositionCount());
+ 
+-        List<Block> fieldBlocks = rowBlock.getFieldBlocks();
+-        sliceOutput.appendInt(fieldBlocks.size());
+-        for (Block fieldBlock : fieldBlocks) {
+-            blockEncodingSerde.writeBlock(sliceOutput, fieldBlock);
++        int fieldCount = rowBlock.getRawFieldBlocks().length;
++        sliceOutput.appendInt(fieldCount);
++        for (int fieldIndex = 0; fieldIndex < fieldCount; fieldIndex++) {
++            blockEncodingSerde.writeBlock(sliceOutput, rowBlock.getFieldBlock(fieldIndex));
          }
-+
-+        private static final class RetainedBytesByPartVisitor
-+                implements ObjLongConsumer<Object>
-+        {
-+            private final Set<Object> countedParts = newIdentityHashSet();
-+            private final Set<Block> expandedBlocks = newIdentityHashSet();
-+            private long retainedSizeInBytes;
-+
-+            public long getRetainedSizeInBytes()
-+            {
-+                return retainedSizeInBytes;
-+            }
-+
-+            @Override
-+            public void accept(Object part, long retainedBytes)
-+            {
-+                // walk each block the first time it is reported, whether whole or as itself;
-+                // the walk reports the block again with its instance size, which is counted
-+                if (part instanceof Block block && expandedBlocks.add(block)) {
-+                    block.retainedBytesForEachPart(this);
-+                    return;
-+                }
-+                if (countedParts.add(part)) {
-+                    retainedSizeInBytes += retainedBytes;
-+                }
+ 
+         encodeValidityAsLongs(sliceOutput, rowBlock.getRawValueIsValid(), rowBlock.getOffsetBase(), rowBlock.getPositionCount());
+```
+
+---
+
+### Incident Patch 2: `39e62ddd` (2026-12-22)
+**Commit Message**: Expand null-suppressed values in place
+
+Reading a tinyint, smallint, integer, or bigint column with nulls on a
+machine without fast vector expansion for that width, such as Graviton,
+read the non-null values into a scratch array and then copied each one
+to its position behind a branch on its null flag. Every remote shuffle
+allocated that scratch array and mispredicted that branch for every
+such column of every page.
+
+The values are now read into the full-size array and moved up to their
+positions from the end in a branch-free loop that stops at the first
+null, which decodes 1.5 to 4.5 times faster. Null positions keep
+whatever value passed through them, as on the vector path. The per-type
+block serde benchmarks can now force the scalar path. A non-null count
+that disagrees with the null flags now fails the read instead of
+decoding to wrong values.
+
+**File**: `core/trino-main/src/test/java/io/trino/execution/buffer/BenchmarkBlockSerde.java` (modified, +9/-1)
+```diff
+@@ -18,7 +18,10 @@
+ import io.airlift.slice.DynamicSliceOutput;
+ import io.airlift.slice.OutputStreamSliceOutput;
+ import io.airlift.slice.Slice;
++import io.trino.metadata.BlockEncodingManager;
++import io.trino.metadata.InternalBlockEncodingSerde;
+ import io.trino.plugin.tpch.DecimalTypeMapping;
++import io.trino.simd.BlockEncodingSimdSupport;
+ import io.trino.spi.Page;
+ import io.trino.spi.PageBuilder;
+ import io.trino.spi.block.BlockBuilder;
+@@ -54,6 +57,7 @@
+ import static com.google.common.collect.ImmutableList.toImmutableList;
+ import static io.airlift.slice.Slices.utf8Slice;
+ import static io.trino.execution.buffer.BenchmarkDataGenerator.createValues;
++import static io.trino.execution.buffer.CompressionCodec.NONE;
+ import static io.trino.execution.buffer.PagesSerdeUtil.readPages;
+ import static io.trino.execution.buffer.PagesSerdeUtil.writePages;
+ import static io.trino.execution.buffer.TestingPagesSerdes.createTestingPagesSerdeFactory;
+@@ -67,6 +71,7 @@
+ import static io.trino.spi.type.TinyintType.TINYINT;
+ import static io.trino.spi.type.VarcharType.VARCHAR;
+ import static io.trino.spi.type.Varchars.truncateToLength;
++import static io.trino.type.InternalTypeManager.TESTING_TYPE_MANAGER;
+ import static java.util.concurrent.TimeUnit.MILLISECONDS;
+ import static org.openjdk.jmh.annotations.Scope.Thread;
+ 
+@@ -207,10 +212,13 @@ public abstract static class TypeBenchmarkData
+         private double nullChance;
+         @Param({"true", "false"})
+         private boolean offset;
++        @Param({"true", "false"})
++        private boolean vectorized;
+ 
+         public void setup(Type type, Function<Random, ?> valueGenerator)
+         {
+-            PagesSerdeFactory serdeFactory = createTestingPagesSerdeFactory();
++            BlockEncodingManager blockEncodingManager = new BlockEncodingManager(new BlockEncodingSimdSupport(vectorized));
++            PagesSerdeFactory serdeFactory = new PagesSerdeFactory(new InternalBlockEncodingSerde(blockEncodingManager, TESTING_TYPE_MANAGER), NONE);
+             PageSerializer serializer = serdeFactory.createSerializer(Optional.empty());
+             PageDeserializer deserializer = serdeFactory.createDeserializer(Optional.empty());
+             PageBuilder pageBuilder = new PageBuilder(ImmutableList.of(type));
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/Bitmap.java` (modified, +13/-0)
+```diff
+@@ -340,6 +340,19 @@ public static int countTransitions(long bits, int bitCount)
+         return Long.bitCount((bits ^ (bits >>> 1)) & lowBitsMask(bitCount - 1));
+     }
+ 
++    /// Returns the position of the first unset bit at offset 0, or `bitCount` when every bit is set.
++    static int firstUnsetBit(long[] rawWords, int bitCount)
++    {
++        int wordCount = wordsForBits(bitCount);
++        for (int wordIndex = 0; wordIndex < wordCount; wordIndex++) {
++            long unsetBits = ~rawWords[wordIndex];
++            if (unsetBits != 0) {
++                return Math.min((wordIndex << ADDRESS_BITS_PER_WORD) + Long.numberOfTrailingZeros(unsetBits), bitCount);
 +            }
 +        }
++        return bitCount;
++    }
++
+     /// Returns a word where bit 0 corresponds to logical `position`, bit 1 to `position + 1`, and so on.
+     static long getAlignedWord(long[] rawWords, int rawBitOffset, int position)
+     {
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/ByteArrayBlockEncoding.java` (modified, +15/-8)
+```diff
+@@ -21,15 +21,18 @@
+ import jdk.incubator.vector.VectorMask;
+ import jdk.incubator.vector.VectorSpecies;
+ 
++import static io.trino.spi.block.Bitmap.firstUnsetBit;
+ import static io.trino.spi.block.Bitmap.getBits;
+ import static io.trino.spi.block.Bitmap.isSet;
++import static io.trino.spi.block.EncoderUtil.checkNonNullPositionCount;
+ import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
+ import static io.trino.spi.block.EncoderUtil.encodeValidityAsLongs;
+ import static io.trino.spi.block.ValidityMasks.ByteLanes.BYTE_LANE_BITS;
+ import static io.trino.spi.block.ValidityMasks.ByteLanes.BYTE_LANE_WORD_ELEMENT;
+ import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
+ import static io.trino.spi.block.ValidityMasks.VALIDITY_WORD_SPECIES;
+ import static java.lang.Long.bitCount;
++import static java.lang.Math.max;
+ import static java.util.Objects.checkFromIndexSize;
+ import static jdk.incubator.vector.VectorOperators.NE;
+ 
+@@ -145,15 +148,19 @@ static ByteArrayBlock expandBytesWithNulls(SliceInput sliceInput, int positionCo
+     {
+         byte[] values = new byte[positionCount];
+         int nonNullPositionCount = sliceInput.readInt();
+-        byte[] compacted = new byte[nonNullPositionCount];
+-        sliceInput.readBytes(compacted, 0, compacted.length);
+-
+-        int compactedIndex = 0;
+-        for (int position = 0; position < positionCount; position++) {
+-            if (isSet(valueIsValid, 0, position)) {
+-                values[position] = compacted[compactedIndex++];
+-            }
++        sliceInput.readBytes(values, 0, nonNullPositionCount);
++
++        // move the values up to their positions from the end, stopping at the first null because every position before
++        // it already holds its value; null positions keep whatever value passes through them, and the branch-free body
++        // keeps the loop counted. Once every value is placed, compactedIndex drops to -1 and only null positions remain;
++        // clamping it to 0 keeps their read in bounds without a branch, and the value they receive is unspecified
++        int firstNull = firstUnsetBit(valueIsValid, positionCount);
++        int compactedIndex = nonNullPositionCount - 1;
++        for (int position = positionCount - 1; position >= firstNull; position--) {
++            values[position] = values[max(compactedIndex, 0)];
++            compactedIndex -= (int) ((valueIsValid[position >>> 6] >>> position) & 1);
+         }
++        checkNonNullPositionCount(compactedIndex, firstNull, nonNullPositionCount);
+         return new ByteArrayBlock(0, positionCount, valueIsValid, values);
      }
+ 
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/EncoderUtil.java` (modified, +9/-0)
+```diff
+@@ -86,4 +86,13 @@ public static long[] decodeBitmapAsLongs(SliceInput sliceInput, int positionCoun
+         sliceInput.readLongs(bitmap);
+         return bitmap;
+     }
++
++    /// Verifies the in-place expansion of null-suppressed values consumed exactly the encoded non-null values. A count
++    /// that matches the null flags consumes every value down to the one just before the first null.
++    static void checkNonNullPositionCount(int compactedIndex, int firstNull, int nonNullPositionCount)
++    {
++        if (compactedIndex != firstNull - 1) {
++            throw new IllegalArgumentException("nonNullPositionCount must match the number of non-null positions, found: %s".formatted(nonNullPositionCount));
++        }
++    }
  }
 ```
 
-**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestTransformConnectorPageSource.java` (modified, +45/-0)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/IntArrayBlockEncoding.java` (modified, +15/-8)
 ```diff
-@@ -13,16 +13,21 @@
-  */
- package io.trino.plugin.hive;
+@@ -21,15 +21,18 @@
+ import jdk.incubator.vector.VectorMask;
+ import jdk.incubator.vector.VectorSpecies;
  
-+import com.google.common.collect.ImmutableList;
- import io.trino.spi.Page;
- import io.trino.spi.block.Block;
- import io.trino.spi.block.LongArrayBlock;
-+import io.trino.spi.block.RowBlock;
- import io.trino.spi.connector.ConnectorPageSource;
- import io.trino.spi.connector.SourcePage;
- import org.junit.jupiter.api.Test;
++import static io.trino.spi.block.Bitmap.firstUnsetBit;
+ import static io.trino.spi.block.Bitmap.getBits;
+ import static io.trino.spi.block.Bitmap.isSet;
++import static io.trino.spi.block.EncoderUtil.checkNonNullPositionCount;
+ import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
+ import static io.trino.spi.block.EncoderUtil.encodeValidityAsLongs;
+ import static io.trino.spi.block.ValidityMasks.IntLanes.INT_LANE_BITS;
+ import static io.trino.spi.block.ValidityMasks.IntLanes.INT_LANE_WORD_ELEMENT;
+ import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
+ import static io.trino.spi.block.ValidityMasks.VALIDITY_WORD_SPECIES;
+ import static java.lang.Long.bitCount;
++import static java.lang.Math.max;
+ import static java.util.Objects.checkFromIndexSize;
+ import static jdk.incubator.vector.VectorOperators.NE;
  
- import java.util.Optional;
- import java.util.function.ObjLongConsumer;
+@@ -145,15 +148,19 @@ static IntArrayBlock expandIntsWithNulls(SliceInput sliceInput, int positionCoun
+     {
+         int[] values = new int[positionCount];
+         int nonNullPositionCount = sliceInput.readInt();
+-        int[] compacted = new int[nonNullPositionCount];
+-        sliceInput.readInts(compacted);
+-
+-        int compactedIndex = 0;
+-        for (int position = 0; position < positionCount; position++) {
+-            if (isSet(valueIsValid, 0, position)) {
+-                values[position] = compacted[compactedIndex++];
+-            }
++        sliceInput.readInts(values, 0, nonNullPositionCount);
++
++        // move the values up to their positions from the end, stopping at the first null because every position before
++        // it already holds its value; null positions keep whatever value passes through them, and the branch-free body
++        // keeps the loop counted. Once every value is placed, compactedIndex drops to -1 and only null positions remain;
++        // clamping it to 0 keeps their read in bounds without a branch, and the value they receive is unspecified
++        int firstNull = firstUnsetBit(valueIsValid, positionCount);
++        int compactedIndex = nonNullPositionCount - 1;
++        for (int position = positionCount - 1; position >= firstNull; position--) {
++            values[position] = values[max(compactedIndex, 0)];
++            compactedIndex -= (int) ((valueIsValid[position >>> 6] >>> position) & 1);
+         }
++        checkNonNullPositionCount(compactedIndex, firstNull, nonNullPositionCount);
+         return new IntArrayBlock(0, positionCount, valueIsValid, values);
+     }
  
-+import static io.airlift.slice.SizeOf.instanceSize;
-+import static io.airlift.slice.SizeOf.sizeOfObjectArray;
-+import static io.trino.spi.block.RowBlock.getRowFieldsFromBlock;
- import static io.trino.spi.type.BigintType.BIGINT;
- import static org.assertj.core.api.Assertions.assertThat;
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/LongArrayBlockEncoding.java` (modified, +15/-8)
+```diff
+@@ -20,13 +20,16 @@
+ import jdk.incubator.vector.VectorMask;
+ import jdk.incubator.vector.VectorSpecies;
  
-@@ -49,6 +54,46 @@ public void testSelectedPositionsRemapLoadedBlockWithoutRetainingCallerArray()
-         assertThat(BIGINT.getLong(page.getBlock(0), 1)).isEqualTo(11);
++import static io.trino.spi.block.Bitmap.firstUnsetBit;
+ import static io.trino.spi.block.Bitmap.getBits;
+ import static io.trino.spi.block.Bitmap.isSet;
++import static io.trino.spi.block.EncoderUtil.checkNonNullPositionCount;
+ import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
+ import static io.trino.spi.block.EncoderUtil.encodeValidityAsLongs;
+ import static io.trino.spi.block.ValidityMasks.LongLanes.LONG_LANE_BITS;
+ import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
+ import static java.lang.Long.bitCount;
++import static java.lang.Math.max;
+ import static java.util.Objects.checkFromIndexSize;
+ import static jdk.incubator.vector.VectorOperators.NE;
+ 
+@@ -142,15 +145,19 @@ static LongArrayBlock expandLongsWithNulls(SliceInput sliceInput, int positionCo
+     {
+         long[] values = new long[positionCount];
+         int nonNullPositionCount = sliceInput.readInt();
+-        long[] compacted = new long[nonNullPositionCount];
+-        sliceInput.readLongs(compacted);
+-
+-        int compactedIndex = 0;
+-        for (int position = 0; position < positionCount; position++) {
+-            if (isSet(valueIsValid, 0, position)) {
+-                values[position] = compacted[compactedIndex++];
+-            }
++        sliceInput.readLongs(values, 0, nonNullPositionCount);
++
++        // move the values up to their positions from the end, stopping at the first null because every position before
++        // it already holds its value; null positions keep whatever value passes through them, and the branch-free body
++        // keeps the loop counted. Once every value is placed, compactedIndex drops to -1 and only null positions remain;
++        // clamping it to 0 keeps their read in bounds without a branch, and the value they receive is unspecified
++        int firstNull = firstUnsetBit(valueIsValid, positionCount);
++        int compactedIndex = nonNullPositionCount - 1;
++        for (int position = positionCount - 1; position >= firstNull; position--) {
++            values[position] = values[max(compactedIndex, 0)];
++            compactedIndex -= (int) ((valueIsValid[position >>> 6] >>> position) & 1);
+         }
++        checkNonNullPositionCount(compactedIndex, firstNull, nonNullPositionCount);
+         return new LongArrayBlock(0, positionCount, valueIsValid, values);
+     }
+ 
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/ShortArrayBlockEncoding.java` (modified, +15/-8)
+```diff
+@@ -21,15 +21,18 @@
+ import jdk.incubator.vector.VectorMask;
+ import jdk.incubator.vector.VectorSpecies;
+ 
++import static io.trino.spi.block.Bitmap.firstUnsetBit;
+ import static io.trino.spi.block.Bitmap.getBits;
+ import static io.trino.spi.block.Bitmap.isSet;
++import static io.trino.spi.block.EncoderUtil.checkNonNullPositionCount;
+ import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
+ import static io.trino.spi.block.EncoderUtil.encodeValidityAsLongs;
+ import static io.trino.spi.block.ValidityMasks.ShortLanes.SHORT_LANE_BITS;
+ import static io.trino.spi.block.ValidityMasks.ShortLanes.SHORT_LANE_WORD_ELEMENT;
+ import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
+ import static io.trino.spi.block.ValidityMasks.VALIDITY_WORD_SPECIES;
+ import static java.lang.Long.bitCount;
++import static java.lang.Math.max;
+ import static java.util.Objects.checkFromIndexSize;
+ import static jdk.incubator.vector.VectorOperators.NE;
+ 
+@@ -145,15 +148,19 @@ static ShortArrayBlock expandShortsWithNulls(SliceInput sliceInput, int position
+     {
+         short[] values = new short[positionCount];
+         int nonNullPositionCount = sliceInput.readInt();
+-        short[] compacted = new short[nonNullPositionCount];
+-        sliceInput.readShorts(compacted);
+-
+-        int compactedIndex = 0;
+-        for (int position = 0; position < positionCount; position++) {
+-            if (isSet(valueIsValid, 0, position)) {
+-                values[position] = compacted[compactedIndex++];
+-            }
++        sliceInput.readShorts(values, 0, nonNullPositionCount);
++
++        // move the values up to their positions from the end, stopping at the first null because every position before
++        // it already holds its value; null positions keep whatever value passes through them, and the branch-free body
++        // keeps the loop counted. Once every value is placed, compactedIndex drops to -1 and only null positions remain;
++        // clamping it to 0 keeps their read in bounds without a branch, and the value they receive is unspecified
++        int firstNull = firstUnsetBit(valueIsValid, positionCount);
++        int compactedIndex = nonNullPositionCount - 1;
++        for (int position = positionCount - 1; position >= firstNull; position--) {
++            values[position] = values[max(compactedIndex, 0)];
++            compactedIndex -= (int) ((valueIsValid[position >>> 6] >>> position) & 1);
+         }
++        checkNonNullPositionCount(compactedIndex, firstNull, nonNullPositionCount);
+         return new ShortArrayBlock(0, positionCount, valueIsValid, values);
+     }
+ 
+```
+
+**File**: `core/trino-spi/src/test/java/io/trino/spi/block/TestBitmap.java` (modified, +20/-0)
+```diff
+@@ -24,6 +24,7 @@
+ import static io.trino.spi.block.Bitmap.copyBits;
+ import static io.trino.spi.block.Bitmap.countTransitions;
+ import static io.trino.spi.block.Bitmap.expandBits;
++import static io.trino.spi.block.Bitmap.firstUnsetBit;
+ import static io.trino.spi.block.Bitmap.getAlignedWord;
+ import static io.trino.spi.block.Bitmap.getBits;
+ import static io.trino.spi.block.Bitmap.hasSetBit;
+@@ -228,6 +229,25 @@ void testHasSetBit()
+         assertThat(hasUnsetBit(validity, 0, new int[] {64, 65}, 0, 2)).isTrue();
      }
  
 +    @Test
-+    public void testRetainedSizeCountsTransformedBlocks()
++    void testFirstUnsetBit()
 +    {
-+        Block input = new LongArrayBlock(3, Optional.empty(), new long[] {10, 11, 12});
-+        // a larger backing array than the input's, so charging the wrong block changes the size
-+        Block coerced = new LongArrayBlock(3, Optional.empty(), new long[] {20, 21, 22, 23, 24, 25});
-+        ConnectorPageSource pageSource = TransformConnectorPageSource.builder()
-+                .transform(0, _ -> coerced)
-+                .transform(0, block -> RowBlock.fromFieldBlocks(block.getPositionCount(), new Block[] {block}))
-+                .build(new SinglePageSource(new SelectingSourcePage(input)));
++        long[] validity = {-1L, -1L, -1L};
++        assertThat(firstUnsetBit(validity, 192)).isEqualTo(192);
++        // words past bitCount are ignored
++        assertThat(firstUnsetBit(new long[] {-1L, -1L, 0L}, 128)).isEqualTo(128);
++        // unset bits past bitCount in the last word are ignored
++        assertThat(firstUnsetBit(new long[] {-1L, lowBitsMask(6)}, 70)).isEqualTo(70);
++        assertThat(firstUnsetBit(new long[] {0L}, 0)).isZero();
++        assertThat(firstUnsetBit(new long[0], 0)).isZero();
 +
-+        SourcePage page = pageSource.getNextSourcePage();
-+        assertThat(page.getBlock(0)).isSameAs(coerced);
-+        Block row = page.getBlock(1);
-+        assertThat(getRowFieldsFromBlock(row)).singleElement().isSameAs(input);
-+
-+        // the row reports the input block as one whole part before the input page walks it part by part,
-+        // and the row's retained size already includes the shared input block
-+        long expectedSize = instanceSize(page.getClass()) + sizeOfObjectArray(2) + coerced.getRetainedSizeInBytes() + row.getRetainedSizeInBytes();
-+        assertThat(page.getRetainedSizeInBytes()).isEqualTo(expectedSize);
++        clear(validity, 0, 130);
++        assertThat(firstUnsetBit(validity, 192)).isEqualTo(130);
++        clear(validity, 0, 5);
++        assertThat(firstUnsetBit(validity, 192)).isEqualTo(5);
++        assertThat(firstUnsetBit(validity, 3)).isEqualTo(3);
 +    }
 +
-+    @Test
-+    public void testRetainedSizeCountsDereferencedFieldOnce()
-+    {
-+        Block field = new LongArrayBlock(3, Optional.empty(), new long[] {10, 11, 12});
-+        Block row = RowBlock.fromFieldBlocks(3, new Block[] {field});
-+        ConnectorPageSource pageSource = TransformConnectorPageSource.builder()
-+                .dereferenceField(ImmutableList.of(0, 0))
-+                .build(new SinglePageSource(new SelectingSourcePage(row)));
-+
-+        SourcePage page = pageSource.getNextSourcePage();
-+        assertThat(page.getBlock(0)).isSameAs(field);
-+
-+        // the dereferenced channel walks the field part by part before the input row reports it as one whole part,
-+        // and the row's retained size already includes the field
-+        long expectedSize = instanceSize(page.getClass()) + sizeOfObjectArray(1) + row.getRetainedSizeInBytes();
-+        assertThat(page.getRetainedSizeInBytes()).isEqualTo(expectedSize);
-+    }
-+
-     private static final class SelectingSourcePage
-             implements SourcePage
+     @Test
+     void testAlignedWord()
      {
 ```
 
 ---
 
-### Incident Patch 2: `d8820933` (2026-12-18)
-**Commit Message**: Drop refused growth from connector memory usage
+### Incident Patch 3: `0a447616` (2026-12-22)
+**Commit Message**: Omit validity for null-free block ranges
 
-When a connector memory context refused a report, the refused growth
-stayed in its usage total. Reports are rounded to 1 MB and sent only
-when they change, so a single report might not show the extra bytes,
-but a context that later released everything never reported zero.
-Stock queries fail on a refusal, so they don't reach this today; a
-caller that survives a refusal and keeps reading does.
+Block encodings wrote a validity bitmap whenever the block carried one,
+even when the written range held no nulls, such as a region of a page
+whose nulls fell outside it. Every remote shuffle then shipped the
+bitmap, compacted values around nulls that were not there, and gave the
+reader a block that claimed it might hold nulls, so the reader also
+paid for expansion. The shared bitmap writer also wrote word-aligned
+bitmaps one word at a time.
 
-Apply the growth only once the context accepts the report.
+A range without nulls is now written without validity, which existing
+readers already accept, and the shared writer copies word-aligned
+bitmaps in bulk.
 
-**File**: `lib/trino-memory-context/src/main/java/io/trino/memory/context/MemoryContextReservationHandler.java` (modified, +2/-2)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/ByteArrayBlockEncoding.java` (modified, +1/-1)
 ```diff
-@@ -48,12 +48,12 @@ public ListenableFuture<Void> reserveMemory(String allocationTag, long delta)
+@@ -72,7 +72,7 @@ public void writeBlock(BlockEncodingSerde blockEncodingSerde, SliceOutput sliceO
+         long[] valueIsValid = byteArrayBlock.getRawValueIsValid();
+         byte[] rawValues = byteArrayBlock.getRawValues();
+ 
+-        encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
++        valueIsValid = encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
+ 
+         if (valueIsValid == null) {
+             sliceOutput.writeBytes(rawValues, rawOffset, positionCount);
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/EncoderUtil.java` (modified, +23/-4)
+```diff
+@@ -18,27 +18,46 @@
+ import jakarta.annotation.Nullable;
+ 
+ import static io.trino.spi.block.Bitmap.getAlignedWord;
++import static io.trino.spi.block.Bitmap.hasUnsetBit;
+ import static io.trino.spi.block.Bitmap.lowBitsMask;
+ import static io.trino.spi.block.Bitmap.wordsForBits;
+ 
+ final class EncoderUtil
+ {
+     private EncoderUtil() {}
+ 
+-    public static void encodeValidityAsLongs(SliceOutput sliceOutput, @Nullable long[] validity, int offset, int positionCount)
++    /// Writes the validity presence flag and, only when the range has a null position, its bitmap.
++    ///
++    /// Returns the validity the values must be encoded against: `null` when the range has no null positions, in which
++    /// case every value in the range must be written, otherwise `validity`.
++    @Nullable
++    public static long[] encodeValidityAsLongs(SliceOutput sliceOutput, @Nullable long[] validity, int offset, int positionCount)
      {
-         if (delta != 0) {
-             synchronized (this) {
--                memoryUsage += delta;
--                long roundedUsage = roundUpToGranularity(memoryUsage);
-+                long roundedUsage = roundUpToGranularity(memoryUsage + delta);
-                 if (roundedUsage != reportedUsage) {
-                     memoryContext.setBytes(roundedUsage);
-                     reportedUsage = roundedUsage;
-                 }
-+                memoryUsage += delta;
-             }
+-        sliceOutput.writeBoolean(validity != null);
+-        if (validity == null) {
+-            return;
++        if (!hasUnsetBit(validity, offset, positionCount)) {
++            sliceOutput.writeBoolean(false);
++            return null;
          }
-         return NOT_BLOCKED;
-```
-
-**File**: `lib/trino-memory-context/src/test/java/io/trino/memory/context/TestMemoryContexts.java` (modified, +24/-0)
-```diff
-@@ -18,8 +18,12 @@
- import io.airlift.units.DataSize;
- import org.junit.jupiter.api.Test;
  
-+import java.util.ArrayList;
-+import java.util.List;
-+
- import static com.google.common.util.concurrent.Futures.immediateVoidFuture;
- import static io.airlift.units.DataSize.Unit.MEGABYTE;
-+import static io.trino.memory.context.AggregatedMemoryContext.newAggregatedMemoryContext;
- import static io.trino.memory.context.AggregatedMemoryContext.newRootAggregatedMemoryContext;
- import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
- import static org.assertj.core.api.Assertions.assertThat;
-@@ -251,6 +255,26 @@ public void testClosedAggregateMemoryContext()
-                 .hasMessage("SimpleAggregatedMemoryContext is already closed");
++        sliceOutput.writeBoolean(true);
+         encodeBitmapAsLongs(sliceOutput, validity, offset, positionCount);
++        return validity;
      }
  
-+    @Test
-+    public void testRefusedReportLeavesNoCharge()
-+    {
-+        List<Long> reports = new ArrayList<>();
-+        long granule = DataSize.of(1, MEGABYTE).toBytes();
-+        RuntimeException refusal = new IllegalStateException("limit exceeded");
-+        AggregatedMemoryContext aggregateContext = newAggregatedMemoryContext(bytes -> {
-+            if (bytes > granule) {
-+                throw refusal;
+     public static void encodeBitmapAsLongs(SliceOutput sliceOutput, long[] bitmap, int offset, int positionCount)
+     {
+         Bitmap.checkBitRange(bitmap, offset, positionCount);
+ 
++        if ((offset & 63) == 0) {
++            int wordOffset = offset >>> 6;
++            int fullWords = positionCount >>> 6;
++            sliceOutput.writeLongs(bitmap, wordOffset, fullWords);
++            int remaining = positionCount & 63;
++            if (remaining != 0) {
++                sliceOutput.writeLong(bitmap[wordOffset + fullWords] & lowBitsMask(remaining));
 +            }
-+            reports.add(bytes);
-+        });
-+        LocalMemoryContext localContext = aggregateContext.newLocalMemoryContext("test");
-+        localContext.setBytes(granule);
-+        assertThatThrownBy(() -> localContext.setBytes(granule + 1)).isSameAs(refusal);
++            return;
++        }
 +
-+        localContext.close();
-+        assertThat(reports).containsExactly(granule, 0L);
-+    }
-+
-     private static class TestMemoryReservationHandler
-             implements MemoryReservationHandler
-     {
+         int wordCount = wordsForBits(positionCount);
+         for (int wordIndex = 0; wordIndex < wordCount; wordIndex++) {
+             int position = wordIndex << 6;
 ```
 
----
-
-### Incident Patch 3: `7b348740` (2026-12-20)
-**Commit Message**: Keep refused growth out of coarse memory contexts
-
-A coarse-grained operator memory context recorded a new size before its
-parent accepted it. After a refusal it kept the refused size, so later
-sizes in the same granule were not reported, and adding bytes built on
-the refused total. Stock queries fail on the refusal, so they don't
-reach this today.
-
-Record the size only after the parent accepts it, as the context's
-try-set path already does.
-
-**File**: `lib/trino-memory-context/src/main/java/io/trino/memory/context/CoarseGrainLocalMemoryContext.java` (modified, +4/-3)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/Fixed12BlockEncoding.java` (modified, +1/-1)
 ```diff
-@@ -65,13 +65,14 @@ synchronized long getExactBytes()
-     @Override
-     public synchronized ListenableFuture<Void> setBytes(long bytes)
-     {
--        exactBytes = bytes;
-         long roundedUpBytes = roundUpToNearest(bytes);
-+        ListenableFuture<Void> future = Futures.immediateVoidFuture();
-         if (roundedUpBytes != currentBytes) {
-+            future = delegate.setBytes(roundedUpBytes);
-             currentBytes = roundedUpBytes;
--            return delegate.setBytes(currentBytes);
-         }
--        return Futures.immediateVoidFuture();
-+        exactBytes = bytes;
-+        return future;
-     }
+@@ -51,7 +51,7 @@ public void writeBlock(BlockEncodingSerde blockEncodingSerde, SliceOutput sliceO
+         long[] valueIsValid = fixed12Block.getRawValueIsValid();
+         int[] rawValues = fixed12Block.getRawValues();
  
-     @Override
+-        encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
++        valueIsValid = encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
+ 
+         if (valueIsValid == null) {
+             sliceOutput.writeInts(rawValues, rawOffset * 3, positionCount * 3);
 ```
 
-**File**: `lib/trino-memory-context/src/test/java/io/trino/memory/context/TestMemoryContexts.java` (modified, +16/-0)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/Int128ArrayBlockEncoding.java` (modified, +1/-1)
 ```diff
-@@ -275,6 +275,22 @@ public void testRefusedReportLeavesNoCharge()
-         assertThat(reports).containsExactly(granule, 0L);
-     }
+@@ -51,7 +51,7 @@ public void writeBlock(BlockEncodingSerde blockEncodingSerde, SliceOutput sliceO
+         long[] valueIsValid = int128ArrayBlock.getRawValueIsValid();
+         long[] rawValues = int128ArrayBlock.getRawValues();
  
-+    @Test
-+    public void testCoarseGrainRefusedReport()
-+    {
-+        long granule = DataSize.of(1, MEGABYTE).toBytes();
-+        LocalMemoryContext delegate = newAggregatedMemoryContext(bytes -> {
-+            if (bytes > granule) {
-+                throw new IllegalStateException("limit exceeded");
-+            }
-+        }).newLocalMemoryContext("test");
-+        CoarseGrainLocalMemoryContext coarseGrainContext = new CoarseGrainLocalMemoryContext(delegate, granule);
-+        coarseGrainContext.setBytes(granule);
-+        assertThatThrownBy(() -> coarseGrainContext.setBytes(granule + 1)).hasMessage("limit exceeded");
-+        assertThat(coarseGrainContext.getBytes()).isEqualTo(granule);
-+        assertThat(coarseGrainContext.getExactBytes()).isEqualTo(granule);
-+    }
-+
-     private static class TestMemoryReservationHandler
-             implements MemoryReservationHandler
-     {
+-        encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
++        valueIsValid = encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
+ 
+         if (valueIsValid == null) {
+             sliceOutput.writeLongs(rawValues, rawOffset * 2, positionCount * 2);
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/IntArrayBlockEncoding.java` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ public void writeBlock(BlockEncodingSerde blockEncodingSerde, SliceOutput sliceO
+         long[] valueIsValid = intArrayBlock.getRawValueIsValid();
+         int[] rawValues = intArrayBlock.getRawValues();
+ 
+-        encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
++        valueIsValid = encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
+ 
+         if (valueIsValid == null) {
+             sliceOutput.writeInts(rawValues, rawOffset, positionCount);
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/LongArrayBlockEncoding.java` (modified, +1/-1)
+```diff
+@@ -69,7 +69,7 @@ public void writeBlock(BlockEncodingSerde blockEncodingSerde, SliceOutput sliceO
+         long[] valueIsValid = longArrayBlock.getRawValueIsValid();
+         long[] rawValues = longArrayBlock.getRawValues();
+ 
+-        encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
++        valueIsValid = encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
+ 
+         if (valueIsValid == null) {
+             sliceOutput.writeLongs(rawValues, rawOffset, positionCount);
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/ShortArrayBlockEncoding.java` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ public void writeBlock(BlockEncodingSerde blockEncodingSerde, SliceOutput sliceO
+         long[] valueIsValid = shortArrayBlock.getRawValueIsValid();
+         short[] rawValues = shortArrayBlock.getRawValues();
+ 
+-        encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
++        valueIsValid = encodeValidityAsLongs(sliceOutput, valueIsValid, rawOffset, positionCount);
+ 
+         if (valueIsValid == null) {
+             sliceOutput.writeShorts(rawValues, rawOffset, positionCount);
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/VariableWidthBlockEncoding.java` (modified, +1/-1)
+```diff
+@@ -54,7 +54,7 @@ public void writeBlock(BlockEncodingSerde blockEncodingSerde, SliceOutput sliceO
+         int arrayBaseOffset = variableWidthBlock.getRawArrayBase();
+         @Nullable
+         long[] valueIsValid = variableWidthBlock.getRawValueIsValid();
+-        encodeValidityAsLongs(sliceOutput, valueIsValid, arrayBaseOffset, positionCount);
++        valueIsValid = encodeValidityAsLongs(sliceOutput, valueIsValid, arrayBaseOffset, positionCount);
+ 
+         int[] rawOffsets = variableWidthBlock.getRawOffsets();
+         writeOffsetsWithNullsCompacted(sliceOutput, rawOffsets, valueIsValid, arrayBaseOffset, positionCount);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32911** (2026-12-21): Bump io.airlift:airbase from 433 to 435 in the airlift group (@dependabot[bot])
-- **PR #32909** (2026-12-21): Keep semi-join set reserved while probed (@dain)
-- **PR #32904** (closed): Support concurrent multipart uploads in S3OutputStream (@wendigo)
-- **PR #32903** (2026-12-21): Update bun to 1.5.0 (@wendigo)
-- **PR #32900** (2026-12-21): Remove machine learning functions (@dain)
-- **PR #32899** (2026-12-21): Fix listagg dropping values at multiples of 1024 (@dain)
+- **PR #32943** (2026-12-22): Fix Constant value equality for plugin types (@wendigo)
+- **PR #32941** (2026-12-22): Expand null-suppressed values in place (@dain)
+- **PR #32940** (2026-12-22): Remove base class of Parquet Boolean plain decoder (@chenjian2664)
+- **PR #32933** (2026-12-22): Avoid an extra page copy in the exchange sink (@dain)
+- **PR #32932** (2026-12-22): Account memory for every merge exchange client (@dain)
+- **PR #32930** (closed): Ignore Parquet statistics for columns with an unknown column order (@KathirK12)
 
 ---
 
@@ -2184,58 +2531,53 @@ try-set path already does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Count built blocks in transformed page size
+## X. Check only null rows when building row blocks
 
 **RULE**:
-When implementing operations in `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/test/java/io/trino/block/TestRowBlock.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7067041`: Count built blocks in transformed page size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6c5874a`: Check only null rows when building row blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/test/java/io/trino/block/TestRowBlock.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import java.util.Set;
-import static com.google.common.collect.Sets.newIdentityHashSet;
-            // A block reports its nested blocks as whole parts, but the same nested block can also be
-            // walked part by part as a channel, so expand every block and count each part once
-            RetainedBytesByPartVisitor visitor = new RetainedBytesByPartVisitor();
-            retainedBytesForEachPart(visitor);
-            return visitor.getRetainedSizeInBytes();
+    @Test
+    public void testFromNotNullSuppressedFieldBlocksRejectsValueForNullRow()
+    {
+        boolean[] rowIsNull = new boolean[70];
+        rowIsNull[3] = true;
+        rowIsNull[63] = true;
+        rowIsNull[65] = true;
+        rowIsNull[69] = true;
+        long[] rowValidity = toValidityArray(rowIsNull);
+        Block neverNullField = new LongArrayBlock(70, Optional.empty(), new long[70]);
 
-        private static final class RetainedBytesByPartVisitor
-                implements ObjLongConsumer<Object>
-        {
-            private final Set<Object> countedParts = newIdentityHashSet();
-            private final Set<Block> expandedBlocks = newIdentityHashSet();
-            private long retainedSizeInBytes;
+        // field 0 is wrong only at the last null row, so the check must visit every null row of a word and the tail
+        // of the second word
+        boolean[] firstFieldIsNull = new boolean[70];
+        firstFieldIsNull[3] = true;
+        firstFieldIsNull[63] = true;
+        firstFieldIsNull[65] = true;
+        Block[] lastRowWrong = {new LongArrayBlock(70, Optional.of(toValidityArray(firstFieldIsNull)), new long[70]), neverNullField};
+        assertThatThrownBy(() -> fromNotNullSuppressedFieldBlocks(70, Optional.of(rowValidity), lastRowWrong))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Field value for null row must be null: field 0, position 69");
 
-            public long getRetainedSizeInBytes()
-            {
-                return retainedSizeInBytes;
-            }
-
-            @Override
-            public void accept(Object part, long retainedBytes)
-            {
-                // walk each block the first time it is reported, whether whole or as itself;
-                // the walk reports the block again with its instance size, which is counted
-
+        // field 0 is right everywhere, so the check must stop at the end of the row
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            return INSTANCE_SIZE +
-                    sizeOf(blocks) +
-                    sourcePage.getRetainedSizeInBytes();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7067041` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6c5874a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

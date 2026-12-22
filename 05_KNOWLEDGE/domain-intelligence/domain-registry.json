@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T22:58:00.455Z",
+  "last_updated": "2026-12-22T23:09:32.209Z",
   "total_records": 4648,
   "domains": {
     "A": {
@@ -18411,8 +18411,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "207836bc630f4e5d13e42fbf67c2c8191563b130ef186aff6da93ffe7dbd9438",
-      "created_at": "2026-12-22T22:11:39.321Z"
+      "content_hash": "fd0e649af639b9814044b32b67051e6fadeebdfdf085cdf77b184162bc3f20e4",
+      "created_at": "2026-12-22T23:09:23.547Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18906,8 +18906,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "712b582cf0b35ff071696ecb8ec87b56776c1e41408eba5a1c161b370b666e6e",
-      "created_at": "2026-12-21T15:57:49.447Z"
+      "content_hash": "a3aa3e42c94c70f38edf3cd2f073bb62e1f8f8d77f9619a01ce47af780e7b410",
+      "created_at": "2026-12-22T23:09:21.916Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25115,8 +25115,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Florence-2-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-florence-2-base-research-knowledge-intelligence-microsoft-florence-.md",
       "repository": "microsoft/Florence-2-base",
-      "content_hash": "4dfad90ad64fe5678cb67f774ccb9d14b6b60ba571fb7a836acdb8ce8c5dd703",
-      "created_at": "2026-12-17T00:53:24.454Z"
+      "content_hash": "73cb6921198dbf2f828bc0436b11998118387d9b6aab7e94553b4b4f699630b6",
+      "created_at": "2026-12-22T23:09:05.226Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-core-invariants",
@@ -25133,8 +25133,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-florence-2-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-florence-2-base-learnings-research-knowledge-intelligence-hf-micros.md",
       "repository": "hf-microsoft-florence-2-base-learnings",
-      "content_hash": "abb1f0c9cc308381ed9ad668b4f434a264ec3d9cd5ee8fc423aa8313f026785a",
-      "created_at": "2026-12-17T00:53:40.004Z"
+      "content_hash": "4a045b3266bba6bad2af9ccf419e15bb6ed4b9d04b390c08b696137bc08e6b80",
+      "created_at": "2026-12-22T23:09:29.212Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants",
@@ -41689,8 +41689,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "b01cf671c3cb2d417c4a90ab012de28ef54af5b77e38ccdd7db48eeebe9e761a",
-      "created_at": "2026-12-21T04:58:47.516Z"
+      "content_hash": "1c1a02c98f09bf977609e9fc66a316912e814f09d291bacdd920b2aeef8368e2",
+      "created_at": "2026-12-22T23:09:08.385Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -41698,8 +41698,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "fddc530223b04db4a993558069d71f9985992c991f904c1102d5ab8e3d8f92fd",
-      "created_at": "2026-12-21T04:59:05.531Z"
+      "content_hash": "228cf867170cba06f56fbc290531fe3ce66168a9c741e862b60f9268f4b7062c",
+      "created_at": "2026-12-22T23:09:28.147Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",
@@ -51307,8 +51307,8 @@
       "title": "Technical Construction Intelligence: callstack/react-native-builder-bob Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-react-native-builder-bob-technical-construction-intelligence-callstack.md",
       "repository": "callstack/react-native-builder-bob",
-      "content_hash": "2cb758710de42709a79a91b2b249be1e8f44e52f127f4066c9a082e947153a3f",
-      "created_at": "2026-12-19T09:59:49.946Z"
+      "content_hash": "c181aa2ed06daca42a59d43ac1cc397cf7d226abceaffd2b29dac279b7ca0517",
+      "created_at": "2026-12-22T23:09:13.582Z"
     },
     "DOM-H-F654669C": {
       "record_id": "DOM-H-F654669C",
@@ -51358,8 +51358,8 @@
       "title": "Technical Construction Intelligence: callstack-react-native-builder-bob-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-react-native-builder-bob-learnings-technical-construction-intelligence.md",
       "repository": "callstack-react-native-builder-bob-learnings",
-      "content_hash": "7a2c2c656c1e5ae1fbc7ddeb6f835740dac15539b9e3b23a7df27d3f39d44fdc",
-      "created_at": "2026-11-28T17:10:30.864Z"
+      "content_hash": "6df38b45dc82bd586ee30c59e3b97ade7f689581b9919087fcfaca6213550ce7",
+      "created_at": "2026-12-22T23:09:32.209Z"
     },
     "domain_intelligence-content-information-intelligence-tauri-apps-tauri-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tauri-apps-tauri-core-invariants",

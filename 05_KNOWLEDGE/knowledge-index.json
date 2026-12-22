@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T22:58:00.769Z",
+  "last_updated": "2026-12-22T23:09:32.482Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39849,
+  "total_items": 39858,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238911,8 +238911,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "d949889a",
-      "content_hash": "63fe4c1b541bc867aa44456e475e7e1656e20d7af6f84d08e87775d0643160fc",
+      "source_version": "016e7189",
+      "content_hash": "e075ee8cee7883f97c10ac779fc8c7558f8eb04a7fc49dfba49c9400adf8bddc",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239755,6 +239755,11 @@
           "number": 15516,
           "title": "Rename the reference ARC solver from ref to v0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15526,
+          "title": "Draft NUC 251 Consecutive Quantifiers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239762,7 +239767,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:11:37.598Z",
+      "verified_at": "2026-12-22T23:09:22.420Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239816,10 +239821,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d949889a",
-      "content_hash": "126eefbb88e25044fa1cc3ddaf81517b9c84cda32d4620a97e828813edabbc7f",
+      "source_version": "016e7189",
+      "content_hash": "20c36a1f36080990545c3da5704bcdbc36484f0f5c2408889b099b3f133020a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:11:40.349Z"
+      "persisted_at": "2026-12-22T23:09:24.122Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242035,10 +242040,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d949889a",
-      "content_hash": "207836bc630f4e5d13e42fbf67c2c8191563b130ef186aff6da93ffe7dbd9438",
+      "source_version": "016e7189",
+      "content_hash": "fd0e649af639b9814044b32b67051e6fadeebdfdf085cdf77b184162bc3f20e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T22:11:39.321Z"
+      "persisted_at": "2026-12-22T23:09:23.547Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244486,8 +244491,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "56789880",
-      "content_hash": "abf0ebabc7a7f9f300f877361e148d1bbbed8338bf10ba3340986e8e6d9dae25",
+      "source_version": "8eda1632",
+      "content_hash": "6b948667a0f3636894f364bdbfca66432d8aa9ca5c2fa1c57139a0f2e69b45a0",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -244660,6 +244665,11 @@
           "number": 15286,
           "title": "Count built blocks in transformed page size",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15525,
+          "title": "Check only null rows when building row blocks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244667,7 +244677,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T15:57:47.964Z",
+      "verified_at": "2026-12-22T23:09:20.790Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244709,10 +244719,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "56789880",
-      "content_hash": "712b582cf0b35ff071696ecb8ec87b56776c1e41408eba5a1c161b370b666e6e",
+      "source_version": "8eda1632",
+      "content_hash": "a3aa3e42c94c70f38edf3cd2f073bb62e1f8f8d77f9619a01ce47af780e7b410",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T15:57:49.447Z"
+      "persisted_at": "2026-12-22T23:09:21.916Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -270540,7 +270550,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/Florence-2-base",
       "source_version": "hf-microsoft-florence-2-base",
-      "content_hash": "92e0ec31bf1d3b97be3cf28742b3b667de2bcf7e1a7754aa7550733cd8b5b386",
+      "content_hash": "0734af5f4aef5ca99e4b865e94b553f503182db5cf72b8fc7885ef2bd499cafd",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md",
       "promoted_rules": [],
@@ -270549,7 +270559,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T00:53:23.462Z",
+      "verified_at": "2026-12-22T23:09:04.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270566,9 +270576,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/Florence-2-base Core Invariants",
       "repository": "microsoft/Florence-2-base",
       "source_version": "hf-microsoft-florence-2-base",
-      "content_hash": "4dfad90ad64fe5678cb67f774ccb9d14b6b60ba571fb7a836acdb8ce8c5dd703",
+      "content_hash": "73cb6921198dbf2f828bc0436b11998118387d9b6aab7e94553b4b4f699630b6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T00:53:24.454Z"
+      "persisted_at": "2026-12-22T23:09:05.226Z"
     },
     "learn-github-jellyfin-swiftfin": {
       "learning_id": "learn-github-jellyfin-swiftfin",
@@ -270727,9 +270737,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-florence-2-base-learnings Core Invariants",
       "repository": "hf-microsoft-florence-2-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "abb1f0c9cc308381ed9ad668b4f434a264ec3d9cd5ee8fc423aa8313f026785a",
+      "content_hash": "4a045b3266bba6bad2af9ccf419e15bb6ed4b9d04b390c08b696137bc08e6b80",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T00:53:40.004Z"
+      "persisted_at": "2026-12-22T23:09:29.212Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants",
@@ -344941,8 +344951,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "f83734d5",
-      "content_hash": "104ebf30234c3ea40d21a91e5d79dbe0378f68415aa0c82794487b39a5c47ff3",
+      "source_version": "40e3fa24",
+      "content_hash": "9fb1f3b50990d2b35aa546e1b0a7d314c04da39686b6676303b08199ad210410",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -345055,6 +345065,11 @@
           "number": 15221,
           "title": "fix browser DOM snapshot, download classification, attach+navigat",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15523,
+          "title": "add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceB",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -345062,7 +345077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T04:58:45.899Z",
+      "verified_at": "2026-12-22T23:09:07.363Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -345104,10 +345119,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "e225052a",
-      "content_hash": "4708eb183721d6c0bd61539ddf527cec502688b13db53957437ddecc534f80af",
+      "source_version": "40e3fa24",
+      "content_hash": "1c1a02c98f09bf977609e9fc66a316912e814f09d291bacdd920b2aeef8368e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T12:02:55.176Z"
+      "persisted_at": "2026-12-22T23:09:08.385Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -345116,10 +345131,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "f83734d5",
-      "content_hash": "ca6f0249c058514c4c069848fcb1d75d160ceb6a616eb2200d98eade5e703a6d",
+      "source_version": "40e3fa24",
+      "content_hash": "85854eabe0c6d8ecca0eb5f82c788a6d6fcffadfabc990a532d37f3b51691fb7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:58:48.155Z"
+      "persisted_at": "2026-12-22T23:09:08.871Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -345129,9 +345144,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "fddc530223b04db4a993558069d71f9985992c991f904c1102d5ab8e3d8f92fd",
+      "content_hash": "228cf867170cba06f56fbc290531fe3ce66168a9c741e862b60f9268f4b7062c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T04:59:05.531Z"
+      "persisted_at": "2026-12-22T23:09:28.147Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -345141,9 +345156,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "af86086b547cda76f12170be993276a765e7716a582bc386f6eaaf161021a003",
+      "content_hash": "ed40748e655c6c78d412f17d8b91f05be6b0202eba277e35e8bdde22c930addf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:59:05.877Z"
+      "persisted_at": "2026-12-22T23:09:28.486Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -373870,10 +373885,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d949889a",
-      "content_hash": "8dab24f16850f974d95cb51f5c0cf7e83d93b15120080a0bdcf54a86c9293ab7",
+      "source_version": "016e7189",
+      "content_hash": "31bc92c93742332c6daef156ad463197ae404e398f8e018889fe80c1af14143a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T22:11:39.897Z"
+      "persisted_at": "2026-12-22T23:09:23.881Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -394507,8 +394522,8 @@
       "slug": "callstack-react-native-builder-bob",
       "platform": "github",
       "source_url": "https://github.com/callstack/react-native-builder-bob",
-      "source_version": "ac4eae08",
-      "content_hash": "14ffa137cd3fb9c4ea035fbb17621404d71286a18589803d3362f6b7093117a7",
+      "source_version": "8ce7a0bf",
+      "content_hash": "271ea63078ef211a7adcbc1babbaf4dea6a283bc35a5c2800f0d6a02a618c68d",
       "dossier_path": "07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
       "promoted_rules": [
@@ -394531,6 +394546,11 @@
           "number": 14962,
           "title": "Aggregation Barrier Invariant for Distributed CI Matrices",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15524,
+          "title": "preserve platform resolution across source extensions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -394538,7 +394558,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T09:59:47.551Z",
+      "verified_at": "2026-12-22T23:09:12.399Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -394580,22 +394600,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-react-native-builder-bob-technical-construction-intelligence-callstack.md",
       "title": "Technical Construction Intelligence: callstack/react-native-builder-bob Core Invariants",
       "repository": "callstack/react-native-builder-bob",
-      "source_version": "ac4eae08",
-      "content_hash": "2cb758710de42709a79a91b2b249be1e8f44e52f127f4066c9a082e947153a3f",
+      "source_version": "8ce7a0bf",
+      "content_hash": "c181aa2ed06daca42a59d43ac1cc397cf7d226abceaffd2b29dac279b7ca0517",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T09:59:49.946Z"
+      "persisted_at": "2026-12-22T23:09:13.582Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-builder": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-builder",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/callstack-react-native-builder-bob-verification-protocol-empirical-defect-shield.md",
-      "title": "Verification Protocol: Empirical Defect Shield for callstack/react-native-builder-bob",
-      "repository": "callstack/react-native-builder-bob",
-      "source_version": "ac4eae08",
-      "content_hash": "736f7512de43c3b410aba0a1e98cae10c2bedfbccecc48a7012f8f4d3a7dff47",
+      "relative_path": "08_VERIFICATION/callstack-react-native-builder-bob-learnings-verification-protocol-empirical-def.md",
+      "title": "Verification Protocol: Empirical Defect Shield for callstack-react-native-builder-bob-learnings",
+      "repository": "callstack-react-native-builder-bob-learnings",
+      "source_version": "HEAD",
+      "content_hash": "611e60e5fe6cf8240baac5feff8678195b8e869aca07a106ef8ac0d80b294410",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:59:50.335Z"
+      "persisted_at": "2026-12-22T23:09:32.482Z"
     },
     "candidate_directive-server-do-not-crash-when-the-interface-list-cannot-be-enumerated": {
       "item_id": "candidate_directive-server-do-not-crash-when-the-interface-list-cannot-be-enumerated",
@@ -394629,9 +394649,9 @@
       "title": "Technical Construction Intelligence: callstack-react-native-builder-bob-learnings Core Invariants",
       "repository": "callstack-react-native-builder-bob-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a2c2c656c1e5ae1fbc7ddeb6f835740dac15539b9e3b23a7df27d3f39d44fdc",
+      "content_hash": "6df38b45dc82bd586ee30c59e3b97ade7f689581b9919087fcfaca6213550ce7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:10:30.864Z"
+      "persisted_at": "2026-12-22T23:09:32.209Z"
     },
     "rule-11125": {
       "learning_id": "rule-11125",
@@ -560346,6 +560366,122 @@
       "content_hash": "4ae9457a5b7fb04e0e6122d277f389cbbeeae5fd5d9d352fb1d3fff66f91cc2a",
       "domain_letter": "D",
       "persisted_at": "2026-12-22T22:57:56.236Z"
+    },
+    "rule-15523": {
+      "learning_id": "rule-15523",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15523,
+      "title": "add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceB",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "40e3fa24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T23:09:07.363Z"
+    },
+    "candidate_directive-add-first-class-pluginsurface-isolated-quickjs-sandbox-and-binary-spaceb": {
+      "item_id": "candidate_directive-add-first-class-pluginsurface-isolated-quickjs-sandbox-and-binary-spaceb",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FMGA-add-first-class-pluginsurface-isolated-quickjs-sandbox-and-binary-spaceb.md",
+      "title": "add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceB",
+      "repository": "apache/maka",
+      "source_version": "40e3fa24",
+      "content_hash": "b0392ce8b23228ff2764c0acd9f2cd2c7c737b11b5b639bdcd44aa8aeab67a5c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T23:09:08.075Z"
+    },
+    "rule-15524": {
+      "learning_id": "rule-15524",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15524,
+      "title": "preserve platform resolution across source extensions",
+      "source_url": "https://github.com/callstack/react-native-builder-bob",
+      "source_version": "8ce7a0bf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T23:09:12.399Z"
+    },
+    "candidate_directive-preserve-platform-resolution-across-source-extensions": {
+      "item_id": "candidate_directive-preserve-platform-resolution-across-source-extensions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G4T8-preserve-platform-resolution-across-source-extensions.md",
+      "title": "preserve platform resolution across source extensions",
+      "repository": "callstack-react-native-builder-bob-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b604671912d4a9584d3393dfded98023b558f8dc9a2c570eed18759f16669d6d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T23:09:31.869Z"
+    },
+    "rule-15525": {
+      "learning_id": "rule-15525",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15525,
+      "title": "Check only null rows when building row blocks",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "8eda1632",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T23:09:20.790Z"
+    },
+    "candidate_directive-check-only-null-rows-when-building-row-blocks": {
+      "item_id": "candidate_directive-check-only-null-rows-when-building-row-blocks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FWVI-check-only-null-rows-when-building-row-blocks.md",
+      "title": "Check only null rows when building row blocks",
+      "repository": "trinodb/trino",
+      "source_version": "8eda1632",
+      "content_hash": "8a1029b65261f0bc8f871734248d29a02b577235c89f59d9a91c127afc4828c8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T23:09:21.584Z"
+    },
+    "rule-15526": {
+      "learning_id": "rule-15526",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15526,
+      "title": "Draft NUC 251 Consecutive Quantifiers",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "016e7189",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T23:09:22.420Z"
+    },
+    "candidate_directive-draft-nuc-251-consecutive-quantifiers": {
+      "item_id": "candidate_directive-draft-nuc-251-consecutive-quantifiers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FY45-draft-nuc-251-consecutive-quantifiers.md",
+      "title": "Draft NUC 251 Consecutive Quantifiers",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "016e7189",
+      "content_hash": "9334faba49bb78dc58761845aaa311ae534d3c1c69d8db18414a70f3656968bf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T23:09:23.190Z"
+    },
+    "candidate_directive-nsh-add-first-class-pluginsurface-isolated-quickjs-sandbox-and-binary-spaceb": {
+      "item_id": "candidate_directive-nsh-add-first-class-pluginsurface-isolated-quickjs-sandbox-and-binary-spaceb",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G1N7-nsh-add-first-class-pluginsurface-isolated-quickjs-sandbox-and-binary-spaceb.md",
+      "title": "nsh): add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceB",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23ca2058de876426d9df69c4dd7ca539da461f355b4d40565d1738a475ae7bad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T23:09:27.765Z"
     }
   },
   "ai-builder-brain": {

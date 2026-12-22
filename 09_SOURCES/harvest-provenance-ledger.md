@@ -21165,3 +21165,8 @@ Every entry in this ledger must capture:
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `010b0faf` | Multi-dimensional audit evidence | 2026-12-22T22:57:12.082Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `14e2dcf5` | Multi-dimensional audit evidence | 2026-12-22T22:57:21.927Z |
 | `learn-dom-d-f6a08263` | `project://hf-kingnish-chotu-tts-v0.3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md` | 2026-12-22T22:57:55.511Z |
+| `learn-huggingface-microsoft-florence-2-base` | `https://huggingface.co/microsoft/Florence-2-base` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-22T23:09:04.852Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `40e3fa24` | Multi-dimensional audit evidence | 2026-12-22T23:09:07.720Z |
+| `learn-github-callstack-react-native-builder-bob` | `https://github.com/callstack/react-native-builder-bob` | `8ce7a0bf` | Multi-dimensional audit evidence | 2026-12-22T23:09:12.868Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `8eda1632` | Multi-dimensional audit evidence | 2026-12-22T23:09:21.143Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `016e7189` | Multi-dimensional audit evidence | 2026-12-22T23:09:22.838Z |

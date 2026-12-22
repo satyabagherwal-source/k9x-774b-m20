@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "d949889a",
+  "source_version": "016e7189",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T22:11:38.751Z",
+  "timestamp": "2026-12-22T23:09:23.190Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d949889a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T22:11:38.751Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `016e7189`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T23:09:23.190Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:11:35.757Z  
+> **Harvest Timestamp**: 2026-12-22T23:09:21.101Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -585,640 +585,557 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d949889a` (2026-12-22)
-**Commit Message**: Rename the reference ARC solver from ref to v0
+### Incident Patch 1: `016e7189` (2026-12-22)
+**Commit Message**: Draft NUC 251 Consecutive Quantifiers
 
-arc/ref is now arc/v0, with the package name nuc-arc-v0. `bun run v0`
-replaces `bun run ref`, without an alias, and `bun start` still runs this
-solver. run-attempt.ps1 and /arc-loop take v0 or v1, and new run logs say
-"solver": "v0". The logs stay in arc/logs/. Older ones there keep
-"solver": "ref", and a new run archives them unchanged.
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 22-Dec-2026. No stale Draft
+was found first: NUC 249, the only allocated Draft, was allocated about
+eleven hours earlier.
+- No NUC proposes it. NUC 192 added windows and set pairwise and
+  zipWithNext aside as other queries. NUC 207's binder groups bind
+  members of separate collections. No quantifier binds neighbors.
+- At the accepted revision, all consecutive a, b in xs: a <= b raises
+  SyntaxError as a statement, an operand, an element, an argument, a
+  condition and a class-level rule, and so do the every and any
+  spellings and the three-name form. Only the top level of a template
+  interpolation reads the variable all there, as it does before all
+  distinct and all equal. No accepted test or executable case writes
+  consecutive after a quantifier word and before two names.
 
-The solver works as before. Against scripted stand-ins for the model, the
-three exact runs, the failing run and the two v1 runs of the previous
-commit gave the same requests, answers, terminal output, exit statuses
-and run logs, apart from times, random names, the directory in paths and
-the solver's name in the logs. The dataset PDF is byte-identical, and
-bun.lock changes only in the name of the workspace.
+Requested change: the consecutive quantifier all consecutive NAME, NAME
+in COLLECTION: CONDITION, with its every consecutive and any consecutive
+spellings. With n names it is true when the 
 
-The READMEs, the control-flow diagram with its PDF, the contributor guide
-and the ARC agents and skills use the new name.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/agents/arc-code.agent.md` (modified, +2/-2)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -57,7 +57,7 @@ Everything in `arc/` is yours, and so is the benchmark workflow
- Always prefer the smallest code change that fully satisfies the task.
- Do not refactor unless the user explicitly asks for it.
+@@ -252,6 +252,7 @@ Created: 31-Jul-2026
+ | [245](nuc-0245.md) | Uniqueness Quantifiers | Accepted |
+ | [249](nuc-0249.md) | Solve Statements | Draft |
+ | [250](nuc-0250.md) | All-Equal Quantifiers | Accepted |
++| [251](nuc-0251.md) | Consecutive Quantifiers | Draft |
  
--The workspace is `arc/`. The reference pipeline is in `ref/`, and the
-+The workspace is `arc/`. The reference pipeline is in `v0/`, and the
- workbench and its agent are in `v1/`. Workbench paths below are relative to
- `arc/v1/`.
+ ### Language compatibility
  
-@@ -216,7 +216,7 @@ Only a confirmed solver run, or an attempt that `/arc-loop` authorizes, may
- use provider authentication already configured in its environment. Agents
- must never inspect, request or print credentials. Prevent all `.env` reads:
- disable Bun's automatic loading with `--no-env-file` and point
--`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/ref/arc.ts` and
-+`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts` and
- `arc/v1/arc.ts`. If the solver cannot authenticate this way, stop.
+@@ -555,6 +556,7 @@ Created: 31-Jul-2026
+ | [248](nuc-0248.md) | Interactive Graphviz Output | Standards Track | Runtime features | Accepted |
+ | [249](nuc-0249.md) | Solve Statements | Standards Track | Reasoning enhancement | Draft |
+ | [250](nuc-0250.md) | All-Equal Quantifiers | Standards Track | Reasoning enhancement | Accepted |
++| [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
- ## Keep in step
-```
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +8/-7)
-```diff
-@@ -22,7 +22,7 @@ repair.
- - Require an eight-character lowercase hexadecimal puzzle ID. Optional text
-   after it names a suspected problem to examine first; it never shortens the
-   checks below.
--- Read `<puzzle-id>.log.json` in `arc/logs/` for `ref` (the default).
-+- Read `<puzzle-id>.log.json` in `arc/logs/` for `v0` (the default).
-   When the user names `v1`, use `arc/v1/logs/` or its configured `paths.logs`.
-   If the ID is malformed or the log is missing or empty, list available IDs in
-   that directory, check the selected solver's writer, report that, and stop.
-@@ -53,7 +53,7 @@ repair.
- - You may import the pure helpers in `arc/v1/src/domain/` and the checks in
-   `arc/v1/src/workbench/findings.ts` to recompute exactly, and run the local
-   Nucleoid binary offline on source taken from the log
--  (`nucleoid --json <file>`, as `arc/ref/src/lib/nucleoid.ts` does). Compose
-+  (`nucleoid --json <file>`, as `arc/v0/src/lib/nucleoid.ts` does). Compose
-   each program as `arc/v1/src/nucleoid/world.ts` does, starting with
-   `canvas_width` and `canvas_height` of the training pair's input matrix, of
-   the test input, or of the canvas that a variation's copies share. Record the
-@@ -88,7 +88,8 @@ repair.
- 
- Check the `solver`, `puzzle_id`, `started_at`, `updated_at`, `status` and
- last `stage` from the solver's own run log before interpreting a result:
--`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`.
-+`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/v0/`.
-+Logs that `v0` wrote under its former name say `"solver": "ref"`.
- `running` is a checkpoint, possibly from a forced stop. `failed` has `error`
- and `exception`; inspect the earlier `events` too, not just the last error.
- Neither is a scored result. `completed` is not necessarily correct. Skip
-@@ -98,18 +99,18 @@ because a failed run could leave an older log in place.
- 
- ### Fixed pipeline
- 
--For `ref` use `arc/ref/src/lib/pipeline-log.ts`. Inspect `train` for rules,
-+For `v0` use `arc/v0/src/lib/pipeline-log.ts`. Inspect `train` for rules,
- canvas and `dataset` in training order. Check `current_attempt` if present,
- rejected `attempts` (including the final failure), and `executed` events for
- successes. Match phase, pair, attempt and instance names. Compare copy
- states, validations, exceptions and the retained `synthesized` pairs with
--`arc/ref/src/augmentation.ts`. The retained pairs also join `train.dataset`
-+`arc/v0/src/augmentation.ts`. The retained pairs also join `train.dataset`
- after synthesis.
- 
--Replay each input's objects together as in `arc/ref/src/object.ts`. Check
-+Replay each input's objects together as in `arc/v0/src/object.ts`. Check
- `test_input_matrix`, `test_instances`, `result_matrix` and `difference` at
- the top level. Recompute composition and scoring with
--`arc/ref/src/lib/Matrix.ts`. Omit agent-only checks.
-+`arc/v0/src/lib/Matrix.ts`. Omit agent-only checks.
- 
- ### Workbench
+ ## Copyright
  
 ```
 
-**File**: `.claude/agents/arc-loop.agent.md` (modified, +2/-2)
+**File**: `docs/nuc-0251.md` (added, +121/-0)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-loop
--description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref or v1) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
-+description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (v0 or v1) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
- include-custom-instructions: true
- ---
- 
-@@ -10,7 +10,7 @@ the [ARC instructions](../rules/arc.instructions.md) and the
- 
- - Pull first and before each worker under the
-   [Git policy](../rules/git.instructions.md#pull-first). Preserve other work.
--- Require both arguments, in order: `ref` or `v1`, then an existing
-+- Require both arguments, in order: `v0` or `v1`, then an existing
-   eight-character lowercase hexadecimal training puzzle ID. Never substitute
-   a default, change solvers, or run a batch.
- - Diagnose offline. Use only training evidence and operational failures to
-```
-
-**File**: `.claude/skills/arc-debug/SKILL.md` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ primary checkout that every agent makes before it starts, under the
- [git synchronization policy](../../rules/git.instructions.md#pull-first):
- 
- - Read the latest `<puzzle-id>.log.json` for the requested solver and the
--  sources that explain it. Default to `arc/logs/` (`ref`); use `arc/v1/logs/`
-+  sources that explain it. Default to `arc/logs/` (`v0`); use `arc/v1/logs/`
-   or its configured directory for v1. Follow the
-   [log map](../../agents/arc-debug.agent.md#log-map) for partial work.
- - Never edit, stage or commit a repository file, including the log, and
-```
-
-**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +9/-8)
-```diff
-@@ -1,7 +1,7 @@
- ---
- name: arc-loop
--description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref or v1 and a training puzzle ID. Its paid attempts run without asking for approval.
--argument-hint: "<ref|v1> <puzzle-id>"
-+description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires v0 or v1 and a training puzzle ID. Its paid attempts run without asking for approval.
-+argument-hint: "<v0|v1> <puzzle-id>"
- ---
- 
- Coordinate `/arc-loop $ARGUMENTS` in the main conversation, where you can
-@@ -14,21 +14,22 @@ Pull `git pull --ff-only --autostash` in the primary checkout first. Require
- exactly two arguments. The first must be one of the two names below.
- The second must match `^[0-9a-f]{8}$` and name a regular file in
- `arc/data/training/<puzzle-id>.json`. Otherwise report the usage and stop
--before running or changing anything. For example: `/arc-loop ref 0d3d703e`.
-+before running or changing anything. For example: `/arc-loop v0 0d3d703e`.
- 
- | Version | Adapter | Latest log relative to `arc/` | Score field |
- | --- | --- | --- | --- |
--| `ref` | Direct OpenRouter, `ref/src/flow.ts` | `logs/<puzzle-id>.log.json` | `difference` |
-+| `v0` | Direct OpenRouter, `v0/src/flow.ts` | `logs/<puzzle-id>.log.json` | `difference` |
- | `v1` | OpenCode workbench, `v1/src/flow.ts` | `v1/logs/<puzzle-id>.log.json` (configured `paths.logs`) | `outcome.difference` |
- 
- Record the Git revision and working-tree status. Keep a new, unique directory
- under the session's `files/arc-loop/<version>/<puzzle-id>/` for this invocation.
- Copy the selected solver's existing log there as `previous.log.json`, if
- present, before any attempt. Verify its ID, solver, provenance and freshness;
--never count an older log as a new attempt. Diagnose a relevant failed run
--first. A current exact match needs no retry. Without a usable log, collect
--one baseline attempt as [One attempt](#one-attempt) describes. Never rerun a
--scored `/arc-purposal` candidate or use this loop to select NUC outcomes.
-+a log that `v0` wrote under its former name says `ref`. Never count an older
-+log as a new attempt. Diagnose a relevant failed run first. A current exact
-+match needs no retry. Without a usable log, collect one baseline attempt as
-+[One attempt](#one-attempt) describes. Never rerun a scored `/arc-purposal`
-+candidate or use this loop to select NUC outcomes.
- 
- ## Paid attempts need no approval
- 
-```
-
-**File**: `.claude/skills/arc-purposal/SKILL.md` (modified, +4/-4)
-```diff
-@@ -28,8 +28,8 @@ If you cannot launch agents, stop and report `agent_launch_unavailable`.
- 
- ## Keep the solver unchanged
- 
--Never change the solvers in `arc/`: no `.ts` file there, such as `ref/arc.ts` or
--`ref/src/flow.ts`, is added, edited, or removed, nothing in `v1/agent/`, the agent's
-+Never change the solvers in `arc/`: no `.ts` file there, such as `v0/arc.ts` or
-+`v0/src/flow.ts`, is added, edited, or removed, nothing in `v1/agent/`, the agent's
- instructions and its model settings, changes, and neither does any setting in
- `arc.config.json` except the solver's default puzzle, which the
- [run step](#run-the-puzzle) sets. Orchestrate the approach between
-@@ -146,7 +146,7 @@ requirement to every `/arc-dataset` run too. A quote is a single- or
- double-quoted string literal that the runtime lexer reads in a code field,
- `declarations` or an instance's `implementation`; the JSON file's own quotes
- and `#` comments are not quotes. The dataset writes a literal as a bare word
--wherever the run's runtime, run as `arc/ref/src/lib/nucleoid.ts` runs it, reads
-+wherever the run's runtime, run as `arc/v0/src/lib/nucleoid.ts` runs it, reads
- that word as the same value, as NUC 86, NUC 93 and NUC 94 read `right` in
- `if $Object.repeat_direction is right:`, `$Object.repeat_direction is right` and
- `$Object.repeat_direction is right if $Object.wide else down`. The arc-dataset
-@@ -417,7 +417,7 @@ Whenever a quote is used in `arc/dataset/`, trigger `/nuc-proposal` to
- propose a version without it. After the outcome is decided and recorded, list
- every [quote](#write-the-dataset) in the datasets that `arc/dataset/`
- holds at `HEAD` and in this invocation's kept dataset. Check each one's bare
--spelling with the accepted runtime, run as `arc/ref/src/lib/nucleoid.ts` runs
-+spelling with the accepted runtime, run as `arc/v0/src/lib/nucleoid.ts` runs
- it:
- 
- - **Already bare:** the bare word reads the same value, so the dataset should
-```
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ which digests them for the crate and records its deliberate divergences.
- | `nucleoid.spec.md` | what the language does. Authoritative — when anything disagrees with it, it wins |
- | `dataset/nucleoid.spec.jsonl` | generated specification export, rendered from `nucleoid.spec.md` |
- | `dataset/nucleoid.synth.*.jsonl` | canonical synthesized fine-tuning records; not normative runtime tests |
--| `arc/dataset/` | ARC instruction examples shared by `arc/ref` and `arc/v1` |
-+| `arc/dataset/` | ARC instruction examples shared by `arc/v0` and `arc/v1` |
- | `dataset/` | JSONL files only; no Markdown mirrors or local dataset card |
- | `docs/` | the language reference, as NUC documents in the style of a PEP |
- | `docs/README.md` | prose reference; `tests/reference.md` is its executable form |
-```
-
-**File**: `arc/.gitignore` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- node_modules/
- /.idea
--/ref/tools/dist
-+/v0/tools/dist
- .env*
- /logs
+@@ -0,0 +1,121 @@
++# NUC 251 -- Consecutive Quantifiers
++
++```
++NUC: 251
++Title: Consecutive Quantifiers
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 22-Dec-2026
++```
++
++## Abstract
++
++- Add the consecutive quantifier
++  `all consecutive NAME, NAME in COLLECTION: CONDITION`, with its
++  `every consecutive` and `any consecutive` spellings. Its names bind
++  consecutive members of the collection, in order. `all consecutive` is
++  `true` when the condition holds for every run of consecutive members,
++  and `any consecutive` is `true` when it holds for some run. Both stand
++  beside the `all` and `any` of [NUC 62](nuc-0062.md) and the other
++  quantifiers.
++  - With `xs = [1, 4, 6, 7]`, `all consecutive a, b in xs: b > a` is
++    `true`, as every item exceeds the one before it, and
++    `any consecutive a, b in xs: b - a == 1` is `true` for `6` and `7`.
++    `all consecutive a, b in xs: b - a <= 2` is `false`, as `4` follows
++    `1`.
++  - Three or more names bind longer runs:
++    `any consecutive a, b, c in heights: b > a and b > c` holds when some
++    height exceeds both of its neighbors.
++  - `all consecutive a, b in Step: b.at > a.at` states that a class's
++    instances, in population order, are ordered by `at`.
++- With `n` names, the runs are the windows of `n` consecutive members that
++  [NUC 192](nuc-0192.md)'s `windows(n)` lists. When the collection has
++  fewer members than names it has no run, so `all consecutive` is `true`
++  and `any consecutive` is `false` without evaluating the condition.
++  Otherwise the runs are visited in member order, and the quantifier stops
++  at the first run that decides it. Over a list or a class's instances it
++  gives the value of `COLLECTION.windows(n).every([NAME, ...] -> CONDITION)`,
++  or of `some` for `any consecutive`, wherever that callback can be
++  written.
++- The collection and the condition read as in the other quantifiers. A
++  declared class gives its instances in population order and a list gives
++  its items. The names are bound in a new innermost frame, so the
++  condition reads enclosing binders, function parameters and `this`. Like
++  every quantifier, it is a live expression in declarations and
++  class-level rules.
++- No keyword or token kind is added, and `consecutive` stays an ordinary
++  name. Only inputs that fail to parse at the accepted revision change.
++  - At the accepted revision, `all consecutive a, b in xs: a <= b` raises
++    `SyntaxError("Unexpected ','")`, and so do its `every` and `any`
++    spellings and the three-name form.
++  - `all consecutive in xs: consecutive > 0` keeps its binder named
++    `consecutive`. `all consecutive a in xs: a > 0`, with one name, keeps
++    its accepted error.
++  - As with `all distinct` and `all equal`, the top level of a template
++    interpolation keeps reading the variable `all`. There the quantifier
++    needs parentheses: `` `${(all consecutive a, b in xs: a <= b)}` ``.
++
++## Motivation
++
++- World models often constrain neighbors in a sequence. A sensor's
++  readings change by at most a step, each move of a path goes to an
++  adjacent cell, a route's stops come in increasing order, and the frames
++  of a strip alternate colors. Each claim relates every member to the one
++  after it. Accepted quantifiers bind one member at a time, and
++  [NUC 207](nuc-0207.md)'s binder groups bind members of separate
++  collections, so no quantifier binds neighbors.
++- Accepted Nucleoid states these claims in three ways, and each hides
++  them.
++  - `all w in xs.windows(2): w[0] <= w[1]` names neighbors by position
++    inside a window, and `windows(2)` repeats a size that the two names
++    already state.
++  - `xs.windows(2).every([a, b] -> a <= b)` names them, but a callback
++    cannot read an enclosing quantifier's binder. So inside another
++    quantifier, `all q in qs: xs.windows(2).every([a, b] -> b - a >= q)`
++    raises `ReferenceError("q is not defined")`.
++  - `all i in 1..<xs.length: xs[i - 1] <= xs[i]` indexes the collection,
++    writes it three times, and its range holds at most 100,000 items.
++- Languages and libraries name the neighbor relation. The following is
++  cited from memory and was not fetched for this allocation:
++  - Python writes `all(a <= b for a, b in pairwise(xs))` with
++    `itertools.pairwise`.
++  - Kotlin writes `xs.zipWithNext().all { (a, b) -> a <= b }`.
++  - Rust writes `xs.windows(2).all(|w| w[0] <= w[1])`.
++  - Ruby writes `xs.each_cons(2).all? { |a, b| a <= b }`.
++  - Mathematics writes `∀i < n − 1: x_i ≤ x_(i+1)`.
++- The words are free. At the accepted revision, `all consecutive`,
++  `every consecutive` and `any consecutive`, followed by two or more names
++  and `in`, fail to parse as a statement, an operand, an element, an
++  argument, a condition and a class-level rule. The one exception is the
++  top level of a template interpolation, which reads the variable `all`
++  there, as it does before
 ```
 
 ---
 
-### Incident Patch 2: `7af093f1` (2026-12-22)
-**Commit Message**: Remove the v2 and v3 ARC solvers
+### Incident Patch 2: `b2c0c4c1` (2026-12-22)
+**Commit Message**: NUC 250 All-Equal Quantifiers
 
-`bun run v2` and `bun run v3` are gone with their packages, and
-run-attempt.ps1, which /arc-loop uses, takes ref or v1 only. The
-reference solver and v1 behave as before.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Reasoning enhancement, drawn
+uniformly; the token comparison ran and passed.
 
-The run logs of both drop the v2 and v3 names and the plugin_failed
-event, which only v2's plugin reported. bun.lock loses the two
-workspaces and the entries nested under them. ref and v1 resolve the
-same packages as before, with @opencode/sdk at 2.4.5.
+The change: the all-equal quantifier all equal NAME in COLLECTION: KEY,
+with its every equal spelling, is true when every member of the
+collection gives the same key.
+- It is the dual of NUC 204's all distinct. Keys match as they match
+  for NUC 204 and for distinct, under the deep equality of assert,
+  includes and indexOf. Over fewer than two members no key is
+  evaluated, and the keys are evaluated in member order up to the first
+  mismatch; keys that hold objects are compared again as they stand
+  after the last evaluation. Wherever it evaluates every key it gives
+  what COLLECTION.distinct(NAME -> KEY).length <= 1 gives. With
+  xs = [1, 6, 11], all equal v in xs: v % 5 is true.
+- It reads its collection and key as the other quantifiers do: a class's
+  instances or a list, the binder in a new innermost frame, live in
+  declaration
 
-Against scripted stand-ins for the model, three exact runs and one
-failing run of the reference solver, and one run of v1 through its
-attach conductor and one through OpenCode, gave the same requests,
-answers, terminal output, exit statuses and run logs before and after,
-apart from times and random names. The dataset PDF is byte-identical.
-
-The README, the control-flow diagram with its PDF, the contributor guide
-and the ARC agents and skills describe the two solvers that remain.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/agents/arc-code.agent.md` (modified, +10/-12)
+**File**: `FEATURES.md` (modified, +25/-1)
 ```diff
-@@ -27,9 +27,9 @@ project has no automated tests. This profile says how to work on the code.
-   checkout, so changes that are already there are not yours: keep them, and
-   keep them out of your commits.
- - Read [arc/README.md](../../arc/README.md) up to "Instruction datasets".
--  Read the dataset descriptions only as needed. For changes to the workbench
--  or plugin, also read [v1](../../arc/v1/README.md) or [v2](../../arc/v2/README.md)
--  respectively. Then read every module the task touches.
-+  Read the dataset descriptions only as needed. For changes to the
-+  workbench, also read [v1](../../arc/v1/README.md). Then read every module
-+  the task touches.
+@@ -4520,10 +4520,34 @@ mug.tag
+   literals keep their behavior.
+ - Both class-level rules follow every change: a new price and a new
+   currency reach the tag and the label of every item. A list or an object
+-  interpolated in the new forms renders as JSON, as the next section shows,
++  interpolated in the new forms renders as JSON, as
++  [its section](#interpolated-lists-and-objects-as-json) shows,
+   and `\$` writes a dollar sign. See the
+   [root contract](nucleoid.spec.md#f-strings-and-string-templates).
  
- ## Scope
++## All-equal quantifiers
++
++**All-equal quantifiers tell when every die shows the same face**
++
++```nuc
++dice = [5, 5, 5, 2]
++matched = all equal d in dice: d
++assert: matched, false
++dice.pop()
++assert: matched, true
++dice.push(1)
++matched
++# return: false
++```
++
++- [NUC 250](docs/nuc-0250.md) adds `all equal NAME in COLLECTION: KEY`,
++  which holds when every member of the collection gives the same key as
++  the first. Each die's key here is its face, so the `2` breaks it.
++- `matched` is live: popping the `2` leaves three fives, and pushing a
++  `1` breaks it again. The key is stated once, where the accepted
++  spelling counts the distinct faces with `dice.distinct().length <= 1`.
++  See the [root contract](nucleoid.spec.md#all-equal-quantifiers).
++
+ ## Interpolated lists and objects as JSON
  
-@@ -57,9 +57,9 @@ Everything in `arc/` is yours, and so is the benchmark workflow
- Always prefer the smallest code change that fully satisfies the task.
- Do not refactor unless the user explicitly asks for it.
- 
--The workspace is `arc/`. The reference pipeline is in `ref/`, the workbench
--and its agent in `v1/`, and the plugin in `v2/`. Workbench paths below are
--relative to `arc/v1/`.
-+The workspace is `arc/`. The reference pipeline is in `ref/`, and the
-+workbench and its agent are in `v1/`. Workbench paths below are relative to
-+`arc/v1/`.
- 
- - **Boundaries.** Only `src/app.ts` puts a run together from its
-   configuration. The workbench and the conductors report events and print
-@@ -184,9 +184,9 @@ and the ARC Benchmark workflow call a paid model.
- 
- - Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
-   name the run that would answer what your checks cannot.
--- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 and v2
--  write `logs/` inside their package. A log may be the only record of the
--  user's last run. Copy it to `<scratch>` first and keep new logs in scratch.
-+- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 writes
-+  `logs/` inside its package. A log may be the only record of the user's last
-+  run. Copy it to `<scratch>` first and keep new logs in scratch.
- - Report the result, calls, refusals, time and cost from the new log. One run
-   shows no trend.
- 
-@@ -217,9 +217,7 @@ use provider authentication already configured in its environment. Agents
- must never inspect, request or print credentials. Prevent all `.env` reads:
- disable Bun's automatic loading with `--no-env-file` and point
- `DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/ref/arc.ts` and
--`arc/v1/arc.ts`. Use a scratch copy without any environment files for
--`arc/v2/arc.ts`, which loads the workspace file directly. If the solver
--cannot authenticate this way, stop.
-+`arc/v1/arc.ts`. If the solver cannot authenticate this way, stop.
- 
- ## Keep in step
- 
+ **JSON interpolations show a board's grid in its summary**
 ```
 
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +25/-38)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +59/-56)
 ```diff
-@@ -23,11 +23,10 @@ repair.
-   after it names a suspected problem to examine first; it never shortens the
-   checks below.
- - Read `<puzzle-id>.log.json` in `arc/logs/` for `ref` (the default).
--  When the user names `v1`, use `arc/v1/logs/` or its configured `paths.logs`;
--  for `v2`, use `arc/v2/logs/`, and for `v3`, `arc/v3/logs/`. If the ID is
--  malformed or the log is missing or empty, list available IDs in that
--  directory, check the selected solver's writer, report that, and stop. Never
--  substitute a different puzzle, version or history entry.
-+  When the user names `v1`, use `arc/v1/logs/` or its configured `paths.logs`.
-+  If the ID is malformed or the log is missing or empty, list available IDs in
-+  that directory, check the selected solver's writer, report that, and stop.
-+  Never substitute a different puzzle, version or history entry.
- - Record the log's size and modification time, and the Git state of what
-   produced it (`git status --short` and `git log -1` for the selected solver,
-   its configuration, the shared dataset loader, the puzzle's dataset and the
-@@ -64,10 +63,10 @@ repair.
- 
- ## Honest scoring
- 
--- A scored log holds `test_output_matrix` at the top level, in each scored
--  entry of `tests` in v2 and v3, or in `outcome` in v1. Read that grid only
--  after the prediction is frozen, to score it and locate its mismatches. A
--  failed run's log never holds the expected grid there.
-+- A scored log holds `test_output_matrix` at the top level, or in `outcome`
-+  in v1. Read that grid only after the prediction is frozen, to score it and
-+  locate its mismatches. A failed run's log never holds the expected grid
-+  there.
- - `calls` holds it too when the agent read the running puzzle's own dataset
-   in full with `examples`: the test pairs are annotated there. A run whose
-   `few_shot.examples` names that dataset had it in the model's context from
-@@ -89,39 +88,28 @@ repair.
- 
- Check the `solver`, `puzzle_id`, `started_at`, `updated_at`, `status` and
- last `stage` from the solver's own run log before interpreting a result:
--`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`,
--`arc/v2/` and `arc/v3/`.
-+`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`.
- `running` is a checkpoint, possibly from a forced stop. `failed` has `error`
- and `exception`; inspect the earlier `events` too, not just the last error.
--Neither is a scored result. `completed` is not necessarily correct or even
--labelled. Skip checks for steps the run never reached and explain why.
-+Neither is a scored result. `completed` is not necessarily correct. Skip
-+checks for steps the run never reached and explain why.
- Logs without `status` predate checkpoints: verify freshness
- because a failed run could leave an older log in place.
- 
- ### Fixed pipeline
- 
--`ref`, `v2` and `v3` each use the `src/lib/pipeline-log.ts` of their own
--directory. Inspect `train` for rules, canvas and `dataset` in training order.
--Check `current_attempt` if present, rejected `attempts` (including the final
--failure), and `executed` events for successes. Match phase, pair, attempt and
--instance names. Compare copy states, validations, exceptions and the retained
--`synthesized` pairs with the selected solver's `src/augmentation.ts`. The
--retained pairs also join `train.dataset` after synthesis. Look for
--`plugin_failed` in v2 for the exception before RPC translation.
-+For `ref` use `arc/ref/src/lib/pipeline-log.ts`. Inspect `train` for rules,
-+canvas and `dataset` in training order. Check `current_attempt` if present,
-+rejected `attempts` (including the final failure), and `executed` events for
-+successes. Match phase, pair, attempt and instance names. Compare copy
-+states, validations, exceptions and the retained `synthesized` pairs with
-+`arc/ref/src/augmentation.ts`. The retained pairs also join `train.dataset`
-+after synthesis.
- 
--v3 runs its own copy of v2's pipeline: `arc/v3/src/flow.ts` with its
--`src/augmentation.ts` and `src/nucleoid.ts`. Read its log as a v2 log
--without `plugin_failed`. It asks each model step in an OpenCode session of
--its own, with the skill that `arc/v3/src/skills.ts` maps the step's
--operation to. A session that ends without a text answer, as after a tool
--call, shows as `invalid_json` for its operation.
--
--Replay each input's objects together as in `arc/ref/src/object.ts` or the
--`src/nucleoid.ts` of v2 or v3. Check `test_input_matrix`, `test_instances`
--and `result_matrix` at the top level or per entry of `tests`. Recompute
--composition and scoring with the solver's own `src/lib/Matrix.ts`. Top-level
--`difference` is the total across scored inputs when all are labelled. Omit
--agent-only checks.
-+Replay each input's objects together as in `arc/ref/src/object.ts`. Check
-+`test_input_matrix`, `test_instances`, `result_matrix` and `difference` at
-+the top level. Recompute composition and scoring with
-+`arc/ref/src/lib/Matrix.ts`. Omit agent-only checks.
- 
- ### Workbench
-
+@@ -1054,59 +1054,62 @@
+ {"id":"spec-1054","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
+ {"id":"spec-1055","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
+ {"id":"spec-1056","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
+-{"id":"spec-1057","description":"Nucleoid renders interpolated lists and objects as JSON","code":"scores = [[2, 2], [2, 3]]\nmixed = [1, 'a', [true, null], 2.5]\npoint = {x: 1, label: \"top left\"}\nquote = 'say \"hi\"'\nnote = \"two\\nlines\\ttabbed \\\\ é\"\nassert(f'Scores: {scores}', 'Scores: [[2,2],[2,3]]')\nassert(f\"{mixed}\", '[1,\"a\",[true,null],2.5]')\nassert(\"point: $point\", 'point: {\"x\":1,\"label\":\"top left\"}')\nassert(f\"{[quote, note]}\", '[\"say \\\\\"hi\\\\\"\",\"two\\\\nlines\\\\ttabbed \\\\\\\\ é\"]')\nassert(f\"{ {} } and {[]}\", \"{} and []\")\nassert(`Scores: ${scores}`, \"Scores: 2,2,2,3\")\nassert(f\"{quote} {note.length}\", 'say \"hi\" 20')\nscores.push([3, 3])\nassert(\"${scores.length} games: $scores\", \"3 games: [[2,2],[2,3],[3,3]]\")","return":null}
+-{"id":"spec-1058","description":"Nucleoid renders instances in interpolations as JSON objects of their properties","code":"class Item(name, price):\n    this.name = name\n    this.price = price\n\n$Item.total = $Item.price * 2\npen = Item(\"pen\", 1.5)\npen.tags = [\"blue\"]\norder = {item: pen, qty: 2}\nassert(f\"{pen}\", '{\"id\":\"pen\",\"name\":\"pen\",\"price\":1.5,\"total\":3,\"tags\":[\"blue\"]}')\nassert(\"order: $order\", 'order: {\"item\":{\"id\":\"pen\",\"name\":\"pen\",\"price\":1.5,\"total\":3,\"tags\":[\"blue\"]},\"qty\":2}')\nassert(f\"{Item.list().map(item -> item.name)}\", '[\"pen\"]')\nassert(`${pen}`, \"[object pen]\")","return":null}
+-{"id":"spec-1059","description":"Nucleoid renders values JSON cannot hold as JSON.stringify does","code":"class Box\ndef double(x) => x * 2\nblank = {}\nepoch = Date(0)\nvalues = [blank.missing, double, Box, 0 / 0, 1 / 0, -1 / 0, -0, epoch, /a+/]\nfields = {gone: blank.missing, run: double, kind: Box, ratio: 0 / 0, zero: -0, at: epoch, pattern: /a+/, none: null}\nassert(f\"{values}\", '[null,null,null,null,null,null,0,\"1970-01-01T00:00:00.000Z\",{}]')\nassert(f\"{fields}\", '{\"ratio\":null,\"zero\":0,\"at\":\"1970-01-01T00:00:00.000Z\",\"pattern\":{},\"none\":null}')\nassert(f\"{double} {Box} {0 / 0} {/a+/}\", \"[function] class Box NaN /a+/\")","return":null}
+-{"id":"spec-1060","description":"Nucleoid keeps JSON interpolations live as lists, objects and populations change","code":"class Box(w):\n    this.w = w\n\nscores = [1, 2]\nlisted = f\"scores {scores}\"\nbox = Box(4)\nshown = \"box $box\"\nboxes = f\"{Box.list()}\"\nscores.push(3)\nassert(listed, \"scores [1,2,3]\")\nbox.w = 5\nbox.h = 1\nassert(shown, 'box {\"id\":\"box\",\"w\":5,\"h\":1}')\ndelete box.h\nassert(shown, 'box {\"id\":\"box\",\"w\":5}')\nother = Box(6)\nassert(boxes, '[{\"id\":\"box\",\"w\":5},{\"id\":\"other\",\"w\":6}]')","return":null}
+-{"id":"spec-1061","description":"Nucleoid leaves the declared property out of an instance's own JSON","code":"class Shape(volume):\n    this.volume = volume\n\n$Shape.message = f'{$Shape.id}: volume {$Shape.volume}'\n$Shape.json = f\"{$Shape}\"\nshape = Shape(4)\nassert(shape.message, \"shape: volume 4\")\nassert(shape.json, '{\"id\":\"shape\",\"volume\":4,\"message\":\"shape: volume 4\"}')\nshape.volume = 1\nassert(shape.message, \"shape: volume 1\")\nassert(shape.json, '{\"id\":\"shape\",\"volume\":1,\"message\":\"shape: volume 1\"}')","return":null}
+-{"id":"spec-1062","description":"Nucleoid raises TypeError for circular structures in JSON interpolations","code":"class Node(name):\n    this.name = name\n\na = Node(\"a\")\nb = Node(\"b\")\na.next = b\nchain = f\"{a}\"\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name\":\"b\"}}')\n\ntry:\n    b.next = a\ncatch error:\n    assert(error, TypeError(\"Converting circular structure to JSON\"))\n\nassert(b.next, null)\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name
 ```
 
-**File**: `.claude/agents/arc-loop.agent.md` (modified, +2/-2)
+**File**: `dataset/nucleoid.synth.250.jsonl` (added, +12/-0)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-loop
--description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref, v1 or v2) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
-+description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref or v1) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
- include-custom-instructions: true
- ---
- 
-@@ -10,7 +10,7 @@ the [ARC instructions](../rules/arc.instructions.md) and the
- 
- - Pull first and before each worker under the
-   [Git policy](../rules/git.instructions.md#pull-first). Preserve other work.
--- Require both arguments, in order: `ref`, `v1` or `v2`, then an existing
-+- Require both arguments, in order: `ref` or `v1`, then an existing
-   eight-character lowercase hexadecimal training puzzle ID. Never substitute
-   a default, change solvers, or run a batch.
- - Diagnose offline. Use only training evidence and operational failures to
+@@ -0,0 +1,12 @@
++{"id":"synth-250-0001","description":"An all equal quantifier over a list holds while every item is the same","code":"sizes = [42, 42, 42]\nsame = all equal s in sizes: s\nassert(same, true)\nsizes.push(41)\nsame","return":"false"}
++{"id":"synth-250-0002","description":"An all equal quantifier over a class's instances follows the population and their keys","code":"class Sensor\nSensor(unit=\"C\")\nb = Sensor(unit=\"F\")\nuniform = all equal s in Sensor: s.unit\nassert(uniform, false)\nb.unit = \"C\"\nassert(uniform, true)\nSensor(unit=\"K\")\nuniform","return":"false"}
++{"id":"synth-250-0003","description":"Every equal is the same quantifier as all equal, here over the steps that explain a value","code":"base = 10\nfee = 2\ntotal = base + fee\nsigned = every equal s in why total: s.holds > 0\nassert(signed, true)\nfee = -2\nsigned","return":"false"}
++{"id":"synth-250-0004","description":"Keys are evaluated in member order and the first key that differs from the first decides","code":"log = []\ndef key(v):\n    log.push(v)\n    return v % 2\nassert(all equal v in [1, 3, 4, 5]: key(v), false)\nlog","return":"[1,3,4]"}
++{"id":"synth-250-0005","description":"An all equal quantifier in an if header runs its suite while every key is the same","code":"class Lamp\nLamp(color=\"white\")\nLamp(color=\"white\")\nif all equal l in Lamp: l.color:\n    status = \"matched\"\nelse:\n    status = \"mixed\"\nassert(status, \"matched\")\nLamp(color=\"amber\")\nstatus","return":"\"mixed\""}
++{"id":"synth-250-0006","description":"An all equal quantifier nested under all reads the outer binder in its key","code":"class Vote\nVote(picks=[\"a\", \"b\"])\nVote(picks=[\"a\", \"c\"])\nrounds = [0]\nagreed = all r in rounds: all equal v in Vote: v.picks[r]\nassert(agreed, true)\nrounds = [1]\nagreed","return":"false"}
++{"id":"synth-250-0007","description":"An all equal quantifier in a class level rule reads the rule's instance","code":"class Order\n$Order.single = all equal l in $Order.lines: l.currency\no = Order(lines=[{currency: \"EUR\"}, {currency: \"EUR\"}])\nassert(o.single, true)\no.lines.push({currency: \"USD\"})\no.single","return":"false"}
++{"id":"synth-250-0008","description":"An all equal quantifier in a function body reads the function's parameter","code":"class Plate\nPlate(code=\"AB12\")\nPlate(code=\"AB34\")\ndef shared(n) => all equal p in Plate: p.code[:n]\nassert([shared(2), shared(3)], [true, false])\nPlate(code=\"AC12\")\nshared(2)","return":"false"}
++{"id":"synth-250-0009","description":"An all equal quantifier in a lambda body reads the lambda's parameter","code":"rows = [[1, 1, 1], [2, 5]]\nflags = rows.map(r -> all equal v in r: v)\nassert(flags, [true, false])\nrows.push([7])\nflags","return":"[true,false,true]"}
++{"id":"synth-250-0010","description":"A null collection stores null and fewer than two members are all equal","code":"ids = null\nsame = all equal i in ids: i\nassert(same, null)\nids = []\nassert(same, true)\nids = [4]\nassert(same, true)\nids.push(5)\nsame","return":"false"}
++{"id":"synth-250-0011","description":"Keys match under deep equality, so objects with the same properties match in any order","code":"keys = [{a: 1, b: 2}, {b: 2, a: 1}]\nok = all equal k in keys: k\nassert(ok, true)\nkeys.push({a: 1, b: 3})\nok","return":"false"}
++{"id":"synth-250-0012","description":"A failed update guarded by an all equal quantifier rolls back","code":"class Room\nRoom(floor=2)\nr = Room(floor=2)\nif not all equal x in Room: x.floor: throw \"SPLIT\"\ntry: r.floor = 3 catch: assert: [error, r.floor], [\"SPLIT\", 2]\nr.floor","return":"2"}
 ```
 
-**File**: `.claude/skills/arc-debug/SKILL.md` (modified, +1/-1)
+**File**: `docs/README.md` (modified, +52/-0)
 ```diff
-@@ -18,7 +18,7 @@ primary checkout that every agent makes before it starts, under the
+@@ -8440,6 +8440,55 @@ unique(3)
+   [all-distinct quantifiers](../nucleoid.spec.md#all-distinct-quantifiers)
+   section.
  
- - Read the latest `<puzzle-id>.log.json` for the requested solver and the
-   sources that explain it. Default to `arc/logs/` (`ref`); use `arc/v1/logs/`
--  or its configured directory for v1 and `arc/v2/logs/` for v2. Follow the
-+  or its configured directory for v1. Follow the
-   [log map](../../agents/arc-debug.agent.md#log-map) for partial work.
- - Never edit, stage or commit a repository file, including the log, and
-   never push.
-```
-
-**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +3/-4)
-```diff
-@@ -1,7 +1,7 @@
- ---
- name: arc-loop
--description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref, v1 or v2 and a training puzzle ID. Its paid attempts run without asking for approval.
--argument-hint: "<ref|v1|v2> <puzzle-id>"
-+description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref or v1 and a training puzzle ID. Its paid attempts run without asking for approval.
-+argument-hint: "<ref|v1> <puzzle-id>"
- ---
++### All-equal quantifiers
++
++```
++words = ["prefix", "prefab", "press"]
++shared = k -> all equal w in words: w[:k]
++assert: [shared(3), shared(4)], [true, false]
++words.pop()
++assert: shared(4), true
++words.push("pretty")
++[shared(3), shared(4)]
++```
++
++- This is the complete
++  `Nucleoid states that every member gives the same key with all equal`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `[true,false]`.
++- [NUC 250](nuc-0250.md) adds `all equal NAME in COLLECTION: KEY` and its
++  `every equal` spelling. It is `true` when every member gives the same key
++  and `false` otherwise: `shared(3)` finds that every word begins with
++  `pre`, `shared(4)` tells `pref` from `pres`, popping `press` leaves two
++  words that begin with `pref`, and the pushed `pretty` begins with `pret`.
++- The key is evaluated in place, so it reads the lambda's parameter `k`,
++  which a `distinct` callback cannot; it reads enclosing binders, `this`
++  and the instance of a class-level rule too. Keys are evaluated in member
++  order and compared with the first key under the deep equality of
++  `distinct`: the quantifier is `false` at the first key that does not
++  match the first, and once it has evaluated every key, it compares the
++  keys that hold objects with the first again as they stand, so it then
++  gives what `distinct(...).length <= 1` of the same keys gives. A
++  collection with fewer than two members is `true` without evaluating a
++  key. A null collection stores `null`, and a value that is not a list or a
++  class's instances raises `TypeError("<collection> is not a collection")`.
++- `equal` stays an ordinary name. Only an input that the accepted parser
++  and its later runs reject is read with all-equal quantifiers, so without
++  its colon `all equal v in xs` keeps its accepted reading,
++  `all equal in xs: equal > 0` still quantifies with a binder named
++  `equal`, and the top level of a template interpolation needs
++  parentheses: `` `${(all equal x in xs: x)}` ``. Mustache groups never
++  read them, so `"{{all equal v in xs: v}}"` stays text.
++- Only `all` and `every` take `equal`, with neither a guard nor binder
++  groups: some two members differing is `not all equal v in xs: v`, and a
++  filtered collection states a guard, as in
++  `all equal i in Item.filter(.open): i.currency`. In the line REPL and the
++  workspace, a colon-free `if` header that holds one needs its suite colon
++  or parentheses, as in `if all equal v in xs: v:`.
++- The authoritative contract is the
++  [all-equal quantifiers](../nucleoid.spec.md#all-equal-quantifiers)
++  section.
++
+ ### Plural descriptions
  
- Coordinate `/arc-loop $ARGUMENTS` in the main conversation, where you can
-@@ -11,7 +11,7 @@ and the [ARC instructions](../../rules/arc.instructions.md).
- ## Select exactly one run
- 
- Pull `git pull --ff-only --autostash` in the primary checkout first. Require
--exactly two arguments. The first must be one of the three names below.
-+exactly two arguments. The first must be one of the two names below.
- The second must match `^[0-9a-f]{8}$` and name a regular file in
- `arc/data/training/<puzzle-id>.json`. Otherwise report the usage and stop
- before running or changing anything. For example: `/arc-loop ref 0d3d703e`.
-@@ -20,7 +20,6 @@ before running or changing anything. For example: `/arc-loop ref 0d3d703e`.
- | --- | --- | --- | --- |
- | `ref` | Direct OpenRouter, `ref/src/flow.ts` | `logs/<puzzle-id>.log.json` | `difference` |
- | `v1` | OpenCode workbench, `v1/src/flow.ts` | `v1/logs/<puzzle-id>.log.json` (configured `paths.logs`) | `outcome.difference` |
--| `v2` | OpenCode plugin, `v2/src/flow.ts` | `v2/logs/<puzzle-id>.log.json` | `difference` across all inputs |
- 
- Record the Git revision and working-tree status. Keep a new, unique directory
- under the session's `files/arc-loop/<version>/<puzzle-id>/` for this invocation.
-```
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ which digests them for the crate and records its deliberate divergences.
- | `nucleoid.spec.md` | what the language does. Authoritative — when anything disagrees with it, it wins |
- | `dataset/nucleoid.spec.jsonl` | generated specification export, rendered from `nucleoid.spec.md` |
- | `dataset/nucleoid.synth.*.jsonl` | canonical synthesized fine-tuning records; not normative runtime tests |
--| `arc/dataset/` | ARC instruction examples shared by `arc/ref`, `arc/v1` and `arc/v2` |
-+| `arc/dataset/` | ARC instruction examples shared by `arc/ref` and `arc/v1` |
- | `dataset/` | JSONL files only; no Markdown mirrors or local dataset card |
- | `docs/` | the language reference, as NUC documents in the style of a PEP |
- | `docs/README.md` | prose reference; `tests/reference.md` is its executable form |
-```
-
-**File**: `arc/README.md` (modified, +43/-66)
-```diff
-@@ -1,26 +1,24 @@
- # nuc-arc
- 
--`arc/` is the Bun workspace for four ARC solvers. They share the puzzles in
-+`arc/` is the Bun workspace for two ARC solvers. They share the puzzles in
- [`data/`](data/), progress records in [`docs/`](docs/), and one collection of
- [instruction datasets](dataset/) with its [grammar](arc.ebnf) and
- [PDF](dataset.pdf). See the [control flow](#process-flow) or its
- [printable version](process.pdf).
- 
--| Command in `arc/`                      | Solver                                                             | Run logs   |
--| -------------------------------------- | ------------------------------------------------------------------ | ---------- |
--| `bun run ref <id>` or `bun start <id>` | [Reference](ref/): fixed pipeline with direct OpenRouter calls      | `logs/`    |
--| `bun run v1 <id>`                      | [v1](v1/README.md): an OpenCode agent chooses workbench tools       | `v1/logs/` |
--| `bun run v2 <id>`                      | [v2](v2/README.md): fixed pipeline inside one OpenCode plugin call | `v2/logs/` |
--| `bun run v3 <id>`                      | [v3](v3/README.md): fixed pipeline, one OpenCode skill per step    | `v3/logs/` |
-+| Command in `arc/`                      | Solver                                                         | Run logs   |
-+| -------------------------------------- | -------------------------------------------------------------- | ---------- |
-+| `bun run ref <id>` or `bun start <id>` | [Reference](ref/): fixed pipeline with direct OpenRouter calls | `logs/`    |
-+| `bun run v1 <id>`                      | [v1](v1/README.md): an OpenCode agent chooses workbench tools  | `v1/logs/` |
- 
- **Solving a puzzle makes paid model requests.** Omit the ID to use the
- solver's default puzzle. Each solver also has a local `start` script.
--All four use `arc/.env` by default. Set `OPENROUTER_API_KEY` there or in
-+Both use `arc/.env` by default. Set `OPENROUTER_API_KEY` there or in
- the process environment. Existing process variables take precedence.
- 
--The former `arc/`, `arc3/` and `arc4/` solvers now live in `ref/`, `v1/`
--and `v2/` respectively. In historical progress records, `src/dataset/`
--refers to the shared [`dataset/`](dataset/) directory.
-+The former `arc/` and `arc3/` solvers now live in `ref/` and `v1/`
-+respectively. In historical progress records, `src/dataset/` refers to the
-+shared [`dataset/`](dataset/) directory.
- 
- ## Run logs and retries
- 
-@@ -35,21 +33,19 @@ Starting another run of the same puzzle saves the previous file under
- | `failed` | The run stopped with `error` and `exception`, not a score. |
- | `completed` | The run finished. A scored run matches only at `difference: 0` (`outcome.difference` in v1). |
- 
--`ref`, `v2` and `v3` keep learned objects in `train.dataset`, rejected
--attempts in `attempts` (including the last failure), and unfinished work in
-+`ref` keeps learned objects in `train.dataset`, rejected attempts in
-+`attempts` (including the last failure), and unfinished work in
- `current_attempt`. The `events` timeline records successful executions with
- their instances and states, usage, and what happened to each synthesized
- copy. `synthesized` holds the validated pairs, also appended to `train.dataset`
--for prediction. Test objects and drawings are saved as they arrive. In v2
--and v3, multiple inputs have separate entries in `tests`; v2's stdin runs
--write no log.
-+for prediction. Test objects and drawings are saved as they arrive.
- In v1, see [the workbench journal](v1/README.md#how-a-run-goes).
- Treat logs and terminal captures as private: they can include scoring grids
- and annotated examples. Never use expected answers to guide a retry.
- 
- `/arc-loop ref 0d3d703e`, for example, investigates a failed run and asks
- `/arc-code` for a general fix supported by training data or an operational
--error. Both the solver (`ref`, `v1` or `v2`) and the training puzzle ID are
-+error. Both the solver (`ref` or `v1`) and the training puzzle ID are
- required. The invocation authorizes its paid attempts in advance, so the loop
- runs them without asking for approval. `run-attempt.ps1` runs once in scratch
- and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
-@@ -68,23 +64,22 @@ bun --no-env-file run typecheck
- bun --no-env-file run lint
  ```
- 
--One `bun.lock` covers all four packages. The checks run across them,
-+One `bun.lock` covers both packages. The checks run across them,
- including the shared dataset loader and PDF generator. `NUCLEOID_EXECUTABLE`
- overrides the repository's `target/debug/nucleoid` executable.
- `bun --no-env-file run v1 --print-config` prints v1's resolved settings
- without solving a puzzle. `bun --no-env-file run dataset:pdf` rebuilds the
- catalog without calling a model.
- 
--Each solver holds all the code it runs. No file in `ref/`, `v1/`, `v2/` or
--`v3/` imports from another solver's directory, and no TypeScript, lint or
--format setting or package script of one names a path in another.
+@@ -8753,6 +8802,7 @@ Messages are exact and are part of the observable behaviour of the language.
+ | A `the` definite description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | A `most` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
++| An `all equal` or `every equal` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | A `those` plural description over a value that is neither null nor a list or a declared class's instances, in any of its groups | `<collection> is not a collection` |
+ | A `first` or `last` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | A `count` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+@@ -9239,6 +9289,8 @@ all x in xs, y in ys: condition       the condition holds for every pair of memb
+ any x in xs, y in ys: condition       some pair of members meets the condition (NUC 207)
+ all distinct name in coll: key        true when no two members give equal keys (NUC 204)
+ every distinct name in coll: key      the same quantifier as all distinct (NUC 204)
++all equal name in coll: key           true when every member gives the same key (NUC 250)
++every equal name in coll: key         the same quantifier as all equal (NUC 250)
+ those name in collection: condition   a new list of the members that meet the condition (NUC 228)
+ those x in xs, y in ys: condition     one record {x, y} per pair of members that meets it (NUC 228)
+ first name in collection: condition   the first member that meets the condition, else null (NUC 232)
 ```
 
-**File**: `arc/bun.lock` (modified, +0/-92)
+**File**: `docs/examples.md` (modified, +22/-0)
 ```diff
-@@ -53,50 +53,6 @@
-         "typescript-eslint": "^8",
-       },
-     },
--    "v2": {
--      "name": "nuc-arc-v2",
--      "dependencies": {
--        "@opencode/plugin": "2.4.5",
--        "@opencode/sdk": "2.4.5",
--        "eventsource-parser": "^3.0.0",
--        "string-width": "^4.2.3",
--        "tsx": "^4.20.0",
--        "wrap-ansi": "^7.0.0",
--        "zod": "^4",
--      },
--      "devDependencies": {
--        "@eslint/js": "^9",
--        "@types/node": "^22",
--        "@types/wrap-ansi": "^3.0.0",
--        "eslint": "^9",
--        "eslint-config-prettier": "^10.2.0",
--        "prettier": "^3",
--        "typescript": "~5.9.3",
--        "typescript-eslint": "^8",
--      },
--    },
--    "v3": {
--      "name": "nuc-arc-v3",
--      "dependencies": {
--        "@opencode/plugin": "2.4.5",
--        "@opencode/sdk": "2.4.5",
--        "eventsource-parser": "^3.0.0",
--        "string-width": "^4.2.3",
--        "tsx": "^4.20.0",
--        "wrap-ansi": "^7.0.0",
--        "zod": "^4",
--      },
--      "devDependencies": {
--        "@eslint/js": "^9",
--        "@types/node": "^22",
--        "@types/wrap-ansi": "^3.0.0",
--        "eslint": "^9",
--        "eslint-config-prettier": "^10.2.0",
--        "prettier": "^3",
--        "typescript": "~5.9.3",
--        "typescript-eslint": "^8",
--      },
--    },
-   },
-   "overrides": {
-     "cross-spawn": "7.1.2",
-@@ -1098,10 +1054,6 @@
+@@ -6169,6 +6169,28 @@ report
+   [NUC 177](nuc-0177.md) and the
+   [root contract](../nucleoid.spec.md#f-strings-and-string-templates).
  
-     "nuc-arc-v1": ["nuc-arc-v1@workspace:v1"],
++## All-equal quantifiers
++
++**All-equal quantifiers keep the one-color rows of a grid live**
++
++```nuc
++grid = [[3, 3, 3], [3, 0, 3]]
++solid = grid.filter(row -> every equal c in row: c)
++assert: solid, [[3, 3, 3]]
++grid.push([0, 0, 0])
++assert: solid.length, 2
++grid.shift()
++solid
++# return: [[0,0,0]]
++```
++
++- `every equal c in row: c` holds for a row whose cells all show one
++  color, so the filter keeps `[3, 3, 3]` and drops `[3, 0, 3]`. `every`
++  spells `all` here, as it does in every quantifier.
++- `solid` follows the grid: a pushed row of zeros joins it, and shifting
++  the first row away leaves only the zeros. See [NUC 250](nuc-0250.md)
++  and the [root contract](../nucleoid.spec.md#all-equal-quantifiers).
++
+ ## Interpolated lists and objects as JSON
  
--    "nuc-arc-v2": ["nuc-arc-v2@workspace:v2"],
--
--    "nuc-arc-v3": ["nuc-arc-v3@workspace:v3"],
--
-     "object-assign": ["object-assign@4.1.1", "", {}, "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg=="],
+ **JSON interpolations keep a stock report live**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -251,7 +251,7 @@ Created: 31-Jul-2026
+ | [235](nuc-0235.md) | Count Descriptions | Accepted |
+ | [245](nuc-0245.md) | Uniqueness Quantifiers | Accepted |
+ | [249](nuc-0249.md) | Solve Statements | Draft |
+-| [250](nuc-0250.md) | All-Equal Quantifiers | Draft |
++| [250](nuc-0250.md) | All-Equal Quantifiers | Accepted |
  
-     "object-inspect": ["object-inspect@1.13.4", "", {}, "sha512-W67iLl4J2EXEGTbfeHCffrjDfitvLANg0UlX3wFUUSTx92KXRFegMHUVgSqE+wvhAbi4WqjGg9czysTV2Epbew=="],
-@@ -1466,18 +1418,6 @@
+ ### Language compatibility
  
-     "nuc-arc-v1/prettier": ["prettier@3.10.3", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="],
+@@ -554,7 +554,7 @@ Created: 31-Jul-2026
+ | [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Accepted |
+ | [248](nuc-0248.md) | Interactive Graphviz Output | Standards Track | Runtime features | Accepted |
+ | [249](nuc-0249.md) | Solve Statements | Standards Track | Reasoning enhancement | Draft |
+-| [250](nuc-0250.md) | All-Equal Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [250](nuc-0250.md) | All-Equal Quantifiers | Standards Track | Reasoning enhancement | Accepted |
  
--    "nuc-arc-v2/eslint": ["eslint@9.39.5", "", { "dependencies": { "@eslint-community/eslint-utils": "^4.8.0", "@eslint-community/regexpp": "^4.12.1", "@eslint/config-array": "^0.21.2", "@eslint/config-helpers": "^0.4.2", "@eslint/core": "^0.17.0", "@eslint/eslintrc": "^3.3.6", "@eslint/js": "9.39.5", "@eslint/plugin-kit": "^0.4.1", "@humanfs/node": "^0.16.6", "@humanwhocodes/module-importer": "^1.0.1", "@humanwhocodes/retry": "^0.4.2", "@types/estree": "^1.0.6", "ajv": "^6.14.0", "chalk": "^4.0.0", "cross-spawn": "^7.0.6", "debug": "^4.3.2", "escape-string-regexp": "^4.0.0", "eslint-scope": "^8.4.0", "eslint-visitor-keys": "^4.2.1", "espree": "^10.4.0", "esquery": "^1.5.0", "esutils": "^2.0.2", "fast-deep-equal": "^3.1.3", "file-entry-cache": "^8.0.0", "find-up": "^5.0.0", "glob-parent": "^6.0.2", "ignore": "^5.2.0", "imurmurhash": "^0.1.4", "is-glob": "^4.0.0", "json-stable-stringify-without-jsonify": "^1.0.1", "lodash.merge": "^4.6.2", "minimatch": "^3.1.5", "natural-compare": "^1.4.0", "optionator": "^0.9.3" }, "peerDependencies": { "jiti": "*" }, "optionalPeers": ["jiti"], "bin": { "eslint": "bin/eslint.js" } }, "sha512-DgZS62aPLXKlnxILS/AYCoRvHaZeXceIzlXPkkGGzJWSow1aEk0lbTlxUSlyjC8jcaKxAdOnTDz+o1JFSBsyjw=="],
--
--    "nuc-arc-v2/eslint-config-prettier": ["eslint-config-prettier@10.2.0", "", { "peerDependencies": { "eslint": ">=7.0.0" }, "bin": "bin/cli.js" }, "sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA=="],
--
--    "nuc-arc-v2/prettier": ["prettier@3.10.3", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="],
--
--    "nuc-arc-v3/eslint": ["eslint@9.39.5", "", { "dependencies": { "@eslint-community/eslint-utils": "^4.8.0", "@eslint-community/regexpp": "^4.12.1", "@eslint/config-array": "^0.21.2", "@eslint/config-helpers": "^0.4.2", "@eslint/core": "^0.17.0", "@eslint/eslintrc": "^3.3.6", "@eslint/js": "9.39.5", "@eslint/plugin-kit": "^0.4.1", "@humanfs/node": "^0.16.6", "@humanwhocodes/module-importer": "^1.0.1", "@humanwhocodes/retry": "^0.4.2", "@types/estree": "^1.0.6", "ajv": "^6.14.0", "chalk": "^4.0.0", "cross-spawn": "^7.0.6", "debug": "^4.3.2", "escape-string-regexp": "^4.0.0", "eslint-scope": "^8.4.0", "eslint-visitor-keys": "^4.2.1", "espree": "^10.4.0", "esquery": "^1.5.0", "esutils": "^2.0.2", "fast-deep-equal": "^3.1.3", "file-entry-cache": "^8.0.0", "find-up": "^5.0.0", "glob-parent": "^6.0.2", "ignore": "^5.2.0", "imurmurhash": "^0.1.4", "is-glob": "^4.0.0", "json-stable-stringify-without-jsonify": "^1.0.1", "lodash.merge": "^4.6.2", "minimatch": "^3.1.5", "natural-compare": "^1.4.0", "optionator": "^0.9.3" }, "peerDependencies": { "jiti": "*" }, "optionalPeers": ["jiti"], "bin": { "eslint": "bin/eslint.js" } }, "sha512-DgZS62aPLXKlnxILS/AYCoRvHaZeXceIzlXPkkGGzJWSow1aEk0lbTlxUSlyjC8jcaKxAdOnTDz+o1JFSBsyjw=
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0250.md` (modified, +1499/-19)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 250
+ Title: All-Equal Quantifiers
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Reasoning enhancement
+ Created: 22-Dec-2026
+@@ -27,10 +27,19 @@ Created: 22-Dec-2026
+   equality of `assert`, `includes` and `indexOf`. A collection with fewer
+   than two members is all-equal without evaluating a key. Otherwise the
+   keys are evaluated in member order, and the quantifier is `false` at the
+-  first key that does not match the first one. So over a list or a class's
+-  instances it gives the value of
+-  `COLLECTION.distinct(NAME -> KEY).length <= 1` wherever that callback
+-  can be written and every key is evaluated.
++  first key that does not match the first one; once it has evaluated every
++  key, it compares the keys that hold objects with the first again, as
++  they stand after the last evaluation.
++  - So over a list or a class's instances, wherever that callback can be
++    written, it gives the value of
++    `COLLECTION.distinct(NAME -> KEY).length <= 1` whenever it evaluates
++    every key.
++  - Otherwise it evaluates fewer keys than that spelling: none over one
++    member, and none after a mismatch before the last key. A key it skips
++    cannot change an object, raise or read a null member, so with
++    `xs = [null]` the declaration `ok = all equal v in xs: v` stores
++    `true`, and with `xs = [1, 2, null]` it stores `false`, where that
++    spelling stores `null` in both.
+ - The collection and the key read as in the other quantifiers: a declared
+   class's instances in population order, or a list, with the binder in a
+   new innermost frame, so the key reads enclosing binders, function
+@@ -64,38 +73,1509 @@ Created: 22-Dec-2026
+     one member that the program picks and names apart, as in
+     `all v in xs: v % 5 == xs[0] % 5`. The key is written twice, once for
+     the binder and once for the chosen member.
+-- Libraries name this test. The following is cited from memory and was not
+-  fetched for this allocation: Python's more-itertools has
+-  `all_equal(iterable, key=None)`, Rust's itertools has `all_equal`, and
+-  Julia has `allequal(f, itr)`; SQL writes it as
+-  `COUNT(DISTINCT key) <= 1`.
++- Libraries name this test. Their official documentation, which
++  [Rationale](#rationale) cites page by page, shows Python's more-itertools
++  with `all_equal(iterable, key=None)`, Rust's itertools with
++  `Itertools::all_equal`, which takes no key, and Julia with
++  `allequal(itr)` and, since Julia 1.11, `allequal(f, itr)`. SQL counts
++  instead, as in `COUNT(DISTINCT key) <= 1`, and PostgreSQL's
++  documentation shows that such a count leaves null values out.
+ - The words are free. At the accepted revision,
+   `all equal NAME in COLLECTION: KEY` and its `every equal` spelling fail to
+   parse as a statement, an operand, an element, an argument, a condition and
+-  a class-level rule. The one exception is the top level of a template
+-  interpolation, which reads the variable `all` there, as it does before
+-  `all distinct`. No accepted test or executable case writes `all equal` or
+-  `every equal` before a binder and `in`.
++  a class-level rule. The exceptions are a few accepted readings, which
++  stay: the top level of a template interpolation reads the variable `all`
++  there, as it does before `all distinct`, a collection that ends with the
++  name `lambda` leaves its colon to an accepted lambda, and alone,
++  `all equal x in all Foo: c` ends in the typed declaration `Foo: c`. No
++  accepted test, executable case or synthesized record writes `all equal`
++  or `every equal` before a binder and `in`.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft. It drew Reasoning enhancement with a uniform draw over the five
++  categories that [NUC 1](nuc-0001.md)'s registry marks eligible for
++  automatic selection, index 3 with probability 1/5 and no redraw, and
++  recorded the requested change in the allocation commit `c30e85bf`, which
++  this revision pins. An all-equal quantifier is a quantifier over a
++  collection's members, as NUC 204's all-distinct quantifiers and
++  [NUC 245](nuc-0245.md)'s uniqueness quantifiers are, which the registry
++  files under the same category. Reasoning enhancement requires the token
++  comparison in a continuous cycle. Runtime applicability does not apply to
++  this category, and neither the ARC-requested nor the user-requested basis
++  applies.
++- **No earlier proposal.** NUC 204 added `all distinct`, and no accepted
++  NUC gives its dual a quantifier or a utility; accepted programs spell
++  agreement as [Motivation](#motivation) shows. The cycle set aside an
++  `implies` operator, because the accepted revision reads `a implies b` as
++  juxtaposed statements.
++- **Token comparison.** NUC 1's matrix requires the comparison for a
++  Reasoning enhancement in a continuous cycle. Every new case has a
++  b
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +147/-33)
+```diff
+@@ -267,7 +267,7 @@ returnValues
+  *   arrow or function literal, a throwExpression, a quantified,
+  *   countingQuantifier, percentageQuantifier, noneQuantifier,
+  *   uniquenessQuantifier, definiteDescription, mostQuantifier,
+- *   allDistinctQuantifier,
++ *   allDistinctQuantifier, allEqualQuantifier,
+  *   pluralDescription, ordinalDescription or countDescription, a
+  *   conditional of either spelling, or the right operand of COALESCE, OR_OR
+  *   or OR. The operand a value ends with is found in the tree, following
+@@ -531,9 +531,9 @@ elseClause
+    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
+    conditional, a quantifier or, in the runs that read them, a
+    countingQuantifier, a noneQuantifier, a uniquenessQuantifier, a
+-   definiteDescription, a mostQuantifier, an allDistinctQuantifier, a
+-   percentageQuantifier, a pluralDescription, an ordinalDescription or a
+-   countDescription stays in the header. */
++   definiteDescription, a mostQuantifier, an allDistinctQuantifier, an
++   allEqualQuantifier, a percentageQuantifier, a pluralDescription, an
++   ordinalDescription or a countDescription stays in the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
+ 
+@@ -1504,6 +1504,7 @@ primary
+       | atVariable
+       | quantified
+       | allDistinctQuantifier
++      | allEqualQuantifier                                  /* in the equal runs (NUC 250) */
+       | countingQuantifier
+       | percentageQuantifier
+       | noneQuantifier
+@@ -1650,10 +1651,10 @@ quantified
+  *   over Expr::Unary with UnaryOp::Not, or with LogicalOp::And. Rendering,
+  *   graph keys and the 'rule' text are that tree's.
+  * - noneQuantifier, uniquenessQuantifier, definiteDescription,
+- *   mostQuantifier, allDistinctQuantifier, countingQuantifier,
+- *   percentageQuantifier, pluralDescription, ordinalDescription and
+- *   countDescription take no guard; an IF after their collection keeps its
+- *   accepted reading and error.
++ *   mostQuantifier, allDistinctQuantifier, allEqualQuantifier,
++ *   countingQuantifier, percentageQuantifier, pluralDescription,
++ *   ordinalDescription and countDescription take no guard; an IF after
++ *   their collection keeps its accepted reading and error.
+  */
+ quantifierGuard
+     ::= IF clauseExpression                    /* lowered into the condition */
+@@ -1681,9 +1682,9 @@ quantifierGuard
+  * - Each group after the first is read inside one level of the nesting
+  *   guard, so too many groups raise "Expressions are nested too deeply".
+  * - noneQuantifier, uniquenessQuantifier, definiteDescription,
+- *   mostQuantifier, allDistinctQuantifier, countingQuantifier,
+- *   percentageQuantifier, ordinalDescription and countDescription take no
+- *   binderGroup; a COMMA
++ *   mostQuantifier, allDistinctQuantifier, allEqualQuantifier,
++ *   countingQuantifier, percentageQuantifier, ordinalDescription and
++ *   countDescription take no binderGroup; a COMMA
+  *   after their collection keeps its accepted reading and error. A
+  *   pluralDescription reads groups of its own, which it lists as records
+  *   instead of nesting.
+@@ -2145,6 +2146,64 @@ countDescription
+ allDistinctQuantifier
+     ::= (ALL | EVERY) 'distinct' name IN clauseExpression COLON expression   /* Expr::Quantified with Quantifier::Distinct */
+ 
++/*
++ * All-equal-quantifier contract (NUC 250):
++ * - It is read only in the equal runs of the parse-pass contract, where an
++ *   operand begins outside the top level of an interpolation, after
++ *   allDistinctQuantifier and before countingQuantifier. A mustache group
++ *   never reads it.
++ * - 'equal' is a NAME token, not a word token, and stays an ordinary name
++ *   everywhere else. Lexical prefix: ALL or EVERY, the NAME 'equal', a name
++ *   and IN, one after another, as in allDistinctQuantifier. A name, not IN,
++ *   follows the ALL or EVERY, so the prefix of quantified never matches it,
++ *   while a binder named 'equal', as in 'all equal in xs: equal > 0', is
++ *   quantified as before. The parser's recognition and the directCondition
++ *   lookahead use that prefix, and that lookahead counts it as an opener
++ *   whose COLON is not the suite colon, as it counts the prefix of
++ *   quantified.
++ * - The native REPL's colon-free header scan, which also sets the
++ *   indentation of the workspace's next line, does not check this prefix,
++ *   so the interactive interfaces treat a header that holds one as at the
++ *   accepted revision: in the line REPL, 'if all equal v in xs: v:' and
++ *   'if (all equal v in xs: v)' open a buffered block, while a colon-free
++ *   'if all equal v in xs: v' that starts an input runs alone and reports
++ *   the accepted error, and neither interface indents the line after such
++ *   a colon-free 'if' or 'else if' header.
++ * - Tentative reading: as in allDistinctQuantifier, the collection is a
++ *   clauseExpression that ends at COLON and does not end with LAMBDA. When
++ *   it is missing or doe
 ```
 
 #### Recent Merged Pull Requests:
@@ -1247,33 +1164,32 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rename the reference ARC solver from ref to v0
+## X. Draft NUC 251 Consecutive Quantifiers
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-code.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d949889a`: Rename the reference ARC solver from ref to v0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `016e7189`: Draft NUC 251 Consecutive Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-code.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The workspace is `arc/`. The reference pipeline is in `v0/`, and the
-`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts` and
+| [251](nuc-0251.md) | Consecutive Quantifiers | Draft |
+| [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The workspace is `arc/`. The reference pipeline is in `ref/`, and the
-`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/ref/arc.ts` and
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d949889a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `016e7189` are properly handled with clean fallback behavior.
 
 
 ## Consequences

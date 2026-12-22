@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T22:57:59.455Z",
+  "updated_at": "2026-12-22T23:09:31.413Z",
   "stats": {
-    "total_discovered": 21813,
-    "approved_pending_harvest": 20743,
+    "total_discovered": 21823,
+    "approved_pending_harvest": 20753,
     "harvested_count": 0,
     "rejected_count": 1070,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20692,
+      "COMMUNITY_AND_EXPERT": 20702,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -472428,6 +472428,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wcandillon-react-native-skia-learnings.md",
         "fileName": "wcandillon-react-native-skia-learnings.md"
+      }
+    },
+    "SRC-673E9C5A45C0": {
+      "id": "SRC-673E9C5A45C0",
+      "url": "https://github.com/user-attachments/assets/152d7b83-52d6-4f07-8807-c1ade8cdaf1a",
+      "title": "https://github.com/user-attachments/assets/152d7b83-52d6-4f07-8807-c1ade8cdaf1a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:29.710Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-E236593B71EF": {
+      "id": "SRC-E236593B71EF",
+      "url": "https://github.com/callstack/react-native-builder-bob/blob/8ce7a0bf1ad89393cde8e45d815097b6e36792bf/packages/create-react-native-library/templates/spm/Package.swift",
+      "title": "https://github.com/callstack/react-native-builder-bob/blob/8ce7a0bf1ad89393cde8e45d815097b6e36792bf/packages/create-react-native-library/templates/spm/Package.swift",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:29.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-0A562990BFDE": {
+      "id": "SRC-0A562990BFDE",
+      "url": "https://facebook.github.io/metro/%60",
+      "title": "https://facebook.github.io/metro/%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:30.117Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-3235A7DB7B8D": {
+      "id": "SRC-3235A7DB7B8D",
+      "url": "https://metrobundler.dev/%60",
+      "title": "https://metrobundler.dev/%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:30.288Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-BC1E55796BEA": {
+      "id": "SRC-BC1E55796BEA",
+      "url": "https://facebook.github.io/metro/docs/configuration%60",
+      "title": "https://facebook.github.io/metro/docs/configuration%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:30.455Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-D2F6A7947D06": {
+      "id": "SRC-D2F6A7947D06",
+      "url": "https://metrobundler.dev/docs/configuration/%60",
+      "title": "https://metrobundler.dev/docs/configuration/%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:30.621Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-A753DF86EBCD": {
+      "id": "SRC-A753DF86EBCD",
+      "url": "https://facebook.github.io/metro",
+      "title": "https://facebook.github.io/metro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:30.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-E281D77C1CA9": {
+      "id": "SRC-E281D77C1CA9",
+      "url": "https://metrobundler.dev/",
+      "title": "https://metrobundler.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:30.949Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-C49E7AE8CBEF": {
+      "id": "SRC-C49E7AE8CBEF",
+      "url": "https://facebook.github.io/metro/docs/configuration",
+      "title": "https://facebook.github.io/metro/docs/configuration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:31.243Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
+      }
+    },
+    "SRC-40A54FEDF9AD": {
+      "id": "SRC-40A54FEDF9AD",
+      "url": "https://metrobundler.dev/docs/configuration",
+      "title": "https://metrobundler.dev/docs/configuration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:09:31.413Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
+        "fileName": "callstack-react-native-builder-bob-learnings.md"
       }
     }
   }

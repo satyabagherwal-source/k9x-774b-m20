@@ -21132,3 +21132,8 @@
 | `CYCLE-20261222-09ZI` | `2026-12-22T22:57:12.078Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15521` | Yes (`819a2228...`) |
 | `CYCLE-20261222-0HKY` | `2026-12-22T22:57:21.922Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15522` | Yes (`db539fdb...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T22:57:55.511Z` | `hf-kingnish-chotu-tts-v0.3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F6A08263` [Domain D] | Yes (`bf9ed5e1...`) |
+| `CYCLE-20261222-FJYO` | `2026-12-22T23:09:04.848Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`0734af5f...`) |
+| `CYCLE-20261222-FM6B` | `2026-12-22T23:09:07.715Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15523` | Yes (`9fb1f3b5...`) |
+| `CYCLE-20261222-FQ5C` | `2026-12-22T23:09:12.864Z` | `callstack/react-native-builder-bob` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15524` | Yes (`271ea630...`) |
+| `CYCLE-20261222-FWJ7` | `2026-12-22T23:09:21.139Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15525` | Yes (`6b948667...`) |
+| `CYCLE-20261222-FXUA` | `2026-12-22T23:09:22.834Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15526` | Yes (`e075ee8c...`) |

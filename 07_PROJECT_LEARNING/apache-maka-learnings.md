@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source**: github ([https://github.com/apache/maka](https://github.com/apache/maka))  
-> **Source Version**: `f83734d5`  
+> **Source Version**: `40e3fa24`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T04:58:44.461Z  
+> **Timestamp**: 2026-12-22T23:09:06.192Z  
 > **Learning ID**: `learn-github-apache-maka`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T04:58:44.273Z  
+> **Harvest Timestamp**: 2026-12-22T23:09:06.188Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6097 stars
+- **Stars / Engagement**: 6124 stars
 
 ---
 
@@ -1217,7 +1217,11 @@ pub(super) fn pure_runtime(health: &Arc<Health>, limits: &Limits) -> Result<JsRu
     runtime
         .execute_script(
             "maka-pure-globals",
-            "delete globalThis.Deno; delete globalThis.__bootstrap; delete globalThis.console; delete globalThis.WebAssembly;",
+            r#"delete globalThis.Deno;
+            delete globalThis.__bootstrap;
+            delete globalThis.console;
+            delete WebAssembly.compileStreaming;
+            delete WebAssembly.instantiateStreaming;"#,
         )
         .map_err(failed)?;
     Ok(runtime)
@@ -1309,6 +1313,65 @@ fn no_imports<'s>(
     None
 }
 
+pub(super) fn binary(
+    runtime: &mut JsRuntime,
+    module: &Module,
+    export: &str,
+    inputs: Vec<Vec<u8>>,
+    mut remaining: usize,
+) -> Result<Vec<Vec<u8>>> {
+    deno_core::scope!(scope, runtime);
+    v8::tc_scope!(scope, scope);
+    let mut object = v8::Local::new(scope, &module.0);
+    let mut path = export.split('.').peekable();
+    let function = loop {
+        let part = path.next().unwrap();
+        let key =
+            v8::String::new(scope, part).ok_or_else(|| failed("export name allocation failed"))?;
+        let value = object
+            .get(scope, key.into())
+            .ok_or_else(|| failed("binary export lookup failed"))?;
+        if path.peek().is_none() {
+            break v8::Local::<v8::Function>::try_from(value)
+                .map_err(|_| failed("binary export is not callable"))?;
+        }
+        object = v8::Local::<v8::Object>::try_from(value).map_err(failed)?;
+    };
+    let mut outputs = Vec::with_capacity(inputs.len());
+    // External Vec backing stores bypass V8's bounded allocator. Keep them call-scoped.
+    let key = v8::Symbol::new(scope, None);
+    for bytes in inputs {
+        let len = bytes.len();
+        let store = v8::ArrayBuffer::new_backing_store_from_vec(bytes).make_shared();
+        let buffer = v8::ArrayBuffer::with_backing_store(scope, &store);
+        buffer.set_detach_key(key.into());
+        let result = (|| {
+            let input = v8::Uint8Array::new(scope, buffer, 0, len)
+                .ok_or_else(|| failed("invalid binary input"))?;
+            let Some(result) = function.call(scope, object.into(), &[input.into()]) else {
+                return Err(if scope.has_terminated() {
+                    failed("binary tick terminated")
+                } else if let Some(exception) = scope.exception() {
+                    rejected(exception.to_rust_string_lossy(scope))
+                } else {
+                    failed("binary tick did not return")
+                });
+            };
+            let view = v8::Local::<v8::Uint8Array>::try_from(result)
+                .map_err(|_| rejected("binary tick must return Uint8Array"))?;
+            remaining = remaining
+                .checked_sub(view.byte_length())
+                .ok_or_else(|| rejected("binary output exceeds heap budget"))?;
+            let mut output = vec![0; view.byte_length()];
+            view.copy_contents(&mut output);
+            Ok(output)
+        })();
+        buffer.detach(Some(key.into()));
+        outputs.push(result?);
+    }
+    Ok(outputs)
+}
+
 pub(super) fn call(
     runtime: &mut JsRuntime,
     module: &Module,
@@ -1330,67 +1393,7 @@ fn invoke(
     runtime: &mut JsRuntime,
     module: &Module,
     path: &[String],
-    args: &[Value],
-    context: Option<&Arc<super::request::Owner>>,
-    optional: bool,
-) -> Result<Option<v8::Global<v8::Value>>> {
-    let factory = context.map(|_| {
-        runtime
-            .op_state()
-            .borrow()
-            .borrow::<super::request::Factory>()
-            .0
-            .clone()
-    });
-    let value = {
-        deno_core::scope!(scope, runtime);
-        v8::tc_scope!(scope, scope);
-        let mut object = v8::Local::new(scope, &module.0);
-        for part in &path[..path.len() - 1] {
-            let key = v8::String::new(scope, part)
-                .ok_or_else(|| failed("export name allocation failed"))?;
-            let value = object
-                .get(scope, key.into())
-                .ok_or_else(|| failed("export lookup failed"))?;
-            if optional && (value.is_undefined() || value.is_null()) {
-                return Ok(None);
-            }
-            object = v8::Local::<v8::Object>::try_from(value).map_err(failed)?;
-        }
-        let key = v8::String::new(scope, path.last().unwrap())
-            .ok_or_else(|| failed("export name allocation failed"))?;
-        let function = object
-            .get(scope, key.into())
-            .ok_or_else(|| failed("export lookup failed"))?;
-        if optional && (function.is_undefined() || function.is_null()) {
-            return Ok(None);
-        }
-        let function = v8::Local::<v8::Function>::try_from(function)
-            .map_err(|_| failed("export is not callable"))?;
-        let mut args = args
-            .iter()
-            .map(|value| super::json::to_v8(scope, value).map_err(failed))
-            .collect::<Result<Vec<_>>>()?;
-        if let Some(context) = context {
-            let native =
-                deno_core::cppgc::make_cppgc_object(scope, super::request::Handle::new(context));
-            let factory = v8::Local::new(scope, factory.as_ref().expect("scoped factory"));
-            let undefined = v8::undefined(scope).into();
-            let context = factory
-                .call(scope, undefined, &[native.into()])
-                .ok_or_else(|| failed("request context construction failed"))?;
-            args.push(context);
-        }
-        let Some(value) = function.call(scope, object.into(), &args) else {
-            return Err(if scope.has_terminated() {
-                failed("plugin call terminated")
-            } else if let Some(exception) = scope.exception() {
-                rejected(exception.to_rust_string_lossy(scope))
-            } else {
-                failed("plugin call did not return")
-            });
-        };
-        v8::Global::new(scope, va
+    a
 ```
 
 ### Core Architecture Module: `platform/js-runtime/src/plugin/worker.rs`
@@ -1427,6 +1430,77 @@ use std::{
 };
 use tokio::sync::{mpsc, oneshot, watch};
 
+struct BinaryTimer {
+    origin: std::time::Instant,
+    deadline: Arc<std::sync::atomic::AtomicU64>,
+    thread: Option<std::thread::JoinHandle<()>>,
+}
+
+impl BinaryTimer {
+    fn new(isolate: v8::IsolateHandle) -> Result<Self> {
+        let origin = std::time::Instant::now();
+        let deadline = Arc::new(std::sync::atomic::AtomicU64::new(0));
+        let clock = deadline.clone();
+        let thread = std::thread::Builder::new()
+            .name("maka-binary-slice".into())
+            .spawn(move || {
+                loop {
+                    let end = clock.load(Ordering::Acquire);
+                    match end {
+                        0 => std::thread::park(),
+                        u64::MAX => break,
+                        _ => {
+                            let remaining = std::time::Duration::from_nanos(end)
+                                .saturating_sub(origin.elapsed());
+                            if !remaining.is_zero() {
+                                std::thread::park_timeout(remaining);
+                            } else if clock
+                                .compare_exchange(
+                                    end,
+                                    u64::MAX,
+                                    Ordering::AcqRel,
+                                    Ordering::Acquire,
+                                )
+                                .is_ok()
+                            {
+                                isolate.terminate_execution();
+                                break;
+                            }
+                        }
+                    }
+                }
+            })
+            .map_err(failed)?;
+        Ok(Self {
+            origin,
+            deadline,
+            thread: Some(thread),
+        })
+    }
+
+    fn arm(&self, slice: std::time::Duration) -> u64 {
+        let end = (self.origin.elapsed().as_nanos() + slice.as_nanos())
+            .clamp(1, u128::from(u64::MAX - 1)) as u64;
+        self.deadline.store(end, Ordering::Release);
+        self.thread.as_ref().unwrap().thread().unpark();
+        end
+    }
+
+    fn expired(&self, end: u64) -> bool {
+        self.deadline.swap(0, Ordering::AcqRel) == u64::MAX
+            || self.origin.elapsed().as_nanos() >= end.into()
+    }
+}
+
+impl Drop for BinaryTimer {
+    fn drop(&mut self) {
+        self.deadline.store(u64::MAX, Ordering::Release);
+        let thread = self.thread.take().unwrap();
+        thread.thread().unpark();
+        thread.join().expect("binary timer panicked");
+    }
+}
+
 struct Loaded {
     code: engine::Module,
     calls: usize,
@@ -1456,9 +1530,24 @@ pub(super) async fn run(
             super::Realm::Scoped => engine::scoped_runtime(&health, &limits)?,
         };
         health.initializing.store(false, Ordering::SeqCst);
+        // V8 allocates Wasm linear memory through its page allocator, outside
+        // the ArrayBuffer allocator. A zero adjustment reads its external byte count.
+        let check_memory = |runtime: &mut deno_core::JsRuntime| -> Result<()> {
+            if realm != super::Realm::Pure {
+                return Ok(());
+            }
+            let external = runtime.v8_isolate().adjust_amount_of_external_allocated_memory(0);
+            if usize::try_from(external).is_ok_and(|bytes| bytes > limits.heap_bytes) {
+                let error = failed("external heap budget exceeded");
+                health.fail(error.clone());
+                return Err(error);
+            }
+            Ok(())
+        };
         let serving = async {
             let mut modules = BTreeMap::<u64, Loaded>::new();
             let mut pending = Pending::new();
+            let mut binary_timer: Option<BinaryTimer> = None;
             let mut next_call = 0_u64;
             let mut next_callback = 0_u64;
             loop {
@@ -1472,6 +1561,7 @@ pub(super) async fn run(
                     value = poll_fn(|cx| {
                         if let Poll::Ready(Some((id, result))) = pending.poll_next_unpin(cx) { return Poll::Ready(Ok(Ready::Complete(id, result))); }
                         if let Poll::Ready(Err(error)) = runtime.poll_event_loop(cx, Default::default()) { return Poll::Ready(Err(failed(error))); }
+                        check_memory(&mut runtime)?;
                         if health.stopped.is_cancelled() || runtime.v8_isolate().is_execution_terminating() {
                             return Poll::Ready(Err(health.error()));
                         }
@@ -1492,6 +1582,7 @@ pub(super) async fn run(
                             let prev_mod = super::request::set_current_module(&mut runtime, id);
                             let loaded = engine::load(&mut runtime, &name, &source);
                             super::request::set_current_module(&mut runtime, prev_mod);
+                            check_memory(&mut runtime)?;
                             match loaded {
                                 Ok(code) => {
                                     modules.insert(
@@ -1512,85 +1603,22 @@ pub(super) async fn run(
                                 }
                             }
                         }
-                        Command::Call {
-                            module,
-                            target,
-                            args,
-                            context,
-                            timeout,
-                            cancel,
-                            reply,
-                        } => {
-                            let Some(loaded) =
-                                modules.get_mut(&module.0.id).filter(|loaded| !loaded.closing)
-                            else {
-                                drop(context);
+                        Command::Binary { module, export, inputs, slice, reply } => {
+                            let Some(loaded) = modules.get(&module.0.id).filter(|m| !m.closing) else {
                                 let _ = reply.send(Err(failed("module is retired")));
                                 continue;
                             };
-                            let prev_mod =
-                                super::request::set_current_module(&mut runtime, module.0.id);
-                            let call = match target {
-                                Target::Path { path, optional } => engine::call(
-                                    &mut runtime,
-                                    &loaded.code,
-                                    &path,
-                                    &args,
-                                    context.as_ref(),
-                                    optional,
-                                ),
-                                Target::Captured { callback, method } => loaded
-                                    .callbacks
-                                    .get(&callback)
-                                    .ok_or_else(|| failed("callback registration released"))
-                                    .and_then(|callbacks| {
-                                        engine::call_bound(
-                                            &mut runtime,
-                                            callbacks,
-                                            &method,
-                                            &args,
-                                            context.as_ref(),
-                                        )
-                                        .map(Some)
-                                    }),
+                            let slice = slice.unwrap_or(limits.synchronous_slice).min(limits.synchronous_slice);
+                            health.polling.send_replace(None);
+                            let timer = match &binary_timer {
+                                Some(timer) => timer,
+                                None => binary_timer.insert(BinaryTimer::new(runtime.v8_isolate().thread_safe_handle())?),
                             };
-                            super::request::set_current_module(&mut runtime, prev_mod);
-                            match call {
-                                Ok(Some(call)) => {
-                                    next_call = next_call
-                                        .checked_add(1)
-                                        .ok_or_else(|| failed("call identity exhausted"))?;
-                                    let id = next_call;
-                                    loaded.calls += 1;
-                                    requests.insert(
-                                        id,
-                                        Request {
-                                            module,
-                                            reply,
-                                            context,
-                                        },
-                                    );
-                                    pending.push(Box::pin(async move {
-                                        let outcome = match (timeout, cancel) {
-                                            (Some(limit), Some(token)) => tokio::select! {
-                                                biased;
-                                                _ = token.cancelled() => {
-                                                    Err(failed("plugin call cancelled"))
-                                                }
-                                                res = tokio::time::timeout(limit, call) => match res {
-                                                    Ok(result) => result,
-                                                    Err(_) => Err(failed("plugin call timed out")),
-                                                },
-                                            },
-                                            (Some(limit), None) => {
-                                                match tokio::time::timeout(limit, call).await {
-                                                    Ok(result) => result,
-                                                    Err(_) => Err(failed("plugin call timed out")),
-                                                }
-                                            }
-                                            (None, Some(token)) => tokio::select! {
-                                                biased;
-                                                _ = token.cancelle
+                            let deadline = timer.arm(slice);
+                            let result = engine::binary(&mut runtime, &loaded.code, &export, inputs, limits.heap_bytes);
+                            if !runtime.v8_isolate().is_execution_terminating() {
+                                runtime.v8_isolate().perform_microtask_checkpoint();
+
 ```
 
 ### Core Architecture Module: `platform/plugin-core/src/authorization.rs`
@@ -2007,1381 +2035,1161 @@ impl ConfigurationField {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0447564` (2026-12-20)
-**Commit Message**: fix(computer-use): fix browser DOM snapshot, download classification, attach+navigate, and eval_js errors (#8342)
+### Incident Patch 1: `33b605aa` (2026-12-22)
+**Commit Message**: feat(nsh): add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceBridge (#8496)
 
-Fixes real-world Browser tool bugs and AX rough edges encountered on Apache ATR:
+Add a first-class <PluginSurface> sub-surface to NSH that verifies optional
+SHA-256 contentHash and compiles untrusted JS source off the UI thread into
+a bounded, process-local bytecode cache (never loading external QuickJS
+bytecode), then runs it inside an isolated per-surface QuickJS VM with
+enforced heap/stack/CPU limits and physically stripped host/system modules.
 
-- Fix observe: "dom" SyntaxError by converting protected-input.js to a semicolon-free function declaration
-- Allow Chromium inline document MIME types, 204/205/304, and non-attachment 4xx/5xx responses in download classification instead of failing with ERR_BLOCKED_BY_CLIENT, and reset downloads controller on CDP reconnect
-- Keep multipart/related routed to download interception and tighten +xml/+json subtype checks
-- Distinguish missing tab IDs from multi-browser ambiguity in tabs.attach and hoist TabReference::Mention rejection
-- Allow [tabs.attach, navigate] in a single batch by treating Step::Navigate as observation-independent
-- Report completed eval_js JS exceptions as step_failed instead of outcome_unknown
-- Retry Batch::capture once on pure viewport settle when rect is absent
+Expose a frozen global SpaceBridge (postMessage, postBinary, onMessage,
+onBinary) supporting zero-JSON Uint8Array binary framing with pre-copy
+size checks and microtask draining, native macOS AppKit & Headless mounting
+with immediate Remove teardown / Insert restart / live JS DOM event gating,
+per-surface iOS ui_sets selection, Web/Android protocol alignment, and
+workbench <RoomPluginSurface> + <SpaceSlot> shell primitives.
 
-Generated-by: Maka (Antigravity)
+Generated-by: Maka
 
-**File**: `platform/computer-use/src/browser.rs` (modified, +18/-4)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -603,23 +603,36 @@ impl Browsers {
-             cancellation,
-             language,
-         } = call;
-+        if matches!(reference, TabReference::Mention { .. }) {
-+            return Err(failed("tab mentions require a connected client provider"));
-+        }
-         let mut matches = Vec::new();
-         for provider in self.providers(browser)? {
-             let (generation, tabs) = provider.inventory().await?;
-             for tab in tabs {
-                 let selected = match &reference {
-                     TabReference::Id(id) => tab_matches(&provider, &tab, id),
-                     TabReference::Url { url } => &tab.url == url,
--                    TabReference::Mention { .. } => {
--                        return Err(failed("tab mentions require a connected client provider"));
--                    }
-+                    TabReference::Mention { .. } => unreachable!(),
-                 };
-                 if selected {
-                     matches.push((provider.clone(), generation.clone(), tab, false));
-                 }
-             }
-         }
--        if matches.len() != 1 {
-+        if matches.is_empty() {
-+            let label = match &reference {
-+                TabReference::Id(id) => {
-+                    format!("Tab '{id}' not found; choose an exact ID from tabs.list")
-+                }
-+                TabReference::Url { url } => {
-+                    format!("Tab with URL '{url}' not found; choose an exact ID from tabs.list")
-+                }
-+                TabReference::Mention { .. } => unreachable!(),
-+            };
-+            return Err(failed(label));
-+        }
-+        if matches.len() > 1 {
-             return Err(failed(
-                 crate::language::i18n_catalog::browser::tab_selection_ambiguous(language),
-             ));
-@@ -1293,6 +1306,7 @@ impl Tab {
-                 if let Some(controller) = self.dialogs.as_mut() {
-                     controller.close().await?;
-                 }
-+                self.cleanup_downloads().await?;
-                 let socket = self
-                     .connection
-                     .as_mut()
+@@ -9634,6 +9634,7 @@ dependencies = [
+  "oxc_sourcemap",
+  "rustc-hash 2.1.3",
+  "serde_json",
++ "sha2 0.11.2",
+  "tokio",
+  "ureq",
+  "windows-sys 0.61.2",
 ```
 
-**File**: `platform/computer-use/src/browser/cua_dom.rs` (modified, +19/-0)
+**File**: `products/maka/workbench/.nsh/types/nsh/index.d.ts` (modified, +12/-1)
 ```diff
-@@ -278,3 +278,22 @@ impl Tab {
-         result
-     }
+@@ -1,6 +1,6 @@
+ // Generated by nsh from its Rust sources: do not edit.
+ 
+-import type { Bounds, DesktopProps, DesktopWebViewHostProps, Edges, GestureResponderEvent, IOSProps, IOSWebViewHostProps, ImageAsset, ImageProps, JSX, ListHostProps, ListRef, NativeComponentRef, OS, OverlayProps, PixelSize, ResponderGestureState, ScreenEffectProps, ScreenTransitionProps, ScrollProps, ScrollingHostProps, ShaderEffectProps, ShaderProps, ShaderTransitionProps, Size, StyleProp, TextProps, TouchProps, VideoHostProps, VideoRef, ViewProps, ViewRef, ViewStyle, WebViewHostProps, WebViewNavigation, WebViewRef } from "./types";
++import type { Bounds, DesktopProps, DesktopWebViewHostProps, Edges, GestureResponderEvent, IOSProps, IOSWebViewHostProps, ImageAsset, ImageProps, JSX, ListHostProps, ListRef, NativeComponentRef, OS, OverlayProps, PixelSize, PluginSurfaceHostProps, PluginSurfaceLimits, PluginSurfaceRef, ResponderGestureState, ScreenEffectProps, ScreenTransitionProps, ScrollProps, ScrollingHostProps, ShaderEffectProps, ShaderProps, ShaderTransitionProps, Size, SpaceBridge, StyleProp, TextProps, TouchProps, VideoHostProps, VideoRef, ViewProps, ViewRef, ViewStyle, WebViewHostProps, WebViewNavigation, WebViewRef } from "./types";
+ 
+ export type * from "./types";
+ 
+@@ -1205,6 +1205,17 @@ export interface VideoProps extends Omit<ViewProps, "children" | "ref">, VideoHo
+ export declare const Video: (props: VideoProps) => JSX.Element;
+ 
+ 
++export type { PluginSurfaceLimits, SpaceBridge };
++
++export interface PluginSurfaceProps extends Omit<ViewProps, "children" | "ref">, PluginSurfaceHostProps {
++  ref?: PluginSurfaceRef | ((node: PluginSurfaceRef) => void);
++  source: string;
++}
++
++/** An isolated sub-surface running untrusted JS source in its own sandboxed QuickJS VM; its `ref` has `postMessage(data)` and `postBinary(bytes)`. */
++export declare const PluginSurface: (props: PluginSurfaceProps) => JSX.Element;
++
++
+ /** Space available along one axis of the surface. */
+ export type SizeClass = "compact" | "regular";
+ 
+```
+
+**File**: `products/maka/workbench/.nsh/types/nsh/types.d.ts` (modified, +57/-1)
+```diff
+@@ -514,6 +514,16 @@ export interface ImageStyle extends ViewStyle {
+   imageRendering?: "auto" | "pixelated";
+ }
+ 
++/** Per-VM resource limits for a `<PluginSurface>` sandbox. */
++export interface PluginSurfaceLimits {
++  /** QuickJS heap limit, in MiB (default 64, clamped 4..=256). */
++  heapMb?: number;
++  /** QuickJS stack limit, in KiB (default 512, clamped 64..=2048). */
++  stackKb?: number;
++  /** Per-call and load CPU budget, in milliseconds (clamped 10..=5000). */
++  cpuBudgetMs?: number;
++}
++
+ /** A position, in points (`nsh_core::geometry::Point`). */
+ export interface Point {
+   x: number;
+@@ -1645,7 +1655,7 @@ export interface ShaderFillHostProps {
+   frameRate?: number;
+   /** The device refused this fill's pipeline. Fires once for the current source. */
+   onError?: (e: { message: string }) => void;
+-  /** The first frame for the current source was drawn. Fires once for each source; not after a refusal (`onError`). */
++  /** The first frame for the current source was drawn, or the plugin surface finished loading its source. */
+   onReady?: () => void;
+ }
+ 
+@@ -1671,6 +1681,24 @@ export interface OverlayHostProps {
+   onPosition?: (e: OverlayPosition) => void;
+ }
+ 
++/** The props of `<PluginSurface>`. */
++export interface PluginSurfaceHostProps {
++  /** JS source code compiled locally inside the guest sandbox. */
++  source?: string;
++  /** Optional 64-hex SHA-256 digest (optional `sha256:` prefix); when non-empty, verified against `source` and used for local compilation caching. */
++  contentHash?: string;
++  /** Per-VM memory, stack, and CPU time ceilings. */
++  limits?: PluginSurfaceLimits;
++  /** The plugin surface failed to compile, verify, or execute (including memory or CPU budget exhaustion). */
++  onError?: (e: { message: string }) => void;
++  /** The first frame for the current source was drawn, or the plugin surface finished loading its source. */
++  onReady?: () => void;
++  /** The plugin surface called `SpaceBridge.postMessage(data)`. */
++  onMessage?: (data: unknown) => void;
++  /** The plugin surface called `SpaceBridge.postBinary(bytes)`. */
++  onBinary?: (bytes: Uint8Array) => void;
++}
++
+ /** A finger of a touch event (points). */
+ export interface TouchPoint {
+   /** Identifies the finger while it is down. */
+@@ -1876,3 +1904,31 @@ export interface NativeComponentRef extends ViewRef {
+   /** Calls command `name` of a registered native component (`nativeComponent` of `nsh`) with `args` (any JSON value). */
+   command(name: string, args?: unknown): void;
  }
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
++/** A `<PluginSurface>`'s ref. */
++export interface PluginSurfaceRef extends ViewRef {
++  /** `WebView`: sends `data` to the page (a `message` event on `window`). */
++  postMessage(data: string): void;
++  /** `PluginSurface`: sends raw binary bytes to the plugin's `SpaceBridge.onBinary` listeners without JSON encoding. */
++  postBinary(bytes: Uint8Array): void;
++}
 +
-+    #[test]
-+    fn snapshot_script_embeds_expression_safe_helpers() {
-+        assert!(
-+            !include_str!("cua_dom.js").trim_end().ends_with(';'),
-+            "cua_dom.js must be an expression-safe function declaration without a trailing semicolon"
-+        );
-+        assert!(
-+            !include_str!("protected-input.js").trim_end().ends_with(';'),
-+            "protected-input.js must be an expression-safe function declaration without a trailing semicolon"
-+        );
-+        assert!(SNAPSHOT.starts_with("function(request){return ("));
-+        assert!(SNAPSHOT.ends_with(");}"));
-+    }
++/** A `<PluginSurface>`'s ref. */
++export interface PluginSurfaceRef extends ViewRef {
++  /** Sends a JSON-compatible message to the plugin's `SpaceBridge.onMessage` listeners. */
++  postMessage(data: unknown): void;
++  /** Sends raw binary bytes to the plugin's `SpaceBridge.onBinary` listeners without JSON encoding. */
++  postBinary(bytes: Uint8Array): void;
++}
++
++/** Minimal controlled bridge injected as `globalThis.SpaceBridge` inside a `<PluginSurface>` sandbox. */
++export interface SpaceBridge {
++  /** Sends a JSON-compatible control message to the host `<PluginSurface>`'s `onMessage` callback. */
++  postMessage(data: unknown): void;
++  /** Sends raw binary bytes to the host `<PluginSurface>`'s `onBinary` callback without JSON encoding. */
++  postBinary(bytes: Uint8Array | ArrayBuffer): void;
++  /** Registers a listener for host messages and returns an unsubscribe function. */
++  onMessage(handler: (data: unknown) => void): () => void;
++  /** Registers a listener for host binary frames and returns an unsubscribe function. */
++  onBinary(handler: (bytes: Uint8Array) => void): () => void;
 +}
 ```
 
-**File**: `platform/computer-use/src/browser/downloads/response.rs` (modified, +146/-7)
+**File**: `products/maka/workbench/app/RoomPluginSurface.tsx` (added, +305/-0)
 ```diff
-@@ -63,7 +63,34 @@ fn attachment(value: Option<&str>) -> bool {
- 
- fn media(mime: Option<&str>) -> bool {
-     mime.is_some_and(|mime| {
--        mime == "application/pdf" || mime.starts_with("image/") || mime.starts_with("video/")
-+        mime == "application/pdf"
-+            || mime.starts_with("image/")
-+            || mime.starts_with("video/")
-+            || mime.starts_with("audio/")
+@@ -0,0 +1,305 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++import {
++  PluginSurface,
++  Text,
++  View,
++  signal,
++  type Accessor,
++  type JSX,
++  type PluginSurfaceLimits,
++  type PluginSurfaceRef,
++  type ViewStyle,
++} from 'nsh';
++import { Button, C, PILL, captionTextStyle, lineWidth, radius } from './ui';
++
++export type PluginSurfaceStatus = 'loading' | 'ready' | 'error';
++
++export interface RoomPluginSurfaceProps {
++  /** Stable space instance identifier inside the room (e.g. `"poker"`). */
++  spaceId: string;
++  /** Human-readable label shown inside the host-owned trust capsule. */
++  title: string;
++  /** Optional package or capability tag displayed in the trust capsule. */
++  trustBadge?: string;
++  /** Untrusted JS source code compiled locally inside the guest sandbox. */
++  source: string;
++  /** Optional 64-hex SHA-256 digest (optional `sha256:` prefix); when non-empty, verified against `source` and used for local compilation caching. */
++  contentHash?: string;
++  /** Per-VM heap, stack, and CPU ceilings enforced by the NSH sandbox. */
++  limits?: PluginSurfaceLimits;
++  /** Ref forwarding `postMessage(json)` and `postBinary(Uint8Array)` to the plugin. */
++  surfaceRef?: PluginSurfaceRef | ((node: PluginSurfaceRef) => void);
++  /** Invoked once the sandboxed plugin finishes loading its initial tree. */
++  onReady?: () => void;
++  /** Invoked when the plugin calls `SpaceBridge.postMessage(data)`. */
++  onMessage?: (data: unknown) => void;
++  /** Invoked when the plugin calls `SpaceBridge.postBinary(bytes)`. */
++  onBinary?: (bytes: Uint8Array) => void;
++  /** Invoked when the plugin fails verification, throws, or trips sandbox limits. */
++  onError?: (message: string) => void;
++  /** Host-owned escape action (leave/close/reset space); unreachable by plugin code. */
++  onEscape?: () => void;
++  /** Label for the escape control (defaults to `"Leave"`). */
++  escapeLabel?: string;
++  /** Optional trailing controls rendered inside the host-owned capsule bar. */
++  capsuleActions?: JSX.Element;
++  style?: ViewStyle;
++  testID?: string;
++}
++
++/** Host-owned shell around `<PluginSurface>` with an unforgeable system escape
++ * and trust capsule rendered as a sibling above the clipped plugin viewport. */
++export function RoomPluginSurface(props: RoomPluginSurfaceProps): JSX.Element {
++  const status = signal<PluginSurfaceStatus>('loading');
++  const errorMessage = signal<string | null>(null);
++
++  const handleReady = () => {
++    status.set('ready');
++    errorMessage.set(null);
++    props.onReady?.();
++  };
++
++  const handleError = (event: { message: string }) => {
++    status.set('error');
++    errorMessage.set(event.message);
++    props.onError?.(event.message);
++  };
++
++  const capsuleDotColor = () => {
++    const current = status();
++    if (current === 'ready') return C.accent;
++    if (current === 'error') return C.text;
++    return C.muted;
++  };
++
++  return (
++    <View
++      testID={props.testID ?? `room-plugin-surface-${props.spaceId}`}
++      style={{
++        flex: 1,
++        flexDirection: 'column',
++        backgroundColor: C.background,
++        overflow: 'hidden',
++        ...props.style,
++      }}
++    >
++      {/* System-owned capsule bar sits outside the clipped plugin viewport so
++          guest UI can never occlude, spoof, or hijack escape controls. */}
++      <View
++        testID={`room-plugin-capsule-${props.spaceId}`}
++        style={{
++          flexDirection: 'row',
++          alignItems: 'center',
++          justifyContent: 'space-between',
++          paddingHorizontal: 12,
++          paddingVertical: 6,
++          gap: 8,
++          backgroundColor: C.surface,
++          borderBottomWidth: lineWidth(),
++          borderBottomColor: C.line,
++        }}
++      >
++        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
++          <View
++            style={{
++              width: 7,
++              height: 7,
++              borderRadius: PILL,
++              backgroundColor: capsuleDotColor(),
++            }}
++          />
++          <Text
++            style={{
++              ...captionTextStyle,
++              color: C.text,
++              fontWeight: '600',
++    
+```
+
+**File**: `products/maka/workbench/tests/fixtures/room-plugin-surface.tsx` (added, +147/-0)
+```diff
+@@ -0,0 +1,147 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++import { host as nativeHost } from 'maka/host';
++import { mount, signal, Text, View, type PluginSurfaceRef } from 'nsh';
++import { RoomPluginSurface, SpaceSlot } from '../../app/RoomPluginSurface';
++import { Button } from '../../app/ui';
++
++const HEALTHY_POKER_PLUGIN = `
++import { Canvas, Text, View, mount, signal } from 'nsh';
++
++const pot = signal(100);
++SpaceBridge.onMessage((msg) => {
++  if (msg && msg.type === 'bet') {
++    pot.update((n) => n + msg.amount);
++    SpaceBridge.postMessage({ type: 'pot', total: pot() });
++  }
++});
++SpaceBridge.onBinary((bytes) => {
++  const out = new Uint8Array(bytes.length);
++  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ 0xa5;
++  SpaceBridge.postBinary(out);
++});
++
++mount(() =>
++  View({
++    style: { flex: 1, padding: 12, gap: 8 },
++    children: [
++      Text({ testID: 'poker-pot', children: () => 'Pot:' + pot() }),
++      Canvas({
++        testID: 'poker-felt',
++        style: { width: 200, height: 100 },
++        draw(cx, size) {
++          cx.fillStyle = '#0f5132';
++          cx.fillRect(0, 0, size.width, size.height);
++        },
++      }),
++    ],
++  })
++);
++`;
++
++const MALICIOUS_HOST_PLUGIN = `
++import { host } from 'maka/host';
++SpaceBridge.postMessage({ leaked: Boolean(host) });
++`;
++
++function Fixture() {
++  const activeSpace = signal<'poker' | 'malicious' | 'escaped'>('poker');
++  const chatOpen = signal(true);
++  const potStatus = signal('pot:init');
++  const binaryStatus = signal('bin:init');
++  const lastError = signal('err:none');
++  const parentHostAlive = Boolean(nativeHost);
++  let surfaceRef: PluginSurfaceRef | null = null;
++
++  return (
++    <View style={{ flex: 1, width: '100%', height: '100%' }}>
++      <View style={{ flexDirection: 'row', gap: 8, padding: 8 }}>
++        <Text>{() => `host:${parentHostAlive}`}</Text>
++        <Text>{() => `space:${activeSpace()}`}</Text>
++        <Text>{() => potStatus()}</Text>
++        <Text>{() => binaryStatus()}</Text>
++        <Text>{() => lastError()}</Text>
++        <Button onPress={() => chatOpen.update((v) => !v)}>Toggle Chat</Button>
++        <Button onPress={() => activeSpace.set('malicious')}>Load Malicious</Button>
++      </View>
++
++      <SpaceSlot
++        secondaryVisible={chatOpen}
++        primary={
++          <View style={{ flex: 1 }}>
++            {() => {
++              const mode = activeSpace();
++              if (mode === 'escaped') {
++                return (
++                  <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
++                    <Text>Returned to Room Chat</Text>
++                  </View>
++                );
++              }
++              return (
++                <RoomPluginSurface
++                  spaceId="poker"
++                  title={mode === 'poker' ? 'Texas Holdem' : 'Untrusted Space'}
++                  trustBadge="Sandboxed"
++                  source={mode === 'poker' ? HEALTHY_POKER_PLUGIN : MALICIOUS_HOST_PLUGIN}
++                  surfaceRef={(node) => {
++                    surfaceRef = node;
++                  }}
++                  onReady={() => {
++                    surfaceRef?.postMessage({ type: 'bet', amount: 50 });
++                    surfaceRef?.postBinary(new Uint8Array([1, 2, 3, 250]));
++                  }}
++                  onMessage={(msg) => {
++                    if (
++                      typeof msg === 'object' &&
++                      msg !== null &&
++                      'type' in msg &&
++                      (msg as { type?: unknown }).type === 'pot'
++                    ) {
++                      potStatus.set(`pot:${(msg as { total: number }).total}`);
++                    }
++                  }}
++                  onBinary={(bytes) => {
++                    const expected = [1, 2, 3, 250].map((b) => b ^ 0xa5);
++                    const ok =
++                      bytes.length === expected.length && expected.every((v, i) => bytes[i] === v);
++                    binaryStatus.set(ok ? 'bin:ok' : 'bin:bad');
++                  }}
++                  onError={(message) => {
++                    lastError.set(`err:${message}`);
++                  }}
++       
+```
+
+**File**: `products/maka/workbench/tests/room_plugin_surface.rs` (added, +125/-0)
+```diff
+@@ -0,0 +1,125 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++use std::path::Path;
++
++use nsh_core::{
++    Size,
++    element::Instance,
++    platform::{Environment, Idiom, Os},
++    prelude::px,
++};
++
++#[nsh_core::element::class]
++struct RoomPluginFixtureHost;
++
++#[nsh_core::element::class]
++impl RoomPluginFixtureHost {
++    pub fn list_roots(&self) -> Vec<maka_workbench::bindings::RootInfo> {
++        vec![]
++    }
++
++    pub fn dictation_storage_prefix(&self) -> String {
++        "test:".into()
++    }
++}
++
++fn start_fixture() -> nsh_testing::Headless {
++    let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
++    let mut registry = maka_workbench::bindings::ui_registry();
++    registry.value("host", || Instance::new(RoomPluginFixtureHost));
++    let sets = vec![nsh_base::registry(), registry];
++    let bundle = nsh_bundler::bundle(&nsh_bundler::BundleOptions {
++        entry: manifest_dir
++            .join("tests/fixtures/room-plugin-surface.tsx")
++            .canonicalize()
++            .unwrap(),
++        minify: false,
++        split: false,
++        ui_sets: sets
++            .iter()
++            .flat_map(nsh_core::element::Registry::sets)
++            .map(Into::into)
++            .collect(),
++        asset_root_from: Some(manifest_dir.join("../../..")),
++        ..Default::default()
 +    })
++    .unwrap();
++    let mut app = nsh_testing::Headless::start(nsh_engine::EngineConfig {
++        viewport: Size::new(px(1024.0), px(720.0)),
++        environment: Environment {
++            os: Os::MacOs,
++            idiom: Idiom::Desktop,
++            ..Environment::default()
++        },
++        ui_sets: sets,
++        ..nsh_engine::EngineConfig::new(nsh_engine::Bundle::source(bundle.code))
++    })
++    .unwrap();
++    app.first_render().unwrap();
++    app
 +}
 +
-+fn inline_document(mime: Option<&str>) -> bool {
-+    mime.is_some_and(|mime| {
-+        matches!(
-+            mime,
-+            "text/html"
-+                | "text/plain"
-+                | "text/xml"
-+                | "text/css"
-+                | "text/javascript"
-+                | "text/ecmascript"
-+                | "application/xhtml+xml"
-+                | "application/xml"
-+                | "application/json"
-+                | "application/javascript"
-+                | "application/ecmascript"
-+        ) || matches!(
-+            mime.split_once('/'),
-+            Some(("application" | "text", sub))
-+                if (sub.ends_with("+xml") && sub.len() > 4)
-+                    || (sub.ends_with("+json") && sub.len() > 5)
-+        )
-     })
- }
- 
-@@ -103,12 +130,17 @@ pub(super) fn classify(
-             .to_ascii_lowercase()
-     });
-     let disposition = header(headers, "content-disposition");
--    let redirect = matches!(
--        response["responseStatusCode"].as_u64(),
--        Some(301 | 302 | 303 | 307 | 308)
--    ) && header(headers, "location").is_some();
--    let ordinary = mime.as_deref() == Some("text/html") || media(mime.as_deref());
--    if redirect || !(attachment(disposition) || (enabled && media(mime.as_deref())) || !ordinary) {
-+    let status = response["responseStatusCode"].as_u64();
-+    let redirect = matches!(status, Some(301 | 302 | 303 | 307 | 308))
-+        && header(headers, "location").is_some();
-+    let no_body = matches!(status, Some(204 | 205 | 304));
-+    let error_status = status.is_some_and(|code| code >= 400);
-+    let ordinary = inline_document(mime.as_deref()) || media(mime.as_deref());
-+    if redirect
-+        || no_body
-+        || (error_status && !attachment(disposition))
-+        || !(attachment(disposition) || (enabled && media(mime.as_deref())) || !ordinary)
-+    {
-         return Ok(Some(Disposition::ContinueResponse(id)));
-     }
-     let url = response["request"]["url"]
-@@ -157,3 +189,110 @@ pub(super) fn classify(
-     };
-     Ok(Some(Disposition::Download(Paused { id, url, overrides })))
- }
++#[test]
++fn room_plugin_surface_isolates_maka_host_composes_space_slot_and_preserves_escape_capsule() {
++    let mut app = start_fixture();
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use cua_driver_core::browser::cdp_ws::CdpEvent;
++    // Parent workbench has maka/host, mounts RoomPluginSurface + SpaceSlot Chat drawer,
++    // and exchanges typed JSON + binary Uint8Array across SpaceBridge.
++    app.wait_for("text:host:true").unwrap();
++    app.wait_for("text:Texas Holdem").unwrap();
++    app.wait_for("text:Room Chat Drawer").unwrap();
++    app.wait_for("text:pot:150").unwrap();
++    app.wait_for("text:bin:ok").unwrap();
 +
-+    fn paused(status: u64, headers: Value) -> CdpEvent {
-+        let params = json!({
-+            "requestId": "req-1",
-+            "resourceType": "Document",
-+            "responseStatusCode": status,
-+            "responseHeaders": headers,
-+            "request": { "url": "https://example.org/resource" }
-+        });
-+        CdpEvent {
-+            method: "Fetch.requestPaused".into(),
-+            params_json: Some(params.to_string()),
-+            params,
-+            session_id: None,
-+            source_target_id: None,
-+        }
-+    }
++    // Inspect child surface directly to confirm native text + Canvas rendered inside it.
++    let viewport_id = app.screen().id("id:room-plugin-viewport-poker").unwrap();
++    let child_screen = app
++        .plugin_surface_screen(viewport_id)
++        .expect("child plugin screen mounted");
++    assert!(child_screen.id("text:Pot:150").is_ok());
++    assert!(child_screen.layout("id:poker-felt").unwrap().is_some());
 +
-+    #[test]
-+    fn inline_documents_errors_and_no_body_responses_continue() {
-+        for (status, content_type) in [
-+            (200, Some("text/html; charset=utf-8")),
-+            (200, Some("text/plain; charset=utf-8")),
-+            (200, Some("application/json")),
-+            (200, Some("application/xhtml+xml")),
-+            (200, Some("application/problem+json")),
-+            (200, Some("text/xml")),
-+            (200, Some("audio/mpeg")),
-+            (204, None),
-+            (304, None),
-+            (404, None),
-+            (429, Some("text/plain")),
-+            (500, Some("application/octet-stream")),
-+        ] {
-+            let headers = match content_type {
-+                Some(ct) => json!([{"name": "Content-Type", "value": ct}]),
-+                None => json!([]),
-+            };
-+            let result = classify(&paused(status, headers), false).unwrap();
-+            assert!(
-+                matches!(result, Some(Disposition::ContinueResponse(_))),
-+                "expected ContinueResponse for status={status}, content_type={content_type:?}"
-+            );
-+        }
-+    }
++    // Toggle secondary SpaceSlot drawer off and back on.
++    app.press("role:button[Toggle Chat]").unwrap();
++    app.wait_until(
++        "chat drawer hidden",
++        std::time::Duration::from_secs(2),
++        |screen| screen.id("text:Room Chat Drawer").is_err(),
++    )
++    .unwrap();
++    app.press("role:button[Toggle Chat]").unwrap();
++    app.wait_for("text:Room Chat Drawer").unwrap();
 +
-+    #[test]
-+    fn attachments_binary_mimes_and_armed_media_route_to_download() {
-+        let attachment_on_plain = classify(
-+            &paused(
-+                200,
-+                json!([
-+                    {"name": "Content-Type", "value": "text/plain"},
-+                    {"name": "Content-Disposition", "value": "attachment; filename=notes.txt"}
-+                ]),
-+            ),
-+            false,
-+        )
-+        .unwrap();
-+        assert!(matches!(
-+            attachment_on_plain,
-+            Some(Disposition::Download(_))
-+        ));
++    // Switch to a malicious plugin trying to import `maka/host` even though parent has it.
++    app.press("role:button[Load Malicious]").unwrap();
++    app.wait_for("id:room-plugin-error-poker").unwrap();
++    assert!(
++        app.screen().id("id:room-plugin-capsule-poker").is_ok(),
++        "host-owned trust capsule must stay intact when plugin faults"
++    );
 +
-+        for binary in [
-+            "application/octet-stream",
-+            "application/zip",
-+            "text/csv",
-+         
++    // Host-owned escape button cleanly leaves the faulted plugin and destroys its child VM.
++    app.press("id:room-plugin-escape-poker").unwrap();
++    app.wait_for("text:Returned to Room Chat").unwrap();
++    assert!(
++        app.plugin_surface_ids().is_empty(),
++        "escaping a faulted RoomPluginSurface must tear down its child VM"
++    );
++}
 ```
 
-**File**: `platform/computer-use/src/browser/primitives.rs` (modified, +103/-1)
+**File**: `third-party/nsh/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -187,7 +187,7 @@ impl Tab {
-             }
-             return Err(unknown("Browser evaluation interrupted after dispatch"));
-         };
--        let mut result = cdp_value(reply).map_err(|error| unknown(error.to_string()))?;
-+        let mut result = cdp_value(reply)?;
-         Ok(if result.get("unserializableValue").is_some() {
-             result["unserializableValue"].take()
-         } else {
-@@ -372,3 +372,105 @@ impl owned_input::Sequence {
- }
+@@ -3808,6 +3808,7 @@ dependencies = [
+  "pollster",
+  "rustc-hash 2.1.3",
+  "serde_json",
++ "sha2",
+  "syn 2.0.119",
+  "tokio",
+  "tokio-tungstenite 0.28.0",
+```
+
+**File**: `third-party/nsh/SOURCE.md` (modified, +17/-0)
+```diff
+@@ -269,6 +269,23 @@ terminal surfaces. Desktop window operations take explicit `WindowRef` values.
+   size, within the same bounds, without another download or app load event.
+   Natural-size decodes keep Canvas crop coordinates intact when the raster
+   fits the byte budget, even past the view-sized long-edge limit.
++- **Isolated `<PluginSurface>` sub-surfaces:** `nsh-core`, `nsh-js`,
++  `nsh-engine`, `nsh-platform-macos`, and `nsh-testing` provide a first-class
++  `<PluginSurface>` element that verifies optional SHA-256 `contentHash` and
++  compiles untrusted JS source off the UI thread (on the child engine thread)
++  into a bounded, content-addressed process-local bytecode cache (never
++  loading external bytecode), then executes it inside a dedicated sandboxed
++  QuickJS VM with enforced heap/stack/CPU limits, physically stripped
++  host/system modules and globals, and a frozen `SpaceBridge` primitive
++  (`postMessage`, `postBinary`, `onMessage`, `onBinary`) supporting zero-JSON
++  `Uint8Array` binary framing with bounded pre-copy validation and microtask
++  draining (`run_jobs`). Detaching (`Remove`) stops the child VM immediately
++  without waiting for JS GC, re-inserting (`Insert`) restarts cleanly from
++  retained props, and child `env.window` tracks each surface's own laid-out
++  bounds. `nsh-platform-ios` `SurfaceOptions::ui_sets` / `AppOptions::ui_sets`
++  allow selecting per-surface native registries so guest surfaces never
++  inherit host-private modules, and `nsh-platform-web` / `nsh-platform-android`
++  keep event and JNI batch encodings aligned.
  
- pub(super) use maka_workspace_api::computer::Button;
+ ## Maintenance and verification
+ 
+```
+
+---
+
+### Incident Patch 2: `ab8e2052` (2026-12-22)
+**Commit Message**: fix(agent): retire settled lost-bridge and abandoned interaction runs across lifecycle, fork, and cold archive (#8479)
+
+Retire settled lost-bridge external runs, ended_unknown external effects, and abandoned in-Host interaction waits across lifecycle quiescence, fork, MCP retention, and cold archive, and split MissingReturnScope so recovery prompt notices expire after a completed turn while pending-Shell duplicate-execution protection stays active.
+
+- Unify sealed external retirement predicates on RunView (settled_interrupted_host_calls, external_effect_retired, settled_for_cold_archive) while keeping ChildBound operations with unconfirmed cleanup blocking.
+- Sync Engine::lost_returns() with RunView::can_interrupt_host_calls() for mixed exec + interaction runs.
+- Repair eligible historical lost-bridge runs before quiescence-gated lifecycle, fork, checkpoint, preference, and workspace-change operations.
+- Split MissingReturnScope into AllPending (previous_shell PolicyDenied protection) and SinceLastCompleted (recovery prompt horizon), driven from agent_runs_session before probing agent_external_missing_returns.
+- Replace quiescence.rs's full RunView cache with a 2-bool RunRetirement
+
+**File**: `plugins/agent/engine/src/driver/bridge.rs` (modified, +482/-1)
+```diff
+@@ -104,7 +104,7 @@ impl Engine {
+         }
+         let mut calls = BTreeMap::new();
+         for (&operation, effect) in &task.effects {
+-            if !effect.unsettled() {
++            if !effect.unsettled() || effect.is_host_interaction() {
+                 continue;
+             }
+             if effect.returned.is_some()
+@@ -276,3 +276,484 @@ impl Engine {
+         Ok(false)
+     }
+ }
 +
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
++    use futures_util::future::BoxFuture;
++    use maka_agent_facts::{
++        cells::{CellEvent, CellInterruption, CellOwner, CellStatus, CellView},
++        durable::{
++            BackendSpec, BlockerId, BlockerKind, Budget, ExecutionIdentity, ExternalTaskId, RunId,
++            RunOrigin, RunOwner, RunSpec, SCHEMA_VERSION, Terminal, ToolDisplay, Trigger,
++            UnixMillis,
++        },
++        execution::CollaborationMode,
++        external_effects::{
++            ExternalEffectDescriptor, ExternalEffectEvent, ExternalEffectKey,
++            StoredExternalEffectDescriptor,
++        },
++        input::{DeliveredMessage, MessageInput, RunInput},
++        language::Language,
++        message::{MessageDisposition, Placement, RootSourceMessage},
++        tool_call::ToolOrigin,
++        tools::ToolDefinition,
++    };
++    use maka_agent_state::{
++        Admission, Change, ContentBlob, DriverDomain, SessionQuiescence, Store,
++    };
++    use maka_event_log::{
++        ROOT_MIGRATIONS,
++        root::{RootNamespaces, RootOwner},
++        root_store::RootStore,
++    };
++    use maka_plugin_core::operation::{OperationCleanup, RecoveryRef};
++    use serde_json::json;
++    use std::sync::Arc;
++    use uuid::Uuid;
++
++    struct GoneVmPort;
++
++    impl HistoricalCellPort for GoneVmPort {
++        fn observe_interruption<'a>(
++            &'a self,
++            _view: &'a RunView,
++            cell: &'a CellView,
++        ) -> BoxFuture<'a, Result<Option<CellInterruption>, RunError>> {
++            let id = cell.id;
++            let children = cell.children.clone();
++            Box::pin(async move {
++                Ok(Some(CellInterruption {
++                    cell: id,
++                    diagnostic: "Original VM process is confirmed gone".into(),
++                    children,
++                    prior_output: None,
++                }))
++            })
++        }
++    }
++
++    #[derive(Clone, Copy)]
++    enum PeerKind {
++        BoundQuestion,
++        UnboundQuestion,
++        UnboundShell,
++    }
 +
 +    #[tokio::test]
-+    async fn eval_js_reports_script_exceptions_as_step_failed_not_outcome_unknown() {
-+        use futures_util::{SinkExt, StreamExt};
-+        use tokio::net::TcpListener;
-+        use tokio_tungstenite::tungstenite::Message;
-+
-+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+        let addr = listener.local_addr().unwrap();
-+        let server = tokio::spawn(async move {
-+            let (stream, _) = listener.accept().await.unwrap();
-+            let mut ws = tokio_tungstenite::accept_async(stream).await.unwrap();
-+            while let Some(Ok(Message::Text(text))) = ws.next().await {
-+                let req: Value = serde_json::from_str(&text).unwrap();
-+                let id = req["id"].as_u64().unwrap();
-+                let reply = match req["method"].as_str().unwrap() {
-+                    "Runtime.evaluate" => json!({
-+                        "id": id,
-+                        "result": {
-+                            "result": {"type": "object", "subtype": "error"},
-+                            "exceptionDetails": {
-+                                "text": "Uncaught",
-+                                "exception": {"description": "TypeError: Failed to fetch"}
-+                            }
-+                        }
-+                    }),
-+                    _ => json!({"id": id, "result": {}}),
-+                };
-+                ws.send(Message::Text(reply.to_string().into()))
-+                    .await
-+                    .unwrap();
-+            }
-+        });
-+
-+        let conn = cua_driver_core::browser::cdp_ws::CdpConnection::connect_bounded(
-+            &format!("ws://{addr}"),
-+            usize::MAX,
-+        )
-+        .await
-+        .unwrap();
-+        let mut socket = Cdp {
-+            connection: std::sync::Arc::new(conn),
-+            dialogs: None,
-+        };
-+        let dialogs = dialogs::Controller::start(socket.clone());
-+        socket.dialogs = Some(dialogs.link.clone());
-+        let tab = Tab {
-+            provider: Provider::Cdp(BrowserConnection {
-+                id: "test".into(),
-+                endpoint: format!("http://{addr}"),
-+            }),
-+            generation: "gen-1".into(),
-+            info: TabInfo {
-+                id: "tab-1".into(),
-+                url: "https://example.org/".into(),
-+                title: "Example".into(),
-+                kind: "page".into(),
-+                websocket: Some(format!("ws://{addr}")),
-+                extension: None,
-+            },
-+            connection: Some(TabConnection::Prepared(socket)),
-+            observation: None,
-+            origin_proof: None,
-+            navigation_admission: None,
-+            frame: None,
-+            refs: HashMap::new(),
-+            ax: ax::Projection::default(),
-+            frames: frames::Frames::default(),
-+            navigation: None,
-+            cursor_epoch: crate::desktop::NativeEpochId::new(),
-+            cursor_owner: uuid::Uuid::new_v4(),
-+            cursor_host: std::sync::Arc::new(tokio::sync::Mutex::new(Host::default())),
-+            cursor_spec: None,
-+            last_turn: String::new(),
-+            last_execution: crate::ExecutionCorrelation::new("test").unwrap(),
-+            dialogs: Some(dialogs),
-+            downloads: None,
-+            filechoosers: None,
-+            upload_staging: Vec::new(),
-+            clipboard_store: std::sync::Arc::new(crate::browser_clipboard::Store::default()),
-+            clipboard_authorization: None,
-+            attachment_settlement: None,
-+        };
-+
-+        let cancel = CancellationToken::new();
-+        let err = tab
-+            .eval_js("throw new TypeError('Failed to fetch')".into(), &cancel)
-+            .await
-+            .unwrap_err();
-+        assert!(
-+            matches!(err, ToolError::Failed(ref msg) if msg.contains("TypeError: Failed to fetch")),
-+            "expected ToolError::Failed for JS exception, got {err:?}"
++    async fn lost_returns_recovers_exec_alongside_abandoned_host_interactions() {
++        let temp = tempfile::tempdir().expect("tempdir");
++        let root_owner = Arc::new(
++            RootOwner::create(
++                &temp.path().join("root"),
++                &RootNamespaces {
++                    ownership: temp.path().join("ownership"),
++                    control: temp.path().join("control"),
++                },
++            )
++            .expect("create root"),
 +        );
++        let mut migrations = ROOT_MIGRATIONS.to_vec();
++        migrations.extend_from_slice(maka_agent_state::MIGRATIONS);
++        let root = RootStore::open(root_owner, &migrations)
++            .await
++            .expect("open root");
++        let data = root.data_writer().expect("data writer");
++        let store = Store::new(
++            data.clone(),
++            DriverDomain::new(data.clone()).expect("driver domain"),
++        )
++        .expect("store");
++        let owner: RunOwner = serde_json::from_value(
++            json!({"deployment": Uuid::new_v4(), "namespace": [Uuid::new_v4()]}),
++        )
++        .expect("owner");
++        let empty = ContentBlob::json(&json!({})).expect("empty");
++        let old_activation = Uuid::new_v4().to_string();
++        let new_activation = Uuid::new_v4().to_string();
 +
-+        drop(tab);
-+        server.abort();
-+    }
-+}
++        let make_effect = |session: &str,
++                           turn_id: &str,
++                           run: RunId,
++                           task: ExternalTaskId,
++                           op: Uuid,
++                           name: &str| {
++            let key = ExternalEffectKey {
++                task,
++                operation: op,
++            };
++            let def = ToolDefinition {
++                name: name.into(),
++                description: name.into(),
++                input_schema: json!({"type": "object"}),
++                output_schema: None,
++                provider: None,
++                freeform: None,
++            };
++            let def_blob = ContentBlob::json(&def).expect("def blob");
++            let descriptor = ExternalEffectDescriptor {
++                schema_version: SCHEMA_VERSION,
++                protocol: "maka.external-host-effect".into(),
++                execution: ExecutionIdentity {
++                    session_id: session.into(),
++                    turn_id: turn_id.into(),
++                    run_id: run,
++                },
++                key,
++                origin: ToolOrigin::Ex
 ```
 
-**File**: `platform/computer-use/src/browser/protected-input.js` (modified, +2/-2)
+**File**: `plugins/agent/native/src/owner.rs` (modified, +3/-4)
 ```diff
-@@ -17,7 +17,7 @@
-  * under the License.
-  */
- 
--(element) => {
-+function isProtectedInput(element) {
-   const tag = element.nodeName;
-   if (typeof tag !== 'string' || tag.toLowerCase() !== 'input') return false;
-   if ((element.getAttribute('type') ?? '').toLowerCase() === 'hidden') return true;
-@@ -36,4 +36,4 @@
-     terms.some((term) => text.includes(term)) ||
-     text.split(/\W+/).some((word) => ['otp', '2fa', 'mfa', 'tel'].includes(word))
-   );
--};
-+}
+@@ -1743,10 +1743,9 @@ impl Owner {
+                 .quiescence_guard(self.run_owner(), input.session_id.clone())
+                 .map_err(|error| error.to_string())?;
+             if busy
+-                || !guard
+-                    .observe()
+-                    .await
+-                    .map_err(|error| error.to_string())?
++                || !self
++                    .observe_quiescence_with_repair(&guard)
++                    .await?
+                     .is_quiescent()
+             {
+                 return Ok(NativeMutation::Returned(MetadataResult::Rejected {
 ```
 
-**File**: `platform/computer-use/src/browser/steps.rs` (modified, +56/-47)
+**File**: `plugins/agent/native/src/owner/checkpoints.rs` (modified, +16/-1)
 ```diff
-@@ -32,7 +32,7 @@ use maka_workspace_api::computer::{
- fn is_observation_independent(step: &Step) -> bool {
-     matches!(
-         step,
--        Step::EvalJs { .. } | Step::Wait { .. } | Step::Observe { .. }
-+        Step::Navigate { .. } | Step::EvalJs { .. } | Step::Wait { .. } | Step::Observe { .. }
-     )
- }
- 
-@@ -595,59 +595,68 @@ impl Batch {
-         call: BrowserCall<'_>,
-     ) -> Result<(), ToolError> {
-         let watch = self.watch.as_mut().unwrap();
--        let view = watch.check(tab, rect.is_some()).await?;
-         let proof = tab
-             .origin_proof
-             .clone()
-             .ok_or_else(|| failed("Browser observation lacks its admitted document"))?;
-         let document = proof.document_identity().frame_token();
--        let elements = if matches!(include, Include::Auto | Include::Both | Include::Dom) {
--            let Value::Array(rows) = tab.cua_dom_snapshot(&proof, call).await? else {
--                unreachable!()
-+        let max_attempts = if rect.is_some() { 1 } else { 2 };
-+        for attempt in 0..max_attempts {
-+            let view = watch.check(tab, rect.is_some()).await?;
-+            let elements = if matches!(include, Include::Auto | Include::Both | Include::Dom) {
-+                let Value::Array(rows) = tab.cua_dom_snapshot(&proof, call).await? else {
-+                    unreachable!()
-+                };
-+                rows
-+            } else {
-+                Vec::new()
-             };
--            rows
--        } else {
--            Vec::new()
--        };
--        let frame = if matches!(include, Include::Auto | Include::Both | Include::Screenshot) {
--            let [x, y, width, height] = rect.unwrap_or([0., 0., view.width, view.height]);
--            if x < 0. || y < 0. || x + width > view.width || y + height > view.height {
--                return Err(failed("inspect rect is outside the viewport"));
--            }
--            let clip = BrowserScreenshotClip {
--                x: x + view.x,
--                y: y + view.y,
--                width,
--                height,
-+            let frame = if matches!(include, Include::Auto | Include::Both | Include::Screenshot) {
-+                let [x, y, width, height] = rect.unwrap_or([0., 0., view.width, view.height]);
-+                if x < 0. || y < 0. || x + width > view.width || y + height > view.height {
-+                    return Err(failed("inspect rect is outside the viewport"));
-+                }
-+                let clip = BrowserScreenshotClip {
-+                    x: x + view.x,
-+                    y: y + view.y,
-+                    width,
-+                    height,
-+                };
-+                let image = tab
-+                    .screenshot_data(
-+                        BrowserScreenshotOptions {
-+                            clip: Some(clip),
-+                            full_page: None,
-+                        },
-+                        call.cancellation,
-+                    )
-+                    .await?;
-+                json!({"width":width.round() as u32,"height":height.round() as u32,"image":image,"x":x,"y":y})
-+            } else {
-+                Value::Null
-             };
--            let image = tab
--                .screenshot_data(
--                    BrowserScreenshotOptions {
--                        clip: Some(clip),
--                        full_page: None,
--                    },
--                    call.cancellation,
--                )
--                .await?;
--            json!({"width":width.round() as u32,"height":height.round() as u32,"image":image,"x":x,"y":y})
--        } else {
--            Value::Null
--        };
--        proof.check_current(tab).await?;
--        if watch.check(tab, false).await? != view {
--            return Err(failed("Viewport changed during browser capture"));
-+            proof.check_current(tab).await?;
-+            let after = watch.check(tab, false).await?;
-+            if after != view {
-+                if attempt + 1 < max_attempts {
-+                    watch.reset_view(after);
-+                    continue;
-+                }
-+                return Err(failed("Viewport changed during browser capture"));
-+            }
-+            watch.reset_view(view.clone());
-+            let id = uuid::Uuid::new_v4().to_string();
-+            tab.observation = Some(Observation {
-+                id: id.clone(),
-+                document,
-+                view,
-+            });
-+            self.observation = Some(id);
-+            self.elements = elements;
-+            self.frame = frame;
-+            return Ok(());
+@@ -75,7 +75,22 @@ impl Owner {
+             .durable
+             .quiescence_guard(self.run_owner(), id.to_owned())
+             .map_err(failure)?;
+-        if !quiescence.observe().await.map_err(failure)?.is_quiescent() {
++        let mut observed = quiescence.observe().await.map_err(failure)?;
++        if self
++            .repair_lost_bridge_for_quiescence(id, observed)
++            .await
++            .map_err(|error| {
++                tracing::warn!(
++                    stage = "history_checkpoint",
++                    %error,
++                    "History checkpoint lost-bridge repair failed"
++                );
++                "agent_history_checkpoint_unavailable".to_owned()
++            })?
++        {
++            observed = quiescence.observe().await.map_err(failure)?;
++        }
++        if !observed.is_quiescent() {
+             return Err("agent_checkpoint_busy".into());
          }
--        watch.reset_view(view.clone());
--        let id = uuid::Uuid::new_v4().to_string();
--        tab.observation = Some(Observation {
--            id: id.clone(),
--            document,
--            view,
--        });
--        self.observation = Some(id);
--        self.elements = elements;
--        self.frame = frame;
--        Ok(())
-+        unreachable!()
-     }
- }
- 
-@@ -804,7 +813,
+         let physical = if capture_workspace {
 ```
 
----
-
-### Incident Patch 2: `1999cc06` (2026-12-20)
-**Commit Message**: fix(providers,network,model): enable magpie zstd default and improve weak-network transport resilience (#8346)
-
-- Default magpie API connections to RequestCompression::Zstd (both in
-  configuration_defaults and when omitted from stored configurations) while
-  preserving explicit "none" opt-out and HTTP 415 rejection handling.
-- Relax HTTP/2 keepalive timers from 30s/15s to 45s/30s (75s worst-case
-  detection, keeping http2_keep_alive_while_idle enabled) so congested
-  large-body uploads are not killed by TCP HoL blocking while half-open
-  stalls are still detected well before 300s idle timeouts.
-- Split FallbackAvailability into Unavailable, DeferredImmediatePrimary,
-  and WarmIdlePrimary so an isolated post-connect WebSocket drop retries on
-  Primary to preserve previous_response_id delta continuity without
-  blocking budget-exhausted or zero-retry fallback; only reusable terminal
-  frames reset the transient failure streak, while protocol upgrade
-  rejections (HTTP non-101 such as 400/404/426) and exhausted 1+5 internal
-  handshake retries unlock immediate fallback directly.
-- Preserve hyper timeout causes (e.g. "http2 error: keep-alive timed out")
-  and connect_timeout context i
-
-**File**: `platform/network/src/lib.rs` (modified, +2/-0)
+**File**: `plugins/agent/native/src/owner/driver_executor.rs` (modified, +2/-2)
 ```diff
-@@ -41,6 +41,8 @@ pub enum Error {
-     MissingCredentials,
-     #[error("outbound HTTP headers cannot be represented")]
-     InvalidHeaders,
-+    #[error("WebSocket upgrade rejected (HTTP {0})")]
-+    UpgradeRejected(u16),
-     #[error("invalid WebSocket upgrade response")]
-     InvalidUpgrade,
-     #[error("outbound redirect limit")]
-```
-
-**File**: `platform/network/src/policy.rs` (modified, +5/-2)
-```diff
-@@ -207,8 +207,11 @@ impl Policy {
-             .no_proxy()
-             .retry(reqwest::retry::never())
-             .connect_timeout(Duration::from_secs(15))
--            .http2_keep_alive_interval(Duration::from_secs(30))
--            .http2_keep_alive_timeout(Duration::from_secs(15))
-+            // Keepalives run during uploads too (see ConnectionTasks::client_builder);
-+            // 45s/30s avoids killing congested large-body uploads via TCP HoL blocking
-+            // while still detecting silent half-open stalls well before 300s idle timeouts.
-+            .http2_keep_alive_interval(Duration::from_secs(45))
-+            .http2_keep_alive_timeout(Duration::from_secs(30))
-             .redirect(reqwest::redirect::Policy::custom(
-                 |attempt| match redirect_allowed(
-                     attempt.previous().first().unwrap_or(attempt.url()),
-```
-
-**File**: `platform/network/src/websocket.rs` (modified, +4/-2)
-```diff
-@@ -77,8 +77,10 @@ pub async fn connect_websocket(
-         .await?;
-     let headers = response.headers();
-     let accept = derive_accept_key(key.as_bytes());
--    if response.status() != StatusCode::SWITCHING_PROTOCOLS
--        || headers.get_all(header::SEC_WEBSOCKET_ACCEPT).iter().count() != 1
-+    if response.status() != StatusCode::SWITCHING_PROTOCOLS {
-+        return Err(Error::UpgradeRejected(response.status().as_u16()));
-+    }
-+    if headers.get_all(header::SEC_WEBSOCKET_ACCEPT).iter().count() != 1
-         || headers
-             .get(header::SEC_WEBSOCKET_ACCEPT)
-             .is_none_or(|value| value.as_bytes() != accept.as_bytes())
-```
-
-**File**: `plugins/agent/engine/src/driver/compaction.rs` (modified, +8/-5)
-```diff
-@@ -388,7 +388,8 @@ impl Engine {
-             baseline,
-             compaction,
-             failure: None,
--            fallback_available: false,
-+            fallback_availability:
-+                maka_agent_facts::model::retry_transport::FallbackAvailability::Unavailable,
-         })
-     }
- 
-@@ -519,14 +520,14 @@ impl Engine {
-             Some(attempt) => self.attempt_failure(view.run, attempt).await?,
-             None => None,
-         };
--        level.fallback_available = false;
-+        level.fallback_availability =
-+            maka_agent_facts::model::retry_transport::FallbackAvailability::Unavailable;
-         if let (Some(transport), Some(request)) = (
-             failure
-                 .as_ref()
-                 .and_then(|failure| failure.transport.as_ref()),
-             level.request.as_ref(),
--        ) && transport.fallback
--            == maka_agent_facts::model::retry_transport::FallbackAvailability::WarmIdlePrimary
-+        ) && transport.fallback.can_fallback()
-             && transport.adapter.kind == maka_agent_facts::composition::SourceKind::ModelAdapter
-         {
-             let surface: maka_agent_facts::composition::CompositionSurface = decode(
-@@ -548,7 +549,9 @@ impl Engine {
-                     "model-route-evidence-schema",
+@@ -1046,12 +1046,12 @@ impl ExternalPorts for DriverExecutor {
+             } else {
+                 content
+             };
+-            let unresolved = self.access.missing_tool_returns(&self.state).await?;
++            let unresolved = self.access.recent_missing_tool_returns(&self.state).await?;
+             if !unresolved.is_empty() {
+                 let note = super::external_recovery::context(
+                     &self.state,
+                     &view.spec.session_id,
+-                    unresolved,
++                    &unresolved,
                  )
                  .await?;
--                level.fallback_available = provenance.route_identity == transport.route_identity;
-+                if provenance.route_identity == transport.route_identity {
-+                    level.fallback_availability = transport.fallback;
-+                }
-             }
-         }
-         level.failure = failure;
+                 content.text.push_str("\n\n");
 ```
 
-**File**: `plugins/agent/engine/src/reconcile.rs` (modified, +91/-8)
+**File**: `plugins/agent/native/src/owner/external_recovery.rs` (modified, +63/-2)
 ```diff
-@@ -57,7 +57,7 @@ pub(crate) struct ModelLevel {
-     pub baseline: Option<maka_agent_facts::context::CompactedContext>,
-     pub compaction: CompactionLevel,
-     pub failure: Option<maka_agent_facts::context::ModelFailureProtocol>,
--    pub fallback_available: bool,
-+    pub fallback_availability: maka_agent_facts::model::retry_transport::FallbackAvailability,
-     pub codex: bool,
- }
- pub(crate) enum CleanupAction {
-@@ -1936,7 +1936,7 @@ fn fallback_provider_failure<'a>(
-         return None;
+@@ -22,7 +22,11 @@ use maka_agent_facts::{
+     durable::{BackendSpec, ExecutionIdentity, RunId, UnixMillis},
+     message::MessageOrigin,
+ };
+-use maka_agent_state::{DriverClaim, Store, external_effects::MissingReturn, fold::RunView};
++use maka_agent_state::{
++    DriverClaim, SessionObligation, SessionQuiescence, SessionQuiescenceGuard, Store,
++    external_effects::{MissingReturn, MissingReturnScope},
++    fold::RunView,
++};
+ use serde_json::Value;
+ use uuid::Uuid;
+ 
+@@ -46,10 +50,26 @@ impl RunAccess {
+         // Session Runs are admitted in order. The original receipts themselves may still advance.
+         Ok(self
+             .missing_returns
+-            .get_or_try_init(|| state.missing_external_returns(self.spec()))
++            .get_or_try_init(|| {
++                state.missing_external_returns(self.spec(), MissingReturnScope::AllPending)
++            })
+             .await?
+             .as_slice())
      }
-     let model = model.filter(|m| {
--        m.fallback_available
-+        m.fallback_availability.can_fallback()
-             && m.request.as_ref().is_some_and(|r| {
-                 r.accounting.purpose == maka_agent_facts::context::ModelPurpose::Main
-             })
-@@ -1969,9 +1969,11 @@ fn select_retry_or_fallback(
-     } else {
-         view.retry_phase
-     };
--    if fallback_provider_failure(view, id, attempt, model, phase)
--        .is_some_and(|f| f.reason().is_immediate_transport_failure() || !view.can_charge_retry(id))
--    {
-+    if fallback_provider_failure(view, id, attempt, model, phase).is_some_and(|f| {
-+        (f.reason().is_immediate_transport_failure()
-+            && model.is_some_and(|m| m.fallback_availability.allows_immediate_fallback()))
-+            || !view.can_charge_retry(id)
-+    }) {
-         return if attempt.admission.is_none()
-             || attempt.cleanup == maka_plugin_core::operation::OperationCleanup::Confirmed
-         {
-@@ -2635,12 +2637,12 @@ mod tests {
-                 });
-                 due
-             }
--            fn act(
-+            fn act_with_fallback(
-                 &self,
-                 at: i64,
-                 step: StepId,
-                 fail: Option<ProviderFailure>,
--                fb: bool,
-+                fallback_availability: maka_agent_facts::model::retry_transport::FallbackAvailability,
-             ) -> &'static str {
-                 let (j, d) = (serde_json::to_string(&self.1).unwrap(), &self.1.digest);
-                 let req = serde_json::from_str(&format!(
-@@ -2650,7 +2652,7 @@ mod tests {
-                     handoff: None,
-                     request: Some(req),
-                     baseline: None,
--                    fallback_available: fb,
-+                    fallback_availability,
-                     codex: false,
-                     input: RunInput::Message {
-                         content: MessageInput::from("hi"),
-@@ -2677,6 +2679,25 @@ mod tests {
-                     _ => "other",
-                 }
-             }
-+            fn act(
-+                &self,
-+                at: i64,
-+                step: StepId,
-+                fail: Option<ProviderFailure>,
-+                fb: bool,
-+            ) -> &'static str {
-+                use maka_agent_facts::model::retry_transport::FallbackAvailability as FA;
-+                self.act_with_fallback(
-+                    at,
-+                    step,
-+                    fail,
-+                    if fb {
-+                        FA::WarmIdlePrimary
-+                    } else {
-+                        FA::Unavailable
-+                    },
-+                )
-+            }
-         }
- 
-         let err = |r, rep, ret| ProviderFailure::new(r, "e", rep, None).with_retained_output(ret);
-@@ -2819,5 +2840,67 @@ mod tests {
-             phase: Fallback,
-         });
-         assert_eq!(p.0.retry_phase, Fallback);
 +
-+        use maka_agent_facts::model::retry_transport::FallbackAvailability as FA;
-+        // DeferredImmediatePrimary stays on Primary for an isolated transient drop when budget remains,
-+        // but still falls back when budget.retries == 0 or once Primary retry budget is exhausted.
-+        let mut d = S::new(9);
-+        let (st, a) = d.step();
-+        d.fail(a, false, Rec::FrozenRetrySafe { not_before: None });
-+        assert_eq!(
-+            d.act_with_fallback(
-+                d.2 + 1,
-+                st,
-+                Some(err(Reason::StreamTruncated, true, false)),
-+                FA::DeferredImmediatePrimary
-+            ),
-+            "c:p"
-+        );
-+
-+        let mut z = S::new(0);
-+        let (st, a) = z.step();
-+        z.fail(a, false, Rec::FrozenRetrySafe { not_before: None });
-+        assert_eq!(
-+            z.act_with_fallback(
-+                z.2 + 1,
-+                st,
-+                Some(err(Reason::StreamTruncated, true, false)),
-+                FA::DeferredImmediatePrimary
-+            ),
-+            "fb"
-+        );
-+
-+        let mut ex = S::new(1);
-+        let (st, a1) = ex.step();
-+        ex.end(
-+            a1,
-+            closed(a1, Outcome::Error, Some("429")),
-+            Some(Rec::FrozenRetrySafe { not_before: None }),
-+        );
-+        assert_eq!(
-+            ex.act_with_fallback(
-+                ex.2 + 1,
-+                st,
-+                Some(err(Reason::RateLimit, true, false)),
-+                FA::DeferredImmediatePrimary
-+            ),
-+            "c:p"
-+        );
-+  
-```
-
-**File**: `plugins/agent/facts/src/model/retry_transport.rs` (modified, +14/-0)
-```diff
-@@ -36,6 +36,20 @@ pub enum FallbackAvailability {
-     Unavailable,
-     /// A captured Primary route with no active lease; a reusable socket is not required.
-     WarmIdlePrimary,
-+    /// A captured Primary route that can still fall back once Primary retries are
-+    /// exhausted (including `budget.retries == 0`), while deferring immediate
-+    /// transport-failure fallback so an isolated post-connect drop can reconnect on WS.
-+    DeferredImmediatePrimary,
-+}
-+
-+impl FallbackAvailability {
-+    pub fn can_fallback(self) -> bool {
-+        matches!(self, Self::WarmIdlePrimary | Self::DeferredImmediatePrimary)
-+    }
-+
-+    pub fn allows_immediate_fallback(self) -> bool {
-+        matches!(self, Self::WarmIdlePrimary)
-+    }
- }
- 
- #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-```
-
-**File**: `plugins/agent/model/src/adapters/responses/transport.rs` (modified, +708/-26)
-```diff
-@@ -34,9 +34,15 @@ mod connect;
- mod frame;
- mod shared;
- use cache::{Baseline, Prepared};
-+use connect::ConnectError;
- use frame::{ReadError, receive};
- pub use shared::Shared;
- 
-+// Require two consecutive post-connect WS drops before enabling immediate
-+// fallback so a single weak-network jitter reconnects on WebSocket and preserves
-+// previous_response_id delta continuity.
-+const TRANSIENT_FALLBACK_THRESHOLD: u32 = 2;
-+
- /// Ephemeral connection reuse, scoped to one sequential Turn. Clones are leases,
- /// not history owners; dropping the final lease closes any idle socket.
- #[derive(Clone, Default)]
-@@ -48,6 +54,8 @@ enum Lane {
-     Fresh,
-     Primary {
-         idle: Option<Idle>,
-+        immediate_fallback: bool,
-+        transient_failures: u32,
-     },
-     Busy,
-     Fallback,
-@@ -66,7 +74,14 @@ impl ResponsesLane {
-     ) -> maka_agent_facts::model::retry_transport::FallbackAvailability {
-         use maka_agent_facts::model::retry_transport::FallbackAvailability;
-         match &*self.0.lock().unwrap() {
--            Lane::Primary { .. } => FallbackAvailability::WarmIdlePrimary,
-+            Lane::Primary {
-+                immediate_fallback: true,
-+                ..
-+            } => FallbackAvailability::WarmIdlePrimary,
-+            Lane::Primary {
-+                immediate_fallback: false,
-+                ..
-+            } => FallbackAvailability::DeferredImmediatePrimary,
-             Lane::Fresh | Lane::Busy | Lane::Fallback => FallbackAvailability::Unavailable,
-         }
-     }
-@@ -110,18 +125,28 @@ impl ResponsesLane {
-         }
-     }
- 
--    fn acquire(&self) -> Result<Option<(PrimaryLease, Option<Idle>)>> {
-+    fn acquire(
++    pub(super) async fn recent_missing_tool_returns(
 +        &self,
-+        cancellation: CancellationToken,
-+    ) -> Result<Option<(PrimaryLease, Option<Idle>)>> {
-         let mut lane = self.0.lock().unwrap();
--        let idle = match &mut *lane {
--            Lane::Fresh => None,
--            Lane::Primary { idle } => idle.take(),
-+        let (idle, immediate_fallback, transient_failures) = match &mut *lane {
-+            Lane::Fresh => (None, false, 0),
-+            Lane::Primary {
-+                idle,
-+                immediate_fallback,
-+                transient_failures,
-+            } => (idle.take(), *immediate_fallback, *transient_failures),
-             Lane::Busy => return Err(error("Responses primary transport is already active")),
-             Lane::Fallback => return Ok(None),
-         };
-         *lane = Lane::Busy;
-         Ok(Some((
-             PrimaryLease {
-                 lane: Some(self.clone()),
-+                cancellation,
-+                immediate_fallback,
-+                transient_failures,
-             },
-             idle,
-         )))
-@@ -130,17 +155,64 @@ impl ResponsesLane {
++        state: &Store,
++    ) -> Result<Vec<MissingReturn>, RunError> {
++        Ok(state
++            .missing_external_returns(
++                self.spec(),
++                MissingReturnScope::SinceLastCompleted {
++                    before_run: self.execution().run_id,
++                },
++            )
++            .await?)
++    }
+ }
  
- struct PrimaryLease {
-     lane: Option<ResponsesLane>,
-+    cancellation: CancellationToken,
-+    immediate_fallback: bool,
-+    transient_failures: u32,
- }
- impl PrimaryLease {
--    fn complete(mut self, idle: Option<Idle>) {
-+    fn complete_healthy(mut self, idle: Idle) {
-         let lane = self.lane.take().expect("active Responses lane lease");
--        *lane.0.lock().unwrap() = Lane::Primary { idle };
-+        *lane.0.lock().unwrap() = Lane::Primary {
-+            idle: Some(idle),
-+            immediate_fallback: false,
-+            transient_failures: 0,
-+        };
-+    }
-+    fn complete_transient_failure(mut self) {
-+        let lane = self.lane.take().expect("active Responses lane lease");
-+        let transient_failures = self.transient_failures.saturating_add(1);
-+        *lane.0.lock().unwrap() = Lane::Primary {
-+            idle: None,
-+            immediate_fallback: transient_failures >= TRANSIENT_FALLBACK_THRESHOLD,
-+            transient_failures,
-+        };
-+    }
-+    fn complete_immediate_fallback(mut self) {
-+        let lane = self.lane.take().expect("active Responses lane lease");
-+        *lane.0.lock().unwrap() = Lane::Primary {
-+            idle: None,
-+            immediate_fallback: true,
-+            transient_failures: self.transient_failures,
-+        };
-+    }
-+    fn release_unchanged(mut self) {
-+        let lane = self.lane.take().expect("active Responses lane lease");
-+        *lane.0.lock().unwrap() = Lane::Primary {
-+            idle: None,
-+            immediate_fallback: self.immediate_fallback,
-+            transient_failures: self.transient_failures,
-+        };
+ pub(super) async fn context(
+@@ -133,6 +153,47 @@ impl Owner {
+             .map_err(|error| error.to_string())
      }
- }
- impl Drop for PrimaryLease {
-     fn drop(&mut self) {
-         if let Some(lane) = self.lane.take() {
--            *lane.0.lock().unwrap() = Lane::Primary { idle: None };
-+            // Uncancelled drop means an outer timeout (e.g. idle timeout)
-+            // interrupted an active WS exchange; count it as transient.
-+            let (immediate_fallback, transient_failures) = if self.cancellation.is_cancelled() {
-+                (self.immediate_fallback, self.transient_failures)
-+            } else {
-+                let failures = self.transient_failures.saturating_ad
+ 
++    pub(super) async fn repair_historical_lost_bridge(
++        &self,
++        session: &str,
++    ) -> Result<bool, String> {
++        let Some(latest) = self.latest_session_run(session).await? else {
++            return Ok(false);
++        };
++        if latest.external.is_none() || !latest.blocks_followup() {
++            return Ok(false);
++        }
++        Ok(!self.followup_blocked(&latest).await?)
++    }
++
++    pub(super) async fn repair_lost_bridge_for_quiescence(
++        &self,
++        session: &str,
++        observed: SessionQuiescence,
++    ) -> Result<bool, String> {
++        if !matches!(
++            observed,
++            SessionQuiescence::Busy(SessionObligation::ExternalEffect | SessionObligation::Cell)
++        ) {
++            return Ok(false);
++        }
++        self.repair_historical_lost_bridge(session).await
++    }
++
++    pub(super) async fn observe_quiescence_with_repair(
++        &self,
++        guard: &SessionQuiescenceGuard,
++    ) -> Result<SessionQuiescence, String> {
++        let initial = guard.observe().await.map_err(|error| error.to_string())?;
++        if !self
++            .repair_lost_bridge_for_quiescence(guard.session(), initial)
++            .await?
++        {
++            return Ok(initial);
++        }
++        guard.observe().await.map_err(|error| error.to_string())
++    }
++
+     pub(super) async fn interrupt_lost_bridge(
+         &self,
+         state: &Store,
 ```
 
-**File**: `plugins/agent/model/src/adapters/responses/transport/connect.rs` (modified, +44/-15)
+**File**: `plugins/agent/native/src/owner/fork.rs` (modified, +45/-21)
 ```diff
-@@ -17,19 +17,39 @@
-  * under the License.
-  */
- 
--use super::{Result, error};
-+use super::error;
- use maka_agent_ports::model::Connect;
- use maka_agent_ports::model::Socket;
- use maka_agent_ports::model::Transport;
- use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
- use std::sync::Arc;
- use std::{collections::BTreeMap, time::Duration};
- 
-+pub(super) enum ConnectError {
-+    /// Endpoint rejected the WebSocket upgrade at the protocol level (e.g. HTTP 400/404/426).
-+    Unsupported(String),
-+    /// Handshake failed due to a transient network/upstream interruption.
-+    Transient(String),
-+    Fatal(super::super::Error),
-+}
-+
-+fn is_upgrade_unsupported(cause: &maka_agent_ports::model::Error) -> bool {
-+    match cause {
-+        maka_agent_ports::model::Error::Http { status, .. } => {
-+            !matches!(*status, 408 | 429 | 500 | 502 | 503 | 504)
-+        }
-+        maka_agent_ports::model::Error::Adapter(message) => {
-+            message.contains("invalid WebSocket upgrade")
-+        }
-+        _ => false,
-+    }
-+}
-+
- pub(super) async fn open(
-     network: &dyn Transport,
-     url: &str,
-     headers: &BTreeMap<String, String>,
--) -> Result<Arc<dyn Socket>> {
-+) -> std::result::Result<Arc<dyn Socket>, ConnectError> {
-     let mut request_headers = HeaderMap::new();
-     for (name, value) in headers {
-         if matches!(
-@@ -40,24 +60,26 @@ pub(super) async fn open(
-         }
-         let name: HeaderName = name
-             .parse()
--            .map_err(|_| error("invalid Responses WebSocket header"))?;
-+            .map_err(|_| ConnectError::Fatal(error("invalid Responses WebSocket header")))?;
-         let value = HeaderValue::from_str(value)
--            .map_err(|_| error("invalid Responses WebSocket header"))?;
--        request_headers
--            .try_insert(name, value)
--            .map_err(|_| error("Responses WebSocket headers cannot be represented"))?;
-+            .map_err(|_| ConnectError::Fatal(error("invalid Responses WebSocket header")))?;
-+        request_headers.try_insert(name, value).map_err(|_| {
-+            ConnectError::Fatal(error("Responses WebSocket headers cannot be represented"))
-+        })?;
-     }
-     if !request_headers.contains_key("openai-beta") {
-         request_headers
-             .try_insert(
-                 "openai-beta",
-                 HeaderValue::from_static("responses_websockets=2026-02-06"),
-             )
--            .map_err(|_| error("Responses WebSocket headers cannot be represented"))?;
-+            .map_err(|_| {
-+                ConnectError::Fatal(error("Responses WebSocket headers cannot be represented"))
-+            })?;
-     }
--    // One initial attempt, then five exponential retries. The caller's select
--    // owns cancellation and the model idle budget, including these sleeps. No
--    // response.create has been sent yet, so reconnecting cannot replay it.
-+    // One initial attempt, then five exponential retries for transient handshake
-+    // errors. Protocol upgrade rejections fail fast without burning retry sleeps.
-+    // No response.create has been sent yet, so reconnecting cannot replay it.
-     let mut last_failure = None;
-     for attempt in 0..=5 {
-         if attempt > 0 {
-@@ -86,19 +108,26 @@ pub(super) async fn open(
+@@ -251,28 +251,52 @@ impl Owner {
+         bytes.copy_from_slice(&digest[..16]);
+         let id = SnapshotId::try_from(uuid::Uuid::from_bytes(bytes))
+             .map_err(|error| error.to_string())?;
+-        let guard = selected
+-            .revision_guard(&writer, input.expected_revision)
+-            .map_err(fork_failure)?;
+-        let cancellation = scope.cancellation.child_token();
+-        let capture =
+-            history.capture_fork_snapshot(id, input.position.clone(), guard, cancellation.clone());
+-        tokio::pin!(capture);
+-        let capture = tokio::select! {
+-            biased;
+-            _=self.stop.cancelled()=> {cancellation.cancel();capture.await},
+-            capture=&mut capture=>capture,
+-        };
+-        let captured = match capture {
+-            Ok(captured) => captured,
+-            Err(_) if scope.cancellation.is_cancelled() || self.stop.is_cancelled() => {
+-                return Err("agent_fork_cancelled".into());
+-            }
+-            Err(error) if matches!(error.underlying(), StoreError::InvalidTransition(_)) => {
+-                fork_failure(error);
+-                return Ok(rejected(Rejection::HistoryUnavailable));
++        let mut repaired = false;
++        let captured = loop {
++            let guard = selected
++                .revision_guard(&writer, input.expected_revision)
++                .map_err(fork_failure)?;
++            let cancellation = scope.cancellation.child_token();
++            let capture = history.capture_fork_snapshot(
++                id,
++                input.position.clone(),
++                guard,
++                cancellation.clone(),
++            );
++            tokio::pin!(capture);
++            let capture = tokio::select! {
++                biased;
++                _=self.stop.cancelled()=> {cancellation.cancel();capture.await},
++                capture=&mut capture=>capture,
++            };
++            match capture {
++                Ok(captured) => break captured,
++                Err(_) if scope.cancellation.is_cancelled() || self.stop.is_cancelled() => {
++                    return Err("agent_fork_cancelled".into());
++                }
++                Err(error)
++                    if !repaired
++                        && matches!(error.underlying(), StoreError::InvalidTransition(_)) =>
++                {
++                    repaired = true;
++                    let idle = !self.runs.state().await.busy(&input.session_id)
++                        && !self.mcp_projects.has_any_client(&input.session_id);
++                    if idle
++                        && self
++                            .repair_historical_lost_bridge(&input.session_id)
++                            .await?
++                    {
++                        continue;
++                    }
++                    fork_failure(error);
++                    return Ok(rejected(Rejection::HistoryUnavailable));
++                }
++                Err(error) if matches!(error.underlying(), StoreError::InvalidTransition(_)) => {
++                    fork_failure(error);
++                    return Ok(rejected(Rejection::HistoryUnavailable));
++                }
++                Err(error) => return publication_error(error),
+             }
+-            Err(error) => return publication_error(error),
+         };
+         let snapshot = captured.snapshot();
+         let parent = source.configuration;
+```
+
+**File**: `plugins/agent/native/src/owner/lifecycle.rs` (modified, +6/-8)
+```diff
+@@ -322,10 +322,9 @@ impl Owner {
+             .durable
+             .quiescence_guard(self.run_owner(), input.session_id.clone())
+             .map_err(|error| error.to_string())?;
+-        if !guard
+-            .observe()
+-            .await
+-            .map_err(|error| error.to_string())?
++        if !self
++            .observe_quiescence_with_repair(&guard)
++            .await?
+             .is_quiescent()
          {
-             Ok(Ok(socket)) => return Ok(socket),
-             Ok(Err(maka_agent_ports::model::Error::LocalAuthorization(cause))) => {
--                return Err(super::super::Error::LocalAuthorization(cause));
-+                return Err(ConnectError::Fatal(
-+                    super::super::Error::LocalAuthorization(cause),
-+                ));
-             }
-             Ok(Err(maka_agent_ports::model::Error::Cancelled)) => {
--                return Err(super::super::Error::Cancelled);
-+                return Err(ConnectError::Fatal(super::super::Error::Cancelled));
-             }
-             Ok(Err(maka_agent_ports::model::Error::CleanupUnconfirmed)) => {
--                return Err(super::super::Error::CleanupUnconfirmed);
-+                return Err(ConnectError::Fatal(super::super::Error::CleanupUnconfirmed));
-+            }
-+            Ok(Err(cause)) if is_upgrade_unsupported(&cause) => {
-+                return Err(ConnectError::Unsupported(format!(
-+                    "Responses WebSocket upgrade rejected before dispatch: {cause}"
-+                )));
-             }
-             Ok(Err(cause)) => last_failure = Some(cause.to_string()),
-             Err(cause) => last_failure = Some(cause.to_string()),
-         }
-     }
--    Err(super::super::Error::Interrupted(format!(
-+    Err(ConnectError::Transient(format!(
-         "Responses WebSocket handshake failed before dispatch: {}",
-         last_failure.expect("six handshake attempts supplied their failure")
-     )))
+             return Ok(session_rejected(Rejection::Busy));
+@@ -336,10 +335,9 @@ impl Owner {
+                 .durable
+                 .quiescence_guard(self.run_owner(), descendant.clone())
+                 .map_err(|error| error.to_string())?;
+-            if !descendant_guard
+-                .observe()
+-                .await
+-                .map_err(|error| error.to_string())?
++            if !self
++                .observe_quiescence_with_repair(&descendant_guard)
++                .await?
+                 .is_quiescent()
+             {
+                 return Ok(session_rejected(Rejection::Busy));
+```
+
+**File**: `plugins/agent/native/src/owner/preferences.rs` (modified, +3/-4)
+```diff
+@@ -153,10 +153,9 @@ impl Owner {
+                 .quiescence_guard(self.run_owner(), input.session_id.clone())
+                 .map_err(|error| error.to_string())?;
+             if busy
+-                || !guard
+-                    .observe()
+-                    .await
+-                    .map_err(|error| error.to_string())?
++                || !self
++                    .observe_quiescence_with_repair(&guard)
++                    .await?
+                     .is_quiescent()
+             {
+                 return Ok(metadata_rejected(Rejection::Busy));
 ```
 
 ---
 
-### Incident Patch 3: `6a3ba6d4` (2026-12-20)
-**Commit Message**: fix(workbench,nsh): restrict text-to-file paste detection to terminal with text fallback (#8309)
+### Incident Patch 3: `75f088ed` (2026-12-22)
+**Commit Message**: fix(nsh-web): wire pointer lock commands and DOM methods in nsh-platform-web (#8538)
 
-* fix(workbench,nsh): restrict text-to-file paste detection to terminal with text fallback
+Route both node methods and the pointerLock prop through SetPointerLock. Report browser lock changes and relative mouse movement to the owning view, and release its lock on stop.
 
-- Reject leading // tokens, invalid UNC hosts, and malformed/query/fragment file:// URIs in nsh_core::platform::clipboard::files_from_text.
-- Gate plain-text path interception in ComposerInput::handle_paste on the TerminalPastePaths engine context installed only by terminal-shell, so desktop and web plain-text pastes are never hijacked as file attachments while native OS file drops and clipboard file/image pastes continue unchanged.
-- Carry fallbackText on terminal text-guessed path pastes and fall back to inserting the original text in uploads::select whenever any guessed path is unresolvable or does not exist on disk (including IntakeInput::Clipboard text).
-- Emit a dismissible notice instead of a blocking failed upload row when IntakeInput::Paste fails before entering file upload, aligning existing-session pre-upload error presentation with new-session drafts.
-- Add headless composer_paste tests and uploads::select / path_list regression tests.
+Generated-by: Maka
 
-Generated-by: Google Antigravity
-
-* fix(nsh,wor
-
-**File**: `packages/plugin-sdk/src/composer-view.ts` (modified, +3/-1)
+**File**: `third-party/nsh/crates/nsh-platform-web/src/browser/protocol.rs` (modified, +2/-0)
 ```diff
-@@ -120,11 +120,13 @@ export interface ComposerAttachmentTarget {
-   id: string;
- }
- 
--/** Native paste payload matching `RichEditorPastedFiles` (`RichEditorFile` entries). */
-+/** Native paste payload matching `ComposerPastedFiles` (`RichEditorFile` entries). */
- export interface ComposerPaste {
-   uris: string[];
-   files: { name: string; mime: string; data: Uint8Array }[];
-   tooLarge?: { name: string }[];
-+  /** Original pasted text for terminal path-list guesses, inserted as text if paths do not exist. */
-+  fallbackText?: string | null;
- }
- 
- /**
+@@ -143,6 +143,8 @@ pub(crate) fn decode_command<'js>(name: &str, arg: Value<'js>) -> compat::Result
+     Ok(Some(match name {
+         "focus" => Command::Focus,
+         "blur" => Command::Blur,
++        "requestPointerLock" => Command::SetPointerLock(true),
++        "exitPointerLock" => Command::SetPointerLock(false),
+         "clearSelection" => Command::ClearSelection,
+         "selectAll" => Command::SelectAll,
+         "reload" => Command::Reload,
 ```
 
-**File**: `products/maka/terminal-shell/src/terminal.rs` (modified, +6/-3)
+**File**: `third-party/nsh/crates/nsh-platform-web/src/encode.rs` (modified, +7/-0)
 ```diff
-@@ -290,9 +290,12 @@ pub(crate) fn run(
-         activation.clear();
-         driver.unpark();
-     });
--    config.context = config.context.with(maka_workbench::Foreground(
--        presentation.activation.subscribe(),
--    ));
-+    config.context = config
-+        .context
-+        .with(maka_workbench::Foreground(
-+            presentation.activation.subscribe(),
-+        ))
-+        .with(maka_workbench::TerminalPastePaths);
-     let setup = prepare_setup(&presentation, size, mode)?;
-     output.submit([setup])?;
-     let mut input = None;
-```
-
-**File**: `products/maka/terminal-shell/tests/real_host/desktop_new_session.rs` (modified, +4/-2)
-```diff
-@@ -131,7 +131,8 @@ impl Desktop {
-         config.context = config
-             .context
-             .with(bindings.reload())
--            .with(maka_workbench::Foreground(receiver));
-+            .with(maka_workbench::Foreground(receiver))
-+            .with(maka_workbench::TerminalPastePaths);
-         let wake = Arc::new(Notify::new());
-         let notification = wake.clone();
-         let frame = Arc::new(Mutex::new(None));
-@@ -704,7 +705,8 @@ impl Desktop {
-         config.context = config
-             .context
-             .with(self.bindings.reload())
--            .with(maka_workbench::Foreground(receiver));
-+            .with(maka_workbench::Foreground(receiver))
-+            .with(maka_workbench::TerminalPastePaths);
-         config.environment.color_scheme = appearance.resolve(config.environment.color_scheme);
-         self.host = config.host.clone();
-         self.platform.load_with_config(config);
-```
-
-**File**: `products/maka/web-nsh/src/lib/sessionOperations.ts` (modified, +1/-0)
-```diff
-@@ -115,6 +115,7 @@ export type WebIntakeInput =
-       kind: 'paste';
-       uris: string[];
-       files: { name: string; mime: string; data: Uint8Array }[];
-+      fallbackText?: string | null;
-       tooLarge?: { name: string }[];
-     }
-   | { kind: 'files'; paths: string[] };
-```
-
-**File**: `products/maka/web-nsh/src/webComponents.tsx` (modified, +1/-0)
-```diff
-@@ -62,6 +62,7 @@ export type ComposerPastePayload = {
-   uris: string[];
-   files: { name: string; mime: string; data: Uint8Array }[];
-   tooLarge?: { name: string }[];
-+  fallbackText?: string | null;
- };
- 
- export type ComposerInputRef = {
-```
-
-**File**: `products/maka/workbench/app/composerPaste.ts` (modified, +1/-0)
-```diff
-@@ -222,6 +222,7 @@ export function createComposerPaste<Owner extends PasteOwner>(options: {
-           kind: 'paste',
-           uris: event.uris,
-           files: event.files,
-+          ...(typeof event.fallbackText === 'string' ? { fallbackText: event.fallbackText } : {}),
-           ...(unread.length > 0 ? { tooLarge: unread } : {}),
-         });
-         if (!('sessionId' in target.owner) && unread.length > 0) {
-```
-
-**File**: `products/maka/workbench/src/bindings/uploads.rs` (modified, +150/-24)
-```diff
-@@ -43,6 +43,7 @@ pub enum IntakeInput {
-     Paste {
-         uris: Vec<String>,
-         files: Vec<RichEditorFile>,
-+        fallback_text: Option<String>,
-     },
-     Files {
-         paths: Vec<String>,
-@@ -62,7 +63,7 @@ impl Arg for IntakeInput {
-             let file = <RichEditorFile as JsValue>::ts_type(types);
-             format!(
-                 "export type ComposerIntake = {{ kind: 'clipboard' }} | \
--                 {{ kind: 'paste'; uris: string[]; files: {file}[] }} | \
-+                 {{ kind: 'paste'; uris: string[]; files: {file}[]; fallbackText?: string | null; tooLarge?: {{ name: string }}[] }} | \
-                  {{ kind: 'files'; paths: string[] }};"
-             )
-         })
-@@ -73,7 +74,7 @@ impl Arg for IntakeInput {
-         let kind = <IntakeKind as JsValue>::from_js(kind.get())?;
-         let fields: &[&str] = match kind {
-             IntakeKind::Clipboard => &["kind"],
--            IntakeKind::Paste => &["kind", "uris", "files"],
-+            IntakeKind::Paste => &["kind", "uris", "files", "fallbackText", "tooLarge"],
-             IntakeKind::Files => &["kind", "paths"],
-         };
-         for key in value.keys()? {
-@@ -86,6 +87,9 @@ impl Arg for IntakeInput {
-             IntakeKind::Paste => Ok(Self::Paste {
-                 uris: <Vec<String> as JsValue>::from_js(value.field("uris")?.get())?,
-                 files: <Vec<RichEditorFile> as JsValue>::from_js(value.field("files")?.get())?,
-+                fallback_text: <Option<String> as JsValue>::from_js(
-+                    value.field("fallbackText")?.get(),
-+                )?,
-             }),
-             IntakeKind::Files => Ok(Self::Files {
-                 paths: <Vec<String> as JsValue>::from_js(value.field("paths")?.get())?,
-@@ -545,6 +549,58 @@ impl SelectedFile {
-     }
- }
- 
-+enum PathProbe {
-+    Missing,
-+    File,
-+    Dir,
-+}
-+
-+fn probe_path(path: &std::path::Path) -> PathProbe {
-+    match std::fs::metadata(path) {
-+        Ok(meta) if meta.is_dir() => PathProbe::Dir,
-+        Ok(_) => PathProbe::File,
-+        Err(error)
-+            if matches!(
-+                error.kind(),
-+                std::io::ErrorKind::NotFound | std::io::ErrorKind::NotADirectory
-+            ) =>
-+        {
-+            PathProbe::Missing
+@@ -1948,6 +1948,13 @@ fn encode_command(out: &mut Out, id: u32, command: &Command) {
+         // (`preventScroll`): in place, as the pointer's focus asks.
+         Command::Focus | Command::FocusInPlace => out.item("cmd").num(id).str("focus").end(),
+         Command::Blur => out.item("cmd").num(id).str("blur").end(),
++        Command::SetPointerLock(locked) => {
++            out.item("cmd")
++                .num(id)
++                .str("pointerLock")
++                .bool(*locked)
++                .end();
 +        }
-+        Err(_) => PathProbe::File,
-+    }
-+}
-+
-+fn pasted_text_paths(
-+    paths: Vec<String>,
-+    fallback_text: String,
-+) -> Result<Selection<SelectedFile>, String> {
-+    let Ok(resolved) = crate::attachment_paths::resolve(&paths) else {
-+        return Ok(Selection::Text(fallback_text));
-+    };
-+    let mut has_dir = false;
-+    for path in &resolved {
-+        match probe_path(path) {
-+            PathProbe::Missing => return Ok(Selection::Text(fallback_text)),
-+            PathProbe::Dir => has_dir = true,
-+            PathProbe::File => {}
-+        }
-+    }
-+    if has_dir {
-+        return resolved
-+            .iter()
-+            .map(|path| {
-+                path.to_str()
-+                    .ok_or_else(|| "The pasted path is not valid Unicode".to_owned())
-+            })
-+            .collect::<Result<Vec<_>, _>>()
-+            .map(|joined| Selection::Text(joined.join("\n")));
-+    }
-+    Ok(Selection::Files(
-+        paths.into_iter().map(SelectedFile::Path).collect(),
-+    ))
-+}
-+
- /// Interpret the source once, before either staging or uploading its files.
- /// All path checks and system clipboard reads run on a blocking worker.
- fn select(input: IntakeInput) -> Result<Selection<SelectedFile>, String> {
-@@ -561,13 +617,21 @@ fn select(input: IntakeInput) -> Result<Selection<SelectedFile>, String> {
-         IntakeInput::Files { paths } => Ok(Selection::Files(
-             paths.into_iter().map(SelectedFile::Path).collect(),
-         )),
--        IntakeInput::Paste { uris, files } => {
-+        IntakeInput::Paste {
-+            uris,
-+            files,
-+            fallback_text,
-+        } => {
-             if uris.is_empty() {
-                 Ok(Selection::Files(
-                     files.into_iter().map(SelectedFile::Bytes).collect(),
-                 ))
-             } else if files.is_empty() {
--                pasted_paths(uris)
-+                if let Some(fallback) = fallback_text {
-+                    pasted_text_paths(uris, fallback)
-+                } else {
-+                    pasted_paths(uris)
-+                }
-             } else if let Some(text) = crate::attachment_paths::pasted_directories(&uris)? {
-                 Ok(Selection::Text(text))
-             } else {
-@@ -586,7 +650,7 @@ fn select(input: IntakeInput) -> Result<Selection<SelectedFile>, String> {
-             }
-             crate::clipboard::Selection::Text(text) => {
-                 if let Some(paths) = nsh_core::platform::clipboard::files_from_text(&text) {
--                    pasted_paths(paths)
-+                    pasted_text_paths(paths, text)
-                 } else {
-                     Ok(Selection::Text(text))
-                 }
-@@ -638,32 +702,29 @@ im
+         Command::ClearSelection => out.item("cmd").num(id).str("clearSelection").end(),
+         Command::SelectAll => out.item("cmd").num(id).str("selectAll").end(),
+         Command::ScrollTo { x, y, animated } => {
 ```
 
-**File**: `products/maka/workbench/src/composer_input.rs` (modified, +33/-8)
+**File**: `third-party/nsh/crates/nsh-platform-web/web/browser/bootstrap.js` (modified, +2/-0)
 ```diff
-@@ -36,8 +36,8 @@ use nsh_base::rich_editor::{
-         TransactionOrigin,
-     },
-     view::{
--        EditorSession, NodeView, NodeViewCx, NodeViews, RichEditorEvent, RichEditorPastedFiles,
--        RichEditorStyles, rich_editor,
-+        EditorSession, NodeView, NodeViewCx, NodeViews, RichEditorEvent, RichEditorFile,
-+        RichEditorPastedFiles, RichEditorStyles, RichEditorUnreadFile, rich_editor,
-     },
- };
- use nsh_core::{
-@@ -246,7 +246,17 @@ pub(crate) enum ComposerInputEvent {
-     Focus,
-     Blur,
-     #[args(event)]
--    PasteFiles(RichEditorPastedFiles),
-+    PasteFiles(ComposerPastedFiles),
-+}
-+
-+#[derive(Clone, Debug, Default, PartialEq, JsObject)]
-+pub(crate) struct ComposerPastedFiles {
-+    pub files: Vec<RichEditorFile>,
-+    pub too_large: Vec<RichEditorUnreadFile>,
-+    pub uris: Vec<String>,
-+    pub text: String,
-+    pub html: String,
-+    pub fallback_text: Option<String>,
- }
- 
- #[derive(Clone, Debug, Default, PartialEq, JsObject)]
-@@ -370,6 +380,7 @@ impl NodeView for ReferenceView {
- struct ComposerBehavior {
-     props: ComposerInputProps,
-     events: Events,
-+    terminal_paste_paths: bool,
- }
- 
- impl PluginSpec for ComposerBehavior {
-@@ -457,13 +468,18 @@ impl PluginSpec for ComposerBehavior {
-         dispatch: &mut dyn FnMut(Transaction),
-     ) -> bool {
-         let text = model::fragment_source(&slice.content);
--        if self.props.paste_files.get_untracked()
-+        if self.terminal_paste_paths
-+            && self.props.paste_files.get_untracked()
-             && let Some(uris) = nsh_core::platform::clipboard::files_from_text(&text)
-         {
-             self.events.flush_state(state);
--            let mut paste = RichEditorPastedFiles::default();
--            paste.uris = uris;
--            self.events.cx.emit(ComposerInputEvent::PasteFiles(paste));
-+            self.events
-+                .cx
-+                .emit(ComposerInputEvent::PasteFiles(ComposerPastedFiles {
-+                    uris,
-+                    fallback_text: Some(text),
-+                    ..Default::default()
-+                }));
-             return true;
-         }
-         let projection = model::Projection::new(state.doc());
-@@ -574,10 +590,12 @@ pub(crate) fn ComposerInput(
-         })),
-         cx,
-     };
-+    let terminal_paste_paths = engine_context::<crate::TerminalPastePaths>().is_some();
-     let plugins: Vec<Plugin> = vec![
-         Arc::new(ComposerBehavior {
-             props,
-             events: events.clone(),
-+            terminal_paste_paths,
-         }),
-         Arc::new(markdown::Formatting::new(
-             props.read_only,
-@@ -669,7 +687,14 @@ pub(crate) fn ComposerInput(
-         .on_blur(move || cx.emit(ComposerInputEvent::Blur))
-         .on_paste_files(move |event: &RichEditorPastedFiles| {
-             paste_events.flush_state(&pasted.state());
--            cx.emit(ComposerInputEvent::PasteFiles(event.clone()))
-+            cx.emit(ComposerInputEvent::PasteFiles(ComposerPastedFiles {
-+                files: event.files.clone(),
-+                too_large: event.too_large.clone(),
-+                uris: event.uris.clone(),
-+                text: event.text.clone(),
-+                html: event.html.clone(),
-+                fallback_text: None,
-+            }))
-         })
- }
- 
+@@ -3824,6 +3824,8 @@
+ 		for (const name of [
+ 			"focus",
+ 			"blur",
++			"requestPointerLock",
++			"exitPointerLock",
+ 			"clearSelection",
+ 			"selectAll",
+ 			"scrollTo",
+```
+
+**File**: `third-party/nsh/crates/nsh-platform-web/web/browser/dom.js` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ export function createDom(invoke, values, reactive, live, wake) {
+   const ownedNodes = new Map();
+   let touches, measure, hot, platform, base;
+   const prototype = Object.create(null);
+-  for (const name of ["focus", "blur", "clearSelection", "selectAll", "scrollTo", "zoomTo", "scrollToIndex", "scrollToEnd", "reveal", "reload", "goBack", "goForward", "stopLoading", "injectJavaScript", "postMessage", "postBinary", "insertText", "commitComposition", "sendInput", "load", "seek", "captureFrame"]) {
++  for (const name of ["focus", "blur", "requestPointerLock", "exitPointerLock", "clearSelection", "selectAll", "scrollTo", "zoomTo", "scrollToIndex", "scrollToEnd", "reveal", "reload", "goBack", "goForward", "stopLoading", "injectJavaScript", "postMessage", "postBinary", "insertText", "commitComposition", "sendInput", "load", "seek", "captureFrame"]) {
+     prototype[name] = function (argument) { const id = values.nodeIds.get(this); if (id === undefined) throw new TypeError("nsh: not a node"); return call(314, [id, name, argument]); };
+   }
+   // A page's web view is an iframe whose document the app may not read:
+```
+
+**File**: `third-party/nsh/crates/nsh-platform-web/web/nsh.js` (modified, +25/-0)
+```diff
+@@ -3336,6 +3336,8 @@ class Player {
+     try {
+     // Host events wait for the next app (`begin`).
+     this.started = false;
++    if (this.lockedView && document.pointerLockElement === this.lockedView) document.exitPointerLock();
++    this.lockedView = null;
+     this.hostEvents ??= [];
+     this.frameSession?.close();
+     this.viewportPageRelease?.(); this.viewportPageRelease = null;
+@@ -11106,6 +11108,12 @@ class Player {
+         else if (id === ROOT_ID || (el && el.contains(active)) || active?._link?.node === id) active?.blur?.();
+         break;
+       }
++      case "pointerLock":
++        if (!el) break;
++        if (args[0]) {
++          el.requestPointerLock?.()?.catch((err) => console.warn("[nsh] pointer lock:", err));
++        } else if (document.pointerLockElement === el) document.exitPointerLock();
++        break;
+       case "clearSelection": {
+         // The selection of the selectable view `el` is, is in or holds:
+         // `selectionchange` then reports `""`.
+@@ -13243,6 +13251,23 @@ class Player {
+     const capOpts = signal ? { capture: true, signal } : true;
+     const activeOpts = signal ? { passive: false, signal } : { passive: false };
+     this.installFileDrop(root);
++    document.addEventListener("pointerlockchange", () => {
++      const el = document.pointerLockElement;
++      const next = el && this.view(el._id) === el ? el : null;
++      const previous = this.lockedView;
++      if (previous === next) return;
++      this.lockedView = next;
++      if (previous && this.view(previous._id) === previous && previous._events.has("onPointerLockChange")) {
++        this.event(previous._id, "onPointerLockChange", { locked: false });
++      }
++      if (next?._events.has("onPointerLockChange")) this.event(next._id, "onPointerLockChange", { locked: true });
++    }, opts);
++    root.addEventListener("mousemove", (e) => {
++      const el = this.lockedView;
++      if (el && e.target === el && el._events.has("onPointerDelta") && (e.movementX || e.movementY)) {
++        this.event(el._id, "onPointerDelta", { deltaX: e.movementX, deltaY: e.movementY });
++      }
++    }, opts);
+     // What the user gives input with, told before it acts (the capture
+     // phase, ahead of the app's handlers and the browser's focus moves):
+     // the core shows the focus by it (`focus-visible:`), as the browser
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8370** (2026-12-21): feat(relay): stateless peer-bound scoped relay grants (mrg1) (@M4n5ter)
-- **PR #8369** (2026-12-21): fix(discovery,workbench): fall back to native API model for external executors and add detail model-change shortcut (@ARE404)
-- **PR #8368** (2026-12-21): fix(remote): keep Built-in ServerDefault active alongside authenticated Public Relays (@M4n5ter)
-- **PR #8367** (2026-12-21): fix(workbench): format attachment status error codes through errorText (@ARE404)
-- **PR #8366** (2026-12-21): fix(stage-browser,host-runtime): export JS Host service paths and surface host ensure stderr (@M4n5ter)
-- **PR #8364** (2026-12-21): fix(workbench): remove defensive disclaimer copy and empty plugin config cards (@M4n5ter)
+- **PR #8541** (2026-12-22): fix(composer): keep typed backslash paths in quoted @ file references (@ggbdpq)
+- **PR #8539** (2026-12-22): fix(plugin-core): gate maka-sandbox and host shell modules off iOS targets (@M4n5ter)
+- **PR #8538** (2026-12-22): fix(nsh-web): wire pointer lock commands and DOM methods in nsh-platform-web (@M4n5ter)
+- **PR #8537** (2026-12-22): feat(room): expose space.modelShare bridge to NSH and WebView plugins (@M4n5ter)
+- **PR #8536** (2026-12-22): feat(room): add WebView plugin runtime, custom WGSL GpuCanvas, and pointer lock (@M4n5ter)
+- **PR #8530** (2026-12-22): fix(workspace): preserve UTF-8 BOM when matching first-line patches (@sunrioa)
 
 ---
 
@@ -3401,48 +3209,28 @@ Generated-by: Google Antigravity
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. computer-use): fix browser DOM snapshot, download classification, attach+navigat
+## X. nsh): add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceB
 
 **RULE**:
-When implementing operations in `platform/computer-use/src/browser.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0447564`: computer-use): fix browser DOM snapshot, download classification, attach+navigate, and eval_js errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33b605aa`: nsh): add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceBridge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `platform/computer-use/src/browser.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        if matches!(reference, TabReference::Mention { .. }) {
-            return Err(failed("tab mentions require a connected client provider"));
-        }
-                    TabReference::Mention { .. } => unreachable!(),
-        if matches.is_empty() {
-            let label = match &reference {
-                TabReference::Id(id) => {
-                    format!("Tab '{id}' not found; choose an exact ID from tabs.list")
-                }
-                TabReference::Url { url } => {
-                    format!("Tab with URL '{url}' not found; choose an exact ID from tabs.list")
-                }
-                TabReference::Mention { .. } => unreachable!(),
-            };
-            return Err(failed(label));
-        }
-        if matches.len() > 1 {
-                self.cleanup_downloads().await?;
+ "sha2 0.11.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    TabReference::Mention { .. } => {
-                        return Err(failed("tab mentions require a connected client provider"));
-                    }
-        if matches.len() != 1 {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0447564` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33b605aa` are properly handled with clean fallback behavior.

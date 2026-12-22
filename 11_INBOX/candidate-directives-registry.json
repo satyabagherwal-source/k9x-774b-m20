@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T22:58:00.041Z",
+  "last_updated": "2026-12-22T23:09:31.869Z",
   "directives": [
     {
       "id": "CD-001",
@@ -181087,6 +181087,70 @@
       "source_repo": "wcandillon-react-native-skia",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E5BE99--dispose-native-objects-with-symbol-disp.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-FMGA",
+      "directive_title": "add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceB",
+      "source_repo": "apache/maka",
+      "source_commit": "40e3fa24",
+      "staged_file": "11_INBOX/candidate-directives/CD-FMGA-add-first-class-pluginsurface-isolated-quickjs-sandbox-and-binary-spaceb.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-G4T8",
+      "directive_title": "preserve platform resolution across source extensions",
+      "source_repo": "callstack-react-native-builder-bob-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G4T8-preserve-platform-resolution-across-source-extensions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-FWVI",
+      "directive_title": "Check only null rows when building row blocks",
+      "source_repo": "trinodb/trino",
+      "source_commit": "8eda1632",
+      "staged_file": "11_INBOX/candidate-directives/CD-FWVI-check-only-null-rows-when-building-row-blocks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FY45",
+      "directive_title": "Draft NUC 251 Consecutive Quantifiers",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "016e7189",
+      "staged_file": "11_INBOX/candidate-directives/CD-FY45-draft-nuc-251-consecutive-quantifiers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-G1N7",
+      "directive_title": "nsh): add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceB",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G1N7-nsh-add-first-class-pluginsurface-isolated-quickjs-sandbox-and-binary-spaceb.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0A6B17",
+      "directive_title": "preserve platform resolution across source extensions",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "callstack-react-native-builder-bob",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0A6B17-preserve-platform-resolution-across-sour.md",
       "staged_date": "2026-12-22"
     }
   ]

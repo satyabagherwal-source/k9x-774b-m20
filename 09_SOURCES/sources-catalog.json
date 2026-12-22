@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d949889a",
+    "sourceVersion": "016e7189",
     "license": "Apache-2.0",
-    "contentHash": "63fe4c1b541bc867aa44456e475e7e1656e20d7af6f84d08e87775d0643160fc",
-    "lastHarvestedAt": "2026-12-22T22:11:38.227Z",
+    "contentHash": "e075ee8cee7883f97c10ac779fc8c7558f8eb04a7fc49dfba49c9400adf8bddc",
+    "lastHarvestedAt": "2026-12-22T23:09:22.838Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "56789880",
+    "sourceVersion": "8eda1632",
     "license": "Apache-2.0",
-    "contentHash": "abf0ebabc7a7f9f300f877361e148d1bbbed8338bf10ba3340986e8e6d9dae25",
-    "lastHarvestedAt": "2026-12-21T15:57:48.447Z",
+    "contentHash": "6b948667a0f3636894f364bdbfca66432d8aa9ca5c2fa1c57139a0f2e69b45a0",
+    "lastHarvestedAt": "2026-12-22T23:09:21.143Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -8433,10 +8433,10 @@
     "repository": "callstack/react-native-builder-bob",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/react-native-builder-bob",
-    "sourceVersion": "ac4eae08",
+    "sourceVersion": "8ce7a0bf",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "14ffa137cd3fb9c4ea035fbb17621404d71286a18589803d3362f6b7093117a7",
-    "lastHarvestedAt": "2026-12-19T09:59:48.051Z",
+    "contentHash": "271ea63078ef211a7adcbc1babbaf4dea6a283bc35a5c2800f0d6a02a618c68d",
+    "lastHarvestedAt": "2026-12-22T23:09:12.868Z",
     "learningId": "learn-github-callstack-react-native-builder-bob"
   },
   "electron-electron": {
@@ -12055,8 +12055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Florence-2-base",
     "sourceVersion": "hf-microsoft-florence-2-base",
     "license": "Open-Source",
-    "contentHash": "92e0ec31bf1d3b97be3cf28742b3b667de2bcf7e1a7754aa7550733cd8b5b386",
-    "lastHarvestedAt": "2026-12-17T00:53:24.000Z",
+    "contentHash": "0734af5f4aef5ca99e4b865e94b553f503182db5cf72b8fc7885ef2bd499cafd",
+    "lastHarvestedAt": "2026-12-22T23:09:04.852Z",
     "learningId": "learn-huggingface-microsoft-florence-2-base"
   },
   "hf-webai-official-twil-8b": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "f83734d5",
+    "sourceVersion": "40e3fa24",
     "license": "Apache-2.0",
-    "contentHash": "104ebf30234c3ea40d21a91e5d79dbe0378f68415aa0c82794487b39a5c47ff3",
-    "lastHarvestedAt": "2026-12-21T04:58:46.466Z",
+    "contentHash": "9fb1f3b50990d2b35aa546e1b0a7d314c04da39686b6676303b08199ad210410",
+    "lastHarvestedAt": "2026-12-22T23:09:07.720Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

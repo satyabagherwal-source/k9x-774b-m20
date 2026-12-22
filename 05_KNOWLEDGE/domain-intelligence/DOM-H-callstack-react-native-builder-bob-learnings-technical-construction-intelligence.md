@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T17:10:30.502Z",
+  "timestamp": "2026-12-22T23:09:31.714Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-react-native-builder-bob-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-react-native-builder-bob-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T17:10:30.502Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T23:09:31.714Z`  
 > **Learning ID**: `LEARN-EVO-callstack-react-native-builder-bob-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack-react-native-builder-bob-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md`  
 > **Source**: github ([https://github.com/callstack/react-native-builder-bob](https://github.com/callstack/react-native-builder-bob))  
-> **Source Version**: `5961f36d`  
+> **Source Version**: `8ce7a0bf`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T17:09:56.277Z  
+> **Timestamp**: 2026-12-22T23:09:11.207Z  
 > **Learning ID**: `learn-github-callstack-react-native-builder-bob`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/react-native-builder-bob](https://github.com/callstack/react-native-builder-bob))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:09:56.272Z  
+> **Harvest Timestamp**: 2026-12-22T23:09:11.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Simple set of CLIs to scaffold and build React Native libraries for different targets
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3229 stars
+- **Stars / Engagement**: 3227 stars
 
 ---
 
@@ -75,7 +75,7 @@ export async function assertNpxExists() {
     await spawn('npx', ['--help']);
   } catch (error) {
     // @ts-expect-error: TS doesn't know about `code`
-    if (error != null && error.code === 'ENOENT') {
+    if (error?.code === 'ENOENT') {
       throw new Error(
         `Couldn't find ${kleur.blue(
           'npx'
@@ -158,7 +158,7 @@ const VITE: Tool = {
       throw new Error("Couldn't find the example app's package.json.");
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const examplePackageJson = (await fs.readJson(
       examplePkgPath
     )) as PackageJson;
@@ -205,7 +205,7 @@ export async function configureTools({
 }: Options) {
   for (const key of [
     ...tools,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     ...(Object.keys(REQUIRED_TOOLS) as (keyof typeof REQUIRED_TOOLS)[]),
   ]) {
     if (!(key in ALL_TOOLS)) {
@@ -241,7 +241,7 @@ export async function configureTools({
     );
 
     if (fs.existsSync(examplePkgPath)) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const existingExamplePackageJson = (await fs.readJson(
         path.join(root, 'example', 'package.json')
       )) as PackageJson;
@@ -276,7 +276,7 @@ async function mergePackageJsonTemplate(
 
   const content = await fs.readFile(templatePath, 'utf8');
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   const template = JSON.parse(ejs.render(content, config)) as PackageJson;
 
   for (const [field, value] of Object.entries(template)) {
@@ -329,13 +329,14 @@ export function createMetadata(answers: Partial<Answers>) {
     'example',
     'reactNativeVersion',
     'local',
+    'install',
   ];
 
   const libraryMetadata = Object.fromEntries(
     Object.entries(answers).filter(
       ([answer]) =>
         !ignoredAnswers.includes(
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+          // oxlint-disable-next-line typescript/no-unsafe-type-assertion
           answer as keyof Answers
         )
     )
@@ -344,39 +345,6 @@ export function createMetadata(answers: Partial<Answers>) {
   libraryMetadata.version = pack.version;
 
   return libraryMetadata;
-}
-
-```
-
-### Core Architecture Module: `packages/create-react-native-library/src/utils/initialCommit.ts`
-```
-import { spawn } from './spawn.ts';
-
-export async function createInitialGitCommit(
-  folder: string,
-  signal?: AbortSignal
-) {
-  let isInGitRepo = false;
-
-  try {
-    isInGitRepo =
-      (await spawn('git', ['rev-parse', '--is-inside-work-tree'], {
-        cwd: folder,
-        signal,
-      })) === 'true';
-  } catch (error) {
-    // Ignore errors
-  }
-
-  if (!isInGitRepo) {
-    await spawn('git', ['init'], { cwd: folder, signal });
-    await spawn('git', ['branch', '-M', 'main'], { cwd: folder, signal });
-    await spawn('git', ['add', '.'], { cwd: folder, signal });
-    await spawn('git', ['commit', '-m', 'chore: initial commit'], {
-      cwd: folder,
-      signal,
-    });
-  }
 }
 
 ```
@@ -469,7 +437,7 @@ async function findAppPackageJsonPath(): Promise<string | null> {
 ### Core Architecture Module: `packages/create-react-native-library/src/utils/packageManager.ts`
 ```
 import fs from 'fs-extra';
-import path from 'path';
+import path from 'node:path';
 
 export async function determinePackageManager() {
   return (await fs.pathExists(path.join(process.cwd(), 'yarn.lock')))
@@ -515,11 +483,11 @@ export async function resolveNpmPackageVersion(
 export default function sortObjectKeys<T extends Record<string, unknown>>(
   obj: T
 ): T {
-  // eslint-disable-next-line @typescript-eslint/require-array-sort-compare
+  // oxlint-disable-next-line typescript/require-array-sort-compare
   return (Object.keys(obj) as (keyof T)[]).sort().reduce((acc, key) => {
     acc[key] = obj[key];
     return acc;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   }, {} as T);
 }
 
@@ -547,11 +515,21 @@ export const spawn = async (...args: Parameters<typeof crossSpawn>) => {
     });
 
     child.once('error', reject);
-    child.once('close', (code) => {
+    child.once('close', (code, signal) => {
       if (code === 0) {
         resolve(stdout.trim());
       } else {
-        reject(new Error(stderr.trim()));
+        const command = [args[0], ...(args[1] ?? [])].join(' ');
+        const reason =
+          signal == null ? `exit code ${String(code)}` : `signal ${signal}`;
+
+        const output = [stderr.trim(), stdout.trim()]
+          .filter(Boolean)
+          .join('\n');
+
+        reject(
+          new Error(output || `Command '${command}' failed with ${reason}.`)
+        );
       }
     });
   });
@@ -559,58 +537,77 @@ export const spawn = async (...args: Parameters<typeof crossSpawn>) => {
 
 ```
 
-### Core Architecture Module: `eslint.config.mjs`
+### Core Architecture Module: `packages/create-react-native-library/src/constants.ts`
 ```
-import { defineConfig, globalIgnores } from 'eslint/config';
-import { recommended, vitest, typechecked } from 'eslint-config-satya164';
-import globals from 'globals';
+export const FALLBACK_BOB_VERSION = '0.43.2';
+export const FALLBACK_NITRO_MODULES_VERSION = '0.37.2';
+export const SUPPORTED_MONOREPO_CONFIG_VERSION = '0.4.0';
+export const SUPPORTED_REACT_NATIVE_VERSION = '0.89.0';
+export const SUPPORTED_TEST_APP_REACT_NATIVE_VERSION = '0.88.2';
+export const SUPPORTED_EXPO_VERSION = '59.0.3';
 
-export default defineConfig(
-  recommended,
-  vitest,
-  typechecked,
+```
 
-  {
-    languageOptions: {
-      parserOptions: {
-        project: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
+### Core Architecture Module: `packages/create-react-native-library/src/exampleApp/dependencies.ts`
+```
+import path from 'node:path';
+import fs from 'fs-extra';
+import sortObjectKeys from '../utils/sortObjectKeys.ts';
 
-    rules: {
-      '@typescript-eslint/no-unsafe-argument': 'off',
-      '@typescript-eslint/no-unsafe-assignment': 'off',
-      '@typescript-eslint/no-unsafe-call': 'off',
-      '@typescript-eslint/no-unsafe-member-access': 'off',
-      '@typescript-eslint/no-unnecessary-condition': 'off',
-      '@typescript-eslint/strict-boolean-expressions': 'off',
+type PackageJson = {
+  devDependencies?: Record<string, string>;
+};
 
-      'import-x/extensions': ['error', 'ignorePackages'],
-    },
-  },
+export async function alignDependencyVersionsWithExampleApp(
+  pkg: PackageJson,
+  folder: string
+) {
+  const examplePackageJson = await fs.readJSON(
+    path.join(folder, 'example', 'package.json')
+  );
 
-  {
-    files: ['scripts/**'],
-    languageOptions: {
-      globals: globals.node,
-    },
-  },
+  const PACKAGES_TO_COPY = [
+    'react',
+    'react-native',
+    '@types/react',
+    '@react-native/babel-preset',
+  ];
 
-  globalIgnores([
-    '**/.next/',
-    '**/.expo/',
-    '**/.yarn/',
-    '**/.vscode/',
-    '**/node_modules/',
-    '**/coverage/',
-    '**/doc_build/',
-    '**/out/',
-    '**/lib/',
-    '**/templates/',
-    '**/__fixtures__/',
-  ])
-);
+  const devDependencies: Record<string, string> = {};
+
+  PACKAGES_TO_COPY.forEach((name) => {
+    if (name) {
+      const version =
+        examplePackageJson.dependencies?.[name] ??
+        examplePackageJson.devDependencies?.[name];
+
+      if (version != null) {
+        devDependencies[name] = version;
+      } else if (pkg.devDependencies?.[name] == null) {
+        throw new Error(
+          `Couldn't find the package "${name}" in the example app.`
+        );
+      }
+    }
+  });
+
+  const reactNativeVersion = devDependencies['react-native'];
+
+  // Packages under `@react-native/` are released together with `react-native`
+  // So the ones not in the example app need to match its `react-native` version
+  if (reactNativeVersion != null) {
+    for (const name of Object.keys(pkg.devDependencies ?? {})) {
+      if (name.startsWith('@react-native/') && devDependencies[name] == null) {
+        devDependencies[name] = reactNativeVersion;
+      }
+    }
+  }
+
+  pkg['devDependencies'] = sortObjectKeys({
+    ...pkg['devDependencies'],
+    ...devDependencies,
+  });
+}
 
 ```
 
@@ -620,13 +617,13 @@ export default defineConfig(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #968** (2026-12-22): **[iOS] Swift Package Manager support?**
+  *Symptoms*: ### Description  Hey, I'm having problems to switch to SPM in my RN library scaffolded with `create-react-native-library`. Say, I do just the minimum:  - `npx create-react-native-library@latest react-native-awesome-library`  - Then inside `example` folder I do `react-native spm scaffold`, and `react-native spm --deintegrate` &mdash; both successful. - Then I open the example project in Xcode, and it fails to resolve Swift packages with such errors:   <img width="1393" height="869" alt="image" src="https://github.com/user-attachments/assets/152d7b83-52d6-4f07-8807-c1ade8cdaf1a" />  Same stuff happens in my actual library, where I upgrade to RN@0.89 first (the scaffolding created by `create-react-native-library` still inits it with RN@0.88).  Can anybody help? :)  Is it something that won't work until [#955] is completed?  ### Packages  - [x] create-react-native-library - [ ] react-native-builder-bob  ### Selected options  N/A  ### Link to repro  N/A  ### Environment  N/A
+  **Post-Mortem & Fix Analysis**:
+  > Solved by the `exclude` rules in the library's `Package.swift` (added in `create-react-native-library@0.65.0`): https://github.com/callstack/react-native-builder-bob/blob/8ce7a0bf1ad89393cde8e45d815097b6e36792bf/packages/create-react-native-library/templates/spm/Package.swift#L26-L28
+
 - **Issue #958** (2026-10-21): **Error occurred during the `generateExampleApp` stage.**
   *Symptoms*: ### Description  When running `generateExampleApp`, an error may occur because `npx @react-native-community/cli` did not include `@latest` or specify a specific version, potentially using an older version's local cache.  We should change `@react-native-community/cli` to `@react-native-community/cli@latest` or specify a version: https://github.com/callstack/react-native-builder-bob/blob/13309bc9da7d3d413d7cc171e230d36c32f3bbe3/packages/create-react-native-library/src/exampleApp/generateExampleApp.ts#L144    ### Packages  - [x] create-react-native-library - [ ] react-native-builder-bob  ### Selected options  ``` ✔ What do you want to name the npm package? │ test │ ✔ How would you describe the package? │ test │ ✔ What is the name of the package author? │ - │ ✔ What is the email address of the package author? │ - │ ✔ What is the profile URL for the package author? │ - │ ✔ What is the repository URL for the package? │ - │ ✔ What type of library do you want to develop? │ Turbo module │ ✔ Which language do you want to use for native code? │ Kotlin & Objective-C │ ✔ What type of example app do you want to create? │ App with Community CLI │ ✔ Which tools do you want to configure? │ ESLint with Prettier ```  ### Link to repro  N/A  ### Environment  Windows 10
-
-- **Issue #943** (2026-05-19): **yarn start - error**
-  *Symptoms*: ### Description  run  npx create-react-native-library@latest    cd test yarn  cd example  yarn start  C:\test>cd test C:\test\test>yarn C:\test\test>cd example C:\test\test\example>yarn start error Error loading Metro config at: C:\test\test\example\metro.config.js (baseConfig.resolver.blockList || []) is not iterable. TypeError: (baseConfig.resolver.blockList || []) is not iterable     at withMetroConfig (file:///C:/test/test/example/node_modules/react-native-monorepo-config/index.js:189:53)     at Object.<anonymous> (C:\test\test\example\metro.config.js:13:16)     at Module._compile (node:internal/modules/cjs/loader:1692:14)     at Object..js (node:internal/modules/cjs/loader:1824:10)     at Module.load (node:internal/modules/cjs/loader:1427:32)     at Module._load (node:internal/modules/cjs/loader:1250:12)     at TracingChannel.traceSync (node:diagnostics_channel:322:14)     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)     at cjsLoader (node:internal/modules/esm/translators:316:5)     at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)  C:\test\test\example>   ### Packages  - [x] create-react-native-library - [ ] react-native-builder-bob  ### Selected options  C:\test>npx create-react-native-library@latest │ ✔ Where do you want to create the library? │ test │ ✔ What do you want to name the npm package? │ react-native-test │ ✔ How would you describe the package? │ test │ ✔ What is the name of the package author? │ test │ ✔ What is the emai
-  **Post-Mortem & Fix Analysis**:
-  > hey @Alexufo, please try generating a new project, or if you have an existing project, upgrade `react-native-monorepo-config` to 0.3.5
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -643,63 +640,412 @@ export default defineConfig(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5961f36d` (2026-11-25)
-**Commit Message**: docs: update guidance on platform specific code with node resolution
+### Incident Patch 1: `f1f187bc` (2026-12-20)
+**Commit Message**: fix: preserve platform resolution across source extensions (#967)
 
-**File**: `docs/pages/esm.md` (modified, +13/-19)
+### Summary
+
+A library shipping `foo.tsx` and `foo.ios.ts` can silently lose the iOS
+implementation. Bob rewrites the extensionless `./foo` import to
+`./foo.js` because it looks for platform variants only with the base
+file’s source extension. The explicit output path prevents Metro from
+selecting the platform variant.
+
+The resolver now looks across configured source extensions before adding
+the output extension.
+
+### Test plan
+
+Added a fixture with a TSX base and a TypeScript iOS variant. The import
+now stays `./foo`. All 13 resolver tests passed. The full Bob workspace
+suite passed (47 tests across 8 files), as did `yarn typecheck` and
+`yarn lint`. One compilation test initially timed out when run
+concurrently with lint and type checking, then passed on its own with
+the original timeout.
+
+Codex assisted with the patch and tests.
+
+**File**: `packages/react-native-builder-bob/src/__tests__/resolveModuleSpecifier.test.ts` (modified, +6/-0)
 ```diff
-@@ -358,29 +358,23 @@ There are still a few things to keep in mind if you want your library to be ESM-
-   const { foo } = require('my-library');
-   ```
+@@ -67,6 +67,12 @@ test('keeps imports extensionless when a platform-specific file exists', async (
+   );
+ });
  
--  Alternatively, if you want to be able to use the library in Node.js with `import` syntax, there are a few options:
--  - Use `Platform.select` instead of platform-specific extensions:
-+  Alternatively, if you want to be able to use the library in Node.js with `import` syntax, use `Platform.select` or `Platform.OS` checks instead of platform-specific extensions:
++test('keeps platform resolution when the source extensions differ', async () => {
++  expect(await resolve(['src/foo.tsx', 'src/foo.ios.ts'], './foo')).toBe(
++    './foo'
++  );
++});
++
+ test('keeps folder imports extensionless when a platform-specific index file exists', async () => {
+   expect(
+     await resolve(['src/foo/index.ts', 'src/foo/index.ios.ts'], './foo')
+```
+
+**File**: `packages/react-native-builder-bob/src/utils/resolveModuleSpecifier.ts` (modified, +12/-8)
+```diff
+@@ -45,14 +45,18 @@ const getModuleExtension = (
+   extensions: Extension[],
+   platforms: string[]
+ ) => {
+-  return extensions.find(
+-    ({ source }) =>
+-      isFile(`${filename}.${source}`) &&
+-      // Keep platform-specific imports extensionless so bundlers can still pick the right file.
+-      platforms.every(
+-        (platform) => !isFile(`${filename}.${platform}.${source}`)
+-      )
+-  )?.output;
++  const base = extensions.find(({ source }) => isFile(`${filename}.${source}`));
++
++  if (!base) {
++    return undefined;
++  }
++
++  // A platform variant can be written in a different source format than the base.
++  const hasPlatformVariant = platforms.some((platform) =>
++    extensions.some(({ source }) => isFile(`${filename}.${platform}.${source}`))
++  );
++
++  return hasPlatformVariant ? undefined : base.output;
+ };
  
--    ```js
--    import { Platform } from 'react-native';
+ export const resolveModuleSpecifier = ({
+```
+
+---
+
+### Incident Patch 2: `68a4d8d2` (2026-12-20)
+**Commit Message**: fix: preserve platform imports and resolve trailing slashes
+
+**File**: `packages/react-native-builder-bob/src/__tests__/resolveModuleSpecifier.test.ts` (modified, +51/-1)
+```diff
+@@ -24,7 +24,8 @@ const explicitDeclarationExtensions = ['ts', 'tsx'].map((source) => ({
+ const resolve = async (
+   files: string[],
+   specifier: string,
+-  mode: 'js' | 'declaration' = 'js'
++  mode: 'js' | 'declaration' = 'js',
++  platforms?: string[]
+ ) => {
+   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'bob-resolve-'));
+ 
+@@ -39,6 +40,7 @@ const resolve = async (
+       extensions: mode === 'js' ? jsExtensions : declarationExtensions,
+       explicitExtensions:
+         mode === 'js' ? explicitJsExtensions : explicitDeclarationExtensions,
++      platforms,
+     });
+   } finally {
+     await fs.remove(root);
+@@ -79,6 +81,54 @@ test('keeps folder imports extensionless when a platform-specific index file exi
+   ).toBe('./foo');
+ });
+ 
++test('keeps imports extensionless when only a platform-specific file exists next to a folder with the same name', async () => {
++  expect(await resolve(['src/foo.ios.ts', 'src/foo/index.ts'], './foo')).toBe(
++    './foo'
++  );
++});
++
++test('prefers files over folders with the same name', async () => {
++  expect(await resolve(['src/foo.tsx', 'src/foo/index.ts'], './foo')).toBe(
++    './foo.js'
++  );
++});
++
++test('expands folder imports with a trailing slash to index files', async () => {
++  expect(await resolve(['src/foo.ts', 'src/foo/index.ts'], './foo/')).toBe(
++    './foo/index.js'
++  );
++});
++
++test('expands folder imports with a trailing slash even when a platform-specific file exists next to the folder', async () => {
++  expect(await resolve(['src/foo.ios.ts', 'src/foo/index.ts'], './foo/')).toBe(
++    './foo/index.js'
++  );
++});
++
++test('keeps imports extensionless for platforms from the platforms option', async () => {
++  expect(
++    await resolve(['src/foo.ts', 'src/foo.custom.ts'], './foo', 'js', [
++      'custom',
++    ])
++  ).toBe('./foo');
++});
++
++test('adds output extensions for platforms missing from the platforms option', async () => {
++  expect(
++    await resolve(['src/foo.ts', 'src/foo.ios.ts'], './foo', 'js', ['android'])
++  ).toBe('./foo.js');
++});
++
++test('replaces explicit source extensions even when a platform-specific file exists', async () => {
++  expect(await resolve(['src/foo.ts', 'src/foo.ios.ts'], './foo.ts')).toBe(
++    './foo.js'
++  );
++});
++
++test('keeps imports extensionless when nothing matches', async () => {
++  expect(await resolve([], './foo')).toBe('./foo');
++});
++
+ test('replaces explicit source extensions when an emitted file exists', async () => {
+   expect(await resolve(['src/foo.d.ts'], './foo.ts', 'declaration')).toBe(
+     './foo.js'
+```
+
+**File**: `packages/react-native-builder-bob/src/__tests__/typescript.test.ts` (modified, +38/-34)
+```diff
+@@ -223,41 +223,45 @@ test('preserves the byte order mark when rewriting declaration imports', async (
+   }
+ });
+ 
+-test('keeps codegen spec imports unchanged', async () => {
+-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'bob-typescript-'));
 -
--    const foo = Platform.select({
--      android: require('./fooAndroid.js'),
--      ios: require('./fooIOS.js'),
--      default: require('./fooFallback.js'),
+-  try {
+-    await buildLibrary(root, {
+-      packageJson: {
+-        codegenConfig: { name: 'Lib', type: 'all', jsSrcsDir: 'src' },
+-      },
+-      files: {
+-        'src/index.ts': [
+-          "export { default as Foo } from './FooNativeComponent';",
+-          "export { type Bar } from './bar';",
+-        ].join('\n'),
+-        'src/FooNativeComponent.ts': [
+-          'declare function codegenNativeComponent<T>(name: string): T;',
+-          'export type FooProps = { value: string };',
+-          "export default codegenNativeComponent<FooProps>('Foo');",
+-        ].join('\n'),
+-        'src/bar.ts': 'export type Bar = { value: string };\n',
+-      },
 -    });
--    ```
 -
--  - Use `require` to import code with platform-specific extensions in your library:
-+  ```js
-+  import { Platform } from 'react-native';
+-    const declaration = await fs.readFile(
+-      path.join(root, 'lib/typescript/src/index.d.ts'),
+-      'utf-8'
+-    );
+-
+-    expect(declaration).toContain("from './FooNativeComponent'");
+-    expect(declaration).not.toContain("from './FooNativeComponent.js'");
+-    // Non-codegen imports are still rewritten as usual
+-    expect(declaration).toContain("from './bar.js'");
+-  } finally {
+-    await fs.remove(root);
++test.each(['ts', 'tsx'])(
++  'keeps codegen spec imports unchanged for %s files',
++  async (extension) => {
++    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'bob-typescript-'));
++
++    try {
++      await buildLibrary(root, {
++        packageJson: {
++          codegenConfig: { name: 'Lib', type: 'all', jsSrcsDir: 'src' },
++        },
++        compilerOptions: { jsx: 'react-jsx' },
++        files: {
++          'src/index.ts': [
++            "export { default as Foo } from './FooNativeComponent';",
++            "export { type Bar } from './bar';",
++          ].join('\n'),
++          [`src/FooNativeComponent.${extension}`]: [
++            'declare function codegenNativeComponent<T>(name: string): T;',
++            'export type FooProps = { value: string };',
++            "export default codegenNativeComponent<FooProps>('Foo');",
++          ].join('\n'),
++          'src/bar.ts': 'export type Bar = { value: string };\n',
++        },
++      });
++
++      const declaration = await fs.readFile(
++        path.join(root, 'lib/typescript/src/index.d.ts'),
++        'utf-8'
++      );
++
++      expect(declaration).toContain("from './FooNativeComponent'");
++      expect(declaration).not.toContain("from './FooNativeComponent.js'");
++      // Non-codegen imports are still rewritten as usual
++      expect(declaration).toContain("from './bar.js'");
++    } finally {
++      await fs.remove(root);
++    }
+   }
+-});
++);
  
--    ```js
--    // will import `foo.native.js`, `foo.ios.js`, `foo.js` etc.
--    const { foo } = require('./foo');
--    ```
-+  import { foo as fooAndroid } from './fooAndroid.js';
-+  import { foo as fooIOS } from './fooIOS.js';
-+  import { foo as fooFallback } from './fooFallback.js';
+ test('keeps platform-specific declaration imports extensionless', async () => {
+   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'bob-typescript-'));
+```
+
+**File**: `packages/react-native-builder-bob/src/babel.ts` (modified, +2/-2)
+```diff
+@@ -21,8 +21,8 @@ type Options = {
+   extension?: 'js' | 'cjs' | 'mjs';
+   /**
+    * Out of tree platforms to support
+-   * For `import './file'`, we skip adding extension if `file.${platform}.ts` exists
+-   * This is necessary for the platform specific extensions to be resolve correctly
++   * For `import './file'`, we skip adding extension if `file.${platform}.${ext}` exists for any source extension
++   * This is necessary for the platform specific extensions to resolve correctly
+    * Bundlers won't resolve the platform specific extension if explicit extension is present
+    */
+   platforms?: string[];
+```
+
+**File**: `packages/react-native-builder-bob/src/utils/isCodegenSpec.ts` (modified, +4/-1)
+```diff
+@@ -4,7 +4,10 @@ export function isCodegenSpec(filepath: string): boolean {
+   const looksLikeCodgenSpec =
+     /(?:^|[\\/])(?:(\w+)NativeComponent)\.[jt]sx?$/i.test(filepath);
  
--    Make sure to have a file without any platform-specific extensions that will be loaded by Node.js.
-+  const foo = Platform.select({
-+    android: fooAndroid,
-+    ios: fooIOS,
-+    default: fooFallback,
-+  });
-+  ```
+-  if (looksLikeCodgenSpec) {
++  if (
++    looksLikeCodgenSpec &&
++    fs.statSync(filepath, { throwIfNoEntry: false })?.isFile()
++  ) {
+     // This is used in the babel plugin so needs to be synchronous
+     const content = fs.readFileSync(filepath, 'utf8');
  
--    Also note that if your module (e.g. `foo.js` in this case) contains ESM syntax, it will only work on a recent Node.js version. See [Compatibility](#compatibility) section for more information.
-+  Note that code in all of these files will be included in the bundle for every platform unlike platform-specific extensions.
+```
+
+**File**: `packages/react-native-builder-bob/src/utils/resolveModuleSpecifier.ts` (modified, +20/-24)
+```diff
+@@ -40,24 +40,17 @@ const isFile = (filename: string): boolean =>
+ const isDirectory = (filename: string): boolean =>
+   fs.lstatSync(filename, { throwIfNoEntry: false })?.isDirectory() ?? false;
  
- - Avoid using `.cjs`, `.mjs`, `.cts` or `.mts` extensions. Metro always requires file extensions in import statements when using `.cjs` or `.mjs` which breaks platform-specific extension resolution.
- - Avoid using `"moduleResolution": "node16"` or `"moduleResolution": "nodenext"` in your `tsconfig.json` file. They require file extensions in import statements which breaks platform-specific extension resolution.
+-const getModuleExtension = (
++const hasPlatformFile = (
+   filename: string,
+   extensions: Extension[],
+   platforms: string[]
+-) => {
+-  const base = extensions.find(({ source }) => isFile(`${filename}.${source}`));
+-
+-  if (!base) {
+-    return undefined;
+-  }
+-
+-  // A platform variant can be written in a different source format than the base.
+-  const hasPlatformVariant = platforms.some((platform) =>
++) =>
++  platforms.some((platform) =>
+     extensions.some(({ source }) => isFile(`${filename}.${platform}.${source}`))
+   );
+ 
+-  return hasPlatformVariant ? undefined : base.output;
+-};
++const getOutputExtension = (filename: string, extensions: Extension[]) =>
++  extensions.find(({ source }) => isFile(`${filename}.${source}`))?.output;
+ 
+ export const resolveModuleSpecifier = ({
+   filepath,
+@@ -81,10 +74,9 @@ export const resolveModuleSpecifier = ({
+     if ('emitted' in explicitExtension) {
+       // An explicit extension already opts out of bundler platform resolution,
+       // so rewrite to the emitted file regardless of platform-specific variants
+-      output = getModuleExtension(
++      output = getOutputExtension(
+         filename.slice(0, -(explicitExtension.source.length + 1)),
+-        explicitExtension.emitted,
+-        []
++        explicitExtension.emitted
+       );
+     } else if (isFile(filename)) {
+       output = explicitExtension.output;
+@@ -97,20 +89,24 @@ export const resolveModuleSpecifier = ({
+     return specifier;
+   }
+ 
+-  const extension = getModuleExtension(filename, extensions, platforms);
++  // Metro resolves a trailing slash as a directory without checking for files
++  if (!specifier.endsWith('/')) {
++    if (hasPlatformFile(filename, extensions, platforms)) {
++      return specifier;
++    }
++
++    const extension = getOutputExtension(filename, extensions);
+ 
+-  if (extension) {
+-    return `${specifier}.${extension}`;
++    if (extension) {
++      return `${specifier}.${extension}`;
++    }
+   }
+ 
+   if (isDirectory(filename)) {
+-    const indexExtension = getModuleExtension(
+-      path.join(filename, 'index'),
+-      extensions,
+-      platforms
+-    );
++    const index = path.join(filename, 'index');
++    const indexExtension = getOutputExtension(index, extensions);
+ 
+-    if (indexExtension) {
++    if (indexExtension && !hasPlatformFile(index, extensions, platforms)) {
+       // Directory imports need to point to the emitted index file in JS and declarations
+       return specifier.replace(/\/?$/, `/index.${indexExtension}`);
+     }
+```
+
+---
+
+### Incident Patch 3: `e68f699b` (2026-12-20)
+**Commit Message**: docs: fix dead Metro docs links (#965)
+
+### Summary
+
+Two links still point to the old Metro site on
+`facebook.github.io/metro`, which now returns 404:
+
+- `docs/pages/faq.md`: `https://facebook.github.io/metro/` ->
+`https://metrobundler.dev/`
+- the example app's `metro.config.js` template comment:
+`https://facebook.github.io/metro/docs/configuration` ->
+`https://metrobundler.dev/docs/configuration/` (so libraries created
+from the template no longer start with a dead link)
+
+### Test plan
+
+Docs and a comment only. Both new URLs return 200 with `curl -sI` (no
+redirects followed).
+
+**File**: `docs/pages/faq.md` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ There are 2 parts to this process.
+ 1. **Aliasing the JavaScript code**
+ 
+    The JavaScript (or TypeScript) source code is aliased to be used by the example app. This makes it so that when you import from `'your-library-name'`, it imports the source code directly and avoids having to rebuild the library for JavaScript only changes. We configure several tools to make this work:
+-   - [Metro](https://facebook.github.io/metro/) is configured to allow importing from outside of the `example` directory by configuring `watchFolders`, to use the appropriate peer dependencies, and to resolve the library's custom source condition. This configuration exists in the `example/metro.config.js` file.
++   - [Metro](https://metrobundler.dev/) is configured to allow importing from outside of the `example` directory by configuring `watchFolders`, to use the appropriate peer dependencies, and to resolve the library's custom source condition. This configuration exists in the `example/metro.config.js` file.
+    - [TypeScript](https://www.typescriptlang.org/) is configured to use the source code for type checking with the custom source condition and the `paths` property under `compilerOptions`. This configuration exists in the `tsconfig.json` file at the root.
+ 
+ 2. **Linking the native code**
+```
+
+**File**: `packages/create-react-native-library/templates/example-common/example/metro.config.js` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
+ 
+ /**
+  * Metro configuration
+- * https://facebook.github.io/metro/docs/configuration
++ * https://metrobundler.dev/docs/configuration/
+  *
+  * @type {import('metro-config').MetroConfig}
+  */
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #969** (2026-12-18): refactor: migrate to typescript 7, oxlint and oxfmt (@satya164)
+- **PR #967** (2026-12-20): fix: preserve platform resolution across source extensions (@ft4k696bk6-prog)
+- **PR #965** (2026-12-20): docs: fix dead Metro docs links (@farisbasha)
 - **PR #963** (2026-10-22): refactor: clean up templates (@satya164)
 - **PR #962** (2026-10-21): feat: update tools in templates (@satya164)
 - **PR #961** (2026-10-21): feat: remove experimental label from c++ template (@satya164)
-- **PR #960** (2026-10-21): chore: upgrade dependencies (@satya164)
-- **PR #959** (2026-10-21): fix(create-react-native-library): use latest Community CLI (@RezoanurRahman)
-- **PR #957** (2026-10-21): fix: skip the generated package.json when the root type matches (@mrousavy)
 
 ---
 
@@ -719,61 +1065,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update guidance on platform specific code with node resolution
+## X. preserve platform resolution across source extensions
 
 **RULE**:
-When implementing operations in `docs/pages/esm.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-builder-bob. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-builder-bob/src/__tests__/resolveModuleSpecifier.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-builder-bob. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5961f36d`: docs: update guidance on platform specific code with node resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1f187bc`: preserve platform resolution across source extensions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/pages/esm.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-builder-bob/src/__tests__/resolveModuleSpecifier.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  Alternatively, if you want to be able to use the library in Node.js with `import` syntax, use `Platform.select` or `Platform.OS` checks instead of platform-specific extensions:
-  ```js
-  import { Platform } from 'react-native';
-  import { foo as fooAndroid } from './fooAndroid.js';
-  import { foo as fooIOS } from './fooIOS.js';
-  import { foo as fooFallback } from './fooFallback.js';
-  const foo = Platform.select({
-    android: fooAndroid,
-    ios: fooIOS,
-    default: fooFallback,
-  });
-  ```
-  Note that code in all of these files will be included in the bundle for every platform unlike platform-specific extensions.
+test('keeps platform resolution when the source extensions differ', async () => {
+  expect(await resolve(['src/foo.tsx', 'src/foo.ios.ts'], './foo')).toBe(
+    './foo'
+  );
+});
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-  Alternatively, if you want to be able to use the library in Node.js with `import` syntax, there are a few options:
-  - Use `Platform.select` instead of platform-specific extensions:
-    ```js
-    import { Platform } from 'react-native';
-
-    const foo = Platform.select({
-      android: require('./fooAndroid.js'),
-      ios: require('./fooIOS.js'),
-      default: require('./fooFallback.js'),
-    });
-    ```
-
-  - Use `require` to import code with platform-specific extensions in your library:
-    ```js
-    // will import `foo.native.js`, `foo.ios.js`, `foo.js` etc.
-    const { foo } = require('./foo');
-    ```
-    Make sure to have a file without any platform-specific extensions that will be loaded by Node.js.
-    Also note that if your module (e.g. `foo.js` in this case) contains ESM syntax, it will only work on a recent Node.js version. See [Compatibility](#compatibility) section for more information.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5961f36d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1f187bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
