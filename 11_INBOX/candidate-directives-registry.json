@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T17:11:17.937Z",
+  "last_updated": "2026-12-22T17:28:01.480Z",
   "directives": [
     {
       "id": "CD-001",
@@ -180132,6 +180132,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-8FLK",
+      "directive_title": "fix advisories",
+      "source_repo": "biomejs/biome",
+      "source_commit": "5a2d3719",
+      "staged_file": "11_INBOX/candidate-directives/CD-8FLK-fix-advisories.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8YBR",
+      "directive_title": "the two nightly failures and check the OpenAPI spec in CI",
+      "source_repo": "helixdb-helix-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8YBR-the-two-nightly-failures-and-check-the-openapi-spec-in-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8VL5",
+      "directive_title": "deps): fix advisories",
+      "source_repo": "biomejs-biome-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8VL5-deps-fix-advisories.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-772887",
+      "directive_title": "the two nightly failures and check the OpenAPI spec in CI",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "helixdb-helix-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-772887-the-two-nightly-failures-and-check-the-o.md",
+      "staged_date": "2026-12-22"
     }
   ]
 }

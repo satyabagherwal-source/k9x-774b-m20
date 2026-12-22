@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T17:11:08.796Z",
+  "last_updated": "2026-12-22T17:27:48.049Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "19b805fe8349281892fa39c707746413ab610b22300b1e9485313c1a61f96090",
-      "verified_at": "2026-12-21T08:47:15.380Z",
+      "content_hash": "cef240ffb345a52c54b8b25f67d713faa321cb8f7690a7ceeae143327cf20e3b",
+      "verified_at": "2026-12-22T17:27:48.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T08:47:15.380Z"
+      "last_updated": "2026-12-22T17:27:48.048Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "08e703b3692c6af5ad203b486d629ee58a13e60af994741133ec1807eb126b8a",
-      "verified_at": "2026-12-20T23:03:25.883Z",
+      "content_hash": "5f5447f238450ca23166f7e7f598924fd5bb85535402c10bfdb17bd85edb2a5d",
+      "verified_at": "2026-12-22T17:27:36.688Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T23:03:25.883Z"
+      "last_updated": "2026-12-22T17:27:36.688Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",
@@ -17585,15 +17585,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-air",
-      "content_hash": "0f5e5fa733c9b75ea4d6b0dd13ef76870e411c17980a4249cd130fec4d1020fb",
-      "verified_at": "2026-12-16T20:31:38.542Z",
+      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
+      "content_hash": "1bcc5d186208de64d86167bf3e08604b6e3ad01be3607e82e30f2dbea3c1b0f6",
+      "verified_at": "2026-12-22T17:27:31.308Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T20:31:38.542Z"
+      "last_updated": "2026-12-22T17:27:31.308Z"
     },
     "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated": {
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",

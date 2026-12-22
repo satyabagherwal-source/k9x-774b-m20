@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "5a716d72",
+    "sourceVersion": "a32e6920",
     "license": "Apache-2.0",
-    "contentHash": "19b805fe8349281892fa39c707746413ab610b22300b1e9485313c1a61f96090",
-    "lastHarvestedAt": "2026-12-21T08:47:15.369Z",
+    "contentHash": "cef240ffb345a52c54b8b25f67d713faa321cb8f7690a7ceeae143327cf20e3b",
+    "lastHarvestedAt": "2026-12-22T17:27:48.033Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "1309b6fd",
+    "sourceVersion": "5a2d3719",
     "license": "Apache-2.0",
-    "contentHash": "08e703b3692c6af5ad203b486d629ee58a13e60af994741133ec1807eb126b8a",
-    "lastHarvestedAt": "2026-12-20T23:03:25.875Z",
+    "contentHash": "5f5447f238450ca23166f7e7f598924fd5bb85535402c10bfdb17bd85edb2a5d",
+    "lastHarvestedAt": "2026-12-22T17:27:36.674Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {
@@ -11665,8 +11665,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-0.6b",
     "license": "Open-Source",
-    "contentHash": "e6ae58f48ebfca0da72fb195cbfaef3e2261769b1ca7e46686fb5cc6027721b9",
-    "lastHarvestedAt": "2026-12-16T19:59:30.036Z",
+    "contentHash": "1bcc5d186208de64d86167bf3e08604b6e3ad01be3607e82e30f2dbea3c1b0f6",
+    "lastHarvestedAt": "2026-12-22T17:27:31.289Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b"
   },
   "dagoste-squadra": {

@@ -21093,3 +21093,6 @@ Every entry in this ledger must capture:
 | `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `2bf52297` | Multi-dimensional audit evidence | 2026-12-22T17:11:00.756Z |
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `6149f9dd` | Multi-dimensional audit evidence | 2026-12-22T17:11:02.766Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `ab733d22` | Multi-dimensional audit evidence | 2026-12-22T17:11:08.786Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-22T17:27:31.289Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `5a2d3719` | Multi-dimensional audit evidence | 2026-12-22T17:27:36.674Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `a32e6920` | Multi-dimensional audit evidence | 2026-12-22T17:27:48.033Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T17:11:18.288Z",
+  "last_updated": "2026-12-22T17:28:02.048Z",
   "total_records": 4639,
   "domains": {
     "A": {
@@ -16875,8 +16875,8 @@
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "1d59ec2a8296497c445fa0081f55d7499cd4a3c4f7b140fbd30b842625d9811e",
-      "created_at": "2026-12-17T12:17:29.819Z"
+      "content_hash": "92f3ef50eaae522d279192ee70efa78a9e2e0f74c0ea187d1b79b70a2edb92bd",
+      "created_at": "2026-12-22T17:27:49.180Z"
     },
     "DOM-D-C8957CC0": {
       "record_id": "DOM-D-C8957CC0",
@@ -16935,8 +16935,8 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-learnings-architecture-intelligence-helixdb-helix-db-learnings-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "45ba500a438b8c4e16c72b38e7fe1889b4a1b96cb634d128491fc8613e54059d",
-      "created_at": "2026-12-17T12:17:41.136Z"
+      "content_hash": "16dcf0601ef943e9fef05623000e5fd4e33af87b0b5dcb8d43872d99546fe354",
+      "created_at": "2026-12-22T17:28:02.048Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants",
@@ -22877,10 +22877,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "914e6cf035eb2b3d389399e3d64a6cbd2141c712b825de21cfb0fddb997c1d04",
-      "created_at": "2026-12-16T20:31:39.061Z"
+      "content_hash": "58f7e06ed70ad10267eeef9fa3c6fb8e32df0315759437ddb0229dcb61c0e19c",
+      "created_at": "2026-12-22T17:27:31.896Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -40906,8 +40906,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
-      "content_hash": "475f2299931b22cbd68d79775806c282619ae35861a3882f3736029cdc412b61",
-      "created_at": "2026-12-16T20:00:27.696Z"
+      "content_hash": "c56f123485c01e98c704c01af5f2d61f6b12a7b85923fcc39dd5ae33dac4739d",
+      "created_at": "2026-12-22T17:28:00.211Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -50873,8 +50873,8 @@
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "0a9467cd4a57eb4568614fd0263522843f81446f21f62d42dd603ffe8ba49793",
-      "created_at": "2026-12-20T23:03:26.629Z"
+      "content_hash": "c08c033d5fa088e39876639b02d7ad4f20684681ecde7b9effe42e465653a99f",
+      "created_at": "2026-12-22T17:27:37.818Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants",
@@ -50925,8 +50925,8 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-learnings-technical-construction-intelligence-biomejs-biome-learni.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "95e4f354f22aabe0c469ed52aebf1e9ff98b12351db38f5af3fd97973a05ce16",
-      "created_at": "2026-12-20T23:03:40.006Z"
+      "content_hash": "fa09d15cd8af89054d9db6d20bac48c692a945b88d0230bf37b17112a96b8359",
+      "created_at": "2026-12-22T17:27:58.494Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",

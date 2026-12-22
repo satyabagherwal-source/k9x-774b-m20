@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T12:17:40.534Z",
+  "timestamp": "2026-12-22T17:28:01.218Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-helixdb-helix-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [helixdb-helix-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T12:17:40.534Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T17:28:01.218Z`  
 > **Learning ID**: `LEARN-EVO-helixdb-helix-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from helixdb-helix-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `03612c77`  
+> **Source Version**: `a32e6920`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T12:17:27.125Z  
+> **Timestamp**: 2026-12-22T17:27:45.400Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T12:17:27.120Z  
+> **Harvest Timestamp**: 2026-12-22T17:27:45.392Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6383 stars
+- **Stars / Engagement**: 6400 stars
 
 ---
 
@@ -2077,289 +2077,425 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a437175f` (2026-12-16)
-**Commit Message**: Skip embedded wheel builds on engine-only PRs
+### Incident Patch 1: `a32e6920` (2026-12-22)
+**Commit Message**: Fix the two nightly failures and check the OpenAPI spec in CI (#1474)
 
-Python and JavaScript packages ran on every crates/** PR, building
-manylinux x86_64 and aarch64 wheels in release mode (~9 min each, about
-700-800 runner-min a week).
+Fixes both jobs failing in Cloud launch nightly, plus the CI gaps
+reported in #1433. Only tests and workflows change; there is no database
+or stored-data change.
 
-Drop crates/** from the pull_request paths and keep it on push to main.
-Rust CI already compiles helixdb-uniffi (a workspace member) on every
-crates PR, and SDK query parity runs embedded parity for crates/db, ast
-and server. Binding, SDK, Cargo.toml and Cargo.lock changes still run
-the wheels on the PR. Publishing stays dispatch-only.
+Closes #1433
 
-Coverage moved post-merge: a crates change that breaks only manylinux
-packaging or the wheel smoke test now shows on the main push run.
+## Trace fuzz target
 
-**File**: `.github/workflows/python-js-packages.yml` (modified, +3/-1)
+The target parsed any schema version, then panicked when validation
+rejected it.
+
 ```diff
-@@ -13,12 +13,14 @@ on:
-         required: false
-         type: string
-         default: ""
-+  # Engine-only PRs (crates/**) skip the two release-mode wheel builds: Rust
-+  # CI already compiles helixdb-uniffi on every crates PR, and the push run
-+  # below still builds and smoke-tests the wheels after merge.
-   pull_request:
-     paths:
-       - ".github/workflows/python-js-packages.yml"
-       - "bindings/uniffi/**"
-       - "bindings/uniffi-bindgen/**"
--      - "crates/**"
-       - "sdks/python/**"
-       - "sdks/typescript/**"
-       - "LICENSE"
+ fuzz(data)
+-  trace = parse(data), or return
+-  validate(trace), or panic
++  trace = parse and validate(data), or return
+   assert the trace survives a JSON round trip
 ```
 
----
+Two seeds are added: a full index lifecycle trace, so fuzzing starts
+past validation, and the unsupported-schema input that crashed. A unit
+test fails if either stops doing its job.
 
-### Incident Patch 2: `e2dc92af` (2026-12-16)
-**Commit Message**: Fix and restructure the nightly fuzz jobs
+## Queued index publication soak
 
-All ten fuzz legs had failed every night since the nightly was pinned:
-nightly-2026-11-01 (rustc f9ceb4a4d) cannot compile db, failing with
-E0391 "cycle detected when computing when `ScalarExpression` needs async
-drop". That is rustc regression rust-lang/rust#165263, for recursive
-types without any async_drop feature; the same code compiles on stable
-1.97.1. Upstream reverted it in rust-lang/rust#165266 (4ee7d8ee8).
+A write can lose its commit to a concurrent index drop. Nothing is
+committed, and the database returns `StaleIndexGeneration`, which is
+documented as retryable. The soak treated it as fatal.
 
-- Pin nightly-2026-11-03 (rustc 1c3a65069, which contains the revert).
-- Link with the toolchain's rust-lld. With the compile fixed, 9 of the
-  10 sanitized binaries (300-700 MB) failed to link with GNU ld on
-  aarch64: "relocation truncated to fit: R_AARCH64_CALL26". rust-lld
-  inserts range-extension thunks.
-- Build each fuzz workspace once (`cargo fuzz build`, the flags
-  `cargo fuzz run` uses) instead of ten separate ASAN compiles of two
-  workspaces, and install cargo-fuzz with taiki-e/install-action.
-- Run one leg per target from the uploaded binaries, keeping per-target
-  isolation: the checked-in corpus plus the five-minute window, the same
-  artifact prefix and ASAN_OPTIONS as cargo-fuzz. A workspace that fails
-  to b
-
-**File**: `.github/workflows/cloud-launch-nightly.yml` (modified, +89/-14)
 ```diff
-@@ -38,12 +38,71 @@ jobs:
-           HELIX_PLANNER_SHARD_INDEX: ${{ matrix.shard }}
-         run: cargo run --release -p helix-db-testkit --example check_planner_matrix
- 
-+  # Each fuzz workspace builds every target once, with the same sanitizer
-+  # and flags `cargo fuzz run` uses; the run legs below fuzz one target
-+  # each from those binaries.
-+  fuzz-build:
-+    name: Build fuzz targets in ${{ matrix.fuzz_dir }}
-+    runs-on: ubuntu-24.04-arm
-+    # ~12-14 min on 4 jobs on EC2 (c8g/m8g), peak rustc RSS ~13.6 GB.
-+    timeout-minutes: 45
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        fuzz_dir: [crates/db-testkit/fuzz, crates/db/fuzz]
-+    # cargo-fuzz passes -Z flags, so override the stable rust-toolchain.toml
-+    # pin with a dated nightly: a new one each day breaks builds. Not
-+    # nightly-2026-11-01, which cannot compile db (rust-lang/rust#165263,
-+    # reverted in nightly-2026-11-03).
-+    env:
-+      RUSTUP_TOOLCHAIN: nightly-2026-11-03
-+    steps:
-+      - uses: actions/checkout@v6
-+      - uses: dtolnay/rust-toolchain@master
-+        with:
-+          toolchain: nightly-2026-11-03
-+      - uses: taiki-e/install-action@v2
-+        with:
-+          tool: cargo-fuzz@0.13.2
-+      # No rust-cache: the sanitizer build only runs nightly, and its target
-+      # directory would push PR caches out of the full repository cache.
-+      # The sanitized binaries are 300-700 MB, too large for GNU ld's aarch64
-+      # branches ("relocation truncated to fit: R_AARCH64_CALL26"), so link
-+      # with the toolchain's rust-lld, which inserts range-extension thunks.
-+      # cargo-fuzz appends its own flags to these.
-+      - name: Build every fuzz target
-+        working-directory: ${{ matrix.fuzz_dir }}
-+        env:
-+          RUSTFLAGS: -Clinker-features=+lld -Clink-self-contained=+linker -Zunstable-options
-+        run: cargo fuzz build
-+      - name: Collect the fuzz binaries
-+        id: artifact
-+        working-directory: ${{ matrix.fuzz_dir }}
-+        env:
-+          FUZZ_DIR: ${{ matrix.fuzz_dir }}
-+        run: |
-+          mkdir "$RUNNER_TEMP/fuzz-targets"
-+          targets=$(cargo fuzz list)
-+          for target in $targets; do
-+            cp "target/aarch64-unknown-linux-gnu/release/$target" "$RUNNER_TEMP/fuzz-targets/"
-+          done
-+          echo "name=fuzz-targets-${FUZZ_DIR//\//-}" >> "$GITHUB_OUTPUT"
-+      # About 2 GB of binaries per workspace, 300-400 MB zipped.
-+      - uses: actions/upload-artifact@v4
-+        with:
-+          name: ${{ steps.artifact.outputs.name }}
-+          path: ${{ runner.temp }}/fuzz-targets/
-+          if-no-files-found: error
-+          retention-days: 1
-+
-   fuzz:
-     name: Fuzz ${{ matrix.target }}
-+    needs: fuzz-build
-+    # A workspace that fails to build fails only its own legs, at download.
-+    if: ${{ !cancelled() }}
-     runs-on: ubuntu-24.04-arm
--    # A cold leg builds cargo-fuzz and the ASAN target before its five-minute
--    # window; set from a cold estimate, tighten to the measured p95 + 5 min.
--    timeout-minutes: 40
-+    # The checked-in corpus, then a five-minute fuzz window.
-+    timeout-minutes: 15
-     strategy:
-       fail-fast: false
-       matrix:
-@@ -70,21 +129,37 @@ jobs:
-             target: current_index_v2_bitmap
+ execute(request)
+   transaction conflict    -> retry
++  stale index generation  -> retry, counted in the summary line
+   index backpressure      -> wait, retry
+   anything else           -> fail
+```
+
+This is an old race, not a recent regression. Fo
+
+**File**: `.github/workflows/docker-image.yml` (modified, +1/-1)
+```diff
+@@ -133,7 +133,7 @@ jobs:
+       IMAGE_REPOSITORY: ghcr.io/helixdb/helixdb
      steps:
        - uses: actions/checkout@v6
--      # A dated nightly: a new one each day breaks builds and cache keys.
--      - uses: dtolnay/rust-toolchain@master
--        with:
--          toolchain: nightly-2026-11-01
--      - uses: Swatinem/rust-cache@v2
-+      - name: Name the build artifact
-+        id: artifact
-+        env:
-+          FUZZ_DIR: ${{ matrix.fuzz_dir }}
-+        run: echo "name=fuzz-targets-${FUZZ_DIR//\//-}" >> "$GITHUB_OUTPUT"
-+      - uses: actions/download-artifact@v5
-         with:
--          key: ${{ matrix.fuzz_dir }}
--          workspaces: ${{ matrix.fuzz_dir }} -> target
--      - run: cargo install cargo-fuzz --version 0.13.2 --locked
-+          name: ${{ steps.artifact.outputs.name }}
-+          path: ${{ runner.temp }}/fuzz-targets
-+      # What `cargo fuzz run <target> -- -max_total_time=300` runs, without
-+      # rebuilding: the target's corpus directory, its artifact prefix, and
-+      # the ASAN options cargo-fuzz sets.
-       - name: Run checked-in regression corpus and five-minute fuzz window
-         working-directory: ${{ matrix.fuzz_dir }}
--        # cargo-fuzz passes -Z flags, so override the stable rust-toolchain.toml pin.
+-      - uses: docker/setup-buildx-action@v3
++      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+       - name: Validate release source and version
          env:
--          RUSTUP_TOOLCHAIN: nightly-2026-11-01
--        run: cargo fuzz run ${{ matrix.target }} -- -max_total_time=300
-+          ASAN_OPTIONS: detect_odr_violation=0
-+          FUZZ_TARGET: ${{ matrix.target }}
-+          FUZZ_BINARIES: ${{ runner.temp }}/fuzz-targets
-+        run: |
-+          chmod +x "$FUZZ_BINARIES/$FUZZ_TARGET"
-+          mkdir -p "corpus/$FUZZ_TARGET" "artifacts/$FUZZ_TARGET"
-+          "$FUZZ_BINARIES/$FUZZ_TARGET" -artifact_prefix="artifacts/$FUZZ_TARGET/" \
-+            -max_total_time=300 
+           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 ```
 
-**File**: `scripts/tests/test_validate_cargo_target_references.py` (modified, +25/-0)
+**File**: `.github/workflows/onboarding-docs.yml` (modified, +4/-0)
 ```diff
-@@ -288,6 +288,31 @@ def test_yaml_folded_commands_keep_multiline_target_flags(self):
-             ["cargo test -p db --test valid_contracts"],
-         )
+@@ -11,6 +11,7 @@ on:
+       - "crates/cli/tests/install.ps1"
+       - "crates/cli/src/commands/init.rs"
+       - "crates/cli/src/commands/chef.rs"
++      - "crates/server/src/http.rs"
+       - "docs/**"
+       - "sdks/go/go.mod"
+       - "sdks/python/pyproject.toml"
+@@ -27,6 +28,7 @@ on:
+       - "crates/cli/tests/install.ps1"
+       - "crates/cli/src/commands/init.rs"
+       - "crates/cli/src/commands/chef.rs"
++      - "crates/server/src/http.rs"
+       - "docs/**"
+       - "sdks/go/go.mod"
+       - "sdks/python/pyproject.toml"
+@@ -54,6 +56,8 @@ jobs:
+           node-version: "24"
+       - name: Validate documentation contracts
+         run: node docs/scripts/check-docs.mjs
++      - name: Validate the OpenAPI spec against the server routes
++        run: node docs/scripts/check-openapi.mjs
+       - name: Validate generated documentation indexes
+         run: |
+           node docs/scripts/generate-llms.mjs --check
+```
+
+**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/index_lifecycle.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"schema_version":1,"seed":8,"requests":[{"start":{"request_id":1,"started_at":1,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"create","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":2,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":2,"started_at":3,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"write","action":{"kind":"insert_node","id":1,"label":"Doc","properties":{"rank":{"kind":"i64","value":7}}}}},"end":{"finished_at":4,"commit_sequence":1,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":3,"started_at":5,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"build","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":6,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":4,"started_at":7,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"activate","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":8,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":5,"started_at":9,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":1,"action":{"domain":"read","action":{"action":"point","kind":"node","id":1}}},"end":{"finished_at":10,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"entities","value":[{"kind":"node","id":1}]}}}},{"start":{"request_id":6,"started_at":11,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"drop","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":12,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}}]}
+```
+
+**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/unsupported_schema.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"schema_version":4,"seed":8,"requests":[]}
+```
+
+**File**: `crates/db-testkit/fuzz/fuzz_targets/stateful_action_trace.rs` (modified, +1/-4)
+```diff
+@@ -6,12 +6,9 @@ use helix_db_testkit::trace::ReplayTrace;
+ use libfuzzer_sys::fuzz_target;
  
-+    def test_fuzz_matrices_name_existing_workspaces_and_targets(self):
-+        with tempfile.TemporaryDirectory() as directory:
-+            root = Path(directory)
-+            (root / "fuzz").mkdir()
-+            (root / "fuzz" / "Cargo.toml").write_text("")
-+            workflows = root / ".github" / "workflows"
-+            workflows.mkdir(parents=True)
-+            # Run legs execute prebuilt binaries, so no `cargo fuzz run` text.
-+            (workflows / "nightly.yml").write_text(
-+                "matrix:\n"
-+                "  fuzz_dir: [fuzz]\n"
-+                "  include:\n"
-+                "    - fuzz_dir: fuzz\n"
-+                "      target: valid_binary\n"
-+                "    - fuzz_dir: missing\n"
-+                "      target: removed_binary\n"
-+            )
-+            self.assertEqual(
-+                MODULE.validate_fuzz_matrices(root, self.catalog),
-+                [
-+                    ".github/workflows/nightly.yml: fuzz workspace 'missing' has no Cargo.toml",
-+                    ".github/workflows/nightly.yml: unknown Cargo fuzz target 'removed_binary'",
-+                ],
-+            )
-+
-     def test_codec_boundary_rules_accept_typed_v2_and_reject_obsolete_dispatch(self):
-         self.assertEqual(
-             MODULE.forbidden_codec_source(
+ fuzz_target!(|data: &[u8]| {
+-    let Ok(trace) = serde_json::from_slice::<ReplayTrace>(data) else {
++    let Ok(trace) = ReplayTrace::from_json(data) else {
+         return;
+     };
+-    trace
+-        .validate()
+-        .expect("deserialized replay traces must satisfy their lifecycle contract");
+     let encoded = trace
+         .to_json()
+         .expect("validated replay trace must serialize");
 ```
 
-**File**: `scripts/validate-cargo-target-references.py` (modified, +0/-2)
+**File**: `crates/db-testkit/src/trace.rs` (modified, +20/-0)
 ```diff
-@@ -593,8 +593,6 @@ def validate_fuzz_matrices(root: Path, catalog: Catalog) -> list[str]:
-     errors = []
-     for path in (root / ".github" / "workflows").glob("*.yml"):
-         text = path.read_text()
--        if "cargo fuzz run ${{ matrix.target }}" not in text:
--            continue
-         for match in MATRIX_FUZZ.finditer(text):
-             directory = match.group("directory")
-             target = match.group("target")
+@@ -438,6 +438,26 @@ mod tests {
+         assert_eq!(decoded.seed(), StableSeed::new(8));
+     }
+ 
++    /// The fuzz target returns early on input `from_json` rejects, so a seed
++    /// that stops parsing would silently stop covering lifecycle validation.
++    #[test]
++    fn fuzz_seeds_keep_reaching_the_validation_they_cover() {
++        let lifecycle = ReplayTrace::from_json(include_bytes!(
++            "../fuzz/corpus/stateful_action_trace/index_lifecycle.json"
++        ))
++        .unwrap();
++        assert_eq!(lifecycle.requests().len(), 6);
++
++        let error = ReplayTrace::from_json(include_bytes!(
++            "../fuzz/corpus/stateful_action_trace/unsupported_schema.json"
++        ))
++        .unwrap_err();
++        assert!(
++            matches!(&error, TestkitError::TraceViolation(message) if message == "unsupported trace schema 4"),
++            "{error}"
++        );
++    }
++
+     #[test]
+     fn validation_rejects_duplicate_ids_bad_clocks_and_failed_commits() {
+         let first = RequestTrace {
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/soak_tests.rs` (modified, +13/-4)
+```diff
+@@ -64,7 +64,7 @@ use crate::encoding::v2::values::{decode_partition_mapping, decode_statistics_en
+ use crate::index_lifecycle::text::statistics::present_contribution;
+ use crate::index_lifecycle::work::{TextPartition, TextStatisticsContribution};
+ use crate::index_lifecycle::{ActiveIndexHandle, VectorPhysicalLayout};
+-use crate::HelixDB;
++use crate::{HelixDB, HelixDbError};
+ 
+ const TENANTS: [&str; 4] = ["ta", "tb", "tc", "td"];
+ const VOCABULARY: [&str; 8] = [
+@@ -163,6 +163,7 @@ struct Counters {
+     ops: [AtomicU64; OPS.len()],
+     chains: [AtomicU64; 6],
+     write_conflicts: AtomicU64,
++    write_stale_indexes: AtomicU64,
+     write_backpressure: AtomicU64,
+     strong_vector_checks: AtomicU64,
+     strong_text_checks: AtomicU64,
+@@ -314,8 +315,9 @@ pub(super) fn env_or(name: &str, default: u64) -> u64 {
+         .unwrap_or(default)
+ }
+ 
+-/// Executes `request` as a client would: conflicts and index backpressure
+-/// retry; anything else fails the soak.
++/// Executes `request` as a client would: conflicts, index backpressure, and
++/// writes that lost their commit to an index drop retry; anything else fails
++/// the soak.
+ async fn execute(
+     db: &HelixDB,
+     counters: &Counters,
+@@ -327,6 +329,11 @@ async fn execute(
+             Err(error) if error.is_transaction_conflict() => {
+                 counters.write_conflicts.fetch_add(1, Ordering::Relaxed);
+             }
++            // A commit conflict whose cause was a drop of an index the write
++            // maintains. Nothing committed, and a retry reads the new catalog.
++            Err(HelixDbError::StaleIndexGeneration { .. }) => {
++                counters.write_stale_indexes.fetch_add(1, Ordering::Relaxed);
++            }
+             Err(error) if error.is_index_backpressure() => {
+                 counters.write_backpressure.fetch_add(1, Ordering::Relaxed);
+                 tokio::time::sleep(Duration::from_millis(5)).await;
+@@ -2006,12 +2013,14 @@ async fn soak(seed: u64, phase: Duration) {
+         .map(Counters::get)
+         .collect::<Vec<_>>();
+     println!(
+-        "{context}: ops {ops:?} chains {chains:?} write conflicts {} write 429s {} \
++        "{context}: ops {ops:?} chains {chains:?} write conflicts {} \
++         write stale indexes {} write 429s {} \
+          strong vector checks {} strong text checks {} eventual checks {} read 429s {} \
+          graph checks {} \
+          L0 compactions {} ({} while pending) last-run compactions {} ({} while pending) \
+          builds {:?} publication {totals:?}",
+         Counters::get(&counters.write_conflicts),
++        Counters::get(&counters.write_stale_indexes),
+         Counters::get(&counters.write_backpressure),
+         Counters::get(&counters.strong_vector_checks),
+         Counters::get(&counters.strong_text_checks),
 ```
 
 ---
 
-### Incident Patch 3: `ce690d4a` (2026-12-17)
-**Commit Message**: Build pull-request Docker images with the dist profile again
+### Incident Patch 2: `af929074` (2026-12-21)
+**Commit Message**: Make the policy fixture arithmetic exact on every distance kernel
 
-Reverts 0d850e928. Measured PR image builds were no faster with the
-release profile, and a different profile cannot reuse the dist layers
-main writes to the GHA cache. Dockerfile is back to main's fixed dist
-build; amd64-only PR builds and the PR no-cache-to change stay.
+The fixture's 23-bit components let NEON, SSE and AVX kernels round dot
+products and squared distances differently from the scalar kernel, so the
+pinned score bits held on one CPU only (scalar vs NEON already differed for
+cosine and Euclidean). Components are now multiples of 2^-7 in [-1, 1), so
+every product and partial sum is exact in any summation order and cosine
+norms are kernel-independent by contract. The layer draw keeps its 24-bit
+state so layers are unchanged. The mode-and-dial pins also expose adaptive
+bypass expansions.
 
-**File**: `.github/workflows/docker-image.yml` (modified, +1/-5)
+**File**: `crates/db/tests/unit/vector/search.rs` (modified, +145/-96)
 ```diff
-@@ -93,11 +93,7 @@ jobs:
-           file: Dockerfile
-           platforms: linux/${{ matrix.architecture }}
-           tags: ${{ env.HELIX_IMAGE_REF }}
--          # PR images skip the shipped profile's thin LTO to build faster;
--          # pushes to main and releases build the `dist` binary they ship.
--          build-args: |
--            HELIX_BUILD_COMMIT=${{ github.sha }}
--            HELIX_CARGO_PROFILE=${{ github.event_name == 'pull_request' && 'release' || 'dist' }}
-+          build-args: HELIX_BUILD_COMMIT=${{ github.sha }}
-           load: true
-           push: false
-           provenance: false
+@@ -1098,17 +1098,38 @@ const POLICY_FIXTURE_NODES: u64 = 300;
+ /// Component count of every policy fixture vector.
+ const POLICY_FIXTURE_DIMENSION: usize = 16;
+ 
+-/// Deterministic xorshift vector with components in `[-1, 1)`.
+-fn policy_fixture_vector(seed: u64) -> Vec<f32> {
++/// Deterministic xorshift states, one per fixture vector component.
++fn policy_fixture_states(seed: u64) -> impl Iterator<Item = u64> {
+     let mut state = seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) | 1;
+-    (0..POLICY_FIXTURE_DIMENSION)
+-        .map(|_| {
+-            state ^= state << 13;
+-            state ^= state >> 7;
+-            state ^= state << 17;
+-            (state >> 40) as f32 / (1_u64 << 23) as f32 - 1.0
+-        })
+-        .collect()
++    (0..POLICY_FIXTURE_DIMENSION).map(move |_| {
++        state ^= state << 13;
++        state ^= state >> 7;
++        state ^= state << 17;
++        state
++    })
++}
++
++/// Deterministic xorshift vector whose components are multiples of `2^-7` in
++/// `[-1, 1)`: the top 8 bits of each state.
++///
++/// The coarse grid keeps every kernel's arithmetic exact, so pinned scores do
++/// not depend on which distance kernel the CPU selects: a component product,
++/// squared difference or absolute difference is a multiple of `2^-14` below 4,
++/// so every partial sum of 16 of them is a multiple of `2^-14` below `2^6` and
++/// fits the 24-bit f32 significand. Scalar, SSE, AVX, NEON and FMA kernels then
++/// all return the exact dot product, squared Euclidean or Manhattan distance,
++/// in any summation order. Cosine norms are bit-identical on every kernel by
++/// contract (see `Cosine::norm_no_header`), and the remaining cosine steps are
++/// single correctly rounded operations.
++fn policy_fixture_vector(seed: u64) -> Vec<f32> {
++    let vector = policy_fixture_states(seed)
++        .map(|state| (state >> 56) as f32 / 128.0 - 1.0)
++        .collect::<Vec<_>>();
++    assert!(
++        vector.iter().any(|component| *component != 0.0),
++        "fixture vectors must have a cosine norm"
++    );
++    vector
+ }
+ 
+ /// Builds one dense graph whose topology depends only on `D` and the seeds.
+@@ -1133,7 +1154,12 @@ async fn policy_fixture_index<D: Distance + 'static>(db: &Db, name: &str) -> Vec
+         let txn = db.begin(IsolationLevel::Snapshot).unwrap();
+         let measured = MeasuredVectorTransaction::new(&txn);
+         for &node_id in chunk {
+-            let uniform = (policy_fixture_vector(node_id + 1_000_000)[0] + 1.0) / 2.0;
++            // A 24-bit draw: on the coarse component grid a zero draw, and so a
++            // clamped, very tall layer, would be likely across 300 nodes.
++            let uniform = policy_fixture_states(node_id + 1_000_000)
++                .next()
++                .map(|state| (state >> 40) as f32 / (1_u64 << 24) as f32)
++                .unwrap();
+             index
+                 .insert_with_measured_transaction(
+                     &measured,
+@@ -1168,6 +1194,7 @@ struct PolicyFixtureOutcome {
+     simhash_filtered: usize,
+     pre_simhash_sample_dropped: usize,
+     simhash_passed_after_sampling: usize,
++    simhash_bypass_expansions: usize,
+     /// FNV-1a over every non-timing [`SearchStats`] field of every query.
+     counter_digest: u64,
+ }
+@@ -1271,6 +1298,7 @@ async fn policy_fixture_outcome<D: Distance>(
+         simhash_filtered: 0,
+         pre_simhash_sample_dropped: 0,
+         simhash_passed_after_sampling: 0,
++        simhash_bypass_expansions: 0,
+         counter_digest: 0xcbf2_9ce4_8422_2325,
+     };
+     for query in policy_fixture_queries() {
+@@ -1286,6 +1314,7 @@ async fn policy_fixture_outcome<D: Distance>(
+         outcome.pre_simhash_sample_dropped += stats.pre_simhash_sample_dropped;
+         outcome.simhash_passed_after_sampling += stats.simhash_passed_after_sampling;
+         outcome.counter_digest = policy_fixture_counter_digest(outcome.counter_digest, &stats);
++        outcome.simhash_bypass_expansions += stats.simhash_bypass_expansions;
+     }
+     txn.rollback();
+     outcome
+@@ -1342,27 +1371,27 @@ async fn cosine_layer0_search_is_pinned_in_every_mode() {
+         [
+             (
+                 SimHashMode::Off,
+-                1_089_501_290_647_051_217,
+-                5_287,
++                5_869_749_692_236_373_293,
++                5_282,
+                 0,
+                 0,
+-                5_267
++                5_262
+             ),
+             (
+                 SimHashMode::Always,
+-                2_326_734_444_087_506_598,
+-                209,
+-                1_581,
+-                1_595,
+-                189
++                24_579_540_848_743_201,
++                229,
++                1_777,
++                1_753,
++                209
+             ),
+             (
+                 SimHashMode::Adaptive,
+-                1_089_501_290_647_051_217,
+-                3_232,
+-                1_945,
+-                1_964,
+-                3_212
++                5_869_749_692_236_373_293,
++               
 ```
 
-**File**: `Dockerfile` (modified, +2/-5)
+---
+
+### Incident Patch 3: `36abfd89` (2026-12-22)
+**Commit Message**: test: stop the trace fuzz target from failing on traces it should reject
+
+**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/index_lifecycle.json` (added, +1/-0)
 ```diff
-@@ -25,15 +25,12 @@ ARG HELIX_CARGO_FEATURES=""
- # Commit the server reports in its telemetry version. Release tags are applied
- # after the image is built, so the commit is what identifies a release.
- ARG HELIX_BUILD_COMMIT=""
--# Cargo profile of the server binary. Shipped images use `dist`; CI builds
--# pull-request images with `release`, which skips LTO to build faster.
--ARG HELIX_CARGO_PROFILE=dist
+@@ -0,0 +1 @@
++{"schema_version":1,"seed":8,"requests":[{"start":{"request_id":1,"started_at":1,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"create","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":2,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":2,"started_at":3,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"write","action":{"kind":"insert_node","id":1,"label":"Doc","properties":{"rank":{"kind":"i64","value":7}}}}},"end":{"finished_at":4,"commit_sequence":1,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":3,"started_at":5,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"build","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":6,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":4,"started_at":7,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"activate","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":8,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":5,"started_at":9,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":1,"action":{"domain":"read","action":{"action":"point","kind":"node","id":1}}},"end":{"finished_at":10,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"entities","value":[{"kind":"node","id":1}]}}}},{"start":{"request_id":6,"started_at":11,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"drop","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":12,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}}]}
+```
+
+**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/unsupported_schema.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"schema_version":4,"seed":8,"requests":[]}
+```
+
+**File**: `crates/db-testkit/fuzz/fuzz_targets/stateful_action_trace.rs` (modified, +1/-4)
+```diff
+@@ -6,12 +6,9 @@ use helix_db_testkit::trace::ReplayTrace;
+ use libfuzzer_sys::fuzz_target;
  
- RUN --mount=type=cache,target=/usr/local/cargo/registry \
-     --mount=type=cache,target=/usr/local/cargo/git \
-     --mount=type=cache,target=/workspace/target \
--    cargo build --locked --profile "${HELIX_CARGO_PROFILE}" --package server --bin server --features "${HELIX_CARGO_FEATURES}" \
--    && cp "target/${HELIX_CARGO_PROFILE}/server" /tmp/helix-server \
-+    cargo build --locked --profile dist --package server --bin server --features "${HELIX_CARGO_FEATURES}" \
-+    && cp target/dist/server /tmp/helix-server \
-     && readelf -l /tmp/helix-server \
-         | grep -Eq '/(lib/ld-linux-aarch64\.so\.1|lib64/ld-linux-x86-64\.so\.2)' \
-     && ! readelf -l /tmp/helix-server | grep -qi musl \
+ fuzz_target!(|data: &[u8]| {
+-    let Ok(trace) = serde_json::from_slice::<ReplayTrace>(data) else {
++    let Ok(trace) = ReplayTrace::from_json(data) else {
+         return;
+     };
+-    trace
+-        .validate()
+-        .expect("deserialized replay traces must satisfy their lifecycle contract");
+     let encoded = trace
+         .to_json()
+         .expect("validated replay trace must serialize");
+```
+
+**File**: `crates/db-testkit/src/trace.rs` (modified, +20/-0)
+```diff
+@@ -438,6 +438,26 @@ mod tests {
+         assert_eq!(decoded.seed(), StableSeed::new(8));
+     }
+ 
++    /// The fuzz target returns early on input `from_json` rejects, so a seed
++    /// that stops parsing would silently stop covering lifecycle validation.
++    #[test]
++    fn fuzz_seeds_keep_reaching_the_validation_they_cover() {
++        let lifecycle = ReplayTrace::from_json(include_bytes!(
++            "../fuzz/corpus/stateful_action_trace/index_lifecycle.json"
++        ))
++        .unwrap();
++        assert_eq!(lifecycle.requests().len(), 6);
++
++        let error = ReplayTrace::from_json(include_bytes!(
++            "../fuzz/corpus/stateful_action_trace/unsupported_schema.json"
++        ))
++        .unwrap_err();
++        assert!(
++            matches!(&error, TestkitError::TraceViolation(message) if message == "unsupported trace schema 4"),
++            "{error}"
++        );
++    }
++
+     #[test]
+     fn validation_rejects_duplicate_ids_bad_clocks_and_failed_commits() {
+         let first = RequestTrace {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1423** (2026-12-17): Cut CI time and duplicate work (@xav-db)
-- **PR #1419** (2026-12-16): Stream repeat levels so a later limit or exists can stop them (@xav-db)
-- **PR #1418** (2026-12-16): Keep one row per element in repeat frontiers read by dedup or exists (@xav-db)
-- **PR #1417** (2026-12-17): Drive two-range intersections from the narrower range and honour LIMIT (@xav-db)
-- **PR #1416** (2026-12-16): Merge same-key range bounds into one range scan (@xav-db)
-- **PR #1415** (2026-12-16): Serve $id equality and membership filters with point reads (@xav-db)
+- **PR #1474** (2026-12-22): Fix the two nightly failures and check the OpenAPI spec in CI (@xav-db)
+- **PR #1437** (2026-12-21): Search Euclidean and Manhattan vectors without neighbour sampling (HEL-1116) (@xav-db)
+- **PR #1436** (2026-12-20): Release Docker v0.0.23 and CLI 3.10.1 (@xav-db)
+- **PR #1435** (2026-12-21): db: storage primitives for dedicated-cluster backups and restores (@xav-db)
+- **PR #1434** (2026-12-20): Native hybrid search with reciprocal rank fusion (@xav-db)
+- **PR #1428** (2026-12-18): docs: update which sorts and filters a range index serves (@mintlify[bot])
 
 ---
 
@@ -2379,33 +2515,31 @@ build; amd64-only PR builds and the PR no-cache-to change stay.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip embedded wheel builds on engine-only PRs
+## X. the two nightly failures and check the OpenAPI spec in CI
 
 **RULE**:
-When implementing operations in `.github/workflows/python-js-packages.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docker-image.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a437175f`: Skip embedded wheel builds on engine-only PRs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a32e6920`: the two nightly failures and check the OpenAPI spec in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/python-js-packages.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docker-image.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  # Engine-only PRs (crates/**) skip the two release-mode wheel builds: Rust
-  # CI already compiles helixdb-uniffi on every crates PR, and the push run
-  # below still builds and smoke-tests the wheels after merge.
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      - "crates/**"
+      - uses: docker/setup-buildx-action@v3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a437175f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a32e6920` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,22 +4,22 @@
 {
   "source_repository": "HelixDB/helix-db",
   "source_url": "https://github.com/HelixDB/helix-db",
-  "source_version": "5a716d72",
+  "source_version": "a32e6920",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T08:47:15.735Z",
+  "timestamp": "2026-12-22T17:27:48.571Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-helixdb-helix-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `5a716d72`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T08:47:15.735Z`  
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `a32e6920`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T17:27:48.571Z`  
 > **Learning ID**: `learn-github-helixdb-helix-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `HelixDB/helix-db` (Commit: `5a716d72`)
+- **Target Repository**: `HelixDB/helix-db` (Commit: `a32e6920`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T08:42:06.131Z  
+> **Harvest Timestamp**: 2026-12-22T17:27:45.392Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6392 stars
+- **Stars / Engagement**: 6400 stars
 
 ---
 
@@ -2060,707 +2060,425 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30313058` (2026-12-19)
-**Commit Message**: db: keep the legacy text manifest scan prefix backups read
+### Incident Patch 1: `a32e6920` (2026-12-22)
+**Commit Message**: Fix the two nightly failures and check the OpenAPI spec in CI (#1474)
 
-Main removed `make_text_index_manifest_scan_prefix_scoped` and the
-manifest key helper as test-only code. Backup reads retired JSON text
-manifests in production, so the scan prefix stays: built in
-`storage_keys::manifest_scan_prefix` (bytes frozen in the retired-names
-test) and reached through `search`, which the legacy allowlist covers.
-Backup tests build manifest keys through `storage_keys` directly.
+Fixes both jobs failing in Cloud launch nightly, plus the CI gaps
+reported in #1433. Only tests and workflows change; there is no database
+or stored-data change.
 
-**File**: `crates/db/src/encoding/v2/legacy/text/storage_keys.rs` (modified, +5/-0)
+Closes #1433
+
+## Trace fuzz target
+
+The target parsed any schema version, then panicked when validation
+rejected it.
+
 ```diff
-@@ -25,6 +25,10 @@ pub(crate) fn manifest_key(scope: DataScope, index_name: &str) -> Bytes {
-     data_metadata_key(scope, format!("text_manifest:{index_name}").as_bytes())
- }
- 
-+pub(crate) fn manifest_scan_prefix(scope: DataScope) -> Bytes {
-+    data_metadata_key(scope, b"text_manifest:")
-+}
-+
- pub(crate) fn manifest_prefix(
-     scope: DataScope,
-     element_type: LegacyTextMetadataElement,
-@@ -80,6 +84,7 @@ mod tests {
-             manifest_key(scope, "fts:n:Post:body").as_ref(),
-             b"\xfftext_manifest:fts:n:Post:body"
-         );
-+        assert_eq!(manifest_scan_prefix(scope).as_ref(), b"\xfftext_manifest:");
-         assert_eq!(
-             transaction_guard_key(scope, "x").as_ref(),
-             b"\xfftext_guard:x"
+ fuzz(data)
+-  trace = parse(data), or return
+-  validate(trace), or panic
++  trace = parse and validate(data), or return
+   assert the trace survives a JSON round trip
 ```
 
-**File**: `crates/db/src/search/mod.rs` (modified, +6/-0)
+Two seeds are added: a full index lifecycle trace, so fuzzing starts
+past validation, and the unsupported-schema input that crashed. A unit
+test fails if either stops doing its job.
+
+## Queued index publication soak
+
+A write can lose its commit to a concurrent index drop. Nothing is
+committed, and the database returns `StaleIndexGeneration`, which is
+documented as retryable. The soak treated it as fatal.
+
 ```diff
-@@ -138,6 +138,12 @@ pub fn vector_tenant_index_name_prefix(
-     )
- }
- 
-+/// Prefix of every retired JSON text manifest row in `scope`, for backups
-+/// that still copy the blobs those rows name.
-+pub(crate) fn make_text_index_manifest_scan_prefix_scoped(scope: DataScope) -> Bytes {
-+    key_metadata::manifest_scan_prefix(scope)
-+}
-+
- pub fn make_text_index_manifest_prefix_scoped(
-     scope: DataScope,
-     element_type: TextElementType,
+ execute(request)
+   transaction conflict    -> retry
++  stale index generation  -> retry, counted in the summary line
+   index backpressure      -> wait, retry
+   anything else           -> fail
 ```
 
-**File**: `crates/db/tests/unit/backup.rs` (modified, +8/-10)
+This is an old race, not a recent regression. Fo
+
+**File**: `.github/workflows/docker-image.yml` (modified, +1/-1)
 ```diff
-@@ -27,6 +27,7 @@ use crate::encoding::v2::keys::{
-     GlobalKey, ManagedIndexKey, PartitionFingerprint, RecordKind, ScopedKey, TextBuildArtifactKey,
-     TextManifestPageKey, TextManifestRootKey, HASH_LEN,
- };
-+use crate::encoding::v2::legacy::text::storage_keys;
- use crate::encoding::v2::values::{
-     encode_build_artifact, encode_manifest_page, INDEX_V2_VALUE_VERSION,
-     INDEX_V3_SPLIT_VALUE_VERSION,
-@@ -356,7 +357,7 @@ fn text_blob_refs_reads_legacy_manifests_in_every_scope() {
-     let name = "fts:n:Doc:body";
-     let manifest = legacy_manifest(name, &blobs);
-     for scope in scopes() {
--        let key = crate::search::make_text_index_manifest_key_scoped(scope, name);
-+        let key = storage_keys::manifest_key(scope, name);
-         assert_eq!(
-             text_blob_refs(&key, &value(manifest.clone())).unwrap(),
-             blobs,
-@@ -382,9 +383,9 @@ fn text_blob_refs_reads_legacy_manifests_in_every_scope() {
-         // of the manifest prefix, name no blob whatever their value.
-         let short = &bare[..bare.len() - 1];
-         let others = [
--            crate::encoding::v2::legacy::text::storage_keys::transaction_guard_key(scope, name),
--            crate::encoding::v2::legacy::text::storage_keys::version_counter_key(scope, name),
--            crate::encoding::v2::legacy::text::storage_keys::live_state_key(scope, name, 9),
-+            storage_keys::transaction_guard_key(scope, name),
-+            storage_keys::version_counter_key(scope, name),
-+            storage_keys::live_state_key(scope, name, 9),
-             Bytes::copy_from_slice(short),
-         ];
-         for other in others {
-@@ -486,7 +487,7 @@ impl RowSpec {
-                 let name = format!("fts:n:Doc{name}:body");
-                 let blobs = blobs.iter().copied().map(blob_ref).collect::<Vec<_>>();
-                 (
--                    crate::search::make_text_index_manifest_key_scoped(scope, &name),
-+                    storage_keys::manifest_key(scope, &name),
-                     legacy_manifest(&name, &blobs),
-                 )
+@@ -133,7 +133,7 @@ jobs:
+       IMAGE_REPOSITORY: ghcr.io/helixdb/helixdb
+     steps:
+       - uses: actions/checkout@v6
+-      - uses: docker/setup-buildx-action@v3
++      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+       - name: Validate release source and version
+         env:
+           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+```
+
+**File**: `.github/workflows/onboarding-docs.yml` (modified, +4/-0)
+```diff
+@@ -11,6 +11,7 @@ on:
+       - "crates/cli/tests/install.ps1"
+       - "crates/cli/src/commands/init.rs"
+       - "crates/cli/src/commands/chef.rs"
++      - "crates/server/src/http.rs"
+       - "docs/**"
+       - "sdks/go/go.mod"
+       - "sdks/python/pyproject.toml"
+@@ -27,6 +28,7 @@ on:
+       - "crates/cli/tests/install.ps1"
+       - "crates/cli/src/commands/init.rs"
+       - "crates/cli/src/commands/chef.rs"
++      - "crates/server/src/http.rs"
+       - "docs/**"
+       - "sdks/go/go.mod"
+       - "sdks/python/pyproject.toml"
+@@ -54,6 +56,8 @@ jobs:
+           node-version: "24"
+       - name: Validate documentation contracts
+         run: node docs/scripts/check-docs.mjs
++      - name: Validate the OpenAPI spec against the server routes
++        run: node docs/scripts/check-openapi.mjs
+       - name: Validate generated documentation indexes
+         run: |
+           node docs/scripts/generate-llms.mjs --check
+```
+
+**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/index_lifecycle.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"schema_version":1,"seed":8,"requests":[{"start":{"request_id":1,"started_at":1,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"create","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":2,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":2,"started_at":3,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"write","action":{"kind":"insert_node","id":1,"label":"Doc","properties":{"rank":{"kind":"i64","value":7}}}}},"end":{"finished_at":4,"commit_sequence":1,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":3,"started_at":5,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"build","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":6,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":4,"started_at":7,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"activate","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":8,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":5,"started_at":9,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":1,"action":{"domain":"read","action":{"action":"point","kind":"node","id":1}}},"end":{"finished_at":10,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"entities","value":[{"kind":"node","id":1}]}}}},{"start":{"request_id":6,"started_at":11,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"drop","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":12,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}}]}
+```
+
+**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/unsupported_schema.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"schema_version":4,"seed":8,"requests":[]}
+```
+
+**File**: `crates/db-testkit/fuzz/fuzz_targets/stateful_action_trace.rs` (modified, +1/-4)
+```diff
+@@ -6,12 +6,9 @@ use helix_db_testkit::trace::ReplayTrace;
+ use libfuzzer_sys::fuzz_target;
+ 
+ fuzz_target!(|data: &[u8]| {
+-    let Ok(trace) = serde_json::from_slice::<ReplayTrace>(data) else {
++    let Ok(trace) = ReplayTrace::from_json(data) else {
+         return;
+     };
+-    trace
+-        .validate()
+-        .expect("deserialized replay traces must satisfy their lifecycle contract");
+     let encoded = trace
+         .to_json()
+         .expect("validated replay trace must serialize");
+```
+
+**File**: `crates/db-testkit/src/trace.rs` (modified, +20/-0)
+```diff
+@@ -438,6 +438,26 @@ mod tests {
+         assert_eq!(decoded.seed(), StableSeed::new(8));
+     }
+ 
++    /// The fuzz target returns early on input `from_json` rejects, so a seed
++    /// that stops parsing would silently stop covering lifecycle validation.
++    #[test]
++    fn fuzz_seeds_keep_reaching_the_validation_they_cover() {
++        let lifecycle = ReplayTrace::from_json(include_bytes!(
++            "../fuzz/corpus/stateful_action_trace/index_lifecycle.json"
++        ))
++        .unwrap();
++        assert_eq!(lifecycle.requests().len(), 6);
++
++        let error = ReplayTrace::from_json(include_bytes!(
++            "../fuzz/corpus/stateful_action_trace/unsupported_schema.json"
++        ))
++        .unwrap_err();
++        assert!(
++            matches!(&error, TestkitError::TraceViolation(message) if message == "unsupported trace schema 4"),
++            "{error}"
++        );
++    }
++
+     #[test]
+     fn validation_rejects_duplicate_ids_bad_clocks_and_failed_commits() {
+         let first = RequestTrace {
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/soak_tests.rs` (modified, +13/-4)
+```diff
+@@ -64,7 +64,7 @@ use crate::encoding::v2::values::{decode_partition_mapping, decode_statistics_en
+ use crate::index_lifecycle::text::statistics::present_contribution;
+ use crate::index_lifecycle::work::{TextPartition, TextStatisticsContribution};
+ use crate::index_lifecycle::{ActiveIndexHandle, VectorPhysicalLayout};
+-use crate::HelixDB;
++use crate::{HelixDB, HelixDbError};
+ 
+ const TENANTS: [&str; 4] = ["ta", "tb", "tc", "td"];
+ const VOCABULARY: [&str; 8] = [
+@@ -163,6 +163,7 @@ struct Counters {
+     ops: [AtomicU64; OPS.len()],
+     chains: [AtomicU64; 6],
+     write_conflicts: AtomicU64,
++    write_stale_indexes: AtomicU64,
+     write_backpressure: AtomicU64,
+     strong_vector_checks: AtomicU64,
+     strong_text_checks: AtomicU64,
+@@ -314,8 +315,9 @@ pub(super) fn env_or(name: &str, default: u64) -> u64 {
+         .unwrap_or(default)
+ }
+ 
+-/// Executes `request` as a client would: conflicts and index backpressure
+-/// retry; anything else fails the soak.
++/// Executes `request` as a client would: conflicts, index backpressure, and
++/// writes that lost their commit to an index drop retry; anything else fails
++/// the soak.
+ async fn execute(
+     db: &HelixDB,
+     counters: &Counters,
+@@ -327,6 +329,11 @@ async fn execute(
+             Err(error) if error.is_transaction_conflict() => {
+                 counters.write_conflicts.fetch_add(1, Ordering::Relaxed);
              }
-@@ -651,7 +652,7 @@ async fn referenced_text_blobs_reads_legacy_manifests_the_migration_fixtures_wri
-         .await
-         .unwrap()
-         .expect("a non-empty fixture produces a manifest");
--        let key = crate::search::make_text_index_manifest_key_scoped(scope, &name);
-+        let key = storage_keys::manifest_key(scope, &name);
-         raw.put(
-             &key,
-             crate::encoding::v2::legacy::text::manifest::encode_for_contract(&manifest).unwrap(),
-@@ -693,10 +694,7 @@ async fn referenced_text_blobs_rejects_an_undecodable_page_or_legacy_manifest_in
-     let rows = scopes().into_iter().flat_map(|scope| {
-         [
-             (scope, page_key(scope, root(1, 1, 1), 0)),
--            (
--                scope,
--                crate::search::make_text_index_manifest_key_scoped(scope, "fts:garbage"),
--            ),
-+            (scope, storage_keys::manifest_key(scope, "fts:garbage")),
-         ]
-     });
-     for (scope, key) in rows {
++            // A commit conflict whose cause was a drop of an index the write
++            // maintains. Nothing committed, and a retry reads the new catalog.
++            Err(HelixDbError::StaleIndexGeneration { .. }) => {
++                counters.write_stale_indexes.fetch_add(1, Ordering::Relaxed);
++            }
+             Err(error) if error.is_index_backpressure() => {
+                 counters.write_backpressure.fetch_add(1, Ordering::Relaxed);
+                 tokio::time::sleep(Duration::from_millis(5)).await;
+@@ -2006,12 +2013,14 @@ async fn soak(seed: u64, phase: Duration) {
+         .map(Counters::get)
+         .collect::<Vec<_>>();
+     println!(
+-        "{context}: ops {ops:?} chains {chains:?} write conflicts {} write 429s {} \
++        "{context}: ops {ops:?} chains {chains:?} write conflicts {} \
++         write stale indexes {} write 429s {} \
+          strong vector checks {} strong text checks {} eventual checks {} read 429s {} \
+          graph checks {} \
+          L0 compactions {} ({} while pending) last-run compactions {} ({} while pending) \
+          builds {:?} publication {totals:?}",
+         Counters::get(&counters.write_conflicts),
++        Counters::get(&counters.write_stale_indexes),
+         Counters::get(&counters.write_backpressure),
+         Counters::get(&counters.strong_vector_checks),
+         Counters::get(&counters.strong_text_checks),
 ```
 
 ---
 
-### Incident Patch 2: `f713b430` (2026-12-19)
-**Commit Message**: Fix hybrid search review findings
+### Incident Patch 2: `af929074` (2026-12-21)
+**Commit Message**: Make the policy fixture arithmetic exact on every distance kernel
 
-**File**: `crates/db/src/execution/interpreter/access/hybrid_search.rs` (modified, +16/-10)
-```diff
-@@ -6,7 +6,10 @@
- //! - **Bounds.** Each arm `k` and the fused `limit` are evaluated once.
- //!   `k` must be at most [`ir::MAX_SEARCH_RESULT_COUNT`] and `limit` at most
- //!   the sum of both `k`s; a value bound through a parameter that breaks either
--//!   rule fails with [`HelixDbError::Query`]. Nothing is clamped.
-+//!   rule fails with the same [`error::PlannerError::InvalidHybridSearch`] a
-+//!   literal gets (`invalid_search_result_count`, HTTP 400). A parameter that
-+//!   is not a positive integer fails like the single searches. Nothing is
-+//!   clamped.
- //! - **Demand isolation.** Each arm ranks exactly its own `k` results; the
- //!   downstream demand and `limit` only truncate the fused list, so a later
- //!   `limit(1)` returns the best fused row, not the best row of one arm.
-@@ -36,7 +39,7 @@ use std::collections::BTreeSet;
- use std::num::NonZeroUsize;
- use std::sync::Arc;
- 
--use helix_planner::{ir, properties};
-+use helix_planner::{error, ir, properties};
- 
- use super::super::{ElementRef, ExecutionContext, ExecutionRow, ExecutionValue};
- use super::search::{RestrictedTextSearchRead, RestrictedVectorSearchRead, SearchReadLimit};
-@@ -231,8 +234,10 @@ impl ExecutionContext<'_> {
-         let arms = arm_ks.iter().map(|k| k.get()).sum::<usize>();
-         let limit = self.search_limit(plan.limit()).await?.get();
-         if limit > arms {
--            return Err(HelixDbError::Query(
--                ir::HybridSearchPlanError::LimitExceedsArms { limit, arms }.to_string(),
-+            return Err(HelixDbError::Planner(
-+                error::PlannerError::InvalidHybridSearch(
-+                    ir::HybridSearchPlanError::LimitExceedsArms { limit, arms },
-+                ),
-             ));
-         }
-         Ok(HybridSearchBounds { arm_ks, limit })
-@@ -241,12 +246,13 @@ impl ExecutionContext<'_> {
-     async fn hybrid_arm_k(&self, arm: ir::RankArmRef<'_>) -> Result<NonZeroUsize> {
-         let k = self.search_limit(arm.k()).await?;
-         if k.get() > ir::MAX_SEARCH_RESULT_COUNT {
--            return Err(HelixDbError::Query(
--                ir::HybridSearchPlanError::ArmCountExceeded {
--                    kind: arm.kind(),
--                    actual: k.get(),
--                }
--                .to_string(),
-+            return Err(HelixDbError::Planner(
-+                error::PlannerError::InvalidHybridSearch(
-+                    ir::HybridSearchPlanError::ArmCountExceeded {
-+                        kind: arm.kind(),
-+                        actual: k.get(),
-+                    },
-+                ),
-             ));
-         }
-         Ok(k)
-```
+The fixture's 23-bit components let NEON, SSE and AVX kernels round dot
+products and squared distances differently from the scalar kernel, so the
+pinned score bits held on one CPU only (scalar vs NEON already differed for
+cosine and Euclidean). Components are now multiples of 2^-7 in [-1, 1), so
+every product and partial sum is exact in any summation order and cosine
+norms are kernel-independent by contract. The layer draw keeps its 24-bit
+state so layers are unchanged. The mode-and-dial pins also expose adaptive
+bypass expansions.
 
-**File**: `crates/db/src/execution/interpreter/access/tests/hybrid_search.rs` (modified, +56/-10)
+**File**: `crates/db/tests/unit/vector/search.rs` (modified, +145/-96)
 ```diff
-@@ -12,6 +12,7 @@ use std::num::NonZeroU64;
- use helix_ast::expr::StreamBound;
- use helix_ast::hybrid::{HybridTextArm, HybridVectorArm, RrfK};
- use helix_ast::{batch, query, traversal, value};
-+use helix_planner::error::PlannerError;
+@@ -1098,17 +1098,38 @@ const POLICY_FIXTURE_NODES: u64 = 300;
+ /// Component count of every policy fixture vector.
+ const POLICY_FIXTURE_DIMENSION: usize = 16;
  
- use super::support::*;
- use crate::error::{HelixDbError, IndexBackpressureResource};
-@@ -1228,22 +1229,37 @@ async fn parameter_bounds_are_checked_when_read() {
-         .expect_err("a zero k past the window");
-     assert!(matches!(error, HelixDbError::Query(_)), "{error:?}");
- 
--    for (shape, params) in [
-+    // Breaking a hybrid count rule fails with the typed error a literal gets;
-+    // a value that is not a positive integer fails like the single searches.
-+    let vk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
-+        kind: catalog::SearchIndexKind::Vector,
-+        actual: 801,
-+    };
-+    let tk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
-+        kind: catalog::SearchIndexKind::Text,
-+        actual: 801,
-+    };
-+    let limit_8 = ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 };
-+    for (shape, params, hybrid) in [
-         (
-             "vector k above 800",
-             [("vk", int(801)), ("tk", int(4)), ("limit", int(5))],
-+            Some(&vk_801),
-         ),
-         (
-             "text k above 800",
-             [("vk", int(3)), ("tk", int(801)), ("limit", int(5))],
-+            Some(&tk_801),
-         ),
-         (
-             "zero k",
-             [("vk", int(0)), ("tk", int(4)), ("limit", int(1))],
-+            None,
-         ),
-         (
-             "limit above the arms",
-             [("vk", int(3)), ("tk", int(4)), ("limit", int(8))],
-+            Some(&limit_8),
-         ),
-         (
-             "non-integer limit",
-@@ -1252,15 +1268,26 @@ async fn parameter_bounds_are_checked_when_read() {
-                 ("tk", int(4)),
-                 ("limit", query::QueryValue::String("5".into())),
-             ],
-+            None,
-         ),
-     ] {
-         let error = query_hits(&db, search(), strong, &params)
-             .await
-             .expect_err(shape);
--        assert!(
--            matches!(error, HelixDbError::Query(_)),
--            "{shape}: {error:?}"
--        );
-+        match hybrid {
-+            Some(expected) => assert!(
-+                matches!(
-+                    &error,
-+                    HelixDbError::Planner(PlannerError::InvalidHybridSearch(actual))
-+                        if actual == expected
-+                ),
-+                "{shape}: {error:?}"
-+            ),
-+            None => assert!(
-+                matches!(error, HelixDbError::Query(_)),
-+                "{shape}: {error:?}"
-+            ),
-+        }
-     }
-     let error = query_hits(&db, search(), strong, &[("vk", int(3)), ("tk", int(4))])
-         .await
-@@ -1795,18 +1822,26 @@ async fn within_parameters_are_read_only_for_a_non_empty_input() {
-         .await
-         .expect_err("a zero k past the window");
-     assert!(matches!(error, HelixDbError::Query(_)), "{error:?}");
--    for (shape, params) in [
-+    let vk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
-+        kind: catalog::SearchIndexKind::Vector,
-+        actual: 801,
-+    };
-+    let limit_8 = ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 };
-+    for (shape, params, hybrid) in [
-         (
-             "vector k above 800",
-             [("vk", int(801)), ("tk", int(4)), ("limit", int(5))],
-+            Some(&vk_801),
-         ),
-         (
-             "zero k",
-             [("vk", int(3)), ("tk", int(0)), ("limit", int(1))],
-+            None,
-         ),
-         (
-             "limit above the arms",
-             [("vk", int(3)), ("tk", int(4)), ("limit", int(8))],
-+            Some(&limit_8),
-         ),
-         (
-             "non-integer k",
-@@ -1815,15 +1850,26 @@ async fn within_parameters_are_read_only_for_a_non_empty_input() {
-                 ("tk", int(4)),
-                 ("limit", int(5)),
-             ],
-+            None,
-         ),
-     ] {
-         let error = query_hits(&db, search(docs()), strong, &params)
-             .await
-             .expect_err(shape);
--        assert!(
--            matches!(error, HelixDbError::Query(_)),
--            "{shape}: {error:?}"
--        );
-+        match hybrid {
-+            Some(expected) => assert!(
-+                matches!(
-+                    &error,
-+                    HelixDbError::Planner(PlannerError::InvalidHybridSearch(actual))
-+                        if actual == expected
-+                ),
-+                "{shape}: {error:?}"
-+            ),
-+            None => assert!(
-+                matches!(error, HelixDbError::Query(_)),
-+                "{shape}: {error:?}"
-+            ),
-+        }
-     }
-     let error = query_hits(
-         &db,
-```
-
-**File**: `crates/db/tests/production_contracts/hybrid_search.rs` (modified, +16/-8)
-```diff
-@@ -4,9 +4,10 @@
- //! runs. A hybrid step returns exactly the reciprocal rank fusion of the
- //! vector and BM25 searches it names, as those searches answer in the same
- //! request: rows carry `$rrf_score`, plus `$distance` / `$score` from the arms
--//! that found them, in sorted key order. Literal counts fail planning with the
--//! search result-count codes; the same counts bound through parameters fail
--//! with `invalid_query` when they are read. Tenant-scoped indexes created
-+//! that found them, in sorted key order. Counts that break the hybrid count
-+//! rules fail with `invalid_search_result_count`, whether literal or bound
-+//! through parameters; a parameter that is not a positive integer fails with
-+//! `invalid_query` like the single searches. Tenant-scoped indexes created
- //! through DDL partition both arms, and results survive a disk reopen.
- 
- use std::collections::BTreeMap;
-@@ -556,9 +557,10 @@ async fn bindings_after_a_hybrid_step_project_its_scores() {
-     db.close().await.expect("hybrid fixture closes");
+-/// Deterministic xorshift vector with components in `[-1, 1)`.
+-fn policy_fixture_vector(seed: u64) -> Vec<f32> {
++/// Deterministic xorshift states, one per fixture vector component.
++fn policy_fixture_states(seed: u64) -> impl Iterator<Item = u64> {
+     let mut state = seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) | 1;
+-    (0..POLICY_FIXTURE_DIMENSION)
+-        .map(|_| {
+-            state ^= state << 13;
+-            state ^= state >> 7;
+-            state ^= state << 17;
+-            (state >> 40) as f32 / (1_u64 << 23) as f32 - 1.0
+-        })
+-        .collect()
++    (0..POLICY_FIXTURE_DIMENSION).map(move |_| {
++        state ^= state << 13;
++        state ^= state >> 7;
++        state ^= state << 17;
++        state
++    })
++}
++
++/// Deterministic xorshift vector whose components are multiples of `2^-7` in
++/// `[-1, 1)`: the top 8 bits of each state.
++///
++/// The coarse grid keeps every kernel's arithmetic exact, so pinned scores do
++/// not depend on which distance kernel the CPU selects: a component product,
++/// squared difference or absolute difference is a multiple of `2^-14` below 4,
++/// so every partial sum of 16 of them is a multiple of `2^-14` below `2^6` and
++/// fits the 24-bit f32 significand. Scalar, SSE, AVX, NEON and FMA kernels then
++/// all return the exact dot product, squared Euclidean or Manhattan distance,
++/// in any summation order. Cosine norms are bit-identical on every kernel by
++/// contract (see `Cosine::norm_no_header`), and the remaining cosine steps are
++/// single correctly rounded operations.
++fn policy_fixture_vector(seed: u64) -> Vec<f32> {
++    let vector = policy_fixture_states(seed)
++        .map(|state| (state >> 56) as f32 / 128.0 - 1.0)
++        .collect::<Vec<_>>();
++    assert!(
++        vector.iter().any(|component| *component != 0.0),
++        "fixture vectors must have a cosine norm"
++    );
++    vector
  }
  
--/// The source and prefiltered forms share one validation contract: literal
--/// counts fail planning with the search result-count codes, and the same
--/// counts bound through parameters fail with `invalid_query` when read.
-+/// The source and prefiltered forms share one validation contract: counts
-+/// that break the hybrid count rules fail with `invalid_search_result_count`,
-+/// whether literal (at planning) or bound through parameters (when read). A
-+/// parameter that is not a positive integer fails with `invalid_query`.
- #[tokio::test]
- async fn hybrid_counts_fail_with_the_search_result_count_codes() {
-     let db = open_seeded("hybrid-count-errors", None).await;
-@@ -667,9 +669,15 @@ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
+ /// Builds one dense graph whose topology depends only on `D` and the seeds.
+@@ -1133,7 +1154,12 @@ async fn policy_fixture_index<D: Distance + 'static>(db: &Db, name: &str) -> Vec
+         let txn = db.begin(IsolationLevel::Snapshot).unwrap();
+         let measured = MeasuredVectorTransaction::new(&txn);
+         for &node_id in chunk {
+-            let uniform = (policy_fixture_vector(node_id + 1_000_000)[0] + 1.0) / 2.0;
++            // A 24-bit draw: on the coarse component grid a zero draw, and so a
++            // clamped, very tall layer, would be likely across 300 nodes.
++            let uniform = policy_fixture_states(node_id + 1_000_000)
++                .next()
++                .map(|state| (state >> 40) as f32 / (1_u64 << 24) as f32)
++                .unwrap();
+             index
+                 .insert_with_measured_transaction(
+                     &measured,
+@@ -1168,6 +1194,7 @@ struct PolicyFixtureOutcome {
+     simhash_filtered: usize,
+     pre_simhash_sample_dropped: usize,
+     simhash_passed_after_sampling: usize,
++    simhash_bypass_expansions: usize,
+     /// FNV-1a over every non-timing [`SearchStats`] field of every query.
+     counter_digest: u64,
+ }
+@@ -1271,6 +1298,7 @@ async fn policy_fixture_outcome<D: Distance>(
+         simhash_filtered: 0,
+         pre_simhash_sample_dropped: 0,
+         simhash_passed_after_sampling: 0,
++        simhash_bypass_expansions: 0,
+         counter_digest: 0xcbf2_9ce4_8422_2325,
+     };
+     for query in policy_fixture_queries() {
+@@ -1286,6 +1314,7 @@ async fn policy_fixture_outcome<D: Distance>(
+         outcome.pre_simhash_sample_dropped += stats.pre_simhash_sample_dropped;
+         outcome.simhash_passed_after_sampling += stats.simhash_passed_after_sampling;
+         outcome.counter_digest = policy_fixture_counter_digest(outcome.counter_digest, &stats);
++        outcome.simhash_bypass_expansions += stats.simhash_bypass_expansions;
+     }
+     txn.rollback();
+     outcome
+@@ -1342,27 +1371,27 @@ async fn cosine_layer0_search_is_pinned_in_every_mode() {
+         [
              (
-                 "vector k above 800",
-                 [int(801), int(4), int(5)],
--                QueryErrorCode::InvalidQuery,
-+                QueryErrorCode::InvalidSearchResultCount,
-                 "hybrid search vector k must be at most 800, got 801",
+                 SimHashMode::Off,
+-                1_089_501_290_647_051_217,
+-                5_287,
++                5_869_749_692_236_373_293,
++                5_282,
+                 0,
+                 0,
+-                5_267
++                5_262
              ),
-+            (
-+                "text k above 800",
-+                [int(4), int(801), int(5)],
-+                QueryErrorCode::InvalidSearchResultCount,
-+                "hybrid search text k must be at most 800, got 801",
-+            ),
              (
-                 "zero text k",
-                 [int(4), int(0), int(1)],
-@@ -679,7 +687,7 @@ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
-             (
-                 "limit above the arms",
-                 [int(4), int(5), int(10)],
--                QueryErrorCode::InvalidQuery,
-+                QueryErrorCode::InvalidSearchResultCount,
-                 "hybrid search limit must be at most the 9 results its arms return, got 10",
+                 SimHashMode::Always,
+-                2_326_734_444_087_506_598,
+-                209,
+-                1_581,
+-                1_595,
+-                189
++                24_579_540_848_743_201,
++                229,
++                1_777,
++                1_753,
++                209
              ),
              (
-```
-
-**File**: `crates/planner/src/ir/index/hybrid_search.rs` (modified, +8/-6)
-```diff
-@@ -467,19 +467,21 @@ impl RestrictedHybridSearchPlan {
- /// Invalid hybrid search plan.
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub enum HybridSearchPlanError {
--    /// A literal arm `k` is above [`ir::MAX_SEARCH_RESULT_COUNT`].
-+    /// An arm `k` is above [`ir::MAX_SEARCH_RESULT_COUNT`]: a literal at
-+    /// planning, or a parameter when the interpreter reads it.
-     ArmCountExceeded {
-         /// The arm.
-         kind: catalog::SearchIndexKind,
--        /// Its literal `k`.
-+        /// Its `k`.
-         actual: usize,
-     },
--    /// A literal `limit` is above what the arms can return.
-+    /// A `limit` is above what the arms can return: a literal at planning, or
-+    /// a parameter when the interpreter reads it.
-     LimitExceedsArms {
--        /// The literal limit.
-+        /// The limit.
-         limit: usize,
--        /// Literal arm `k`s summed, counting an expression `k` as
--        /// [`ir::MAX_SEARCH_RESULT_COUNT`].
-+        /// Arm `k`s summed. At planning, an expression `k` counts as
-+        /// [`ir::MAX_SEARCH_RESULT_COUNT`]; when read, each is its value.
-         arms: usize,
-     },
-     /// The literal `limit` is zero.
-```
-
-**File**: `docker-image/tests/hybrid_contracts.py` (modified, +10/-2)
-```diff
-@@ -291,7 +291,7 @@ def check(client, model, phase):
- 
- 
- def check_rejections(client):
--    """Literal bounds fail at plan time; parameter-bound ones at run time."""
-+    """Count rules fail with 400 whether literal or bound; a parameter k of 0 is 500."""
-     query_vector, query_text = QUERIES[0]
-     rejected = [
-         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 801),
-@@ -304,7 +304,15 @@ def check_rejections(client):
-             "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
-                 dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
-             TEXT.of("body", query_text, 5), 5)},
--         {"k": 801}, 500, "invalid_query"),
-+         {"k": 801}, 400, "invalid_search_result_count"),
-+        ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 5),
-+                                       TEXT.of("body", query_text, 5), dsl.Expr.param("limit"))},
-+         {"limit": 11}, 400, "invalid_search_result_count"),
-+        ({"h": G().hybrid_search_nodes(
-+            "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
-+                dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
-+            TEXT.of("body", query_text, 5), 5)},
-+         {"k": 0}, 500, "invalid_query"),
-     ]
-     for traversals, parameters, status, code in rejected:
-         try:
-```
-
-**File**: `docs/database/helix-db/query-guides/hybrid-search.mdx` (modified, +5/-5)
-```diff
-@@ -601,12 +601,12 @@ latest writes.
- 
- | Code | Cause |
- | --- | --- |
--| `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
--| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
--| `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
-+| `invalid_search_result_count` | An arm `k` is above 800, or `limit` is above the arms' `k` summed, whether written literally or bound through a parameter (at planning, a parameter `k` counts as 800). Also a literal `k` or `limit` of 0 |
-+| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not a positive integer, such as a string, a float or a negative number |
-+| `invalid_query` | A parameter `k` or `limit` is 0, negative or not an integer; a query text or query vector parameter has the wrong type or shape; or a partitioned index is searched without a tenant value |
- | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
--| `invalid_search_tenant_value` | The tenant value is `null` |
--| `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
-+| `invalid_search_tenant_value` | A literal tenant value is `null`. A tenant parameter bound to `null` matches no tenant and returns no hits |
-+| `invalid_search_input` | A literal query text or query vector has the wrong shape, such as a number for the text |
- | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
- | `index_not_found` | Either index is missing or not active yet |
- | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
-```
-
-**File**: `docs/llms-full.txt` (modified, +5/-5)
-```diff
-@@ -10265,12 +10265,12 @@ latest writes.
- 
- | Code | Cause |
- | --- | --- |
--| `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
--| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
--| `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
-+| `invalid_search_result_count` | An arm `k` is above 800, or `limit` is above the arms' `k` summed, whether written literally or bound through a parameter (at planning, a parameter `k` counts as 800). Also a literal `k` or `limit` of 0 |
-+| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not a positive integer, such as a string, a float or a negative number |
-+| `invalid_query` | A parameter `k` or `limit` is 0, negative or not an integer; a query text or query vector parameter has the wrong type or shape; or a partitioned index is searched without a tenant value |
- | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
--| `invalid_search_tenant_value` | The tenant value is `null` |
--| `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
-+| `invalid_search_tenant_value` | A literal tenant value is `null`. A tenant parameter bound to `null` matches no tenant and returns no hits |
-+| `invalid_search_input` | A literal query text or query vector has the wrong shape, such as a number for the text |
- | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
- | `index_not_found` | Either index is missing or not active yet |
- | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
+                 SimHashMode::Adaptive,
+-                1_089_501_290_647_051_217,
+-                3_232,
+-                1_945,
+-                1_964,
+-                3_212
++                5_869_749_692_236_373_293,
++               
 ```
 
 ---
 
-### Incident Patch 3: `8e469172` (2026-12-19)
-**Commit Message**: Polish hybrid search parity fixtures, docs and smoke contracts
+### Incident Patch 3: `36abfd89` (2026-12-22)
+**Commit Message**: test: stop the trace fuzz target from failing on traces it should reject
 
-**File**: `crates/ast/src/error_code.rs` (modified, +2/-2)
+**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/index_lifecycle.json` (added, +1/-0)
 ```diff
-@@ -46,8 +46,8 @@ pub enum QueryErrorCode {
-     InvalidSearchTenant,
-     /// A search tenant value has the wrong shape.
-     InvalidSearchTenantValue,
--    /// A search result count is zero or above the search maximum, or a hybrid
--    /// limit exceeds its arms.
-+    /// A search result count is zero, a hybrid arm `k` is above 800, or a
-+    /// hybrid limit exceeds its arms' counts summed.
-     InvalidSearchResultCount,
-     /// A search result-count expression has the wrong shape.
-     InvalidSearchResultCountExpression,
+@@ -0,0 +1 @@
++{"schema_version":1,"seed":8,"requests":[{"start":{"request_id":1,"started_at":1,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"create","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":2,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":2,"started_at":3,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"write","action":{"kind":"insert_node","id":1,"label":"Doc","properties":{"rank":{"kind":"i64","value":7}}}}},"end":{"finished_at":4,"commit_sequence":1,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":3,"started_at":5,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"build","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":6,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":4,"started_at":7,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"activate","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":8,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":5,"started_at":9,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":1,"action":{"domain":"read","action":{"action":"point","kind":"node","id":1}}},"end":{"finished_at":10,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"entities","value":[{"kind":"node","id":1}]}}}},{"start":{"request_id":6,"started_at":11,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"drop","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":12,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}}]}
 ```
 
-**File**: `docker-image/tests/hybrid_contracts.py` (modified, +11/-9)
+**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/unsupported_schema.json` (added, +1/-0)
 ```diff
-@@ -187,13 +187,13 @@ def add_docs(client, model, rng, count):
-         model.docs += [result[name][0]["$id"] for name in names]
- 
- 
--def add_links(client, model, rng, count):
-+def add_links(client, model, rng, count, first_key):
-     for start in range(0, count, 50):
-         batch = dsl.write_batch()
-         for offset in range(min(50, count - start)):
-             source, target = rng.choice(model.docs), rng.choice(model.docs)
-             batch = batch.var_as(f"e{offset}", G().n(source).add_e(
--                "Link", target, record_props(rng, start + offset)))
-+                "Link", target, record_props(rng, first_key + start + offset)))
-         client.write(batch.returning([]))
- 
- 
-@@ -296,21 +296,23 @@ def check_rejections(client):
-     rejected = [
-         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 801),
-                                        TEXT.of("body", query_text, 5), 5)},
--         None, "invalid_search_result_count"),
-+         None, 400, "invalid_search_result_count"),
-         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 5),
-                                        TEXT.of("body", query_text, 5), 11)},
--         None, "invalid_search_result_count"),
-+         None, 400, "invalid_search_result_count"),
-         ({"h": G().hybrid_search_nodes(
-             "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
-                 dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
-             TEXT.of("body", query_text, 5), 5)},
--         {"k": 801}, "invalid_query"),
-+         {"k": 801}, 500, "invalid_query"),
-     ]
--    for traversals, parameters, code in rejected:
-+    for traversals, parameters, status, code in rejected:
-         try:
-             client.read(traversals, parameters)
-         except Rejected as error:
--            assert code in json.dumps(error.body), f"expected {code}: {error.status} {error.body}"
-+            assert (error.status == status and isinstance(error.body, dict)
-+                    and error.body.get("error") == code), \
-+                f"expected {status} {code}: {error.status} {error.body}"
-         else:
-             raise AssertionError(f"expected {code} for {parameters}")
- 
-@@ -356,11 +358,11 @@ def main():
- 
-         # Half the data exists before the builds, so the backfill indexes it.
-         add_docs(client, model, rng, args.docs // 2)
--        add_links(client, model, rng, args.links // 2)
-+        add_links(client, model, rng, args.links // 2, 0)
-         create_indexes(client, INDEX_SPECS)
-         # The rest goes through the write path and the publisher.
-         add_docs(client, model, rng, args.docs - args.docs // 2)
--        add_links(client, model, rng, args.links - args.links // 2)
-+        add_links(client, model, rng, args.links - args.links // 2, args.links // 2)
-         add_reader(client, model, rng)
-         before = check(client, model, "after writes")
-         check_rejections(client)
+@@ -0,0 +1 @@
++{"schema_version":4,"seed":8,"requests":[]}
 ```
 
-**File**: `docs/database/helix-db/query-guides/error-handling.mdx` (modified, +1/-1)
+**File**: `crates/db-testkit/fuzz/fuzz_targets/stateful_action_trace.rs` (modified, +1/-4)
 ```diff
-@@ -271,7 +271,7 @@ to address the failure. Each code has one HTTP status at every boundary, except
- | `unsupported_planning_equality_parameter` | An equality parameter cannot be represented by the selected index. | 400 | After changing the parameter value | Yes |
- | `invalid_search_tenant` | A tenant was supplied for an unscoped search index, or a hybrid search's indexes are not partitioned by the same tenant property. | 400 | After fixing tenant usage | Yes |
- | `invalid_search_tenant_value` | A search tenant value has the wrong shape. | 400 | After fixing the value | Yes |
--| `invalid_search_result_count` | A search result count is zero or above the search maximum, or a hybrid search `limit` exceeds its arms' counts summed. | 400 | After using a count in range | Yes |
-+| `invalid_search_result_count` | A search result count is zero, a hybrid arm `k` is above 800, or a hybrid search `limit` exceeds its arms' counts summed. | 400 | After using a count in range | Yes |
- | `invalid_search_result_count_expression` | A search result-count expression has the wrong shape. | 400 | After fixing the expression | Yes |
- | `invalid_search_input` | A text or vector search input has the wrong shape. | 400 | After fixing the input | Yes |
- | `invalid_grep_pattern` | A grep pattern is malformed, over 4 KiB, not a string, or can match the empty string. | 400 | After fixing the pattern | Yes |
+@@ -6,12 +6,9 @@ use helix_db_testkit::trace::ReplayTrace;
+ use libfuzzer_sys::fuzz_target;
+ 
+ fuzz_target!(|data: &[u8]| {
+-    let Ok(trace) = serde_json::from_slice::<ReplayTrace>(data) else {
++    let Ok(trace) = ReplayTrace::from_json(data) else {
+         return;
+     };
+-    trace
+-        .validate()
+-        .expect("deserialized replay traces must satisfy their lifecycle contract");
+     let encoded = trace
+         .to_json()
+         .expect("validated replay trace must serialize");
 ```
 
-**File**: `docs/database/helix-db/query-guides/hybrid-search.mdx` (modified, +2/-1)
+**File**: `crates/db-testkit/src/trace.rs` (modified, +20/-0)
 ```diff
-@@ -602,14 +602,15 @@ latest writes.
- | Code | Cause |
- | --- | --- |
- | `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
--| `invalid_search_result_count_expression` | `limit` is a constant that is not an integer |
-+| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
- | `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
- | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
- | `invalid_search_tenant_value` | The tenant value is `null` |
- | `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
- | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
- | `index_not_found` | Either index is missing or not active yet |
- | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
-+| `invalid_query_json` | `rrf_k` is outside 1 to 4,294,967,295 |
+@@ -438,6 +438,26 @@ mod tests {
+         assert_eq!(decoded.seed(), StableSeed::new(8));
+     }
  
- When both arms fail while running, the vector arm's error is returned. See
- [Error handling](/database/helix-db/query-guides/error-handling) for every code.
-```
-
-**File**: `docs/learn/ai-memory/long-term-memory-for-ai-agents.mdx` (modified, +6/-5)
-```diff
-@@ -194,8 +194,9 @@ flowchart TD
-    user, and lifecycle filters to every memory reached, include earlier versions only when
-    the question asks for history, and keep traversal depth bounded.
- 5. **Fuse and rerank.** Merge the vector and keyword lists, for example with reciprocal
--   rank fusion as in [hybrid search](/learn/full-text-search/hybrid-search), then adjust
--   by salience, recency, and relationship type.
-+   rank fusion as in [hybrid search](/learn/full-text-search/hybrid-search), or natively
-+   with a [hybrid search](/database/helix-db/query-guides/hybrid-search) step. Then
-+   adjust by salience, recency, and relationship type.
- 6. **Assemble context.** Include the profile, the top memories with their sources, and
-    supporting chunks within a token budget, without embeddings.
- 
-@@ -235,9 +236,9 @@ edges in one [labeled property graph](/database/helix-db/core-concepts/data-mode
-   edges, and the old version's invalidation consistent. See
-   [guarantees](/database/helix-cloud/operate/guarantees).
- 
--A [hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and BM25 recall with
--reciprocal rank fusion inside the request. Salience, recency, and relationship
--reranking stay in the application.
-+A [hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector
-+and BM25 recall with reciprocal rank fusion inside the request. Salience, recency, and
-+relationship reranking stay in the application.
- 
- ## Frequently asked questions
- 
-```
-
-**File**: `docs/learn/ai-memory/what-is-ai-agent-memory.mdx` (modified, +5/-4)
-```diff
-@@ -167,11 +167,12 @@ search, so the requirements above can be met in one labeled
- 
- The recall pattern is to build the visible candidate set first with a graph traversal,
- then run [prefiltered](/database/helix-db/query-guides/prefiltering) vector and BM25
--search inside it, so a memory outside the set is never returned. Each request runs as one
--ACID transaction, so the traversal and both searches read the same snapshot. The
-+search inside it, so a memory outside the set is never returned. Each request runs as
-+one ACID transaction, so the traversal and both searches read the same snapshot. The
- application computes embeddings; HelixDB stores and indexes the vectors. A
--[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and BM25 results inside the candidate set
--with reciprocal rank fusion; reranking stays in the application.
-+[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and
-+BM25 results inside the candidate set with reciprocal rank fusion; reranking stays in
-+the application.
- 
- ## Frequently asked questions
- 
-```
-
-**File**: `docs/learn/ai-memory/what-is-graphrag.mdx` (modified, +8/-7)
-```diff
-@@ -209,16 +209,17 @@ beside the graph rather than in a separate system.
- Retrieval can traverse first and then search within the traversal. With
- [prefiltering](/database/helix-db/query-guides/prefiltering), the order is graph
- traversal, exact candidate membership, ranking, then top k, and a result outside the
--candidate set is never returned. A prefiltered search accepts up to 1,000,000 unique
--candidates and returns at most 800 results.
-+candidate set is never returned. A prefiltered vector or text search accepts up to
-+1,000,000 unique candidates and returns at most 800 results.
- [Traversals](/database/helix-db/query-guides/traversals) support bounded repeats and
- shortest paths for expansion.
- 
--Each request is one ACID transaction over a committed snapshot, so the traversals, vector
--searches, and text searches in a request read the same data. The application computes
--embeddings, and HelixDB stores and indexes the vectors. A
--[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and one BM25 search with reciprocal rank
--fusion; reranking, and fusing more lists, stay in the application.
-+Each request is one ACID transaction over a committed snapshot, so the traversals,
-+vector searches, and text searches in a request read the same data. The application
-+computes embeddings, and HelixDB stores and indexes the vectors. A
-+[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and
-+one BM25 search with reciprocal rank fusion; reranking, and fusing more lists, stay in
-+the application.
- 
- ## Frequently asked questions
- 
-```
-
-**File**: `docs/learn/ai-memory/what-is-rag.mdx` (modified, +3/-2)
-```diff
-@@ -202,8 +202,9 @@ search, so a RAG index can live in one labeled
-   chunks in one batch applies completely or not at all.
- 
- The application computes embeddings, and HelixDB stores and indexes the vectors. A
--[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and one BM25 search with reciprocal rank
--fusion inside the request; the application applies any reranking.
-+[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and
-+one BM25 search with reciprocal rank fusion inside the request; the application applies
-+any reranking.
- 
- ## Frequently asked questions
- 
++    /// The fuzz target returns early on input `from_json` rejects, so a seed
++    /// that stops parsing would silently stop covering lifecycle validation.
++    #[test]
++    fn fuzz_seeds_keep_reaching_the_validation_they_cover() {
++        let lifecycle = ReplayTrace::from_json(include_bytes!(
++            "../fuzz/corpus/stateful_action_trace/index_lifecycle.json"
++        ))
++        .unwrap();
++        assert_eq!(lifecycle.requests().len(), 6);
++
++        let error = ReplayTrace::from_json(include_bytes!(
++            "../fuzz/corpus/stateful_action_trace/unsupported_schema.json"
++        ))
++        .unwrap_err();
++        assert!(
++            matches!(&error, TestkitError::TraceViolation(message) if message == "unsupported trace schema 4"),
++            "{error}"
++        );
++    }
++
+     #[test]
+     fn validation_rejects_duplicate_ids_bad_clocks_and_failed_commits() {
+         let first = RequestTrace {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1474** (2026-12-22): Fix the two nightly failures and check the OpenAPI spec in CI (@xav-db)
+- **PR #1437** (2026-12-21): Search Euclidean and Manhattan vectors without neighbour sampling (HEL-1116) (@xav-db)
 - **PR #1436** (2026-12-20): Release Docker v0.0.23 and CLI 3.10.1 (@xav-db)
 - **PR #1435** (2026-12-21): db: storage primitives for dedicated-cluster backups and restores (@xav-db)
 - **PR #1434** (2026-12-20): Native hybrid search with reciprocal rank fusion (@xav-db)
 - **PR #1428** (2026-12-18): docs: update which sorts and filters a range index serves (@mintlify[bot])
-- **PR #1425** (2026-12-18): Correct the cypher_scaling guards that edge-pair point gets outgrew (@matthewsanetra)
-- **PR #1424** (2026-12-18): Plan index counts whose equality parameter has no value yet (@matthewsanetra)
 
 ---
 
@@ -2780,35 +2498,31 @@ Backup tests build manifest keys through `storage_keys` directly.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. db: keep the legacy text manifest scan prefix backups read
+## X. the two nightly failures and check the OpenAPI spec in CI
 
 **RULE**:
-When implementing operations in `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docker-image.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30313058`: db: keep the legacy text manifest scan prefix backups read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a32e6920`: the two nightly failures and check the OpenAPI spec in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docker-image.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub(crate) fn manifest_scan_prefix(scope: DataScope) -> Bytes {
-    data_metadata_key(scope, b"text_manifest:")
-}
-
-        assert_eq!(manifest_scan_prefix(scope).as_ref(), b"\xfftext_manifest:");
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - uses: docker/setup-buildx-action@v3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30313058` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a32e6920` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

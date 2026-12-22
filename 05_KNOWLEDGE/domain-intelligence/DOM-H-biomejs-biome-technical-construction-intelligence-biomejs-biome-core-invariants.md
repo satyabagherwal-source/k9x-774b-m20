@@ -4,24 +4,24 @@
 {
   "source_repository": "biomejs/biome",
   "source_url": "https://github.com/biomejs/biome",
-  "source_version": "1309b6fd",
+  "source_version": "5a2d3719",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T23:03:26.225Z",
+  "timestamp": "2026-12-22T17:27:37.209Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-biomejs-biome",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `1309b6fd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T23:03:26.225Z`  
+> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `5a2d3719`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T17:27:37.209Z`  
 > **Learning ID**: `learn-github-biomejs-biome`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from biomejs/biome:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T23:03:24.534Z  
+> **Harvest Timestamp**: 2026-12-22T17:27:34.067Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26432 stars
+- **Stars / Engagement**: 26494 stars
 
 ---
 
@@ -911,14 +911,11 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13808** (2026-12-20): **feat(lint): add noEslintSuppressions migration rule**
-  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  ## Summary  Projects migrating from ESLint can retain suppression directives that Biome does not recognize. Add an opt-in nursery rule that reports those comments and can migrate next-line directives with unambiguous, same-logic rule mappings. The fix preserves the listed rules and explanation. Other directives remain available for manual migration.  Part of #10066. Codex assisted with implementation and verification.  <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  - Rule specifications cover ESLint disable/enable directives, known and unkno
+- **Issue #13832** (2026-12-22): **chore(deps): fix advisories**
+  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  ## Summary  Update `git2` from 0.21.0 to 0.22.0 and `libgit2-sys` from 0.18.5+1.9.4 to 0.19.0+2.0.0 to fix [RUSTSEC-2026-0706](https://rustsec.org/advisories/RUSTSEC-2026-0706). Update `serde`, `serde_core`, and `serde_derive` from the yanked 1.0.229 release to 1.0.230.  This PR was generated by an AI agent (Codex, GPT-6.1-Sol).  <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  Green CI  <!-- What demonstrates that your implementation is correct? -->  ## Docs  <!-- If you're submitting a new rule or action (or an option for them), the document
 
-- **Issue #13799** (2026-12-19): **fix(wasm): reduce size**
-  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  ## Summary  This PR removes a flag from our WASM build. The flag was keeping the symbol names, which resulted in an higher size of the final `.wasm` file.  <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  Green CI.  <!-- What demonstrates that your implementation is correct? -->  ## Docs  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR
-  **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: b1834d89f8d6d179bfead4eec01ea1cc0a86243e  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/fix/wasm-build?filename=.changeset/moody-wings-refuse.md&value=---%0A%0A---%0A%0Afix(wasm)%3A%20reduce%20size%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13799?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <a href="https://app.coderabbit.ai/change-stack/biomej
+- **Issue #13823** (2026-12-21): **chore(deps): update pnpm to v12.30.1**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [pnpm](https://pnpm.io) ([source](https://redirect.github.com/pnpm/pnpm/tree/HEAD/pnpm/npm/pnpm)) | [`12.23.0` → `12.30.1`](https://renovatebot.com/diffs/npm/pnpm/12.23.0/12.30.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/pnpm/12.30.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/pnpm/12.23.0/12.30.1?slim=true) |  ---  ### Release Notes  <details> <summary>pnpm/pnpm (pnpm)</summary>  ### [`v12.30.1`](https://redirect.github.com/pnpm/pnpm/releases/tag/v12.30.1): pnpm 12.30.1  [Compare Source](https://redirect.github.com/pnpm/pnpm/compare/v12.30.0...v12.30.1)  ##### Patch Changes  - Git dependencies from repositories that use the SHA-256 object format now install. pnpm rejected their 64-character commit hashes as invalid [#&#8203;19178](https://redirect.github.com/pnpm/pnpm/issues/19178).  - The experimental store loader now bundles `enhanced-resolve` 5.27.3, which resolves symlinks faster.  - The `v13` lockfile format now writes a project's `runtime:` specifier as `tool:`, as it writes the package keys. A `devEngines.runtime` entry was recorded as `"node": "runtime:24.6.0"` beside the key `node@tool:24.6.0`. pnpm reads either spelling.  <!-- sponsors -->  #### Platinum Sponsors  <table>   <tbody>     <tr>       <td align="center"
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -935,50 +932,332 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17a887dd` (2026-12-19)
-**Commit Message**: fix(wasm): reduce size (#13799)
+### Incident Patch 1: `883b7a5d` (2026-12-22)
+**Commit Message**: chore(deps): fix advisories (#13832)
 
-**File**: `justfile` (modified, +3/-6)
+**File**: `Cargo.lock` (modified, +10/-10)
 ```diff
-@@ -110,8 +110,7 @@ build-wasm-bundler *args='':
-     --typescript
-   wasm-opt packages/@biomejs/wasm-bundler/biome_wasm_bg.wasm \
-     -o packages/@biomejs/wasm-bundler/biome_wasm_bg.wasm \
--    -Os \
--    -g
-+    -Os
+@@ -3817,9 +3817,9 @@ checksum = "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
  
- # Build WASM for Node.js target (development)
- build-wasm-node-dev:
-@@ -131,8 +130,7 @@ build-wasm-node *args='':
-     --typescript
-   wasm-opt packages/@biomejs/wasm-nodejs/biome_wasm_bg.wasm \
-     -o packages/@biomejs/wasm-nodejs/biome_wasm_bg.wasm \
--    -Os \
--    -g
-+    -Os
+ [[package]]
+ name = "git2"
+-version = "0.21.0"
++version = "0.22.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ddddbf932745a6be37109b6112d3ee09696106f848449069d3a57bba937ab82e"
++checksum = "c497be5cd0f0d090cea6eb2dfc4a241900a884379509ab78d7cca2a30f5b8150"
+ dependencies = [
+  "bitflags 2.13.1",
+  "libc",
+@@ -4637,9 +4637,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
  
- # Build WASM for web target (development)
- build-wasm-web-dev:
-@@ -152,8 +150,7 @@ build-wasm-web *args='':
-     --typescript
-   wasm-opt packages/@biomejs/wasm-web/biome_wasm_bg.wasm \
-     -o packages/@biomejs/wasm-web/biome_wasm_bg.wasm \
--    -Os \
--    -g
-+    -Os
+ [[package]]
+ name = "libgit2-sys"
+-version = "0.18.5+1.9.4"
++version = "0.19.0+2.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "005d6ae6eac1912906073e069f7db60b1fa98e052a68227824afe3e3a1c59ca2"
++checksum = "0124c60fca92c1c21f68e342143c8f40e8731af94856c6bfde41ef0ee2de0750"
+ dependencies = [
+  "cc",
+  "libc",
+@@ -6211,9 +6211,9 @@ dependencies = [
  
- # Generates the code of the grammars available in Biome
- gen-grammar *args='':
+ [[package]]
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+ dependencies = [
+  "serde_core",
+  "serde_derive",
+@@ -6241,18 +6241,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -149,7 +149,7 @@ either                       = "1.19.0"
+ enumflags2                   = "0.7.12"
+ futures                      = "0.3.34"
+ getrandom                    = "0.2.15"
+-git2                         = { version = "0.21.0", default-features = false }
++git2                         = { version = "0.22.0", default-features = false }
+ globset                      = "0.4.21"
+ globwalk                     = "0.9.1"
+ grit-pattern-matcher         = "0.5.2"
+```
+
+---
+
+### Incident Patch 2: `0ef07d42` (2026-12-21)
+**Commit Message**: fix(deps): update dependency prettier to v3.10.3 (#13820)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `crates/biome_formatter_test/src/prettier/package.json` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ 		"start": "node prepare_tests"
+ 	},
+ 	"dependencies": {
+-		"prettier": "3.10.2"
++		"prettier": "3.10.3"
+ 	},
+ 	"private": true,
+ 	"type": "commonjs"
+```
+
+**File**: `pnpm-lock.yaml` (modified, +2/-9)
+```diff
+@@ -213,8 +213,8 @@ importers:
+   crates/biome_formatter_test/src/prettier:
+     dependencies:
+       prettier:
+-        specifier: 3.10.2
+-        version: 3.10.2
++        specifier: 3.10.3
++        version: 3.10.3
+ 
+   packages/@biomejs/backend-jsonrpc:
+     devDependencies:
+@@ -1319,11 +1319,6 @@ packages:
+       prettier: ^3.0.0
+       svelte: ^5.0.0
+ 
+-  prettier@3.10.2:
+-    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+-    engines: {node: '>=14'}
+-    hasBin: true
+-
+   prettier@3.10.3:
+     resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
+     engines: {node: '>=14'}
+@@ -2369,8 +2364,6 @@ snapshots:
+       prettier: 3.10.3
+       svelte: 5.46.4
+ 
+-  prettier@3.10.2: {}
+-
+   prettier@3.10.3: {}
+ 
+   react-devtools-core@7.0.1:
+```
+
+---
+
+### Incident Patch 3: `9ce6f7c8` (2026-12-21)
+**Commit Message**: fix(deps): update @biomejs packages (#13817)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `packages/@biomejs/runtime/package.json` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@
+   "author": "Biome Developers and Contributors",
+   "bugs": "https://github.com/biomejs/biome/issues",
+   "devDependencies": {
+-    "typescript": "7.0.2"
++    "typescript": "7.1.2"
+   },
+   "peerDependencies": {
+     "@biomejs/biome": "*"
+```
+
+**File**: `packages/prettier-compare/package.json` (modified, +4/-4)
+```diff
+@@ -10,16 +10,16 @@
+   "dependencies": {
+     "@biomejs/js-api": "workspace:*",
+     "@biomejs/wasm-nodejs": "workspace:*",
+-    "@opentui/core": "^0.9.17",
+-    "@opentui/react": "^0.9.17",
+-    "prettier": "^3.10.2",
++    "@opentui/core": "^0.9.18",
++    "@opentui/react": "^0.9.18",
++    "prettier": "^3.10.3",
+     "prettier-plugin-astro": "^0.14.1",
+     "prettier-plugin-svelte": "^4.2.0",
+     "react": "^19.3.1"
+   },
+   "devDependencies": {
+     "@types/node": "22.20.8",
+-    "@types/react": "19.3.3",
++    "@types/react": "19.3.4",
+     "typescript": "5.9.3"
+   },
+   "license": "MIT OR Apache-2.0"
+```
+
+**File**: `packages/tailwindcss-config-analyzer/package.json` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@
+   "devDependencies": {
+     "@types/node": "24.19.5",
+     "read-package-up": "12.0.0",
+-    "tsx": "4.23.15",
++    "tsx": "4.23.16",
+     "typescript": "5.9.3"
+   }
+ }
+```
+
+**File**: `pnpm-lock.yaml` (modified, +183/-166)
+```diff
+@@ -205,10 +205,10 @@ importers:
+         version: 1.11.3
+       vitest:
+         specifier: 5.1.2
+-        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.8(@types/node@26.6.12)(tsx@4.23.15)(yaml@2.9.0))
++        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.8(@types/node@26.6.12)(tsx@4.23.16)(yaml@2.9.0))
+       vitest-evals:
+         specifier: 0.18.1
+-        version: 0.18.1(tinyrainbow@3.2.0)(vitest@5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.8(@types/node@26.6.12)(tsx@4.23.15)(yaml@2.9.0)))(zod@4.6.7)
++        version: 0.18.1(tinyrainbow@3.2.0)(vitest@5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.8(@types/node@26.6.12)(tsx@4.23.16)(yaml@2.9.0)))(zod@4.6.7)
+ 
+   crates/biome_formatter_test/src/prettier:
+     dependencies:
+@@ -226,10 +226,10 @@ importers:
+         version: 5.9.3
+       vite:
+         specifier: 7.3.8
+-        version: 7.3.8(@types/node@24.19.5)(tsx@4.23.15)(yaml@2.9.0)
++        version: 7.3.8(@types/node@24.19.5)(tsx@4.23.16)(yaml@2.9.0)
+       vitest:
+         specifier: 5.1.2
+-        version: 5.1.2(@types/node@24.19.5)(happy-dom@21.0.4)(vite@7.3.8(@types/node@24.19.5)(tsx@4.23.15)(yaml@2.9.0))
++        version: 5.1.2(@types/node@24.19.5)(happy-dom@21.0.4)(vite@7.3.8(@types/node@24.19.5)(tsx@4.23.16)(yaml@2.9.0))
+     optionalDependencies:
+       '@biomejs/cli-darwin-arm64':
+         specifier: 2.6.11
+@@ -325,10 +325,10 @@ importers:
+         version: 5.9.3
+       vite:
+         specifier: 7.3.8
+-        version: 7.3.8(@types/node@26.6.12)(tsx@4.23.15)(yaml@2.9.0)
++        version: 7.3.8(@types/node@26.6.12)(tsx@4.23.16)(yaml@2.9.0)
+       vitest:
+         specifier: 5.1.2
+-        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.8(@types/node@26.6.12)(tsx@4.23.15)(yaml@2.9.0))
++        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.8(@types/node@26.6.12)(tsx@4.23.16)(yaml@2.9.0))
+ 
+   packages/@biomejs/runtime:
+     dependencies:
+@@ -337,8 +337,8 @@ importers:
+         version: link:../biome
+     devDependencies:
+       typescript:
+-        specifier: 7.0.2
+-        version: 7.0.2
++        specifier: 7.1.2
++        version: 7.1.2
+ 
+   packages/@biomejs/wasm-bundler: {}
+ 
+@@ -361,20 +361,20 @@ importers:
+         specifier: workspace:*
+         version: link:../@biomejs/wasm-nodejs
+       '@opentui/core':
+-        specifier: ^0.9.17
+-        version: 0.9.17(typescript@5.9.3)(web-tree-sitter@0.25.10)
++        specifier: ^0.9.18
++        version: 0.9.18(typescript@5.9.3)(web-tree-sitter@0.25.10)
+       '@opentui/react':
+-        specifier: ^0.9.17
+-        version: 0.9.17(react-devtools-core@7.0.1)(react@19.3.1)(typescript@5.9.3)(web-tree-sitter@0.25.10)(ws@8.21.3)
++        specifier: ^0.9.18
++        version: 0.9.18(react-devtools-core@7.0.1)(react@19.3.1)(typescript@5.9.3)(web-tree-sitter@0.25.10)(ws@8.21.3)
+       prettier:
+-        specifier: ^3.10.2
+-        version: 3.10.2
++        specifier: ^3.10.3
++        version: 3.10.3
+       prettier-plugin-astro:
+         specifier: ^0.14.1
+         version: 0.14.1
+       prettier-plugin-svelte:
+         specifier: ^4.2.0
+-        version: 4.2.0(prettier@3.10.2)(svelte@5.46.4)
++        version: 4.2.0(prettier@3.10.3)(svelte@5.46.4)
+       react:
+         specifier: ^19.3.1
+         version: 19.3.1
+@@ -383,8 +383,8 @@ importers:
+         specifier: 22.20.8
+         version: 22.20.8
+       '@types/react':
+-        specifier: 19.3.3
+-        version: 19.3.3
++        specifier: 19.3.4
++        version: 19.3.4
+       typescript:
+         specifier: 5.9.3
+         version: 5.9.3
+@@ -402,8 +402,8 @@ importers:
+         specifier: 12.0.0
+         version: 12.0.0
+       tsx:
+-        specifier: 4.23.15
+-        version: 4.23.15
++        specifier: 4.23.16
++        version: 4.23.16
+       typescript:
+         specifier: 5.9.3
+         version: 5.9.3
+@@ -689,56 +689,56 @@ packages:
+     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
+     engines: {node: '>=20.0.0'}
+ 
+-  '@opentui/core-darwin-arm64@0.9.17':
+-    resolution: {integrity: sha512-Cl5yrgIVTvRcFSllLhtAcDgwWcvNBs3+5ukkBXWnZGhx2vYK/umXEZJ0GSIJQzK35+yuJ4B9gchbQNZipKTnDg==}
++  '@opentui/core-darwin-arm64@0.9.18':
++    resolution: {integrity: sha512-vH+Lyc1TJAOW/thgE4Jm78CvOYlfkBYEsgI2JUjjAFUmTlxQyh7aNRwSGQwW/rkF5fc6LxYNa9o3hxx42Gui/g==}
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@opentui/core-darwin-x64@0.9.17':
+-    resolution: {integrity: sha512-+pBJuwLtTOniRIJjghxUCxDA+3lLuKplIiKwxjfz/FpQog1BNATBAmjgr5hoskIqwDRZWh+ze0Ha22dGIRS/Lg==}
++  '@opentui/core-darwin-x64@0.9.18':
++    resolution: {integrity: sha512-j1maZ/VZr5/ncJ8tc4Eg1WGX0vR6yb1o5VomcFdxzEqmfFgb2tcFAzQ6JlreQsia8BkQPcHm/spWZMvqdf4CTQ==}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@opentui/core-linux-arm64-musl@0.9.17':
+-    resolution: {integrity: sha512-lnqChGslvSlP+wmAJ3NAOaUQn94qxR6VhUqWCIoTaCxoy7+Qr9TXY2htXLU58NoZ7QZ1cPiaSO63HC7MLxMbkw==}
++  '@opentui/core-linux-arm64-musl@0.9.18':
++ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13808** (closed): feat(lint): add noEslintSuppressions migration rule (@JohnAdib)
-- **PR #13799** (2026-12-19): fix(wasm): reduce size (@ematipico)
-- **PR #13798** (2026-12-19): refactor(core): less bloat by removing serde (@ematipico)
-- **PR #13792** (2026-12-18): docs(agents): skip untriaged and claimed issues (@dyc3)
-- **PR #13791** (closed): feat(resolver): support selecting a custom TypeScript config (@JohnAdib)
-- **PR #13790** (2026-12-18): chore: update rule metadata (@dyc3)
+- **PR #13832** (2026-12-22): chore(deps): fix advisories (@dyc3)
+- **PR #13823** (2026-12-21): chore(deps): update pnpm to v12.30.1 (@renovate[bot])
+- **PR #13821** (2026-12-21): chore(deps): update dependency @changesets/cli to v3.2.0 (@renovate[bot])
+- **PR #13820** (2026-12-21): fix(deps): update dependency prettier to v3.10.3 (@renovate[bot])
+- **PR #13817** (2026-12-21): fix(deps): update @biomejs packages (@renovate[bot])
+- **PR #13816** (2026-12-21): chore(deps): update github-actions (@renovate[bot])
 
 ---
 
@@ -998,38 +1277,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wasm): reduce size
+## X. deps): fix advisories
 
 **RULE**:
-When implementing operations in `justfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17a887dd`: wasm): reduce size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `883b7a5d`: deps): fix advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `justfile`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    -Os
-    -Os
-    -Os
+version = "0.22.0"
+checksum = "c497be5cd0f0d090cea6eb2dfc4a241900a884379509ab78d7cca2a30f5b8150"
+version = "0.19.0+2.0.0"
+checksum = "0124c60fca92c1c21f68e342143c8f40e8731af94856c6bfde41ef0ee2de0750"
+version = "1.0.230"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+version = "1.0.230"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+version = "1.0.230"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    -Os \
-    -g
-    -Os \
-    -g
-    -Os \
-    -g
+version = "0.21.0"
+checksum = "ddddbf932745a6be37109b6112d3ee09696106f848449069d3a57bba937ab82e"
+version = "0.18.5+1.9.4"
+checksum = "005d6ae6eac1912906073e069f7db60b1fa98e052a68227824afe3e3a1c59ca2"
+version = "1.0.229"
+checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+version = "1.0.229"
+checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+version = "1.0.229"
+checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17a887dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `883b7a5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T17:11:18.602Z",
+  "last_updated": "2026-12-22T17:28:02.675Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39727,
+  "total_items": 39732,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232531,7 +232531,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
       "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
-      "content_hash": "e6ae58f48ebfca0da72fb195cbfaef3e2261769b1ca7e46686fb5cc6027721b9",
+      "content_hash": "1bcc5d186208de64d86167bf3e08604b6e3ad01be3607e82e30f2dbea3c1b0f6",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md",
       "promoted_rules": [
@@ -232556,7 +232556,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T19:59:29.530Z",
+      "verified_at": "2026-12-22T17:27:30.529Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235715,8 +235715,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "5a716d72",
-      "content_hash": "19b805fe8349281892fa39c707746413ab610b22300b1e9485313c1a61f96090",
+      "source_version": "a32e6920",
+      "content_hash": "cef240ffb345a52c54b8b25f67d713faa321cb8f7690a7ceeae143327cf20e3b",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -235829,6 +235829,11 @@
           "number": 15249,
           "title": "keep the legacy text manifest scan prefix backups read",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15477,
+          "title": "the two nightly failures and check the OpenAPI spec in CI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235836,7 +235841,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T08:47:14.890Z",
+      "verified_at": "2026-12-22T17:27:47.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235878,10 +235883,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "7c9874a0",
-      "content_hash": "3459dd2d35e2876ed93dcb37658e6318d252e348ad6c59a78d0e8134ad160a99",
+      "source_version": "a32e6920",
+      "content_hash": "92f3ef50eaae522d279192ee70efa78a9e2e0f74c0ea187d1b79b70a2edb92bd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T22:31:34.376Z"
+      "persisted_at": "2026-12-22T17:27:49.180Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db",
@@ -235890,10 +235895,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "5a716d72",
-      "content_hash": "3f9ecf911f638bbceb8a078ef83b5dd383f62fd3feec10b171e0b19207c56ffd",
+      "source_version": "a32e6920",
+      "content_hash": "63ee74933c5e193a268875c5c3a025a6d848435b3034744296a44de2e4b9f366",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T08:47:16.354Z"
+      "persisted_at": "2026-12-22T17:27:49.749Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -235927,9 +235932,9 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "45ba500a438b8c4e16c72b38e7fe1889b4a1b96cb634d128491fc8613e54059d",
+      "content_hash": "16dcf0601ef943e9fef05623000e5fd4e33af87b0b5dcb8d43872d99546fe354",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:17:41.136Z"
+      "persisted_at": "2026-12-22T17:28:02.048Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings",
@@ -235939,9 +235944,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e3e192c35c639769e5e726ac7e475cc9632d804f5a265a7195ed57f13943cbe",
+      "content_hash": "f00356098c116eede646119a1ba6506a06d0ddf6c29c7583a733398cbb1d4888",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T08:48:33.039Z"
+      "persisted_at": "2026-12-22T17:28:02.675Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -243017,8 +243022,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "1309b6fd",
-      "content_hash": "08e703b3692c6af5ad203b486d629ee58a13e60af994741133ec1807eb126b8a",
+      "source_version": "5a2d3719",
+      "content_hash": "5f5447f238450ca23166f7e7f598924fd5bb85535402c10bfdb17bd85edb2a5d",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -243171,6 +243176,11 @@
           "number": "EXISTING",
           "title": "reduce size",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15476,
+          "title": "fix advisories",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243178,7 +243188,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T23:03:25.441Z",
+      "verified_at": "2026-12-22T17:27:36.047Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243232,10 +243242,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "1309b6fd",
-      "content_hash": "efc1e54ff018e9f354e75d2f8c215e48067f396b4f7b070c7550cefaec1812bf",
+      "source_version": "5a2d3719",
+      "content_hash": "29edf1229b6e5abb1f170c501032259a7965bea146036f0d3670a239e28c9b8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:03:27.020Z"
+      "persisted_at": "2026-12-22T17:27:38.340Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -243498,9 +243508,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbc2d470168492fa08b4eb0bd0fe80eae490dc2a888841d755357a2d035af351",
+      "content_hash": "9c892bd60545123124aa633edd0572920f79fe4afa5d57191e0954844c350c8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:03:40.266Z"
+      "persisted_at": "2026-12-22T17:27:59.062Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -262228,9 +262238,9 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
       "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
-      "content_hash": "d9ce28a8b83414deb51ad081d0254af60175a74a799fd04d61b6e94877ab1546",
+      "content_hash": "58f7e06ed70ad10267eeef9fa3c6fb8e32df0315759437ddb0229dcb61c0e19c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T19:59:30.525Z"
+      "persisted_at": "2026-12-22T17:27:31.896Z"
     },
     "learn-github-mrkai77-loop": {
       "learning_id": "learn-github-mrkai77-loop",
@@ -342513,9 +342523,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "475f2299931b22cbd68d79775806c282619ae35861a3882f3736029cdc412b61",
+      "content_hash": "c56f123485c01e98c704c01af5f2d61f6b12a7b85923fcc39dd5ae33dac4739d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T20:00:27.696Z"
+      "persisted_at": "2026-12-22T17:28:00.211Z"
     },
     "candidate_directive-utils-add-repository-field-for-npm-provenance-publish": {
       "item_id": "candidate_directive-utils-add-repository-field-for-npm-provenance-publish",
@@ -392621,9 +392631,9 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "95e4f354f22aabe0c469ed52aebf1e9ff98b12351db38f5af3fd97973a05ce16",
+      "content_hash": "fa09d15cd8af89054d9db6d20bac48c692a945b88d0230bf37b17112a96b8359",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T23:03:40.006Z"
+      "persisted_at": "2026-12-22T17:27:58.494Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",
@@ -417172,10 +417182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "1309b6fd",
-      "content_hash": "0a9467cd4a57eb4568614fd0263522843f81446f21f62d42dd603ffe8ba49793",
+      "source_version": "5a2d3719",
+      "content_hash": "c08c033d5fa088e39876639b02d7ad4f20684681ecde7b9effe42e465653a99f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T23:03:26.629Z"
+      "persisted_at": "2026-12-22T17:27:37.818Z"
     },
     "rule-11735": {
       "learning_id": "rule-11735",
@@ -558537,6 +558547,70 @@
       "content_hash": "04a46bc59361edf270a1c0d6468aec6e04647dec725ec7d365168b4d97f05d38",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T17:11:17.937Z"
+    },
+    "rule-15476": {
+      "learning_id": "rule-15476",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15476,
+      "title": "fix advisories",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "5a2d3719",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:27:36.048Z"
+    },
+    "candidate_directive-fix-advisories": {
+      "item_id": "candidate_directive-fix-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8FLK-fix-advisories.md",
+      "title": "fix advisories",
+      "repository": "biomejs/biome",
+      "source_version": "5a2d3719",
+      "content_hash": "28226199b1c41714f99ceb8ebde5f9c3a2e83dba214aaae9c797a47936564638",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T17:27:37.210Z"
+    },
+    "rule-15477": {
+      "learning_id": "rule-15477",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15477,
+      "title": "the two nightly failures and check the OpenAPI spec in CI",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "a32e6920",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:27:47.397Z"
+    },
+    "candidate_directive-the-two-nightly-failures-and-check-the-openapi-spec-in-ci": {
+      "item_id": "candidate_directive-the-two-nightly-failures-and-check-the-openapi-spec-in-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8YBR-the-two-nightly-failures-and-check-the-openapi-spec-in-ci.md",
+      "title": "the two nightly failures and check the OpenAPI spec in CI",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "80facdeb75fdc62e1c66076c13268207f8d757b4878ebb3ceaa49a8cc512928d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T17:28:01.480Z"
+    },
+    "candidate_directive-deps-fix-advisories": {
+      "item_id": "candidate_directive-deps-fix-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8VL5-deps-fix-advisories.md",
+      "title": "deps): fix advisories",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbe2cdb1dc1e2235769ae1f3a343439b16aee38c1912d6b839b53ff0a6f52939",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T17:27:57.931Z"
     }
   },
   "ai-builder-brain": {
