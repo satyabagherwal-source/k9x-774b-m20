@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-E5M6",
-    "timestamp": "2026-12-19T20:01:01.422Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "28757b28d4bdb501117d76f51d24365600be9fbfd98c4bd4ba9930d5635cfc10",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-WB2K",
-    "timestamp": "2026-12-19T20:15:08.300Z",
-    "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-    "contentHash": "b234d022b9ff5c5b7cec805b23394da1ce4d5de26ac1e92cc59197ee7c0754c5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-ES8D",
     "timestamp": "2026-12-19T20:29:30.349Z",
     "repository": "Bingsu/adetailer",
@@ -7490,6 +7460,36 @@
     "repository": "nginx/kubernetes-ingress",
     "learningId": "learn-github-nginx-kubernetes-ingress",
     "contentHash": "a01ad8cd82508b49b70de553ccd0b65e3a1638515c5890cd1b8cb5a9a4d7ab04",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-Q7MS",
+    "timestamp": "2026-12-22T08:49:33.988Z",
+    "repository": "Louis-CFM/coucou",
+    "learningId": "learn-github-louis-cfm-coucou",
+    "contentHash": "b58ae984c0a205f37e22c14c672019741fdb1c6c3702ccebaa9bdbd45a790b36",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-W4TR",
+    "timestamp": "2026-12-22T08:54:10.287Z",
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
+    "contentHash": "fca1e9e78780fe600a2d94fe6057bce7f40cb696bce25df6d3fcd417b614add9",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

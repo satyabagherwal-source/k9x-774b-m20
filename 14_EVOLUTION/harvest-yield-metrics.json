@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T08:30:26.721Z",
-  "total_cycles_completed": 19693,
-  "total_learnings_persisted": 19693,
-  "total_rules_promoted": 16674,
+  "last_updated": "2026-12-22T08:54:10.301Z",
+  "total_cycles_completed": 19695,
+  "total_learnings_persisted": 19695,
+  "total_rules_promoted": 16678,
   "history": [
-    {
-      "timestamp": "2026-12-21T14:13:56.113Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T14:32:39.002Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T14:45:47.470Z",
       "repository": "Kuddev/pebrel",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-22T08:30:26.721Z",
       "repository": "nginx/kubernetes-ingress",
       "learningId": "learn-github-nginx-kubernetes-ingress",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T08:49:34.002Z",
+      "repository": "Louis-CFM/coucou",
+      "learningId": "learn-github-louis-cfm-coucou",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T08:54:10.301Z",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

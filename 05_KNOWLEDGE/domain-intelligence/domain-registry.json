@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T08:30:38.916Z",
-  "total_records": 4610,
+  "last_updated": "2026-12-22T08:54:57.986Z",
+  "total_records": 4613,
   "domains": {
     "A": {
       "total": 57,
@@ -2566,7 +2566,7 @@
       ]
     },
     "H": {
-      "total": 1248,
+      "total": 1251,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3815,7 +3815,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncen",
         "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-core-invariants",
         "DOM-H-58831AD2",
-        "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-learnings-core-invar"
+        "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-learnings-core-invar",
+        "domain_intelligence-technical-construction-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core",
+        "DOM-H-6BB3CA80",
+        "domain_intelligence-technical-construction-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-l"
       ]
     },
     "I": {
@@ -17401,8 +17404,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "7d37f4038c90729c45954fd7f7d52fe5ed7bf1900067413ce8ac075f5b10192b",
-      "created_at": "2026-12-22T07:06:36.408Z"
+      "content_hash": "5fcb76e1c16d4f840ffbd25dd6e4e552a4e607a1489860ac53c8f93cfeb1bc6d",
+      "created_at": "2026-12-22T08:54:57.986Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26637,8 +26640,8 @@
       "title": "Architecture Intelligence: Louis-CFM/coucou Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-architecture-intelligence-louis-cfm-coucou-core-invariants.md",
       "repository": "Louis-CFM/coucou",
-      "content_hash": "a884ce71727b78204390bfe39644ec30c0487e38734e87eaa7427319eea29b25",
-      "created_at": "2026-12-08T17:29:25.552Z"
+      "content_hash": "65b4e63679356db2dba79a75a71139212565a22bf80caea9653b55df6781f5bb",
+      "created_at": "2026-12-22T08:49:34.743Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-mini-core-invariants",
@@ -26664,8 +26667,8 @@
       "title": "Architecture Intelligence: louis-cfm-coucou-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-learnings-architecture-intelligence-louis-cfm-coucou-learnings-.md",
       "repository": "louis-cfm-coucou-learnings",
-      "content_hash": "8286ccf4349c3803bd34e9d43dd421bd3d8fa7a3270dbbc6243c648d72f1c2c6",
-      "created_at": "2026-12-08T17:29:32.727Z"
+      "content_hash": "b32101dfd89bab110f6133d72260f5f385add9eb2fb7a192bd3360f1278f6abe",
+      "created_at": "2026-12-22T08:54:55.385Z"
     },
     "domain_intelligence-content-information-intelligence-prometheus-prometheus-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-prometheus-prometheus-learnings-core-invariants",
@@ -83322,6 +83325,58 @@
       "repository": "hf-dataifyresearch-minimax-h3_singularity_v3-learnings",
       "content_hash": "080893c968aeae07e081be0000dba3d131cc97a7d2f6ce552e7d35ecee4da327",
       "created_at": "2026-12-22T08:07:03.225Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-technical-construction-intelligence-n.md",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "content_hash": "cb45a6f69bb4d0ff4bf16ecbe0402f28f0c12d5ba37d966ef16607b71357be96",
+      "created_at": "2026-12-22T08:54:11.135Z"
+    },
+    "DOM-H-6BB3CA80": {
+      "record_id": "DOM-H-6BB3CA80",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Engineering Pattern: - Static  Ring-Buffer KV Cache",
+      "content": "- Static / Ring-Buffer KV Cache",
+      "content_hash": "beaab6e553d563c74b37aa034d729ae8fd35d0315faf1dbb3a9acbf9f3605023",
+      "summary": "- Static / Ring-Buffer KV Cache -> - Static / Ring-Buffer KV Cache",
+      "provenance": {
+        "source_uri": "project://hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "- `enable_thinking=True",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T08:54:50.695Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-l": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-l",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learnings-technical-construction-inte.md",
+      "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
+      "content_hash": "0f8c3765f4f9501568803a5d1b795ff9690a9a1df5a9f7f05ac64c9502c3f0c4",
+      "created_at": "2026-12-22T08:54:52.574Z"
     }
   }
 }

@@ -21009,3 +21009,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-22T08:22:03.855Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `97968e7a` | Multi-dimensional audit evidence | 2026-12-22T08:22:08.429Z |
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `f1832325` | Multi-dimensional audit evidence | 2026-12-22T08:30:26.714Z |
+| `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `976f5fbb` | Multi-dimensional audit evidence | 2026-12-22T08:49:33.995Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T08:54:10.294Z |
+| `learn-dom-h-6bb3ca80` | `project://hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md` | 2026-12-22T08:54:50.769Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T08:30:38.522Z",
+  "last_updated": "2026-12-22T08:54:57.582Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-1SNH",
+      "id": "CD-X5BH",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1SNH-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-X5BH-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
@@ -179069,6 +179069,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
       "domain_letter": "L"
+    },
+    {
+      "id": "CD-X3B4",
+      "directive_title": "Android 0.7.0: winter theme, year recap, Mochi's room, agent picker, memory sear",
+      "source_repo": "louis-cfm-coucou-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X3B4-android-0-7-0-winter-theme-year-recap-mochi-s-room-agent-picker-memory-sear.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-X0HY",
+      "directive_title": "Guarded Dual-Phase Delimiter Streaming for Agentic Thinking Models",
+      "source_repo": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X0HY-guarded-dual-phase-delimiter-streaming-for-agentic-thinking-models.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-X0HZ",
+      "directive_title": "Static Allocation Cap for 64K Dynamic KV-Caches on Edge Devices",
+      "source_repo": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X0HZ-static-allocation-cap-for-64k-dynamic-kv-caches-on-edge-devices.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-08ED86",
+      "directive_title": "Android 0.7.0: winter theme, year recap, Mochi's room, agent picker, memory sear",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "louis-cfm-coucou",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-08ED86-android-0-7-0-winter-theme-year-recap-mo.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-E4400C",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E4400C-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-22"
     }
   ]
 }

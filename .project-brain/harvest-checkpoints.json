@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T08:30:26.724Z",
+  "last_updated": "2026-12-22T08:54:10.304Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -14001,14 +14001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-louis-cfm-coucou",
-      "content_hash": "49a57fe2709485ffc0d7c4300a4d354d6705eb44f960256a8986f6368a4dcbc1",
-      "verified_at": "2026-12-18T22:31:26.911Z",
+      "content_hash": "b58ae984c0a205f37e22c14c672019741fdb1c6c3702ccebaa9bdbd45a790b36",
+      "verified_at": "2026-12-22T08:49:34.005Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T22:31:26.911Z"
+      "last_updated": "2026-12-22T08:49:34.005Z"
     },
     "lxml/lxml": {
       "repository": "lxml/lxml",
@@ -16266,14 +16266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-      "content_hash": "c984f72e84b0a6eabbf66894e660f2b43bd1695c4256b8aec94297f2c9bcdbb7",
-      "verified_at": "2026-12-16T13:35:12.293Z",
+      "content_hash": "fca1e9e78780fe600a2d94fe6057bce7f40cb696bce25df6d3fcd417b614add9",
+      "verified_at": "2026-12-22T08:54:10.303Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T13:35:12.293Z"
+      "last_updated": "2026-12-22T08:54:10.303Z"
     },
     "Gaurav-Gosain/tuios": {
       "repository": "Gaurav-Gosain/tuios",
