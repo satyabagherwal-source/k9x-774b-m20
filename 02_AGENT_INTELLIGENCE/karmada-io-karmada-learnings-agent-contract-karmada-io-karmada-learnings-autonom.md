@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T00:25:04.914Z",
+  "timestamp": "2026-12-22T18:19:08.156Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T00:25:04.914Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T18:19:08.156Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `a2c9d112`  
+> **Source Version**: `64b0bd51`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T00:24:57.033Z  
+> **Timestamp**: 2026-12-22T18:18:52.426Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T00:24:57.028Z  
+> **Harvest Timestamp**: 2026-12-22T18:18:52.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5794 stars
+- **Stars / Engagement**: 5793 stars
 
 ---
 
@@ -1010,17 +1010,14 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8181** (2026-12-14): **build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images**
-  *Symptoms*: Bumps alpine from 3.24.4 to 3.25.0.   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=alpine&package-manager=docker&previous-version=3.24.4&new-version=3.25.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgra
-  **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8181#issuecomment-7684501991" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/karmada-io/karmada/blob/release-1.19/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+- **Issue #8213** (2026-12-22): **expose SelectVictimsEstimator registry**
+  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Expose a `SelectVictimsEstimator` interface and registry in `pkg/estimator/client` so that callers (such as `karmada-scheduler`) can access victim-selection estimators directly, consistent with the existing `ReplicaEstimator` and `UnschedulableReplicaEstimator` registries.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Parts of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
 
-- **Issue #8180** (2026-12-14): **build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images**
-  *Symptoms*: Bumps alpine from 3.24.4 to 3.25.0.   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=alpine&package-manager=docker&previous-version=3.24.4&new-version=3.25.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgra
+- **Issue #8208** (2026-12-21): **build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images**
+  *Symptoms*: Bumps alpine from 3.25.0 to 3.25.1.   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=alpine&package-manager=docker&previous-version=3.25.0&new-version=3.25.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgra
   **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8180#issuecomment-7684510567" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/karmada-io/karmada/blob/release-1.18/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+  > /lgtm /approve  @RainbowMango, please help fill in the release note section.
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8208#issuecomment-7898546745" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/karmada-io/karmada/blob/release-1.19/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1037,395 +1034,265 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2c9d112` (2026-12-17)
-**Commit Message**: Merge pull request #8143 from AarohiSharma5/feat/scheduler-cluster-binding-index
+### Incident Patch 1: `64b0bd51` (2026-12-22)
+**Commit Message**: Merge pull request #8213 from zhzhuang-zju/preemption-es
 
-feat(scheduler): index ResourceBindings by cluster for priority-based preemption
+expose SelectVictimsEstimator registry
 
-**File**: `pkg/scheduler/indexer.go` (modified, +13/-0)
+**File**: `pkg/estimator/client/accurate.go` (modified, +5/-0)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/features"
-+	"github.com/karmada-io/karmada/pkg/util"
- 	"github.com/karmada-io/karmada/pkg/util/indexregistry"
+@@ -33,10 +33,15 @@ import (
+ 	"github.com/karmada-io/karmada/pkg/util"
  )
  
-@@ -50,13 +51,25 @@ func resourceBindingAntiAffinityGroupIndexer(obj any) ([]string, error) {
- 	return []string{rb.Spec.WorkloadAffinityGroups.AntiAffinityGroup}, nil
++var _ ReplicaEstimator = &SchedulerEstimator{}
++var _ UnschedulableReplicaEstimator = &SchedulerEstimator{}
++var _ SelectVictimsEstimator = &SchedulerEstimator{}
++
+ // RegisterSchedulerEstimator will register a SchedulerEstimator.
+ func RegisterSchedulerEstimator(se *SchedulerEstimator) {
+ 	replicaEstimators["scheduler-estimator"] = se
+ 	unschedulableReplicaEstimators["scheduler-estimator"] = se
++	selectVictimsEstimators["scheduler-estimator"] = se
  }
  
-+// resourceBindingClusterIndexer indexes ResourceBindings by the clusters in spec.clusters.
-+func resourceBindingClusterIndexer(obj any) ([]string, error) {
-+	rb, ok := obj.(*workv1alpha2.ResourceBinding)
-+	if !ok {
-+		return []string{}, fmt.Errorf("object is not a ResourceBinding: %v", obj)
-+	}
-+	return util.GetBindingClusterNames(&rb.Spec), nil
-+}
-+
- // addIndexers adds indexers for ResourceBindings to support efficient lookups.
- func (s *Scheduler) addIndexers() {
- 	rbIndexers := cache.Indexers{}
- 	if features.FeatureGate.Enabled(features.WorkloadAffinity) {
- 		rbIndexers[indexregistry.ResourceBindingIndexByAffinityGroup] = resourceBindingAffinityGroupIndexer
- 		rbIndexers[indexregistry.ResourceBindingIndexByAntiAffinityGroup] = resourceBindingAntiAffinityGroupIndexer
- 	}
-+	if features.PriorityBasedPreemptiveSchedulingEnabled() {
-+		rbIndexers[indexregistry.ResourceBindingIndexByFieldCluster] = resourceBindingClusterIndexer
-+	}
- 
- 	if len(rbIndexers) == 0 {
- 		return
+ type getClusterReplicasFunc func(ctx context.Context, cluster string) (int32, error)
 ```
 
-**File**: `pkg/scheduler/indexer_test.go` (added, +159/-0)
+**File**: `pkg/estimator/client/interface.go` (modified, +11/-0)
 ```diff
-@@ -0,0 +1,159 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	karmadafake "github.com/karmada-io/karmada/pkg/generated/clientset/versioned/fake"
-+	informerfactory "github.com/karmada-io/karmada/pkg/generated/informers/externalversions"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
-+)
-+
-+func newBindingWithClusters(name string, clusters ...string) *workv1alpha2.ResourceBinding {
-+	rb := &workv1alpha2.ResourceBinding{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "default"}}
-+	for _, cluster := range clusters {
-+		rb.Spec.Clusters = append(rb.Spec.Clusters, workv1alpha2.TargetCluster{Name: cluster, Replicas: 1})
-+	}
-+	return rb
+@@ -35,6 +35,7 @@ const UnauthenticReplica = -1
+ var (
+ 	replicaEstimators              = map[string]ReplicaEstimator{}
+ 	unschedulableReplicaEstimators = map[string]UnschedulableReplicaEstimator{}
++	selectVictimsEstimators        = map[string]SelectVictimsEstimator{}
+ )
+ 
+ // ReplicaEstimator estimates how many replicas a workload can run on each target cluster,
+@@ -139,6 +140,11 @@ type UnschedulableReplicaEstimator interface {
+ 	GetUnschedulableReplicas(ctx context.Context, clusters []string, reference *workv1alpha2.ObjectReference, unschedulableThreshold time.Duration) ([]workv1alpha2.TargetCluster, error)
+ }
+ 
++// SelectVictimsEstimator is an estimator which selects preemption victims in a target cluster.
++type SelectVictimsEstimator interface {
++	SelectVictims(ctx context.Context, req VictimSelectionRequest) (VictimSelectionResponse, error)
 +}
 +
-+func TestResourceBindingClusterIndexer(t *testing.T) {
-+	tests := []struct {
-+		name      string
-+		obj       any
-+		wantKeys  []string
-+		wantError bool
-+	}{
-+		{
-+			name:     "binding scheduled to multiple clusters",
-+			obj:      newBindingWithClusters("rb", "member1", "member2"),
-+			wantKeys: []string{"member1", "member2"},
-+		},
-+		{
-+			name:     "binding not scheduled yet",
-+			obj:      newBindingWithClusters("rb"),
-+			wantKeys: nil,
-+		},
-+		{
-+			name: "cluster only in graceful eviction tasks is not indexed",
-+			obj: func() *workv1alpha2.ResourceBinding {
-+				rb := newBindingWithClusters("rb", "member1")
-+				rb.Spec.GracefulEvictionTasks = []workv1alpha2.GracefulEvictionTask{{FromCluster: "member2"}}
-+				return rb
-+			}(),
-+			wantKeys: []string{"member1"},
-+		},
-+		{
-+			name:      "object is not a ResourceBinding",
-+			obj:       &workv1alpha2.ClusterResourceBinding{},
-+			wantError: true,
-+		},
-+	}
+ // GetReplicaEstimators returns all replica estimators.
+ func GetReplicaEstimators() map[string]ReplicaEstimator {
+ 	return replicaEstimators
+@@ -148,3 +154,8 @@ func GetReplicaEstimators() map[string]ReplicaEstimator {
+ func GetUnschedulableReplicaEstimators() map[string]UnschedulableReplicaEstimator {
+ 	return unschedulableReplicaEstimators
+ }
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			keys, err := resourceBindingClusterIndexer(tt.obj)
-+			if tt.wantError {
-+				assert.Error(t, err)
-+				return
-+			}
-+			require.NoError(t, err)
-+			assert.ElementsMatch(t, tt.wantKeys, keys)
-+		})
++// GetSelectVictimsEstimators returns all victim selection estimators.
++func GetSelectVictimsEstimators() map[string]SelectVictimsEstimator {
++	return selectVictimsEstimators
++}
+```
+
+**File**: `pkg/estimator/server/select_victims.go` (modified, +18/-11)
+```diff
+@@ -46,8 +46,8 @@ func (es *AccurateSchedulerEstimatorServer) SelectVictims(ctx context.Context, r
+ 	if err := ctx.Err(); err != nil {
+ 		return nil, err
+ 	}
+-	if request.GetCluster() != es.clusterName {
+-		return nil, fmt.Errorf("cluster name does not match, got: %s, desire: %s", request.GetCluster(), es.clusterName)
++	if err := es.validateSelectVictimsRequest(request); err != nil {
++		return nil, err
+ 	}
+ 
+ 	// groups[i] contains the assigned, non-terminal Pods for request.Candidates[i].
+@@ -102,6 +102,22 @@ func (es *AccurateSchedulerEstimatorServer) SelectVictims(ctx context.Context, r
+ 	return &pb.SelectVictimsResponse{Feasible: true, SelectedVictims: victims}, nil
+ }
+ 
++func (es *AccurateSchedulerEstimatorServer) validateSelectVictimsRequest(request *pb.SelectVictimsRequest) error {
++	if request.GetCluster() != es.clusterName {
++		return fmt.Errorf("cluster name does not match, got: %s, desire: %s", request.GetCluster(), es.clusterName)
 +	}
++	// The node resource estimator keeps scheduling component sets until one no
++	// longer fits. If no component has a positive replica count, a component set
++	// consumes nothing and the simulation would loop MaxInt32 times, so reject
++	// such a request up front.
++	if !slices.ContainsFunc(request.GetPreemptorComponents(), func(component *pb.Component) bool {
++		return component.GetReplicas() > 0
++	}) {
++		return fmt.Errorf("preemptor components must contain a positive replica count")
++	}
++	return nil
 +}
 +
-+func TestAddIndexers_ClusterIndex(t *testing.T) {
-+	tests := []struct {
-+		name                     string
-+		priorityBasedScheduling  bool
-+		preemptiveScheduling     bool
-+		expectClusterIndexExists bool
-+	}{
-+		{
-+			name:                     "preemptive scheduling enabled",
-+			priorityBasedScheduling:  true,
-+			preemptiveScheduling:     true,
-+			expectClusterIndexExists: true,
-+		},
-+		{
-+			name:                     "preemptive scheduling disabled",
-+			priorityBasedScheduling:  true,
-+			preemptiveScheduling:     false,
-+			expectClusterIndexExists: false,
-+		},
-+		{
-+			name:                     "preemptive scheduling enabled without priority based scheduling",
-+			priorityBasedScheduling:  false,
-+			preemptiveScheduling:     true,
-+			expectClusterIndexExists: false,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			defer setFeatureGateDuringTest(t, features.FeatureGate, features.PriorityBasedScheduling, tt.priorityBasedScheduling)()
-+			defer setFeatureGateDuringTest(t, features.FeatureGate, features.PriorityBasedPreemptiveScheduling, tt.preemptiveScheduling)()
-+
-+			s := &Scheduler{informerFactory: informerfactory.NewSharedInformerFactory(karmadafake.NewClientset(), 0)}
-+			s.addIndexers()
-+
-+			indexers := s.informerFactory.Work().V1alpha2().ResourceBindings().Informer().GetIndexer().GetIndexers()
-+			_, exists := indexers[indexregistry.ResourceBindingIndexByFieldCluster]
-+			assert.Equal(t, tt.expectClusterIndexExists, exists)
-+		})
-+	}
-+}
-+
-+func TestAddIndexers_ListBindingsByCluster(t *testing.T) {
-+	defer setFeatureGateDuringTest(t, features.FeatureGate, features.PriorityBasedScheduling, true)()
-+	defer setFeatureGateDuringTest(t, features.FeatureGate, features.PriorityBasedPreemptiveScheduling, true)()
-+
-+	s := &Scheduler{informerFactory: informerfactory.NewSharedInformerFactory(karmadafake.NewClientset(), 0)}
-+	s.addIndexers()
-+	indexer := s.informerFactory.Work().V1alpha2().ResourceBindings().Informer().GetIndexer()
-+
-+	require.NoError(t, indexer.Add(newBindingWithClusters("rb-1", "member1")))
-+	require.NoError(t, indexer.Add(newBindingWithClusters("rb-2", "member1", "member2")))
-+	require.NoError(t, indexer.Add(newBindingWithClusters("rb-3")))
-+
-+	bindingNames := func(cluster string) []string {
-+		ob
+ // reprieveVictimCandidates tries restoring each binding's entire Pod group to
+ // the cloned nodes. groups and request.Candidates have the same order and length.
+ func (es *AccurateSchedulerEstimatorServer) reprieveVictimCandidates(ctx context.Context, nodes map[string]*schedulerframework.NodeInfo, groups [][]*corev1.Pod, request *pb.SelectVictimsRequest) ([]*pb.SelectedVictim, error) {
+@@ -151,15 +167,6 @@ func (es *AccurateSchedulerEstimatorServer) preemptorFits(ctx context.Context, n
+ 	if len(nodes) == 0 {
+ 		return false, nil
+ 	}
+-	// The node resource estimator keeps scheduling component sets until one no
+-	// longer fits. If no component has a positive replica count, a component set
+-	// consumes nothing and the simulation would loop MaxInt32 times, so reject
+-	// such a request up front.
+-	if !slices.ContainsFunc(request.GetPreemptorComponents(), func(component *pb.Component) bool {
+-		return component.GetReplicas() > 0
+-	}) {
+-		return false, fmt.Errorf("preemptor components must contain a positive replica count")
+-	}
+ 	// Rebuild derived snapshot state after Pod changes. A fit requires one full
+ 	// component set, including all replicas, and all configured plugin constraints.
+ 	sets, result := es.estimateFramework.RunEstimateComponentsPlugins(ctx, framework.ComponentEstimationContext{
+```
+
+**File**: `pkg/estimator/server/select_victims_test.go` (modified, +2/-0)
+```diff
+@@ -120,6 +120,8 @@ func TestSelectVictims(t *testing.T) {
+ func TestSelectVictimsRejectsZeroWork(t *testing.T) {
+ 	for _, components := range [][]*pb.Component{nil, {nil}, {{Replicas: 0}}, {nil, {Replicas: 0}}} {
+ 		es := newVictimSelectionServer(t, []*corev1.Node{victimSelectionNode("node", "4", "10")}, nil)
++		// Verify zero-work requests fail fast before snapshotting the cache.
++		es.Cache = failingVictimSelectionCache{Cache: es.Cache}
+ 		called := false
+ 		// Keep this regression from entering the real simulator's MaxInt32
+ 		// empty-set loop if the guard is accidentally removed.
 ```
 
 ---
 
-### Incident Patch 2: `91277f56` (2026-12-02)
-**Commit Message**: feat(scheduler): index ResourceBindings by cluster for priority-based preemption
+### Incident Patch 2: `7c2d983a` (2026-12-22)
+**Commit Message**: expose SelectVictimsEstimator registry
 
-Signed-off-by: Aarohi Sharma <[REDACTED_EMAIL]>
+Signed-off-by: zhzhuang-zju <[REDACTED_EMAIL]>
 
-**File**: `pkg/scheduler/indexer.go` (modified, +13/-0)
+**File**: `pkg/estimator/client/accurate.go` (modified, +5/-0)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/features"
-+	"github.com/karmada-io/karmada/pkg/util"
- 	"github.com/karmada-io/karmada/pkg/util/indexregistry"
+@@ -33,10 +33,15 @@ import (
+ 	"github.com/karmada-io/karmada/pkg/util"
  )
  
-@@ -50,13 +51,25 @@ func resourceBindingAntiAffinityGroupIndexer(obj any) ([]string, error) {
- 	return []string{rb.Spec.WorkloadAffinityGroups.AntiAffinityGroup}, nil
++var _ ReplicaEstimator = &SchedulerEstimator{}
++var _ UnschedulableReplicaEstimator = &SchedulerEstimator{}
++var _ SelectVictimsEstimator = &SchedulerEstimator{}
++
+ // RegisterSchedulerEstimator will register a SchedulerEstimator.
+ func RegisterSchedulerEstimator(se *SchedulerEstimator) {
+ 	replicaEstimators["scheduler-estimator"] = se
+ 	unschedulableReplicaEstimators["scheduler-estimator"] = se
++	selectVictimsEstimators["scheduler-estimator"] = se
  }
  
-+// resourceBindingClusterIndexer indexes ResourceBindings by the clusters in spec.clusters.
-+func resourceBindingClusterIndexer(obj any) ([]string, error) {
-+	rb, ok := obj.(*workv1alpha2.ResourceBinding)
-+	if !ok {
-+		return []string{}, fmt.Errorf("object is not a ResourceBinding: %v", obj)
-+	}
-+	return util.GetBindingClusterNames(&rb.Spec), nil
-+}
-+
- // addIndexers adds indexers for ResourceBindings to support efficient lookups.
- func (s *Scheduler) addIndexers() {
- 	rbIndexers := cache.Indexers{}
- 	if features.FeatureGate.Enabled(features.WorkloadAffinity) {
- 		rbIndexers[indexregistry.ResourceBindingIndexByAffinityGroup] = resourceBindingAffinityGroupIndexer
- 		rbIndexers[indexregistry.ResourceBindingIndexByAntiAffinityGroup] = resourceBindingAntiAffinityGroupIndexer
- 	}
-+	if features.PriorityBasedPreemptiveSchedulingEnabled() {
-+		rbIndexers[indexregistry.ResourceBindingIndexByFieldCluster] = resourceBindingClusterIndexer
-+	}
- 
- 	if len(rbIndexers) == 0 {
- 		return
+ type getClusterReplicasFunc func(ctx context.Context, cluster string) (int32, error)
 ```
 
-**File**: `pkg/scheduler/indexer_test.go` (added, +159/-0)
+**File**: `pkg/estimator/client/interface.go` (modified, +11/-0)
 ```diff
-@@ -0,0 +1,159 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	karmadafake "github.com/karmada-io/karmada/pkg/generated/clientset/versioned/fake"
-+	informerfactory "github.com/karmada-io/karmada/pkg/generated/informers/externalversions"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
-+)
-+
-+func newBindingWithClusters(name string, clusters ...string) *workv1alpha2.ResourceBinding {
-+	rb := &workv1alpha2.ResourceBinding{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "default"}}
-+	for _, cluster := range clusters {
-+		rb.Spec.Clusters = append(rb.Spec.Clusters, workv1alpha2.TargetCluster{Name: cluster, Replicas: 1})
-+	}
-+	return rb
+@@ -35,6 +35,7 @@ const UnauthenticReplica = -1
+ var (
+ 	replicaEstimators              = map[string]ReplicaEstimator{}
+ 	unschedulableReplicaEstimators = map[string]UnschedulableReplicaEstimator{}
++	selectVictimsEstimators        = map[string]SelectVictimsEstimator{}
+ )
+ 
+ // ReplicaEstimator estimates how many replicas a workload can run on each target cluster,
+@@ -139,6 +140,11 @@ type UnschedulableReplicaEstimator interface {
+ 	GetUnschedulableReplicas(ctx context.Context, clusters []string, reference *workv1alpha2.ObjectReference, unschedulableThreshold time.Duration) ([]workv1alpha2.TargetCluster, error)
+ }
+ 
++// SelectVictimsEstimator is an estimator which selects preemption victims in a target cluster.
++type SelectVictimsEstimator interface {
++	SelectVictims(ctx context.Context, req VictimSelectionRequest) (VictimSelectionResponse, error)
 +}
 +
-+func TestResourceBindingClusterIndexer(t *testing.T) {
-+	tests := []struct {
-+		name      string
-+		obj       any
-+		wantKeys  []string
-+		wantError bool
-+	}{
-+		{
-+			name:     "binding scheduled to multiple clusters",
-+			obj:      newBindingWithClusters("rb", "member1", "member2"),
-+			wantKeys: []string{"member1", "member2"},
-+		},
-+		{
-+			name:     "binding not scheduled yet",
-+			obj:      newBindingWithClusters("rb"),
-+			wantKeys: nil,
-+		},
-+		{
-+			name: "cluster only in graceful eviction tasks is not indexed",
-+			obj: func() *workv1alpha2.ResourceBinding {
-+				rb := newBindingWithClusters("rb", "member1")
-+				rb.Spec.GracefulEvictionTasks = []workv1alpha2.GracefulEvictionTask{{FromCluster: "member2"}}
-+				return rb
-+			}(),
-+			wantKeys: []string{"member1"},
-+		},
-+		{
-+			name:      "object is not a ResourceBinding",
-+			obj:       &workv1alpha2.ClusterResourceBinding{},
-+			wantError: true,
-+		},
-+	}
+ // GetReplicaEstimators returns all replica estimators.
+ func GetReplicaEstimators() map[string]ReplicaEstimator {
+ 	return replicaEstimators
+@@ -148,3 +154,8 @@ func GetReplicaEstimators() map[string]ReplicaEstimator {
+ func GetUnschedulableReplicaEstimators() map[string]UnschedulableReplicaEstimator {
+ 	return unschedulableReplicaEstimators
+ }
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			keys, err := resourceBindingClusterIndexer(tt.obj)
-+			if tt.wantError {
-+				assert.Error(t, err)
-+				return
-+			}
-+			require.NoError(t, err)
-+			assert.ElementsMatch(t, tt.wantKeys, keys)
-+		})
++// GetSelectVictimsEstimators returns all victim selection estimators.
++func GetSelectVictimsEstimators() map[string]SelectVictimsEstimator {
++	return selectVictimsEstimators
++}
+```
+
+**File**: `pkg/estimator/server/select_victims.go` (modified, +18/-11)
+```diff
+@@ -46,8 +46,8 @@ func (es *AccurateSchedulerEstimatorServer) SelectVictims(ctx context.Context, r
+ 	if err := ctx.Err(); err != nil {
+ 		return nil, err
+ 	}
+-	if request.GetCluster() != es.clusterName {
+-		return nil, fmt.Errorf("cluster name does not match, got: %s, desire: %s", request.GetCluster(), es.clusterName)
++	if err := es.validateSelectVictimsRequest(request); err != nil {
++		return nil, err
+ 	}
+ 
+ 	// groups[i] contains the assigned, non-terminal Pods for request.Candidates[i].
+@@ -102,6 +102,22 @@ func (es *AccurateSchedulerEstimatorServer) SelectVictims(ctx context.Context, r
+ 	return &pb.SelectVictimsResponse{Feasible: true, SelectedVictims: victims}, nil
+ }
+ 
++func (es *AccurateSchedulerEstimatorServer) validateSelectVictimsRequest(request *pb.SelectVictimsRequest) error {
++	if request.GetCluster() != es.clusterName {
++		return fmt.Errorf("cluster name does not match, got: %s, desire: %s", request.GetCluster(), es.clusterName)
 +	}
++	// The node resource estimator keeps scheduling component sets until one no
++	// longer fits. If no component has a positive replica count, a component set
++	// consumes nothing and the simulation would loop MaxInt32 times, so reject
++	// such a request up front.
++	if !slices.ContainsFunc(request.GetPreemptorComponents(), func(component *pb.Component) bool {
++		return component.GetReplicas() > 0
++	}) {
++		return fmt.Errorf("preemptor components must contain a positive replica count")
++	}
++	return nil
 +}
 +
-+func TestAddIndexers_ClusterIndex(t *testing.T) {
-+	tests := []struct {
-+		name                     string
-+		priorityBasedScheduling  bool
-+		preemptiveScheduling     bool
-+		expectClusterIndexExists bool
-+	}{
-+		{
-+			name:                     "preemptive scheduling enabled",
-+			priorityBasedScheduling:  true,
-+			preemptiveScheduling:     true,
-+			expectClusterIndexExists: true,
-+		},
-+		{
-+			name:                     "preemptive scheduling disabled",
-+			priorityBasedScheduling:  true,
-+			preemptiveScheduling:     false,
-+			expectClusterIndexExists: false,
-+		},
-+		{
-+			name:                     "preemptive scheduling enabled without priority based scheduling",
-+			priorityBasedScheduling:  false,
-+			preemptiveScheduling:     true,
-+			expectClusterIndexExists: false,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			defer setFeatureGateDuringTest(t, features.FeatureGate, features.PriorityBasedScheduling, tt.priorityBasedScheduling)()
-+			defer setFeatureGateDuringTest(t, features.FeatureGate, features.PriorityBasedPreemptiveScheduling, tt.preemptiveScheduling)()
-+
-+			s := &Scheduler{informerFactory: informerfactory.NewSharedInformerFactory(karmadafake.NewClientset(), 0)}
-+			s.addIndexers()
-+
-+			indexers := s.informerFactory.Work().V1alpha2().ResourceBindings().Informer().GetIndexer().GetIndexers()
-+			_, exists := indexers[indexregistry.ResourceBindingIndexByFieldCluster]
-+			assert.Equal(t, tt.expectClusterIndexExists, exists)
-+		})
-+	}
-+}
-+
-+func TestAddIndexers_ListBindingsByCluster(t *testing.T) {
-+	defer setFeatureGateDuringTest(t, features.FeatureGate, features.PriorityBasedScheduling, true)()
-+	defer setFeatureGateDuringTest(t, features.FeatureGate, features.PriorityBasedPreemptiveScheduling, true)()
-+
-+	s := &Scheduler{informerFactory: informerfactory.NewSharedInformerFactory(karmadafake.NewClientset(), 0)}
-+	s.addIndexers()
-+	indexer := s.informerFactory.Work().V1alpha2().ResourceBindings().Informer().GetIndexer()
-+
-+	require.NoError(t, indexer.Add(newBindingWithClusters("rb-1", "member1")))
-+	require.NoError(t, indexer.Add(newBindingWithClusters("rb-2", "member1", "member2")))
-+	require.NoError(t, indexer.Add(newBindingWithClusters("rb-3")))
-+
-+	bindingNames := func(cluster string) []string {
-+		ob
+ // reprieveVictimCandidates tries restoring each binding's entire Pod group to
+ // the cloned nodes. groups and request.Candidates have the same order and length.
+ func (es *AccurateSchedulerEstimatorServer) reprieveVictimCandidates(ctx context.Context, nodes map[string]*schedulerframework.NodeInfo, groups [][]*corev1.Pod, request *pb.SelectVictimsRequest) ([]*pb.SelectedVictim, error) {
+@@ -151,15 +167,6 @@ func (es *AccurateSchedulerEstimatorServer) preemptorFits(ctx context.Context, n
+ 	if len(nodes) == 0 {
+ 		return false, nil
+ 	}
+-	// The node resource estimator keeps scheduling component sets until one no
+-	// longer fits. If no component has a positive replica count, a component set
+-	// consumes nothing and the simulation would loop MaxInt32 times, so reject
+-	// such a request up front.
+-	if !slices.ContainsFunc(request.GetPreemptorComponents(), func(component *pb.Component) bool {
+-		return component.GetReplicas() > 0
+-	}) {
+-		return false, fmt.Errorf("preemptor components must contain a positive replica count")
+-	}
+ 	// Rebuild derived snapshot state after Pod changes. A fit requires one full
+ 	// component set, including all replicas, and all configured plugin constraints.
+ 	sets, result := es.estimateFramework.RunEstimateComponentsPlugins(ctx, framework.ComponentEstimationContext{
+```
+
+**File**: `pkg/estimator/server/select_victims_test.go` (modified, +2/-0)
+```diff
+@@ -120,6 +120,8 @@ func TestSelectVictims(t *testing.T) {
+ func TestSelectVictimsRejectsZeroWork(t *testing.T) {
+ 	for _, components := range [][]*pb.Component{nil, {nil}, {{Replicas: 0}}, {nil, {Replicas: 0}}} {
+ 		es := newVictimSelectionServer(t, []*corev1.Node{victimSelectionNode("node", "4", "10")}, nil)
++		// Verify zero-work requests fail fast before snapshotting the cache.
++		es.Cache = failingVictimSelectionCache{Cache: es.Cache}
+ 		called := false
+ 		// Keep this regression from entering the real simulator's MaxInt32
+ 		// empty-set loop if the guard is accidentally removed.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8181** (2026-12-14): build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images (@dependabot[bot])
-- **PR #8180** (2026-12-14): build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images (@dependabot[bot])
-- **PR #8179** (2026-12-14): build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images (@dependabot[bot])
-- **PR #8178** (2026-12-14): build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images (@dependabot[bot])
-- **PR #8177** (2026-12-14): build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
-- **PR #8170** (2026-12-11): feat(estimator): Resolve candidate Pods for estimator victim selection (@asarj)
+- **PR #8213** (2026-12-22): expose SelectVictimsEstimator registry (@zhzhuang-zju)
+- **PR #8208** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
+- **PR #8207** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
+- **PR #8206** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
+- **PR #8205** (2026-12-21): build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 (@dependabot[bot])
+- **PR #8204** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
 
 ---
 
@@ -1445,33 +1312,25 @@ Signed-off-by: Aarohi Sharma <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in indexer.go
+## X. Empirical Invariant Guard in accurate.go
 
 **RULE**:
-When implementing operations in `pkg/scheduler/indexer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/estimator/client/accurate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2c9d112`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64b0bd51`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/scheduler/indexer.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/estimator/client/accurate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/karmada-io/karmada/pkg/util"
-// resourceBindingClusterIndexer indexes ResourceBindings by the clusters in spec.clusters.
-func resourceBindingClusterIndexer(obj any) ([]string, error) {
-	rb, ok := obj.(*workv1alpha2.ResourceBinding)
-	if !ok {
-		return []string{}, fmt.Errorf("object is not a ResourceBinding: %v", obj)
-	}
-	return util.GetBindingClusterNames(&rb.Spec), nil
-}
+var _ ReplicaEstimator = &SchedulerEstimator{}
+var _ UnschedulableReplicaEstimator = &SchedulerEstimator{}
+var _ SelectVictimsEstimator = &SchedulerEstimator{}
 
-	if features.PriorityBasedPreemptiveSchedulingEnabled() {
-		rbIndexers[indexregistry.ResourceBindingIndexByFieldCluster] = resourceBindingClusterIndexer
-	}
+	selectVictimsEstimators["scheduler-estimator"] = se
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1481,7 +1340,7 @@ func resourceBindingClusterIndexer(obj any) ([]string, error) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2c9d112` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64b0bd51` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "d016dff9",
+    "sourceVersion": "64b0bd51",
     "license": "Apache-2.0",
-    "contentHash": "459c7e6743137658b662af564fbf91efe007f34946b71e5610da8b9e9aaae8e2",
-    "lastHarvestedAt": "2026-12-21T13:41:54.253Z",
+    "contentHash": "b19ead3a5f05723046c7a962ea038d8d1f9cc95ee90edf170b42dfb033990180",
+    "lastHarvestedAt": "2026-12-22T18:18:53.858Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -4323,10 +4323,10 @@
     "repository": "typedb/typedb",
     "platform": "github",
     "sourceUrl": "https://github.com/typedb/typedb",
-    "sourceVersion": "50123e71",
+    "sourceVersion": "65d0fba3",
     "license": "MPL-2.0",
-    "contentHash": "201e40a9269264d791e6007fbcb7d49b4d654ab11ffd05ab6c0d2d3990d5db90",
-    "lastHarvestedAt": "2026-12-18T20:17:43.905Z",
+    "contentHash": "300f45279677104f8b6aecca9b5ef09041a190759046cf930f193db80a4fe1f3",
+    "lastHarvestedAt": "2026-12-22T18:18:56.535Z",
     "learningId": "learn-github-typedb-typedb"
   },
   "mfontanini-presenterm": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "0193141f",
+    "sourceVersion": "b2a45e6b",
     "license": "MIT",
-    "contentHash": "d8b55cdcf561d695e48e8d308f6d238f7ee33132372044c66c8057e77bcece3b",
-    "lastHarvestedAt": "2026-12-21T00:12:39.335Z",
+    "contentHash": "9c7a8585e1a87163f3b553b8908a17be48c4d84930e03c1425fbe1f41497468d",
+    "lastHarvestedAt": "2026-12-22T18:18:47.185Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -11695,8 +11695,8 @@
     "sourceUrl": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
     "sourceVersion": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
     "license": "Open-Source",
-    "contentHash": "f899dbfaa40f44be00ec680e391de61bc1b2892abab29dcbf0b2d4180c28f9b8",
-    "lastHarvestedAt": "2026-12-16T20:48:30.502Z",
+    "contentHash": "a6d46930670d96f96e17ba7bf08dea4eebff81f121d461040f20b0ca42737dab",
+    "lastHarvestedAt": "2026-12-22T18:18:39.378Z",
     "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated"
   },
   "hf-burner22-numbat": {

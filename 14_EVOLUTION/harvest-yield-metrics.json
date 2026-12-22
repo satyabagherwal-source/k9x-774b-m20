@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T18:05:24.459Z",
-  "total_cycles_completed": 19778,
-  "total_learnings_persisted": 19778,
-  "total_rules_promoted": 16742,
+  "last_updated": "2026-12-22T18:18:56.542Z",
+  "total_cycles_completed": 19782,
+  "total_learnings_persisted": 19782,
+  "total_rules_promoted": 16745,
   "history": [
-    {
-      "timestamp": "2026-12-21T22:21:47.411Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T22:21:50.163Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T22:36:50.824Z",
-      "repository": "rainbow-me/rainbow",
-      "learningId": "learn-github-rainbow-me-rainbow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T22:36:58.300Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T22:49:41.426Z",
       "repository": "stencil-hq/tern",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-22T18:05:24.459Z",
       "repository": "easegress-io/easegress",
       "learningId": "learn-github-easegress-io-easegress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:18:39.385Z",
+      "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+      "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:18:47.192Z",
+      "repository": "astral-sh/ruff",
+      "learningId": "learn-github-astral-sh-ruff",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:18:53.865Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:18:56.542Z",
+      "repository": "typedb/typedb",
+      "learningId": "learn-github-typedb-typedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

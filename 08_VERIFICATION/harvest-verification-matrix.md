@@ -21071,3 +21071,7 @@
 | `CYCLE-20261222-KTVX` | `2026-12-22T18:05:15.213Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15483` | Yes (`b5df749e...`) |
 | `CYCLE-20261222-KXCY` | `2026-12-22T18:05:19.714Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15484` | Yes (`6bb4b128...`) |
 | `CYCLE-20261222-L10E` | `2026-12-22T18:05:24.446Z` | `easegress-io/easegress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15485` | Yes (`202c71b6...`) |
+| `CYCLE-20261222-22DO` | `2026-12-22T18:18:39.372Z` | `OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md` | Yes (`a6d46930...`) |
+| `CYCLE-20261222-28EJ` | `2026-12-22T18:18:47.179Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15486` | Yes (`9c7a8585...`) |
+| `CYCLE-20261222-2DIL` | `2026-12-22T18:18:53.805Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13245` | Yes (`b19ead3a...`) |
+| `CYCLE-20261222-2FM9` | `2026-12-22T18:18:56.529Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15487` | Yes (`300f4527...`) |

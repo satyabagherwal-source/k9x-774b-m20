@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
   "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T20:48:31.008Z",
+  "timestamp": "2026-12-22T18:18:39.845Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated](https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated) (Revision: `hf-obliter`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T20:48:31.008Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T18:18:39.845Z`  
 > **Learning ID**: `learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated](https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T20:48:29.261Z  
+> **Harvest Timestamp**: 2026-12-22T18:18:38.062Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 42934 downloads | 327 likes
+- **Stars / Engagement**: 35619 downloads | 329 likes
 
 ---
 

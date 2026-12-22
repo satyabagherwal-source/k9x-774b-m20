@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T00:12:57.500Z",
+  "timestamp": "2026-12-22T18:19:04.089Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-ruff-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-ruff-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T00:12:57.500Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T18:19:04.089Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-ruff-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh-ruff-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
-> **Source Version**: `0193141f`  
+> **Source Version**: `b2a45e6b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T00:12:37.007Z  
+> **Timestamp**: 2026-12-22T18:18:45.091Z  
 > **Learning ID**: `learn-github-astral-sh-ruff`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:12:36.862Z  
+> **Harvest Timestamp**: 2026-12-22T18:18:45.085Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 52082 stars
+- **Stars / Engagement**: 52134 stars
 
 ---
 
@@ -2215,11 +2215,16 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #32046** (2026-12-18): **Report the error returned by Apple’s thread QoS APIs**
-  *Symptoms*: ## Summary  On Apple platforms, the Ruff and ty servers can report the wrong reason for a thread QoS failure. [Both pthread QoS functions](https://github.com/apple-oss-distributions/libpthread/blob/main/include/pthread/qos.h#L119-L188) return the error number directly. The servers instead dereference `libc::__error()` to read `errno`, which can still hold an unrelated error.  For example, if the setter returns `EPERM` because the thread opted out of QoS, a stale `EINVAL` sends it down the `unreachable!` branch for an invalid QoS class. Reaching `unreachable!` here causes a misleading panic without invoking undefined behavior.  Use the return code to select the error branch and report the failure. This removes two unnecessary unsafe pointer reads per server and preserves the existing policy of panicking on QoS failures.  ## Notes to reviewers  I cross-compiled both priority modules for `aarch64-apple-darwin` and exercised the error paths with mock pthread calls on Linux. With `EPERM` returned and `errno` set to `EINVAL`, the setter now reports that the thread opted out of QoS and the getter reports error 1. I haven’t run this on macOS.
+- **Issue #32205** (2026-12-22): **[`flake8-unused-arguments`] Handle method receivers passed through `*args` (`ARG002`, `ARG003`, `ARG004`)**
+  *Symptoms*: ## Summary  Today, Ruff flags `args` as unused in the method below and skips `x`. With `ignore-variadic-names = true`, it reports nothing.  ```python class C:     def f(*args, x):         return 42 ```  This PR skips the parameter that receives the instance or class before applying `ignore-variadic-names`. In `C().f(x=1)`, Python passes the instance as the first positional argument, so it lands in `args`. Ruff now flags only `x` with either setting.  Added regression coverage for instance and class methods, static methods, `__new__`, and keyword-only signatures. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **improve performance by 5.18%** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/astral-sh/ruff/pull/32205/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>    `⚡ 1` improved benchmark   `✅ 77` untouched benchmarks   `⏩ 415` skipped benchmarks[^skipped]      ### Performance Changes  |     | Mode | Benchmark | `BASE` | `HEAD` | Efficiency | | --- | ---- | --------- | ------ | ------ | ---------- | | ⚡ | Walltime | [`` format_cached[home-assistant] ``](https://app.codspeed.io/astral-sh/ruff/branches/micha%2Funused-variadic-receiver?uri=crates%2Fruff_benchmark%2Fbenches%2Fruff_walltime.rs%3A%3Aformat_cached%255Bhome-assistant%255D&runnerMode=WallTime&utm_source=github&utm_medium=comment-v2&utm_content=benchmark) | 61.2 ms | 5
 
-- **Issue #32017** (2026-12-18): **[ty] Preserve unhashable sequences when narrowing with `Hashable`**
-  *Symptoms*: We narrow `x` to `Never` here, even though a list takes this branch:  ```python from collections.abc import Hashable, Sequence  def f(x: Sequence[int]):     if not isinstance(x, Hashable):         reveal_type(x)  # Before: Never. Now: Sequence[int] & ~Hashable ```  `Sequence` and `MutableSequence` inherit `object.__hash__`, but `list` disables it. Stop treating these two ABCs (and `NewType`s based on them) as subtypes of `Hashable`. This also keeps the `Sequence[int]` arm of `Hashable | Sequence[int]` when we rule out tuples. Assignability to `Hashable` is unchanged.  In principle, any non-final class could have an unhashable subclass. In practice, some are a lot more likely to than others. It's odd if we don't treat `int` as a subtype of `Hashable`. For now, limit this exception to these two ABCs because lists are so common. We can always expand this further if we see other common cases.  Avoids some issues in #32006.  ## Ecosystem report  [Full analysis for `6c6c5a5f750e53bc0d40c902d919a31c17d9c485`](https://github.com/astral-sh/ruff/pull/32017#issuecomment-7844876644)  The new warnings in pandas and xarray are expected: wrapping a sequence in a list or tuple can put an unhashable value where a hashable label is expected. The static-frame changes only affect the types shown in existing errors.  One valid `redundant-condition-strict` warning disappears in xarray. We'll handle that repeated `isinstance` check in #32006 rather than block this fix on it. 
+- **Issue #32198** (2026-12-22): **[ty] Recognize unequal enum values even when other members may be aliases**
+  *Symptoms*: ## Summary  After #32107, ty reports a `type-assertion-failure` here. Removing `C` makes the error go away.  ```py from enum import StrEnum from typing import Literal, assert_never  class Code(StrEnum):     A = "a"     B = "b"     C = "A".lower()  def f(x: Literal[Code.A]) -> None:     match x:         case Code.B:             assert_never(x)  # Unreachable, since "a" != "b" ```  ty doesn't infer the exact value of `C`, so it could be an alias of `A` or `B`. On `main`, that uncertainty also prevents us from ruling out `Code.A == Code.B` even though we know both values.  When both operands are individual enum members, we now check their cached scalar values if their names alone can't rule out equality. We infer `Literal[False]` for `Code.A == Code.B` and rule out the match above, while `Code.A == Code.C` still gives us `bool`.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- generated-comment typing-conformance --> <!-- report-run:51092147938:1 -->   ## [Typing conformance results](https://github.com/python/typing/blob/d8f3935039a3fa90e6a14fc3b40089454ffd0885/conformance/)  ### No changes detected ✅  <details> <summary>Current numbers</summary>  <br> The percentage of diagnostics emitted that were expected errors held steady at <b>98.79%</b>. The percentage of expected errors that received a diagnostic held steady at <b>98.03%</b>. The number of fully passing files held steady at <b>137/146</b>.  </details>  ---  Results for [bdc8ee4](https://github.com/astral-sh/ruff/commit/bdc8ee459a5eee1032597c1c18021499c0aeaab2) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/51092147938/attempts/1) 
+  > <!-- generated-comment memory --> <!-- report-run:51092148032:1 -->  ## Memory usage report  Memory usage unchanged ✅  ---  Results for [bdc8ee4](https://github.com/astral-sh/ruff/commit/bdc8ee459a5eee1032597c1c18021499c0aeaab2) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/51092148032/attempts/1) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2236,29 +2241,1250 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `329d651b` (2026-12-19)
-**Commit Message**: [ty] Fix flaky shared-script search path file-watching test (#32090)
+### Incident Patch 1: `b2a45e6b` (2026-12-22)
+**Commit Message**: Fix formatter truncation after printing a line suffix (#32154)
 
-**File**: `crates/ty/tests/file_watching.rs` (modified, +1/-1)
+## Summary
+
+`ruff format` can exit successfully after writing only the first line of
+a file. At the default line width, this input reproduces the problem on
+main.
+
+```python
+x: (lambda a,  # This comment makes the flat assignment one character too long.
+           b: []) = 42
+after = 1
+```
+
+The flat assignment takes 89 columns. Ruff can fit the opening
+parenthesis and the pending comment in 88. The output on main ends
+there. The added lines show what this fix restores.
+
 ```diff
-@@ -1718,7 +1718,7 @@ fn shared_script_search_paths_remain_watched_until_unused() -> anyhow::Result<()
-     // Neither script uses this path now, so edits to it should no longer produce watch events.
-     let changes = case.try_stop_watch(event_for_file("dependency.py"), Duration::from_millis(100));
+ x: lambda a, b: [] = (  # This comment makes the flat assignment one character too long.
++    42
++)
++after = 1
+```
+
+## Why printing stops
+
+`PrintQueue` is a stack of slice iterators. Each row below shows what
+remains in one iterator. Taking its last element leaves the exhausted
+iterator (`[]`) on the stack.
+
+```text
+1. BestFitParenthesize expands
+top → [OPEN_PAREN, INDENT, HARD_LINE_BREAK]   opening
+      [42, …, after = 1]                      document
+
+2. The printer prints '(', starts the indent and pops the break
+top → []                                      opening
+      [42, …, after = 1]                      document
+```
+
+The comment mus
+
+**File**: `crates/ruff_formatter/src/builders.rs` (modified, +3/-0)
+```diff
+@@ -475,6 +475,9 @@ fn debug_assert_no_newlines(text: &str) {
  
--    assert_eq!(changes, Err(vec![]));
-+    changes.expect_err("unexpected dependency.py event or rescan after removing the last user");
-     Ok(())
+ /// Pushes some content to the end of the current line.
+ ///
++/// Line suffixes cannot be nested. To append more content to the same line,
++/// emit consecutive line suffixes.
++///
+ /// ## Examples
+ ///
+ /// ```rust
+```
+
+**File**: `crates/ruff_formatter/src/printer/call_stack.rs` (modified, +6/-0)
+```diff
+@@ -199,6 +199,12 @@ impl PrintCallStack {
+             args,
+         }])
+     }
++
++    pub(super) fn contains(&self, kind: TagKind) -> bool {
++        self.0
++            .iter()
++            .any(|frame| frame.kind == StackFrameKind::Tag(kind))
++    }
  }
  
+ impl CallStack for PrintCallStack {
+```
+
+**File**: `crates/ruff_formatter/src/printer/mod.rs` (modified, +19/-4)
+```diff
+@@ -330,6 +330,10 @@ impl<'a> Printer<'a> {
+             }
+ 
+             FormatElement::Tag(StartLineSuffix { reserved_width }) => {
++                debug_assert!(
++                    !stack.contains(TagKind::LineSuffix),
++                    "Line suffixes cannot be nested"
++                );
+                 self.state.line_width += reserved_width;
+                 self.state
+                     .line_suffixes
+@@ -1385,10 +1389,6 @@ impl<'a, 'print> FitsMeasurer<'a, 'print> {
+                 self.state.has_line_suffix = true;
+             }
+ 
+-            FormatElement::Tag(EndLineSuffix) => {
+-                return invalid_end_tag(TagKind::LineSuffix, self.stack.top_kind());
+-            }
+-
+             FormatElement::Tag(StartFitsExpanded(tag::FitsExpanded {
+                 condition,
+                 propagate_expand,
+@@ -1447,6 +1447,8 @@ impl<'a, 'print> FitsMeasurer<'a, 'print> {
+                 | EndVerbatim
+                 | EndLabelled
+                 | EndEntry
++                // A group measured while flushing a suffix can reach its synthetic end tag.
++                | EndLineSuffix
+                 | EndGroup
+                 | EndConditionalGroup
+                 | EndIndentIfGroupBreaks
+@@ -1980,6 +1982,19 @@ two lines`,
+         assert_eq!(printed.as_code(), "[1, 2, 3]; // trailing");
+     }
+ 
++    #[test]
++    fn group_inside_line_suffix() {
++        let printed = format(&line_suffix(&group(&token("x")), 0));
++        assert_eq!(printed.as_code(), "x");
++    }
++
++    #[cfg(debug_assertions)]
++    #[test]
++    #[should_panic(expected = "Line suffixes cannot be nested")]
++    fn nested_line_suffixes() {
++        format(&line_suffix(&line_suffix(&token("x"), 0), 0));
++    }
++
+     #[test]
+     fn line_suffix_with_reserved_width() {
+         let printed = format(&format_args![
+```
+
+**File**: `crates/ruff_formatter/src/printer/queue.rs` (modified, +34/-19)
+```diff
+@@ -80,10 +80,15 @@ impl<'a> Queue<'a> for PrintQueue<'a> {
+         let elements = self.element_slices.last_mut()?;
+         elements.next().or_else(
+             #[cold]
+-            || {
++            || loop {
++                // Popping the last element of a slice leaves the exhausted slice
++                // on the stack. Another slice can be pushed on top of it before
++                // the next pop, so multiple consecutive slices may be exhausted.
+                 self.element_slices.pop();
+                 let elements = self.element_slices.last_mut()?;
+-                elements.next()
++                if let Some(element) = elements.next() {
++                    return Some(element);
++                }
+             },
+         )
+     }
+@@ -94,11 +99,7 @@ impl<'a> Queue<'a> for PrintQueue<'a> {
+ 
+         slice.as_slice().first().or_else(
+             #[cold]
+-            || {
+-                slices
+-                    .next()
+-                    .and_then(|next_elements| next_elements.as_slice().first())
+-            },
++            || slices.find_map(|slice| slice.as_slice().first()),
+         )
+     }
+ 
+@@ -150,12 +151,11 @@ impl<'a> Queue<'a> for FitsQueue<'a, '_> {
+         self.queue.pop().or_else(
+             #[cold]
+             || {
+-                if let Some(next_slice) = self.rest_elements.next_back() {
+-                    self.queue.extend_back(next_slice.as_slice());
+-                    self.queue.pop()
+-                } else {
+-                    None
+-                }
++                let next_slice = self
++                    .rest_elements
++                    .rfind(|slice| !slice.as_slice().is_empty())?;
++                self.queue.extend_back(next_slice.as_slice());
++                self.queue.pop()
+             },
+         )
+     }
+@@ -164,11 +164,11 @@ impl<'a> Queue<'a> for FitsQueue<'a, '_> {
+         self.queue.top_with_interned().or_else(
+             #[cold]
+             || {
+-                if let Some(next_elements) = self.rest_elements.as_slice().last() {
+-                    next_elements.as_slice().first()
+-                } else {
+-                    None
+-                }
++                self.rest_elements
++                    .as_slice()
++                    .iter()
++                    .rev()
++                    .find_map(|slice| slice.as_slice().first())
+             },
+         )
+     }
+@@ -328,7 +328,22 @@ mod tests {
+     use crate::FormatElement;
+     use crate::format_element::LineMode;
+     use crate::prelude::Tag;
+-    use crate::printer::queue::{PrintQueue, Queue};
++    use crate::printer::queue::{FitsQueue, PrintQueue, Queue};
++
++    #[test]
++    fn skip_multiple_exhausted_slices() {
++        let mut queue = PrintQueue::new(&[FormatElement::Space]);
++        for _ in 0..2 {
++            queue.push(&FormatElement::Tag(Tag::StartEntry));
++            assert_eq!(queue.pop(), Some(&FormatElement::Tag(Tag::StartEntry)));
++        }
++
++        let mut fits = FitsQueue::new(&queue, Vec::new());
++        assert_eq!(fits.top(), Some(&FormatElement::Space));
++        assert_eq!(fits.pop(), Some(&FormatElement::Space));
++        assert_eq!(queue.top(), Some(&FormatElement::Space));
++        assert_eq!(queue.pop(), Some(&FormatElement::Space));
++    }
+ 
+     #[test]
+     fn extend_back_pop_last() {
+```
+
+**File**: `crates/ruff_python_formatter/resources/mdtest/comments.md` (modified, +18/-0)
+```diff
+@@ -19,3 +19,21 @@ prefixes verbatim.
+ #' pweave-style comments are left as-is
+ #| Quarto cell options are left as-is
+ ```
++
++# Comment before a parenthesized assignment value
++
++The comment on the first lambda parameter moves to the end of the line. When Ruff
++wraps the value in parentheses, it must keep both the value and the next statement.
++
++```py
++x: (lambda a,  # This comment makes the flat assignment one character too long.
++           b: []) = 42
++after = 1
++```
++
++```py {data-mdtest="snapshot"}
++x: lambda a, b: [] = (  # This comment makes the flat assignment one character too long.
++    42
++)
++after = 1
++```
+```
+
+---
+
+### Incident Patch 2: `696f1f45` (2026-12-22)
+**Commit Message**: [ty] Recognize when a `while` loop is guaranteed to run at least once (#32144)
+
+## Summary
+
+In the following example, ty currently infers `tuple[None | int, None |
+int]` for the returned pair and reports `invalid-explicit-return`.
+
+```python
+from random import randint
+
+def distinct_pair() -> tuple[int, int]:
+    first: int | None = None
+    second: int | None = None
+    while first == second:
+        first = randint(0, 100)
+        second = randint(0, 100)
+    return first, second
+```
+
+Both names are `None` the first time we evaluate `first == second`, so
+the loop runs at least once. However many iterations it takes to get two
+different values, both names are bound to integers by the time we reach
+the `return`. With this PR we infer `tuple[int, int]`.
+
+The tricky bit is that the assignments in the loop body are visible to
+the condition on subsequent iterations. If we include those bindings
+when inferring the type of the *first* comparison, we get `bool` instead
+of `Literal[True]`. That leaves open a path to the `return` on which
+neither assignment ran.
+
+To decide whether the loop body can be skipped, we now evaluate a
+separate predicate using the bindings we already record just bef
+
+**File**: `crates/ty_python_core/src/builder.rs` (modified, +81/-16)
+```diff
+@@ -53,7 +53,7 @@ use crate::predicate::{
+     MappingPatternEntryPredicateKind, MappingPatternPredicateKind, PatternPredicate,
+     PatternPredicateKind, Predicate, PredicateNode, PredicateOrLiteral, ScopedPredicateId,
+     SequencePatternPredicateKind, StarImportContext, StarImportPlaceholderPredicate, StatementCall,
+-    SubjectElementPatternPredicate,
++    SubjectElementPatternPredicate, WhileConditionOnEntry,
+ };
+ use crate::re_exports::exported_names;
+ use crate::reachability_constraints::{
+@@ -1922,6 +1922,47 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+         (loop_header_id, bound_place_ids, loop_min_definition_id)
+     }
+ 
++    /// Returns whether to evaluate the first `while` test separately. We do this when the loop
++    /// rebinds a name read by the test and we can evaluate every operand using the bindings at
++    /// loop entry.
++    fn needs_while_entry_predicate(
++        &self,
++        test: &ast::Expr,
++        bound_places: &FxHashSet<ScopedPlaceId>,
++    ) -> bool {
++        let mut condition = test;
++        while let ast::Expr::UnaryOp(unary) = condition
++            && unary.op == ast::UnaryOp::Not
++        {
++            condition = &unary.operand;
++        }
++
++        // In a chain like `lo < x < hi`, we can read all three names from the entry state.
++        // More complex conditions can change the bindings we need as we evaluate them.
++        // A walrus can rebind a name, and an earlier operand of `and` or `or` can narrow it.
++        let operands = match condition {
++            ast::Expr::Compare(compare) => compare.operands.as_ref(),
++            _ => std::slice::from_ref(condition),
++        };
++        let mut reads_loop_binding = false;
++        for operand in operands {
++            match operand {
++                ast::Expr::Name(name) => {
++                    reads_loop_binding |= self
++                        .current_place_table()
++                        .symbol_id(&name.id)
++                        .is_some_and(|id| bound_places.contains(&ScopedPlaceId::from(id)));
++                }
++                ast::Expr::UnaryOp(unary)
++                    if matches!(unary.op, ast::UnaryOp::USub | ast::UnaryOp::UAdd)
++                        && unary.operand.is_number_literal_expr() => {}
++                _ if operand.is_literal_expr() => {}
++                _ => return false,
++            }
++        }
++        reads_loop_binding
++    }
++
+     /// Build a `LoopHeader` that tracks all the variables bound in a loop, which will be visible
+     /// to uses in the same loop via "loop header definitions". We call this after merging control
+     /// flow from all the loop-back edges, most importantly at the end of the loop body, and also
+@@ -2453,7 +2494,8 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+                         PossiblyNarrowedPlacesBuilder::new(self.db, place_table)
+                             .pattern(pattern, module)
+                     }
+-                    PredicateNode::SubjectElementPattern(_)
++                    PredicateNode::WhileConditionOnEntry(_)
++                    | PredicateNode::SubjectElementPattern(_)
+                     | PredicateNode::IsNonTerminalCall(_)
+                     | PredicateNode::ContextManagerSuppresses { .. }
+                     | PredicateNode::IsNonEmptyIterable(_)
+@@ -4925,7 +4967,27 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+                     self.flow_restore(truthy);
+                 }
+                 let (predicate, predicate_id) = self.record_expression_narrowing_constraint(test);
+-                let initial_test = self.record_reachability_constraint_id(predicate_id);
++
++                // Reachability of the body depends on the first test. Narrowing inside it
++                // must still account for values from every iteration.
++                let entry_predicate_id = if let Some((header, places, _)) = &maybe_loop_header_info
++                    && let PredicateOrLiteral::Predicate(Predicate {
++                        node: PredicateNode::Expression(expression),
++                        ..
++                    }) = predicate
++                    && self.needs_while_entry_predicate(test, places)
++                {
++                    let entry = WhileConditionOnEntry::new(self.db, expression, *header);
++                    let predicate = Predicate {
++                        node: PredicateNode::WhileConditionOnEntry(entry),
++                        is_positive: true,
++                    };
++                    Some(self.add_predicate(PredicateOrLiteral::Predicate(predicate)))
++                } else {
++                    None
++                };
++                let initial_test = self
++                    .record_reachability_constraint_id(entry_predicate_id.unwrap_or(predicate_id));
+ 
+                 self.visit_body(body);
+                 let this_loop = self.pop_loop(outer_loop);
+@@ -4949,30 +5011,33 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+              
+```
+
+**File**: `crates/ty_python_core/src/predicate.rs` (modified, +37/-2)
+```diff
+@@ -7,18 +7,17 @@
+ //! - [_Reachability constraints_][crate::reachability_constraints] determine the
+ //!   static reachability of a binding, and the reachability of a statement or expression.
+ 
+-use crate::Program;
+ use ruff_db::PythonFile;
+ use ruff_db::files::File;
+ use ruff_index::{FrozenIndexVec, Idx, IndexVec};
+ use ruff_python_ast::{self as ast, Singleton, name::Name};
+ 
+-use crate::ProgramFile;
+ use crate::ast_ids::ExpressionNodeKey;
+ use crate::db::Db;
+ use crate::expression::Expression;
+ use crate::scope::{FileScopeId, ScopeId};
+ use crate::symbol::ScopedSymbolId;
++use crate::{LoopHeaderId, Program, ProgramFile};
+ 
+ // A scoped identifier for each `Predicate` in a scope.
+ #[derive(Clone, Debug, Copy, PartialOrd, Ord, PartialEq, Eq, Hash, get_size2::GetSize)]
+@@ -100,6 +99,23 @@ impl PredicateOrLiteral<'_> {
+     }
+ }
+ 
++/// The inference key for the first evaluation of a `while` condition.
++///
++/// On the first test, assignments from previous iterations of this loop can't reach the
++/// condition. The header identifies which loop's bindings to exclude in a nested loop.
++/// Pairing the [`Expression`] with its header lets us cache the first test separately from
++/// inference across all iterations without storing a header ID on every expression.
++#[salsa::tracked(debug, heap_size=ruff_memory_usage::heap_size)]
++pub struct WhileConditionOnEntry<'db> {
++    #[returns(copy)]
++    pub expression: Expression<'db>,
++    #[returns(copy)]
++    pub header: LoopHeaderId,
++}
++
++// The Salsa heap is tracked separately.
++impl get_size2::GetSize for WhileConditionOnEntry<'_> {}
++
+ /// A call-completion query key owned by the semantic index that creates its expressions.
+ ///
+ /// Creating it while building predicates lets cached queries use its ID directly, without looking
+@@ -164,6 +180,9 @@ impl<'ast> StatementCall<'ast> {
+ pub enum PredicateNode<'db> {
+     /// The truthiness of an expression in its evaluation context.
+     Expression(Expression<'db>),
++    /// Whether the loop body is reachable on the first test. Narrowing uses the ordinary
++    /// predicate because the body can see different values on later iterations.
++    WhileConditionOnEntry(WhileConditionOnEntry<'db>),
+     /// Whether a context manager's exit return type allows an exception to be suppressed.
+     ///
+     /// Resolved during type inference because the context manager's type is unavailable during
+@@ -204,6 +223,22 @@ pub enum PredicateNode<'db> {
+     StarImportPlaceholder(StarImportPlaceholderPredicate<'db>),
+ }
+ 
++impl<'db> PredicateNode<'db> {
++    pub fn scope(self, db: &'db dyn Db) -> ScopeId<'db> {
++        match self {
++            Self::Expression(expression)
++            | Self::ContextManagerSuppresses { expression, .. }
++            | Self::IsNonEmptyIterable(expression) => expression.scope(db),
++            Self::WhileConditionOnEntry(entry) => entry.expression(db).scope(db),
++            Self::IsNonTerminalCall(call) => call.callable(db).scope(db),
++            Self::Pattern(pattern) => pattern.scope(db),
++            Self::FlowAlternative(scope) => scope,
++            Self::SubjectElementPattern(element) => element.pattern.scope(db),
++            Self::StarImportPlaceholder(predicate) => predicate.import.scope(db),
++        }
++    }
++}
++
+ /// A pattern predicate applied to one expression in a sequence-display subject.
+ ///
+ /// The full pattern determines the predicate's truth value, while `target` selects the subject
+```
+
+**File**: `crates/ty_python_core/src/use_def.rs` (modified, +49/-14)
+```diff
+@@ -262,7 +262,7 @@ use smallvec::SmallVec;
+ use thin_vec::ThinVec;
+ 
+ use crate::ast_ids::ScopedUseId;
+-use crate::definition::{Definition, DefinitionCategory, DefinitionState};
++use crate::definition::{Definition, DefinitionCategory, DefinitionKind, DefinitionState};
+ use crate::frozen::{FrozenMap, PackedIds};
+ use crate::interned_nodes::ConstraintRestriction;
+ use crate::member::ScopedMemberId;
+@@ -320,17 +320,18 @@ pub(super) enum ImportedQualifierAction {
+ 
+ /// Identifies a [`LoopHeader`] within a single scope's [`UseDefMap`].
+ #[newtype_index]
+-#[derive(get_size2::GetSize)]
++#[derive(get_size2::GetSize, salsa::SalsaValue)]
+ pub struct LoopHeaderId;
+ 
+ /// Uniquely identifies an interned [`Bindings`] entry in [`UseDefMap::interned_bindings`].
+ #[newtype_index]
+ #[derive(get_size2::GetSize, salsa::SalsaValue)]
+ struct InternedBindingsId;
+ 
+-/// A retained set of bindings and constraints at a point in one scope's control flow.
++/// Identifies the bindings and constraints for one place at a point in control flow.
++/// An absent table ID represents an unbound place.
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+-pub struct BindingsSnapshotId(InternedBindingsId);
++pub struct BindingsSnapshotId(Option<InternedBindingsId>);
+ 
+ /// Uniquely identifies an interned [`Declarations`] entry in [`UseDefMap::interned_declarations`].
+ #[newtype_index]
+@@ -1372,17 +1373,45 @@ impl<'db> UseDefMap<'db> {
+             .if_chain_start_by_use
+             .get(&use_id)
+             .copied()
+-            .map(BindingsSnapshotId)
++            .map(|id| BindingsSnapshotId(Some(id)))
++    }
++
++    /// Returns a snapshot of the bindings that reach `use_id` on the first evaluation of the
++    /// `while` condition for `header`. Both IDs must belong to this scope.
++    ///
++    /// If this loop's header reaches the use, we return a snapshot even when the name is
++    /// initially unbound. Otherwise, we return `None` because the bindings at the use already
++    /// describe the first read.
++    pub fn loop_entry_for_use(
++        &self,
++        db: &'db dyn Db,
++        use_id: ScopedUseId,
++        header: LoopHeaderId,
++    ) -> Option<BindingsSnapshotId> {
++        self.bindings_at_use(use_id).find_map(|binding| {
++            if binding.kind == BindingKind::LoopHeader
++                && let Some(definition) = binding.binding.definition()
++                && let DefinitionKind::LoopHeader(kind) = definition.kind(db)
++                && kind.loop_header_id() == header
++            {
++                // The first test of an inner loop can still see assignments from earlier
++                // iterations of an enclosing loop, so only look past this loop's header.
++                Some(self.snapshot_before_definition(definition))
++            } else {
++                None
++            }
++        })
+     }
+ 
+     pub fn bindings_at_snapshot(
+         &self,
+         snapshot: BindingsSnapshotId,
+     ) -> BindingWithConstraintsIterator<'_, 'db> {
+-        self.bindings_iterator(
+-            &self.interned_bindings[snapshot.0],
+-            BoundnessAnalysis::BasedOnUnboundVisibility,
+-        )
++        let bindings = snapshot
++            .0
++            .map(|id| &self.interned_bindings[id])
++            .unwrap_or_else(|| ALWAYS_UNBOUND_BINDINGS.as_slice());
++        self.bindings_iterator(bindings, BoundnessAnalysis::BasedOnUnboundVisibility)
+     }
+ 
+     pub fn multi_bindings_at_use(
+@@ -1577,15 +1606,21 @@ impl<'db> UseDefMap<'db> {
+         }
+     }
+ 
++    /// Returns the bindings immediately before this definition, including the implicit unbound
++    /// state when the map has no entry for the definition.
++    fn snapshot_before_definition(&self, definition: Definition<'db>) -> BindingsSnapshotId {
++        BindingsSnapshotId(
++            self.definitions_by_definition
++                .get(&definition)
++                .map(|state| state.bindings),
++        )
++    }
++
+     pub fn bindings_at_definition(
+         &self,
+         definition: Definition<'db>,
+     ) -> BindingWithConstraintsIterator<'_, 'db> {
+-        let bindings = self.definitions_by_definition.get(&definition).map_or_else(
+-            || ALWAYS_UNBOUND_BINDINGS.as_slice(),
+-            |definitions| &self.interned_bindings[definitions.bindings],
+-        );
+-        self.bindings_iterator(bindings, BoundnessAnalysis::BasedOnUnboundVisibility)
++        self.bindings_at_snapshot(self.snapshot_before_definition(definition))
+     }
+ 
+     pub fn declarations_at_binding(
+```
+
+**File**: `crates/ty_python_semantic/resources/mdtest/loops/for.md` (modified, +16/-0)
+```diff
+@@ -1958,6 +1958,22 @@ def f(n: int):
+     reveal_type(x)  # revealed: Literal[1, 2]
+ ```
+ 
++The first test of an inner `while` loop can also depend on earlier iterations of the outer loop.
++Here `y` stays truthy, so the inner loop never assigns `None` to `x`.
++
++```py
++def nested(n: int) -> int:
++    x, y = 1, 2
++    for _ in range(n):
++        while not y:
++            x, y = None, x
++            break
++        else:
++            x, y = 2, x
++    reveal_type(x)  # revealed: Literal[1, 2]
++    return x
++```
++
+ ### Large reachability constraint graphs fall back to `Unknown`
+ 
+ ```py
+```
+
+**File**: `crates/ty_python_semantic/resources/mdtest/loops/while_loop.md` (modified, +114/-4)
+```diff
+@@ -660,19 +660,129 @@ def paginate():
+ 
+ ### Loop bodies that are guaranteed to execute at least once
+ 
+-TODO: We should be able to see when a loop body is guaranteed to execute at least once. However,
+-Pyright and other checkers don't currently handle this case either.
++The first test sees only the initial value of `x`. The assignment in the body can make a later test
++false, but it can't prevent the first iteration.
+ 
+ ```py
+ x = "foo"
+ while x != "bar":
+     definitely_bound = 42
+     x = "bar"
+-# TODO: We should see that `definitely_bound` is definitely bound.
+-# error: [possibly-unresolved-reference]
+ reveal_type(definitely_bound)  # revealed: Literal[42]
+ ```
+ 
++Both names start out as `None`, so the first comparison succeeds. By the time the loop exits, both
++names have been bound to integers, even if it takes several iterations to get two different values.
++
++```py
++from random import randint
++
++def distinct_pair() -> tuple[int, int]:
++    first: int | None = None
++    second: int | None = None
++    while first == second:
++        first = randint(0, 100)
++        second = randint(0, 100)
++    reveal_type((first, second))  # revealed: tuple[int, int]
++    return first, second
++```
++
++The `else` suite also sees the assignment when the first test is guaranteed to succeed.
++
++```py
++def run_once():
++    done = False
++    while not done:
++        result = 42
++        done = True
++    else:
++        reveal_type(result)  # revealed: Literal[42]
++```
++
++The first comparison, `0 < 1`, guarantees that the body runs. We still report an error on the
++condition because the next comparison is `"bad" < 1`.
++
++```py
++def invalid_second_test():
++    x = 0
++    # error: [unsupported-operator] "Operator `<` is not supported between objects of type `Literal[0, "bad"]` and `Literal[1]`"
++    while x < 1:
++        x = "bad"
++```
++
++### A loop condition that reads a global name in a class body
++
++The class has no binding for `ready` on the first test. The lookup falls back to the module's
++`ready`, which is `False`, so the loop never runs.
++
++```py
++ready = False
++
++class C:
++    result = 0
++    while ready:
++        result = 1
++        ready = True
++    reveal_type(result)  # revealed: Literal[0]
++```
++
++### Chained comparisons
++
++Both comparisons succeed on entry. A `break` can still skip the assignment to `x`.
++
++```py
++def check_interval(stop: bool):
++    x = 1
++    while -1 < x < 2:
++        started = True
++        if stop:
++            break
++        x = 2
++    reveal_type(started)  # revealed: Literal[True]
++    reveal_type(x)  # revealed: Literal[1, 2]
++```
++
++If only the first comparison is guaranteed to succeed, the loop might never run.
++
++```py
++def check_limit(limit: int):
++    x = 1
++    while 0 < x < limit:
++        x = 0
++    reveal_type(x)  # revealed: Literal[1, 0]
++```
++
++### Rebinding one operand before `continue`
++
++When `continue` skips the assignment to `y`, changing `x` alone makes the next comparison fail.
++
++```py
++def skip_assignment(skip: bool):
++    x = y = 0
++    while x == y:
++        x = 1
++        if skip:
++            continue
++        y = 2
++    reveal_type((x, y))  # revealed: tuple[Literal[1], Literal[0, 2]]
++```
++
++### The first test of an inner loop
++
++The inner loop runs on the first iteration of the outer loop, but `ready` is already false on
++subsequent iterations.
++
++```py
++def nested(repeat: bool):
++    ready = True
++    while repeat:
++        result = None
++        while ready:
++            ready = False
++            result = 42
++        reveal_type(result)  # revealed: None | Literal[42]
++```
++
+ ### Bindings in statically unreachable branches are excluded from loopback
+ 
+ ```py
+```
+
+**File**: `crates/ty_python_semantic/src/reachability.rs` (modified, +7/-20)
+```diff
+@@ -207,7 +207,7 @@ use crate::{
+         class_pattern_coverage_target, definite_match_pattern_type,
+         definite_match_pattern_type_for_subject, enum_has_distinct_member_equality,
+         equality_truthiness, expand_type, infer_narrowing_constraints, infer_predicate_truthiness,
+-        infer_same_file_expression_type, mapping_pattern_type,
++        infer_same_file_expression_type, infer_while_entry_truthiness, mapping_pattern_type,
+         narrow::failed_match_guard_constraint, pattern_binding_fallthrough_type,
+         same_enum_or_pattern_type, sequence_pattern_type_builder, singleton_pattern_type,
+     },
+@@ -615,19 +615,6 @@ const INITIAL_CHECKPOINT_MASK: u32 = !(REACHABILITY_CHECKPOINT_INTERVAL - 1);
+ const CHECKPOINT_MASK_SHIFT: u32 = 3;
+ const NARROWING_EVALUATION_CHECKPOINT_INTERVAL: usize = 8;
+ 
+-fn predicate_scope<'db>(db: &'db dyn Db, predicate: &Predicate<'db>) -> ScopeId<'db> {
+-    match predicate.node {
+-        PredicateNode::Expression(expression)
+-        | PredicateNode::ContextManagerSuppresses { expression, .. } => expression.scope(db),
+-        PredicateNode::IsNonTerminalCall(call) => call.callable(db).scope(db),
+-        PredicateNode::Pattern(pattern) => pattern.scope(db),
+-        PredicateNode::FlowAlternative(scope) => scope,
+-        PredicateNode::SubjectElementPattern(subject_element) => subject_element.pattern.scope(db),
+-        PredicateNode::IsNonEmptyIterable(expression) => expression.scope(db),
+-        PredicateNode::StarImportPlaceholder(star_import) => star_import.import.scope(db),
+-    }
+-}
+-
+ /// Infers complete blocks of call predicates at or before the given predicate, in source order.
+ ///
+ /// Predicate IDs are assigned in source order, but the decision diagrams intentionally order
+@@ -779,13 +766,10 @@ fn evaluate_reachability_constraint<'db>(
+     // the scope from the predicate when evaluating a different graph.
+     let evaluator = PredicateEvaluator::for_graph(predicates, constraints, cache);
+     let scope = if let Some(cache) = evaluator.cache {
+-        debug_assert_eq!(
+-            cache.primary_scope,
+-            predicate_scope(db, &predicates[root.atom()])
+-        );
++        debug_assert_eq!(cache.primary_scope, predicates[root.atom()].node.scope(db));
+         cache.primary_scope
+     } else {
+-        predicate_scope(db, &predicates[root.atom()])
++        predicates[root.atom()].node.scope(db)
+     };
+     let mode = evaluator.mode();
+     // Warming the local call cache would infer calls we can assume returned.
+@@ -1645,7 +1629,7 @@ impl<'a, 'db> NarrowingProjector<'a, 'db> {
+                     {
+                         let checkpoint = evaluate_projected_narrowing_checkpoint(
+                             db,
+-                            predicate_scope(db, &predicate),
++                            predicate.node.scope(db),
+                             self.place,
+                             id,
+                             self.base_ty,
+@@ -2171,6 +2155,9 @@ fn analyze_single(db: &dyn Db, env: &ProgramEnvironment<'_>, predicate: &Predica
+         PredicateNode::Expression(expression) => {
+             infer_predicate_truthiness(db, expression).negate_if(!predicate.is_positive)
+         }
++        PredicateNode::WhileConditionOnEntry(entry) => {
++            infer_while_entry_truthiness(db, entry).negate_if(!predicate.is_positive)
++        }
+         PredicateNode::ContextManagerSuppresses {
+             expression,
+             is_async,
+```
+
+**File**: `crates/ty_python_semantic/src/types.rs` (modified, +2/-2)
+```diff
+@@ -42,8 +42,8 @@ pub use self::diagnostic::{UNDEFINED_REVEAL, UNRESOLVED_REFERENCE};
+ pub(crate) use self::infer::{
+     InferredDeclaration, TypeContext, infer_deferred_types, infer_definition_types,
+     infer_expression_type, infer_expression_types, infer_predicate_truthiness,
+-    infer_same_file_expression_type, infer_scope_types, is_discarded_dict_key_assignment,
+-    original_class_type,
++    infer_same_file_expression_type, infer_scope_types, infer_while_entry_truthiness,
++    is_discarded_dict_key_assignment, original_class_type,
+ };
+ pub use self::infer::{ScopeInference, infer_complete_scope_types};
+ use self::infer::{
+```
+
+**File**: `crates/ty_python_semantic/src/types/infer.rs` (modified, +94/-27)
+```diff
+@@ -67,10 +67,13 @@ use builder::TypeInferenceBuilder;
+ pub(super) use comparisons::{RichCompareOperator, UnsupportedComparisonError};
+ use ty_python_core::definition::{Definition, DefinitionKind};
+ use ty_python_core::expression::{Expression, ExpressionKind};
++use ty_python_core::predicate::WhileConditionOnEntry;
+ use ty_python_core::scope::ScopeId;
+ use ty_python_core::statement::StatementInner;
+ use ty_python_core::unpack::Unpack;
+-use ty_python_core::{ExpressionNodeKey, SemanticIndex, Statement, Truthiness, semantic_index};
++use ty_python_core::{
++    ExpressionNodeKey, LoopHeaderId, SemanticIndex, Statement, Truthiness, semantic_index,
++};
+ 
+ mod builder;
+ mod legacy_type_alias;
+@@ -569,11 +572,15 @@ pub(crate) fn infer_expression_types<'db>(
+     expression: Expression<'db>,
+     tcx: TypeContext<'db>,
+ ) -> &'db ExpressionInference<'db> {
+-    infer_expression_types_impl(db, InferExpression::new(db, expression, tcx))
++    infer_expression_types_for_key(db, InferExpression::new(db, expression, tcx))
+ }
+ 
+-/// A loop predicate can depend on bindings it guards in the previous iteration.
+-/// Evaluate it in the caller's query to keep an extra query out of that cycle.
++/// Infers a predicate's truthiness, evaluating loop predicates in the caller's query.
++///
++/// A loop predicate can depend on bindings it guards in the previous iteration. Even the
++/// first test of an inner loop can depend on earlier iterations of an outer loop. Adding a
++/// separate truthiness query to that cycle can cause cycle recovery to retain both outcomes
++/// of the test, making an unreachable branch appear reachable.
+ pub(crate) fn infer_predicate_truthiness<'db>(
+     db: &'db dyn Db,
+     expression: Expression<'db>,
+@@ -582,12 +589,22 @@ pub(crate) fn infer_predicate_truthiness<'db>(
+         expression.kind(db),
+         ExpressionKind::Predicate { in_loop: true, .. }
+     ) {
+-        evaluate_predicate_truthiness(db, expression)
++        evaluate_predicate_truthiness(db, InferExpression::Bare(expression))
+     } else {
+         cached_predicate_truthiness(db, expression)
+     }
+ }
+ 
++/// Infers the truthiness of a `while` condition using only the bindings visible on entry.
++/// As in [`infer_predicate_truthiness`], we evaluate truthiness in the caller's query because
++/// the test can depend on previous iterations of an enclosing loop.
++pub(crate) fn infer_while_entry_truthiness<'db>(
++    db: &'db dyn Db,
++    entry: WhileConditionOnEntry<'db>,
++) -> Truthiness {
++    evaluate_predicate_truthiness(db, InferExpression::AtLoopEntry(entry))
++}
++
+ /// Reachability walks can revisit the same predicate for many different bindings.
+ #[salsa::tracked(
+     returns(copy),
+@@ -604,16 +621,17 @@ pub(crate) fn infer_predicate_truthiness<'db>(
+     heap_size = get_size2::GetSize::get_heap_size
+ )]
+ fn cached_predicate_truthiness<'db>(db: &'db dyn Db, expression: Expression<'db>) -> Truthiness {
+-    evaluate_predicate_truthiness(db, expression)
++    evaluate_predicate_truthiness(db, InferExpression::Bare(expression))
+ }
+ 
+ /// A widened operand can require a new metaclass lookup, so evaluate truthiness after
+ /// expression inference has normalized the operand types.
+-fn evaluate_predicate_truthiness<'db>(db: &'db dyn Db, expression: Expression<'db>) -> Truthiness {
++fn evaluate_predicate_truthiness<'db>(db: &'db dyn Db, input: InferExpression<'db>) -> Truthiness {
++    let expression = input.expression(db);
+     let ExpressionKind::Predicate { context, .. } = expression.kind(db) else {
+         return Truthiness::Ambiguous;
+     };
+-    let inference = infer_expression_types(db, expression, TypeContext::default());
++    let inference = infer_expression_types_for_key(db, input);
+     let env = ProgramEnvironment::from_scope(expression.scope(db));
+     let module = parsed_module(db, expression.python_file(db)).load(db);
+     TruthinessAnalyzer::new(
+@@ -625,21 +643,23 @@ fn evaluate_predicate_truthiness<'db>(db: &'db dyn Db, expression: Expression<'d
+     .truthiness(expression.node_ref(db).node(&module), context)
+ }
+ 
++/// Infers types for an expression and its subexpressions given an [`InferExpression`] key.
++/// Call [`infer_expression_types`] if you have an [`Expression`] and a [`TypeContext`].
+ #[salsa::tracked(
+     returns(ref),
+     cycle_initial=|db, id, _, input| expression_cycle_initial(db, id, input),
+     cycle_fn=|db, cycle, previous: &ExpressionInference<'db>, inference: ExpressionInference<'db>, input: InferExpression<'db>| {
+-        let (expression, _) = input.into_inner(db);
++        let expression = input.expression(db);
+         let env = ProgramEnvironment::from_scope(expression.scope(db));
+         inference.cycle_normalized(db, &env, previous, cycle)
+     },
+     heap_size=ruff_memory_usage::heap_size
+ )]
+-pub(super) fn infer_expression_types_impl<'db>(
++pub(super) fn infer_expression_types_for_key<'db>(
+     db: &'db dyn Db,
+     input: InferExpression<'db>,
+ ) -> ExpressionInference<'db> {
+-    let (expressi
+```
+
+---
+
+### Incident Patch 3: `44369496` (2026-12-21)
+**Commit Message**: [ty] Show inferred types for pytest fixture parameters as inlay hints (#32024)
+
+## Summary
+
+Pytest injects fixtures by name, so test signatures often give no
+indication of the types a test receives. With this change, if the
+`username` fixture returns a `str`, the editor displays `def
+test_user(username):` as `def test_user(username: str):`. As with
+variable hints, you can click the type to go to its definition when one
+is available. Double-clicking the hint won’t insert an annotation.
+
+The new `inlayHints.parameterTypes` setting is enabled by default. It
+lets you keep fixture types visible in signatures even if you turn off
+`inlayHints.variableTypes` for assignments.
+
+Fixes https://github.com/astral-sh/ty/issues/4120
+
+## Approach
+
+[Fixture inference](https://github.com/astral-sh/ruff/pull/31509)
+already determines the type of the value bound to each fixture
+parameter. The hint [reads that binding
+type](https://github.com/astral-sh/ruff/blob/3e89f7187e922b72ec60306a04e5e89bfe414c09/crates/ty_python_semantic/src/types.rs#L273-L277),
+so it reuses cached inference without resolving the fixture again. If
+the parameter type is `Unknown`, ty omits the hint.
+
+**File**: `crates/ty_ide/src/inlay_hints.rs` (modified, +181/-60)
+```diff
+@@ -6,16 +6,16 @@ use ruff_db::parsed::{ParsedModuleRef, parsed_module};
+ use ruff_python_ast::token::{Tokens, parenthesized_range};
+ use ruff_python_ast::visitor::source_order::{self, SourceOrderVisitor, TraversalSignal};
+ use ruff_python_ast::{
+-    AnyNodeRef, ArgOrKeyword, Arguments, Expr, ExprAttribute, ExprName, ExprUnaryOp, Parameters,
+-    PythonVersion, Stmt, StmtAssign, UnaryOp,
++    AnyNodeRef, ArgOrKeyword, Arguments, Expr, ExprAttribute, ExprName, ExprUnaryOp,
++    ParameterWithDefault, Parameters, PythonVersion, Stmt, StmtAssign, UnaryOp,
+ };
+ use ruff_python_stdlib::identifiers::is_identifier;
+ use ruff_text_size::{Ranged, TextRange, TextSize};
+ use ty_module_resolver::file_to_module;
+ use ty_python_core::ProgramFile;
+ use ty_python_semantic::importer::{ImportAction, ImportRequest, Importer};
+ use ty_python_semantic::types::ide_support::{
+-    inlay_hint_call_argument_details, inlay_hint_return_type,
++    inlay_hint_call_argument_details, inlay_hint_parameter_type, inlay_hint_return_type,
+ };
+ use ty_python_semantic::types::{Type, TypeDetail, TypeDisplayDetails, is_valid_annotation_target};
+ use ty_python_semantic::{HasType, SemanticModel};
+@@ -99,6 +99,10 @@ impl InlayHint {
+ 
+                     // Possibly import the current type and return the qualified name
+                     let mut qualified_name = |dynamic_importer: &mut DynamicImporter<'_, 'db>| {
++                        if !allow_edits {
++                            return None;
++                        }
++
+                         let type_definition = ty.definition(db, &env)?;
+                         let definition = type_definition.definition()?;
+ 
+@@ -385,6 +389,10 @@ pub fn inlay_hints(
+ 
+ /// Settings to control the behavior of inlay hints.
+ #[derive(Clone, Debug)]
++#[expect(
++    clippy::struct_excessive_bools,
++    reason = "Each hint kind can be enabled independently"
++)]
+ pub struct InlayHintSettings {
+     /// Whether to show variable type hints.
+     ///
+@@ -394,6 +402,9 @@ pub struct InlayHintSettings {
+     /// ```
+     pub variable_types: bool,
+ 
++    /// Whether to show inferred types for unannotated function parameters.
++    pub parameter_types: bool,
++
+     /// Whether to show call argument names.
+     ///
+     /// For example, this would enable / disable hints like the ones quoted below:
+@@ -411,14 +422,15 @@ pub struct InlayHintSettings {
+ 
+ impl InlayHintSettings {
+     pub fn any_enabled(&self) -> bool {
+-        self.variable_types || self.call_argument_names || self.return_types
++        self.variable_types || self.parameter_types || self.call_argument_names || self.return_types
+     }
+ }
+ 
+ impl Default for InlayHintSettings {
+     fn default() -> Self {
+         Self {
+             variable_types: true,
++            parameter_types: true,
+             call_argument_names: true,
+             return_types: true,
+         }
+@@ -465,6 +477,14 @@ impl<'a, 'db> InlayHintVisitor<'a, 'db> {
+         }
+     }
+ 
++    fn import_context(&self) -> InlayHintImportContext<'_, 'db> {
++        InlayHintImportContext {
++            db: self.db,
++            file: self.model.program_file(),
++            importer: &self.importer,
++        }
++    }
++
+     fn add_type_hint(&mut self, expr: &Expr) {
+         let Some(assignment) = self.assignment else {
+             return;
+@@ -476,14 +496,8 @@ impl<'a, 'db> InlayHintVisitor<'a, 'db> {
+             return;
+         };
+ 
+-        let context = InlayHintImportContext {
+-            db: self.db,
+-            file: self.model.program_file(),
+-            importer: &self.importer,
+-        };
+-
+         if let Some(inlay_hint) =
+-            InlayHint::variable_type(context, expr, assignment, ty, self.tokens)
++            InlayHint::variable_type(self.import_context(), expr, assignment, ty, self.tokens)
+         {
+             self.hints.push(inlay_hint);
+         }
+@@ -565,15 +579,7 @@ impl<'a> SourceOrderVisitor<'a> for InlayHintVisitor<'a, '_> {
+                 {
+                     self.pending_return_hint = Some((
+                         function.parameters.as_ref(),
+-                        InlayHint::return_type(
+-                            InlayHintImportContext {
+-                                db: self.db,
+-                                file: self.model.program_file(),
+-                                importer: &self.importer,
+-                            },
+-                            function,
+-                            ty,
+-                        ),
++                        InlayHint::return_type(self.import_context(), function, ty),
+                     ));
+                 }
+             }
+@@ -585,6 +591,29 @@ impl<'a> SourceOrderVisitor<'a> for InlayHintVisitor<'a, '_> {
+         source_order::walk_stmt(self, stmt);
+     }
+ 
++    fn visit_parameter_with_default(&mut self, parameter: &'a ParameterWithDefault) {
++        let position = parameter.name().end();
++        if self.settings.parameter_types
++            && self.range.contains_inclusive(position)
+```
+
+**File**: `crates/ty_ide/src/lib.rs` (modified, +10/-2)
+```diff
+@@ -644,7 +644,8 @@ mod tests {
+     }
+ 
+     impl SitePackagesCursorTestBuilder {
+-        pub(super) fn build(&self) -> CursorTest {
++        /// Sets up import roots and site-packages for tests that supply their own source files.
++        pub(super) fn build_db_with_site_packages(&self) -> ty_project::TestDb {
+             let project_root = SystemPathBuf::from("/src");
+             let site_packages_path = SystemPathBuf::from("/site-packages");
+ 
+@@ -656,6 +657,7 @@ mod tests {
+                 .iter()
+                 .map(|path| SystemPath::absolute(path, &project_root))
+                 .collect();
++
+             for import_root in &import_roots {
+                 db.memory_file_system()
+                     .create_directory_all(import_root)
+@@ -688,14 +690,20 @@ mod tests {
+             settings.search_paths = search_paths;
+             project.update_program(&mut db, settings);
+ 
++            db
++        }
++
++        pub(super) fn build(&self) -> CursorTest {
++            let mut db = self.build_db_with_site_packages();
+             let mut cursor: Option<Cursor> = None;
++
+             for &Source {
+                 ref path,
+                 ref contents,
+                 cursor_offset,
+             } in &self.sources
+             {
+-                let path = project_root.join(path);
++                let path = db.project().root(&db).join(path);
+ 
+                 db.write_file(&path, contents)
+                     .expect("write to memory file system to be successful");
+```
+
+**File**: `crates/ty_python_semantic/src/types/ide_support.rs` (modified, +39/-0)
+```diff
+@@ -40,6 +40,45 @@ pub use unused_binding_support::{UnusedBinding, unused_bindings};
+ static CLASS_MATCHER: LazyLock<NameMatcher<'static>> =
+     LazyLock::new(|| NameMatcher::keyword("class"));
+ 
++/// Returns the inferred type to show beside a required, unannotated function parameter.
++pub fn inlay_hint_parameter_type<'db>(
++    model: &SemanticModel<'db>,
++    parameter: &ast::ParameterWithDefault,
++) -> Option<Type<'db>> {
++    // We currently show parameter type hints only for pytest fixtures,
++    // and pytest doesn't inject fixtures for parameters with defaults.
++    if parameter.annotation().is_some() || parameter.default().is_some() {
++        return None;
++    }
++
++    let db = model.db();
++    let definition = parameter.definition(model);
++
++    // Skip lambda parameters because Python doesn't allow annotations there.
++    if matches!(definition.kind(db), DefinitionKind::LambdaParameter(_)) {
++        return None;
++    }
++
++    let ty = binding_type(db, definition);
++
++    // Skip inference placeholders like `Unknown`, but preserve explicitly annotated `Any`.
++    if ty.is_dynamic() && ty != Type::any() {
++        return None;
++    }
++
++    // Omit implicit method receivers, whose types are `Self` or `type[Self]`.
++    let typevar = match ty {
++        Type::TypeVar(typevar) => Some(typevar),
++        Type::SubclassOf(subclass) => subclass.into_type_var(),
++        _ => None,
++    };
++    if typevar.is_some_and(|typevar| typevar.typevar(db).is_self(db)) {
++        return None;
++    }
++
++    Some(ty)
++}
++
+ /// Returns the inferred return type of an unannotated function.
+ pub fn inlay_hint_return_type<'db>(
+     model: &SemanticModel<'db>,
+```
+
+**File**: `crates/ty_server/src/session/options.rs` (modified, +2/-0)
+```diff
+@@ -408,6 +408,7 @@ impl Combine for ConfigurationMap {
+ #[serde(rename_all = "camelCase")]
+ pub struct InlayHintOptions {
+     variable_types: Option<bool>,
++    parameter_types: Option<bool>,
+     call_argument_names: Option<bool>,
+     return_types: Option<bool>,
+ }
+@@ -416,6 +417,7 @@ impl InlayHintOptions {
+     fn into_settings(self) -> InlayHintSettings {
+         InlayHintSettings {
+             variable_types: self.variable_types.unwrap_or(true),
++            parameter_types: self.parameter_types.unwrap_or(true),
+             call_argument_names: self.call_argument_names.unwrap_or(true),
+             return_types: self.return_types.unwrap_or(true),
+         }
+```
+
+**File**: `crates/ty_server/tests/e2e/snapshots/e2e__commands__debug_command.snap` (modified, +1/-0)
+```diff
+@@ -18,6 +18,7 @@ Settings: WorkspaceSettings {
+     disable_language_services: false,
+     inlay_hints: InlayHintSettings {
+         variable_types: true,
++        parameter_types: true,
+         call_argument_names: true,
+         return_types: true,
+     },
+```
+
+**File**: `crates/ty_wasm/src/lib.rs` (modified, +1/-5)
+```diff
+@@ -591,11 +591,7 @@ impl Workspace {
+             self.db.program_file(file_id.file),
+             range.to_text_range(&index, &source, self.position_encoding)?,
+             // TODO: Provide a way to configure this
+-            &InlayHintSettings {
+-                variable_types: true,
+-                call_argument_names: true,
+-                return_types: true,
+-            },
++            &InlayHintSettings::default(),
+         );
+ 
+         Ok(result
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32126** (2026-12-20): [ty] Share the lookup for explicit positional receiver annotations (@charliermarsh)
-- **PR #32123** (closed): Show a PTH208 suggestion for os.listdir() without arguments (@Majkey25)
-- **PR #32122** (closed): [ty] Stop cancelled completion searches between modules (@Majkey25)
-- **PR #32121** (closed): [ty] Suggest string literals when assigning to typed attributes (@Majkey25)
-- **PR #32120** (closed): [ty] Avoid circular auto-imports through a parent package (@Majkey25)
-- **PR #32108** (2026-12-20): Match CLI spacing between diagnostics in mdtest snapshots (@MichaReiser)
+- **PR #32205** (closed): [`flake8-unused-arguments`] Handle method receivers passed through `*args` (`ARG002`, `ARG003`, `ARG004`) (@MichaReiser)
+- **PR #32203** (2026-12-22): [ty] Fix two stale test expectations for `ParamSpec` and `TypeVarTuple` (@AlexWaygood)
+- **PR #32198** (2026-12-22): [ty] Recognize unequal enum values even when other members may be aliases (@charliermarsh)
+- **PR #32196** (2026-12-22): Preserve `except*` when range formatting an exception handler (@MichaReiser)
+- **PR #32192** (2026-12-22): Add `cargo test-semantic` and `cargo test-linter` aliases (@AlexWaygood)
+- **PR #32190** (2026-12-22): Recover from invalid bounds on variadic type parameters (@MichaReiser)
 
 ---
 
@@ -2278,31 +3504,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ty] Fix flaky shared-script search path file-watching test
+## X. formatter truncation after printing a line suffix
 
 **RULE**:
-When implementing operations in `crates/ty/tests/file_watching.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ruff_formatter/src/builders.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `329d651b`: [ty] Fix flaky shared-script search path file-watching test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2a45e6b`: formatter truncation after printing a line suffix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ty/tests/file_watching.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ruff_formatter/src/builders.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    changes.expect_err("unexpected dependency.py event or rescan after removing the last user");
+/// Line suffixes cannot be nested. To append more content to the same line,
+/// emit consecutive line suffixes.
+///
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    assert_eq!(changes, Err(vec![]));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `329d651b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2a45e6b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T18:05:34.984Z",
+  "last_updated": "2026-12-22T18:19:09.617Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39756,
+  "total_items": 39760,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236666,8 +236666,8 @@
       "slug": "typedb-typedb",
       "platform": "github",
       "source_url": "https://github.com/typedb/typedb",
-      "source_version": "50123e71",
-      "content_hash": "201e40a9269264d791e6007fbcb7d49b4d654ab11ffd05ab6c0d2d3990d5db90",
+      "source_version": "65d0fba3",
+      "content_hash": "300f45279677104f8b6aecca9b5ef09041a190759046cf930f193db80a4fe1f3",
       "dossier_path": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "promoted_rules": [
@@ -236740,6 +236740,11 @@
           "number": 14841,
           "title": "wrong answers from negation, `distinct` and disjunctions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15487,
+          "title": "Avoid pointless loop when building analyze annotations response",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236747,7 +236752,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T20:17:43.512Z",
+      "verified_at": "2026-12-22T18:18:56.005Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236789,10 +236794,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "repository": "typedb/typedb",
-      "source_version": "50123e71",
-      "content_hash": "eda6d78ad606f3a7605d807dbb60940a490c003a3593dbb415d91fb2767a125a",
+      "source_version": "65d0fba3",
+      "content_hash": "ce18cf181b6e9cdba1e0ceb5bfccc4316538070eb25c3cad101883c52bd3b450",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T20:17:44.525Z"
+      "persisted_at": "2026-12-22T18:18:57.449Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb",
@@ -236801,10 +236806,10 @@
       "relative_path": "08_VERIFICATION/typedb-typedb-verification-protocol-empirical-defect-shield-for-typedb-typedb.md",
       "title": "Verification Protocol: Empirical Defect Shield for typedb/typedb",
       "repository": "typedb/typedb",
-      "source_version": "50123e71",
-      "content_hash": "87b2c8d8d1f8b7bfcc87340247c22d92ac307fa1c9810aba84f37130c8f1015d",
+      "source_version": "65d0fba3",
+      "content_hash": "c2f4ab0d8215890d93d9da87cb9ee562feac8c5538a22ace4b3f8522257a8536",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T20:17:44.857Z"
+      "persisted_at": "2026-12-22T18:18:57.900Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn",
@@ -245083,8 +245088,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "0193141f",
-      "content_hash": "d8b55cdcf561d695e48e8d308f6d238f7ee33132372044c66c8057e77bcece3b",
+      "source_version": "b2a45e6b",
+      "content_hash": "9c7a8585e1a87163f3b553b8908a17be48c4d84930e03c1425fbe1f41497468d",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -245202,6 +245207,11 @@
           "number": 15188,
           "title": "[ty] Fix flaky shared-script search path file-watching test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15486,
+          "title": "formatter truncation after printing a line suffix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245209,7 +245219,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T00:12:38.764Z",
+      "verified_at": "2026-12-22T18:18:46.621Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245263,10 +245273,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "0193141f",
-      "content_hash": "f199f552b6b42fb5eac4d8443c5c31ebd6e77be28eaf045c583af6b56bc99244",
+      "source_version": "b2a45e6b",
+      "content_hash": "9538b07eb334c22de1886ebc4b0251a68c1427b6e76bad303d167c57d28c8680",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:12:40.780Z"
+      "persisted_at": "2026-12-22T18:18:48.555Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -245381,9 +245391,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad4c0570354df9a8ee0d4aa4ce94ebd3faeb5030aa21c2a682503209bb992f52",
+      "content_hash": "06f9d5e8fc8b5253074830f38d5e79c3bde4dfaf65da02939bc536e2568da51f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:12:58.590Z"
+      "persisted_at": "2026-12-22T18:19:05.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -262858,7 +262868,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
       "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
-      "content_hash": "f899dbfaa40f44be00ec680e391de61bc1b2892abab29dcbf0b2d4180c28f9b8",
+      "content_hash": "a6d46930670d96f96e17ba7bf08dea4eebff81f121d461040f20b0ca42737dab",
       "dossier_path": "07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md",
       "promoted_rules": [
@@ -262883,7 +262893,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T20:48:30.054Z",
+      "verified_at": "2026-12-22T18:18:38.728Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276987,10 +276997,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "0193141f",
-      "content_hash": "e63fd3795d6c90ac488842f8f4a5c4ae1e50f425ed314f98ebb64c43af2b31b1",
+      "source_version": "b2a45e6b",
+      "content_hash": "fa576b3e3194e2637aeeb2755da3faef83b3a4145412c158a6bb9222c6593a76",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:12:40.341Z"
+      "persisted_at": "2026-12-22T18:18:48.119Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -277000,9 +277010,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "a52e73deb643b86ab74d42bb7ad3bf3b75b596eea176216163765aa1e5971afa",
+      "content_hash": "667473416b2f0571ae0c092fb72b8717cf88b686ee0b10b027dd5787701a9ece",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:12:58.185Z"
+      "persisted_at": "2026-12-22T18:19:04.731Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -286419,8 +286429,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "d016dff9",
-      "content_hash": "459c7e6743137658b662af564fbf91efe007f34946b71e5610da8b9e9aaae8e2",
+      "source_version": "64b0bd51",
+      "content_hash": "b19ead3a5f05723046c7a962ea038d8d1f9cc95ee90edf170b42dfb033990180",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -286487,7 +286497,7 @@
         {
           "number": 13245,
           "title": "Empirical Invariant Guard in accurate.go",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 13466,
@@ -286510,7 +286520,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T13:41:53.690Z",
+      "verified_at": "2026-12-22T18:18:53.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286564,10 +286574,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "d016dff9",
-      "content_hash": "3ec8258c46e71806bfb9fce204c08476c4eed4fc74776a740f08dbd89df77b0a",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-21T13:41:55.681Z"
+      "source_version": "64b0bd51",
+      "content_hash": "7540db857bf40a963f03750701024ffc301d07ff5e1a9016cac209c7c2660f3f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T18:18:55.265Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -286627,9 +286637,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fb4a7df194658165c981d0c4673dab58757c990933d07e694ec3d1a93a1b0c5",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-18T00:25:05.693Z"
+      "content_hash": "76206872b6b86245284470ea54962bc8b027040feca8c35003e73728acacb84e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T18:19:09.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -286639,9 +286649,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "72447705156b62af2f8ea5c747379cf658d077e9d2ed1c7756271c5637110d7a",
+      "content_hash": "43a9e6f8c5c9b3ec7165ead70b5f0e4d801179d6df0371ca0fa458c7419dabaf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:25:05.946Z"
+      "persisted_at": "2026-12-22T18:19:09.617Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -314884,10 +314894,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "b01806a8",
-      "content_hash": "c99fcd57194efd393d00370f19feb7ec7d95ca0af897c8b9d07f90c0cbd2c68c",
+      "source_version": "64b0bd51",
+      "content_hash": "94341ac3de04151c87635cb037f801edbb9ec5c62b390e6fe3547349815718c3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T10:01:48.629Z"
+      "persisted_at": "2026-12-22T18:18:54.781Z"
     },
     "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode": {
       "item_id": "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode",
@@ -314909,9 +314919,9 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "9487a375407ed0cedf77b26213d6451e5fc599f26195243df59381604edc4fbc",
+      "content_hash": "636e8205a7136b6a4199ed7d1365c494d5d3da42b72e27f54afe96887de8bb56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T10:03:37.420Z"
+      "persisted_at": "2026-12-22T18:19:08.810Z"
     },
     "rule-9249": {
       "learning_id": "rule-9249",
@@ -342944,9 +342954,9 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
       "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
-      "content_hash": "759963534d13db0a75dfcf3cbcbe344afc63404d529c5ab5c7f7e14147d68054",
+      "content_hash": "2b2867283ab240b461dd1dd48b82a5dc3d42518a0f12ebc3827fbb84977008d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T20:48:31.009Z"
+      "persisted_at": "2026-12-22T18:18:39.846Z"
     },
     "rule-9869": {
       "learning_id": "rule-9869",
@@ -342982,9 +342992,9 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e4b43a96e4361f4622f37b134cfe2e9197dc7f8ee4ce1778aa1b7138b90a9df",
+      "content_hash": "9be8b4560168638fa801b9980a8444ef2bb70cd8ad830618faab400692947da2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T20:48:54.533Z"
+      "persisted_at": "2026-12-22T18:19:06.223Z"
     },
     "rule-9870": {
       "learning_id": "rule-9870",
@@ -474745,25 +474755,25 @@
       "rule_number": 13245,
       "title": "Empirical Invariant Guard in accurate.go",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "29a1f318",
+      "source_version": "64b0bd51",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-10T00:20:56.336Z"
+      "verified_at": "2026-12-22T18:18:53.338Z"
     },
     "candidate_directive-empirical-invariant-guard-in-accurate-go": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-accurate-go",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A47U-empirical-invariant-guard-in-accurate-go.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2OQI-empirical-invariant-guard-in-accurate-go.md",
       "title": "Empirical Invariant Guard in accurate.go",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "4719f6c94aa366572133f9826e1c56f79a7e2555c50c28d4ddbb1addd018b344",
+      "content_hash": "5fc9afd44c84a6355342eee6ef1d54478e40af1b1af59878e225a85bcb0d02ef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:21:06.906Z"
+      "persisted_at": "2026-12-22T18:19:08.346Z"
     },
     "rule-13246": {
       "learning_id": "rule-13246",
@@ -558956,6 +558966,58 @@
       "content_hash": "52e9eb9ff446d60a035b1e3ebf58b0269417998e89c241b780c257bc6a7e2ffb",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T18:05:33.721Z"
+    },
+    "rule-15486": {
+      "learning_id": "rule-15486",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15486,
+      "title": "formatter truncation after printing a line suffix",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "b2a45e6b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T18:18:46.621Z"
+    },
+    "candidate_directive-formatter-truncation-after-printing-a-line-suffix": {
+      "item_id": "candidate_directive-formatter-truncation-after-printing-a-line-suffix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2LLI-formatter-truncation-after-printing-a-line-suffix.md",
+      "title": "formatter truncation after printing a line suffix",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8ce9cdfcc656560792ebb0aaeac545ebb103366af0554dcef3673fd2c5905e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T18:19:04.280Z"
+    },
+    "rule-15487": {
+      "learning_id": "rule-15487",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15487,
+      "title": "Avoid pointless loop when building analyze annotations response",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "65d0fba3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T18:18:56.005Z"
+    },
+    "candidate_directive-avoid-pointless-loop-when-building-analyze-annotations-response": {
+      "item_id": "candidate_directive-avoid-pointless-loop-when-building-analyze-annotations-response",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2FYZ-avoid-pointless-loop-when-building-analyze-annotations-response.md",
+      "title": "Avoid pointless loop when building analyze annotations response",
+      "repository": "typedb/typedb",
+      "source_version": "65d0fba3",
+      "content_hash": "a2f5e244f9372e5a34485ad175290c472761a9a24803cd8ce2bb82d584405b65",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T18:18:56.988Z"
     }
   },
   "ai-builder-brain": {

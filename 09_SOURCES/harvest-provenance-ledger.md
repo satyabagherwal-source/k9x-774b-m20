@@ -21104,3 +21104,7 @@ Every entry in this ledger must capture:
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `f8d55a03` | Multi-dimensional audit evidence | 2026-12-22T18:05:15.219Z |
 | `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `5b953b76` | Multi-dimensional audit evidence | 2026-12-22T18:05:19.720Z |
 | `learn-github-easegress-io-easegress` | `https://github.com/easegress-io/easegress` | `203ad0f4` | Multi-dimensional audit evidence | 2026-12-22T18:05:24.452Z |
+| `learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated` | `https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-22T18:18:39.378Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `b2a45e6b` | Multi-dimensional audit evidence | 2026-12-22T18:18:47.185Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `64b0bd51` | Multi-dimensional audit evidence | 2026-12-22T18:18:53.858Z |
+| `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `65d0fba3` | Multi-dimensional audit evidence | 2026-12-22T18:18:56.535Z |

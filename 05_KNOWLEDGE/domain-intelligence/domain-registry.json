@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T18:05:34.168Z",
+  "last_updated": "2026-12-22T18:19:08.810Z",
   "total_records": 4642,
   "domains": {
     "A": {
@@ -17104,8 +17104,8 @@
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "repository": "typedb/typedb",
-      "content_hash": "eda6d78ad606f3a7605d807dbb60940a490c003a3593dbb415d91fb2767a125a",
-      "created_at": "2026-12-18T20:17:44.525Z"
+      "content_hash": "ce18cf181b6e9cdba1e0ceb5bfccc4316538070eb25c3cad101883c52bd3b450",
+      "created_at": "2026-12-22T18:18:57.449Z"
     },
     "DOM-D-6D95F34C": {
       "record_id": "DOM-D-6D95F34C",
@@ -26341,8 +26341,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "e63fd3795d6c90ac488842f8f4a5c4ae1e50f425ed314f98ebb64c43af2b31b1",
-      "created_at": "2026-12-21T00:12:40.341Z"
+      "content_hash": "fa576b3e3194e2637aeeb2755da3faef83b3a4145412c158a6bb9222c6593a76",
+      "created_at": "2026-12-22T18:18:48.119Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -26350,8 +26350,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "a52e73deb643b86ab74d42bb7ad3bf3b75b596eea176216163765aa1e5971afa",
-      "created_at": "2026-12-21T00:12:58.185Z"
+      "content_hash": "667473416b2f0571ae0c092fb72b8717cf88b686ee0b10b027dd5787701a9ece",
+      "created_at": "2026-12-22T18:19:04.731Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -33981,8 +33981,8 @@
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "c99fcd57194efd393d00370f19feb7ec7d95ca0af897c8b9d07f90c0cbd2c68c",
-      "created_at": "2026-12-11T10:01:48.629Z"
+      "content_hash": "94341ac3de04151c87635cb037f801edbb9ec5c62b390e6fe3547349815718c3",
+      "created_at": "2026-12-22T18:18:54.781Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -33990,8 +33990,8 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-learnings-architecture-intelligence-karmada-io-karmada-learni.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "9487a375407ed0cedf77b26213d6451e5fc599f26195243df59381604edc4fbc",
-      "created_at": "2026-12-11T10:03:37.420Z"
+      "content_hash": "636e8205a7136b6a4199ed7d1365c494d5d3da42b72e27f54afe96887de8bb56",
+      "created_at": "2026-12-22T18:19:08.810Z"
     },
     "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-": {
       "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-",
@@ -41124,8 +41124,8 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-research-knowledge-intellige.md",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-      "content_hash": "759963534d13db0a75dfcf3cbcbe344afc63404d529c5ab5c7f7e14147d68054",
-      "created_at": "2026-12-16T20:48:31.009Z"
+      "content_hash": "2b2867283ab240b461dd1dd48b82a5dc3d42518a0f12ebc3827fbb84977008d3",
+      "created_at": "2026-12-22T18:18:39.846Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera",
@@ -41133,8 +41133,8 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-learnings-research-knowledge.md",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
-      "content_hash": "5e4b43a96e4361f4622f37b134cfe2e9197dc7f8ee4ce1778aa1b7138b90a9df",
-      "created_at": "2026-12-16T20:48:54.533Z"
+      "content_hash": "9be8b4560168638fa801b9980a8444ef2bb70cd8ad830618faab400692947da2",
+      "created_at": "2026-12-22T18:19:06.223Z"
     },
     "DOM-D-6EECDBA7": {
       "record_id": "DOM-D-6EECDBA7",
