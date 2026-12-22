@@ -20990,3 +20990,4 @@ Every entry in this ledger must capture:
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `cbb17b52` | Multi-dimensional audit evidence | 2026-12-22T06:52:51.111Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `b4cf8549` | Multi-dimensional audit evidence | 2026-12-22T06:52:52.508Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `66906666` | Multi-dimensional audit evidence | 2026-12-22T06:52:58.799Z |
+| `learn-huggingface-ornith-ai-ornith-1-5-122b` | `https://huggingface.co/ornith-ai/Ornith-1.5-122B` | `hf-ornith-` | Multi-dimensional audit evidence | 2026-12-22T07:06:19.343Z |

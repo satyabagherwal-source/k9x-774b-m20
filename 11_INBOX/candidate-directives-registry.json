@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T06:53:09.645Z",
+  "last_updated": "2026-12-22T07:06:35.982Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-34ZJ",
+      "id": "CD-1SNH",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-34ZJ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1SNH-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
@@ -178822,6 +178822,24 @@
       "source_repo": "fabio-rovai-open-ontologies",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-030D85-empirical-invariant-guard-in-ci-yml.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-9E2B17",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9E2B17-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-E16F70",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E16F70-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-22"
     }
   ]

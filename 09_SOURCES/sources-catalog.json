@@ -10625,8 +10625,8 @@
     "sourceUrl": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
     "sourceVersion": "hf-ornith-ai-ornith-1.5-122b",
     "license": "Open-Source",
-    "contentHash": "c8f6f8c1e2d423a3befb0a684bc5430c0cfc18d4b321568e00d2fe214d07f7a1",
-    "lastHarvestedAt": "2026-12-16T11:12:58.221Z",
+    "contentHash": "5d90eed87ef0f433c92b7dfc325f6f3d9d9fb8bf72f350cc628e167cb5552f8e",
+    "lastHarvestedAt": "2026-12-22T07:06:19.343Z",
     "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b"
   },
   "lokoe-mehdi-scouter": {

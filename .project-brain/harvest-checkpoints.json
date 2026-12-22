@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T06:52:58.811Z",
+  "last_updated": "2026-12-22T07:06:19.355Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15966,14 +15966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
-      "content_hash": "c8f6f8c1e2d423a3befb0a684bc5430c0cfc18d4b321568e00d2fe214d07f7a1",
-      "verified_at": "2026-12-16T11:12:58.237Z",
+      "content_hash": "5d90eed87ef0f433c92b7dfc325f6f3d9d9fb8bf72f350cc628e167cb5552f8e",
+      "verified_at": "2026-12-22T07:06:19.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T11:12:58.237Z"
+      "last_updated": "2026-12-22T07:06:19.354Z"
     },
     "lokoe-mehdi/scouter": {
       "repository": "lokoe-mehdi/scouter",

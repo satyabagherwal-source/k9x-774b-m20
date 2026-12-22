@@ -20957,3 +20957,4 @@
 | `CYCLE-20261222-K469` | `2026-12-22T06:52:51.105Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15405` | Yes (`f4396e5c...`) |
 | `CYCLE-20261222-K592` | `2026-12-22T06:52:52.502Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`d54e7ae6...`) |
 | `CYCLE-20261222-KA3U` | `2026-12-22T06:52:58.794Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15406` | Yes (`e5675159...`) |
+| `CYCLE-20261222-1FSW` | `2026-12-22T07:06:19.328Z` | `ornith-ai/Ornith-1.5-122B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md` | Yes (`5d90eed8...`) |
