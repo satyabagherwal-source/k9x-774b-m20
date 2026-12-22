@@ -21026,3 +21026,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-1-7b` | `https://huggingface.co/LiquidAI/LFM3-1.7B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T10:26:05.324Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `af2bb4d4` | Multi-dimensional audit evidence | 2026-12-22T10:26:17.380Z |
 | `learn-dom-d-2c143b92` | `project://hf-nvidia-qwen4-35b-a3b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md` | 2026-12-22T10:26:59.104Z |
+| `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-22T10:42:39.656Z |

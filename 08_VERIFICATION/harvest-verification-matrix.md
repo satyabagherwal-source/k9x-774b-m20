@@ -20993,3 +20993,4 @@
 | `CYCLE-20261222-6C8V` | `2026-12-22T10:26:05.311Z` | `LiquidAI/LFM3-1.7B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md` | Yes (`62526268...`) |
 | `CYCLE-20261222-6LJX` | `2026-12-22T10:26:17.373Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15434` | Yes (`72b97043...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T10:26:59.104Z` | `hf-nvidia-qwen4-35b-a3b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2C143B92` [Domain D] | Yes (`ec73702c...`) |
+| `CYCLE-20261222-RNH8` | `2026-12-22T10:42:39.644Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`d5784ddf...`) |

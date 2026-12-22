@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T10:27:04.798Z",
+  "last_updated": "2026-12-22T10:42:55.712Z",
   "total_verified_learnings": 9385,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f83b62b8a39a63f15980b7405d8c9ff6633b9baa42b60eed95384436e470266",
+      "content_hash": "6fde81de7cf667e3161e2951f016318f6b001c298d34c390265a7dbf9aac5a55",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T00:56:29.268Z"
+      "persisted_at": "2026-12-22T10:42:55.436Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3f6a837e194c705f25644fa8b030fb879cd529a2ed19f14dd6a652c4dc5e11c",
+      "content_hash": "cde6fef93ffdbd4901185600184eed9ca69b852dd6391a790ded946eefe0c7fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T00:56:29.655Z"
+      "persisted_at": "2026-12-22T10:42:55.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -304459,7 +304459,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
       "source_version": "hf-tencent-hy-simulmt-30b-a3b-fp8",
-      "content_hash": "c6a5e00ce06edad6602e769ace11b625023482048fe4f137b786d9776033e71d",
+      "content_hash": "d5784ddf32b39b6a1ab7e218f70b0625c8e58e337549e482331b5b670b06bcd2",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md",
       "promoted_rules": [
@@ -304479,7 +304479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T15:36:05.819Z",
+      "verified_at": "2026-12-22T10:42:39.153Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304496,9 +304496,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-SimulMT-30B-A3B-FP8 Core Invariants",
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
       "source_version": "hf-tencent-hy-simulmt-30b-a3b-fp8",
-      "content_hash": "2f42465cd5596c734291a8acdf739421f8670fb651235c8b370ef9f19819a277",
+      "content_hash": "81d725f53483f93cfb74bfedbe4bdc1eeb9ef12a24f5d50772b4380474854f6f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T15:36:06.786Z"
+      "persisted_at": "2026-12-22T10:42:40.055Z"
     },
     "rule-9074": {
       "learning_id": "rule-9074",
@@ -304558,9 +304558,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-simulmt-30b-a3b-fp8-learnings Core Invariants",
       "repository": "hf-tencent-hy-simulmt-30b-a3b-fp8-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5533a17d8b4168e57b281b8ebaf395d5cc2b59895702e8b90faae6792c0bf59",
+      "content_hash": "f7abf2fb3c9253fdb0f2f36add96a0cfe2a87b2fa7c7e516572090d6c6b6f2b6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T15:36:28.570Z"
+      "persisted_at": "2026-12-22T10:42:51.752Z"
     },
     "learn-huggingface-audio-cpp-audio-cpp-gguf": {
       "learning_id": "learn-huggingface-audio-cpp-audio-cpp-gguf",
@@ -543748,13 +543748,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4HHG-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZCD-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "774338141fa8f632f0e0742f72ae964d3e6e7ccd16200bcacf851fb4330a330e",
+      "content_hash": "5bb2294ed96f6e996877fae672c4772c9b34de04318a8041797a85a73b198e3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T04:48:43.398Z"
+      "persisted_at": "2026-12-22T10:42:55.022Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -543764,9 +543764,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c6cd098074629280db876c283b7c45420b672d2d432e665a55cc744bc509e50",
+      "content_hash": "0f7080893430afede63ec3a3db7bad8ad34fdbfee54786a4cefca7505198820c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T04:48:43.954Z"
+      "persisted_at": "2026-12-22T10:42:53.537Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -543776,9 +543776,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "305842fc1f8be255487fb46bab9a7f60d0330ff8d955603510ccba868c2bd6db",
+      "content_hash": "5d6c687221e3402cd04e46598d968f7fe900896a256440574fbfc48e0f41dccc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:48:44.378Z"
+      "persisted_at": "2026-12-22T10:42:53.810Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

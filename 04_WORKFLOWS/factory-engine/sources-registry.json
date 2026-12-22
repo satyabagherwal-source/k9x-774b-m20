@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T10:26:21.621Z",
-    "lastVerified": "2026-12-22T10:26:21.621Z",
+    "lastChecked": "2026-12-22T10:42:51.125Z",
+    "lastVerified": "2026-12-22T10:42:51.125Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T09:14:39.383Z",
-    "lastVerified": "2026-12-22T09:14:39.383Z",
+    "lastChecked": "2026-12-22T10:42:51.114Z",
+    "lastVerified": "2026-12-22T10:42:51.114Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -945,9 +945,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-21T06:07:11.578Z",
+    "lastChecked": "2026-12-22T10:42:43.553Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-21T06:07:11.578Z"
+    "lastVerified": "2026-12-22T10:42:43.553Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -1578,9 +1578,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-22T03:06:04.072Z",
+    "lastChecked": "2026-12-22T10:42:46.169Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-22T03:06:04.072Z"
+    "lastVerified": "2026-12-22T10:42:46.169Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3258,9 +3258,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-12-21T03:38:46.508Z",
+    "lastChecked": "2026-12-22T10:42:48.525Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-12-21T03:38:46.508Z"
+    "lastVerified": "2026-12-22T10:42:48.525Z"
   },
   "imsnif-bandwhich": {
     "name": "bandwhich",
@@ -7219,8 +7219,8 @@
     "officialUrl": "https://github.com/crate-ci/typos",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T18:50:47.238Z",
-    "lastVerified": "2026-12-20T18:50:47.238Z",
+    "lastChecked": "2026-12-22T10:42:36.061Z",
+    "lastVerified": "2026-12-22T10:42:36.061Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-ci-typos",
@@ -11179,9 +11179,9 @@
   "kitlangton-hex": {
     "name": "Hex",
     "officialUrl": "https://github.com/kitlangton/Hex",
-    "lastChecked": "2026-12-18T23:43:42.823Z",
+    "lastChecked": "2026-12-22T10:42:41.263Z",
     "revisionIdentifier": "3e300721",
-    "lastVerified": "2026-12-18T23:43:42.823Z"
+    "lastVerified": "2026-12-22T10:42:41.263Z"
   },
   "remarkjs-remark": {
     "name": "remark",
@@ -13599,12 +13599,12 @@
     "officialUrl": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T15:36:05.074Z",
-    "lastVerified": "2026-12-16T15:36:05.074Z",
+    "lastChecked": "2026-12-22T10:42:38.622Z",
+    "lastVerified": "2026-12-22T10:42:38.622Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
-    "contentHash": "c6a5e00ce06edad6602e769ace11b625023482048fe4f137b786d9776033e71d",
+    "contentHash": "d5784ddf32b39b6a1ab7e218f70b0625c8e58e337549e482331b5b670b06bcd2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

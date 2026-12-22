@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T10:27:04.400Z",
+  "last_updated": "2026-12-22T10:42:55.436Z",
   "total_records": 4620,
   "domains": {
     "A": {
@@ -11353,8 +11353,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2f83b62b8a39a63f15980b7405d8c9ff6633b9baa42b60eed95384436e470266",
-      "created_at": "2026-12-22T00:56:29.268Z"
+      "content_hash": "6fde81de7cf667e3161e2951f016318f6b001c298d34c390265a7dbf9aac5a55",
+      "created_at": "2026-12-22T10:42:55.436Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -31519,8 +31519,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-SimulMT-30B-A3B-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-research-knowledge-intelligence-tencent-hy-sim.md",
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-      "content_hash": "2f42465cd5596c734291a8acdf739421f8670fb651235c8b370ef9f19819a277",
-      "created_at": "2026-12-16T15:36:06.786Z"
+      "content_hash": "81d725f53483f93cfb74bfedbe4bdc1eeb9ef12a24f5d50772b4380474854f6f",
+      "created_at": "2026-12-22T10:42:40.055Z"
     },
     "DOM-D-E5720888": {
       "record_id": "DOM-D-E5720888",
@@ -31579,8 +31579,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-simulmt-30b-a3b-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-research-knowledge-intelligence-hf-t.md",
       "repository": "hf-tencent-hy-simulmt-30b-a3b-fp8-learnings",
-      "content_hash": "e5533a17d8b4168e57b281b8ebaf395d5cc2b59895702e8b90faae6792c0bf59",
-      "created_at": "2026-12-16T15:36:28.570Z"
+      "content_hash": "f7abf2fb3c9253fdb0f2f36add96a0cfe2a87b2fa7c7e516572090d6c6b6f2b6",
+      "created_at": "2026-12-22T10:42:51.752Z"
     },
     "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants",
@@ -81027,8 +81027,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "4c6cd098074629280db876c283b7c45420b672d2d432e665a55cc744bc509e50",
-      "created_at": "2026-12-22T04:48:43.954Z"
+      "content_hash": "0f7080893430afede63ec3a3db7bad8ad34fdbfee54786a4cefca7505198820c",
+      "created_at": "2026-12-22T10:42:53.537Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
